@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Playwright
+test-results
+playwright-report
+blob-report
+playwright/.cache
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Grafo de codigo (graphify) — gerado por clone, ver scripts/graphify/README.md
+graphify-out/
+
+# gerado pelo contexto.yml na branch contexto (nunca em main); manual/ e texto humano e fica em main
+docs/contexto/*
+!docs/contexto/regras/
+docs/contexto/regras/*
+!docs/contexto/regras/manual/
+
+# Python (scripts/supabase_snapshot, scripts/regras_negocio)
+__pycache__/
+*.pyc
+
+# saida do snapshot rodado a mao fora do workflow (o default do script e docs/supabase)
+docs/supabase/
+# inventario gerado sob demanda; edges.json fica versionado, este nao
+inventario/estado/tabelas-uso.json
