@@ -46,19 +46,34 @@ jobs:
           restore-keys: |
             deno-${{ runner.os }}-
 
-      - name: Discover Deno test files
+      - name: Discover Deno test files (nativos, exclui vitest)
         id: discover
         run: |
+                # Este workflow roda `deno test`. Arquivos *.test.ts que importam
+                # "vitest" são suite do Node (rodam no `npm run test`/quality-gate) e
+                # NÃO são executáveis pelo Deno — incluí-los derruba toda a suite com
+                # "Vitest failed to access its internal state". Filtrar apenas os que
+                # usam Deno.test (importam de https://deno.land/...).
           FILES=$(find supabase/functions \
             \( -name "*_test.ts" -o -name "*.test.ts" \) \
             -not -path "*/node_modules/*" | sort)
-          echo "Arquivos de teste Deno encontrados:"
-          echo "$FILES"
-          COUNT=$(echo "$FILES" | grep -c . || true)
-          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
-          if [ "$COUNT" -eq 0 ]; then
-            echo "::warning::Nenhum teste Deno localizado em supabase/functions/**"
-          fi
+                NATIVE=""
+                for f in $FILES; do
+                  if ! grep -q 'from "vitest"' "$f"; then
+                    NATIVE="$NATIVE $f"
+                  fi
+                done
+                echo "Arquivos de teste Deno nativos encontrados:"
+                echo "$NATIVE"
+                # Remove espaços iniciais/finais e normaliza múltiplos espaços
+                NATIVE=$(echo $NATIVE | sed 's/^ *//;s/ *$//;s/  */ /g')
+                if [ -z "$NATIVE" ]; then
+                  echo "count=0" >> "$GITHUB_OUTPUT"
+                  echo "::warning::Nenhum teste Deno nativo localizado em supabase/functions/**"
+                else
+                  echo "count=1" >> "$GITHUB_OUTPUT"
+                  echo "native_tests=$NATIVE" >> "$GITHUB_OUTPUT"
+                fi
 
       - name: Run Deno tests
         if: steps.discover.outputs.count != '0'
@@ -75,6 +90,7 @@ jobs:
           if [ -n "${{ github.event.inputs.pattern }}" ]; then
             FILTER_ARG="--filter=${{ github.event.inputs.pattern }}"
           fi
+                # shellcheck disable=SC2086
           deno test \
             --allow-net \
             --allow-env \
@@ -82,7 +98,7 @@ jobs:
             --no-check \
             --reporter=pretty \
             $FILTER_ARG \
-            supabase/functions/
+                  ${{ steps.discover.outputs.native_tests }}
 
       - name: Report failure to Actions summary
         if: failure()
