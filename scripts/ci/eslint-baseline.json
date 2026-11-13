@@ -3,26 +3,6 @@
   "command": "eslint . --format json",
   "eslintVersion": "9.32.0",
   "eslintConfigSha256": "37e0fc0b202d63f06b5355dbb53809b5ff3c94d49c676624777513da52a6eb84",
-  "files": [
-    {
-      "path": "src/arquivo com espaco.js",
-      "sha256": "48109fe0711281e9500190e407965fd7b78b96b41bdd3854c49438e596984253"
-    }
-  ],
-  "issues": [
-    {
-      "file": "src/arquivo com espaco.js",
-      "line": 1,
-      "column": 1,
-      "endLine": 1,
-      "endColumn": 7,
-      "severity": 2,
-      "ruleId": "no-undef",
-      "messageId": "undef",
-      "message": "'legacy' is not defined.",
-      "spanHash": "c49fea7425fa7f8699897a97c159c6690267d9003bb78c53fafa8fc15c325d84",
-      "lineHash": "02a989cd00957383f561cc37433a90d42cff89548d7df91eecf1e1af664193b5",
-      "contextHash": "4017c8d731ad6e45670d95fd79d2257f9a792e074208a40b0d936cfbdc6d2c72"
-    }
-  ]
+  "files": [],
+  "issues": []
 }
