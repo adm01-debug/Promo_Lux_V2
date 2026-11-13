@@ -10,7 +10,7 @@ import type { Page, Route } from "@playwright/test";
  * Convenções:
  * - Todos os helpers recebem `page` e devolvem um objeto com `count()` que
  *   expõe quantas vezes o mock foi atingido (útil para asserts de retry).
- * - Padrões glob (`**/functions/v1/...`) cobrem qualquer origem que o cliente
+ * - Padrões glob (`**\/functions/v1/...`, sem a barra invertida) cobrem qualquer origem que o cliente
  *   Supabase compile a partir de `VITE_SUPABASE_URL`.
  */
 
