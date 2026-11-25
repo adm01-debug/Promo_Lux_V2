@@ -10,8 +10,8 @@
 
 ## Onda 1 — Segurança e risco de perda de dado
 
-- [ ] **001** — Fazer os guardas de banco do CI falharem quando não houver conexão com o banco — onda 1 — Crítica · **APROV** — achados: G13-1
-- [ ] **002** — Cadastrar o segredo de conexão de leitura do banco para o CI — onda 1 — Crítica · **APROV** — achados: G13-1, G13-3
+- [A] **001** — Fazer os guardas de banco do CI falharem quando não houver conexão com o banco — onda 1 — Crítica · **APROV** — achados: G13-1 · **PR ABERTA 2026-11-25 -- branch claude/fix-guards-banco-fail-closed-261125-1854: os cinco guardas (check-audit-triggers, check-queue-kind-coverage, check-anon-grants-view, check-function-grants, check-security-definer) deixam de sair com exit 0; com CI definido e SUPABASE_DB_URL vazia emitem ::error:: e saem com 1, fora do CI avisam e saem com 0. Prova em tres cenarios via WSL com a role de leitura ci_guards_ro: com URL EXIT=0 nos cinco (anon=64 baseline 64, service_role bloqueado em 36 de divida 36, 58 RPCs do front, 207 funcoes, secdef 43 em sincronia, view 43 em sincronia); CI=1 sem URL EXIT=1 nos cinco com ::error::; sem CI e sem URL EXIT=0 com aviso. bash -n OK nos 12 scripts; automation doctor --static devolve ok:true sem issues. O segredo SUPABASE_DB_URL ainda NAO foi cadastrado de proposito, porque cadastra-lo antes de sincronizar os guardas deixaria o check vermelho em todo PR**
+- [ ] **002** — Cadastrar o segredo de conexão de leitura do banco para o CI — onda 1 — Crítica · **APROV** — achados: G13-1, G13-3 · **PARCIAL 2026-11-25 -- a role de leitura ci_guards_ro foi criada no projeto (LOGIN, NOINHERIT, BYPASSRLS, SELECT em public, CONNECTION LIMIT 6) e a URL do pooler ficou fora do repositorio; o segredo nao foi cadastrado porque a ordem obrigatoria e merge da 001, depois gh secret set SUPABASE_DB_URL, depois confirmar Database Guards verde num run real. Falta apenas o cadastro e a prova no runner**
 - [ ] **003** — Remover a função `migrate-helper` do repositório — onda 1 — Crítica · **APROV** — achados: G10-2
 - [ ] **004** — Adicionar ao deploy de edge functions uma trava que recusa função que devolva segredo — onda 1 — Crítica · **APROV** — achados: G10-2, G13-2
 - [ ] **005** — Ampliar a varredura de segredos do CI para chaves de banco, JWT e tokens — onda 1 — Alta · **APROV** — achados: G13-2
@@ -340,7 +340,9 @@
 
 | Data | Etapa em curso | Arquivo:linha | O que foi encontrado | Severidade estimada |
 | ---- | -------------- | ------------- | -------------------- | ------------------- |
-|      |                |               |                      |                     |
+| 2026-11-25 | 001 e 002 | scripts/check-*.sh, scripts/sql/*.txt | Os cinco guardas de banco saiam com exit 0 quando a variavel de conexao estava vazia (verde sem consultar nada) e tres deles nunca corresponderam ao banco: check-function-grants exigia anon=0, check-anon-grants-view lia uma view que rotula tudo como critico e o LIKE do guard nunca casava, check-security-definer contava authenticated como anon. Passaram a ser ratchet bidirecional contra baselines versionados (64 anon, 36 service_role bloqueadas, 58 RPCs do front, 43 secdef-annon) e falham fechado no CI | Critica |
+| 2026-11-25 | 002 | supabase/migrations/20260721083823_A1-assert-service-or-admin-guard.sql:128-157 | A view v_sec_definer_anon_grants compara am.roleid com o oid do papel anon (quem e membro de anon) em vez de checar privilegio de execucao; devolve 86 linhas rotuladas como criticas e nenhuma delas e lida pelo guard que a consome. Correcao exige migration em producao (regra 8) | Alta |
+| 2026-11-25 | 001 | supabase/functions/scim/index.ts:63-79 | verify_scim_token e SECURITY DEFINER com EXECUTE para anon, mas so e chamada com service_role: exposicao acidental. verify_api_key, touch_api_key e check_api_key_rate_limit sao chamadas por edge functions com a anon key, entao revogar anon em massa e mudanca de arquitetura e ficou fora desta rodada | Media |
 
 ---
 
