@@ -289,7 +289,7 @@
 - [ ] **260** — Validar as variáveis de ambiente do site na inicialização — onda 7 — Média — achados: G34-2
 - [ ] **261** — Unificar a classificação de empresa por nota numa única fonte — onda 7 — Média — achados: G28-2
 - [ ] **262** — Mostrar o estado de carregamento em todas as ações que chamam serviço pago — onda 7 — Média — achados: G16-6, G18-2
-- [x] **263** — Pedir confirmação nas ações destrutivas em lote — onda 7 — Média — achados: G5-3 - nota: CompaniesView pede confirmacao com a contagem via ConfirmProvider; teste cobre dialogo. tsc/eslint rc=0; vitest 131/131 (1250).
+- [ ] **263** — Pedir confirmação nas ações destrutivas em lote — onda 7 — Média — achados: G5-3
 - [ ] **264** — Padronizar as mensagens de aviso ao usuário — onda 7 — Baixa — achados: G27-2
 - [x] **265** — Remover ou concluir o aviso "em desenvolvimento" do mapa no painel de status — onda 7 — Baixa — achados: G16-4 - nota: aviso removido; card aponta para o mapa real (?view=map). tsc/eslint rc=0; vitest 131/131 (1250 testes).
 - [x] **266** — Varrer a interface por outros textos de obra e marcações de pendência — onda 7 — Baixa — achados: G16-4, G16-6 - nota: varredura em src/ sem texto de obra visivel; marcador TODO do gerador de snippet rotulado. vitest 131/131.
@@ -369,3 +369,4 @@
 | Etapa | Levantamento | Resultado resumido | Link da PR |
 | ----- | ------------ | ------------------ | ---------- |
 |       |              |                    |            |
+ - nota: CompaniesView pede confirmacao com a contagem via ConfirmProvider; teste cobre dialogo. tsc/eslint rc=0; vitest 131/131 (1250).
