@@ -4,10 +4,10 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "e7db913ae74a3ca2da3acac9f73afa1dd2b76568",
+ "commit_do_grafo": "fc1057c0f5c69713b5ceaf7d2e16510abfdc09dd",
  "grafo_atual": true,
  "nos": 8274,
- "arestas": 17866,
+ "arestas": 17868,
  "comunidades_total": 721,
  "relacoes": {
   "calls": 2402,
@@ -24,12 +24,12 @@
   "rationale_for": 23,
   "re_exports": 16,
   "reads_from": 155,
-  "references": 746,
+  "references": 748,
   "triggers": 109
  },
  "origem": {
   "EXTRACTED": 17230,
-  "INFERRED": 636
+  "INFERRED": 638
  },
  "comunidades": [
   {
@@ -51,23 +51,6 @@
   },
   {
    "id": 1,
-   "nome": "cn",
-   "nos": 116,
-   "callables": 30,
-   "arquivos": 30,
-   "exemplos_arquivos": [
-    "package.json",
-    "src/components/NavLink.tsx",
-    "src/components/lux/AIAgentView.tsx",
-    "src/components/lux/LuxImage.tsx",
-    "src/components/lux/analytics/SatisfactionTab.tsx",
-    "src/components/lux/layout/Sidebar.tsx",
-    "src/components/lux/lusha/OracleV2Panel.tsx",
-    "src/components/lux/monitoring/AutomationLogsPanel.tsx"
-   ]
-  },
-  {
-   "id": 2,
    "nome": "react",
    "nos": 109,
    "callables": 46,
@@ -84,7 +67,7 @@
    ]
   },
   {
-   "id": 3,
+   "id": 2,
    "nome": "input.tsx",
    "nos": 101,
    "callables": 43,
@@ -98,6 +81,23 @@
     "src/components/lux/auth/PasswordInput.tsx",
     "src/components/lux/campaigns/CampaignFormFields.tsx",
     "src/components/lux/campaigns/EmailTemplatePicker.tsx"
+   ]
+  },
+  {
+   "id": 3,
+   "nome": "cn",
+   "nos": 97,
+   "callables": 29,
+   "arquivos": 30,
+   "exemplos_arquivos": [
+    "package.json",
+    "src/components/NavLink.tsx",
+    "src/components/lux/AIAgentView.tsx",
+    "src/components/lux/LuxImage.tsx",
+    "src/components/lux/analytics/SatisfactionTab.tsx",
+    "src/components/lux/layout/Sidebar.tsx",
+    "src/components/lux/lusha/OracleV2Panel.tsx",
+    "src/components/lux/monitoring/AutomationLogsPanel.tsx"
    ]
   },
   {
@@ -992,6 +992,17 @@
   },
   {
    "id": 66,
+   "nome": "sidebar.tsx",
+   "nos": 29,
+   "callables": 2,
+   "arquivos": 2,
+   "exemplos_arquivos": [
+    "src/components/ui/sidebar.tsx",
+    "src/components/ui/use-sidebar.ts"
+   ]
+  },
+  {
+   "id": 67,
    "nome": "20260404121540_8d61fd97-fcb0-424b-852c-ddb647e09dc2.sql",
    "nos": 29,
    "callables": 0,
@@ -1001,7 +1012,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 68,
    "nome": "Fase 1 — 22 Dimensões (nota + evidências + gaps + ações)",
    "nos": 28,
    "callables": 0,
@@ -1011,7 +1022,7 @@
    ]
   },
   {
-   "id": 68,
+   "id": 69,
    "nome": "03 — ACHADOS, AGRUPADOS POR CAUSA RAIZ",
    "nos": 28,
    "callables": 0,
@@ -1021,7 +1032,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 70,
    "nome": "Onda 1 — Segurança e risco de perda de dado",
    "nos": 28,
    "callables": 18,
@@ -1035,7 +1046,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 71,
    "nome": "DlqAlertSettingsCard.tsx",
    "nos": 28,
    "callables": 17,
@@ -1050,7 +1061,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 72,
    "nome": "SourceComparisonSummary.tsx",
    "nos": 28,
    "callables": 21,
@@ -1064,7 +1075,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 73,
    "nome": "20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql",
    "nos": 28,
    "callables": 0,
@@ -1074,7 +1085,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 74,
    "nome": "auth",
    "nos": 27,
    "callables": 0,
@@ -1086,7 +1097,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 75,
    "nome": "CampaignsView.test.tsx",
    "nos": 27,
    "callables": 8,
@@ -1100,7 +1111,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 76,
    "nome": "SnapshotDBStatsTests",
    "nos": 26,
    "callables": 16,
@@ -1112,7 +1123,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 77,
    "nome": "active-org-context.ts",
    "nos": 26,
    "callables": 17,
@@ -1128,7 +1139,7 @@
    ]
   },
   {
-   "id": 77,
+   "id": 78,
    "nome": "hiker-client.ts",
    "nos": 26,
    "callables": 24,
@@ -1139,7 +1150,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 79,
    "nome": "OnboardingTour.tsx",
    "nos": 25,
    "callables": 11,
@@ -1153,18 +1164,6 @@
     "src/components/lux/onboarding/TourTooltip.tsx",
     "src/components/lux/onboarding/tour-position.ts",
     "src/hooks/__tests__/useOnboardingState.test.tsx"
-   ]
-  },
-  {
-   "id": 79,
-   "nome": "useChangelog.ts",
-   "nos": 25,
-   "callables": 6,
-   "arquivos": 3,
-   "exemplos_arquivos": [
-    "docs/GAPS-ENTERPRISE.md",
-    "src/components/lux/ChangelogDialog.tsx",
-    "src/hooks/useChangelog.ts"
    ]
   }
  ],
@@ -1531,7 +1530,7 @@
    "rotulo": "sidebar.tsx",
    "arquivo": "src/components/ui/sidebar.tsx",
    "grau": 52,
-   "comunidade": "cn"
+   "comunidade": "sidebar.tsx"
   },
   {
    "id": "src_contexts_active_org_context",
@@ -2020,7 +2019,7 @@
   "docs/AUTOMACAO_LOCAL.md": "Automação local — Promo_Lux_V2",
   "docs/ESTADO_ATUAL.md": "ESTADO ATUAL DO SISTEMA — LUX IA",
   "docs/FUNCIONALIDADES.md": "ConversionTab.tsx",
-  "docs/GAPS-ENTERPRISE.md": "NextBestActionPanel.tsx",
+  "docs/GAPS-ENTERPRISE.md": "2. GAPS-ENTERPRISE, categoria por categoria",
   "docs/LGPD.md": "🛡️ Relatório de Conformidade LGPD — LUX IA",
   "docs/LUSHA-INTEGRATION.md": "Lusha Intelligence — Integração LUX",
   "docs/ORACLE_V2.md": "Oracle v2 — Runbook",
@@ -2299,9 +2298,9 @@
   "src/components/lux/analytics/AnimatedDonut.tsx": "ConversionTab.tsx",
   "src/components/lux/analytics/ConversionTab.tsx": "ConversionTab.tsx",
   "src/components/lux/analytics/DataEnrichmentTab.tsx": "ConversionTab.tsx",
-  "src/components/lux/analytics/GoalsTab.tsx": "useSalesGoals.ts",
+  "src/components/lux/analytics/GoalsTab.tsx": "react",
   "src/components/lux/analytics/LeaderboardTab.tsx": "LeaderboardTab.tsx",
-  "src/components/lux/analytics/SatisfactionTab.tsx": "cn",
+  "src/components/lux/analytics/SatisfactionTab.tsx": "SatisfactionTab.tsx",
   "src/components/lux/analytics/ScheduledReportsTab.tsx": "active-org-context.ts",
   "src/components/lux/analytics/analytics-constants.ts": "useAnalyticsData.ts",
   "src/components/lux/analytics/useAnalyticsData.ts": "ConversionTab.tsx",
@@ -2408,7 +2407,7 @@
   "src/components/lux/monitoring/ReaperAlertSettingsCard.tsx": "useReaperAlertSettings.test.ts",
   "src/components/lux/monitoring/ReaperHistoryPanel.tsx": "Monitoring.tsx",
   "src/components/lux/monitoring/ResilienceReport.tsx": "Monitoring.tsx",
-  "src/components/lux/monitoring/ResilienceSimulatorPanel.tsx": "cn",
+  "src/components/lux/monitoring/ResilienceSimulatorPanel.tsx": "useResilienceSimulator.ts",
   "src/components/lux/monitoring/RetryAutoTunerCard.tsx": "RetryAutoTunerCard.tsx",
   "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx": "utils.ts",
   "src/components/lux/monitoring/ScrapeLatencyPanel.tsx": "MonitoringView.tsx",
@@ -2494,7 +2493,7 @@
   "src/components/ui/collapsible.tsx": "package.json",
   "src/components/ui/command.tsx": "CommandPalette.tsx",
   "src/components/ui/context-menu.tsx": "cn",
-  "src/components/ui/dialog.tsx": "cn",
+  "src/components/ui/dialog.tsx": "react",
   "src/components/ui/drawer.tsx": "cn",
   "src/components/ui/dropdown-menu.tsx": "Header.tsx",
   "src/components/ui/form.tsx": "form.tsx",
@@ -2503,22 +2502,22 @@
   "src/components/ui/input.tsx": "input.tsx",
   "src/components/ui/label.tsx": "input.tsx",
   "src/components/ui/menubar.tsx": "cn",
-  "src/components/ui/navigation-menu.tsx": "navigation-menu.tsx",
+  "src/components/ui/navigation-menu.tsx": "cn",
   "src/components/ui/pagination.tsx": "cn",
   "src/components/ui/popover.tsx": "ThemeToggle.tsx",
   "src/components/ui/progress.tsx": "react",
   "src/components/ui/radio-group.tsx": "cn",
   "src/components/ui/resizable.tsx": "cn",
   "src/components/ui/scroll-area.tsx": "cn",
-  "src/components/ui/select.tsx": "cn",
+  "src/components/ui/select.tsx": "input.tsx",
   "src/components/ui/separator.tsx": "lucide-react",
   "src/components/ui/sheet.tsx": "db",
-  "src/components/ui/sidebar.tsx": "cn",
+  "src/components/ui/sidebar.tsx": "sidebar.tsx",
   "src/components/ui/skeleton.tsx": "react",
   "src/components/ui/slider.tsx": "react",
   "src/components/ui/sonner.tsx": "App.tsx",
   "src/components/ui/switch.tsx": "input.tsx",
-  "src/components/ui/table.tsx": "cn",
+  "src/components/ui/table.tsx": "badge.tsx",
   "src/components/ui/tabs.tsx": "lucide-react",
   "src/components/ui/textarea.tsx": "Monitoring.tsx",
   "src/components/ui/toast.tsx": "toast.tsx",
@@ -2528,7 +2527,7 @@
   "src/components/ui/toggle.tsx": "toggle-group.tsx",
   "src/components/ui/tooltip.tsx": "tooltip.tsx",
   "src/components/ui/use-form-field.ts": "form.tsx",
-  "src/components/ui/use-sidebar.ts": "cn",
+  "src/components/ui/use-sidebar.ts": "sidebar.tsx",
   "src/components/ui/use-toast.ts": "client.ts",
   "src/contexts/ActiveOrgContext.tsx": "ActiveOrgContext.tsx",
   "src/contexts/AuthContext.tsx": "ActiveOrgContext.tsx",

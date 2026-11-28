@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(docs): registra as etapas 058-062 como fechadas (#284)",
    "fix(dsar): apagamento de titular volta a funcionar (coluna gerada, NOT NULL e trilha) (#279)",
    "fix: chave do HubSpot deixa de ser legivel por anon (#280)",
    "fix(dlp): export de auditoria deixa de vazar PII crua — AGUARDA APROVACAO DO DONO (#278)",
-   "feat(monitoramento): admin ajusta os limiares do alerta do reaper (#277)",
-   "feat(monitoramento): tela para os leads coletados no Instagram (#275)"
+   "feat(monitoramento): admin ajusta os limiares do alerta do reaper (#277)"
   ]
  },
  "pr_template": null,

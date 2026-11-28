@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e7db913ae74a3ca2da3acac9f73afa1dd2b76568",
+  "commit": "fc1057c0f5c69713b5ceaf7d2e16510abfdc09dd",
   "branch": "main",
-  "data_commit": "2026-11-26T21:39:37-03:00",
+  "data_commit": "2026-11-28T14:44:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "fc1057c",
+    "data": "2026-11-28",
+    "assunto": "chore(docs): registra as etapas 058-062 como fechadas (#284)"
+   },
    {
     "sha": "e7db913",
     "data": "2026-11-26",
@@ -126,14 +131,9 @@
     "sha": "ab29fc2",
     "data": "2026-11-25",
     "assunto": "chore(formato): alinha o teste de permissoes ao printWidth 80 do repo (#243)"
-   },
-   {
-    "sha": "9036246",
-    "data": "2026-11-25",
-    "assunto": "feat(interface): aplica estado de falha aos paineis de monitoramento restantes e cobre o desfazimento das permissoes (et"
    }
   ],
-  "arquivos_mudados_7d": 433,
+  "arquivos_mudados_7d": 411,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 210
+    "commits": 211
    },
    {
     "autor": "dependabot[bot]",

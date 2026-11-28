@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e7db913ae74a3ca2da3acac9f73afa1dd2b76568",
+  "sha": "fc1057c0f5c69713b5ceaf7d2e16510abfdc09dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-27 00:43 UTC",
+  "generated_at": "2026-11-28 17:50 UTC",
   "files_total": 1250,
   "code_files": 1054,
   "code_lines": 156813
@@ -105804,10 +105804,19 @@
   }
  },
  "git": {
-  "sha": "e7db913ae74a3ca2da3acac9f73afa1dd2b76568",
+  "sha": "fc1057c0f5c69713b5ceaf7d2e16510abfdc09dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "fc1057c",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registra as etapas 058-062 como fechadas (#284)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "e7db913",
     "date": "2026-11-26",
@@ -106179,21 +106188,6 @@
      "src/hooks/useOrganizations.ts",
      "src/hooks/useRolePermissions.ts",
      "src/pages/Monitoring.tsx"
-    ]
-   },
-   {
-    "sha": "aeaea40",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix(estado): uma invalidacao por troca de organizacao e canais seguindo a organizacao nova (etapas 211-213) (#237)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/contexts/ActiveOrgContext.tsx",
-     "src/contexts/__tests__/ActiveOrgContext.test.tsx",
-     "src/hooks/__tests__/useAutomationsMonitor.test.ts",
-     "src/hooks/__tests__/usePersistedFilters.test.ts",
-     "src/hooks/useAutomationsMonitor.ts",
-     "src/hooks/usePersistedFilters.ts"
     ]
    }
   ],
