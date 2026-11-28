@@ -19,6 +19,7 @@ import { DealDetailDrawer } from "./deals/DealDetailDrawer";
 import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
 import { groupByCurrency, formatCurrencyTotals } from "@/lib/money";
 import { checkStageTransition } from "@/lib/deal-stages";
+import { LostReasonPromptDialog } from "./deals/LostReasonPromptDialog";
 import { toast } from "sonner";
 
 export function DealsView() {
@@ -36,6 +37,8 @@ export function DealsView() {
   const [activeDeal, setActiveDeal] = useState<Deal | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [draggingDeal, setDraggingDeal] = useState<Deal | null>(null);
+  /** Negocio esperando o motivo da perda antes de entrar numa etapa de perdido. */
+  const [pendingLost, setPendingLost] = useState<{ deal: Deal; stageId: string } | null>(null);
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 
@@ -87,6 +90,16 @@ export function DealsView() {
     const check = checkStageTransition(stages, dragged.stage_id, targetStageId);
     if (!check.allowed) {
       toast.error(check.reason ?? "Movimentação não permitida.");
+      return;
+    }
+
+    // Etapa de perda exige motivo (etapa 107): guarda a intencao e so move
+    // depois da escolha. Um negocio ja perdido que recebe o motivo nao
+    // reabre o dialogo -- nao ha transicao nova.
+    const targetType = stages.find((s) => s.id === targetStageId)?.type;
+    const fromType = stages.find((s) => s.id === dragged.stage_id)?.type;
+    if (targetType === "lost" && fromType !== "lost") {
+      setPendingLost({ deal: dragged, stageId: targetStageId });
       return;
     }
 
@@ -177,6 +190,24 @@ export function DealsView() {
       <StagesManagerDialog open={stagesOpen} onOpenChange={setStagesOpen} />
       <LostReasonsDialog open={lostOpen} onOpenChange={setLostOpen} deals={deals} />
       <DealDetailDrawer deal={activeDeal} open={detailOpen} onOpenChange={setDetailOpen} />
+
+      <LostReasonPromptDialog
+        open={!!pendingLost}
+        onOpenChange={(v) => { if (!v) setPendingLost(null); }}
+        dealTitle={pendingLost?.deal.title ?? ""}
+        onCancel={() => setPendingLost(null)}
+        onConfirm={(lostReasonId, notes) => {
+          if (!pendingLost) return;
+          updateDeal.mutate({
+            id: pendingLost.deal.id,
+            stage_id: pendingLost.stageId,
+            lost_reason_id: lostReasonId,
+            ...(notes ? { lost_notes: notes } : {}),
+            version: pendingLost.deal.version,
+          });
+          setPendingLost(null);
+        }}
+      />
     </div>
   );
 }
