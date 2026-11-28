@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5e9d464b43a5551e788ccd755ff0e8e0711c5bc4",
+  "commit": "762989a60916fb96a25aa12fe65452cc98e2809b",
   "branch": "main",
-  "data_commit": "2026-11-28T19:34:44-03:00",
+  "data_commit": "2026-11-28T19:46:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "762989a",
+    "data": "2026-11-28",
+    "assunto": "fix(fluxos): escopo por organizacao e por execucao na pontuacao do motor (etapa 112) (#303)"
+   },
    {
     "sha": "5e9d464",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "5e6fd02",
     "data": "2026-11-26",
     "assunto": "fix(seguranca): restringe a auditoria a organizacao do administrador (etapa 018) (#246)"
-   },
-   {
-    "sha": "1e5a847",
-    "data": "2026-11-26",
-    "assunto": "fix(api-publica): exclusao vira lixeira e a listagem nao devolve excluido (#255)"
    }
   ],
-  "arquivos_mudados_7d": 397,
+  "arquivos_mudados_7d": 395,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "package.json",
@@ -254,6 +254,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/edge-tests-daily.yml",
     "mudancas": 6
    },
@@ -267,10 +271,6 @@
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 6
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 220
+    "commits": 221
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1236,
   "arquivos_codigo": 768,
-  "linhas_codigo": 133633,
+  "linhas_codigo": 133663,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 145,
-   "linhas": 26477
+   "linhas": 26507
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -642,7 +642,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/index.ts",
-   "linhas": 1122
+   "linhas": 1152
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

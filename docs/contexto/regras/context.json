@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5e9d464b43a5551e788ccd755ff0e8e0711c5bc4",
+  "sha": "762989a60916fb96a25aa12fe65452cc98e2809b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-28 22:36 UTC",
+  "generated_at": "2026-11-28 22:48 UTC",
   "files_total": 1257,
   "code_files": 1059,
-  "code_lines": 157507
+  "code_lines": 157537
  },
  "version": "1.3.2",
- "facts_hash": "057c77f2005400fb",
+ "facts_hash": "4529935a56bfa488",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -34666,7 +34666,7 @@
   {
    "module": "supabase/functions",
    "files": 145,
-   "lines": 26477,
+   "lines": 26507,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -53066,6 +53066,12 @@
     "file": "supabase/functions/workflow-engine/index.ts",
     "field": "status",
     "value": "skipped",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
+    "field": "status",
+    "value": "completed",
     "kind": "escreve"
    },
    {
@@ -104122,7 +104128,7 @@
   },
   "supabase/functions/workflow-engine/index.ts": {
    "path": "supabase/functions/workflow-engine/index.ts",
-   "lines": 1122,
+   "lines": 1152,
    "tables": [
     {
      "table": "organization_members",
@@ -104267,10 +104273,6 @@
     {
      "table": "workflow_runs",
      "op": "update"
-    },
-    {
-     "table": "companies",
-     "op": "select"
     },
     {
      "table": "companies",
@@ -104522,6 +104524,11 @@
     {
      "field": "status",
      "value": "skipped",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "completed",
      "kind": "escreve"
     },
     {
@@ -106029,10 +106036,20 @@
   }
  },
  "git": {
-  "sha": "5e9d464b43a5551e788ccd755ff0e8e0711c5bc4",
+  "sha": "762989a60916fb96a25aa12fe65452cc98e2809b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "762989a",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix(fluxos): escopo por organizacao e por execucao na pontuacao do motor (etapa 112) (#303)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/workflow-engine/index.ts"
+    ]
+   },
    {
     "sha": "5e9d464",
     "date": "2026-11-28",
@@ -106394,18 +106411,6 @@
      "docs/qa/05-PROGRESSO.md",
      "supabase/functions/instagram-worker/index.ts"
     ]
-   },
-   {
-    "sha": "2c9d9fc",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): exige pertencimento a organizacao em campanhas, webhooks e proxies (etapas 031/032/033) (#248)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/campaign-dispatch/index.ts",
-     "supabase/functions/gmaps-proxy/index.ts",
-     "supabase/functions/webhook-dispatcher/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -106420,6 +106425,10 @@
    [
     "src/components/lux/ScrapeResultsView.tsx",
     3
+   ],
+   [
+    "supabase/functions/workflow-engine/index.ts",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -106447,14 +106456,6 @@
    ],
    [
     "supabase/functions/public-api/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/campaign-dispatch/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/gmaps-proxy/index.ts",
     2
    ],
    [
@@ -106487,6 +106488,10 @@
    ],
    [
     "scripts/status-levantamento-109.py",
+    1
+   ],
+   [
+    "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql",
     1
    ]
   ]
