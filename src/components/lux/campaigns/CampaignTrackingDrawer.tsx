@@ -24,6 +24,15 @@ interface Recipient {
   unsubscribed_at: string | null;
 }
 
+interface ReviewRow {
+  id: string;
+  recipient_id: string;
+  step_index: number;
+  sending_started_at: string | null;
+  send_error: string | null;
+  campaign_recipients: { email: string; full_name: string | null } | null;
+}
+
 interface Event {
   id: string;
   event_type: string;
@@ -168,14 +177,38 @@ export const CampaignTrackingDrawer = ({
     },
   });
 
+  // Mensagens presas em "enviando" que o reaper mandou para revisão humana
+  // (etapa 062). Nunca são reenviadas automaticamente: reenviar e-mail por
+  // engano é pior do que deixar preso, então quem decide é o dono.
+  const {
+    data: reviewRows,
+    error: errReview,
+    refetch: refetchReview,
+  } = useQuery({
+    queryKey: ["campaign-messages-review", campaignId],
+    enabled: !!campaignId && open,
+    queryFn: async () => {
+      const { data, error } = await db
+        .from("campaign_messages")
+        .select("id, recipient_id, step_index, sending_started_at, send_error, campaign_recipients(email, full_name)")
+        .eq("campaign_id", campaignId!)
+        .eq("delivery_status", "needs_review")
+        .order("sending_started_at", { ascending: false })
+        .limit(50);
+      if (error) throw error;
+      return (data ?? []) as unknown as ReviewRow[];
+    },
+  });
+
   // Falha de carregamento não pode virar "zero" silencioso: os KPIs abaixo
   // derivam de recipients e ficariam mentindo com 0.
-  const loadErrors = [errR, errE, errReplies, errAbStats, errAbConfig].filter(Boolean) as Error[];
+  const loadErrors = [errR, errE, errReplies, errAbStats, errAbConfig, errReview].filter(Boolean) as Error[];
   const loadFailed = loadErrors.length > 0;
   const retryAll = () => {
     void refetchR();
     void refetchE();
     void refetchReplies();
+    void refetchReview();
   };
 
   const hasAbTest = abStats.length > 1;
@@ -246,6 +279,42 @@ export const CampaignTrackingDrawer = ({
             </div>
           ))}
         </div>
+
+        {(reviewRows?.length ?? 0) > 0 && (
+          <section className="mt-6 rounded-lg border border-warning/40 bg-warning/10 p-3">
+            <h3 className="text-xs uppercase tracking-widest text-warning flex items-center gap-1.5 mb-1">
+              <AlertCircle className="h-3.5 w-3.5" />
+              {reviewRows!.length} envio(s) preso(s) aguardando sua revisão
+            </h3>
+            <p className="text-[11px] text-muted-foreground mb-2">
+              O motor reservou a mensagem mas não recebeu resposta do provedor. Não reenviamos
+              automaticamente porque o e-mail pode já ter saído. Confira na conta remetente antes de
+              decidir.
+            </p>
+            <ul className="space-y-1.5">
+              {reviewRows!.map((m) => (
+                <li key={m.id} className="glass rounded-md px-2.5 py-2 text-[11px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium truncate">
+                      {m.campaign_recipients?.full_name || m.campaign_recipients?.email || m.recipient_id.slice(0, 8)}
+                    </span>
+                    <span className="font-mono text-[10px] text-muted-foreground shrink-0">
+                      etapa {m.step_index + 1}
+                      {m.sending_started_at && (
+                        <> · {new Date(m.sending_started_at).toLocaleString("pt-BR", {
+                          day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit",
+                        })}</>
+                      )}
+                    </span>
+                  </div>
+                  {m.send_error && (
+                    <p className="text-[10px] text-muted-foreground break-words mt-0.5">{m.send_error}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {hasAbTest && (
           <section className="mt-6">
