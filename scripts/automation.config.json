@@ -244,6 +244,14 @@
       "reason": "Etapa 253: reprova arquivo gravado em outro charset ou com duplo encoding; referência literal: .github/workflows/ci.yml (job Security Scan)."
     },
     {
+      "id": "legacy-closed-at-levantamento-101",
+      "kind": "legacy",
+      "files": ["scripts/closed-at-levantamento.py"],
+      "manual": ["python3", "scripts/closed-at-levantamento.py"],
+      "triggers": ["manual"],
+      "reason": "Etapa 101: levantamento somente leitura dos negocios fechados sem closed_at antes do backfill; roda no job de snapshot do .github/workflows/contexto.yml."
+    },
+    {
       "id": "legacy-0aa12c2c8f701f43",
       "kind": "legacy",
       "files": ["scripts/check-no-secret-echo.sh"],
