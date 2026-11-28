@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 61,
+ "total": 62,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -59,6 +59,17 @@
    "workflows": [
     "edge-functions-deploy.yml",
     "functions-retirement.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-encoding.sh",
+   "descricao": "Etapa 253 do docs/qa/04-PLANO.md (achado G3-1). Os comentarios do contexto de autenticacao tinham vindo de uma gravacao em",
+   "linhas": 68,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
    ],
    "orfao": false
   },

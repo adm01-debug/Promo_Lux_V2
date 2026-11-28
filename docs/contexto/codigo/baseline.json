@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a96dc98b72c1a1c106e28c123f2708bb0fe2c8c5",
+  "commit": "20210ac691f4637f0d3ae0843893cd1da77d2c8c",
   "branch": "main",
-  "data_commit": "2026-11-28T15:39:48-03:00",
+  "data_commit": "2026-11-28T16:57:46-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "20210ac",
+    "data": "2026-11-28",
+    "assunto": "fix(a11y+ci): rotulos de icone, regiao de status e guard de encoding (etapas 252-257) (#288)"
+   },
    {
     "sha": "a96dc98",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "2c9d9fc",
     "data": "2026-11-26",
     "assunto": "fix(seguranca): exige pertencimento a organizacao em campanhas, webhooks e proxies (etapas 031/032/033) (#248)"
-   },
-   {
-    "sha": "c5a45b8",
-    "data": "2026-11-26",
-    "assunto": "fix(seguranca): sonda de saude publica minima e diagnostico so com credencial (etapa 035) (#250)"
    }
   ],
-  "arquivos_mudados_7d": 407,
+  "arquivos_mudados_7d": 410,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 173
+    "mudancas": 179
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "scripts/automation.config.json",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "pasta": "supabase/config.toml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "package.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -246,12 +246,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 6
+    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 7
    },
    {
     "arquivo": ".github/workflows/edge-tests-daily.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 214
+    "commits": 215
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1232,
+  "arquivos_total": 1233,
   "arquivos_codigo": 766,
-  "linhas_codigo": 133200,
+  "linhas_codigo": 133234,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -326,7 +326,7 @@
   "cron_jobs": 44,
   "testes": 172,
   "workflows": 11,
-  "scripts": 61,
+  "scripts": 62,
   "docs_md": 88
  },
  "por_pasta": {
@@ -560,7 +560,7 @@
   },
   "src/components": {
    "arquivos": 327,
-   "linhas": 55027
+   "linhas": 55057
   },
   "src/contexts": {
    "arquivos": 9,
@@ -584,7 +584,7 @@
   },
   "src/pages": {
    "arquivos": 11,
-   "linhas": 2309
+   "linhas": 2313
   },
   "src/test": {
    "arquivos": 4,
@@ -698,7 +698,7 @@
   },
   {
    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-   "linhas": 550
+   "linhas": 554
   },
   {
    "arquivo": "src/components/lux/ScrapeResultsView.tsx",

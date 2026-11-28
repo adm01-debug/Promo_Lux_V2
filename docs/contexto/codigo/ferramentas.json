@@ -8,7 +8,7 @@
    "Markdown (88)",
    "JSON (38)",
    "JavaScript (25)",
-   "Shell (20)",
+   "Shell (21)",
    "YAML (13)",
    "Python (5)"
   ],
@@ -198,6 +198,7 @@
    "scripts_usados": [
     "scripts/check-anon-grants-view.sh",
     "scripts/check-audit-triggers.sh",
+    "scripts/check-encoding.sh",
     "scripts/check-function-grants.sh",
     "scripts/check-hardcoded-secrets.sh",
     "scripts/check-no-secret-echo.sh",
@@ -1254,7 +1255,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 11
+    "ocorrencias": 12
    },
    {
     "papel": "user",

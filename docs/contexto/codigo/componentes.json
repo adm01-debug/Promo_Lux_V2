@@ -798,7 +798,7 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 550,
+   "linhas": 554,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2587,10 +2587,11 @@
     "NotificationsPanel"
    ],
    "export_default": null,
-   "linhas": 312,
+   "linhas": 332,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
+    "useConfirm",
     "useDemo"
    ],
    "tabelas": [
@@ -2753,7 +2754,7 @@
     "WorkspaceSwitcher"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 68,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -4466,7 +4467,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 284,
+   "linhas": 288,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

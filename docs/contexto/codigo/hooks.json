@@ -241,8 +241,9 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
+    "src/components/lux/NotificationsPanel.tsx",
     "src/components/lux/deals/DealDetailDrawer.tsx",
     "src/components/lux/deals/DealTasksPanel.tsx",
     "src/components/lux/deals/StagesManagerDialog.tsx",
@@ -786,7 +787,7 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useDashboardData.ts",

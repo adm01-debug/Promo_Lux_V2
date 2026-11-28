@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(a11y+ci): rotulos de icone, regiao de status e guard de encoding (etapas 252-257) (#288)",
    "fix(pontuação): cálculo passa a ler o formato que a tela grava (etapas 093/094) (#287)",
    "chore(docs): varredura de políticas por papel (etapas 020 e 023) (#285)",
    "chore(docs): marca a etapa 018 como concluida (mergeada na PR #246) (#281)",
-   "chore(docs): registra as etapas 058-062 como fechadas (#284)",
-   "fix(dsar): apagamento de titular volta a funcionar (coluna gerada, NOT NULL e trilha) (#279)"
+   "chore(docs): registra as etapas 058-062 como fechadas (#284)"
   ]
  },
  "pr_template": null,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a96dc98b72` · branch `main` · 2026-11-28 18:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `20210ac691` · branch `main` · 2026-11-28 19:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -890,9 +890,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `fail_workflow_step` | run % nao existe | `supabase/migrations/20261124030000_d18_durable_workflow_execution.sql` |
 | `finish_workflow_run` | run % nao existe | `supabase/migrations/20261124030000_d18_durable_workflow_execution.sql` |
 | `generate_scim_token` | permission_denied | `supabase/migrations/20261124040000_scim_provisioning.sql` |
-| `fn_lux_save_enriched_contact` | organization_id Ã© obrigatÃ³rio | `supabase/migrations/20261124070000_baseline_drift_schema_logico.sql` |
-| `fn_lux_save_enriched_contact` | linkedin_url nÃ£o pode ser vazia | `supabase/migrations/20261124070000_baseline_drift_schema_logico.sql` |
-| `fn_lux_save_enriched_contact` | full_name Ã© obrigatÃ³rio | `supabase/migrations/20261124070000_baseline_drift_schema_logico.sql` |
+| `fn_lux_save_enriched_contact` | organization_id é obrigatório | `supabase/migrations/20261124070000_baseline_drift_schema_logico.sql` |
+| `fn_lux_save_enriched_contact` | linkedin_url não pode ser vazia | `supabase/migrations/20261124070000_baseline_drift_schema_logico.sql` |
+| `fn_lux_save_enriched_contact` | full_name é obrigatório | `supabase/migrations/20261124070000_baseline_drift_schema_logico.sql` |
 | `capture_api_latency_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20261124150000_api_error_rate_apenas_5xx.sql` |
 | `evaluate_api_latency_alerts` | Acesso negado | `supabase/migrations/20261124240000_api_alert_error_rate_5xx.sql` |
 | `public_api_list` | recurso nao permitido na API publica: % | `supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql` |
@@ -2142,6 +2142,7 @@ _nenhum item encontrado_
 | Sessão de busca não encontrada | `src/components/lux/LushaIntelligenceView.tsx` |
 | Sessão expirada. Faça login novamente. | `src/components/lux/LushaIntelligenceView.tsx` |
 | no_data_returned | `src/components/lux/LushaIntelligenceView.tsx` |
+| Não foi possível apagar as notificações | `src/components/lux/NotificationsPanel.tsx` |
 |              aria-live= | `src/components/lux/OrgErrorBanner.tsx` |
 | Falha ao excluir: ${err instanceof Error ? err.message :  | `src/components/lux/OrgProxiesView.tsx` |
 | Falha: ${err instanceof Error ? err.message :  | `src/components/lux/OrgProxiesView.tsx` |
@@ -2344,8 +2345,7 @@ _nenhum item encontrado_
 | Sessão sem usuário autenticado: entre novamente para salvar as preferências. | `src/pages/Monitoring.tsx` |
 | >As senhas não coincidem.</p>           )}            <Button type= | `src/pages/ResetPassword.tsx` |
 | Dados inválidos | `src/pages/ResetPassword.tsx` |
-| Apify não configurado: defina APIFY_MOCK_MODE=true ou conecte o Apify (LOVABLE_API_KEY + APIFY_API_KEY). | `supabase/functions/_shared/apify-gateway.ts` |
-| … +75 linhas — lista completa em `context.json` | |
+| … +76 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
