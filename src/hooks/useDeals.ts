@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
@@ -74,7 +74,7 @@ export function useDealStages() {
         });
         return;
       }
-      qc.invalidateQueries({ queryKey: ["deal_stages", user.id] });
+      qc.invalidateQueries({ queryKey: ["deal_stages"] });
     })();
   }, [user, activeOrgId, query.data, query.isLoading, qc]);
 
@@ -95,7 +95,7 @@ export function useDealStages() {
       return data;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["deal_stages", user?.id] });
+      qc.invalidateQueries({ queryKey: ["deal_stages"] });
       toast.success("Estágio criado");
     },
     onError: (e: Error) => toast.error("Erro ao criar estágio", { description: e.message }),
@@ -106,7 +106,7 @@ export function useDealStages() {
       const { error } = await db.from("deal_stages").update(patch).eq("id", id);
       if (error) throw error;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["deal_stages", user?.id] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["deal_stages"] }),
     onError: (e: Error) => toast.error("Erro ao atualizar estágio", { description: e.message }),
   });
 
@@ -116,7 +116,7 @@ export function useDealStages() {
       if (error) throw error;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["deal_stages", user?.id] });
+      qc.invalidateQueries({ queryKey: ["deal_stages"] });
       toast.success("Estágio removido");
     },
     onError: (e: Error) => toast.error("Não foi possível remover", { description: e.message }),
@@ -132,7 +132,10 @@ export function useDeals() {
 
   const query = useQuery({
     queryKey: ["deals", user?.id, activeOrgId],
-    enabled: !!user,
+    // Etapa 110: o wrapper de organizacao recusa a leitura enquanto a org ativa
+    // nao estiver resolvida (MissingOrgContextError). Sem esperar, a tela abria
+    // em erro na primeira visita da sessao, antes de useMyOrganizations voltar.
+    enabled: !!user && !!activeOrgId,
     queryFn: async () => {
       const { data, error } = await db
         .from("deals")
@@ -145,6 +148,11 @@ export function useDeals() {
 
   const createDeal = useMutation({
     mutationFn: async (input: Partial<Deal> & { title: string; stage_id: string }) => {
+      // Etapa 110 (G29-3): a criacao passa por `db` (wrapper de organizacao),
+      // que injeta a organizacao ATIVA. Antes, sem informar a organizacao, o
+      // valor padrao da coluna gravava a organizacao MAIS ANTIGA do usuario
+      // (default_org_for_current_user) -- quem atende duas empresas criava o
+      // negocio na errada.
       const { data, error } = await db
         .from("deals")
         .insert({
@@ -165,7 +173,10 @@ export function useDeals() {
       return data;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["deals", user?.id] });
+      // A chave da lista inclui a organizacao ativa (linha da query acima):
+      // invalidar sem ela deixava a lista da tela sem atualizar em quem tem
+      // mais de uma empresa (etapa 110).
+      qc.invalidateQueries({ queryKey: ["deals"] });
       toast.success("Negócio criado");
     },
     onError: (e: Error) => toast.error("Erro", { description: e.message }),
@@ -189,7 +200,7 @@ export function useDeals() {
       }
     },
     onMutate: async ({ id, version: _v, ...patch }) => {
-      await qc.cancelQueries({ queryKey: ["deals", user?.id] });
+      await qc.cancelQueries({ queryKey: ["deals"] });
       const prev = qc.getQueryData<Deal[]>(["deals", user?.id, activeOrgId]);
       qc.setQueryData<Deal[]>(["deals", user?.id, activeOrgId], (old) =>
         (old ?? []).map((d) => (d.id === id ? { ...d, ...patch } as Deal : d)),
@@ -203,7 +214,7 @@ export function useDeals() {
         isStale ? "Este negócio foi atualizado por outra pessoa. Recarregando…" : "Erro ao atualizar negócio",
       );
     },
-    onSettled: () => qc.invalidateQueries({ queryKey: ["deals", user?.id] }),
+    onSettled: () => qc.invalidateQueries({ queryKey: ["deals"] }),
   });
 
   const deleteDeal = useMutation({
@@ -212,7 +223,7 @@ export function useDeals() {
       if (error) throw error;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["deals", user?.id] });
+      qc.invalidateQueries({ queryKey: ["deals"] });
       toast.success("Negócio removido");
     },
     onError: (e: Error) => toast.error("Não foi possível remover o negócio", { description: e.message }),
