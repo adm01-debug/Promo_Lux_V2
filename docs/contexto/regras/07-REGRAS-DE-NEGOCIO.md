@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `762989a609` · branch `main` · 2026-11-28 22:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a394206cd1` · branch `main` · 2026-11-28 22:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1366,7 +1366,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/web-scrape-enqueue/index.ts`, z.object):
   ```ts
-  { url: z.string().url().refine((u) => u.startsWith("http://") || u.startsWith("https://"), { message: "URL deve ser http(s)", }), formats: z.array(z.enum(["markdown", "html", "links"])).min(1).max(3).default(["markdown"]), extract_schema: z.record(z.unknown()).optional(), wait_for_ms: z.number().int().min(0).max(15000).default(0), max_bytes: z.number().int().min(1024).max(10 * 1024 * 1024).default(2 * 1024 * 1024), priority: z.number().int().min(0).max(10).default(0), // SLA opcional (segundos). Se omitido é derivado abaixo por heurística. sla_seconds: z.number().int().min(10).max(3600).optional(), }
+  { url: z.string().url().refine((u) => u.startsWith("http://") || u.startsWith("https://"), { message: "URL deve ser http(s)", }), formats: z.array(z.enum(["markdown", "html", "links"])).min(1).max(3).default(["markdown"]), extract_schema: z.record(z.unknown()).optional(), wait_for_ms: z.number().int().min(0).max(15000).default(0), max_bytes: z.number().int().min(1024).max(10 * 1024 * 1024).default(2 * 1024 * 1024), priority: z.number().int().min(0).max(10).default(0), // SLA opcional (segundos). Se omitido é derivado abaixo por heurística. sla_seconds: z.number().int().min(10).max(3600).optional(), // Organizacao ativa na tela. Opcional para nao quebrar clientes antigos: sem // ela o comportamento anterior e mantido (org default do usuario). organization_id: z.string().uuid().optional(), }
   ```
   - Regras cruzadas (refine): “URL deve ser http(s)”
 - **BodySchema** (`supabase/functions/web-scrape-extract/index.ts`, z.object):

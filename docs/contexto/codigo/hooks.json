@@ -2651,7 +2651,7 @@
     "useWebScrapeStatus",
     "useWebScrapeTasks"
    ],
-   "linhas": 176,
+   "linhas": 182,
    "dominio": "hooks",
    "tabelas": [
     "web_scrape_queue"

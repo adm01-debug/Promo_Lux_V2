@@ -2182,7 +2182,7 @@
    "nome": "web-scrape-enqueue",
    "entrada": "supabase/functions/web-scrape-enqueue/index.ts",
    "arquivos": 1,
-   "linhas": 131,
+   "linhas": 148,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

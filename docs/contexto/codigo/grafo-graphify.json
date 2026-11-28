@@ -4,13 +4,13 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "762989a60916fb96a25aa12fe65452cc98e2809b",
+ "commit_do_grafo": "a394206cd1d60e40b04e4378c66a83dec6664a89",
  "grafo_atual": true,
  "nos": 8302,
- "arestas": 17932,
- "comunidades_total": 742,
+ "arestas": 17934,
+ "comunidades_total": 743,
  "relacoes": {
-  "calls": 2410,
+  "calls": 2411,
   "cites": 15,
   "contains": 6263,
   "defines": 15,
@@ -24,12 +24,12 @@
   "rationale_for": 24,
   "re_exports": 16,
   "reads_from": 155,
-  "references": 755,
+  "references": 756,
   "triggers": 109
  },
  "origem": {
-  "EXTRACTED": 17286,
-  "INFERRED": 646
+  "EXTRACTED": 17287,
+  "INFERRED": 647
  },
  "comunidades": [
   {
@@ -173,23 +173,6 @@
   },
   {
    "id": 9,
-   "nome": "req",
-   "nos": 75,
-   "callables": 40,
-   "arquivos": 17,
-   "exemplos_arquivos": [
-    "docs/qa/04-PLANO.md",
-    "supabase/functions/_shared/__tests__/cron-auth.test.ts",
-    "supabase/functions/_shared/cron-auth.ts",
-    "supabase/functions/admin-list-companies/index.ts",
-    "supabase/functions/circuit-breaker-alerts/index.ts",
-    "supabase/functions/dlq-alerts/index.ts",
-    "supabase/functions/health/index.ts",
-    "supabase/functions/hubspot-sync/index.ts"
-   ]
-  },
-  {
-   "id": 10,
    "nome": "lushaMocks.ts",
    "nos": 74,
    "callables": 29,
@@ -206,7 +189,7 @@
    ]
   },
   {
-   "id": 11,
+   "id": 10,
    "nome": "NotificationsPanel.tsx",
    "nos": 69,
    "callables": 43,
@@ -220,6 +203,23 @@
     "src/components/lux/integrations/WebhooksPanel.tsx",
     "src/components/lux/organizations/MembershipAuditDetailSheet.tsx",
     "src/components/lux/organizations/MembershipAuditLog.tsx"
+   ]
+  },
+  {
+   "id": 11,
+   "nome": "req",
+   "nos": 67,
+   "callables": 35,
+   "arquivos": 16,
+   "exemplos_arquivos": [
+    "docs/qa/04-PLANO.md",
+    "supabase/functions/_shared/__tests__/cron-auth.test.ts",
+    "supabase/functions/_shared/cron-auth.ts",
+    "supabase/functions/auth-rate-limit/index.ts",
+    "supabase/functions/circuit-breaker-alerts/index.ts",
+    "supabase/functions/dlq-alerts/index.ts",
+    "supabase/functions/health/index.ts",
+    "supabase/functions/hubspot-sync/index.ts"
    ]
   },
   {
@@ -422,19 +422,6 @@
   },
   {
    "id": 26,
-   "nome": "ONDA 1 — Segurança e risco de perda de dado (001–046)",
-   "nos": 51,
-   "callables": 2,
-   "arquivos": 4,
-   "exemplos_arquivos": [
-    "docs/agentes/regras-dominio.md",
-    "docs/qa/03-ACHADOS.md",
-    "docs/qa/04-PLANO.md",
-    "supabase/functions/_shared/org-membership.ts"
-   ]
-  },
-  {
-   "id": 27,
    "nome": "ONDA 3 — Integridade de dados e regras de negócio (093–142)",
    "nos": 51,
    "callables": 1,
@@ -445,24 +432,7 @@
    ]
   },
   {
-   "id": 28,
-   "nome": "ref_https",
-   "nos": 50,
-   "callables": 26,
-   "arquivos": 10,
-   "exemplos_arquivos": [
-    "supabase/functions/auth-rate-limit/index.ts",
-    "supabase/functions/conversation-intel/index.ts",
-    "supabase/functions/email-oauth-callback/index.ts",
-    "supabase/functions/email-oauth-connect/index.ts",
-    "supabase/functions/email-oauth-disconnect/index.ts",
-    "supabase/functions/lead-score-ai/index.ts",
-    "supabase/functions/lusha-cookie-health/index.ts",
-    "supabase/functions/lusha-decision-makers/index.ts"
-   ]
-  },
-  {
-   "id": 29,
+   "id": 27,
    "nome": "DealDetailDrawer.tsx",
    "nos": 49,
    "callables": 29,
@@ -479,7 +449,57 @@
    ]
   },
   {
+   "id": 28,
+   "nome": "ref_https",
+   "nos": 49,
+   "callables": 22,
+   "arquivos": 11,
+   "exemplos_arquivos": [
+    "supabase/functions/admin-list-companies/index.ts",
+    "supabase/functions/ai-agent/index.ts",
+    "supabase/functions/conversation-intel/index.ts",
+    "supabase/functions/email-oauth-callback/index.ts",
+    "supabase/functions/email-oauth-connect/index.ts",
+    "supabase/functions/email-oauth-disconnect/index.ts",
+    "supabase/functions/lead-score-ai/index.ts",
+    "supabase/functions/lusha-cookie-health/index.ts"
+   ]
+  },
+  {
+   "id": 29,
+   "nome": "oracle-enrich-contact/index.ts",
+   "nos": 47,
+   "callables": 34,
+   "arquivos": 8,
+   "exemplos_arquivos": [
+    "supabase/functions/_shared/__tests__/leadcontact-client.test.ts",
+    "supabase/functions/_shared/__tests__/linkedin-url.test.ts",
+    "supabase/functions/_shared/__tests__/phone-br.test.ts",
+    "supabase/functions/_shared/cookies.ts",
+    "supabase/functions/_shared/leadcontact-client.ts",
+    "supabase/functions/_shared/linkedin-url.ts",
+    "supabase/functions/_shared/phone-br.ts",
+    "supabase/functions/oracle-enrich-contact/index.ts"
+   ]
+  },
+  {
    "id": 30,
+   "nome": "oracle-search-decisors/index.ts",
+   "nos": 47,
+   "callables": 32,
+   "arquivos": 7,
+   "exemplos_arquivos": [
+    "supabase/functions/_shared/__tests__/apollo-fallback.test.ts",
+    "supabase/functions/_shared/__tests__/lead-identity.test.ts",
+    "supabase/functions/_shared/apollo-client.ts",
+    "supabase/functions/_shared/apollo-departments.ts",
+    "supabase/functions/_shared/company-domain.ts",
+    "supabase/functions/_shared/lead-identity.ts",
+    "supabase/functions/oracle-search-decisors/index.ts"
+   ]
+  },
+  {
+   "id": 31,
    "nome": "test_snapshot.py",
    "nos": 46,
    "callables": 19,
@@ -492,7 +512,7 @@
    ]
   },
   {
-   "id": 31,
+   "id": 32,
    "nome": "automation.mjs",
    "nos": 46,
    "callables": 35,
@@ -501,23 +521,6 @@
     "scripts/automation.mjs",
     "scripts/automation.unit.mjs",
     "scripts/maintenance/README.md"
-   ]
-  },
-  {
-   "id": 32,
-   "nome": "scrape-queue-worker/index.ts",
-   "nos": 44,
-   "callables": 29,
-   "arquivos": 9,
-   "exemplos_arquivos": [
-    "docs/qa/03-ACHADOS.md",
-    "docs/qa/05-PROGRESSO.md",
-    "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
-    "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
-    "supabase/functions/_shared/circuit-breaker.ts",
-    "supabase/functions/_shared/omkar-gmaps-config.ts",
-    "supabase/functions/_shared/scrape-results-save.ts",
-    "supabase/functions/gmaps-proxy/index.ts"
    ]
   },
   {
@@ -568,23 +571,6 @@
   },
   {
    "id": 36,
-   "nome": "withOrg.ts",
-   "nos": 41,
-   "callables": 20,
-   "arquivos": 9,
-   "exemplos_arquivos": [
-    "docs/agentes/regras-dominio.md",
-    "docs/qa/03-ACHADOS.md",
-    "docs/qa/04-PLANO.md",
-    "src/integrations/supabase/__tests__/trashLabelColumns.test.ts",
-    "src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts",
-    "src/integrations/supabase/__tests__/withOrg.readGuard.test.ts",
-    "src/integrations/supabase/withOrg.test.ts",
-    "src/integrations/supabase/withOrg.ts"
-   ]
-  },
-  {
-   "id": 37,
    "nome": "ref_npm_supabase",
    "nos": 41,
    "callables": 14,
@@ -598,6 +584,23 @@
     "supabase/functions/web-dlq-replay/index.ts",
     "supabase/functions/web-scrape-enqueue/index.ts",
     "supabase/functions/web-scrape-extract/index.ts"
+   ]
+  },
+  {
+   "id": 37,
+   "nome": "withOrg",
+   "nos": 39,
+   "callables": 2,
+   "arquivos": 8,
+   "exemplos_arquivos": [
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "docs/AUDITORIA_BACKEND_SENIOR.md",
+    "docs/adr/007-multi-tenant-defense-in-depth.md",
+    "docs/adr/012-round18-observability.md",
+    "docs/agentes/regras-dominio.md",
+    "docs/qa/03-ACHADOS.md",
+    "src/integrations/supabase/withOrg.ts"
    ]
   },
   {
@@ -617,7 +620,7 @@
   },
   {
    "id": 39,
-   "nome": "ONDA 2 — Fluxos principais quebrados (047–092)",
+   "nome": "ONDA 1 — Segurança e risco de perda de dado (001–046)",
    "nos": 38,
    "callables": 0,
    "arquivos": 1,
@@ -627,21 +630,32 @@
   },
   {
    "id": 40,
-   "nome": "withOrg",
-   "nos": 37,
-   "callables": 2,
-   "arquivos": 6,
+   "nome": "withOrg.ts",
+   "nos": 38,
+   "callables": 17,
+   "arquivos": 7,
    "exemplos_arquivos": [
-    "CONTRIBUTING.md",
-    "docs/AUDITORIA_BACKEND_SENIOR.md",
-    "docs/adr/007-multi-tenant-defense-in-depth.md",
-    "docs/adr/012-round18-observability.md",
-    "docs/qa/03-ACHADOS.md",
-    "src/integrations/supabase/withOrg.ts"
+    "docs/qa/04-PLANO.md",
+    "src/integrations/supabase/__tests__/orgScopedCallSites.test.ts",
+    "src/integrations/supabase/__tests__/withOrg.readGuard.test.ts",
+    "src/integrations/supabase/__tests__/withOrg.registry.test.ts",
+    "src/integrations/supabase/withOrg.test.ts",
+    "src/integrations/supabase/withOrg.ts",
+    "src/tests/multi-tenant.test.ts"
    ]
   },
   {
    "id": 41,
+   "nome": "ONDA 2 — Fluxos principais quebrados (047–092)",
+   "nos": 38,
+   "callables": 0,
+   "arquivos": 1,
+   "exemplos_arquivos": [
+    "docs/qa/04-PLANO.md"
+   ]
+  },
+  {
+   "id": 42,
    "nome": "apify-gateway.ts",
    "nos": 37,
    "callables": 25,
@@ -654,7 +668,7 @@
    ]
   },
   {
-   "id": 42,
+   "id": 43,
    "nome": "compareReport.ts",
    "nos": 37,
    "callables": 16,
@@ -668,7 +682,7 @@
    ]
   },
   {
-   "id": 43,
+   "id": 44,
    "nome": "orgCacheKeys.test.ts",
    "nos": 37,
    "callables": 25,
@@ -685,7 +699,7 @@
    ]
   },
   {
-   "id": 44,
+   "id": 45,
    "nome": ".collect",
    "nos": 36,
    "callables": 35,
@@ -695,7 +709,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 46,
    "nome": "DecisionMakersGrid.tsx",
    "nos": 35,
    "callables": 17,
@@ -712,7 +726,24 @@
    ]
   },
   {
-   "id": 46,
+   "id": 47,
+   "nome": "web-scrape-worker/index.ts",
+   "nos": 35,
+   "callables": 27,
+   "arquivos": 8,
+   "exemplos_arquivos": [
+    "docs/qa/03-ACHADOS.md",
+    "supabase/functions/_shared/__tests__/web-scrape.test.ts",
+    "supabase/functions/_shared/circuit-breaker.ts",
+    "supabase/functions/_shared/web-scrape/heuristics.ts",
+    "supabase/functions/_shared/web-scrape/html-to-markdown.ts",
+    "supabase/functions/_shared/web-scrape/robots.ts",
+    "supabase/functions/gmaps-proxy/index.ts",
+    "supabase/functions/web-scrape-worker/index.ts"
+   ]
+  },
+  {
+   "id": 48,
    "nome": "cenarios.mjs",
    "nos": 35,
    "callables": 10,
@@ -729,7 +760,20 @@
    ]
   },
   {
-   "id": 47,
+   "id": 49,
+   "nome": "orgErrorHandler.ts",
+   "nos": 34,
+   "callables": 22,
+   "arquivos": 4,
+   "exemplos_arquivos": [
+    "docs/qa/04-PLANO.md",
+    "src/components/lux/OrgErrorBanner.tsx",
+    "src/lib/__tests__/orgErrorHandler.test.ts",
+    "src/lib/orgErrorHandler.ts"
+   ]
+  },
+  {
+   "id": 50,
    "nome": "ONDA 4 — Funcionalidades incompletas (143–180)",
    "nos": 34,
    "callables": 0,
@@ -739,7 +783,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 51,
    "nome": "deliverability-check/index.ts",
    "nos": 34,
    "callables": 16,
@@ -754,7 +798,7 @@
    ]
   },
   {
-   "id": 49,
+   "id": 52,
    "nome": "oracle-push-bitrix/index.ts",
    "nos": 34,
    "callables": 23,
@@ -766,51 +810,22 @@
    ]
   },
   {
-   "id": 50,
-   "nome": "web-scrape-worker/index.ts",
-   "nos": 34,
-   "callables": 25,
-   "arquivos": 10,
-   "exemplos_arquivos": [
-    "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
-    "supabase/functions/_shared/__tests__/chaos.stress.test.ts",
-    "supabase/functions/_shared/__tests__/chaos.test.ts",
-    "supabase/functions/_shared/__tests__/web-scrape.test.ts",
-    "supabase/functions/_shared/circuit-breaker.ts",
-    "supabase/functions/_shared/web-scrape/chaos.ts",
-    "supabase/functions/_shared/web-scrape/heuristics.ts",
-    "supabase/functions/_shared/web-scrape/html-to-markdown.ts"
-   ]
-  },
-  {
-   "id": 51,
-   "nome": "scim/index.ts",
-   "nos": 33,
-   "callables": 21,
-   "arquivos": 5,
-   "exemplos_arquivos": [
-    "supabase/functions/_shared/__tests__/scim-core.test.ts",
-    "supabase/functions/_shared/scim-core.ts",
-    "supabase/functions/rls-tests/_fixtures.ts",
-    "supabase/functions/rls-tests/index.test.ts",
-    "supabase/functions/scim/index.ts"
-   ]
-  },
-  {
-   "id": 52,
-   "nome": "orgErrorHandler.ts",
-   "nos": 33,
-   "callables": 21,
-   "arquivos": 4,
-   "exemplos_arquivos": [
-    "docs/qa/04-PLANO.md",
-    "src/components/lux/OrgErrorBanner.tsx",
-    "src/lib/__tests__/orgErrorHandler.test.ts",
-    "src/lib/orgErrorHandler.ts"
-   ]
-  },
-  {
    "id": 53,
+   "nome": "scrape-queue-worker/index.ts",
+   "nos": 32,
+   "callables": 21,
+   "arquivos": 6,
+   "exemplos_arquivos": [
+    "docs/qa/05-PROGRESSO.md",
+    "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
+    "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
+    "supabase/functions/_shared/companies-upsert.ts",
+    "supabase/functions/_shared/scrape-results-save.ts",
+    "supabase/functions/scrape-queue-worker/index.ts"
+   ]
+  },
+  {
+   "id": 54,
    "nome": "devDependencies",
    "nos": 32,
    "callables": 0,
@@ -820,7 +835,7 @@
    ]
   },
   {
-   "id": 54,
+   "id": 55,
    "nome": "useDashboardData.ts",
    "nos": 32,
    "callables": 13,
@@ -836,23 +851,19 @@
    ]
   },
   {
-   "id": 55,
-   "nome": "oracle-search-decisors/index.ts",
+   "id": 56,
+   "nome": "lusha-client.ts",
    "nos": 32,
-   "callables": 21,
-   "arquivos": 7,
+   "callables": 26,
+   "arquivos": 3,
    "exemplos_arquivos": [
-    "supabase/functions/_shared/__tests__/apollo-fallback.test.ts",
-    "supabase/functions/_shared/apollo-client.ts",
-    "supabase/functions/_shared/apollo-departments.ts",
-    "supabase/functions/_shared/company-domain.ts",
+    "supabase/functions/_shared/__tests__/lusha-client.test.ts",
     "supabase/functions/_shared/lusha-client.ts",
-    "supabase/functions/_shared/lusha-departments.ts",
-    "supabase/functions/oracle-search-decisors/index.ts"
+    "supabase/functions/_shared/lusha-departments.ts"
    ]
   },
   {
-   "id": 56,
+   "id": 57,
    "nome": "usePiiRules.ts",
    "nos": 31,
    "callables": 17,
@@ -869,7 +880,7 @@
    ]
   },
   {
-   "id": 57,
+   "id": 58,
    "nome": "Header.tsx",
    "nos": 31,
    "callables": 12,
@@ -885,7 +896,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 59,
    "nome": "PermissionsMatrix.tsx",
    "nos": 31,
    "callables": 8,
@@ -898,7 +909,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 60,
    "nome": "20260403184048_3c59e2f7-1cf4-45f9-8c02-cd5b6bddadee.sql",
    "nos": 31,
    "callables": 0,
@@ -908,27 +919,17 @@
    ]
   },
   {
-   "id": 60,
-   "nome": "workflow-engine/index.ts",
-   "nos": 30,
-   "callables": 18,
-   "arquivos": 3,
-   "exemplos_arquivos": [
-    "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
-    "supabase/functions/_shared/companies-upsert.ts",
-    "supabase/functions/workflow-engine/index.ts"
-   ]
-  },
-  {
    "id": 61,
-   "nome": "lusha-client.ts",
-   "nos": 29,
-   "callables": 25,
-   "arquivos": 3,
+   "nome": "withOrg.maliciousFilters.test.ts",
+   "nos": 30,
+   "callables": 13,
+   "arquivos": 5,
    "exemplos_arquivos": [
-    "supabase/functions/_shared/__tests__/lusha-client.test.ts",
-    "supabase/functions/_shared/lusha-client.ts",
-    "supabase/functions/_shared/lusha-departments.ts"
+    "docs/adr/007-org-isolation-proxy.md",
+    "src/integrations/supabase/__tests__/withOrg.batch.test.ts",
+    "src/integrations/supabase/__tests__/withOrg.maliciousFilters.test.ts",
+    "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
+    "src/integrations/supabase/withOrg.ts"
    ]
   },
   {
@@ -943,22 +944,6 @@
   },
   {
    "id": 63,
-   "nome": "oracle-enrich-contact/index.ts",
-   "nos": 28,
-   "callables": 18,
-   "arquivos": 7,
-   "exemplos_arquivos": [
-    "docs/agentes/regras-dominio.md",
-    "supabase/functions/_shared/__tests__/phone-br.test.ts",
-    "supabase/functions/_shared/leadcontact-client.ts",
-    "supabase/functions/_shared/oracle-logger.ts",
-    "supabase/functions/_shared/phone-br.ts",
-    "supabase/functions/_shared/safe-update.ts",
-    "supabase/functions/oracle-enrich-contact/index.ts"
-   ]
-  },
-  {
-   "id": 64,
    "nome": "Fase 1 — 22 Dimensões (nota + evidências + gaps + ações)",
    "nos": 28,
    "callables": 0,
@@ -968,7 +953,7 @@
    ]
   },
   {
-   "id": 65,
+   "id": 64,
    "nome": "useActiveOrganization",
    "nos": 28,
    "callables": 24,
@@ -985,7 +970,7 @@
    ]
   },
   {
-   "id": 66,
+   "id": 65,
    "nome": "Onda 1 — Segurança e risco de perda de dado",
    "nos": 28,
    "callables": 18,
@@ -999,7 +984,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 66,
    "nome": "DlqAlertSettingsCard.tsx",
    "nos": 28,
    "callables": 17,
@@ -1014,7 +999,7 @@
    ]
   },
   {
-   "id": 68,
+   "id": 67,
    "nome": "SourceComparisonSummary.tsx",
    "nos": 28,
    "callables": 21,
@@ -1028,7 +1013,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 68,
    "nome": "20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql",
    "nos": 28,
    "callables": 0,
@@ -1038,7 +1023,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 69,
    "nome": "LushaIntelligenceView",
    "nos": 27,
    "callables": 14,
@@ -1052,7 +1037,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 70,
    "nome": "auth",
    "nos": 27,
    "callables": 0,
@@ -1064,7 +1049,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 71,
    "nome": "App.tsx",
    "nos": 27,
    "callables": 8,
@@ -1080,7 +1065,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 72,
    "nome": "DlqHealthCard.tsx",
    "nos": 27,
    "callables": 15,
@@ -1095,7 +1080,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 73,
    "nome": "campaign-dispatch/index.ts",
    "nos": 27,
    "callables": 24,
@@ -1105,7 +1090,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 74,
    "nome": "ConfirmProvider",
    "nos": 26,
    "callables": 5,
@@ -1121,7 +1106,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 75,
    "nome": "03 — ACHADOS, AGRUPADOS POR CAUSA RAIZ",
    "nos": 26,
    "callables": 1,
@@ -1132,7 +1117,7 @@
    ]
   },
   {
-   "id": 77,
+   "id": 76,
    "nome": "hiker-client.ts",
    "nos": 26,
    "callables": 24,
@@ -1143,7 +1128,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 77,
    "nome": "3. Recursos Transversais",
    "nos": 25,
    "callables": 12,
@@ -1160,13 +1145,25 @@
    ]
   },
   {
-   "id": 79,
+   "id": 78,
    "nome": "Observabilidade",
    "nos": 24,
    "callables": 0,
    "arquivos": 1,
    "exemplos_arquivos": [
     "docs/schema-tabelas-principais.md"
+   ]
+  },
+  {
+   "id": 79,
+   "nome": "status",
+   "nos": 24,
+   "callables": 3,
+   "arquivos": 3,
+   "exemplos_arquivos": [
+    "docs/schema-tabelas-principais.md",
+    "scripts/ci/lint-ratchet.unit.mjs",
+    "scripts/graphify-local.mjs"
    ]
   }
  ],
@@ -1203,7 +1200,7 @@
    "id": "src_contexts_active_org_context_useactiveorganization",
    "rotulo": "useActiveOrganization()",
    "arquivo": "src/contexts/active-org-context.ts",
-   "grau": 154,
+   "grau": 155,
    "comunidade": "useActiveOrganization"
   },
   {
@@ -1599,7 +1596,7 @@
   },
   {
    "simbolo": "useActiveOrganization() (src/contexts/active-org-context.ts)",
-   "chamadas": 87
+   "chamadas": 88
   },
   {
    "simbolo": "useAuth() (src/contexts/auth-context.ts)",
@@ -2059,7 +2056,7 @@
   "docs/agentes/github-ci.md": "GitHub (perímetro, CI, workflows) — referência para agentes",
   "docs/agentes/lovable-deploy.md": "SnapshotCallerFreshnessTests",
   "docs/agentes/mapa-repo.md": "Mapa do repositório — referência para agentes",
-  "docs/agentes/regras-dominio.md": "Regras de domínio que o código não deixa óbvio — referência para agentes",
+  "docs/agentes/regras-dominio.md": "oracle-logger.ts",
   "docs/agentes/servicos-externos.md": "sendGmail",
   "docs/apify-mock-mode.md": "apify-gateway.ts",
   "docs/auditoria-backend-2026-07-12.md": "2. Detalhamento por Categoria",
@@ -2081,7 +2078,7 @@
   "docs/qa/00-RESUMO.md": "00 — RESUMO PARA O DONO",
   "docs/qa/01-INVENTARIO.md": "ProtectedRoute",
   "docs/qa/02-CENARIOS.md": "02 — MATRIZ DE CENÁRIOS POR JORNADA",
-  "docs/qa/03-ACHADOS.md": "scrape-results-save.ts",
+  "docs/qa/03-ACHADOS.md": "scoring.ts",
   "docs/qa/04-PLANO.md": "lucide-react",
   "docs/qa/05-PROGRESSO.md": "Onda 3 — Integridade de dados e regras de negócio",
   "docs/qa/06-VARREDURA-POLITICAS.md": "Varredura de políticas por papel (etapas 020 e 023)",
@@ -2536,10 +2533,10 @@
   "src/components/ui/use-sidebar.ts": "cn",
   "src/components/ui/use-toast.ts": "hooks/use-toast.ts",
   "src/contexts/ActiveOrgContext.tsx": "ActiveOrgContext.tsx",
-  "src/contexts/AuthContext.tsx": "ActiveOrgContext.tsx",
+  "src/contexts/AuthContext.tsx": "AuthContext.tsx",
   "src/contexts/DemoContext.tsx": "ConfirmProvider",
   "src/contexts/__tests__/ActiveOrgContext.test.tsx": "ActiveOrgContext.tsx",
-  "src/contexts/__tests__/AuthContext.test.tsx": "ActiveOrgContext.tsx",
+  "src/contexts/__tests__/AuthContext.test.tsx": "AuthContext.tsx",
   "src/contexts/__tests__/DemoContext.test.tsx": "ConfirmProvider",
   "src/contexts/active-org-context.ts": "OrganizationsView.tsx",
   "src/contexts/auth-context.ts": "react",
@@ -2663,19 +2660,19 @@
   "src/hooks/useWeeklyPerformance.ts": "useDashboardData.ts",
   "src/integrations/lovable/index.ts": "useLoginForm.ts",
   "src/integrations/supabase/__tests__/orgFixtureSync.test.ts": "ref_node_child_process",
-  "src/integrations/supabase/__tests__/orgScopedCallSites.test.ts": "withOrg.registry.test.ts",
+  "src/integrations/supabase/__tests__/orgScopedCallSites.test.ts": "withOrg.ts",
   "src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts": "ref_node_fs",
-  "src/integrations/supabase/__tests__/trashLabelColumns.test.ts": "withOrg.ts",
+  "src/integrations/supabase/__tests__/trashLabelColumns.test.ts": "withOrg.bulkDelete.test.ts",
   "src/integrations/supabase/__tests__/withOrg.batch.test.ts": "withOrg.maliciousFilters.test.ts",
-  "src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts": "withOrg.ts",
+  "src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts": "withOrg.bulkDelete.test.ts",
   "src/integrations/supabase/__tests__/withOrg.maliciousFilters.test.ts": "withOrg.maliciousFilters.test.ts",
   "src/integrations/supabase/__tests__/withOrg.readGuard.test.ts": "withOrg.ts",
-  "src/integrations/supabase/__tests__/withOrg.registry.test.ts": "withOrg.registry.test.ts",
-  "src/integrations/supabase/__tests__/withOrg.switching.test.ts": "withOrg.switching.test.ts",
+  "src/integrations/supabase/__tests__/withOrg.registry.test.ts": "withOrg.ts",
+  "src/integrations/supabase/__tests__/withOrg.switching.test.ts": "withOrg.maliciousFilters.test.ts",
   "src/integrations/supabase/client.ts": "react",
   "src/integrations/supabase/types.ts": "NotificationsPanel.tsx",
   "src/integrations/supabase/withOrg.test.ts": "withOrg.ts",
-  "src/integrations/supabase/withOrg.ts": "withOrg.ts",
+  "src/integrations/supabase/withOrg.ts": "withOrg.bulkDelete.test.ts",
   "src/lib/__tests__/csv.test.ts": "csv.ts",
   "src/lib/__tests__/demoViews.test.ts": "AppBreadcrumbs.tsx",
   "src/lib/__tests__/exportCSV.test.ts": "useInstagramResults.ts",
@@ -2763,21 +2760,21 @@
   "supabase/functions/_shared/__tests__/apollo-cache.test.ts": "apollo-cache.ts",
   "supabase/functions/_shared/__tests__/apollo-fallback.test.ts": "oracle-search-decisors/index.ts",
   "supabase/functions/_shared/__tests__/bitrix-client.test.ts": "oracle-push-bitrix/index.ts",
-  "supabase/functions/_shared/__tests__/chaos.chi2.test.ts": "web-scrape-worker/index.ts",
-  "supabase/functions/_shared/__tests__/chaos.stress.test.ts": "web-scrape-worker/index.ts",
-  "supabase/functions/_shared/__tests__/chaos.test.ts": "web-scrape-worker/index.ts",
-  "supabase/functions/_shared/__tests__/companies-upsert.test.ts": "workflow-engine/index.ts",
+  "supabase/functions/_shared/__tests__/chaos.chi2.test.ts": "shouldInjectChaos",
+  "supabase/functions/_shared/__tests__/chaos.stress.test.ts": "shouldInjectChaos",
+  "supabase/functions/_shared/__tests__/chaos.test.ts": "shouldInjectChaos",
+  "supabase/functions/_shared/__tests__/companies-upsert.test.ts": "scrape-queue-worker/index.ts",
   "supabase/functions/_shared/__tests__/cron-auth.test.ts": "req",
   "supabase/functions/_shared/__tests__/dns-guard.test.ts": "deliverability-check/index.ts",
   "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts": "gmaps-proxy/index.ts",
   "supabase/functions/_shared/__tests__/hiker-normalize-extra.test.ts": "NormalizedInstagramItem",
   "supabase/functions/_shared/__tests__/hiker-normalize.test.ts": "NormalizedInstagramItem",
   "supabase/functions/_shared/__tests__/instagram-config-hash.test.ts": "instagram-config-hash.ts",
-  "supabase/functions/_shared/__tests__/lead-identity.test.ts": "lead-identity.ts",
-  "supabase/functions/_shared/__tests__/leadcontact-client.test.ts": "leadcontact-client.ts",
-  "supabase/functions/_shared/__tests__/linkedin-url.test.ts": "leadcontact-client.ts",
+  "supabase/functions/_shared/__tests__/lead-identity.test.ts": "oracle-search-decisors/index.ts",
+  "supabase/functions/_shared/__tests__/leadcontact-client.test.ts": "oracle-enrich-contact/index.ts",
+  "supabase/functions/_shared/__tests__/linkedin-url.test.ts": "oracle-enrich-contact/index.ts",
   "supabase/functions/_shared/__tests__/lusha-client.test.ts": "lusha-client.ts",
-  "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts": "scrape-queue-worker/index.ts",
+  "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts": "omkar-gmaps-config.ts",
   "supabase/functions/_shared/__tests__/phone-br.test.ts": "oracle-enrich-contact/index.ts",
   "supabase/functions/_shared/__tests__/places-fallback.test.ts": "gmaps-proxy/index.ts",
   "supabase/functions/_shared/__tests__/scim-core.test.ts": "scim/index.ts",
@@ -2795,33 +2792,33 @@
   "supabase/functions/_shared/apollo-client.ts": "oracle-search-decisors/index.ts",
   "supabase/functions/_shared/apollo-departments.ts": "oracle-search-decisors/index.ts",
   "supabase/functions/_shared/bitrix-client.ts": "oracle-push-bitrix/index.ts",
-  "supabase/functions/_shared/circuit-breaker.ts": "scrape-queue-worker/index.ts",
-  "supabase/functions/_shared/companies-upsert.ts": "scrape-results-save.ts",
+  "supabase/functions/_shared/circuit-breaker.ts": "web-scrape-worker/index.ts",
+  "supabase/functions/_shared/companies-upsert.ts": "scrape-queue-worker/index.ts",
   "supabase/functions/_shared/company-domain.ts": "oracle-search-decisors/index.ts",
-  "supabase/functions/_shared/cookies.ts": "cookies.ts",
+  "supabase/functions/_shared/cookies.ts": "oracle-enrich-contact/index.ts",
   "supabase/functions/_shared/cron-auth.ts": "req",
   "supabase/functions/_shared/departmentMap.ts": "lusha-search/index.ts",
   "supabase/functions/_shared/dns-guard.ts": "deliverability-check/index.ts",
-  "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts": "scrape-results-save.ts",
-  "supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts": "scrape-results-save.ts",
-  "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": "scrape-results-save.ts",
-  "supabase/functions/_shared/domain/ipc/scoring.ts": "scrape-results-save.ts",
+  "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts": "scoring.ts",
+  "supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts": "scoring.ts",
+  "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": "scoring.ts",
+  "supabase/functions/_shared/domain/ipc/scoring.ts": "scoring.ts",
   "supabase/functions/_shared/domain/scrape-job-machine.ts": "scrape-job-machine.ts",
   "supabase/functions/_shared/gmaps-mapper.ts": "gmaps-proxy/index.ts",
   "supabase/functions/_shared/hiker-client.ts": "instagram-worker/index.ts",
   "supabase/functions/_shared/instagram-config-hash.ts": "instagram-config-hash.ts",
-  "supabase/functions/_shared/lead-identity.ts": "lead-identity.ts",
-  "supabase/functions/_shared/leadcontact-client.ts": "leadcontact-client.ts",
-  "supabase/functions/_shared/linkedin-url.ts": "leadcontact-client.ts",
-  "supabase/functions/_shared/lusha-client.ts": "oracle-search-decisors/index.ts",
+  "supabase/functions/_shared/lead-identity.ts": "oracle-search-decisors/index.ts",
+  "supabase/functions/_shared/leadcontact-client.ts": "oracle-enrich-contact/index.ts",
+  "supabase/functions/_shared/linkedin-url.ts": "oracle-enrich-contact/index.ts",
+  "supabase/functions/_shared/lusha-client.ts": "lusha-client.ts",
   "supabase/functions/_shared/lusha-departments.ts": "lusha-departments.ts",
-  "supabase/functions/_shared/omkar-gmaps-config.ts": "scrape-queue-worker/index.ts",
-  "supabase/functions/_shared/oracle-logger.ts": "oracle-enrich-contact/index.ts",
-  "supabase/functions/_shared/org-membership.ts": "ONDA 1 — Segurança e risco de perda de dado (001–046)",
+  "supabase/functions/_shared/omkar-gmaps-config.ts": "omkar-gmaps-config.ts",
+  "supabase/functions/_shared/oracle-logger.ts": "oracle-logger.ts",
+  "supabase/functions/_shared/org-membership.ts": "Regras de domínio que o código não deixa óbvio — referência para agentes",
   "supabase/functions/_shared/phone-br.ts": "oracle-enrich-contact/index.ts",
   "supabase/functions/_shared/places-fallback.ts": "gmaps-proxy/index.ts",
   "supabase/functions/_shared/rlsTableRegistry.ts": "rls-tests/index.ts",
-  "supabase/functions/_shared/safe-update.ts": "oracle-enrich-contact/index.ts",
+  "supabase/functions/_shared/safe-update.ts": "oracle-logger.ts",
   "supabase/functions/_shared/schemas.ts": "gmaps-proxy/index.ts",
   "supabase/functions/_shared/scim-core.ts": "scim/index.ts",
   "supabase/functions/_shared/scrape-results-save.ts": "Onda 3 — Integridade de dados e regras de negócio",
@@ -2829,14 +2826,14 @@
   "supabase/functions/_shared/tracing.ts": "gmaps-proxy/index.ts",
   "supabase/functions/_shared/tracking-links.ts": "tracking-links.ts",
   "supabase/functions/_shared/tracking-signature.ts": "tracking-signature.ts",
-  "supabase/functions/_shared/web-scrape/chaos.ts": "web-scrape-worker/index.ts",
+  "supabase/functions/_shared/web-scrape/chaos.ts": "shouldInjectChaos",
   "supabase/functions/_shared/web-scrape/heuristics.ts": "web-scrape-worker/index.ts",
   "supabase/functions/_shared/web-scrape/html-to-markdown.ts": "web-scrape-worker/index.ts",
   "supabase/functions/_shared/web-scrape/robots.ts": "web-scrape-worker/index.ts",
   "supabase/functions/_shared/workflow-phases.ts": "workflow-phases.ts",
-  "supabase/functions/admin-list-companies/index.ts": "req",
-  "supabase/functions/ai-agent/index.ts": "ai-agent/index.ts",
-  "supabase/functions/auth-rate-limit/index.ts": "ref_https",
+  "supabase/functions/admin-list-companies/index.ts": "ref_https",
+  "supabase/functions/ai-agent/index.ts": "ref_https",
+  "supabase/functions/auth-rate-limit/index.ts": "req",
   "supabase/functions/campaign-dispatch/index.ts": "campaign-dispatch/index.ts",
   "supabase/functions/circuit-breaker-alerts/index.ts": "req",
   "supabase/functions/cnpj-enrich-worker/index.ts": "cnpj-enrich-worker/index.ts",
@@ -2855,7 +2852,7 @@
   "supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts": "vitest",
   "supabase/functions/gmaps-proxy/__tests__/nao-importa-jobs-alheios.test.ts": "vitest",
   "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts": "vitest",
-  "supabase/functions/gmaps-proxy/index.ts": "scrape-queue-worker/index.ts",
+  "supabase/functions/gmaps-proxy/index.ts": "gmaps-proxy/index.ts",
   "supabase/functions/health/index.ts": "req",
   "supabase/functions/hubspot-sync/index.ts": "req",
   "supabase/functions/instagram-connection-status/index.ts": "req",
@@ -2865,8 +2862,8 @@
   "supabase/functions/instagram-worker/index.ts": "instagram-worker/index.ts",
   "supabase/functions/lead-score-ai/index.ts": "ref_https",
   "supabase/functions/lusha-cookie-health/index.ts": "ref_https",
-  "supabase/functions/lusha-decision-makers/index.ts": "ref_https",
-  "supabase/functions/lusha-reveal/index.ts": "lusha-reveal/index.ts",
+  "supabase/functions/lusha-decision-makers/index.ts": "lusha-decision-makers/index.ts",
+  "supabase/functions/lusha-reveal/index.ts": "ref_https",
   "supabase/functions/lusha-search/index.ts": "lusha-search/index.ts",
   "supabase/functions/mcp-query/index.ts": "mcp-query/index.ts",
   "supabase/functions/mcp/index.ts": "ref_npm_supabase",
@@ -2884,8 +2881,8 @@
   "supabase/functions/qa-ingest-run/index.ts": "qa-ingest-run/index.ts",
   "supabase/functions/reaper-alerts/index.ts": "req",
   "supabase/functions/retry-policy-tuner/index.ts": "retry-policy-tuner/index.ts",
-  "supabase/functions/rls-tests/_fixtures.ts": "scim/index.ts",
-  "supabase/functions/rls-tests/index.test.ts": "scim/index.ts",
+  "supabase/functions/rls-tests/_fixtures.ts": "index.test.ts",
+  "supabase/functions/rls-tests/index.test.ts": "index.test.ts",
   "supabase/functions/rls-tests/index.ts": "rls-tests/index.ts",
   "supabase/functions/scim/index.ts": "scim/index.ts",
   "supabase/functions/scrape-queue-worker/index.ts": "scrape-queue-worker/index.ts",
@@ -2896,7 +2893,7 @@
   "supabase/functions/technographics-detect/index.ts": "ref_https",
   "supabase/functions/track-click/index.ts": "tracking-signature.ts",
   "supabase/functions/track-open/index.ts": "tracking-signature.ts",
-  "supabase/functions/vault-cookie-health/index.ts": "req",
+  "supabase/functions/vault-cookie-health/index.ts": "vault-cookie-health/index.ts",
   "supabase/functions/web-dlq-replay/index.ts": "ref_npm_supabase",
   "supabase/functions/web-scrape-enqueue/index.ts": "ref_npm_supabase",
   "supabase/functions/web-scrape-extract/index.ts": "ref_npm_supabase",
