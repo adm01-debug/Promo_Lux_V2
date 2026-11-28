@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fc1057c0f5c69713b5ceaf7d2e16510abfdc09dd",
+  "commit": "e6143c258ea319a8ec7fefd4828c0d71a3681432",
   "branch": "main",
-  "data_commit": "2026-11-28T14:44:02-03:00",
+  "data_commit": "2026-11-28T14:52:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e6143c2",
+    "data": "2026-11-28",
+    "assunto": "chore(docs): marca a etapa 018 como concluida (mergeada na PR #246) (#281)"
+   },
    {
     "sha": "fc1057c",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "735410e",
     "data": "2026-11-26",
     "assunto": "test(mcp): trava o emissor de autenticacao no projeto oficial (#257)"
-   },
-   {
-    "sha": "ab29fc2",
-    "data": "2026-11-25",
-    "assunto": "chore(formato): alinha o teste de permissoes ao printWidth 80 do repo (#243)"
    }
   ],
   "arquivos_mudados_7d": 411,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 211
+    "commits": 212
    },
    {
     "autor": "dependabot[bot]",

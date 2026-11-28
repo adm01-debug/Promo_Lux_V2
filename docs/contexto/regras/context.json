@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "fc1057c0f5c69713b5ceaf7d2e16510abfdc09dd",
+  "sha": "e6143c258ea319a8ec7fefd4828c0d71a3681432",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-28 17:50 UTC",
+  "generated_at": "2026-11-28 17:57 UTC",
   "files_total": 1250,
   "code_files": 1054,
   "code_lines": 156813
@@ -105804,10 +105804,19 @@
   }
  },
  "git": {
-  "sha": "fc1057c0f5c69713b5ceaf7d2e16510abfdc09dd",
+  "sha": "e6143c258ea319a8ec7fefd4828c0d71a3681432",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e6143c2",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore(docs): marca a etapa 018 como concluida (mergeada na PR #246) (#281)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "fc1057c",
     "date": "2026-11-28",
@@ -106172,23 +106181,6 @@
      "src/components/lux/monitoring/SlaTrendChart.tsx",
      "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx"
     ]
-   },
-   {
-    "sha": "e0e485e",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix(interface): erro explicito nas mutacoes sem aviso e cache curto em papel/permissao (etapas 214-216) (#238)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/CampaignsView.tsx",
-     "src/components/lux/IntentSignalsView.tsx",
-     "src/components/lux/WorkflowsView.tsx",
-     "src/components/lux/__tests__/MutationsErroAviso.test.tsx",
-     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
-     "src/hooks/useOrganizations.ts",
-     "src/hooks/useRolePermissions.ts",
-     "src/pages/Monitoring.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -106198,10 +106190,6 @@
    ],
    [
     "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
-    3
-   ],
-   [
-    "src/pages/Monitoring.tsx",
     3
    ],
    [
@@ -106233,6 +106221,10 @@
     2
    ],
    [
+    "src/pages/Monitoring.tsx",
+    2
+   ],
+   [
     "supabase/config.toml",
     2
    ],
@@ -106261,15 +106253,15 @@
     2
    ],
    [
-    "src/hooks/useRolePermissions.ts",
-    2
-   ],
-   [
-    "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
-    2
-   ],
-   [
     "scripts/sql/check-dsar-erasure.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql",
+    1
+   ],
+   [
+    "scripts/sql/check-chave-hubspot.sql",
     1
    ]
   ]
