@@ -426,7 +426,7 @@ export const RLSDiscoveryView = () => {
             <DialogDescription>
               Inspeciona as colunas <code className="font-mono">NOT NULL</code> sem default
               e gera um objeto pronto para colar em <code className="font-mono">RLS_TABLES</code>.
-              Substitua os <code className="font-mono">TODO</code> por valores reais quando necessário.
+              Substitua os marcadores <code className="font-mono">TODO</code> por valores reais quando necessário.
             </DialogDescription>
           </DialogHeader>
 

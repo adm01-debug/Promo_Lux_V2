@@ -91,6 +91,58 @@ async function callerRoleIn(admin: SupabaseClient, userId: string, organizationI
   return (data as { role: string }).role;
 }
 
+// ── Pontuacao IPC ──
+// Extraida do action=run (etapa 098) para que o recalculo em massa use
+// exatamente a mesma formula da pontuacao incremental. Duas copias divergiriam
+// e a nota passaria a depender de qual caminho pontuou (etapa 095).
+type IpcCriteria = { sectors: string[]; locations: string[] };
+
+function parseIpcCriteria(config: { criteria?: unknown } | null): IpcCriteria {
+  const criteria = ((config?.criteria || {}) as Record<string, unknown>);
+  return {
+    sectors: (criteria.sectors || []) as string[],
+    locations: (criteria.locations || []) as string[],
+  };
+}
+
+function computeIpcScore(
+  company: { sector?: string | null; location?: string | null; email?: string | null; phone?: string | null; website?: string | null; raw_data?: unknown },
+  criter: IpcCriteria,
+): number {
+  let score = 0;
+
+  if (criter.sectors.length > 0) {
+    const matches = criter.sectors.some((s) =>
+      company.sector?.toLowerCase().includes(s.toLowerCase())
+    );
+    score += matches ? 30 : 5;
+  } else {
+    score += 15;
+  }
+
+  if (criter.locations.length > 0) {
+    const matches = criter.locations.some((l) =>
+      company.location?.toLowerCase().includes(l.toLowerCase())
+    );
+    score += matches ? 25 : 5;
+  } else {
+    score += 10;
+  }
+
+  if (company.email) score += 15;
+  if (company.phone) score += 10;
+  if (company.website) score += 10;
+
+  const raw = (company.raw_data || {}) as Record<string, unknown>;
+  if (raw.rating && parseFloat(String(raw.rating)) >= 4.0) score += 10;
+  if (raw.reviews_count && parseInt(String(raw.reviews_count)) > 50) score += 5;
+
+  return Math.min(score, 100);
+}
+
+const IPC_SCORE_BATCH = 500;
+const IPC_RECALC_MAX_BATCHES = 20;
+
 function hasMinRole(role: string | null, minRole: string): boolean {
   if (!role) return false;
   return (ROLE_RANK[role] ?? -1) >= (ROLE_RANK[minRole] ?? 99);
@@ -123,6 +175,12 @@ const CreateWorkflowSchema = z.object({
 
 const RunWorkflowSchema = z.object({
   workflow_id: z.string().uuid("Invalid workflow_id"),
+  /**
+   * Etapa 098: recalcula a pontuacao de empresas ja pontuadas.
+   * Padrao `false`: o motor continua pontuando so `ipc_score = 0`, para nao
+   * reprocessar 500 empresas em cada execucao agendada.
+   */
+  recalculate: z.boolean().optional().default(false),
 });
 
 const ToggleStatusSchema = z.object({
@@ -130,7 +188,11 @@ const ToggleStatusSchema = z.object({
   new_status: z.enum(["active", "paused", "draft"]),
 });
 
-const ActionSchema = z.enum(["list", "create", "run", "retry-step", "toggle-status", "delete"]);
+const RecalculateSchema = z.object({
+  organization_id: z.string().uuid("Invalid organization_id"),
+});
+
+const ActionSchema = z.enum(["list", "create", "run", "retry-step", "toggle-status", "delete", "recalculate-scores"]);
 
 serve(async (req) => {
   const requestId = crypto.randomUUID();
@@ -374,13 +436,94 @@ serve(async (req) => {
       });
     }
 
+    // RECALCULATE SCORES (etapa 098)
+    if (action === "recalculate-scores" && req.method === "POST") {
+      const parsed = RecalculateSchema.safeParse(await req.json().catch(() => ({})));
+      if (!parsed.success) {
+        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
+      }
+      const orgId = parsed.data.organization_id;
+
+      const role = await callerRoleIn(supabase, userId, orgId);
+      if (!hasMinRole(role, "sdr")) {
+        return forbidden(corsHeaders, "Requires sdr or admin role in the organization");
+      }
+
+      const { data: ipcConfig } = await supabase
+        .from("ipc_config")
+        .select("*")
+        .eq("is_active", true)
+        .eq("organization_id", orgId)
+        .limit(1)
+        .maybeSingle();
+      const criter = parseIpcCriteria(ipcConfig);
+
+      let reprocessed = 0;
+      let changed = 0;
+      let changedBatches = 0;
+      const sample: { id: string; from: number | null; to: number }[] = [];
+
+      // Lotes de IPC_SCORE_BATCH com cursor por id: sem cursor, a segunda
+      // consulta releria as mesmas 500 primeiras linhas (nada e filtrado pelas
+      // ja processadas) e o recalculo de uma base grande nunca terminaria.
+      let cursor: string | null = null;
+      for (let batch = 0; batch < IPC_RECALC_MAX_BATCHES; batch++) {
+        let query = supabase
+          .from("companies")
+          .select("id, sector, location, email, phone, website, raw_data, ipc_score")
+          .eq("organization_id", orgId)
+          .is("deleted_at", null)
+          .order("id", { ascending: true })
+          .limit(IPC_SCORE_BATCH);
+        if (cursor) query = query.gt("id", cursor);
+
+        const { data: rows, error: rowsError } = await query;
+        if (rowsError) throw rowsError;
+        if (!rows || rows.length === 0) break;
+
+        let touched = 0;
+        for (const company of rows) {
+          const score = computeIpcScore(company, criter);
+          if (company.ipc_score !== score) {
+            const { error } = await supabase.from("companies").update({ ipc_score: score }).eq("id", company.id);
+            if (error) {
+              log.warn("recalculate_update_failed", { company_id: company.id, error: error.message });
+              continue;
+            }
+            if (sample.length < 10) sample.push({ id: company.id, from: company.ipc_score ?? null, to: score });
+            touched++;
+          }
+        }
+        reprocessed += rows.length;
+        changed += touched;
+        if (touched > 0) changedBatches++;
+        cursor = rows[rows.length - 1].id as string;
+        if (rows.length < IPC_SCORE_BATCH) break;
+      }
+
+      await supabase.from("audit_logs").insert({
+        action: "ipc_score_recalculated",
+        table_name: "companies",
+        record_id: null,
+        actor_id: userId,
+        organization_id: orgId,
+        metadata: { reprocessed, changed, batches_with_change: changedBatches },
+      });
+
+      log.info("recalculate_scores_done", { organization_id: orgId, reprocessed, changed });
+
+      return new Response(JSON.stringify({ success: true, reprocessed, changed, unchanged: reprocessed - changed, sample }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // RUN workflow
     if (action === "run" && req.method === "POST") {
       const parsed = RunWorkflowSchema.safeParse(await req.json());
       if (!parsed.success) {
         return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
       }
-      const { workflow_id } = parsed.data;
+      const { workflow_id, recalculate } = parsed.data;
 
       const { data: workflow, error: wfError } = await supabase
         .from("workflows")
@@ -473,6 +616,18 @@ serve(async (req) => {
 
       const config = workflow.config as Record<string, unknown>;
       const results: Record<string, unknown> = { summary: {} };
+
+      // A organizacao do fluxo, nao a do usuario que clicou: e o escopo real do
+      // dado (etapa 112). Um fluxo da org A jamais pode ler nem pontuar empresas
+      // da org B por causa de quem disparou.
+      const workflowOrgId = workflow.organization_id as string;
+
+      // Empresas tocadas por ESTA execucao (scrape) e por esta organizacao.
+      // Antes o passo IPC varria `ipc_score = 0` da org inteira: pontuava, num
+      // fluxo de "restaurantes em Curitiba", empresa de "oficinas em Recife" que
+      // outro fluxo acabou de importar e ainda esta sendo enriquecida. O total
+      // do run tambem somava a base toda em vez do que ele trouxe.
+      const touchedCompanyIds = new Set<string>();
 
       // ===== STEP 1: SCRAPE =====
       await supabase.from("workflow_runs").update({ current_step: "scrape" }).eq("id", run.id);
@@ -604,7 +759,7 @@ serve(async (req) => {
             .select("id, external_id")
             .eq("status", "completed")
             .eq("source", "gmaps")
-            .eq("organization_id", workflow.organization_id)
+            .eq("organization_id", workflowOrgId)
             .order("created_at", { ascending: false })
             .limit(5);
 
@@ -641,7 +796,7 @@ serve(async (req) => {
 
                   batchCompanies.push({
                     user_id: userId,
-                    organization_id: workflow.organization_id,
+                    organization_id: workflowOrgId,
                     name: obj.name || obj.title || "Unknown",
                     sector: obj.category || obj.type || "Não classificado",
                     location: obj.address || obj.city || "",
@@ -679,7 +834,7 @@ serve(async (req) => {
                   if (insertedCompanies) {
                     const resultsToInsert = insertedCompanies.map((c, idx) => ({
                       user_id: userId,
-                      organization_id: workflow.organization_id,
+                      organization_id: workflowOrgId,
                       job_id: job.id,
                       company_id: c.id,
                       raw_data: batchRawData[idx],
@@ -689,6 +844,7 @@ serve(async (req) => {
                     const { error: resError } = await supabase.from("scrape_results").insert(resultsToInsert);
                     if (resError) log.error("bulk_results_insert_failed", { error: resError.message });
                     enrichedCount += insertedCompanies.length;
+                    for (const c of insertedCompanies) touchedCompanyIds.add(c.id as string);
                   }
                 }
 
@@ -730,51 +886,39 @@ serve(async (req) => {
             .limit(1)
             .maybeSingle();
 
-          const criteria = (ipcConfig?.criteria || {}) as Record<string, unknown>;
-          const criterSectors = (criteria.sectors || []) as string[];
-          const criterLocations = (criteria.locations || []) as string[];
+          const criter = parseIpcCriteria(ipcConfig);
 
-          const { data: unscoredCompanies } = await supabase
-            .from("companies")
-            .select("*")
-            .eq("ipc_score", 0)
-            .eq("organization_id", workflow.organization_id)
-            .limit(500);
+          const idsThisRun = Array.from(touchedCompanyIds);
 
-          if (unscoredCompanies) {
-            for (const company of unscoredCompanies) {
-              let score = 0;
+          if (!recalculate && idsThisRun.length === 0) {
+            // Nada foi importado nesta execucao: nao ha o que pontuar. Antes o
+            // motor varria a org inteira e "pontuava" trabalho de outro fluxo.
+            results.ipc_score = { companies_scored: 0, status: "completed", scope: "no_companies_this_run" };
+          } else {
+            let scoreQuery = supabase
+              .from("companies")
+              .select("*")
+              .eq("organization_id", workflowOrgId)
+              .is("deleted_at", null)
+              .limit(IPC_SCORE_BATCH);
+            // `recalculate` (etapa 098) continua valendo a organizacao inteira: e
+            // o pedido explicito de reavaliar tudo. Sem ele, so as empresas deste
+            // run, e nunca as de outra organizacao.
+            if (!recalculate) scoreQuery = scoreQuery.in("id", idsThisRun);
 
-              if (criterSectors.length > 0) {
-                const matches = criterSectors.some((s) =>
-                  company.sector?.toLowerCase().includes(s.toLowerCase())
-                );
-                score += matches ? 30 : 5;
-              } else {
-                score += 15;
+            const { data: unscoredCompanies } = await scoreQuery;
+
+            if (unscoredCompanies) {
+              for (const company of unscoredCompanies) {
+                const score = computeIpcScore(company, criter);
+
+                await supabase
+                  .from("companies")
+                  .update({ ipc_score: score })
+                  .eq("id", company.id)
+                  .eq("organization_id", workflowOrgId);
+                scoredCount++;
               }
-
-              if (criterLocations.length > 0) {
-                const matches = criterLocations.some((l) =>
-                  company.location?.toLowerCase().includes(l.toLowerCase())
-                );
-                score += matches ? 25 : 5;
-              } else {
-                score += 10;
-              }
-
-              if (company.email) score += 15;
-              if (company.phone) score += 10;
-              if (company.website) score += 10;
-
-              const raw = (company.raw_data || {}) as Record<string, unknown>;
-              if (raw.rating && parseFloat(String(raw.rating)) >= 4.0) score += 10;
-              if (raw.reviews_count && parseInt(String(raw.reviews_count)) > 50) score += 5;
-
-              score = Math.min(score, 100);
-
-              await supabase.from("companies").update({ ipc_score: score }).eq("id", company.id);
-              scoredCount++;
             }
           }
 
@@ -782,7 +926,7 @@ serve(async (req) => {
             .from("scrape_results")
             .select("id")
             .eq("processed", false)
-            .eq("organization_id", workflow.organization_id)
+            .eq("organization_id", workflowOrgId)
             .limit(500);
 
           if (unprocessedResults && unprocessedResults.length > 0) {
@@ -803,19 +947,24 @@ serve(async (req) => {
       const stepFinal = await insertStep("Finalização", "Sincronizando resultados finais");
       await supabase.from("workflow_runs").update({ current_step: "save" }).eq("id", run.id);
 
-      const { count: qualifiedCount } = await supabase
-        .from("companies")
-        .select("id", { count: "exact", head: true })
-        .gte("ipc_score", 70)
-        .eq("organization_id", workflow.organization_id);
+      // O total do run e o que ELE processou, nao a base inteira da organizacao
+      // (etapa 112: `success_rate` mostrava a saude do acervo, nao a do fluxo).
+      const runCompanyIds = Array.from(touchedCompanyIds);
+      const countInRun = async (minScore?: number) => {
+        if (runCompanyIds.length === 0) return 0;
+        let q = supabase
+          .from("companies")
+          .select("id", { count: "exact", head: true })
+          .eq("organization_id", workflowOrgId)
+          .is("deleted_at", null)
+          .in("id", runCompanyIds);
+        if (minScore !== undefined) q = q.gte("ipc_score", minScore);
+        const { count } = await q;
+        return count || 0;
+      };
 
-      const { count: totalCount } = await supabase
-        .from("companies")
-        .select("id", { count: "exact", head: true })
-        .eq("organization_id", workflow.organization_id);
-
-      const totalProcessed = totalCount || 0;
-      const totalQualified = qualifiedCount || 0;
+      const totalQualified = await countInRun(70);
+      const totalProcessed = await countInRun();
       const successRate = totalProcessed > 0
         ? Math.round((totalQualified / totalProcessed) * 100)
         : 0;

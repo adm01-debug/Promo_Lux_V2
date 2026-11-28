@@ -204,7 +204,11 @@ const Index = () => {
           </div>
         )}
 
-        <main id="main-content" className="p-4 lg:p-6 pb-24 lg:pb-6" role="main" aria-label={currentLabel} aria-live="polite">
+        <main id="main-content" className="p-4 lg:p-6 pb-24 lg:pb-6" role="main" aria-label={currentLabel}>
+          {/* Região dedicada: anuncia só o nome da tela ao trocar, não o conteúdo inteiro. */}
+          <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+            {currentLabel}
+          </div>
           {isDemoMode && (
             <motion.div
               initial={{ opacity: 0, y: -12 }}

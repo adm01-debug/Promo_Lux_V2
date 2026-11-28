@@ -3911,22 +3911,22 @@ Estas três não são etapas de código: são decisões do dono, e cada minuto c
 
 **Onda / Severidade / Camada:** 7 / Alta / Interface
 **Achados resolvidos:** G3-1
-**Problema hoje:** `src/pages/Monitoring.tsx` tem **21 linhas** com duplo encoding, e o texto chega quebrado à tela. Confirmado no navegador pelo retrato do DOM capturado durante a execução Playwright: `heading "Monitoramento de AutomaÃ§Ãµes"` (`:239`), `textbox "Buscar execuÃ§Ãµes..."`, abas `"Status AutomaÃ§Ãµes"`, `"SaÃºde do Banco"`, `"LatÃªncia"`, `"Auditoria de ExecuÃ§Ã£o"`, opções `"ConcluÃdos"` e `"Ãšltimos 7 dias"`. Também afeta o cabeçalho do CSV exportado (`:195`) e os avisos (`:174`, `:214`).
+**Problema hoje:** `src/pages/Monitoring.tsx` tem **21 linhas** com duplo encoding, e o texto chega quebrado à tela. Confirmado no navegador pelo retrato do DOM capturado durante a execução Playwright: `heading "Monitoramento de AutomaÃ§Ãµes"` (`:239`), `textbox "Buscar execuÃ§Ãµes..."`, abas `"Status AutomaÃ§Ãµes"`, `"SaÃºde do Banco"`, `"LatÃªncia"`, `"Auditoria de ExecuÃ§Ã£o"`, opções `"ConcluÃdos"` e `"Ãšltimos 7 dias"`. Também afeta o cabeçalho do CSV exportado (`:195`) e os avisos (`:174`, `:214`). <!-- encoding-allow-mojibake: cita o texto corrompido que o achado descreve -->
 **Causa raiz:** o arquivo foi salvo com texto UTF-8 relido como Latin-1 e gravado de novo — os bytes no arquivo já são a sequência errada.
-**Caminho recomendado:** corrija as 21 linhas, uma a uma, escrevendo o texto correto em português. **Não** use conversão automática de arquivo inteiro: o arquivo tem 736 linhas e uma conversão errada estraga o que está certo. Localize as linhas com `grep -n -e "Ã§" -e "Ã£" -e "Ã©" -e "Ãº" -e "Ã¡" -e "Ãµ" src/pages/Monitoring.tsx` e confira o resultado com o mesmo comando (deve devolver vazio).
+**Caminho recomendado:** corrija as 21 linhas, uma a uma, escrevendo o texto correto em português. **Não** use conversão automática de arquivo inteiro: o arquivo tem 736 linhas e uma conversão errada estraga o que está certo. Localize as linhas com `grep -n -e "Ã§" -e "Ã£" -e "Ã©" -e "Ãº" -e "Ã¡" -e "Ãµ" src/pages/Monitoring.tsx` e confira o resultado com o mesmo comando (deve devolver vazio). <!-- encoding-allow-mojibake: cita o texto corrompido que o achado descreve -->
 **Arquivos e objetos a tocar:** `src/pages/Monitoring.tsx`.
 **Não tocar / armadilhas:** depois da correção, o teste `e2e/monitoring-navigation.spec.ts:21` volta a passar (etapa 082) — é o sinal de que a correção pegou. Cuidado com o editor: salve em UTF-8.
 **Depende de:** — · **Libera:** 082, 226, 252
 **Risco e como reverter:** `git revert`.
 **Precisa de aprovação humana antes do merge:** não
-**Como verificar:** `grep -c -e "Ã§" -e "Ã£" src/pages/Monitoring.tsx` → 0; `npx playwright test monitoring-navigation.spec.ts` → passa.
+**Como verificar:** `grep -c -e "Ã§" -e "Ã£" src/pages/Monitoring.tsx` → 0; `npx playwright test monitoring-navigation.spec.ts` → passa. <!-- encoding-allow-mojibake: cita o texto corrompido que o achado descreve -->
 **Checklist:** [ ] só os arquivos listados · [ ] typecheck/lint/testes dos tocados · [ ] verificação executada e evidência anotada · [ ] deploy confirmado (quando se aplica) · [ ] marcada no progresso
 
 ### Etapa 252 — Corrigir o rótulo acessível corrompido na tela de login
 
 **Onda / Severidade / Camada:** 7 / Média / Interface · acessibilidade
 **Achados resolvidos:** G3-1, G26-1
-**Problema hoje:** `src/components/lux/auth/LoginCard.tsx:77` tem `aria-label="VerificaÃ§Ã£o em duas etapas"` — um leitor de tela anuncia o texto quebrado. `:69` também tem comentário corrompido.
+**Problema hoje:** `src/components/lux/auth/LoginCard.tsx:77` tem `aria-label="VerificaÃ§Ã£o em duas etapas"` — um leitor de tela anuncia o texto quebrado. `:69` também tem comentário corrompido. <!-- encoding-allow-mojibake: cita o texto corrompido que o achado descreve -->
 **Causa raiz:** idem etapa 251.
 **Caminho recomendado:** corrija as duas linhas.
 **Arquivos e objetos a tocar:** `src/components/lux/auth/LoginCard.tsx`.

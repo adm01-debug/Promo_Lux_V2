@@ -142,12 +142,12 @@ Cada caso levou de 1 a 5 ms — não houve sequer ida à rede. Os 2 pulados são
 | Arquivo                                 | Linhas afetadas | O texto é visível ao usuário?                                                    |
 | --------------------------------------- | --------------: | -------------------------------------------------------------------------------- |
 | `src/pages/Monitoring.tsx`              |              21 | **Sim** — título, campo de busca, nomes das abas, avisos e cabeçalho do CSV      |
-| `src/components/lux/auth/LoginCard.tsx` |               2 | **Sim, para leitor de tela** — `:77` `aria-label="VerificaÃ§Ã£o em duas etapas"` |
+| `src/components/lux/auth/LoginCard.tsx` |               2 | **Sim, para leitor de tela** — `:77` `aria-label="VerificaÃ§Ã£o em duas etapas"` | <!-- encoding-allow-mojibake: cita o texto corrompido que o achado descreve --> |
 | `src/contexts/auth-context.ts`          |               2 | Não — só comentários                                                             |
 
-Exemplos em `src/pages/Monitoring.tsx`: `:239` `Monitoramento de AutomaÃ§Ãµes` (o `<h1>` da página), `:174` `ConfiguraÃ§Ãµes Salvas`, `:195` cabeçalhos do CSV `["ID","Nome","Status","Empresas","Criado em","DuraÃ§Ã£o"]`, `:214` `ExportaÃ§Ã£o Iniciada`.
+Exemplos em `src/pages/Monitoring.tsx`: `:239` `Monitoramento de AutomaÃ§Ãµes` (o `<h1>` da página), `:174` `ConfiguraÃ§Ãµes Salvas`, `:195` cabeçalhos do CSV `["ID","Nome","Status","Empresas","Criado em","DuraÃ§Ã£o"]`, `:214` `ExportaÃ§Ã£o Iniciada`. <!-- encoding-allow-mojibake: cita o texto corrompido que o achado descreve -->
 
-**Prova de que chega à tela (EXECUTADO):** o retrato do DOM capturado pelo Playwright na falha de `e2e/monitoring-navigation.spec.ts` mostra, no navegador: `heading "Monitoramento de AutomaÃ§Ãµes"`, `textbox "Buscar execuÃ§Ãµes..."`, abas `"Status AutomaÃ§Ãµes"`, `"SaÃºde do Banco"`, `"LatÃªncia"`, `"Auditoria de ExecuÃ§Ã£o"`, opções `"ConcluÃdos"`, `"Ãšltimos 7 dias"`.
+**Prova de que chega à tela (EXECUTADO):** o retrato do DOM capturado pelo Playwright na falha de `e2e/monitoring-navigation.spec.ts` mostra, no navegador: `heading "Monitoramento de AutomaÃ§Ãµes"`, `textbox "Buscar execuÃ§Ãµes..."`, abas `"Status AutomaÃ§Ãµes"`, `"SaÃºde do Banco"`, `"LatÃªncia"`, `"Auditoria de ExecuÃ§Ã£o"`, opções `"ConcluÃdos"`, `"Ãšltimos 7 dias"`. <!-- encoding-allow-mojibake: cita o texto corrompido que o achado descreve -->
 
 **Impacto no negócio:** a tela de monitoramento — a que o dono usa para saber se o sistema está saudável — exibe palavras quebradas, e o relatório CSV sai com cabeçalho quebrado. Passa impressão de produto abandonado.
 

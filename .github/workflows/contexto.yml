@@ -247,7 +247,11 @@ jobs:
             exit 0
           fi
           python3 scripts/supabase_snapshot/snapshot.py
-
+          # Etapa 109: o plano exige levantar os valores de status ANTES de criar
+          # CHECK. Somente leitura; aparece no log do run.
+          echo "### Levantamento das colunas de situacao (etapa 109)"
+          python3 -m pip install --quiet psycopg2-binary >/dev/null 2>&1 || true
+          python3 scripts/status-levantamento-109.py || echo "::warning::levantamento da etapa 109 falhou"
       - name: Guard — nenhum segredo na saída
         if: env.SNAPSHOT_SKIPPED != '1'
         run: |

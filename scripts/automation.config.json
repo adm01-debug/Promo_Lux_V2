@@ -84,6 +84,14 @@
       "callers": ["package.json"]
     },
     {
+      "id": "legacy-status-levantamento-109",
+      "kind": "legacy",
+      "files": ["scripts/status-levantamento-109.py"],
+      "manual": ["python3", "scripts/status-levantamento-109.py"],
+      "triggers": ["manual"],
+      "reason": "Somente leitura. Levanta os valores de status existentes antes de uma migration com CHECK (etapa 109); roda junto do contexto.yml."
+    },
+    {
       "id": "hook-original-d2bc4bbf14ea",
       "kind": "legacy",
       "files": [".husky/pre-commit"],
@@ -226,6 +234,14 @@
       "manual": ["sh", "scripts/check-queue-kind-coverage.sh"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-check-encoding-253",
+      "kind": "legacy",
+      "files": ["scripts/check-encoding.sh"],
+      "manual": ["sh", "scripts/check-encoding.sh"],
+      "triggers": ["manual"],
+      "reason": "Etapa 253: reprova arquivo gravado em outro charset ou com duplo encoding; referência literal: .github/workflows/ci.yml (job Security Scan)."
     },
     {
       "id": "legacy-0aa12c2c8f701f43",
