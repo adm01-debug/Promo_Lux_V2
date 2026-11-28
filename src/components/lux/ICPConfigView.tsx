@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
-import { Target, Plus, Trash2, Save, Sliders, Building2, MapPin, Users, DollarSign, Globe, Loader2, CheckCircle2, ChevronDown, Settings2, Sparkles, X } from "lucide-react";
+import { Target, Plus, Trash2, Save, Sliders, Building2, MapPin, Users, DollarSign, Globe, Loader2, CheckCircle2, ChevronDown, Settings2, Sparkles, X, RefreshCw } from "lucide-react";
+import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
+import { workflowApi } from "@/lib/api/workflows";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,11 +28,36 @@ const iconMap: Record<string, React.ReactNode> = {
 export const ICPConfigView = () => {
   const { configs, activeConfig, isLoading, save, isSaving, activate, delete: deleteConfig, DEFAULT_CRITERIA } = useICPConfig();
   const { setHasUnsavedChanges } = useUnsavedChanges();
+  const queryClient = useQueryClient();
   const [criteria, setCriteria] = useState<ICPCriterion[]>([]);
   const [newTagName, setNewTagName] = useState<Record<string, string>>({});
   const [dirty, setDirty] = useState(false);
   const [newConfigDialogOpen, setNewConfigDialogOpen] = useState(false);
   const [newConfigName, setNewConfigName] = useState("");
+
+  // Etapa 098 — recalculo em massa da pontuacao das empresas ja pontuadas.
+  const [recalcConfirmOpen, setRecalcConfirmOpen] = useState(false);
+  const [recalcLoading, setRecalcLoading] = useState(false);
+  const [recalcResult, setRecalcResult] = useState<{ reprocessed: number; changed: number; unchanged: number } | null>(null);
+  const [recalcError, setRecalcError] = useState<string | null>(null);
+
+  const handleRecalculate = async () => {
+    setRecalcLoading(true);
+    setRecalcError(null);
+    try {
+      const result = await workflowApi.recalculateScores();
+      setRecalcResult(result);
+      setRecalcConfirmOpen(false);
+      toast.success(`${result.changed} empresa(s) com nota atualizada de ${result.reprocessed}`);
+      queryClient.invalidateQueries({ queryKey: ["companies"] });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Falha ao recalcular";
+      setRecalcError(message);
+      toast.error(message);
+    } finally {
+      setRecalcLoading(false);
+    }
+  };
 
   // Sync from activeConfig when it changes or loads
   useEffect(() => {
@@ -241,6 +269,64 @@ export const ICPConfigView = () => {
            ))}
          </div>
        </motion.div>
+
+       {/* Recalculo (etapa 098): antes dele o motor so pontua empresas com
+           nota 0 — mudar os pesos corrigia perfil mas nao a base ja pontuada. */}
+       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-lg p-5">
+         <div className="flex items-start justify-between gap-4 flex-wrap">
+           <div>
+             <h3 className="font-semibold text-foreground flex items-center gap-2">
+               <RefreshCw className={"h-4 w-4 text-primary" + (recalcLoading ? " animate-spin" : "")} />
+               Recalcular notas da base
+             </h3>
+             <p className="text-xs text-muted-foreground mt-1 max-w-xl">
+               As empresas ja qualificadas guardam a nota do momento em que foram pontuadas.
+               Recalcular reaplica os criterios atuais a base inteira da organizacao ativa.
+             </p>
+             {recalcResult && (
+               <p className="text-xs text-foreground mt-2">
+                 {recalcResult.reprocessed} empresas avaliadas, {recalcResult.changed} nota(s) atualizadas,{" "}
+                 {recalcResult.unchanged} sem mudanca.
+               </p>
+             )}
+             {recalcError && <p className="text-xs text-destructive mt-2">{recalcError}</p>}
+           </div>
+           <Button
+             variant="outline"
+             className="gap-2 border-border/50 bg-secondary/30 shrink-0"
+             onClick={() => setRecalcConfirmOpen(true)}
+             disabled={recalcLoading || isLoading || !activeConfig}
+           >
+             {recalcLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+             {recalcLoading ? "Recalculando..." : "Recalcular notas"}
+           </Button>
+         </div>
+       </motion.div>
+
+       <Dialog open={recalcConfirmOpen} onOpenChange={(o) => { if (!recalcLoading) setRecalcConfirmOpen(o); }}>
+         <DialogContent className="bg-card border-border/50">
+           <DialogHeader>
+             <DialogTitle>Recalcular as notas de toda a base?</DialogTitle>
+           </DialogHeader>
+           <div className="py-2 space-y-2 text-sm text-muted-foreground">
+             <p>
+               As notas atuais de <strong className="text-foreground">todas as empresas</strong> da organizacao ativa
+               serao recalculadas com os criterios de <strong className="text-foreground">{activeConfig?.name || "—"}</strong>.
+             </p>
+             <p className="text-xs">
+               A nota anterior nao fica guardada: nao existe historico de pontuacao. Desfazer significa
+               reapontar com os criterios antigos.
+             </p>
+           </div>
+           <DialogFooter>
+             <Button variant="ghost" onClick={() => setRecalcConfirmOpen(false)} disabled={recalcLoading}>Cancelar</Button>
+             <Button onClick={handleRecalculate} disabled={recalcLoading} className="gap-2">
+               {recalcLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+               Recalcular agora
+             </Button>
+           </DialogFooter>
+         </DialogContent>
+       </Dialog>
  
        {/* Criteria Cards */}
        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
