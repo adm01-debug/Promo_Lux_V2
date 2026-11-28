@@ -21,6 +21,16 @@ import {
   type IPCHittingCriteria,
 } from "./domain/ipc/scoring.ts";
 
+/**
+ * Criteria lidos de `ipc_config.criteria`. Etapa 093: a coluna guarda a lista
+ * de criterios que a tela grava, ou o objeto legado `{ sectors, locations }`.
+ * O calculo normaliza os dois formatos; este tipo reflete a coluna.
+ */
+export type IPCCriteriaEntrada =
+  | IPCHittingCriteria
+  | Array<{ id?: string; value?: unknown; weight?: number }>
+  | null;
+
 export interface SaveScrapeResultsOptions {
   organizationId: string;
   /** Autor das empresas/resultados (`null` quando a tarefa nao tem usuario). */
@@ -33,8 +43,12 @@ export interface SaveScrapeResultsOptions {
   rows: RawGmapsRow[];
   /** Valor gravado em `companies.source`. Default `gmaps`. */
   source?: string;
-  /** Criteria de `ipc_config`; ver `loadIpcCriteria`. */
-  ipcCriteria?: IPCHittingCriteria;
+  /**
+   * Criteria de `ipc_config`. Etapa 093: `criteria` chega como lista de
+   * criterios (formato da tela) ou como objeto legado
+   * `{ sectors, locations }`; o calculo normaliza antes de usar.
+   */
+  ipcCriteria?: IPCCriteriaEntrada;
   /** Chamado a cada linha recusada pelo banco (para o log do chamador). */
   onRowError?: (error: { message: string }, name: string) => void;
 }
@@ -52,7 +66,7 @@ export interface SaveScrapeResultsOutcome {
 export async function loadIpcCriteria(
   supabase: SupabaseClient,
   userId: string | null,
-): Promise<IPCHittingCriteria | undefined> {
+): Promise<IPCCriteriaEntrada | undefined> {
   if (!userId) return undefined;
   const { data } = await supabase
     .from("ipc_config")
@@ -61,7 +75,7 @@ export async function loadIpcCriteria(
     .eq("user_id", userId)
     .limit(1)
     .maybeSingle();
-  return data?.criteria as IPCHittingCriteria | undefined;
+  return (data?.criteria ?? undefined) as IPCCriteriaEntrada | undefined;
 }
 
 /**

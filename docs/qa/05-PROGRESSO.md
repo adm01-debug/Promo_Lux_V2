@@ -108,8 +108,8 @@
 
 ## Onda 3 — Integridade de dados e regras de negócio
 
-- [ ] **093** — Fazer o cálculo de pontuação ler o formato que a tela de perfil ideal grava — onda 3 — Crítica · **APROV** — achados: G28-1
-- [ ] **094** — Cobrir o cálculo de pontuação com teste no formato real da tela — onda 3 — Alta — achados: G28-1
+- [x] **093** — Fazer o cálculo de pontuação ler o formato que a tela de perfil ideal grava — onda 3 — Crítica · **APROV** — achados: G28-1 · **FECHADO 2026-11-28** — `supabase/functions/_shared/domain/ipc/normalizarCriterios.ts` (novo) traduz os dois formatos: lista de critérios (`id`/`value`/`weight`, o que `src/hooks/useICPConfig.ts:28-34` grava) e objeto legado `{ sectors, locations }`; também aceita a lista embrulhada em `{ criteria }` e JSON em texto. `calculateIPCScore` chama o normalizador antes de ler `criteria`, então lista não é mais "valor verdadeiro sem setores" — que era o que mantinha o teto em 50 e deixava **nenhuma** empresa raspada acima dos limites de 60/70/75. `loadIpcCriteria` (`scrape-results-save.ts`) deixou de mentir no tipo: devolve `IPCCriteriaEntrada`, a coluna como ela é. Nenhuma migração de dado e nenhum peso alterado (isso é 095/096).
+- [x] **094** — Cobrir o cálculo de pontuação com teste no formato real da tela — onda 3 — Alta — achados: G28-1 · **FECHADO 2026-11-28** — `supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts` (novo, 12 casos) usa cópia exata do `DEFAULT_CRITERIA` de `src/hooks/useICPConfig.ts:28-34`. Fail-first: com o `scoring.ts` antigo **5 dos 12 falham** (`expected 55 to be greater than or equal to 60` e afins); com o fix **27/27 passed** na pasta `ipc`. Os casos antigos de objeto foram mantidos — os dois formatos continuam cobertos.
 - [ ] **095** — Unificar a fórmula de pontuação entre os dois caminhos — onda 3 — Alta · **APROV** — achados: G28-1
 - [ ] **096** — Fazer os pesos configurados pelo usuário influenciarem a pontuação — onda 3 — Alta · **APROV** — achados: G28-1
 - [ ] **097** — Avaliar os critérios de funcionários, faturamento e presença online — onda 3 — Média · **APROV** — achados: G28-1
