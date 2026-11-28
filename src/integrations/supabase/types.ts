@@ -719,6 +719,7 @@ export type Database = {
         Row: {
           campaign_id: string
           created_at: string
+          delivery_status: string | null
           email_account_id: string | null
           id: string
           organization_id: string
@@ -726,6 +727,8 @@ export type Database = {
           provider_message_id: string | null
           recipient_id: string
           rfc822_message_id: string | null
+          send_error: string | null
+          sending_started_at: string | null
           sent_at: string
           step_index: number
           subject: string | null
@@ -735,6 +738,7 @@ export type Database = {
         Insert: {
           campaign_id: string
           created_at?: string
+          delivery_status?: string | null
           email_account_id?: string | null
           id?: string
           organization_id?: string
@@ -742,6 +746,8 @@ export type Database = {
           provider_message_id?: string | null
           recipient_id: string
           rfc822_message_id?: string | null
+          send_error?: string | null
+          sending_started_at?: string | null
           sent_at?: string
           step_index?: number
           subject?: string | null
@@ -751,6 +757,7 @@ export type Database = {
         Update: {
           campaign_id?: string
           created_at?: string
+          delivery_status?: string | null
           email_account_id?: string | null
           id?: string
           organization_id?: string
@@ -758,6 +765,8 @@ export type Database = {
           provider_message_id?: string | null
           recipient_id?: string
           rfc822_message_id?: string | null
+          send_error?: string | null
+          sending_started_at?: string | null
           sent_at?: string
           step_index?: number
           subject?: string | null
