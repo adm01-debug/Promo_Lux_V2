@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { Header } from "../Header";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ConfirmProvider } from "@/hooks/useConfirm";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 // Mock supabase
@@ -50,9 +51,11 @@ const defaultProps = {
 const renderHeader = (overrides = {}) =>
   render(
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Header {...defaultProps} {...overrides} />
-      </TooltipProvider>
+      <ConfirmProvider>
+        <TooltipProvider>
+          <Header {...defaultProps} {...overrides} />
+        </TooltipProvider>
+      </ConfirmProvider>
     </QueryClientProvider>
   );
 

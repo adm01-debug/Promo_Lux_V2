@@ -66,9 +66,15 @@ async function invoke<T>(fn: string, body?: unknown, query?: Record<string, stri
 /** Enfileira uma URL para scraping. */
 export function useEnqueueWebScrape() {
   const qc = useQueryClient();
+  const { activeOrgId } = useActiveOrganization();
   return useMutation({
+    // Sem organization_id o backend cai na primeira organizacao do usuario e a
+    // raspagem e cobrada da conta errada.
     mutationFn: (opts: EnqueueOptions) =>
-      invoke<{ task_id: string; trace_id: string; deduplicated?: boolean }>("web-scrape-enqueue", opts),
+      invoke<{ task_id: string; trace_id: string; deduplicated?: boolean }>("web-scrape-enqueue", {
+        ...opts,
+        ...(activeOrgId ? { organization_id: activeOrgId } : {}),
+      }),
     onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: ["web-scrape-tasks"] });
       toast.success(

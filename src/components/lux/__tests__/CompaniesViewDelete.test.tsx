@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ConfirmProvider } from "@/hooks/useConfirm";
 
 const toast = vi.hoisted(() => vi.fn());
 const state = vi.hoisted(() => ({
@@ -81,7 +82,9 @@ const { CompaniesView } = await import("../CompaniesView");
 const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 const wrapper = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={qc}>
-    <TooltipProvider>{children}</TooltipProvider>
+    <ConfirmProvider>
+      <TooltipProvider>{children}</TooltipProvider>
+    </ConfirmProvider>
   </QueryClientProvider>
 );
 
@@ -154,6 +157,9 @@ describe("CompaniesView — falha ao excluir empresa (etapas 204/205)", () => {
     await screen.findByText("Alfa Ltda");
     fireEvent.click(screen.getAllByRole("checkbox")[1]);
     fireEvent.click(await screen.findByRole("button", { name: /Remover/ }));
+    // Etapa 263: a exclusão em lote passa por confirmação
+    expect(await screen.findByText(/Excluir 1 empresa/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Excluir 1$/ }));
 
     await waitFor(() =>
       expect(spy.mock.calls.some(([arg]) => JSON.stringify(arg?.queryKey) === JSON.stringify(["dashboard-stats"]))).toBe(true),

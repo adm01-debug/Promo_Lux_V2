@@ -15,7 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
-import { Globe, RotateCw, PlayCircle, Copy, CheckCircle2, XCircle, Clock, AlertTriangle } from "lucide-react";
+import { Globe, RotateCw, PlayCircle, Copy, CheckCircle2, XCircle, Clock, AlertTriangle, Loader2 } from "lucide-react";
 import { PainelComEstado } from "./PainelComEstado";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -115,8 +115,12 @@ export function WebScrapeView() {
             </div>
             <div className="flex items-end">
               <Button onClick={handleEnqueue} disabled={!url.trim() || enqueue.isPending} className="w-full">
-                <PlayCircle className="h-4 w-4 mr-2" />
-                Enfileirar
+                {enqueue.isPending ? (
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                ) : (
+                  <PlayCircle className="h-4 w-4 mr-2" />
+                )}
+                {enqueue.isPending ? "Enfileirando…" : "Enfileirar"}
               </Button>
             </div>
           </div>

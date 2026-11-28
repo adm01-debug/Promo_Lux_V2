@@ -458,9 +458,9 @@ CREATE OR REPLACE FUNCTION public.fn_lux_save_enriched_contact(p_organization_id
 AS $function$
 DECLARE v_id uuid; v_was_created boolean; v_status text;
 BEGIN
-  IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id Ã© obrigatÃ³rio'; END IF;
-  IF length(btrim(coalesce(p_linkedin_url,'')))=0 THEN RAISE EXCEPTION 'linkedin_url nÃ£o pode ser vazia'; END IF;
-  IF length(btrim(coalesce(p_full_name,'')))=0 THEN RAISE EXCEPTION 'full_name Ã© obrigatÃ³rio'; END IF;
+  IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id é obrigatório'; END IF;
+  IF length(btrim(coalesce(p_linkedin_url,'')))=0 THEN RAISE EXCEPTION 'linkedin_url não pode ser vazia'; END IF;
+  IF length(btrim(coalesce(p_full_name,'')))=0 THEN RAISE EXCEPTION 'full_name é obrigatório'; END IF;
   INSERT INTO public.lusha_contacts (organization_id,user_id,linkedin_url,lusha_company_name,full_name,enrichment_status,raw_lusha_payload,has_email,has_phone,dedup_hash,session_id,last_enriched_at,enrichment_attempts)
   VALUES (p_organization_id,coalesce(p_user_id,auth.uid()),p_linkedin_url,coalesce(p_lusha_company_name,'N/A'),p_full_name,p_enrichment_status,coalesce(p_raw_payload,'{}'),p_has_email,p_has_phone,p_dedup_hash,
     CASE WHEN p_session_id IS NULL THEN NULL ELSE p_session_id::uuid END,

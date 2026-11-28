@@ -69,7 +69,7 @@ describe("useDealStages - auto-preenchimento (etapas 195/196)", () => {
     await waitFor(() => expect(state.rpc).toHaveBeenCalledTimes(1));
     expect(state.rpc).toHaveBeenCalledWith("create_default_deal_stages", { _user_id: "user-1" });
     await waitFor(() =>
-      expect(state.invalidate).toHaveBeenCalledWith({ queryKey: ["deal_stages", "user-1"] }),
+      expect(state.invalidate).toHaveBeenCalledWith({ queryKey: ["deal_stages"] }),
     );
   });
 
