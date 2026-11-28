@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "61705916c762e7638f3f09193a8a754b9342b841",
+  "commit": "d49fa30cdfabb1b5d23b40f144240c7639b578e9",
   "branch": "main",
-  "data_commit": "2026-11-28T18:39:15-03:00",
+  "data_commit": "2026-11-28T18:50:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d49fa30",
+    "data": "2026-11-28",
+    "assunto": "fix(banco): etapa 109 -- as colunas de situacao ja sao enum; o CHECK quebrava o arquivamento de campanha (#298)"
+   },
    {
     "sha": "6170591",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "e739571",
     "data": "2026-11-26",
     "assunto": "fix(api-publica): limite de uso passa a falhar fechado (etapa 038) (#252)"
-   },
-   {
-    "sha": "a14f8c3",
-    "data": "2026-11-26",
-    "assunto": "fix(raspagem): recupera a gravacao na contingencia, o sync sem consulta dupla e o escopo por organizacao (etapas 052/053"
    }
   ],
-  "arquivos_mudados_7d": 392,
+  "arquivos_mudados_7d": 395,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "scripts/automation.config.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "pasta": "supabase/config.toml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "arquivo": "package.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 217
+    "commits": 218
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1234,
-  "arquivos_codigo": 767,
-  "linhas_codigo": 133499,
+  "arquivos_total": 1236,
+  "arquivos_codigo": 768,
+  "linhas_codigo": 133605,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -322,11 +322,11 @@
   "hooks": 99,
   "edge_functions": 63,
   "tabelas": 121,
-  "migrations": 279,
+  "migrations": 280,
   "cron_jobs": 44,
   "testes": 173,
   "workflows": 11,
-  "scripts": 62,
+  "scripts": 63,
   "docs_md": 88
  },
  "por_pasta": {
@@ -545,6 +545,10 @@
   "scripts/staged-autofix": {
    "arquivos": 2,
    "linhas": 250
+  },
+  "scripts/status-levantamento-109.py": {
+   "arquivos": 1,
+   "linhas": 106
   },
   "scripts/supabase_snapshot": {
    "arquivos": 2,

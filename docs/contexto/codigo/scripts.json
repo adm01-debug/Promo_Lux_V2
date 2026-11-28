@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 62,
+ "total": 63,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -648,6 +648,17 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/status-levantamento-109.py",
+   "descricao": null,
+   "linhas": 106,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "contexto.yml"
+   ],
    "orfao": false
   },
   {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "61705916c762e7638f3f09193a8a754b9342b841",
+  "sha": "d49fa30cdfabb1b5d23b40f144240c7639b578e9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-28 21:40 UTC",
-  "files_total": 1255,
-  "code_files": 1057,
-  "code_lines": 157311
+  "generated_at": "2026-11-28 21:51 UTC",
+  "files_total": 1257,
+  "code_files": 1059,
+  "code_lines": 157479
  },
  "version": "1.3.2",
- "facts_hash": "423babc73b3c509c",
+ "facts_hash": "24cafb526a67c2a7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -256,9 +256,9 @@
   "languages": {
    ".ts": 414,
    ".tsx": 324,
-   ".sql": 286,
+   ".sql": 287,
    ".mjs": 23,
-   ".py": 5,
+   ".py": 6,
    ".js": 4,
    ".cjs": 1
   },
@@ -23735,6 +23735,7 @@
    "supabase/migrations/20261126230000_auditoria_leitores_actor_id_e_trilha.sql",
    "supabase/migrations/20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql",
    "supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql",
+   "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -30531,7 +30532,8 @@
    "column:qa_ingest_tokens.token_hash": "encode(sha256(token::bytea),'hex') — mesmo formato usado por org_integrations/SCIM.",
    "column:qa_ingest_tokens.revoked_at": "Preenchido no revoke; tokens revogados sao rejeitados e nao podem ser reativados.",
    "table:cron_http_archive": "Resposta HTTP das edge functions agendadas pelo cron, preservada por 7 dias. O pg_net mantem apenas ~6 h.",
-   "column:job_exports.file_url": "Caminho do CSV no bucket privado job-exports. NULL quando o arquivo nunca foi gravado ou ja foi expurgado pela retencao (status = expired)."
+   "column:job_exports.file_url": "Caminho do CSV no bucket privado job-exports. NULL quando o arquivo nunca foi gravado ou ja foi expurgado pela retencao (status = expired).",
+   "column:campaigns.status": "Etapa 109: tipo campaign_status (draft, active, paused, completed, archived). O enum ja barra valor fora da lista -- nao existe CHECK adicional."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -33695,8 +33697,8 @@
   },
   {
    "module": "scripts",
-   "files": 54,
-   "lines": 17943,
+   "files": 55,
+   "lines": 18049,
    "tables": [
     "a",
     "contacts",
@@ -33717,6 +33719,7 @@
    "exports": [
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
+    "status-levantamento-109.py: levantar, main",
     "gerar.unit.mjs: AppRoutes, useContacts",
     "gerar-org-scoped-fixture.mjs: tablesWithOrganizationId, renderFixture",
     "lint-ratchet.mjs: createBaseline, stripVolatilePosition, compareBaseline, stagedLintableFiles, stagedRemovedFiles, changedLintableFiles",
@@ -33802,6 +33805,7 @@
     "scripts/patch-mcp-plugin.mjs",
     "scripts/seed_promo_brindes.sql",
     "scripts/sim-scrape.ts",
+    "scripts/status-levantamento-109.py",
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
@@ -34877,8 +34881,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 279,
-   "lines": 21619,
+   "files": 280,
+   "lines": 21681,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37619,6 +37623,7 @@
     "supabase/functions/workflow-engine/index.ts"
    ],
    "SUPABASE_DB_URL": [
+    "scripts/status-levantamento-109.py",
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "SUPABASE_EXTERNAL_ANON_KEY": [
@@ -81727,6 +81732,18 @@
    "path": "scripts/sim-scrape.ts",
    "lines": 25
   },
+  "scripts/status-levantamento-109.py": {
+   "path": "scripts/status-levantamento-109.py",
+   "lines": 106,
+   "exports": [
+    "def levantar",
+    "def main"
+   ],
+   "env": [
+    "SUPABASE_DB_URL"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
   "scripts/ai-context/cenarios.mjs": {
    "path": "scripts/ai-context/cenarios.mjs",
    "lines": 173,
@@ -106005,13 +106022,30 @@
    "path": "supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql",
    "lines": 52,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql": {
+   "path": "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql",
+   "lines": 62
   }
  },
  "git": {
-  "sha": "61705916c762e7638f3f09193a8a754b9342b841",
+  "sha": "d49fa30cdfabb1b5d23b40f144240c7639b578e9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "d49fa30",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix(banco): etapa 109 -- as colunas de situacao ja sao enum; o CHECK quebrava o arquivamento de campanha (#298)",
+    "files": [
+     ".github/workflows/contexto.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/automation.config.json",
+     "scripts/status-levantamento-109.py",
+     "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql"
+    ]
+   },
    {
     "sha": "6170591",
     "date": "2026-11-28",
@@ -106373,16 +106407,6 @@
      "supabase/functions/scrape-queue-worker/index.ts",
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "735410e",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "test(mcp): trava o emissor de autenticacao no projeto oficial (#257)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/lib/mcp/__tests__/emissor-projeto.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -106392,7 +106416,7 @@
    ],
    [
     "scripts/automation.config.json",
-    4
+    5
    ],
    [
     "src/components/lux/ScrapeResultsView.tsx",
@@ -106443,6 +106467,18 @@
     2
    ],
    [
+    ".github/workflows/contexto.yml",
+    1
+   ],
+   [
+    "scripts/status-levantamento-109.py",
+    1
+   ],
+   [
+    "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql",
+    1
+   ],
+   [
     "src/components/lux/ICPConfigView.tsx",
     1
    ],
@@ -106452,18 +106488,6 @@
    ],
    [
     "src/lib/api/workflows.ts",
-    1
-   ],
-   [
-    "supabase/functions/workflow-engine/index.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useDealsInvalidation.test.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useDealsSeed.test.ts",
     1
    ]
   ]

@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (82%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (82%)",
+  "servicos": "camelCase (81%)",
   "edge_functions": "kebab-case (95%)",
   "tabelas": "snake_case (91%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(banco): etapa 109 -- as colunas de situacao ja sao enum; o CHECK quebrava o arquivamento de campanha (#298)",
    "feat(pontuacao): recalcular notas de empresas ja pontuadas (etapa 098) (#299)",
    "fix(deals): lista de negocios atualiza na organizacao ativa (etapa 110, complemento) (#297)",
    "fix(a11y+ci): rotulos de icone, regiao de status e guard de encoding (etapas 252-257) (#288)",
-   "fix(pontuação): cálculo passa a ler o formato que a tela grava (etapas 093/094) (#287)",
-   "chore(docs): varredura de políticas por papel (etapas 020 e 023) (#285)"
+   "fix(pontuação): cálculo passa a ler o formato que a tela grava (etapas 093/094) (#287)"
   ]
  },
  "pr_template": null,

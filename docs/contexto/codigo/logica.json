@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 51,
+ "total": 52,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
   "lib": 41,
-  "python": 3
+  "python": 4
  },
  "arquivos": [
   {
@@ -108,6 +108,32 @@
     "pathlib",
     "re",
     "subprocess",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/status-levantamento-109.py",
+   "camada": "python",
+   "exports": [
+    "levantar",
+    "main"
+   ],
+   "linhas": 106,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "SUPABASE_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "os",
+    "psycopg2",
     "sys"
    ],
    "rotas_http": 0,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `61705916c762e7638f3f09193a8a754b9342b841` (2026-11-28T18:39:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d49fa30cdfabb1b5d23b40f144240c7639b578e9` (2026-11-28T18:50:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (738), SQL (286), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (5)
+- linguagens: TypeScript (738), SQL (287), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1234 |
-| arquivos_codigo | 767 |
-| linhas_codigo | 133499 |
+| arquivos_total | 1236 |
+| arquivos_codigo | 768 |
+| linhas_codigo | 133605 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 99 |
 | edge_functions | 63 |
 | tabelas | 121 |
-| migrations | 279 |
+| migrations | 280 |
 | cron_jobs | 44 |
 | testes | 173 |
 | workflows | 11 |
-| scripts | 62 |
+| scripts | 63 |
 | docs_md | 88 |
 
 ## Onde ficam as coisas
@@ -63,7 +63,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - migrations: supabase/migrations
 - scripts: scripts/sql (6), scripts/maintenance (4), scripts/ci (3)
 - docs: docs (21), (raiz) (5)
-- nomenclatura: {"componentes":"PascalCase (82%)","hooks":"use + PascalCase","servicos":"camelCase (82%)","edge_functions":"kebab-case (95%)","tabelas":"snake_case (91%)"}
+- nomenclatura: {"componentes":"PascalCase (82%)","hooks":"use + PascalCase","servicos":"camelCase (81%)","edge_functions":"kebab-case (95%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -261,17 +261,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8295 nós · 17916 arestas · 728 comunidades · grafo do commit `61705916`
-- comunidades maiores: Monitoring.tsx (185), input.tsx (143), badge.tsx (112), LushaIntelligenceView.tsx (111), cn (105), ref_https (104), react (97), @tanstack/react-query (94), CampaignsView.tsx (91), ref_node_fs (88), gerar.mjs (84), gmaps-proxy/index.ts (76)
+- 8302 nós · 17923 arestas · 733 comunidades · grafo do commit `d49fa30c`
+- comunidades maiores: Monitoring.tsx (234), lucide-react (184), @tanstack/react-query (164), OrganizationsView.tsx (160), cn (112), ref_node_fs (89), react (87), NotificationsPanel.tsx (85), gerar.mjs (84), utils.ts (71), withOrg.ts (70), campaign-dispatch/index.ts (67)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (42)
+- docs/qa/05-PROGRESSO.md (43)
 - package.json (21)
 - package-lock.json (20)
 - docs/GAPS-ENTERPRISE.md (12)
-- scripts/automation.config.json (11)
+- scripts/automation.config.json (12)
 - src/integrations/supabase/types.ts (10)
 - supabase/config.toml (10)
 - supabase/functions/gmaps-proxy/index.ts (10)
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-28 `d49fa30` fix(banco): etapa 109 -- as colunas de situacao ja sao enum; o CHECK quebrava o arquivamento de campanha (#298)
 - 2026-11-28 `6170591` feat(pontuacao): recalcular notas de empresas ja pontuadas (etapa 098) (#299)
 - 2026-11-28 `6a5ff8d` fix(deals): lista de negocios atualiza na organizacao ativa (etapa 110, complemento) (#297)
 - 2026-11-28 `20210ac` fix(a11y+ci): rotulos de icone, regiao de status e guard de encoding (etapas 252-257) (#288)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `7ea5268` feat(monitoramento): tela para os leads coletados no Instagram (#275)
 - 2026-11-26 `9c59a91` feat(monitoramento): cron parado deixa de se confundir com nada vencido (#274)
 - 2026-11-26 `2c3abb8` fix(dlq): reprocessar fila morta exige papel de administrador (#256)
-- 2026-11-26 `7389012` infra: expurgo dos CSVs de exportacao depois de 90 dias (#273)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

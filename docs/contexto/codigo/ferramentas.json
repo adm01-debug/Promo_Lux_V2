@@ -4,13 +4,13 @@
  "stack": {
   "linguagens": [
    "TypeScript (738)",
-   "SQL (286)",
+   "SQL (287)",
    "Markdown (88)",
    "JSON (38)",
    "JavaScript (25)",
    "Shell (21)",
    "YAML (13)",
-   "Python (5)"
+   "Python (6)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -247,6 +247,7 @@
     "scripts/ai-context/gerar.mjs",
     "scripts/regras_negocio/generate.py",
     "scripts/regras_negocio/indice.py",
+    "scripts/status-levantamento-109.py",
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "npm_scripts": [],

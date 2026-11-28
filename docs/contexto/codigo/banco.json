@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 279,
+ "migrations": 280,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -41,6 +41,7 @@
    "active",
    "paused",
    "completed",
+   "archived",
    "archived"
   ],
   "scrape_job_status": [
@@ -70,8 +71,7 @@
    "paused",
    "completed",
    "failed",
-   "running",
-   "archived"
+   "running"
   ]
  },
  "views": [
