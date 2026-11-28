@@ -2613,6 +2613,12 @@
   "supabase/functions/_shared/dns-guard.ts": [
    "supabase/functions/_shared/ssrf-guard.ts"
   ],
+  "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": [
+   "supabase/functions/_shared/domain/ipc/scoring.ts"
+  ],
+  "supabase/functions/_shared/domain/ipc/scoring.ts": [
+   "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts"
+  ],
   "supabase/functions/_shared/hiker-client.ts": [
    "supabase/functions/_shared/apify-fixtures.ts"
   ],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0312acbea0` · branch `main` · 2026-11-28 18:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a96dc98b72` · branch `main` · 2026-11-28 18:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1649,9 +1649,9 @@ _nenhum item encontrado_
   ```
   const state = ScrapeJobStateMachine.states[current]; if (!state) return false; return !!state.on[event];
   ```
-- **calculateIPCScore(company: CompanyData, criteria?: IPCHittingCriteria)** — `supabase/functions/_shared/domain/ipc/scoring.ts`
+- **calculateIPCScore(company: CompanyData, criteria?: IPCHittingCriteria | unknown,)** — `supabase/functions/_shared/domain/ipc/scoring.ts`
   ```
-  let score = 0; const sector = company.category || company.type; const location = company.address || company.city || ""; // 1. Criteria matching (Sectors & Locations) if (criteria) { if (sector && criteria.sectors?.some(s => sector.toLowerCase().includes(s.toLowerCase()))) { score += 30; } if (location && criteria.locations?.some(loc => location.toLowerCase().includes(loc.toLowerCase()))) { score += 20; } } else { // Default baseline if no config score = 50; } // 2. Data Enrichment signals if (co …
+  let score = 0; const sector = company.category || company.type; const location = company.address || company.city || ""; // Etapa 093: a tela grava `criteria` como lista de criterios; aqui ele e // traduzido para o objeto `{ sectors, locations }` que o calculo usa. const normalizado = normalizarCriterios(criteria); // 1. Criteria matching (Sectors & Locations) if (normalizado) { const { sectors, locations } = normalizado; if (sector && sectors?.some(s => sector.toLowerCase().includes(s.toLowerCas …
   ```
 - **shouldInjectChaos(taskId: string, rate = 0.01)** — `supabase/functions/_shared/web-scrape/chaos.ts`
   ```
@@ -2369,7 +2369,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1460 testes em 155 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1474 testes em 156 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2399,6 +2399,7 @@ _nenhum item encontrado_
 | `src/components/lux/lusha/SessionsPanel.test.tsx` | 14 | SessionsPanel (R36 server-side) · estado vazio original quando o backend retorna zero sem filtros · renderiza uma linha por sessão retornada pelo servidor · mostra badge  … |
 | `src/lib/sourceQualityReport.test.ts` | 14 | totalsForSource · soma linhas e recalcula taxas sobre os totais · retorna taxas nulas sem amostra · ignora linhas de outra fonte … |
 | `src/lib/__tests__/orgErrorHandler.test.ts` | 14 | handleOrgError → toast · dispara toast específico para INSERT sem org · dispara toast específico para UPDATE sem org · dispara toast específico para DELETE sem org … |
+| `supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts` | 14 | normalizarCriterios · traduz a lista da tela para sectors/locations · mantem o objeto legado como veio · devolve undefined quando nao ha configuracao … |
 | `src/hooks/__tests__/useRealtimeScrapeJobs.test.ts` | 13 | useRealtimeScrapeJobs · uses private channel name scoped to org id · applies organization_id filter for UPDATE events only · does not subscribe when user is null … |
 | `supabase/functions/_shared/__tests__/api-rate-limit.test.ts` | 13 | parseRateLimitDecision · aprova quando a RPC devolve allowed=true · bloqueia quando a RPC devolve allowed=false · marca indisponivel (e nao  … |
 | `supabase/functions/_shared/__tests__/leadcontact-client.test.ts` | 13 | assertLeadContactOk · deixa passar resposta sem code · deixa passar code 0 · deixa passar code 200 … |

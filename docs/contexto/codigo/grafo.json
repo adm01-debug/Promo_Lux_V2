@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 593,
- "arestas": 1942,
+ "nos": 594,
+ "arestas": 1944,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 6,
+  "total": 7,
   "maiores": [
    {
     "tamanho": 4,
@@ -211,6 +211,13 @@
     "arquivos": [
      "src/hooks/useDashboardData.ts",
      "src/lib/demoData.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts",
+     "supabase/functions/_shared/domain/ipc/scoring.ts"
     ]
    }
   ]

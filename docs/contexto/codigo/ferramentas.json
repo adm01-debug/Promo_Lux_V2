@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (735)",
+   "TypeScript (737)",
    "SQL (286)",
    "Markdown (88)",
    "JSON (38)",
@@ -842,6 +842,10 @@
     "arquivos": 3
    },
    {
+    "host": "x.com",
+    "arquivos": 3
+   },
+   {
     "host": "api.cnpja.com",
     "arquivos": 2
    },
@@ -883,10 +887,6 @@
    },
    {
     "host": "www.instagram.com",
-    "arquivos": 2
-   },
-   {
-    "host": "x.com",
     "arquivos": 2
    },
    {

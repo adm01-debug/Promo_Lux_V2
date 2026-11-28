@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0312acbea04e40b557e781d929f4e27e7f32b96f",
+  "sha": "a96dc98b72c1a1c106e28c123f2708bb0fe2c8c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-28 18:33 UTC",
-  "files_total": 1251,
-  "code_files": 1054,
-  "code_lines": 156813
+  "generated_at": "2026-11-28 18:48 UTC",
+  "files_total": 1253,
+  "code_files": 1056,
+  "code_lines": 157012
  },
  "version": "1.3.2",
- "facts_hash": "142b4fdf7a4aa0a2",
+ "facts_hash": "a7694ba61eca85ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,7 +254,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 411,
+   ".ts": 413,
    ".tsx": 324,
    ".sql": 286,
    ".mjs": 23,
@@ -34659,8 +34659,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 143,
-   "lines": 26159,
+   "files": 145,
+   "lines": 26358,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -34761,15 +34761,15 @@
     "safe-update.ts: updateContact",
     "schemas.ts: ScrapeJobConfigSchema, CreateScrapeJobSchema, ScoringCriteriaSchema, IPCConfigSchema",
     "scim-core.ts: SCIM_USER_SCHEMA, SCIM_LIST_SCHEMA, MemberRow, AuthUserInfo, normalizeScimPath, parseUserNameFilter",
-    "scrape-results-save.ts: SaveScrapeResultsOptions, SaveScrapeResultsOutcome, loadIpcCriteria, saveScrapeResults",
+    "scrape-results-save.ts: IPCCriteriaEntrada, SaveScrapeResultsOptions, SaveScrapeResultsOutcome, loadIpcCriteria, saveScrapeResults",
     "ssrf-guard.ts: isPrivateOrReservedIPv4, isPrivateOrReservedIPv6, isDisallowedHostLiteral, UrlSafetyVerdict, checkUrlSyncPart, assertSafeOutboundUrl",
     "tracing.ts: generateTraceId, generateSpanId, getTraceparent, createTraceparent, parseTraceparent",
     "tracking-links.ts: openTrackingUrl, clickTrackingUrl, applyEmailTracking",
     "tracking-signature.ts: signTrackingParams, verifyTrackingParams",
     "workflow-phases.ts: WORKFLOW_PHASES, WorkflowPhase, declaredPhases, phaseEnabled",
     "scrape-job-machine.ts: ScrapeJobStatus, ScrapeJobStateMachine, canTransitionScrapeJob, getNextScrapeJobStatus",
-    "scoring.ts: CompanyData, IPCHittingCriteria, calculateIPCScore",
-    "chaos.ts: shouldInjectChaos"
+    "normalizarCriterios.ts: normalizarCriterios",
+    "scoring.ts: CompanyData, IPCHittingCriteria, calculateIPCScore"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -34858,7 +34858,9 @@
     "supabase/functions/_shared/__tests__/web-scrape.test.ts",
     "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
     "supabase/functions/_shared/domain/scrape-job-machine.ts",
+    "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts",
     "supabase/functions/_shared/domain/ipc/scoring.ts",
+    "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
     "supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts",
     "supabase/functions/_shared/web-scrape/chaos.ts",
     "supabase/functions/_shared/web-scrape/heuristics.ts",
@@ -34868,9 +34870,7 @@
     "supabase/functions/ai-agent/index.ts",
     "supabase/functions/auth-rate-limit/index.ts",
     "supabase/functions/campaign-dispatch/index.ts",
-    "supabase/functions/circuit-breaker-alerts/index.ts",
-    "supabase/functions/cnpj-enrich/index.ts",
-    "supabase/functions/cnpj-enrich-worker/index.ts"
+    "supabase/functions/circuit-breaker-alerts/index.ts"
    ]
   },
   {
@@ -53372,8 +53372,8 @@
    {
     "file": "supabase/functions/_shared/domain/ipc/scoring.ts",
     "name": "calculateIPCScore",
-    "params": "company: CompanyData, criteria?: IPCHittingCriteria",
-    "body": "let score = 0; const sector = company.category || company.type; const location = company.address || company.city || \"\"; // 1. Criteria matching (Sectors & Locations) if (criteria) { if (sector && criteria.sectors?.some(s => sector.toLowerCase().includes(s.toLowerCase()))) { score += 30; } if (location && criteria.locations?.some(loc => location.toLowerCase().includes(loc.toLowerCase()))) { score += 20; } } else { // Default baseline if no config score = 50; } // 2. Data Enrichment signals if (co …"
+    "params": "company: CompanyData, criteria?: IPCHittingCriteria | unknown,",
+    "body": "let score = 0; const sector = company.category || company.type; const location = company.address || company.city || \"\"; // Etapa 093: a tela grava `criteria` como lista de criterios; aqui ele e // traduzido para o objeto `{ sectors, locations }` que o calculo usa. const normalizado = normalizarCriterios(criteria); // 1. Criteria matching (Sectors & Locations) if (normalizado) { const { sectors, locations } = normalizado; if (sector && sectors?.some(s => sector.toLowerCase().includes(s.toLowerCas …"
    },
    {
     "file": "supabase/functions/_shared/web-scrape/chaos.ts",
@@ -59762,6 +59762,62 @@
    {
     "file": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
     "name": "declarar so enrich mantem scrape e ipc_score desligados"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "normalizarCriterios"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "traduz a lista da tela para sectors/locations"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "mantem o objeto legado como veio"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "devolve undefined quando nao ha configuracao"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "aceita a lista embrulhada em { criteria }"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "aceita JSON em texto"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "tolera criterio de tags com valor unico em texto"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "calculateIPCScore no formato real da tela (etapa 094)"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "da os 30 pontos de setor para empresa do segmento configurado"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "soma setor (30) e local (20) quando os dois batem"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "passa de 50 com sinais de enriquecimento — o teto antigo deixava de existir"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "setor sozinho ja vale mais que qualquer empresa conseguia antes (teto era 50)"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "empresa completa cruza o limite de qualificacao de 60"
+   },
+   {
+    "file": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+    "name": "nao pontua setor fora da lista"
    },
    {
     "file": "supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts",
@@ -97761,8 +97817,9 @@
   },
   "supabase/functions/_shared/scrape-results-save.ts": {
    "path": "supabase/functions/_shared/scrape-results-save.ts",
-   "lines": 172,
+   "lines": 186,
    "exports": [
+    "type IPCCriteriaEntrada",
     "interface SaveScrapeResultsOptions",
     "interface SaveScrapeResultsOutcome",
     "function loadIpcCriteria",
@@ -98573,9 +98630,16 @@
     }
    ]
   },
+  "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": {
+   "path": "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts",
+   "lines": 83,
+   "exports": [
+    "function normalizarCriterios"
+   ]
+  },
   "supabase/functions/_shared/domain/ipc/scoring.ts": {
    "path": "supabase/functions/_shared/domain/ipc/scoring.ts",
-   "lines": 58,
+   "lines": 67,
    "exports": [
     "interface CompanyData",
     "interface IPCHittingCriteria",
@@ -98584,9 +98648,30 @@
    "calc_fns": [
     {
      "name": "calculateIPCScore",
-     "params": "company: CompanyData, criteria?: IPCHittingCriteria",
-     "body": "let score = 0; const sector = company.category || company.type; const location = company.address || company.city || \"\"; // 1. Criteria matching (Sectors & Locations) if (criteria) { if (sector && criteria.sectors?.some(s => sector.toLowerCase().includes(s.toLowerCase()))) { score += 30; } if (location && criteria.locations?.some(loc => location.toLowerCase().includes(loc.toLowerCase()))) { score += 20; } } else { // Default baseline if no config score = 50; } // 2. Data Enrichment signals if (co …"
+     "params": "company: CompanyData, criteria?: IPCHittingCriteria | unknown,",
+     "body": "let score = 0; const sector = company.category || company.type; const location = company.address || company.city || \"\"; // Etapa 093: a tela grava `criteria` como lista de criterios; aqui ele e // traduzido para o objeto `{ sectors, locations }` que o calculo usa. const normalizado = normalizarCriterios(criteria); // 1. Criteria matching (Sectors & Locations) if (normalizado) { const { sectors, locations } = normalizado; if (sector && sectors?.some(s => sector.toLowerCase().includes(s.toLowerCas …"
     }
+   ]
+  },
+  "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts": {
+   "path": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+   "lines": 93,
+   "is_test": true,
+   "tests": [
+    "normalizarCriterios",
+    "traduz a lista da tela para sectors/locations",
+    "mantem o objeto legado como veio",
+    "devolve undefined quando nao ha configuracao",
+    "aceita a lista embrulhada em { criteria }",
+    "aceita JSON em texto",
+    "tolera criterio de tags com valor unico em texto",
+    "calculateIPCScore no formato real da tela (etapa 094)",
+    "da os 30 pontos de setor para empresa do segmento configurado",
+    "soma setor (30) e local (20) quando os dois batem",
+    "passa de 50 com sinais de enriquecimento — o teto antigo deixava de existir",
+    "setor sozinho ja vale mais que qualquer empresa conseguia antes (teto era 50)",
+    "empresa completa cruza o limite de qualificacao de 60",
+    "nao pontua setor fora da lista"
    ]
   },
   "supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts": {
@@ -105804,10 +105889,24 @@
   }
  },
  "git": {
-  "sha": "0312acbea04e40b557e781d929f4e27e7f32b96f",
+  "sha": "a96dc98b72c1a1c106e28c123f2708bb0fe2c8c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a96dc98",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix(pontuação): cálculo passa a ler o formato que a tela grava (etapas 093/094) (#287)",
+    "files": [
+     "docs/ESTADO_ATUAL.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+     "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts",
+     "supabase/functions/_shared/domain/ipc/scoring.ts",
+     "supabase/functions/_shared/scrape-results-save.ts"
+    ]
+   },
    {
     "sha": "0312acb",
     "date": "2026-11-28",
@@ -106161,21 +106260,6 @@
      "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
      "src/pages/Monitoring.tsx"
     ]
-   },
-   {
-    "sha": "068b4ca",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix(interface): distingue falha de vazio nos paineis de caos, detalhe de tarefa, funil, rastreio de campanha e paleta (etapas 222-225) (#240)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/CommandPalette.tsx",
-     "src/components/lux/EnrichmentFunnel.tsx",
-     "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
-     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
-     "src/components/lux/monitoring/JobDetailsSheet.tsx",
-     "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -106196,15 +106280,15 @@
     3
    ],
    [
+    "supabase/functions/_shared/scrape-results-save.ts",
+    2
+   ],
+   [
     "docs/GAPS-ENTERPRISE.md",
     2
    ],
    [
     "src/components/lux/monitoring/AuditTrailPanel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
     2
    ],
    [
@@ -106248,15 +106332,15 @@
     2
    ],
    [
-    "docs/qa/06-VARREDURA-POLITICAS.md",
+    "docs/ESTADO_ATUAL.md",
     1
    ],
    [
-    "scripts/sql/check-dsar-erasure.sql",
+    "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql",
+    "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts",
     1
    ]
   ]

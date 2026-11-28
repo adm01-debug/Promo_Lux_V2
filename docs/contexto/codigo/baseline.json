@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0312acbea04e40b557e781d929f4e27e7f32b96f",
+  "commit": "a96dc98b72c1a1c106e28c123f2708bb0fe2c8c5",
   "branch": "main",
-  "data_commit": "2026-11-28T15:14:47-03:00",
+  "data_commit": "2026-11-28T15:39:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a96dc98",
+    "data": "2026-11-28",
+    "assunto": "fix(pontuação): cálculo passa a ler o formato que a tela grava (etapas 093/094) (#287)"
+   },
    {
     "sha": "0312acb",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "c5a45b8",
     "data": "2026-11-26",
     "assunto": "fix(seguranca): sonda de saude publica minima e diagnostico so com credencial (etapa 035) (#250)"
-   },
-   {
-    "sha": "d7ef793",
-    "data": "2026-11-26",
-    "assunto": "fix(raspagem): grava os resultados no caminho de contingencia (etapa 051) (#259)"
    }
   ],
-  "arquivos_mudados_7d": 412,
+  "arquivos_mudados_7d": 407,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 38
+    "mudancas": 39
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 34
    },
    {
     "pasta": "src/integrations/supabase",
     "mudancas": 32
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 30
    },
    {
     "pasta": "package.json",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "package.json",
@@ -258,12 +258,12 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "arquivo": "docs/ESTADO_ATUAL.md",
     "mudancas": 6
    },
    {
-    "arquivo": "docs/ESTADO_ATUAL.md",
-    "mudancas": 5
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/agentes/lovable-deploy.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 213
+    "commits": 214
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1230,
-  "arquivos_codigo": 764,
-  "linhas_codigo": 133001,
+  "arquivos_total": 1232,
+  "arquivos_codigo": 766,
+  "linhas_codigo": 133200,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 279,
   "cron_jobs": 44,
-  "testes": 171,
+  "testes": 172,
   "workflows": 11,
   "scripts": 61,
   "docs_md": 88
@@ -595,8 +595,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 143,
-   "linhas": 26159
+   "arquivos": 145,
+   "linhas": 26358
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -827,7 +827,7 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL"
   ],
-  "ciclos_de_import": 6,
+  "ciclos_de_import": 7,
   "possiveis_segredos_no_codigo": [
    "supabase/functions/_shared/__tests__/lusha-client.test.ts:33",
    "supabase/functions/_shared/__tests__/lusha-client.test.ts:36"

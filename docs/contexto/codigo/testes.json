@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 171,
+ "total": 172,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 149
+  "unit": 150
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 124
+   "arquivos": 125
   },
   {
    "padrao": "e2e/",
@@ -1576,6 +1576,16 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [
+    "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts",
+    "supabase/functions/_shared/domain/ipc/scoring.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts",
    "tipo": "unit",
    "linhas": 103,
@@ -1767,7 +1777,8 @@
   "supabase/functions/_shared/company-domain.ts": 1,
   "supabase/functions/_shared/cron-auth.ts": 1,
   "supabase/functions/_shared/dns-guard.ts": 1,
-  "supabase/functions/_shared/domain/ipc/scoring.ts": 1,
+  "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": 1,
+  "supabase/functions/_shared/domain/ipc/scoring.ts": 2,
   "supabase/functions/_shared/gmaps-mapper.ts": 2,
   "supabase/functions/_shared/hiker-client.ts": 2,
   "supabase/functions/_shared/instagram-config-hash.ts": 1,
