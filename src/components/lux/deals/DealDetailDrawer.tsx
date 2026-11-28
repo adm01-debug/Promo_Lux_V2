@@ -12,6 +12,8 @@ import { ptBR } from "date-fns/locale";
 import { useDeals, useDealActivities, useDealStages, type Deal, type DealActivity } from "@/hooks/useDeals";
 import { useLostReasons } from "@/hooks/useLostReasons";
 import { useConfirm } from "@/hooks/confirm-context";
+import { checkStageTransition } from "@/lib/deal-stages";
+import { toast } from "sonner";
 import { DealTasksPanel } from "./DealTasksPanel";
 import { useMutation } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -93,7 +95,14 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
           </div>
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground">Estágio</label>
-            <Select value={deal.stage_id} onValueChange={(v) => updateDeal.mutate({ id: deal.id, stage_id: v, version: deal.version })}>
+            <Select value={deal.stage_id} onValueChange={(v) => {
+              const check = checkStageTransition(stages, deal.stage_id, v);
+              if (!check.allowed) {
+                toast.error(check.reason ?? "Movimentação não permitida.");
+                return;
+              }
+              updateDeal.mutate({ id: deal.id, stage_id: v, version: deal.version });
+            }}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 {stages.map((s) => <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>)}
