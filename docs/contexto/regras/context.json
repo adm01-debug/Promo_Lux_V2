@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "e6143c258ea319a8ec7fefd4828c0d71a3681432",
+  "sha": "0312acbea04e40b557e781d929f4e27e7f32b96f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-28 17:57 UTC",
-  "files_total": 1250,
+  "generated_at": "2026-11-28 18:33 UTC",
+  "files_total": 1251,
   "code_files": 1054,
   "code_lines": 156813
  },
@@ -105804,10 +105804,20 @@
   }
  },
  "git": {
-  "sha": "e6143c258ea319a8ec7fefd4828c0d71a3681432",
+  "sha": "0312acbea04e40b557e781d929f4e27e7f32b96f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "0312acb",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore(docs): varredura de políticas por papel (etapas 020 e 023) (#285)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/06-VARREDURA-POLITICAS.md"
+    ]
+   },
    {
     "sha": "e6143c2",
     "date": "2026-11-28",
@@ -106166,31 +106176,12 @@
      "src/components/lux/monitoring/JobDetailsSheet.tsx",
      "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx"
     ]
-   },
-   {
-    "sha": "44f05b1",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix(interface): paineis de monitoramento distinguem falha de vazio (etapas 217-221) (#239)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/monitoring/MonitoringView.tsx",
-     "src/components/lux/monitoring/MultiQueueResilienceCard.tsx",
-     "src/components/lux/monitoring/QaHistoryPanel.tsx",
-     "src/components/lux/monitoring/SlaCompliancePanel.tsx",
-     "src/components/lux/monitoring/SlaTrendChart.tsx",
-     "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     17
-   ],
-   [
-    "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
-    3
    ],
    [
     "src/components/lux/ScrapeResultsView.tsx",
@@ -106210,6 +106201,10 @@
    ],
    [
     "src/components/lux/monitoring/AuditTrailPanel.tsx",
+    2
+   ],
+   [
+    "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
     2
    ],
    [
@@ -106253,15 +106248,15 @@
     2
    ],
    [
+    "docs/qa/06-VARREDURA-POLITICAS.md",
+    1
+   ],
+   [
     "scripts/sql/check-dsar-erasure.sql",
     1
    ],
    [
     "supabase/migrations/20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql",
-    1
-   ],
-   [
-    "scripts/sql/check-chave-hubspot.sql",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e6143c258ea319a8ec7fefd4828c0d71a3681432",
+  "commit": "0312acbea04e40b557e781d929f4e27e7f32b96f",
   "branch": "main",
-  "data_commit": "2026-11-28T14:52:48-03:00",
+  "data_commit": "2026-11-28T15:14:47-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "0312acb",
+    "data": "2026-11-28",
+    "assunto": "chore(docs): varredura de políticas por papel (etapas 020 e 023) (#285)"
+   },
    {
     "sha": "e6143c2",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "d7ef793",
     "data": "2026-11-26",
     "assunto": "fix(raspagem): grava os resultados no caminho de contingencia (etapa 051) (#259)"
-   },
-   {
-    "sha": "735410e",
-    "data": "2026-11-26",
-    "assunto": "test(mcp): trava o emissor de autenticacao no projeto oficial (#257)"
    }
   ],
-  "arquivos_mudados_7d": 411,
+  "arquivos_mudados_7d": 412,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 212
+    "commits": 213
    },
    {
     "autor": "dependabot[bot]",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1229,
+  "arquivos_total": 1230,
   "arquivos_codigo": 764,
   "linhas_codigo": 133001,
   "rotas": 12,
@@ -327,7 +327,7 @@
   "testes": 171,
   "workflows": 11,
   "scripts": 61,
-  "docs_md": 87
+  "docs_md": 88
  },
  "por_pasta": {
   "commitlint.config.cjs": {
