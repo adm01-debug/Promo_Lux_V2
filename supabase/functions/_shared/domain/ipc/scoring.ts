@@ -1,4 +1,5 @@
 import { z } from "https://esm.sh/zod@3.23.8";
+import { normalizarCriterios } from "./normalizarCriterios.ts";
 
 export interface CompanyData {
   category?: string;
@@ -21,18 +22,26 @@ export interface IPCHittingCriteria {
  * Pure function to calculate IPC score based on company data and criteria.
  * Returns a score between 0 and 100.
  */
-export function calculateIPCScore(company: CompanyData, criteria?: IPCHittingCriteria): number {
+export function calculateIPCScore(
+  company: CompanyData,
+  criteria?: IPCHittingCriteria | unknown,
+): number {
   let score = 0;
-  
+
   const sector = company.category || company.type;
   const location = company.address || company.city || "";
-  
+
+  // Etapa 093: a tela grava `criteria` como lista de criterios; aqui ele e
+  // traduzido para o objeto `{ sectors, locations }` que o calculo usa.
+  const normalizado = normalizarCriterios(criteria);
+
   // 1. Criteria matching (Sectors & Locations)
-  if (criteria) {
-    if (sector && criteria.sectors?.some(s => sector.toLowerCase().includes(s.toLowerCase()))) {
+  if (normalizado) {
+    const { sectors, locations } = normalizado;
+    if (sector && sectors?.some(s => sector.toLowerCase().includes(s.toLowerCase()))) {
       score += 30;
     }
-    if (location && criteria.locations?.some(loc => location.toLowerCase().includes(loc.toLowerCase()))) {
+    if (location && locations?.some(loc => location.toLowerCase().includes(loc.toLowerCase()))) {
       score += 20;
     }
   } else {
