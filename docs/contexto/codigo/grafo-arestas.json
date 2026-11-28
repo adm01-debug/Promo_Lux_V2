@@ -238,6 +238,7 @@
    "src/components/ui/tooltip.tsx",
    "src/contexts/active-org-context.ts",
    "src/contexts/demo-context.ts",
+   "src/hooks/confirm-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/usePersistedFilters.ts",
@@ -1390,6 +1391,7 @@
   "src/components/lux/monitoring/MonitoringView.tsx": [
    "src/components/lux/DataError.tsx",
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useApiLatency.ts",
    "src/hooks/useAuditTrail.ts",

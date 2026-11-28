@@ -1480,6 +1480,7 @@
     "useCnpjEnrich",
     "useCompanyDetails",
     "useCompanyReviews",
+    "useConfirm",
     "useContext",
     "useCreateInvite",
     "useCreateOrganization",
@@ -1514,6 +1515,7 @@
     "useCnpjEnrich",
     "useCompanyDetails",
     "useCompanyReviews",
+    "useConfirm",
     "useCreateInvite",
     "useCreateOrganization",
     "useDashboardStats",
@@ -1569,7 +1571,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "id": "dashboard",

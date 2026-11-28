@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d49fa30cdfabb1b5d23b40f144240c7639b578e9",
+  "sha": "305e96bc46d1c0f83cbd83b5bb68879df14f9c25",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-28 21:51 UTC",
+  "generated_at": "2026-11-28 22:26 UTC",
   "files_total": 1257,
   "code_files": 1059,
-  "code_lines": 157479
+  "code_lines": 157503
  },
  "version": "1.3.2",
- "facts_hash": "24cafb526a67c2a7",
+ "facts_hash": "74d22113b619e54a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -33893,7 +33893,7 @@
   {
    "module": "src/components",
    "files": 327,
-   "lines": 55143,
+   "lines": 55167,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -83507,7 +83507,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 414,
+   "lines": 423,
    "exports": [
     "const CompaniesView"
    ],
@@ -85047,7 +85047,7 @@
   },
   "src/components/lux/__tests__/CompaniesView.test.tsx": {
    "path": "src/components/lux/__tests__/CompaniesView.test.tsx",
-   "lines": 88,
+   "lines": 91,
    "is_test": true,
    "tests": [
     "CompaniesView — P0 Mobile Actions & P1 Score Tooltip",
@@ -85061,7 +85061,7 @@
   },
   "src/components/lux/__tests__/CompaniesViewDelete.test.tsx": {
    "path": "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
-   "lines": 163,
+   "lines": 169,
    "is_test": true,
    "calc_fns": [
     {
@@ -87766,7 +87766,7 @@
   },
   "src/components/lux/monitoring/MonitoringView.tsx": {
    "path": "src/components/lux/monitoring/MonitoringView.tsx",
-   "lines": 369,
+   "lines": 375,
    "exports": [
     "const MonitoringView"
    ],
@@ -106029,10 +106029,24 @@
   }
  },
  "git": {
-  "sha": "d49fa30cdfabb1b5d23b40f144240c7639b578e9",
+  "sha": "305e96bc46d1c0f83cbd83b5bb68879df14f9c25",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "305e96b",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix(interface): confirma exclusao em lote, remove aviso de mapa e varre textos de obra (etapas 263, 265-266) (#304)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/__tests__/CompaniesView.test.tsx",
+     "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
+     "src/components/lux/monitoring/MonitoringView.tsx",
+     "src/components/lux/settings/RLSDiscoveryView.tsx"
+    ]
+   },
    {
     "sha": "d49fa30",
     "date": "2026-11-28",
@@ -106392,21 +106406,6 @@
      "docs/qa/05-PROGRESSO.md",
      "supabase/functions/health/index.ts"
     ]
-   },
-   {
-    "sha": "d7ef793",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(raspagem): grava os resultados no caminho de contingencia (etapa 051) (#259)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
-     "supabase/functions/_shared/scrape-results-save.ts",
-     "supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts",
-     "supabase/functions/gmaps-proxy/index.ts",
-     "supabase/functions/scrape-queue-worker/index.ts",
-     "vitest.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -106423,15 +106422,7 @@
     3
    ],
    [
-    "supabase/functions/gmaps-proxy/index.ts",
-    3
-   ],
-   [
     ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "supabase/functions/_shared/scrape-results-save.ts",
     2
    ],
    [
@@ -106444,10 +106435,6 @@
    ],
    [
     "supabase/config.toml",
-    2
-   ],
-   [
-    "vitest.config.ts",
     2
    ],
    [
@@ -106467,6 +106454,30 @@
     2
    ],
    [
+    "supabase/functions/gmaps-proxy/index.ts",
+    2
+   ],
+   [
+    "src/components/lux/CompaniesView.tsx",
+    1
+   ],
+   [
+    "src/components/lux/__tests__/CompaniesView.test.tsx",
+    1
+   ],
+   [
+    "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
+    1
+   ],
+   [
+    "src/components/lux/monitoring/MonitoringView.tsx",
+    1
+   ],
+   [
+    "src/components/lux/settings/RLSDiscoveryView.tsx",
+    1
+   ],
+   [
     ".github/workflows/contexto.yml",
     1
    ],
@@ -106476,18 +106487,6 @@
    ],
    [
     "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql",
-    1
-   ],
-   [
-    "src/components/lux/ICPConfigView.tsx",
-    1
-   ],
-   [
-    "src/components/lux/WorkflowsView.tsx",
-    1
-   ],
-   [
-    "src/lib/api/workflows.ts",
     1
    ]
   ]

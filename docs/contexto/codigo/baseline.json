@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d49fa30cdfabb1b5d23b40f144240c7639b578e9",
+  "commit": "305e96bc46d1c0f83cbd83b5bb68879df14f9c25",
   "branch": "main",
-  "data_commit": "2026-11-28T18:50:05-03:00",
+  "data_commit": "2026-11-28T19:25:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "305e96b",
+    "data": "2026-11-28",
+    "assunto": "fix(interface): confirma exclusao em lote, remove aviso de mapa e varre textos de obra (etapas 263, 265-266) (#304)"
+   },
    {
     "sha": "d49fa30",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "f2a4df6",
     "data": "2026-11-26",
     "assunto": "fix(supressao): so o descadastro ativo bloqueia envio (etapa 048) (#258)"
-   },
-   {
-    "sha": "e739571",
-    "data": "2026-11-26",
-    "assunto": "fix(api-publica): limite de uso passa a falhar fechado (etapa 038) (#252)"
    }
   ],
-  "arquivos_mudados_7d": 395,
+  "arquivos_mudados_7d": 397,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 181
+    "mudancas": 186
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 218
+    "commits": 219
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1236,
   "arquivos_codigo": 768,
-  "linhas_codigo": 133605,
+  "linhas_codigo": 133629,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 327,
-   "linhas": 55143
+   "linhas": 55167
   },
   "src/contexts": {
    "arquivos": 9,

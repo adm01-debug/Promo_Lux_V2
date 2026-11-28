@@ -777,11 +777,12 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 414,
+   "linhas": 423,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useCan",
+    "useConfirm",
     "useDemo",
     "useToast"
    ],
@@ -2100,7 +2101,7 @@
     "MonitoringView"
    ],
    "export_default": null,
-   "linhas": 369,
+   "linhas": 375,
    "dominio": "components/lux",
    "hooks_locais": [
     "useApiLatency",
@@ -3609,7 +3610,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 143,
+   "usado_por": 144,
    "orfao": false
   },
   {
