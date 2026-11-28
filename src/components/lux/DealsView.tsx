@@ -18,6 +18,8 @@ import { LostReasonsDialog } from "./deals/LostReasonsDialog";
 import { DealDetailDrawer } from "./deals/DealDetailDrawer";
 import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
 import { groupByCurrency, formatCurrencyTotals } from "@/lib/money";
+import { checkStageTransition } from "@/lib/deal-stages";
+import { toast } from "sonner";
 
 export function DealsView() {
   useTaskReminders();
@@ -81,6 +83,12 @@ export function DealsView() {
       if (overDeal) targetStageId = overDeal.stage_id;
     }
     if (!targetStageId || targetStageId === dragged.stage_id) return;
+
+    const check = checkStageTransition(stages, dragged.stage_id, targetStageId);
+    if (!check.allowed) {
+      toast.error(check.reason ?? "Movimentação não permitida.");
+      return;
+    }
 
     updateDeal.mutate({ id: dragged.id, stage_id: targetStageId, version: dragged.version });
   };
