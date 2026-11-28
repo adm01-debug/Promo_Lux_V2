@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useActiveOrganization } from "@/contexts/active-org-context";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,6 +37,7 @@ function extractError(err: unknown): string {
 }
 
 export function InstagramEnqueuePanel() {
+  const { activeOrgId } = useActiveOrganization();
   const qc = useQueryClient();
   const [targetType, setTargetType] = useState<TargetType>("profile");
   const [targetValue, setTargetValue] = useState("");
@@ -59,7 +61,14 @@ export function InstagramEnqueuePanel() {
       if (!value) throw new Error("Informe o alvo da coleta.");
       const parsedLimit = Math.max(1, Math.min(200, Number(limit) || 50));
       const { data, error } = await supabase.functions.invoke<EnqueueResponse>("instagram-enqueue", {
-        body: { target_type: targetType, target_value: value, params: { limit: parsedLimit } },
+        // Sem organization_id o backend usa a primeira organizacao do usuario e a
+        // coleta e cobrada da conta errada.
+        body: {
+          target_type: targetType,
+          target_value: value,
+          params: { limit: parsedLimit },
+          ...(activeOrgId ? { organization_id: activeOrgId } : {}),
+        },
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
