@@ -1,12 +1,13 @@
 import { memo } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { DataError } from "@/components/lux/DataError";
 import {
   Activity,
   Database,
-  Server,
+  Globe,
   ShieldCheck,
   Zap,
   Clock,
@@ -36,7 +37,7 @@ import { DEFAULT_AUDIT_FILTERS, useAuditTrail } from "@/hooks/useAuditTrail";
 type Severity = "ok" | "warning" | "critical";
 
 /** Pior estado entre as fontes. `unknown` fica acima de `operational`:
- * sem dado nunca conta como saudável. */
+ * sem dado nunca conta como saudÃƒÂ¡vel. */
 const RANK: Record<ComponentState, number> = { outage: 3, degraded: 2, unknown: 1, operational: 0 };
 
 const worstState = (current: ComponentState, next: ComponentState): ComponentState =>
@@ -57,7 +58,7 @@ const STATE_BADGE: Record<ComponentState, string> = {
 
 const STATE_HEADLINE: Record<ComponentState, string> = {
   operational: "Sistemas Operacionais",
-  degraded: "Atenção Requerida",
+  degraded: "AtenÃƒÂ§ÃƒÂ£o Requerida",
   outage: "Falha Detectada",
   unknown: "Sem dados",
 };
@@ -136,7 +137,7 @@ export const MonitoringView = memo(() => {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card className="glass shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Latência de API (p95)</CardTitle>
+            <CardTitle className="text-sm font-medium">LatÃƒÂªncia de API (p95)</CardTitle>
             <Zap className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
@@ -144,7 +145,7 @@ export const MonitoringView = memo(() => {
             <p className="text-xs text-muted-foreground">
               {worstLatency
                 ? `Pior rota: ${worstLatency.path} em 24 h`
-                : "Nenhuma requisição registrada em 24 h"}
+                : "Nenhuma requisiÃƒÂ§ÃƒÂ£o registrada em 24 h"}
             </p>
           </CardContent>
         </Card>
@@ -157,8 +158,8 @@ export const MonitoringView = memo(() => {
             <div className="text-2xl font-bold">{fmtPct(uptimePct)}</div>
             <p className="text-xs text-muted-foreground">
               {uptimeWithData.length > 0
-                ? `Últimos 30 dias (${uptimeWithData.length} dia(s) com evento) · Meta: 99,9%`
-                : "Nenhum evento de disponibilidade em 30 dias · Meta: 99,9%"}
+                ? `ÃƒÅ¡ltimos 30 dias (${uptimeWithData.length} dia(s) com evento) Ã‚Â· Meta: 99,9%`
+                : "Nenhum evento de disponibilidade em 30 dias Ã‚Â· Meta: 99,9%"}
             </p>
           </CardContent>
         </Card>
@@ -171,8 +172,8 @@ export const MonitoringView = memo(() => {
             <div className="text-2xl font-bold">{loadingLatency ? "..." : fmtPct(errorRate)}</div>
             <p className="text-xs text-muted-foreground">
               {totalRequests > 0
-                ? `${totalErrors} erro(s) em ${totalRequests} requisição(ões) nas últimas 24 h`
-                : "Nenhuma requisição registrada em 24 h"}
+                ? `${totalErrors} erro(s) em ${totalRequests} requisiÃƒÂ§ÃƒÂ£o(ÃƒÂµes) nas ÃƒÂºltimas 24 h`
+                : "Nenhuma requisiÃƒÂ§ÃƒÂ£o registrada em 24 h"}
             </p>
           </CardContent>
         </Card>
@@ -185,8 +186,8 @@ export const MonitoringView = memo(() => {
             <div className="text-2xl font-bold">{loadingDb ? "..." : fmtPct(dbSnapshot?.connection_pct, 1)}</div>
             <p className="text-xs text-muted-foreground">
               {dbSnapshot
-                ? `Conexões (${dbSnapshot.active_connections}/${dbSnapshot.max_connections}) · Cache ${dbSnapshot.cache_hit_ratio}%`
-                : "Nenhuma medição do banco registrada"}
+                ? `ConexÃƒÂµes (${dbSnapshot.active_connections}/${dbSnapshot.max_connections}) Ã‚Â· Cache ${dbSnapshot.cache_hit_ratio}%`
+                : "Nenhuma mediÃƒÂ§ÃƒÂ£o do banco registrada"}
             </p>
           </CardContent>
         </Card>
@@ -197,13 +198,13 @@ export const MonitoringView = memo(() => {
           <CardHeader>
             <div className="flex items-center gap-2">
               <BarChart3 className="h-4 w-4 text-primary" />
-              <CardTitle>Performance de Requisições (ms)</CardTitle>
+              <CardTitle>Performance de RequisiÃƒÂ§ÃƒÂµes (ms)</CardTitle>
             </div>
-            <CardDescription>Latência p50 vs p95 nas últimas 24 h</CardDescription>
+            <CardDescription>LatÃƒÂªncia p50 vs p95 nas ÃƒÂºltimas 24 h</CardDescription>
           </CardHeader>
           <CardContent className="h-[300px]">
             {performanceData.length === 0 ? (
-              <EmptyPanel text="Sem dados de latência nas últimas 24 h." />
+              <EmptyPanel text="Sem dados de latÃƒÂªncia nas ÃƒÂºltimas 24 h." />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={performanceData}>
@@ -231,9 +232,9 @@ export const MonitoringView = memo(() => {
           <CardHeader>
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-primary" />
-              <CardTitle>Últimos Logs de Auditoria</CardTitle>
+              <CardTitle>ÃƒÅ¡ltimos Logs de Auditoria</CardTitle>
             </div>
-            <CardDescription>Ações críticas rastreadas pelo sistema de Distributed Tracing</CardDescription>
+            <CardDescription>AÃƒÂ§ÃƒÂµes crÃƒÂ­ticas rastreadas pelo sistema de Distributed Tracing</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -256,7 +257,7 @@ export const MonitoringView = memo(() => {
                     <p className="text-sm font-medium truncate">{log.action}</p>
                     <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
                       <span>{new Date(log.created_at).toLocaleString("pt-BR")}</span>
-                      <span>•</span>
+                      <span>Ã¢â‚¬Â¢</span>
                       <span className="font-mono">{log.actor?.full_name || "sistema"}</span>
                     </div>
                   </div>
@@ -264,7 +265,7 @@ export const MonitoringView = memo(() => {
                 </div>
               ))}
               {auditLogs.length === 0 && !loadingAudit && !auditFailed && (
-                <EmptyPanel text="Nenhum log crítico registrado recentemente." />
+                <EmptyPanel text="Nenhum log crÃƒÂ­tico registrado recentemente." />
               )}
             </div>
           </CardContent>
@@ -288,7 +289,7 @@ export const MonitoringView = memo(() => {
                 <HealthItem
                   name="Fila morta (DLQ)"
                   state={dlq ? fromSeverity(dlqState) : "unknown"}
-                  detail={dlq ? `${dlq.pending_items} item(ns) · mais antigo ${Math.round(dlq.oldest_pending_age_secs / 60)} min` : fmtMs(null)}
+                  detail={dlq ? `${dlq.pending_items} item(ns) Ã‚Â· mais antigo ${Math.round(dlq.oldest_pending_age_secs / 60)} min` : fmtMs(null)}
                 />
                 {dbAlerts.length > 0 ? (
                   dbAlerts.map((alert) => (
@@ -300,7 +301,7 @@ export const MonitoringView = memo(() => {
                     />
                   ))
                 ) : (
-                  <HealthItem name="Banco de dados" state="unknown" detail="Nenhuma medição registrada" />
+                  <HealthItem name="Banco de dados" state="unknown" detail="Nenhuma mediÃƒÂ§ÃƒÂ£o registrada" />
                 )}
               </>
             )}
@@ -309,12 +310,17 @@ export const MonitoringView = memo(() => {
 
         <Card className="glass shadow-sm md:col-span-2">
           <CardHeader>
-            <CardTitle className="text-sm font-medium">Distribuição Geográfica de Tráfego</CardTitle>
+            <CardTitle className="text-sm font-medium">DistribuiÃƒÂ§ÃƒÂ£o GeogrÃƒÂ¡fica de TrÃƒÂ¡fego</CardTitle>
           </CardHeader>
-          <CardContent className="flex items-center justify-center h-[180px] bg-secondary/20 rounded-lg border border-dashed border-border">
+          <CardContent className="flex items-center justify-center h-[180px] bg-secondary/20 rounded-lg border border-border">
             <div className="text-center">
-              <Server className="h-8 w-8 text-muted-foreground mx-auto mb-2 opacity-20" />
-              <p className="text-xs text-muted-foreground italic">Visualização de mapa geográfico em desenvolvimento</p>
+              <Globe className="h-8 w-8 text-muted-foreground mx-auto mb-2 opacity-40" />
+              <p className="text-xs text-muted-foreground mb-3">
+                A distribuiÃƒÂ§ÃƒÂ£o geogrÃƒÂ¡fica das empresas estÃƒÂ¡ disponÃƒÂ­vel no mapa.
+              </p>
+              <Button asChild size="sm" variant="outline">
+                <a href="?view=map">Abrir mapa de empresas</a>
+              </Button>
             </div>
           </CardContent>
         </Card>
