@@ -17,6 +17,7 @@ type ReaperRun = {
   instagram_dead: number;
   scrape_dead: number;
   web_dead: number;
+  webhook_failed: number;
 };
 
 type Settings = {
@@ -66,7 +67,7 @@ Deno.serve(async (req) => {
 
     const { data: runsRaw } = await supa
       .from("qa_reaper_runs")
-      .select("ran_at, instagram_dead, scrape_dead, web_dead")
+      .select("ran_at, instagram_dead, scrape_dead, web_dead, webhook_failed")
       .order("ran_at", { ascending: false })
       .limit(Math.max(s.consecutive, 1));
 
@@ -83,7 +84,10 @@ Deno.serve(async (req) => {
       enoughRuns &&
       runs.every(
         (r) =>
-          (r.instagram_dead ?? 0) + (r.scrape_dead ?? 0) + (r.web_dead ?? 0) >=
+          (r.instagram_dead ?? 0) +
+            (r.scrape_dead ?? 0) +
+            (r.web_dead ?? 0) +
+            (r.webhook_failed ?? 0) >=
           s.min_dead_per_run,
       );
 
@@ -95,6 +99,7 @@ Deno.serve(async (req) => {
         instagram_dead: number;
         scrape_dead: number;
         web_dead: number;
+        webhook_failed: number;
         details: Record<string, unknown>;
       },
     ) {
@@ -119,6 +124,7 @@ Deno.serve(async (req) => {
         instagram_dead: payload.instagram_dead,
         scrape_dead: payload.scrape_dead,
         web_dead: payload.web_dead,
+        webhook_failed: payload.webhook_failed,
         consecutive: s.consecutive,
         last_run_at: lastRunAt,
         details: payload.details,
@@ -140,7 +146,7 @@ Deno.serve(async (req) => {
           : "Reaper sem execução recente";
       const message =
         reason === "dead_detected"
-          ? `As últimas ${s.consecutive} execuções do reaper enviaram tarefas para a DLQ (IG=${payload.instagram_dead}, scrape=${payload.scrape_dead}, web=${payload.web_dead}).`
+          ? `As últimas ${s.consecutive} execuções do reaper enviaram tarefas para a DLQ (IG=${payload.instagram_dead}, scrape=${payload.scrape_dead}, web=${payload.web_dead}, webhooks=${payload.webhook_failed}).`
           : `O reaper não executa há mais de ${s.no_run_hours}h (última: ${lastRunAt ?? "nunca"}).`;
 
       for (const user_id of uniqueUsers) {
@@ -155,6 +161,7 @@ Deno.serve(async (req) => {
             instagram_dead: payload.instagram_dead,
             scrape_dead: payload.scrape_dead,
             web_dead: payload.web_dead,
+            webhook_failed: payload.webhook_failed,
             last_run_at: lastRunAt,
           },
         });
@@ -167,16 +174,19 @@ Deno.serve(async (req) => {
         instagram_dead: 0,
         scrape_dead: 0,
         web_dead: 0,
+        webhook_failed: 0,
         details: { no_run_hours: s.no_run_hours, last_run_at: lastRunAt },
       });
     } else if (allBreach) {
       const ig = runs.reduce((a, r) => a + (r.instagram_dead ?? 0), 0);
       const sc = runs.reduce((a, r) => a + (r.scrape_dead ?? 0), 0);
       const wb = runs.reduce((a, r) => a + (r.web_dead ?? 0), 0);
+      const wh = runs.reduce((a, r) => a + (r.webhook_failed ?? 0), 0);
       await fireAlert("dead_detected", {
         instagram_dead: ig,
         scrape_dead: sc,
         web_dead: wb,
+        webhook_failed: wh,
         details: {
           consecutive: s.consecutive,
           min_dead_per_run: s.min_dead_per_run,
