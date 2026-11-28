@@ -2030,9 +2030,11 @@
     "InstagramEnqueuePanel"
    ],
    "export_default": null,
-   "linhas": 184,
+   "linhas": 193,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useActiveOrganization"
+   ],
    "tabelas": [],
    "edges": [
     "instagram-enqueue",

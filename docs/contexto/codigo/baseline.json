@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a394206cd1d60e40b04e4378c66a83dec6664a89",
+  "commit": "6a1ae19558e8398fd7a365d31e31f1020a1a545d",
   "branch": "main",
-  "data_commit": "2026-11-28T19:54:29-03:00",
+  "data_commit": "2026-11-28T20:03:09-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6a1ae19",
+    "data": "2026-11-28",
+    "assunto": "fix(instagram): coleta vai para a organizacao ativa, nao para a primeira associacao (etapa 114) (#302)"
+   },
    {
     "sha": "a394206",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "5f53677",
     "data": "2026-11-26",
     "assunto": "infra: aposenta functions no projeto (a migrate-helper segue ativa em producao) (#269)"
-   },
-   {
-    "sha": "a0f0709",
-    "data": "2026-11-26",
-    "assunto": "fix(security): remove migrate-helper e o vazamento da chave mestra (etapa 003) (#229)"
    }
   ],
   "arquivos_mudados_7d": 396,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 187
+    "mudancas": 188
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 222
+    "commits": 223
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1236,
   "arquivos_codigo": 768,
-  "linhas_codigo": 133686,
+  "linhas_codigo": 133711,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 327,
-   "linhas": 55171
+   "linhas": 55180
   },
   "src/contexts": {
    "arquivos": 9,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 145,
-   "linhas": 26524
+   "linhas": 26540
   },
   "tailwind.config.ts": {
    "arquivos": 1,

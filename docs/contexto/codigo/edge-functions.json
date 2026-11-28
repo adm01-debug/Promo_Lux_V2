@@ -965,7 +965,7 @@
    "nome": "instagram-enqueue",
    "entrada": "supabase/functions/instagram-enqueue/index.ts",
    "arquivos": 1,
-   "linhas": 144,
+   "linhas": 160,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

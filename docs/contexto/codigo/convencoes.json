@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(instagram): coleta vai para a organizacao ativa, nao para a primeira associacao (etapa 114) (#302)",
    "fix(raspagem): cobra a organizacao ativa no enfileiramento web (etapa 113) (#301)",
    "fix(fluxos): escopo por organizacao e por execucao na pontuacao do motor (etapa 112) (#303)",
    "fix(raspagem): mostra indicador de carregamento ao enfileirar raspagem paga (etapa 262) (#305)",
-   "fix(interface): confirma exclusao em lote, remove aviso de mapa e varre textos de obra (etapas 263, 265-266) (#304)",
-   "fix(banco): etapa 109 -- as colunas de situacao ja sao enum; o CHECK quebrava o arquivamento de campanha (#298)"
+   "fix(interface): confirma exclusao em lote, remove aviso de mapa e varre textos de obra (etapas 263, 265-266) (#304)"
   ]
  },
  "pr_template": null,
