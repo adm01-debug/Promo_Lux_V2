@@ -23,6 +23,9 @@ const BodySchema = z.object({
   priority: z.number().int().min(0).max(10).default(0),
   // SLA opcional (segundos). Se omitido é derivado abaixo por heurística.
   sla_seconds: z.number().int().min(10).max(3600).optional(),
+  // Organizacao ativa na tela. Opcional para nao quebrar clientes antigos: sem
+  // ela o comportamento anterior e mantido (org default do usuario).
+  organization_id: z.string().uuid().optional(),
 });
 
 /**
@@ -71,17 +74,31 @@ Deno.serve(async (req) => {
   if (!parsed.success) return json(400, { error: "invalid_body", details: parsed.error.flatten() });
   const body = parsed.data;
 
-  // Resolve organização default
+  // A organizacao ativa da tela vem no corpo: resolver pela primeira associacao
+  // do usuario cobrava a raspagem da conta errada. Sem ela, mantem o default.
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
-  const { data: org } = await admin.rpc("default_org_for_current_user").single();
-  const { data: memberRow } = await admin
-    .from("organization_members")
-    .select("organization_id")
-    .eq("user_id", user.id)
-    .order("created_at", { ascending: true })
-    .limit(1)
-    .maybeSingle();
-  const organizationId = (org as string | null) ?? (memberRow as { organization_id: string } | null)?.organization_id;
+  let organizationId: string | null | undefined = body.organization_id;
+  if (organizationId) {
+    // service_role ignora RLS: sem esta checagem um usuario autenticado em
+    // qualquer org cobraria a raspagem de uma organizacao alheia.
+    const { data: membership } = await admin
+      .from("organization_members")
+      .select("organization_id")
+      .eq("user_id", user.id)
+      .eq("organization_id", organizationId)
+      .maybeSingle();
+    if (!membership) return json(403, { error: "not_a_member" });
+  } else {
+    const { data: org } = await admin.rpc("default_org_for_current_user").single();
+    const { data: memberRow } = await admin
+      .from("organization_members")
+      .select("organization_id")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: true })
+      .limit(1)
+      .maybeSingle();
+    organizationId = (org as string | null) ?? (memberRow as { organization_id: string } | null)?.organization_id;
+  }
   if (!organizationId) return json(403, { error: "no_organization" });
 
   const extractHash = body.extract_schema
