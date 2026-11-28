@@ -7,7 +7,7 @@
    "src/pages (11)"
   ],
   "componentes": [
-   "src/components (254)",
+   "src/components (255)",
    "src/pages (11)",
    "src/contexts (3)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (271)"
+  ".tsx (272)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(deals): exige motivo da perda ao mover negocio para etapa perdida (etapa 107) (#306)",
    "fix(negocios): impede transicao invalida entre etapas do funil (etapa 106 / G29-2) (#293)",
    "fix(instagram): coleta vai para a organizacao ativa, nao para a primeira associacao (etapa 114) (#302)",
    "fix(raspagem): cobra a organizacao ativa no enfileiramento web (etapa 113) (#301)",
-   "fix(fluxos): escopo por organizacao e por execucao na pontuacao do motor (etapa 112) (#303)",
-   "fix(raspagem): mostra indicador de carregamento ao enfileirar raspagem paga (etapa 262) (#305)"
+   "fix(fluxos): escopo por organizacao e por execucao na pontuacao do motor (etapa 112) (#303)"
   ]
  },
  "pr_template": null,

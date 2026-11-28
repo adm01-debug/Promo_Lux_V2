@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d2a21f7c1213b13ae61ad285478a3801a48bc7e2",
+  "commit": "4a96c8164eb3b294a75ce8451757713dafe22968",
   "branch": "main",
-  "data_commit": "2026-11-28T20:22:34-03:00",
+  "data_commit": "2026-11-28T20:36:10-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4a96c81",
+    "data": "2026-11-28",
+    "assunto": "feat(deals): exige motivo da perda ao mover negocio para etapa perdida (etapa 107) (#306)"
+   },
    {
     "sha": "d2a21f7",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "594348f",
     "data": "2026-11-26",
     "assunto": "infra(functions): detector de function publicada fora do repositorio (#271)"
-   },
-   {
-    "sha": "10dc090",
-    "data": "2026-11-26",
-    "assunto": "feat(raspagem): exporta leads do job em CSV e grava historico em job_exports (#270)"
    }
   ],
-  "arquivos_mudados_7d": 399,
+  "arquivos_mudados_7d": 400,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 190
+    "mudancas": 192
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "arquivo": "package.json",
@@ -266,6 +266,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/lux/DealsView.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/useDeals.ts",
     "mudancas": 6
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/lux/DealsView.tsx",
     "mudancas": 5
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 224
+    "commits": 225
    },
    {
     "autor": "dependabot[bot]",
@@ -310,15 +310,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1239,
-  "arquivos_codigo": 770,
-  "linhas_codigo": 133857,
+  "arquivos_total": 1240,
+  "arquivos_codigo": 771,
+  "linhas_codigo": 134044,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
   "itens_menu": 28,
   "modulos": 23,
-  "componentes": 271,
+  "componentes": 272,
   "hooks": 99,
   "edge_functions": 63,
   "tabelas": 121,
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 327,
-   "linhas": 55197
+   "arquivos": 328,
+   "linhas": 55384
   },
   "src/contexts": {
    "arquivos": 9,

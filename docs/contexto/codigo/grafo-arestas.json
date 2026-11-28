@@ -318,6 +318,7 @@
    "src/components/lux/deals/DealCard.tsx",
    "src/components/lux/deals/DealColumn.tsx",
    "src/components/lux/deals/DealDetailDrawer.tsx",
+   "src/components/lux/deals/LostReasonPromptDialog.tsx",
    "src/components/lux/deals/LostReasonsDialog.tsx",
    "src/components/lux/deals/StagesManagerDialog.tsx",
    "src/components/lux/permissions/PermissionGate.tsx",
@@ -933,6 +934,12 @@
    "src/hooks/confirm-context.ts",
    "src/hooks/useDeals.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/lux/deals/LostReasonPromptDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useLostReasons.ts"
   ],
   "src/components/lux/deals/LostReasonsDialog.tsx": [
    "src/components/ui/badge.tsx",

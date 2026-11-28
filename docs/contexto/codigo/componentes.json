@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 271,
+ "total": 272,
  "orfaos": 19,
  "nomes_duplicados": {
   "Sidebar": [
@@ -1024,6 +1024,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/deals/LostReasonPromptDialog.tsx",
+   "exports": [
+    "LostReasonPromptDialog"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useLostReasonSeed",
+    "useLostReasons"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/deals/LostReasonsDialog.tsx",
    "exports": [
     "LostReasonsDialog"
@@ -1064,7 +1081,7 @@
     "DealsView"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 213,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDealPredictions",
@@ -3612,7 +3629,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 144,
+   "usado_por": 145,
    "orfao": false
   },
   {
@@ -3771,7 +3788,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "orfao": false
   },
   {
@@ -4074,7 +4091,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "orfao": false
   },
   {

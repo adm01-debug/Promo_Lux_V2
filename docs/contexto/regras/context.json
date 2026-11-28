@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d2a21f7c1213b13ae61ad285478a3801a48bc7e2",
+  "sha": "4a96c8164eb3b294a75ce8451757713dafe22968",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-28 23:26 UTC",
-  "files_total": 1260,
-  "code_files": 1062,
-  "code_lines": 157793
+  "generated_at": "2026-11-28 23:39 UTC",
+  "files_total": 1261,
+  "code_files": 1063,
+  "code_lines": 157980
  },
  "version": "1.3.2",
- "facts_hash": "bd8628ba71ce8167",
+ "facts_hash": "e3741f617bfe05b5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -255,7 +255,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 416,
-   ".tsx": 324,
+   ".tsx": 325,
    ".sql": 288,
    ".mjs": 23,
    ".py": 6,
@@ -32891,7 +32891,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 327,
+  "components_count": 328,
   "hooks": [
    {
     "name": "useContacts",
@@ -33939,8 +33939,8 @@
   },
   {
    "module": "src/components",
-   "files": 327,
-   "lines": 55197,
+   "files": 328,
+   "lines": 55384,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -41098,6 +41098,14 @@
     "text": "Compõe uma descrição estruturada apenas se o usuário ainda não digitou nada."
    },
    {
+    "file": "src/components/lux/DealsView.tsx",
+    "text": "* Negocio esperando o motivo da perda antes de entrar numa etapa de perdido. */"
+   },
+   {
+    "file": "src/components/lux/DealsView.tsx",
+    "text": "depois da escolha. Um negocio ja perdido que recebe o motivo nao"
+   },
+   {
     "file": "src/components/lux/EditCompanyDialog.tsx",
     "text": "Validação imediata ao abrir: se a org do registro não bate com a"
    },
@@ -41148,6 +41156,14 @@
    {
     "file": "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
     "text": "Falha de carregamento não pode virar \"zero\" silencioso: os KPIs abaixo"
+   },
+   {
+    "file": "src/components/lux/deals/LostReasonPromptDialog.tsx",
+    "text": "* Captura do motivo quando o negocio vai para uma etapa de perda (etapa 107)."
+   },
+   {
+    "file": "src/components/lux/deals/LostReasonPromptDialog.tsx",
+    "text": "* Chamado quando o usuario desiste: o negocio nao se move. */"
    },
    {
     "file": "src/components/lux/integrations/OAuthSandboxPanel.tsx",
@@ -83870,9 +83886,13 @@
   },
   "src/components/lux/DealsView.tsx": {
    "path": "src/components/lux/DealsView.tsx",
-   "lines": 182,
+   "lines": 213,
    "exports": [
     "function DealsView"
+   ],
+   "rule_comments": [
+    "* Negocio esperando o motivo da perda antes de entrar numa etapa de perdido. */",
+    "depois da escolha. Um negocio ja perdido que recebe o motivo nao"
    ]
   },
   "src/components/lux/DemoNotice.tsx": {
@@ -86328,6 +86348,17 @@
    "lines": 109,
    "exports": [
     "function DealTasksPanel"
+   ]
+  },
+  "src/components/lux/deals/LostReasonPromptDialog.tsx": {
+   "path": "src/components/lux/deals/LostReasonPromptDialog.tsx",
+   "lines": 156,
+   "exports": [
+    "function LostReasonPromptDialog"
+   ],
+   "rule_comments": [
+    "* Captura do motivo quando o negocio vai para uma etapa de perda (etapa 107).",
+    "* Chamado quando o usuario desiste: o negocio nao se move. */"
    ]
   },
   "src/components/lux/deals/LostReasonsDialog.tsx": {
@@ -106267,10 +106298,21 @@
   }
  },
  "git": {
-  "sha": "d2a21f7c1213b13ae61ad285478a3801a48bc7e2",
+  "sha": "4a96c8164eb3b294a75ce8451757713dafe22968",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "4a96c81",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat(deals): exige motivo da perda ao mover negocio para etapa perdida (etapa 107) (#306)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/lux/DealsView.tsx",
+     "src/components/lux/deals/LostReasonPromptDialog.tsx"
+    ]
+   },
    {
     "sha": "d2a21f7",
     "date": "2026-11-28",
@@ -106630,20 +106672,6 @@
      "supabase/functions/public-api/index.ts",
      "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql"
     ]
-   },
-   {
-    "sha": "f2a4df6",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(supressao): so o descadastro ativo bloqueia envio (etapa 048) (#258)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useEmailSuppressions.test.ts",
-     "src/hooks/useEmailSuppressions.ts",
-     "src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/campaign-dispatch/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -106660,6 +106688,10 @@
     3
    ],
    [
+    "src/components/lux/DealsView.tsx",
+    2
+   ],
+   [
     "supabase/functions/workflow-engine/index.ts",
     2
    ],
@@ -106669,10 +106701,6 @@
    ],
    [
     "docs/GAPS-ENTERPRISE.md",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -106688,7 +106716,7 @@
     2
    ],
    [
-    "src/components/lux/DealsView.tsx",
+    "src/components/lux/deals/LostReasonPromptDialog.tsx",
     1
    ],
    [
