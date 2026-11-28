@@ -48,6 +48,14 @@ BEGIN
   PERFORM set_config('transaction_read_only', 'on', true);
   PERFORM set_config('statement_timeout', '10000', true);
 
+  -- Uma unica instrucao: `SELECT 1; DELETE ...` comeca com SELECT e passaria
+  -- pelo portao positivo. O `;` final isolado e aceito (rtrim acima) e o `;`
+  -- dentro de literal de string e removido antes da checagem.
+  IF regexp_replace(v_sql, '''(?:[^'']|'''')*''', '', 'g') ~ ';' THEN
+    RAISE EXCEPTION 'mcp_query: apenas uma instrucao por chamada'
+      USING ERRCODE = '42501';
+  END IF;
+
   EXECUTE format(
     'SELECT coalesce(jsonb_agg(x), ''[]''::jsonb) FROM (%s) x',
     v_sql

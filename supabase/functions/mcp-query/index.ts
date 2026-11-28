@@ -23,6 +23,30 @@ const CORS_ORIGINS = (Deno.env.get("MCP_ALLOWED_ORIGINS") ?? "")
 const IS_SELECT = /^\s*(SELECT|WITH)\b/i;
 
 /**
+ * Etapa 027: uma unica instrucao. `SELECT 1; DELETE FROM x` comeca com SELECT,
+ * entao a checagem de prefixo sozinha nao basta. Aceita o `;` final isolado
+ * (comum em ferramenta de cliente), ignora `;` dentro de literal de string
+ * (ex.: `select 'a;b'`) e recusa qualquer outro `;`.
+ */
+function hasMultipleStatements(sql: string): boolean {
+  const body = sql.trim().replace(/;+\s*$/, "");
+  let inString = false;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (ch === "'") {
+      if (inString && body[i + 1] === "'") {
+        i++;
+        continue;
+      }
+      inString = !inString;
+    } else if (ch === ";" && !inString) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
  * Etapa 028: lista explicita de rotas do modo admin. Nenhum arquivo de `src/`
  * usa este canal, entao a lista fica restrita as listagens de storage. Qualquer
  * rota fora dela responde 403 — inclusive `auth/v1/admin/users`, que mesmo em
@@ -186,6 +210,12 @@ Deno.serve(async (req) => {
     return json(
       req,
       { error: "Apenas SELECT e WITH sao aceitos (canal somente leitura)" },
+      400,
+    );
+  if (hasMultipleStatements(sql))
+    return json(
+      req,
+      { error: "Apenas uma instrucao por chamada (ponto e virgula bloqueado)" },
       400,
     );
 
