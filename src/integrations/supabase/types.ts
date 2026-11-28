@@ -7219,6 +7219,10 @@ export type Database = {
         }
         Returns: string
       }
+      record_org_violation: {
+        Args: { _expected_org: string | null; _payload: Json }
+        Returns: undefined
+      }
       record_places_api_call: {
         Args: { _calls?: number; _organization_id: string; _tier: string }
         Returns: undefined

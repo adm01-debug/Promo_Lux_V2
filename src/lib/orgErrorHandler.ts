@@ -474,19 +474,20 @@ function recordOrgViolation(err: OrgMismatchError | MissingOrgContextError) {
       const user = data.user;
       if (!user) return;
       const orgId = (err as OrgMismatchError).expected ?? null;
+      // Etapa 134: `audit_logs` não tem política de INSERT para
+      // `authenticated` — e não deve ter, porque auditoria escrita pelo
+      // navegador é auditoria que o cliente escolhe. O insert direto que
+      // existia aqui falhava sempre com 42501 e o erro era engolido, então
+      // `count_recent_org_violations()` nunca via nada. A função
+      // `record_org_violation` grava com o ator tirado de `auth.uid()`
+      // (nunca do parâmetro), que é o padrão já usado nas outras funções
+      // privilegiadas do projeto.
       let insertPromise: Promise<{ error: { message?: string } | null }>;
       try {
-        insertPromise = supabase
-          .from("audit_logs")
-          .insert({
-            action: "update",
-            table_name: "__org_violation",
-            record_id: user.id,
-            actor_id: user.id,
-            organization_id: orgId,
-            old_data: null,
-            new_data: payload,
-          }) as unknown as Promise<{ error: { message?: string } | null }>;
+        insertPromise = supabase.rpc("record_org_violation", {
+          _expected_org: orgId,
+          _payload: payload,
+        }) as unknown as Promise<{ error: { message?: string } | null }>;
       } catch (e) {
         safeLog("audit insert threw:", e);
         return;
