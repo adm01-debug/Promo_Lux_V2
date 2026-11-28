@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6a5ff8ddcdfa158e706adf422d905fb4e71aeda6",
+  "commit": "61705916c762e7638f3f09193a8a754b9342b841",
   "branch": "main",
-  "data_commit": "2026-11-28T17:55:07-03:00",
+  "data_commit": "2026-11-28T18:39:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6170591",
+    "data": "2026-11-28",
+    "assunto": "feat(pontuacao): recalcular notas de empresas ja pontuadas (etapa 098) (#299)"
+   },
    {
     "sha": "6a5ff8d",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "a14f8c3",
     "data": "2026-11-26",
     "assunto": "fix(raspagem): recupera a gravacao na contingencia, o sync sem consulta dupla e o escopo por organizacao (etapas 052/053"
-   },
-   {
-    "sha": "a2f31f0",
-    "data": "2026-11-26",
-    "assunto": "fix(seguranca): fecha o worker de Instagram atras de credencial de servico (etapa 034) (#249)"
    }
   ],
-  "arquivos_mudados_7d": 407,
+  "arquivos_mudados_7d": 392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 179
+    "mudancas": 181
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "arquivo": "package.json",
@@ -270,6 +270,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 5
    },
@@ -282,26 +286,22 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "arquivo": "src/components/lux/WorkflowsView.tsx",
     "mudancas": 5
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 5
    },
    {
     "arquivo": "vitest.config.ts",
     "mudancas": 5
-   },
-   {
-    "arquivo": ".github/workflows/edge-functions-deploy.yml",
-    "mudancas": 4
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 216
+    "commits": 217
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1234,
   "arquivos_codigo": 767,
-  "linhas_codigo": 133273,
+  "linhas_codigo": 133499,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -560,7 +560,7 @@
   },
   "src/components": {
    "arquivos": 327,
-   "linhas": 55057
+   "linhas": 55143
   },
   "src/contexts": {
    "arquivos": 9,
@@ -576,7 +576,7 @@
   },
   "src/lib": {
    "arquivos": 59,
-   "linhas": 6550
+   "linhas": 6571
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -596,7 +596,7 @@
   },
   "supabase/functions": {
    "arquivos": 145,
-   "linhas": 26358
+   "linhas": 26477
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -638,7 +638,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/index.ts",
-   "linhas": 1003
+   "linhas": 1122
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

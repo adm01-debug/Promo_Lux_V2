@@ -400,7 +400,8 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/slider.tsx",
    "src/hooks/unsaved-changes-context.ts",
-   "src/hooks/useICPConfig.ts"
+   "src/hooks/useICPConfig.ts",
+   "src/lib/api/workflows.ts"
   ],
   "src/components/lux/IntegrationsView.tsx": [
    "src/components/lux/EmptyState.tsx",

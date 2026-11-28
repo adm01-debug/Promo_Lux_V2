@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6a5ff8ddcd` · branch `main` · 2026-11-28 20:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61705916c7` · branch `main` · 2026-11-28 21:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -965,7 +965,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 - **workflowApi** (`src/lib/api/workflows.ts`):
   ```ts
-  async list(): Promise<Workflow[]> { return callWorkflowApi("list"); }, async create(data: { name: string; description: string; steps: WorkflowStep[]; config: Record<string, unknown>; organization_id?: string }): Promise<Workflow> { // O engine roda com service_role e não tem auth.uid(): sem organization_id // explícito o INSERT viola o NOT NULL. Manda a org ativa do tenant. const organization_id = data.organization_id ?? getActiveOrgId() ?? undefined; return callWorkflowApi("create", { method: "POST", body: JSON.stringify({ ...data, organization_id }) }); }, async run(workflowId: string): Promise<{ run_id: string; results: WorkflowRunResults }> { return callWorkflowApi("run", { method: "POST …
+  async list(): Promise<Workflow[]> { return callWorkflowApi("list"); }, async create(data: { name: string; description: string; steps: WorkflowStep[]; config: Record<string, unknown>; organization_id?: string }): Promise<Workflow> { // O engine roda com service_role e não tem auth.uid(): sem organization_id // explícito o INSERT viola o NOT NULL. Manda a org ativa do tenant. const organization_id = data.organization_id ?? getActiveOrgId() ?? undefined; return callWorkflowApi("create", { method: "POST", body: JSON.stringify({ ...data, organization_id }) }); }, async run(workflowId: string, options: { recalculate?: boolean } = {}): Promise<{ run_id: string; results: WorkflowRunResults }> { retu …
   ```
 
 ### E.3 Valores de status usados no código (escreve / compara / filtra)
@@ -1379,15 +1379,19 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **RunWorkflowSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
   ```ts
-  { workflow_id: z.string().uuid("Invalid workflow_id"), }
+  { workflow_id: z.string().uuid("Invalid workflow_id"), /** * Etapa 098: recalcula a pontuacao de empresas ja pontuadas. * Padrao `false`: o motor continua pontuando so `ipc_score = 0`, para nao * reprocessar 500 empresas em cada execucao agendada. */ recalculate: z.boolean().optional().default(false), }
   ```
 - **ToggleStatusSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
   ```ts
   { workflow_id: z.string().uuid("Invalid workflow_id"), new_status: z.enum(["active", "paused", "draft"]), }
   ```
+- **RecalculateSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+  ```ts
+  { organization_id: z.string().uuid("Invalid organization_id"), }
+  ```
 - **ActionSchema** (`supabase/functions/workflow-engine/index.ts`, z.enum):
   ```ts
-  ["list", "create", "run", "retry-step", "toggle-status", "delete"]
+  ["list", "create", "run", "retry-step", "toggle-status", "delete", "recalculate-scores"]
   ```
 
 ### F.2 react-hook-form (register/rules)
@@ -1665,6 +1669,10 @@ _nenhum item encontrado_
   ```
   if (!p || typeof p !== "object") return false; const r = p as Record<string, unknown>; const kinds = ["unit", "edge", "e2e", "integration", "lint", "typecheck"]; if (typeof r.kind !== "string" || !kinds.includes(r.kind)) return false; const nums = ["tests_total", "tests_passed", "tests_failed", "duration_ms"]; for (const k of nums) { if (typeof r[k] !== "number" || !Number.isFinite(r[k] as number) || (r[k] as number) < 0) return false; } if (r.tests_skipped !== undefined && typeof r.tests_skippe …
   ```
+- **computeIpcScore(company: { sector?: string | null; location?: string | null; email?: string | null; phone?: string | null; website?: str)** — `supabase/functions/workflow-engine/index.ts`
+  ```
+  let score = 0; if (criter.sectors.length > 0) { const matches = criter.sectors.some((s) => company.sector?.toLowerCase().includes(s.toLowerCase()) ); score += matches ? 30 : 5; } else { score += 15; } if (criter.locations.length > 0) { const matches = criter.locations.some((l) => company.location?.toLowerCase().includes(l.toLowerCase()) ); score += matches ? 25 : 5; } else { score += 10; } if (company.email) score += 15; if (company.phone) score += 10; if (company.website) score += 10; const raw …
+  ```
 
 ### G.4 Percentuais e multiplicadores no código
 
@@ -1845,6 +1853,8 @@ _nenhum item encontrado_
 | `MAX_ATTEMPTS` | `5` | `supabase/functions/webhook-dispatcher/index.ts` |
 | `BATCH` | `25` | `supabase/functions/webhook-dispatcher/index.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/index.ts` |
+| `IPC_SCORE_BATCH` | `500` | `supabase/functions/workflow-engine/index.ts` |
+| `IPC_RECALC_MAX_BATCHES` | `20` | `supabase/functions/workflow-engine/index.ts` |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2339,13 +2349,13 @@ _nenhum item encontrado_
 | Falha ao reexecutar | `src/lib/orgErrorHandler.ts` |
 | Export failed: ${res.status} | `src/lib/api/gmaps.ts` |
 | Not authenticated | `src/lib/api/gmaps.ts` |
+| Nenhuma organizacao ativa | `src/lib/api/workflows.ts` |
 | Not authenticated | `src/lib/api/workflows.ts` |
 | Configuração do backend indisponível para esta ferramenta. | `src/lib/mcp/supabase.ts` |
 | Erro ao salvar as preferências de alerta | `src/pages/Monitoring.tsx` |
 | Sessão sem usuário autenticado: entre novamente para salvar as preferências. | `src/pages/Monitoring.tsx` |
 | >As senhas não coincidem.</p>           )}            <Button type= | `src/pages/ResetPassword.tsx` |
-| Dados inválidos | `src/pages/ResetPassword.tsx` |
-| … +76 linhas — lista completa em `context.json` | |
+| … +77 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

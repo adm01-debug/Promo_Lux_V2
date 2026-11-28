@@ -505,7 +505,7 @@
     "workflowApi"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 118,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -519,7 +519,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/lux"
    ],

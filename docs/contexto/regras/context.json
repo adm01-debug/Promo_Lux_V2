@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6a5ff8ddcdfa158e706adf422d905fb4e71aeda6",
+  "sha": "61705916c762e7638f3f09193a8a754b9342b841",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-28 20:57 UTC",
+  "generated_at": "2026-11-28 21:40 UTC",
   "files_total": 1255,
   "code_files": 1057,
-  "code_lines": 157085
+  "code_lines": 157311
  },
  "version": "1.3.2",
- "facts_hash": "bdcc0535da63671d",
+ "facts_hash": "423babc73b3c509c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -33889,7 +33889,7 @@
   {
    "module": "src/components",
    "files": 327,
-   "lines": 55057,
+   "lines": 55143,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -34418,7 +34418,7 @@
   {
    "module": "src/lib",
    "files": 59,
-   "lines": 6550,
+   "lines": 6571,
    "tables": [
     "audit_logs",
     "campaigns",
@@ -34662,7 +34662,7 @@
   {
    "module": "supabase/functions",
    "files": 145,
-   "lines": 26358,
+   "lines": 26477,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -38895,7 +38895,7 @@
     "file": "supabase/functions/workflow-engine/index.ts",
     "name": "RunWorkflowSchema",
     "kind": "object",
-    "body": "{ workflow_id: z.string().uuid(\"Invalid workflow_id\"), }",
+    "body": "{ workflow_id: z.string().uuid(\"Invalid workflow_id\"), /** * Etapa 098: recalcula a pontuacao de empresas ja pontuadas. * Padrao `false`: o motor continua pontuando so `ipc_score = 0`, para nao * reprocessar 500 empresas em cada execucao agendada. */ recalculate: z.boolean().optional().default(false), }",
     "refines": [],
     "chain": []
    },
@@ -38909,9 +38909,17 @@
    },
    {
     "file": "supabase/functions/workflow-engine/index.ts",
+    "name": "RecalculateSchema",
+    "kind": "object",
+    "body": "{ organization_id: z.string().uuid(\"Invalid organization_id\"), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
     "name": "ActionSchema",
     "kind": "enum",
-    "body": "[\"list\", \"create\", \"run\", \"retry-step\", \"toggle-status\", \"delete\"]",
+    "body": "[\"list\", \"create\", \"run\", \"retry-step\", \"toggle-status\", \"delete\", \"recalculate-scores\"]",
     "refines": [],
     "chain": []
    }
@@ -40597,6 +40605,10 @@
    {
     "file": "src/lib/api/gmaps.ts",
     "msg": "Not authenticated"
+   },
+   {
+    "file": "src/lib/api/workflows.ts",
+    "msg": "Nenhuma organizacao ativa"
    },
    {
     "file": "src/lib/api/workflows.ts",
@@ -48117,13 +48129,23 @@
     "file": "supabase/functions/workflow-engine/index.ts",
     "name": "GMAPS_API_BASE",
     "value": "\"https://gmaps.atomicabr.com.br/api/v1\""
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
+    "name": "IPC_SCORE_BATCH",
+    "value": "500"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
+    "name": "IPC_RECALC_MAX_BATCHES",
+    "value": "20"
    }
   ],
   "transition_maps": [
    {
     "file": "src/lib/api/workflows.ts",
     "name": "workflowApi",
-    "body": "async list(): Promise<Workflow[]> { return callWorkflowApi(\"list\"); }, async create(data: { name: string; description: string; steps: WorkflowStep[]; config: Record<string, unknown>; organization_id?: string }): Promise<Workflow> { // O engine roda com service_role e não tem auth.uid(): sem organization_id // explícito o INSERT viola o NOT NULL. Manda a org ativa do tenant. const organization_id = data.organization_id ?? getActiveOrgId() ?? undefined; return callWorkflowApi(\"create\", { method: \"POST\", body: JSON.stringify({ ...data, organization_id }) }); }, async run(workflowId: string): Promise<{ run_id: string; results: WorkflowRunResults }> { return callWorkflowApi(\"run\", { method: \"POST …"
+    "body": "async list(): Promise<Workflow[]> { return callWorkflowApi(\"list\"); }, async create(data: { name: string; description: string; steps: WorkflowStep[]; config: Record<string, unknown>; organization_id?: string }): Promise<Workflow> { // O engine roda com service_role e não tem auth.uid(): sem organization_id // explícito o INSERT viola o NOT NULL. Manda a org ativa do tenant. const organization_id = data.organization_id ?? getActiveOrgId() ?? undefined; return callWorkflowApi(\"create\", { method: \"POST\", body: JSON.stringify({ ...data, organization_id }) }); }, async run(workflowId: string, options: { recalculate?: boolean } = {}): Promise<{ run_id: string; results: WorkflowRunResults }> { retu …"
    }
   ],
   "status_values": [
@@ -53402,6 +53424,12 @@
     "name": "validate",
     "params": "p: unknown",
     "body": "if (!p || typeof p !== \"object\") return false; const r = p as Record<string, unknown>; const kinds = [\"unit\", \"edge\", \"e2e\", \"integration\", \"lint\", \"typecheck\"]; if (typeof r.kind !== \"string\" || !kinds.includes(r.kind)) return false; const nums = [\"tests_total\", \"tests_passed\", \"tests_failed\", \"duration_ms\"]; for (const k of nums) { if (typeof r[k] !== \"number\" || !Number.isFinite(r[k] as number) || (r[k] as number) < 0) return false; } if (r.tests_skipped !== undefined && typeof r.tests_skippe …"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
+    "name": "computeIpcScore",
+    "params": "company: { sector?: string | null; location?: string | null; email?: string | null; phone?: string | null; website?: str",
+    "body": "let score = 0; if (criter.sectors.length > 0) { const matches = criter.sectors.some((s) => company.sector?.toLowerCase().includes(s.toLowerCase()) ); score += matches ? 30 : 5; } else { score += 15; } if (criter.locations.length > 0) { const matches = criter.locations.some((l) => company.location?.toLowerCase().includes(l.toLowerCase()) ); score += matches ? 25 : 5; } else { score += 10; } if (company.email) score += 15; if (company.phone) score += 10; if (company.website) score += 10; const raw …"
    }
   ],
   "temporal": [
@@ -83848,7 +83876,7 @@
   },
   "src/components/lux/ICPConfigView.tsx": {
    "path": "src/components/lux/ICPConfigView.tsx",
-   "lines": 388,
+   "lines": 474,
    "exports": [
     "const ICPConfigView"
    ],
@@ -95559,7 +95587,7 @@
   },
   "src/lib/api/workflows.ts": {
    "path": "src/lib/api/workflows.ts",
-   "lines": 97,
+   "lines": 118,
    "exports": [
     "type WorkflowPhase",
     "interface WorkflowStep",
@@ -95573,6 +95601,7 @@
     "VITE_SUPABASE_URL"
    ],
    "errors": [
+    "Nenhuma organizacao ativa",
     "Not authenticated"
    ],
    "enums": [
@@ -95584,7 +95613,7 @@
    "transition_maps": [
     {
      "name": "workflowApi",
-     "body": "async list(): Promise<Workflow[]> { return callWorkflowApi(\"list\"); }, async create(data: { name: string; description: string; steps: WorkflowStep[]; config: Record<string, unknown>; organization_id?: string }): Promise<Workflow> { // O engine roda com service_role e não tem auth.uid(): sem organization_id // explícito o INSERT viola o NOT NULL. Manda a org ativa do tenant. const organization_id = data.organization_id ?? getActiveOrgId() ?? undefined; return callWorkflowApi(\"create\", { method: \"POST\", body: JSON.stringify({ ...data, organization_id }) }); }, async run(workflowId: string): Promise<{ run_id: string; results: WorkflowRunResults }> { return callWorkflowApi(\"run\", { method: \"POST …"
+     "body": "async list(): Promise<Workflow[]> { return callWorkflowApi(\"list\"); }, async create(data: { name: string; description: string; steps: WorkflowStep[]; config: Record<string, unknown>; organization_id?: string }): Promise<Workflow> { // O engine roda com service_role e não tem auth.uid(): sem organization_id // explícito o INSERT viola o NOT NULL. Manda a org ativa do tenant. const organization_id = data.organization_id ?? getActiveOrgId() ?? undefined; return callWorkflowApi(\"create\", { method: \"POST\", body: JSON.stringify({ ...data, organization_id }) }); }, async run(workflowId: string, options: { recalculate?: boolean } = {}): Promise<{ run_id: string; results: WorkflowRunResults }> { retu …"
     }
    ],
    "status_values": [
@@ -104076,7 +104105,7 @@
   },
   "supabase/functions/workflow-engine/index.ts": {
    "path": "supabase/functions/workflow-engine/index.ts",
-   "lines": 1003,
+   "lines": 1122,
    "tables": [
     {
      "table": "organization_members",
@@ -104117,6 +104146,22 @@
     {
      "table": "workflow_runs",
      "op": "select,update"
+    },
+    {
+     "table": "ipc_config",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "update"
+    },
+    {
+     "table": "audit_logs",
+     "op": "insert"
     },
     {
      "table": "workflows",
@@ -104270,6 +104315,22 @@
      "status",
      "workflow_id"
     ],
+    "ipc_config": [
+     "is_active",
+     "organization_id"
+    ],
+    "companies": [
+     "deleted_at",
+     "email",
+     "id",
+     "ipc_score",
+     "location",
+     "organization_id",
+     "phone",
+     "raw_data",
+     "sector",
+     "website"
+    ],
     "workflows": [
      "deleted_at",
      "id",
@@ -104287,15 +104348,6 @@
      "job_id",
      "organization_id",
      "processed"
-    ],
-    "ipc_config": [
-     "is_active",
-     "organization_id"
-    ],
-    "companies": [
-     "id",
-     "ipc_score",
-     "organization_id"
     ],
     "automation_alerts": [
      "event_type",
@@ -104329,7 +104381,7 @@
     {
      "name": "RunWorkflowSchema",
      "kind": "object",
-     "body": "{ workflow_id: z.string().uuid(\"Invalid workflow_id\"), }",
+     "body": "{ workflow_id: z.string().uuid(\"Invalid workflow_id\"), /** * Etapa 098: recalcula a pontuacao de empresas ja pontuadas. * Padrao `false`: o motor continua pontuando so `ipc_score = 0`, para nao * reprocessar 500 empresas em cada execucao agendada. */ recalculate: z.boolean().optional().default(false), }",
      "refines": [],
      "chain": []
     },
@@ -104341,9 +104393,16 @@
      "chain": []
     },
     {
+     "name": "RecalculateSchema",
+     "kind": "object",
+     "body": "{ organization_id: z.string().uuid(\"Invalid organization_id\"), }",
+     "refines": [],
+     "chain": []
+    },
+    {
      "name": "ActionSchema",
      "kind": "enum",
-     "body": "[\"list\", \"create\", \"run\", \"retry-step\", \"toggle-status\", \"delete\"]",
+     "body": "[\"list\", \"create\", \"run\", \"retry-step\", \"toggle-status\", \"delete\", \"recalculate-scores\"]",
      "refines": [],
      "chain": []
     }
@@ -104352,6 +104411,14 @@
     {
      "name": "GMAPS_API_BASE",
      "value": "\"https://gmaps.atomicabr.com.br/api/v1\""
+    },
+    {
+     "name": "IPC_SCORE_BATCH",
+     "value": "500"
+    },
+    {
+     "name": "IPC_RECALC_MAX_BATCHES",
+     "value": "20"
     }
    ],
    "status_values": [
@@ -104487,6 +104554,13 @@
     "DELETE de workflow exige admin da org (mesma regra da policy",
     "best-effort: falha ao marcar o run nao deve mascarar o erro original */ }",
     "best-effort: falha ao disparar alerta não deve mascarar o erro original */ }"
+   ],
+   "calc_fns": [
+    {
+     "name": "computeIpcScore",
+     "params": "company: { sector?: string | null; location?: string | null; email?: string | null; phone?: string | null; website?: str",
+     "body": "let score = 0; if (criter.sectors.length > 0) { const matches = criter.sectors.some((s) => company.sector?.toLowerCase().includes(s.toLowerCase()) ); score += matches ? 30 : 5; } else { score += 15; } if (criter.locations.length > 0) { const matches = criter.locations.some((l) => company.location?.toLowerCase().includes(l.toLowerCase()) ); score += matches ? 25 : 5; } else { score += 10; } if (company.email) score += 15; if (company.phone) score += 10; if (company.website) score += 10; const raw …"
+    }
    ],
    "side_effects": [
     "notify"
@@ -105934,10 +106008,23 @@
   }
  },
  "git": {
-  "sha": "6a5ff8ddcdfa158e706adf422d905fb4e71aeda6",
+  "sha": "61705916c762e7638f3f09193a8a754b9342b841",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "6170591",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat(pontuacao): recalcular notas de empresas ja pontuadas (etapa 098) (#299)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/lux/ICPConfigView.tsx",
+     "src/components/lux/WorkflowsView.tsx",
+     "src/lib/api/workflows.ts",
+     "supabase/functions/workflow-engine/index.ts"
+    ]
+   },
    {
     "sha": "6a5ff8d",
     "date": "2026-11-28",
@@ -106296,21 +106383,12 @@
      "docs/qa/05-PROGRESSO.md",
      "src/lib/mcp/__tests__/emissor-projeto.test.ts"
     ]
-   },
-   {
-    "sha": "ab29fc2",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "chore(formato): alinha o teste de permissoes ao printWidth 80 do repo (#243)",
-    "files": [
-     "src/hooks/__tests__/useRolePermissions.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    17
+    18
    ],
    [
     "scripts/automation.config.json",
@@ -106365,27 +106443,27 @@
     2
    ],
    [
+    "src/components/lux/ICPConfigView.tsx",
+    1
+   ],
+   [
+    "src/components/lux/WorkflowsView.tsx",
+    1
+   ],
+   [
+    "src/lib/api/workflows.ts",
+    1
+   ],
+   [
+    "supabase/functions/workflow-engine/index.ts",
+    1
+   ],
+   [
     "src/hooks/__tests__/useDealsInvalidation.test.ts",
     1
    ],
    [
     "src/hooks/__tests__/useDealsSeed.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useDeals.ts",
-    1
-   ],
-   [
-    "docs/qa/03-ACHADOS.md",
-    1
-   ],
-   [
-    "docs/qa/04-PLANO.md",
-    1
-   ],
-   [
-    "scripts/check-encoding.sh",
     1
    ]
   ]

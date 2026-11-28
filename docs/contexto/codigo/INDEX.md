@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6a5ff8ddcdfa158e706adf422d905fb4e71aeda6` (2026-11-28T17:55:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `61705916c762e7638f3f09193a8a754b9342b841` (2026-11-28T18:39:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1234 |
 | arquivos_codigo | 767 |
-| linhas_codigo | 133273 |
+| linhas_codigo | 133499 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -261,13 +261,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8291 nós · 17907 arestas · 738 comunidades · grafo do commit `6a5ff8dd`
-- comunidades maiores: Monitoring.tsx (174), react (164), utils.ts (146), select.tsx (111), @tanstack/react-query (107), snapshot.py (102), gerar.mjs (80), withOrg.ts (78), LushaIntelligenceView.tsx (78), cn (74), generate.py (73), OrgViolationsView.tsx (71)
+- 8295 nós · 17916 arestas · 728 comunidades · grafo do commit `61705916`
+- comunidades maiores: Monitoring.tsx (185), input.tsx (143), badge.tsx (112), LushaIntelligenceView.tsx (111), cn (105), ref_https (104), react (97), @tanstack/react-query (94), CampaignsView.tsx (91), ref_node_fs (88), gerar.mjs (84), gmaps-proxy/index.ts (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (41)
+- docs/qa/05-PROGRESSO.md (42)
 - package.json (21)
 - package-lock.json (20)
 - docs/GAPS-ENTERPRISE.md (12)
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-28 `6170591` feat(pontuacao): recalcular notas de empresas ja pontuadas (etapa 098) (#299)
 - 2026-11-28 `6a5ff8d` fix(deals): lista de negocios atualiza na organizacao ativa (etapa 110, complemento) (#297)
 - 2026-11-28 `20210ac` fix(a11y+ci): rotulos de icone, regiao de status e guard de encoding (etapas 252-257) (#288)
 - 2026-11-28 `a96dc98` fix(pontuação): cálculo passa a ler o formato que a tela grava (etapas 093/094) (#287)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `9c59a91` feat(monitoramento): cron parado deixa de se confundir com nada vencido (#274)
 - 2026-11-26 `2c3abb8` fix(dlq): reprocessar fila morta exige papel de administrador (#256)
 - 2026-11-26 `7389012` infra: expurgo dos CSVs de exportacao depois de 90 dias (#273)
-- 2026-11-26 `c6c2424` feat(exportacao): guarda o CSV exportado no bucket privado e permite baixar de novo (#272)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

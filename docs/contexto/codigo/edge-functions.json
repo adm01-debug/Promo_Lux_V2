@@ -2357,7 +2357,7 @@
    "nome": "workflow-engine",
    "entrada": "supabase/functions/workflow-engine/index.ts",
    "arquivos": 1,
-   "linhas": 1003,
+   "linhas": 1122,
    "verify_jwt": true,
    "metodos": [
     "DELETE",

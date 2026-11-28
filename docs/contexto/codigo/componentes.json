@@ -1220,7 +1220,7 @@
     "ICPConfigView"
    ],
    "export_default": null,
-   "linhas": 388,
+   "linhas": 474,
    "dominio": "components/lux",
    "hooks_locais": [
     "useICPConfig",
