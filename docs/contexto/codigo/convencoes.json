@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(raspagem): mostra indicador de carregamento ao enfileirar raspagem paga (etapa 262) (#305)",
    "fix(interface): confirma exclusao em lote, remove aviso de mapa e varre textos de obra (etapas 263, 265-266) (#304)",
    "fix(banco): etapa 109 -- as colunas de situacao ja sao enum; o CHECK quebrava o arquivamento de campanha (#298)",
    "feat(pontuacao): recalcular notas de empresas ja pontuadas (etapa 098) (#299)",
-   "fix(deals): lista de negocios atualiza na organizacao ativa (etapa 110, complemento) (#297)",
-   "fix(a11y+ci): rotulos de icone, regiao de status e guard de encoding (etapas 252-257) (#288)"
+   "fix(deals): lista de negocios atualiza na organizacao ativa (etapa 110, complemento) (#297)"
   ]
  },
  "pr_template": null,

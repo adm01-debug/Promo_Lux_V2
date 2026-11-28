@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "305e96bc46d1c0f83cbd83b5bb68879df14f9c25",
+  "commit": "5e9d464b43a5551e788ccd755ff0e8e0711c5bc4",
   "branch": "main",
-  "data_commit": "2026-11-28T19:25:37-03:00",
+  "data_commit": "2026-11-28T19:34:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5e9d464",
+    "data": "2026-11-28",
+    "assunto": "fix(raspagem): mostra indicador de carregamento ao enfileirar raspagem paga (etapa 262) (#305)"
+   },
    {
     "sha": "305e96b",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "1e5a847",
     "data": "2026-11-26",
     "assunto": "fix(api-publica): exclusao vira lixeira e a listagem nao devolve excluido (#255)"
-   },
-   {
-    "sha": "f2a4df6",
-    "data": "2026-11-26",
-    "assunto": "fix(supressao): so o descadastro ativo bloqueia envio (etapa 048) (#258)"
    }
   ],
   "arquivos_mudados_7d": 397,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 186
+    "mudancas": 187
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 219
+    "commits": 220
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1236,
   "arquivos_codigo": 768,
-  "linhas_codigo": 133629,
+  "linhas_codigo": 133633,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 327,
-   "linhas": 55167
+   "linhas": 55171
   },
   "src/contexts": {
    "arquivos": 9,

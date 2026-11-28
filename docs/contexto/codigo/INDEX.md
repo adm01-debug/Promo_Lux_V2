@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `305e96bc46d1c0f83cbd83b5bb68879df14f9c25` (2026-11-28T19:25:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5e9d464b43a5551e788ccd755ff0e8e0711c5bc4` (2026-11-28T19:34:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1236 |
 | arquivos_codigo | 768 |
-| linhas_codigo | 133629 |
+| linhas_codigo | 133633 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -261,13 +261,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8302 nós · 17932 arestas · 742 comunidades · grafo do commit `305e96bc`
+- 8302 nós · 17932 arestas · 742 comunidades · grafo do commit `5e9d464b`
 - comunidades maiores: lucide-react (177), Button (138), react (126), button.tsx (120), cn (109), framer-motion (108), snapshot.py (102), OrgViolationsView.tsx (81), gerar.mjs (80), req (75), lushaMocks.ts (74), NotificationsPanel.tsx (69)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (44)
+- docs/qa/05-PROGRESSO.md (45)
 - package.json (21)
 - package-lock.json (20)
 - docs/GAPS-ENTERPRISE.md (12)
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-28 `5e9d464` fix(raspagem): mostra indicador de carregamento ao enfileirar raspagem paga (etapa 262) (#305)
 - 2026-11-28 `305e96b` fix(interface): confirma exclusao em lote, remove aviso de mapa e varre textos de obra (etapas 263, 265-266) (#304)
 - 2026-11-28 `d49fa30` fix(banco): etapa 109 -- as colunas de situacao ja sao enum; o CHECK quebrava o arquivamento de campanha (#298)
 - 2026-11-28 `6170591` feat(pontuacao): recalcular notas de empresas ja pontuadas (etapa 098) (#299)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `9615e96` fix(dlp): export de auditoria deixa de vazar PII crua — AGUARDA APROVACAO DO DONO (#278)
 - 2026-11-26 `72c71be` feat(monitoramento): admin ajusta os limiares do alerta do reaper (#277)
 - 2026-11-26 `7ea5268` feat(monitoramento): tela para os leads coletados no Instagram (#275)
-- 2026-11-26 `9c59a91` feat(monitoramento): cron parado deixa de se confundir com nada vencido (#274)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2567,7 +2567,7 @@
     "WebScrapeView"
    ],
    "export_default": null,
-   "linhas": 302,
+   "linhas": 306,
    "dominio": "components/lux",
    "hooks_locais": [
     "useEnqueueWebScrape",
