@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `20210ac691` · branch `main` · 2026-11-28 19:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6a5ff8ddcd` · branch `main` · 2026-11-28 20:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2369,7 +2369,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1474 testes em 156 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1478 testes em 157 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2495,6 +2495,7 @@ _nenhum item encontrado_
 | `src/contexts/__tests__/ActiveOrgContext.test.tsx` | 4 | ActiveOrgProvider · invalida o cache uma única vez por troca de organização · continua aplicando a troca vinda de outra aba · ignora eventos de outras chaves |
 | `src/hooks/__tests__/orgGateQueries.test.ts` | 4 | consultas condicionadas a organizacao ativa · nao consulta $nome sem organizacao ativa · consulta $nome quando a organizacao esta ativa · libera as telas com dado de exemplo mesmo sem organizacao ativa |
 | `src/hooks/__tests__/useConfirm.test.tsx` | 4 | useConfirm · resolves true when the user confirms · resolves false when the user cancels · throws when used outside the provider |
+| `src/hooks/__tests__/useDealsInvalidation.test.ts` | 4 | useDeals -- invalidacao respeita a organizacao ativa (etapa 110) · nao invalida com a chave curta sem a organizacao · a criacao de negocio passa pelo wrapper de organizacao · a leitura espera a organizacao ativa estar resolvida |
 | `src/hooks/__tests__/useEmailSuppressions.test.ts` | 4 | useEmailSuppressions.addSuppression · restaura o descadastro que esta na lixeira e nao insere de novo · insere quando o e-mail nao esta nem ativo nem na lixeira · propaga o erro da restauracao e nao tenta inserir |
 | `src/hooks/__tests__/useOnboardingState.test.tsx` | 4 | useOnboardingState (etapa 197) · nao mostra o passo a passo quando a leitura do perfil falha · mostra quando o perfil existe e o passo a passo nao foi concluido · nao mostra e grava o cache local quando ja foi concluido |
 | `src/hooks/__tests__/useOraclePushBitrix.test.ts` | 4 | useOraclePushBitrix — contrato da edge oracle-push-bitrix · envia payload com contact_ids + destino Bitrix opcional · propaga erro da edge (bitrix_open) para onError · aceita resposta com status variados no results[] |
@@ -2634,6 +2635,7 @@ _nenhum item encontrado_
 | `new_data` e `metadata` — mesmo motor usado no arquivo exportado. Sem regra | `src/hooks/useAuditTrail.ts` |
 | * Configuração global (singleton) dos alertas de disjuntor. Somente admins | `src/hooks/useCircuitBreakerAlerts.ts` |
 | Auto-seed default stages. Roda no máximo uma vez por montagem e por | `src/hooks/useDeals.ts` |
+| negocio na errada. | `src/hooks/useDeals.ts` |
 | * Incrementa usage_count. Best-effort: falhar aqui nao deve travar o envio. */ | `src/hooks/useEmailTemplates.ts` |
 | Apenas flag global | `src/hooks/useFeatureFlag.ts` |
 | Only if not in a modal or menu (those handle Esc themselves) | `src/hooks/useKeyboardShortcuts.ts` |

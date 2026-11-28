@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 172,
+ "total": 173,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 150
+  "unit": 151
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 125
+   "arquivos": 126
   },
   {
    "padrao": "e2e/",
@@ -829,6 +829,13 @@
     "src/hooks/confirm-context.ts",
     "src/hooks/useConfirm.tsx"
    ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useDealsInvalidation.test.ts",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [],
    "casos": 3
   },
   {

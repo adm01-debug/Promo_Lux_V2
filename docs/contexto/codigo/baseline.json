@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "20210ac691f4637f0d3ae0843893cd1da77d2c8c",
+  "commit": "6a5ff8ddcdfa158e706adf422d905fb4e71aeda6",
   "branch": "main",
-  "data_commit": "2026-11-28T16:57:46-03:00",
+  "data_commit": "2026-11-28T17:55:07-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6a5ff8d",
+    "data": "2026-11-28",
+    "assunto": "fix(deals): lista de negocios atualiza na organizacao ativa (etapa 110, complemento) (#297)"
+   },
    {
     "sha": "20210ac",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "a2f31f0",
     "data": "2026-11-26",
     "assunto": "fix(seguranca): fecha o worker de Instagram atras de credencial de servico (etapa 034) (#249)"
-   },
-   {
-    "sha": "2c9d9fc",
-    "data": "2026-11-26",
-    "assunto": "fix(seguranca): exige pertencimento a organizacao em campanhas, webhooks e proxies (etapas 031/032/033) (#248)"
    }
   ],
-  "arquivos_mudados_7d": 410,
+  "arquivos_mudados_7d": 407,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 15
+    "mudancas": 17
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "arquivo": "package.json",
@@ -262,6 +262,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/useDeals.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 6
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/hooks/useDeals.ts",
     "mudancas": 5
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 215
+    "commits": 216
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1233,
-  "arquivos_codigo": 766,
-  "linhas_codigo": 133234,
+  "arquivos_total": 1234,
+  "arquivos_codigo": 767,
+  "linhas_codigo": 133273,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 279,
   "cron_jobs": 44,
-  "testes": 172,
+  "testes": 173,
   "workflows": 11,
   "scripts": 62,
   "docs_md": 88
@@ -567,8 +567,8 @@
    "linhas": 515
   },
   "src/hooks": {
-   "arquivos": 116,
-   "linhas": 13684
+   "arquivos": 117,
+   "linhas": 13723
   },
   "src/integrations": {
    "arquivos": 15,

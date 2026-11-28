@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (125)",
+   "co-localizado (__tests__) (126)",
    "e2e/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(deals): lista de negocios atualiza na organizacao ativa (etapa 110, complemento) (#297)",
    "fix(a11y+ci): rotulos de icone, regiao de status e guard de encoding (etapas 252-257) (#288)",
    "fix(pontuação): cálculo passa a ler o formato que a tela grava (etapas 093/094) (#287)",
    "chore(docs): varredura de políticas por papel (etapas 020 e 023) (#285)",
-   "chore(docs): marca a etapa 018 como concluida (mergeada na PR #246) (#281)",
-   "chore(docs): registra as etapas 058-062 como fechadas (#284)"
+   "chore(docs): marca a etapa 018 como concluida (mergeada na PR #246) (#281)"
   ]
  },
  "pr_template": null,

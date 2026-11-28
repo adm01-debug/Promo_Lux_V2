@@ -906,7 +906,7 @@
     "useDealTasks",
     "useDeals"
    ],
-   "linhas": 349,
+   "linhas": 360,
    "dominio": "hooks",
    "tabelas": [
     "deal_activities",
