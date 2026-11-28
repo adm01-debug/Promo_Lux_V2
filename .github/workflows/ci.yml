@@ -85,6 +85,12 @@ jobs:
         # so uma linha e nao pegava segredo montado em varias.
         run: bash scripts/check-no-secret-echo.sh
 
+      - name: "Guard: texto com encoding corrompido (etapa 253)"
+        # Etapa 253 do docs/qa/04-PLANO.md (achado G3-1). Arquivo gravado em
+        # outro charset nao quebra o build, so aparece errado na tela e no
+        # CSV exportado -- por isso a falha tem que ser aqui.
+        run: bash scripts/check-encoding.sh
+
       - name: Check for hardcoded secrets patterns
         # Etapa 005. Amplia o padrao inline antigo (so AKIA e sk_live, so em
         # src/ e supabase/functions/) para 7 regras e escopo src supabase e2e
