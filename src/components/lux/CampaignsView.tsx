@@ -22,7 +22,7 @@ import { useCan } from "@/hooks/usePermissions";
 import type { Tables } from "@/integrations/supabase/types";
 import { motion } from "framer-motion";
 
-type CampaignStatus = "active" | "paused" | "draft" | "completed";
+import { checkCampaignTransition, campaignToggleAction, type CampaignStatus } from "@/lib/campaigns";
 
 const statusConfig: Record<CampaignStatus, { label: string; color: string; icon: React.ReactNode }> = {
   active: { label: "Ativa", color: "bg-success/20 text-success border-success/30", icon: <Play className="h-3 w-3" /> },
@@ -170,8 +170,13 @@ export const CampaignsView = () => {
 
   const toggleMutation = useMutation({
     mutationFn: async ({ id, status }: { id: string; status: string }) => {
-      const newStatus = status === "active" ? "paused" : "active";
-      const { error } = await db.from("campaigns").update({ status: newStatus }).eq("id", id);
+      const action = campaignToggleAction(status);
+      if (!action) {
+        throw new Error("Campanha concluida nao volta a ativa. Para disparar de novo, duplique a campanha.");
+      }
+      const check = checkCampaignTransition(status, action.next);
+      if (!check.allowed) throw new Error(check.reason);
+      const { error } = await db.from("campaigns").update({ status: action.next }).eq("id", id);
       if (error) throw error;
     },
     onSuccess: (_data, variables) => {
@@ -397,7 +402,7 @@ export const CampaignsView = () => {
                     >
                       <Activity className="h-3 w-3" /> Tracking
                     </Button>
-                    {canEdit && <Button
+                    {canEdit && campaignToggleAction(campaign.status) && <Button
                       size="sm"
                       variant="outline"
                       className="gap-1 text-xs h-8"

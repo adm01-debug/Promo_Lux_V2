@@ -194,6 +194,15 @@ Deno.serve(async (req) => {
 
   for (const campaign of (campaigns ?? []) as Campaign[]) {
     try {
+      // Etapa 108: so dispara campanha que tem sequencia e pode ativar.
+      // Antes disso o laco entrava em toda campanha "active" e so descobria a
+      // falta de sequencia ou de conta de e-mail depois de comecar o envio.
+      const canRun = checkCampaignCanRun(campaign);
+      if (!canRun.ok) {
+        results.push({ campaign_id: campaign.id, skipped: true, reason: canRun.reason });
+        continue;
+      }
+
       const res = await processCampaign(admin, campaign);
       results.push({ campaign_id: campaign.id, ...res });
     } catch (e) {
@@ -205,6 +214,18 @@ Deno.serve(async (req) => {
 
   return json({ processed_campaigns: results.length, results });
 });
+
+function checkCampaignCanRun(campaign: Campaign): { ok: true } | { ok: false; reason: string } {
+  if (campaign.status === "completed") {
+    return { ok: false, reason: "campaign_completed" };
+  }
+  if (campaign.status !== "active") {
+    return { ok: false, reason: "campaign_not_active" };
+  }
+  const steps = normalizeSequence(campaign.sequence, campaign.name);
+  if (steps.length === 0) return { ok: false, reason: "empty sequence" };
+  return { ok: true };
+}
 
 async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
   // Conta de e-mail ativa da MESMA organização (isolamento multi-tenant).
