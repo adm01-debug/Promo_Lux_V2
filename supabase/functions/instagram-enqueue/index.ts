@@ -88,16 +88,32 @@ Deno.serve(async (req) => {
     auth: { persistSession: false },
   });
 
-  // organização do usuário
-  const { data: membership, error: memErr } = await service
-    .from("organization_members")
-    .select("organization_id")
-    .eq("user_id", userId)
-    .limit(1)
-    .maybeSingle();
-  if (memErr || !membership) return json(403, { error: "no_organization" });
-
-  const organization_id = membership.organization_id as string;
+  // Organizacao ativa da tela. Sem ela, cai na primeira associacao do usuario,
+  // que e o comportamento antigo (compativel com clientes ja publicados).
+  const requestedOrgId = typeof body?.organization_id === "string" ? body.organization_id.trim() : "";
+  let organization_id: string;
+  if (requestedOrgId) {
+    // service_role ignora RLS: sem esta checagem um usuario autenticado em
+    // qualquer org enfileiraria coleta cobrada de uma organizacao alheia.
+    const { data: membership, error: memErr } = await service
+      .from("organization_members")
+      .select("organization_id")
+      .eq("user_id", userId)
+      .eq("organization_id", requestedOrgId)
+      .maybeSingle();
+    if (memErr) return json(500, { error: "membership_check_failed", details: memErr.message });
+    if (!membership) return json(403, { error: "not_a_member" });
+    organization_id = membership.organization_id as string;
+  } else {
+    const { data: membership, error: memErr } = await service
+      .from("organization_members")
+      .select("organization_id")
+      .eq("user_id", userId)
+      .limit(1)
+      .maybeSingle();
+    if (memErr || !membership) return json(403, { error: "no_organization" });
+    organization_id = membership.organization_id as string;
+  }
   const normalizedTarget = normalizeTarget(target_value);
   const config_hash = await computeConfigHash({
     organization_id,
