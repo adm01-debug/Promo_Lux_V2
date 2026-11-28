@@ -114,7 +114,7 @@
 - [ ] **096** — Fazer os pesos configurados pelo usuário influenciarem a pontuação — onda 3 — Alta · **APROV** — achados: G28-1
 - [ ] **097** — Avaliar os critérios de funcionários, faturamento e presença online — onda 3 — Média · **APROV** — achados: G28-1
 - [ ] **098** — Permitir recálculo de pontuação de empresas já pontuadas — onda 3 — Alta · **APROV** — achados: G28-1
-- [ ] **099** — Definir um único limite de "lead qualificado" e colocá-lo num só lugar — onda 3 — Alta · **APROV** — achados: G28-2
+- [x] **099** — Definir um único limite de `lead qualificado` e colocá-lo num só lugar — onda 3 — Alta — feito 28/11/2026: limiar 60 em `QUALIFIED_SCORE_THRESHOLD` (`company-filters-utils.ts`); `isQualifiedScore()` usado em `MarkerClusterLayer`, `CompanyAutomationTable` e `useWeeklyPerformance`; banco lê `public.ipc_qualified_threshold()` (migration `20261128190000_ipc_qualified_threshold_unico.sql`) em `enrichment_funnel_counts()` e `get_dashboard_stats()`
 - [ ] **100** — Gravar a data de fechamento quando o negócio entra em etapa de ganho ou perda — onda 3 — Crítica · **APROV** — achados: G29-1
 - [ ] **101** — Preencher a data de fechamento dos negócios já fechados — onda 3 — Alta · **APROV** — achados: G29-1
 - [ ] **102** — Confirmar que o ranking de vendedores passou a mostrar dados — onda 3 — Média — achados: G29-1
