@@ -79,8 +79,29 @@ export const workflowApi = {
     return callWorkflowApi("create", { method: "POST", body: JSON.stringify({ ...data, organization_id }) });
   },
 
-  async run(workflowId: string): Promise<{ run_id: string; results: WorkflowRunResults }> {
-    return callWorkflowApi("run", { method: "POST", body: JSON.stringify({ workflow_id: workflowId }) });
+  async run(workflowId: string, options: { recalculate?: boolean } = {}): Promise<{ run_id: string; results: WorkflowRunResults }> {
+    return callWorkflowApi("run", {
+      method: "POST",
+      body: JSON.stringify({ workflow_id: workflowId, recalculate: options.recalculate === true }),
+    });
+  },
+
+  /**
+   * Etapa 098: recalcula a nota das empresas ja pontuadas da organizacao.
+   * Operacao em massa — a tela confirma antes de chamar.
+   */
+  async recalculateScores(organizationId?: string): Promise<{
+    reprocessed: number;
+    changed: number;
+    unchanged: number;
+    sample: { id: string; from: number | null; to: number }[];
+  }> {
+    const org = organizationId ?? getActiveOrgId() ?? undefined;
+    if (!org) throw new Error("Nenhuma organizacao ativa");
+    return callWorkflowApi("recalculate-scores", {
+      method: "POST",
+      body: JSON.stringify({ organization_id: org }),
+    });
   },
 
   async toggleStatus(workflowId: string, newStatus: string): Promise<void> {

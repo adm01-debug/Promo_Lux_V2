@@ -118,7 +118,7 @@ export const WorkflowsView = () => {
   });
 
   const runMutation = useMutation({
-    mutationFn: workflowApi.run,
+    mutationFn: (workflowId: string) => workflowApi.run(workflowId),
     onSuccess: (result) => { queryClient.invalidateQueries({ queryKey: ["workflows", isDemoMode] }); const s = result.results?.summary; toast({ title: "Workflow executado!", description: s ? `${s.total_companies} processadas, ${s.qualified} qualificadas` : "Concluído." }); },
     onError: (err) => { toast({ title: "Erro ao executar", description: err.message, variant: "destructive" }); },
   });
