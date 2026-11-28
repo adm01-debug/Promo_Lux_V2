@@ -1,12 +1,13 @@
 import { memo } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { DataError } from "@/components/lux/DataError";
 import {
   Activity,
   Database,
-  Server,
+  Globe,
   ShieldCheck,
   Zap,
   Clock,
@@ -311,10 +312,15 @@ export const MonitoringView = memo(() => {
           <CardHeader>
             <CardTitle className="text-sm font-medium">Distribuição Geográfica de Tráfego</CardTitle>
           </CardHeader>
-          <CardContent className="flex items-center justify-center h-[180px] bg-secondary/20 rounded-lg border border-dashed border-border">
+          <CardContent className="flex items-center justify-center h-[180px] bg-secondary/20 rounded-lg border border-border">
             <div className="text-center">
-              <Server className="h-8 w-8 text-muted-foreground mx-auto mb-2 opacity-20" />
-              <p className="text-xs text-muted-foreground italic">Visualização de mapa geográfico em desenvolvimento</p>
+              <Globe className="h-8 w-8 text-muted-foreground mx-auto mb-2 opacity-40" />
+              <p className="text-xs text-muted-foreground mb-3">
+                A distribuição geográfica das empresas está disponível no mapa.
+              </p>
+              <Button asChild size="sm" variant="outline">
+                <a href="?view=map">Abrir mapa de empresas</a>
+              </Button>
             </div>
           </CardContent>
         </Card>
