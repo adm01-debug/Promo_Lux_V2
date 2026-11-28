@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 173,
+ "total": 174,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 151
+  "unit": 152
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 126
+   "arquivos": 127
   },
   {
    "padrao": "e2e/",
@@ -1101,6 +1101,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/__tests__/deal-stages.test.ts",
+   "tipo": "unit",
+   "linhas": 57,
+   "testa": [
+    "src/lib/deal-stages.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/lib/__tests__/demoViews.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -1755,6 +1764,7 @@
   "src/integrations/supabase/withOrg.ts": 19,
   "src/lib/api/workflows.ts": 1,
   "src/lib/csv.ts": 1,
+  "src/lib/deal-stages.ts": 1,
   "src/lib/demoViews.ts": 1,
   "src/lib/dlq/aggregations.ts": 1,
   "src/lib/dlq/classify.ts": 1,

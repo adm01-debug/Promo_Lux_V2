@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 280,
+ "migrations": 281,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -283,6 +283,7 @@
   "update_updated_at_column",
   "validate_api_latency_alert_settings",
   "validate_company_rating",
+  "validate_deal_stage_transition",
   "validate_dlq_alert_settings",
   "validate_ipc_score",
   "verify_api_key",
@@ -592,6 +593,13 @@
    "evento": "update",
    "tabela": "deals",
    "funcao": "log_deal_stage_change"
+  },
+  {
+   "nome": "trg_deals_a_valida_transicao_etapa",
+   "quando": "before",
+   "evento": "update of stage_id",
+   "tabela": "deals",
+   "funcao": "validate_deal_stage_transition"
   },
   {
    "nome": "trg_deals_updated",
@@ -7843,6 +7851,7 @@
     "tr_deals_version",
     "trg_audit_deals",
     "trg_deal_stage_change",
+    "trg_deals_a_valida_transicao_etapa",
     "trg_deals_updated",
     "trg_wh_deals"
    ],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6a1ae19558` · branch `main` · 2026-11-28 23:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d2a21f7c12` · branch `main` · 2026-11-28 23:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -747,6 +747,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_audit_stakeholders | AFTER INSERT OR UPDATE OR DELETE | `stakeholders` | `log_audit_event_safe` |  |
 | trg_audit_scheduled_reports | AFTER INSERT OR UPDATE OR DELETE | `scheduled_reports` | `log_audit_event_safe` |  |
 | trg_audit_deal_lost_reasons | AFTER INSERT OR UPDATE OR DELETE | `deal_lost_reasons` | `log_audit_event_safe` |  |
+| trg_deals_a_valida_transicao_etapa | BEFORE UPDATE OF STAGE_ID | `deals` | `validate_deal_stage_transition` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -913,6 +914,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `erase_subject_data` | email do titular invalido | `supabase/migrations/20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql` |
 | `get_hubspot_api_key` | Nao autenticado | `supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql` |
 | `get_hubspot_api_key` | Somente administradores da organizacao leem a chave do HubSpot | `supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql` |
+| `validate_deal_stage_transition` | negocio fechado (%) nao volta para etapa aberta (%) | `supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql` |
+| `validate_deal_stage_transition` | nao e possivel trocar diretamente entre ganho e perdido (% -> %) | `supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1129,6 +1132,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `wait` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx` |
 | `type` | `webhook` | compara | `src/components/automation/WorkflowEditor.tsx` |
 | `type` | `website_visit` | escreve | `src/lib/demoData.ts` |
+| `type` | `won` | compara | `src/lib/deal-stages.ts` |
 | `role` | `CEO` | escreve | `src/lib/demoData.ts` |
 | `role` | `CFO` | escreve | `src/lib/demoData.ts` |
 | `role` | `CTO` | escreve | `src/lib/demoData.ts` |
@@ -1227,6 +1231,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Skin | gold \| blue \| green \| red \| purple \| orange | `src/hooks/useSkin.ts` |
 | ComponentState | operational \| degraded \| outage \| unknown | `src/hooks/useStatusPage.ts` |
 | WEBHOOK_EVENTS | "companies.insert", "companies.update", "companies.delete", "deals.insert", "deals.update", "deals.delete", "stakeholders.insert", "stakeholders.update", "stakeholders.delete", "security.org_violation_threshold", "scrape_jobs.completed", "scrape_jobs.failed", "workflows.completed", "workflows.failed … | `src/hooks/useWebhooks.ts` |
+| StageType | open \| won \| lost | `src/lib/deal-stages.ts` |
 | EmailErrorKind | auth \| sync | `src/lib/emailErrorMessages.ts` |
 | EmailErrorSeverity | warning \| error \| fatal | `src/lib/emailErrorMessages.ts` |
 | AppRole | admin \| sdr \| viewer | `src/lib/permissions.ts` |
@@ -2379,7 +2384,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1478 testes em 157 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1487 testes em 158 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2437,6 +2442,7 @@ _nenhum item encontrado_
 | `src/components/lux/monitoring/__tests__/cronFreshness.test.ts` | 9 | expectedIntervalSecs · lê a cadência das formas usadas no projeto · devolve null para expressão fora do subconjunto suportado · evaluateCronFreshness … |
 | `src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts` | 9 | db (withOrg) — bulk DELETE scope guards · injeta organization_id ANTES de filtros adicionais (.in) · soft delete: em companies, DELETE vira UPDATE deleted_at mantendo escopo de org · soft delete cobre TODAS as tabelas da lixeira — nenhuma delas emite DELETE real … |
 | `src/integrations/supabase/__tests__/withOrg.switching.test.ts` | 9 | withOrg — E2E switching de organização ativa · fluxo completo: opera em Org A, troca para Org B, e o filtro de leitura acompanha · bloqueia leitura cross-org: estando em Org A, cliente NÃO consegue forçar SELECT em Org B · bloqueia escrita cross-org após switch: tentar inserir com org antiga é interceptado … |
+| `src/lib/__tests__/deal-stages.test.ts` | 9 | checkStageTransition · permite andar entre etapas abertas, inclusive voltando · permite fechar a partir de etapa aberta · recusa reabrir negocio ganho e explica o motivo … |
 | `src/lib/dlq/__tests__/classify.test.ts` | 9 | classifyDlqReason · classifica rede · classifica rate limit · classifica auth … |
 | `src/lib/resilience/simulator.test.ts` | 9 | simulator - backoff · cresce exponencialmente e respeita o cap · simulator - cenários · erro permanente (4xx) sempre vai para DLQ quando falha … |
 | `supabase/functions/_shared/__tests__/dns-guard.test.ts` | 9 | isBlockedLookupDomain · permite %s · MX nulo (RFC 7505) · reconhece  … |
@@ -2678,6 +2684,12 @@ _nenhum item encontrado_
 | `any`, modelamos apenas o contrato realmente usado pelo wrapper e a cadeia de | `src/integrations/supabase/withOrg.ts` |
 | ou apenas por edge functions / admin). Ficam sob RLS específica e NÃO | `src/integrations/supabase/withOrg.ts` |
 | * Utilitários de CNPJ — normalização e validação dos dígitos verificadores. | `src/lib/cnpj.ts` |
+| * Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para | `src/lib/deal-stages.ts` |
+| qualquer outra: um negócio ganho voltava para "contato inicial" e inflava a | `src/lib/deal-stages.ts` |
+| * O banco repete a mesma regra (migration da etapa 106) porque a API pública e | `src/lib/deal-stages.ts` |
+| * Diz se mover o negócio de `fromId` para `toId` é permitido. | `src/lib/deal-stages.ts` |
+| * Reabrir um negócio fechado é bloqueado de propósito: `closed_at` (etapa 100) | `src/lib/deal-stages.ts` |
+| o caminho é criar um novo negócio ou usar o fluxo dedicado quando existir. | `src/lib/deal-stages.ts` |
 | * A view deve trocar o conteúdo pelo aviso de demonstração? */ | `src/lib/demoViews.ts` |
 | Também limpa o banner. Se a tabela não tiver mapeamento, apenas | `src/lib/orgErrorHandler.ts` |
 | pistas concretas do que o usuário deve fazer. | `src/lib/orgErrorHandler.ts` |

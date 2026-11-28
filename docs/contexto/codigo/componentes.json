@@ -990,7 +990,7 @@
     "DealDetailDrawer"
    ],
    "export_default": null,
-   "linhas": 271,
+   "linhas": 280,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirm",
@@ -1064,7 +1064,7 @@
     "DealsView"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 182,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDealPredictions",

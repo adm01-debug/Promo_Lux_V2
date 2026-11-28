@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6a1ae19558e8398fd7a365d31e31f1020a1a545d",
+  "sha": "d2a21f7c1213b13ae61ad285478a3801a48bc7e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-28 23:04 UTC",
-  "files_total": 1257,
-  "code_files": 1059,
-  "code_lines": 157585
+  "generated_at": "2026-11-28 23:26 UTC",
+  "files_total": 1260,
+  "code_files": 1062,
+  "code_lines": 157793
  },
  "version": "1.3.2",
- "facts_hash": "e9f6ea75f0407ce6",
+ "facts_hash": "bd8628ba71ce8167",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,9 +254,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 414,
+   ".ts": 416,
    ".tsx": 324,
-   ".sql": 287,
+   ".sql": 288,
    ".mjs": 23,
    ".py": 6,
    ".js": 4,
@@ -16791,6 +16791,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261125160000_auditoria_tabelas_criticas.sql"
+   },
+   {
+    "name": "trg_deals_a_valida_transicao_etapa",
+    "when": "BEFORE UPDATE OF STAGE_ID",
+    "table": "deals",
+    "function": "validate_deal_stage_transition",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
    }
   ],
   "functions": {
@@ -19982,6 +19991,25 @@
      "audit_logs",
      "filtrado",
      "total"
+    ]
+   },
+   "validate_deal_stage_transition": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_from text; v_to text; BEGIN IF NEW.stage_id IS NULL OR NEW.stage_id IS NOT DISTINCT FROM OLD.stage_id THEN RETURN NEW; END IF; SELECT s.type INTO v_from FROM public.deal_stages s WHERE s.id = OLD.stage_id; SELECT s.type INTO v_to FROM public.deal_stages s WHERE s.id = NEW.stage_id; IF v_from IS NULL OR v_to IS NULL THEN RETURN NEW; END IF; IF v_from IN ('won', 'lost') AND v_to NOT IN ('won', 'lost') THEN RAISE EXCEPTION 'negocio fechado (%) nao volta para etapa aberta (%)', v_from, v_to USING ERRCODE = 'check_violation'; END IF; IF v_from IN ('won', 'lost') AND v_to IN ('won', 'lost') AND v_from <> v_to THEN RAISE EXCEPTION 'nao e possivel trocar diretamente entre ganho e perdido ( …",
+    "raises": [
+     "negocio fechado (%) nao volta para etapa aberta (%)",
+     "nao e possivel trocar diretamente entre ganho e perdido (% -> %)"
+    ],
+    "tables": [
+     "OLD",
+     "deal_stages",
+     "v_from",
+     "v_to"
     ]
    },
    "Args": {
@@ -23735,6 +23763,7 @@
    "supabase/migrations/20261126230000_auditoria_leitores_actor_id_e_trilha.sql",
    "supabase/migrations/20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql",
    "supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql",
+   "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql",
    "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -29696,6 +29725,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "validate_deal_stage_transition",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
    }
   ],
   "raises": [
@@ -30503,6 +30540,16 @@
     "function": "get_hubspot_api_key",
     "msg": "Somente administradores da organizacao leem a chave do HubSpot",
     "src": "supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql"
+   },
+   {
+    "function": "validate_deal_stage_transition",
+    "msg": "negocio fechado (%) nao volta para etapa aberta (%)",
+    "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
+   },
+   {
+    "function": "validate_deal_stage_transition",
+    "msg": "nao e possivel trocar diretamente entre ganho e perdido (% -> %)",
+    "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
    }
   ],
   "seed": [],
@@ -33893,7 +33940,7 @@
   {
    "module": "src/components",
    "files": 327,
-   "lines": 55180,
+   "lines": 55197,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -34421,8 +34468,8 @@
   },
   {
    "module": "src/lib",
-   "files": 59,
-   "lines": 6571,
+   "files": 61,
+   "lines": 6700,
    "tables": [
     "audit_logs",
     "campaigns",
@@ -34435,6 +34482,7 @@
     "cnpj.ts: normalizeCnpj, formatCnpj, isValidCnpj",
     "constants.ts: BUNDLE_BUDGETS, APP_CONFIG",
     "csv.ts: CsvValue, buildCsv, downloadCsv",
+    "deal-stages.ts: StageType, StageLike, isClosedStageType, TransitionCheck, checkStageTransition",
     "deepLink.ts: navigateToPath",
     "demoData.ts: DEMO_STATS, DEMO_PERFORMANCE, DEMO_COMPANIES, DEMO_ACTIVITY, DEMO_WORKFLOWS, DEMO_FUNNEL",
     "demoViews.ts: DEMO_UNSUPPORTED_VIEWS, shouldShowDemoNotice",
@@ -34470,16 +34518,15 @@
     "simulator.ts: FaultType, FAULT_TRANSIENT, FAULT_LABEL, RetryPolicy, DEFAULT_POLICY, CircuitBreakerConfig",
     "auth.ts: loginSchema, signupSchema, resetEmailSchema, newPasswordSchema, LoginInput, SignupInput",
     "campaign.ts: campaignSchema, CampaignFormData, validateCampaign",
-    "company.ts: companySchema, CompanyFormData, validateCompany",
-    "scrapeJob.ts: scrapeJobSchema, ScrapeJobFormData, validateScrapeJob"
+    "company.ts: companySchema, CompanyFormData, validateCompany"
    ],
    "docs": [
     "cnpj.ts: Utilitários de CNPJ — normalização e validação dos dígitos verificadores. Espelha a lógica usada na edge function `cnpj-enrich`.",
     "constants.ts: Definições de constantes gerais do sistema. Evita magic numbers espalhados pelo codebase. O scoring IPC (pesos/thresholds) vive só em supabase/functions/_shared/domain/ipc/scoring.ts — é a única implementação que roda de verdade (persiste ipc_score via gmaps-proxy). Chegou a existir uma cópia fronte …",
     "csv.ts: Utilitário de exportação CSV compatível com Excel/PT-BR (BOM UTF-8), com escape correto de vírgulas, aspas e quebras de linha.",
+    "deal-stages.ts: Transições permitidas entre etapas do funil (etapa 106 / G29-2). Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para qualquer outra: um negócio ganho voltava para \"contato inicial\" e inflava a contagem de conversão. As regras aqui são deliberadamente permissivas — voltar uma eta …",
     "deepLink.ts: Navega para uma rota real do SPA pelo mesmo canal dos deep links de notificação (`lux:deep-link`), que o `DeepLinkBridge` (`src/App.tsx`) converte em `navigate()` do react-router — mantém o SPA, sem recarregar a página nem perder o cache das consultas.",
-    "emailErrorMessages.ts: Tradução e padronização de mensagens de erro de OAuth/sync de e-mail. Recebe a string crua retornada pelos provedores (Google, Microsoft) ou pela Edge Function de polling e devolve uma versão amigável em PT-BR explicando o que aconteceu e qual ação o usuário precisa tomar. Mantida fora dos component …",
-    "exportCSV.ts: Converts an array of objects to a CSV string and triggers download. Includes CSV injection protection against formula injection attacks."
+    "emailErrorMessages.ts: Tradução e padronização de mensagens de erro de OAuth/sync de e-mail. Recebe a string crua retornada pelos provedores (Google, Microsoft) ou pela Edge Function de polling e devolve uma versão amigável em PT-BR explicando o que aconteceu e qual ação o usuário precisa tomar. Mantida fora dos component …"
    ],
    "deps": [
     "@lovable.dev/mcp-js",
@@ -34504,6 +34551,7 @@
     "src/lib/cnpj.ts",
     "src/lib/constants.ts",
     "src/lib/csv.ts",
+    "src/lib/deal-stages.ts",
     "src/lib/deepLink.ts",
     "src/lib/demoData.ts",
     "src/lib/demoViews.ts",
@@ -34522,6 +34570,7 @@
     "src/lib/utils.ts",
     "src/lib/viewRegistry.ts",
     "src/lib/__tests__/csv.test.ts",
+    "src/lib/__tests__/deal-stages.test.ts",
     "src/lib/__tests__/demoViews.test.ts",
     "src/lib/__tests__/exportCSV.test.ts",
     "src/lib/__tests__/money.test.ts",
@@ -34881,8 +34930,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 280,
-   "lines": 21681,
+   "files": 281,
+   "lines": 21743,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39309,6 +39358,11 @@
     "values": "\"companies.insert\", \"companies.update\", \"companies.delete\", \"deals.insert\", \"deals.update\", \"deals.delete\", \"stakeholders.insert\", \"stakeholders.update\", \"stakeholders.delete\", \"security.org_violation_threshold\", \"scrape_jobs.completed\", \"scrape_jobs.failed\", \"workflows.completed\", \"workflows.failed …"
    },
    {
+    "file": "src/lib/deal-stages.ts",
+    "name": "StageType",
+    "values": "open | won | lost"
+   },
+   {
     "file": "src/lib/emailErrorMessages.ts",
     "name": "EmailErrorKind",
     "values": "auth | sync"
@@ -41310,6 +41364,30 @@
    {
     "file": "src/lib/cnpj.ts",
     "text": "* Utilitários de CNPJ — normalização e validação dos dígitos verificadores."
+   },
+   {
+    "file": "src/lib/deal-stages.ts",
+    "text": "* Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para"
+   },
+   {
+    "file": "src/lib/deal-stages.ts",
+    "text": "qualquer outra: um negócio ganho voltava para \"contato inicial\" e inflava a"
+   },
+   {
+    "file": "src/lib/deal-stages.ts",
+    "text": "* O banco repete a mesma regra (migration da etapa 106) porque a API pública e"
+   },
+   {
+    "file": "src/lib/deal-stages.ts",
+    "text": "* Diz se mover o negócio de `fromId` para `toId` é permitido."
+   },
+   {
+    "file": "src/lib/deal-stages.ts",
+    "text": "* Reabrir um negócio fechado é bloqueado de propósito: `closed_at` (etapa 100)"
+   },
+   {
+    "file": "src/lib/deal-stages.ts",
+    "text": "o caminho é criar um novo negócio ou usar o fluxo dedicado quando existir."
    },
    {
     "file": "src/lib/demoViews.ts",
@@ -50327,6 +50405,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/lib/deal-stages.ts",
+    "field": "type",
+    "value": "won",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/demoData.ts",
     "field": "type",
     "value": "success",
@@ -57427,6 +57511,42 @@
    {
     "file": "src/lib/__tests__/csv.test.ts",
     "name": "treats null/undefined as empty cells"
+   },
+   {
+    "file": "src/lib/__tests__/deal-stages.test.ts",
+    "name": "checkStageTransition"
+   },
+   {
+    "file": "src/lib/__tests__/deal-stages.test.ts",
+    "name": "permite andar entre etapas abertas, inclusive voltando"
+   },
+   {
+    "file": "src/lib/__tests__/deal-stages.test.ts",
+    "name": "permite fechar a partir de etapa aberta"
+   },
+   {
+    "file": "src/lib/__tests__/deal-stages.test.ts",
+    "name": "recusa reabrir negocio ganho e explica o motivo"
+   },
+   {
+    "file": "src/lib/__tests__/deal-stages.test.ts",
+    "name": "recusa reabrir negocio perdido"
+   },
+   {
+    "file": "src/lib/__tests__/deal-stages.test.ts",
+    "name": "recusa troca direta entre ganho e perdido"
+   },
+   {
+    "file": "src/lib/__tests__/deal-stages.test.ts",
+    "name": "nao bloqueia reordenacao nem destino desconhecido"
+   },
+   {
+    "file": "src/lib/__tests__/deal-stages.test.ts",
+    "name": "isClosedStageType"
+   },
+   {
+    "file": "src/lib/__tests__/deal-stages.test.ts",
+    "name": "reconhece apenas ganho e perdido"
    },
    {
     "file": "src/lib/__tests__/demoViews.test.ts",
@@ -64872,6 +64992,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261125160000_auditoria_tabelas_criticas.sql"
+   },
+   {
+    "name": "trg_deals_a_valida_transicao_etapa",
+    "when": "BEFORE UPDATE OF STAGE_ID",
+    "table": "deals",
+    "function": "validate_deal_stage_transition",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
    }
   ],
   "db_functions": {
@@ -68065,6 +68194,25 @@
      "total"
     ]
    },
+   "validate_deal_stage_transition": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_from text; v_to text; BEGIN IF NEW.stage_id IS NULL OR NEW.stage_id IS NOT DISTINCT FROM OLD.stage_id THEN RETURN NEW; END IF; SELECT s.type INTO v_from FROM public.deal_stages s WHERE s.id = OLD.stage_id; SELECT s.type INTO v_to FROM public.deal_stages s WHERE s.id = NEW.stage_id; IF v_from IS NULL OR v_to IS NULL THEN RETURN NEW; END IF; IF v_from IN ('won', 'lost') AND v_to NOT IN ('won', 'lost') THEN RAISE EXCEPTION 'negocio fechado (%) nao volta para etapa aberta (%)', v_from, v_to USING ERRCODE = 'check_violation'; END IF; IF v_from IN ('won', 'lost') AND v_to IN ('won', 'lost') AND v_from <> v_to THEN RAISE EXCEPTION 'nao e possivel trocar diretamente entre ganho e perdido ( …",
+    "raises": [
+     "negocio fechado (%) nao volta para etapa aberta (%)",
+     "nao e possivel trocar diretamente entre ganho e perdido (% -> %)"
+    ],
+    "tables": [
+     "OLD",
+     "deal_stages",
+     "v_from",
+     "v_to"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -68961,6 +69109,16 @@
     "function": "get_hubspot_api_key",
     "msg": "Somente administradores da organizacao leem a chave do HubSpot",
     "src": "supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql"
+   },
+   {
+    "function": "validate_deal_stage_transition",
+    "msg": "negocio fechado (%) nao volta para etapa aberta (%)",
+    "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
+   },
+   {
+    "function": "validate_deal_stage_transition",
+    "msg": "nao e possivel trocar diretamente entre ganho e perdido (% -> %)",
+    "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
    }
   ],
   "db_generated": [],
@@ -70477,6 +70635,9 @@
      ],
      "totp": [
       "escreve:src/hooks/useMFA.ts"
+     ],
+     "won": [
+      "compara:src/lib/deal-stages.ts"
      ],
      "system": [
       "escreve:src/lib/demoData.ts",
@@ -73042,6 +73203,7 @@
    "system_recovery_health",
    "touch_api_key",
    "touch_last_known_ip",
+   "validate_deal_stage_transition",
    "verify_api_key",
    "verify_scim_token",
    "web_dlq_health_metrics",
@@ -78910,6 +79072,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "validate_deal_stage_transition",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
    }
   ],
   "guards": [
@@ -83700,7 +83870,7 @@
   },
   "src/components/lux/DealsView.tsx": {
    "path": "src/components/lux/DealsView.tsx",
-   "lines": 174,
+   "lines": 182,
    "exports": [
     "function DealsView"
    ]
@@ -86127,7 +86297,7 @@
   },
   "src/components/lux/deals/DealDetailDrawer.tsx": {
    "path": "src/components/lux/deals/DealDetailDrawer.tsx",
-   "lines": 271,
+   "lines": 280,
    "exports": [
     "function DealDetailDrawer"
    ],
@@ -94610,6 +94780,39 @@
    ],
    "doc": "Utilitário de exportação CSV compatível com Excel/PT-BR (BOM UTF-8), com escape correto de vírgulas, aspas e quebras de linha."
   },
+  "src/lib/deal-stages.ts": {
+   "path": "src/lib/deal-stages.ts",
+   "lines": 72,
+   "exports": [
+    "type StageType",
+    "interface StageLike",
+    "function isClosedStageType",
+    "interface TransitionCheck",
+    "function checkStageTransition"
+   ],
+   "enums": [
+    {
+     "name": "StageType",
+     "values": "open | won | lost"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "won",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para",
+    "qualquer outra: um negócio ganho voltava para \"contato inicial\" e inflava a",
+    "* O banco repete a mesma regra (migration da etapa 106) porque a API pública e",
+    "* Diz se mover o negócio de `fromId` para `toId` é permitido.",
+    "* Reabrir um negócio fechado é bloqueado de propósito: `closed_at` (etapa 100)",
+    "o caminho é criar um novo negócio ou usar o fluxo dedicado quando existir."
+   ],
+   "doc": "Transições permitidas entre etapas do funil (etapa 106 / G29-2). Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para qualquer outra: um negócio ganho voltava para \"contato inicial\" e inflava a contagem de conversão. As regras aqui são deliberadamente permissivas — voltar uma eta …"
+  },
   "src/lib/deepLink.ts": {
    "path": "src/lib/deepLink.ts",
    "lines": 10,
@@ -95392,6 +95595,22 @@
     "neutralizes formula injection (CSV injection)",
     "does not corrupt legitimate negative numbers",
     "treats null/undefined as empty cells"
+   ]
+  },
+  "src/lib/__tests__/deal-stages.test.ts": {
+   "path": "src/lib/__tests__/deal-stages.test.ts",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "checkStageTransition",
+    "permite andar entre etapas abertas, inclusive voltando",
+    "permite fechar a partir de etapa aberta",
+    "recusa reabrir negocio ganho e explica o motivo",
+    "recusa reabrir negocio perdido",
+    "recusa troca direta entre ganho e perdido",
+    "nao bloqueia reordenacao nem destino desconhecido",
+    "isClosedStageType",
+    "reconhece apenas ganho e perdido"
    ]
   },
   "src/lib/__tests__/demoViews.test.ts": {
@@ -106038,16 +106257,34 @@
    "lines": 52,
    "uses_service_role": true
   },
+  "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql": {
+   "path": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql",
+   "lines": 62
+  },
   "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql": {
    "path": "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql",
    "lines": 62
   }
  },
  "git": {
-  "sha": "6a1ae19558e8398fd7a365d31e31f1020a1a545d",
+  "sha": "d2a21f7c1213b13ae61ad285478a3801a48bc7e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "d2a21f7",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix(negocios): impede transicao invalida entre etapas do funil (etapa 106 / G29-2) (#293)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/lux/DealsView.tsx",
+     "src/components/lux/deals/DealDetailDrawer.tsx",
+     "src/lib/__tests__/deal-stages.test.ts",
+     "src/lib/deal-stages.ts",
+     "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
+    ]
+   },
    {
     "sha": "6a1ae19",
     "date": "2026-11-28",
@@ -106407,18 +106644,6 @@
      "src/integrations/supabase/types.ts",
      "supabase/functions/campaign-dispatch/index.ts"
     ]
-   },
-   {
-    "sha": "e739571",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(api-publica): limite de uso passa a falhar fechado (etapa 038) (#252)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/__tests__/api-rate-limit.test.ts",
-     "supabase/functions/_shared/api-rate-limit.ts",
-     "supabase/functions/public-api/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -106463,8 +106688,24 @@
     2
    ],
    [
-    "supabase/functions/public-api/index.ts",
-    2
+    "src/components/lux/DealsView.tsx",
+    1
+   ],
+   [
+    "src/components/lux/deals/DealDetailDrawer.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/deal-stages.test.ts",
+    1
+   ],
+   [
+    "src/lib/deal-stages.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql",
+    1
    ],
    [
     "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
@@ -106484,22 +106725,6 @@
    ],
    [
     "src/components/lux/monitoring/WebScrapeView.tsx",
-    1
-   ],
-   [
-    "src/components/lux/CompaniesView.tsx",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/CompaniesView.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/monitoring/MonitoringView.tsx",
     1
    ]
   ]

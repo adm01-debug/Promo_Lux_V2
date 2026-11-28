@@ -326,6 +326,7 @@
    "src/hooks/useDeals.ts",
    "src/hooks/useLeadScores.ts",
    "src/hooks/useTaskReminders.ts",
+   "src/lib/deal-stages.ts",
    "src/lib/money.ts",
    "src/lib/utils.ts"
   ],
@@ -922,7 +923,8 @@
    "src/hooks/confirm-context.ts",
    "src/hooks/useDeals.ts",
    "src/hooks/useLostReasons.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/deal-stages.ts"
   ],
   "src/components/lux/deals/DealTasksPanel.tsx": [
    "src/components/ui/button.tsx",

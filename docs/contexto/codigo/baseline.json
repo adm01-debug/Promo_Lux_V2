@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6a1ae19558e8398fd7a365d31e31f1020a1a545d",
+  "commit": "d2a21f7c1213b13ae61ad285478a3801a48bc7e2",
   "branch": "main",
-  "data_commit": "2026-11-28T20:03:09-03:00",
+  "data_commit": "2026-11-28T20:22:34-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d2a21f7",
+    "data": "2026-11-28",
+    "assunto": "fix(negocios): impede transicao invalida entre etapas do funil (etapa 106 / G29-2) (#293)"
+   },
    {
     "sha": "6a1ae19",
     "data": "2026-11-28",
@@ -126,22 +131,17 @@
     "sha": "10dc090",
     "data": "2026-11-26",
     "assunto": "feat(raspagem): exporta leads do job em CSV e grava historico em job_exports (#270)"
-   },
-   {
-    "sha": "5f53677",
-    "data": "2026-11-26",
-    "assunto": "infra: aposenta functions no projeto (a migrate-helper segue ativa em producao) (#269)"
    }
   ],
-  "arquivos_mudados_7d": 396,
+  "arquivos_mudados_7d": 399,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 188
+    "mudancas": 190
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "arquivo": "package.json",
@@ -282,6 +282,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "src/components/lux/DealsView.tsx",
+    "mudancas": 5
+   },
+   {
     "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 5
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 5
-   },
-   {
-    "arquivo": "vitest.config.ts",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 223
+    "commits": 224
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1236,
-  "arquivos_codigo": 768,
-  "linhas_codigo": 133711,
+  "arquivos_total": 1239,
+  "arquivos_codigo": 770,
+  "linhas_codigo": 133857,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -322,9 +322,9 @@
   "hooks": 99,
   "edge_functions": 63,
   "tabelas": 121,
-  "migrations": 280,
+  "migrations": 281,
   "cron_jobs": 44,
-  "testes": 173,
+  "testes": 174,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 327,
-   "linhas": 55180
+   "linhas": 55197
   },
   "src/contexts": {
    "arquivos": 9,
@@ -579,8 +579,8 @@
    "linhas": 9370
   },
   "src/lib": {
-   "arquivos": 59,
-   "linhas": 6571
+   "arquivos": 61,
+   "linhas": 6700
   },
   "src/main.tsx": {
    "arquivos": 1,
