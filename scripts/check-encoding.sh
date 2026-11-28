@@ -2,7 +2,7 @@
 # Etapa 253 do docs/qa/04-PLANO.md (achado G3-1).
 #
 # Os comentarios do contexto de autenticacao tinham vindo de uma gravacao em
-# Windows-1252 lida como UTF-8: "conexao" virava "conexÃ£o", o travessao virava
+# Windows-1252 lida como UTF-8: "conexao" virava "conexÃ£o", o travessao virava (linha com o padrao proibido -- encoding-allow-mojibake)
 # "â€”". O texto corrompido nao quebra o build, so envelhece errado na cara de
 # quem le -- por isso o guard. Ele tambem pega o caso oposto: arquivo gravado em
 # outro charset, que nem decodifica como UTF-8.
