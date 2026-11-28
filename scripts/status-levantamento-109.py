@@ -26,53 +26,60 @@ except ImportError:  # pragma: no cover
     raise SystemExit(2)
 
 # (tabela, coluna, valores que a aplicacao entende hoje)
+# (tabela, coluna, tipo enum que a aplicacao conhece)
 ALVOS = [
-    ("campaigns", "status", {"draft", "active", "paused", "completed"}),
-    ("workflows", "status", None),
-    ("scrape_jobs", "status", None),
+    ("campaigns", "status", {"draft", "active", "paused", "completed", "archived"}),
+    ("workflows", "status", {"draft", "active", "paused", "completed", "failed", "running"}),
+    ("scrape_jobs", "status", {"pending", "running", "working", "completed", "failed", "cancelled"}),
 ]
 
 
 def levantar(conn, tabela: str, coluna: str, esperado: set[str] | None) -> None:
     print(f"\n## {tabela}.{coluna}")
     with conn.cursor() as cur:
+        # Tipo real da coluna. Se for enum, o banco ja barra valor fora da lista e
+        # CHECK adicional e redundante -- foi o caso das tres colunas da etapa 109.
         cur.execute(
-            "select column_default is not null from information_schema.columns"
-            " where table_schema = 'public' and table_name = %s and column_name = %s",
+            "select t.typname, t.typtype"
+            "  from pg_attribute a"
+            "  join pg_class cl on cl.oid = a.attrelid"
+            "  join pg_namespace n on n.oid = cl.relnamespace"
+            "  join pg_type t on t.oid = a.atttypid"
+            " where n.nspname = 'public' and cl.relname = %s and a.attname = %s"
+            "   and a.attnum > 0 and not a.attisdropped",
             (tabela, coluna),
         )
-        if cur.fetchone() is None:
+        linha = cur.fetchone()
+        if linha is None:
             print("_coluna nao existe_")
+            return
+        tipo_nome, tipo_kind = linha
+
+        if tipo_kind == "e":
+            cur.execute(
+                "select e.enumlabel from pg_enum e join pg_type t on t.oid = e.enumtypid"
+                " join pg_namespace n on n.oid = t.typnamespace"
+                " where n.nspname = 'public' and t.typname = %s order by e.enumsortorder",
+                (tipo_nome,),
+            )
+            labels = [r[0] for r in cur.fetchall()]
+            print(f"_enum `public.{tipo_nome}` -- o proprio enum barra valor fora da lista; CHECK adicional e redundante_")
+            print("| valor do enum |")
+            print("| --- |")
+            for lb in labels:
+                marca = " **!!**" if esperado is not None and lb not in esperado else ""
+                print(f"| `{lb}`{marca} |")
+            if esperado is not None:
+                faltando = sorted(esperado - set(labels))
+                if faltando:
+                    print(f"\n**!! a aplicacao conhece valor que o enum NAO aceita:** {faltando}")
             return
 
         cur.execute(
-            f'select coalesce({coluna}, \'<NULL>\') as v, count(*)'
-            f" from public.{tabela} group by 1 order by 2 desc, 1"
+            "select coalesce(" + coluna + ", '<NULL>') as v, count(*)"
+            " from public." + tabela + " group by 1 order by 2 desc, 1"
         )
         linhas = cur.fetchall()
-
-    if not linhas:
-        print("_tabela vazia_")
-        return
-
-    total = sum(n for _, n in linhas)
-    print(f"_total: {total}_\n")
-    print("| valor | linhas |")
-    print("| --- | --- |")
-    for valor, n in linhas:
-        marca = ""
-        if esperado is not None and valor not in esperado:
-            marca = " **!!**"
-        print(f"| `{valor}`{marca} | {n} |")
-
-    if esperado is not None:
-        fora = [v for v, _ in linhas if v not in esperado]
-        if fora:
-            print(f"\n**!! {len(fora)} valor(es) fora do conjunto que a tela entende:** {fora}")
-            print("Decidir antes da migration: corrigir os dados ou incluir o valor no CHECK.")
-        else:
-            print("\nTodos os valores existentes estao dentro do conjunto esperado.")
-
 
 def main() -> int:
     dsn = os.environ.get("SUPABASE_DB_URL")
