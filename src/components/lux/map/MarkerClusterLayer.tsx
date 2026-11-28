@@ -3,6 +3,7 @@ import { useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet.markercluster";
 import { CompanyWithCoords, getMarkerIcon } from "./MapMarkerIcons";
+import { isQualifiedScore, formatScore } from "@/components/lux/company-filters-utils";
 
 export const MarkerClusterLayer = ({ companies }: { companies: CompanyWithCoords[] }) => {
   const map = useMap();
@@ -57,7 +58,7 @@ export const MarkerClusterLayer = ({ companies }: { companies: CompanyWithCoords
           ${company.website ? `<p style="margin:2px 0">🌐 <a href="${company.website}" target="_blank" rel="noopener">${company.website.replace(/https?:\/\//, "").slice(0, 30)}</a></p>` : ""}
           <div style="border-top:1px solid #333;margin-top:6px;padding-top:4px;display:flex;justify-content:space-between">
             <span style="font-weight:600">IPC Score</span>
-            <span style="font-family:monospace;font-weight:700;color:${(company.ipc_score ?? 0) >= 60 ? "#22c55e" : "#d4a520"}">${company.ipc_score ?? 0}/100</span>
+            <span style="font-family:monospace;font-weight:700;color:${isQualifiedScore(company.ipc_score) ? "#22c55e" : "#d4a520"}">${formatScore(company.ipc_score)}</span>
           </div>
         </div>
       `;
