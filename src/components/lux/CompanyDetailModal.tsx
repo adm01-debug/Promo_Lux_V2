@@ -112,8 +112,12 @@ const CopyButton = ({ text }: { text: string }) => {
     setTimeout(() => setCopied(false), 1500);
   };
   return (
-    <button onClick={handleCopy} className="text-muted-foreground/50 hover:text-foreground transition-colors">
-      {copied ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
+    <button
+      onClick={handleCopy}
+      aria-label={copied ? "Copiado" : `Copiar ${text}`}
+      className="text-muted-foreground/50 hover:text-foreground transition-colors"
+    >
+      {copied ? <Check className="h-3 w-3 text-success" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
     </button>
   );
 };

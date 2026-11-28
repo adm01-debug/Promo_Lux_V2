@@ -34,7 +34,10 @@ export const WorkspaceSwitcher = ({ onManage }: WorkspaceSwitcherProps) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors border border-border/40 max-w-[200px]">
+        <button
+          aria-label={`Workspace ativo: ${activeOrg?.organizations.name ?? "nenhum"}. Trocar de workspace`}
+          className="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors border border-border/40 max-w-[200px]"
+        >
           <Building2 className="h-3.5 w-3.5 text-primary flex-shrink-0" />
           <span className="font-medium text-foreground truncate">
             {activeOrg?.organizations.name ?? "Selecionar"}

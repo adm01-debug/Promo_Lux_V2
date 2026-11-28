@@ -75,12 +75,12 @@ export function ApiKeysPanel() {
             </div>
             <div className="flex gap-1">
               {k.active && (
-                <Button size="icon" variant="ghost" onClick={() => revokeKey.mutate(k.id)} title="Revogar">
-                  <Power className="h-3.5 w-3.5" />
+                <Button size="icon" variant="ghost" onClick={() => revokeKey.mutate(k.id)} title="Revogar" aria-label={`Revogar a chave ${k.name}`}>
+                  <Power className="h-3.5 w-3.5" aria-hidden="true" />
                 </Button>
               )}
-              <Button size="icon" variant="ghost" onClick={() => deleteKey.mutate(k.id)} title="Excluir">
-                <Trash2 className="h-3.5 w-3.5 text-destructive" />
+              <Button size="icon" variant="ghost" onClick={() => deleteKey.mutate(k.id)} title="Excluir" aria-label={`Excluir a chave ${k.name}`}>
+                <Trash2 className="h-3.5 w-3.5 text-destructive" aria-hidden="true" />
               </Button>
             </div>
           </div>
