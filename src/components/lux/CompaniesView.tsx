@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { usePersistedFilters } from "@/hooks/usePersistedFilters";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
@@ -24,6 +24,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CompanyTableRow } from "./companies/CompanyTableRow";
 import { useCan } from "@/hooks/usePermissions";
+import { useConfirm } from "@/hooks/confirm-context";
 import { createTraceparent } from "@/lib/utils";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -214,8 +215,16 @@ export const CompaniesView = () => {
   const toggleSelectId = (id: string) => setSelectedIds((prev) => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next; });
   const toggleSelectAll = () => { if (selectedIds.size === paginatedItems.length) setSelectedIds(new Set()); else setSelectedIds(new Set(paginatedItems.map((c) => c.id))); };
 
+  const confirmRef = useRef(useConfirm());
   const handleBulkDelete = useCallback(async () => {
     if (selectedIds.size === 0) return;
+    const ok = await confirmRef.current({
+      title: `Excluir ${selectedIds.size} empresa(s)?`,
+      description: `As ${selectedIds.size} empresas selecionadas serão removidas permanentemente.`,
+      confirmLabel: `Excluir ${selectedIds.size}`,
+      variant: "destructive",
+    });
+    if (!ok) return;
     setIsBulkDeleting(true);
     try {
       const { error } = await db.from("companies").delete().in("id", Array.from(selectedIds));
