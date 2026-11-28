@@ -228,6 +228,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-check-encoding-253",
+      "kind": "legacy",
+      "files": ["scripts/check-encoding.sh"],
+      "manual": ["sh", "scripts/check-encoding.sh"],
+      "triggers": ["manual"],
+      "reason": "Etapa 253: reprova arquivo gravado em outro charset ou com duplo encoding; referência literal: .github/workflows/ci.yml (job Security Scan)."
+    },
+    {
       "id": "legacy-0aa12c2c8f701f43",
       "kind": "legacy",
       "files": ["scripts/check-no-secret-echo.sh"],

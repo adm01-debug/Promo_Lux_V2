@@ -20,6 +20,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/auth-context";
 import { toast } from "@/hooks/use-toast";
+import { useConfirm } from "@/hooks/confirm-context";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { Tables } from "@/integrations/supabase/types";
@@ -60,6 +61,7 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
   const { isDemoMode } = useDemo();
   const [activeTab, setActiveTab] = useState<"all" | NotificationType>("all");
   const queryClient = useQueryClient();
+  const confirm = useConfirm();
   const { user } = useAuth();
 
   const { data: rawNotifications, isLoading } = useQuery({
@@ -163,9 +165,21 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
   );
 
   const clearAll = useCallback(async () => {
-    await db.from("notifications").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+    const ok = await confirm({
+      title: "Apagar todas as notificações?",
+      description: "Esta ação remove permanentemente todas as notificações da organização. Não há como desfazer.",
+      confirmLabel: "Apagar todas",
+      cancelLabel: "Cancelar",
+      variant: "destructive",
+    });
+    if (!ok) return;
+    const { error } = await db.from("notifications").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+    if (error) {
+      toast({ title: "Não foi possível apagar as notificações", description: error.message, variant: "destructive" });
+      return;
+    }
     invalidateAll();
-  }, [invalidateAll]);
+  }, [invalidateAll, confirm]);
 
   return (
     <Sheet open={open} onOpenChange={(v) => !v && onClose()}>
@@ -188,8 +202,14 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
                 </Button>
               )}
               {notifications.length > 0 && (
-                <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground" onClick={clearAll}>
-                  <Trash2 className="h-3.5 w-3.5" />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7 text-muted-foreground"
+                  onClick={clearAll}
+                  aria-label="Apagar todas as notificações"
+                >
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 </Button>
               )}
             </div>
