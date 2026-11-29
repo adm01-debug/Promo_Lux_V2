@@ -5,6 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { motion } from "framer-motion";
 import { SafeHTML } from "@/components/lux/SafeHTML";
+import { getScoreTextClass, getScoreBgClass } from "@/components/lux/company-filters-utils";
 
 interface Company {
   id: string;
@@ -23,19 +24,9 @@ interface Company {
   version: number;
 }
 
-const getScoreColor = (score: number) => {
-  if (score >= 90) return "text-success";
-  if (score >= 75) return "text-primary";
-  if (score >= 60) return "text-warning";
-  return "text-destructive";
-};
+const getScoreColor = (score: number) => getScoreTextClass(score);
 
-const getScoreBg = (score: number) => {
-  if (score >= 90) return "bg-success/10";
-  if (score >= 75) return "bg-primary/10";
-  if (score >= 60) return "bg-warning/10";
-  return "bg-destructive/10";
-};
+const getScoreBg = (score: number) => getScoreBgClass(score, "simples");
 
 export const HighlightText = ({ text, query }: { text: string; query: string }) => {
   if (!query || query.length < 2) return <>{text}</>;

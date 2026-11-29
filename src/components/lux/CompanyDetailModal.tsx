@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
+import { getScoreTextClass, getScoreBgClass } from "@/components/lux/company-filters-utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -67,19 +68,9 @@ const timelineColors: Record<string, string> = {
   discovery: "bg-pink-500/20 text-pink-400 border-pink-500/30",
 };
 
-const getScoreColor = (score: number) => {
-  if (score >= 90) return "text-success";
-  if (score >= 75) return "text-primary";
-  if (score >= 60) return "text-warning";
-  return "text-destructive";
-};
+const getScoreColor = (score: number) => getScoreTextClass(score);
 
-const getScoreBg = (score: number) => {
-  if (score >= 90) return "bg-success/10 border-success/30";
-  if (score >= 75) return "bg-primary/10 border-primary/30";
-  if (score >= 60) return "bg-warning/10 border-warning/30";
-  return "bg-destructive/10 border-destructive/30";
-};
+const getScoreBg = (score: number) => getScoreBgClass(score, "padrao");
 
 const strengthColors: Record<string, string> = {
   high: "bg-success/20 text-success border-success/30",

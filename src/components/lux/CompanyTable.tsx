@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { motion, useMotionValue, animate, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { getScoreTextClass, getScoreBgClass, getScoreGlowClass } from "@/components/lux/company-filters-utils";
 import { useEffect, useRef, useState } from "react";
 
 /* Animated score that counts up */
@@ -29,25 +30,11 @@ const AnimatedScore = ({ value }: { value: number }) => {
   return <span ref={containerRef}><span ref={ref}>0</span></span>;
 };
 
-const getScoreColor = (score: number) => {
-  if (score >= 90) return "text-success";
-  if (score >= 75) return "text-primary";
-  if (score >= 60) return "text-warning";
-  return "text-muted-foreground";
-};
+const getScoreColor = (score: number) => getScoreTextClass(score);
 
-const getScoreBg = (score: number) => {
-  if (score >= 90) return "bg-success/10 ring-success/20";
-  if (score >= 75) return "bg-primary/10 ring-primary/20";
-  if (score >= 60) return "bg-warning/10 ring-warning/20";
-  return "bg-muted/10 ring-muted/20";
-};
+const getScoreBg = (score: number) => getScoreBgClass(score, "anel");
 
-const getScoreGlow = (score: number) => {
-  if (score >= 90) return "group-hover:shadow-[0_0_12px_hsl(var(--success)/0.3)]";
-  if (score >= 75) return "group-hover:shadow-[0_0_12px_hsl(var(--primary)/0.3)]";
-  return "";
-};
+const getScoreGlow = (score: number) => getScoreGlowClass(score);
 
 const rowVariants = {
   hidden: { opacity: 0, x: -16, scale: 0.98 },
