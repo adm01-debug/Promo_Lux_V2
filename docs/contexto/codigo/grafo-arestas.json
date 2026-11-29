@@ -2480,7 +2480,8 @@
   ],
   "src/main.tsx": [
    "src/App.tsx",
-   "src/index.css"
+   "src/index.css",
+   "src/lib/validarEnv.ts"
   ],
   "src/pages/AcceptInvite.tsx": [
    "src/components/ui/button.tsx",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e7a130c62a` · branch `main` · 2026-11-29 02:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `49ce25b8ab` · branch `main` · 2026-11-29 02:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1244,6 +1244,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Entity | companies \| stakeholders \| deals \| campaigns \| workflows \| scrape_jobs \| integrations \| members \| invites \| audit_logs | `src/lib/permissions.ts` |
 | CheckSeverity | ok \| warning \| error | `src/lib/redirectUriChecklist.ts` |
 | ContactSource | lusha \| apollo | `src/lib/sourceQualityReport.ts` |
+| VARIAVEIS_OBRIGATORIAS | "VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY", "VITE_SUPABASE_PROJECT_ID", | `src/lib/validarEnv.ts` |
 | WorkflowPhase | scrape \| enrich \| ipc_score | `src/lib/api/workflows.ts` |
 | SortKey | date \| volume | `src/lib/dlq/aggregations.ts` |
 | SortDir | asc \| desc | `src/lib/dlq/aggregations.ts` |
@@ -1586,6 +1587,14 @@ _nenhum item encontrado_
 - **generateSpanId()** — `src/lib/utils.ts`
   ```
   return Array.from(crypto.getRandomValues(new Uint8Array(8))) .map(b => b.toString(16).padStart(2, '0')) .join('');
+  ```
+- **variaveisAusentes(env: EnvLike)** — `src/lib/validarEnv.ts`
+  ```
+  return VARIAVEIS_OBRIGATORIAS.filter((nome) => { const valor = env[nome]; return typeof valor !== "string" || valor.trim() === ""; });
+  ```
+- **validarEnvNaInicializacao(env: EnvLike)** — `src/lib/validarEnv.ts`
+  ```
+  const ausentes = variaveisAusentes(env); if (ausentes.length === 0) return ausentes; const mensagem = mensagemConfiguracaoAusente(ausentes); console.error("[Configuracao] " + mensagem); const raiz = typeof document !== "undefined" ? document.getElementById("root") : null; if (raiz) { raiz.innerHTML = ""; const caixa = document.createElement("div"); caixa.setAttribute("role", "alert"); caixa.style.cssText = "max-width:44rem;margin:4rem auto;padding:1.5rem;border:1px solid #f0a;" + "border-radius: …
   ```
 - **computePeriodStats(rows: AlertHistoryPoint[])** — `src/lib/dlq/aggregations.ts`
   ```
@@ -2358,14 +2367,14 @@ _nenhum item encontrado_
 | [withOrg] Acesso bloqueado: tabela  | `src/integrations/supabase/withOrg.ts` |
 | Bloqueado por pop-up. Permita pop-ups para exportar PDF. | `src/lib/exportRLSReport.ts` |
 | Falha ao reexecutar | `src/lib/orgErrorHandler.ts` |
+| );     caixa.style.cssText =        | `src/lib/validarEnv.ts` |
 | Export failed: ${res.status} | `src/lib/api/gmaps.ts` |
 | Not authenticated | `src/lib/api/gmaps.ts` |
 | Nenhuma organizacao ativa | `src/lib/api/workflows.ts` |
 | Not authenticated | `src/lib/api/workflows.ts` |
 | Configuração do backend indisponível para esta ferramenta. | `src/lib/mcp/supabase.ts` |
 | Erro ao salvar as preferências de alerta | `src/pages/Monitoring.tsx` |
-| Sessão sem usuário autenticado: entre novamente para salvar as preferências. | `src/pages/Monitoring.tsx` |
-| … +78 linhas — lista completa em `context.json` | |
+| … +79 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2389,7 +2398,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1498 testes em 160 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1507 testes em 161 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2449,6 +2458,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/withOrg.switching.test.ts` | 9 | withOrg — E2E switching de organização ativa · fluxo completo: opera em Org A, troca para Org B, e o filtro de leitura acompanha · bloqueia leitura cross-org: estando em Org A, cliente NÃO consegue forçar SELECT em Org B · bloqueia escrita cross-org após switch: tentar inserir com org antiga é interceptado … |
 | `src/lib/__tests__/campaigns.test.ts` | 9 | checkCampaignTransition (etapa 108) · campanha concluida nao volta a ativa · campanha concluida nao vai para pausada nem rascunho · rascunho vira ativa e pausada volta a ativa … |
 | `src/lib/__tests__/deal-stages.test.ts` | 9 | checkStageTransition · permite andar entre etapas abertas, inclusive voltando · permite fechar a partir de etapa aberta · recusa reabrir negocio ganho e explica o motivo … |
+| `src/lib/__tests__/validarEnv.test.ts` | 9 | variaveisAusentes · nao acusa nada quando as tres estao preenchidas · acusa cada uma das tres quando faltam · trata string vazia e so espacos como ausente … |
 | `src/lib/dlq/__tests__/classify.test.ts` | 9 | classifyDlqReason · classifica rede · classifica rate limit · classifica auth … |
 | `src/lib/resilience/simulator.test.ts` | 9 | simulator - backoff · cresce exponencialmente e respeita o cap · simulator - cenários · erro permanente (4xx) sempre vai para DLQ quando falha … |
 | `supabase/functions/_shared/__tests__/dns-guard.test.ts` | 9 | isBlockedLookupDomain · permite %s · MX nulo (RFC 7505) · reconhece  … |
@@ -2620,6 +2630,7 @@ _nenhum item encontrado_
 | PGRST301/PGRST302: JWT ausente/expirado. 42501: RLS/permissão negada. | `src/App.tsx` |
 | Deve ser montado DENTRO de <BrowserRouter>. | `src/App.tsx` |
 | * Instala o listener de unhandledrejection apenas no client. */ | `src/App.tsx` |
+| Antes de tudo: configuracao incompleta deve virar mensagem legivel, nao tela branca. | `src/main.tsx` |
 | Difere do MFAEnroll: aqui não cadastramos, apenas verificamos o código. | `src/components/auth/MFAVerify.tsx` |
 | nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(loc)}`, | `src/components/lux/AddCompanyDialog.tsx` |
 | Auto-preencher apenas campos vazios (não sobrescreve edição do usuário). | `src/components/lux/AddCompanyDialog.tsx` |
@@ -2708,6 +2719,8 @@ _nenhum item encontrado_
 | - sdr    : day-to-day operator — can create/edit business data, cannot delete or manage workspace | `src/lib/permissions.ts` |
 | * Sanitize user input: trim, strip tags, limit length */ | `src/lib/sanitize.ts` |
 | Aqui ficam apenas transformações determinísticas — nada de I/O — para que | `src/lib/sourceQualityReport.ts` |
+| * Validacao das variaveis de ambiente exigidas na inicializacao do site. | `src/lib/validarEnv.ts` |
+| * Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores | `src/lib/validarEnv.ts` |
 | * Item mínimo do histórico de alertas necessário para as agregações. */ | `src/lib/dlq/aggregations.ts` |
 | * Ponto mínimo de tendência necessário para o comparativo período-a-período. */ | `src/lib/dlq/aggregations.ts` |
 | janela; usamos isso — em vez de um limite absoluto — para que a detecção se | `src/lib/dlq/aggregations.ts` |

@@ -17,12 +17,12 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (43)",
+   "src/lib (44)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (129)",
+   "co-localizado (__tests__) (130)",
    "e2e/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: falha com mensagem legivel quando faltam variaveis de ambiente (#327)",
+   "chore: registra etapas 019, 156, 157 e 159 no progresso e bloqueia a 036 (#326)",
    "fix: restringe auditoria, cofre de cookies e descoberta de RLS a administradores (#325)",
    "fix(campanhas): campanha concluida nao volta a ativa por um clique (etapa 108) (#296)",
-   "feat(deals): exige motivo da perda ao mover negocio para etapa perdida (etapa 107) (#306)",
-   "fix(negocios): impede transicao invalida entre etapas do funil (etapa 106 / G29-2) (#293)",
-   "fix(instagram): coleta vai para a organizacao ativa, nao para a primeira associacao (etapa 114) (#302)"
+   "feat(deals): exige motivo da perda ao mover negocio para etapa perdida (etapa 107) (#306)"
   ]
  },
  "pr_template": null,

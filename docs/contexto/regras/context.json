@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e7a130c62abe7e1eafa10b77fcace47fc5a097cc",
+  "sha": "49ce25b8ab766a0ace2d331891594659db196bff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 02:01 UTC",
-  "files_total": 1264,
-  "code_files": 1066,
-  "code_lines": 158270
+  "generated_at": "2026-11-29 02:18 UTC",
+  "files_total": 1266,
+  "code_files": 1068,
+  "code_lines": 158438
  },
  "version": "1.3.2",
- "facts_hash": "1572721f39d32227",
+ "facts_hash": "8f33629df7ce2258",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,7 +254,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 418,
+   ".ts": 420,
    ".tsx": 326,
    ".sql": 288,
    ".mjs": 23,
@@ -33887,7 +33887,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 385,
+   "lines": 389,
    "tables": [],
    "exports": [
     "App.tsx: safeNextPath, App"
@@ -34468,8 +34468,8 @@
   },
   {
    "module": "src/lib",
-   "files": 63,
-   "lines": 6817,
+   "files": 65,
+   "lines": 6981,
    "tables": [
     "audit_logs",
     "campaigns",
@@ -34499,6 +34499,7 @@
     "sanitize.ts: escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail",
     "sourceQualityReport.ts: ContactSource, SourceQualityRow, SourceTotals, SourceDelta, totalsForSource, compareSources",
     "utils.ts: cn, generateTraceId, generateSpanId, createTraceparent, parseTraceparent",
+    "validarEnv.ts: EnvLike, VARIAVEIS_OBRIGATORIAS, VariavelObrigatoria, variaveisAusentes, mensagemConfiguracaoAusente, validarEnvNaInicializacao",
     "viewRegistry.ts: prefetchView, VIEW_MAP",
     "gmaps.ts: ScrapeJob, CreateJobRequest, gmapsApi",
     "workflows.ts: WorkflowPhase, WorkflowStep, WorkflowRunResults, WorkflowRun, Workflow, workflowApi",
@@ -34517,8 +34518,7 @@
     "report.ts: GapSeverity, GapThresholds, DEFAULT_THRESHOLDS, Gap, GapReport, buildGapReport",
     "scenarios.ts: ScenarioGridConfig, generateScenarios, transientCount",
     "simulator.ts: FaultType, FAULT_TRANSIENT, FAULT_LABEL, RetryPolicy, DEFAULT_POLICY, CircuitBreakerConfig",
-    "auth.ts: loginSchema, signupSchema, resetEmailSchema, newPasswordSchema, LoginInput, SignupInput",
-    "campaign.ts: campaignSchema, CampaignFormData, validateCampaign"
+    "auth.ts: loginSchema, signupSchema, resetEmailSchema, newPasswordSchema, LoginInput, SignupInput"
    ],
    "docs": [
     "campaigns.ts: Etapa 108 (achado G29-2): transicoes validas de campanha num unico lugar. O botao da tela era uma alternancia de dois estados (\"active\" <-> qualquer outra coisa) numa entidade que tem quatro. Consequencia: rascunho virava ativa por um clique e, pior, campanha CONCLUIDA voltava a ativa e recomecava a …",
@@ -34569,6 +34569,7 @@
     "src/lib/sourceQualityReport.test.ts",
     "src/lib/sourceQualityReport.ts",
     "src/lib/utils.ts",
+    "src/lib/validarEnv.ts",
     "src/lib/viewRegistry.ts",
     "src/lib/__tests__/campaigns.test.ts",
     "src/lib/__tests__/csv.test.ts",
@@ -34581,6 +34582,7 @@
     "src/lib/__tests__/orgErrorHandler.test.ts",
     "src/lib/__tests__/sanitize.test.ts",
     "src/lib/__tests__/utils.test.ts",
+    "src/lib/__tests__/validarEnv.test.ts",
     "src/lib/api/gmaps.ts",
     "src/lib/api/workflows.ts",
     "src/lib/dlq/aggregations.ts",
@@ -39405,6 +39407,11 @@
     "values": "lusha | apollo"
    },
    {
+    "file": "src/lib/validarEnv.ts",
+    "name": "VARIAVEIS_OBRIGATORIAS",
+    "values": "\"VITE_SUPABASE_URL\", \"VITE_SUPABASE_PUBLISHABLE_KEY\", \"VITE_SUPABASE_PROJECT_ID\","
+   },
+   {
     "file": "src/lib/api/workflows.ts",
     "name": "WorkflowPhase",
     "values": "scrape | enrich | ipc_score"
@@ -40669,6 +40676,10 @@
     "msg": "Falha ao reexecutar"
    },
    {
+    "file": "src/lib/validarEnv.ts",
+    "msg": ");\n    caixa.style.cssText =\n      "
+   },
+   {
     "file": "src/lib/api/gmaps.ts",
     "msg": "Export failed: ${res.status}"
    },
@@ -41093,6 +41104,10 @@
     "text": "* Instala o listener de unhandledrejection apenas no client. */"
    },
    {
+    "file": "src/main.tsx",
+    "text": "Antes de tudo: configuracao incompleta deve virar mensagem legivel, nao tela branca."
+   },
+   {
     "file": "src/components/auth/MFAVerify.tsx",
     "text": "Difere do MFAEnroll: aqui não cadastramos, apenas verificamos o código."
    },
@@ -41443,6 +41458,14 @@
    {
     "file": "src/lib/sourceQualityReport.ts",
     "text": "Aqui ficam apenas transformações determinísticas — nada de I/O — para que"
+   },
+   {
+    "file": "src/lib/validarEnv.ts",
+    "text": "* Validacao das variaveis de ambiente exigidas na inicializacao do site."
+   },
+   {
+    "file": "src/lib/validarEnv.ts",
+    "text": "* Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores"
    },
    {
     "file": "src/lib/dlq/aggregations.ts",
@@ -53425,6 +53448,18 @@
     "body": "return Array.from(crypto.getRandomValues(new Uint8Array(8))) .map(b => b.toString(16).padStart(2, '0')) .join('');"
    },
    {
+    "file": "src/lib/validarEnv.ts",
+    "name": "variaveisAusentes",
+    "params": "env: EnvLike",
+    "body": "return VARIAVEIS_OBRIGATORIAS.filter((nome) => { const valor = env[nome]; return typeof valor !== \"string\" || valor.trim() === \"\"; });"
+   },
+   {
+    "file": "src/lib/validarEnv.ts",
+    "name": "validarEnvNaInicializacao",
+    "params": "env: EnvLike",
+    "body": "const ausentes = variaveisAusentes(env); if (ausentes.length === 0) return ausentes; const mensagem = mensagemConfiguracaoAusente(ausentes); console.error(\"[Configuracao] \" + mensagem); const raiz = typeof document !== \"undefined\" ? document.getElementById(\"root\") : null; if (raiz) { raiz.innerHTML = \"\"; const caixa = document.createElement(\"div\"); caixa.setAttribute(\"role\", \"alert\"); caixa.style.cssText = \"max-width:44rem;margin:4rem auto;padding:1.5rem;border:1px solid #f0a;\" + \"border-radius: …"
+   },
+   {
     "file": "src/lib/dlq/aggregations.ts",
     "name": "computePeriodStats",
     "params": "rows: AlertHistoryPoint[]",
@@ -58005,6 +58040,42 @@
    {
     "file": "src/lib/__tests__/utils.test.ts",
     "name": "merges arrays"
+   },
+   {
+    "file": "src/lib/__tests__/validarEnv.test.ts",
+    "name": "variaveisAusentes"
+   },
+   {
+    "file": "src/lib/__tests__/validarEnv.test.ts",
+    "name": "nao acusa nada quando as tres estao preenchidas"
+   },
+   {
+    "file": "src/lib/__tests__/validarEnv.test.ts",
+    "name": "acusa cada uma das tres quando faltam"
+   },
+   {
+    "file": "src/lib/__tests__/validarEnv.test.ts",
+    "name": "trata string vazia e so espacos como ausente"
+   },
+   {
+    "file": "src/lib/__tests__/validarEnv.test.ts",
+    "name": "mensagemConfiguracaoAusente"
+   },
+   {
+    "file": "src/lib/__tests__/validarEnv.test.ts",
+    "name": "diz o que faltou e onde corrigir"
+   },
+   {
+    "file": "src/lib/__tests__/validarEnv.test.ts",
+    "name": "validarEnvNaInicializacao"
+   },
+   {
+    "file": "src/lib/__tests__/validarEnv.test.ts",
+    "name": "nao mexe na tela quando a configuracao esta completa"
+   },
+   {
+    "file": "src/lib/__tests__/validarEnv.test.ts",
+    "name": "mostra o alerta na raiz quando falta configuracao"
    },
    {
     "file": "src/lib/dlq/__tests__/aggregations.test.ts",
@@ -83153,9 +83224,12 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 34,
+   "lines": 38,
    "env": [
     "PROD"
+   ],
+   "rule_comments": [
+    "Antes de tudo: configuracao incompleta deve virar mensagem legivel, nao tela branca."
    ]
   },
   "src/vite-env.d.ts": {
@@ -95717,6 +95791,44 @@
     }
    ]
   },
+  "src/lib/validarEnv.ts": {
+   "path": "src/lib/validarEnv.ts",
+   "lines": 88,
+   "exports": [
+    "interface EnvLike",
+    "const VARIAVEIS_OBRIGATORIAS",
+    "type VariavelObrigatoria",
+    "function variaveisAusentes",
+    "function mensagemConfiguracaoAusente",
+    "function validarEnvNaInicializacao"
+   ],
+   "errors": [
+    ");\n    caixa.style.cssText =\n      "
+   ],
+   "enums": [
+    {
+     "name": "VARIAVEIS_OBRIGATORIAS",
+     "values": "\"VITE_SUPABASE_URL\", \"VITE_SUPABASE_PUBLISHABLE_KEY\", \"VITE_SUPABASE_PROJECT_ID\","
+    }
+   ],
+   "rule_comments": [
+    "* Validacao das variaveis de ambiente exigidas na inicializacao do site.",
+    "* Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores"
+   ],
+   "doc": "Validacao das variaveis de ambiente exigidas na inicializacao do site. O cliente Supabase gerado pela Lovable (src/integrations/supabase/client.ts) nao tem fallback: se uma das variaveis faltar, createClient recebe undefined e a aplicacao morre com erro de baixo nivel ? tela branca, sem dizer o que …",
+   "calc_fns": [
+    {
+     "name": "variaveisAusentes",
+     "params": "env: EnvLike",
+     "body": "return VARIAVEIS_OBRIGATORIAS.filter((nome) => { const valor = env[nome]; return typeof valor !== \"string\" || valor.trim() === \"\"; });"
+    },
+    {
+     "name": "validarEnvNaInicializacao",
+     "params": "env: EnvLike",
+     "body": "const ausentes = variaveisAusentes(env); if (ausentes.length === 0) return ausentes; const mensagem = mensagemConfiguracaoAusente(ausentes); console.error(\"[Configuracao] \" + mensagem); const raiz = typeof document !== \"undefined\" ? document.getElementById(\"root\") : null; if (raiz) { raiz.innerHTML = \"\"; const caixa = document.createElement(\"div\"); caixa.setAttribute(\"role\", \"alert\"); caixa.style.cssText = \"max-width:44rem;margin:4rem auto;padding:1.5rem;border:1px solid #f0a;\" + \"border-radius: …"
+    }
+   ]
+  },
   "src/lib/viewRegistry.ts": {
    "path": "src/lib/viewRegistry.ts",
    "lines": 71,
@@ -95965,6 +96077,25 @@
     "handles empty input",
     "handles undefined and null",
     "merges arrays"
+   ]
+  },
+  "src/lib/__tests__/validarEnv.test.ts": {
+   "path": "src/lib/__tests__/validarEnv.test.ts",
+   "lines": 76,
+   "is_test": true,
+   "rule_comments": [
+    "* Etapa 260: sem configuracao o app deve falhar com mensagem legivel em vez de"
+   ],
+   "tests": [
+    "variaveisAusentes",
+    "nao acusa nada quando as tres estao preenchidas",
+    "acusa cada uma das tres quando faltam",
+    "trata string vazia e so espacos como ausente",
+    "mensagemConfiguracaoAusente",
+    "diz o que faltou e onde corrigir",
+    "validarEnvNaInicializacao",
+    "nao mexe na tela quando a configuracao esta completa",
+    "mostra o alerta na raiz quando falta configuracao"
    ]
   },
   "src/lib/api/gmaps.ts": {
@@ -106434,10 +106565,30 @@
   }
  },
  "git": {
-  "sha": "e7a130c62abe7e1eafa10b77fcace47fc5a097cc",
+  "sha": "49ce25b8ab766a0ace2d331891594659db196bff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "49ce25b",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: falha com mensagem legivel quando faltam variaveis de ambiente (#327)",
+    "files": [
+     "src/lib/__tests__/validarEnv.test.ts",
+     "src/lib/validarEnv.ts",
+     "src/main.tsx"
+    ]
+   },
+   {
+    "sha": "581b6f2",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore: registra etapas 019, 156, 157 e 159 no progresso e bloqueia a 036 (#326)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "e7a130c",
     "date": "2026-11-28",
@@ -106783,37 +106934,6 @@
      "src/components/lux/ScrapeResultsView.tsx",
      "supabase/functions/export-scrape-job/index.ts"
     ]
-   },
-   {
-    "sha": "5f53677",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "infra: aposenta functions no projeto (a migrate-helper segue ativa em producao) (#269)",
-    "files": [
-     ".github/workflows/functions-retirement.yml",
-     "scripts/automation.config.json",
-     "scripts/retire-functions.sh",
-     "supabase/functions/retired.txt"
-    ]
-   },
-   {
-    "sha": "a0f0709",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(security): remove migrate-helper e o vazamento da chave mestra (etapa 003) (#229)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/edge-functions-deploy.yml",
-     "docs/agentes/lovable-deploy.md",
-     "docs/prod-readiness.md",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/automation.config.json",
-     "scripts/check-hardcoded-secrets.sh",
-     "scripts/check-no-secret-echo.sh",
-     "scripts/secrets-allowlist.txt",
-     "supabase/config.toml",
-     "supabase/functions/migrate-helper/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -106823,7 +106943,7 @@
    ],
    [
     "scripts/automation.config.json",
-    5
+    3
    ],
    [
     "src/components/lux/ScrapeResultsView.tsx",
@@ -106850,15 +106970,7 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
     "docs/GAPS-ENTERPRISE.md",
-    2
-   ],
-   [
-    "supabase/config.toml",
     2
    ],
    [
@@ -106866,8 +106978,16 @@
     2
    ],
    [
-    ".github/workflows/functions-retirement.yml",
-    2
+    "src/lib/__tests__/validarEnv.test.ts",
+    1
+   ],
+   [
+    "src/lib/validarEnv.ts",
+    1
+   ],
+   [
+    "src/main.tsx",
+    1
    ],
    [
     "src/components/lux/monitoring/VaultCookiesPanel.tsx",

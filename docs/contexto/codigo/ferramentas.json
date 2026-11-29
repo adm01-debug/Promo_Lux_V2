@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (744)",
+   "TypeScript (746)",
    "SQL (288)",
    "Markdown (88)",
    "JSON (38)",
@@ -1182,6 +1182,10 @@
    {
     "host": "www.ambev.com.br",
     "arquivos": 1
+   },
+   {
+    "host": "x.supabase.co",
+    "arquivos": 1
    }
   ],
   "env_de_integracao": [
@@ -1252,7 +1256,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 12
+    "ocorrencias": 13
    },
    {
     "papel": "status",

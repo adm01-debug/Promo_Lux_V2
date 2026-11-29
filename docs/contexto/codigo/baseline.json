@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e7a130c62abe7e1eafa10b77fcace47fc5a097cc",
+  "commit": "49ce25b8ab766a0ace2d331891594659db196bff",
   "branch": "main",
-  "data_commit": "2026-11-28T23:00:24-03:00",
+  "data_commit": "2026-11-28T23:17:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "49ce25b",
+    "data": "2026-11-28",
+    "assunto": "feat: falha com mensagem legivel quando faltam variaveis de ambiente (#327)"
+   },
+   {
+    "sha": "581b6f2",
+    "data": "2026-11-28",
+    "assunto": "chore: registra etapas 019, 156, 157 e 159 no progresso e bloqueia a 036 (#326)"
+   },
    {
     "sha": "e7a130c",
     "data": "2026-11-28",
@@ -121,19 +131,9 @@
     "sha": "9c59a91",
     "data": "2026-11-26",
     "assunto": "feat(monitoramento): cron parado deixa de se confundir com nada vencido (#274)"
-   },
-   {
-    "sha": "2c3abb8",
-    "data": "2026-11-26",
-    "assunto": "fix(dlq): reprocessar fila morta exige papel de administrador (#256)"
-   },
-   {
-    "sha": "7389012",
-    "data": "2026-11-26",
-    "assunto": "infra: expurgo dos CSVs de exportacao depois de 90 dias (#273)"
    }
   ],
-  "arquivos_mudados_7d": 386,
+  "arquivos_mudados_7d": 389,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 227
+    "commits": 229
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1243,
-  "arquivos_codigo": 774,
-  "linhas_codigo": 134334,
+  "arquivos_total": 1245,
+  "arquivos_codigo": 776,
+  "linhas_codigo": 134502,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 176,
+  "testes": 177,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -579,12 +579,12 @@
    "linhas": 9370
   },
   "src/lib": {
-   "arquivos": 63,
-   "linhas": 6817
+   "arquivos": 65,
+   "linhas": 6981
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 34
+   "linhas": 38
   },
   "src/pages": {
    "arquivos": 11,
