@@ -11,6 +11,11 @@ export interface ReaperRun {
   scrape_dead: number;
   web_requeued: number;
   web_dead: number;
+  /** Filas acrescentadas na migration 20261126260000 (etapas 058/059/060). */
+  webhook_requeued: number;
+  webhook_failed: number;
+  cnpj_requeued: number;
+  bitrix_requeued: number;
   duration_ms: number | null;
 }
 
@@ -25,7 +30,7 @@ export function useReaperHistory(limit = 50) {
       const { data, error } = await supabase
         .from("qa_reaper_runs")
         .select(
-          "id, ran_at, stale_after_seconds, instagram_requeued, instagram_dead, scrape_requeued, scrape_dead, web_requeued, web_dead, duration_ms",
+          "id, ran_at, stale_after_seconds, instagram_requeued, instagram_dead, scrape_requeued, scrape_dead, web_requeued, web_dead, webhook_requeued, webhook_failed, cnpj_requeued, bitrix_requeued, duration_ms",
         )
         .order("ran_at", { ascending: false })
         .limit(limit);

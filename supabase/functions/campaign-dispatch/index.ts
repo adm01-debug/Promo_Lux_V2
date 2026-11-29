@@ -7,9 +7,14 @@
 // sua organization_id, e a conta de e-mail usada é obrigatoriamente da MESMA
 // organização. Nunca há envio cruzado entre organizações.
 //
-// Idempotência: só destinatários com status 'pending' ou 'queued' são
-// processados; ao enviar, o status vira 'sent'. Em caso de falha, registramos
-// 'failed' sem reprocessar em loop.
+// Idempotência: antes de chamar o provedor, a mensagem é RESERVADA em
+// campaign_messages com delivery_status = 'sending'. O índice único
+// (recipient_id, step_index) faz a reserva ser exclusiva: se outra execução
+// já pegou aquele destinatário, o insert falha com 23505 e o loop pula — então
+// o mesmo e-mail nunca sai duas vezes por execuções sobrepostas. Depois do
+// envio a reserva vira 'sent' (ou 'failed', se o provedor recusar). Reserva
+// que fica presa em 'sending' é mandada para revisão humana pelo reaper
+// (reap_stuck_campaign_messages), nunca reenviada automaticamente.
 //
 // Acionamento: cron (sem body) processa todas as campanhas ativas; POST com
 // { campaign_id } processa apenas aquela campanha (trigger manual).
@@ -261,7 +266,8 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
     .eq("campaign_id", campaign.id)
     .eq("organization_id", campaign.organization_id) // defesa extra de isolamento
     .is("sequence_completed_at", null)
-    .not("status", "in", "(replied,unsubscribed,bounced)")
+    // Só 'pending' ou 'queued' (o que o comentário de idempotência sempre disse).
+    .in("status", ["pending", "queued"])
     .lte("next_action_at", nowIso)
     .order("next_action_at", { ascending: true })
     .limit(BATCH_PER_CAMPAIGN);
@@ -433,14 +439,13 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
     // Reutiliza thread da primeira mensagem para manter o encadeamento (follow-ups).
     const thread = await firstThreadFor(admin, r.id);
 
-    try {
-      const meta = fresh.provider === "gmail"
-        ? await sendGmail(fresh, r.email, subject, body, thread, htmlBody)
-        : await sendOutlook(fresh, r.email, subject, body, htmlBody);
-
-      // Registra a mensagem enviada (threading para reply-detection).
-      // Idempotência garantida pelo índice único (recipient_id, step_index).
-      const { error: msgErr } = await admin.from("campaign_messages").insert({
+    // RESERVA ANTES DE ENVIAR (etapa 061). O índice único
+    // (recipient_id, step_index) torna esta reserva exclusiva entre execuções
+    // sobrepostas: sem a linha reservada, nada é enviado.
+    const reserveStartedAt = new Date().toISOString();
+    const { data: reserved, error: reserveErr } = await admin
+      .from("campaign_messages")
+      .insert({
         organization_id: r.organization_id,
         user_id: fresh.user_id,
         campaign_id: r.campaign_id,
@@ -448,15 +453,45 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
         email_account_id: fresh.id,
         step_index: stepIdx,
         provider: fresh.provider,
-        provider_message_id: meta.providerMessageId,
-        rfc822_message_id: meta.rfc822MessageId,
-        thread_id: meta.threadId ?? thread?.threadId ?? null,
         subject,
-        sent_at: new Date().toISOString(),
-      });
-      // Conflito de unicidade = etapa já enviada; segue sem duplicar evento.
-      if (msgErr && !/duplicate key|unique/i.test(msgErr.message)) {
-        throw new Error(msgErr.message);
+        sent_at: reserveStartedAt,
+        delivery_status: "sending",
+        sending_started_at: reserveStartedAt,
+      })
+      .select("id")
+      .maybeSingle();
+
+    if (reserveErr) {
+      // 23505 = unique_violation: outra execução já reservou esta etapa.
+      const code = (reserveErr as { code?: string }).code;
+      if (code === "23505" || /duplicate key|unique/i.test(reserveErr.message)) {
+        continue;
+      }
+      throw new Error(`reserva de ${r.email}: ${reserveErr.message}`);
+    }
+    const reservedId: string | null = reserved?.id ?? null;
+
+    try {
+      const meta = fresh.provider === "gmail"
+        ? await sendGmail(fresh, r.email, subject, body, thread, htmlBody)
+        : await sendOutlook(fresh, r.email, subject, body, htmlBody);
+
+      // Confirma a reserva com os identificadores do provedor (threading para
+      // reply-detection).
+      if (reservedId) {
+        const { error: confirmErr } = await admin.from("campaign_messages")
+          .update({
+            delivery_status: "sent",
+            provider: fresh.provider,
+            provider_message_id: meta.providerMessageId,
+            rfc822_message_id: meta.rfc822MessageId,
+            thread_id: meta.threadId ?? thread?.threadId ?? null,
+          })
+          .eq("id", reservedId);
+        // Mensagem já saiu: falha ao confirmar não desfaz o envio nem duplica.
+        if (confirmErr) {
+          console.error(`confirm ${reservedId} failed:`, confirmErr.message);
+        }
       }
 
       // Evento "sent" apenas na primeira mensagem da sequência (métrica de envio).
@@ -480,6 +515,15 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       console.error(`send to ${r.email} failed:`, msg);
+      // Libera a reserva: o provedor recusou com certeza, então a etapa pode
+      // ser retentada sem risco de duplicar. Se a reserva já não estiver em
+      // 'sending', nada é sobrescrito.
+      if (reservedId) {
+        await admin.from("campaign_messages")
+          .update({ delivery_status: "failed", send_error: msg.slice(0, 500) })
+          .eq("id", reservedId)
+          .eq("delivery_status", "sending");
+      }
       if (stepIdx === 0) {
         await admin.rpc("record_campaign_event", {
           _recipient_id: r.id, _event_type: "failed", _url: null, _ip: null, _ua: null,
