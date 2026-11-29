@@ -134,7 +134,7 @@ Há 10 arquivos com o mesmo padrão em `supabase/functions/**/__tests__/`. Eles 
 | 4 | `db-migrations.yml` | 158 linhas, YAML íntegro, nomes de secret corretos. **1 execução, `failure`**. **⚠️ Ver nota abaixo — este workflow aplica migrations em produção** | 🟨 |
 | 5 | Migrations versionadas | 212 arquivos; **6 em base64**; ledger `supabase_migrations.schema_migrations` **inexistente** (ver [`03`](./03-dados-e-runtime.md) §5) | 🟨 |
 | 6 | Husky + lint-staged + commitlint | `.husky/`, `commitlint.config.cjs` **e** `commitlint.config.js` (duplicado), `lint-staged` em `package.json` | 🟨 `NAO_VERIFICADO` — hooks locais, não observáveis daqui |
-| 7 | Geração de PDF de auditoria no build | `package.json`: `"build": "vite build && (npm run generate-audit-pdf \|\| echo '...')"` | 🟨 O `\|\|` engole a falha por desenho; o PDF pode nunca ser gerado sem ninguém notar |
+| 7 | Geração de PDF de auditoria no build | `package.json`: `"build": "vite build"`, com a geração isolada em `npm run generate-audit-pdf` | 🟩 Resolvido (etapa 290): o build não gera mais PDF e a falha da geração aparece em vez de ser engolida |
 | 8 | Cobertura de código | `npm run test:coverage` + `@vitest/coverage-v8` existem; **nenhum gate de cobertura em nenhum workflow** | 🟦 |
 | 9 | Scripts de guard de banco (5) | `check-function-grants.sh` (25 L) · `check-audit-triggers.sh` (25 L) · `check-security-definer.sh` (68 L) · `check-queue-kind-coverage.sh` (18 L) · `check-anon-grants-view.sh` (**base64**) | ⬛ Todos dentro do job `db-guards` do `ci.yml`, que nunca executa |
 | 10 | Scan de `console.log` / secrets (ADR-006) | job `security-scan` no `ci.yml` decodificado | ⬛ Nunca executou |
