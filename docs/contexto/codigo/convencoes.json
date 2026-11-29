@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: corrige violacoes WCAG reais achadas pelo axe (contraste e regiao rolavel) (#345)",
    "feat: aviso claro enquanto a organizacao ativa carrega (etapa 258) (#344)",
    "fix: botoes so com icone ganham rotulo acessivel (etapa 256) (#343)",
    "docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)",
-   "feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)",
-   "chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)"
+   "feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)"
   ]
  },
  "pr_template": null,

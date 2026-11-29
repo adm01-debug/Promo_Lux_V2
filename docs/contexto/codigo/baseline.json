@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cfd06622b914995e0ee831e3501546b3424c7a47",
+  "commit": "5d5e3821bac58a67a995362cd8efac98f7734fe3",
   "branch": "main",
-  "data_commit": "2026-11-29T02:04:19-03:00",
+  "data_commit": "2026-11-29T02:11:38-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5d5e382",
+    "data": "2026-11-29",
+    "assunto": "fix: corrige violacoes WCAG reais achadas pelo axe (contraste e regiao rolavel) (#345)"
+   },
    {
     "sha": "cfd0662",
     "data": "2026-11-29",
@@ -126,18 +131,13 @@
     "sha": "5e9d464",
     "data": "2026-11-28",
     "assunto": "fix(raspagem): mostra indicador de carregamento ao enfileirar raspagem paga (etapa 262) (#305)"
-   },
-   {
-    "sha": "305e96b",
-    "data": "2026-11-28",
-    "assunto": "fix(interface): confirma exclusao em lote, remove aviso de mapa e varre textos de obra (etapas 263, 265-266) (#304)"
    }
   ],
-  "arquivos_mudados_7d": 445,
+  "arquivos_mudados_7d": 449,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 240
+    "mudancas": 242
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 243
+    "commits": 244
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1228,
   "arquivos_codigo": 759,
-  "linhas_codigo": 132329,
+  "linhas_codigo": 132348,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -344,7 +344,7 @@
   },
   "e2e/accessibility.spec.ts": {
    "arquivos": 1,
-   "linhas": 37
+   "linhas": 39
   },
   "e2e/auth.spec.ts": {
    "arquivos": 1,
@@ -412,7 +412,7 @@
   },
   "playwright-fixture.ts": {
    "arquivos": 1,
-   "linhas": 12
+   "linhas": 23
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 309,
-   "linhas": 53319
+   "linhas": 53325
   },
   "src/contexts": {
    "arquivos": 10,

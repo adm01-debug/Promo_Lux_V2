@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cfd06622b9` · branch `main` · 2026-11-29 05:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d5e3821ba` · branch `main` · 2026-11-29 05:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2628,6 +2628,7 @@ _nenhum item encontrado_
 
 | Comentário | Arquivo |
 |---|---|
+| * O axe deve enxergar a página já assentada: no primeiro instante após o modo | `playwright-fixture.ts` |
 | PGRST301/PGRST302: JWT ausente/expirado. 42501: RLS/permissão negada. | `src/App.tsx` |
 | Deve ser montado DENTRO de <BrowserRouter>. | `src/App.tsx` |
 | * Instala o listener de unhandledrejection apenas no client. */ | `src/App.tsx` |

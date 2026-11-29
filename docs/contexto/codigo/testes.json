@@ -33,7 +33,7 @@
   {
    "arquivo": "e2e/accessibility.spec.ts",
    "tipo": "e2e",
-   "linhas": 37,
+   "linhas": 39,
    "testa": [
     "playwright-fixture.ts"
    ],

@@ -83,7 +83,7 @@
     "ActivityFeed"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 167,
    "dominio": "components/lux",
    "hooks_locais": [
     "useRecentActivity"
