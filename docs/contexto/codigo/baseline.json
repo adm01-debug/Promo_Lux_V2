@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "63247c8dbd1e6ee3a41e6ea92306ed923c646dad",
+  "commit": "5382c7854fbb65c407c0697d8a0feab3a82234b0",
   "branch": "main",
-  "data_commit": "2026-11-29T03:34:56-03:00",
+  "data_commit": "2026-11-29T03:40:50-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5382c78",
+    "data": "2026-11-29",
+    "assunto": "chore: registra etapas 247 e 248 no progresso (#354)"
+   },
    {
     "sha": "63247c8",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "49ce25b",
     "data": "2026-11-28",
     "assunto": "feat: falha com mensagem legivel quando faltam variaveis de ambiente (#327)"
-   },
-   {
-    "sha": "581b6f2",
-    "data": "2026-11-28",
-    "assunto": "chore: registra etapas 019, 156, 157 e 159 no progresso e bloqueia a 036 (#326)"
    }
   ],
   "arquivos_mudados_7d": 455,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 252
+    "commits": 253
    },
    {
     "autor": "dependabot[bot]",

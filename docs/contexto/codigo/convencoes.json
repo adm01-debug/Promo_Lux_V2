@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: registra etapas 247 e 248 no progresso (#354)",
    "perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)",
    "perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)",
    "perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)",
-   "chore: registra etapas 236 e 249 no progresso (#351)",
-   "chore: carrega o gerador de PDF sob demanda e remove hook morto na tela de analytics (#349)"
+   "chore: registra etapas 236 e 249 no progresso (#351)"
   ]
  },
  "pr_template": null,

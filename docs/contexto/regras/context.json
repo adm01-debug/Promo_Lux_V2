@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "63247c8dbd1e6ee3a41e6ea92306ed923c646dad",
+  "sha": "5382c7854fbb65c407c0697d8a0feab3a82234b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 06:36 UTC",
+  "generated_at": "2026-11-29 06:48 UTC",
   "files_total": 1253,
   "code_files": 1055,
   "code_lines": 156662
@@ -106605,10 +106605,19 @@
   }
  },
  "git": {
-  "sha": "63247c8dbd1e6ee3a41e6ea92306ed923c646dad",
+  "sha": "5382c7854fbb65c407c0697d8a0feab3a82234b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "5382c78",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: registra etapas 247 e 248 no progresso (#354)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "63247c8",
     "date": "2026-11-29",
@@ -106978,17 +106987,6 @@
      "src/lib/__tests__/deal-stages.test.ts",
      "src/lib/deal-stages.ts",
      "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
-    ]
-   },
-   {
-    "sha": "6a1ae19",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(instagram): coleta vai para a organizacao ativa, nao para a primeira associacao (etapa 114) (#302)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
-     "supabase/functions/instagram-enqueue/index.ts"
     ]
    }
   ],

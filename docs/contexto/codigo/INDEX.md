@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `63247c8dbd1e6ee3a41e6ea92306ed923c646dad` (2026-11-29T03:34:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5382c7854fbb65c407c0697d8a0feab3a82234b0` (2026-11-29T03:40:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -261,13 +261,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8235 nós · 17771 arestas · 732 comunidades · grafo do commit `63247c8d`
-- comunidades maiores: react (196), lucide-react (183), cn (132), snapshot.py (100), LushaIntelligenceView.tsx (97), useActiveOrganization (93), JobDetailsSheet.tsx (83), gerar.mjs (80), OrgViolationsView.tsx (78), ref_node_fs (76), gmaps-proxy/index.ts (72), @tanstack/react-query (71)
+- 8235 nós · 17772 arestas · 733 comunidades · grafo do commit `5382c785`
+- comunidades maiores: react (196), lucide-react (183), cn (132), snapshot.py (100), LushaIntelligenceView.tsx (97), @tanstack/react-query (85), JobDetailsSheet.tsx (83), gerar.mjs (80), DashboardView.tsx (79), OrgViolationsView.tsx (78), ref_node_fs (76), sonner (68)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (56)
+- docs/qa/05-PROGRESSO.md (57)
 - package.json (22)
 - package-lock.json (20)
 - docs/GAPS-ENTERPRISE.md (12)
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-29 `5382c78` chore: registra etapas 247 e 248 no progresso (#354)
 - 2026-11-29 `63247c8` perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)
 - 2026-11-29 `d6e2f0f` perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)
 - 2026-11-29 `b096fe4` perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `375cc26` docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)
 - 2026-11-29 `f841f47` feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)
 - 2026-11-29 `802dca2` chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)
-- 2026-11-29 `91fa2bb` docs: justifica o verify_jwt=false de admin-list-companies (etapa 167) (#339)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
