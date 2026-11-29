@@ -42,7 +42,7 @@ describe("CompanyTableRow", () => {
     version: 1,
   };
 
-  const defaultProps = {
+  const defaultProps: React.ComponentProps<typeof CompanyTableRow> = {
     company,
     index: 0,
     isSelected: false,
@@ -58,6 +58,21 @@ describe("CompanyTableRow", () => {
     render(
       <table><tbody><CompanyTableRow {...props} /></tbody></table>
     );
+
+  it("as duas versoes (desktop e celular) expoem as mesmas acoes acessiveis", () => {
+    renderInTable();
+    expect(screen.getByLabelText("Ver detalhes de FinEdge Pagamentos")).toBeInTheDocument();
+    expect(screen.getByLabelText("Editar FinEdge Pagamentos")).toBeInTheDocument();
+    expect(screen.getByLabelText("Excluir FinEdge Pagamentos")).toBeInTheDocument();
+    expect(screen.getByLabelText("Ações de FinEdge Pagamentos")).toBeInTheDocument();
+  });
+
+  it("esconde editar e excluir quando sem permissao, nas duas versoes", () => {
+    renderInTable({ ...defaultProps, canEdit: false, canDelete: false });
+    expect(screen.queryByLabelText("Editar FinEdge Pagamentos")).toBeNull();
+    expect(screen.queryByLabelText("Excluir FinEdge Pagamentos")).toBeNull();
+    expect(screen.getByLabelText("Ver detalhes de FinEdge Pagamentos")).toBeInTheDocument();
+  });
 
   it("renders company name and email", () => {
     renderInTable();

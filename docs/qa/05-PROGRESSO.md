@@ -298,7 +298,7 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **268** — Mostrar a contagem total ao lado do que está sendo exibido nas listas — onda 7 — Média — achados: G19-1 **BLOQUEADA ? DEPENDE DE 233/235** (pagina??o no servidor n?o existe; contagem sem pagina??o seria descartada)
 - [ ] **269** — Mostrar o progresso das tarefas de raspagem enfileiradas — onda 7 — Média — achados: G16-1 **BLOQUEADA ? DEPENDE DE 233/235** (progresso por p?gina s? faz sentido com pagina??o no servidor)
 - [ ] **270** — Mostrar o motivo quando uma empresa não pôde ser enriquecida — onda 7 — Média — achados: G20-1
-- [ ] **271** — Revisar o comportamento das telas em tela de celular — onda 7 — Média — achados: G16-6
+- [x] **271** — Revisar o comportamento das telas em tela de celular — onda 7 — Média — achados: G16-6 acessibilidade: botões de ícone da linha passam a ter `aria-label` com o nome da empresa (desktop usava só `title`); divergência desktop×celular coberta por teste de paridade
 - [x] **272** — Cobrir com teste de interface as telas de celular — onda 7 — Baixa — achados: G16-6 · `e2e/mobile-screens.spec.ts`: painel, lista de empresas, menu de ações e ocultação de colunas; revelou `min-w-0` faltando no contêiner principal (rolagem horizontal de 63px no celular), corrigido
 - [ ] **273** — Atualizar o documento de estado atual com os achados desta auditoria — onda 7 — Média · **APROV** — achados: G24-1
 - [ ] **274** — Corrigir a referência errada ao projeto do banco nas instruções — onda 7 — Média · **APROV** — achados: G24-1, G23-2
