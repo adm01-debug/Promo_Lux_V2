@@ -127,22 +127,23 @@ describe("DashboardView — P1 Chart Legibility", () => {
     expect(screen.getByText("Performance Semanal")).toBeInTheDocument();
   });
 
-  it("renders chart with strokeWidth 2.5 for better legibility", () => {
+  it("renders chart with strokeWidth 2.5 for better legibility", async () => {
     render(<DashboardView />, { wrapper });
-    const areaRaspadas = screen.getByTestId("area-raspadas");
+    // o grafico e carregado sob demanda, entao precisa esperar o chunk
+    const areaRaspadas = await screen.findByTestId("area-raspadas");
     expect(areaRaspadas.getAttribute("data-strokewidth")).toBe("2.5");
   });
 
-  it("renders chart dots for data points", () => {
+  it("renders chart dots for data points", async () => {
     render(<DashboardView />, { wrapper });
-    const areaRaspadas = screen.getByTestId("area-raspadas");
+    const areaRaspadas = await screen.findByTestId("area-raspadas");
     const dotData = JSON.parse(areaRaspadas.getAttribute("data-dot") || "{}");
     expect(dotData.r).toBe(3);
   });
 
-  it("renders both area series (raspadas + qualificadas)", () => {
+  it("renders both area series (raspadas + qualificadas)", async () => {
     render(<DashboardView />, { wrapper });
-    expect(screen.getByTestId("area-raspadas")).toBeInTheDocument();
+    expect(await screen.findByTestId("area-raspadas")).toBeInTheDocument();
     expect(screen.getByTestId("area-qualificadas")).toBeInTheDocument();
   });
 

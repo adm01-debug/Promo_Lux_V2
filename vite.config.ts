@@ -33,7 +33,6 @@ export default defineConfig(({ mode }) => ({
           if (/node_modules\/@tanstack\/react-query/.test(id)) return "vendor-query";
           if (/node_modules\/framer-motion/.test(id)) return "vendor-motion";
           if (/node_modules\/@supabase\/supabase-js/.test(id)) return "vendor-supabase";
-          if (/node_modules\/recharts/.test(id)) return "vendor-charts";
           if (/node_modules\/(leaflet|react-leaflet)/.test(id)) return "vendor-map";
         },
       },
