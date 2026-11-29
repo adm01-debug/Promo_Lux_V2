@@ -129,17 +129,17 @@ export const CompanyTableRow = ({ company, index, isSelected, searchQuery, onSel
     </td>
     <td className="p-3 text-right" onClick={(e) => e.stopPropagation()}>
       <div className="hidden sm:flex items-center justify-end gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Button variant="ghost" size="icon" className="h-7 w-7" title="Ver detalhes" onClick={() => onOpen(company)}>
-          <Eye className="h-3.5 w-3.5" />
+        <Button variant="ghost" size="icon" className="h-7 w-7" title="Ver detalhes" aria-label={`Ver detalhes de ${company.name}`} onClick={() => onOpen(company)}>
+          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
         </Button>
         {canEdit && (
-          <Button variant="ghost" size="icon" className="h-7 w-7" title="Editar" onClick={() => onEdit(company)}>
-            <Pencil className="h-3.5 w-3.5" />
+          <Button variant="ghost" size="icon" className="h-7 w-7" title="Editar" aria-label={`Editar ${company.name}`} onClick={() => onEdit(company)}>
+            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
           </Button>
         )}
         {canDelete && (
-          <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" title="Excluir" onClick={() => onDelete(company)}>
-            <Trash2 className="h-3.5 w-3.5" />
+          <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" title="Excluir" aria-label={`Excluir ${company.name}`} onClick={() => onDelete(company)}>
+            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           </Button>
         )}
       </div>
