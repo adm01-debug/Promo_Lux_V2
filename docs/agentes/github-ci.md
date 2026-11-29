@@ -5,7 +5,8 @@ workflow falhar de forma estranha.
 
 ## Escrita no GitHub
 
-- Repo `adm01-debug/Promo_Lux_V2` (grafia canônica; a API aceita `promo_lux_v2`), branch `main`, **privado**.
+- Repo `adm01-debug/Promo_Lux_V2` (grafia canônica; a API aceita `promo_lux_v2`), branch `main`, **público**
+  (`gh repo view --json visibility` → `PUBLIC`, 2026-11-29).
 - **Escrita: somente MCP `GITHUB - MCP - FOREVER`** (`github_push_files`). O MCP padrão do GitHub retorna
   403 em write. `github_push_files` sobrescreve o arquivo — mande o conteúdo integral com apenas a mudança
   semântica, e confira depois que o arquivo remoto bate com o que você testou. Ele aceita `files` e `delete`
@@ -25,8 +26,8 @@ workflow falhar de forma estranha.
 
 | Campo | Estado canônico (medido) | Como conferir |
 |---|---|---|
-| Branch protection | **nenhuma regra** (`branchProtectionRules` vazio) | `github_graphql` |
-| Required checks | **nenhum** — não existe check obrigatório | idem |
+| Branch protection | **há ruleset ativo** `main - pull request e checks obrigatorios` (`id` 27261319): PR obrigatória, histórico linear, não-fast-forward, proibição de deletar a branch | `gh api repos/adm01-debug/Promo_Lux_V2/rulesets` |
+| Required checks | **3**: `quality-gate` · `Security Scan (console.log + hardcoded secrets)` · `Database Guards (Grants/RLS + Audit Triggers)` | `gh api repos/adm01-debug/Promo_Lux_V2/rulesets/27261319` |
 | Review obrigatório | nenhum | idem |
 | Merge | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` | idem |
 | `delete_branch_on_merge` | **`false`** — a branch sobrevive ao merge; apague você mesmo | idem |
@@ -34,57 +35,45 @@ workflow falhar de forma estranha.
 | Environments | `staging` e `production` usados por `db-migrations.yml`; "Required reviewers" em `production` é **NÃO VERIFICADO** (configuração de org, fora do repo) | API / painel |
 | Workflow Copilot PR Reviewer | `dynamic/agents/copilot-pull-request-reviewer`, ativo — gerenciado pela plataforma, fora do repo | `docs/estado/05-infra-ci-testes.md` §5 (medido em 2026-08-16, não reconferido) |
 
-**Consequência prática:** "CI verde" não é critério de merge neste repo, porque não há CI que conclua. O
-critério utilizável é **os gates locais (`lint`, `tsc`, `vitest`) passando no que você tocou** — rode e cite
-a saída na PR. E como `delete_branch_on_merge=false`, o squash-merge não limpa a branch: apague depois.
+**Consequência prática:** há CI que conclui e 3 checks obrigatórios, mas a CI **confirma**, não descobre erro.
+O critério utilizável antes do push é **os gates locais (`lint`, `tsc`, `vitest`) passando no que você tocou** —
+rode e cite a saída na PR. Como o ruleset proíbe `deletion`, o squash-merge não apaga a branch: apague depois
+manualmente (ou aceite que fica, o que não afeta nada).
 
 ## Workflows — estado real, não aparência
 
-São **5** arquivos em `.github/workflows/`: `ci.yml`, `db-migrations.yml`, `edge-tests-daily.yml` e,
-desde 08/11/2026, `contexto.yml` e `inventario-estado-semanal.yml` (ver `AGENTS.md` › Contexto gerado).
-A tabela abaixo cobre só os 3 originais.
-**Nenhum deles jamais concluiu com sucesso na janela observada** (`docs/estado/05-infra-ci-testes.md` §1):
+São **11** arquivos em `.github/workflows/` (medido em 2026-11-29): `ci.yml`, `db-migrations.yml`,
+`edge-tests-daily.yml`, `edge-functions-deploy.yml`, `functions-retirement.yml`, `deploy-watchdog.yml`,
+`production-smoke.yml`, `dependency-review.yml`, `automation-local.yml`, `contexto.yml` e
+`inventario-estado-semanal.yml`.
 
-| Workflow | Execuções | Conclusão |
-|---|---:|---|
-| `ci.yml` | 382+ | 100% `failure`, incluindo a execução nº 1 (2026-05-11) |
-| `edge-tests-daily.yml` | 24 | 24/24 `failure` |
-| `db-migrations.yml` | 1 | 1/1 `failure` |
+**Todos concluem com sucesso.** Últimas 5 execuções de cada um (evidência:
+`gh api repos/adm01-debug/Promo_Lux_V2/actions/workflows/<id>/runs?per_page=5`):
+
+| Workflow | Últimas execuções |
+|---|---|
+| CI Pipeline | success, success, failure, success, success |
+| Database Migrations | success, success, success, cancelled, success |
+| Edge Functions Daily Tests | success ×5 |
+| Edge Functions Deploy | pending, success, success, cancelled, success |
+| Functions Retirement | success ×2 |
+| Deploy Watchdog · Production Smoke · Dependency Review · Automação local · Contexto · Inventário | success ×5 |
+
+Uma falha isolada numa janela de 5 não significa esteira quebrada — leia o run com
+`gh run view <id> --log-failed` antes de concluir qualquer coisa.
 
 ### Armadilhas já medidas (não repita o diagnóstico)
 
-1. **`ci.yml` está gravado em base64**, não em YAML: 6.168 bytes, **0 quebras de linha**; `base64 -di`
-   decodifica para `name: CI Pipeline`. O GitHub não consegue ler o campo `name:` (a API devolve
-   `"name": ".github/workflows/ci.yml"`). Morreram junto: `npm run lint`, `npx tsc --noEmit`,
-   `npm run test`, `npm run build`, o scan de `console.log` (ADR-006), o scan de secrets hardcoded e os
-   **5 guards de banco**.
-2. **Consertar o base64 não basta.** No arquivo decodificado, 2 steps leem `secrets.SUPAAASE_DB_URL`
-   (três letras A) em vez de `SUPABASE_DB_URL`.
-3. **Os guards de banco passam em verde com a variável vazia.** `scripts/check-function-grants.sh:14-19` e
-   `scripts/check-audit-triggers.sh:13-18` fazem `exit 0` com um `::warning::` quando `SUPABASE_DB_URL` está
-   vazia. Typo + `exit 0` = portão reportando "Grants/RLS conforme o esperado" **sem ter consultado o
-   banco**. Ao rodar esses guards localmente, exporte `SUPABASE_DB_URL` ou a saída não vale nada.
-4. **`scripts/check-anon-grants-view.sh` também está em base64** (2.784 bytes, 0 linhas) — inexecutável.
-5. **`edge-tests-daily.yml` roda o runner errado**: executa `deno test` sobre arquivos que são testes
-   **Vitest** (`import { describe, it, expect } from "vitest"`), registrados em `vitest.config.ts`. Daí as
-   24 falhas com `Module not found ... _shared/bitrix-client`. Não é "falta a extensão `.ts`".
-6. **A suíte E2E não tem runner nenhum**: `grep -rl "playwright\|test:e2e" .github/workflows/` → zero.
-   20 specs e ~2.221 linhas sem CI.
-7. **São 11 arquivos corrompidos em base64** no total (lista completa com bytes em
-   `docs/estado/05-infra-ci-testes.md` §6): `ci.yml`, `docs/auth.md`, `scripts/check-anon-grants-view.sh`,
-   `supabase/functions/email-verify/index.ts`, `supabase/functions/deliverability-check/index.ts` e **6
-   migrations**.
-
-### Por que você não conserta isso sozinho
-
-- `.github/workflows/`, segredos e Environments são **item do dono** (`AGENTS.md` › Fluxo Git). Deixe a PR
-  aberta e chame.
-- **As 6 migrations em base64 são o caso mais perigoso**: `db-migrations.yml` aplica `supabase/migrations/**`
-  em **produção** no push da `main`. Decodificá-las transforma arquivo ilegível em DDL que entra em
-  produção no merge seguinte. Os 5 arquivos não-migration podem ser decodificados com segurança
-  (`base64 -di <arquivo> > tmp && mv tmp <arquivo>`, com `git diff` legível) — as migrations, nunca sem o
-  dono.
-
+1. **Nenhum arquivo está em base64 hoje.** `ci.yml` tem 162 linhas de YAML legível e `name: CI Pipeline`;
+   `scripts/check-anon-grants-view.sh` tem 43 linhas e é executável. A corrupção em base64 descrita nas
+   auditorias antigas **foi corrigida**; se algum arquivo voltar a nascer como base64, é regressão.
+2. **O que ainda trava merge não é CI vermelha, é `mergeStateStatus=BEHIND`**: a `main` anda rápido, então
+   rebase antes de mergear. `UNSTABLE` (Vercel NEUTRAL, Supabase CANCELLED/SKIPPED) **mergeia**.
+3. **`gh pr merge N --squash --delete-branch` falha** com o ruleset `deletion` ativo, e o erro aparece
+   disfarçado de "required status checks are expected". Use `gh pr merge N --squash` sem `--delete-branch`.
+4. **O e2e (Playwright) não roda em nenhum workflow.** `e2e/*.spec.ts` só executa localmente
+   (`npm run test:e2e`, porta 8080) e, numa máquina onde a 8080 está ocupada, com `E2E_BASE_URL` apontando
+   para outro Vite. Verde na CI **não** cobre e2e.
 ## Guards que você pode rodar antes do PR
 
 - `node scripts/ci/check-claude-md-integrity.mjs` — exige os cabeçalhos do `AGENTS.md` e barra o conjunto
