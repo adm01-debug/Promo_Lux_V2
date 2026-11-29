@@ -1,6 +1,10 @@
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import { validarEnvNaInicializacao } from "./lib/validarEnv";
+
+// Antes de tudo: configuracao incompleta deve virar mensagem legivel, nao tela branca.
+validarEnvNaInicializacao(import.meta.env);
 
 // Global unhandled error handlers
 window.addEventListener("unhandledrejection", (event) => {
