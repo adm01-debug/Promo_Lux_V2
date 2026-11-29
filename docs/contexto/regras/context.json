@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "36a46ad2d00f81fad8d34f62bee90ad06325e8d7",
+  "sha": "25743c453db1168777a07194b03d32589f67c390",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 02:36 UTC",
-  "files_total": 1265,
-  "code_files": 1067,
-  "code_lines": 158285
+  "generated_at": "2026-11-29 02:43 UTC",
+  "files_total": 1266,
+  "code_files": 1068,
+  "code_lines": 158435
  },
  "version": "1.3.2",
- "facts_hash": "414e6ac5549f8ca3",
+ "facts_hash": "c0917a3b88456f2e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,7 +254,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 420,
+   ".ts": 421,
    ".tsx": 325,
    ".sql": 288,
    ".mjs": 23,
@@ -32891,7 +32891,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 328,
+  "components_count": 329,
   "hooks": [
    {
     "name": "useContacts",
@@ -33931,8 +33931,8 @@
   },
   {
    "module": "src/components",
-   "files": 328,
-   "lines": 55461,
+   "files": 329,
+   "lines": 55611,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -39156,6 +39156,16 @@
     "file": "src/components/lux/company-filters-utils.ts",
     "name": "ScoreRange",
     "values": "all | 90+ | 75-89 | 60-74 | <60"
+   },
+   {
+    "file": "src/components/lux/company-filters-utils.ts",
+    "name": "ScoreTier",
+    "values": "excelente | bom | regular | baixo"
+   },
+   {
+    "file": "src/components/lux/company-filters-utils.ts",
+    "name": "ScoreStyleVariant",
+    "values": "padrao | anel | simples"
    },
    {
     "file": "src/components/lux/lusha/historyUtils.ts",
@@ -55506,6 +55516,34 @@
    {
     "file": "src/components/lux/__tests__/WorkflowsView.test.tsx",
     "name": "shows workflow cards when data loads"
+   },
+   {
+    "file": "src/components/lux/__tests__/company-filters-utils.test.ts",
+    "name": "classificacao de empresa por nota"
+   },
+   {
+    "file": "src/components/lux/__tests__/company-filters-utils.test.ts",
+    "name": "cada nota cai numa unica faixa"
+   },
+   {
+    "file": "src/components/lux/__tests__/company-filters-utils.test.ts",
+    "name": "o nivel e derivado da faixa, nunca da tela"
+   },
+   {
+    "file": "src/components/lux/__tests__/company-filters-utils.test.ts",
+    "name": "o rotulo acompanha o nivel"
+   },
+   {
+    "file": "src/components/lux/__tests__/company-filters-utils.test.ts",
+    "name": "as variantes de fundo diferem so no contorno, nao no nivel"
+   },
+   {
+    "file": "src/components/lux/__tests__/company-filters-utils.test.ts",
+    "name": "o brilho so existe nos dois niveis de topo"
+   },
+   {
+    "file": "src/components/lux/__tests__/company-filters-utils.test.ts",
+    "name": "a cor do texto distingue os quatro niveis"
    },
    {
     "file": "src/components/lux/layout/__tests__/Header.test.tsx",
@@ -83895,7 +83933,7 @@
   },
   "src/components/lux/CompanyDetailModal.tsx": {
    "path": "src/components/lux/CompanyDetailModal.tsx",
-   "lines": 554,
+   "lines": 545,
    "exports": [
     "const CompanyDetailModal"
    ],
@@ -83972,7 +84010,7 @@
   },
   "src/components/lux/CompanyTable.tsx": {
    "path": "src/components/lux/CompanyTable.tsx",
-   "lines": 242,
+   "lines": 229,
    "exports": [
     "const CompanyTable"
    ],
@@ -85313,17 +85351,33 @@
   },
   "src/components/lux/company-filters-utils.ts": {
    "path": "src/components/lux/company-filters-utils.ts",
-   "lines": 17,
+   "lines": 116,
    "exports": [
     "type ScoreRange",
     "interface FacetItem",
     "const getScoreRange",
-    "const getCity"
+    "const getCity",
+    "type ScoreTier",
+    "const SCORE_TIER_LABEL",
+    "const getScoreTier",
+    "const getScoreTierLabel",
+    "type ScoreStyleVariant",
+    "const getScoreTextClass",
+    "const getScoreBgClass",
+    "const getScoreGlowClass"
    ],
    "enums": [
     {
      "name": "ScoreRange",
      "values": "all | 90+ | 75-89 | 60-74 | <60"
+    },
+    {
+     "name": "ScoreTier",
+     "values": "excelente | bom | regular | baixo"
+    },
+    {
+     "name": "ScoreStyleVariant",
+     "values": "padrao | anel | simples"
     }
    ]
   },
@@ -85783,6 +85837,20 @@
     "renders heading",
     "renders create button",
     "shows workflow cards when data loads"
+   ]
+  },
+  "src/components/lux/__tests__/company-filters-utils.test.ts": {
+   "path": "src/components/lux/__tests__/company-filters-utils.test.ts",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "classificacao de empresa por nota",
+    "cada nota cai numa unica faixa",
+    "o nivel e derivado da faixa, nunca da tela",
+    "o rotulo acompanha o nivel",
+    "as variantes de fundo diferem so no contorno, nao no nivel",
+    "o brilho so existe nos dois niveis de topo",
+    "a cor do texto distingue os quatro niveis"
    ]
   },
   "src/components/lux/analytics/AnalyticsChartTooltip.tsx": {
@@ -86359,7 +86427,7 @@
   },
   "src/components/lux/companies/CompanyTableRow.tsx": {
    "path": "src/components/lux/companies/CompanyTableRow.tsx",
-   "lines": 182,
+   "lines": 173,
    "exports": [
     "const HighlightText",
     "const CompanyTableRow"
@@ -106532,10 +106600,23 @@
   }
  },
  "git": {
-  "sha": "36a46ad2d00f81fad8d34f62bee90ad06325e8d7",
+  "sha": "25743c453db1168777a07194b03d32589f67c390",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "25743c4",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: fonte unica para a classificacao de empresa por nota (etapa 261) (#329)",
+    "files": [
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/CompanyTable.tsx",
+     "src/components/lux/__tests__/company-filters-utils.test.ts",
+     "src/components/lux/companies/CompanyTableRow.tsx",
+     "src/components/lux/company-filters-utils.ts"
+    ]
+   },
    {
     "sha": "36a46ad",
     "date": "2026-11-28",
@@ -106889,23 +106970,20 @@
      "supabase/migrations/20261126180000_job_exports_retencao.sql",
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "c6c2424",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(exportacao): guarda o CSV exportado no bucket privado e permite baixar de novo (#272)",
-    "files": [
-     "src/components/lux/ScrapeResultsView.tsx",
-     "supabase/functions/export-scrape-job/index.ts",
-     "supabase/migrations/20261126140000_job_exports_bucket.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     17
+   ],
+   [
+    "src/components/lux/CompanyDetailModal.tsx",
+    2
+   ],
+   [
+    "src/components/lux/companies/CompanyTableRow.tsx",
+    2
    ],
    [
     "src/components/lux/monitoring/AuditTrailPanel.tsx",
@@ -106936,8 +107014,16 @@
     2
    ],
    [
-    "src/components/lux/ScrapeResultsView.tsx",
-    2
+    "src/components/lux/CompanyTable.tsx",
+    1
+   ],
+   [
+    "src/components/lux/__tests__/company-filters-utils.test.ts",
+    1
+   ],
+   [
+    "src/components/lux/company-filters-utils.ts",
+    1
    ],
    [
     "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
@@ -106965,22 +107051,6 @@
    ],
    [
     "src/main.tsx",
-    1
-   ],
-   [
-    "src/components/lux/monitoring/VaultCookiesPanel.tsx",
-    1
-   ],
-   [
-    "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/CampaignsView.tsx",
     1
    ]
   ]

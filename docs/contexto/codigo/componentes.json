@@ -726,7 +726,7 @@
     "HighlightText"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 173,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -799,7 +799,7 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 554,
+   "linhas": 545,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -882,7 +882,7 @@
     "CompanyTable"
    ],
    "export_default": null,
-   "linhas": 242,
+   "linhas": 229,
    "dominio": "components/lux",
    "hooks_locais": [
     "useVirtualCompanies",

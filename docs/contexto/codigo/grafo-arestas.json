@@ -252,6 +252,7 @@
   "src/components/lux/CompanyDetailModal.tsx": [
    "src/components/lux/CompanyOpenHours.tsx",
    "src/components/lux/CompanyReviewsList.tsx",
+   "src/components/lux/company-filters-utils.ts",
    "src/components/lux/icons/LinkedinIcon.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -287,6 +288,7 @@
   ],
   "src/components/lux/CompanyTable.tsx": [
    "src/components/lux/EmptyState.tsx",
+   "src/components/lux/company-filters-utils.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tooltip.tsx",
@@ -877,6 +879,7 @@
   ],
   "src/components/lux/companies/CompanyTableRow.tsx": [
    "src/components/lux/SafeHTML.tsx",
+   "src/components/lux/company-filters-utils.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",

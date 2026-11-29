@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36a46ad2d0` · branch `main` · 2026-11-29 02:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `25743c453d` · branch `main` · 2026-11-29 02:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -146,6 +146,8 @@
 | `workflow_status` (enum) | draft, active, paused, completed, failed, running, archived |  | banco |
 | `StepType` (TS) | email \| wait \| condition \| notify \| webhook \| tag \| scrape \| enrich \| filter |  | `src/components/automation/WorkflowEditor.tsx` |
 | `ScoreRange` (TS) | all \| 90+ \| 75-89 \| 60-74 \| <60 |  | `src/components/lux/company-filters-utils.ts` |
+| `ScoreTier` (TS) | excelente \| bom \| regular \| baixo |  | `src/components/lux/company-filters-utils.ts` |
+| `ScoreStyleVariant` (TS) | padrao \| anel \| simples |  | `src/components/lux/company-filters-utils.ts` |
 | `DMHistoryStatus` (TS) | done \| failed \| cancelled \| processing \| queued |  | `src/components/lux/lusha/historyUtils.ts` |
 | `InviteFilter` (TS) | all \| pending \| accepted \| revoked \| expired |  | `src/components/lux/organizations/InviteSection.tsx` |
 | `LatencySeverity` (TS) | critical \| warning \| ok |  | `src/hooks/useApiLatency.ts` |

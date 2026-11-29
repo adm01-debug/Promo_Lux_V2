@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "36a46ad2d00f81fad8d34f62bee90ad06325e8d7",
+  "commit": "25743c453db1168777a07194b03d32589f67c390",
   "branch": "main",
-  "data_commit": "2026-11-28T23:36:15-03:00",
+  "data_commit": "2026-11-28T23:42:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "25743c4",
+    "data": "2026-11-28",
+    "assunto": "feat: fonte unica para a classificacao de empresa por nota (etapa 261) (#329)"
+   },
    {
     "sha": "36a46ad",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "9615e96",
     "data": "2026-11-26",
     "assunto": "fix(dlp): export de auditoria deixa de vazar PII crua — AGUARDA APROVACAO DO DONO (#278)"
-   },
-   {
-    "sha": "72c71be",
-    "data": "2026-11-26",
-    "assunto": "feat(monitoramento): admin ajusta os limiares do alerta do reaper (#277)"
    }
   ],
-  "arquivos_mudados_7d": 390,
+  "arquivos_mudados_7d": 391,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 199
+    "mudancas": 204
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 231
+    "commits": 232
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1244,
-  "arquivos_codigo": 775,
-  "linhas_codigo": 134349,
+  "arquivos_total": 1245,
+  "arquivos_codigo": 776,
+  "linhas_codigo": 134499,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 178,
+  "testes": 179,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 328,
-   "linhas": 55461
+   "arquivos": 329,
+   "linhas": 55611
   },
   "src/contexts": {
    "arquivos": 9,
@@ -701,12 +701,12 @@
    "linhas": 578
   },
   {
-   "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-   "linhas": 554
-  },
-  {
    "arquivo": "src/components/lux/ScrapeResultsView.tsx",
    "linhas": 547
+  },
+  {
+   "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+   "linhas": 545
   },
   {
    "arquivo": "src/components/lux/monitoring/QaHistoryPanel.tsx",
