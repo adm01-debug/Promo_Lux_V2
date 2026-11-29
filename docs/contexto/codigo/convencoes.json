@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: tira a geracao do PDF de auditoria do build (etapa 290) (#331)",
    "feat: fonte unica para a classificacao de empresa por nota (etapa 261) (#329)",
    "fix: papel desconhecido nao e mais tratado como administrador (etapa 259) (#330)",
    "chore: remove useFeatureFlag.ts e LuxImage.tsx, orfaos de verdade (#328)",
-   "feat: falha com mensagem legivel quando faltam variaveis de ambiente (#327)",
-   "chore: registra etapas 019, 156, 157 e 159 no progresso e bloqueia a 036 (#326)"
+   "feat: falha com mensagem legivel quando faltam variaveis de ambiente (#327)"
   ]
  },
  "pr_template": null,

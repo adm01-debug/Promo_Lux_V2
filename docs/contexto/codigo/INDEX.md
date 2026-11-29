@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `25743c453db1168777a07194b03d32589f67c390` (2026-11-28T23:42:35-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5f6f9720285ccb18f0f191cb441b80473a89351a` (2026-11-28T23:55:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -261,14 +261,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8345 nós · 18085 arestas · 743 comunidades · grafo do commit `25743c45`
+- 8345 nós · 18085 arestas · 743 comunidades · grafo do commit `5f6f9720`
 - comunidades maiores: react (182), Monitoring.tsx (175), cn (140), vitest (120), framer-motion (115), LushaIntelligenceView.tsx (112), snapshot.py (102), OrgViolationsView.tsx (95), useActiveOrganization (89), DealsView.tsx (86), @tanstack/react-query (85), gerar.mjs (80)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (51)
-- package.json (21)
+- package.json (22)
 - package-lock.json (20)
 - docs/GAPS-ENTERPRISE.md (12)
 - scripts/automation.config.json (12)
@@ -305,7 +305,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `patch:mcp-plugin`: `node scripts/patch-mcp-plugin.mjs`
 - `postinstall`: `node scripts/patch-mcp-plugin.mjs`
 - `prebuild`: `node scripts/patch-mcp-plugin.mjs`
-- `build`: `vite build && (npm run generate-audit-pdf || echo PDF de auditoria nao gerado, requer bun, build principal ja concluiu)`
+- `build`: `vite build`
 - `generate-audit-pdf`: `bun scripts/generate-audit-pdf.ts`
 - `build:dev`: `vite build --mode development`
 - `lint`: `eslint .`
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-28 `5f6f972` chore: tira a geracao do PDF de auditoria do build (etapa 290) (#331)
 - 2026-11-28 `25743c4` feat: fonte unica para a classificacao de empresa por nota (etapa 261) (#329)
 - 2026-11-28 `36a46ad` fix: papel desconhecido nao e mais tratado como administrador (etapa 259) (#330)
 - 2026-11-28 `e194e29` chore: remove useFeatureFlag.ts e LuxImage.tsx, orfaos de verdade (#328)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `762989a` fix(fluxos): escopo por organizacao e por execucao na pontuacao do motor (etapa 112) (#303)
 - 2026-11-28 `5e9d464` fix(raspagem): mostra indicador de carregamento ao enfileirar raspagem paga (etapa 262) (#305)
 - 2026-11-28 `305e96b` fix(interface): confirma exclusao em lote, remove aviso de mapa e varre textos de obra (etapas 263, 265-266) (#304)
-- 2026-11-28 `d49fa30` fix(banco): etapa 109 -- as colunas de situacao ja sao enum; o CHECK quebrava o arquivamento de campanha (#298)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

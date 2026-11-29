@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "25743c453db1168777a07194b03d32589f67c390",
+  "commit": "5f6f9720285ccb18f0f191cb441b80473a89351a",
   "branch": "main",
-  "data_commit": "2026-11-28T23:42:35-03:00",
+  "data_commit": "2026-11-28T23:55:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5f6f972",
+    "data": "2026-11-28",
+    "assunto": "chore: tira a geracao do PDF de auditoria do build (etapa 290) (#331)"
+   },
    {
     "sha": "25743c4",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "f727764",
     "data": "2026-11-26",
     "assunto": "fix: chave do HubSpot deixa de ser legivel por anon (#280)"
-   },
-   {
-    "sha": "9615e96",
-    "data": "2026-11-26",
-    "assunto": "fix(dlp): export de auditoria deixa de vazar PII crua — AGUARDA APROVACAO DO DONO (#278)"
    }
   ],
-  "arquivos_mudados_7d": 391,
+  "arquivos_mudados_7d": 392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "package-lock.json",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "package-lock.json",
@@ -270,6 +270,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/agentes/lovable-deploy.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 6
    },
@@ -280,10 +284,6 @@
    {
     "arquivo": "src/hooks/useDeals.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "docs/agentes/lovable-deploy.md",
-    "mudancas": 5
    },
    {
     "arquivo": "src/components/lux/SettingsView.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 232
+    "commits": 233
    },
    {
     "autor": "dependabot[bot]",
