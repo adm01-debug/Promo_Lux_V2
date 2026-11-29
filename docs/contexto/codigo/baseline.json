@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b096fe4a49de4181cdab6a2c1432839b413fec6a",
+  "commit": "d6e2f0f077764fd2e5b088849d34ec5470ecd69a",
   "branch": "main",
-  "data_commit": "2026-11-29T03:04:36-03:00",
+  "data_commit": "2026-11-29T03:28:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d6e2f0f",
+    "data": "2026-11-29",
+    "assunto": "perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)"
+   },
    {
     "sha": "b096fe4",
     "data": "2026-11-29",
@@ -126,18 +131,13 @@
     "sha": "e7a130c",
     "data": "2026-11-28",
     "assunto": "fix: restringe auditoria, cofre de cookies e descoberta de RLS a administradores (#325)"
-   },
-   {
-    "sha": "aef0d66",
-    "data": "2026-11-28",
-    "assunto": "fix(campanhas): campanha concluida nao volta a ativa por um clique (etapa 108) (#296)"
    }
   ],
-  "arquivos_mudados_7d": 452,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 245
+    "mudancas": 247
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -278,6 +278,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/lux/DealsView.tsx",
     "mudancas": 6
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/hooks/useDeals.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "inventario/estado/edges.json",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 250
+    "commits": 251
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1230,
-  "arquivos_codigo": 761,
-  "linhas_codigo": 132564,
+  "arquivos_total": 1231,
+  "arquivos_codigo": 762,
+  "linhas_codigo": 132655,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 184,
+  "testes": 185,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 310,
-   "linhas": 53489
+   "arquivos": 311,
+   "linhas": 53580
   },
   "src/contexts": {
    "arquivos": 10,

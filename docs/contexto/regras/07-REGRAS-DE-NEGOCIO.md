@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b096fe4a49` · branch `main` · 2026-11-29 06:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d6e2f0f077` · branch `main` · 2026-11-29 06:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2395,7 +2395,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1538 testes em 168 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1540 testes em 169 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2561,6 +2561,7 @@ _nenhum item encontrado_
 | `e2e/lusha-smoke.spec.ts` | 2 | Lusha Intelligence — smoke · carrega a view sem erros de runtime |
 | `e2e/oracle-decisor-flow.spec.ts` | 2 | Oracle v2 — fluxo end-to-end real (busca → decisores → enriquecimento) · busca decisores em empresa real e enriquece pelo menos um contato |
 | `e2e/oracle-v2.spec.ts` | 2 | Oracle v2 — smoke · painel resiliente: Error Boundary não derruba a aba quando preflight falha |
+| `src/components/lux/__tests__/CompaniesView.colunas.test.tsx` | 2 | CompaniesView — volume da consulta da lista · pede so as colunas que a tabela usa, sem o bloco de dados brutos |
 | `src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx` | 2 | CompanyPagination - rotulos acessiveis (etapa 256) · anuncia as setas e as paginas |
 | `src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx` | 2 | bloqueia quem nao e administrador · libera o administrador |
 | `src/contexts/__tests__/AuthContext.test.tsx` | 2 | AuthProvider.signOut · clears the React Query cache and the active org before calling supabase.auth.signOut |

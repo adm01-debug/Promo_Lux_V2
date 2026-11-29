@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b096fe4a49de4181cdab6a2c1432839b413fec6a` (2026-11-29T03:04:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d6e2f0f077764fd2e5b088849d34ec5470ecd69a` (2026-11-29T03:28:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (731), SQL (288), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (6)
+- linguagens: TypeScript (732), SQL (288), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1230 |
-| arquivos_codigo | 761 |
-| linhas_codigo | 132564 |
+| arquivos_total | 1231 |
+| arquivos_codigo | 762 |
+| linhas_codigo | 132655 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 121 |
 | migrations | 281 |
 | cron_jobs | 44 |
-| testes | 184 |
+| testes | 185 |
 | workflows | 11 |
 | scripts | 63 |
 | docs_md | 88 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (238), src/pages (11), src/contexts (3)
 - hooks: src/hooks (91), src/contexts (3), src/components (1)
 - servicos_logica: src/lib (45), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (137), e2e/ (19), co-localizado (*.test) (16)
+- testes: co-localizado (__tests__) (138), e2e/ (19), co-localizado (*.test) (16)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (6), scripts/maintenance (4), scripts/ci (3)
@@ -261,9 +261,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8229 nós · 17748 arestas · 740 comunidades · grafo do commit `b096fe4a`
-- comunidades maiores: LushaIntelligenceView.tsx (157), react (141), vitest (137), cn (126), @tanstack/react-query (126), badge.tsx (115), useActiveOrganization (110), Monitoring.tsx (107), snapshot.py (102), withOrg.ts (95), gerar.mjs (80), VaultCookiesPanel.tsx (75)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
+- 8231 nós · 17763 arestas · 741 comunidades · grafo do commit `d6e2f0f0`
+- comunidades maiores: react (178), lucide-react (170), cn (131), @tanstack/react-query (125), badge.tsx (108), framer-motion (81), gerar.mjs (80), ref_node_fs (75), MonitoringView.tsx (66), useActiveOrganization (65), dependencies (65), req (63)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-29 `d6e2f0f` perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)
 - 2026-11-29 `b096fe4` perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)
 - 2026-11-29 `d99fd6d` chore: registra etapas 236 e 249 no progresso (#351)
 - 2026-11-29 `ed9f310` chore: carrega o gerador de PDF sob demanda e remove hook morto na tela de analytics (#349)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `802dca2` chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)
 - 2026-11-29 `91fa2bb` docs: justifica o verify_jwt=false de admin-list-companies (etapa 167) (#339)
 - 2026-11-29 `81a1b99` chore(lint): zera os warnings herdados de App.tsx e SourceComparisonReport (#338)
-- 2026-11-29 `ad331c3` fix: gera o inventario de edges tambem no Windows (etapa 297) (#337)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

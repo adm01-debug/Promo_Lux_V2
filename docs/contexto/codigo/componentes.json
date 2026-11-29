@@ -772,7 +772,7 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 422,
+   "linhas": 427,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",

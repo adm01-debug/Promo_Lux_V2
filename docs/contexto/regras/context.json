@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b096fe4a49de4181cdab6a2c1432839b413fec6a",
+  "sha": "d6e2f0f077764fd2e5b088849d34ec5470ecd69a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 06:06 UTC",
-  "files_total": 1251,
-  "code_files": 1053,
-  "code_lines": 156500
+  "generated_at": "2026-11-29 06:30 UTC",
+  "files_total": 1252,
+  "code_files": 1054,
+  "code_lines": 156591
  },
  "version": "1.3.2",
- "facts_hash": "8efbbc88928559af",
+ "facts_hash": "3a210e75a26074e4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -255,7 +255,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 421,
-   ".tsx": 310,
+   ".tsx": 311,
    ".sql": 288,
    ".mjs": 23,
    ".py": 6,
@@ -32892,7 +32892,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 310,
+  "components_count": 311,
   "hooks": [
    {
     "name": "useContacts",
@@ -33925,8 +33925,8 @@
   },
   {
    "module": "src/components",
-   "files": 310,
-   "lines": 53489,
+   "files": 311,
+   "lines": 53580,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -34124,6 +34124,7 @@
     "src/components/lux/__tests__/AutomationsList.test.tsx",
     "src/components/lux/__tests__/CampaignsView.test.tsx",
     "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
+    "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
     "src/components/lux/__tests__/CompaniesView.test.tsx",
     "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
@@ -34132,8 +34133,7 @@
     "src/components/lux/__tests__/CompanyTable.integration.test.tsx",
     "src/components/lux/__tests__/CompanyTable.test.tsx",
     "src/components/lux/__tests__/CompanyTableRow.test.tsx",
-    "src/components/lux/__tests__/DashboardView.test.tsx",
-    "src/components/lux/__tests__/DataError.test.tsx"
+    "src/components/lux/__tests__/DashboardView.test.tsx"
    ]
   },
   {
@@ -36675,6 +36675,7 @@
     "starred",
     "updated_at",
     "user_id",
+    "version",
     "website"
    ],
    "company_reviews": [
@@ -54833,6 +54834,14 @@
    {
     "file": "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
     "name": "deixa fora a empresa sem coordenada nenhuma"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
+    "name": "CompaniesView — volume da consulta da lista"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
+    "name": "pede so as colunas que a tabela usa, sem o bloco de dados brutos"
    },
    {
     "file": "src/components/lux/__tests__/CompaniesView.test.tsx",
@@ -83918,7 +83927,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 422,
+   "lines": 427,
    "exports": [
     "const CompaniesView"
    ],
@@ -83946,7 +83955,21 @@
    ],
    "table_cols": {
     "companies": [
-     "id"
+     "email",
+     "employees",
+     "enriched",
+     "id",
+     "ipc_score",
+     "location",
+     "name",
+     "organization_id",
+     "phone",
+     "revenue",
+     "sector",
+     "source",
+     "starred",
+     "version",
+     "website"
     ]
    },
    "errors": [
@@ -85485,6 +85508,15 @@
     "usa latitude/longitude da raspagem como coordenada",
     "mantem no mapa a empresa que so tem lat/lng",
     "deixa fora a empresa sem coordenada nenhuma"
+   ]
+  },
+  "src/components/lux/__tests__/CompaniesView.colunas.test.tsx": {
+   "path": "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
+   "lines": 86,
+   "is_test": true,
+   "tests": [
+    "CompaniesView — volume da consulta da lista",
+    "pede so as colunas que a tabela usa, sem o bloco de dados brutos"
    ]
   },
   "src/components/lux/__tests__/CompaniesView.test.tsx": {
@@ -106566,10 +106598,20 @@
   }
  },
  "git": {
-  "sha": "b096fe4a49de4181cdab6a2c1432839b413fec6a",
+  "sha": "d6e2f0f077764fd2e5b088849d34ec5470ecd69a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "d6e2f0f",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)",
+    "files": [
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/__tests__/CompaniesView.colunas.test.tsx"
+    ]
+   },
    {
     "sha": "b096fe4",
     "date": "2026-11-29",
@@ -106940,26 +106982,20 @@
      "src/hooks/useWebScrape.ts",
      "supabase/functions/web-scrape-enqueue/index.ts"
     ]
-   },
-   {
-    "sha": "762989a",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(fluxos): escopo por organizacao e por execucao na pontuacao do motor (etapa 112) (#303)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/workflow-engine/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
+    10
    ],
    [
     "src/pages/Index.tsx",
     3
+   ],
+   [
+    "src/components/lux/CompaniesView.tsx",
+    2
    ],
    [
     "src/components/lux/ActivityFeed.tsx",
@@ -106972,6 +107008,10 @@
    [
     "src/components/lux/DealsView.tsx",
     2
+   ],
+   [
+    "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
+    1
    ],
    [
     "src/components/lux/CompaniesMapView.tsx",
@@ -107023,14 +107063,6 @@
    ],
    [
     "src/components/auth/MFAEnroll.tsx",
-    1
-   ],
-   [
-    "src/components/lux/CompanyPagination.tsx",
-    1
-   ],
-   [
-    "src/components/lux/EmailSuppressionsView.tsx",
     1
    ]
   ]
