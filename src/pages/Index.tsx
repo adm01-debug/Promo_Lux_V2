@@ -159,7 +159,7 @@ const Index = () => {
       )}
 
       {/* Main area */}
-      <div className={cn("flex-1 transition-all duration-300", !focusMode && mainMargin)}>
+      <div className={cn("flex-1 min-w-0 transition-all duration-300", !focusMode && mainMargin)}>
         {!focusMode && (
           <Header
             breadcrumbs={breadcrumbs}
@@ -224,11 +224,11 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               className="mb-4 flex items-center justify-between gap-3 px-4 py-3 rounded-xl glass border border-primary/30 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent"
             >
-              <div className="flex items-center gap-3">
-                <div className="h-8 w-8 rounded-lg bg-primary/20 flex items-center justify-center">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="h-8 w-8 rounded-lg bg-primary/20 flex items-center justify-center shrink-0">
                   <Eye className="h-4 w-4 text-primary" aria-hidden="true" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-foreground">Modo Demonstração</p>
                   <p className="text-xs text-muted-foreground">Dados fictícios para exploração. Crie uma conta para dados reais.</p>
                 </div>
