@@ -79,7 +79,12 @@ export const CompaniesView = () => {
     queryFn: isDemoMode
       ? () => DEMO_COMPANIES_FULL as unknown as Company[]
       : async () => {
-          const { data, error } = await db.from("companies").select("*").order("created_at", { ascending: false });
+          const { data, error } = await db
+            .from("companies")
+            .select(
+              "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id",
+            )
+            .order("created_at", { ascending: false });
           if (error) throw error;
           return (data ?? []).map((c) => ({
             id: c.id, name: c.name, sector: c.sector ?? "—", location: c.location ?? "—",
