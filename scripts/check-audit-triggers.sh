@@ -12,13 +12,10 @@ set -euo pipefail
 
 DB_URL="${SUPABASE_DB_URL:-${DATABASE_URL:-}}"
 
-if [[ -z "$DB_URL" ]]; then
-  echo "::warning::SUPABASE_DB_URL (ou DATABASE_URL) não configurada — guard de auditoria ignorado."
-  echo "Adicione a connection string do banco como secret para ativar este guard: Settings → Secrets → Actions."
-  exit 0
-fi
-
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/_db-guard.sh
+source "$SCRIPT_DIR/_db-guard.sh"
+require_db_url "$DB_URL" "guard de auditoria"
 
 echo "▶ Verificando integridade dos gatilhos de auditoria…"
 psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$SCRIPT_DIR/sql/check-audit-triggers.sql"

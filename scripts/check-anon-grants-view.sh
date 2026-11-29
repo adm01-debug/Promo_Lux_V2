@@ -6,19 +6,17 @@
 # Zero linhas = postura segura.
 # Linhas com risco CRÍTICO + anon = falha o build.
 #
-# Em push sem SUPABASE_DB_URL: FALHA (obrigatório)
-# Em PR de fork sem secrets: WARNING (não bloqueia)
+# Em push/PR interno sem SUPABASE_DB_URL: FALHA (obrigatório) — ver _db-guard.sh
+# Fora do CI (máquina local): WARNING (não bloqueia)
 # ==============================================================================
 set -euo pipefail
 
 DB_URL="${SUPABASE_DB_URL:-${DATABASE_URL:-}}"
-EVENT="${GITHUB_EVENT_NAME:-}"
 
-if [[ -z "$DB_URL" ]]; then
-  echo "::warning::SUPABASE_DB_URL (ou DATABASE_URL) não configurada — guard de anon grants ignorado."
-  echo "Adicione a connection string do banco como secret para ativar este guard: Settings → Secrets → Actions."
-  exit 0
-fi
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/_db-guard.sh
+source "$SCRIPT_DIR/_db-guard.sh"
+require_db_url "$DB_URL" "guard de anon grants"
 
 echo "▶ Verificando v_sec_definer_anon_grants (funções SECURITY DEFINER com acesso anon)..."
 
