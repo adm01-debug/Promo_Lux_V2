@@ -5,6 +5,12 @@ export interface ActiveOrgContextValue {
   activeOrgId: string | null;
   activeOrg: OrgMembership | null;
   setActive: (id: string) => void;
+  /**
+   * `true` enquanto a organização ativa ainda não foi resolvida (lista de
+   * vínculos carregando ou prestes a ser aplicada). Permite avisar o usuário
+   * em vez de mostrar telas vazias sem explicação (etapa 258).
+   */
+  isResolvingOrg: boolean;
 }
 
 // Valor-padrão seguro (mesma convenção de auth-context.ts) em vez de lançar
@@ -17,6 +23,7 @@ const DEFAULT_VALUE: ActiveOrgContextValue = {
   activeOrgId: null,
   activeOrg: null,
   setActive: () => {},
+  isResolvingOrg: false,
 };
 
 export const ActiveOrgContext = createContext<ActiveOrgContextValue>(DEFAULT_VALUE);
