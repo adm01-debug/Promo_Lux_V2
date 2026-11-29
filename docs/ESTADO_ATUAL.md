@@ -12,12 +12,16 @@
 
 O LUX IA **não é um protótipo e não está em estado de emergência**. Medido hoje:
 
-- **70.751 linhas** em `src/` (457 arquivos TS/TSX) e **21.755 linhas** em `supabase/functions/` (123 arquivos).
-- **220 migrations** versionadas, **todas legíveis** (zero em base64) e **registradas no ledger** `supabase_migrations.schema_migrations` (220 linhas).
+- **70.751 linhas** em `src/` (**544 arquivos TS/TSX**) e **21.755 linhas** em `supabase/functions/` (123 arquivos).
+- **281 migrations** versionadas, **todas legíveis** (zero em base64), registradas no ledger
+  `supabase_migrations.schema_migrations`.
 - **96 tabelas** de negócio, **96 com RLS ligado**, **zero** com RLS sem nenhuma policy.
 - **59 Edge Functions** em produção, todas presentes no repositório (zero órfãs).
 - **30 jobs de cron ativos**, com **293.319 execuções bem-sucedidas nos últimos 30 dias e zero falhas**.
-- **987 testes** passando em 69 arquivos; `tsc --noEmit` exit 0; eslint 0 errors; `vite build` OK.
+- **1.313 testes** passando em 143 arquivos; `tsc --noEmit` exit 0; eslint **21 errors**; `vite build` OK.
+  Os 21 erros são herdados de `scripts/gen-round18-preflight.ts`, `supabase/functions/_shared/hiker-client.ts`,
+  `supabase/functions/instagram-enqueue/index.ts` e `supabase/functions/instagram-worker/index.ts`
+  (evidência: `npx eslint .` → `✖ 21 problems (21 errors, 0 warnings)`, 2026-11-29).
 - **CI verde**: `CI Pipeline` (`quality-gate`, `security-scan`, `db-guards`), `Edge Functions Daily Tests`, `Automação local`, `Edge Functions Deploy`, `Dependency Review`.
 
 **Tradução para decisão:** a base que estava faltando em agosto (CI, ledger, migrations íntegras, testes rodando) **foi construída**. O que resta não é consertar a fundação — é decidir sobre as **7 funcionalidades "enterprise" que nunca foram construídas** e sobre dois pontos de **retenção de dados** que já têm correção pronta e aguardando sua autorização.
@@ -37,9 +41,9 @@ O LUX IA **não é um protótipo e não está em estado de emergência**. Medido
 | Migrations ilegíveis / em base64 | **0** | varredura byte a byte |
 | Jobs de cron ativos | **30** de 32 | `cron.job` |
 | Execuções de cron (30 d) | **293.319 succeeded / 0 failed** | `cron.job_run_details` |
-| Testes automatizados | **987 passed / 69 arquivos** | `vitest` |
+| Testes automatizados | **1.313 passed / 143 arquivos** | `npx vitest run` |
 | `tsc --noEmit` | **exit 0** | CI + local |
-| eslint | **0 errors** (4 warnings) em 457 arquivos | `npm run lint` |
+| eslint | **21 errors** (0 warnings) — herdados de 4 arquivos de `scripts/` e `supabase/functions/`, não de `src/` | `npx eslint .` |
 | `vite build` | **OK (15,25 s)** | local |
 | Views na UI | **23 registradas** em `src/lib/viewRegistry.ts` | leitura do arquivo |
 
