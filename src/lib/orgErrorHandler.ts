@@ -332,7 +332,7 @@ function selectOrganizationAction() {
  * Mensagens específicas por operação para `MissingOrgContextError`.
  * Mantém o tom direto: o que foi bloqueado + por quê + o que fazer.
  */
-const MISSING_OP_COPY: Record<
+export const MISSING_OP_COPY: Record<
   string,
   { title: string; description: (table: string) => string }
 > = {
@@ -363,7 +363,7 @@ const MISSING_OP_COPY: Record<
   },
 };
 
-function copyForMissing(err: MissingOrgContextError): { title: string; description: string } {
+export function copyForMissing(err: MissingOrgContextError): { title: string; description: string } {
   const entry = MISSING_OP_COPY[err.op];
   if (entry) return { title: entry.title, description: entry.description(err.table) };
   return {
@@ -378,7 +378,7 @@ function copyForMissing(err: MissingOrgContextError): { title: string; descripti
  * registro/payload aponta para outra — falamos em "cross-org" e damos
  * pistas concretas do que o usuário deve fazer.
  */
-const MISMATCH_OP_COPY: Record<
+export const MISMATCH_OP_COPY: Record<
   string,
   { title: string; description: (table: string) => string }
 > = {
@@ -409,11 +409,11 @@ const MISMATCH_OP_COPY: Record<
   },
 };
 
-function copyForMismatch(err: OrgMismatchError): { title: string; description: string } {
+export function copyForMismatch(err: OrgMismatchError): { title: string; description: string } {
   const entry = MISMATCH_OP_COPY[err.op];
   if (entry) return { title: entry.title, description: entry.description(err.table) };
   return {
-    title: "Operação bloqueada por segurança",
+    title: "Operação bloqueada — sem organização ativa",
     description: `Tentativa de acessar ${entityLabel(err.table)} de outra organização. A ação foi cancelada.`,
   };
 }
