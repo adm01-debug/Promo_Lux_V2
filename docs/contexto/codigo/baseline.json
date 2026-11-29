@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ea152ce851d92152642cfa59ce59c518edb7c06f",
+  "commit": "3daae32ebd97dbed4e57e628d050c72af753b03a",
   "branch": "main",
-  "data_commit": "2026-11-29T02:25:03-03:00",
+  "data_commit": "2026-11-29T02:29:29-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3daae32",
+    "data": "2026-11-29",
+    "assunto": "chore: padroniza e trava o formato das mensagens de aviso de organizacao (#347)"
+   },
    {
     "sha": "ea152ce",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "a394206",
     "data": "2026-11-28",
     "assunto": "fix(raspagem): cobra a organizacao ativa no enfileiramento web (etapa 113) (#301)"
-   },
-   {
-    "sha": "762989a",
-    "data": "2026-11-28",
-    "assunto": "fix(fluxos): escopo por organizacao e por execucao na pontuacao do motor (etapa 112) (#303)"
    }
   ],
-  "arquivos_mudados_7d": 449,
+  "arquivos_mudados_7d": 451,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 245
+    "commits": 246
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1228,
-  "arquivos_codigo": 759,
-  "linhas_codigo": 132348,
+  "arquivos_total": 1229,
+  "arquivos_codigo": 760,
+  "linhas_codigo": 132400,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 182,
+  "testes": 183,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -579,8 +579,8 @@
    "linhas": 9370
   },
   "src/lib": {
-   "arquivos": 67,
-   "linhas": 7015
+   "arquivos": 68,
+   "linhas": 7067
   },
   "src/main.tsx": {
    "arquivos": 1,

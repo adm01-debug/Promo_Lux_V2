@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (135)",
+   "co-localizado (__tests__) (136)",
    "e2e/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: padroniza e trava o formato das mensagens de aviso de organizacao (#347)",
    "chore: fecha etapas 254 e 258 no progresso (#346)",
    "fix: corrige violacoes WCAG reais achadas pelo axe (contraste e regiao rolavel) (#345)",
    "feat: aviso claro enquanto a organizacao ativa carrega (etapa 258) (#344)",
-   "fix: botoes so com icone ganham rotulo acessivel (etapa 256) (#343)",
-   "docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)"
+   "fix: botoes so com icone ganham rotulo acessivel (etapa 256) (#343)"
   ]
  },
  "pr_template": null,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ea152ce851d92152642cfa59ce59c518edb7c06f",
+  "sha": "3daae32ebd97dbed4e57e628d050c72af753b03a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 05:28 UTC",
-  "files_total": 1249,
-  "code_files": 1051,
-  "code_lines": 156284
+  "generated_at": "2026-11-29 05:34 UTC",
+  "files_total": 1250,
+  "code_files": 1052,
+  "code_lines": 156336
  },
  "version": "1.3.2",
- "facts_hash": "8e9d0a90f900b98c",
+ "facts_hash": "576927abb8557ef5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,7 +254,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 420,
+   ".ts": 421,
    ".tsx": 309,
    ".sql": 288,
    ".mjs": 23,
@@ -34455,8 +34455,8 @@
   },
   {
    "module": "src/lib",
-   "files": 67,
-   "lines": 7015,
+   "files": 68,
+   "lines": 7067,
    "tables": [
     "audit_logs",
     "campaigns",
@@ -34567,6 +34567,7 @@
     "src/lib/__tests__/money.test.ts",
     "src/lib/__tests__/orgErrorHandler.audit.test.ts",
     "src/lib/__tests__/orgErrorHandler.e2e.test.ts",
+    "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
     "src/lib/__tests__/orgErrorHandler.test.ts",
     "src/lib/__tests__/safe-next-path.test.ts",
     "src/lib/__tests__/sanitize.test.ts",
@@ -57853,6 +57854,14 @@
    {
     "file": "src/lib/__tests__/orgErrorHandler.e2e.test.ts",
     "name": "throttle silencia segundo erro idêntico em < 1.5s, mas continua consumindo o erro"
+   },
+   {
+    "file": "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
+    "name": "mensagens de aviso de organizacao"
+   },
+   {
+    "file": "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
+    "name": "cobre as cinco operacoes nos dois cenarios"
    },
    {
     "file": "src/lib/__tests__/orgErrorHandler.test.ts",
@@ -95476,6 +95485,10 @@
     "function touchCorrelationId",
     "function getCurrentCorrelationId",
     "function resetCorrelationId",
+    "const MISSING_OP_COPY",
+    "function copyForMissing",
+    "const MISMATCH_OP_COPY",
+    "function copyForMismatch",
     "function handleOrgError",
     "function installGlobalOrgErrorHandler"
    ],
@@ -95897,6 +95910,21 @@
     "MissingOrgContextError exibe toast diferente, com label ",
     "fluxo completo: switch de org → submit do dialog → toast → recuperação restaura UI",
     "throttle silencia segundo erro idêntico em < 1.5s, mas continua consumindo o erro"
+   ]
+  },
+  "src/lib/__tests__/orgErrorHandler.mensagens.test.ts": {
+   "path": "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "params": [
+    {
+     "name": "TABELA",
+     "value": "\"companies\""
+    }
+   ],
+   "tests": [
+    "mensagens de aviso de organizacao",
+    "cobre as cinco operacoes nos dois cenarios"
    ]
   },
   "src/lib/__tests__/orgErrorHandler.test.ts": {
@@ -106486,10 +106514,20 @@
   }
  },
  "git": {
-  "sha": "ea152ce851d92152642cfa59ce59c518edb7c06f",
+  "sha": "3daae32ebd97dbed4e57e628d050c72af753b03a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "3daae32",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: padroniza e trava o formato das mensagens de aviso de organizacao (#347)",
+    "files": [
+     "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
+     "src/lib/orgErrorHandler.ts"
+    ]
+   },
    {
     "sha": "ea152ce",
     "date": "2026-11-29",
@@ -106873,24 +106911,12 @@
      "src/lib/api/workflows.ts",
      "supabase/functions/workflow-engine/index.ts"
     ]
-   },
-   {
-    "sha": "6a5ff8d",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(deals): lista de negocios atualiza na organizacao ativa (etapa 110, complemento) (#297)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useDealsInvalidation.test.ts",
-     "src/hooks/__tests__/useDealsSeed.test.ts",
-     "src/hooks/useDeals.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    14
+    13
    ],
    [
     "src/pages/Index.tsx",
@@ -106929,6 +106955,14 @@
     2
    ],
    [
+    "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
+    1
+   ],
+   [
+    "src/lib/orgErrorHandler.ts",
+    1
+   ],
+   [
     "e2e/accessibility.spec.ts",
     1
    ],
@@ -106958,14 +106992,6 @@
    ],
    [
     "src/components/auth/MFAEnroll.tsx",
-    1
-   ],
-   [
-    "src/components/lux/CompanyPagination.tsx",
-    1
-   ],
-   [
-    "src/components/lux/EmailSuppressionsView.tsx",
     1
    ]
   ]

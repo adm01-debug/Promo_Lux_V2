@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 182,
+ "total": 183,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 160
+  "unit": 161
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 135
+   "arquivos": 136
   },
   {
    "padrao": "e2e/",
@@ -1215,6 +1215,16 @@
    "casos": 7
   },
   {
+   "arquivo": "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/integrations/supabase/withOrg.ts",
+    "src/lib/orgErrorHandler.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/lib/__tests__/orgErrorHandler.test.ts",
    "tipo": "unit",
    "linhas": 209,
@@ -1841,7 +1851,7 @@
   "src/hooks/useWeeklyPerformance.ts": 2,
   "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json": 2,
   "src/integrations/supabase/client.ts": 1,
-  "src/integrations/supabase/withOrg.ts": 19,
+  "src/integrations/supabase/withOrg.ts": 20,
   "src/lib/api/workflows.ts": 1,
   "src/lib/campaigns.ts": 1,
   "src/lib/csv.ts": 1,
@@ -1852,7 +1862,7 @@
   "src/lib/exportCSV.ts": 1,
   "src/lib/lusha/departmentMap.data.ts": 1,
   "src/lib/money.ts": 1,
-  "src/lib/orgErrorHandler.ts": 3,
+  "src/lib/orgErrorHandler.ts": 4,
   "src/lib/resilience/autotune.ts": 1,
   "src/lib/resilience/compareReport.ts": 1,
   "src/lib/resilience/report.ts": 1,

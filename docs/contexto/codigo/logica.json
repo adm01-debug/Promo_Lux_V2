@@ -486,7 +486,7 @@
     "lib/api",
     "pages"
    ],
-   "coberto_por_testes": 19,
+   "coberto_por_testes": 20,
    "orfao": false
   },
   {
@@ -1228,8 +1228,12 @@
    "arquivo": "src/lib/orgErrorHandler.ts",
    "camada": "lib",
    "exports": [
+    "MISMATCH_OP_COPY",
+    "MISSING_OP_COPY",
     "OrgErrorBannerState",
     "clearOrgErrorBanner",
+    "copyForMismatch",
+    "copyForMissing",
     "getCurrentCorrelationId",
     "handleOrgError",
     "installGlobalOrgErrorHandler",
@@ -1261,7 +1265,7 @@
    "usado_por_modulos": [
     "components/lux"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
