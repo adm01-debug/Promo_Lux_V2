@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5f6f9720285ccb18f0f191cb441b80473a89351a",
+  "commit": "5ea0d4bc5789fe8139c46bf55564c85e74e0cde4",
   "branch": "main",
-  "data_commit": "2026-11-28T23:55:39-03:00",
+  "data_commit": "2026-11-29T00:09:53-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5ea0d4b",
+    "data": "2026-11-29",
+    "assunto": "chore: marca etapas 259, 261, 290, 293 e 294 no progresso e anota bloqueio de 268/269 (#332)"
+   },
    {
     "sha": "5f6f972",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "e7db913",
     "data": "2026-11-26",
     "assunto": "fix(dsar): apagamento de titular volta a funcionar (coluna gerada, NOT NULL e trilha) (#279)"
-   },
-   {
-    "sha": "f727764",
-    "data": "2026-11-26",
-    "assunto": "fix: chave do HubSpot deixa de ser legivel por anon (#280)"
    }
   ],
   "arquivos_mudados_7d": 392,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 233
+    "commits": 234
    },
    {
     "autor": "dependabot[bot]",

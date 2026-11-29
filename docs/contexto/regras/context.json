@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5f6f9720285ccb18f0f191cb441b80473a89351a",
+  "sha": "5ea0d4bc5789fe8139c46bf55564c85e74e0cde4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 02:56 UTC",
+  "generated_at": "2026-11-29 03:16 UTC",
   "files_total": 1266,
   "code_files": 1068,
   "code_lines": 158435
@@ -106600,10 +106600,19 @@
   }
  },
  "git": {
-  "sha": "5f6f9720285ccb18f0f191cb441b80473a89351a",
+  "sha": "5ea0d4bc5789fe8139c46bf55564c85e74e0cde4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "5ea0d4b",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: marca etapas 259, 261, 290, 293 e 294 no progresso e anota bloqueio de 268/269 (#332)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "5f6f972",
     "date": "2026-11-28",
@@ -106954,17 +106963,6 @@
      "src/components/lux/monitoring/SystemRecoveryPanel.tsx",
      "src/components/lux/monitoring/__tests__/cronFreshness.test.ts",
      "src/components/lux/monitoring/cronFreshness.ts"
-    ]
-   },
-   {
-    "sha": "2c3abb8",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(dlq): reprocessar fila morta exige papel de administrador (#256)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/monitoring/DLQReplayPanel.tsx",
-     "supabase/migrations/20261126200000_dlq_replay_exige_admin.sql"
     ]
    }
   ],
