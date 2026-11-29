@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a96c8164eb3b294a75ce8451757713dafe22968",
+  "commit": "aef0d66d779ccfee79fddde851cc8e9691648761",
   "branch": "main",
-  "data_commit": "2026-11-28T20:36:10-03:00",
+  "data_commit": "2026-11-28T20:58:04-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "aef0d66",
+    "data": "2026-11-28",
+    "assunto": "fix(campanhas): campanha concluida nao volta a ativa por um clique (etapa 108) (#296)"
+   },
    {
     "sha": "4a96c81",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "c6c2424",
     "data": "2026-11-26",
     "assunto": "feat(exportacao): guarda o CSV exportado no bucket privado e permite baixar de novo (#272)"
-   },
-   {
-    "sha": "594348f",
-    "data": "2026-11-26",
-    "assunto": "infra(functions): detector de function publicada fora do repositorio (#271)"
    }
   ],
-  "arquivos_mudados_7d": 400,
+  "arquivos_mudados_7d": 402,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 192
+    "mudancas": 193
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -254,6 +254,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 7
    },
@@ -266,6 +270,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/lux/DealsView.tsx",
     "mudancas": 6
    },
@@ -274,15 +282,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/agentes/lovable-deploy.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 5
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 225
+    "commits": 226
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1240,
-  "arquivos_codigo": 771,
-  "linhas_codigo": 134044,
+  "arquivos_total": 1242,
+  "arquivos_codigo": 773,
+  "linhas_codigo": 134187,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 174,
+  "testes": 175,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 328,
-   "linhas": 55384
+   "linhas": 55389
   },
   "src/contexts": {
    "arquivos": 9,
@@ -579,8 +579,8 @@
    "linhas": 9370
   },
   "src/lib": {
-   "arquivos": 61,
-   "linhas": 6700
+   "arquivos": 63,
+   "linhas": 6817
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 145,
-   "linhas": 26540
+   "linhas": 26561
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -662,7 +662,7 @@
   },
   {
    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-   "linhas": 800
+   "linhas": 821
   },
   {
    "arquivo": "src/pages/Monitoring.tsx",

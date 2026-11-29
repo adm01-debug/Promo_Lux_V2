@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a96c8164e` · branch `main` · 2026-11-28 23:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aef0d66d77` · branch `main` · 2026-11-29 00:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -966,6 +966,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 ### E.2 Mapas de transição declarados no código
 
+- **TRANSITIONS** (`src/lib/campaigns.ts`):
+  ```ts
+  draft: ["active"], paused: ["active"], active: ["paused", "completed"], completed: [],
+  ```
 - **workflowApi** (`src/lib/api/workflows.ts`):
   ```ts
   async list(): Promise<Workflow[]> { return callWorkflowApi("list"); }, async create(data: { name: string; description: string; steps: WorkflowStep[]; config: Record<string, unknown>; organization_id?: string }): Promise<Workflow> { // O engine roda com service_role e não tem auth.uid(): sem organization_id // explícito o INSERT viola o NOT NULL. Manda a org ativa do tenant. const organization_id = data.organization_id ?? getActiveOrgId() ?? undefined; return callWorkflowApi("create", { method: "POST", body: JSON.stringify({ ...data, organization_id }) }); }, async run(workflowId: string, options: { recalculate?: boolean } = {}): Promise<{ run_id: string; results: WorkflowRunResults }> { retu …
@@ -1021,7 +1025,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `blocked` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `bounced` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | `status` | `cancelled` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx` |
-| `status` | `completed` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>… +15 |
+| `status` | `completed` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>… +16 |
 | `status` | `connected` | escreve | `src/components/lux/SettingsView.tsx` |
 | `status` | `crit` | compara | `src/components/lux/monitoring/SlaCompliancePanel.tsx` |
 | `status` | `dead` | compara, escreve | `src/components/lux/monitoring/InstagramEnqueuePanel.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>`supabase/functions/instagram-worker/index.ts`<br>`supabase/functions/retry-policy-tuner/index.ts` |
@@ -1231,6 +1235,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Skin | gold \| blue \| green \| red \| purple \| orange | `src/hooks/useSkin.ts` |
 | ComponentState | operational \| degraded \| outage \| unknown | `src/hooks/useStatusPage.ts` |
 | WEBHOOK_EVENTS | "companies.insert", "companies.update", "companies.delete", "deals.insert", "deals.update", "deals.delete", "stakeholders.insert", "stakeholders.update", "stakeholders.delete", "security.org_violation_threshold", "scrape_jobs.completed", "scrape_jobs.failed", "workflows.completed", "workflows.failed … | `src/hooks/useWebhooks.ts` |
+| CampaignStatus | active \| paused \| draft \| completed | `src/lib/campaigns.ts` |
 | StageType | open \| won \| lost | `src/lib/deal-stages.ts` |
 | EmailErrorKind | auth \| sync | `src/lib/emailErrorMessages.ts` |
 | EmailErrorSeverity | warning \| error \| fatal | `src/lib/emailErrorMessages.ts` |
@@ -2107,6 +2112,7 @@ _nenhum item encontrado_
 | Corrija os campos inválidos | `src/components/lux/AddCompanyDialog.tsx` |
 | Erro ao criar empresa | `src/components/lux/AddCompanyDialog.tsx` |
 | Erro ao exportar | `src/components/lux/AnalyticsView.tsx` |
+| Campanha concluida nao volta a ativa. Para disparar de novo, duplique a campanha. | `src/components/lux/CampaignsView.tsx` |
 | Erro ao alternar status | `src/components/lux/CampaignsView.tsx` |
 | Erro ao atualizar | `src/components/lux/CampaignsView.tsx` |
 | Erro ao remover a campanha | `src/components/lux/CampaignsView.tsx` |
@@ -2359,8 +2365,7 @@ _nenhum item encontrado_
 | Configuração do backend indisponível para esta ferramenta. | `src/lib/mcp/supabase.ts` |
 | Erro ao salvar as preferências de alerta | `src/pages/Monitoring.tsx` |
 | Sessão sem usuário autenticado: entre novamente para salvar as preferências. | `src/pages/Monitoring.tsx` |
-| >As senhas não coincidem.</p>           )}            <Button type= | `src/pages/ResetPassword.tsx` |
-| … +77 linhas — lista completa em `context.json` | |
+| … +78 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2384,7 +2389,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1487 testes em 158 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1496 testes em 159 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2442,6 +2447,7 @@ _nenhum item encontrado_
 | `src/components/lux/monitoring/__tests__/cronFreshness.test.ts` | 9 | expectedIntervalSecs · lê a cadência das formas usadas no projeto · devolve null para expressão fora do subconjunto suportado · evaluateCronFreshness … |
 | `src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts` | 9 | db (withOrg) — bulk DELETE scope guards · injeta organization_id ANTES de filtros adicionais (.in) · soft delete: em companies, DELETE vira UPDATE deleted_at mantendo escopo de org · soft delete cobre TODAS as tabelas da lixeira — nenhuma delas emite DELETE real … |
 | `src/integrations/supabase/__tests__/withOrg.switching.test.ts` | 9 | withOrg — E2E switching de organização ativa · fluxo completo: opera em Org A, troca para Org B, e o filtro de leitura acompanha · bloqueia leitura cross-org: estando em Org A, cliente NÃO consegue forçar SELECT em Org B · bloqueia escrita cross-org após switch: tentar inserir com org antiga é interceptado … |
+| `src/lib/__tests__/campaigns.test.ts` | 9 | checkCampaignTransition (etapa 108) · campanha concluida nao volta a ativa · campanha concluida nao vai para pausada nem rascunho · rascunho vira ativa e pausada volta a ativa … |
 | `src/lib/__tests__/deal-stages.test.ts` | 9 | checkStageTransition · permite andar entre etapas abertas, inclusive voltando · permite fechar a partir de etapa aberta · recusa reabrir negocio ganho e explica o motivo … |
 | `src/lib/dlq/__tests__/classify.test.ts` | 9 | classifyDlqReason · classifica rede · classifica rate limit · classifica auth … |
 | `src/lib/resilience/simulator.test.ts` | 9 | simulator - backoff · cresce exponencialmente e respeita o cap · simulator - cenários · erro permanente (4xx) sempre vai para DLQ quando falha … |
@@ -2687,6 +2693,7 @@ _nenhum item encontrado_
 | * Limite do dia para um dia do ramp-up: start + incremento*(dia-1), truncado em max. */ | `src/hooks/useWarmupProfile.ts` |
 | `any`, modelamos apenas o contrato realmente usado pelo wrapper e a cadeia de | `src/integrations/supabase/withOrg.ts` |
 | ou apenas por edge functions / admin). Ficam sob RLS específica e NÃO | `src/integrations/supabase/withOrg.ts` |
+| * Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o | `src/lib/campaigns.ts` |
 | * Utilitários de CNPJ — normalização e validação dos dígitos verificadores. | `src/lib/cnpj.ts` |
 | * Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para | `src/lib/deal-stages.ts` |
 | qualquer outra: um negócio ganho voltava para "contato inicial" e inflava a | `src/lib/deal-stages.ts` |

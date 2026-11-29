@@ -189,6 +189,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/campaigns.ts",
    "src/lib/demoData.ts",
    "src/lib/schemas/campaign.ts"
   ],

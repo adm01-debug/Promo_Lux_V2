@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4a96c8164eb3b294a75ce8451757713dafe22968",
+  "sha": "aef0d66d779ccfee79fddde851cc8e9691648761",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-28 23:39 UTC",
-  "files_total": 1261,
-  "code_files": 1063,
-  "code_lines": 157980
+  "generated_at": "2026-11-29 00:04 UTC",
+  "files_total": 1263,
+  "code_files": 1065,
+  "code_lines": 158123
  },
  "version": "1.3.2",
- "facts_hash": "e3741f617bfe05b5",
+ "facts_hash": "b7c2983829a719b4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,7 +254,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 416,
+   ".ts": 418,
    ".tsx": 325,
    ".sql": 288,
    ".mjs": 23,
@@ -33940,7 +33940,7 @@
   {
    "module": "src/components",
    "files": 328,
-   "lines": 55384,
+   "lines": 55389,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -34468,8 +34468,8 @@
   },
   {
    "module": "src/lib",
-   "files": 61,
-   "lines": 6700,
+   "files": 63,
+   "lines": 6817,
    "tables": [
     "audit_logs",
     "campaigns",
@@ -34479,6 +34479,7 @@
     "workflows"
    ],
    "exports": [
+    "campaigns.ts: CampaignStatus, isCampaignStatus, CampaignTransitionResult, checkCampaignTransition, campaignToggleAction",
     "cnpj.ts: normalizeCnpj, formatCnpj, isValidCnpj",
     "constants.ts: BUNDLE_BUDGETS, APP_CONFIG",
     "csv.ts: CsvValue, buildCsv, downloadCsv",
@@ -34517,16 +34518,15 @@
     "scenarios.ts: ScenarioGridConfig, generateScenarios, transientCount",
     "simulator.ts: FaultType, FAULT_TRANSIENT, FAULT_LABEL, RetryPolicy, DEFAULT_POLICY, CircuitBreakerConfig",
     "auth.ts: loginSchema, signupSchema, resetEmailSchema, newPasswordSchema, LoginInput, SignupInput",
-    "campaign.ts: campaignSchema, CampaignFormData, validateCampaign",
-    "company.ts: companySchema, CompanyFormData, validateCompany"
+    "campaign.ts: campaignSchema, CampaignFormData, validateCampaign"
    ],
    "docs": [
+    "campaigns.ts: Etapa 108 (achado G29-2): transicoes validas de campanha num unico lugar. O botao da tela era uma alternancia de dois estados (\"active\" <-> qualquer outra coisa) numa entidade que tem quatro. Consequencia: rascunho virava ativa por um clique e, pior, campanha CONCLUIDA voltava a ativa e recomecava a …",
     "cnpj.ts: Utilitários de CNPJ — normalização e validação dos dígitos verificadores. Espelha a lógica usada na edge function `cnpj-enrich`.",
     "constants.ts: Definições de constantes gerais do sistema. Evita magic numbers espalhados pelo codebase. O scoring IPC (pesos/thresholds) vive só em supabase/functions/_shared/domain/ipc/scoring.ts — é a única implementação que roda de verdade (persiste ipc_score via gmaps-proxy). Chegou a existir uma cópia fronte …",
     "csv.ts: Utilitário de exportação CSV compatível com Excel/PT-BR (BOM UTF-8), com escape correto de vírgulas, aspas e quebras de linha.",
     "deal-stages.ts: Transições permitidas entre etapas do funil (etapa 106 / G29-2). Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para qualquer outra: um negócio ganho voltava para \"contato inicial\" e inflava a contagem de conversão. As regras aqui são deliberadamente permissivas — voltar uma eta …",
-    "deepLink.ts: Navega para uma rota real do SPA pelo mesmo canal dos deep links de notificação (`lux:deep-link`), que o `DeepLinkBridge` (`src/App.tsx`) converte em `navigate()` do react-router — mantém o SPA, sem recarregar a página nem perder o cache das consultas.",
-    "emailErrorMessages.ts: Tradução e padronização de mensagens de erro de OAuth/sync de e-mail. Recebe a string crua retornada pelos provedores (Google, Microsoft) ou pela Edge Function de polling e devolve uma versão amigável em PT-BR explicando o que aconteceu e qual ação o usuário precisa tomar. Mantida fora dos component …"
+    "deepLink.ts: Navega para uma rota real do SPA pelo mesmo canal dos deep links de notificação (`lux:deep-link`), que o `DeepLinkBridge` (`src/App.tsx`) converte em `navigate()` do react-router — mantém o SPA, sem recarregar a página nem perder o cache das consultas."
    ],
    "deps": [
     "@lovable.dev/mcp-js",
@@ -34548,6 +34548,7 @@
     "src/integrations"
    ],
    "file_list": [
+    "src/lib/campaigns.ts",
     "src/lib/cnpj.ts",
     "src/lib/constants.ts",
     "src/lib/csv.ts",
@@ -34569,6 +34570,7 @@
     "src/lib/sourceQualityReport.ts",
     "src/lib/utils.ts",
     "src/lib/viewRegistry.ts",
+    "src/lib/__tests__/campaigns.test.ts",
     "src/lib/__tests__/csv.test.ts",
     "src/lib/__tests__/deal-stages.test.ts",
     "src/lib/__tests__/demoViews.test.ts",
@@ -34715,7 +34717,7 @@
   {
    "module": "supabase/functions",
    "files": 145,
-   "lines": 26540,
+   "lines": 26561,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -39358,6 +39360,11 @@
     "values": "\"companies.insert\", \"companies.update\", \"companies.delete\", \"deals.insert\", \"deals.update\", \"deals.delete\", \"stakeholders.insert\", \"stakeholders.update\", \"stakeholders.delete\", \"security.org_violation_threshold\", \"scrape_jobs.completed\", \"scrape_jobs.failed\", \"workflows.completed\", \"workflows.failed …"
    },
    {
+    "file": "src/lib/campaigns.ts",
+    "name": "CampaignStatus",
+    "values": "active | paused | draft | completed"
+   },
+   {
     "file": "src/lib/deal-stages.ts",
     "name": "StageType",
     "values": "open | won | lost"
@@ -39676,6 +39683,10 @@
    {
     "file": "src/components/lux/AnalyticsView.tsx",
     "msg": "Erro ao exportar"
+   },
+   {
+    "file": "src/components/lux/CampaignsView.tsx",
+    "msg": "Campanha concluida nao volta a ativa. Para disparar de novo, duplique a campanha."
    },
    {
     "file": "src/components/lux/CampaignsView.tsx",
@@ -41376,6 +41387,10 @@
    {
     "file": "src/integrations/supabase/withOrg.ts",
     "text": "ou apenas por edge functions / admin). Ficam sob RLS específica e NÃO"
+   },
+   {
+    "file": "src/lib/campaigns.ts",
+    "text": "* Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o"
    },
    {
     "file": "src/lib/cnpj.ts",
@@ -48242,6 +48257,11 @@
   ],
   "transition_maps": [
    {
+    "file": "src/lib/campaigns.ts",
+    "name": "TRANSITIONS",
+    "body": "draft: [\"active\"], paused: [\"active\"], active: [\"paused\", \"completed\"], completed: [],"
+   },
+   {
     "file": "src/lib/api/workflows.ts",
     "name": "workflowApi",
     "body": "async list(): Promise<Workflow[]> { return callWorkflowApi(\"list\"); }, async create(data: { name: string; description: string; steps: WorkflowStep[]; config: Record<string, unknown>; organization_id?: string }): Promise<Workflow> { // O engine roda com service_role e não tem auth.uid(): sem organization_id // explícito o INSERT viola o NOT NULL. Manda a org ativa do tenant. const organization_id = data.organization_id ?? getActiveOrgId() ?? undefined; return callWorkflowApi(\"create\", { method: \"POST\", body: JSON.stringify({ ...data, organization_id }) }); }, async run(workflowId: string, options: { recalculate?: boolean } = {}): Promise<{ run_id: string; results: WorkflowRunResults }> { retu …"
@@ -48523,12 +48543,6 @@
     "field": "status",
     "value": "draft",
     "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/CampaignsView.tsx",
-    "field": "status",
-    "value": "active",
-    "kind": "compara"
    },
    {
     "file": "src/components/lux/CampaignsView.tsx",
@@ -51373,6 +51387,18 @@
     "field": "type",
     "value": "email",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
@@ -57503,6 +57529,42 @@
    {
     "file": "src/lib/sourceQualityReport.test.ts",
     "name": "escapa valores com separador"
+   },
+   {
+    "file": "src/lib/__tests__/campaigns.test.ts",
+    "name": "checkCampaignTransition (etapa 108)"
+   },
+   {
+    "file": "src/lib/__tests__/campaigns.test.ts",
+    "name": "campanha concluida nao volta a ativa"
+   },
+   {
+    "file": "src/lib/__tests__/campaigns.test.ts",
+    "name": "campanha concluida nao vai para pausada nem rascunho"
+   },
+   {
+    "file": "src/lib/__tests__/campaigns.test.ts",
+    "name": "rascunho vira ativa e pausada volta a ativa"
+   },
+   {
+    "file": "src/lib/__tests__/campaigns.test.ts",
+    "name": "ativa pode ser pausada ou concluida"
+   },
+   {
+    "file": "src/lib/__tests__/campaigns.test.ts",
+    "name": "status desconhecido nao bloqueia correcao manual"
+   },
+   {
+    "file": "src/lib/__tests__/campaigns.test.ts",
+    "name": "campaignToggleAction (etapa 108)"
+   },
+   {
+    "file": "src/lib/__tests__/campaigns.test.ts",
+    "name": "nao oferece acao para campanha concluida"
+   },
+   {
+    "file": "src/lib/__tests__/campaigns.test.ts",
+    "name": "ativa pausa; rascunho e pausada ativam"
    },
    {
     "file": "src/lib/__tests__/csv.test.ts",
@@ -70116,6 +70178,7 @@
       "compara:src/components/lux/CampaignsView.tsx",
       "compara:src/components/lux/WorkflowsView.tsx",
       "compara:src/components/lux/workflows/WorkflowCard.tsx",
+      "compara:supabase/functions/campaign-dispatch/index.ts",
       "escreve:src/components/lux/WorkflowsView.tsx",
       "escreve:src/lib/demoData.ts",
       "escreve:supabase/functions/workflow-engine/index.ts",
@@ -70144,6 +70207,7 @@
       "compara:src/hooks/useRealtimeScrapeJobs.ts",
       "compara:src/lib/exportAnalyticsPDF.ts",
       "compara:src/pages/Monitoring.tsx",
+      "compara:supabase/functions/campaign-dispatch/index.ts",
       "compara:supabase/functions/gmaps-proxy/index.ts",
       "compara:supabase/functions/oracle-search-decisors/index.ts",
       "compara:supabase/functions/workflow-engine/index.ts",
@@ -83497,7 +83561,7 @@
   },
   "src/components/lux/CampaignsView.tsx": {
    "path": "src/components/lux/CampaignsView.tsx",
-   "lines": 474,
+   "lines": 479,
    "exports": [
     "const CampaignsView"
    ],
@@ -83532,6 +83596,7 @@
     "campaign-dispatch"
    ],
    "errors": [
+    "Campanha concluida nao volta a ativa. Para disparar de novo, duplique a campanha.",
     "Erro ao alternar status",
     "Erro ao atualizar",
     "Erro ao remover a campanha",
@@ -83567,11 +83632,6 @@
      "field": "status",
      "value": "draft",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "compara"
     },
     {
      "field": "status",
@@ -94772,6 +94832,33 @@
     "bulk insert: bloqueia se QUALQUER item tentar org diferente após switch"
    ]
   },
+  "src/lib/campaigns.ts": {
+   "path": "src/lib/campaigns.ts",
+   "lines": 73,
+   "exports": [
+    "type CampaignStatus",
+    "function isCampaignStatus",
+    "interface CampaignTransitionResult",
+    "function checkCampaignTransition",
+    "function campaignToggleAction"
+   ],
+   "enums": [
+    {
+     "name": "CampaignStatus",
+     "values": "active | paused | draft | completed"
+    }
+   ],
+   "transition_maps": [
+    {
+     "name": "TRANSITIONS",
+     "body": "draft: [\"active\"], paused: [\"active\"], active: [\"paused\", \"completed\"], completed: [],"
+    }
+   ],
+   "rule_comments": [
+    "* Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o"
+   ],
+   "doc": "Etapa 108 (achado G29-2): transicoes validas de campanha num unico lugar. O botao da tela era uma alternancia de dois estados (\"active\" <-> qualquer outra coisa) numa entidade que tem quatro. Consequencia: rascunho virava ativa por um clique e, pior, campanha CONCLUIDA voltava a ativa e recomecava a …"
+  },
   "src/lib/cnpj.ts": {
    "path": "src/lib/cnpj.ts",
    "lines": 39,
@@ -95613,6 +95700,22 @@
    "exports": [
     "function prefetchView",
     "const VIEW_MAP"
+   ]
+  },
+  "src/lib/__tests__/campaigns.test.ts": {
+   "path": "src/lib/__tests__/campaigns.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "checkCampaignTransition (etapa 108)",
+    "campanha concluida nao volta a ativa",
+    "campanha concluida nao vai para pausada nem rascunho",
+    "rascunho vira ativa e pausada volta a ativa",
+    "ativa pode ser pausada ou concluida",
+    "status desconhecido nao bloqueia correcao manual",
+    "campaignToggleAction (etapa 108)",
+    "nao oferece acao para campanha concluida",
+    "ativa pausa; rascunho e pausada ativam"
    ]
   },
   "src/lib/__tests__/csv.test.ts": {
@@ -99305,7 +99408,7 @@
   },
   "supabase/functions/campaign-dispatch/index.ts": {
    "path": "supabase/functions/campaign-dispatch/index.ts",
-   "lines": 800,
+   "lines": 821,
    "tables": [
     {
      "table": "campaigns",
@@ -99442,6 +99545,16 @@
      "field": "type",
      "value": "email",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
     },
     {
      "field": "step",
@@ -106298,10 +106411,22 @@
   }
  },
  "git": {
-  "sha": "4a96c8164eb3b294a75ce8451757713dafe22968",
+  "sha": "aef0d66d779ccfee79fddde851cc8e9691648761",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "aef0d66",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix(campanhas): campanha concluida nao volta a ativa por um clique (etapa 108) (#296)",
+    "files": [
+     "src/components/lux/CampaignsView.tsx",
+     "src/lib/__tests__/campaigns.test.ts",
+     "src/lib/campaigns.ts",
+     "supabase/functions/campaign-dispatch/index.ts"
+    ]
+   },
    {
     "sha": "4a96c81",
     "date": "2026-11-28",
@@ -106661,23 +106786,12 @@
     "files": [
      "supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql"
     ]
-   },
-   {
-    "sha": "1e5a847",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(api-publica): exclusao vira lixeira e a listagem nao devolve excluido (#255)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/public-api/index.ts",
-     "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    18
+    17
    ],
    [
     "scripts/automation.config.json",
@@ -106716,6 +106830,22 @@
     2
    ],
    [
+    "src/components/lux/CampaignsView.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/campaigns.test.ts",
+    1
+   ],
+   [
+    "src/lib/campaigns.ts",
+    1
+   ],
+   [
+    "supabase/functions/campaign-dispatch/index.ts",
+    1
+   ],
+   [
     "src/components/lux/deals/LostReasonPromptDialog.tsx",
     1
    ],
@@ -106737,22 +106867,6 @@
    ],
    [
     "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
-    1
-   ],
-   [
-    "supabase/functions/instagram-enqueue/index.ts",
-    1
-   ],
-   [
-    "src/hooks/useWebScrape.ts",
-    1
-   ],
-   [
-    "supabase/functions/web-scrape-enqueue/index.ts",
-    1
-   ],
-   [
-    "src/components/lux/monitoring/WebScrapeView.tsx",
     1
    ]
   ]

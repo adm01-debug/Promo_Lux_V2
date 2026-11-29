@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a96c8164e` · branch `main` · 2026-11-28 23:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aef0d66d77` · branch `main` · 2026-11-29 00:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -185,6 +185,7 @@
 | `Skin` (TS) | gold \| blue \| green \| red \| purple \| orange |  | `src/hooks/useSkin.ts` |
 | `ComponentState` (TS) | operational \| degraded \| outage \| unknown |  | `src/hooks/useStatusPage.ts` |
 | `WEBHOOK_EVENTS` (TS) | "companies.insert", "companies.update", "companies.delete", "deals.insert", "deals.update", "deals.delete", "stakeholders.insert", "stakeholders.update", "stakeholders.delete", "security.org_violation_threshold", "scrape_jobs.completed", "scrape_jobs.failed", "workflows.completed", "workflows.failed … |  | `src/hooks/useWebhooks.ts` |
+| `CampaignStatus` (TS) | active \| paused \| draft \| completed |  | `src/lib/campaigns.ts` |
 | `StageType` (TS) | open \| won \| lost |  | `src/lib/deal-stages.ts` |
 | `EmailErrorKind` (TS) | auth \| sync |  | `src/lib/emailErrorMessages.ts` |
 | `EmailErrorSeverity` (TS) | warning \| error \| fatal |  | `src/lib/emailErrorMessages.ts` |

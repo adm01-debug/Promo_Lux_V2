@@ -17,12 +17,12 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (42)",
+   "src/lib (43)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (127)",
+   "co-localizado (__tests__) (128)",
    "e2e/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (82%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (79%)",
+  "servicos": "camelCase (80%)",
   "edge_functions": "kebab-case (95%)",
   "tabelas": "snake_case (91%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(campanhas): campanha concluida nao volta a ativa por um clique (etapa 108) (#296)",
    "feat(deals): exige motivo da perda ao mover negocio para etapa perdida (etapa 107) (#306)",
    "fix(negocios): impede transicao invalida entre etapas do funil (etapa 106 / G29-2) (#293)",
    "fix(instagram): coleta vai para a organizacao ativa, nao para a primeira associacao (etapa 114) (#302)",
-   "fix(raspagem): cobra a organizacao ativa no enfileiramento web (etapa 113) (#301)",
-   "fix(fluxos): escopo por organizacao e por execucao na pontuacao do motor (etapa 112) (#303)"
+   "fix(raspagem): cobra a organizacao ativa no enfileiramento web (etapa 113) (#301)"
   ]
  },
  "pr_template": null,

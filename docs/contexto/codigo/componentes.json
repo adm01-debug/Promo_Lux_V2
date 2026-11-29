@@ -665,7 +665,7 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 474,
+   "linhas": 479,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
