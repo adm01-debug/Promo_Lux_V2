@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aef0d66d779ccfee79fddde851cc8e9691648761",
+  "sha": "e7a130c62abe7e1eafa10b77fcace47fc5a097cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 00:04 UTC",
-  "files_total": 1263,
-  "code_files": 1065,
-  "code_lines": 158123
+  "generated_at": "2026-11-29 02:01 UTC",
+  "files_total": 1264,
+  "code_files": 1066,
+  "code_lines": 158270
  },
  "version": "1.3.2",
- "facts_hash": "b7c2983829a719b4",
+ "facts_hash": "1572721f39d32227",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -255,7 +255,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 418,
-   ".tsx": 325,
+   ".tsx": 326,
    ".sql": 288,
    ".mjs": 23,
    ".py": 6,
@@ -32891,7 +32891,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 328,
+  "components_count": 329,
   "hooks": [
    {
     "name": "useContacts",
@@ -33939,8 +33939,8 @@
   },
   {
    "module": "src/components",
-   "files": 328,
-   "lines": 55389,
+   "files": 329,
+   "lines": 55529,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -34616,7 +34616,7 @@
   {
    "module": "src/pages",
    "files": 11,
-   "lines": 2313,
+   "lines": 2320,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -56021,6 +56021,14 @@
    {
     "file": "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
     "name": "VaultCookiesPanel aponta falha nos cards e no historico de alertas"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
+    "name": "bloqueia quem nao e administrador"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
+    "name": "libera o administrador"
    },
    {
     "file": "src/components/lux/monitoring/__tests__/cronFreshness.test.ts",
@@ -87459,7 +87467,7 @@
   },
   "src/components/lux/monitoring/AuditTrailPanel.tsx": {
    "path": "src/components/lux/monitoring/AuditTrailPanel.tsx",
-   "lines": 276,
+   "lines": 291,
    "exports": [
     "function AuditTrailPanel"
    ]
@@ -88643,7 +88651,7 @@
   },
   "src/components/lux/monitoring/VaultCookiesPanel.tsx": {
    "path": "src/components/lux/monitoring/VaultCookiesPanel.tsx",
-   "lines": 501,
+   "lines": 516,
    "exports": [
     "function VaultCookiesPanel"
    ],
@@ -88829,11 +88837,14 @@
   },
   "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
-   "lines": 142,
+   "lines": 157,
    "is_test": true,
    "errors": [
     ")).not.toBeInTheDocument();\n  });\n});\n\ndescribe(",
     ")).toBeInTheDocument();\n    expect(screen.getByText("
+   ],
+   "rule_comments": [
+    "permissao (etapas 156-159), que tem cobertura propria. Concede admin para que o"
    ],
    "tests": [
     "PainelComEstado",
@@ -88845,6 +88856,18 @@
     "InstagramEnqueuePanel nao anuncia fila vazia quando a leitura falha",
     "RetryPolicyAdvisoriesPanel nao anuncia politica calibrada quando a leitura falha",
     "VaultCookiesPanel aponta falha nos cards e no historico de alertas"
+   ]
+  },
+  "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx": {
+   "path": "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
+   "lines": 80,
+   "is_test": true,
+   "rule_comments": [
+    "para viewer/sdr. O portao real e a regra do banco (migration da etapa 018 e as"
+   ],
+   "tests": [
+    "bloqueia quem nao e administrador",
+    "libera o administrador"
    ]
   },
   "src/components/lux/monitoring/__tests__/cronFreshness.test.ts": {
@@ -89255,7 +89278,7 @@
   },
   "src/components/lux/settings/RLSDiscoveryView.tsx": {
    "path": "src/components/lux/settings/RLSDiscoveryView.tsx",
-   "lines": 493,
+   "lines": 508,
    "exports": [
     "const RLSDiscoveryView"
    ],
@@ -96855,7 +96878,7 @@
   },
   "src/pages/Monitoring.tsx": {
    "path": "src/pages/Monitoring.tsx",
-   "lines": 773,
+   "lines": 780,
    "exports": [
     "default AutomationMonitoring"
    ],
@@ -106411,10 +106434,24 @@
   }
  },
  "git": {
-  "sha": "aef0d66d779ccfee79fddde851cc8e9691648761",
+  "sha": "e7a130c62abe7e1eafa10b77fcace47fc5a097cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e7a130c",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: restringe auditoria, cofre de cookies e descoberta de RLS a administradores (#325)",
+    "files": [
+     "src/components/lux/monitoring/AuditTrailPanel.tsx",
+     "src/components/lux/monitoring/VaultCookiesPanel.tsx",
+     "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
+     "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
+     "src/components/lux/settings/RLSDiscoveryView.tsx",
+     "src/pages/Monitoring.tsx"
+    ]
+   },
    {
     "sha": "aef0d66",
     "date": "2026-11-28",
@@ -106777,15 +106814,6 @@
      "supabase/config.toml",
      "supabase/functions/migrate-helper/index.ts"
     ]
-   },
-   {
-    "sha": "5e6fd02",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): restringe a auditoria a organizacao do administrador (etapa 018) (#246)",
-    "files": [
-     "supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -106800,6 +106828,18 @@
    [
     "src/components/lux/ScrapeResultsView.tsx",
     3
+   ],
+   [
+    "src/components/lux/monitoring/AuditTrailPanel.tsx",
+    2
+   ],
+   [
+    "src/components/lux/settings/RLSDiscoveryView.tsx",
+    2
+   ],
+   [
+    "src/pages/Monitoring.tsx",
+    2
    ],
    [
     "src/components/lux/DealsView.tsx",
@@ -106830,6 +106870,18 @@
     2
    ],
    [
+    "src/components/lux/monitoring/VaultCookiesPanel.tsx",
+    1
+   ],
+   [
+    "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
+    1
+   ],
+   [
+    "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
+    1
+   ],
+   [
     "src/components/lux/CampaignsView.tsx",
     1
    ],
@@ -106843,30 +106895,6 @@
    ],
    [
     "supabase/functions/campaign-dispatch/index.ts",
-    1
-   ],
-   [
-    "src/components/lux/deals/LostReasonPromptDialog.tsx",
-    1
-   ],
-   [
-    "src/components/lux/deals/DealDetailDrawer.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/deal-stages.test.ts",
-    1
-   ],
-   [
-    "src/lib/deal-stages.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql",
-    1
-   ],
-   [
-    "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
     1
    ]
   ]

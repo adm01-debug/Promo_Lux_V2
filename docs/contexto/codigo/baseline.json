@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aef0d66d779ccfee79fddde851cc8e9691648761",
+  "commit": "e7a130c62abe7e1eafa10b77fcace47fc5a097cc",
   "branch": "main",
-  "data_commit": "2026-11-28T20:58:04-03:00",
+  "data_commit": "2026-11-28T23:00:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e7a130c",
+    "data": "2026-11-28",
+    "assunto": "fix: restringe auditoria, cofre de cookies e descoberta de RLS a administradores (#325)"
+   },
    {
     "sha": "aef0d66",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "7389012",
     "data": "2026-11-26",
     "assunto": "infra: expurgo dos CSVs de exportacao depois de 90 dias (#273)"
-   },
-   {
-    "sha": "c6c2424",
-    "data": "2026-11-26",
-    "assunto": "feat(exportacao): guarda o CSV exportado no bucket privado e permite baixar de novo (#272)"
    }
   ],
-  "arquivos_mudados_7d": 402,
+  "arquivos_mudados_7d": 386,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 193
+    "mudancas": 198
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -176,15 +176,15 @@
     "mudancas": 12
    },
    {
+    "pasta": "src/pages/Monitoring.tsx",
+    "mudancas": 10
+   },
+   {
     "pasta": "supabase/config.toml",
     "mudancas": 10
    },
    {
     "pasta": ".github/workflows/db-migrations.yml",
-    "mudancas": 9
-   },
-   {
-    "pasta": "src/pages/Monitoring.tsx",
     "mudancas": 9
    },
    {
@@ -222,6 +222,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/Monitoring.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 10
    },
@@ -231,10 +235,6 @@
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 9
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 226
+    "commits": 227
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1242,
-  "arquivos_codigo": 773,
-  "linhas_codigo": 134187,
+  "arquivos_total": 1243,
+  "arquivos_codigo": 774,
+  "linhas_codigo": 134334,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 175,
+  "testes": 176,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 328,
-   "linhas": 55389
+   "arquivos": 329,
+   "linhas": 55529
   },
   "src/contexts": {
    "arquivos": 9,
@@ -588,7 +588,7 @@
   },
   "src/pages": {
    "arquivos": 11,
-   "linhas": 2313
+   "linhas": 2320
   },
   "src/test": {
    "arquivos": 4,
@@ -666,7 +666,7 @@
   },
   {
    "arquivo": "src/pages/Monitoring.tsx",
-   "linhas": 773
+   "linhas": 780
   },
   {
    "arquivo": "supabase/functions/lusha-decision-makers/index.ts",
@@ -723,24 +723,24 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 6,
-  "arquivos_acima_500_linhas": 30
+  "arquivos_acima_500_linhas": 31
  },
  "todos": [
   {
    "arquivo": "src/components/lux/settings/RLSDiscoveryView.tsx",
-   "linha": 40,
+   "linha": 43,
    "tipo": "TODO",
    "texto": "id de tabela referenciada */`;"
   },
   {
    "arquivo": "src/components/lux/settings/RLSDiscoveryView.tsx",
-   "linha": 97,
+   "linha": 100,
    "tipo": "TODO",
    "texto": "campos NOT NULL de ${t} */ organization_id: org, user_id: uid }) },`,"
   },
   {
    "arquivo": "src/components/lux/settings/RLSDiscoveryView.tsx",
-   "linha": 429,
+   "linha": 443,
    "tipo": "TODO",
    "texto": "</code> por valores reais quando necessário."
   },

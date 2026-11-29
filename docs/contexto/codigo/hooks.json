@@ -1893,7 +1893,7 @@
     "useRolePermissions"
    ],
    "canais_realtime": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_arquivos": [
     "src/components/lux/AutomationsList.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -1906,7 +1906,8 @@
     "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
     "src/components/lux/layout/Sidebar.tsx",
     "src/components/lux/monitoring/ReaperHistoryPanel.tsx",
-    "src/components/lux/permissions/PermissionGate.tsx"
+    "src/components/lux/permissions/PermissionGate.tsx",
+    "src/pages/Monitoring.tsx"
    ],
    "coberto_por_testes": 0
   },

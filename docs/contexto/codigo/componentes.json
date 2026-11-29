@@ -1155,7 +1155,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -1815,7 +1815,7 @@
     "AuditTrailPanel"
    ],
    "export_default": null,
-   "linhas": 276,
+   "linhas": 291,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuditTables",
@@ -2565,7 +2565,7 @@
     "VaultCookiesPanel"
    ],
    "export_default": null,
-   "linhas": 501,
+   "linhas": 516,
    "dominio": "components/lux",
    "hooks_locais": [
     "useToast"
@@ -3169,7 +3169,7 @@
     "RLSDiscoveryView"
    ],
    "export_default": "RLSDiscoveryView",
-   "linhas": 493,
+   "linhas": 508,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4530,11 +4530,12 @@
     "AutomationMonitoring"
    ],
    "export_default": "AutomationMonitoring",
-   "linhas": 773,
+   "linhas": 780,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",
     "useAuth",
+    "useCan",
     "useRealtimeScrapeJobs",
     "useToast"
    ],

@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 175,
+ "total": 176,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 153
+  "unit": 154
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 128
+   "arquivos": 129
   },
   {
    "padrao": "e2e/",
@@ -677,7 +677,7 @@
   {
    "arquivo": "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 157,
    "testa": [
     "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
     "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -685,6 +685,17 @@
     "src/components/lux/monitoring/VaultCookiesPanel.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/components/lux/monitoring/AuditTrailPanel.tsx",
+    "src/components/lux/monitoring/VaultCookiesPanel.tsx",
+    "src/components/lux/settings/RLSDiscoveryView.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/lux/monitoring/__tests__/slaHistoryChartData.test.ts",
@@ -1703,6 +1714,7 @@
   "src/components/lux/lusha/historyUtils.ts": 2,
   "src/components/lux/lusha/types.ts": 4,
   "src/components/lux/map/MapFilters.tsx": 1,
+  "src/components/lux/monitoring/AuditTrailPanel.tsx": 1,
   "src/components/lux/monitoring/ChaosEngineeringPanel.tsx": 2,
   "src/components/lux/monitoring/DlqAlertSettingsCard.tsx": 1,
   "src/components/lux/monitoring/DlqHealthCard.tsx": 1,
@@ -1715,11 +1727,12 @@
   "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx": 1,
   "src/components/lux/monitoring/SlaCompliancePanel.tsx": 1,
   "src/components/lux/monitoring/SlaTrendChart.tsx": 1,
-  "src/components/lux/monitoring/VaultCookiesPanel.tsx": 1,
+  "src/components/lux/monitoring/VaultCookiesPanel.tsx": 2,
   "src/components/lux/monitoring/cronFreshness.ts": 1,
   "src/components/lux/monitoring/slaHistoryChartData.ts": 1,
   "src/components/lux/monitoring/slaRiskAnalysis.ts": 1,
   "src/components/lux/settings/AuditLogExportPanel.tsx": 1,
+  "src/components/lux/settings/RLSDiscoveryView.tsx": 1,
   "src/components/lux/stakeholders/StakeholderCard.tsx": 1,
   "src/components/lux/stakeholders/stakeholder-utils.ts": 1,
   "src/components/lux/workflows/WorkflowCard.tsx": 1,

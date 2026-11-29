@@ -145,8 +145,8 @@
   {
    "modulo": "components/lux",
    "arquivos": 225,
-   "testes": 45,
-   "linhas": 45504,
+   "testes": 46,
+   "linhas": 45549,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -2290,7 +2290,7 @@
    "modulo": "pages",
    "arquivos": 11,
    "testes": 0,
-   "linhas": 2313,
+   "linhas": 2320,
    "itens_menu": [
     "Empresas (Admin)",
     "Monitoramento"

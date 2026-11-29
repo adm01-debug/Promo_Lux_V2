@@ -1216,7 +1216,9 @@
    "src/lib/utils.ts"
   ],
   "src/components/lux/monitoring/AuditTrailPanel.tsx": [
+   "src/components/lux/EmptyState.tsx",
    "src/components/lux/monitoring/PainelComEstado.tsx",
+   "src/components/lux/permissions/PermissionGate.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1610,7 +1612,9 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/components/lux/monitoring/VaultCookiesPanel.tsx": [
+   "src/components/lux/EmptyState.tsx",
    "src/components/lux/monitoring/PainelComEstado.tsx",
+   "src/components/lux/permissions/PermissionGate.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1764,6 +1768,8 @@
    "src/hooks/usePiiRules.ts"
   ],
   "src/components/lux/settings/RLSDiscoveryView.tsx": [
+   "src/components/lux/EmptyState.tsx",
+   "src/components/lux/permissions/PermissionGate.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -2589,6 +2595,7 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/hooks/use-toast.ts",
+   "src/hooks/usePermissions.ts",
    "src/hooks/useRealtimeScrapeJobs.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts"

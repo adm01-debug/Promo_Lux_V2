@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 598,
- "arestas": 1957,
+ "arestas": 1964,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "src/components/lux/EmptyState.tsx",
-   "importado_por": 19
+   "importado_por": 22
   },
   {
    "arquivo": "src/contexts/demo-context.ts",
@@ -117,11 +117,11 @@
    "importado_por": 13
   },
   {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 12
+   "arquivo": "src/hooks/usePermissions.ts",
+   "importado_por": 13
   },
   {
-   "arquivo": "src/hooks/usePermissions.ts",
+   "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 12
   },
   {
