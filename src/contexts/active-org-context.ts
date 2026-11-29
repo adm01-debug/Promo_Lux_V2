@@ -6,9 +6,9 @@ export interface ActiveOrgContextValue {
   activeOrg: OrgMembership | null;
   setActive: (id: string) => void;
   /**
-   * `true` enquanto a organizaÃ§Ã£o ativa ainda nÃ£o foi resolvida (lista de
-   * vÃ­nculos carregando ou prestes a ser aplicada). Permite avisar o usuÃ¡rio
-   * em vez de mostrar telas vazias sem explicaÃ§Ã£o (etapa 258).
+   * `true` enquanto a organização ativa ainda não foi resolvida (lista de
+   * vínculos carregando ou prestes a ser aplicada). Permite avisar o usuário
+   * em vez de mostrar telas vazias sem explicação (etapa 258).
    */
   isResolvingOrg: boolean;
 }
