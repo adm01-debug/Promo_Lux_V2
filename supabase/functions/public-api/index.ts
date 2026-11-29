@@ -18,6 +18,7 @@ import {
   retryAfterSeconds,
   withinFailOpenTolerance,
 } from "../_shared/api-rate-limit.ts";
+import { normalizeCnpj, validateCompanyPayload } from "../_shared/company-validation.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -77,7 +78,26 @@ function pickWritable(table: AllowedTable, body: Record<string, unknown>): Recor
   for (const key of WRITABLE_COLUMNS[table]) {
     if (key in body) out[key] = body[key];
   }
+  // Etapa 118: grava sempre os 14 digitos. Sem isso um CNPJ com pontuacao
+  // entrava no banco e nunca casava com `cnpj_enrich_cache` (que exige
+  // ^[0-9]{14}$), fazendo o cliente pagar a consulta de novo.
+  if (table === "companies" && typeof out["cnpj"] === "string") {
+    out["cnpj"] = normalizeCnpj(out["cnpj"] as string);
+  }
   return out;
+}
+
+// Etapas 118 e 119: validacao no servidor. O formulario ja validava, mas a API
+// publica e um caminho tao real quanto ele — e nao passa por tela nenhuma.
+function validatePayload(table: AllowedTable, body: Record<string, unknown>): string[] {
+  return table === "companies" ? validateCompanyPayload(body) : [];
+}
+
+function validationError(erros: string[]) {
+  return new Response(
+    JSON.stringify({ error: "Payload invalido", details: erros }),
+    { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+  );
 }
 
 // Client do supabase-js derivado da fabrica abaixo: sem o tipo Database gerado
@@ -479,6 +499,8 @@ Deno.serve(async (req) => {
     if (req.method === "POST" && !id) {
       const body = await req.json().catch(() => null);
       if (!body || typeof body !== "object") return await respond({ error: "Invalid JSON body" }, 400);
+      const errosPost = validatePayload(table, body as Record<string, unknown>);
+      if (errosPost.length > 0) return validationError(errosPost);
       const insert = { ...pickWritable(table, body as Record<string, unknown>), user_id };
       const { data, error } = await supabase.from(table).insert(insert).select().single();
       if (error) return await respond({ error: error.message }, 400);
@@ -489,6 +511,8 @@ Deno.serve(async (req) => {
     if (req.method === "PATCH" && id) {
       const body = await req.json().catch(() => null);
       if (!body || typeof body !== "object") return await respond({ error: "Invalid JSON body" }, 400);
+      const errosPatch = validatePayload(table, body as Record<string, unknown>);
+      if (errosPatch.length > 0) return validationError(errosPatch);
       const patch = pickWritable(table, body as Record<string, unknown>);
       let updateQ = supabase.from(table).update(patch).eq("user_id", user_id).eq("id", id);
       if (SOFT_DELETE_TABLES.includes(table)) updateQ = updateQ.is("deleted_at", null);
