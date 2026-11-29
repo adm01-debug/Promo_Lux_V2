@@ -67,7 +67,7 @@
    "modulo": "components/auth",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 285,
+   "linhas": 294,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -145,8 +145,8 @@
   {
    "modulo": "components/lux",
    "arquivos": 224,
-   "testes": 47,
-   "linhas": 45470,
+   "testes": 48,
+   "linhas": 45499,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -2262,7 +2262,7 @@
    "modulo": "pages",
    "arquivos": 11,
    "testes": 0,
-   "linhas": 2276,
+   "linhas": 2277,
    "itens_menu": [
     "Empresas (Admin)",
     "Monitoramento"

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `375cc2638d` · branch `main` · 2026-11-29 04:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8c7f0369b` · branch `main` · 2026-11-29 04:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2394,7 +2394,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1525 testes em 164 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1527 testes em 165 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2558,6 +2558,7 @@ _nenhum item encontrado_
 | `e2e/lusha-smoke.spec.ts` | 2 | Lusha Intelligence — smoke · carrega a view sem erros de runtime |
 | `e2e/oracle-decisor-flow.spec.ts` | 2 | Oracle v2 — fluxo end-to-end real (busca → decisores → enriquecimento) · busca decisores em empresa real e enriquece pelo menos um contato |
 | `e2e/oracle-v2.spec.ts` | 2 | Oracle v2 — smoke · painel resiliente: Error Boundary não derruba a aba quando preflight falha |
+| `src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx` | 2 | CompanyPagination - rotulos acessiveis (etapa 256) · anuncia as setas e as paginas |
 | `src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx` | 2 | bloqueia quem nao e administrador · libera o administrador |
 | `src/contexts/__tests__/AuthContext.test.tsx` | 2 | AuthProvider.signOut · clears the React Query cache and the active org before calling supabase.auth.signOut |
 | `src/integrations/supabase/__tests__/orgScopedCallSites.test.ts` | 2 | telas do painel consultam tabelas multi-tenant pelo wrapper · ${arquivo} ${op ===  |
@@ -2815,6 +2816,7 @@ _nenhum item encontrado_
 | params?: { limit?: number, correlation_id?: string, max_attempts?: number } } | `supabase/functions/instagram-enqueue/index.ts` |
 | Não expõe payload sensível — retorna somente resumo. | `supabase/functions/instagram-worker/index.ts` |
 | 24 * 60 * 60 * 1000).toISOString()).order("created_at", { ascending: false }).limit(10), | `supabase/functions/lead-score-ai/index.ts` |
+| 500, nao 200: a falha nao pode chegar como sucesso a quem monitora. | `supabase/functions/lusha-cookie-health/index.ts` |
 | ── 3. Chamada Lusha V3 (apenas domínios sem cache) ── | `supabase/functions/lusha-decision-makers/index.ts` |
 | ── Rate limit dedicado: extrai Retry-After (segundos ou HTTP date) ── | `supabase/functions/lusha-decision-makers/index.ts` |
 | ── 4. Persistência em public.lusha_contacts (apenas resultados frescos) ── | `supabase/functions/lusha-decision-makers/index.ts` |

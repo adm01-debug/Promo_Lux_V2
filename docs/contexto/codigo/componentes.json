@@ -33,7 +33,7 @@
     "MFAEnroll"
    ],
    "export_default": null,
-   "linhas": 199,
+   "linhas": 208,
    "dominio": "components/auth",
    "hooks_locais": [
     "useMFA",
@@ -848,7 +848,7 @@
     "CompanyPagination"
    ],
    "export_default": null,
-   "linhas": 47,
+   "linhas": 69,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1130,7 +1130,7 @@
     "EmailSuppressionsView"
    ],
    "export_default": null,
-   "linhas": 173,
+   "linhas": 174,
    "dominio": "components/lux",
    "hooks_locais": [
     "useEmailSuppressions"
@@ -2698,7 +2698,7 @@
     "OrgMember"
    ],
    "export_default": null,
-   "linhas": 117,
+   "linhas": 118,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3101,7 +3101,7 @@
     "MFASetup"
    ],
    "export_default": null,
-   "linhas": 195,
+   "linhas": 200,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4141,7 +4141,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 277,
+   "linhas": 278,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

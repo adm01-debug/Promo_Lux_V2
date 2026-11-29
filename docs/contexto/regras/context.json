@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "375cc2638d317bed2aa02cee204277166885e156",
+  "sha": "a8c7f0369bde0ce5246fb4b6fbf9775ad5421602",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 04:29 UTC",
-  "files_total": 1247,
-  "code_files": 1049,
-  "code_lines": 156069
+  "generated_at": "2026-11-29 04:36 UTC",
+  "files_total": 1248,
+  "code_files": 1050,
+  "code_lines": 156144
  },
  "version": "1.3.2",
- "facts_hash": "fbe864a2ab43810d",
+ "facts_hash": "1ffd3081c7c4cf39",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -255,7 +255,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 420,
-   ".tsx": 307,
+   ".tsx": 308,
    ".sql": 288,
    ".mjs": 23,
    ".py": 6,
@@ -32892,7 +32892,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 308,
+  "components_count": 309,
   "hooks": [
    {
     "name": "useContacts",
@@ -33924,8 +33924,8 @@
   },
   {
    "module": "src/components",
-   "files": 308,
-   "lines": 53248,
+   "files": 309,
+   "lines": 53319,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -34126,13 +34126,13 @@
     "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
     "src/components/lux/__tests__/CompanyFilters.test.tsx",
+    "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx",
     "src/components/lux/__tests__/CompanyTable.integration.test.tsx",
     "src/components/lux/__tests__/CompanyTable.test.tsx",
     "src/components/lux/__tests__/CompanyTableRow.test.tsx",
     "src/components/lux/__tests__/DashboardView.test.tsx",
     "src/components/lux/__tests__/DataError.test.tsx",
-    "src/components/lux/__tests__/DealsView.currency.test.tsx",
-    "src/components/lux/__tests__/DemoNotice.test.tsx"
+    "src/components/lux/__tests__/DealsView.currency.test.tsx"
    ]
   },
   {
@@ -34605,7 +34605,7 @@
   {
    "module": "src/pages",
    "files": 11,
-   "lines": 2276,
+   "lines": 2277,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -34706,7 +34706,7 @@
   {
    "module": "supabase/functions",
    "files": 145,
-   "lines": 26579,
+   "lines": 26582,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -41827,6 +41827,10 @@
    {
     "file": "supabase/functions/lead-score-ai/index.ts",
     "text": "24 * 60 * 60 * 1000).toISOString()).order(\"created_at\", { ascending: false }).limit(10),"
+   },
+   {
+    "file": "supabase/functions/lusha-cookie-health/index.ts",
+    "text": "500, nao 200: a falha nao pode chegar como sucesso a quem monitora."
    },
    {
     "file": "supabase/functions/lusha-decision-makers/index.ts",
@@ -54947,6 +54951,14 @@
    {
     "file": "src/components/lux/__tests__/CompanyFilters.test.tsx",
     "name": "renders with fixed width on desktop (lg:w-60)"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx",
+    "name": "CompanyPagination - rotulos acessiveis (etapa 256)"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx",
+    "name": "anuncia as setas e as paginas"
    },
    {
     "file": "src/components/lux/__tests__/CompanyTable.integration.test.tsx",
@@ -83253,7 +83265,7 @@
   },
   "src/components/auth/MFAEnroll.tsx": {
    "path": "src/components/auth/MFAEnroll.tsx",
-   "lines": 199,
+   "lines": 208,
    "exports": [
     "function MFAEnroll"
    ],
@@ -83942,7 +83954,7 @@
   },
   "src/components/lux/CompanyPagination.tsx": {
    "path": "src/components/lux/CompanyPagination.tsx",
-   "lines": 47,
+   "lines": 69,
    "exports": [
     "const CompanyPagination"
    ]
@@ -84074,7 +84086,7 @@
   },
   "src/components/lux/EmailSuppressionsView.tsx": {
    "path": "src/components/lux/EmailSuppressionsView.tsx",
-   "lines": 173,
+   "lines": 174,
    "exports": [
     "function EmailSuppressionsView"
    ],
@@ -85467,6 +85479,15 @@
     "expands filter content on mobile when toggle clicked",
     "has sticky positioning",
     "renders with fixed width on desktop (lg:w-60)"
+   ]
+  },
+  "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx": {
+   "path": "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "CompanyPagination - rotulos acessiveis (etapa 256)",
+    "anuncia as setas e as paginas"
    ]
   },
   "src/components/lux/__tests__/CompanyTable.integration.test.tsx": {
@@ -89087,7 +89108,7 @@
   },
   "src/components/lux/organizations/MemberRow.tsx": {
    "path": "src/components/lux/organizations/MemberRow.tsx",
-   "lines": 117,
+   "lines": 118,
    "exports": [
     "interface OrgMember",
     "const MemberRow"
@@ -89334,7 +89355,7 @@
   },
   "src/components/lux/settings/MFASetup.tsx": {
    "path": "src/components/lux/settings/MFASetup.tsx",
-   "lines": 195,
+   "lines": 200,
    "exports": [
     "const MFASetup"
    ],
@@ -96832,7 +96853,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 277,
+   "lines": 278,
    "exports": [
     "default Index"
    ],
@@ -101265,7 +101286,7 @@
   },
   "supabase/functions/lusha-cookie-health/index.ts": {
    "path": "supabase/functions/lusha-cookie-health/index.ts",
-   "lines": 170,
+   "lines": 173,
    "env": [
     "EXTERNAL_VAULT_ANON_KEY",
     "SUPABASE_ANON_KEY",
@@ -101319,6 +101340,9 @@
      "value": "expiring_soon",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "500, nao 200: a falha nao pode chegar como sucesso a quem monitora."
    ]
   },
   "supabase/functions/lusha-decision-makers/index.ts": {
@@ -106423,10 +106447,26 @@
   }
  },
  "git": {
-  "sha": "375cc2638d317bed2aa02cee204277166885e156",
+  "sha": "a8c7f0369bde0ce5246fb4b6fbf9775ad5421602",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a8c7f03",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: botoes so com icone ganham rotulo acessivel (etapa 256) (#343)",
+    "files": [
+     "src/components/auth/MFAEnroll.tsx",
+     "src/components/lux/CompanyPagination.tsx",
+     "src/components/lux/EmailSuppressionsView.tsx",
+     "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx",
+     "src/components/lux/organizations/MemberRow.tsx",
+     "src/components/lux/settings/MFASetup.tsx",
+     "src/pages/Index.tsx",
+     "supabase/functions/lusha-cookie-health/index.ts"
+    ]
+   },
    {
     "sha": "375cc26",
     "date": "2026-11-29",
@@ -106818,21 +106858,16 @@
      "docs/qa/05-PROGRESSO.md",
      "docs/qa/06-VARREDURA-POLITICAS.md"
     ]
-   },
-   {
-    "sha": "e6143c2",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore(docs): marca a etapa 018 como concluida (mergeada na PR #246) (#281)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    17
+    16
+   ],
+   [
+    "src/pages/Index.tsx",
+    3
    ],
    [
     "src/components/lux/CompaniesView.tsx",
@@ -106848,10 +106883,6 @@
    ],
    [
     "src/components/lux/integrations/ApiKeysPanel.tsx",
-    2
-   ],
-   [
-    "src/pages/Index.tsx",
     2
    ],
    [
@@ -106883,31 +106914,31 @@
     2
    ],
    [
-    "src/pages/AdminCompanies.tsx",
+    "src/components/auth/MFAEnroll.tsx",
     1
    ],
    [
-    "supabase/functions/admin-list-companies/index.ts",
+    "src/components/lux/CompanyPagination.tsx",
     1
    ],
    [
-    "src/components/automation/WorkflowEditor.tsx",
+    "src/components/lux/EmailSuppressionsView.tsx",
     1
    ],
    [
-    "src/components/lux/ActivityFeed.tsx",
+    "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx",
     1
    ],
    [
-    "src/components/lux/AddCompanyDialog.tsx",
+    "src/components/lux/organizations/MemberRow.tsx",
     1
    ],
    [
-    "src/components/lux/ChangelogDialog.tsx",
+    "src/components/lux/settings/MFASetup.tsx",
     1
    ],
    [
-    "src/components/lux/CommandPalette.tsx",
+    "supabase/functions/lusha-cookie-health/index.ts",
     1
    ]
   ]

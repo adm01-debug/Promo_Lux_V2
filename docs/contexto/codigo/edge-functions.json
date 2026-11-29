@@ -1106,7 +1106,7 @@
    "nome": "lusha-cookie-health",
    "entrada": "supabase/functions/lusha-cookie-health/index.ts",
    "arquivos": 1,
-   "linhas": 170,
+   "linhas": 173,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

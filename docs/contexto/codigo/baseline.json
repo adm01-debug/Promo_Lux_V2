@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "375cc2638d317bed2aa02cee204277166885e156",
+  "commit": "a8c7f0369bde0ce5246fb4b6fbf9775ad5421602",
   "branch": "main",
-  "data_commit": "2026-11-29T01:16:14-03:00",
+  "data_commit": "2026-11-29T01:35:36-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a8c7f03",
+    "data": "2026-11-29",
+    "assunto": "fix: botoes so com icone ganham rotulo acessivel (etapa 256) (#343)"
+   },
    {
     "sha": "375cc26",
     "data": "2026-11-29",
@@ -126,18 +131,13 @@
     "sha": "d49fa30",
     "data": "2026-11-28",
     "assunto": "fix(banco): etapa 109 -- as colunas de situacao ja sao enum; o CHECK quebrava o arquivamento de campanha (#298)"
-   },
-   {
-    "sha": "6170591",
-    "data": "2026-11-28",
-    "assunto": "feat(pontuacao): recalcular notas de empresas ja pontuadas (etapa 098) (#299)"
    }
   ],
-  "arquivos_mudados_7d": 437,
+  "arquivos_mudados_7d": 443,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 235
+    "mudancas": 240
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 241
+    "commits": 242
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1226,
-  "arquivos_codigo": 757,
-  "linhas_codigo": 132133,
+  "arquivos_total": 1227,
+  "arquivos_codigo": 758,
+  "linhas_codigo": 132208,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 180,
+  "testes": 181,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 308,
-   "linhas": 53248
+   "arquivos": 309,
+   "linhas": 53319
   },
   "src/contexts": {
    "arquivos": 9,
@@ -588,7 +588,7 @@
   },
   "src/pages": {
    "arquivos": 11,
-   "linhas": 2276
+   "linhas": 2277
   },
   "src/test": {
    "arquivos": 4,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 145,
-   "linhas": 26579
+   "linhas": 26582
   },
   "tailwind.config.ts": {
    "arquivos": 1,
