@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "49ce25b8ab766a0ace2d331891594659db196bff",
+  "commit": "e194e2933950e7c457e369f8c485b87f392e2204",
   "branch": "main",
-  "data_commit": "2026-11-28T23:17:30-03:00",
+  "data_commit": "2026-11-28T23:24:07-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e194e29",
+    "data": "2026-11-28",
+    "assunto": "chore: remove useFeatureFlag.ts e LuxImage.tsx, orfaos de verdade (#328)"
+   },
    {
     "sha": "49ce25b",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "7ea5268",
     "data": "2026-11-26",
     "assunto": "feat(monitoramento): tela para os leads coletados no Instagram (#275)"
-   },
-   {
-    "sha": "9c59a91",
-    "data": "2026-11-26",
-    "assunto": "feat(monitoramento): cron parado deixa de se confundir com nada vencido (#274)"
    }
   ],
-  "arquivos_mudados_7d": 389,
+  "arquivos_mudados_7d": 390,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 198
+    "mudancas": 199
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 229
+    "commits": 230
    },
    {
     "autor": "dependabot[bot]",
@@ -310,16 +310,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1245,
-  "arquivos_codigo": 776,
-  "linhas_codigo": 134502,
+  "arquivos_total": 1243,
+  "arquivos_codigo": 774,
+  "linhas_codigo": 134235,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
   "itens_menu": 28,
   "modulos": 23,
-  "componentes": 272,
-  "hooks": 99,
+  "componentes": 271,
+  "hooks": 98,
   "edge_functions": 63,
   "tabelas": 121,
   "migrations": 281,
@@ -563,16 +563,16 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 329,
-   "linhas": 55529
+   "arquivos": 328,
+   "linhas": 55461
   },
   "src/contexts": {
    "arquivos": 9,
    "linhas": 515
   },
   "src/hooks": {
-   "arquivos": 117,
-   "linhas": 13729
+   "arquivos": 116,
+   "linhas": 13530
   },
   "src/integrations": {
    "arquivos": 15,
@@ -794,7 +794,6 @@
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [
    "src/components/auth/MFAEnroll.tsx",
-   "src/components/lux/LuxImage.tsx",
    "src/components/NavLink.tsx",
    "src/components/ui/accordion.tsx",
    "src/components/ui/calendar.tsx",

@@ -144,9 +144,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 225,
+   "arquivos": 224,
    "testes": 46,
-   "linhas": 45549,
+   "linhas": 45481,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -201,7 +201,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 205,
+   "componentes": 204,
    "hooks_locais": [
     "useAcknowledgeAdvisory",
     "useActiveOrganization",
@@ -913,9 +913,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 93,
+   "arquivos": 92,
    "testes": 0,
-   "linhas": 10311,
+   "linhas": 10112,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1143,8 +1143,6 @@
     "useEmailTemplates",
     "useSaveEmailTemplate",
     "useEnvProfiles",
-    "useFeatureFlag",
-    "useFeatureFlags",
     "useFeatureFlag",
     "useFeatureFlags",
     "useFocusMode",

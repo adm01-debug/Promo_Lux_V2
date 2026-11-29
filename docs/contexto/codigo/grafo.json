@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 599,
- "arestas": 1965,
+ "nos": 597,
+ "arestas": 1963,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 129
+   "importado_por": 128
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 113
+   "importado_por": 112
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -228,7 +228,6 @@
   "public/sw.js",
   "src/components/NavLink.tsx",
   "src/components/auth/MFAEnroll.tsx",
-  "src/components/lux/LuxImage.tsx",
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
   "src/components/ui/accordion.tsx",
   "src/components/ui/aspect-ratio.tsx",
@@ -249,7 +248,6 @@
   "src/components/ui/toggle-group.tsx",
   "src/components/ui/toggle.tsx",
   "src/components/ui/use-toast.ts",
-  "src/hooks/useFeatureFlag.ts",
   "src/lib/constants.ts",
   "src/lib/mcp/index.ts",
   "supabase/functions/rls-tests/_fixtures.ts"

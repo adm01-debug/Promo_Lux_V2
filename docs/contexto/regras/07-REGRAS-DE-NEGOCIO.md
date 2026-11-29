@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `49ce25b8ab` · branch `main` · 2026-11-29 02:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e194e29339` · branch `main` · 2026-11-29 02:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1802,7 +1802,6 @@ _nenhum item encontrado_
 | `POLL_TIMEOUT_MS` | `90` | `src/hooks/useCnpjEnrich.ts` |
 | `HISTORY_LIMIT` | `288` | `src/hooks/useDbHealth.ts` |
 | `MAX_ENTRIES` | `200` | `src/hooks/useDryRunLogs.ts` |
-| `CACHE_TTL_MS` | `60` | `src/hooks/useFeatureFlag.ts` |
 | `TWENTY_FOUR_HOURS_MS` | `24` | `src/hooks/useInstagramResults.ts` |
 | `INSTAGRAM_RESULTS_LIMIT` | `500` | `src/hooks/useInstagramResults.ts` |
 | `MAX_UNREAD` | `99` | `src/hooks/useNotificationCount.ts` |
@@ -2675,7 +2674,6 @@ _nenhum item encontrado_
 | Auto-seed default stages. Roda no máximo uma vez por montagem e por | `src/hooks/useDeals.ts` |
 | negocio na errada. | `src/hooks/useDeals.ts` |
 | * Incrementa usage_count. Best-effort: falhar aqui nao deve travar o envio. */ | `src/hooks/useEmailTemplates.ts` |
-| Apenas flag global | `src/hooks/useFeatureFlag.ts` |
 | Only if not in a modal or menu (those handle Esc themselves) | `src/hooks/useKeyboardShortcuts.ts` |
 | * Marcador de que o negócio foi perdido — usado no formulário de fechamento. */ | `src/hooks/useLostReasons.ts` |
 | - SQL action must be `delete` | `src/hooks/useMembershipAuditLog.ts` |

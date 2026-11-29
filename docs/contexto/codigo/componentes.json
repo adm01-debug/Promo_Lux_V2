@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 272,
- "orfaos": 19,
+ "total": 271,
+ "orfaos": 18,
  "nomes_duplicados": {
   "Sidebar": [
    "src/components/lux/layout/Sidebar.tsx",
@@ -1730,20 +1730,6 @@
    ],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/lux/LuxImage.tsx",
-   "exports": [
-    "LuxImage"
-   ],
-   "export_default": null,
-   "linhas": 68,
-   "dominio": "components/lux",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/lux/map/MapFilters.tsx",

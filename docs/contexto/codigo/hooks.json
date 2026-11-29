@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 99,
+ "total": 98,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -1228,29 +1228,6 @@
     "src/components/lux/integrations/EnvProfilesPanel.tsx",
     "src/components/lux/integrations/OAuthSandboxPanel.tsx"
    ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/hooks/useFeatureFlag.ts",
-   "hooks_exportados": [
-    "useFeatureFlag",
-    "useFeatureFlags"
-   ],
-   "linhas": 199,
-   "dominio": "hooks",
-   "tabelas": [
-    "feature_flags"
-   ],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useEffect",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {

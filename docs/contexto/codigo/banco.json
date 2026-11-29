@@ -9134,7 +9134,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "scrape-queue-worker",
     "web-scrape-extract",

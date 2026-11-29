@@ -470,9 +470,6 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/exportCSV.ts"
   ],
-  "src/components/lux/LuxImage.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/lux/NotificationsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -2157,9 +2154,6 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts"
-  ],
-  "src/hooks/useFeatureFlag.ts": [
-   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useFeatureFlags.ts": [
    "src/contexts/active-org-context.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "49ce25b8ab766a0ace2d331891594659db196bff",
+  "sha": "e194e2933950e7c457e369f8c485b87f392e2204",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 02:18 UTC",
-  "files_total": 1266,
-  "code_files": 1068,
-  "code_lines": 158438
+  "generated_at": "2026-11-29 02:25 UTC",
+  "files_total": 1264,
+  "code_files": 1066,
+  "code_lines": 158171
  },
  "version": "1.3.2",
- "facts_hash": "8f33629df7ce2258",
+ "facts_hash": "a617a989842bd56e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,8 +254,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 420,
-   ".tsx": 326,
+   ".ts": 419,
+   ".tsx": 325,
    ".sql": 288,
    ".mjs": 23,
    ".py": 6,
@@ -32891,7 +32891,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 329,
+  "components_count": 328,
   "hooks": [
    {
     "name": "useContacts",
@@ -33152,14 +33152,6 @@
    {
     "name": "useEnvProfiles",
     "file": "src/hooks/useEnvProfiles.ts"
-   },
-   {
-    "name": "useFeatureFlag",
-    "file": "src/hooks/useFeatureFlag.ts"
-   },
-   {
-    "name": "useFeatureFlags",
-    "file": "src/hooks/useFeatureFlag.ts"
    },
    {
     "name": "useFeatureFlags",
@@ -33939,8 +33931,8 @@
   },
   {
    "module": "src/components",
-   "files": 329,
-   "lines": 55529,
+   "files": 328,
+   "lines": 55461,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -34021,8 +34013,8 @@
     "IntentSignalsView.tsx: IntentSignalsView",
     "KeyboardShortcutsDialog.tsx: KeyboardShortcutsDialog",
     "LushaIntelligenceView.tsx: LushaIntelligenceView",
-    "LuxImage.tsx: LuxImage",
-    "NotificationsPanel.tsx: NotificationsPanel"
+    "NotificationsPanel.tsx: NotificationsPanel",
+    "OnboardingTour.tsx: OnboardingTour"
    ],
    "docs": [
     "historyUtils.ts: Utilitários puros para o histórico do Oráculo. Extraídos do componente para viabilizar testes unitários determinísticos.",
@@ -34107,7 +34099,6 @@
     "src/components/lux/IntentSignalsView.tsx",
     "src/components/lux/KeyboardShortcutsDialog.tsx",
     "src/components/lux/LushaIntelligenceView.tsx",
-    "src/components/lux/LuxImage.tsx",
     "src/components/lux/NotificationsPanel.tsx",
     "src/components/lux/OnboardingTour.tsx",
     "src/components/lux/OrgErrorBanner.tsx",
@@ -34147,7 +34138,8 @@
     "src/components/lux/__tests__/CompanyTableRow.test.tsx",
     "src/components/lux/__tests__/DashboardView.test.tsx",
     "src/components/lux/__tests__/DataError.test.tsx",
-    "src/components/lux/__tests__/DealsView.currency.test.tsx"
+    "src/components/lux/__tests__/DealsView.currency.test.tsx",
+    "src/components/lux/__tests__/DemoNotice.test.tsx"
    ]
   },
   {
@@ -34189,8 +34181,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 117,
-   "lines": 13729,
+   "files": 116,
+   "lines": 13530,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -34300,8 +34292,8 @@
     "useEmailSyncLog.ts: EmailSyncStatus, EmailSyncLogEntry, useEmailSyncLog",
     "useEmailTemplates.ts: EmailTemplate, EmailTemplateInput, EmailTemplateStat, TEMPLATE_CATEGORIES, TEMPLATE_VARIABLES, useEmailTemplates",
     "useEnvProfiles.ts: EnvProfile, useEnvProfiles",
-    "useFeatureFlag.ts: useFeatureFlag, useFeatureFlags",
-    "useFeatureFlags.ts: FeatureFlag, useFeatureFlags, useFeatureFlag"
+    "useFeatureFlags.ts: FeatureFlag, useFeatureFlags, useFeatureFlag",
+    "useFocusMode.ts: useFocusMode"
    ],
    "docs": [
     "oracleV2Helpers.ts: Helpers puros de UI/formatação do Oracle v2. Extraídos para permitir testes unitários sem montar contexto de React/Query.",
@@ -34366,7 +34358,6 @@
     "src/hooks/useEmailSyncLog.ts",
     "src/hooks/useEmailTemplates.ts",
     "src/hooks/useEnvProfiles.ts",
-    "src/hooks/useFeatureFlag.ts",
     "src/hooks/useFeatureFlags.ts",
     "src/hooks/useFocusMode.ts",
     "src/hooks/useICPConfig.ts",
@@ -34407,7 +34398,8 @@
     "src/hooks/useSalesGoals.ts",
     "src/hooks/useSatisfaction.ts",
     "src/hooks/useScheduledReports.ts",
-    "src/hooks/useScrapeQueue.ts"
+    "src/hooks/useScrapeQueue.ts",
+    "src/hooks/useSidebarState.ts"
    ]
   },
   {
@@ -35566,7 +35558,6 @@
     "select": [
      "src/components/lux/PlacesApiNewToggle.tsx",
      "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
-     "src/hooks/useFeatureFlag.ts",
      "src/hooks/useFeatureFlags.ts",
      "supabase/functions/scrape-queue-worker/index.ts",
      "supabase/functions/web-scrape-extract/index.ts",
@@ -41282,10 +41273,6 @@
    {
     "file": "src/hooks/useEmailTemplates.ts",
     "text": "* Incrementa usage_count. Best-effort: falhar aqui nao deve travar o envio. */"
-   },
-   {
-    "file": "src/hooks/useFeatureFlag.ts",
-    "text": "Apenas flag global"
    },
    {
     "file": "src/hooks/useKeyboardShortcuts.ts",
@@ -47916,11 +47903,6 @@
     "file": "src/hooks/useDryRunLogs.ts",
     "name": "MAX_ENTRIES",
     "value": "200"
-   },
-   {
-    "file": "src/hooks/useFeatureFlag.ts",
-    "name": "CACHE_TTL_MS",
-    "value": "60"
    },
    {
     "file": "src/hooks/useInstagramResults.ts",
@@ -84642,13 +84624,6 @@
     "200"
    ]
   },
-  "src/components/lux/LuxImage.tsx": {
-   "path": "src/components/lux/LuxImage.tsx",
-   "lines": 68,
-   "exports": [
-    "function LuxImage"
-   ]
-  },
   "src/components/lux/NotificationsPanel.tsx": {
    "path": "src/components/lux/NotificationsPanel.tsx",
    "lines": 332,
@@ -91605,56 +91580,6 @@
    ],
    "hooks": [
     "useEnvProfiles"
-   ]
-  },
-  "src/hooks/useFeatureFlag.ts": {
-   "path": "src/hooks/useFeatureFlag.ts",
-   "lines": 199,
-   "exports": [
-    "function useFeatureFlag",
-    "function useFeatureFlags"
-   ],
-   "tables": [
-    {
-     "table": "feature_flags",
-     "op": "select"
-    },
-    {
-     "table": "feature_flags",
-     "op": "select"
-    },
-    {
-     "table": "feature_flags",
-     "op": "select"
-    },
-    {
-     "table": "feature_flags",
-     "op": "select"
-    },
-    {
-     "table": "feature_flags",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "feature_flags": [
-     "flag_key",
-     "is_enabled",
-     "organization_id"
-    ]
-   },
-   "params": [
-    {
-     "name": "CACHE_TTL_MS",
-     "value": "60"
-    }
-   ],
-   "rule_comments": [
-    "Apenas flag global"
-   ],
-   "hooks": [
-    "useFeatureFlag",
-    "useFeatureFlags"
    ]
   },
   "src/hooks/useFeatureFlags.ts": {
@@ -106565,10 +106490,20 @@
   }
  },
  "git": {
-  "sha": "49ce25b8ab766a0ace2d331891594659db196bff",
+  "sha": "e194e2933950e7c457e369f8c485b87f392e2204",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e194e29",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore: remove useFeatureFlag.ts e LuxImage.tsx, orfaos de verdade (#328)",
+    "files": [
+     "src/components/lux/LuxImage.tsx",
+     "src/hooks/useFeatureFlag.ts"
+    ]
+   },
    {
     "sha": "49ce25b",
     "date": "2026-11-28",
@@ -106924,16 +106859,6 @@
      "scripts/automation.config.json",
      "scripts/check-functions-orphans.sh"
     ]
-   },
-   {
-    "sha": "10dc090",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(raspagem): exporta leads do job em CSV e grava historico em job_exports (#270)",
-    "files": [
-     "src/components/lux/ScrapeResultsView.tsx",
-     "supabase/functions/export-scrape-job/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -106943,10 +106868,6 @@
    ],
    [
     "scripts/automation.config.json",
-    3
-   ],
-   [
-    "src/components/lux/ScrapeResultsView.tsx",
     3
    ],
    [
@@ -106974,8 +106895,16 @@
     2
    ],
    [
-    "supabase/functions/export-scrape-job/index.ts",
+    "src/components/lux/ScrapeResultsView.tsx",
     2
+   ],
+   [
+    "src/components/lux/LuxImage.tsx",
+    1
+   ],
+   [
+    "src/hooks/useFeatureFlag.ts",
+    1
    ],
    [
     "src/lib/__tests__/validarEnv.test.ts",
@@ -107011,10 +106940,6 @@
    ],
    [
     "src/lib/campaigns.ts",
-    1
-   ],
-   [
-    "supabase/functions/campaign-dispatch/index.ts",
     1
    ]
   ]

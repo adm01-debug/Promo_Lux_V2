@@ -7,12 +7,12 @@
    "src/pages (11)"
   ],
   "componentes": [
-   "src/components (255)",
+   "src/components (254)",
    "src/pages (11)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (92)",
+   "src/hooks (91)",
    "src/components (4)",
    "src/contexts (3)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (272)"
+  ".tsx (271)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: remove useFeatureFlag.ts e LuxImage.tsx, orfaos de verdade (#328)",
    "feat: falha com mensagem legivel quando faltam variaveis de ambiente (#327)",
    "chore: registra etapas 019, 156, 157 e 159 no progresso e bloqueia a 036 (#326)",
    "fix: restringe auditoria, cofre de cookies e descoberta de RLS a administradores (#325)",
-   "fix(campanhas): campanha concluida nao volta a ativa por um clique (etapa 108) (#296)",
-   "feat(deals): exige motivo da perda ao mover negocio para etapa perdida (etapa 107) (#306)"
+   "fix(campanhas): campanha concluida nao volta a ativa por um clique (etapa 108) (#296)"
   ]
  },
  "pr_template": null,
