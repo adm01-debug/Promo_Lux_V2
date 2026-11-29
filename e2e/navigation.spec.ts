@@ -128,10 +128,14 @@ test.describe("Demo Mode — Navigation", () => {
   });
 
   test("navigates to Analytics and shows charts", async ({ page }) => {
-    await page.getByRole("button", { name: /Analytics/ }).click();
-    await expect(page.getByText("Analytics & Relatórios")).toBeVisible({ timeout: 5000 });
-    await expect(page.getByText("Funil de Conversão")).toBeVisible();
-    await expect(page.getByText("ROI por Campanha")).toBeVisible();
+    // .first(): "Analytics" tambem aparece no card do dashboard, e sem isso o
+    // locator resolve mais de um botao.
+    await page.getByRole("button", { name: /Analytics/ }).first().click();
+    await expect(page.getByText("Analytics & Relatórios").first()).toBeVisible({ timeout: 5000 });
+    // A view virou abas (Conversao & ROI, Metas, Ranking, NPS & CSAT,
+    // Relatorios Agendados); os titulos fixos antigos nao existem mais.
+    await expect(page.getByRole("tab", { name: /Conversão & ROI/ })).toBeVisible();
+    await expect(page.getByRole("tab", { name: /Metas/ })).toBeVisible();
   });
 
   test("navigates to Campanhas and shows campaigns", async ({ page }) => {
@@ -143,15 +147,19 @@ test.describe("Demo Mode — Navigation", () => {
   });
 
   test("navigates to Agente IA and shows chat", async ({ page }) => {
-    await page.getByRole("button", { name: /Agente IA/ }).click();
-    await expect(page.getByText("Agente IA").first()).toBeVisible({ timeout: 5000 });
-    await expect(page.getByPlaceholder(/Pergunte sobre/)).toBeVisible();
+    await page.getByRole("button", { name: /Agente IA/ }).first().click();
+    // getByText("Agente IA") casaria o botao da propria sidebar; o badge
+    // "Online" so existe no cabecalho da view, entao ele e a ancora certa.
+    await expect(page.getByRole("heading", { name: /Agente IA/ }).first()).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText("Online").first()).toBeVisible();
+    // O campo de envio fica desabilitado sem sessao real, mas continua montado.
+    await expect(page.getByPlaceholder(/Pergunte sobre/).first()).toBeVisible();
   });
 
   test("navigates to Configurações and shows settings", async ({ page }) => {
-    await page.getByRole("button", { name: /Configurações/ }).click();
-    await expect(page.getByText("Informações da Conta")).toBeVisible({ timeout: 5000 });
-    await expect(page.getByText("Notificações")).toBeVisible();
+    await page.getByRole("button", { name: /Configurações/ }).first().click();
+    await expect(page.getByText("Informações da Conta").first()).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText("Notificações").first()).toBeVisible();
   });
 
   test("navigates to Configurar IPC", async ({ page }) => {

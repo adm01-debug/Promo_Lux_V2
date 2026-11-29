@@ -47,6 +47,55 @@ jobs:
       - name: Build
         run: npm run build
 
+  e2e:
+    name: E2E (Playwright)
+    # ubuntu-latest ja aponta para 26.04, que o Playwright 1.59 ainda nao
+    # suporta ("Cannot install dependencies for ubuntu26.04-x64").
+    runs-on: ubuntu-24.04
+    # Etapa 284 do docs/qa/04-PLANO.md (achado G22-3). A suite de e2e existia
+    # em e2e/ mas nenhum workflow a executava -- quebra de navegacao, de
+    # acessibilidade e de RLS passava pelo merge sem ninguem rodar. Os casos
+    # que exigem credencial real se auto-pulam (test.skip) quando a env var
+    # nao existe, entao o job cobra sem depender de segredo.
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E suite
+        # So as specs autossuficientes: elas navegam o app com dados de
+        # demonstracao. As demais exigem Supabase real (servico, org,
+        # credencial de usuario) e um backend vivo; rodar sem isso produz
+        # 92 falhas de ambiente que nao dizem nada sobre o codigo.
+        run: >-
+          npx playwright test
+          e2e/navigation.spec.ts
+          e2e/accessibility.spec.ts
+          e2e/monitoring-navigation.spec.ts
+          e2e/lusha-smoke.spec.ts
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
   security-scan:
     name: Security Scan (console.log + hardcoded secrets)
     runs-on: ubuntu-latest
