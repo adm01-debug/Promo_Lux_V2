@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8c7f0369b` · branch `main` · 2026-11-29 04:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cfd06622b9` · branch `main` · 2026-11-29 05:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2394,7 +2394,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1527 testes em 165 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1531 testes em 166 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2523,6 +2523,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ICPConfigView.test.tsx` | 4 | useICPConfig (mocked) · returns activeConfig with criteria · returns isLoading false · returns save function |
 | `src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx` | 4 | LostReasonsDialog — valor perdido por moeda (etapa 120) · nao soma moedas diferentes no valor perdido · mostra o valor do motivo por moeda ao lado da contagem · sem negocios perdidos, nao afirma valor nenhum |
 | `src/components/lux/__tests__/WorkflowsView.test.tsx` | 4 | WorkflowsView · renders heading · renders create button · shows workflow cards when data loads |
+| `src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx` | 4 | ActiveOrgProvider - aviso de organizacao carregando (etapa 258) · sinaliza enquanto a lista de vinculos ainda esta carregando · nao sinaliza quando a organizacao ja esta ativa · nao sinaliza carregamento para quem nao esta logado |
 | `src/contexts/__tests__/ActiveOrgContext.test.tsx` | 4 | ActiveOrgProvider · invalida o cache uma única vez por troca de organização · continua aplicando a troca vinda de outra aba · ignora eventos de outras chaves |
 | `src/hooks/__tests__/orgGateQueries.test.ts` | 4 | consultas condicionadas a organizacao ativa · nao consulta $nome sem organizacao ativa · consulta $nome quando a organizacao esta ativa · libera as telas com dado de exemplo mesmo sem organizacao ativa |
 | `src/hooks/__tests__/useConfirm.test.tsx` | 4 | useConfirm · resolves true when the user confirms · resolves false when the user cancels · throws when used outside the provider |

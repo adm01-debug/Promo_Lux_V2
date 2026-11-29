@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a8c7f0369bde0ce5246fb4b6fbf9775ad5421602",
+  "sha": "cfd06622b914995e0ee831e3501546b3424c7a47",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 04:36 UTC",
-  "files_total": 1248,
-  "code_files": 1050,
-  "code_lines": 156144
+  "generated_at": "2026-11-29 05:04 UTC",
+  "files_total": 1249,
+  "code_files": 1051,
+  "code_lines": 156265
  },
  "version": "1.3.2",
- "facts_hash": "1ffd3081c7c4cf39",
+ "facts_hash": "e9c1612f0327025c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -255,7 +255,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 420,
-   ".tsx": 308,
+   ".tsx": 309,
    ".sql": 288,
    ".mjs": 23,
    ".py": 6,
@@ -34137,8 +34137,8 @@
   },
   {
    "module": "src/contexts",
-   "files": 9,
-   "lines": 515,
+   "files": 10,
+   "lines": 617,
    "tables": [],
    "exports": [
     "ActiveOrgContext.tsx: ActiveOrgProvider",
@@ -34167,6 +34167,7 @@
     "src/contexts/active-org-context.ts",
     "src/contexts/auth-context.ts",
     "src/contexts/demo-context.ts",
+    "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
     "src/contexts/__tests__/ActiveOrgContext.test.tsx",
     "src/contexts/__tests__/AuthContext.test.tsx",
     "src/contexts/__tests__/DemoContext.test.tsx"
@@ -34605,7 +34606,7 @@
   {
    "module": "src/pages",
    "files": 11,
-   "lines": 2277,
+   "lines": 2296,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -56147,6 +56148,22 @@
    {
     "file": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
     "name": "nao avisa nada quando nenhuma regra esta ligada"
+   },
+   {
+    "file": "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
+    "name": "ActiveOrgProvider - aviso de organizacao carregando (etapa 258)"
+   },
+   {
+    "file": "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
+    "name": "sinaliza enquanto a lista de vinculos ainda esta carregando"
+   },
+   {
+    "file": "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
+    "name": "nao sinaliza quando a organizacao ja esta ativa"
+   },
+   {
+    "file": "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
+    "name": "nao sinaliza carregamento para quem nao esta logado"
    },
    {
     "file": "src/contexts/__tests__/ActiveOrgContext.test.tsx",
@@ -89781,7 +89798,7 @@
   },
   "src/contexts/ActiveOrgContext.tsx": {
    "path": "src/contexts/ActiveOrgContext.tsx",
-   "lines": 101,
+   "lines": 108,
    "exports": [
     "function ActiveOrgProvider"
    ]
@@ -89809,7 +89826,7 @@
   },
   "src/contexts/active-org-context.ts": {
    "path": "src/contexts/active-org-context.ts",
-   "lines": 28,
+   "lines": 35,
    "exports": [
     "interface ActiveOrgContextValue",
     "const ActiveOrgContext",
@@ -89842,6 +89859,17 @@
    ],
    "hooks": [
     "useDemo"
+   ]
+  },
+  "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx": {
+   "path": "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "ActiveOrgProvider - aviso de organizacao carregando (etapa 258)",
+    "sinaliza enquanto a lista de vinculos ainda esta carregando",
+    "nao sinaliza quando a organizacao ja esta ativa",
+    "nao sinaliza carregamento para quem nao esta logado"
    ]
   },
   "src/contexts/__tests__/ActiveOrgContext.test.tsx": {
@@ -96853,7 +96881,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 278,
+   "lines": 297,
    "exports": [
     "default Index"
    ],
@@ -106447,10 +106475,22 @@
   }
  },
  "git": {
-  "sha": "a8c7f0369bde0ce5246fb4b6fbf9775ad5421602",
+  "sha": "cfd06622b914995e0ee831e3501546b3424c7a47",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "cfd0662",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: aviso claro enquanto a organizacao ativa carrega (etapa 258) (#344)",
+    "files": [
+     "src/contexts/ActiveOrgContext.tsx",
+     "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
+     "src/contexts/active-org-context.ts",
+     "src/pages/Index.tsx"
+    ]
+   },
    {
     "sha": "a8c7f03",
     "date": "2026-11-29",
@@ -106848,26 +106888,16 @@
      "supabase/functions/_shared/domain/ipc/scoring.ts",
      "supabase/functions/_shared/scrape-results-save.ts"
     ]
-   },
-   {
-    "sha": "0312acb",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore(docs): varredura de políticas por papel (etapas 020 e 023) (#285)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/06-VARREDURA-POLITICAS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    16
+    15
    ],
    [
     "src/pages/Index.tsx",
-    3
+    4
    ],
    [
     "src/components/lux/CompaniesView.tsx",
@@ -106914,6 +106944,18 @@
     2
    ],
    [
+    "src/contexts/ActiveOrgContext.tsx",
+    1
+   ],
+   [
+    "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
+    1
+   ],
+   [
+    "src/contexts/active-org-context.ts",
+    1
+   ],
+   [
     "src/components/auth/MFAEnroll.tsx",
     1
    ],
@@ -106927,18 +106969,6 @@
    ],
    [
     "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/organizations/MemberRow.tsx",
-    1
-   ],
-   [
-    "src/components/lux/settings/MFASetup.tsx",
-    1
-   ],
-   [
-    "supabase/functions/lusha-cookie-health/index.ts",
     1
    ]
   ]

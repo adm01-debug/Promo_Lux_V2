@@ -1925,6 +1925,7 @@
   ],
   "src/contexts/ActiveOrgContext.tsx": [
    "src/contexts/active-org-context.ts",
+   "src/contexts/auth-context.ts",
    "src/hooks/useOrganizations.ts",
    "src/integrations/supabase/withOrg.ts"
   ],
@@ -2431,6 +2432,7 @@
    "src/components/lux/view-skeleton-map.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/contexts/demo-context.ts",
    "src/hooks/unsaved-changes-context.ts",

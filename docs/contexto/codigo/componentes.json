@@ -4021,9 +4021,10 @@
     "ActiveOrgProvider"
    ],
    "export_default": null,
-   "linhas": 101,
+   "linhas": 108,
    "dominio": "contexts",
    "hooks_locais": [
+    "useAuth",
     "useMyOrganizations"
    ],
    "tabelas": [],
@@ -4141,9 +4142,10 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 278,
+   "linhas": 297,
    "dominio": "pages",
    "hooks_locais": [
+    "useActiveOrganization",
     "useAuth",
     "useBottomNavSwipe",
     "useDemo",

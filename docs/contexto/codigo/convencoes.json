@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (134)",
+   "co-localizado (__tests__) (135)",
    "e2e/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: aviso claro enquanto a organizacao ativa carrega (etapa 258) (#344)",
    "fix: botoes so com icone ganham rotulo acessivel (etapa 256) (#343)",
    "docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)",
    "feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)",
-   "chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)",
-   "docs: justifica o verify_jwt=false de admin-list-companies (etapa 167) (#339)"
+   "chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)"
   ]
  },
  "pr_template": null,

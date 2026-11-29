@@ -41,7 +41,7 @@
    "hooks_exportados": [
     "useActiveOrganization"
    ],
-   "linhas": 28,
+   "linhas": 35,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -50,7 +50,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "usado_por_arquivos": [
     "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
@@ -83,7 +83,7 @@
     "src/hooks/useNextBestActions.ts",
     "src/hooks/useOracleV2.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
@@ -99,7 +99,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -114,6 +114,7 @@
     "src/components/lux/auth/LoginCard.tsx",
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/lusha/OracleV2Panel.tsx",
+    "src/contexts/ActiveOrgContext.tsx",
     "src/contexts/AuthContext.tsx",
     "src/hooks/useApiKeys.ts",
     "src/hooks/useAutomationsMonitor.ts",
@@ -129,8 +130,7 @@
     "src/hooks/useOnboardingState.ts",
     "src/hooks/useOrganizations.ts",
     "src/hooks/usePermissions.ts",
-    "src/hooks/useRealtimeCompanies.ts",
-    "src/hooks/useRealtimeScrapeJobs.ts"
+    "src/hooks/useRealtimeCompanies.ts"
    ],
    "coberto_por_testes": 1
   },

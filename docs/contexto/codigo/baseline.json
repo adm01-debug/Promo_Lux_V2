@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8c7f0369bde0ce5246fb4b6fbf9775ad5421602",
+  "commit": "cfd06622b914995e0ee831e3501546b3424c7a47",
   "branch": "main",
-  "data_commit": "2026-11-29T01:35:36-03:00",
+  "data_commit": "2026-11-29T02:04:19-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "cfd0662",
+    "data": "2026-11-29",
+    "assunto": "feat: aviso claro enquanto a organizacao ativa carrega (etapa 258) (#344)"
+   },
    {
     "sha": "a8c7f03",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "305e96b",
     "data": "2026-11-28",
     "assunto": "fix(interface): confirma exclusao em lote, remove aviso de mapa e varre textos de obra (etapas 263, 265-266) (#304)"
-   },
-   {
-    "sha": "d49fa30",
-    "data": "2026-11-28",
-    "assunto": "fix(banco): etapa 109 -- as colunas de situacao ja sao enum; o CHECK quebrava o arquivamento de campanha (#298)"
    }
   ],
-  "arquivos_mudados_7d": 443,
+  "arquivos_mudados_7d": 445,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 242
+    "commits": 243
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1227,
-  "arquivos_codigo": 758,
-  "linhas_codigo": 132208,
+  "arquivos_total": 1228,
+  "arquivos_codigo": 759,
+  "linhas_codigo": 132329,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 181,
+  "testes": 182,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -567,8 +567,8 @@
    "linhas": 53319
   },
   "src/contexts": {
-   "arquivos": 9,
-   "linhas": 515
+   "arquivos": 10,
+   "linhas": 617
   },
   "src/hooks": {
    "arquivos": 117,
@@ -588,7 +588,7 @@
   },
   "src/pages": {
    "arquivos": 11,
-   "linhas": 2277
+   "linhas": 2296
   },
   "src/test": {
    "arquivos": 4,
