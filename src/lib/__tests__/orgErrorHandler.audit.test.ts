@@ -23,16 +23,14 @@ vi.mock("sonner", () => ({
 let getUserImpl: () => Promise<{ data: { user: { id: string } | null } }> = () =>
   Promise.resolve({ data: { user: { id: "user-1" } } });
 let insertImpl: (row: unknown) => unknown = () => Promise.resolve({ error: null });
-let fromImpl: (table: string) => { insert: typeof insertImpl } = () => ({
-  insert: (row: unknown) => insertImpl(row),
-});
-
+let rpcImpl: (fn: string, args: unknown) => unknown = () => insertImpl(null);
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     auth: { getUser: () => getUserImpl() },
-    from: (t: string) => fromImpl(t),
+    rpc: (fn: string, args: unknown) => rpcImpl(fn, args),
   },
 }));
+
 
 import { handleOrgError, resetCorrelationId } from "../orgErrorHandler";
 import {
@@ -85,7 +83,7 @@ describe("recordOrgViolation — resiliência fire-and-forget", () => {
     // Defaults — cada teste sobrescreve conforme o cenário.
     getUserImpl = () => Promise.resolve({ data: { user: { id: "user-1" } } });
     insertImpl = () => Promise.resolve({ error: null });
-    fromImpl = () => ({ insert: (row: unknown) => insertImpl(row) });
+    rpcImpl = (_fn, args) => insertImpl(args);
   });
 
   afterEach(() => {
