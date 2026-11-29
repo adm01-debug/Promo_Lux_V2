@@ -12,13 +12,10 @@ set -euo pipefail
 
 DB_URL="${SUPABASE_DB_URL:-${DATABASE_URL:-}}"
 
-if [[ -z "$DB_URL" ]]; then
-  echo "::warning::SUPABASE_DB_URL (ou DATABASE_URL) não configurada — guard de grants/RLS ignorado."
-  echo "Adicione a connection string do banco como secret para ativar este guard: Settings → Secrets → Actions."
-  exit 0
-fi
-
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/_db-guard.sh
+source "$SCRIPT_DIR/_db-guard.sh"
+require_db_url "$DB_URL" "guard de grants/RLS"
 
 echo "▶ Verificando grants de EXECUTE das funções public…"
 psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$SCRIPT_DIR/sql/check-function-grants.sql"
