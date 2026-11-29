@@ -308,8 +308,8 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 
 ## Onda 8 — Higiene: código morto, CI, observabilidade
 
-- [ ] **278** — Regerar o pacote da função MCP com as dependências atuais — onda 8 — Alta · **APROV** — achados: G8-1
-- [ ] **279** — Criar verificação que impeça o pacote gerado de divergir do gerador — onda 8 — Média · **APROV** — achados: G8-1
+- [x] **278** — Regerar o pacote da função MCP com as dependências atuais — onda 8 — Alta · **APROV** — achados: G8-1 pacote `supabase/functions/mcp/index.ts` ja importa `mcp-js@3.6.0` e `zod@^4.6.7`, igual ao `package.json`; rebuild nao altera uma linha
+- [x] **279** — Criar verificação que impeça o pacote gerado de divergir do gerador — onda 8 — Média · **APROV** — achados: G8-1 `scripts/ci/check-mcp-bundle.mjs` roda pos-build no `quality-gate` e falha se o pacote versionado divergir do gerador (provado: arquivo com 0.24.0 -> exit 1)
 - [ ] **280** — Trocar a instalação de dependências do CI por instalação fiel ao arquivo de trava — onda 8 — Média · **APROV** — achados: G8-2
 - [ ] **281** — Decidir qual gerenciador de pacotes o projeto usa — onda 8 — Média · **APROV** — achados: G23-7
 - [ ] **282** — Resolver a configuração duplicada e quebrada do verificador de mensagem de commit — onda 8 — Média · **APROV** — achados: G23-3
