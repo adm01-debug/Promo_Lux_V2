@@ -19,27 +19,21 @@ interface AdminCompany {
   created_at: string;
 }
 
+interface AdminOrganization {
+  id: string;
+  name: string;
+}
+
 interface AdminResponse {
   total: number;
   count: number;
   companies: AdminCompany[];
+  organizations?: AdminOrganization[];
 }
 
-const ORG_LABELS: Record<string, string> = {
-  "6cd7921e-5753-40e5-a1c0-69ebc9c2f946": "Promo Brindes",
-  "00000000-0000-0000-0000-000000000099": "Org de Testes (fixtures)",
-  "561aefbc-70ad-4703-9bf1-81857bf8915c": "RLS Org A (testes)",
-  "5812f8c5-192a-43e1-a167-76797f05c8d3": "RLS Org B (testes)",
-  "ed34f25b-04d9-4060-ac37-028fdfe177e2": "RLS Org A (testes)",
-  "3e6c8d89-5266-47cb-824e-12e15e57330c": "RLS Org B (testes)",
-  "13f3e841-f8ed-48d4-bd2c-592fa7f264f0": "RLS Org A (testes)",
-  "90be9ed2-6f00-4696-b537-a3242be30e34": "RLS Org B (testes)",
-  "99999999-9999-9999-9999-999999999999": "Org inválida (teste órfão)",
-};
-
-function orgLabel(id: string | null): string {
+function rotuloDaOrg(id: string | null, rotulos: Map<string, string>): string {
   if (!id) return "—";
-  return ORG_LABELS[id] ?? id.slice(0, 8);
+  return rotulos.get(id) ?? id.slice(0, 8);
 }
 
 export default function AdminCompaniesView() {
@@ -81,6 +75,8 @@ export default function AdminCompaniesView() {
       </div>
     );
   }
+
+  const rotulos = new Map((data?.organizations ?? []).map((o) => [o.id, o.name]));
 
   const byOrg = (data?.companies ?? []).reduce<Record<string, number>>((acc, c) => {
     const k = c.organization_id ?? "null";
@@ -161,7 +157,7 @@ export default function AdminCompaniesView() {
                       <td className="py-2 px-3 text-center">{c.enriched ? "✓" : ""}</td>
                       <td className="py-2 px-3">
                         <Badge variant="secondary" className="font-mono text-xs">
-                          {orgLabel(c.organization_id)}
+                          {rotuloDaOrg(c.organization_id, rotulos)}
                           {byOrg[c.organization_id ?? "null"] > 1 && (
                             <span className="ml-1 opacity-60">×{byOrg[c.organization_id ?? "null"]}</span>
                           )}
