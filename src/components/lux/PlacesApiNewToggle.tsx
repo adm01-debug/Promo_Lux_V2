@@ -14,7 +14,6 @@ export const PlacesApiNewToggle = () => {
   const qc = useQueryClient();
   const [enabled, setEnabled] = useState<boolean | null>(null);
   const [saving, setSaving] = useState(false);
-  const [flagId, setFlagId] = useState<string | null>(null);
 
   useEffect(() => {
     supabase
@@ -24,7 +23,6 @@ export const PlacesApiNewToggle = () => {
       .maybeSingle()
       .then(({ data }) => {
         if (data) {
-          setFlagId(data.id);
           setEnabled(!!data.is_enabled);
         } else {
           setEnabled(false);
@@ -35,29 +33,19 @@ export const PlacesApiNewToggle = () => {
   const handleToggle = async (next: boolean) => {
     setSaving(true);
     try {
-      if (flagId) {
-        const { data: updated, error } = await supabase
-          .from("feature_flags")
-          .update({ is_enabled: next })
-          .eq("id", flagId)
-          .select("id")
-          .maybeSingle();
-        if (error) throw error;
-        if (!updated) throw new Error("Sem permissão para alterar esta flag");
-      } else {
-        const { data, error } = await supabase
-          .from("feature_flags")
-          .insert({ flag_key: FLAG_KEY, is_enabled: next })
-          .select("id")
-          .single();
-        if (error) throw error;
-        setFlagId(data.id);
-      }
+      const { error } = await supabase.rpc("set_places_api_new_flag", { _enabled: next });
+      if (error) throw error;
       setEnabled(next);
       qc.invalidateQueries({ queryKey: ["feature-flags"] });
       toast.success(next ? "Places API (New) ativada" : "Places API (New) desativada");
     } catch (err) {
-      toast.error(`Falha: ${err instanceof Error ? err.message : "erro"}`);
+      const msg =
+        err instanceof Error
+          ? err.message
+          : typeof err === "object" && err !== null && "message" in err
+            ? String((err as { message: unknown }).message)
+            : "erro";
+      toast.error(`Falha: ${msg}`);
     } finally {
       setSaving(false);
     }

@@ -66,6 +66,20 @@ Deno.serve(async (req) => {
       });
     }
 
+    const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY ?? SUPABASE_ANON_KEY);
+    const { data: flagOn, error: flagErr } = await admin.rpc("is_places_api_new_enabled");
+    if (flagErr) {
+      return json(500, { error: "feature_flag_unavailable", details: flagErr.message, trace_id: traceId });
+    }
+    if (!flagOn) {
+      return json(200, {
+        source: "unavailable",
+        reason: "feature_flag_disabled",
+        places: [],
+        trace_id: traceId,
+      });
+    }
+
     const parsed = BodySchema.safeParse(await req.json());
     if (!parsed.success) {
       return json(400, { error: "invalid_body", details: parsed.error.flatten(), trace_id: traceId });
