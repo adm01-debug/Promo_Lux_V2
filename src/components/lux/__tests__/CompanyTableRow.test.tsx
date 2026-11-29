@@ -42,7 +42,7 @@ describe("CompanyTableRow", () => {
     version: 1,
   };
 
-  const defaultProps = {
+  const defaultProps: React.ComponentProps<typeof CompanyTableRow> = {
     company,
     index: 0,
     isSelected: false,
