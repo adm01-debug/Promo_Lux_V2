@@ -8,7 +8,6 @@ import { useFocusMode } from "@/hooks/useFocusMode";
 import { useAuth } from "@/contexts/auth-context";
 import { useDemo } from "@/contexts/demo-context";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
-import { TopProgressBar } from "@/components/lux/TopProgressBar";
 import { CommandPalette } from "@/components/lux/CommandPalette";
 import { KeyboardShortcutsDialog } from "@/components/lux/KeyboardShortcutsDialog";
 import { useRealtimeCompanies } from "@/hooks/useRealtimeCompanies";
@@ -28,16 +27,6 @@ import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Minimize2, Eye, LogIn } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 
 const slideVariants = {
   initial: (dir: string) => ({

@@ -5,7 +5,6 @@ import {
 import { Building2, Users, Workflow, MapPin, Mail, Target, Clock, Plus, Loader2 } from "lucide-react";
 import { View } from "@/hooks/useNavigationHistory";
 import { RecentView } from "@/hooks/useRecentViews";
-import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useQuery } from "@tanstack/react-query";

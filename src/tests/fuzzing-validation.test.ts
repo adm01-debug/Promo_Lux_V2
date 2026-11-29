@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 
 describe('Fuzzing & Validation: Webhooks and Edge Functions', () => {
   const MOCK_URL = 'http://localhost:54321/functions/v1/webhook-dispatcher';

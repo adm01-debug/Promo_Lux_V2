@@ -1,7 +1,6 @@
 import { useMemo, memo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { prefetchView } from "@/lib/viewRegistry";
 import { Sparkles, X, PanelLeftClose, PanelLeft } from "lucide-react";
@@ -11,7 +10,6 @@ import { View } from "@/hooks/useNavigationHistory";
 import { NAV_ITEMS, isNavLink, type NavItem } from "./nav-items";
 import { usePermissions } from "@/hooks/usePermissions";
 import { navigateToPath } from "@/lib/deepLink";
-
 
 const SHORTCUT_VIEWS: View[] = [
   "dashboard", "analytics", "icp", "companies", "intent",

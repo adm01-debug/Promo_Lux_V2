@@ -5,10 +5,7 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DEMO_STAKEHOLDERS } from "@/lib/demoData";
 import { DataError } from "@/components/lux/DataError";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  Users, Search, Filter, Crown, Briefcase, Building2, Mail, Phone,
-  X, Zap, UserCheck, UserX, Shield, Target, TrendingUp, Eye, Brain, Loader2,
-} from "lucide-react";
+import { Users, Search, Filter, Crown, Briefcase, Building2, Mail, X, Zap, UserCheck, UserX, Shield, Target, TrendingUp, Eye, Brain, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
 import { supabase } from "@/integrations/supabase/client";

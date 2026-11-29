@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Sparkles, Rocket, Bug, Gauge, ShieldAlert, AlertTriangle, X, CheckCheck } from "lucide-react";
+import { Sparkles, Rocket, Bug, Gauge, ShieldAlert, AlertTriangle, CheckCheck } from "lucide-react";
 import {
   Dialog,
   DialogContent,

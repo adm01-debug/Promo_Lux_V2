@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { cn } from "@/lib/utils";
 import { CheckCircle2, AlertCircle, Zap, Database, Bell, Clock, TrendingUp } from "lucide-react";
-import { useRecentActivity, type ActivityItem } from "@/hooks/useDashboardData";
+import { useRecentActivity } from "@/hooks/useDashboardData";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { formatDistanceToNow } from "date-fns";

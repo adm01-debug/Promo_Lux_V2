@@ -3,7 +3,6 @@ import { LayoutDashboard, Building2, Bot, BarChart3, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 
 interface MobileBottomNavProps {

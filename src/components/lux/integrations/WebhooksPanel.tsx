@@ -11,7 +11,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useWebhooks, useWebhookDeliveries, WEBHOOK_EVENTS, type Webhook } from "@/hooks/useWebhooks";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 const STATUS_COLORS: Record<string, string> = {
   success: "bg-success/20 text-success",
