@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9737fa9497d13966f8ac86e1618f4480c7b59b80` (2026-11-29T00:24:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `81a1b9925993c341eb2b3a0fb9f3ab28a1917674` (2026-11-29T00:41:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (725), SQL (288), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (6)
+- linguagens: TypeScript (727), SQL (288), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1224 |
-| arquivos_codigo | 755 |
-| linhas_codigo | 132215 |
+| arquivos_total | 1226 |
+| arquivos_codigo | 757 |
+| linhas_codigo | 132243 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 121 |
 | migrations | 281 |
 | cron_jobs | 44 |
-| testes | 179 |
+| testes | 180 |
 | workflows | 11 |
 | scripts | 63 |
 | docs_md | 88 |
@@ -57,13 +57,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/components (23), src/pages (11)
 - componentes: src/components (238), src/pages (11), src/contexts (3)
 - hooks: src/hooks (91), src/contexts (3), src/components (1)
-- servicos_logica: src/lib (44), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (132), e2e/ (19), co-localizado (*.test) (16)
+- servicos_logica: src/lib (45), src/integrations (4), src/contexts (3)
+- testes: co-localizado (__tests__) (133), e2e/ (19), co-localizado (*.test) (16)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (6), scripts/maintenance (4), scripts/ci (3)
 - docs: docs (21), (raiz) (5)
-- nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (80%)","edge_functions":"kebab-case (95%)","tabelas":"snake_case (91%)"}
+- nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (79%)","edge_functions":"kebab-case (95%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -73,7 +73,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 33 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 10 | 0 | 4 |
 | hooks | 0 | 0 | 92 | 161 | 29 | 87 |
-| lib | 0 | 0 | 22 | 103 | 28 | 66 |
+| lib | 0 | 0 | 23 | 103 | 28 | 66 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
 | pages | 2 | 11 | 11 | 166 | 36 | 98 |
@@ -261,8 +261,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8207 nós · 17734 arestas · 733 comunidades · grafo do commit `9737fa94`
-- comunidades maiores: Monitoring.tsx (190), OrganizationsView.tsx (148), lucide-react (144), @tanstack/react-query (113), react (111), snapshot.py (102), gerar.mjs (80), lushaMocks.ts (74), LushaIntelligenceView.tsx (74), withOrg.ts (69), cn (68), req (67)
+- 8210 nós · 17741 arestas · 742 comunidades · grafo do commit `81a1b992`
+- comunidades maiores: lucide-react (194), button.tsx (191), cn (150), react (114), JobDetailsSheet.tsx (106), snapshot.py (102), badge.tsx (101), withOrg.ts (100), gerar.mjs (80), ref_node_fs (75), useActiveOrganization (74), client.ts (73)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -382,6 +382,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-29 `81a1b99` chore(lint): zera os warnings herdados de App.tsx e SourceComparisonReport (#338)
+- 2026-11-29 `ad331c3` fix: gera o inventario de edges tambem no Windows (etapa 297) (#337)
 - 2026-11-29 `9737fa9` chore: remove os componentes de interface do modelo que nunca foram usados (etapa 295) (#335)
 - 2026-11-29 `5ea0d4b` chore: marca etapas 259, 261, 290, 293 e 294 no progresso e anota bloqueio de 268/269 (#332)
 - 2026-11-28 `5f6f972` chore: tira a geracao do PDF de auditoria do build (etapa 290) (#331)
@@ -395,8 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `4a96c81` feat(deals): exige motivo da perda ao mover negocio para etapa perdida (etapa 107) (#306)
 - 2026-11-28 `d2a21f7` fix(negocios): impede transicao invalida entre etapas do funil (etapa 106 / G29-2) (#293)
 - 2026-11-28 `6a1ae19` fix(instagram): coleta vai para a organizacao ativa, nao para a primeira associacao (etapa 114) (#302)
-- 2026-11-28 `a394206` fix(raspagem): cobra a organizacao ativa no enfileiramento web (etapa 113) (#301)
-- 2026-11-28 `762989a` fix(fluxos): escopo por organizacao e por execucao na pontuacao do motor (etapa 112) (#303)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

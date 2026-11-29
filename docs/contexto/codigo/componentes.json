@@ -16,7 +16,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 339,
+   "linhas": 329,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -2487,7 +2487,7 @@
     "SourceComparisonReport"
    ],
    "export_default": null,
-   "linhas": 171,
+   "linhas": 172,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],

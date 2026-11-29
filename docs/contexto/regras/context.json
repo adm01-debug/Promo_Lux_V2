@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9737fa9497d13966f8ac86e1618f4480c7b59b80",
+  "sha": "81a1b9925993c341eb2b3a0fb9f3ab28a1917674",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 03:25 UTC",
-  "files_total": 1245,
-  "code_files": 1047,
-  "code_lines": 156151
+  "generated_at": "2026-11-29 03:41 UTC",
+  "files_total": 1247,
+  "code_files": 1049,
+  "code_lines": 156179
  },
  "version": "1.3.2",
- "facts_hash": "3bd7f7350ef55c07",
+ "facts_hash": "af8671a11c056ed6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,7 +254,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 418,
+   ".ts": 420,
    ".tsx": 307,
    ".sql": 288,
    ".mjs": 23,
@@ -33729,7 +33729,7 @@
   {
    "module": "scripts",
    "files": 55,
-   "lines": 18049,
+   "lines": 18052,
    "tables": [
     "a",
     "contacts",
@@ -33871,10 +33871,10 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 389,
+   "lines": 379,
    "tables": [],
    "exports": [
-    "App.tsx: safeNextPath, App"
+    "App.tsx: App"
    ],
    "docs": [
     "vite-env.d.ts: / <reference types=\"vite/client\" />"
@@ -33924,7 +33924,7 @@
   {
    "module": "src/components",
    "files": 308,
-   "lines": 53327,
+   "lines": 53328,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -34452,8 +34452,8 @@
   },
   {
    "module": "src/lib",
-   "files": 65,
-   "lines": 6981,
+   "files": 67,
+   "lines": 7015,
    "tables": [
     "audit_logs",
     "campaigns",
@@ -34480,6 +34480,7 @@
     "permissions.ts: AppRole, Action, Entity, PERMISSION_MATRIX, can, ROLE_LABEL",
     "redirectUriChecklist.ts: CheckSeverity, ChecklistItem, UriComparison, ChecklistReport, normalizeRedirectUri, buildRedirectUriChecklist",
     "rlsRegistry.ts: RLS_REGISTRY_TABLES, RLS_REGISTRY_EXEMPT",
+    "safe-next-path.ts: safeNextPath",
     "sanitize.ts: escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail",
     "sourceQualityReport.ts: ContactSource, SourceQualityRow, SourceTotals, SourceDelta, totalsForSource, compareSources",
     "utils.ts: cn, generateTraceId, generateSpanId, createTraceparent, parseTraceparent",
@@ -34501,8 +34502,7 @@
     "compareReport.ts: SnapshotRow, SnapshotFile, Classification, ComparisonRow, ComparisonReport, IMPROVE_SUCCESS_DELTA",
     "report.ts: GapSeverity, GapThresholds, DEFAULT_THRESHOLDS, Gap, GapReport, buildGapReport",
     "scenarios.ts: ScenarioGridConfig, generateScenarios, transientCount",
-    "simulator.ts: FaultType, FAULT_TRANSIENT, FAULT_LABEL, RetryPolicy, DEFAULT_POLICY, CircuitBreakerConfig",
-    "auth.ts: loginSchema, signupSchema, resetEmailSchema, newPasswordSchema, LoginInput, SignupInput"
+    "simulator.ts: FaultType, FAULT_TRANSIENT, FAULT_LABEL, RetryPolicy, DEFAULT_POLICY, CircuitBreakerConfig"
    ],
    "docs": [
     "campaigns.ts: Etapa 108 (achado G29-2): transicoes validas de campanha num unico lugar. O botao da tela era uma alternancia de dois estados (\"active\" <-> qualquer outra coisa) numa entidade que tem quatro. Consequencia: rascunho virava ativa por um clique e, pior, campanha CONCLUIDA voltava a ativa e recomecava a …",
@@ -34549,6 +34549,7 @@
     "src/lib/permissions.ts",
     "src/lib/redirectUriChecklist.ts",
     "src/lib/rlsRegistry.ts",
+    "src/lib/safe-next-path.ts",
     "src/lib/sanitize.ts",
     "src/lib/sourceQualityReport.test.ts",
     "src/lib/sourceQualityReport.ts",
@@ -34564,6 +34565,7 @@
     "src/lib/__tests__/orgErrorHandler.audit.test.ts",
     "src/lib/__tests__/orgErrorHandler.e2e.test.ts",
     "src/lib/__tests__/orgErrorHandler.test.ts",
+    "src/lib/__tests__/safe-next-path.test.ts",
     "src/lib/__tests__/sanitize.test.ts",
     "src/lib/__tests__/utils.test.ts",
     "src/lib/__tests__/validarEnv.test.ts",
@@ -57871,6 +57873,26 @@
    {
     "file": "src/lib/__tests__/orgErrorHandler.test.ts",
     "name": "retorna false (não consome) para erro genérico"
+   },
+   {
+    "file": "src/lib/__tests__/safe-next-path.test.ts",
+    "name": "safeNextPath"
+   },
+   {
+    "file": "src/lib/__tests__/safe-next-path.test.ts",
+    "name": "aceita caminho relativo same-origin"
+   },
+   {
+    "file": "src/lib/__tests__/safe-next-path.test.ts",
+    "name": "recusa destino absoluto com //, evitando open redirect"
+   },
+   {
+    "file": "src/lib/__tests__/safe-next-path.test.ts",
+    "name": "recusa URL absoluta (http) e javascript:"
+   },
+   {
+    "file": "src/lib/__tests__/safe-next-path.test.ts",
+    "name": "devolve null quando o parametro nao existe ou vem vazio"
    },
    {
     "file": "src/lib/__tests__/sanitize.test.ts",
@@ -82582,7 +82604,7 @@
   },
   "scripts/inventario/gerar-repo.mjs": {
    "path": "scripts/inventario/gerar-repo.mjs",
-   "lines": 82,
+   "lines": 85,
    "tables": [
     {
      "table": "tabela",
@@ -83101,9 +83123,8 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 339,
+   "lines": 329,
    "exports": [
-    "function safeNextPath",
     "default App"
    ],
    "routes": [
@@ -88652,7 +88673,7 @@
   },
   "src/components/lux/monitoring/SourceComparisonReport.tsx": {
    "path": "src/components/lux/monitoring/SourceComparisonReport.tsx",
-   "lines": 171,
+   "lines": 172,
    "exports": [
     "function SourceComparisonReport"
    ],
@@ -95506,6 +95527,14 @@
    ],
    "doc": "Frontend mirror of `supabase/functions/_shared/rlsTableRegistry.ts`. Mantém a lista de tabelas multi-tenant cobertas pelos testes RLS (`RLS_REGISTRY_TABLES`) e as tabelas isentas por desenho (`RLS_REGISTRY_EXEMPT`). Quando uma tabela RLS-enabled aparece no banco mas NÃO está em nenhuma das duas list …"
   },
+  "src/lib/safe-next-path.ts": {
+   "path": "src/lib/safe-next-path.ts",
+   "lines": 11,
+   "exports": [
+    "function safeNextPath"
+   ],
+   "doc": "Lê o parâmetro `next` da URL e o valida como caminho relativo same-origin. Evita open redirect: só aceita caminhos que começam com \"/\" e não com \"//\"."
+  },
   "src/lib/sanitize.ts": {
    "path": "src/lib/sanitize.ts",
    "lines": 51,
@@ -95830,6 +95859,18 @@
     "navigateAfterOrgMismatch redireciona para a view correta e dispara popstate",
     "usa ação ",
     "retorna false (não consome) para erro genérico"
+   ]
+  },
+  "src/lib/__tests__/safe-next-path.test.ts": {
+   "path": "src/lib/__tests__/safe-next-path.test.ts",
+   "lines": 23,
+   "is_test": true,
+   "tests": [
+    "safeNextPath",
+    "aceita caminho relativo same-origin",
+    "recusa destino absoluto com //, evitando open redirect",
+    "recusa URL absoluta (http) e javascript:",
+    "devolve null quando o parametro nao existe ou vem vazio"
    ]
   },
   "src/lib/__tests__/sanitize.test.ts": {
@@ -106372,10 +106413,32 @@
   }
  },
  "git": {
-  "sha": "9737fa9497d13966f8ac86e1618f4480c7b59b80",
+  "sha": "81a1b9925993c341eb2b3a0fb9f3ab28a1917674",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "81a1b99",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore(lint): zera os warnings herdados de App.tsx e SourceComparisonReport (#338)",
+    "files": [
+     "src/App.tsx",
+     "src/components/lux/monitoring/SourceComparisonReport.tsx",
+     "src/lib/__tests__/safe-next-path.test.ts",
+     "src/lib/safe-next-path.ts"
+    ]
+   },
+   {
+    "sha": "ad331c3",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: gera o inventario de edges tambem no Windows (etapa 297) (#337)",
+    "files": [
+     "inventario/estado/edges.json",
+     "scripts/inventario/gerar-repo.mjs"
+    ]
+   },
    {
     "sha": "9737fa9",
     "date": "2026-11-29",
@@ -106730,30 +106793,6 @@
      "supabase/migrations/20261126220000_export_audit_logs_mascarado.sql",
      "supabase/migrations/20261126230000_auditoria_leitores_actor_id_e_trilha.sql"
     ]
-   },
-   {
-    "sha": "72c71be",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(monitoramento): admin ajusta os limiares do alerta do reaper (#277)",
-    "files": [
-     "src/components/lux/monitoring/ReaperAlertSettingsCard.tsx",
-     "src/components/lux/monitoring/ReaperHistoryPanel.tsx",
-     "src/hooks/__tests__/useReaperAlertSettings.test.ts",
-     "src/hooks/useReaperAlertSettings.ts"
-    ]
-   },
-   {
-    "sha": "7ea5268",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(monitoramento): tela para os leads coletados no Instagram (#275)",
-    "files": [
-     "src/components/lux/monitoring/InstagramResultsPanel.tsx",
-     "src/hooks/__tests__/useInstagramResults.test.ts",
-     "src/hooks/useInstagramResults.ts",
-     "src/pages/Monitoring.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -106778,10 +106817,6 @@
     2
    ],
    [
-    "src/pages/Monitoring.tsx",
-    2
-   ],
-   [
     "src/components/lux/DealsView.tsx",
     2
    ],
@@ -106796,6 +106831,30 @@
    [
     "docs/GAPS-ENTERPRISE.md",
     2
+   ],
+   [
+    "src/App.tsx",
+    1
+   ],
+   [
+    "src/components/lux/monitoring/SourceComparisonReport.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/safe-next-path.test.ts",
+    1
+   ],
+   [
+    "src/lib/safe-next-path.ts",
+    1
+   ],
+   [
+    "inventario/estado/edges.json",
+    1
+   ],
+   [
+    "scripts/inventario/gerar-repo.mjs",
+    1
    ],
    [
     "src/components/ui/accordion.tsx",
@@ -106815,26 +106874,6 @@
    ],
    [
     "src/components/ui/chart.tsx",
-    1
-   ],
-   [
-    "src/components/ui/collapsible.tsx",
-    1
-   ],
-   [
-    "src/components/ui/context-menu.tsx",
-    1
-   ],
-   [
-    "src/components/ui/drawer.tsx",
-    1
-   ],
-   [
-    "src/components/ui/form.tsx",
-    1
-   ],
-   [
-    "src/components/ui/hover-card.tsx",
     1
    ]
   ]

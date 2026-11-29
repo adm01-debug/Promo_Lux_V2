@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 179,
+ "total": 180,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 157
+  "unit": 158
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 132
+   "arquivos": 133
   },
   {
    "padrao": "e2e/",
@@ -1206,6 +1206,15 @@
    "casos": 13
   },
   {
+   "arquivo": "src/lib/__tests__/safe-next-path.test.ts",
+   "tipo": "unit",
+   "linhas": 23,
+   "testa": [
+    "src/lib/safe-next-path.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/__tests__/sanitize.test.ts",
    "tipo": "unit",
    "linhas": 128,
@@ -1830,6 +1839,7 @@
   "src/lib/resilience/scenarios.ts": 3,
   "src/lib/resilience/simulator.ts": 3,
   "src/lib/rlsRegistry.ts": 1,
+  "src/lib/safe-next-path.ts": 1,
   "src/lib/sanitize.ts": 1,
   "src/lib/schemas/campaign.ts": 1,
   "src/lib/schemas/company.ts": 1,

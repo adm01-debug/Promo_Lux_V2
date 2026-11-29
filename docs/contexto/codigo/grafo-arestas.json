@@ -61,6 +61,7 @@
    "src/hooks/useUnsavedChanges.tsx",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/orgErrorHandler.ts",
+   "src/lib/safe-next-path.ts",
    "src/pages/AcceptInvite.tsx",
    "src/pages/AdminCompanies.tsx",
    "src/pages/CnpjSettingsPage.tsx",

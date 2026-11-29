@@ -17,12 +17,12 @@
    "src/components (1)"
   ],
   "servicos_logica": [
-   "src/lib (44)",
+   "src/lib (45)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (132)",
+   "co-localizado (__tests__) (133)",
    "e2e/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (87%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (80%)",
+  "servicos": "camelCase (79%)",
   "edge_functions": "kebab-case (95%)",
   "tabelas": "snake_case (91%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(lint): zera os warnings herdados de App.tsx e SourceComparisonReport (#338)",
+   "fix: gera o inventario de edges tambem no Windows (etapa 297) (#337)",
    "chore: remove os componentes de interface do modelo que nunca foram usados (etapa 295) (#335)",
    "chore: marca etapas 259, 261, 290, 293 e 294 no progresso e anota bloqueio de 268/269 (#332)",
-   "chore: tira a geracao do PDF de auditoria do build (etapa 290) (#331)",
-   "feat: fonte unica para a classificacao de empresa por nota (etapa 261) (#329)",
-   "fix: papel desconhecido nao e mais tratado como administrador (etapa 259) (#330)"
+   "chore: tira a geracao do PDF de auditoria do build (etapa 290) (#331)"
   ]
  },
  "pr_template": null,

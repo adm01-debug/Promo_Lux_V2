@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9737fa9497d13966f8ac86e1618f4480c7b59b80",
+  "commit": "81a1b9925993c341eb2b3a0fb9f3ab28a1917674",
   "branch": "main",
-  "data_commit": "2026-11-29T00:24:36-03:00",
+  "data_commit": "2026-11-29T00:41:32-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "81a1b99",
+    "data": "2026-11-29",
+    "assunto": "chore(lint): zera os warnings herdados de App.tsx e SourceComparisonReport (#338)"
+   },
+   {
+    "sha": "ad331c3",
+    "data": "2026-11-29",
+    "assunto": "fix: gera o inventario de edges tambem no Windows (etapa 297) (#337)"
+   },
    {
     "sha": "9737fa9",
     "data": "2026-11-29",
@@ -121,23 +131,13 @@
     "sha": "0312acb",
     "data": "2026-11-28",
     "assunto": "chore(docs): varredura de políticas por papel (etapas 020 e 023) (#285)"
-   },
-   {
-    "sha": "e6143c2",
-    "data": "2026-11-28",
-    "assunto": "chore(docs): marca a etapa 018 como concluida (mergeada na PR #246) (#281)"
-   },
-   {
-    "sha": "fc1057c",
-    "data": "2026-11-28",
-    "assunto": "chore(docs): registra as etapas 058-062 como fechadas (#284)"
    }
   ],
-  "arquivos_mudados_7d": 413,
+  "arquivos_mudados_7d": 417,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 204
+    "mudancas": 205
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -286,22 +286,22 @@
     "mudancas": 6
    },
    {
+    "arquivo": "inventario/estado/edges.json",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 5
+   },
+   {
     "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/lux/WorkflowsView.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 235
+    "commits": 237
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1224,
-  "arquivos_codigo": 755,
-  "linhas_codigo": 132215,
+  "arquivos_total": 1226,
+  "arquivos_codigo": 757,
+  "linhas_codigo": 132243,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 179,
+  "testes": 180,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -512,7 +512,7 @@
   },
   "scripts/inventario": {
    "arquivos": 3,
-   "linhas": 182
+   "linhas": 185
   },
   "scripts/lib": {
    "arquivos": 2,
@@ -556,7 +556,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 339
+   "linhas": 329
   },
   "src/__tests__": {
    "arquivos": 1,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 308,
-   "linhas": 53327
+   "linhas": 53328
   },
   "src/contexts": {
    "arquivos": 9,
@@ -579,8 +579,8 @@
    "linhas": 9370
   },
   "src/lib": {
-   "arquivos": 65,
-   "linhas": 6981
+   "arquivos": 67,
+   "linhas": 7015
   },
   "src/main.tsx": {
    "arquivos": 1,

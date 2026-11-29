@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 55,
+ "total": 56,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 44,
+  "lib": 45,
   "python": 4
  },
  "arquivos": [
@@ -1507,6 +1507,27 @@
    "usado_por_modulos": [
     "components/lux"
    ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/safe-next-path.ts",
+   "camada": "lib",
+   "exports": [
+    "safeNextPath"
+   ],
+   "export_default": null,
+   "linhas": 11,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [],
    "coberto_por_testes": 1,
    "orfao": false
   },
