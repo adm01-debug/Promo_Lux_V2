@@ -302,7 +302,7 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [x] **272** — Cobrir com teste de interface as telas de celular — onda 7 — Baixa — achados: G16-6 · `e2e/mobile-screens.spec.ts`: painel, lista de empresas, menu de ações e ocultação de colunas; revelou `min-w-0` faltando no contêiner principal (rolagem horizontal de 63px no celular), corrigido
 - [ ] **273** — Atualizar o documento de estado atual com os achados desta auditoria — onda 7 — Média · **APROV** — achados: G24-1
 - [ ] **274** — Corrigir a referência errada ao projeto do banco nas instruções — onda 7 — Média · **APROV** — achados: G24-1, G23-2
-- [ ] **275** — Documentar o procedimento de volta atrás do deploy — onda 7 — Alta · **APROV** — achados: G22-3
+- [x] **275** — Documentar o procedimento de volta atrás do deploy — onda 7 — Alta · **APROV** — achados: G22-3 novo `docs/agentes/volta-atras.md` com os 3 caminhos (Vercel promote, migration inversa, revert de function); medido que o Lovable serve bundle congelado sem `/status`, `/survey`, `/monitoring`, `/admin`, `/scrape` e o Vercel tem todos
 - [x] **276** — Zerar os 22 erros de lint herdados — onda 7 — Média — achados: G2-2 · **FECHADO 01/12 — PR #338**
 - [x] **277** — Corrigir os quatro avisos de lint restantes — onda 7 — Baixa — achados: G2-2 · **FECHADO 01/12 — PR #338**
 
