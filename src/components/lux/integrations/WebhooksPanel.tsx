@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Trash2, Eye, RefreshCw, Power, Terminal } from "lucide-react";
+import { Plus, Trash2, Eye, RefreshCw, Power, Terminal, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { useWebhooks, useWebhookDeliveries, WEBHOOK_EVENTS, type Webhook } from "@/hooks/useWebhooks";
+import { useWebhooks, useWebhookDeliveries, useWebhookHealth, resumirMotivo, WEBHOOK_EVENTS, type Webhook } from "@/hooks/useWebhooks";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
@@ -23,6 +23,7 @@ const STATUS_COLORS: Record<string, string> = {
 
 export function WebhooksPanel() {
   const { data: hooks = [], createWebhook, updateWebhook, deleteWebhook } = useWebhooks();
+  const { data: saude = {} } = useWebhookHealth(hooks);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
@@ -56,6 +57,16 @@ export function WebhooksPanel() {
               <div className="flex items-center gap-2">
                 <p className="text-sm font-medium truncate">{h.name}</p>
                 {!h.active && <Badge variant="destructive" className="text-[9px]">Inativo</Badge>}
+                {h.active && saude[h.id]?.health === "desativado-por-erro" && (
+                  <Badge variant="destructive" className="text-[9px] gap-1">
+                    <AlertTriangle className="h-2.5 w-2.5" /> Desativado por erro
+                  </Badge>
+                )}
+                {h.active && saude[h.id]?.health === "com-falhas" && (
+                  <Badge variant="secondary" className="text-[9px] gap-1 text-destructive">
+                    <AlertTriangle className="h-2.5 w-2.5" /> Falhas recentes
+                  </Badge>
+                )}
                 <Badge variant="secondary" className="text-[9px]">{h.events.length} eventos</Badge>
               </div>
               <p className="text-[10px] font-mono text-muted-foreground truncate mt-0.5">{h.url}</p>
@@ -64,6 +75,12 @@ export function WebhooksPanel() {
                 <span className="text-destructive">{h.total_failed} falhas</span>
                 {h.last_triggered_at && <> · Último {format(new Date(h.last_triggered_at), "dd MMM HH:mm", { locale: ptBR })}</>}
               </p>
+              {saude[h.id]?.motivo && saude[h.id]?.health !== "ativo" && (
+                <p className="text-[10px] text-destructive mt-0.5 truncate" title={saude[h.id]?.motivo ?? undefined}>
+                  {/* resumo apenas: o corpo completo da resposta do destino pode conter dado sensível */}
+                  {resumirMotivo(saude[h.id]?.motivo ?? "")}
+                </p>
+              )}
             </div>
             <div className="flex gap-1">
               <Button size="icon" variant="ghost" onClick={() => setSelected(h)} title="Entregas">
