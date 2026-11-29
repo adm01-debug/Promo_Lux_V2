@@ -86,10 +86,7 @@ export function RetryPolicyAdvisoriesPanel() {
 
   const dismiss = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from("retry_policy_advisories")
-        .update({ dismissed_at: new Date().toISOString() })
-        .eq("id", id);
+      const { error } = await supabase.rpc("dismiss_retry_advisory", { _advisory_id: id });
       if (error) throw error;
     },
     onSuccess: () => {
