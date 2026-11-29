@@ -106,7 +106,25 @@ serve(async (req) => {
     });
   }
 
-  return new Response(JSON.stringify({ total: count, count: data?.length ?? 0, companies: data ?? [] }), {
+  // Nomes das orgs vem do banco (o front nao guarda lista de id -> nome no
+  // pacote publico). companies.organization_id nao tem FK, entao buscamos aqui.
+  const idsDasOrgs = [...new Set((data ?? []).map((c) => c.organization_id).filter(Boolean))];
+  let organizations: { id: string; name: string }[] = [];
+  if (idsDasOrgs.length > 0) {
+    const { data: orgs, error: orgsErr } = await supabaseAdmin
+      .from("organizations")
+      .select("id, name")
+      .in("id", idsDasOrgs as string[]);
+    if (orgsErr) {
+      return new Response(JSON.stringify({ error: orgsErr.message }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    organizations = (orgs ?? []) as { id: string; name: string }[];
+  }
+
+  return new Response(JSON.stringify({ total: count, count: data?.length ?? 0, companies: data ?? [], organizations }), {
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
 });
