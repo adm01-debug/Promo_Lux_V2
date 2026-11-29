@@ -9,6 +9,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
+import { safeNextPath } from "@/lib/safe-next-path";
 import { AnimatePresence, motion } from "framer-motion";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
@@ -85,17 +86,6 @@ registerQueryClient(queryClient);
 setOrgErrorListener((err) => {
   handleOrgError(err);
 });
-
-/**
- * Lê o parâmetro `next` da URL e o valida como caminho relativo same-origin.
- * Evita open redirect: só aceita caminhos que começam com "/" e não com "//".
- */
-export function safeNextPath(search: string): string | null {
-  const raw = new URLSearchParams(search).get("next");
-  if (!raw) return null;
-  if (!raw.startsWith("/") || raw.startsWith("//")) return null;
-  return raw;
-}
 
 function PageLoader() {
   return (
