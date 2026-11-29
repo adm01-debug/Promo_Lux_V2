@@ -47,6 +47,14 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: "Guard: pacote MCP igual ao gerador (etapa 279)"
+        # Etapa 279 do docs/qa/04-PLANO.md (achado G8-1). O arquivo
+        # supabase/functions/mcp/index.ts e gerado pelo build e versionado:
+        # subir uma dependencia sem regerar deixa o deploy importando versao
+        # antiga do mcp-js/zod sem nenhum portao avisar. Roda DEPOIS do build
+        # de proposito -- e o build que regera o arquivo.
+        run: node scripts/ci/check-mcp-bundle.mjs
+
   security-scan:
     name: Security Scan (console.log + hardcoded secrets)
     runs-on: ubuntu-latest
