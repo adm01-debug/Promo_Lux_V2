@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { isTransientFailure } from "../_shared/retry-classification.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import {
   checkCircuitBreaker,
@@ -91,11 +92,8 @@ async function audit(
 }
 
 /** Classifica se um erro deve ser retentado (transitório) ou não (permanente). */
-function isTransient(status: number | null, err?: unknown): boolean {
-  if (status === null) return true; // rede/timeout/abort => transitório
-  if (status === 408 || status === 425 || status === 429) return true; // throttle/timeout
-  if (status >= 500) return true; // falha do servidor externo
-  return false; // 4xx (400/401/403/404/422...) => permanente
+function isTransient(status: number | null): boolean {
+  return isTransientFailure(status);
 }
 
 /**
