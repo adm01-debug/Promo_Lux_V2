@@ -65,7 +65,8 @@ export function SourceComparisonReport() {
     staleTime: 60_000,
   });
 
-  const rows = data ?? [];
+  // `data ?? []` cria um array novo a cada render e furava o memo das linhas abaixo.
+  const rows = useMemo(() => data ?? [], [data]);
   const lusha = useMemo(() => totalsForSource(rows, "lusha"), [rows]);
   const apollo = useMemo(() => totalsForSource(rows, "apollo"), [rows]);
   const delta = useMemo(() => compareSources(lusha, apollo), [lusha, apollo]);
