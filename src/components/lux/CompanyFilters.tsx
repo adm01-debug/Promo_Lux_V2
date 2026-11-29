@@ -2,10 +2,8 @@ import { useState, useMemo, forwardRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
 import { getScoreRange, getCity, type ScoreRange, type FacetItem } from "./company-filters-utils";
-
 
 const FacetGroup = forwardRef<HTMLDivElement, {
   title: string;
@@ -106,8 +104,6 @@ interface CompanyFiltersProps {
   onClearAll: () => void;
   companies: { sector: string; location: string; source: string; enriched: boolean; ipcScore: number }[];
 }
-
-
 
 export const CompanyFilters = ({
   filters,

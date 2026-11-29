@@ -14,7 +14,7 @@ import { useICPConfig, type ICPCriterion } from "@/hooks/useICPConfig";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { StickySaveBar } from "./StickySaveBar";
 
 const iconMap: Record<string, React.ReactNode> = {

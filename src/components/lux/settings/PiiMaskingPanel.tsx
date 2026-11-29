@@ -20,15 +20,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  PII_ACTION_LABEL,
-  PII_CATEGORY_LABEL,
-  usePiiPreview,
-  usePiiRules,
-  usePiiScan,
-  type PiiAction,
-  type PiiCategory,
-} from "@/hooks/usePiiRules";
+import { PII_ACTION_LABEL, PII_CATEGORY_LABEL, usePiiPreview, usePiiRules, usePiiScan, PiiAction } from "@/hooks/usePiiRules";
 
 export function PiiMaskingPanel() {
   const { data: rules, isLoading, error, setRule } = usePiiRules();

@@ -2,36 +2,15 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { 
-  History, 
-  Terminal, 
-  CheckCircle2, 
-  XCircle, 
-  Clock, 
-  Search, 
-  Filter, 
-  ExternalLink,
-  ShieldCheck,
-  User,
-  Calendar,
-  Building2,
-  RefreshCw,
-  MoreVertical,
-  Download,
-  Bell,
-  Mail,
-  Settings2,
-  Database
-} from "lucide-react";
+import { History, Terminal, CheckCircle2, XCircle, Clock, Search, Filter, ExternalLink, ShieldCheck, Calendar, Building2, RefreshCw, MoreVertical, Download, Bell, Mail, Settings2, Database } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { format, subDays, startOfDay, endOfDay, differenceInSeconds } from "date-fns";
+import { format, subDays, differenceInSeconds } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { motion, AnimatePresence } from "framer-motion";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { motion } from "framer-motion";
 import { JobDetailsSheet } from "@/components/lux/monitoring/JobDetailsSheet";
 import { PainelComEstado } from "@/components/lux/monitoring/PainelComEstado";
 import { DbHealthDashboard } from "@/components/lux/monitoring/DbHealthDashboard";
@@ -73,7 +52,6 @@ import { SlaHistoryCard } from "@/components/lux/monitoring/SlaHistoryCard";
 import { SlaAutoTuneBlockedCard } from "@/components/lux/monitoring/SlaAutoTuneBlockedCard";
 import { SourceComparisonReport } from "@/components/lux/monitoring/SourceComparisonReport";
 
-
 import { RotateCcw } from "lucide-react";
 import { Cookie, Shield, ShieldAlert as ShieldAlertIcon, Timer, LineChart as LineChartIcon, Sparkles, Zap, Globe, Camera, FlaskConical } from "lucide-react";
 
@@ -100,7 +78,6 @@ import { Label } from "@/components/ui/label";
 import type { Tables } from "@/integrations/supabase/types";
 
 type ScrapeJobRow = Tables<"scrape_jobs">;
-
 
 const AutomationMonitoring = () => {
   const [activeTab, setActiveTab] = useState("realtime");
@@ -189,7 +166,6 @@ const AutomationMonitoring = () => {
     },
     onError: (err: Error) => toast({ title: "Erro ao salvar as preferências de alerta", description: err.message, variant: "destructive" }),
   });
-
 
   const handleOpenDetails = (jobId: string) => {
     setSelectedJobId(jobId);
@@ -528,7 +504,6 @@ const AutomationMonitoring = () => {
           <QaHistoryPanel />
         </TabsContent>
 
-
         <TabsContent value="reaper" className="space-y-4">
           <ReaperHistoryPanel />
         </TabsContent>
@@ -539,7 +514,6 @@ const AutomationMonitoring = () => {
           <SlaHistoryCard />
           <SlaAutoTuneBlockedCard />
           <SlaTrendChart />
-
 
         </TabsContent>
 
@@ -554,7 +528,6 @@ const AutomationMonitoring = () => {
         <TabsContent value="automation-status" className="space-y-4">
           <AutomationStatusPanel />
         </TabsContent>
-
 
         <TabsContent value="runs" className="space-y-4">
           <PainelComEstado
@@ -680,8 +653,6 @@ const AutomationMonitoring = () => {
         <TabsContent value="audit">
           <AuditTrailPanel />
         </TabsContent>
-
-
 
         <TabsContent value="database" className="space-y-4">
           <DbHealthDashboard />

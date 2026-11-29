@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Switch } from "@/components/ui/switch";
-import { Search, Users2, AlertTriangle, Loader2, ExternalLink, History, Building2, Globe, Mail, Phone, Sparkles, MapPin, Link2, Copy, CheckCircle2, XCircle, Clock, X, RotateCw, Trash2, Settings2, Bell, Download, Keyboard } from "lucide-react";
+import { Search, Users2, AlertTriangle, Loader2, ExternalLink, History, Building2, Globe, Sparkles, Link2, CheckCircle2, XCircle, Clock, X, RotateCw, Trash2, Settings2, Bell, Download, Keyboard } from "lucide-react";
 import { downloadCSV } from "@/lib/exportCSV";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { filterHistory, formatDurationMs, findRecentDuplicate, buildHistoryCsvRows, type DMHistoryEntry as DMHistoryEntryShared } from "@/components/lux/lusha/historyUtils";
@@ -85,7 +85,6 @@ export const LushaIntelligenceView = () => {
 
   // ── Histórico de buscas por domínio (sincronizado no Supabase) ──
   type DMHistoryEntry = DMHistoryEntryShared;
-
 
   type DMHistoryRow = {
     id: string;
@@ -253,8 +252,6 @@ export const LushaIntelligenceView = () => {
 
   // ── Estado do dialog de confirmação de exclusão ──
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
-
-
 
   // ── Preferências de notificações (persistidas em localStorage) ──
   type NotifPrefs = {
@@ -426,9 +423,6 @@ export const LushaIntelligenceView = () => {
     [queryClient, notifPrefs, clearRepeatTimer],
   );
 
-
-
-
   // ── Filtros do histórico (persistidos em localStorage) ──
   const HISTORY_FILTERS_KEY = "oraculo:historyFilters:v1";
   type PersistedFilters = { q: string; status: "all" | DMHistoryEntry["status"]; from: string; to: string };
@@ -456,7 +450,6 @@ export const LushaIntelligenceView = () => {
       localStorage.setItem(HISTORY_FILTERS_KEY, JSON.stringify({ q: historyQ, status: historyStatus, from: historyFrom, to: historyTo }));
     } catch { /* quota/private mode — silencioso */ }
   }, [historyQ, historyStatus, historyFrom, historyTo]);
-
 
   const filteredHistory = useMemo(
     () => filterHistory(dmHistory, { q: historyQ, status: historyStatus, from: historyFrom, to: historyTo }),
@@ -510,7 +503,6 @@ export const LushaIntelligenceView = () => {
     return () => { clearTimeout(t); clearTimeout(clear); };
   }, [highlightedHistoryId, searchParams, setSearchParams]);
 
-
   const formatDuration = formatDurationMs;
 
   // ── Detecção de duplicidade recente (últimas 24h) — via utilitário testado ──
@@ -530,8 +522,6 @@ export const LushaIntelligenceView = () => {
     downloadCSV(rows, `oraculo-historico-${stamp}.csv`);
     toast({ title: "CSV exportado", description: `${rows.length} linha(s) baixada(s).` });
   }, [filteredHistory]);
-
-
 
   // ── Auto-retry de buscas falhadas (respeita fila + rate-limit) ──
   const [autoRetryEnabled, setAutoRetryEnabled] = useState(false);
@@ -555,7 +545,6 @@ export const LushaIntelligenceView = () => {
     }
     setAutoRetryQueue(failedDomains);
   }, [autoRetryEnabled, dmHistory]);
-
 
   // ── Helpers de normalização e validação ──
   const EXAMPLE_DOMAIN = "natura.com.br";
@@ -636,14 +625,12 @@ export const LushaIntelligenceView = () => {
     return { value, error: null };
   }, [normalizeLinkedinCompanyUrl]);
 
-
   const applyExample = useCallback(() => {
     setDomain(EXAMPLE_DOMAIN);
     setLinkedinCompanyUrl(EXAMPLE_LINKEDIN);
     setDomainError(null);
     setLinkedinError(null);
   }, []);
-
 
   // Sessão mais recente — usada apenas como fallback para `activeSessionId`.
   // O histórico completo (paginado + filtros) vive dentro de `<SessionsPanel />`.
@@ -662,7 +649,6 @@ export const LushaIntelligenceView = () => {
 
   // Contatos da sessão mais recente (ou da última busca)
   const activeSessionId = lastResult?.session_id ?? latestSessions[0]?.id ?? null;
-
 
   const { data: contacts = [], isLoading: loadingContacts } = useQuery({
     queryKey: ["lusha-contacts", activeSessionId],
@@ -942,9 +928,6 @@ export const LushaIntelligenceView = () => {
     return () => clearTimeout(t);
   }, [autoRetryEnabled, autoRetryQueue, dmMutation.isPending, rateLimitCountdown, dmMutation]);
 
-
-
-
   // ── Hidratação: carrega emails/telefones já persistidos em lusha_contacts ──
   useEffect(() => {
     if (!dmResults || dmResults.length === 0) return;
@@ -987,7 +970,6 @@ export const LushaIntelligenceView = () => {
     })();
     return () => { cancelled = true; };
   }, [dmResults]);
-
 
   // ── Tradução de códigos de erro conhecidos do Oráculo para PT-BR ──
   const translateRevealError = useCallback((raw: string | undefined): string => {
@@ -1045,7 +1027,6 @@ export const LushaIntelligenceView = () => {
     }
   }, []);
 
-
   const canSearchDomain = useMemo(() => {
     if (dmMutation.isPending) return false;
     if (rateLimitCountdown != null && rateLimitCountdown > 0) return false;
@@ -1071,7 +1052,6 @@ export const LushaIntelligenceView = () => {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [canSearchDomain, dmMutation]);
-
 
   async function handleReveal(dm: DecisionMaker) {
     if (!dmRequestId) {
@@ -1184,7 +1164,6 @@ export const LushaIntelligenceView = () => {
       });
     }
   }
-
 
   const seniorityBadge = (s: string) => {
     const key = (s || "").toLowerCase();
@@ -1434,8 +1413,6 @@ export const LushaIntelligenceView = () => {
                 </p>
               )}
             </div>
-
-
 
             {/* Aviso de duplicidade recente (últimas 24h) */}
             {recentDuplicate && !dmMutation.isPending && (
@@ -2012,7 +1989,6 @@ export const LushaIntelligenceView = () => {
             </OracleV2ErrorBoundary>
           </TabsContent>
         )}
-
 
         <TabsContent value="results">
           <Card className="border-border/60 bg-card/60 backdrop-blur-sm">

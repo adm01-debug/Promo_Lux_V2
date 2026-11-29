@@ -1,6 +1,5 @@
 import { useEffect, useCallback } from "react";
 import { View } from "@/hooks/useNavigationHistory";
-import { toast } from "sonner";
 
 const SHORTCUT_VIEWS: View[] = [
   "dashboard", "analytics", "icp", "companies", "intent",

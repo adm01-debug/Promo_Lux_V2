@@ -1,7 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Save, X, Loader2, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 interface StickySaveBarProps {
   isVisible: boolean;

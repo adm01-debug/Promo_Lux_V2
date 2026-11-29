@@ -1,5 +1,3 @@
-import { Skeleton } from "@/components/ui/skeleton";
-
 export const StatCardSkeleton = () => (
   <div className="glass rounded-lg p-5 space-y-3">
     <div className="flex items-center justify-between">

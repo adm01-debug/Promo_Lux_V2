@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/hooks/useOrganizations";
-import { supabase } from "@/integrations/supabase/client";
 
 export interface OAuthSnapshot {
   id: string;

@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
@@ -6,29 +6,7 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { supabase } from "@/integrations/supabase/client";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Building2, 
-  Calendar, 
-  FileText, 
-  CheckCircle2, 
-  XCircle, 
-  Clock, 
-  Download, 
-  AlertTriangle, 
-  Play, 
-  Pause, 
-  Trash2,
-  Activity,
-  Zap,
-  Globe,
-  Database,
-  ChevronRight,
-  Info,
-  Search,
-  RotateCcw,
-  Terminal,
-  Filter
-} from "lucide-react";
+import { Building2, FileText, CheckCircle2, XCircle, Clock, Download, AlertTriangle, Play, Pause, Trash2, Activity, Zap, Globe, Database, ChevronRight, Info, Search, RotateCcw, Terminal, Filter } from "lucide-react";
 import { format, differenceInSeconds, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";

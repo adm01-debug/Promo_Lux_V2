@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { validateScrapeJob } from "@/lib/schemas/scrapeJob";
 import { useAuth } from "@/contexts/auth-context";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { MapPin, Plus, Trash2, Download, RefreshCw, Search, Globe, Mail, Clock, CheckCircle2, AlertCircle, Loader2, Zap, Eye, DatabaseIcon, FileDown } from "lucide-react";
+import { MapPin, Plus, Trash2, RefreshCw, Globe, Clock, CheckCircle2, AlertCircle, Loader2, Zap, DatabaseIcon, FileDown } from "lucide-react";
 import { DataError } from "@/components/lux/DataError";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,13 +12,12 @@ import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { gmapsApi, type ScrapeJob } from "@/lib/api/gmaps";
+import { gmapsApi } from "@/lib/api/gmaps";
 import { toast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { PlacesApiNewToggle } from "@/components/lux/PlacesApiNewToggle";
 import { PlacesApiUsageCard } from "@/components/lux/PlacesApiUsageCard";
-
 
 const statusConfig: Record<string, { label: string; color: string; icon: React.ReactNode }> = {
   completed: { label: "Concluído", color: "bg-success/20 text-success border-success/30", icon: <CheckCircle2 className="h-3 w-3" /> },
@@ -263,8 +262,6 @@ export const GmapsScraperView = () => {
         <PlacesApiNewToggle />
         <PlacesApiUsageCard />
       </div>
-
-
 
       {/* Jobs list */}
       <div className="glass rounded-lg overflow-hidden">
