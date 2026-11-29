@@ -9,3 +9,14 @@
 // o mesmo comportamento sem a dependência externa não resolvível.
 // Override ou extensão de test/expect, se algum dia precisar, vai aqui.
 export { test, expect } from "@playwright/test";
+
+/**
+ * O axe deve enxergar a página já assentada: no primeiro instante após o modo
+ * demo, avisos e toasts ainda estão entrando/saindo por animação, e o axe lê o
+ * par de cores de um quadro intermediário (fundo semitransparente sobre a
+ * própria animação), acusando contraste que não existe na tela final.
+ */
+export async function aguardarEstabilizacao(page: import("@playwright/test").Page) {
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(800);
+}

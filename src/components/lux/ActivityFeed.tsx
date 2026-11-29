@@ -64,7 +64,13 @@ export const ActivityFeed = memo(({ onNavigate }: { onNavigate?: (view: string) 
           description="Notificações e eventos aparecerão aqui conforme o sistema operar."
         />
       ) : (
-        <div className="relative max-h-[420px] overflow-y-auto scrollbar-thin">
+        <div
+          className="relative max-h-[420px] overflow-y-auto scrollbar-thin"
+          tabIndex={0}
+          role="log"
+          aria-label="Timeline de atividades"
+          aria-live="polite"
+        >
           {/* Animated vertical timeline line */}
           <motion.div
             initial={{ scaleY: 0 }}

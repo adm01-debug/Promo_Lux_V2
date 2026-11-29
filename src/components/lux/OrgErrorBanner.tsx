@@ -99,7 +99,7 @@ export function OrgErrorBanner() {
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-7 text-[11px]"
+                    className="h-7 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground"
                     onClick={clearOrgErrorBanner}
                   >
                     Dispensar

@@ -1,4 +1,4 @@
-import { test, expect } from "../playwright-fixture";
+import { test, expect, aguardarEstabilizacao } from "../playwright-fixture";
 import { injectAxe, checkA11y } from "axe-playwright";
 import { enterDemoMode } from "./helpers/auth";
 
@@ -18,6 +18,7 @@ test.describe("Acessibilidade (axe-core)", () => {
   });
 
   test("Dashboard não tem violações WCAG 2 A/AA", async ({ page }) => {
+    await aguardarEstabilizacao(page);
     await injectAxe(page);
     await checkA11y(page, undefined, {
       axeOptions: { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] } },
@@ -27,6 +28,7 @@ test.describe("Acessibilidade (axe-core)", () => {
   test("Configurações não tem violações WCAG 2 A/AA", async ({ page }) => {
     await page.getByRole("button", { name: "Configurações" }).click();
     await expect(page.getByRole("heading", { name: "Configurações" })).toBeVisible();
+    await aguardarEstabilizacao(page);
 
     await injectAxe(page);
     await checkA11y(page, undefined, {
