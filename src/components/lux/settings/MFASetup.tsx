@@ -140,7 +140,12 @@ export const MFASetup = () => {
             <Label className="text-[10px] text-muted-foreground uppercase">Código Secreto</Label>
             <div className="flex gap-2">
               <Input value={secret || ""} readOnly className="h-8 text-xs font-mono" />
-              <Button size="icon" variant="outline" className="h-8 w-8" onClick={() => {
+              <Button
+                size="icon"
+                variant="outline"
+                className="h-8 w-8"
+                aria-label={copied ? "Segredo copiado" : "Copiar segredo do autenticador"}
+                onClick={() => {
                 navigator.clipboard.writeText(secret || "");
                 setCopied(true);
                 setTimeout(() => setCopied(false), 2000);
