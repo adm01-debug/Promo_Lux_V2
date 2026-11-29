@@ -79,6 +79,7 @@ import { Cookie, Shield, ShieldAlert as ShieldAlertIcon, Timer, LineChart as Lin
 
 import { useRealtimeScrapeJobs } from "@/hooks/useRealtimeScrapeJobs";
 import { useAuth } from "@/contexts/auth-context";
+import { useCan } from "@/hooks/usePermissions";
 import { 
   DropdownMenu, 
   DropdownMenuContent, 
@@ -103,6 +104,8 @@ type ScrapeJobRow = Tables<"scrape_jobs">;
 
 const AutomationMonitoring = () => {
   const [activeTab, setActiveTab] = useState("realtime");
+  const podeVerAuditoria = useCan("audit_logs", "view");
+  const podeVerIntegracoes = useCan("integrations", "view");
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [periodFilter, setPeriodFilter] = useState<string>("7"); // days
@@ -403,10 +406,12 @@ const AutomationMonitoring = () => {
             <History className="h-4 w-4" />
             Execuções
           </TabsTrigger>
-          <TabsTrigger value="audit" className="gap-2">
-            <ShieldCheck className="h-4 w-4" />
-            Trilha de Auditoria
-          </TabsTrigger>
+          {podeVerAuditoria && (
+            <TabsTrigger value="audit" className="gap-2">
+              <ShieldCheck className="h-4 w-4" />
+              Trilha de Auditoria
+            </TabsTrigger>
+          )}
           <TabsTrigger value="database" className="gap-2">
             <Database className="h-4 w-4" />
             Saúde do Banco
@@ -439,10 +444,12 @@ const AutomationMonitoring = () => {
             <FileText className="h-4 w-4" />
             Auditoria de Execução
           </TabsTrigger>
-          <TabsTrigger value="vault-cookies" className="gap-2">
-            <Cookie className="h-4 w-4" />
-            Cookies do Vault
-          </TabsTrigger>
+          {podeVerIntegracoes && (
+            <TabsTrigger value="vault-cookies" className="gap-2">
+              <Cookie className="h-4 w-4" />
+              Cookies do Vault
+            </TabsTrigger>
+          )}
           <TabsTrigger value="proxies" className="gap-2">
             <Shield className="h-4 w-4" />
             Proxies
