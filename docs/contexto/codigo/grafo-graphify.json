@@ -4,7 +4,7 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "802dca23f514def0248ce4cb84cf47b95a610cbb",
+ "commit_do_grafo": "f841f47d98d6f92b1ef09c500497c1b1d980afce",
  "grafo_atual": true,
  "nos": 8210,
  "arestas": 17692,
@@ -53,7 +53,7 @@
    "id": 1,
    "nome": "lucide-react",
    "nos": 161,
-   "callables": 85,
+   "callables": 86,
    "arquivos": 42,
    "exemplos_arquivos": [
     "package.json",

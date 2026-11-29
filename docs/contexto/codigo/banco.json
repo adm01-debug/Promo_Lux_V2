@@ -13675,6 +13675,7 @@
    },
    "usada_no_front": 3,
    "usada_em_edges": [
+    "admin-list-companies",
     "health",
     "rls-tests"
    ],

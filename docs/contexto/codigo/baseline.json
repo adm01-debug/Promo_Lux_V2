@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "802dca23f514def0248ce4cb84cf47b95a610cbb",
+  "commit": "f841f47d98d6f92b1ef09c500497c1b1d980afce",
   "branch": "main",
-  "data_commit": "2026-11-29T00:55:58-03:00",
+  "data_commit": "2026-11-29T01:06:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f841f47",
+    "data": "2026-11-29",
+    "assunto": "feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)"
+   },
    {
     "sha": "802dca2",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "6a5ff8d",
     "data": "2026-11-28",
     "assunto": "fix(deals): lista de negocios atualiza na organizacao ativa (etapa 110, complemento) (#297)"
-   },
-   {
-    "sha": "20210ac",
-    "data": "2026-11-28",
-    "assunto": "fix(a11y+ci): rotulos de icone, regiao de status e guard de encoding (etapas 252-257) (#288)"
    }
   ],
   "arquivos_mudados_7d": 437,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 239
+    "commits": 240
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1226,
   "arquivos_codigo": 757,
-  "linhas_codigo": 132119,
+  "linhas_codigo": 132133,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -588,7 +588,7 @@
   },
   "src/pages": {
    "arquivos": 11,
-   "linhas": 2280
+   "linhas": 2276
   },
   "src/test": {
    "arquivos": 4,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 145,
-   "linhas": 26561
+   "linhas": 26579
   },
   "tailwind.config.ts": {
    "arquivos": 1,

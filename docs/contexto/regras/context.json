@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "802dca23f514def0248ce4cb84cf47b95a610cbb",
+  "sha": "f841f47d98d6f92b1ef09c500497c1b1d980afce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 03:57 UTC",
+  "generated_at": "2026-11-29 04:06 UTC",
   "files_total": 1247,
   "code_files": 1049,
-  "code_lines": 156055
+  "code_lines": 156069
  },
  "version": "1.3.2",
- "facts_hash": "b0aad2b4d7de16e4",
+ "facts_hash": "fbe864a2ab43810d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -30808,7 +30808,8 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "companies",
-     "organization_members"
+     "organization_members",
+     "organizations"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -34604,7 +34605,7 @@
   {
    "module": "src/pages",
    "files": 11,
-   "lines": 2280,
+   "lines": 2276,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -34705,7 +34706,7 @@
   {
    "module": "supabase/functions",
    "files": 145,
-   "lines": 26561,
+   "lines": 26579,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -35935,6 +35936,7 @@
      "src/hooks/useIpAllowlist.ts",
      "src/hooks/useOrganizations.ts",
      "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
+     "supabase/functions/admin-list-companies/index.ts",
      "supabase/functions/health/index.ts",
      "supabase/functions/rls-tests/_fixtures.ts",
      "supabase/functions/rls-tests/index.ts"
@@ -96813,7 +96815,7 @@
   },
   "src/pages/AdminCompanies.tsx": {
    "path": "src/pages/AdminCompanies.tsx",
-   "lines": 184,
+   "lines": 180,
    "exports": [
     "function AdminCompaniesView"
    ],
@@ -99214,7 +99216,7 @@
   },
   "supabase/functions/admin-list-companies/index.ts": {
    "path": "supabase/functions/admin-list-companies/index.ts",
-   "lines": 113,
+   "lines": 131,
    "tables": [
     {
      "table": "organization_members",
@@ -99222,6 +99224,10 @@
     },
     {
      "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "organizations",
      "op": "select"
     }
    ],
@@ -99241,6 +99247,10 @@
      "organization_id",
      "sector",
      "starred"
+    ],
+    "organizations": [
+     "id",
+     "name"
     ]
    },
    "env": [
@@ -106413,10 +106423,20 @@
   }
  },
  "git": {
-  "sha": "802dca23f514def0248ce4cb84cf47b95a610cbb",
+  "sha": "f841f47d98d6f92b1ef09c500497c1b1d980afce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "f841f47",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)",
+    "files": [
+     "src/pages/AdminCompanies.tsx",
+     "supabase/functions/admin-list-companies/index.ts"
+    ]
+   },
    {
     "sha": "802dca2",
     "date": "2026-11-29",
@@ -106807,17 +106827,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "e7db913",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(dsar): apagamento de titular volta a funcionar (coluna gerada, NOT NULL e trilha) (#279)",
-    "files": [
-     "docs/GAPS-ENTERPRISE.md",
-     "scripts/sql/check-dsar-erasure.sql",
-     "supabase/migrations/20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -106874,6 +106883,14 @@
     2
    ],
    [
+    "src/pages/AdminCompanies.tsx",
+    1
+   ],
+   [
+    "supabase/functions/admin-list-companies/index.ts",
+    1
+   ],
+   [
     "src/components/automation/WorkflowEditor.tsx",
     1
    ],
@@ -106891,14 +106908,6 @@
    ],
    [
     "src/components/lux/CommandPalette.tsx",
-    1
-   ],
-   [
-    "src/components/lux/CompanyFilters.tsx",
-    1
-   ],
-   [
-    "src/components/lux/EditCompanyDialog.tsx",
     1
    ]
   ]
