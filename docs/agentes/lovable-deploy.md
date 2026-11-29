@@ -25,10 +25,10 @@ Ler quando for confirmar um deploy, mexer em env var, domínio ou deploy de edge
   leitura declaradas em `.lovable/mcp/manifest.json` (`list_companies`, `get_company`,
   `list_decision_makers`, `list_scrape_jobs`, `get_dashboard_stats`). Mudou a tool no código → atualize o
   manifesto no mesmo PR.
-- **Armadilha do `build`:** `package.json` define
-  `"build": "vite build && (npm run generate-audit-pdf || echo '...')"`. O `||` engole a falha por desenho:
-  o PDF de auditoria pode nunca ser gerado sem ninguém notar, e `npm run build` continua verde. Se o PDF
-  importa na sua tarefa, rode `npm run generate-audit-pdf` separado (precisa de `bun`) e confira o arquivo.
+- **PDF de auditoria:** `build` é só `vite build` e **não** tenta gerar o PDF. A geração ficou em
+  `npm run generate-audit-pdf` (precisa de `bun`), que falha de forma visível quando está quebrado. Se o
+  PDF importa na sua tarefa, rode esse comando e confira o arquivo em `docs/AUDITORIA_FINAL_LUX_IA.pdf`.
+  Antes isso ficava dentro do `build` atrás de um `|| echo`, então a falha nunca aparecia.
 
 ## Regras de env vars
 
