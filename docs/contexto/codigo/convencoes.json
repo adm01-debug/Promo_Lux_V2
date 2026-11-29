@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (136)",
+   "co-localizado (__tests__) (137)",
    "e2e/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)",
+   "chore: registra etapas 236 e 249 no progresso (#351)",
    "chore: carrega o gerador de PDF sob demanda e remove hook morto na tela de analytics (#349)",
    "chore: fecha etapa 264 no progresso (#348)",
-   "chore: padroniza e trava o formato das mensagens de aviso de organizacao (#347)",
-   "chore: fecha etapas 254 e 258 no progresso (#346)",
-   "fix: corrige violacoes WCAG reais achadas pelo axe (contraste e regiao rolavel) (#345)"
+   "chore: padroniza e trava o formato das mensagens de aviso de organizacao (#347)"
   ]
  },
  "pr_template": null,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ed9f310101480a9b26461a2016a1dcf22ce66a09",
+  "sha": "b096fe4a49de4181cdab6a2c1432839b413fec6a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 05:51 UTC",
-  "files_total": 1250,
-  "code_files": 1052,
-  "code_lines": 156336
+  "generated_at": "2026-11-29 06:06 UTC",
+  "files_total": 1251,
+  "code_files": 1053,
+  "code_lines": 156500
  },
  "version": "1.3.2",
- "facts_hash": "576927abb8557ef5",
+ "facts_hash": "8efbbc88928559af",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -255,7 +255,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 421,
-   ".tsx": 309,
+   ".tsx": 310,
    ".sql": 288,
    ".mjs": 23,
    ".py": 6,
@@ -32892,7 +32892,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 309,
+  "components_count": 310,
   "hooks": [
    {
     "name": "useContacts",
@@ -33925,8 +33925,8 @@
   },
   {
    "module": "src/components",
-   "files": 309,
-   "lines": 53325,
+   "files": 310,
+   "lines": 53489,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -34123,6 +34123,7 @@
     "src/components/lux/view-skeleton-map.tsx",
     "src/components/lux/__tests__/AutomationsList.test.tsx",
     "src/components/lux/__tests__/CampaignsView.test.tsx",
+    "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
     "src/components/lux/__tests__/CompaniesView.test.tsx",
     "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
@@ -34132,8 +34133,7 @@
     "src/components/lux/__tests__/CompanyTable.test.tsx",
     "src/components/lux/__tests__/CompanyTableRow.test.tsx",
     "src/components/lux/__tests__/DashboardView.test.tsx",
-    "src/components/lux/__tests__/DataError.test.tsx",
-    "src/components/lux/__tests__/DealsView.currency.test.tsx"
+    "src/components/lux/__tests__/DataError.test.tsx"
    ]
   },
   {
@@ -36657,9 +36657,11 @@
     "instagram_url",
     "ipc_score",
     "lat",
+    "latitude",
     "linkedin_url",
     "lng",
     "location",
+    "longitude",
     "name",
     "open_hours",
     "organization_id",
@@ -47745,6 +47747,11 @@
     "value": "\"/offline.html\""
    },
    {
+    "file": "src/components/lux/CompaniesMapView.tsx",
+    "name": "MAX_MAP_COMPANIES",
+    "value": "2000"
+   },
+   {
     "file": "src/components/lux/LushaIntelligenceView.tsx",
     "name": "EXAMPLE_DOMAIN",
     "value": "\"natura.com.br\""
@@ -54806,6 +54813,26 @@
    {
     "file": "src/components/lux/__tests__/CampaignsView.test.tsx",
     "name": "oferece criar a primeira campanha quando nao existe nenhuma"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
+    "name": "CompaniesMapView (etapa 236)"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
+    "name": "nao traz raw_data e aplica teto na consulta"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
+    "name": "usa latitude/longitude da raspagem como coordenada"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
+    "name": "mantem no mapa a empresa que so tem lat/lng"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
+    "name": "deixa fora a empresa sem coordenada nenhuma"
    },
    {
     "file": "src/components/lux/__tests__/CompaniesView.test.tsx",
@@ -83848,7 +83875,7 @@
   },
   "src/components/lux/CompaniesMapView.tsx": {
    "path": "src/components/lux/CompaniesMapView.tsx",
-   "lines": 172,
+   "lines": 197,
    "exports": [
     "const CompaniesMapView"
    ],
@@ -83869,15 +83896,22 @@
      "id",
      "ipc_score",
      "lat",
+     "latitude",
      "lng",
      "location",
+     "longitude",
      "name",
      "phone",
-     "raw_data",
      "sector",
      "website"
     ]
    },
+   "params": [
+    {
+     "name": "MAX_MAP_COMPANIES",
+     "value": "2000"
+    }
+   ],
    "temporal": [
     "await new Promise((r) => setTimeout(r, 1100));"
    ]
@@ -85433,6 +85467,24 @@
     "shows campaign card when data loads",
     "le as campanhas escopadas pela organizacao ativa e sem itens na lixeira",
     "oferece criar a primeira campanha quando nao existe nenhuma"
+   ]
+  },
+  "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx": {
+   "path": "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
+   "lines": 139,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ORG",
+     "value": "\"org-teste-mapa\""
+    }
+   ],
+   "tests": [
+    "CompaniesMapView (etapa 236)",
+    "nao traz raw_data e aplica teto na consulta",
+    "usa latitude/longitude da raspagem como coordenada",
+    "mantem no mapa a empresa que so tem lat/lng",
+    "deixa fora a empresa sem coordenada nenhuma"
    ]
   },
   "src/components/lux/__tests__/CompaniesView.test.tsx": {
@@ -106514,10 +106566,29 @@
   }
  },
  "git": {
-  "sha": "ed9f310101480a9b26461a2016a1dcf22ce66a09",
+  "sha": "b096fe4a49de4181cdab6a2c1432839b413fec6a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "b096fe4",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)",
+    "files": [
+     "src/components/lux/CompaniesMapView.tsx",
+     "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx"
+    ]
+   },
+   {
+    "sha": "d99fd6d",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: registra etapas 236 e 249 no progresso (#351)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "ed9f310",
     "date": "2026-11-29",
@@ -106879,36 +106950,12 @@
      "docs/qa/05-PROGRESSO.md",
      "supabase/functions/workflow-engine/index.ts"
     ]
-   },
-   {
-    "sha": "5e9d464",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(raspagem): mostra indicador de carregamento ao enfileirar raspagem paga (etapa 262) (#305)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/monitoring/WebScrapeView.tsx"
-    ]
-   },
-   {
-    "sha": "305e96b",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(interface): confirma exclusao em lote, remove aviso de mapa e varre textos de obra (etapas 263, 265-266) (#304)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/CompaniesView.tsx",
-     "src/components/lux/__tests__/CompaniesView.test.tsx",
-     "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
-     "src/components/lux/monitoring/MonitoringView.tsx",
-     "src/components/lux/settings/RLSDiscoveryView.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
+    11
    ],
    [
     "src/pages/Index.tsx",
@@ -106919,20 +106966,20 @@
     2
    ],
    [
-    "src/components/lux/CompaniesView.tsx",
-    2
-   ],
-   [
     "src/pages/Monitoring.tsx",
-    2
-   ],
-   [
-    "src/components/lux/settings/RLSDiscoveryView.tsx",
     2
    ],
    [
     "src/components/lux/DealsView.tsx",
     2
+   ],
+   [
+    "src/components/lux/CompaniesMapView.tsx",
+    1
+   ],
+   [
+    "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
+    1
    ],
    [
     "src/components/lux/AnalyticsView.tsx",

@@ -754,7 +754,7 @@
     "CompaniesMapView"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 197,
    "dominio": "components/lux",
    "hooks_locais": [
     "useToast"

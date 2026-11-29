@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed9f310101480a9b26461a2016a1dcf22ce66a09",
+  "commit": "b096fe4a49de4181cdab6a2c1432839b413fec6a",
   "branch": "main",
-  "data_commit": "2026-11-29T02:47:06-03:00",
+  "data_commit": "2026-11-29T03:04:36-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "b096fe4",
+    "data": "2026-11-29",
+    "assunto": "perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)"
+   },
+   {
+    "sha": "d99fd6d",
+    "data": "2026-11-29",
+    "assunto": "chore: registra etapas 236 e 249 no progresso (#351)"
+   },
    {
     "sha": "ed9f310",
     "data": "2026-11-29",
@@ -121,27 +131,17 @@
     "sha": "aef0d66",
     "data": "2026-11-28",
     "assunto": "fix(campanhas): campanha concluida nao volta a ativa por um clique (etapa 108) (#296)"
-   },
-   {
-    "sha": "4a96c81",
-    "data": "2026-11-28",
-    "assunto": "feat(deals): exige motivo da perda ao mover negocio para etapa perdida (etapa 107) (#306)"
-   },
-   {
-    "sha": "d2a21f7",
-    "data": "2026-11-28",
-    "assunto": "fix(negocios): impede transicao invalida entre etapas do funil (etapa 106 / G29-2) (#293)"
    }
   ],
-  "arquivos_mudados_7d": 451,
+  "arquivos_mudados_7d": 452,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 243
+    "mudancas": 245
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 248
+    "commits": 250
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1229,
-  "arquivos_codigo": 760,
-  "linhas_codigo": 132400,
+  "arquivos_total": 1230,
+  "arquivos_codigo": 761,
+  "linhas_codigo": 132564,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 183,
+  "testes": 184,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 309,
-   "linhas": 53325
+   "arquivos": 310,
+   "linhas": 53489
   },
   "src/contexts": {
    "arquivos": 10,
