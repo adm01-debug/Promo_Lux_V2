@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f841f47d98d6f92b1ef09c500497c1b1d980afce",
+  "sha": "375cc2638d317bed2aa02cee204277166885e156",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 04:06 UTC",
+  "generated_at": "2026-11-29 04:29 UTC",
   "files_total": 1247,
   "code_files": 1049,
   "code_lines": 156069
@@ -106423,10 +106423,19 @@
   }
  },
  "git": {
-  "sha": "f841f47d98d6f92b1ef09c500497c1b1d980afce",
+  "sha": "375cc2638d317bed2aa02cee204277166885e156",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "375cc26",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "f841f47",
     "date": "2026-11-29",
@@ -106815,15 +106824,6 @@
     "date": "2026-11-28",
     "author": "adm01-debug",
     "subject": "chore(docs): marca a etapa 018 como concluida (mergeada na PR #246) (#281)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "fc1057c",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registra as etapas 058-062 como fechadas (#284)",
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]

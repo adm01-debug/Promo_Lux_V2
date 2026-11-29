@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f841f47d98d6f92b1ef09c500497c1b1d980afce",
+  "commit": "375cc2638d317bed2aa02cee204277166885e156",
   "branch": "main",
-  "data_commit": "2026-11-29T01:06:20-03:00",
+  "data_commit": "2026-11-29T01:16:14-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "375cc26",
+    "data": "2026-11-29",
+    "assunto": "docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)"
+   },
    {
     "sha": "f841f47",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "6170591",
     "data": "2026-11-28",
     "assunto": "feat(pontuacao): recalcular notas de empresas ja pontuadas (etapa 098) (#299)"
-   },
-   {
-    "sha": "6a5ff8d",
-    "data": "2026-11-28",
-    "assunto": "fix(deals): lista de negocios atualiza na organizacao ativa (etapa 110, complemento) (#297)"
    }
   ],
   "arquivos_mudados_7d": 437,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 240
+    "commits": 241
    },
    {
     "autor": "dependabot[bot]",

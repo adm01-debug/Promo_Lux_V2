@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f841f47d98d6f92b1ef09c500497c1b1d980afce` (2026-11-29T01:06:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `375cc2638d317bed2aa02cee204277166885e156` (2026-11-29T01:16:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -261,13 +261,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8210 nós · 17692 arestas · 719 comunidades · grafo do commit `f841f47d`
+- 8210 nós · 17692 arestas · 719 comunidades · grafo do commit `375cc263`
 - comunidades maiores: react (211), lucide-react (161), @tanstack/react-query (103), snapshot.py (102), cn (91), withOrg.ts (89), badge.tsx (81), gerar.mjs (80), LushaIntelligenceView.tsx (77), req (75), generate.py (73), ref_node_fs (73)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (52)
+- docs/qa/05-PROGRESSO.md (53)
 - package.json (22)
 - package-lock.json (20)
 - docs/GAPS-ENTERPRISE.md (12)
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-29 `375cc26` docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)
 - 2026-11-29 `f841f47` feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)
 - 2026-11-29 `802dca2` chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)
 - 2026-11-29 `91fa2bb` docs: justifica o verify_jwt=false de admin-list-companies (etapa 167) (#339)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `49ce25b` feat: falha com mensagem legivel quando faltam variaveis de ambiente (#327)
 - 2026-11-28 `581b6f2` chore: registra etapas 019, 156, 157 e 159 no progresso e bloqueia a 036 (#326)
 - 2026-11-28 `e7a130c` fix: restringe auditoria, cofre de cookies e descoberta de RLS a administradores (#325)
-- 2026-11-28 `aef0d66` fix(campanhas): campanha concluida nao volta a ativa por um clique (etapa 108) (#296)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
