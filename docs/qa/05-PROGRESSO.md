@@ -300,8 +300,8 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **270** — Mostrar o motivo quando uma empresa não pôde ser enriquecida — onda 7 — Média — achados: G20-1
 - [ ] **271** — Revisar o comportamento das telas em tela de celular — onda 7 — Média — achados: G16-6
 - [ ] **272** — Cobrir com teste de interface as telas de celular — onda 7 — Baixa — achados: G16-6
-- [ ] **273** — Atualizar o documento de estado atual com os achados desta auditoria — onda 7 — Média · **APROV** — achados: G24-1
-- [ ] **274** — Corrigir a referência errada ao projeto do banco nas instruções — onda 7 — Média · **APROV** — achados: G24-1, G23-2
+- [x] **273** — Atualizar o documento de estado atual com os achados desta auditoria — onda 7 — Média · **APROV** — achados: G24-1 · 8 divergências do G24-1 corrigidas com evidência: repo público, 21 erros de eslint (não 22, medido), ruleset `27261319` com 3 checks obrigatórios, `ci.yml` legível em 162 linhas, Vite 8.3.8, `pre-commit` usa `node`, 281 migrations, 1.313 testes/143 arquivos; `check-claude-md-integrity` exit 0
+- [x] **274** — Corrigir a referência errada ao projeto do banco nas instruções — onda 7 — Média · **APROV** — achados: G24-1, G23-2 · `config.toml:1` e `mcp/index.ts:220` já apontam para o projeto oficial; `pesfxhlbsjfmlysdkzhr` tem zero ocorrências em `src/`, `supabase/` e `e2e/` — corrigido em 006 e 046
 - [ ] **275** — Documentar o procedimento de volta atrás do deploy — onda 7 — Alta · **APROV** — achados: G22-3
 - [x] **276** — Zerar os 22 erros de lint herdados — onda 7 — Média — achados: G2-2 · **FECHADO 01/12 — PR #338**
 - [x] **277** — Corrigir os quatro avisos de lint restantes — onda 7 — Baixa — achados: G2-2 · **FECHADO 01/12 — PR #338**
