@@ -271,8 +271,8 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **244** — Corrigir a consulta mais lenta apontada pela medição — onda 6 — Média · **APROV** — achados: G19-1
 - [ ] **245** — Corrigir a segunda consulta mais lenta apontada pela medição — onda 6 — Média · **APROV** — achados: G19-1
 - [ ] **246** — Criar índice de busca por texto para a lista de empresas — onda 6 — Média · **APROV** — achados: G19-1
-- [ ] **247** — Reduzir o volume de dados do painel inicial — onda 6 — Média — achados: G19-1
-- [ ] **248** — Evitar consultas em cascata na lista de empresas — onda 6 — Média — achados: G19-1
+- [x] **247** — Reduzir o volume de dados do painel inicial — onda 6 — Média — achados: G19-1 — [x] PR #353: a regra de `manualChunks` que forcava o `recharts` num chunk proprio foi removida (ela quebrava o React em dois e punha 441 kB no preload de toda pagina) e o grafico do painel passou a carregar sob demanda. Preload inicial: 1437 kB -> 1040 kB (-28%), 166 kB -> 114 kB gzip. Medido com build antes/depois. tsc 0, eslint 0, suite 1312/1312.
+- [x] **248** — Evitar consultas em cascata na lista de empresas — onda 6 — Média — achados: G19-1 — [x] PR #352: nao havia consulta por linha (`companies/CompanyTableRow.tsx` tem zero hooks); o volume estava no `select("*")` da lista, que baixava o `raw_data` de toda a base para exibir 12 campos. Agora pede so as 15 colunas usadas. Teste `CompaniesView.colunas.test.tsx` falha com o codigo antigo reinjetado. tsc 0, eslint 0, suite 1313/1313.
 - [x] **249** — Medir o tamanho do pacote do site e reduzir o maior item — onda 6 — Baixa — achados: G19-1 — [x] PR #349: `jspdf`/`autotable`/`html2canvas` passam a ser carregados sob demanda e o hook `useThemeColors` morto saiu; `AnalyticsView` caiu de 489,27 kB para 57,21 kB (-88%), 14,49 kB gzip. tsc 0, eslint 0, suite 1312/1312, build OK. — [x] PR #349: gerador de PDF carregado sob demanda e hook `useThemeColors` morto removido; `AnalyticsView` caiu de 489,27 kB para 57,21 kB (-88%). tsc 0, eslint 0, suite 1312/1312, build OK.
 - [ ] **250** — Medir e registrar o tamanho das maiores tabelas — onda 6 — Média — achados: G19-2
 
