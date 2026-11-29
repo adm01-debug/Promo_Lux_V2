@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: carrega o gerador de PDF sob demanda e remove hook morto na tela de analytics (#349)",
    "chore: fecha etapa 264 no progresso (#348)",
    "chore: padroniza e trava o formato das mensagens de aviso de organizacao (#347)",
    "chore: fecha etapas 254 e 258 no progresso (#346)",
-   "fix: corrige violacoes WCAG reais achadas pelo axe (contraste e regiao rolavel) (#345)",
-   "feat: aviso claro enquanto a organizacao ativa carrega (etapa 258) (#344)"
+   "fix: corrige violacoes WCAG reais achadas pelo axe (contraste e regiao rolavel) (#345)"
   ]
  },
  "pr_template": null,

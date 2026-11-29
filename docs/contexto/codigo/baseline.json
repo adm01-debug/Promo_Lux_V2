@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8af1ec2c671d05143451bf4ad9e0490f88239347",
+  "commit": "ed9f310101480a9b26461a2016a1dcf22ce66a09",
   "branch": "main",
-  "data_commit": "2026-11-29T02:36:01-03:00",
+  "data_commit": "2026-11-29T02:47:06-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ed9f310",
+    "data": "2026-11-29",
+    "assunto": "chore: carrega o gerador de PDF sob demanda e remove hook morto na tela de analytics (#349)"
+   },
    {
     "sha": "8af1ec2",
     "data": "2026-11-29",
@@ -126,18 +131,13 @@
     "sha": "d2a21f7",
     "data": "2026-11-28",
     "assunto": "fix(negocios): impede transicao invalida entre etapas do funil (etapa 106 / G29-2) (#293)"
-   },
-   {
-    "sha": "6a1ae19",
-    "data": "2026-11-28",
-    "assunto": "fix(instagram): coleta vai para a organizacao ativa, nao para a primeira associacao (etapa 114) (#302)"
    }
   ],
   "arquivos_mudados_7d": 451,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 242
+    "mudancas": 243
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 247
+    "commits": 248
    },
    {
     "autor": "dependabot[bot]",

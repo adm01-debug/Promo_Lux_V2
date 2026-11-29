@@ -1224,8 +1224,6 @@
     "useScheduledReports",
     "useState",
     "useSurveys",
-    "useTheme",
-    "useThemeColors",
     "useToast",
     "useToggleSurvey",
     "useUpdateGoal",
@@ -1255,7 +1253,6 @@
     "useSalesGoals",
     "useScheduledReports",
     "useSurveys",
-    "useThemeColors",
     "useToast",
     "useToggleSurvey",
     "useUpdateGoal",
@@ -1300,7 +1297,7 @@
     "CFO",
     "CTO"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 43
   },
   {
    "id": "automations",

@@ -2436,9 +2436,8 @@
     "useTheme"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/lux/AnalyticsView.tsx",
     "src/components/lux/DashboardView.tsx"
    ],
    "coberto_por_testes": 0

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8af1ec2c671d05143451bf4ad9e0490f88239347` (2026-11-29T02:36:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ed9f310101480a9b26461a2016a1dcf22ce66a09` (2026-11-29T02:47:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -261,8 +261,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8219 nós · 17729 arestas · 726 comunidades · grafo do commit `8af1ec2c`
-- comunidades maiores: Monitoring.tsx (222), lucide-react (217), cn (135), react (126), LushaIntelligenceView.tsx (98), gerar.mjs (80), MonitoringView.tsx (77), req (76), generate.py (73), lushaMocks.ts (73), ref_node_fs (71), campaign-dispatch/index.ts (68)
+- 8219 nós · 17725 arestas · 746 comunidades · grafo do commit `ed9f3101`
+- comunidades maiores: react (209), Monitoring.tsx (191), utils.ts (133), cn (119), @tanstack/react-query (116), LushaIntelligenceView.tsx (110), gerar.mjs (80), ref_node_fs (75), oracle-search-decisors/index.ts (69), dependencies (65), req (64), @testing-library/react (63)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-29 `ed9f310` chore: carrega o gerador de PDF sob demanda e remove hook morto na tela de analytics (#349)
 - 2026-11-29 `8af1ec2` chore: fecha etapa 264 no progresso (#348)
 - 2026-11-29 `3daae32` chore: padroniza e trava o formato das mensagens de aviso de organizacao (#347)
 - 2026-11-29 `ea152ce` chore: fecha etapas 254 e 258 no progresso (#346)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `ad331c3` fix: gera o inventario de edges tambem no Windows (etapa 297) (#337)
 - 2026-11-29 `9737fa9` chore: remove os componentes de interface do modelo que nunca foram usados (etapa 295) (#335)
 - 2026-11-29 `5ea0d4b` chore: marca etapas 259, 261, 290, 293 e 294 no progresso e anota bloqueio de 268/269 (#332)
-- 2026-11-28 `5f6f972` chore: tira a geracao do PDF de auditoria do build (etapa 290) (#331)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -143,7 +143,6 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/use-toast.ts",
-   "src/hooks/useThemeColors.ts",
    "src/lib/exportAnalyticsPDF.ts"
   ],
   "src/components/lux/AppBreadcrumbs.tsx": [

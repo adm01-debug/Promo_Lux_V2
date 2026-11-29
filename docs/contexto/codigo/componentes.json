@@ -286,8 +286,7 @@
    "linhas": 169,
    "dominio": "components/lux",
    "hooks_locais": [
-    "useAnalyticsData",
-    "useThemeColors"
+    "useAnalyticsData"
    ],
    "tabelas": [],
    "edges": [],
