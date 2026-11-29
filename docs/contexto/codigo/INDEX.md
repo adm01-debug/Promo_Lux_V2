@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e480a3bf2266a1f7fdcabae0799076576d62ca4b` (2026-11-29T04:03:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f9f6814e513f542063dca2bc61c6d78ef45eaced` (2026-11-29T04:12:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1233 |
 | arquivos_codigo | 764 |
-| linhas_codigo | 132831 |
+| linhas_codigo | 132846 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -261,13 +261,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8238 nós · 17777 arestas · 727 comunidades · grafo do commit `e480a3bf`
+- 8238 nós · 17777 arestas · 727 comunidades · grafo do commit `f9f6814e`
 - comunidades maiores: Monitoring.tsx (151), WorkflowsView.tsx (116), react (110), cn (104), snapshot.py (102), badge.tsx (102), DashboardView.tsx (89), useActiveOrganization (87), DealDetailDrawer.tsx (86), gerar.mjs (84), req (80), ref_node_fs (80)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (58)
+- docs/qa/05-PROGRESSO.md (59)
 - package.json (22)
 - package-lock.json (20)
 - docs/GAPS-ENTERPRISE.md (12)
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-29 `f9f6814` fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)
 - 2026-11-29 `e480a3b` test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)
 - 2026-11-29 `5382c78` chore: registra etapas 247 e 248 no progresso (#354)
 - 2026-11-29 `63247c8` perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `cfd0662` feat: aviso claro enquanto a organizacao ativa carrega (etapa 258) (#344)
 - 2026-11-29 `a8c7f03` fix: botoes so com icone ganham rotulo acessivel (etapa 256) (#343)
 - 2026-11-29 `375cc26` docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)
-- 2026-11-29 `f841f47` feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

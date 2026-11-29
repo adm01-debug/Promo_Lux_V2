@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e480a3bf2266a1f7fdcabae0799076576d62ca4b",
+  "sha": "f9f6814e513f542063dca2bc61c6d78ef45eaced",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 07:04 UTC",
+  "generated_at": "2026-11-29 07:13 UTC",
   "files_total": 1254,
   "code_files": 1056,
-  "code_lines": 156767
+  "code_lines": 156782
  },
  "version": "1.3.2",
- "facts_hash": "89c96d6db1f48792",
+ "facts_hash": "4019305b8df9fefb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -33927,7 +33927,7 @@
   {
    "module": "src/components",
    "files": 312,
-   "lines": 53652,
+   "lines": 53667,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -55099,6 +55099,14 @@
    {
     "file": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
     "name": "CompanyTableRow"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
+    "name": "as duas versoes (desktop e celular) expoem as mesmas acoes acessiveis"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
+    "name": "esconde editar e excluir quando sem permissao, nas duas versoes"
    },
    {
     "file": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
@@ -85702,7 +85710,7 @@
   },
   "src/components/lux/__tests__/CompanyTableRow.test.tsx": {
    "path": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
-   "lines": 108,
+   "lines": 123,
    "is_test": true,
    "tests": [
     "HighlightText",
@@ -85710,6 +85718,8 @@
     "returns plain text when no match",
     "returns plain text for short queries",
     "CompanyTableRow",
+    "as duas versoes (desktop e celular) expoem as mesmas acoes acessiveis",
+    "esconde editar e excluir quando sem permissao, nas duas versoes",
     "renders company name and email",
     "renders IPC score",
     "renders enriched badge",
@@ -106648,10 +106658,21 @@
   }
  },
  "git": {
-  "sha": "e480a3bf2266a1f7fdcabae0799076576d62ca4b",
+  "sha": "f9f6814e513f542063dca2bc61c6d78ef45eaced",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "f9f6814",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/lux/__tests__/CompanyTableRow.test.tsx",
+     "src/components/lux/companies/CompanyTableRow.tsx"
+    ]
+   },
    {
     "sha": "e480a3b",
     "date": "2026-11-29",
@@ -107017,17 +107038,6 @@
      "src/lib/campaigns.ts",
      "supabase/functions/campaign-dispatch/index.ts"
     ]
-   },
-   {
-    "sha": "4a96c81",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat(deals): exige motivo da perda ao mover negocio para etapa perdida (etapa 107) (#306)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/DealsView.tsx",
-     "src/components/lux/deals/LostReasonPromptDialog.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -107040,6 +107050,10 @@
     4
    ],
    [
+    "src/components/lux/companies/CompanyTableRow.tsx",
+    2
+   ],
+   [
     "src/components/lux/CompaniesView.tsx",
     2
    ],
@@ -107050,6 +107064,10 @@
    [
     "src/pages/Monitoring.tsx",
     2
+   ],
+   [
+    "src/components/lux/__tests__/CompanyTableRow.test.tsx",
+    1
    ],
    [
     "e2e/mobile-screens.spec.ts",
@@ -107101,14 +107119,6 @@
    ],
    [
     "playwright-fixture.ts",
-    1
-   ],
-   [
-    "src/components/lux/OrgErrorBanner.tsx",
-    1
-   ],
-   [
-    "src/components/ui/toast.tsx",
     1
    ]
   ]

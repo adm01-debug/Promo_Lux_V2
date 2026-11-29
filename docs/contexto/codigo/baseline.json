@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e480a3bf2266a1f7fdcabae0799076576d62ca4b",
+  "commit": "f9f6814e513f542063dca2bc61c6d78ef45eaced",
   "branch": "main",
-  "data_commit": "2026-11-29T04:03:39-03:00",
+  "data_commit": "2026-11-29T04:12:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f9f6814",
+    "data": "2026-11-29",
+    "assunto": "fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)"
+   },
    {
     "sha": "e480a3b",
     "data": "2026-11-29",
@@ -126,22 +131,17 @@
     "sha": "36a46ad",
     "data": "2026-11-28",
     "assunto": "fix: papel desconhecido nao e mais tratado como administrador (etapa 259) (#330)"
-   },
-   {
-    "sha": "e194e29",
-    "data": "2026-11-28",
-    "assunto": "chore: remove useFeatureFlag.ts e LuxImage.tsx, orfaos de verdade (#328)"
    }
   ],
   "arquivos_mudados_7d": 456,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 250
+    "mudancas": 252
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 254
+    "commits": 255
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1233,
   "arquivos_codigo": 764,
-  "linhas_codigo": 132831,
+  "linhas_codigo": 132846,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -568,7 +568,7 @@
   },
   "src/components": {
    "arquivos": 312,
-   "linhas": 53652
+   "linhas": 53667
   },
   "src/contexts": {
    "arquivos": 10,

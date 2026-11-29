@@ -399,11 +399,11 @@
   {
    "arquivo": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 123,
    "testa": [
     "src/components/lux/companies/CompanyTableRow.tsx"
    ],
-   "casos": 10
+   "casos": 12
   },
   {
    "arquivo": "src/components/lux/__tests__/DashboardView.test.tsx",
