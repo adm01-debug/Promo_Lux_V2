@@ -286,17 +286,17 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [x] **256** — Dar rótulo acessível aos demais botões só com ícone — onda 7 — Baixa — achados: G26-1 **FECHADO 2026-11-28** — quatro botões só com ícone ganharam rótulo acessível (o `title` existente não serve de nome acessível). `companies/CompanyTableRow.tsx` (menu `MoreHorizontal` do celular) → `aria-label` com o nome da empresa; `organizations/WorkspaceSwitcher.tsx:37` → `aria-label` com o workspace ativo; `integrations/ApiKeysPanel.tsx` (revogar/excluir) → `aria-label` com o nome da chave; `CompanyDetailModal.tsx:115` (copiar) → `aria-label` "Copiado"/"Copiar …". Os caminhos citados no plano envelheceram (`CompanyTableRow.tsx` e `ApiKeysPanel.tsx` mudaram de pasta). Prova: tsc 0, eslint 0.
 - [x] **257** — Reduzir o escopo do anúncio automático de mudança de tela — onda 7 — Baixa — achados: G26-1 **FECHADO 2026-11-28** — `src/pages/Index.tsx:207`: o `aria-live="polite"` saiu do `<main>` (que reanunciava a view inteira a cada troca de aba) e virou uma região `sr-only` dedicada com `role="status"`, `aria-live="polite"` e `aria-atomic="true"` no início do `main`, anunciando apenas `currentLabel`. O `main`, o `aria-label` e o atalho de pular para o conteúdo continuam como estavam. Prova: tsc 0, eslint 0.
 - [ ] **258** — Dar aviso claro quando a organização ainda não carregou — onda 7 — Média — achados: G1-1, G1-4
-- [ ] **259** — Esconder o menu de administração até o papel ser conhecido — onda 7 — Média — achados: G1-4
+- [x] **259** — Esconder o menu de administração até o papel ser conhecido — onda 7 — Média — achados: G1-4 ? FECHADO 30/11 ? PR #330
 - [ ] **260** — Validar as variáveis de ambiente do site na inicialização — onda 7 — Média — achados: G34-2
-- [ ] **261** — Unificar a classificação de empresa por nota numa única fonte — onda 7 — Média — achados: G28-2
+- [x] **261** — Unificar a classificação de empresa por nota numa única fonte — onda 7 — Média — achados: G28-2 ? FECHADO 30/11 ? PR #329
 - [x] **262** — Mostrar o estado de carregamento em todas as ações que chamam serviço pago — onda 7 — Média — achados: G16-6, G18-2 - nota: inventario das acoes pagas; WebScrapeView desabilitava sem indicador e foi corrigido (Loader2 + Enfileirando...). Demais (CNPJ, Oracle v2, Revelar, retry, lotes) ja tinham indicador. tsc/eslint rc=0.
 - [x] **263** — Pedir confirmação nas ações destrutivas em lote — onda 7 — Média — achados: G5-3 - nota: CompaniesView pede confirmacao com a contagem via ConfirmProvider; teste cobre o dialogo. tsc/eslint rc=0; vitest 131/131 (1250).
 - [ ] **264** — Padronizar as mensagens de aviso ao usuário — onda 7 — Baixa — achados: G27-2
 - [x] **265** — Remover ou concluir o aviso "em desenvolvimento" do mapa no painel de status — onda 7 — Baixa — achados: G16-4 - nota: aviso removido; card aponta para o mapa real (?view=map). tsc/eslint rc=0; vitest 131/131 (1250 testes).
 - [x] **266** — Varrer a interface por outros textos de obra e marcações de pendência — onda 7 — Baixa — achados: G16-4, G16-6 - nota: varredura em src/ sem texto de obra visivel; marcador TODO do gerador de snippet rotulado. vitest 131/131.
 - [ ] **267** — Mostrar na interface quando um webhook foi desativado por endereço inválido — onda 7 — Média — achados: G17-5
-- [ ] **268** — Mostrar a contagem total ao lado do que está sendo exibido nas listas — onda 7 — Média — achados: G19-1
-- [ ] **269** — Mostrar o progresso das tarefas de raspagem enfileiradas — onda 7 — Média — achados: G16-1
+- [ ] **268** — Mostrar a contagem total ao lado do que está sendo exibido nas listas — onda 7 — Média — achados: G19-1 **BLOQUEADA ? DEPENDE DE 233/235** (pagina??o no servidor n?o existe; contagem sem pagina??o seria descartada)
+- [ ] **269** — Mostrar o progresso das tarefas de raspagem enfileiradas — onda 7 — Média — achados: G16-1 **BLOQUEADA ? DEPENDE DE 233/235** (progresso por p?gina s? faz sentido com pagina??o no servidor)
 - [ ] **270** — Mostrar o motivo quando uma empresa não pôde ser enriquecida — onda 7 — Média — achados: G20-1
 - [ ] **271** — Revisar o comportamento das telas em tela de celular — onda 7 — Média — achados: G16-6
 - [ ] **272** — Cobrir com teste de interface as telas de celular — onda 7 — Baixa — achados: G16-6
@@ -320,11 +320,11 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **287** — Ligar o teste de fumaça de produção ao deploy — onda 8 — Alta · **APROV** — achados: G22-2
 - [ ] **288** — Reavaliar a permissividade da revisão de dependências — onda 8 — Média · **APROV** — achados: G10-1 (B3 da camada de infraestrutura)
 - [ ] **289** — Incluir a verificação de integridade das instruções de agente num portão — onda 8 — Baixa · **APROV** — achados: G24-1
-- [ ] **290** — Remover a tolerância a falha na geração do PDF de auditoria — onda 8 — Baixa — achados: G8-2
+- [x] **290** — Remover a tolerância a falha na geração do PDF de auditoria — onda 8 — Baixa — achados: G8-2 ? FECHADO 30/11 ? PR #331
 - [ ] **291** — Instalar monitoramento de erro no site — onda 8 — Alta · **APROV** — achados: G22-1
 - [ ] **292** — Criar alerta para falha de rotina agendada — onda 8 — Alta · **APROV** — achados: G22-2
-- [ ] **293** — Remover os dois módulos de hook sem nenhum importador — onda 8 — Baixa — achados: G9-1
-- [ ] **294** — Remover os quatro componentes sem referência — onda 8 — Baixa — achados: G25-1
+- [x] **293** — Remover os dois módulos de hook sem nenhum importador — onda 8 — Baixa — achados: G9-1 ? FECHADO 30/11 ? PR #328
+- [x] **294** — Remover os quatro componentes sem referência — onda 8 — Baixa — achados: G25-1 ? FECHADO 30/11 ? PR #328
 - [ ] **295** — Remover os doze componentes de interface do modelo que nunca foram usados — onda 8 — Baixa — achados: G25-1
 - [ ] **296** — Remover as importações não usadas que o lint não pega — onda 8 — Baixa — achados: G25-1
 - [ ] **297** — Regerar o inventário de funções de backend — onda 8 — Baixa — achados: G24-2
