@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3daae32ebd97dbed4e57e628d050c72af753b03a",
+  "commit": "8af1ec2c671d05143451bf4ad9e0490f88239347",
   "branch": "main",
-  "data_commit": "2026-11-29T02:29:29-03:00",
+  "data_commit": "2026-11-29T02:36:01-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "8af1ec2",
+    "data": "2026-11-29",
+    "assunto": "chore: fecha etapa 264 no progresso (#348)"
+   },
    {
     "sha": "3daae32",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "6a1ae19",
     "data": "2026-11-28",
     "assunto": "fix(instagram): coleta vai para a organizacao ativa, nao para a primeira associacao (etapa 114) (#302)"
-   },
-   {
-    "sha": "a394206",
-    "data": "2026-11-28",
-    "assunto": "fix(raspagem): cobra a organizacao ativa no enfileiramento web (etapa 113) (#301)"
    }
   ],
   "arquivos_mudados_7d": 451,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 246
+    "commits": 247
    },
    {
     "autor": "dependabot[bot]",
