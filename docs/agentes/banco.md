@@ -23,18 +23,20 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco aqui é o 
 | Evidência | `supabase/.temp/linked-project.json` · `.env` (`VITE_SUPABASE_PROJECT_ID`) · `.lovable/mcp/manifest.json` (issuer) · `supabase/functions/mcp/index.ts:220` · `docs/estado/03-dados-e-runtime.md` |
 | Ledger de migrations | **não existe** (`supabase_migrations.schema_migrations` ausente) |
 
-### `pesfxhlbsjfmlysdkzhr` — ref divergente cravado no código
+### `pesfxhlbsjfmlysdkzhr` — ref divergente: **já removido do código**
 
-Este ref **não é o projeto vivo** e aparece em três lugares:
+Este ref **não é o projeto vivo** e **não aparece mais em nenhum arquivo** de `src/`, `supabase/` ou `e2e/`
+(varredura de 2026-11-29: zero ocorrências). As três referências que existiam foram corrigidas:
 
-- `supabase/config.toml:1` → `project_id = "pesfxhlbsjfmlysdkzhr"` (o CLI usa isso para `link`/`db push`)
-- `src/hooks/useWebScrape.ts:45` → URL absoluta de `functions/v1/` em produção
-- `e2e/helpers/supabase.ts:18` → `FALLBACK_URL` + `FALLBACK_ANON` dos testes de RLS
+- `supabase/config.toml:1` → hoje `project_id = "pttzwlbidamibjssqiqb"` (projeto oficial).
+- `src/hooks/useWebScrape.ts:45` → hoje usa `import.meta.env.VITE_SUPABASE_URL`, sem URL cravada.
+- `e2e/helpers/supabase.ts:18` → corrigido na etapa 006.
 
-**Consequência:** `supabase link`/`db push` sem `--project-ref` explícito mira o projeto errado, e os E2E
-sem `E2E_SUPABASE_URL`/`VITE_SUPABASE_URL` no ambiente também. A divergência **não está resolvida** — pode
-ser projeto antigo, pode ser um segundo projeto real para o web-scrape. **Não unifique por conta própria:**
-é mudança de alvo de banco, item do dono. Ao rodar qualquer comando de CLI, passe o ref na mão.
+O pacote da função MCP também trazia o projeto de teste e foi corrigido na etapa 046; hoje
+`supabase/functions/mcp/index.ts:220` diz `var projectRef = "pttzwlbidamibjssqiqb"`.
+
+**Consequência:** a divergência **está resolvida**. Se este ref reaparecer em algum arquivo, é regressão —
+pare e chame o dono. Ao rodar `supabase link`/`db push`, passe `--project-ref` explícito como boa prática.
 
 ### Bancos que NÃO são deste projeto (não escrever neles)
 

@@ -300,8 +300,8 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **270** — Mostrar o motivo quando uma empresa não pôde ser enriquecida — onda 7 — Média — achados: G20-1
 - [x] **271** — Revisar o comportamento das telas em tela de celular — onda 7 — Média — achados: G16-6 acessibilidade: botões de ícone da linha passam a ter `aria-label` com o nome da empresa (desktop usava só `title`); divergência desktop×celular coberta por teste de paridade
 - [x] **272** — Cobrir com teste de interface as telas de celular — onda 7 — Baixa — achados: G16-6 · `e2e/mobile-screens.spec.ts`: painel, lista de empresas, menu de ações e ocultação de colunas; revelou `min-w-0` faltando no contêiner principal (rolagem horizontal de 63px no celular), corrigido
-- [ ] **273** — Atualizar o documento de estado atual com os achados desta auditoria — onda 7 — Média · **APROV** — achados: G24-1
-- [ ] **274** — Corrigir a referência errada ao projeto do banco nas instruções — onda 7 — Média · **APROV** — achados: G24-1, G23-2
+- [x] **273** — Atualizar o documento de estado atual com os achados desta auditoria — onda 7 — Média · **APROV** — achados: G24-1
+- [x] **274** — Corrigir a referência errada ao projeto do banco nas instruções — onda 7 — Média · **APROV** — achados: G24-1, G23-2
 - [ ] **275** — Documentar o procedimento de volta atrás do deploy — onda 7 — Alta · **APROV** — achados: G22-3
 - [x] **276** — Zerar os 22 erros de lint herdados — onda 7 — Média — achados: G2-2 · **FECHADO 01/12 — PR #338**
 - [x] **277** — Corrigir os quatro avisos de lint restantes — onda 7 — Baixa — achados: G2-2 · **FECHADO 01/12 — PR #338**
