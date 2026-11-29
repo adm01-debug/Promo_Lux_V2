@@ -16,6 +16,7 @@
  */
 import { useEffect, useState, useCallback, useMemo, useRef, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "@/contexts/auth-context";
 import { setActiveOrgId, ACTIVE_ORG_STORAGE_KEY } from "@/integrations/supabase/withOrg";
 import { useMyOrganizations } from "@/hooks/useOrganizations";
 import { ActiveOrgContext } from "./active-org-context";
@@ -24,7 +25,8 @@ import { ActiveOrgContext } from "./active-org-context";
 type OrgStorageEvent = StorageEvent & { __originTab?: string };
 
 export function ActiveOrgProvider({ children }: { children: ReactNode }) {
-  const { data: orgs } = useMyOrganizations();
+  const { user } = useAuth();
+  const { data: orgs, isPending: orgsPending } = useMyOrganizations();
   const qc = useQueryClient();
   const [activeId, setActiveId] = useState<string | null>(() =>
     typeof window !== "undefined" ? localStorage.getItem(ACTIVE_ORG_STORAGE_KEY) : null
@@ -91,9 +93,14 @@ export function ActiveOrgProvider({ children }: { children: ReactNode }) {
     [orgs, activeId]
   );
 
+  // Etapa 258: enquanto n??o h?? organiza????o aplic??vel, as telas consultam
+  // com `enabled: !!activeOrgId` e ficariam mudas. Este sinal permite avisar
+  // "carregando sua organiza????o" em vez de deixar o usu??rio sem explica????o.
+  const isResolvingOrg = !!user && !activeId && (orgsPending || (orgs ?? []).length > 0);
+
   const value = useMemo(
-    () => ({ activeOrgId: activeId, activeOrg: active, setActive }),
-    [activeId, active, setActive]
+    () => ({ activeOrgId: activeId, activeOrg: active, setActive, isResolvingOrg }),
+    [activeId, active, setActive, isResolvingOrg]
   );
 
   return <ActiveOrgContext.Provider value={value}>{children}</ActiveOrgContext.Provider>;

@@ -6,6 +6,7 @@ import { useSidebarState } from "@/hooks/useSidebarState";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { useFocusMode } from "@/hooks/useFocusMode";
 import { useAuth } from "@/contexts/auth-context";
+import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useDemo } from "@/contexts/demo-context";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { CommandPalette } from "@/components/lux/CommandPalette";
@@ -25,7 +26,7 @@ import { shouldShowDemoNotice } from "@/lib/demoViews";
 import { DemoNotice } from "@/components/lux/DemoNotice";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { Minimize2, Eye, LogIn } from "lucide-react";
+import { Minimize2, Eye, LogIn, Loader2 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 const slideVariants = {
@@ -60,6 +61,7 @@ const Index = () => {
   const { focusMode, toggleFocusMode } = useFocusMode();
   const { user, signOut } = useAuth();
   const { isDemoMode, exitDemo } = useDemo();
+  const { isResolvingOrg } = useActiveOrganization();
   const routerNavigate = useNavigate();
   const { confirmNavigation, showConfirmDialog, handleConfirm, handleCancel } = useUnsavedChanges();
   useRealtimeCompanies();
@@ -199,6 +201,23 @@ const Index = () => {
           <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
             {currentLabel}
           </div>
+          {isResolvingOrg && (
+            <div
+              className="mb-4 flex items-center gap-3 px-4 py-3 rounded-xl glass border border-border/50 bg-secondary/20"
+              role="status"
+              aria-live="polite"
+            >
+              <div className="h-8 w-8 rounded-lg bg-primary/20 flex items-center justify-center">
+                <Loader2 className="h-4 w-4 text-primary animate-spin" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-foreground">Carregando sua organização</p>
+                <p className="text-xs text-muted-foreground">
+                  As telas mostram os dados assim que a organização ativa for definida. Você pode continuar navegando.
+                </p>
+              </div>
+            </div>
+          )}
           {isDemoMode && (
             <motion.div
               initial={{ opacity: 0, y: -12 }}
