@@ -324,7 +324,7 @@
    "hooks_exportados": [
     "useApiKeys"
    ],
-   "linhas": 93,
+   "linhas": 92,
    "dominio": "hooks",
    "tabelas": [
     "api_keys"
@@ -1223,7 +1223,7 @@
    "hooks_exportados": [
     "useICPConfig"
    ],
-   "linhas": 132,
+   "linhas": 131,
    "dominio": "hooks",
    "tabelas": [
     "ipc_config"
@@ -1304,7 +1304,7 @@
    "hooks_exportados": [
     "useKeyboardShortcuts"
    ],
-   "linhas": 77,
+   "linhas": 76,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1571,7 +1571,7 @@
     "useOAuthSandboxSnapshots",
     "useSaveOAuthSnapshot"
    ],
-   "linhas": 142,
+   "linhas": 141,
    "dominio": "hooks",
    "tabelas": [
     "oauth_sandbox_snapshots"

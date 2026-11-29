@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)",
    "docs: justifica o verify_jwt=false de admin-list-companies (etapa 167) (#339)",
    "chore(lint): zera os warnings herdados de App.tsx e SourceComparisonReport (#338)",
    "fix: gera o inventario de edges tambem no Windows (etapa 297) (#337)",
-   "chore: remove os componentes de interface do modelo que nunca foram usados (etapa 295) (#335)",
-   "chore: marca etapas 259, 261, 290, 293 e 294 no progresso e anota bloqueio de 268/269 (#332)"
+   "chore: remove os componentes de interface do modelo que nunca foram usados (etapa 295) (#335)"
   ]
  },
  "pr_template": null,

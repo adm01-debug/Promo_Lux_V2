@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 577,
- "arestas": 1934,
+ "arestas": 1916,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,15 +10,15 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 128
+   "importado_por": 119
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 118
+   "importado_por": 116
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 96
+   "importado_por": 93
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 31
+   "importado_por": 30
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -69,16 +69,16 @@
    "importado_por": 25
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 24
-  },
-  {
    "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 24
   },
   {
    "arquivo": "src/hooks/useOrganizations.ts",
    "importado_por": 24
+  },
+  {
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 23
   },
   {
    "arquivo": "src/components/lux/DataError.tsx",
@@ -121,16 +121,16 @@
    "importado_por": 13
   },
   {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 12
-  },
-  {
    "arquivo": "src/lib/demoData.ts",
    "importado_por": 12
   },
   {
    "arquivo": "src/lib/resilience/scenarios.ts",
    "importado_por": 12
+  },
+  {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 11
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",

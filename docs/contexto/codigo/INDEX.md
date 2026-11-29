@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `91fa2bb1d5a2d4c36ff7efc265238343d2389e96` (2026-11-29T00:51:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `802dca23f514def0248ce4cb84cf47b95a610cbb` (2026-11-29T00:55:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1226 |
 | arquivos_codigo | 757 |
-| linhas_codigo | 132243 |
+| linhas_codigo | 132119 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -261,8 +261,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8210 nós · 17741 arestas · 742 comunidades · grafo do commit `91fa2bb1`
-- comunidades maiores: lucide-react (194), button.tsx (191), cn (150), react (114), JobDetailsSheet.tsx (106), snapshot.py (102), badge.tsx (101), withOrg.ts (100), gerar.mjs (80), ref_node_fs (75), useActiveOrganization (74), client.ts (73)
+- 8210 nós · 17692 arestas · 719 comunidades · grafo do commit `802dca23`
+- comunidades maiores: react (211), lucide-react (161), @tanstack/react-query (103), snapshot.py (102), cn (91), withOrg.ts (89), badge.tsx (81), gerar.mjs (80), LushaIntelligenceView.tsx (77), req (75), generate.py (73), ref_node_fs (73)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -272,9 +272,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (20)
 - docs/GAPS-ENTERPRISE.md (12)
 - scripts/automation.config.json (12)
+- src/pages/Monitoring.tsx (11)
 - supabase/config.toml (11)
 - src/integrations/supabase/types.ts (10)
-- src/pages/Monitoring.tsx (10)
 - supabase/functions/gmaps-proxy/index.ts (10)
 - .github/workflows/db-migrations.yml (9)
 - supabase/functions/public-api/index.ts (9)
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-29 `802dca2` chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)
 - 2026-11-29 `91fa2bb` docs: justifica o verify_jwt=false de admin-list-companies (etapa 167) (#339)
 - 2026-11-29 `81a1b99` chore(lint): zera os warnings herdados de App.tsx e SourceComparisonReport (#338)
 - 2026-11-29 `ad331c3` fix: gera o inventario de edges tambem no Windows (etapa 297) (#337)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `e7a130c` fix: restringe auditoria, cofre de cookies e descoberta de RLS a administradores (#325)
 - 2026-11-28 `aef0d66` fix(campanhas): campanha concluida nao volta a ativa por um clique (etapa 108) (#296)
 - 2026-11-28 `4a96c81` feat(deals): exige motivo da perda ao mover negocio para etapa perdida (etapa 107) (#306)
-- 2026-11-28 `d2a21f7` fix(negocios): impede transicao invalida entre etapas do funil (etapa 106 / G29-2) (#293)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
