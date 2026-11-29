@@ -1857,7 +1857,7 @@
     "useCan",
     "usePermissions"
    ],
-   "linhas": 63,
+   "linhas": 88,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1866,6 +1866,7 @@
     "useActiveOrganization",
     "useAuth",
     "useMemo",
+    "useMyOrganizations",
     "useOrgMembers",
     "useRolePermissions"
    ],
@@ -1886,7 +1887,7 @@
     "src/components/lux/permissions/PermissionGate.tsx",
     "src/pages/Monitoring.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePersistedFilters.ts",

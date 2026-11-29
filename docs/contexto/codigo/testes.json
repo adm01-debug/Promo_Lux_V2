@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 177,
+ "total": 178,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 155
+  "unit": 156
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 130
+   "arquivos": 131
   },
   {
    "padrao": "e2e/",
@@ -907,6 +907,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/hooks/usePermissions.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/__tests__/usePersistedFilters.test.ts",
    "tipo": "unit",
    "linhas": 127,
@@ -1774,6 +1783,7 @@
   "src/hooks/useOAuthSandboxSnapshots.ts": 1,
   "src/hooks/useOnboardingState.ts": 1,
   "src/hooks/useOracleV2.ts": 3,
+  "src/hooks/usePermissions.ts": 1,
   "src/hooks/usePersistedFilters.ts": 1,
   "src/hooks/usePiiRules.ts": 4,
   "src/hooks/useRateLimit.ts": 1,
@@ -1912,7 +1922,6 @@
    "src/hooks/useOrgProxies.ts",
    "src/hooks/useOrgRateLimit.ts",
    "src/hooks/usePartitionAdvisories.ts",
-   "src/hooks/usePermissions.ts",
    "src/hooks/usePlacesApiUsage.ts",
    "src/hooks/useRealtimeJobDetails.ts",
    "src/hooks/useReaperAlerts.ts",

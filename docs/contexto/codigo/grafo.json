@@ -113,11 +113,11 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 13
+   "arquivo": "src/hooks/usePermissions.ts",
+   "importado_por": 14
   },
   {
-   "arquivo": "src/hooks/usePermissions.ts",
+   "arquivo": "src/components/ui/table.tsx",
    "importado_por": 13
   },
   {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e194e2933950e7c457e369f8c485b87f392e2204",
+  "sha": "36a46ad2d00f81fad8d34f62bee90ad06325e8d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 02:25 UTC",
-  "files_total": 1264,
-  "code_files": 1066,
-  "code_lines": 158171
+  "generated_at": "2026-11-29 02:36 UTC",
+  "files_total": 1265,
+  "code_files": 1067,
+  "code_lines": 158285
  },
  "version": "1.3.2",
- "facts_hash": "a617a989842bd56e",
+ "facts_hash": "414e6ac5549f8ca3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,7 +254,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 419,
+   ".ts": 420,
    ".tsx": 325,
    ".sql": 288,
    ".mjs": 23,
@@ -34181,8 +34181,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 116,
-   "lines": 13530,
+   "files": 117,
+   "lines": 13644,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -41321,6 +41321,10 @@
    {
     "file": "src/hooks/usePermissions.ts",
     "text": "* A permissão vem de `public.role_permissions` (editável pelo admin). Enquanto a"
+   },
+   {
+    "file": "src/hooks/usePermissions.ts",
+    "text": "* `papelConhecido` existe porque esse fallback não pode valer antes de sabermos"
    },
    {
     "file": "src/hooks/usePiiRules.ts",
@@ -56530,6 +56534,30 @@
    {
     "file": "src/hooks/__tests__/useOraclePushBitrix.test.ts",
     "name": "aceita resposta com status variados no results[]"
+   },
+   {
+    "file": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
+    "name": "usePermissions - papel desconhecido nao e administrador"
+   },
+   {
+    "file": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
+    "name": "enquanto as organizacoes carregam, nao se declara admin"
+   },
+   {
+    "file": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
+    "name": "se a busca falhou, nao se declara admin"
+   },
+   {
+    "file": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
+    "name": "resolve para admin quando o escopo pessoal e confirmado"
+   },
+   {
+    "file": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
+    "name": "com organizacao ativa e vinculo carregado, usa o papel real"
+   },
+   {
+    "file": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
+    "name": "com organizacao ativa e vinculos ainda carregando, nao se declara admin"
    },
    {
     "file": "src/hooks/__tests__/usePersistedFilters.test.ts",
@@ -92560,7 +92588,7 @@
   },
   "src/hooks/usePermissions.ts": {
    "path": "src/hooks/usePermissions.ts",
-   "lines": 63,
+   "lines": 88,
    "exports": [
     "function usePermissions",
     "function useCan"
@@ -92588,7 +92616,8 @@
     "viewer"
    ],
    "rule_comments": [
-    "* A permissão vem de `public.role_permissions` (editável pelo admin). Enquanto a"
+    "* A permissão vem de `public.role_permissions` (editável pelo admin). Enquanto a",
+    "* `papelConhecido` existe porque esse fallback não pode valer antes de sabermos"
    ],
    "hooks": [
     "usePermissions",
@@ -93897,6 +93926,19 @@
     "envia payload com contact_ids + destino Bitrix opcional",
     "propaga erro da edge (bitrix_open) para onError",
     "aceita resposta com status variados no results[]"
+   ]
+  },
+  "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts": {
+   "path": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
+   "lines": 89,
+   "is_test": true,
+   "tests": [
+    "usePermissions - papel desconhecido nao e administrador",
+    "enquanto as organizacoes carregam, nao se declara admin",
+    "se a busca falhou, nao se declara admin",
+    "resolve para admin quando o escopo pessoal e confirmado",
+    "com organizacao ativa e vinculo carregado, usa o papel real",
+    "com organizacao ativa e vinculos ainda carregando, nao se declara admin"
    ]
   },
   "src/hooks/__tests__/usePersistedFilters.test.ts": {
@@ -106490,10 +106532,20 @@
   }
  },
  "git": {
-  "sha": "e194e2933950e7c457e369f8c485b87f392e2204",
+  "sha": "36a46ad2d00f81fad8d34f62bee90ad06325e8d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "36a46ad",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: papel desconhecido nao e mais tratado como administrador (etapa 259) (#330)",
+    "files": [
+     "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
+     "src/hooks/usePermissions.ts"
+    ]
+   },
    {
     "sha": "e194e29",
     "date": "2026-11-28",
@@ -106848,27 +106900,12 @@
      "supabase/functions/export-scrape-job/index.ts",
      "supabase/migrations/20261126140000_job_exports_bucket.sql"
     ]
-   },
-   {
-    "sha": "594348f",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "infra(functions): detector de function publicada fora do repositorio (#271)",
-    "files": [
-     ".github/workflows/functions-retirement.yml",
-     "scripts/automation.config.json",
-     "scripts/check-functions-orphans.sh"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     17
-   ],
-   [
-    "scripts/automation.config.json",
-    3
    ],
    [
     "src/components/lux/monitoring/AuditTrailPanel.tsx",
@@ -106891,12 +106928,24 @@
     2
    ],
    [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
     "docs/GAPS-ENTERPRISE.md",
     2
    ],
    [
     "src/components/lux/ScrapeResultsView.tsx",
     2
+   ],
+   [
+    "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
+    1
+   ],
+   [
+    "src/hooks/usePermissions.ts",
+    1
    ],
    [
     "src/components/lux/LuxImage.tsx",
@@ -106932,14 +106981,6 @@
    ],
    [
     "src/components/lux/CampaignsView.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/campaigns.test.ts",
-    1
-   ],
-   [
-    "src/lib/campaigns.ts",
     1
    ]
   ]

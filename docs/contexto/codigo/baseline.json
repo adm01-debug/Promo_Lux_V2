@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e194e2933950e7c457e369f8c485b87f392e2204",
+  "commit": "36a46ad2d00f81fad8d34f62bee90ad06325e8d7",
   "branch": "main",
-  "data_commit": "2026-11-28T23:24:07-03:00",
+  "data_commit": "2026-11-28T23:36:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "36a46ad",
+    "data": "2026-11-28",
+    "assunto": "fix: papel desconhecido nao e mais tratado como administrador (etapa 259) (#330)"
+   },
    {
     "sha": "e194e29",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "72c71be",
     "data": "2026-11-26",
     "assunto": "feat(monitoramento): admin ajusta os limiares do alerta do reaper (#277)"
-   },
-   {
-    "sha": "7ea5268",
-    "data": "2026-11-26",
-    "assunto": "feat(monitoramento): tela para os leads coletados no Instagram (#275)"
    }
   ],
   "arquivos_mudados_7d": 390,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 230
+    "commits": 231
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1243,
-  "arquivos_codigo": 774,
-  "linhas_codigo": 134235,
+  "arquivos_total": 1244,
+  "arquivos_codigo": 775,
+  "linhas_codigo": 134349,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 177,
+  "testes": 178,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -571,8 +571,8 @@
    "linhas": 515
   },
   "src/hooks": {
-   "arquivos": 116,
-   "linhas": 13530
+   "arquivos": 117,
+   "linhas": 13644
   },
   "src/integrations": {
    "arquivos": 15,
