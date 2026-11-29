@@ -88,7 +88,7 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   `supabase/migrations/` (o `db-migrations.yml` aplica em produção no push da `main`); `.github/workflows/`,
   segredos, `.env`; deleção de dado, arquitetura ou custo; conflito com PR de outro agente.
 - Conflito: rebase em `main`; `--force-with-lease` só na sua branch.
-- Merge em `main` = **deploy em produção pela Lovable** (`docs/agentes/lovable-deploy.md`): confira e reporte.
+- Merge em `main` = **deploy em produção pela Vercel** (`docs/agentes/lovable-deploy.md`): confira e reporte. Quebrou? `docs/agentes/volta-atras.md`.
 - Hermes/multi-agente: isolamento por worktree é obrigatório — ver `.hermes.md`.
 - Fim: link da PR + estado.
 
