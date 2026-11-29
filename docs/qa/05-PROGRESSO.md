@@ -299,7 +299,7 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **269** — Mostrar o progresso das tarefas de raspagem enfileiradas — onda 7 — Média — achados: G16-1 **BLOQUEADA ? DEPENDE DE 233/235** (progresso por p?gina s? faz sentido com pagina??o no servidor)
 - [ ] **270** — Mostrar o motivo quando uma empresa não pôde ser enriquecida — onda 7 — Média — achados: G20-1
 - [ ] **271** — Revisar o comportamento das telas em tela de celular — onda 7 — Média — achados: G16-6
-- [ ] **272** — Cobrir com teste de interface as telas de celular — onda 7 — Baixa — achados: G16-6
+- [x] **272** — Cobrir com teste de interface as telas de celular — onda 7 — Baixa — achados: G16-6 · `e2e/mobile-screens.spec.ts`: painel, lista de empresas, menu de ações e ocultação de colunas; revelou `min-w-0` faltando no contêiner principal (rolagem horizontal de 63px no celular), corrigido
 - [ ] **273** — Atualizar o documento de estado atual com os achados desta auditoria — onda 7 — Média · **APROV** — achados: G24-1
 - [ ] **274** — Corrigir a referência errada ao projeto do banco nas instruções — onda 7 — Média · **APROV** — achados: G24-1, G23-2
 - [ ] **275** — Documentar o procedimento de volta atrás do deploy — onda 7 — Alta · **APROV** — achados: G22-3
