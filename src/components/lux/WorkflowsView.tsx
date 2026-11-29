@@ -4,9 +4,7 @@ import { ViewSkeleton } from "@/components/lux/ViewSkeleton";
 import { DataError } from "@/components/lux/DataError";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { StepProgress } from "@/components/lux/StepProgress";
-import {
-  Plus, ArrowRight, Globe, Zap, Loader2, MapPin, Database, Filter,
-} from "lucide-react";
+import { Plus, ArrowRight, Globe, Zap, Loader2, Database, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

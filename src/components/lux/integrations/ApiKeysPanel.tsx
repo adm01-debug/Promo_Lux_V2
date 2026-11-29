@@ -10,7 +10,6 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useApiKeys } from "@/hooks/useApiKeys";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
 
 export function ApiKeysPanel() {
   const { data: keys = [], createKey, revokeKey, deleteKey } = useApiKeys();

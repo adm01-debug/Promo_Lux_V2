@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CalendarClock, Plus, Trash2, Loader2, Mail, AlertTriangle, CheckCircle2, Clock } from "lucide-react";
+import { CalendarClock, Plus, Trash2, Loader2, Mail, AlertTriangle, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

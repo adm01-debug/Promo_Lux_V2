@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { motion, useMotionValue, animate, useInView } from "framer-motion";
+import { useMotionValue, animate, useInView } from "framer-motion";
 
 export const AnimatedCounter = ({ value, suffix = "", duration = 1.2 }: { value: number; suffix?: string; duration?: number }) => {
   const ref = useRef<HTMLSpanElement>(null);
