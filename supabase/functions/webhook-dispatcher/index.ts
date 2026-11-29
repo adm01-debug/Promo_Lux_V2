@@ -4,6 +4,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { isTransientFailure, isRateLimited } from "../_shared/retry-classification.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -227,14 +228,22 @@ Deno.serve(async (req) => {
           total_sent: (wh.total_sent ?? 0) + 1, last_triggered_at: new Date().toISOString(),
         }).eq("id", wh.id);
       } else {
-        const isFinal = attempts >= MAX_ATTEMPTS;
+        // 4xx do destino (404 de endereco errado, 401 de segredo trocado) nao
+        // melhora com nova tentativa: vai direto para a fila morta com o motivo.
+        // 5xx, timeout (408), 425 e 429 continuam sendo retentados.
+        const permanente = !isTransientFailure(res.status);
+        const isFinal = permanente || attempts >= MAX_ATTEMPTS;
+        // 429: o destino pediu calma; espera o dobro do backoff normal.
+        const espera = isRateLimited(res.status) ? attempts + 1 : attempts;
         await supabase.from("webhook_deliveries").update({
           status: isFinal ? "failed" : "retrying",
           status_code: res.status,
           response_body: text.slice(0, 2000),
           attempts,
-          next_retry_at: isFinal ? null : nextRetry(attempts).toISOString(),
-          error_message: `HTTP ${res.status}`,
+          next_retry_at: isFinal ? null : nextRetry(espera).toISOString(),
+          error_message: permanente
+            ? `HTTP ${res.status}: o endereco do webhook recusou a entrega (erro definitivo, sem nova tentativa)`
+            : `HTTP ${res.status}`,
         }).eq("id", d.id);
         if (isFinal) {
           await supabase.from("webhooks").update({ total_failed: (wh.total_failed ?? 0) + 1 }).eq("id", wh.id);
