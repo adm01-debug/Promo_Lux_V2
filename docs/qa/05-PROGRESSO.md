@@ -260,7 +260,7 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **233** — Paginar a lista de empresas no servidor — onda 6 — Alta — achados: G19-1
 - [ ] **234** — Definir o teto de linhas por resposta na configuração do banco — onda 6 — Alta · **APROV** — achados: G19-1
 - [ ] **235** — Paginar a lista de contatos no servidor — onda 6 — Média — achados: G19-1
-- [ ] **236** — Parar de trazer o bloco de dados brutos para o mapa — onda 6 — Alta — achados: G19-1
+- [x] **236** — Parar de trazer o bloco de dados brutos para o mapa — onda 6 — Alta — achados: G19-1 — [x] PR #350: `select` sem `raw_data` + `.limit(2000)`; `coordsOf` le `latitude ?? lat` / `longitude ?? lng`, entao a coordenada gravada pela raspagem passa a aparecer (antes o mapa so via `lat/lng`). Teste `CompaniesMapView.consulta.test.tsx` (4 casos; 2 falham com o codigo antigo reinjetado). tsc 0, eslint 0, suite 1312/1312, build OK. — [x] PR #350: `select` sem `raw_data` + `.limit(2000)`; `coordsOf` le `latitude ?? lat` e `longitude ?? lng`, entao passa a aparecer a coordenada que a raspagem grava (antes o mapa so via `lat/lng`). Teste `CompaniesMapView.consulta.test.tsx` (4 casos; 2 falham com o codigo antigo reinjetado). tsc 0, eslint 0, suite 1312/1312, build OK.
 - [ ] **237** — Varrer as consultas que selecionam todas as colunas sem necessidade — onda 6 — Média — achados: G19-1
 - [ ] **238** — Remover os índices duplicados dos registros de execução de automação — onda 6 — Baixa · **APROV** — achados: G19-2
 - [ ] **239** — Remover os cinco índices recriados com nome duplicado — onda 6 — Baixa · **APROV** — achados: G19-2
@@ -273,7 +273,7 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **246** — Criar índice de busca por texto para a lista de empresas — onda 6 — Média · **APROV** — achados: G19-1
 - [ ] **247** — Reduzir o volume de dados do painel inicial — onda 6 — Média — achados: G19-1
 - [ ] **248** — Evitar consultas em cascata na lista de empresas — onda 6 — Média — achados: G19-1
-- [ ] **249** — Medir o tamanho do pacote do site e reduzir o maior item — onda 6 — Baixa — achados: G19-1
+- [x] **249** — Medir o tamanho do pacote do site e reduzir o maior item — onda 6 — Baixa — achados: G19-1 — [x] PR #349: `jspdf`/`autotable`/`html2canvas` passam a ser carregados sob demanda e o hook `useThemeColors` morto saiu; `AnalyticsView` caiu de 489,27 kB para 57,21 kB (-88%), 14,49 kB gzip. tsc 0, eslint 0, suite 1312/1312, build OK. — [x] PR #349: gerador de PDF carregado sob demanda e hook `useThemeColors` morto removido; `AnalyticsView` caiu de 489,27 kB para 57,21 kB (-88%). tsc 0, eslint 0, suite 1312/1312, build OK.
 - [ ] **250** — Medir e registrar o tamanho das maiores tabelas — onda 6 — Média — achados: G19-2
 
 ## Onda 7 — Experiência de uso e consistência
