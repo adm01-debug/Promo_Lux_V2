@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (734)",
+   "TypeScript (736)",
    "SQL (288)",
    "Markdown (88)",
    "JSON (38)",
@@ -840,6 +840,10 @@
     "arquivos": 3
    },
    {
+    "host": "instagram.com",
+    "arquivos": 3
+   },
+   {
     "host": "nominatim.openstreetmap.org",
     "arquivos": 3
    },
@@ -864,11 +868,11 @@
     "arquivos": 2
    },
    {
-    "host": "hikerapi.com",
+    "host": "exemplo.com",
     "arquivos": 2
    },
    {
-    "host": "instagram.com",
+    "host": "hikerapi.com",
     "arquivos": 2
    },
    {
@@ -1025,10 +1029,6 @@
    },
    {
     "host": "example.test",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.com",
     "arquivos": 1
    },
    {

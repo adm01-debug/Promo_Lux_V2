@@ -40,6 +40,7 @@
   "supabase/functions/_shared/__tests__/chaos.stress.test.ts",
   "supabase/functions/_shared/__tests__/chaos.test.ts",
   "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
+  "supabase/functions/_shared/__tests__/company-validation.test.ts",
   "supabase/functions/_shared/__tests__/cron-auth.test.ts",
   "supabase/functions/_shared/__tests__/dns-guard.test.ts",
   "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts",
@@ -71,6 +72,7 @@
   "supabase/functions/_shared/circuit-breaker.ts",
   "supabase/functions/_shared/companies-upsert.ts",
   "supabase/functions/_shared/company-domain.ts",
+  "supabase/functions/_shared/company-validation.ts",
   "supabase/functions/_shared/cookies.ts",
   "supabase/functions/_shared/cron-auth.ts",
   "supabase/functions/_shared/departmentMap.ts",
@@ -1582,7 +1584,7 @@
    "nome": "public-api",
    "entrada": "supabase/functions/public-api/index.ts",
    "arquivos": 1,
-   "linhas": 528,
+   "linhas": 552,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -1610,7 +1612,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "api-rate-limit.ts"
+    "api-rate-limit.ts",
+    "company-validation.ts"
    ],
    "chamada_pelo_front": [
     "src/components/lux/integrations/ApiDocsCard.tsx"

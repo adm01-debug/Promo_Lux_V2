@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f9f6814e513f542063dca2bc61c6d78ef45eaced",
+  "sha": "87001c28d4ddc990a2bbdfdc3b9846927c1c14b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 07:13 UTC",
-  "files_total": 1254,
-  "code_files": 1056,
-  "code_lines": 156782
+  "generated_at": "2026-11-29 07:42 UTC",
+  "files_total": 1256,
+  "code_files": 1058,
+  "code_lines": 156993
  },
  "version": "1.3.2",
- "facts_hash": "4019305b8df9fefb",
+ "facts_hash": "ded75bc84143e4a7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,7 +254,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 422,
+   ".ts": 424,
    ".tsx": 312,
    ".sql": 288,
    ".mjs": 23,
@@ -34709,8 +34709,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 145,
-   "lines": 26582,
+   "files": 147,
+   "lines": 26793,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -34790,6 +34790,7 @@
     "circuit-breaker.ts: checkCircuitBreaker, reportSuccess, reportFailure",
     "companies-upsert.ts: UpsertStrategy, UpsertCompaniesResult, upsertCompanies",
     "company-domain.ts: normalizeDomain, DomainCandidates, ResolvedDomain, resolveCompanyDomain",
+    "company-validation.ts: normalizeCnpj, isValidCnpj, validateCompanyPayload",
     "cookies.ts: ServicoCookie, VaultCookie, CookieVaultUnavailable, CookieNotReady, fetchAllCookies, getCookie",
     "cron-auth.ts: timingSafeEqual, requestToken, isCronAuthorized",
     "departmentMap.ts: DEPT_MAP, SUGGESTED_DEPARTMENTS_PT, DepartmentResolution, resolveDepartments, findPtLabelForEn",
@@ -34818,8 +34819,7 @@
     "tracking-signature.ts: signTrackingParams, verifyTrackingParams",
     "workflow-phases.ts: WORKFLOW_PHASES, WorkflowPhase, declaredPhases, phaseEnabled",
     "scrape-job-machine.ts: ScrapeJobStatus, ScrapeJobStateMachine, canTransitionScrapeJob, getNextScrapeJobStatus",
-    "normalizarCriterios.ts: normalizarCriterios",
-    "scoring.ts: CompanyData, IPCHittingCriteria, calculateIPCScore"
+    "normalizarCriterios.ts: normalizarCriterios"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -34852,6 +34852,7 @@
     "supabase/functions/_shared/circuit-breaker.ts",
     "supabase/functions/_shared/companies-upsert.ts",
     "supabase/functions/_shared/company-domain.ts",
+    "supabase/functions/_shared/company-validation.ts",
     "supabase/functions/_shared/cookies.ts",
     "supabase/functions/_shared/cron-auth.ts",
     "supabase/functions/_shared/departmentMap.ts",
@@ -34887,6 +34888,7 @@
     "supabase/functions/_shared/__tests__/chaos.stress.test.ts",
     "supabase/functions/_shared/__tests__/chaos.test.ts",
     "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
+    "supabase/functions/_shared/__tests__/company-validation.test.ts",
     "supabase/functions/_shared/__tests__/cron-auth.test.ts",
     "supabase/functions/_shared/__tests__/dns-guard.test.ts",
     "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts",
@@ -34918,9 +34920,7 @@
     "supabase/functions/_shared/web-scrape/robots.ts",
     "supabase/functions/admin-list-companies/index.ts",
     "supabase/functions/ai-agent/index.ts",
-    "supabase/functions/auth-rate-limit/index.ts",
-    "supabase/functions/campaign-dispatch/index.ts",
-    "supabase/functions/circuit-breaker-alerts/index.ts"
+    "supabase/functions/auth-rate-limit/index.ts"
    ]
   },
   {
@@ -41612,6 +41612,14 @@
     "text": "Invalidar cache imediatamente: qualquer falha deve forçar próxima"
    },
    {
+    "file": "supabase/functions/_shared/company-validation.ts",
+    "text": "* Etapas 118 e 119 (G20-1): validacao de empresa no lado do servidor."
+   },
+   {
+    "file": "supabase/functions/_shared/company-validation.ts",
+    "text": "function roda em Deno e nao importa de `src/`. Se a regra mudar, mude nos dois."
+   },
+   {
     "file": "supabase/functions/_shared/cookies.ts",
     "text": "Aceita tanto o header completo quanto apenas o valor bruto."
    },
@@ -41926,6 +41934,10 @@
    {
     "file": "supabase/functions/public-api/index.ts",
     "text": "Só os campos de negócio legítimos abaixo passam; tudo mais é descartado"
+   },
+   {
+    "file": "supabase/functions/public-api/index.ts",
+    "text": "Etapas 118 e 119: validacao no servidor. O formulario ja validava, mas a API"
    },
    {
     "file": "supabase/functions/public-api/index.ts",
@@ -53489,6 +53501,18 @@
     "body": "closedCache.delete(serviceName);"
    },
    {
+    "file": "supabase/functions/_shared/company-validation.ts",
+    "name": "calc",
+    "params": "base: string, weights: number[]",
+    "body": "const sum = base .split(\"\") .reduce((acc, d, i) => acc + Number(d) * weights[i], 0); const rest = sum % 11; return rest < 2 ? 0 : 11 - rest;"
+   },
+   {
+    "file": "supabase/functions/_shared/company-validation.ts",
+    "name": "validateCompanyPayload",
+    "params": "body: Record<string, unknown>,",
+    "body": "const erros: string[] = []; const texto = (campo: string): string | null => { const v = body[campo]; if (v === undefined || v === null) return null; return typeof v === \"string\" ? v : null; }; const cnpj = texto(\"cnpj\"); if (cnpj !== null && cnpj.trim() !== \"\" && !isValidCnpj(cnpj)) { erros.push(\"cnpj invalido: envie os 14 digitos de um CNPJ real\"); } const email = texto(\"email\"); if (email !== null && email.trim() !== \"\" && !EMAIL_RE.test(email.trim())) { erros.push(\"email invalido\"); } for (co …"
+   },
+   {
     "file": "supabase/functions/_shared/hiker-client.ts",
     "name": "computeBackoff",
     "params": "attempt: number, baseMs: number, capMs: number, retryAfterMs?: number, rand: (",
@@ -53553,6 +53577,18 @@
     "name": "calc",
     "params": "base: string, weights: number[]",
     "body": "const sum = base.split(\"\").reduce((acc, d, i) => acc + Number(d) * weights[i], 0); const rest = sum % 11; return rest < 2 ? 0 : 11 - rest;"
+   },
+   {
+    "file": "supabase/functions/public-api/index.ts",
+    "name": "validatePayload",
+    "params": "table: AllowedTable, body: Record<string, unknown>",
+    "body": "return table === \"companies\" ? validateCompanyPayload(body) : [];"
+   },
+   {
+    "file": "supabase/functions/public-api/index.ts",
+    "name": "validationError",
+    "params": "erros: string[]",
+    "body": "return new Response( JSON.stringify({ error: \"Payload invalido\", details: erros }), { status: 400, headers: { ...corsHeaders, \"Content-Type\": \"application/json\" } }, );"
    },
    {
     "file": "supabase/functions/qa-ingest-run/index.ts",
@@ -59071,6 +59107,66 @@
    {
     "file": "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
     "name": "upsertCompanies: infere hasPlaceId do proprio lote"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "normalizeCnpj"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "remove pontuacao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "tolera valor nulo vindo de payload JSON"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "isValidCnpj"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "aceita CNPJ real com e sem pontuacao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "recusa digito verificador errado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "recusa sequencia repetida e tamanho errado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "validateCompanyPayload"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "aceita payload parcial sem erro"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "recusa cnpj invalido"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "aceita cnpj valido com pontuacao e cnpj vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "recusa email malformado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "recusa website e linkedin sem http"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "aceita instagram como URL ou @perfil"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "name": "recusa name vazio mas aceita PATCH sem name"
    },
    {
     "file": "supabase/functions/_shared/__tests__/cron-auth.test.ts",
@@ -97899,6 +97995,32 @@
    ],
    "doc": "============================================================================ _shared/company-domain.ts Normalização e resolução do domínio da empresa — chave de casamento entre Lusha e Apollo. Módulo puro, sem dependências, testável fora do Deno. Sem domínio confiável o fallback do Apollo NÃO roda: …"
   },
+  "supabase/functions/_shared/company-validation.ts": {
+   "path": "supabase/functions/_shared/company-validation.ts",
+   "lines": 104,
+   "exports": [
+    "function normalizeCnpj",
+    "function isValidCnpj",
+    "function validateCompanyPayload"
+   ],
+   "rule_comments": [
+    "* Etapas 118 e 119 (G20-1): validacao de empresa no lado do servidor.",
+    "function roda em Deno e nao importa de `src/`. Se a regra mudar, mude nos dois."
+   ],
+   "doc": "Etapas 118 e 119 (G20-1): validacao de empresa no lado do servidor. O front valida CNPJ com digitos verificadores (`src/lib/cnpj.ts`), mas a API publica copiava os campos recebidos sem validar nada. Resultado: `cnpj` com pontuacao entrava no banco e NUNCA casava com `cnpj_enrich_cache`, que exige `^ …",
+   "calc_fns": [
+    {
+     "name": "calc",
+     "params": "base: string, weights: number[]",
+     "body": "const sum = base .split(\"\") .reduce((acc, d, i) => acc + Number(d) * weights[i], 0); const rest = sum % 11; return rest < 2 ? 0 : 11 - rest;"
+    },
+    {
+     "name": "validateCompanyPayload",
+     "params": "body: Record<string, unknown>,",
+     "body": "const erros: string[] = []; const texto = (campo: string): string | null => { const v = body[campo]; if (v === undefined || v === null) return null; return typeof v === \"string\" ? v : null; }; const cnpj = texto(\"cnpj\"); if (cnpj !== null && cnpj.trim() !== \"\" && !isValidCnpj(cnpj)) { erros.push(\"cnpj invalido: envie os 14 digitos de um CNPJ real\"); } const email = texto(\"email\"); if (email !== null && email.trim() !== \"\" && !EMAIL_RE.test(email.trim())) { erros.push(\"email invalido\"); } for (co …"
+    }
+   ]
+  },
   "supabase/functions/_shared/cookies.ts": {
    "path": "supabase/functions/_shared/cookies.ts",
    "lines": 176,
@@ -98786,6 +98908,28 @@
     "upsertCompanies: nao tenta outra chave em erro real (RLS)",
     "upsertCompanies: sem place_id vai direto para org,name,source",
     "upsertCompanies: infere hasPlaceId do proprio lote"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/company-validation.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "normalizeCnpj",
+    "remove pontuacao",
+    "tolera valor nulo vindo de payload JSON",
+    "isValidCnpj",
+    "aceita CNPJ real com e sem pontuacao",
+    "recusa digito verificador errado",
+    "recusa sequencia repetida e tamanho errado",
+    "validateCompanyPayload",
+    "aceita payload parcial sem erro",
+    "recusa cnpj invalido",
+    "aceita cnpj valido com pontuacao e cnpj vazio",
+    "recusa email malformado",
+    "recusa website e linkedin sem http",
+    "aceita instagram como URL ou @perfil",
+    "recusa name vazio mas aceita PATCH sem name"
    ]
   },
   "supabase/functions/_shared/__tests__/cron-auth.test.ts": {
@@ -103049,7 +103193,7 @@
   },
   "supabase/functions/public-api/index.ts": {
    "path": "supabase/functions/public-api/index.ts",
-   "lines": 528,
+   "lines": 552,
    "tables": [
     {
      "table": "api_keys",
@@ -103090,12 +103234,25 @@
     "GET    /events?limit=&after=&table=&action=  (Zapier polling trigger)",
     "Limite de requisições por API key por hora (janela fixa, server-side)",
     "Só os campos de negócio legítimos abaixo passam; tudo mais é descartado",
+    "Etapas 118 e 119: validacao no servidor. O formulario ja validava, mas a API",
     "Autentica a API key e devolve metadados + decisao de rate limit em UM",
     "historico logo abaixo - min(Number(limit ?? 50), 200) e max(Number(offset",
     "(?limit=abc, ?limit=0, ?limit=-5) cai no caminho antigo, para nao trocar o",
     "Rate limit server-side por API key (janela fixa de 1h, RPC atômica)"
    ],
    "doc": "Public REST API authenticated via X-API-Key header Endpoints: GET /me (returns current API key info) GET /companies?limit=&offset= POST /companies (write scope) GET /companies/:id PATCH /companies/:id (write scope) DELETE /companies/:id (write scope)",
+   "calc_fns": [
+    {
+     "name": "validatePayload",
+     "params": "table: AllowedTable, body: Record<string, unknown>",
+     "body": "return table === \"companies\" ? validateCompanyPayload(body) : [];"
+    },
+    {
+     "name": "validationError",
+     "params": "erros: string[]",
+     "body": "return new Response( JSON.stringify({ error: \"Payload invalido\", details: erros }), { status: 400, headers: { ...corsHeaders, \"Content-Type\": \"application/json\" } }, );"
+    }
+   ],
    "uses_service_role": true
   },
   "supabase/functions/purge-soft-deleted/index.ts": {
@@ -106658,10 +106815,21 @@
   }
  },
  "git": {
-  "sha": "f9f6814e513f542063dca2bc61c6d78ef45eaced",
+  "sha": "87001c28d4ddc990a2bbdfdc3b9846927c1c14b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "87001c2",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)",
+    "files": [
+     "supabase/functions/_shared/__tests__/company-validation.test.ts",
+     "supabase/functions/_shared/company-validation.ts",
+     "supabase/functions/public-api/index.ts"
+    ]
+   },
    {
     "sha": "f9f6814",
     "date": "2026-11-29",
@@ -107026,18 +107194,6 @@
      "src/components/lux/settings/RLSDiscoveryView.tsx",
      "src/pages/Monitoring.tsx"
     ]
-   },
-   {
-    "sha": "aef0d66",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(campanhas): campanha concluida nao volta a ativa por um clique (etapa 108) (#296)",
-    "files": [
-     "src/components/lux/CampaignsView.tsx",
-     "src/lib/__tests__/campaigns.test.ts",
-     "src/lib/campaigns.ts",
-     "supabase/functions/campaign-dispatch/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -107064,6 +107220,18 @@
    [
     "src/pages/Monitoring.tsx",
     2
+   ],
+   [
+    "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/company-validation.ts",
+    1
+   ],
+   [
+    "supabase/functions/public-api/index.ts",
+    1
    ],
    [
     "src/components/lux/__tests__/CompanyTableRow.test.tsx",
@@ -107107,18 +107275,6 @@
    ],
    [
     "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
-    1
-   ],
-   [
-    "src/lib/orgErrorHandler.ts",
-    1
-   ],
-   [
-    "e2e/accessibility.spec.ts",
-    1
-   ],
-   [
-    "playwright-fixture.ts",
     1
    ]
   ]

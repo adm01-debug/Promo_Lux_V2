@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (138)",
+   "co-localizado (__tests__) (139)",
    "e2e/ (20)",
    "co-localizado (*.test) (16)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)",
    "fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)",
    "test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)",
    "chore: registra etapas 247 e 248 no progresso (#354)",
-   "perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)",
-   "perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)"
+   "perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)"
   ]
  },
  "pr_template": null,

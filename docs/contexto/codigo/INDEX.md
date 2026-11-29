@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f9f6814e513f542063dca2bc61c6d78ef45eaced` (2026-11-29T04:12:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `87001c28d4ddc990a2bbdfdc3b9846927c1c14b4` (2026-11-29T04:41:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (734), SQL (288), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (6)
+- linguagens: TypeScript (736), SQL (288), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1233 |
-| arquivos_codigo | 764 |
-| linhas_codigo | 132846 |
+| arquivos_total | 1235 |
+| arquivos_codigo | 766 |
+| linhas_codigo | 133057 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 121 |
 | migrations | 281 |
 | cron_jobs | 44 |
-| testes | 186 |
+| testes | 187 |
 | workflows | 11 |
 | scripts | 63 |
 | docs_md | 88 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (239), src/pages (11), src/contexts (3)
 - hooks: src/hooks (91), src/contexts (3), src/components (1)
 - servicos_logica: src/lib (45), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (138), e2e/ (20), co-localizado (*.test) (16)
+- testes: co-localizado (__tests__) (139), e2e/ (20), co-localizado (*.test) (16)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (6), scripts/maintenance (4), scripts/ci (3)
@@ -233,7 +233,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, react-query, zod
-- hosts mais citados: promo-lux-v2.vercel.app, linkedin.com, ai.gateway.lovable.dev, graph.microsoft.com, login.microsoftonline.com, oauth2.googleapis.com, supabase.atomicabr.com.br, br.linkedin.com, empresa.com, gmaps.atomicabr.com.br, www.linkedin.com, connector-gateway.lovable.dev, gmail.googleapis.com, nominatim.openstreetmap.org, x.com
+- hosts mais citados: promo-lux-v2.vercel.app, linkedin.com, ai.gateway.lovable.dev, graph.microsoft.com, login.microsoftonline.com, oauth2.googleapis.com, supabase.atomicabr.com.br, br.linkedin.com, empresa.com, gmaps.atomicabr.com.br, www.linkedin.com, connector-gateway.lovable.dev, gmail.googleapis.com, instagram.com, nominatim.openstreetmap.org
 - webhooks recebidos: admin-list-companies, campaign-dispatch, circuit-breaker-alerts, dlq-alerts, email-oauth-callback, email-poll-replies, gmaps-proxy, hubspot-sync, mcp, mcp-query, pg-net-watchdog, prune-job-exports, public-api, purge-soft-deleted, qa-ingest-run, reaper-alerts, retry-policy-tuner, scim, scrape-queue-worker, send-scheduled-reports, sla-alerts, sla-auto-tune, track-click, track-open, vault-cookie-health, web-scrape-worker
 - env de integração (só nomes): APIFY_API_KEY, APIFY_TOKEN, APOLLO_API_KEY, BITRIX_WEBHOOK_BASE, BRIGHTDATA_API_TOKEN, CNPJA_API_KEY, GMAPS_OMKAR_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, HIKER_API_KEY, LOVABLE_API_KEY, LUSHA_API_KEY, MCP_SECRET, MS_OAUTH_CLIENT_ID, MS_OAUTH_CLIENT_SECRET, QA_INGEST_TOKEN, TRACKING_SIGNING_SECRET
 
@@ -261,8 +261,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8238 nós · 17777 arestas · 727 comunidades · grafo do commit `f9f6814e`
-- comunidades maiores: Monitoring.tsx (151), WorkflowsView.tsx (116), react (110), cn (104), snapshot.py (102), badge.tsx (102), DashboardView.tsx (89), useActiveOrganization (87), DealDetailDrawer.tsx (86), gerar.mjs (84), req (80), ref_node_fs (80)
+- 8246 nós · 17796 arestas · 740 comunidades · grafo do commit `87001c28`
+- comunidades maiores: lucide-react (231), react (201), @tanstack/react-query (154), cn (124), JobDetailsSheet.tsx (105), LushaIntelligenceView.tsx (88), gerar.mjs (84), ref_node_fs (75), vitest (70), withOrg.ts (68), campaign-dispatch/index.ts (66), OrganizationsView.tsx (66)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -276,8 +276,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/config.toml (11)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/gmaps-proxy/index.ts (10)
+- supabase/functions/public-api/index.ts (10)
 - .github/workflows/db-migrations.yml (9)
-- supabase/functions/public-api/index.ts (9)
 - AGENTS.md (8)
 - .github/workflows/ci.yml (7)
 - src/integrations/supabase/withOrg.ts (7)
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-29 `87001c2` feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)
 - 2026-11-29 `f9f6814` fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)
 - 2026-11-29 `e480a3b` test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)
 - 2026-11-29 `5382c78` chore: registra etapas 247 e 248 no progresso (#354)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `5d5e382` fix: corrige violacoes WCAG reais achadas pelo axe (contraste e regiao rolavel) (#345)
 - 2026-11-29 `cfd0662` feat: aviso claro enquanto a organizacao ativa carrega (etapa 258) (#344)
 - 2026-11-29 `a8c7f03` fix: botoes so com icone ganham rotulo acessivel (etapa 256) (#343)
-- 2026-11-29 `375cc26` docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

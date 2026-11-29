@@ -2684,7 +2684,8 @@
    "supabase/functions/prune-job-exports/regras.ts"
   ],
   "supabase/functions/public-api/index.ts": [
-   "supabase/functions/_shared/api-rate-limit.ts"
+   "supabase/functions/_shared/api-rate-limit.ts",
+   "supabase/functions/_shared/company-validation.ts"
   ],
   "supabase/functions/purge-soft-deleted/index.ts": [
    "supabase/functions/_shared/cron-auth.ts"

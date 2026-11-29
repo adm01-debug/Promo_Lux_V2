@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9f6814e513f542063dca2bc61c6d78ef45eaced",
+  "commit": "87001c28d4ddc990a2bbdfdc3b9846927c1c14b4",
   "branch": "main",
-  "data_commit": "2026-11-29T04:12:25-03:00",
+  "data_commit": "2026-11-29T04:41:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "87001c2",
+    "data": "2026-11-29",
+    "assunto": "feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)"
+   },
    {
     "sha": "f9f6814",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "25743c4",
     "data": "2026-11-28",
     "assunto": "feat: fonte unica para a classificacao de empresa por nota (etapa 261) (#329)"
-   },
-   {
-    "sha": "36a46ad",
-    "data": "2026-11-28",
-    "assunto": "fix: papel desconhecido nao e mais tratado como administrador (etapa 259) (#330)"
    }
   ],
-  "arquivos_mudados_7d": 456,
+  "arquivos_mudados_7d": 458,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 34
+    "mudancas": 36
    },
    {
     "pasta": "src/integrations/supabase",
@@ -188,11 +188,11 @@
     "mudancas": 11
    },
    {
-    "pasta": ".github/workflows/db-migrations.yml",
-    "mudancas": 9
+    "pasta": "supabase/functions/public-api",
+    "mudancas": 10
    },
    {
-    "pasta": "supabase/functions/public-api",
+    "pasta": ".github/workflows/db-migrations.yml",
     "mudancas": 9
    }
   ],
@@ -234,11 +234,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 9
+    "arquivo": "supabase/functions/public-api/index.ts",
+    "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/public-api/index.ts",
+    "arquivo": ".github/workflows/db-migrations.yml",
     "mudancas": 9
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 255
+    "commits": 256
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1233,
-  "arquivos_codigo": 764,
-  "linhas_codigo": 132846,
+  "arquivos_total": 1235,
+  "arquivos_codigo": 766,
+  "linhas_codigo": 133057,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 186,
+  "testes": 187,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -603,8 +603,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 145,
-   "linhas": 26582
+   "arquivos": 147,
+   "linhas": 26793
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -701,6 +701,10 @@
    "linhas": 578
   },
   {
+   "arquivo": "supabase/functions/public-api/index.ts",
+   "linhas": 552
+  },
+  {
    "arquivo": "src/components/lux/ScrapeResultsView.tsx",
    "linhas": 547
   },
@@ -714,10 +718,6 @@
   },
   {
    "arquivo": "src/components/lux/OrganizationsView.tsx",
-   "linhas": 541
-  },
-  {
-   "arquivo": "src/components/lux/settings/RLSVerificationPanel.tsx",
    "linhas": 541
   }
  ],

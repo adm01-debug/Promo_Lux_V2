@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 186,
+ "total": 187,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 163
+  "unit": 164
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 138
+   "arquivos": 139
   },
   {
    "padrao": "e2e/",
@@ -1515,6 +1515,15 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/company-validation.test.ts",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [
+    "supabase/functions/_shared/company-validation.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/cron-auth.test.ts",
    "tipo": "unit",
    "linhas": 81,
@@ -1919,6 +1928,7 @@
   "supabase/functions/_shared/bitrix-client.ts": 1,
   "supabase/functions/_shared/companies-upsert.ts": 1,
   "supabase/functions/_shared/company-domain.ts": 1,
+  "supabase/functions/_shared/company-validation.ts": 1,
   "supabase/functions/_shared/cron-auth.ts": 1,
   "supabase/functions/_shared/dns-guard.ts": 1,
   "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": 1,

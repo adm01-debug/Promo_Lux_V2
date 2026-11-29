@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9f6814e51` · branch `main` · 2026-11-29 07:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `87001c28d4` · branch `main` · 2026-11-29 07:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1640,6 +1640,14 @@ _nenhum item encontrado_
   ```
   closedCache.delete(serviceName);
   ```
+- **calc(base: string, weights: number[])** — `supabase/functions/_shared/company-validation.ts`
+  ```
+  const sum = base .split("") .reduce((acc, d, i) => acc + Number(d) * weights[i], 0); const rest = sum % 11; return rest < 2 ? 0 : 11 - rest;
+  ```
+- **validateCompanyPayload(body: Record<string, unknown>,)** — `supabase/functions/_shared/company-validation.ts`
+  ```
+  const erros: string[] = []; const texto = (campo: string): string | null => { const v = body[campo]; if (v === undefined || v === null) return null; return typeof v === "string" ? v : null; }; const cnpj = texto("cnpj"); if (cnpj !== null && cnpj.trim() !== "" && !isValidCnpj(cnpj)) { erros.push("cnpj invalido: envie os 14 digitos de um CNPJ real"); } const email = texto("email"); if (email !== null && email.trim() !== "" && !EMAIL_RE.test(email.trim())) { erros.push("email invalido"); } for (co …
+  ```
 - **computeBackoff(attempt: number, baseMs: number, capMs: number, retryAfterMs?: number, rand: ()** — `supabase/functions/_shared/hiker-client.ts`
   ```
   number = Math.random,
@@ -1683,6 +1691,14 @@ _nenhum item encontrado_
 - **calc(base: string, weights: number[])** — `supabase/functions/cnpj-enrich/index.ts`
   ```
   const sum = base.split("").reduce((acc, d, i) => acc + Number(d) * weights[i], 0); const rest = sum % 11; return rest < 2 ? 0 : 11 - rest;
+  ```
+- **validatePayload(table: AllowedTable, body: Record<string, unknown>)** — `supabase/functions/public-api/index.ts`
+  ```
+  return table === "companies" ? validateCompanyPayload(body) : [];
+  ```
+- **validationError(erros: string[])** — `supabase/functions/public-api/index.ts`
+  ```
+  return new Response( JSON.stringify({ error: "Payload invalido", details: erros }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }, );
   ```
 - **validate(p: unknown)** — `supabase/functions/qa-ingest-run/index.ts`
   ```
@@ -2395,7 +2411,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1548 testes em 170 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1563 testes em 171 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2421,6 +2437,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useReaperAlertSettings.test.ts` | 15 | validarAjustesReaper · aceita os valores padrão e valores no limite das faixas · recusa execuções consecutivas fora de 1–20 · recusa tarefas mortas negativas e aceita zero … |
 | `src/lib/lusha/__tests__/departmentMap.test.ts` | 15 | departmentMap — fonte de verdade compartilhada · congela DEPT_MAP e sugestões (imutabilidade) · mantém pelo menos 12 sugestões PT sem duplicatas · mapeia todas as sugestões PT canônicas para um enum EN válido … |
 | `supabase/functions/_shared/__tests__/bitrix-client.test.ts` | 15 | resolveDeptEnum · resolve Compras · resolve Marketing · resolve Recursos Humanos … |
+| `supabase/functions/_shared/__tests__/company-validation.test.ts` | 15 | normalizeCnpj · remove pontuacao · tolera valor nulo vindo de payload JSON · isValidCnpj … |
 | `supabase/functions/_shared/__tests__/cron-auth.test.ts` | 15 | timingSafeEqual · compara conteudo, nao referencia · rejeita tamanhos diferentes · requestToken … |
 | `src/components/lux/__tests__/CompanyTableRow.test.tsx` | 14 | HighlightText · highlights matching text · returns plain text when no match · returns plain text for short queries … |
 | `src/components/lux/lusha/SessionsPanel.test.tsx` | 14 | SessionsPanel (R36 server-side) · estado vazio original quando o backend retorna zero sem filtros · renderiza uma linha por sessão retornada pelo servidor · mostra badge  … |
@@ -2766,6 +2783,8 @@ _nenhum item encontrado_
 | * true quando o fallback deve ser desligado nesta execução (401/403) */ | `supabase/functions/_shared/apollo-client.ts` |
 | Cache local por-isolate SOMENTE do fast-path (state === "closed"). | `supabase/functions/_shared/circuit-breaker.ts` |
 | Invalidar cache imediatamente: qualquer falha deve forçar próxima | `supabase/functions/_shared/circuit-breaker.ts` |
+| * Etapas 118 e 119 (G20-1): validacao de empresa no lado do servidor. | `supabase/functions/_shared/company-validation.ts` |
+| function roda em Deno e nao importa de `src/`. Se a regra mudar, mude nos dois. | `supabase/functions/_shared/company-validation.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
 | o gate apenas libera a execução, e todas as operações internas usam o client | `supabase/functions/_shared/cron-auth.ts` |
 | caminho relativo. NÃO adicionar deps externas aqui — deve permanecer puro. | `supabase/functions/_shared/departmentMap.ts` |
@@ -2845,6 +2864,7 @@ _nenhum item encontrado_
 | GET    /events?limit=&after=&table=&action=  (Zapier polling trigger) | `supabase/functions/public-api/index.ts` |
 | Limite de requisições por API key por hora (janela fixa, server-side) | `supabase/functions/public-api/index.ts` |
 | Só os campos de negócio legítimos abaixo passam; tudo mais é descartado | `supabase/functions/public-api/index.ts` |
+| Etapas 118 e 119: validacao no servidor. O formulario ja validava, mas a API | `supabase/functions/public-api/index.ts` |
 | Autentica a API key e devolve metadados + decisao de rate limit em UM | `supabase/functions/public-api/index.ts` |
 | historico logo abaixo - min(Number(limit ?? 50), 200) e max(Number(offset | `supabase/functions/public-api/index.ts` |
 | (?limit=abc, ?limit=0, ?limit=-5) cai no caminho antigo, para nao trocar o | `supabase/functions/public-api/index.ts` |
