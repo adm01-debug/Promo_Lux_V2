@@ -117,9 +117,9 @@
 - [x] **099** — Definir um único limite de "lead qualificado" e colocá-lo num só lugar — onda 3 — Alta · **APROV** — achados: G28-2
 - [ ] **100** — Gravar a data de fechamento quando o negócio entra em etapa de ganho ou perda — onda 3 — Crítica · **APROV** — achados: G29-1
 - [ ] **101** — Preencher a data de fechamento dos negócios já fechados — onda 3 — Alta · **APROV** — achados: G29-1
-- [ ] **102** — Confirmar que o ranking de vendedores passou a mostrar dados — onda 3 — Média — achados: G29-1
-- [ ] **103** — Confirmar que o acompanhamento de metas passou a mostrar progresso — onda 3 — Média — achados: G29-1
-- [ ] **104** — Confirmar que a sugestão de próxima ação passou a aparecer — onda 3 — Média — achados: G29-1
+- [x] **102** — Confirmar que o ranking de vendedores passou a mostrar dados — onda 3 — Média — achados: G29-1
+- [x] **103** — Confirmar que o acompanhamento de metas passou a mostrar progresso — onda 3 — Média — achados: G29-1
+- [x] **104** — Confirmar que a sugestão de próxima ação passou a aparecer — onda 3 — Média — achados: G29-1
 - [ ] **105** — Confirmar que a previsão de fechamento passou a funcionar — onda 3 — Média — achados: G29-1
 - [x] **106** — Impedir transição inválida entre etapas do funil — onda 3 — Alta · **APROV** — achados: G29-2 · **FECHADO 2026-11-28** — regra única em src/lib/deal-stages.ts (checkStageTransition), aplicada nos **dois** caminhos de movimentação do front (DealsView.tsx:70-74 arrastar e DealDetailDrawer.tsx:96 select) e repetida no banco (20261128220000_deals_transicao_etapa_valida.sql, gatilho 	rg_deals_a_valida_transicao_etapa) para cobrir API pública e motor de fluxos. Permissiva por desenho: mover entre etapas abertas continua livre (voltar etapa é legítimo); bloqueia sair de etapa fechada e trocar ganho↔perdido direto, com mensagem clara no toast. Nome do gatilho escolhido para rodar depois de 	rg_deals_set_closed_at (ordem alfabética dos BEFORE). Prova em Postgres 16 com as etapas 100 e 106 juntas: 7/7 — aberta→aberta permitido; aberta→ganho permitido e closed_at preenchido; ganho→aberta recusado (
 egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusado; mesma etapa inócuo; update de outro campo em negócio fechado permitido; perdido→aberta recusado. Front: 	sc --noEmit rc=0, eslint rc=0 nos 3 arquivos, 6 testes de deals verdes, 7 testes novos de deal-stages verdes
