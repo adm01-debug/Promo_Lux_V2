@@ -38,6 +38,13 @@ const TIER_TEXT: Record<ScoreTier, string> = {
   baixo: "text-destructive",
 };
 
+// A tabela virtualizada pinta a faixa mais baixa de cinza em vez de vermelho.
+// Nao e divergencia de classificacao: e o mesmo nivel "baixo" com outra cor.
+const TIER_TEXT_NEUTRO_BAIXO: Record<ScoreTier, string> = {
+  ...TIER_TEXT,
+  baixo: "text-muted-foreground",
+};
+
 const TIER_FUNDO_PADRAO: Record<ScoreTier, string> = {
   excelente: "bg-success/10 border-success/30",
   bom: "bg-primary/10 border-primary/30",
@@ -86,8 +93,13 @@ export const getScoreTierLabel = (score: number): string =>
 
 export type ScoreStyleVariant = "padrao" | "anel" | "simples";
 
-export const getScoreTextClass = (score: number): string =>
-  TIER_TEXT[getScoreTier(score)];
+export const getScoreTextClass = (
+  score: number,
+  variant: ScoreStyleVariant = "padrao",
+): string =>
+  variant === "anel"
+    ? TIER_TEXT_NEUTRO_BAIXO[getScoreTier(score)]
+    : TIER_TEXT[getScoreTier(score)];
 
 export const getScoreBgClass = (
   score: number,

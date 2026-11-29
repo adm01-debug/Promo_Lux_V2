@@ -30,7 +30,7 @@ const AnimatedScore = ({ value }: { value: number }) => {
   return <span ref={containerRef}><span ref={ref}>0</span></span>;
 };
 
-const getScoreColor = (score: number) => getScoreTextClass(score);
+const getScoreColor = (score: number) => getScoreTextClass(score, "anel");
 
 const getScoreBg = (score: number) => getScoreBgClass(score, "anel");
 
