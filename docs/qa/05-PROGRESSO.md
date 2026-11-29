@@ -179,19 +179,19 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **158** — Restringir o simulador de falhas a administradores — onda 4 — Alta · **APROV** — achados: G21-1
 - [x] **159** — Restringir a tela de descoberta de regras de acesso a administradores — onda 4 — Média — achados: G21-1 ? **PR [#325](https://github.com/adm01-debug/Promo_Lux_V2/pull/325)**
 - [ ] **160** — Filtrar o menu pelo papel do usuário — onda 4 — Média · **APROV** — achados: G21-1
-- [ ] **161** — Remover o identificador e o nome de organização real do código do site — onda 4 — Baixa — achados: G21-2
+- [x] **161** — Remover o identificador e o nome de organização real do código do site — onda 4 — Baixa — achados: G21-2 · **FECHADO 01/12 — PR #340**
 - [ ] **162** — Dar prazo de validade ao token de resposta de pesquisa — onda 4 — Média · **APROV** — achados: G34-1
 - [ ] **163** — Dar prazo de validade e uso único à assinatura dos links de rastreio — onda 4 — Média · **APROV** — achados: G17-6
 - [ ] **164** — Guardar e validar o valor de uso único do fluxo de conexão de e-mail — onda 4 — Média · **APROV** — achados: G18-4
 - [ ] **165** — Acrescentar chave de idempotência nas gravações da API pública — onda 4 — Média · **APROV** — achados: G31-3
 - [ ] **166** — Acrescentar chave de idempotência na ingestão de resultados de QA — onda 4 — Baixa · **APROV** — achados: G22-6 (C-11 da camada de backend)
-- [ ] **167** — Documentar a justificativa das duas funções sem verificação de token — onda 4 — Baixa — achados: G12-4 (H2 da camada de infraestrutura)
+- [x] **167** — Documentar a justificativa das duas funções sem verificação de token — onda 4 — Baixa — achados: G12-4 (H2 da camada de infraestrutura) · **FECHADO 01/12 — PR #339**
 - [ ] **168** — Validar a entrada do enfileiramento do Instagram com esquema — onda 4 — Média · **APROV** — achados: G17-2
 - [ ] **169** — Tornar atômica a verificação de duplicidade no enfileiramento do Instagram — onda 4 — Média · **APROV** — achados: G17-2
 - [ ] **170** — Dar teto de tentativas às tarefas do Instagram — onda 4 — Alta · **APROV** — achados: G17-4
 - [ ] **171** — Reduzir a espera do cliente de integração do Instagram dentro da invocação — onda 4 — Média · **APROV** — achados: G17-4
 - [ ] **172** — Incluir a fila morta do Instagram no alerta — onda 4 — Média · **APROV** — achados: G17-4
-- [ ] **173** — Classificar os erros que não devem gerar nova tentativa de webhook — onda 4 — Média · **APROV** — achados: G17-5
+- [x] **173** — Classificar os erros que não devem gerar nova tentativa de webhook — onda 4 — Média · **APROV** — achados: G17-5 · **ABERTA aguardando aprovação — PR #333**
 - [ ] **174** — Criar disjuntor por destino de webhook — onda 4 — Média · **APROV** — achados: G17-5
 - [ ] **175** — Alinhar a espera entre tentativas de webhook com o que a documentação promete — onda 4 — Baixa · **APROV** — achados: G17-5
 - [ ] **176** — Validar as respostas dos provedores externos antes de usá-las — onda 4 — Média · **APROV** — achados: G18-3
@@ -294,7 +294,7 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **264** — Padronizar as mensagens de aviso ao usuário — onda 7 — Baixa — achados: G27-2
 - [x] **265** — Remover ou concluir o aviso "em desenvolvimento" do mapa no painel de status — onda 7 — Baixa — achados: G16-4 - nota: aviso removido; card aponta para o mapa real (?view=map). tsc/eslint rc=0; vitest 131/131 (1250 testes).
 - [x] **266** — Varrer a interface por outros textos de obra e marcações de pendência — onda 7 — Baixa — achados: G16-4, G16-6 - nota: varredura em src/ sem texto de obra visivel; marcador TODO do gerador de snippet rotulado. vitest 131/131.
-- [ ] **267** — Mostrar na interface quando um webhook foi desativado por endereço inválido — onda 7 — Média — achados: G17-5
+- [x] **267** — Mostrar na interface quando um webhook foi desativado por endereço inválido — onda 7 — Média — achados: G17-5 · **ABERTA aguardando aprovação — PR #334**
 - [ ] **268** — Mostrar a contagem total ao lado do que está sendo exibido nas listas — onda 7 — Média — achados: G19-1 **BLOQUEADA ? DEPENDE DE 233/235** (pagina??o no servidor n?o existe; contagem sem pagina??o seria descartada)
 - [ ] **269** — Mostrar o progresso das tarefas de raspagem enfileiradas — onda 7 — Média — achados: G16-1 **BLOQUEADA ? DEPENDE DE 233/235** (progresso por p?gina s? faz sentido com pagina??o no servidor)
 - [ ] **270** — Mostrar o motivo quando uma empresa não pôde ser enriquecida — onda 7 — Média — achados: G20-1
@@ -303,8 +303,8 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **273** — Atualizar o documento de estado atual com os achados desta auditoria — onda 7 — Média · **APROV** — achados: G24-1
 - [ ] **274** — Corrigir a referência errada ao projeto do banco nas instruções — onda 7 — Média · **APROV** — achados: G24-1, G23-2
 - [ ] **275** — Documentar o procedimento de volta atrás do deploy — onda 7 — Alta · **APROV** — achados: G22-3
-- [ ] **276** — Zerar os 22 erros de lint herdados — onda 7 — Média — achados: G2-2
-- [ ] **277** — Corrigir os quatro avisos de lint restantes — onda 7 — Baixa — achados: G2-2
+- [x] **276** — Zerar os 22 erros de lint herdados — onda 7 — Média — achados: G2-2 · **FECHADO 01/12 — PR #338**
+- [x] **277** — Corrigir os quatro avisos de lint restantes — onda 7 — Baixa — achados: G2-2 · **FECHADO 01/12 — PR #338**
 
 ## Onda 8 — Higiene: código morto, CI, observabilidade
 
@@ -325,9 +325,9 @@ egocio fechado (won) nao volta para etapa aberta (open)); ganho→perdido recusa
 - [ ] **292** — Criar alerta para falha de rotina agendada — onda 8 — Alta · **APROV** — achados: G22-2
 - [x] **293** — Remover os dois módulos de hook sem nenhum importador — onda 8 — Baixa — achados: G9-1 ? FECHADO 30/11 ? PR #328
 - [x] **294** — Remover os quatro componentes sem referência — onda 8 — Baixa — achados: G25-1 ? FECHADO 30/11 ? PR #328
-- [ ] **295** — Remover os doze componentes de interface do modelo que nunca foram usados — onda 8 — Baixa — achados: G25-1
-- [ ] **296** — Remover as importações não usadas que o lint não pega — onda 8 — Baixa — achados: G25-1
-- [ ] **297** — Regerar o inventário de funções de backend — onda 8 — Baixa — achados: G24-2
+- [x] **295** — Remover os doze componentes de interface do modelo que nunca foram usados — onda 8 — Baixa — achados: G25-1 · **FECHADO 30/11 — PR #335**
+- [x] **296** — Remover as importações não usadas que o lint não pega — onda 8 — Baixa — achados: G25-1 · **FECHADO 01/12 — PR #336**
+- [x] **297** — Regerar o inventário de funções de backend — onda 8 — Baixa — achados: G24-2 · **FECHADO 01/12 — PR #337**
 - [ ] **298** — Fechar ou concluir as oito pull requests abertas — onda 8 — Média · **APROV** — achados: G34-3
 - [ ] **299** — Rodar os guardas de banco e registrar o que eles apontarem — onda 8 — Alta — achados: G13-1
 - [ ] **300** — Criar regra automática que obrigue o uso do wrapper de organização — onda 8 — Alta · **APROV** — achados: G1-3
