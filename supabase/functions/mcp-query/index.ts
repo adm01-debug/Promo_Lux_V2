@@ -29,8 +29,22 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const IS_READ_ONLY = /^\s*(SELECT|WITH|EXPLAIN)\b/i;
-const WRITE_KEYWORD = /\b(INSERT|UPDATE|DELETE|MERGE|TRUNCATE|DROP|ALTER|CREATE|GRANT|REVOKE|COPY|VACUUM|REINDEX|CALL|LISTEN|NOTIFY|LOCK)\b/i;
+/**
+ * Rotas do modo admin. Cada item exige metodo + caminho exatos.
+ * `[id]` aceita uuid ou slug; nada fora daqui passa.
+ */
+const ADMIN_ROUTES: { method: string; re: RegExp }[] = [
+  // Storage: listar buckets e metadados de objeto (leitura do painel)
+  { method: "GET", re: /^storage\/v1\/bucket$/ },
+  { method: "GET", re: /^storage\/v1\/object\/info\/[A-Za-z0-9._/-]+$/ },
+  { method: "GET", re: /^storage\/v1\/object\/list\/[A-Za-z0-9._/-]+$/ },
+  { method: "POST", re: /^storage\/v1\/object\/list\/[A-Za-z0-9._/-]+$/ },
+  // Auth: apenas leitura do proprio usuario; a familia /admin/ do GoTrue
+  // (listar, criar, banir usuarios) fica de fora de proposito.
+  { method: "GET", re: /^auth\/v1\/user$/ },
+];
+
+const IS_READ_ONLY = /^\s*(SELECT|WITH|EXPLAIN)\b/i;const WRITE_KEYWORD = /\b(INSERT|UPDATE|DELETE|MERGE|TRUNCATE|DROP|ALTER|CREATE|GRANT|REVOKE|COPY|VACUUM|REINDEX|CALL|LISTEN|NOTIFY|LOCK)\b/i;
 
 function decodeB64(b64: string): string {
   const bin   = atob(b64);
@@ -190,13 +204,25 @@ Deno.serve(async (req) => {
   }
 
   // ── Modo admin (proxy storage/auth) ─────────────────────────────────────────
+  // Etapa 028: lista explicita. O prefixo generico anterior repassava
+  // GET auth/v1/admin/users (base inteira de usuarios) e qualquer escrita, com a
+  // chave mestra. Nenhum codigo em src/ chama esta funcao; a lista e a minima
+  // que um painel de operacao precisa, nunca a familia /admin/ do GoTrue.
   if (body.admin) {
     const { path, method = "GET", body: adminBody } = body.admin;
-    if (!path || !/^(storage|auth)\/v1\//.test(path)) {
-      return json({ error: "admin.path deve começar com storage/v1/ ou auth/v1/" }, 400);
+    const verb = method.toUpperCase();
+    if (!path) return json({ error: "admin.path obrigatorio" }, 400);
+
+    const permitida = ADMIN_ROUTES.find((r) => r.method === verb && r.re.test(path));
+    if (!permitida) {
+      return json(
+        { error: "admin.path fora da lista permitida", method: verb, path },
+        403,
+      );
     }
+
     const res = await fetch(`${url}/${path}`, {
-      method: method.toUpperCase(),
+      method: verb,
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${key}`,
