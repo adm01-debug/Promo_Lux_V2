@@ -6,6 +6,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
+import { EmptyState } from "@/components/lux/EmptyState";
+import { ShieldAlert } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
@@ -59,6 +62,17 @@ export function AuditTrailPanel() {
     setFilters((f) => ({ ...f, page: 1, ...p }));
 
   return (
+    <PermissionGate
+      entity="audit_logs"
+      action="view"
+      fallback={
+        <EmptyState
+          icon={ShieldAlert}
+          title="Acesso restrito a administradores"
+          description="A trilha de auditoria registra quem alterou o quê e só pode ser consultada por administradores do workspace."
+        />
+      }
+    >
     <Card className="glass border-border/40 overflow-hidden">
       <CardHeader className="bg-secondary/20">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -271,5 +285,6 @@ export function AuditTrailPanel() {
         </div>
       </CardContent>
     </Card>
+    </PermissionGate>
   );
 }

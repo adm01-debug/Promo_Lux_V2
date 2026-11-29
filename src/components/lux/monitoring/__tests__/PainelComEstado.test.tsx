@@ -39,6 +39,21 @@ vi.mock("@/hooks/use-toast", () => ({
   ToastProvider: ({ children }: { children: ReactNode }) => children,
 }));
 
+// Estes testes provam os estados de carregamento/falha dos paineis, nao o portao de
+// permissao (etapas 156-159), que tem cobertura propria. Concede admin para que o
+// conteudo seja renderizado.
+vi.mock("@/hooks/usePermissions", () => ({
+  useCan: () => true,
+  usePermissions: () => ({
+    role: "admin",
+    isOwner: true,
+    isAdmin: true,
+    isSDR: false,
+    isViewer: false,
+    can: () => true,
+  }),
+}));
+
 import { PainelComEstado } from "../PainelComEstado";
 import { RetryPolicyAdvisoriesPanel } from "../RetryPolicyAdvisoriesPanel";
 import { InstagramEnqueuePanel } from "../InstagramEnqueuePanel";

@@ -23,6 +23,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { PainelComEstado } from "./PainelComEstado";
+import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
+import { EmptyState } from "@/components/lux/EmptyState";
+import { ShieldAlert as ShieldAlertIcone } from "lucide-react";
 
 // ============================================================================
 // Tipos
@@ -431,6 +434,17 @@ export function VaultCookiesPanel() {
   const trigger = useTriggerHealthCheck();
 
   return (
+    <PermissionGate
+      entity="integrations"
+      action="view"
+      fallback={
+        <EmptyState
+          icon={ShieldAlertIcone}
+          title="Acesso restrito a administradores"
+          description="A saúde dos cookies das integrações só pode ser acompanhada por administradores do workspace."
+        />
+      }
+    >
     <div className="space-y-4">
       {/* Cabeçalho + ação */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -496,5 +510,6 @@ export function VaultCookiesPanel() {
         </CardContent>
       </Card>
     </div>
+    </PermissionGate>
   );
 }

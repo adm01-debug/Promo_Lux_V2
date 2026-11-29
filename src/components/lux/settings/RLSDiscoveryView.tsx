@@ -10,6 +10,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
+import { EmptyState } from "@/components/lux/EmptyState";
+import { ShieldAlert } from "lucide-react";
 import { downloadCSV } from "@/lib/exportCSV";
 import { RLS_REGISTRY_TABLES, RLS_REGISTRY_EXEMPT } from "@/lib/rlsRegistry";
 
@@ -248,6 +251,17 @@ export const RLSDiscoveryView = () => {
   };
 
   return (
+    <PermissionGate
+      entity="integrations"
+      action="view"
+      fallback={
+        <EmptyState
+          icon={ShieldAlert}
+          title="Acesso restrito a administradores"
+          description="A descoberta de regras de acesso expõe a estrutura de segurança do banco e só pode ser consultada por administradores do workspace."
+        />
+      }
+    >
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text text-transparent">
@@ -487,6 +501,7 @@ export const RLSDiscoveryView = () => {
         </DialogContent>
       </Dialog>
     </div>
+    </PermissionGate>
   );
 };
 
