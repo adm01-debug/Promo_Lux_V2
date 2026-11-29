@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useAuth } from "@/contexts/auth-context";
-import { useOrgMembers, useActiveOrganization } from "@/hooks/useOrganizations";
+import { useOrgMembers, useActiveOrganization, useMyOrganizations } from "@/hooks/useOrganizations";
 import { useRolePermissions } from "@/hooks/useRolePermissions";
 import { can, type Action, type Entity, type AppRole } from "@/lib/permissions";
 
@@ -24,19 +24,43 @@ const FLAG: Record<Action, "can_view" | "can_create" | "can_update" | "can_delet
  * Fallback de papel: sem vínculo (ex.: escopo pessoal sem workspace) o usuário é
  * tratado como `admin` do próprio escopo para o app continuar utilizável. A RLS
  * continua sendo a fonte de verdade no backend.
+ *
+ * `papelConhecido` existe porque esse fallback não pode valer antes de sabermos
+ * se o usuário tem ou não uma organização: enquanto `useMyOrganizations` carrega,
+ * `activeOrgId` ainda é nulo e o app mostraria itens de administração para quem
+ * não é admin, só para escondê-los um instante depois. Desconhecido não é
+ * administrador: `papelConhecido` fica falso e a interface não mostra o item até
+ * o papel resolver (para admin de verdade ou para o escopo pessoal).
  */
 export function usePermissions() {
   const { user } = useAuth();
   const { activeOrgId, activeOrg } = useActiveOrganization();
   const { data: members } = useOrgMembers(activeOrgId);
+  const { isPending: orgsPendentes, isError: orgsComErro } = useMyOrganizations();
   const { byKey } = useRolePermissions();
+
+  const papelConhecido = useMemo(() => {
+    if (!user?.id) return false;
+    // Ainda buscando as organizações do usuário: não sabemos o papel.
+    if (orgsPendentes) return false;
+    // Se a busca falhou não dá para saber; liberar seria pior que esconder,
+    // e o valor se resolve no próximo fetch bem-sucedido.
+    if (orgsComErro) return false;
+    // Sem organização ativa e com a lista já carregada: escopo pessoal.
+    if (!activeOrgId) return true;
+    return members !== undefined;
+  }, [user?.id, orgsPendentes, orgsComErro, activeOrgId, members]);
 
   const role: AppRole | null = useMemo(() => {
     if (!user?.id) return null;
-    if (!activeOrgId) return "admin"; // personal scope
+    if (!activeOrgId) {
+      // Escopo pessoal confirmado (lista de organizações já carregada e vazia).
+      // Enquanto desconhecido, não presumimos admin.
+      return papelConhecido ? "admin" : null;
+    }
     const m = (members ?? []).find((mm) => mm.user_id === user.id);
     return (m?.role as AppRole | undefined) ?? null;
-  }, [user?.id, activeOrgId, members]);
+  }, [user?.id, activeOrgId, members, papelConhecido]);
 
   const isOwner = !!(activeOrg && user?.id && (activeOrg as { organizations?: { owner_id?: string } }).organizations?.owner_id === user.id);
 
@@ -49,10 +73,11 @@ export function usePermissions() {
 
   return {
     role,
+    papelConhecido,
     isOwner,
-    isAdmin: role === "admin",
-    isSDR: role === "sdr",
-    isViewer: role === "viewer",
+    isAdmin: papelConhecido && role === "admin",
+    isSDR: papelConhecido && role === "sdr",
+    isViewer: papelConhecido && role === "viewer",
     can: canDo,
   };
 }
