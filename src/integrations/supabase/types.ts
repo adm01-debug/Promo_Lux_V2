@@ -6133,6 +6133,19 @@ export type Database = {
         Args: { _lease_seconds?: number; _run_id: string; _worker_id: string }
         Returns: boolean
       }
+      is_places_api_new_enabled: { Args: never; Returns: boolean }
+      set_places_api_new_flag: {
+        Args: { _enabled: boolean }
+        Returns: {
+          config: Json | null
+          created_at: string
+          flag_key: string
+          id: string
+          is_enabled: boolean
+          organization_id: string | null
+          updated_at: string
+        }
+      }
       get_survey_by_token: { Args: { _token: string }; Returns: Json }
       submit_survey_response: {
         Args: {

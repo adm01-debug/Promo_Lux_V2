@@ -2,32 +2,23 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 
 const h = vi.hoisted(() => {
-  const state = { updated: false, allowWrite: false, updateCalls: 0 };
+  const state = { rpcError: null as string | null };
   const chain: Record<string, unknown> = {};
   chain.select = () => chain;
   chain.eq = () => chain;
-  chain.update = () => {
-    state.updateCalls += 1;
-    state.updated = true;
-    return chain;
-  };
-  chain.insert = () => chain;
   chain.maybeSingle = () =>
-    Promise.resolve(
-      state.updated
-        ? state.allowWrite
-          ? { data: { id: "flag-1" }, error: null }
-          : { data: null, error: null }
-        : { data: { id: "flag-1", is_enabled: false }, error: null },
-    );
-  return { state, chain };
+    Promise.resolve({ data: { id: "flag-1", is_enabled: false }, error: null });
+  return { state, chain, rpc: vi.fn() };
 });
 
 const toastSuccess = vi.hoisted(() => vi.fn());
 const toastError = vi.hoisted(() => vi.fn());
 
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { from: () => h.chain },
+  supabase: {
+    from: () => h.chain,
+    rpc: (...args: unknown[]) => h.rpc(...args),
+  },
 }));
 vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: vi.fn() }),
@@ -40,33 +31,20 @@ import { PlacesApiNewToggle } from "../PlacesApiNewToggle";
 
 describe("PlacesApiNewToggle", () => {
   beforeEach(() => {
-    h.state.updated = false;
-    h.state.allowWrite = false;
-    h.state.updateCalls = 0;
+    h.state.rpcError = null;
+    h.rpc.mockReset();
+    h.rpc.mockImplementation(() =>
+      Promise.resolve(
+        h.state.rpcError
+          ? { data: null, error: { message: h.state.rpcError } }
+          : { data: {}, error: null },
+      ),
+    );
     toastSuccess.mockClear();
     toastError.mockClear();
   });
 
-  it("avisa quando o UPDATE nao altera linha (RLS/sem permissao) em vez de mentir sucesso", async () => {
-    render(<PlacesApiNewToggle />);
-    const sw = await screen.findByRole("switch", {
-      name: /Alternar Places API \(New\)/i,
-    });
-    await waitFor(() => expect(sw).not.toBeDisabled());
-
-    fireEvent.click(sw);
-
-    await waitFor(() =>
-      expect(toastError).toHaveBeenCalledWith(
-        "Falha: Sem permissão para alterar esta flag",
-      ),
-    );
-    expect(toastSuccess).not.toHaveBeenCalled();
-    expect(screen.getByText("desativada")).toBeInTheDocument();
-  });
-
-  it("confirma sucesso quando o UPDATE altera a linha", async () => {
-    h.state.allowWrite = true;
+  it("grava pela RPC set_places_api_new_flag, nao por UPDATE direto na tabela", async () => {
     render(<PlacesApiNewToggle />);
     const sw = await screen.findByRole("switch", {
       name: /Alternar Places API \(New\)/i,
@@ -78,7 +56,29 @@ describe("PlacesApiNewToggle", () => {
     await waitFor(() =>
       expect(toastSuccess).toHaveBeenCalledWith("Places API (New) ativada"),
     );
-    expect(toastError).not.toHaveBeenCalled();
+    expect(h.rpc).toHaveBeenCalledWith("set_places_api_new_flag", {
+      _enabled: true,
+    });
     expect(screen.getByText("ativa")).toBeInTheDocument();
+  });
+
+  it("mostra o erro da RPC em vez de mentir sucesso", async () => {
+    h.state.rpcError = "forbidden";
+    h.rpc.mockImplementation(() =>
+      Promise.resolve({ data: null, error: { message: "forbidden" } }),
+    );
+    render(<PlacesApiNewToggle />);
+    const sw = await screen.findByRole("switch", {
+      name: /Alternar Places API \(New\)/i,
+    });
+    await waitFor(() => expect(sw).not.toBeDisabled());
+
+    fireEvent.click(sw);
+
+    await waitFor(() =>
+      expect(toastError).toHaveBeenCalledWith("Falha: forbidden"),
+    );
+    expect(toastSuccess).not.toHaveBeenCalled();
+    expect(screen.getByText("desativada")).toBeInTheDocument();
   });
 });
