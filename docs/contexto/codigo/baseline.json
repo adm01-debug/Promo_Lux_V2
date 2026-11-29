@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5ea0d4bc5789fe8139c46bf55564c85e74e0cde4",
+  "commit": "9737fa9497d13966f8ac86e1618f4480c7b59b80",
   "branch": "main",
-  "data_commit": "2026-11-29T00:09:53-03:00",
+  "data_commit": "2026-11-29T00:24:36-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "9737fa9",
+    "data": "2026-11-29",
+    "assunto": "chore: remove os componentes de interface do modelo que nunca foram usados (etapa 295) (#335)"
+   },
    {
     "sha": "5ea0d4b",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "fc1057c",
     "data": "2026-11-28",
     "assunto": "chore(docs): registra as etapas 058-062 como fechadas (#284)"
-   },
-   {
-    "sha": "e7db913",
-    "data": "2026-11-26",
-    "assunto": "fix(dsar): apagamento de titular volta a funcionar (coluna gerada, NOT NULL e trilha) (#279)"
    }
   ],
-  "arquivos_mudados_7d": 392,
+  "arquivos_mudados_7d": 413,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -150,6 +150,10 @@
    {
     "pasta": "src/integrations/supabase",
     "mudancas": 32
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 24
    },
    {
     "pasta": "package.json",
@@ -190,10 +194,6 @@
    {
     "pasta": "supabase/functions/public-api",
     "mudancas": 9
-   },
-   {
-    "pasta": ".gitignore",
-    "mudancas": 8
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 234
+    "commits": 235
    },
    {
     "autor": "dependabot[bot]",
@@ -310,16 +310,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1245,
-  "arquivos_codigo": 776,
-  "linhas_codigo": 134499,
+  "arquivos_total": 1224,
+  "arquivos_codigo": 755,
+  "linhas_codigo": 132215,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
   "itens_menu": 28,
   "modulos": 23,
-  "componentes": 271,
-  "hooks": 98,
+  "componentes": 255,
+  "hooks": 95,
   "edge_functions": 63,
   "tabelas": 121,
   "migrations": 281,
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 329,
-   "linhas": 55611
+   "arquivos": 308,
+   "linhas": 53327
   },
   "src/contexts": {
    "arquivos": 9,
@@ -685,10 +685,6 @@
    "linhas": 651
   },
   {
-   "arquivo": "src/components/ui/sidebar.tsx",
-   "linhas": 619
-  },
-  {
    "arquivo": "src/lib/orgErrorHandler.ts",
    "linhas": 606
   },
@@ -715,6 +711,10 @@
   {
    "arquivo": "src/components/lux/OrganizationsView.tsx",
    "linhas": 542
+  },
+  {
+   "arquivo": "src/components/lux/settings/RLSVerificationPanel.tsx",
+   "linhas": 541
   }
  ],
  "qualidade": {
@@ -723,7 +723,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 6,
-  "arquivos_acima_500_linhas": 31
+  "arquivos_acima_500_linhas": 30
  },
  "todos": [
   {
@@ -794,26 +794,9 @@
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [
    "src/components/auth/MFAEnroll.tsx",
-   "src/components/NavLink.tsx",
-   "src/components/ui/accordion.tsx",
-   "src/components/ui/calendar.tsx",
-   "src/components/ui/carousel.tsx",
-   "src/components/ui/chart.tsx",
-   "src/components/ui/context-menu.tsx",
-   "src/components/ui/drawer.tsx",
-   "src/components/ui/form.tsx",
-   "src/components/ui/hover-card.tsx",
-   "src/components/ui/menubar.tsx",
-   "src/components/ui/navigation-menu.tsx",
-   "src/components/ui/pagination.tsx",
-   "src/components/ui/radio-group.tsx",
-   "src/components/ui/resizable.tsx",
-   "src/components/ui/sidebar.tsx",
-   "src/components/ui/toggle-group.tsx",
-   "src/components/ui/toggle.tsx"
+   "src/components/NavLink.tsx"
   ],
   "componentes_com_nome_duplicado": [
-   "Sidebar",
    "Toaster"
   ],
   "scripts_orfaos": [

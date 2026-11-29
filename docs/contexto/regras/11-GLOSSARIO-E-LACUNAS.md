@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5ea0d4bc57` · branch `main` · 2026-11-29 03:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9737fa9497` · branch `main` · 2026-11-29 03:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -276,8 +276,6 @@ _nenhum item encontrado_
 | status | valor `error_other` para `enrichment_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-enrich-contact/index.ts` |
 | status | valor `startActorRun` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/apify-gateway.ts` |
 | status | valor `getDatasetItems` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/apify-gateway.ts` |
-| status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
-| status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/use-sidebar.ts` |
 | status | valor `string` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/email-oauth-callback/index.ts` |
 | status | valor `expiring_soon` para `health_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/lusha-cookie-health/index.ts` |
 | status | valor `job_exports` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts` |

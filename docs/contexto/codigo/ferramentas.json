@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (746)",
+   "TypeScript (725)",
    "SQL (288)",
    "Markdown (88)",
    "JSON (38)",
@@ -1283,10 +1283,6 @@
     "ocorrencias": 4
    },
    {
-    "papel": "group",
-    "ocorrencias": 3
-   },
-   {
     "papel": "main",
     "ocorrencias": 3
    },
@@ -1299,15 +1295,11 @@
     "ocorrencias": 2
    },
    {
-    "papel": "navigation",
+    "papel": "group",
     "ocorrencias": 2
    },
    {
     "papel": "presentation",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "region",
     "ocorrencias": 2
    },
    {
@@ -1339,11 +1331,19 @@
     "ocorrencias": 1
    },
    {
+    "papel": "navigation",
+    "ocorrencias": 1
+   },
+   {
     "papel": "owner",
     "ocorrencias": 1
    },
    {
     "papel": "progressbar",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "region",
     "ocorrencias": 1
    },
    {

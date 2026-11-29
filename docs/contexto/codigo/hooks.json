@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 98,
+ "total": 95,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -34,63 +34,6 @@
     "src/components/lux/AnalyticsView.tsx",
     "src/components/lux/analytics/ConversionTab.tsx"
    ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/components/ui/use-form-field.ts",
-   "hooks_exportados": [
-    "useFormField"
-   ],
-   "linhas": 41,
-   "dominio": "components/ui",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useContext",
-    "useFormContext"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/ui/form.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/components/ui/use-sidebar.ts",
-   "hooks_exportados": [
-    "useSidebar"
-   ],
-   "linhas": 23,
-   "dominio": "components/ui",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useContext"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/ui/sidebar.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/components/ui/use-toast.ts",
-   "hooks_exportados": [
-    "useToast"
-   ],
-   "linhas": 4,
-   "dominio": "components/ui",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {
@@ -294,10 +237,9 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/lux/CompanyFilters.tsx",
-    "src/components/ui/sidebar.tsx"
+    "src/components/lux/CompanyFilters.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -315,7 +257,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 55,
+   "usado_por": 54,
    "usado_por_arquivos": [
     "src/components/auth/MFAEnroll.tsx",
     "src/components/lux/AIAgentView.tsx",

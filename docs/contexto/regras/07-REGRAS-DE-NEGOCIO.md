@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5ea0d4bc57` · branch `main` · 2026-11-29 03:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9737fa9497` · branch `main` · 2026-11-29 03:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1160,9 +1160,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `stage` | `getDatasetItems` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
 | `stage` | `startActorRun` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
 | `state` | `closed` | compara, escreve | `src/components/lux/monitoring/CircuitBreakerPanel.tsx`<br>`supabase/functions/_shared/circuit-breaker.ts` |
-| `state` | `collapsed` | compara | `src/components/ui/sidebar.tsx` |
 | `state` | `degraded` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
-| `state` | `expanded` | escreve | `src/components/ui/use-sidebar.ts` |
 | `state` | `half-open` | compara, escreve, filtra | `supabase/functions/_shared/circuit-breaker.ts` |
 | `state` | `open` | compara, filtra | `src/components/lux/monitoring/CircuitBreakerPanel.tsx`<br>`supabase/functions/_shared/circuit-breaker.ts` |
 | `state` | `operational` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
@@ -1791,9 +1789,6 @@ _nenhum item encontrado_
 | `HOUR` | `60` | `src/components/lux/monitoring/cronFreshness.ts` |
 | `DAY` | `24` | `src/components/lux/monitoring/cronFreshness.ts` |
 | `PAGE_SIZE` | `50` | `src/components/lux/organizations/MembershipAuditLog.tsx` |
-| `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
-| `SIDEBAR_WIDTH` | `"16rem"` | `src/components/ui/sidebar.tsx` |
-| `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
 | `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |
@@ -2272,10 +2267,6 @@ _nenhum item encontrado_
 | Erro: ${err.message} | `src/components/lux/settings/ScimPanel.tsx` |
 | Org nao selecionada | `src/components/lux/settings/ScimPanel.tsx` |
 |  className={cn(alertVariants({ variant }), className)} {...props} /> )); Alert.displayName =  | `src/components/ui/alert.tsx` |
-| useCarousel must be used within a <Carousel /> | `src/components/ui/carousel.tsx` |
-| useChart must be used within a <ChartContainer /> | `src/components/ui/chart.tsx` |
-| useFormField should be used within <FormField> | `src/components/ui/use-form-field.ts` |
-| useSidebar must be used within a SidebarProvider. | `src/components/ui/use-sidebar.ts` |
 | useConfirm must be used within <ConfirmProvider> | `src/hooks/confirm-context.ts` |
 | Falha ao encerrar sessão | `src/hooks/useActiveSessions.ts` |
 | Falha ao encerrar sessões | `src/hooks/useActiveSessions.ts` |
@@ -2375,7 +2366,11 @@ _nenhum item encontrado_
 | Not authenticated | `src/lib/api/workflows.ts` |
 | Configuração do backend indisponível para esta ferramenta. | `src/lib/mcp/supabase.ts` |
 | Erro ao salvar as preferências de alerta | `src/pages/Monitoring.tsx` |
-| … +79 linhas — lista completa em `context.json` | |
+| Sessão sem usuário autenticado: entre novamente para salvar as preferências. | `src/pages/Monitoring.tsx` |
+| >As senhas não coincidem.</p>           )}            <Button type= | `src/pages/ResetPassword.tsx` |
+| Dados inválidos | `src/pages/ResetPassword.tsx` |
+| Apify não configurado: defina APIFY_MOCK_MODE=true ou conecte o Apify (LOVABLE_API_KEY + APIFY_API_KEY). | `supabase/functions/_shared/apify-gateway.ts` |
+| … +75 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

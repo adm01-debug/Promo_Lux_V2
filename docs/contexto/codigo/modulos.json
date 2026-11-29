@@ -730,24 +730,17 @@
   },
   {
    "modulo": "components/ui",
-   "arquivos": 54,
+   "arquivos": 33,
    "testes": 0,
-   "linhas": 4033,
+   "linhas": 1749,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 46,
+   "componentes": 30,
    "hooks_locais": [
-    "useFormField",
-    "useIsMobile",
-    "useSidebar",
     "useToast"
    ],
-   "hooks_definidos": [
-    "useFormField",
-    "useSidebar",
-    "useToast"
-   ],
+   "hooks_definidos": [],
    "edges": [],
    "tabelas": [],
    "rpcs": [],
@@ -757,11 +750,8 @@
    "flags": [],
    "papeis": [
     "alert",
-    "group",
     "link",
-    "navigation",
     "presentation",
-    "region",
     "separator"
    ],
    "diretos": {
@@ -781,22 +771,14 @@
     "lib"
    ],
    "pacotes_externos": [
-    "@radix-ui/react-accordion",
     "@radix-ui/react-alert-dialog",
-    "@radix-ui/react-aspect-ratio",
     "@radix-ui/react-avatar",
     "@radix-ui/react-checkbox",
-    "@radix-ui/react-collapsible",
-    "@radix-ui/react-context-menu",
     "@radix-ui/react-dialog",
     "@radix-ui/react-dropdown-menu",
-    "@radix-ui/react-hover-card",
     "@radix-ui/react-label",
-    "@radix-ui/react-menubar",
-    "@radix-ui/react-navigation-menu",
     "@radix-ui/react-popover",
     "@radix-ui/react-progress",
-    "@radix-ui/react-radio-group",
     "@radix-ui/react-scroll-area",
     "@radix-ui/react-select",
     "@radix-ui/react-separator",
@@ -805,21 +787,13 @@
     "@radix-ui/react-switch",
     "@radix-ui/react-tabs",
     "@radix-ui/react-toast",
-    "@radix-ui/react-toggle",
-    "@radix-ui/react-toggle-group",
     "@radix-ui/react-tooltip",
     "class-variance-authority",
     "cmdk",
-    "embla-carousel-react",
     "input-otp",
     "lucide-react",
     "next-themes",
-    "react-day-picker",
-    "react-hook-form",
-    "react-resizable-panels",
-    "recharts",
-    "sonner",
-    "vaul"
+    "sonner"
    ]
   },
   {

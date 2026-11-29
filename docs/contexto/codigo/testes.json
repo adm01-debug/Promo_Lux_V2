@@ -1891,9 +1891,6 @@
   ],
   "hooks": [
    "src/components/lux/analytics/useAnalyticsData.ts",
-   "src/components/ui/use-form-field.ts",
-   "src/components/ui/use-sidebar.ts",
-   "src/components/ui/use-toast.ts",
    "src/hooks/unsaved-changes-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useActiveSessions.ts",
