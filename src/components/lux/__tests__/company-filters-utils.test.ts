@@ -73,7 +73,7 @@ describe("classificacao de empresa por nota", () => {
   });
 
   it("a cor do texto distingue os quatro niveis", () => {
-    const classes = NOTAS.map(getScoreTextClass);
+    const classes = NOTAS.map((n) => getScoreTextClass(n));
     expect(new Set([classes[0], classes[2], classes[4], classes[6]]).size).toBe(
       4,
     );
