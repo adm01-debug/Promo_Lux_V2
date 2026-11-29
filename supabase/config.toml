@@ -39,13 +39,14 @@ verify_jwt = false
 [functions.mcp]
 verify_jwt = false
 
-# mcp-query - gateway SQL/admin com gate proprio (header x-mcp-secret comparado
-# com o secret MCP_SECRET). Roda com verify_jwt = false porque quem chama e um
-# cliente MCP externo sem Authorization do Supabase; o gate esta no codigo.
-# Sem esta secao o deploy aplica verify_jwt = true e o gateway responde 401
-# antes do codigo rodar.
+# mcp-query - gateway SQL/admin.
+# Etapas 026/027 (G11-1): o portao passou a ser JWT + papel admin em
+# organization_members, ou credencial de servico via isCronAuthorized. O header
+# x-mcp-secret virou camada ADICIONAL. verify_jwt = true porque a rota agora
+# exige Authorization do Supabase dos chamadores humanos; automacoes seguem
+# entrando com a credencial de servico em Authorization/apikey.
 [functions.mcp-query]
-verify_jwt = false
+verify_jwt = true
 # Envio dos relatorios agendados. Chamada por pg_cron com a service_role key
 # vinda do vault; o gate efeito esta em cron-auth (isCronAuthorized), nao no
 # verify_jwt do gateway.
