@@ -1742,6 +1742,37 @@ export type Database = {
           },
         ]
       }
+      dismiss_retry_advisory: {
+        Args: { _advisory_id: string }
+        Returns: {
+          applied_at: string | null
+          applied_by: string | null
+          applied_scope: string | null
+          candidate_dlq_rate: number
+          candidate_policy: Json
+          candidate_success_rate: number
+          confidence: number
+          created_at: string
+          current_policy: Json
+          dismissed_at: string | null
+          id: string
+          improvement_pp: number
+          notes: string | null
+          observed_success_rate: number
+          organization_id: string | null
+          previous_policy: Json | null
+          queue_kind: string
+          rolled_back_at: string | null
+          rolled_back_by: string | null
+          sample_size: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "retry_policy_advisories"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       pii_redaction_rules: {
         Row: {
           action: string
