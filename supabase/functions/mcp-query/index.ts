@@ -255,19 +255,20 @@ Deno.serve(async (req) => {
   const limit   = Number(body.limit) || 100;
   const finalSql = IS_READ_ONLY.test(sql) && !/\blimit\b/i.test(sql) ? `${sql} LIMIT ${limit}` : sql;
 
-  const res = await fetch(`${url}/rest/v1/rpc/exec_sql`, {
+  // Etapa 029: run_readonly_query substitui exec_sql, que foi removida do banco.
+  const res = await fetch(`${url}/rest/v1/rpc/run_readonly_query`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${key}`,
       "apikey": key,
     },
-    body: JSON.stringify({ query: finalSql }),
+    body: JSON.stringify({ query: finalSql, max_rows: limit }),
   });
 
   const data = await res.json().catch(() => null);
   if (!res.ok) return json({ error: data ?? { http: res.status } }, res.status);
 
-  const rows = Array.isArray(data) ? data : [data];
+  const rows = Array.isArray(data) ? data : (Array.isArray(data?.rows) ? data.rows : [data]);
   return json({ rows, count: rows.length });
 });
