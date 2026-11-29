@@ -4,8 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { motion } from "framer-motion";
-import { useThemeColors } from "@/hooks/useThemeColors";
-import { exportAnalyticsPDF } from "@/lib/exportAnalyticsPDF";
 import { useState } from "react";
 import { toast } from "@/hooks/use-toast";
 import { AnimatedCounter } from "./analytics/AnimatedCounter";
@@ -24,12 +22,14 @@ const cardVariants = {
 
 export const AnalyticsView = () => {
   const { data, isLoading, error, refetch } = useAnalyticsData();
-  useThemeColors();
   const [exporting, setExporting] = useState(false);
 
   const handleExport = async () => {
     setExporting(true);
     try {
+      // jspdf + html2canvas pesam ~250 kB e so servem a este clique: carregar
+      // aqui evita que quem so abre a tela pague esse custo (etapa 249).
+      const { exportAnalyticsPDF } = await import("@/lib/exportAnalyticsPDF");
       await exportAnalyticsPDF();
       toast({ title: "Relatório exportado", description: "O arquivo foi baixado com sucesso." });
     } catch {
