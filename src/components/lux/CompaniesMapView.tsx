@@ -13,6 +13,28 @@ import { extractCoords, geocodeLocation, CompanyWithCoords } from "./map/MapMark
 import { MarkerClusterLayer } from "./map/MarkerClusterLayer";
 import { MapFilters } from "./map/MapFilters";
 
+/**
+ * Teto de empresas desenhadas no mapa. Sem ele a consulta trazia a base
+ * inteira; com o cluster, 2.000 marcadores ja cobrem a leitura visual.
+ */
+const MAX_MAP_COMPANIES = 2000;
+
+/**
+ * Coordenadas de uma empresa. `latitude/longitude` sao as colunas que a
+ * raspagem preenche; `lat/lng` sao as que o mapa grava apos geocodificar.
+ * Ambas entram aqui para o mapa nao ignorar o que a coleta ja trouxe.
+ */
+type CoordSource = {  latitude?: number | null;
+  longitude?: number | null;
+  lat?: number | null;
+  lng?: number | null;
+  location?: string | null;
+};
+
+function coordsOf(c: CoordSource): { lat: number; lng: number } | null {
+  return extractCoords(null, c.latitude ?? c.lat, c.longitude ?? c.lng);
+}
+
 export const CompaniesMapView = () => {
   const [minScore, setMinScore] = useState(0);
   const [selectedSector, setSelectedSector] = useState("all");
@@ -26,10 +48,13 @@ export const CompaniesMapView = () => {
   const { data: companies, isLoading } = useQuery({
     queryKey: ["companies-map"],
     queryFn: async () => {
+      // Sem `raw_data` (dezenas de kB por empresa) e com teto: o mapa so
+      // precisa de coordenadas, identificacao e nota (etapa 236).
       const { data, error } = await db
         .from("companies")
-        .select("id, name, sector, location, email, phone, website, ipc_score, enriched, raw_data, lat, lng")
-        .order("ipc_score", { ascending: false });
+        .select("id, name, sector, location, email, phone, website, ipc_score, enriched, latitude, longitude, lat, lng")
+        .order("ipc_score", { ascending: false })
+        .limit(MAX_MAP_COMPANIES);
       if (error) throw error;
       return data;
     },
@@ -38,7 +63,7 @@ export const CompaniesMapView = () => {
   const geocodeCompanies = useCallback(async () => {
     if (!companies || isGeocoding) return;
     const needsGeocoding = companies.filter(
-      (c) => !extractCoords(c.raw_data, c.lat, c.lng) && c.location
+      (c) => !coordsOf(c) && c.location
     );
     if (needsGeocoding.length === 0) return;
 
@@ -66,7 +91,7 @@ export const CompaniesMapView = () => {
   useEffect(() => {
     if (companies && !isGeocoding) {
       const needsGeo = companies.filter(
-        (c) => !extractCoords(c.raw_data, c.lat, c.lng) && c.location
+        (c) => !coordsOf(c) && c.location
       );
       if (needsGeo.length > 0) geocodeCompanies();
     }
@@ -76,7 +101,7 @@ export const CompaniesMapView = () => {
     if (!companies) return [];
     return companies
       .map((c) => {
-        const coords = extractCoords(c.raw_data, c.lat, c.lng);
+        const coords = coordsOf(c);
         if (!coords) return null;
         return { ...c, lat: coords.lat, lng: coords.lng } as CompanyWithCoords;
       })
