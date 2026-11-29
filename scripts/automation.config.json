@@ -28,6 +28,14 @@
   },
   "registrations": [
     {
+      "id": "legacy-mcp-bundle-guard",
+      "kind": "legacy",
+      "files": ["scripts/ci/check-mcp-bundle.mjs"],
+      "manual": ["node", "scripts/ci/check-mcp-bundle.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; refer\u00eancias literais: .github/workflows/ci.yml. O dispatcher n\u00e3o executa esta opera\u00e7\u00e3o."
+    },
+    {
       "id": "core",
       "kind": "tool",
       "files": ["scripts/automation.mjs", "package.json"],
