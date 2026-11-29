@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "81a1b9925993c341eb2b3a0fb9f3ab28a1917674",
+  "commit": "91fa2bb1d5a2d4c36ff7efc265238343d2389e96",
   "branch": "main",
-  "data_commit": "2026-11-29T00:41:32-03:00",
+  "data_commit": "2026-11-29T00:51:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "91fa2bb",
+    "data": "2026-11-29",
+    "assunto": "docs: justifica o verify_jwt=false de admin-list-companies (etapa 167) (#339)"
+   },
    {
     "sha": "81a1b99",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "a96dc98",
     "data": "2026-11-28",
     "assunto": "fix(pontuação): cálculo passa a ler o formato que a tela grava (etapas 093/094) (#287)"
-   },
-   {
-    "sha": "0312acb",
-    "data": "2026-11-28",
-    "assunto": "chore(docs): varredura de políticas por papel (etapas 020 e 023) (#285)"
    }
   ],
   "arquivos_mudados_7d": 417,
@@ -180,11 +180,11 @@
     "mudancas": 12
    },
    {
-    "pasta": "src/pages/Monitoring.tsx",
-    "mudancas": 10
+    "pasta": "supabase/config.toml",
+    "mudancas": 11
    },
    {
-    "pasta": "supabase/config.toml",
+    "pasta": "src/pages/Monitoring.tsx",
     "mudancas": 10
    },
    {
@@ -218,15 +218,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 10
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 237
+    "commits": 238
    },
    {
     "autor": "dependabot[bot]",
