@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5382c7854fbb65c407c0697d8a0feab3a82234b0",
+  "sha": "e480a3bf2266a1f7fdcabae0799076576d62ca4b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 06:48 UTC",
-  "files_total": 1253,
-  "code_files": 1055,
-  "code_lines": 156662
+  "generated_at": "2026-11-29 07:04 UTC",
+  "files_total": 1254,
+  "code_files": 1056,
+  "code_lines": 156767
  },
  "version": "1.3.2",
- "facts_hash": "958529e6008d4eac",
+ "facts_hash": "89c96d6db1f48792",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,7 +254,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 421,
+   ".ts": 422,
    ".tsx": 312,
    ".sql": 288,
    ".mjs": 23,
@@ -33663,8 +33663,8 @@
   },
   {
    "module": "e2e",
-   "files": 19,
-   "lines": 2267,
+   "files": 20,
+   "lines": 2372,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -33703,6 +33703,7 @@
     "e2e/invite-accept.spec.ts",
     "e2e/lusha-flows.spec.ts",
     "e2e/lusha-smoke.spec.ts",
+    "e2e/mobile-screens.spec.ts",
     "e2e/monitoring-navigation.spec.ts",
     "e2e/navigation.spec.ts",
     "e2e/oracle-decisor-flow.spec.ts",
@@ -54474,6 +54475,30 @@
    {
     "file": "e2e/lusha-smoke.spec.ts",
     "name": "carrega a view sem erros de runtime"
+   },
+   {
+    "file": "e2e/mobile-screens.spec.ts",
+    "name": "Celular — telas principais"
+   },
+   {
+    "file": "e2e/mobile-screens.spec.ts",
+    "name": "painel inicial mostra o bloco de visao geral no celular"
+   },
+   {
+    "file": "e2e/mobile-screens.spec.ts",
+    "name": "lista de empresas cabe na largura do celular sem rolagem horizontal"
+   },
+   {
+    "file": "e2e/mobile-screens.spec.ts",
+    "name": "lista de empresas troca os botoes por menu de acoes no celular"
+   },
+   {
+    "file": "e2e/mobile-screens.spec.ts",
+    "name": "colunas secundarias ficam ocultas no celular mas visiveis no computador"
+   },
+   {
+    "file": "e2e/mobile-screens.spec.ts",
+    "name": "telas sem dados de exemplo mostram o aviso e o caminho de volta"
    },
    {
     "file": "e2e/monitoring-navigation.spec.ts",
@@ -81541,6 +81566,24 @@
     "carrega a view sem erros de runtime"
    ]
   },
+  "e2e/mobile-screens.spec.ts": {
+   "path": "e2e/mobile-screens.spec.ts",
+   "lines": 105,
+   "is_test": true,
+   "temporal": [
+    ").toBeVisible({ timeout: 15000 });",
+    "await page.waitForSelector(\"text=Dashboard\", { timeout: 15000 });",
+    "timeout: 15000,"
+   ],
+   "tests": [
+    "Celular — telas principais",
+    "painel inicial mostra o bloco de visao geral no celular",
+    "lista de empresas cabe na largura do celular sem rolagem horizontal",
+    "lista de empresas troca os botoes por menu de acoes no celular",
+    "colunas secundarias ficam ocultas no celular mas visiveis no computador",
+    "telas sem dados de exemplo mostram o aviso e o caminho de volta"
+   ]
+  },
   "e2e/monitoring-navigation.spec.ts": {
    "path": "e2e/monitoring-navigation.spec.ts",
    "lines": 37,
@@ -106605,10 +106648,21 @@
   }
  },
  "git": {
-  "sha": "5382c7854fbb65c407c0697d8a0feab3a82234b0",
+  "sha": "e480a3bf2266a1f7fdcabae0799076576d62ca4b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e480a3b",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "e2e/mobile-screens.spec.ts",
+     "src/pages/Index.tsx"
+    ]
+   },
    {
     "sha": "5382c78",
     "date": "2026-11-29",
@@ -106974,20 +107028,6 @@
      "src/components/lux/DealsView.tsx",
      "src/components/lux/deals/LostReasonPromptDialog.tsx"
     ]
-   },
-   {
-    "sha": "d2a21f7",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(negocios): impede transicao invalida entre etapas do funil (etapa 106 / G29-2) (#293)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/DealsView.tsx",
-     "src/components/lux/deals/DealDetailDrawer.tsx",
-     "src/lib/__tests__/deal-stages.test.ts",
-     "src/lib/deal-stages.ts",
-     "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -106997,7 +107037,7 @@
    ],
    [
     "src/pages/Index.tsx",
-    3
+    4
    ],
    [
     "src/components/lux/CompaniesView.tsx",
@@ -107012,8 +107052,8 @@
     2
    ],
    [
-    "src/components/lux/DealsView.tsx",
-    2
+    "e2e/mobile-screens.spec.ts",
+    1
    ],
    [
     "src/components/lux/DashboardView.tsx",

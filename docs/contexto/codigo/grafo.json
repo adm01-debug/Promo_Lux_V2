@@ -157,11 +157,11 @@
    "importado_por": 9
   },
   {
-   "arquivo": "src/components/ui/alert.tsx",
+   "arquivo": "playwright-fixture.ts",
    "importado_por": 8
   },
   {
-   "arquivo": "src/components/ui/checkbox.tsx",
+   "arquivo": "src/components/ui/alert.tsx",
    "importado_por": 8
   }
  ],

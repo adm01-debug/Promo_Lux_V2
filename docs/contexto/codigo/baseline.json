@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5382c7854fbb65c407c0697d8a0feab3a82234b0",
+  "commit": "e480a3bf2266a1f7fdcabae0799076576d62ca4b",
   "branch": "main",
-  "data_commit": "2026-11-29T03:40:50-03:00",
+  "data_commit": "2026-11-29T04:03:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e480a3b",
+    "data": "2026-11-29",
+    "assunto": "test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)"
+   },
    {
     "sha": "5382c78",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "e194e29",
     "data": "2026-11-28",
     "assunto": "chore: remove useFeatureFlag.ts e LuxImage.tsx, orfaos de verdade (#328)"
-   },
-   {
-    "sha": "49ce25b",
-    "data": "2026-11-28",
-    "assunto": "feat: falha com mensagem legivel quando faltam variaveis de ambiente (#327)"
    }
   ],
-  "arquivos_mudados_7d": 455,
+  "arquivos_mudados_7d": 456,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 253
+    "commits": 254
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1232,
-  "arquivos_codigo": 763,
-  "linhas_codigo": 132726,
+  "arquivos_total": 1233,
+  "arquivos_codigo": 764,
+  "linhas_codigo": 132831,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 185,
+  "testes": 186,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -381,6 +381,10 @@
   "e2e/lusha-smoke.spec.ts": {
    "arquivos": 1,
    "linhas": 28
+  },
+  "e2e/mobile-screens.spec.ts": {
+   "arquivos": 1,
+   "linhas": 105
   },
   "e2e/monitoring-navigation.spec.ts": {
    "arquivos": 1,

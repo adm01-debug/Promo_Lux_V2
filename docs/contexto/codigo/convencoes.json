@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (138)",
-   "e2e/ (19)",
+   "e2e/ (20)",
    "co-localizado (*.test) (16)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)",
    "chore: registra etapas 247 e 248 no progresso (#354)",
    "perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)",
    "perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)",
-   "perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)",
-   "chore: registra etapas 236 e 249 no progresso (#351)"
+   "perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)"
   ]
  },
  "pr_template": null,

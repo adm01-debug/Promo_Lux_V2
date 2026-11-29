@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 185,
+ "total": 186,
  "por_tipo": {
-  "e2e": 20,
+  "e2e": 21,
   "pytest": 2,
   "unit": 163
  },
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 19
+   "arquivos": 20
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -128,6 +128,15 @@
    "linhas": 28,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "e2e/mobile-screens.spec.ts",
+   "tipo": "e2e",
+   "linhas": 105,
+   "testa": [
+    "playwright-fixture.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "e2e/monitoring-navigation.spec.ts",
@@ -1761,7 +1770,7 @@
  ],
  "sql": [],
  "cobertura_por_arquivo": {
-  "playwright-fixture.ts": 7,
+  "playwright-fixture.ts": 8,
   "scripts/automation.mjs": 1,
   "scripts/ci/lint-ratchet.mjs": 1,
   "scripts/graphify-local.mjs": 1,
