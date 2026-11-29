@@ -95,6 +95,7 @@
     "useLostReasonSeed",
     "useLostReasonStats",
     "useLostReasons",
+    "useLushaCreditUsage",
     "useMap",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -229,6 +230,7 @@
     "useLostReasonSeed",
     "useLostReasonStats",
     "useLostReasons",
+    "useLushaCreditUsage",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMyOrganizations",
@@ -322,6 +324,7 @@
     "job_exports",
     "lead_scores",
     "lusha_contacts",
+    "lusha_credit_usage_log",
     "lusha_dm_search_history",
     "lusha_search_sessions",
     "notifications",
@@ -466,7 +469,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 285
+   "arquivos_puxados": 288
   },
   {
    "protegida": true,
@@ -1645,6 +1648,7 @@
     "useLostReasonSeed",
     "useLostReasonStats",
     "useLostReasons",
+    "useLushaCreditUsage",
     "useMap",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -1766,6 +1770,7 @@
     "useLostReasonSeed",
     "useLostReasonStats",
     "useLostReasons",
+    "useLushaCreditUsage",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMyOrganizations",
@@ -1850,6 +1855,7 @@
     "job_exports",
     "lead_scores",
     "lusha_contacts",
+    "lusha_credit_usage_log",
     "lusha_dm_search_history",
     "lusha_search_sessions",
     "notifications",
@@ -1985,7 +1991,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 246
+   "arquivos_puxados": 249
   },
   {
    "id": "deals",
@@ -2387,6 +2393,7 @@
     "useActiveOrganization",
     "useAuth",
     "useCallback",
+    "useCan",
     "useContext",
     "useCreateInvite",
     "useCreateOrganization",
@@ -2394,6 +2401,7 @@
     "useEffect",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useLushaCreditUsage",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -2403,10 +2411,12 @@
     "useOracleSearchDecisors",
     "useOrgInvites",
     "useOrgMembers",
+    "usePermissions",
     "useQuery",
     "useQueryClient",
     "useRemoveMember",
     "useRevokeInvite",
+    "useRolePermissions",
     "useSearchParams",
     "useState",
     "useToast",
@@ -2415,10 +2425,12 @@
    "hooks_locais": [
     "useActiveOrganization",
     "useAuth",
+    "useCan",
     "useCreateInvite",
     "useCreateOrganization",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useLushaCreditUsage",
     "useMyOrganizations",
     "useOracleEnrichContact",
     "useOraclePreflight",
@@ -2426,23 +2438,29 @@
     "useOracleSearchDecisors",
     "useOrgInvites",
     "useOrgMembers",
+    "usePermissions",
     "useRemoveMember",
     "useRevokeInvite",
+    "useRolePermissions",
     "useToast",
     "useUpdateMemberRole"
    ],
    "tabelas": [
     "feature_flags",
     "lusha_contacts",
+    "lusha_credit_usage_log",
     "lusha_dm_search_history",
     "lusha_search_sessions",
     "notifications",
     "organization_invites",
     "organization_members",
     "organizations",
-    "profiles"
+    "profiles",
+    "role_permissions"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "default_role_permissions"
+   ],
    "edges": [
     "email-verify",
     "lusha-cookie-health",
@@ -2460,12 +2478,15 @@
     "oracle_v2"
    ],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "progressbar",
-    "status"
+    "sdr",
+    "status",
+    "viewer"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 49
   },
   {
    "id": "map",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 256,
+ "total": 257,
  "orfaos": 2,
  "nomes_duplicados": {
   "Toaster": [
@@ -1648,6 +1648,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/lusha/LushaCreditUsagePanel.tsx",
+   "exports": [
+    "LushaCreditUsagePanel"
+   ],
+   "export_default": null,
+   "linhas": 259,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useLushaCreditUsage"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/lusha/OracleV2ErrorBoundary.tsx",
    "exports": [
     "OracleV2ErrorBoundary"
@@ -1725,10 +1741,11 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2306,
+   "linhas": 2326,
    "dominio": "components/lux",
    "hooks_locais": [
-    "useFeatureFlag"
+    "useFeatureFlag",
+    "usePermissions"
    ],
    "tabelas": [
     "lusha_contacts",
@@ -2196,7 +2213,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -3575,7 +3592,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "orfao": false
   },
   {
@@ -3610,7 +3627,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 142,
+   "usado_por": 143,
    "orfao": false
   },
   {
@@ -3629,7 +3646,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "orfao": false
   },
   {
@@ -3943,7 +3960,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "orfao": false
   },
   {

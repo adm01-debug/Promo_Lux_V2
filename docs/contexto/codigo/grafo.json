@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 580,
- "arestas": 1922,
+ "nos": 583,
+ "arestas": 1934,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 142
+   "importado_por": 143
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 119
+   "importado_por": 120
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 116
+   "importado_por": 117
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 77
+   "importado_por": 78
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 63
+   "importado_por": 64
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
-   "importado_por": 49
+   "importado_por": 50
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
@@ -97,12 +97,12 @@
    "importado_por": 18
   },
   {
-   "arquivo": "src/lib/resilience/simulator.ts",
+   "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
    "importado_por": 16
   },
   {
-   "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
-   "importado_por": 15
+   "arquivo": "src/lib/resilience/simulator.ts",
+   "importado_por": 16
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -114,11 +114,11 @@
   },
   {
    "arquivo": "src/hooks/usePermissions.ts",
-   "importado_por": 14
+   "importado_por": 15
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 13
+   "importado_por": 14
   },
   {
    "arquivo": "src/lib/demoData.ts",

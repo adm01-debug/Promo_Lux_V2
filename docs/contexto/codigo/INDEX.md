@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `31c5acf87812a147ff54b6ba46992f7256325c03` (2026-11-29T05:10:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cd49d6fa36540f92cc3bf2a601ff8a4f5064504f` (2026-11-29T06:19:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (739), SQL (288), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (6)
+- linguagens: TypeScript (744), SQL (288), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1238 |
-| arquivos_codigo | 769 |
-| linhas_codigo | 133232 |
+| arquivos_total | 1243 |
+| arquivos_codigo | 774 |
+| linhas_codigo | 134232 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
 | itens_menu | 28 |
 | modulos | 23 |
-| componentes | 256 |
-| hooks | 95 |
+| componentes | 257 |
+| hooks | 96 |
 | edge_functions | 63 |
 | tabelas | 121 |
 | migrations | 281 |
 | cron_jobs | 44 |
-| testes | 189 |
+| testes | 191 |
 | workflows | 11 |
 | scripts | 63 |
 | docs_md | 88 |
 
 ## Onde ficam as coisas
 - telas: src/components (23), src/pages (11)
-- componentes: src/components (239), src/pages (11), src/contexts (3)
-- hooks: src/hooks (91), src/contexts (3), src/components (1)
+- componentes: src/components (240), src/pages (11), src/contexts (3)
+- hooks: src/hooks (92), src/contexts (3), src/components (1)
 - servicos_logica: src/lib (45), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (140), e2e/ (20), co-localizado (*.test) (17)
+- testes: co-localizado (__tests__) (142), e2e/ (20), co-localizado (*.test) (17)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (6), scripts/maintenance (4), scripts/ci (3)
@@ -69,14 +69,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/lux | 26 | 23 | 225 | 158 | 34 | 97 |
+| components/lux | 26 | 23 | 226 | 159 | 34 | 98 |
 | components/ui | 0 | 0 | 33 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 10 | 0 | 4 |
-| hooks | 0 | 0 | 92 | 162 | 29 | 87 |
-| lib | 0 | 0 | 23 | 104 | 28 | 66 |
+| hooks | 0 | 0 | 93 | 163 | 29 | 88 |
+| lib | 0 | 0 | 23 | 105 | 28 | 67 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 2 | 11 | 11 | 167 | 36 | 98 |
+| pages | 2 | 11 | 11 | 168 | 36 | 99 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
@@ -261,13 +261,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8255 nós · 17820 arestas · 737 comunidades · grafo do commit `31c5acf8`
-- comunidades maiores: lucide-react (186), LushaIntelligenceView.tsx (114), input.tsx (114), cn (102), react (99), button.tsx (90), gerar.mjs (84), framer-motion (83), useActiveOrganization (81), @tanstack/react-query (79), campaign-dispatch/index.ts (68), use-toast.ts (68)
+- 8290 nós · 17916 arestas · 728 comunidades · grafo do commit `cd49d6fa`
+- comunidades maiores: Monitoring.tsx (197), @tanstack/react-query (194), lucide-react (140), cn (134), input.tsx (117), CompanyDetailModal.tsx (100), react (81), gerar.mjs (80), generate.py (73), req (71), campaign-dispatch/index.ts (68), withOrg.ts (67)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (59)
+- docs/qa/05-PROGRESSO.md (60)
 - package.json (22)
 - package-lock.json (20)
 - docs/GAPS-ENTERPRISE.md (12)
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-29 `cd49d6f` feat(lusha): grava e mostra o consumo de credito por organizacao (#276)
 - 2026-11-29 `31c5acf` feat: mostra quando o webhook parou de entregar e por que (etapa 267) (#334)
 - 2026-11-29 `f6e5040` fix: webhook para de tentar de novo quando o endereco de destino recusa (#333)
 - 2026-11-29 `87001c2` feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `8af1ec2` chore: fecha etapa 264 no progresso (#348)
 - 2026-11-29 `3daae32` chore: padroniza e trava o formato das mensagens de aviso de organizacao (#347)
 - 2026-11-29 `ea152ce` chore: fecha etapas 254 e 258 no progresso (#346)
-- 2026-11-29 `5d5e382` fix: corrige violacoes WCAG reais achadas pelo axe (contraste e regiao rolavel) (#345)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

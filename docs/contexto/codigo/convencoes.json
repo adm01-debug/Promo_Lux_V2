@@ -7,12 +7,12 @@
    "src/pages (11)"
   ],
   "componentes": [
-   "src/components (239)",
+   "src/components (240)",
    "src/pages (11)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (91)",
+   "src/hooks (92)",
    "src/contexts (3)",
    "src/components (1)"
   ],
@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (140)",
+   "co-localizado (__tests__) (142)",
    "e2e/ (20)",
    "co-localizado (*.test) (17)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (256)"
+  ".tsx (257)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(lusha): grava e mostra o consumo de credito por organizacao (#276)",
    "feat: mostra quando o webhook parou de entregar e por que (etapa 267) (#334)",
    "fix: webhook para de tentar de novo quando o endereco de destino recusa (#333)",
    "feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)",
-   "fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)",
-   "test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)"
+   "fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)"
   ]
  },
  "pr_template": null,

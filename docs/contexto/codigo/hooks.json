@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 95,
+ "total": 96,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -50,7 +50,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 47,
+   "usado_por": 48,
    "usado_por_arquivos": [
     "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
@@ -80,8 +80,8 @@
     "src/hooks/useIpAllowlist.ts",
     "src/hooks/useLeaderboard.ts",
     "src/hooks/useLostReasons.ts",
-    "src/hooks/useNextBestActions.ts",
-    "src/hooks/useOracleV2.ts"
+    "src/hooks/useLushaCreditUsage.ts",
+    "src/hooks/useNextBestActions.ts"
    ],
    "coberto_por_testes": 2
   },
@@ -1426,6 +1426,30 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useLushaCreditUsage.ts",
+   "hooks_exportados": [
+    "useLushaCreditUsage"
+   ],
+   "linhas": 183,
+   "dominio": "hooks",
+   "tabelas": [
+    "lusha_credit_usage_log",
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/lusha/LushaCreditUsagePanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useMembershipAuditLog.ts",
    "hooks_exportados": [
     "useMembershipAuditLog",
@@ -1813,11 +1837,12 @@
     "useRolePermissions"
    ],
    "canais_realtime": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/components/lux/AutomationsList.tsx",
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/CompaniesView.tsx",
+    "src/components/lux/LushaIntelligenceView.tsx",
     "src/components/lux/OrgViolationsView.tsx",
     "src/components/lux/SettingsView.tsx",
     "src/components/lux/WorkflowsView.tsx",

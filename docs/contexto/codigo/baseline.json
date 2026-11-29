@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "31c5acf87812a147ff54b6ba46992f7256325c03",
+  "commit": "cd49d6fa36540f92cc3bf2a601ff8a4f5064504f",
   "branch": "main",
-  "data_commit": "2026-11-29T05:10:17-03:00",
+  "data_commit": "2026-11-29T06:19:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "cd49d6f",
+    "data": "2026-11-29",
+    "assunto": "feat(lusha): grava e mostra o consumo de credito por organizacao (#276)"
+   },
    {
     "sha": "31c5acf",
     "data": "2026-11-29",
@@ -126,26 +131,21 @@
     "sha": "9737fa9",
     "data": "2026-11-29",
     "assunto": "chore: remove os componentes de interface do modelo que nunca foram usados (etapa 295) (#335)"
-   },
-   {
-    "sha": "5ea0d4b",
-    "data": "2026-11-29",
-    "assunto": "chore: marca etapas 259, 261, 290, 293 e 294 no progresso e anota bloqueio de 268/269 (#332)"
    }
   ],
-  "arquivos_mudados_7d": 461,
+  "arquivos_mudados_7d": 466,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 254
+    "mudancas": 256
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 38
+    "mudancas": 40
    },
    {
     "pasta": "src/integrations/supabase",
@@ -160,11 +160,11 @@
     "mudancas": 22
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 20
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 21
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "package-lock.json",
     "mudancas": 20
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 258
+    "commits": 259
    },
    {
     "autor": "dependabot[bot]",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1238,
-  "arquivos_codigo": 769,
-  "linhas_codigo": 133232,
+  "arquivos_total": 1243,
+  "arquivos_codigo": 774,
+  "linhas_codigo": 134232,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
   "itens_menu": 28,
   "modulos": 23,
-  "componentes": 256,
-  "hooks": 95,
+  "componentes": 257,
+  "hooks": 96,
   "edge_functions": 63,
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 189,
+  "testes": 191,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -567,16 +567,16 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 313,
-   "linhas": 53712
+   "arquivos": 314,
+   "linhas": 53991
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 617
   },
   "src/hooks": {
-   "arquivos": 117,
-   "linhas": 13711
+   "arquivos": 119,
+   "linhas": 14124
   },
   "src/integrations": {
    "arquivos": 15,
@@ -603,8 +603,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 149,
-   "linhas": 26852
+   "arquivos": 151,
+   "linhas": 27160
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -626,7 +626,7 @@
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 2306
+   "linhas": 2326
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

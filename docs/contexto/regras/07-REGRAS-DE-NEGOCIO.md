@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `31c5acf878` · branch `main` · 2026-11-29 08:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cd49d6fa36` · branch `main` · 2026-11-29 09:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1837,6 +1837,8 @@ _nenhum item encontrado_
 | `CLOSED_CACHE_TTL_MS` | `3000` | `supabase/functions/_shared/circuit-breaker.ts` |
 | `BASE` | `"https://api.leadcontact.ai/api/contact"` | `supabase/functions/_shared/leadcontact-client.ts` |
 | `EXT_ORIGIN` | `"chrome-extension://imhlnhlbiencamnbpigopiibddajimep"` | `supabase/functions/_shared/leadcontact-client.ts` |
+| `LUSHA_REVEAL_OPERATION` | `"reveal"` | `supabase/functions/_shared/lusha-credit-log.ts` |
+| `LUSHA_REVEAL_API_VERSION` | `"v2"` | `supabase/functions/_shared/lusha-credit-log.ts` |
 | `SCIM_USER_SCHEMA` | `"urn:ietf:params:scim:schemas:core:2.0:User"` | `supabase/functions/_shared/scim-core.ts` |
 | `SCIM_LIST_SCHEMA` | `"urn:ietf:params:scim:api:messages:2.0:ListResponse"` | `supabase/functions/_shared/scim-core.ts` |
 | `MAX_TRACKED_LINKS` | `50` | `supabase/functions/_shared/tracking-links.ts` |
@@ -2413,7 +2415,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1574 testes em 173 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1601 testes em 175 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2445,7 +2447,9 @@ _nenhum item encontrado_
 | `src/components/lux/lusha/SessionsPanel.test.tsx` | 14 | SessionsPanel (R36 server-side) · estado vazio original quando o backend retorna zero sem filtros · renderiza uma linha por sessão retornada pelo servidor · mostra badge  … |
 | `src/lib/sourceQualityReport.test.ts` | 14 | totalsForSource · soma linhas e recalcula taxas sobre os totais · retorna taxas nulas sem amostra · ignora linhas de outra fonte … |
 | `src/lib/__tests__/orgErrorHandler.test.ts` | 14 | handleOrgError → toast · dispara toast específico para INSERT sem org · dispara toast específico para UPDATE sem org · dispara toast específico para DELETE sem org … |
+| `supabase/functions/_shared/__tests__/lusha-credit-log.test.ts` | 14 | toCreditCount · trata ausência de valor como zero · aceita número em texto como a API devolve · descarta negativo, NaN e texto não numérico … |
 | `supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts` | 14 | normalizarCriterios · traduz a lista da tela para sectors/locations · mantem o objeto legado como veio · devolve undefined quando nao ha configuracao … |
+| `src/hooks/__tests__/useLushaCreditUsage.test.ts` | 13 | monthStartIso · devolve o primeiro dia do mês em UTC · não recua de mês no último instante do mês · summarizeLushaCreditUsage … |
 | `src/hooks/__tests__/useRealtimeScrapeJobs.test.ts` | 13 | useRealtimeScrapeJobs · uses private channel name scoped to org id · applies organization_id filter for UPDATE events only · does not subscribe when user is null … |
 | `supabase/functions/_shared/__tests__/api-rate-limit.test.ts` | 13 | parseRateLimitDecision · aprova quando a RPC devolve allowed=true · bloqueia quando a RPC devolve allowed=false · marca indisponivel (e nao  … |
 | `supabase/functions/_shared/__tests__/leadcontact-client.test.ts` | 13 | assertLeadContactOk · deixa passar resposta sem code · deixa passar code 0 · deixa passar code 200 … |
@@ -2801,6 +2805,8 @@ _nenhum item encontrado_
 | * vazio = registro sem identidade utilizável (deve ser descartado) */ | `supabase/functions/_shared/lead-identity.ts` |
 | * A API do LeadContact devolve HTTP 200 mesmo em erro de negócio. | `supabase/functions/_shared/leadcontact-client.ts` |
 | Erro de negócio com HTTP 200 — a armadilha-mãe deste projeto | `supabase/functions/_shared/lusha-client.ts` |
+| // Regra de ouro: a gravação acontece DEPOIS da resposta da API e nunca derruba | `supabase/functions/_shared/lusha-credit-log.ts` |
+| * Cliente mínimo necessário: só o insert é usado (feito com service_role). */ | `supabase/functions/_shared/lusha-credit-log.ts` |
 | "Business Development" (27 na Lactalis) e perdia "Sales" (1421). | `supabase/functions/_shared/lusha-departments.ts` |
 | ── Sales / Business Development | `supabase/functions/_shared/lusha-departments.ts` |
 | "vendas"  -> ["Sales", "Business Development"] | `supabase/functions/_shared/lusha-departments.ts` |
@@ -2856,6 +2862,7 @@ _nenhum item encontrado_
 | ── 4. Persistência em public.lusha_contacts (apenas resultados frescos) ── | `supabase/functions/lusha-decision-makers/index.ts` |
 | Reveal (V2) é crédito pago da Lusha por contato — sem limite por org, um | `supabase/functions/lusha-reveal/index.ts` |
 | ── 1b) Rate limit por organização — reveal gasta crédito pago da Lusha. | `supabase/functions/lusha-reveal/index.ts` |
+| Cliente service_role: usado no rate limit e no registro de consumo de | `supabase/functions/lusha-reveal/index.ts` |
 | LinkedIn é opcional para o Oracle v2 (fluxo usa apenas Lusha + LeadContact). | `supabase/functions/oracle-cookies-preflight/index.ts` |
 | * Este preflight NÃO chama a API do serviço — ele apenas lê o que o vault | `supabase/functions/oracle-cookies-preflight/index.ts` |
 | além de manipular o rate limit de uma org à qual não pertence. | `supabase/functions/oracle-push-bitrix/index.ts` |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "31c5acf87812a147ff54b6ba46992f7256325c03",
+  "sha": "cd49d6fa36540f92cc3bf2a601ff8a4f5064504f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 08:10 UTC",
-  "files_total": 1259,
-  "code_files": 1061,
-  "code_lines": 157168
+  "generated_at": "2026-11-29 09:19 UTC",
+  "files_total": 1264,
+  "code_files": 1066,
+  "code_lines": 158168
  },
  "version": "1.3.2",
- "facts_hash": "6b5a6350b0737986",
+ "facts_hash": "68db03fd3f0a777f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,8 +254,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 427,
-   ".tsx": 312,
+   ".ts": 431,
+   ".tsx": 313,
    ".sql": 288,
    ".mjs": 23,
    ".py": 6,
@@ -31595,7 +31595,9 @@
      "OPTIONS"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "lusha_credit_usage_log"
+    ],
     "env": [
      "LUSHA_API_KEY",
      "SUPABASE_ANON_KEY",
@@ -32892,7 +32894,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 313,
+  "components_count": 314,
   "hooks": [
    {
     "name": "useContacts",
@@ -33201,6 +33203,10 @@
    {
     "name": "useLostReasonSeed",
     "file": "src/hooks/useLostReasons.ts"
+   },
+   {
+    "name": "useLushaCreditUsage",
+    "file": "src/hooks/useLushaCreditUsage.ts"
    },
    {
     "name": "useMFA",
@@ -33930,8 +33936,8 @@
   },
   {
    "module": "src/components",
-   "files": 313,
-   "lines": 53712,
+   "files": 314,
+   "lines": 53991,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -34181,8 +34187,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 117,
-   "lines": 13711,
+   "files": 119,
+   "lines": 14124,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -34221,6 +34227,7 @@
     "ip_allowlist",
     "ipc_config",
     "lead_scores",
+    "lusha_credit_usage_log",
     "notifications",
     "oauth_sandbox_snapshots",
     "org_leaderboard",
@@ -34368,6 +34375,7 @@
     "src/hooks/useLeaderboard.ts",
     "src/hooks/useLoginForm.ts",
     "src/hooks/useLostReasons.ts",
+    "src/hooks/useLushaCreditUsage.ts",
     "src/hooks/useMFA.ts",
     "src/hooks/useMembershipAuditLog.ts",
     "src/hooks/useNavigationHistory.ts",
@@ -34398,8 +34406,7 @@
     "src/hooks/useSalesGoals.ts",
     "src/hooks/useSatisfaction.ts",
     "src/hooks/useScheduledReports.ts",
-    "src/hooks/useScrapeQueue.ts",
-    "src/hooks/useSidebarState.ts"
+    "src/hooks/useScrapeQueue.ts"
    ]
   },
   {
@@ -34713,8 +34720,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 149,
-   "lines": 26852,
+   "files": 151,
+   "lines": 27160,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -34751,6 +34758,7 @@
     "job_exports",
     "lead_scores",
     "lusha_contacts",
+    "lusha_credit_usage_log",
     "lusha_search_sessions",
     "notifications",
     "org_integrations",
@@ -34806,6 +34814,7 @@
     "leadcontact-client.ts: LeadContactError, assertLeadContactOk, FoundEmail, findEmailAll, FoundPhone, findPhone",
     "linkedin-url.ts: publicIdFromLinkedInUrl",
     "lusha-client.ts: LushaError, makeLushaError, normalizeLushaCookie, LushaTokenInfo, inspectLushaToken, assertLushaSessionToken",
+    "lusha-credit-log.ts: LushaCreditUsageRow, LUSHA_REVEAL_ENDPOINT, LUSHA_REVEAL_OPERATION, LUSHA_REVEAL_API_VERSION, LushaRevealUsageInput, toCreditCount",
     "lusha-departments.ts: LUSHA_DEPARTMENTS, DEPARTMENT_MAP, normalizeDepartmentKey, mapDepartment, DepartmentResolution, resolveDepartments",
     "omkar-gmaps-config.ts: LuxScrapeConfig, OmkarReviewsSort, OmkarTaskInput, OmkarMapResult, normalizeLang, MapOptions",
     "oracle-logger.ts: OracleLoggerInit, LogLevel, LogEntry, OracleLogger",
@@ -34822,8 +34831,7 @@
     "tracing.ts: generateTraceId, generateSpanId, getTraceparent, createTraceparent, parseTraceparent",
     "tracking-links.ts: openTrackingUrl, clickTrackingUrl, applyEmailTracking",
     "tracking-signature.ts: signTrackingParams, verifyTrackingParams",
-    "workflow-phases.ts: WORKFLOW_PHASES, WorkflowPhase, declaredPhases, phaseEnabled",
-    "scrape-job-machine.ts: ScrapeJobStatus, ScrapeJobStateMachine, canTransitionScrapeJob, getNextScrapeJobStatus"
+    "workflow-phases.ts: WORKFLOW_PHASES, WorkflowPhase, declaredPhases, phaseEnabled"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -34868,6 +34876,7 @@
     "supabase/functions/_shared/leadcontact-client.ts",
     "supabase/functions/_shared/linkedin-url.ts",
     "supabase/functions/_shared/lusha-client.ts",
+    "supabase/functions/_shared/lusha-credit-log.ts",
     "supabase/functions/_shared/lusha-departments.ts",
     "supabase/functions/_shared/omkar-gmaps-config.ts",
     "supabase/functions/_shared/oracle-logger.ts",
@@ -34904,6 +34913,7 @@
     "supabase/functions/_shared/__tests__/leadcontact-client.test.ts",
     "supabase/functions/_shared/__tests__/linkedin-url.test.ts",
     "supabase/functions/_shared/__tests__/lusha-client.test.ts",
+    "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
     "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
     "supabase/functions/_shared/__tests__/phone-br.test.ts",
     "supabase/functions/_shared/__tests__/places-fallback.test.ts",
@@ -34922,9 +34932,7 @@
     "supabase/functions/_shared/tests/retry-classification.test.ts",
     "supabase/functions/_shared/web-scrape/chaos.ts",
     "supabase/functions/_shared/web-scrape/heuristics.ts",
-    "supabase/functions/_shared/web-scrape/html-to-markdown.ts",
-    "supabase/functions/_shared/web-scrape/robots.ts",
-    "supabase/functions/admin-list-companies/index.ts"
+    "supabase/functions/_shared/web-scrape/html-to-markdown.ts"
    ]
   },
   {
@@ -35753,6 +35761,14 @@
      "supabase/functions/oracle-search-decisors/index.ts"
     ]
    },
+   "lusha_credit_usage_log": {
+    "select": [
+     "src/hooks/useLushaCreditUsage.ts"
+    ],
+    "insert": [
+     "supabase/functions/_shared/lusha-credit-log.ts"
+    ]
+   },
    "lusha_dm_search_history": {
     "select": [
      "src/components/lux/LushaIntelligenceView.tsx"
@@ -35995,6 +36011,7 @@
      "src/components/lux/SettingsView.tsx",
      "src/hooks/useAuditTrail.ts",
      "src/hooks/useEmailAccountAuditLog.ts",
+     "src/hooks/useLushaCreditUsage.ts",
      "src/hooks/useMembershipAuditLog.ts",
      "src/hooks/useOnboardingState.ts",
      "src/hooks/useOrganizations.ts",
@@ -36954,6 +36971,10 @@
     "session_id",
     "user_id",
     "x_url"
+   ],
+   "lusha_credit_usage_log": [
+    "created_at",
+    "organization_id"
    ],
    "lusha_dm_search_history": [
     "id",
@@ -38670,7 +38691,6 @@
    "campaign_warmup_state",
    "cron_http_archive",
    "data_subject_requests",
-   "lusha_credit_usage_log",
    "next_best_actions",
    "oracle_rate_limits",
    "oracle_v2_health",
@@ -41679,6 +41699,14 @@
     "text": "Erro de negócio com HTTP 200 — a armadilha-mãe deste projeto"
    },
    {
+    "file": "supabase/functions/_shared/lusha-credit-log.ts",
+    "text": "// Regra de ouro: a gravação acontece DEPOIS da resposta da API e nunca derruba"
+   },
+   {
+    "file": "supabase/functions/_shared/lusha-credit-log.ts",
+    "text": "* Cliente mínimo necessário: só o insert é usado (feito com service_role). */"
+   },
+   {
     "file": "supabase/functions/_shared/lusha-departments.ts",
     "text": "\"Business Development\" (27 na Lactalis) e perdia \"Sales\" (1421)."
    },
@@ -41897,6 +41925,10 @@
    {
     "file": "supabase/functions/lusha-reveal/index.ts",
     "text": "── 1b) Rate limit por organização — reveal gasta crédito pago da Lusha."
+   },
+   {
+    "file": "supabase/functions/lusha-reveal/index.ts",
+    "text": "Cliente service_role: usado no rate limit e no registro de consumo de"
    },
    {
     "file": "supabase/functions/oracle-cookies-preflight/index.ts",
@@ -48041,6 +48073,16 @@
     "file": "supabase/functions/_shared/leadcontact-client.ts",
     "name": "EXT_ORIGIN",
     "value": "\"chrome-extension://imhlnhlbiencamnbpigopiibddajimep\""
+   },
+   {
+    "file": "supabase/functions/_shared/lusha-credit-log.ts",
+    "name": "LUSHA_REVEAL_OPERATION",
+    "value": "\"reveal\""
+   },
+   {
+    "file": "supabase/functions/_shared/lusha-credit-log.ts",
+    "name": "LUSHA_REVEAL_API_VERSION",
+    "value": "\"v2\""
    },
    {
     "file": "supabase/functions/_shared/scim-core.ts",
@@ -56688,6 +56730,58 @@
     "name": "não consulta quando não há organização ativa"
    },
    {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "monthStartIso"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "devolve o primeiro dia do mês em UTC"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "não recua de mês no último instante do mês"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "summarizeLushaCreditUsage"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "devolve zeros para lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "soma créditos, revelações e falhas, e guarda a data mais recente"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "agrupa por usuário, do que mais consumiu para o que menos consumiu"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "agrupa as linhas sem usuário em uma única entrada"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "agrupa por operação e trata crédito ausente ou inválido como zero"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "useLushaCreditUsage"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "lê o mês corrente da organização ativa e resume o consumo"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "mostra o erro em vez de fingir consumo zero"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "name": "não consulta nada sem organização ativa"
+   },
+   {
     "file": "src/hooks/__tests__/useOnboardingState.test.tsx",
     "name": "useOnboardingState (etapa 197)"
    },
@@ -59890,6 +59984,62 @@
    {
     "file": "supabase/functions/_shared/__tests__/lusha-client.test.ts",
     "name": "CORRIGIDO: arte -> Marketing (Design não existe na Lusha)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "toCreditCount"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "trata ausência de valor como zero"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "aceita número em texto como a API devolve"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "descarta negativo, NaN e texto não numérico"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "trunca fração"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "buildLushaRevealUsageRow"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "monta a linha de uma revelação bem-sucedida"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "registra falha sem custo e com o código do erro"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "não inventa custo quando a API omite creditsCharged"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "logLushaCreditUsage"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "grava na tabela de consumo e devolve true"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "não derruba a revelação quando o insert falha"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "não derruba a revelação quando o insert lança"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "name": "sem service_role não grava e reporta o motivo"
    },
    {
     "file": "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
@@ -73297,8 +73447,10 @@
    "src/lib/api/workflows.ts",
    "src/lib/mcp/supabase.ts",
    "supabase/functions/_shared/__tests__/cron-auth.test.ts",
+   "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
    "supabase/functions/_shared/apollo-cache.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/lusha-credit-log.ts",
    "supabase/functions/_shared/org-membership.ts",
    "supabase/functions/_shared/rlsTableRegistry.ts",
    "supabase/functions/_shared/scrape-results-save.ts",
@@ -84658,7 +84810,7 @@
   },
   "src/components/lux/LushaIntelligenceView.tsx": {
    "path": "src/components/lux/LushaIntelligenceView.tsx",
-   "lines": 2306,
+   "lines": 2326,
    "exports": [
     "const LushaIntelligenceView"
    ],
@@ -87496,6 +87648,13 @@
      "value": "expired",
      "kind": "compara"
     }
+   ]
+  },
+  "src/components/lux/lusha/LushaCreditUsagePanel.tsx": {
+   "path": "src/components/lux/lusha/LushaCreditUsagePanel.tsx",
+   "lines": 259,
+   "exports": [
+    "function LushaCreditUsagePanel"
    ]
   },
   "src/components/lux/lusha/OracleV2ErrorBoundary.tsx": {
@@ -92320,6 +92479,43 @@
     }
    ]
   },
+  "src/hooks/useLushaCreditUsage.ts": {
+   "path": "src/hooks/useLushaCreditUsage.ts",
+   "lines": 183,
+   "exports": [
+    "interface LushaCreditUsageRow",
+    "interface LushaCreditByUser",
+    "interface LushaCreditByOperation",
+    "interface LushaCreditUsageSummary",
+    "function monthStartIso",
+    "function summarizeLushaCreditUsage",
+    "interface LushaCreditUsageResult",
+    "function useLushaCreditUsage"
+   ],
+   "tables": [
+    {
+     "table": "lusha_credit_usage_log",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "lusha_credit_usage_log": [
+     "created_at",
+     "organization_id"
+    ],
+    "profiles": [
+     "full_name",
+     "id"
+    ]
+   },
+   "hooks": [
+    "useLushaCreditUsage"
+   ]
+  },
   "src/hooks/useMFA.ts": {
    "path": "src/hooks/useMFA.ts",
    "lines": 140,
@@ -94204,6 +94400,26 @@
     "lê instagram_scrape_results da organização ativa e resume o conjunto",
     "expõe a falha em vez de mostrar lista vazia",
     "não consulta quando não há organização ativa"
+   ]
+  },
+  "src/hooks/__tests__/useLushaCreditUsage.test.ts": {
+   "path": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+   "lines": 230,
+   "is_test": true,
+   "tests": [
+    "monthStartIso",
+    "devolve o primeiro dia do mês em UTC",
+    "não recua de mês no último instante do mês",
+    "summarizeLushaCreditUsage",
+    "devolve zeros para lista vazia",
+    "soma créditos, revelações e falhas, e guarda a data mais recente",
+    "agrupa por usuário, do que mais consumiu para o que menos consumiu",
+    "agrupa as linhas sem usuário em uma única entrada",
+    "agrupa por operação e trata crédito ausente ou inválido como zero",
+    "useLushaCreditUsage",
+    "lê o mês corrente da organização ativa e resume o consumo",
+    "mostra o erro em vez de fingir consumo zero",
+    "não consulta nada sem organização ativa"
    ]
   },
   "src/hooks/__tests__/useOnboardingState.test.tsx": {
@@ -98461,6 +98677,43 @@
    ],
    "doc": "============================================================================ _shared/lusha-client.ts Wrapper dos endpoints DASHBOARD da Lusha — NÃO consomem crédito. ⚠️ CONTRATO EXTRAÍDO DO n8n VIVO (workflow ZRnakqmCSpGub7Wu, 17/07/2026), não da documentação e não de suposição. A versão anterior de …"
   },
+  "supabase/functions/_shared/lusha-credit-log.ts": {
+   "path": "supabase/functions/_shared/lusha-credit-log.ts",
+   "lines": 109,
+   "exports": [
+    "interface LushaCreditUsageRow",
+    "const LUSHA_REVEAL_ENDPOINT",
+    "const LUSHA_REVEAL_OPERATION",
+    "const LUSHA_REVEAL_API_VERSION",
+    "interface LushaRevealUsageInput",
+    "function toCreditCount",
+    "function buildLushaRevealUsageRow",
+    "interface LushaCreditLogClient",
+    "function logLushaCreditUsage"
+   ],
+   "tables": [
+    {
+     "table": "lusha_credit_usage_log",
+     "op": "insert"
+    }
+   ],
+   "params": [
+    {
+     "name": "LUSHA_REVEAL_OPERATION",
+     "value": "\"reveal\""
+    },
+    {
+     "name": "LUSHA_REVEAL_API_VERSION",
+     "value": "\"v2\""
+    }
+   ],
+   "rule_comments": [
+    "// Regra de ouro: a gravação acontece DEPOIS da resposta da API e nunca derruba",
+    "* Cliente mínimo necessário: só o insert é usado (feito com service_role). */"
+   ],
+   "doc": "_shared/lusha-credit-log.ts Registro de consumo de crédito da Lusha em public.lusha_credit_usage_log. A Lusha cobra crédito por contato revelado. A Edge Function recebe o custo na própria resposta da API (creditsCharged) e, sem gravar aqui, esse número morre no fim da requisição: não há como saber q …",
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/lusha-departments.ts": {
    "path": "supabase/functions/_shared/lusha-departments.ts",
    "lines": 188,
@@ -99360,6 +99613,31 @@
     "BUG DO n8n CORRIGIDO: pós-venda resolve",
     "CORRIGIDO: arte -> Marketing (Design não existe na Lusha)"
    ]
+  },
+  "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+   "lines": 143,
+   "is_test": true,
+   "errors": [
+    "network down"
+   ],
+   "tests": [
+    "toCreditCount",
+    "trata ausência de valor como zero",
+    "aceita número em texto como a API devolve",
+    "descarta negativo, NaN e texto não numérico",
+    "trunca fração",
+    "buildLushaRevealUsageRow",
+    "monta a linha de uma revelação bem-sucedida",
+    "registra falha sem custo e com o código do erro",
+    "não inventa custo quando a API omite creditsCharged",
+    "logLushaCreditUsage",
+    "grava na tabela de consumo e devolve true",
+    "não derruba a revelação quando o insert falha",
+    "não derruba a revelação quando o insert lança",
+    "sem service_role não grava e reporta o motivo"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts": {
    "path": "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
@@ -101923,7 +102201,7 @@
   },
   "supabase/functions/lusha-reveal/index.ts": {
    "path": "supabase/functions/lusha-reveal/index.ts",
-   "lines": 313,
+   "lines": 369,
    "rpc": [
     "check_oracle_rate_limit",
     "default_org_for_current_user"
@@ -101942,7 +102220,8 @@
    ],
    "rule_comments": [
     "Reveal (V2) é crédito pago da Lusha por contato — sem limite por org, um",
-    "── 1b) Rate limit por organização — reveal gasta crédito pago da Lusha."
+    "── 1b) Rate limit por organização — reveal gasta crédito pago da Lusha.",
+    "Cliente service_role: usado no rate limit e no registro de consumo de"
    ],
    "uses_service_role": true
   },
@@ -106973,10 +107252,26 @@
   }
  },
  "git": {
-  "sha": "31c5acf87812a147ff54b6ba46992f7256325c03",
+  "sha": "cd49d6fa36540f92cc3bf2a601ff8a4f5064504f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "cd49d6f",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat(lusha): grava e mostra o consumo de credito por organizacao (#276)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/lux/LushaIntelligenceView.tsx",
+     "src/components/lux/lusha/LushaCreditUsagePanel.tsx",
+     "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+     "src/hooks/useLushaCreditUsage.ts",
+     "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+     "supabase/functions/_shared/lusha-credit-log.ts",
+     "supabase/functions/lusha-reveal/index.ts"
+    ]
+   },
    {
     "sha": "31c5acf",
     "date": "2026-11-29",
@@ -107341,27 +107636,20 @@
      "src/components/lux/LuxImage.tsx",
      "src/hooks/useFeatureFlag.ts"
     ]
-   },
-   {
-    "sha": "49ce25b",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: falha com mensagem legivel quando faltam variaveis de ambiente (#327)",
-    "files": [
-     "src/lib/__tests__/validarEnv.test.ts",
-     "src/lib/validarEnv.ts",
-     "src/main.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    8
+    9
    ],
    [
     "src/pages/Index.tsx",
     4
+   ],
+   [
+    "src/components/lux/LushaIntelligenceView.tsx",
+    2
    ],
    [
     "src/components/lux/integrations/WebhooksPanel.tsx",
@@ -107378,6 +107666,30 @@
    [
     "src/components/lux/ActivityFeed.tsx",
     2
+   ],
+   [
+    "src/components/lux/lusha/LushaCreditUsagePanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useLushaCreditUsage.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/lusha-credit-log.ts",
+    1
+   ],
+   [
+    "supabase/functions/lusha-reveal/index.ts",
+    1
    ],
    [
     "src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts",
@@ -107405,34 +107717,6 @@
    ],
    [
     "supabase/functions/_shared/__tests__/company-validation.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/company-validation.ts",
-    1
-   ],
-   [
-    "supabase/functions/public-api/index.ts",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/CompanyTableRow.test.tsx",
-    1
-   ],
-   [
-    "e2e/mobile-screens.spec.ts",
-    1
-   ],
-   [
-    "src/components/lux/DashboardView.tsx",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/DashboardView.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/dashboard/PerformanceChart.tsx",
     1
    ]
   ]
