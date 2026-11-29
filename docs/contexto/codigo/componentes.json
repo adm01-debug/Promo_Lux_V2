@@ -1487,10 +1487,11 @@
     "WebhooksPanel"
    ],
    "export_default": null,
-   "linhas": 195,
+   "linhas": 212,
    "dominio": "components/lux",
    "hooks_locais": [
     "useWebhookDeliveries",
+    "useWebhookHealth",
     "useWebhooks"
    ],
    "tabelas": [],

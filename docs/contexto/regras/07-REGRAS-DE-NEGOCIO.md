@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6e504053e` · branch `main` · 2026-11-29 07:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `31c5acf878` · branch `main` · 2026-11-29 08:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1042,7 +1042,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `error_rate_limit` | compara | `supabase/functions/oracle-enrich-contact/index.ts` |
 | `status` | `expired` | compara, escreve | `src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/lusha-cookie-health/index.ts`<br>`supabase/functions/prune-job-exports/index.ts` |
 | `status` | `expiring_soon` | compara | `src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
-| `status` | `failed` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>… +15 |
+| `status` | `failed` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>… +16 |
 | `status` | `fulfilled` | compara | `src/components/lux/StakeholderFinderView.tsx`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
 | `status` | `healthy` | compara, escreve | `src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/_shared/places-fallback.ts`<br>`supabase/functions/health/index.ts`<br>`supabase/functions/lusha-cookie-health/index.ts` |
 | `status` | `hit` | compara, escreve | `supabase/functions/_shared/apollo-cache.ts` |
@@ -1060,7 +1060,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `replied` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | `status` | `resolved` | compara, escreve | `src/components/lux/monitoring/IncidentsPanel.tsx`<br>`src/hooks/useStatusPage.ts`<br>`src/pages/StatusPage.tsx` |
 | `status` | `retry` | escreve | `supabase/functions/instagram-worker/index.ts` |
-| `status` | `retrying` | compara | `src/components/lux/integrations/WebhooksPanel.tsx` |
+| `status` | `retrying` | compara | `src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/hooks/useWebhooks.ts` |
 | `status` | `running` | compara, escreve | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>… +8 |
 | `status` | `sending` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `sent` | compara, escreve | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`supabase/functions/send-scheduled-reports/index.ts` |
@@ -1234,6 +1234,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ReportFrequency | daily \| weekly \| monthly | `src/hooks/useScheduledReports.ts` |
 | Skin | gold \| blue \| green \| red \| purple \| orange | `src/hooks/useSkin.ts` |
 | ComponentState | operational \| degraded \| outage \| unknown | `src/hooks/useStatusPage.ts` |
+| WebhookHealth | ativo \| com-falhas \| desativado-por-erro | `src/hooks/useWebhooks.ts` |
 | WEBHOOK_EVENTS | "companies.insert", "companies.update", "companies.delete", "deals.insert", "deals.update", "deals.delete", "stakeholders.insert", "stakeholders.update", "stakeholders.delete", "security.org_violation_threshold", "scrape_jobs.completed", "scrape_jobs.failed", "workflows.completed", "workflows.failed … | `src/hooks/useWebhooks.ts` |
 | CampaignStatus | active \| paused \| draft \| completed | `src/lib/campaigns.ts` |
 | StageType | open \| won \| lost | `src/lib/deal-stages.ts` |
@@ -2049,6 +2050,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useScrapeQueue.ts` |
 | 1 | `src/hooks/useWarmupProfile.ts` |
 | 50 | `src/hooks/useWebhooks.ts` |
+| 500 | `src/hooks/useWebhooks.ts` |
 | 1 | `supabase/functions/_shared/companies-upsert.ts` |
 | 1 | `supabase/functions/_shared/scrape-results-save.ts` |
 | 1 | `supabase/functions/admin-list-companies/index.ts` |
@@ -2411,7 +2413,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1569 testes em 172 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1574 testes em 173 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2527,6 +2529,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
 | `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
 | `src/components/lux/__tests__/MapFilters.test.tsx` | 5 | MapFilters · renders search input and filter count · displays IPC score label with current value · calls onSearchChange when typing … |
+| `src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts` | 5 | resumirMotivo · mantem motivo curto intacto · corta motivo longo e sinaliza com reticencias · nao vaza quebras de linha nem espacos repetidos … |
 | `src/hooks/__tests__/orgCacheKeys.test.ts` | 5 | chave de cache escopada por organizacao · $nome troca de chave ao trocar de organizacao · relatorios agendados · a lista troca de chave ao trocar de organizacao … |
 | `src/hooks/__tests__/useDlqReplay.test.ts` | 5 | useDlqReplay · invoca instagram-dlq-replay com o payload correto e retorna o result · invoca web-dlq-replay quando motor é  · extrai a mensagem de FunctionsHttpError via context.text() … |
 | `src/lib/__tests__/demoViews.test.ts` | 5 | shouldShowDemoNotice · avisa nas views sem dados de exemplo quando a demonstração está ativa · não avisa nas views que têm dados de exemplo · não avisa fora da demonstração … |
@@ -2679,6 +2682,7 @@ _nenhum item encontrado_
 | * Chamado quando o usuario desiste: o negocio nao se move. */ | `src/components/lux/deals/LostReasonPromptDialog.tsx` |
 | Dispara validação automática para feedback rápido por perfil | `src/components/lux/integrations/OAuthSandboxPanel.tsx` |
 | * Lista snapshots de validação OAuth da organização e permite comparar dois | `src/components/lux/integrations/OAuthSnapshotsPanel.tsx` |
+| resumo apenas: o corpo completo da resposta do destino pode conter dado sensível */} | `src/components/lux/integrations/WebhooksPanel.tsx` |
 | Degradado: serviços bloqueantes prontos, apenas opcionais (LinkedIn) com falha. | `src/components/lux/lusha/OracleV2Panel.tsx` |
 | nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(location)}`, | `src/components/lux/map/MapMarkerIcons.tsx` |
 | uma segunda regra de permissão que possa divergir do backend. | `src/components/lux/monitoring/QaHistoryPanel.tsx` |

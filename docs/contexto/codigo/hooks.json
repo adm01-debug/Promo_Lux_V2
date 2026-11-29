@@ -2536,9 +2536,10 @@
    "arquivo": "src/hooks/useWebhooks.ts",
    "hooks_exportados": [
     "useWebhookDeliveries",
+    "useWebhookHealth",
     "useWebhooks"
    ],
-   "linhas": 138,
+   "linhas": 209,
    "dominio": "hooks",
    "tabelas": [
     "webhook_deliveries",
@@ -2560,7 +2561,7 @@
    "usado_por_arquivos": [
     "src/components/lux/integrations/WebhooksPanel.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useWebScrape.ts",

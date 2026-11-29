@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (139)",
+   "co-localizado (__tests__) (140)",
    "e2e/ (20)",
    "co-localizado (*.test) (17)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: mostra quando o webhook parou de entregar e por que (etapa 267) (#334)",
    "fix: webhook para de tentar de novo quando o endereco de destino recusa (#333)",
    "feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)",
    "fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)",
-   "test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)",
-   "chore: registra etapas 247 e 248 no progresso (#354)"
+   "test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)"
   ]
  },
  "pr_template": null,

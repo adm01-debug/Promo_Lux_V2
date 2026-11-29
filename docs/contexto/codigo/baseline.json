@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f6e504053ee7b89b06efdef925a3dcfe48b9c5de",
+  "commit": "31c5acf87812a147ff54b6ba46992f7256325c03",
   "branch": "main",
-  "data_commit": "2026-11-29T04:44:45-03:00",
+  "data_commit": "2026-11-29T05:10:17-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "31c5acf",
+    "data": "2026-11-29",
+    "assunto": "feat: mostra quando o webhook parou de entregar e por que (etapa 267) (#334)"
+   },
    {
     "sha": "f6e5040",
     "data": "2026-11-29",
@@ -126,18 +131,13 @@
     "sha": "5ea0d4b",
     "data": "2026-11-29",
     "assunto": "chore: marca etapas 259, 261, 290, 293 e 294 no progresso e anota bloqueio de 268/269 (#332)"
-   },
-   {
-    "sha": "5f6f972",
-    "data": "2026-11-28",
-    "assunto": "chore: tira a geracao do PDF de auditoria do build (etapa 290) (#331)"
    }
   ],
-  "arquivos_mudados_7d": 460,
+  "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 252
+    "mudancas": 254
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 257
+    "commits": 258
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1237,
-  "arquivos_codigo": 768,
-  "linhas_codigo": 133116,
+  "arquivos_total": 1238,
+  "arquivos_codigo": 769,
+  "linhas_codigo": 133232,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 121,
   "migrations": 281,
   "cron_jobs": 44,
-  "testes": 188,
+  "testes": 189,
   "workflows": 11,
   "scripts": 63,
   "docs_md": 88
@@ -567,8 +567,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 312,
-   "linhas": 53667
+   "arquivos": 313,
+   "linhas": 53712
   },
   "src/contexts": {
    "arquivos": 10,
@@ -576,7 +576,7 @@
   },
   "src/hooks": {
    "arquivos": 117,
-   "linhas": 13640
+   "linhas": 13711
   },
   "src/integrations": {
    "arquivos": 15,

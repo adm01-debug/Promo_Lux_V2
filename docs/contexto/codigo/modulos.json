@@ -145,8 +145,8 @@
   {
    "modulo": "components/lux",
    "arquivos": 225,
-   "testes": 50,
-   "linhas": 45606,
+   "testes": 51,
+   "linhas": 45623,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -358,6 +358,7 @@
     "useWebScrapeStatus",
     "useWebScrapeTasks",
     "useWebhookDeliveries",
+    "useWebhookHealth",
     "useWebhooks",
     "useWeeklyPerformance"
    ],
@@ -890,7 +891,7 @@
    "modulo": "hooks",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 10133,
+   "linhas": 10204,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1055,6 +1056,7 @@
     "useWebScrapeStatus",
     "useWebScrapeTasks",
     "useWebhookDeliveries",
+    "useWebhookHealth",
     "useWebhooks",
     "useWeeklyPerformance"
    ],
@@ -1215,6 +1217,7 @@
     "useVirtualization",
     "useWarmupProfile",
     "useWebhookDeliveries",
+    "useWebhookHealth",
     "useWebhooks",
     "useEnqueueWebScrape",
     "useReplayWebDlq",
@@ -1800,6 +1803,7 @@
     "useVirtualization",
     "useWarmupProfile",
     "useWebhookDeliveries",
+    "useWebhookHealth",
     "useWebhooks",
     "useWeeklyPerformance"
    ],
@@ -2450,6 +2454,7 @@
     "useWebScrapeStatus",
     "useWebScrapeTasks",
     "useWebhookDeliveries",
+    "useWebhookHealth",
     "useWebhooks",
     "useWeeklyPerformance"
    ],
