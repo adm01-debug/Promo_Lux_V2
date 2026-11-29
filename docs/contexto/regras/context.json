@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d6e2f0f077764fd2e5b088849d34ec5470ecd69a",
+  "sha": "63247c8dbd1e6ee3a41e6ea92306ed923c646dad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 06:30 UTC",
-  "files_total": 1252,
-  "code_files": 1054,
-  "code_lines": 156591
+  "generated_at": "2026-11-29 06:36 UTC",
+  "files_total": 1253,
+  "code_files": 1055,
+  "code_lines": 156662
  },
  "version": "1.3.2",
- "facts_hash": "3a210e75a26074e4",
+ "facts_hash": "958529e6008d4eac",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -255,7 +255,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 421,
-   ".tsx": 311,
+   ".tsx": 312,
    ".sql": 288,
    ".mjs": 23,
    ".py": 6,
@@ -32892,7 +32892,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 311,
+  "components_count": 312,
   "hooks": [
    {
     "name": "useContacts",
@@ -33603,7 +33603,7 @@
   {
    "module": "(raiz)",
    "files": 9,
-   "lines": 360,
+   "lines": 359,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -33925,8 +33925,8 @@
   },
   {
    "module": "src/components",
-   "files": 311,
-   "lines": 53580,
+   "files": 312,
+   "lines": 53652,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -81195,7 +81195,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 43,
+   "lines": 42,
    "exports": [
     "default defineConfig"
    ]
@@ -84104,7 +84104,7 @@
   },
   "src/components/lux/DashboardView.tsx": {
    "path": "src/components/lux/DashboardView.tsx",
-   "lines": 383,
+   "lines": 312,
    "exports": [
     "const DashboardView"
    ],
@@ -85678,7 +85678,7 @@
   },
   "src/components/lux/__tests__/DashboardView.test.tsx": {
    "path": "src/components/lux/__tests__/DashboardView.test.tsx",
-   "lines": 174,
+   "lines": 175,
    "is_test": true,
    "tests": [
     "DashboardView — P1 Chart Legibility",
@@ -86572,6 +86572,13 @@
    ],
    "pagination": [
     "5"
+   ]
+  },
+  "src/components/lux/dashboard/PerformanceChart.tsx": {
+   "path": "src/components/lux/dashboard/PerformanceChart.tsx",
+   "lines": 142,
+   "exports": [
+    "function PerformanceChart"
    ]
   },
   "src/components/lux/deals/AddDealDialog.tsx": {
@@ -106598,10 +106605,22 @@
   }
  },
  "git": {
-  "sha": "d6e2f0f077764fd2e5b088849d34ec5470ecd69a",
+  "sha": "63247c8dbd1e6ee3a41e6ea92306ed923c646dad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "63247c8",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)",
+    "files": [
+     "src/components/lux/DashboardView.tsx",
+     "src/components/lux/__tests__/DashboardView.test.tsx",
+     "src/components/lux/dashboard/PerformanceChart.tsx",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "d6e2f0f",
     "date": "2026-11-29",
@@ -106971,23 +106990,12 @@
      "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
      "supabase/functions/instagram-enqueue/index.ts"
     ]
-   },
-   {
-    "sha": "a394206",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(raspagem): cobra a organizacao ativa no enfileiramento web (etapa 113) (#301)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useWebScrape.ts",
-     "supabase/functions/web-scrape-enqueue/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    10
+    9
    ],
    [
     "src/pages/Index.tsx",
@@ -107008,6 +107016,22 @@
    [
     "src/components/lux/DealsView.tsx",
     2
+   ],
+   [
+    "src/components/lux/DashboardView.tsx",
+    1
+   ],
+   [
+    "src/components/lux/__tests__/DashboardView.test.tsx",
+    1
+   ],
+   [
+    "src/components/lux/dashboard/PerformanceChart.tsx",
+    1
+   ],
+   [
+    "vite.config.ts",
+    1
    ],
    [
     "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
@@ -107047,22 +107071,6 @@
    ],
    [
     "src/components/ui/toast.tsx",
-    1
-   ],
-   [
-    "src/contexts/ActiveOrgContext.tsx",
-    1
-   ],
-   [
-    "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
-    1
-   ],
-   [
-    "src/contexts/active-org-context.ts",
-    1
-   ],
-   [
-    "src/components/auth/MFAEnroll.tsx",
     1
    ]
   ]

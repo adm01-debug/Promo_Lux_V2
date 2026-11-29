@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d6e2f0f077764fd2e5b088849d34ec5470ecd69a` (2026-11-29T03:28:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `63247c8dbd1e6ee3a41e6ea92306ed923c646dad` (2026-11-29T03:34:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (732), SQL (288), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (6)
+- linguagens: TypeScript (733), SQL (288), Markdown (88), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,15 +34,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1231 |
-| arquivos_codigo | 762 |
-| linhas_codigo | 132655 |
+| arquivos_total | 1232 |
+| arquivos_codigo | 763 |
+| linhas_codigo | 132726 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
 | itens_menu | 28 |
 | modulos | 23 |
-| componentes | 255 |
+| componentes | 256 |
 | hooks | 95 |
 | edge_functions | 63 |
 | tabelas | 121 |
@@ -55,7 +55,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/components (23), src/pages (11)
-- componentes: src/components (238), src/pages (11), src/contexts (3)
+- componentes: src/components (239), src/pages (11), src/contexts (3)
 - hooks: src/hooks (91), src/contexts (3), src/components (1)
 - servicos_logica: src/lib (45), src/integrations (4), src/contexts (3)
 - testes: co-localizado (__tests__) (138), e2e/ (19), co-localizado (*.test) (16)
@@ -63,13 +63,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - migrations: supabase/migrations
 - scripts: scripts/sql (6), scripts/maintenance (4), scripts/ci (3)
 - docs: docs (21), (raiz) (5)
-- nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (79%)","edge_functions":"kebab-case (95%)","tabelas":"snake_case (91%)"}
+- nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (79%)","edge_functions":"kebab-case (95%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/lux | 26 | 23 | 224 | 157 | 34 | 97 |
+| components/lux | 26 | 23 | 225 | 157 | 34 | 97 |
 | components/ui | 0 | 0 | 33 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 10 | 0 | 4 |
 | hooks | 0 | 0 | 92 | 161 | 29 | 87 |
@@ -261,8 +261,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8231 nós · 17763 arestas · 741 comunidades · grafo do commit `d6e2f0f0`
-- comunidades maiores: react (178), lucide-react (170), cn (131), @tanstack/react-query (125), badge.tsx (108), framer-motion (81), gerar.mjs (80), ref_node_fs (75), MonitoringView.tsx (66), useActiveOrganization (65), dependencies (65), req (63)
+- 8235 nós · 17771 arestas · 732 comunidades · grafo do commit `63247c8d`
+- comunidades maiores: react (196), lucide-react (183), cn (132), snapshot.py (100), LushaIntelligenceView.tsx (97), useActiveOrganization (93), JobDetailsSheet.tsx (83), gerar.mjs (80), OrgViolationsView.tsx (78), ref_node_fs (76), gmaps-proxy/index.ts (72), @tanstack/react-query (71)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -382,6 +382,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-11-29 `63247c8` perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)
 - 2026-11-29 `d6e2f0f` perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)
 - 2026-11-29 `b096fe4` perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)
 - 2026-11-29 `d99fd6d` chore: registra etapas 236 e 249 no progresso (#351)
@@ -396,7 +397,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `f841f47` feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)
 - 2026-11-29 `802dca2` chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)
 - 2026-11-29 `91fa2bb` docs: justifica o verify_jwt=false de admin-list-companies (etapa 167) (#339)
-- 2026-11-29 `81a1b99` chore(lint): zera os warnings herdados de App.tsx e SourceComparisonReport (#338)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

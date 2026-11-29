@@ -7,7 +7,7 @@
    "src/pages (11)"
   ],
   "componentes": [
-   "src/components (238)",
+   "src/components (239)",
    "src/pages (11)",
    "src/contexts (3)"
   ],
@@ -39,7 +39,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (87%)",
+  "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (79%)",
   "edge_functions": "kebab-case (95%)",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (255)"
+  ".tsx (256)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)",
    "perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)",
    "perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)",
    "chore: registra etapas 236 e 249 no progresso (#351)",
-   "chore: carrega o gerador de PDF sob demanda e remove hook morto na tela de analytics (#349)",
-   "chore: fecha etapa 264 no progresso (#348)"
+   "chore: carrega o gerador de PDF sob demanda e remove hook morto na tela de analytics (#349)"
   ]
  },
  "pr_template": null,

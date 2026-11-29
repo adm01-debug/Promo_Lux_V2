@@ -6,7 +6,7 @@
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
   "itens_menu": 28,
-  "lazy": 11
+  "lazy": 12
  },
  "urls": [
   {
@@ -464,7 +464,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 284
+   "arquivos_puxados": 285
   },
   {
    "protegida": true,
@@ -1981,7 +1981,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 245
+   "arquivos_puxados": 246
   },
   {
    "id": "deals",
@@ -3467,6 +3467,7 @@
   "Monitoring": "src/pages/Monitoring.tsx",
   "NotFound": "src/pages/NotFound.tsx",
   "OAuthConsent": "src/pages/OAuthConsent.tsx",
+  "PerformanceChart": "src/components/lux/dashboard/PerformanceChart.tsx",
   "ResetPassword": "src/pages/ResetPassword.tsx",
   "StatusPage": "src/pages/StatusPage.tsx",
   "SurveyResponse": "src/pages/SurveyResponse.tsx"

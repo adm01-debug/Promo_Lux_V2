@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 255,
+ "total": 256,
  "orfaos": 2,
  "nomes_duplicados": {
   "Toaster": [
@@ -903,12 +903,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/dashboard/PerformanceChart.tsx",
+   "exports": [
+    "PerformanceChart"
+   ],
+   "export_default": "PerformanceChart",
+   "linhas": 142,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useThemeColors"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/DashboardView.tsx",
    "exports": [
     "DashboardView"
    ],
    "export_default": null,
-   "linhas": 383,
+   "linhas": 312,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",

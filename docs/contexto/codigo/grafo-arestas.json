@@ -298,6 +298,7 @@
    "src/components/lux/EnrichmentFunnel.tsx",
    "src/components/lux/QuickActions.tsx",
    "src/components/lux/StatsGrid.tsx",
+   "src/components/lux/dashboard/PerformanceChart.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",
@@ -884,6 +885,9 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/schemas/company.ts"
+  ],
+  "src/components/lux/dashboard/PerformanceChart.tsx": [
+   "src/hooks/useThemeColors.ts"
   ],
   "src/components/lux/deals/AddDealDialog.tsx": [
    "src/components/ui/button.tsx",

@@ -399,7 +399,7 @@
   {
    "arquivo": "src/components/lux/__tests__/DashboardView.test.tsx",
    "tipo": "unit",
-   "linhas": 174,
+   "linhas": 175,
    "testa": [
     "src/components/lux/DashboardView.tsx",
     "src/components/ui/tooltip.tsx"
