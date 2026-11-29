@@ -137,7 +137,16 @@ export function MFAEnroll({ onSuccess, onCancel }: MFAEnrollProps) {
               <code className="flex-1 text-xs bg-muted px-3 py-2 rounded font-mono break-all">
                 {enrollData.totp.secret}
               </code>
-              <Button variant="ghost" size="icon" onClick={copySecret}>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={copySecret}
+                aria-label={
+                  secretCopied
+                    ? "Segredo copiado"
+                    : "Copiar segredo do autenticador"
+                }
+              >
                 {secretCopied ? (
                   <CheckCircle2 className="h-4 w-4 text-success" />
                 ) : (

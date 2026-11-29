@@ -184,6 +184,7 @@ const Index = () => {
                 <button
                   onClick={toggleFocusMode}
                   className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
+                  aria-label="Sair do Modo Foco"
                 >
                   <Minimize2 className="h-4 w-4" />
                 </button>

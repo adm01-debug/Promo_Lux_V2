@@ -156,6 +156,9 @@ serve(async (req) => {
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (err) {
+    // 500, nao 200: a falha nao pode chegar como sucesso a quem monitora.
+    // O painel (LushaCookieHealthBanner) le o corpo e continua funcionando,
+    // mas o codigo HTTP agora diz a verdade.
     return new Response(
       JSON.stringify({
         status: "error",
@@ -163,7 +166,7 @@ serve(async (req) => {
         days_since_update: null,
         expires_in_days: null,
       }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
 });
