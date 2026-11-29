@@ -2710,6 +2710,7 @@
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/omkar-gmaps-config.ts",
    "supabase/functions/_shared/places-fallback.ts",
+   "supabase/functions/_shared/retry-classification.ts",
    "supabase/functions/_shared/scrape-results-save.ts"
   ],
   "supabase/functions/send-scheduled-reports/index.ts": [
@@ -2740,6 +2741,7 @@
   ],
   "supabase/functions/webhook-dispatcher/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/retry-classification.ts",
    "supabase/functions/_shared/ssrf-guard.ts"
   ],
   "supabase/functions/workflow-engine/index.ts": [

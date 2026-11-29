@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "87001c28d4ddc990a2bbdfdc3b9846927c1c14b4",
+  "sha": "f6e504053ee7b89b06efdef925a3dcfe48b9c5de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-11-29 07:42 UTC",
-  "files_total": 1256,
-  "code_files": 1058,
-  "code_lines": 156993
+  "generated_at": "2026-11-29 07:45 UTC",
+  "files_total": 1258,
+  "code_files": 1060,
+  "code_lines": 157052
  },
  "version": "1.3.2",
- "facts_hash": "ded75bc84143e4a7",
+ "facts_hash": "76d4b0ed4d376f78",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -254,7 +254,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 424,
+   ".ts": 426,
    ".tsx": 312,
    ".sql": 288,
    ".mjs": 23,
@@ -34709,8 +34709,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 147,
-   "lines": 26793,
+   "files": 149,
+   "lines": 26852,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -34808,6 +34808,7 @@
     "org-membership.ts: getUserOrgIds, isUserOrgMember",
     "phone-br.ts: NormalizedPhone, normalizePhoneBR, formatPhoneBitrix",
     "places-fallback.ts: placeToRow, fetchPlacesResults, checkPlacesApi",
+    "retry-classification.ts: isTransientFailure, isRateLimited",
     "rlsTableRegistry.ts: AppEnv, RlsTableSpec, RLS_TABLES, RLS_TABLES_EXEMPT, ENV_EXEMPT_TABLES",
     "safe-update.ts: updateContact",
     "schemas.ts: ScrapeJobConfigSchema, CreateScrapeJobSchema, ScoringCriteriaSchema, IPCConfigSchema",
@@ -34818,8 +34819,7 @@
     "tracking-links.ts: openTrackingUrl, clickTrackingUrl, applyEmailTracking",
     "tracking-signature.ts: signTrackingParams, verifyTrackingParams",
     "workflow-phases.ts: WORKFLOW_PHASES, WorkflowPhase, declaredPhases, phaseEnabled",
-    "scrape-job-machine.ts: ScrapeJobStatus, ScrapeJobStateMachine, canTransitionScrapeJob, getNextScrapeJobStatus",
-    "normalizarCriterios.ts: normalizarCriterios"
+    "scrape-job-machine.ts: ScrapeJobStatus, ScrapeJobStateMachine, canTransitionScrapeJob, getNextScrapeJobStatus"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -34870,6 +34870,7 @@
     "supabase/functions/_shared/org-membership.ts",
     "supabase/functions/_shared/phone-br.ts",
     "supabase/functions/_shared/places-fallback.ts",
+    "supabase/functions/_shared/retry-classification.ts",
     "supabase/functions/_shared/rlsTableRegistry.ts",
     "supabase/functions/_shared/safe-update.ts",
     "supabase/functions/_shared/schemas.ts",
@@ -34914,13 +34915,12 @@
     "supabase/functions/_shared/domain/ipc/scoring.ts",
     "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
     "supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts",
+    "supabase/functions/_shared/tests/retry-classification.test.ts",
     "supabase/functions/_shared/web-scrape/chaos.ts",
     "supabase/functions/_shared/web-scrape/heuristics.ts",
     "supabase/functions/_shared/web-scrape/html-to-markdown.ts",
     "supabase/functions/_shared/web-scrape/robots.ts",
-    "supabase/functions/admin-list-companies/index.ts",
-    "supabase/functions/ai-agent/index.ts",
-    "supabase/functions/auth-rate-limit/index.ts"
+    "supabase/functions/admin-list-companies/index.ts"
    ]
   },
   {
@@ -41678,6 +41678,18 @@
    {
     "file": "supabase/functions/_shared/omkar-gmaps-config.ts",
     "text": "* O omkar aceita apenas o código base ISO-639-1 (\"pt-BR\" → \"pt\"). */"
+   },
+   {
+    "file": "supabase/functions/_shared/retry-classification.ts",
+    "text": "* A regra ? a mesma usada pelo worker de raspagem: erro de rede/timeout e"
+   },
+   {
+    "file": "supabase/functions/_shared/retry-classification.ts",
+    "text": "(cedo demais) e 429 (limite de requisi??es), que s?o transit?rios e, no"
+   },
+   {
+    "file": "supabase/functions/_shared/retry-classification.ts",
+    "text": "* 429 ? limite do destino: esperar mais do que o backoff normal. */"
    },
    {
     "file": "supabase/functions/_shared/rlsTableRegistry.ts",
@@ -60447,6 +60459,30 @@
    {
     "file": "supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts",
     "name": "handles a malformed numeric rating string gracefully"
+   },
+   {
+    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
+    "name": "rede ou timeout sem status continua sendo tentado"
+   },
+   {
+    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
+    "name": "erro do servidor do destino (5xx) continua sendo tentado"
+   },
+   {
+    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
+    "name": "4xx de requisicao errada nao e tentado de novo"
+   },
+   {
+    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
+    "name": "408, 425 e 429 sao transitorios"
+   },
+   {
+    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
+    "name": "429 e reconhecido como limite do destino"
+   },
+   {
+    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
+    "name": "2xx nao e falha transitoria"
    },
    {
     "file": "supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts",
@@ -98492,6 +98528,20 @@
    ],
    "doc": "Fallback de extracao Google Maps via Places API (New). O backend `gmaps.atomicabr.com.br` (scraper gosom/omkar) pode estar fora do ar. Quando isso acontece o fluxo historico criava o job, nunca recebia `external_id` e a extracao ficava inerte — `gmaps-proxy` respondia `api_online: false` e nenhuma e …"
   },
+  "supabase/functions/_shared/retry-classification.ts": {
+   "path": "supabase/functions/_shared/retry-classification.ts",
+   "lines": 21,
+   "exports": [
+    "function isTransientFailure",
+    "function isRateLimited"
+   ],
+   "rule_comments": [
+    "* A regra ? a mesma usada pelo worker de raspagem: erro de rede/timeout e",
+    "(cedo demais) e 429 (limite de requisi??es), que s?o transit?rios e, no",
+    "* 429 ? limite do destino: esperar mais do que o backoff normal. */"
+   ],
+   "doc": "Classifica se falhas de chamadas a servi?os externos devem ser retentadas. A regra ? a mesma usada pelo worker de raspagem: erro de rede/timeout e falha do servidor do destino s?o tempor?rios; 4xx ? erro da requisi??o e repetir n?o vai mudar o resultado ? exceto 408 (timeout do destino), 425 (cedo d …"
+  },
   "supabase/functions/_shared/rlsTableRegistry.ts": {
    "path": "supabase/functions/_shared/rlsTableRegistry.ts",
    "lines": 159,
@@ -99525,6 +99575,19 @@
     "clamps the final score to 100",
     "never returns a negative score",
     "handles a malformed numeric rating string gracefully"
+   ]
+  },
+  "supabase/functions/_shared/tests/retry-classification.test.ts": {
+   "path": "supabase/functions/_shared/tests/retry-classification.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "rede ou timeout sem status continua sendo tentado",
+    "erro do servidor do destino (5xx) continua sendo tentado",
+    "4xx de requisicao errada nao e tentado de novo",
+    "408, 425 e 429 sao transitorios",
+    "429 e reconhecido como limite do destino",
+    "2xx nao e falha transitoria"
    ]
   },
   "supabase/functions/_shared/web-scrape/chaos.ts": {
@@ -103847,7 +103910,7 @@
   },
   "supabase/functions/scrape-queue-worker/index.ts": {
    "path": "supabase/functions/scrape-queue-worker/index.ts",
-   "lines": 511,
+   "lines": 509,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -104765,7 +104828,7 @@
   },
   "supabase/functions/webhook-dispatcher/index.ts": {
    "path": "supabase/functions/webhook-dispatcher/index.ts",
-   "lines": 263,
+   "lines": 272,
    "tables": [
     {
      "table": "webhook_deliveries",
@@ -106815,10 +106878,22 @@
   }
  },
  "git": {
-  "sha": "87001c28d4ddc990a2bbdfdc3b9846927c1c14b4",
+  "sha": "f6e504053ee7b89b06efdef925a3dcfe48b9c5de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "f6e5040",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: webhook para de tentar de novo quando o endereco de destino recusa (#333)",
+    "files": [
+     "supabase/functions/_shared/retry-classification.ts",
+     "supabase/functions/_shared/tests/retry-classification.test.ts",
+     "supabase/functions/scrape-queue-worker/index.ts",
+     "supabase/functions/webhook-dispatcher/index.ts"
+    ]
+   },
    {
     "sha": "87001c2",
     "date": "2026-11-29",
@@ -107180,20 +107255,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "e7a130c",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: restringe auditoria, cofre de cookies e descoberta de RLS a administradores (#325)",
-    "files": [
-     "src/components/lux/monitoring/AuditTrailPanel.tsx",
-     "src/components/lux/monitoring/VaultCookiesPanel.tsx",
-     "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
-     "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
-     "src/components/lux/settings/RLSDiscoveryView.tsx",
-     "src/pages/Monitoring.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -107218,8 +107279,20 @@
     2
    ],
    [
-    "src/pages/Monitoring.tsx",
-    2
+    "supabase/functions/_shared/retry-classification.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/tests/retry-classification.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/scrape-queue-worker/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/webhook-dispatcher/index.ts",
+    1
    ],
    [
     "supabase/functions/_shared/__tests__/company-validation.test.ts",
@@ -107263,18 +107336,6 @@
    ],
    [
     "src/components/lux/CompaniesMapView.tsx",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/AnalyticsView.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
     1
    ]
   ]

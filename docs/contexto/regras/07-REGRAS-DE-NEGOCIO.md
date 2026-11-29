@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `87001c28d4` · branch `main` · 2026-11-29 07:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6e504053e` · branch `main` · 2026-11-29 07:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2411,7 +2411,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
 
-## K. Testes como especificação (1563 testes em 171 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1569 testes em 172 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2522,6 +2522,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/chaos.test.ts` | 6 | shouldInjectChaos · é determinístico para o mesmo task_id · respeita rate=0 (nunca injeta) · respeita rate=1 (sempre injeta) … |
 | `supabase/functions/_shared/__tests__/hiker-normalize-extra.test.ts` | 6 | hashtags/mentions: unicode preservado, case lowercased, dedup · hashtags: extraídos do caption combinam com o campo  · hashtag(): tag do contexto entra como primeira hashtag sem duplicar · reply threads: parentCommentId resolvido em N níveis … |
 | `supabase/functions/_shared/__tests__/tracking-links.test.ts` | 6 | tracking-links · abre pixel com parâmetros assinados que o track-open aceita · gera link de click assinado para a URL destino · aplica pixel e reescreve links no corpo, preservando o texto original … |
+| `supabase/functions/_shared/tests/retry-classification.test.ts` | 6 | rede ou timeout sem status continua sendo tentado · erro do servidor do destino (5xx) continua sendo tentado · 4xx de requisicao errada nao e tentado de novo · 408, 425 e 429 sao transitorios … |
 | `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
 | `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
 | `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
@@ -2800,6 +2801,9 @@ _nenhum item encontrado_
 | ── Sales / Business Development | `supabase/functions/_shared/lusha-departments.ts` |
 | "vendas"  -> ["Sales", "Business Development"] | `supabase/functions/_shared/lusha-departments.ts` |
 | * O omkar aceita apenas o código base ISO-639-1 ("pt-BR" → "pt"). */ | `supabase/functions/_shared/omkar-gmaps-config.ts` |
+| * A regra ? a mesma usada pelo worker de raspagem: erro de rede/timeout e | `supabase/functions/_shared/retry-classification.ts` |
+| (cedo demais) e 429 (limite de requisi??es), que s?o transit?rios e, no | `supabase/functions/_shared/retry-classification.ts` |
+| * 429 ? limite do destino: esperar mais do que o backoff normal. */ | `supabase/functions/_shared/retry-classification.ts` |
 | - `excludeFromAnon`: pula o teste de "anon não pode ler/inserir" (ex.: tabelas | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | somente service_role como webhook_deliveries). | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | * Ambientes nos quais esta tabela ainda não existe ou deve ser ignorada no teste de isolamento. | `supabase/functions/_shared/rlsTableRegistry.ts` |

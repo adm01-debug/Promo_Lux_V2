@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 187,
+ "total": 188,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 164
+  "unit": 165
  },
  "onde_ficam": [
   {
@@ -22,7 +22,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 16
+   "arquivos": 17
   },
   {
    "padrao": "outro",
@@ -1738,6 +1738,15 @@
    "casos": 15
   },
   {
+   "arquivo": "supabase/functions/_shared/tests/retry-classification.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "supabase/functions/_shared/retry-classification.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts",
    "tipo": "unit",
    "linhas": 45,
@@ -1944,6 +1953,7 @@
   "supabase/functions/_shared/omkar-gmaps-config.ts": 1,
   "supabase/functions/_shared/phone-br.ts": 1,
   "supabase/functions/_shared/places-fallback.ts": 1,
+  "supabase/functions/_shared/retry-classification.ts": 1,
   "supabase/functions/_shared/scim-core.ts": 1,
   "supabase/functions/_shared/scrape-results-save.ts": 1,
   "supabase/functions/_shared/ssrf-guard.ts": 1,
