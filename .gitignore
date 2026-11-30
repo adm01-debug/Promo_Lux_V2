@@ -46,3 +46,5 @@ __pycache__/
 docs/supabase/
 # inventario gerado sob demanda; edges.json fica versionado, este nao
 inventario/estado/tabelas-uso.json
+.vercel
+.env*
