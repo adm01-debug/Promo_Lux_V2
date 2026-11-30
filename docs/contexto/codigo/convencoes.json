@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#369)",
    "feat(lusha): grava e mostra o consumo de credito por organizacao (#276)",
    "feat: mostra quando o webhook parou de entregar e por que (etapa 267) (#334)",
    "fix: webhook para de tentar de novo quando o endereco de destino recusa (#333)",
-   "feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)",
-   "fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)"
+   "feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)"
   ]
  },
  "pr_template": null,
