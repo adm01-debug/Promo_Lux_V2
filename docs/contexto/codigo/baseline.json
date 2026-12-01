@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4232ba43ada9b64869f13a05fb278120f4b1a5fd",
+  "commit": "4cb8c83034f0ff3522c158ec6a93dc00418190ac",
   "branch": "main",
-  "data_commit": "2026-11-30T10:29:35-03:00",
+  "data_commit": "2026-12-01T08:25:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4cb8c83",
+    "data": "2026-12-01",
+    "assunto": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#370)"
+   },
    {
     "sha": "4232ba4",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "81a1b99",
     "data": "2026-11-29",
     "assunto": "chore(lint): zera os warnings herdados de App.tsx e SourceComparisonReport (#338)"
-   },
-   {
-    "sha": "ad331c3",
-    "data": "2026-11-29",
-    "assunto": "fix: gera o inventario de edges tambem no Windows (etapa 297) (#337)"
    }
   ],
-  "arquivos_mudados_7d": 416,
+  "arquivos_mudados_7d": 385,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -160,12 +160,12 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "package-lock.json",
     "mudancas": 21
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 20
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 21
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "docs/GAPS-ENTERPRISE.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 260
+    "commits": 261
    },
    {
     "autor": "dependabot[bot]",
