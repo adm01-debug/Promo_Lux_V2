@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { useDsar, type DsarRequestType } from "@/hooks/useDsar";
+import { diasDeAtraso } from "@/lib/dsar";
 
 const TYPE_LABEL: Record<DsarRequestType, string> = {
   access: "Acesso",
@@ -153,7 +154,7 @@ export function DsarPanel() {
                     {r.status === "completed"
                       ? `Concluído em ${new Date(r.completed_at ?? r.due_at).toLocaleDateString("pt-BR")}`
                       : r.is_overdue
-                        ? `Vencido há ${Math.abs(r.days_remaining)} dia(s)`
+                        ? `Vencido há ${diasDeAtraso(r.due_at)} dia(s)`
                         : `${r.days_remaining} dia(s) restantes`}
                   </p>
                 </div>

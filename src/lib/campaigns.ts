@@ -70,3 +70,32 @@ export function campaignToggleAction(
     return { label: "Ativar", next: "active" };
   return null;
 }
+
+/**
+ * Etapa 108, segunda metade da verificacao: "campanha sem sequencia nao ativa
+ * e mostra o motivo". A sequencia e um jsonb livre (`campaigns.sequence`), e
+ * `supabase/functions/campaign-dispatch/index.ts` so considera etapa de
+ * e-mail o que nao e espera (`wait`/`delay`). Campanha so com espera, com
+ * sequencia vazia ou com sequencia ausente nao tem o que enviar: ativar so
+ * criaria campanha "ativa" que nunca dispara.
+ */
+export function campaignHasEmailStep(sequence: unknown): boolean {
+  if (!Array.isArray(sequence)) return false;
+  return sequence.some((step) => {
+    if (!step || typeof step !== "object") return false;
+    const tipo = String((step as { type?: unknown }).type ?? "").toLowerCase();
+    return tipo !== "wait" && tipo !== "delay";
+  });
+}
+
+/** Pode ativar? Exige ao menos uma etapa de e-mail na sequencia. */
+export function checkCampaignActivation(
+  sequence: unknown,
+): CampaignTransitionResult {
+  if (campaignHasEmailStep(sequence)) return { allowed: true };
+  return {
+    allowed: false,
+    reason:
+      "Campanha sem etapa de e-mail na sequencia nao pode ser ativada. Edite a campanha e inclua um e-mail.",
+  };
+}

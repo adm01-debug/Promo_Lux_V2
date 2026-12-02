@@ -41,3 +41,12 @@ fn_lusha_contact_mark_cache_hit
 fn_lux_cache_stats
 fn_lux_enrichment_gate
 fn_lux_save_enriched_contact
+
+# --- Group D: lixeira (etapa 130) -----------------------------------------
+# A politica de leitura das tabelas com `deleted_at` passou a exigir
+# `deleted_at IS NULL` (20261202061000..061800), entao a lixeira precisa de
+# uma via propria. As tres funcoes exigem `has_org_role(..., 'admin')` por
+# dentro e so aceitam as oito tabelas com tela de lixeira.
+lixeira_listar
+lixeira_restaurar
+lixeira_excluir_definitivo

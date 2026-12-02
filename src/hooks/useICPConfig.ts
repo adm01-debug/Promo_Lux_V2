@@ -87,9 +87,13 @@ export function useICPConfig() {
 
   const activateMutation = useMutation({
     mutationFn: async (id: string) => {
-      // Deactivate all first
-      await db.from("ipc_config").update({ is_active: false }).neq("id", id);
-      // Activate target
+      // Etapa 194 (G5-1): era desativar todos (`.neq("id", id)`, sem conferir o
+      // erro) e depois ativar o escolhido. Se a desativacao falhasse, ficavam
+      // dois perfis ativos e a pontuacao passava a depender de qual fosse lido
+      // primeiro. Agora a troca e uma unica escrita: o gatilho
+      // `trg_ipc_config_unico_ativo` desativa os outros da organizacao na mesma
+      // instrucao, e o indice unico parcial `ipc_config_um_ativo_por_org`
+      // recusa um segundo ativo (20261202064000_ipc_config_unico_ativo.sql).
       const { error } = await db.from("ipc_config").update({ is_active: true }).eq("id", id);
       if (error) throw error;
     },
