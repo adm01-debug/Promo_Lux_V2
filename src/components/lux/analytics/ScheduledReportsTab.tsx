@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CalendarClock, Plus, Trash2, Loader2, Mail, AlertTriangle, Clock } from "lucide-react";
+import { CalendarClock, Plus, Trash2, Loader2, Mail, AlertTriangle, Clock, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -67,13 +67,17 @@ const EMPTY_FORM: FormState = {
 };
 
 export const ScheduledReportsTab = () => {
-  const { data, isLoading, error, refetch, runs, create, update, toggleActive, remove } = useScheduledReports();
+  const { data, isLoading, error, refetch, runs, create, update, toggleActive, remove, sendNow } = useScheduledReports();
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  // `active` do registro em edicao: salvar nao pode reativar um relatorio
+  // pausado por conta propria.
+  const [editingActive, setEditingActive] = useState(true);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
 
   const openCreate = () => {
     setEditingId(null);
+    setEditingActive(true);
     setForm(EMPTY_FORM);
     setOpen(true);
   };
@@ -81,8 +85,10 @@ export const ScheduledReportsTab = () => {
   const openEdit = (r: {
     id: string; name: string; metric: ReportMetric; frequency: ReportFrequency;
     day_of_week: number | null; day_of_month: number | null; hour_utc: number; recipients: string[];
+    active: boolean;
   }) => {
     setEditingId(r.id);
+    setEditingActive(r.active);
     setForm({
       name: r.name,
       metric: r.metric,
@@ -115,7 +121,7 @@ export const ScheduledReportsTab = () => {
     };
 
     if (editingId) {
-      update.mutate({ ...payload, id: editingId, active: true }, { onSuccess: () => setOpen(false) });
+      update.mutate({ ...payload, id: editingId, active: editingActive }, { onSuccess: () => setOpen(false) });
     } else {
       create.mutate(payload, { onSuccess: () => setOpen(false) });
     }
@@ -189,6 +195,18 @@ export const ScheduledReportsTab = () => {
                   onCheckedChange={(v) => toggleActive.mutate({ id: r.id, active: v })}
                   aria-label={r.active ? "Pausar relatório" : "Ativar relatório"}
                 />
+                <Button
+                  variant="ghost" size="icon"
+                  onClick={() => sendNow.mutate(r.id)}
+                  disabled={sendNow.isPending}
+                  aria-label="Enviar agora"
+                  title="Enviar agora"
+                  className="text-muted-foreground hover:text-primary"
+                >
+                  {sendNow.isPending && sendNow.variables === r.id
+                    ? <Loader2 className="h-4 w-4 animate-spin" />
+                    : <Send className="h-4 w-4" />}
+                </Button>
                 <Button variant="ghost" size="sm" onClick={() => openEdit(r)}>Editar</Button>
                 <Button
                   variant="ghost" size="icon"
