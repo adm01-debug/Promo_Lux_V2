@@ -31,6 +31,9 @@ Deno.serve(async (req) => {
     const url = new URL(req.url);
     const recipientId = url.searchParams.get("r");
     const signature = url.searchParams.get("s");
+    // Etapa 163: `t` e a data de emissao assinada. Link sem `t` e do formato
+    // antigo (email ja enviado) e segue aceito na janela de transicao.
+    const issuedAt = url.searchParams.get("t");
     if (!recipientId || !/^[0-9a-f-]{36}$/i.test(recipientId)) {
       return new Response(PIXEL, { headers: pixelHeaders });
     }
@@ -41,7 +44,7 @@ Deno.serve(async (req) => {
     // _shared/tracking-signature.ts) — mas o pixel é sempre devolvido, com
     // ou sem assinatura válida, para nunca quebrar a renderização do email.
     const secret = Deno.env.get("TRACKING_SIGNING_SECRET");
-    if (!secret || !(await verifyTrackingParams(recipientId, null, signature, secret))) {
+    if (!secret || !(await verifyTrackingParams(recipientId, null, signature, secret, issuedAt))) {
       return new Response(PIXEL, { headers: pixelHeaders });
     }
 
@@ -53,7 +56,11 @@ Deno.serve(async (req) => {
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
     const ua = req.headers.get("user-agent") ?? null;
 
-    // Filtra prefetch de proxies de imagem comuns? Mantemos simples: registramos tudo.
+    // Registra todo open: a diferenca entre abertura unica e total fica no
+    // banco — `campaign_recipients.first_opened_at` marca a primeira e
+    // `open_count` conta as repeticoes, e desde a etapa 163
+    // `record_campaign_event` so soma `campaigns.opened` na primeira. Bloquear
+    // a repeticao quebraria o cliente de email que recarrega a imagem.
     await supabase.rpc("record_campaign_event", {
       _recipient_id: recipientId,
       _event_type: "open",

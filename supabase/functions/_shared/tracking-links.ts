@@ -12,12 +12,22 @@
 //
 // As funções são 100% puras (recebem a base pública e o secret como
 // parâmetros) para permitir testes unitários sem rede nem env.
-import { signTrackingParams, verifyTrackingParams } from "./tracking-signature.ts";
+import { signTrackingParams, trackingIssuedAt, verifyTrackingParams } from "./tracking-signature.ts";
 
-/** Monta a URL pública do pixel de open para um destinatário. */
-export async function openTrackingUrl(basePublicUrl: string, recipientId: string, secret: string): Promise<string> {
-  const sig = await signTrackingParams(recipientId, null, secret);
-  return `${basePublicUrl}/functions/v1/track-open?r=${encodeURIComponent(recipientId)}&s=${encodeURIComponent(sig)}`;
+/**
+ * Monta a URL pública do pixel de open para um destinatário.
+ *
+ * Etapa 163: o link carrega `t` (data de emissao, em segundos) e a assinatura
+ * cobre essa data — o track-open recusa assinatura mais velha que 90 dias.
+ */
+export async function openTrackingUrl(
+  basePublicUrl: string,
+  recipientId: string,
+  secret: string,
+  issuedAt: number = trackingIssuedAt(),
+): Promise<string> {
+  const sig = await signTrackingParams(recipientId, null, secret, issuedAt);
+  return `${basePublicUrl}/functions/v1/track-open?r=${encodeURIComponent(recipientId)}&t=${issuedAt}&s=${encodeURIComponent(sig)}`;
 }
 
 /** Monta a URL pública de redirect rastreado (track-click) para uma URL destino. */
@@ -26,9 +36,10 @@ export async function clickTrackingUrl(
   recipientId: string,
   targetUrl: string,
   secret: string,
+  issuedAt: number = trackingIssuedAt(),
 ): Promise<string> {
-  const sig = await signTrackingParams(recipientId, targetUrl, secret);
-  return `${basePublicUrl}/functions/v1/track-click?r=${encodeURIComponent(recipientId)}&u=${encodeURIComponent(targetUrl)}&s=${encodeURIComponent(sig)}`;
+  const sig = await signTrackingParams(recipientId, targetUrl, secret, issuedAt);
+  return `${basePublicUrl}/functions/v1/track-click?r=${encodeURIComponent(recipientId)}&u=${encodeURIComponent(targetUrl)}&t=${issuedAt}&s=${encodeURIComponent(sig)}`;
 }
 
 // Limite defensivo do número de links reescritos por email (evita abuso/overhead).
@@ -49,6 +60,7 @@ export async function applyEmailTracking(
   recipientId: string,
   bodyPlain: string,
   secret: string,
+  issuedAt: number = trackingIssuedAt(),
 ): Promise<{ html: string; trackedCount: number }> {
   const segments = bodyPlain.split(URL_RE);
   const links = bodyPlain.match(URL_RE) ?? [];
@@ -60,7 +72,7 @@ export async function applyEmailTracking(
       tracked.push(url); // preserva sem wrap
       continue;
     }
-    tracked.push(await clickTrackingUrl(basePublicUrl, recipientId, url, secret));
+    tracked.push(await clickTrackingUrl(basePublicUrl, recipientId, url, secret, issuedAt));
   }
   // Se estourar o limite, mantém os links restantes originais (nunca quebra o email).
   for (let i = MAX_TRACKED_LINKS; i < links.length; i++) tracked.push(links[i]);
@@ -72,7 +84,7 @@ export async function applyEmailTracking(
     if (i < tracked.length) html += `<a href="${escapeHtml(tracked[i])}">${escapeHtml(links[i])}</a>`;
   }
 
-  const pixel = await openTrackingUrl(basePublicUrl, recipientId, secret);
+  const pixel = await openTrackingUrl(basePublicUrl, recipientId, secret, issuedAt);
   const pixelTag = `<img src="${escapeHtml(pixel)}" width="1" height="1" alt="" style="display:none" />`;
 
   return {

@@ -17,7 +17,10 @@ describe("tracking-links", () => {
     const u = new URL(url);
     const sig = u.searchParams.get("s")!;
     expect(sig.length).toBeGreaterThan(20);
-    expect(await verifyTrackingParams(RECIPIENT, null, sig, SECRET)).toBe(true);
+    // Etapa 163: o link carrega `t` e a assinatura cobre essa data.
+    const t = u.searchParams.get("t")!;
+    expect(Number(t)).toBeGreaterThan(0);
+    expect(await verifyTrackingParams(RECIPIENT, null, sig, SECRET, t)).toBe(true);
   });
 
   it("gera link de click assinado para a URL destino", async () => {
@@ -25,7 +28,17 @@ describe("tracking-links", () => {
     const u = new URL(url);
     expect(u.pathname).toContain("/functions/v1/track-click");
     expect(u.searchParams.get("u")).toBe("https://empresa.com/promo");
-    expect(await verifyTrackingParams(RECIPIENT, "https://empresa.com/promo", u.searchParams.get("s"), SECRET)).toBe(true);
+    expect(
+      await verifyTrackingParams(
+        RECIPIENT,
+        "https://empresa.com/promo",
+        u.searchParams.get("s"),
+        SECRET,
+        u.searchParams.get("t"),
+      ),
+    ).toBe(true);
+    // Sem a data, a mesma assinatura nao passa: a data faz parte da mensagem.
+    expect(await verifyTrackingParams(RECIPIENT, "https://empresa.com/promo", u.searchParams.get("s"), SECRET)).toBe(false);
   });
 
   it("aplica pixel e reescreve links no corpo, preservando o texto original", async () => {
