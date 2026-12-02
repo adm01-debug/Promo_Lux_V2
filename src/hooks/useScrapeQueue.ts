@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
 
@@ -39,7 +40,7 @@ export function useScrapeQueue() {
   return useQuery({
     queryKey: ["scrape-queue", activeOrgId],
     queryFn: async (): Promise<ScrapeQueueItem[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("scrape_queue")
         .select("*")
         .order("next_run_at", { ascending: true })
@@ -47,6 +48,8 @@ export function useScrapeQueue() {
       if (error) throw error;
       return (data ?? []) as ScrapeQueueItem[];
     },
+    // Etapa 209: sem organizacao ativa o wrapper lanca; nao vale disparar.
+    enabled: !!activeOrgId,
     refetchInterval: 15_000,
   });
 }
@@ -56,7 +59,7 @@ export function useDeadLetterQueue() {
   return useQuery({
     queryKey: ["scrape-dead-letter", activeOrgId],
     queryFn: async (): Promise<DeadLetterItem[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("scrape_dead_letter")
         .select("*")
         .order("failed_at", { ascending: false })
@@ -64,6 +67,7 @@ export function useDeadLetterQueue() {
       if (error) throw error;
       return (data ?? []) as DeadLetterItem[];
     },
+    enabled: !!activeOrgId,
     refetchInterval: 30_000,
   });
 }

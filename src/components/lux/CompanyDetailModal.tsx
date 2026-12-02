@@ -180,7 +180,7 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
       if (!company.phone && result.phone) patch.phone = result.phone;
       if (!company.employees && result.size) patch.employees = result.size;
       const filled = Object.keys(patch).length;
-      const { error } = await supabase.from("companies").update({ ...patch, enriched: true }).eq("id", company.id);
+      const { error } = await db.from("companies").update({ ...patch, enriched: true }).eq("id", company.id);
       if (error) throw error;
       queryClient.invalidateQueries({ queryKey: ["companies-list"] });
       queryClient.invalidateQueries({ queryKey: ["company-details", company.id] });
