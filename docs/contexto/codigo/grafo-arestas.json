@@ -826,6 +826,7 @@
   "src/components/lux/automations/CompanyAutomationTable.tsx": [
    "src/components/lux/EmptyState.tsx",
    "src/components/lux/automations/AutomationStageBadge.tsx",
+   "src/components/lux/company-filters-utils.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
@@ -1197,6 +1198,7 @@
    "src/components/ui/slider.tsx"
   ],
   "src/components/lux/map/MarkerClusterLayer.tsx": [
+   "src/components/lux/company-filters-utils.ts",
    "src/components/lux/map/MapMarkerIcons.tsx"
   ],
   "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx": [
@@ -2307,6 +2309,7 @@
    "src/integrations/supabase/withOrg.ts"
   ],
   "src/hooks/useWeeklyPerformance.ts": [
+   "src/components/lux/company-filters-utils.ts",
    "src/contexts/active-org-context.ts",
    "src/contexts/demo-context.ts",
    "src/integrations/supabase/withOrg.ts",
@@ -2660,6 +2663,9 @@
   ],
   "supabase/functions/lusha-search/index.ts": [
    "supabase/functions/_shared/departmentMap.ts"
+  ],
+  "supabase/functions/mcp-query/index.ts": [
+   "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/oracle-enrich-contact/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",

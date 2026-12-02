@@ -295,6 +295,7 @@
     "automation_steps",
     "bulk_imports",
     "campaign_events",
+    "campaign_messages",
     "campaign_recipients",
     "campaign_replies",
     "campaigns",
@@ -396,11 +397,13 @@
     "pii_redact_text",
     "pii_scan",
     "read_audit_logs_safe",
+    "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
     "revoke_my_session",
     "revoke_other_sessions",
     "set_pii_rule",
+    "set_places_api_new_flag",
     "submit_survey_response",
     "touch_last_known_ip"
    ],
@@ -921,6 +924,7 @@
     "apply_retry_advisory",
     "apply_sla_recommendation",
     "default_role_permissions",
+    "dismiss_retry_advisory",
     "dlq_health_metrics",
     "dlq_health_trend",
     "evaluate_partition_policies",
@@ -964,7 +968,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 133
+   "arquivos_puxados": 134
   },
   {
    "protegida": false,
@@ -1364,7 +1368,7 @@
    ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "id": "campaigns",
@@ -1432,6 +1436,7 @@
    ],
    "tabelas": [
     "campaign_events",
+    "campaign_messages",
     "campaign_recipients",
     "campaign_replies",
     "campaigns",
@@ -1538,7 +1543,6 @@
     "useUpdateMemberRole"
    ],
    "tabelas": [
-    "audit_logs",
     "bulk_imports",
     "cnpj_enrich_queue",
     "companies",
@@ -1554,7 +1558,8 @@
    ],
    "rpcs": [
     "default_role_permissions",
-    "get_dashboard_stats"
+    "get_dashboard_stats",
+    "record_org_violation"
    ],
    "edges": [
     "cnpj-enrich",
@@ -1827,6 +1832,7 @@
     "automation_steps",
     "bulk_imports",
     "campaign_events",
+    "campaign_messages",
     "campaign_recipients",
     "campaign_replies",
     "campaigns",
@@ -1927,11 +1933,13 @@
     "pii_redact_text",
     "pii_scan",
     "read_audit_logs_safe",
+    "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
     "revoke_my_session",
     "revoke_other_sessions",
     "set_pii_rule",
+    "set_places_api_new_flag",
     "submit_survey_response",
     "touch_last_known_ip"
    ],
@@ -2140,7 +2148,9 @@
     "places_api_usage",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "set_places_api_new_flag"
+   ],
    "edges": [
     "gmaps-proxy"
    ],
@@ -2514,7 +2524,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "id": "monitoring",

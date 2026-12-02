@@ -541,7 +541,7 @@
     "CompanyAutomationTable"
    ],
    "export_default": null,
-   "linhas": 87,
+   "linhas": 88,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -605,11 +605,12 @@
     "CampaignTrackingDrawer"
    ],
    "export_default": null,
-   "linhas": 432,
+   "linhas": 501,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
     "campaign_events",
+    "campaign_messages",
     "campaign_recipients",
     "campaign_replies",
     "campaigns"
@@ -1780,7 +1781,7 @@
     "MarkerClusterLayer"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 84,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -2276,7 +2277,7 @@
     "ReaperHistoryPanel"
    ],
    "export_default": null,
-   "linhas": 244,
+   "linhas": 267,
    "dominio": "components/lux",
    "hooks_locais": [
     "usePermissions",
@@ -2340,7 +2341,7 @@
     "RetryPolicyAdvisoriesPanel"
    ],
    "export_default": null,
-   "linhas": 339,
+   "linhas": 336,
    "dominio": "components/lux",
    "hooks_locais": [
     "useToast"
@@ -2914,7 +2915,7 @@
     "PlacesApiNewToggle"
    ],
    "export_default": null,
-   "linhas": 119,
+   "linhas": 107,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [

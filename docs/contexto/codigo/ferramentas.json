@@ -4,13 +4,13 @@
  "stack": {
   "linguagens": [
    "TypeScript (744)",
-   "SQL (288)",
-   "Markdown (88)",
+   "SQL (312)",
+   "Markdown (89)",
    "JSON (38)",
    "JavaScript (25)",
    "Shell (21)",
    "YAML (13)",
-   "Python (6)"
+   "Python (7)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -245,6 +245,7 @@
    ],
    "scripts_usados": [
     "scripts/ai-context/gerar.mjs",
+    "scripts/closed-at-levantamento.py",
     "scripts/regras_negocio/generate.py",
     "scripts/regras_negocio/indice.py",
     "scripts/status-levantamento-109.py",
@@ -639,7 +640,7 @@
   },
   {
    "pasta": "docs/qa",
-   "arquivos_md": 7
+   "arquivos_md": 8
   },
   {
    "pasta": "docs/agentes",
@@ -1218,7 +1219,6 @@
    "gmaps-proxy",
    "hubspot-sync",
    "mcp",
-   "mcp-query",
    "pg-net-watchdog",
    "prune-job-exports",
    "public-api",
@@ -1371,9 +1371,11 @@
   ],
   "rpcs_de_autorizacao": [
    "authenticate_api_key",
+   "check_auth_rate_limit",
    "default_role_permissions",
    "has_org_role",
-   "has_role"
+   "has_role",
+   "is_places_api_new_enabled"
   ],
   "guards": [],
   "rotas_protegidas": 5,

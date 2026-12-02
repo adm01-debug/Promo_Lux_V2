@@ -1245,7 +1245,7 @@
   {
    "arquivo": "src/lib/__tests__/orgErrorHandler.audit.test.ts",
    "tipo": "unit",
-   "linhas": 211,
+   "linhas": 209,
    "testa": [
     "src/integrations/supabase/withOrg.ts",
     "src/lib/orgErrorHandler.ts"

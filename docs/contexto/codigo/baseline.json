@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "453dedd95195672603b54a3e70145e73b461c683",
+  "commit": "fabfd8b50ea69c2c0fa0d4b5a0bc856a1aa48a44",
   "branch": "main",
-  "data_commit": "2026-12-02T08:15:58-03:00",
+  "data_commit": "2026-12-02T08:22:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "fabfd8b",
+    "data": "2026-12-02",
+    "assunto": "fix(seguranca/banco): incorpora 35 commits pendentes de 18 branches (#373)"
+   },
    {
     "sha": "453dedd",
     "data": "2026-12-02",
@@ -126,22 +131,17 @@
     "sha": "f841f47",
     "data": "2026-11-29",
     "assunto": "feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)"
-   },
-   {
-    "sha": "802dca2",
-    "data": "2026-11-29",
-    "assunto": "chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)"
    }
   ],
-  "arquivos_mudados_7d": 348,
+  "arquivos_mudados_7d": 382,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 256
+    "mudancas": 264
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 32
+    "mudancas": 35
    },
    {
     "pasta": "src/components/ui",
@@ -168,6 +168,10 @@
     "mudancas": 21
    },
    {
+    "pasta": "scripts/automation.config.json",
+    "mudancas": 13
+   },
+   {
     "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 13
    },
@@ -176,15 +180,11 @@
     "mudancas": 12
    },
    {
-    "pasta": "scripts/automation.config.json",
+    "pasta": "supabase/config.toml",
     "mudancas": 12
    },
    {
     "pasta": "src/pages/Monitoring.tsx",
-    "mudancas": 11
-   },
-   {
-    "pasta": "supabase/config.toml",
     "mudancas": 11
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "arquivo": "package.json",
@@ -210,24 +210,24 @@
     "mudancas": 23
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 13
+   },
+   {
     "arquivo": "docs/GAPS-ENTERPRISE.md",
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "supabase/config.toml",
     "mudancas": 12
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
@@ -246,15 +246,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/integrations/supabase/withOrg.ts",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 7
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 261
+    "commits": 262
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1243,
-  "arquivos_codigo": 774,
-  "linhas_codigo": 134232,
+  "arquivos_total": 1269,
+  "arquivos_codigo": 775,
+  "linhas_codigo": 134687,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -321,13 +321,13 @@
   "componentes": 257,
   "hooks": 96,
   "edge_functions": 63,
-  "tabelas": 121,
-  "migrations": 281,
-  "cron_jobs": 44,
+  "tabelas": 123,
+  "migrations": 305,
+  "cron_jobs": 48,
   "testes": 191,
   "workflows": 11,
-  "scripts": 63,
-  "docs_md": 88
+  "scripts": 64,
+  "docs_md": 89
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -441,6 +441,10 @@
   "scripts/ci": {
    "arquivos": 4,
    "linhas": 1661
+  },
+  "scripts/closed-at-levantamento.py": {
+   "arquivos": 1,
+   "linhas": 51
   },
   "scripts/gen-current-report.ts": {
    "arquivos": 1,
@@ -568,7 +572,7 @@
   },
   "src/components": {
    "arquivos": 314,
-   "linhas": 53991
+   "linhas": 54087
   },
   "src/contexts": {
    "arquivos": 10,
@@ -576,15 +580,15 @@
   },
   "src/hooks": {
    "arquivos": 119,
-   "linhas": 14124
+   "linhas": 14130
   },
   "src/integrations": {
    "arquivos": 15,
-   "linhas": 9370
+   "linhas": 9440
   },
   "src/lib": {
    "arquivos": 68,
-   "linhas": 7067
+   "linhas": 7066
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -604,7 +608,7 @@
   },
   "supabase/functions": {
    "arquivos": 151,
-   "linhas": 27160
+   "linhas": 27393
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -622,7 +626,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 7595
+   "linhas": 7664
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -661,12 +665,12 @@
    "linhas": 873
   },
   {
-   "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 824
+   "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+   "linhas": 865
   },
   {
-   "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-   "linhas": 821
+   "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+   "linhas": 824
   },
   {
    "arquivo": "supabase/functions/lusha-decision-makers/index.ts",
@@ -690,7 +694,7 @@
   },
   {
    "arquivo": "src/lib/orgErrorHandler.ts",
-   "linhas": 606
+   "linhas": 607
   },
   {
    "arquivo": "src/components/lux/integrations/EmailAccountsPanel.tsx",
@@ -727,7 +731,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 6,
-  "arquivos_acima_500_linhas": 30
+  "arquivos_acima_500_linhas": 31
  },
  "todos": [
   {
@@ -776,6 +780,7 @@
    "health",
    "instagram-dlq-replay",
    "lusha-reveal",
+   "mcp-query",
    "web-dlq-replay",
    "web-scrape-enqueue",
    "web-scrape-extract",
@@ -792,6 +797,7 @@
    "feature_flags",
    "idempotency_keys",
    "organization_members",
+   "reaper_alert_history",
    "sales_goals",
    "webhooks"
   ],

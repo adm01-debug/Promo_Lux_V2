@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `453dedd951` · branch `main` · 2026-12-02 11:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fabfd8b50e` · branch `main` · 2026-12-02 11:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -12,6 +12,7 @@
 | `api_latency_alert_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `api_latency_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `api_latency_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `api_org_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `api_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `api_request_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `apollo_rate_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -23,7 +24,7 @@
 | `automation_steps` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `bulk_imports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `campaign_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `campaign_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `campaign_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `campaign_recipients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
 | `campaign_replies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `campaign_warmup_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -39,6 +40,7 @@
 | `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 48 colunas | migration |
 | `company_reviews` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `cron_http_archive` | Resposta HTTP das edge functions agendadas pelo cron, preservada por 7 dias. O pg_net mantem apenas ~6 h. | 8 colunas | migration |
+| `cron_job_esperado` | Intervalo esperado de cada rotina agendada, para detectar job que parou de rodar (etapa 292). | 5 colunas | migration |
 | `dashboard_layouts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `data_subject_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `db_health_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -95,11 +97,11 @@
 | `places_api_usage` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `qa_ingest_tokens` | Tokens de ingestao do pipeline de QA (somente hash SHA-256). Sem policies de RLS: acesso exclusivo da edge function qa-ingest-run via service_role. | 7 colunas | migration |
-| `qa_reaper_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `qa_reaper_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `qa_test_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `queue_sla_defaults` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `queue_sla_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `reaper_alert_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `reaper_alert_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `reaper_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `retry_policy_advisories` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `robots_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -277,6 +279,7 @@ _nenhum item encontrado_
 | status | valor `error_other` para `enrichment_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-enrich-contact/index.ts` |
 | status | valor `startActorRun` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/apify-gateway.ts` |
 | status | valor `getDatasetItems` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/apify-gateway.ts` |
+| status | valor `needs_review` para `delivery_status` usado no código não existe em nenhum enum do banco/TS | `filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | status | valor `string` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/email-oauth-callback/index.ts` |
 | status | valor `expiring_soon` para `health_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/lusha-cookie-health/index.ts` |
 | status | valor `job_exports` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts` |
@@ -302,11 +305,12 @@ _nenhum item encontrado_
 | tabela | tabela `tabela` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-repo.mjs` |
 | tabela | tabela `tools_runtime` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
+| rls | `cnpj_enrich_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `cnpj_enrich_rate_state`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `deal_lost_reason_stats`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useLostReasons.ts` |
 | rls | `email_template_stats`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useEmailTemplates.ts` |
 | rls | `org_leaderboard`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useLeaderboard.ts` |
 | rls | `qa_ingest_tokens`: RLS ligado sem nenhuma política → só service_role acessa |  |
-| rls | `retry_policy_advisories`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx` |
 | rls | `sales_goals_detailed`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useSalesGoals.ts` |
 | rls | `satisfaction_stats`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useSatisfaction.ts` |
 | tenant | `health_checks` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
@@ -339,6 +343,7 @@ _nenhum item encontrado_
 | tenant | `scheduled_report_runs` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `qa_ingest_tokens` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `cron_http_archive` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
+| tenant | `cron_job_esperado` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -380,6 +385,7 @@ _nenhum item encontrado_
 - `campaign_recipients.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `campaign_recipients.last_step_error` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `campaign_messages.step_index` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `campaign_messages.delivery_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `automation_execution_logs.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `automation_execution_logs.step_index` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `automation_execution_logs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -389,7 +395,7 @@ _nenhum item encontrado_
 - `robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_run_events.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 120/129 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
+- 121/131 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

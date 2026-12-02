@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "453dedd95195672603b54a3e70145e73b461c683",
+  "sha": "fabfd8b50ea69c2c0fa0d4b5a0bc856a1aa48a44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 11:16 UTC",
-  "files_total": 1264,
-  "code_files": 1066,
-  "code_lines": 158168
+  "generated_at": "2026-12-02 11:23 UTC",
+  "files_total": 1290,
+  "code_files": 1091,
+  "code_lines": 160767
  },
  "version": "1.3.2",
- "facts_hash": "68db03fd3f0a777f",
+ "facts_hash": "31cde2406e217246",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -256,9 +256,9 @@
   "languages": {
    ".ts": 431,
    ".tsx": 313,
-   ".sql": 288,
+   ".sql": 312,
    ".mjs": 23,
-   ".py": 6,
+   ".py": 7,
    ".js": 4,
    ".cjs": 1
   },
@@ -273,7 +273,6 @@
     "public-api",
     "email-oauth-callback",
     "mcp",
-    "mcp-query",
     "send-scheduled-reports",
     "scim",
     "hubspot-sync",
@@ -3314,6 +3313,27 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260423104533_19b8cd82-90e8-416b-bb5e-9567539b58ef.sql"
+     },
+     {
+      "name": "delivery_status",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql"
+     },
+     {
+      "name": "send_error",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sending_started_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -8475,6 +8495,34 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260723134028_4f3b5c29-1e04-4d63-95d1-2bb0f069e917.sql"
+     },
+     {
+      "name": "webhook_requeued",
+      "type": "INT NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
+     },
+     {
+      "name": "bitrix_requeued",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "cnpj_requeued",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "webhook_failed",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -8619,6 +8667,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260723141937_f8cf0e61-609b-49e1-a283-8fb8984bef9d.sql"
+     },
+     {
+      "name": "webhook_failed",
+      "type": "INT NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
      }
     ],
     "constraints": [],
@@ -11418,6 +11473,101 @@
     "comment": "Resposta HTTP das edge functions agendadas pelo cron, preservada por 7 dias. O pg_net mantem apenas ~6 h.",
     "origin": "migration"
    },
+   "api_org_rate_limits": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "UUID NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE",
+      "fk": "organizations.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+     },
+     {
+      "name": "window_start",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT date_trunc('hour', now())",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+     },
+     {
+      "name": "count",
+      "type": "INTEGER NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT api_org_rate_limits_window_key UNIQUE (organization_id, window_start)"
+    ],
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "cron_job_esperado": {
+    "columns": [
+     {
+      "name": "jobname",
+      "type": "text primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+     },
+     {
+      "name": "intervalo_minutos",
+      "type": "integer not null check (intervalo_minutos > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+     },
+     {
+      "name": "tolerancia_minutos",
+      "type": "integer not null default 120",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean not null default true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql",
+    "comment": "Intervalo esperado de cada rotina agendada, para detectar job que parou de rodar (etapa 292).",
+    "origin": "migration"
+   },
    "deal_lost_reason_stats": {
     "columns": [
      {
@@ -13835,16 +13985,6 @@
     "src": "supabase/migrations/20260712185444_c1c9c166-656a-49ca-8a1d-67dee4fddea0.sql"
    },
    {
-    "name": "Admins removem logs de automação",
-    "table": "automation_execution_logs",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260712185444_c1c9c166-656a-49ca-8a1d-67dee4fddea0.sql"
-   },
-   {
     "name": "Org members can read DLQ snapshots",
     "table": "dlq_health_snapshots",
     "cmd": "SELECT",
@@ -14195,26 +14335,6 @@
     "src": "supabase/migrations/20260715203137_54228599-d263-451d-953e-efa5710f18d7.sql"
    },
    {
-    "name": "lc_insert",
-    "table": "lusha_contacts",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "user_id = auth.uid() AND has_org_role(organization_id, auth.uid(), 'viewer'::app_role)",
-    "src": "supabase/migrations/20260718130402_ef60043d-069a-449a-b9b5-d7d0ea630e4d.sql"
-   },
-   {
-    "name": "Admins replay deliveries",
-    "table": "webhook_deliveries",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_org_role(organization_id, auth.uid(), 'admin')",
-    "check": "public.has_org_role(organization_id, auth.uid(), 'admin') AND status = 'pending' AND attempts = 0",
-    "src": "supabase/migrations/20260718140500_b2e1d3c4-9f6a-4b7c-8d2e-1a3f5c7b9e0f.sql"
-   },
-   {
     "name": "worker state readable by authenticated",
     "table": "scrape_worker_state",
     "cmd": "SELECT",
@@ -14223,16 +14343,6 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20260721160013_fa8d923f-e212-499f-b404-5c6679ef0510.sql"
-   },
-   {
-    "name": "Org admins manage rate limits",
-    "table": "org_scrape_rate_limits",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_org_role(auth.uid(), organization_id, 'admin')",
-    "check": "public.has_org_role(auth.uid(), organization_id, 'admin')",
-    "src": "supabase/migrations/20260721160317_0ec1e345-b66a-44eb-aca3-e7a8fc7a931e.sql"
    },
    {
     "name": "Org members view rate limits",
@@ -14333,26 +14443,6 @@
     "using": "public.is_org_member(organization_id, auth.uid())",
     "check": "",
     "src": "supabase/migrations/20260721173318_793c82ac-697e-441f-8ec6-774c564bcad5.sql"
-   },
-   {
-    "name": "Org members view active policy",
-    "table": "org_retry_policies",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_org_member(auth.uid(), organization_id)",
-    "check": "",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "name": "Advisories select scoped",
-    "table": "retry_policy_advisories",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(organization_id IS NULL AND public.has_role(auth.uid(), 'admin'::app_role)) OR (organization_id IS NOT NULL AND public.has_org_role(auth.uid(), organization_id, 'admin'))",
-    "check": "",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
    },
    {
     "name": "web_scrape_queue_org_select",
@@ -14605,26 +14695,6 @@
     "src": "supabase/migrations/20260723151608_e6d6bea6-4782-4c65-8e71-dc20990d36a2.sql"
    },
    {
-    "name": "cnpj_cache_read_authenticated",
-    "table": "cnpj_enrich_cache",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260723163333_1a069315-7a41-4119-8840-208bbca5fe89.sql"
-   },
-   {
-    "name": "cnpj_rate_read_authenticated",
-    "table": "cnpj_enrich_rate_state",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260723163333_1a069315-7a41-4119-8840-208bbca5fe89.sql"
-   },
-   {
     "name": "cnpj_queue_read_own",
     "table": "cnpj_enrich_queue",
     "cmd": "SELECT",
@@ -14695,16 +14765,6 @@
     "src": "supabase/migrations/20260726160203_640f5eb2-d3a6-4330-b600-07d3704b3d1c.sql"
    },
    {
-    "name": "apollo_cache_read_authenticated",
-    "table": "apollo_search_cache",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260726202430_a6a7d5f4-f0a9-4d11-b9fe-c203c5f222e3.sql"
-   },
-   {
     "name": "apollo_cache_service_all",
     "table": "apollo_search_cache",
     "cmd": "ALL",
@@ -14712,16 +14772,6 @@
     "mode": "permissive",
     "using": "true",
     "check": "true",
-    "src": "supabase/migrations/20260726202430_a6a7d5f4-f0a9-4d11-b9fe-c203c5f222e3.sql"
-   },
-   {
-    "name": "apollo_rate_read_authenticated",
-    "table": "apollo_rate_state",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
     "src": "supabase/migrations/20260726202430_a6a7d5f4-f0a9-4d11-b9fe-c203c5f222e3.sql"
    },
    {
@@ -15625,6 +15675,16 @@
     "src": "supabase/migrations/20261124070000_baseline_drift_schema_logico.sql"
    },
    {
+    "name": "Admins replay deliveries",
+    "table": "webhook_deliveries",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND status = 'pending' AND attempts = 0",
+    "src": "supabase/migrations/20261124070000_baseline_drift_schema_logico.sql"
+   },
+   {
     "name": "Authenticated users view global feature flags",
     "table": "feature_flags",
     "cmd": "SELECT",
@@ -15673,6 +15733,76 @@
     "using": "organization_id IS NULL AND actor_id = auth.uid()",
     "check": "",
     "src": "supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql"
+   },
+   {
+    "name": "Admins removem logs de automação",
+    "table": "automation_execution_logs",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(organization_id IS NULL AND public.has_role(auth.uid(), 'admin'::public.app_role)) OR ( organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) )",
+    "check": "",
+    "src": "supabase/migrations/20261126010000_automation_logs_delete_escopo_organizacao.sql"
+   },
+   {
+    "name": "Org members view active policy",
+    "table": "org_retry_policies",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261126010100_corrige_ordem_args_has_org_role.sql"
+   },
+   {
+    "name": "lc_insert",
+    "table": "lusha_contacts",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid() AND public.has_org_role(organization_id, auth.uid(), 'viewer'::public.app_role)",
+    "src": "supabase/migrations/20261126030000_policy_lc_insert_definicao_deterministica.sql"
+   },
+   {
+    "name": "service_role_full_api_org_rate_limits",
+    "table": "api_org_rate_limits",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "name": "Org admins manage rate limits",
+    "table": "org_scrape_rate_limits",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin')",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'admin')",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "name": "Advisories select scoped",
+    "table": "retry_policy_advisories",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(organization_id IS NULL AND public.has_role(auth.uid(), 'admin'::app_role)) OR (organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'))",
+    "check": "",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "name": "Admins removem logs de automacao escopado por organizacao",
+    "table": "automation_execution_logs",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261130070000_automation_logs_delete_escopo_organizacao.sql"
    }
   ],
   "triggers": [
@@ -16793,6 +16923,33 @@
     "src": "supabase/migrations/20261125160000_auditoria_tabelas_criticas.sql"
    },
    {
+    "name": "trg_api_org_rate_limits_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "api_org_rate_limits",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "name": "trg_deals_set_closed_at",
+    "when": "BEFORE UPDATE OF STAGE_ID",
+    "table": "deals",
+    "function": "set_deal_closed_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql"
+   },
+   {
+    "name": "trg_deals_set_closed_at_insert",
+    "when": "BEFORE INSERT",
+    "table": "deals",
+    "function": "set_deal_closed_at_insert",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql"
+   },
+   {
     "name": "trg_deals_a_valida_transicao_etapa",
     "when": "BEFORE UPDATE OF STAGE_ID",
     "table": "deals",
@@ -16800,6 +16957,87 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
+   },
+   {
+    "name": "trg_deals_b_exige_motivo_perda",
+    "when": "BEFORE UPDATE OF STAGE_ID",
+    "table": "deals",
+    "function": "require_lost_reason_on_loss",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql"
+   },
+   {
+    "name": "trg_deals_b_exige_motivo_perda_insert",
+    "when": "BEFORE INSERT",
+    "table": "deals",
+    "function": "require_lost_reason_on_loss",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql"
+   },
+   {
+    "name": "trg_audit_user_roles",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "user_roles",
+    "function": "log_audit_event_safe",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql"
+   },
+   {
+    "name": "trg_audit_ip_allowlist",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "ip_allowlist",
+    "function": "log_audit_event_safe",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql"
+   },
+   {
+    "name": "trg_audit_organizations",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "organizations",
+    "function": "log_audit_event_safe",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql"
+   },
+   {
+    "name": "trg_soft_delete_admin_companies",
+    "when": "BEFORE INSERT OR UPDATE OF DELETED_AT",
+    "table": "companies",
+    "function": "enforce_soft_delete_admin_only",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
+   },
+   {
+    "name": "trg_soft_delete_admin_deals",
+    "when": "BEFORE INSERT OR UPDATE OF DELETED_AT",
+    "table": "deals",
+    "function": "enforce_soft_delete_admin_only",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
+   },
+   {
+    "name": "trg_soft_delete_admin_campaigns",
+    "when": "BEFORE INSERT OR UPDATE OF DELETED_AT",
+    "table": "campaigns",
+    "function": "enforce_soft_delete_admin_only",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
+   },
+   {
+    "name": "trg_soft_delete_admin_workflows",
+    "when": "BEFORE INSERT OR UPDATE OF DELETED_AT",
+    "table": "workflows",
+    "function": "enforce_soft_delete_admin_only",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
    }
   ],
   "functions": {
@@ -17202,15 +17440,15 @@
     ]
    },
    "get_dashboard_stats": {
-    "args": "p_org_id UUID",
-    "returns": "JSONB",
+    "args": "p_org_id uuid",
+    "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260522142002_01f908df-71d7-469f-aa7a-fa389e561b44.sql",
+    "src": "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE result JSONB; v_today TIMESTAMP WITH TIME ZONE := CURRENT_DATE; BEGIN IF NOT EXISTS ( SELECT 1 FROM public.organization_members WHERE organization_id = p_org_id AND user_id = auth.uid() ) THEN RAISE EXCEPTION 'Acesso negado à organização'; END IF; SELECT jsonb_build_object( 'activeWorkflows', (SELECT count(*) FROM public.workflows WHERE organization_id = p_org_id AND status IN ('active', 'running')), 'runningWorkflows', (SELECT count(*) FROM public.workflows WHERE organization_id = p_org_id AND status = 'running'), 'totalCompanies', (SELECT count(*) FROM public.companies WHERE organization_id = p_org_id), 'enrichedCompanies', (SELECT count(*) FROM public.companies WHERE organization_ …",
+    "body": "DECLARE result JSONB; v_today timestamptz := (now() AT TIME ZONE 'America/Sao_Paulo')::date; BEGIN IF NOT EXISTS ( SELECT 1 FROM public.organization_members WHERE organization_id = p_org_id AND user_id = auth.uid() ) THEN RAISE EXCEPTION 'Acesso negado a organizacao'; END IF; SELECT jsonb_build_object( 'activeWorkflows', (SELECT count(*) FROM public.workflows WHERE organization_id = p_org_id AND status IN ('active', 'running') AND deleted_at IS NULL), 'runningWorkflows', (SELECT count(*) FROM public.workflows WHERE organization_id = p_org_id AND status = 'running' AND deleted_at IS NULL), 'totalCompanies', (SELECT count(*) FROM public.companies WHERE organization_id = p_org_id AND deleted_at …",
     "raises": [
-     "Acesso negado à organização"
+     "Acesso negado a organizacao"
     ],
     "tables": [
      "api_keys",
@@ -17978,7 +18216,7 @@
     "args": "_advisory_id uuid",
     "returns": "public.org_retry_policies",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE adv public.retry_policy_advisories%ROWTYPE; prev public.org_retry_policies%ROWTYPE; result public.org_retry_policies%ROWTYPE; uid uuid := auth.uid(); BEGIN IF uid IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '28000'; END IF; SELECT * INTO adv FROM public.retry_policy_advisories WHERE id = _advisory_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'advisory not found' USING ERRCODE = 'P0002'; END IF; IF adv.applied_at IS NOT NULL THEN RAISE EXCEPTION 'advisory already applied' USING ERRCODE = '55000'; END IF; IF adv.dismissed_at IS NOT NULL THEN RAISE EXCEPTION 'advisory dismissed' USING ERRCODE = '55000'; END IF; IF adv.organization_id IS NULL THEN IF NOT public.h …",
@@ -18003,7 +18241,7 @@
     "args": "_advisory_id uuid",
     "returns": "public.org_retry_policies",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE adv public.retry_policy_advisories%ROWTYPE; result public.org_retry_policies%ROWTYPE; uid uuid := auth.uid(); BEGIN IF uid IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '28000'; END IF; SELECT * INTO adv FROM public.retry_policy_advisories WHERE id = _advisory_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'advisory not found' USING ERRCODE = 'P0002'; END IF; IF adv.applied_at IS NULL THEN RAISE EXCEPTION 'advisory not applied' USING ERRCODE = '55000'; END IF; IF adv.rolled_back_at IS NOT NULL THEN RAISE EXCEPTION 'advisory already rolled back' USING ERRCODE = '55000'; END IF; IF adv.applied_scope <> 'org' OR adv.organization_id IS NULL THEN RAISE EXCEPTION 'only …",
@@ -18126,10 +18364,10 @@
     "args": "",
     "returns": "TABLE(total BIGINT, enriched BIGINT, high_score BIGINT, qualified BIGINT)",
     "lang": "sql",
-    "src": "supabase/migrations/20260721225534_28c2ba63-b892-4c2a-bcbb-a4b31f0423de.sql",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "SELECT COUNT(*)::BIGINT AS total, COUNT(*) FILTER (WHERE enriched = true)::BIGINT AS enriched, COUNT(*) FILTER (WHERE ipc_score >= 60)::BIGINT AS high_score, COUNT(*) FILTER (WHERE ipc_score >= 75)::BIGINT AS qualified FROM public.companies WHERE deleted_at IS NULL;",
+    "body": "SELECT COUNT(*)::BIGINT AS total, COUNT(*) FILTER (WHERE enriched = true)::BIGINT AS enriched, COUNT(*) FILTER (WHERE ipc_score >= 60)::BIGINT AS high_score, COUNT(*) FILTER (WHERE ipc_score >= public.ipc_qualified_threshold())::BIGINT AS qualified FROM public.companies WHERE deleted_at IS NULL;",
     "raises": [],
     "tables": [
      "companies"
@@ -18375,25 +18613,32 @@
     "args": "p_stale_after_seconds INT DEFAULT 900",
     "returns": "public.qa_reaper_runs",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723144010_2525cec3-3fcd-4cb8-8fef-2bd49b8eab07.sql",
+    "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_started TIMESTAMPTZ := clock_timestamp(); v_ig_requeued INT := 0; v_ig_dead INT := 0; v_sq_requeued INT := 0; v_sq_dead INT := 0; v_ws_requeued INT := 0; v_ws_dead INT := 0; v_row public.qa_reaper_runs; BEGIN WITH stuck AS ( SELECT id, attempt, max_attempts, sla_seconds FROM public.instagram_scrape_queue WHERE status = 'running' AND locked_at IS NOT NULL AND locked_at < now() - make_interval( secs => LEAST(14400, GREATEST(120, COALESCE(sla_seconds * 3, p_stale_after_seconds))) ) FOR UPDATE SKIP LOCKED ), dead AS ( UPDATE public.instagram_scrape_queue q SET status = 'dead', locked_at = NULL, locked_by = NULL, last_error = COALESCE(NULLIF(q.last_error, ''), '') || CASE WHEN q.last_er …",
+    "body": "DECLARE v_started TIMESTAMPTZ := clock_timestamp(); v_ig_requeued INT := 0; v_ig_dead INT := 0; v_sq_requeued INT := 0; v_sq_dead INT := 0; v_ws_requeued INT := 0; v_ws_dead INT := 0; v_wh_requeued INT := 0; v_wh_failed INT := 0; v_cnpj_requeued INT := 0; v_bitrix_requeued INT := 0; v_row public.qa_reaper_runs; BEGIN WITH stuck AS ( SELECT id, attempt, max_attempts, sla_seconds FROM public.instagram_scrape_queue WHERE status = 'running' AND locked_at IS NOT NULL AND locked_at < now() - make_interval( secs => LEAST(14400, GREATEST(120, COALESCE(sla_seconds * 3, p_stale_after_seconds))) ) FOR UPDATE SKIP LOCKED ), dead AS ( UPDATE public.instagram_scrape_queue q SET status = 'dead', locked_at …",
     "raises": [],
     "tables": [
      "SKIP",
+     "cnpj_enrich_queue",
      "dead",
+     "failed",
      "instagram_scrape_dead_letter",
      "instagram_scrape_queue",
+     "lusha_contacts",
      "qa_reaper_runs",
      "requeue",
      "scrape_queue",
      "stuck",
+     "v_bitrix_requeued",
+     "v_cnpj_requeued",
      "v_ig_requeued",
      "v_row",
      "v_sq_requeued",
+     "v_wh_requeued",
      "v_ws_requeued",
-     "web_scrape_queue"
+     "web_scrape_queue",
+     "webhook_deliveries"
     ]
    },
    "compute_sla_backoff": {
@@ -19845,17 +20090,18 @@
     "args": "_key_hash TEXT, _limit INTEGER DEFAULT 600",
     "returns": "TABLE(\n  key_id UUID,\n  user_id UUID,\n  scopes TEXT[],\n  prefix TEXT,\n  organization_id UUID,\n  allowed BOOLEAN,\n  current_count INTEGER,\n  reset_at TIMESTAMPTZ\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261124180000_api_key_auth_roundtrip_unico.sql",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_count INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now() RETURNING count INTO v_count; RETURN QUERY SELECT v_key.id, v_key.user_id, v_key.s …",
+    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_org_count INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now(); INSERT INTO public.api_org_rate_limits (organization_id, window_start, count) …",
     "raises": [],
     "tables": [
      "SET",
      "api_keys",
+     "api_org_rate_limits",
      "api_rate_limits",
-     "v_count",
-     "v_key"
+     "v_key",
+     "v_org_count"
     ]
    },
    "public_api_me": {
@@ -19942,6 +20188,35 @@
      "audit_logs"
     ]
    },
+   "prune_health_checks": {
+    "args": "retention_days int DEFAULT 90",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261125233000_prune_health_checks.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE deleted_count int; BEGIN DELETE FROM public.health_checks WHERE last_check < now() - (retention_days || ' days')::interval; GET DIAGNOSTICS deleted_count = ROW_COUNT; RETURN deleted_count; END;",
+    "raises": [],
+    "tables": [
+     "health_checks"
+    ]
+   },
+   "check_auth_rate_limit": {
+    "args": "p_identifier text, p_max_attempts integer DEFAULT 5, p_window_minutes integer DEFAULT 15",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_key text := left(btrim(coalesce(p_identifier, '')), 254); v_prev_attempts integer; v_prev_last timestamptz; v_prev_locked timestamptz; v_attempts integer; v_locked_until timestamptz; v_already_locked boolean; v_now timestamptz := now(); v_window interval := make_interval(mins => p_window_minutes); BEGIN IF v_key = '' THEN RAISE EXCEPTION 'identifier obrigatorio' USING ERRCODE = '22023'; END IF; INSERT INTO public.auth_rate_limits (identifier, attempts, last_attempt) VALUES (v_key, 0, NULL) ON CONFLICT (identifier) DO NOTHING; SELECT attempts, last_attempt, locked_until INTO v_prev_attempts, v_prev_last, v_prev_locked FROM public.auth_rate_limits WHERE identifier = v_key FOR UPDATE; …",
+    "raises": [
+     "identifier obrigatorio"
+    ],
+    "tables": [
+     "auth_rate_limits",
+     "v_prev_attempts"
+    ]
+   },
    "export_audit_logs": {
     "args": "_org_id uuid, _from timestamptz DEFAULT NULL, _to timestamptz DEFAULT NULL, _action text DEFAULT NULL, _table_name text DEFAULT NULL, _actor_id uuid DEFAULT NULL, _after_created_at timestamptz DEFAULT …",
     "returns": "TABLE (\n  id uuid,\n  organization_id uuid,\n  actor_id uuid,\n  action text,\n  table_name text,\n  record_id uuid,\n  old_data jsonb,\n  new_data jsonb,\n  metadata jsonb,\n  created_at timestamptz\n)",
@@ -19993,6 +20268,61 @@
      "total"
     ]
    },
+   "reap_stuck_campaign_messages": {
+    "args": "p_stale_after_seconds INT DEFAULT 3600",
+    "returns": "INTEGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_count INT := 0; BEGIN WITH stuck AS ( SELECT m.id FROM public.campaign_messages m WHERE m.delivery_status = 'sending' AND COALESCE(m.sending_started_at, m.created_at) < now() - make_interval(secs => p_stale_after_seconds) FOR UPDATE SKIP LOCKED ) UPDATE public.campaign_messages m SET delivery_status = 'needs_review', send_error = COALESCE(m.send_error || ' | ', '') || '[reaper] envio preso em sending por mais de ' || p_stale_after_seconds || 's — enviado para revisao humana, NAO reenviado automaticamente' WHERE m.id IN (SELECT id FROM stuck); GET DIAGNOSTICS v_count = ROW_COUNT; RETURN v_count; END;",
+    "raises": [],
+    "tables": [
+     "SKIP",
+     "campaign_messages",
+     "stuck"
+    ]
+   },
+   "ipc_qualified_threshold": {
+    "args": "",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT 60::integer;",
+    "raises": [],
+    "tables": []
+   },
+   "set_deal_closed_at": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_type text; BEGIN IF NEW.stage_id IS NULL OR NEW.stage_id IS NOT DISTINCT FROM OLD.stage_id THEN RETURN NEW; END IF; SELECT s.type INTO v_type FROM public.deal_stages s WHERE s.id = NEW.stage_id; IF v_type IN ('won', 'lost') THEN IF NEW.closed_at IS NULL THEN NEW.closed_at := now(); END IF; ELSE NEW.closed_at := NULL; END IF; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "OLD",
+     "deal_stages",
+     "v_type"
+    ]
+   },
+   "set_deal_closed_at_insert": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_type text; BEGIN IF NEW.stage_id IS NULL OR NEW.closed_at IS NOT NULL THEN RETURN NEW; END IF; SELECT s.type INTO v_type FROM public.deal_stages s WHERE s.id = NEW.stage_id; IF v_type IN ('won', 'lost') THEN NEW.closed_at := now(); END IF; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "deal_stages",
+     "v_type"
+    ]
+   },
    "validate_deal_stage_transition": {
     "args": "",
     "returns": "trigger",
@@ -20010,6 +20340,146 @@
      "deal_stages",
      "v_from",
      "v_to"
+    ]
+   },
+   "require_lost_reason_on_loss": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_from text; v_to text; v_org uuid; v_reason uuid; BEGIN IF NEW.stage_id IS NULL THEN RETURN NEW; END IF; SELECT s.type INTO v_to FROM public.deal_stages s WHERE s.id = NEW.stage_id; IF v_to IS DISTINCT FROM 'lost' THEN RETURN NEW; END IF; IF TG_OP = 'UPDATE' THEN SELECT s.type INTO v_from FROM public.deal_stages s WHERE s.id = OLD.stage_id; IF v_from = 'lost' THEN RETURN NEW; END IF; END IF; v_reason := NEW.lost_reason_id; IF v_reason IS NULL THEN RAISE EXCEPTION 'escolha o motivo da perda para mover o negocio para uma etapa de perda' USING ERRCODE = 'check_violation'; END IF; v_org := NEW.organization_id; IF NOT EXISTS ( SELECT 1 FROM public.deal_lost_reasons r WHERE r.id = v_reaso …",
+    "raises": [
+     "escolha o motivo da perda para mover o negocio para uma etapa de perda",
+     "motivo da perda % nao pertence a organizacao do negocio"
+    ],
+    "tables": [
+     "deal_lost_reasons",
+     "deal_stages",
+     "v_from",
+     "v_to"
+    ]
+   },
+   "record_org_violation": {
+    "args": "_expected_org uuid, _payload jsonb",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130003000_record_org_violation.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_actor uuid := auth.uid(); BEGIN IF v_actor IS NULL THEN RAISE EXCEPTION 'violacao de organizacao so pode ser registrada por usuario autenticado' USING ERRCODE = 'insufficient_privilege'; END IF; INSERT INTO public.audit_logs ( actor_id, table_name, record_id, action, old_data, new_data, organization_id ) VALUES ( v_actor, '__org_violation', v_actor, 'update', NULL, COALESCE(_payload, '{}'::jsonb), _expected_org ); END;",
+    "raises": [
+     "violacao de organizacao so pode ser registrada por usuario autenticado"
+    ],
+    "tables": [
+     "audit_logs"
+    ]
+   },
+   "enforce_soft_delete_admin_only": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_entrando boolean; v_saindo boolean; v_org_admin boolean; BEGIN IF TG_OP = 'INSERT' THEN v_entrando := NEW.deleted_at IS NOT NULL; v_saindo := false; ELSE v_entrando := NEW.deleted_at IS NOT NULL AND OLD.deleted_at IS NULL; v_saindo := NEW.deleted_at IS NULL AND OLD.deleted_at IS NOT NULL; END IF; IF (NOT v_entrando AND NOT v_saindo) OR v_uid IS NULL THEN RETURN NEW; END IF; SELECT public.has_org_role(NEW.organization_id, v_uid, 'admin') INTO v_org_admin; IF COALESCE(v_org_admin, false) OR public.has_role(v_uid, 'admin') THEN RETURN NEW; END IF; IF v_entrando THEN RAISE EXCEPTION 'Somente administrador da organizacao pode excluir registros de %', TG_TABLE_N …",
+    "raises": [
+     "Somente administrador da organizacao pode excluir registros de %",
+     "Somente administrador da organizacao pode restaurar registros de %"
+    ],
+    "tables": [
+     "v_org_admin"
+    ]
+   },
+   "dismiss_retry_advisory": {
+    "args": "_advisory_id uuid",
+    "returns": "public.retry_policy_advisories",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE adv public.retry_policy_advisories%ROWTYPE; result public.retry_policy_advisories%ROWTYPE; uid uuid := auth.uid(); BEGIN IF uid IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '28000'; END IF; SELECT * INTO adv FROM public.retry_policy_advisories WHERE id = _advisory_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'advisory not found' USING ERRCODE = 'P0002'; END IF; IF adv.dismissed_at IS NOT NULL THEN RAISE EXCEPTION 'advisory already dismissed' USING ERRCODE = '55000'; END IF; IF adv.applied_at IS NOT NULL THEN RAISE EXCEPTION 'advisory already applied' USING ERRCODE = '55000'; END IF; IF adv.organization_id IS NULL THEN IF NOT public.has_role(uid, 'admin'::app_r …",
+    "raises": [
+     "not authenticated",
+     "advisory not found",
+     "advisory already dismissed",
+     "advisory already applied",
+     "forbidden",
+     "forbidden"
+    ],
+    "tables": [
+     "adv",
+     "result",
+     "retry_policy_advisories"
+    ]
+   },
+   "set_places_api_new_flag": {
+    "args": "_enabled boolean",
+    "returns": "public.feature_flags",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE result public.feature_flags%ROWTYPE; uid uuid := auth.uid(); BEGIN IF uid IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '28000'; END IF; IF NOT public.has_role(uid, 'admin'::app_role) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; INSERT INTO public.feature_flags (flag_key, is_enabled, config) VALUES ( 'use_places_api_new', COALESCE(_enabled, false), jsonb_build_object( 'description', 'Melhoria #3 — usa Places API (New) oficial em vez de scraping HTML. Requer conector Google Maps linkado.', 'requires_connector', 'google_maps' ) ) ON CONFLICT (flag_key) DO UPDATE SET is_enabled = COALESCE(_enabled, false), updated_at = now() RETURNING * INTO resul …",
+    "raises": [
+     "not authenticated",
+     "forbidden"
+    ],
+    "tables": [
+     "SET",
+     "feature_flags",
+     "result"
+    ]
+   },
+   "is_places_api_new_enabled": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE( (SELECT is_enabled FROM public.feature_flags WHERE flag_key = 'use_places_api_new'), false );",
+    "raises": [],
+    "tables": [
+     "feature_flags"
+    ]
+   },
+   "run_readonly_query": {
+    "args": "query text, max_rows integer DEFAULT 1000",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_sql text := btrim(coalesce(query, '')); v_sem_string text; resultado jsonb; BEGIN v_sql := btrim(rtrim(v_sql, ';')); IF v_sql = '' THEN RAISE EXCEPTION 'run_readonly_query: consulta vazia' USING ERRCODE = '22023'; END IF; v_sem_string := regexp_replace(v_sql, '''(?:[^'']|'''')*''', '''''', 'g'); IF v_sem_string !~* '^(select|with)\\s' THEN RAISE EXCEPTION 'run_readonly_query: apenas SELECT e WITH sao aceitos' USING ERRCODE = '42501'; END IF; IF v_sem_string ~* '\\m(insert|update|delete|merge|drop|truncate|alter|create|grant|revoke|copy|call|vacuum|reindex|refresh|comment|prepare|execute|lock|listen|notify|import|security|do)\\M' THEN RAISE EXCEPTION 'run_readonly_query: comando de esc …",
+    "raises": [
+     "run_readonly_query: consulta vazia",
+     "run_readonly_query: apenas SELECT e WITH sao aceitos",
+     "run_readonly_query: comando de escrita ou DDL nao permitido",
+     "run_readonly_query: apenas uma instrucao por chamada"
+    ],
+    "tables": [
+     "resultado"
+    ]
+   },
+   "verificar_crons_parados": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_job record; v_ultima timestamptz; v_limite integer; v_org uuid; v_admin uuid; v_avisos integer := 0; begin if not exists (select 1 from pg_extension where extname = 'pg_cron') then return 0; end if; for v_job in select j.jobid, j.jobname, j.schedule, e.intervalo_minutos, e.tolerancia_minutos from cron.job j left join public.cron_job_esperado e on e.jobname = j.jobname and e.ativo where j.jobname is distinct from 'crons-parados-horario' loop v_limite := greatest( coalesce(v_job.intervalo_minutos * 3, 0), coalesce(v_job.tolerancia_minutos, 120), 120 ); select max(d.start_time) into v_ultima from cron.job_run_details d where d.jobid = v_job.jobid; if v_ultima is not null and now() - v …",
+    "raises": [],
+    "tables": [
+     "api_latency_alert_settings",
+     "cron",
+     "cron_job_esperado",
+     "notifications",
+     "organization_members",
+     "pg_extension",
+     "v_ultima"
     ]
    },
    "Args": {
@@ -23385,12 +23855,60 @@
     "src": "supabase/migrations/20261125123000_cron_http_archive_7dias.sql"
    },
    {
+    "name": "uq_auth_rate_limits_identifier",
+    "table": "auth_rate_limits",
+    "columns": "identifier",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql"
+   },
+   {
     "name": "idx_job_exports_expiravel",
     "table": "job_exports",
     "columns": "created_at",
     "unique": false,
     "where": "where file_url is not null",
     "src": "supabase/migrations/20261126180000_job_exports_retencao.sql"
+   },
+   {
+    "name": "idx_wh_deliv_sending_stuck",
+    "table": "webhook_deliveries",
+    "columns": "created_at",
+    "unique": false,
+    "where": "WHERE status = 'sending'",
+    "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
+   },
+   {
+    "name": "idx_cnpj_queue_processing",
+    "table": "cnpj_enrich_queue",
+    "columns": "updated_at",
+    "unique": false,
+    "where": "WHERE status = 'processing'",
+    "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
+   },
+   {
+    "name": "idx_lc_pushing_bitrix",
+    "table": "lusha_contacts",
+    "columns": "updated_at",
+    "unique": false,
+    "where": "WHERE enrichment_status = 'pushing_bitrix'",
+    "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
+   },
+   {
+    "name": "idx_campaign_messages_sending_stuck",
+    "table": "campaign_messages",
+    "columns": "COALESCE(sending_started_at, created_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql"
+   },
+   {
+    "name": "idx_campaign_messages_needs_review",
+    "table": "campaign_messages",
+    "columns": "campaign_id, created_at DESC",
+    "unique": false,
+    "where": "WHERE delivery_status = 'needs_review'",
+    "src": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql"
    }
   ],
   "cron_jobs": [
@@ -23754,17 +24272,41 @@
    "supabase/migrations/20261125150000_auditoria_retencao_5_anos.sql",
    "supabase/migrations/20261125160000_auditoria_tabelas_criticas.sql",
    "supabase/migrations/20261125170000_feature_flags_escrita_admin.sql",
+   "supabase/migrations/20261125233000_prune_health_checks.sql",
    "supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql",
+   "supabase/migrations/20261126010000_automation_logs_delete_escopo_organizacao.sql",
+   "supabase/migrations/20261126010100_corrige_ordem_args_has_org_role.sql",
+   "supabase/migrations/20261126020000_caches_apollo_cnpj_sem_leitura_authenticated.sql",
+   "supabase/migrations/20261126030000_policy_lc_insert_definicao_deterministica.sql",
+   "supabase/migrations/20261126050000_contagem_atomica_de_login.sql",
+   "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql",
    "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql",
    "supabase/migrations/20261126140000_job_exports_bucket.sql",
+   "supabase/migrations/20261126170000_cron_webhook_dispatcher.sql",
    "supabase/migrations/20261126180000_job_exports_retencao.sql",
    "supabase/migrations/20261126200000_dlq_replay_exige_admin.sql",
    "supabase/migrations/20261126220000_export_audit_logs_mascarado.sql",
    "supabase/migrations/20261126230000_auditoria_leitores_actor_id_e_trilha.sql",
    "supabase/migrations/20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql",
    "supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql",
+   "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql",
+   "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql",
+   "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql",
+   "supabase/migrations/20261128210000_deals_closed_at_automatico.sql",
    "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql",
+   "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql",
    "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql",
+   "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql",
+   "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql",
+   "supabase/migrations/20261130003000_record_org_violation.sql",
+   "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
+   "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql",
+   "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql",
+   "supabase/migrations/20261130052000_deals_closed_at_backfill.sql",
+   "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql",
+   "supabase/migrations/20261130070000_automation_logs_delete_escopo_organizacao.sql",
+   "supabase/migrations/20261130100000_alerta_cron_parado.sql",
+   "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -23891,7 +24433,9 @@
    "workflow_run_events": "enabled",
    "org_integrations": "enabled",
    "qa_ingest_tokens": "enabled",
-   "cron_http_archive": "enabled"
+   "cron_http_archive": "enabled",
+   "api_org_rate_limits": "enabled",
+   "cron_job_esperado": "enabled"
   },
   "grants": [
    {
@@ -29488,6 +30032,70 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "prune_health_checks",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261125233000_prune_health_checks.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "prune_health_checks",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261125233000_prune_health_checks.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_auth_rate_limit",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_auth_rate_limit",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "api_org_rate_limits",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "api_org_rate_limits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "public_api_list",
     "objkind": "function",
@@ -29728,11 +30336,299 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "reap_stuck_queue_tasks",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reap_stuck_queue_tasks",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reap_stuck_campaign_messages",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reap_stuck_campaign_messages",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ipc_qualified_threshold",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ipc_qualified_threshold",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enrichment_funnel_counts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enrichment_funnel_counts",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "set_deal_closed_at",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "set_deal_closed_at_insert",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "validate_deal_stage_transition",
     "objkind": "function",
     "roles": "anon, authenticated",
     "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "record_org_violation",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130003000_record_org_violation.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_org_violation",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261130003000_record_org_violation.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "apply_retry_advisory",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rollback_retry_advisory",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rollback_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dismiss_retry_advisory",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dismiss_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_places_api_new_flag",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_places_api_new_flag",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "is_places_api_new_enabled",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_places_api_new_enabled",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_readonly_query",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_readonly_query",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cron_job_esperado",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "cron_job_esperado",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_readonly_query",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_readonly_query",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
    }
   ],
   "raises": [
@@ -29775,11 +30671,6 @@
     "function": "record_campaign_event",
     "msg": "Recipient not found",
     "src": "supabase/migrations/20260423120024_1d1aada5-8bc8-4099-b508-8ccbd1154e69.sql"
-   },
-   {
-    "function": "get_dashboard_stats",
-    "msg": "Acesso negado à organização",
-    "src": "supabase/migrations/20260522142002_01f908df-71d7-469f-aa7a-fa389e561b44.sql"
    },
    {
     "function": "pg_catalog_rls_tables",
@@ -29965,71 +30856,6 @@
     "function": "record_places_api_call",
     "msg": "params inválidos",
     "src": "supabase/migrations/20260721173318_793c82ac-697e-441f-8ec6-774c564bcad5.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "not authenticated",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "advisory not found",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "advisory already applied",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "advisory dismissed",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "not authenticated",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "advisory not found",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "advisory not applied",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "advisory already rolled back",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "only org-scoped advisories can be rolled back",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "no previous policy stored",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
    },
    {
     "function": "complete_web_scrape_task",
@@ -30452,6 +31278,11 @@
     "src": "supabase/migrations/20261124240000_api_alert_error_rate_5xx.sql"
    },
    {
+    "function": "check_auth_rate_limit",
+    "msg": "identifier obrigatorio",
+    "src": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql"
+   },
+   {
     "function": "public_api_list",
     "msg": "recurso nao permitido na API publica: %",
     "src": "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql"
@@ -30550,6 +31381,161 @@
     "function": "validate_deal_stage_transition",
     "msg": "nao e possivel trocar diretamente entre ganho e perdido (% -> %)",
     "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
+   },
+   {
+    "function": "require_lost_reason_on_loss",
+    "msg": "escolha o motivo da perda para mover o negocio para uma etapa de perda",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql"
+   },
+   {
+    "function": "require_lost_reason_on_loss",
+    "msg": "motivo da perda % nao pertence a organizacao do negocio",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql"
+   },
+   {
+    "function": "get_dashboard_stats",
+    "msg": "Acesso negado a organizacao",
+    "src": "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql"
+   },
+   {
+    "function": "record_org_violation",
+    "msg": "violacao de organizacao so pode ser registrada por usuario autenticado",
+    "src": "supabase/migrations/20261130003000_record_org_violation.sql"
+   },
+   {
+    "function": "enforce_soft_delete_admin_only",
+    "msg": "Somente administrador da organizacao pode excluir registros de %",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
+   },
+   {
+    "function": "enforce_soft_delete_admin_only",
+    "msg": "Somente administrador da organizacao pode restaurar registros de %",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "not authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "advisory not found",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "advisory already applied",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "advisory dismissed",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "not authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "advisory not found",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "advisory not applied",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "advisory already rolled back",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "only org-scoped advisories can be rolled back",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "no previous policy stored",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "not authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "advisory not found",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "advisory already dismissed",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "advisory already applied",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "set_places_api_new_flag",
+    "msg": "not authenticated",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "function": "set_places_api_new_flag",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: consulta vazia",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: apenas SELECT e WITH sao aceitos",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: comando de escrita ou DDL nao permitido",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: apenas uma instrucao por chamada",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
    }
   ],
   "seed": [],
@@ -30580,7 +31566,9 @@
    "column:qa_ingest_tokens.revoked_at": "Preenchido no revoke; tokens revogados sao rejeitados e nao podem ser reativados.",
    "table:cron_http_archive": "Resposta HTTP das edge functions agendadas pelo cron, preservada por 7 dias. O pg_net mantem apenas ~6 h.",
    "column:job_exports.file_url": "Caminho do CSV no bucket privado job-exports. NULL quando o arquivo nunca foi gravado ou ja foi expurgado pela retencao (status = expired).",
-   "column:campaigns.status": "Etapa 109: tipo campaign_status (draft, active, paused, completed, archived). O enum ja barra valor fora da lista -- nao existe CHECK adicional."
+   "column:campaign_messages.delivery_status": "sending = reservada por uma execucao e ainda sem resposta do provedor; sent = confirmada; failed = provedor recusou; needs_review = presa em sending e mandada para revisao humana (ver etapa 062). NULL = anterior ao controle de reserva.",
+   "column:campaigns.status": "Etapa 109: tipo campaign_status (draft, active, paused, completed, archived). O enum ja barra valor fora da lista -- nao existe CHECK adicional.",
+   "table:cron_job_esperado": "Intervalo esperado de cada rotina agendada, para detectar job que parou de rodar (etapa 292)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -30702,6 +31690,7 @@
      "apply_retry_advisory",
      "apply_sla_recommendation",
      "default_role_permissions",
+     "dismiss_retry_advisory",
      "dlq_health_metrics",
      "dlq_health_trend",
      "evaluate_partition_policies",
@@ -30722,7 +31711,7 @@
      "sla_recommendations",
      "source_quality_report"
     ],
-    "deps_count": 133
+    "deps_count": 134
    },
    {
     "path": "",
@@ -30863,9 +31852,7 @@
      "OPTIONS"
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
-    "tables": [
-     "auth_rate_limits"
-    ],
+    "tables": [],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -31650,16 +32637,20 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "audit_logs",
+     "organization_members"
+    ],
     "env": [
      "MCP_SECRET",
+     "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
     "invokes": [],
-    "doc": "mcp-query — Gateway MCP para SUPABASE PROMO LUX V2 Suporta: sql, sql_b64, admin (storage/auth proxy) Autenticação: x-mcp-secret header Deploy: supabase functions deploy mcp-query --project-ref pttzwlbidamibjssqiqb --no-verify-jwt",
+    "doc": "",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -33741,8 +34732,8 @@
   },
   {
    "module": "scripts",
-   "files": 55,
-   "lines": 18052,
+   "files": 56,
+   "lines": 18103,
    "tables": [
     "a",
     "contacts",
@@ -33779,11 +34770,11 @@
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
+    "closed-at-levantamento.py: !/usr/bin/env python3",
     "gen-round18-preflight.ts: Rodada #18 — Preflight: combina simulação web + genérica e compara com Round17.",
     "gen-round19-preflight.ts: Rodada #19 — Preflight: mesmo cálculo do Round18, com gate mais rígido (0.5pp).",
     "gen-round19-validation.ts: Camada E — Monte Carlo (500 cenários) validando a lógica de regressão Replica em TS puro a semântica de fn_web_scrape_regression_check.",
-    "gen-round20-validation.ts: Camada E — Monte Carlo agregado (1000+ cenários) — Rodada #20 Combina chaos rate × volume × noise × drift real e mede FP/FN + tempo até detecção.",
-    "gen-round21-preflight.ts: Rodada #21 — Preflight: simular claim concorrente em fila (FOR UPDATE SKIP LOCKED) Modela N workers competindo por M tasks; valida invariantes: - cada task processada por no máximo 1 worker - nenhuma task perdida (throughput = min(N*capacity, M)) - fairness: nenhum worker fica com >70% quando N>=2"
+    "gen-round20-validation.ts: Camada E — Monte Carlo agregado (1000+ cenários) — Rodada #20 Combina chaos rate × volume × noise × drift real e mede FP/FN + tempo até detecção."
    ],
    "deps": [
     "#",
@@ -33826,6 +34817,7 @@
    "file_list": [
     "scripts/automation.mjs",
     "scripts/automation.unit.mjs",
+    "scripts/closed-at-levantamento.py",
     "scripts/gen-current-report.ts",
     "scripts/gen-legacy-baseline.ts",
     "scripts/gen-round18-preflight.ts",
@@ -33937,7 +34929,7 @@
   {
    "module": "src/components",
    "files": 314,
-   "lines": 53991,
+   "lines": 54087,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -33945,6 +34937,7 @@
     "automation_steps",
     "bulk_imports",
     "campaign_events",
+    "campaign_messages",
     "campaign_recipients",
     "campaign_replies",
     "campaigns",
@@ -34188,7 +35181,7 @@
   {
    "module": "src/hooks",
    "files": 119,
-   "lines": 14124,
+   "lines": 14130,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -34412,7 +35405,7 @@
   {
    "module": "src/integrations",
    "files": 15,
-   "lines": 9370,
+   "lines": 9440,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -34468,9 +35461,8 @@
   {
    "module": "src/lib",
    "files": 68,
-   "lines": 7067,
+   "lines": 7066,
    "tables": [
-    "audit_logs",
     "campaigns",
     "companies",
     "lusha_contacts",
@@ -34721,12 +35713,11 @@
   {
    "module": "supabase/functions",
    "files": 151,
-   "lines": 27160,
+   "lines": 27393,
    "tables": [
     "api_keys",
     "api_request_logs",
     "audit_logs",
-    "auth_rate_limits",
     "automation_alerts",
     "automation_execution_logs",
     "automation_steps",
@@ -34937,8 +35928,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 281,
-   "lines": 21743,
+   "files": 305,
+   "lines": 23887,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35091,22 +36082,11 @@
      "src/hooks/__tests__/useAuditTrail.test.ts"
     ],
     "insert": [
-     "src/lib/orgErrorHandler.ts",
      "supabase/functions/email-oauth-disconnect/index.ts",
      "supabase/functions/lusha-search/index.ts",
+     "supabase/functions/mcp-query/index.ts",
      "supabase/functions/rls-tests/index.ts",
      "supabase/functions/workflow-engine/index.ts"
-    ]
-   },
-   "auth_rate_limits": {
-    "select": [
-     "supabase/functions/auth-rate-limit/index.ts"
-    ],
-    "update": [
-     "supabase/functions/auth-rate-limit/index.ts"
-    ],
-    "insert": [
-     "supabase/functions/auth-rate-limit/index.ts"
     ]
    },
    "automation_alerts": {
@@ -35168,10 +36148,14 @@
     ]
    },
    "campaign_messages": {
+    "select": [
+     "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+     "supabase/functions/campaign-dispatch/index.ts"
+    ],
     "insert": [
      "supabase/functions/campaign-dispatch/index.ts"
     ],
-    "select": [
+    "update": [
      "supabase/functions/campaign-dispatch/index.ts"
     ]
    },
@@ -35575,11 +36559,7 @@
      "supabase/functions/web-scrape-worker/index.ts"
     ],
     "update": [
-     "src/components/lux/PlacesApiNewToggle.tsx",
      "src/components/lux/monitoring/ChaosEngineeringPanel.tsx"
-    ],
-    "insert": [
-     "src/components/lux/PlacesApiNewToggle.tsx"
     ]
    },
    "fixture_table": {
@@ -35929,6 +36909,7 @@
      "supabase/functions/instagram-enqueue/index.ts",
      "supabase/functions/lead-score-ai/index.ts",
      "supabase/functions/lusha-decision-makers/index.ts",
+     "supabase/functions/mcp-query/index.ts",
      "supabase/functions/org-violation-alerts/index.ts",
      "supabase/functions/rls-tests/_fixtures.ts",
      "supabase/functions/rls-tests/index.ts",
@@ -36088,9 +37069,6 @@
      "src/components/lux/monitoring/MultiQueueResilienceCard.tsx",
      "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx",
      "supabase/functions/retry-policy-tuner/index.ts"
-    ],
-    "update": [
-     "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx"
     ],
     "insert": [
      "supabase/functions/retry-policy-tuner/index.ts"
@@ -36512,9 +37490,6 @@
     "record_id",
     "table_name"
    ],
-   "auth_rate_limits": [
-    "identifier"
-   ],
    "automation_alerts": [
     "event_type",
     "id",
@@ -36561,8 +37536,14 @@
     "url"
    ],
    "campaign_messages": [
+    "campaign_id",
+    "delivery_status",
+    "id",
     "recipient_id",
     "rfc822_message_id",
+    "send_error",
+    "sending_started_at",
+    "step_index",
     "thread_id"
    ],
    "campaign_recipients": [
@@ -37098,6 +38079,8 @@
     "token_hash"
    ],
    "qa_reaper_runs": [
+    "bitrix_requeued",
+    "cnpj_requeued",
     "duration_ms",
     "id",
     "instagram_dead",
@@ -37107,7 +38090,9 @@
     "scrape_requeued",
     "stale_after_seconds",
     "web_dead",
-    "web_requeued"
+    "web_requeued",
+    "webhook_failed",
+    "webhook_requeued"
    ],
    "qa_test_runs": [
     "branch",
@@ -37160,7 +38145,6 @@
    ],
    "retry_policy_advisories": [
     "created_at",
-    "id",
     "improvement_pp",
     "queue_kind"
    ],
@@ -37681,6 +38665,7 @@
     "supabase/functions/lusha-decision-makers/index.ts",
     "supabase/functions/lusha-reveal/index.ts",
     "supabase/functions/lusha-search/index.ts",
+    "supabase/functions/mcp-query/index.ts",
     "supabase/functions/oracle-cookies-preflight/index.ts",
     "supabase/functions/oracle-enrich-contact/index.ts",
     "supabase/functions/oracle-push-bitrix/index.ts",
@@ -37697,6 +38682,7 @@
     "supabase/functions/workflow-engine/index.ts"
    ],
    "SUPABASE_DB_URL": [
+    "scripts/closed-at-levantamento.py",
     "scripts/status-levantamento-109.py",
     "scripts/supabase_snapshot/snapshot.py"
    ],
@@ -37963,6 +38949,9 @@
    "check_api_key_rate_limit": [
     "supabase/functions/public-api/index.ts"
    ],
+   "check_auth_rate_limit": [
+    "supabase/functions/auth-rate-limit/index.ts"
+   ],
    "check_oracle_rate_limit": [
     "supabase/functions/lusha-reveal/index.ts",
     "supabase/functions/oracle-push-bitrix/index.ts",
@@ -38052,6 +39041,9 @@
    ],
    "dismiss_next_best_action": [
     "src/hooks/useNextBestActions.ts"
+   ],
+   "dismiss_retry_advisory": [
+    "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx"
    ],
    "dlq_health_metrics": [
     "src/hooks/useDlqHealth.ts"
@@ -38151,6 +39143,9 @@
    "is_admin": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
+   "is_places_api_new_enabled": [
+    "supabase/functions/gmaps-places-search/index.ts"
+   ],
    "list_dsar_requests": [
     "src/hooks/useDsar.ts"
    ],
@@ -38218,6 +39213,9 @@
    "record_campaign_reply": [
     "supabase/functions/email-poll-replies/index.ts"
    ],
+   "record_org_violation": [
+    "src/lib/orgErrorHandler.ts"
+   ],
    "record_places_api_call": [
     "supabase/functions/gmaps-places-search/index.ts"
    ],
@@ -38261,6 +39259,9 @@
    ],
    "set_pii_rule": [
     "src/hooks/usePiiRules.ts"
+   ],
+   "set_places_api_new_flag": [
+    "src/components/lux/PlacesApiNewToggle.tsx"
    ],
    "sla_autotune_blocked_streaks": [
     "src/components/lux/monitoring/SlaAutoTuneBlockedCard.tsx",
@@ -38620,7 +39621,8 @@
     "warmup_profiles",
     "campaign_warmup_state",
     "workflow_run_events",
-    "org_integrations"
+    "org_integrations",
+    "api_org_rate_limits"
    ],
    "deals": [
     "deal_activities",
@@ -38685,11 +39687,14 @@
   ],
   "tables_only_in_schema": [
    "api_latency_snapshots",
+   "api_org_rate_limits",
    "api_rate_limits",
    "apollo_rate_state",
    "apollo_search_cache",
+   "auth_rate_limits",
    "campaign_warmup_state",
    "cron_http_archive",
+   "cron_job_esperado",
    "data_subject_requests",
    "next_best_actions",
    "oracle_rate_limits",
@@ -39976,11 +40981,7 @@
    },
    {
     "file": "src/components/lux/PlacesApiNewToggle.tsx",
-    "msg": "Falha: ${err instanceof Error ? err.message : "
-   },
-   {
-    "file": "src/components/lux/PlacesApiNewToggle.tsx",
-    "msg": "Sem permissão para alterar esta flag"
+    "msg": "Falha: ${msg}"
    },
    {
     "file": "src/components/lux/ProxyFormDialog.tsx",
@@ -40852,6 +41853,10 @@
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
+    "msg": "reserva de ${r.email}: ${reserveErr.message}"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
     "msg": "token refresh: ${e instanceof Error ? e.message : String(e)}"
    },
    {
@@ -41106,6 +42111,18 @@
    },
    {
     "file": "supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql",
     "value": "admin"
    }
   ],
@@ -41473,6 +42490,10 @@
    {
     "file": "src/lib/orgErrorHandler.ts",
     "text": "pistas concretas do que o usuário deve fazer."
+   },
+   {
+    "file": "src/lib/orgErrorHandler.ts",
+    "text": "`authenticated` — e não deve ter, porque auditoria escrita pelo"
    },
    {
     "file": "src/lib/permissions.ts",
@@ -41931,6 +42952,18 @@
     "text": "Cliente service_role: usado no rate limit e no registro de consumo de"
    },
    {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "text": "* Somente leitura: so passa comando iniciado por SELECT / WITH ... SELECT /"
+   },
+   {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "text": "EXPLAIN, e so uma instrucao. Lista de proibicoes (a anterior barrava apenas"
+   },
+   {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "text": "Auth: apenas leitura do proprio usuario; a familia /admin/ do GoTrue"
+   },
+   {
     "file": "supabase/functions/oracle-cookies-preflight/index.ts",
     "text": "LinkedIn é opcional para o Oracle v2 (fluxo usa apenas Lusha + LeadContact)."
    },
@@ -42109,6 +43142,22 @@
    {
     "file": "supabase/migrations/20261125123000_cron_http_archive_7dias.sql",
     "text": "`net._http_response` guarda apenas ~6 h (2.509 linhas no momento da"
+   },
+   {
+    "file": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
+    "text": "usuario sem papel administrativo NAO pode preencher `deleted_at`"
+   },
+   {
+    "file": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
+    "text": "usuario sem papel administrativo NAO pode restaurar (de preenchido"
+   },
+   {
+    "file": "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql",
+    "text": "FROM (%s) AS consulta LIMIT %s) AS t',"
+   },
+   {
+    "file": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql",
+    "text": "FROM (%s) AS consulta LIMIT %s) AS t',"
    }
   ],
   "db_constraints": [
@@ -45963,6 +47012,26 @@
     "rule": "default 0"
    },
    {
+    "table": "qa_reaper_runs",
+    "column": "webhook_requeued",
+    "rule": "default 0"
+   },
+   {
+    "table": "qa_reaper_runs",
+    "column": "bitrix_requeued",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "qa_reaper_runs",
+    "column": "cnpj_requeued",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "qa_reaper_runs",
+    "column": "webhook_failed",
+    "rule": "obrigatório"
+   },
+   {
     "table": "reaper_alert_settings",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -46051,6 +47120,11 @@
     "table": "reaper_alert_history",
     "column": "details",
     "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "reaper_alert_history",
+    "column": "webhook_failed",
+    "rule": "default 0"
    },
    {
     "table": "sla_alert_settings",
@@ -47623,6 +48697,66 @@
     "rule": "default now()"
    },
    {
+    "table": "api_org_rate_limits",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "api_org_rate_limits",
+    "column": "organization_id",
+    "rule": "obrigatório; FK → organizations.id ON DELETE CASCADE"
+   },
+   {
+    "table": "api_org_rate_limits",
+    "column": "window_start",
+    "rule": "default date_trunc('hour'"
+   },
+   {
+    "table": "api_org_rate_limits",
+    "column": "count",
+    "rule": "default 0"
+   },
+   {
+    "table": "api_org_rate_limits",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "api_org_rate_limits",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "api_org_rate_limits",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT api_org_rate_limits_window_key UNIQUE (organization_id, window_start)"
+   },
+   {
+    "table": "cron_job_esperado",
+    "column": "jobname",
+    "rule": "PK"
+   },
+   {
+    "table": "cron_job_esperado",
+    "column": "intervalo_minutos",
+    "rule": "obrigatório; CHECK intervalo_minutos > 0"
+   },
+   {
+    "table": "cron_job_esperado",
+    "column": "tolerancia_minutos",
+    "rule": "default 120"
+   },
+   {
+    "table": "cron_job_esperado",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "cron_job_esperado",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
     "table": "org_leaderboard",
     "column": "activities",
     "rule": "obrigatório"
@@ -47838,6 +48972,11 @@
     "file": "src/components/lux/LushaIntelligenceView.tsx",
     "name": "MAX_ATTEMPTS",
     "value": "3"
+   },
+   {
+    "file": "src/components/lux/company-filters-utils.ts",
+    "name": "QUALIFIED_SCORE_THRESHOLD",
+    "value": "60"
    },
    {
     "file": "src/components/lux/auth/FloatingParticles.tsx",
@@ -49300,6 +50439,12 @@
     "field": "status",
     "value": "pending",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+    "field": "delivery_status",
+    "value": "needs_review",
+    "kind": "filtra"
    },
    {
     "file": "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
@@ -51463,6 +52608,24 @@
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "delivery_status",
+    "value": "sending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "delivery_status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "delivery_status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
     "field": "type",
     "value": "email",
     "kind": "escreve"
@@ -51489,6 +52652,18 @@
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "field": "status",
     "value": "active",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "delivery_status",
+    "value": "sending",
     "kind": "filtra"
    },
    {
@@ -52066,6 +53241,12 @@
     "field": "type",
     "value": "text",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/oracle-cookies-preflight/index.ts",
@@ -53326,6 +54507,12 @@
     "field": "status",
     "value": "completed",
     "kind": "filtra"
+   },
+   {
+    "file": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql",
+    "field": "enrichment_status",
+    "value": "enriched",
+    "kind": "filtra"
    }
   ],
   "calc_fns": [
@@ -54112,6 +55299,22 @@
    {
     "file": "supabase/migrations/20261125123000_cron_http_archive_7dias.sql",
     "line": "where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql",
+    "line": "(v_window + interval '1 hour');"
+   },
+   {
+    "file": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql",
+    "line": "AND created_at < now() - interval '1200 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql",
+    "line": "AND updated_at < now() - interval '1800 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261130100000_alerta_cron_parado.sql",
+    "line": "and n.created_at > now() - interval '12 hours'"
    }
   ],
   "percents": [
@@ -55475,11 +56678,11 @@
    },
    {
     "file": "src/components/lux/__tests__/PlacesApiNewToggle.test.tsx",
-    "name": "avisa quando o UPDATE nao altera linha (RLS/sem permissao) em vez de mentir sucesso"
+    "name": "grava pela RPC set_places_api_new_flag, nao por UPDATE direto na tabela"
    },
    {
     "file": "src/components/lux/__tests__/PlacesApiNewToggle.test.tsx",
-    "name": "confirma sucesso quando o UPDATE altera a linha"
+    "name": "mostra o erro da RPC em vez de mentir sucesso"
    },
    {
     "file": "src/components/lux/__tests__/ProxyFormDialog.test.tsx",
@@ -60975,6 +62178,10 @@
    {
     "file": "supabase/migrations/20260721230244_719383a4-5877-4561-a2f0-368eb1ce49be.sql",
     "call": "notify_on_workflow_complete"
+   },
+   {
+    "file": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql",
+    "call": "notify"
    }
   ],
   "db_policies": [
@@ -62649,16 +63856,6 @@
     "src": "supabase/migrations/20260712185444_c1c9c166-656a-49ca-8a1d-67dee4fddea0.sql"
    },
    {
-    "name": "Admins removem logs de automação",
-    "table": "automation_execution_logs",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260712185444_c1c9c166-656a-49ca-8a1d-67dee4fddea0.sql"
-   },
-   {
     "name": "Org members can read DLQ snapshots",
     "table": "dlq_health_snapshots",
     "cmd": "SELECT",
@@ -63009,26 +64206,6 @@
     "src": "supabase/migrations/20260715203137_54228599-d263-451d-953e-efa5710f18d7.sql"
    },
    {
-    "name": "lc_insert",
-    "table": "lusha_contacts",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "user_id = auth.uid() AND has_org_role(organization_id, auth.uid(), 'viewer'::app_role)",
-    "src": "supabase/migrations/20260718130402_ef60043d-069a-449a-b9b5-d7d0ea630e4d.sql"
-   },
-   {
-    "name": "Admins replay deliveries",
-    "table": "webhook_deliveries",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_org_role(organization_id, auth.uid(), 'admin')",
-    "check": "public.has_org_role(organization_id, auth.uid(), 'admin') AND status = 'pending' AND attempts = 0",
-    "src": "supabase/migrations/20260718140500_b2e1d3c4-9f6a-4b7c-8d2e-1a3f5c7b9e0f.sql"
-   },
-   {
     "name": "worker state readable by authenticated",
     "table": "scrape_worker_state",
     "cmd": "SELECT",
@@ -63037,16 +64214,6 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20260721160013_fa8d923f-e212-499f-b404-5c6679ef0510.sql"
-   },
-   {
-    "name": "Org admins manage rate limits",
-    "table": "org_scrape_rate_limits",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_org_role(auth.uid(), organization_id, 'admin')",
-    "check": "public.has_org_role(auth.uid(), organization_id, 'admin')",
-    "src": "supabase/migrations/20260721160317_0ec1e345-b66a-44eb-aca3-e7a8fc7a931e.sql"
    },
    {
     "name": "Org members view rate limits",
@@ -63147,26 +64314,6 @@
     "using": "public.is_org_member(organization_id, auth.uid())",
     "check": "",
     "src": "supabase/migrations/20260721173318_793c82ac-697e-441f-8ec6-774c564bcad5.sql"
-   },
-   {
-    "name": "Org members view active policy",
-    "table": "org_retry_policies",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_org_member(auth.uid(), organization_id)",
-    "check": "",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "name": "Advisories select scoped",
-    "table": "retry_policy_advisories",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(organization_id IS NULL AND public.has_role(auth.uid(), 'admin'::app_role)) OR (organization_id IS NOT NULL AND public.has_org_role(auth.uid(), organization_id, 'admin'))",
-    "check": "",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
    },
    {
     "name": "web_scrape_queue_org_select",
@@ -63419,26 +64566,6 @@
     "src": "supabase/migrations/20260723151608_e6d6bea6-4782-4c65-8e71-dc20990d36a2.sql"
    },
    {
-    "name": "cnpj_cache_read_authenticated",
-    "table": "cnpj_enrich_cache",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260723163333_1a069315-7a41-4119-8840-208bbca5fe89.sql"
-   },
-   {
-    "name": "cnpj_rate_read_authenticated",
-    "table": "cnpj_enrich_rate_state",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260723163333_1a069315-7a41-4119-8840-208bbca5fe89.sql"
-   },
-   {
     "name": "cnpj_queue_read_own",
     "table": "cnpj_enrich_queue",
     "cmd": "SELECT",
@@ -63509,16 +64636,6 @@
     "src": "supabase/migrations/20260726160203_640f5eb2-d3a6-4330-b600-07d3704b3d1c.sql"
    },
    {
-    "name": "apollo_cache_read_authenticated",
-    "table": "apollo_search_cache",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260726202430_a6a7d5f4-f0a9-4d11-b9fe-c203c5f222e3.sql"
-   },
-   {
     "name": "apollo_cache_service_all",
     "table": "apollo_search_cache",
     "cmd": "ALL",
@@ -63526,16 +64643,6 @@
     "mode": "permissive",
     "using": "true",
     "check": "true",
-    "src": "supabase/migrations/20260726202430_a6a7d5f4-f0a9-4d11-b9fe-c203c5f222e3.sql"
-   },
-   {
-    "name": "apollo_rate_read_authenticated",
-    "table": "apollo_rate_state",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
     "src": "supabase/migrations/20260726202430_a6a7d5f4-f0a9-4d11-b9fe-c203c5f222e3.sql"
    },
    {
@@ -64439,6 +65546,16 @@
     "src": "supabase/migrations/20261124070000_baseline_drift_schema_logico.sql"
    },
    {
+    "name": "Admins replay deliveries",
+    "table": "webhook_deliveries",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND status = 'pending' AND attempts = 0",
+    "src": "supabase/migrations/20261124070000_baseline_drift_schema_logico.sql"
+   },
+   {
     "name": "Authenticated users view global feature flags",
     "table": "feature_flags",
     "cmd": "SELECT",
@@ -64487,6 +65604,76 @@
     "using": "organization_id IS NULL AND actor_id = auth.uid()",
     "check": "",
     "src": "supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql"
+   },
+   {
+    "name": "Admins removem logs de automação",
+    "table": "automation_execution_logs",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(organization_id IS NULL AND public.has_role(auth.uid(), 'admin'::public.app_role)) OR ( organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) )",
+    "check": "",
+    "src": "supabase/migrations/20261126010000_automation_logs_delete_escopo_organizacao.sql"
+   },
+   {
+    "name": "Org members view active policy",
+    "table": "org_retry_policies",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261126010100_corrige_ordem_args_has_org_role.sql"
+   },
+   {
+    "name": "lc_insert",
+    "table": "lusha_contacts",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid() AND public.has_org_role(organization_id, auth.uid(), 'viewer'::public.app_role)",
+    "src": "supabase/migrations/20261126030000_policy_lc_insert_definicao_deterministica.sql"
+   },
+   {
+    "name": "service_role_full_api_org_rate_limits",
+    "table": "api_org_rate_limits",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "name": "Org admins manage rate limits",
+    "table": "org_scrape_rate_limits",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin')",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'admin')",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "name": "Advisories select scoped",
+    "table": "retry_policy_advisories",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(organization_id IS NULL AND public.has_role(auth.uid(), 'admin'::app_role)) OR (organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'))",
+    "check": "",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "name": "Admins removem logs de automacao escopado por organizacao",
+    "table": "automation_execution_logs",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261130070000_automation_logs_delete_escopo_organizacao.sql"
    }
   ],
   "db_triggers": [
@@ -65607,6 +66794,33 @@
     "src": "supabase/migrations/20261125160000_auditoria_tabelas_criticas.sql"
    },
    {
+    "name": "trg_api_org_rate_limits_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "api_org_rate_limits",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "name": "trg_deals_set_closed_at",
+    "when": "BEFORE UPDATE OF STAGE_ID",
+    "table": "deals",
+    "function": "set_deal_closed_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql"
+   },
+   {
+    "name": "trg_deals_set_closed_at_insert",
+    "when": "BEFORE INSERT",
+    "table": "deals",
+    "function": "set_deal_closed_at_insert",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql"
+   },
+   {
     "name": "trg_deals_a_valida_transicao_etapa",
     "when": "BEFORE UPDATE OF STAGE_ID",
     "table": "deals",
@@ -65614,6 +66828,87 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
+   },
+   {
+    "name": "trg_deals_b_exige_motivo_perda",
+    "when": "BEFORE UPDATE OF STAGE_ID",
+    "table": "deals",
+    "function": "require_lost_reason_on_loss",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql"
+   },
+   {
+    "name": "trg_deals_b_exige_motivo_perda_insert",
+    "when": "BEFORE INSERT",
+    "table": "deals",
+    "function": "require_lost_reason_on_loss",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql"
+   },
+   {
+    "name": "trg_audit_user_roles",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "user_roles",
+    "function": "log_audit_event_safe",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql"
+   },
+   {
+    "name": "trg_audit_ip_allowlist",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "ip_allowlist",
+    "function": "log_audit_event_safe",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql"
+   },
+   {
+    "name": "trg_audit_organizations",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "organizations",
+    "function": "log_audit_event_safe",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql"
+   },
+   {
+    "name": "trg_soft_delete_admin_companies",
+    "when": "BEFORE INSERT OR UPDATE OF DELETED_AT",
+    "table": "companies",
+    "function": "enforce_soft_delete_admin_only",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
+   },
+   {
+    "name": "trg_soft_delete_admin_deals",
+    "when": "BEFORE INSERT OR UPDATE OF DELETED_AT",
+    "table": "deals",
+    "function": "enforce_soft_delete_admin_only",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
+   },
+   {
+    "name": "trg_soft_delete_admin_campaigns",
+    "when": "BEFORE INSERT OR UPDATE OF DELETED_AT",
+    "table": "campaigns",
+    "function": "enforce_soft_delete_admin_only",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
+   },
+   {
+    "name": "trg_soft_delete_admin_workflows",
+    "when": "BEFORE INSERT OR UPDATE OF DELETED_AT",
+    "table": "workflows",
+    "function": "enforce_soft_delete_admin_only",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
    }
   ],
   "db_functions": {
@@ -66016,15 +67311,15 @@
     ]
    },
    "get_dashboard_stats": {
-    "args": "p_org_id UUID",
-    "returns": "JSONB",
+    "args": "p_org_id uuid",
+    "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260522142002_01f908df-71d7-469f-aa7a-fa389e561b44.sql",
+    "src": "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE result JSONB; v_today TIMESTAMP WITH TIME ZONE := CURRENT_DATE; BEGIN IF NOT EXISTS ( SELECT 1 FROM public.organization_members WHERE organization_id = p_org_id AND user_id = auth.uid() ) THEN RAISE EXCEPTION 'Acesso negado à organização'; END IF; SELECT jsonb_build_object( 'activeWorkflows', (SELECT count(*) FROM public.workflows WHERE organization_id = p_org_id AND status IN ('active', 'running')), 'runningWorkflows', (SELECT count(*) FROM public.workflows WHERE organization_id = p_org_id AND status = 'running'), 'totalCompanies', (SELECT count(*) FROM public.companies WHERE organization_id = p_org_id), 'enrichedCompanies', (SELECT count(*) FROM public.companies WHERE organization_ …",
+    "body": "DECLARE result JSONB; v_today timestamptz := (now() AT TIME ZONE 'America/Sao_Paulo')::date; BEGIN IF NOT EXISTS ( SELECT 1 FROM public.organization_members WHERE organization_id = p_org_id AND user_id = auth.uid() ) THEN RAISE EXCEPTION 'Acesso negado a organizacao'; END IF; SELECT jsonb_build_object( 'activeWorkflows', (SELECT count(*) FROM public.workflows WHERE organization_id = p_org_id AND status IN ('active', 'running') AND deleted_at IS NULL), 'runningWorkflows', (SELECT count(*) FROM public.workflows WHERE organization_id = p_org_id AND status = 'running' AND deleted_at IS NULL), 'totalCompanies', (SELECT count(*) FROM public.companies WHERE organization_id = p_org_id AND deleted_at …",
     "raises": [
-     "Acesso negado à organização"
+     "Acesso negado a organizacao"
     ],
     "tables": [
      "api_keys",
@@ -66792,7 +68087,7 @@
     "args": "_advisory_id uuid",
     "returns": "public.org_retry_policies",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE adv public.retry_policy_advisories%ROWTYPE; prev public.org_retry_policies%ROWTYPE; result public.org_retry_policies%ROWTYPE; uid uuid := auth.uid(); BEGIN IF uid IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '28000'; END IF; SELECT * INTO adv FROM public.retry_policy_advisories WHERE id = _advisory_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'advisory not found' USING ERRCODE = 'P0002'; END IF; IF adv.applied_at IS NOT NULL THEN RAISE EXCEPTION 'advisory already applied' USING ERRCODE = '55000'; END IF; IF adv.dismissed_at IS NOT NULL THEN RAISE EXCEPTION 'advisory dismissed' USING ERRCODE = '55000'; END IF; IF adv.organization_id IS NULL THEN IF NOT public.h …",
@@ -66817,7 +68112,7 @@
     "args": "_advisory_id uuid",
     "returns": "public.org_retry_policies",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE adv public.retry_policy_advisories%ROWTYPE; result public.org_retry_policies%ROWTYPE; uid uuid := auth.uid(); BEGIN IF uid IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '28000'; END IF; SELECT * INTO adv FROM public.retry_policy_advisories WHERE id = _advisory_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'advisory not found' USING ERRCODE = 'P0002'; END IF; IF adv.applied_at IS NULL THEN RAISE EXCEPTION 'advisory not applied' USING ERRCODE = '55000'; END IF; IF adv.rolled_back_at IS NOT NULL THEN RAISE EXCEPTION 'advisory already rolled back' USING ERRCODE = '55000'; END IF; IF adv.applied_scope <> 'org' OR adv.organization_id IS NULL THEN RAISE EXCEPTION 'only …",
@@ -66940,10 +68235,10 @@
     "args": "",
     "returns": "TABLE(total BIGINT, enriched BIGINT, high_score BIGINT, qualified BIGINT)",
     "lang": "sql",
-    "src": "supabase/migrations/20260721225534_28c2ba63-b892-4c2a-bcbb-a4b31f0423de.sql",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "SELECT COUNT(*)::BIGINT AS total, COUNT(*) FILTER (WHERE enriched = true)::BIGINT AS enriched, COUNT(*) FILTER (WHERE ipc_score >= 60)::BIGINT AS high_score, COUNT(*) FILTER (WHERE ipc_score >= 75)::BIGINT AS qualified FROM public.companies WHERE deleted_at IS NULL;",
+    "body": "SELECT COUNT(*)::BIGINT AS total, COUNT(*) FILTER (WHERE enriched = true)::BIGINT AS enriched, COUNT(*) FILTER (WHERE ipc_score >= 60)::BIGINT AS high_score, COUNT(*) FILTER (WHERE ipc_score >= public.ipc_qualified_threshold())::BIGINT AS qualified FROM public.companies WHERE deleted_at IS NULL;",
     "raises": [],
     "tables": [
      "companies"
@@ -67189,25 +68484,32 @@
     "args": "p_stale_after_seconds INT DEFAULT 900",
     "returns": "public.qa_reaper_runs",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723144010_2525cec3-3fcd-4cb8-8fef-2bd49b8eab07.sql",
+    "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_started TIMESTAMPTZ := clock_timestamp(); v_ig_requeued INT := 0; v_ig_dead INT := 0; v_sq_requeued INT := 0; v_sq_dead INT := 0; v_ws_requeued INT := 0; v_ws_dead INT := 0; v_row public.qa_reaper_runs; BEGIN WITH stuck AS ( SELECT id, attempt, max_attempts, sla_seconds FROM public.instagram_scrape_queue WHERE status = 'running' AND locked_at IS NOT NULL AND locked_at < now() - make_interval( secs => LEAST(14400, GREATEST(120, COALESCE(sla_seconds * 3, p_stale_after_seconds))) ) FOR UPDATE SKIP LOCKED ), dead AS ( UPDATE public.instagram_scrape_queue q SET status = 'dead', locked_at = NULL, locked_by = NULL, last_error = COALESCE(NULLIF(q.last_error, ''), '') || CASE WHEN q.last_er …",
+    "body": "DECLARE v_started TIMESTAMPTZ := clock_timestamp(); v_ig_requeued INT := 0; v_ig_dead INT := 0; v_sq_requeued INT := 0; v_sq_dead INT := 0; v_ws_requeued INT := 0; v_ws_dead INT := 0; v_wh_requeued INT := 0; v_wh_failed INT := 0; v_cnpj_requeued INT := 0; v_bitrix_requeued INT := 0; v_row public.qa_reaper_runs; BEGIN WITH stuck AS ( SELECT id, attempt, max_attempts, sla_seconds FROM public.instagram_scrape_queue WHERE status = 'running' AND locked_at IS NOT NULL AND locked_at < now() - make_interval( secs => LEAST(14400, GREATEST(120, COALESCE(sla_seconds * 3, p_stale_after_seconds))) ) FOR UPDATE SKIP LOCKED ), dead AS ( UPDATE public.instagram_scrape_queue q SET status = 'dead', locked_at …",
     "raises": [],
     "tables": [
      "SKIP",
+     "cnpj_enrich_queue",
      "dead",
+     "failed",
      "instagram_scrape_dead_letter",
      "instagram_scrape_queue",
+     "lusha_contacts",
      "qa_reaper_runs",
      "requeue",
      "scrape_queue",
      "stuck",
+     "v_bitrix_requeued",
+     "v_cnpj_requeued",
      "v_ig_requeued",
      "v_row",
      "v_sq_requeued",
+     "v_wh_requeued",
      "v_ws_requeued",
-     "web_scrape_queue"
+     "web_scrape_queue",
+     "webhook_deliveries"
     ]
    },
    "compute_sla_backoff": {
@@ -68659,17 +69961,18 @@
     "args": "_key_hash TEXT, _limit INTEGER DEFAULT 600",
     "returns": "TABLE(\n  key_id UUID,\n  user_id UUID,\n  scopes TEXT[],\n  prefix TEXT,\n  organization_id UUID,\n  allowed BOOLEAN,\n  current_count INTEGER,\n  reset_at TIMESTAMPTZ\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261124180000_api_key_auth_roundtrip_unico.sql",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_count INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now() RETURNING count INTO v_count; RETURN QUERY SELECT v_key.id, v_key.user_id, v_key.s …",
+    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_org_count INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now(); INSERT INTO public.api_org_rate_limits (organization_id, window_start, count) …",
     "raises": [],
     "tables": [
      "SET",
      "api_keys",
+     "api_org_rate_limits",
      "api_rate_limits",
-     "v_count",
-     "v_key"
+     "v_key",
+     "v_org_count"
     ]
    },
    "public_api_me": {
@@ -68756,6 +70059,35 @@
      "audit_logs"
     ]
    },
+   "prune_health_checks": {
+    "args": "retention_days int DEFAULT 90",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261125233000_prune_health_checks.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE deleted_count int; BEGIN DELETE FROM public.health_checks WHERE last_check < now() - (retention_days || ' days')::interval; GET DIAGNOSTICS deleted_count = ROW_COUNT; RETURN deleted_count; END;",
+    "raises": [],
+    "tables": [
+     "health_checks"
+    ]
+   },
+   "check_auth_rate_limit": {
+    "args": "p_identifier text, p_max_attempts integer DEFAULT 5, p_window_minutes integer DEFAULT 15",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_key text := left(btrim(coalesce(p_identifier, '')), 254); v_prev_attempts integer; v_prev_last timestamptz; v_prev_locked timestamptz; v_attempts integer; v_locked_until timestamptz; v_already_locked boolean; v_now timestamptz := now(); v_window interval := make_interval(mins => p_window_minutes); BEGIN IF v_key = '' THEN RAISE EXCEPTION 'identifier obrigatorio' USING ERRCODE = '22023'; END IF; INSERT INTO public.auth_rate_limits (identifier, attempts, last_attempt) VALUES (v_key, 0, NULL) ON CONFLICT (identifier) DO NOTHING; SELECT attempts, last_attempt, locked_until INTO v_prev_attempts, v_prev_last, v_prev_locked FROM public.auth_rate_limits WHERE identifier = v_key FOR UPDATE; …",
+    "raises": [
+     "identifier obrigatorio"
+    ],
+    "tables": [
+     "auth_rate_limits",
+     "v_prev_attempts"
+    ]
+   },
    "export_audit_logs": {
     "args": "_org_id uuid, _from timestamptz DEFAULT NULL, _to timestamptz DEFAULT NULL, _action text DEFAULT NULL, _table_name text DEFAULT NULL, _actor_id uuid DEFAULT NULL, _after_created_at timestamptz DEFAULT …",
     "returns": "TABLE (\n  id uuid,\n  organization_id uuid,\n  actor_id uuid,\n  action text,\n  table_name text,\n  record_id uuid,\n  old_data jsonb,\n  new_data jsonb,\n  metadata jsonb,\n  created_at timestamptz\n)",
@@ -68807,6 +70139,61 @@
      "total"
     ]
    },
+   "reap_stuck_campaign_messages": {
+    "args": "p_stale_after_seconds INT DEFAULT 3600",
+    "returns": "INTEGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_count INT := 0; BEGIN WITH stuck AS ( SELECT m.id FROM public.campaign_messages m WHERE m.delivery_status = 'sending' AND COALESCE(m.sending_started_at, m.created_at) < now() - make_interval(secs => p_stale_after_seconds) FOR UPDATE SKIP LOCKED ) UPDATE public.campaign_messages m SET delivery_status = 'needs_review', send_error = COALESCE(m.send_error || ' | ', '') || '[reaper] envio preso em sending por mais de ' || p_stale_after_seconds || 's — enviado para revisao humana, NAO reenviado automaticamente' WHERE m.id IN (SELECT id FROM stuck); GET DIAGNOSTICS v_count = ROW_COUNT; RETURN v_count; END;",
+    "raises": [],
+    "tables": [
+     "SKIP",
+     "campaign_messages",
+     "stuck"
+    ]
+   },
+   "ipc_qualified_threshold": {
+    "args": "",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT 60::integer;",
+    "raises": [],
+    "tables": []
+   },
+   "set_deal_closed_at": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_type text; BEGIN IF NEW.stage_id IS NULL OR NEW.stage_id IS NOT DISTINCT FROM OLD.stage_id THEN RETURN NEW; END IF; SELECT s.type INTO v_type FROM public.deal_stages s WHERE s.id = NEW.stage_id; IF v_type IN ('won', 'lost') THEN IF NEW.closed_at IS NULL THEN NEW.closed_at := now(); END IF; ELSE NEW.closed_at := NULL; END IF; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "OLD",
+     "deal_stages",
+     "v_type"
+    ]
+   },
+   "set_deal_closed_at_insert": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_type text; BEGIN IF NEW.stage_id IS NULL OR NEW.closed_at IS NOT NULL THEN RETURN NEW; END IF; SELECT s.type INTO v_type FROM public.deal_stages s WHERE s.id = NEW.stage_id; IF v_type IN ('won', 'lost') THEN NEW.closed_at := now(); END IF; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "deal_stages",
+     "v_type"
+    ]
+   },
    "validate_deal_stage_transition": {
     "args": "",
     "returns": "trigger",
@@ -68824,6 +70211,146 @@
      "deal_stages",
      "v_from",
      "v_to"
+    ]
+   },
+   "require_lost_reason_on_loss": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_from text; v_to text; v_org uuid; v_reason uuid; BEGIN IF NEW.stage_id IS NULL THEN RETURN NEW; END IF; SELECT s.type INTO v_to FROM public.deal_stages s WHERE s.id = NEW.stage_id; IF v_to IS DISTINCT FROM 'lost' THEN RETURN NEW; END IF; IF TG_OP = 'UPDATE' THEN SELECT s.type INTO v_from FROM public.deal_stages s WHERE s.id = OLD.stage_id; IF v_from = 'lost' THEN RETURN NEW; END IF; END IF; v_reason := NEW.lost_reason_id; IF v_reason IS NULL THEN RAISE EXCEPTION 'escolha o motivo da perda para mover o negocio para uma etapa de perda' USING ERRCODE = 'check_violation'; END IF; v_org := NEW.organization_id; IF NOT EXISTS ( SELECT 1 FROM public.deal_lost_reasons r WHERE r.id = v_reaso …",
+    "raises": [
+     "escolha o motivo da perda para mover o negocio para uma etapa de perda",
+     "motivo da perda % nao pertence a organizacao do negocio"
+    ],
+    "tables": [
+     "deal_lost_reasons",
+     "deal_stages",
+     "v_from",
+     "v_to"
+    ]
+   },
+   "record_org_violation": {
+    "args": "_expected_org uuid, _payload jsonb",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130003000_record_org_violation.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_actor uuid := auth.uid(); BEGIN IF v_actor IS NULL THEN RAISE EXCEPTION 'violacao de organizacao so pode ser registrada por usuario autenticado' USING ERRCODE = 'insufficient_privilege'; END IF; INSERT INTO public.audit_logs ( actor_id, table_name, record_id, action, old_data, new_data, organization_id ) VALUES ( v_actor, '__org_violation', v_actor, 'update', NULL, COALESCE(_payload, '{}'::jsonb), _expected_org ); END;",
+    "raises": [
+     "violacao de organizacao so pode ser registrada por usuario autenticado"
+    ],
+    "tables": [
+     "audit_logs"
+    ]
+   },
+   "enforce_soft_delete_admin_only": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_entrando boolean; v_saindo boolean; v_org_admin boolean; BEGIN IF TG_OP = 'INSERT' THEN v_entrando := NEW.deleted_at IS NOT NULL; v_saindo := false; ELSE v_entrando := NEW.deleted_at IS NOT NULL AND OLD.deleted_at IS NULL; v_saindo := NEW.deleted_at IS NULL AND OLD.deleted_at IS NOT NULL; END IF; IF (NOT v_entrando AND NOT v_saindo) OR v_uid IS NULL THEN RETURN NEW; END IF; SELECT public.has_org_role(NEW.organization_id, v_uid, 'admin') INTO v_org_admin; IF COALESCE(v_org_admin, false) OR public.has_role(v_uid, 'admin') THEN RETURN NEW; END IF; IF v_entrando THEN RAISE EXCEPTION 'Somente administrador da organizacao pode excluir registros de %', TG_TABLE_N …",
+    "raises": [
+     "Somente administrador da organizacao pode excluir registros de %",
+     "Somente administrador da organizacao pode restaurar registros de %"
+    ],
+    "tables": [
+     "v_org_admin"
+    ]
+   },
+   "dismiss_retry_advisory": {
+    "args": "_advisory_id uuid",
+    "returns": "public.retry_policy_advisories",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE adv public.retry_policy_advisories%ROWTYPE; result public.retry_policy_advisories%ROWTYPE; uid uuid := auth.uid(); BEGIN IF uid IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '28000'; END IF; SELECT * INTO adv FROM public.retry_policy_advisories WHERE id = _advisory_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'advisory not found' USING ERRCODE = 'P0002'; END IF; IF adv.dismissed_at IS NOT NULL THEN RAISE EXCEPTION 'advisory already dismissed' USING ERRCODE = '55000'; END IF; IF adv.applied_at IS NOT NULL THEN RAISE EXCEPTION 'advisory already applied' USING ERRCODE = '55000'; END IF; IF adv.organization_id IS NULL THEN IF NOT public.has_role(uid, 'admin'::app_r …",
+    "raises": [
+     "not authenticated",
+     "advisory not found",
+     "advisory already dismissed",
+     "advisory already applied",
+     "forbidden",
+     "forbidden"
+    ],
+    "tables": [
+     "adv",
+     "result",
+     "retry_policy_advisories"
+    ]
+   },
+   "set_places_api_new_flag": {
+    "args": "_enabled boolean",
+    "returns": "public.feature_flags",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE result public.feature_flags%ROWTYPE; uid uuid := auth.uid(); BEGIN IF uid IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '28000'; END IF; IF NOT public.has_role(uid, 'admin'::app_role) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; INSERT INTO public.feature_flags (flag_key, is_enabled, config) VALUES ( 'use_places_api_new', COALESCE(_enabled, false), jsonb_build_object( 'description', 'Melhoria #3 — usa Places API (New) oficial em vez de scraping HTML. Requer conector Google Maps linkado.', 'requires_connector', 'google_maps' ) ) ON CONFLICT (flag_key) DO UPDATE SET is_enabled = COALESCE(_enabled, false), updated_at = now() RETURNING * INTO resul …",
+    "raises": [
+     "not authenticated",
+     "forbidden"
+    ],
+    "tables": [
+     "SET",
+     "feature_flags",
+     "result"
+    ]
+   },
+   "is_places_api_new_enabled": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE( (SELECT is_enabled FROM public.feature_flags WHERE flag_key = 'use_places_api_new'), false );",
+    "raises": [],
+    "tables": [
+     "feature_flags"
+    ]
+   },
+   "run_readonly_query": {
+    "args": "query text, max_rows integer DEFAULT 1000",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_sql text := btrim(coalesce(query, '')); v_sem_string text; resultado jsonb; BEGIN v_sql := btrim(rtrim(v_sql, ';')); IF v_sql = '' THEN RAISE EXCEPTION 'run_readonly_query: consulta vazia' USING ERRCODE = '22023'; END IF; v_sem_string := regexp_replace(v_sql, '''(?:[^'']|'''')*''', '''''', 'g'); IF v_sem_string !~* '^(select|with)\\s' THEN RAISE EXCEPTION 'run_readonly_query: apenas SELECT e WITH sao aceitos' USING ERRCODE = '42501'; END IF; IF v_sem_string ~* '\\m(insert|update|delete|merge|drop|truncate|alter|create|grant|revoke|copy|call|vacuum|reindex|refresh|comment|prepare|execute|lock|listen|notify|import|security|do)\\M' THEN RAISE EXCEPTION 'run_readonly_query: comando de esc …",
+    "raises": [
+     "run_readonly_query: consulta vazia",
+     "run_readonly_query: apenas SELECT e WITH sao aceitos",
+     "run_readonly_query: comando de escrita ou DDL nao permitido",
+     "run_readonly_query: apenas uma instrucao por chamada"
+    ],
+    "tables": [
+     "resultado"
+    ]
+   },
+   "verificar_crons_parados": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_job record; v_ultima timestamptz; v_limite integer; v_org uuid; v_admin uuid; v_avisos integer := 0; begin if not exists (select 1 from pg_extension where extname = 'pg_cron') then return 0; end if; for v_job in select j.jobid, j.jobname, j.schedule, e.intervalo_minutos, e.tolerancia_minutos from cron.job j left join public.cron_job_esperado e on e.jobname = j.jobname and e.ativo where j.jobname is distinct from 'crons-parados-horario' loop v_limite := greatest( coalesce(v_job.intervalo_minutos * 3, 0), coalesce(v_job.tolerancia_minutos, 120), 120 ); select max(d.start_time) into v_ultima from cron.job_run_details d where d.jobid = v_job.jobid; if v_ultima is not null and now() - v …",
+    "raises": [],
+    "tables": [
+     "api_latency_alert_settings",
+     "cron",
+     "cron_job_esperado",
+     "notifications",
+     "organization_members",
+     "pg_extension",
+     "v_ultima"
     ]
    },
    "Args": {
@@ -68957,11 +70484,6 @@
     "function": "record_campaign_event",
     "msg": "Recipient not found",
     "src": "supabase/migrations/20260423120024_1d1aada5-8bc8-4099-b508-8ccbd1154e69.sql"
-   },
-   {
-    "function": "get_dashboard_stats",
-    "msg": "Acesso negado à organização",
-    "src": "supabase/migrations/20260522142002_01f908df-71d7-469f-aa7a-fa389e561b44.sql"
    },
    {
     "function": "pg_catalog_rls_tables",
@@ -69147,71 +70669,6 @@
     "function": "record_places_api_call",
     "msg": "params inválidos",
     "src": "supabase/migrations/20260721173318_793c82ac-697e-441f-8ec6-774c564bcad5.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "not authenticated",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "advisory not found",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "advisory already applied",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "advisory dismissed",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "apply_retry_advisory",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "not authenticated",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "advisory not found",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "advisory not applied",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "advisory already rolled back",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "only org-scoped advisories can be rolled back",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
-   },
-   {
-    "function": "rollback_retry_advisory",
-    "msg": "no previous policy stored",
-    "src": "supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
    },
    {
     "function": "complete_web_scrape_task",
@@ -69634,6 +71091,11 @@
     "src": "supabase/migrations/20261124240000_api_alert_error_rate_5xx.sql"
    },
    {
+    "function": "check_auth_rate_limit",
+    "msg": "identifier obrigatorio",
+    "src": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql"
+   },
+   {
     "function": "public_api_list",
     "msg": "recurso nao permitido na API publica: %",
     "src": "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql"
@@ -69732,6 +71194,161 @@
     "function": "validate_deal_stage_transition",
     "msg": "nao e possivel trocar diretamente entre ganho e perdido (% -> %)",
     "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
+   },
+   {
+    "function": "require_lost_reason_on_loss",
+    "msg": "escolha o motivo da perda para mover o negocio para uma etapa de perda",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql"
+   },
+   {
+    "function": "require_lost_reason_on_loss",
+    "msg": "motivo da perda % nao pertence a organizacao do negocio",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql"
+   },
+   {
+    "function": "get_dashboard_stats",
+    "msg": "Acesso negado a organizacao",
+    "src": "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql"
+   },
+   {
+    "function": "record_org_violation",
+    "msg": "violacao de organizacao so pode ser registrada por usuario autenticado",
+    "src": "supabase/migrations/20261130003000_record_org_violation.sql"
+   },
+   {
+    "function": "enforce_soft_delete_admin_only",
+    "msg": "Somente administrador da organizacao pode excluir registros de %",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
+   },
+   {
+    "function": "enforce_soft_delete_admin_only",
+    "msg": "Somente administrador da organizacao pode restaurar registros de %",
+    "src": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "not authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "advisory not found",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "advisory already applied",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "advisory dismissed",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "apply_retry_advisory",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "not authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "advisory not found",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "advisory not applied",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "advisory already rolled back",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "only org-scoped advisories can be rolled back",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "rollback_retry_advisory",
+    "msg": "no previous policy stored",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "not authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "advisory not found",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "advisory already dismissed",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "advisory already applied",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "dismiss_retry_advisory",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "function": "set_places_api_new_flag",
+    "msg": "not authenticated",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "function": "set_places_api_new_flag",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: consulta vazia",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: apenas SELECT e WITH sao aceitos",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: comando de escrita ou DDL nao permitido",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: apenas uma instrucao por chamada",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
    }
   ],
   "db_generated": [],
@@ -70047,6 +71664,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/oracle-search-decisors/index.ts",
     "limit": "2000"
    },
@@ -70230,6 +71851,14 @@
      "allowed": [],
      "default": "0",
      "type": "INTEGER NOT NULL DEFAULT 0"
+    },
+    {
+     "table": "campaign_messages",
+     "column": "delivery_status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "TEXT"
     },
     {
      "table": "email_sync_log",
@@ -70788,6 +72417,7 @@
       "escreve:supabase/functions/org-violation-alerts/index.ts",
       "escreve:supabase/functions/send-scheduled-reports/index.ts",
       "escreve:supabase/functions/workflow-engine/index.ts",
+      "filtra:supabase/functions/campaign-dispatch/index.ts",
       "filtra:supabase/functions/gmaps-proxy/index.ts",
       "filtra:supabase/functions/send-scheduled-reports/index.ts",
       "filtra:supabase/functions/webhook-dispatcher/index.ts"
@@ -71357,6 +72987,7 @@
       "escreve:supabase/functions/rls-tests/_fixtures.ts",
       "filtra:supabase/functions/admin-list-companies/index.ts",
       "filtra:supabase/functions/dlq-alerts/index.ts",
+      "filtra:supabase/functions/mcp-query/index.ts",
       "filtra:supabase/functions/org-violation-alerts/index.ts",
       "filtra:supabase/functions/pg-net-watchdog/index.ts",
       "filtra:supabase/functions/qa-ingest-run/index.ts",
@@ -71393,7 +73024,8 @@
      "enriched": [
       "compara:src/components/lux/lusha/OracleV2Panel.tsx",
       "escreve:src/components/lux/LushaIntelligenceView.tsx",
-      "filtra:supabase/functions/oracle-push-bitrix/index.ts"
+      "filtra:supabase/functions/oracle-push-bitrix/index.ts",
+      "filtra:supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
      ],
      "pending_enrichment": [
       "compara:src/components/lux/lusha/OracleV2Panel.tsx",
@@ -71442,6 +73074,21 @@
      ],
      "getDatasetItems": [
       "escreve:supabase/functions/_shared/apify-gateway.ts"
+     ]
+    },
+    "delivery_status": {
+     "needs_review": [
+      "filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
+     ],
+     "sending": [
+      "escreve:supabase/functions/campaign-dispatch/index.ts",
+      "filtra:supabase/functions/campaign-dispatch/index.ts"
+     ],
+     "sent": [
+      "escreve:supabase/functions/campaign-dispatch/index.ts"
+     ],
+     "failed": [
+      "escreve:supabase/functions/campaign-dispatch/index.ts"
      ]
     },
     "state": {
@@ -71653,6 +73300,21 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "api_org_rate_limits": {
+    "rls": "enabled",
+    "SELECT": [
+     "service_role: true"
+    ],
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
+    ]
+   },
    "api_rate_limits": {
     "rls": "enabled",
     "SELECT": [
@@ -71688,7 +73350,6 @@
    "apollo_rate_state": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true",
      "service_role: true"
     ],
     "INSERT": [
@@ -71704,7 +73365,6 @@
    "apollo_search_cache": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true",
      "service_role: true"
     ],
     "INSERT": [
@@ -71778,7 +73438,8 @@
     ],
     "UPDATE": [],
     "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: (organization_id IS NULL AND public.has_role(auth.uid(), 'admin'::public.app_role)) OR ( organization_id IS NOT NULL AND publ",
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)"
     ]
    },
    "automation_steps": {
@@ -71973,9 +73634,7 @@
    },
    "cnpj_enrich_cache": {
     "rls": "enabled",
-    "SELECT": [
-     "authenticated: true"
-    ],
+    "SELECT": [],
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
@@ -71993,9 +73652,7 @@
    },
    "cnpj_enrich_rate_state": {
     "rls": "enabled",
-    "SELECT": [
-     "authenticated: true"
-    ],
+    "SELECT": [],
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
@@ -72035,6 +73692,13 @@
     ]
    },
    "cron_http_archive": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "cron_job_esperado": {
     "rls": "enabled",
     "SELECT": [],
     "INSERT": [],
@@ -72491,7 +74155,7 @@
     ],
     "INSERT": [
      "service_role: true",
-     "authenticated: user_id = auth.uid() AND has_org_role(organization_id, auth.uid(), 'viewer'::app_role)"
+     "authenticated: user_id = auth.uid() AND public.has_org_role(organization_id, auth.uid(), 'viewer'::public.app_role)"
     ],
     "UPDATE": [
      "public: organization_id = public.default_org_for_current_user()",
@@ -72673,7 +74337,7 @@
    "org_retry_policies": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.is_org_member(auth.uid(), organization_id)"
+     "authenticated: public.is_org_member(organization_id, auth.uid())"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -72682,17 +74346,17 @@
    "org_scrape_rate_limits": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.has_org_role(auth.uid(), organization_id, 'admin')",
-     "authenticated: public.is_org_member(organization_id, auth.uid())"
+     "authenticated: public.is_org_member(organization_id, auth.uid())",
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')"
     ],
     "INSERT": [
-     "authenticated: public.has_org_role(auth.uid(), organization_id, 'admin')"
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')"
     ],
     "UPDATE": [
-     "authenticated: public.has_org_role(auth.uid(), organization_id, 'admin')"
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')"
     ],
     "DELETE": [
-     "authenticated: public.has_org_role(auth.uid(), organization_id, 'admin')"
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')"
     ]
    },
    "org_violation_alert_settings": {
@@ -73302,7 +74966,7 @@
     ],
     "UPDATE": [
      "service_role: true",
-     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')"
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)"
     ],
     "DELETE": [
      "service_role: true"
@@ -73385,6 +75049,16 @@
   },
   "risky": [
    {
+    "table": "cnpj_enrich_cache",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
+   },
+   {
+    "table": "cnpj_enrich_rate_state",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
+   },
+   {
     "table": "deal_lost_reason_stats",
     "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "files": [
@@ -73409,13 +75083,6 @@
     "table": "qa_ingest_tokens",
     "issue": "RLS ligado sem nenhuma política → só service_role acessa",
     "files": []
-   },
-   {
-    "table": "retry_policy_advisories",
-    "issue": "front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
-    "files": [
-     "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx"
-    ]
    },
    {
     "table": "sales_goals_detailed",
@@ -73646,10 +75313,25 @@
    "supabase/migrations/20261124230000_public_api_list_roundtrip_unico.sql",
    "supabase/migrations/20261125123000_cron_http_archive_7dias.sql",
    "supabase/migrations/20261125160000_auditoria_tabelas_criticas.sql",
+   "supabase/migrations/20261125233000_prune_health_checks.sql",
+   "supabase/migrations/20261126020000_caches_apollo_cnpj_sem_leitura_authenticated.sql",
+   "supabase/migrations/20261126050000_contagem_atomica_de_login.sql",
+   "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql",
    "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql",
+   "supabase/migrations/20261126170000_cron_webhook_dispatcher.sql",
    "supabase/migrations/20261126180000_job_exports_retencao.sql",
    "supabase/migrations/20261126200000_dlq_replay_exige_admin.sql",
-   "supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql"
+   "supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql",
+   "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql",
+   "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql",
+   "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql",
+   "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql",
+   "supabase/migrations/20261130003000_record_org_violation.sql",
+   "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
+   "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql",
+   "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql",
+   "supabase/migrations/20261130100000_alerta_cron_parado.sql",
+   "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -73679,6 +75361,7 @@
    "capture_sla_snapshot",
    "capture_web_dlq_health_snapshots",
    "check_api_key_rate_limit",
+   "check_auth_rate_limit",
    "check_oracle_rate_limit",
    "claim_instagram_job",
    "claim_instagram_tasks",
@@ -73708,6 +75391,7 @@
    "defer_scrape_task",
    "defer_web_scrape_task",
    "dismiss_next_best_action",
+   "dismiss_retry_advisory",
    "dlq_health_metrics",
    "dlq_health_trend",
    "dlq_purge_stale_network_errors",
@@ -73751,6 +75435,7 @@
    "heartbeat_workflow_run",
    "is_ip_allowed",
    "is_org_member",
+   "is_places_api_new_enabled",
    "is_service_role",
    "list_dsar_requests",
    "list_my_sessions",
@@ -73783,6 +75468,7 @@
    "prune_cron_job_run_details",
    "prune_dlq_health_snapshots",
    "prune_email_sync_log",
+   "prune_health_checks",
    "prune_pg_net_health_snapshots",
    "prune_qa_reaper_runs",
    "prune_scheduled_report_runs",
@@ -73792,9 +75478,11 @@
    "purge_dead_letter",
    "purge_soft_deleted",
    "read_audit_logs_safe",
+   "reap_stuck_campaign_messages",
    "reap_stuck_queue_tasks",
    "record_campaign_event",
    "record_campaign_reply",
+   "record_org_violation",
    "record_places_api_call",
    "record_vault_cookie_snapshots",
    "refresh_deal_prediction",
@@ -73805,13 +75493,18 @@
    "replay_dead_letter_batch",
    "replay_instagram_dead_letter_batch",
    "replay_web_dead_letter_batch",
+   "require_lost_reason_on_loss",
    "reset_circuit_breaker",
    "revoke_my_session",
    "revoke_other_sessions",
    "rollback_retry_advisory",
+   "run_readonly_query",
    "seed_default_lost_reasons",
    "seed_role_permissions",
+   "set_deal_closed_at",
+   "set_deal_closed_at_insert",
    "set_pii_rule",
+   "set_places_api_new_flag",
    "sla_autotune_blocked_streaks",
    "sla_compliance_stats",
    "sla_recommendations",
@@ -73821,6 +75514,7 @@
    "touch_api_key",
    "touch_last_known_ip",
    "validate_deal_stage_transition",
+   "verificar_crons_parados",
    "verify_api_key",
    "verify_scim_token",
    "web_dlq_health_metrics",
@@ -73836,7 +75530,6 @@
    "public-api",
    "email-oauth-callback",
    "mcp",
-   "mcp-query",
    "send-scheduled-reports",
    "scim",
    "hubspot-sync",
@@ -79452,6 +81145,70 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "prune_health_checks",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261125233000_prune_health_checks.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "prune_health_checks",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261125233000_prune_health_checks.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_auth_rate_limit",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_auth_rate_limit",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "api_org_rate_limits",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "api_org_rate_limits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "public_api_list",
     "objkind": "function",
@@ -79692,11 +81449,299 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "reap_stuck_queue_tasks",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reap_stuck_queue_tasks",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reap_stuck_campaign_messages",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reap_stuck_campaign_messages",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ipc_qualified_threshold",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ipc_qualified_threshold",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enrichment_funnel_counts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enrichment_funnel_counts",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "set_deal_closed_at",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "set_deal_closed_at_insert",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "validate_deal_stage_transition",
     "objkind": "function",
     "roles": "anon, authenticated",
     "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "record_org_violation",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130003000_record_org_violation.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_org_violation",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261130003000_record_org_violation.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "apply_retry_advisory",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rollback_retry_advisory",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rollback_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dismiss_retry_advisory",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dismiss_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_places_api_new_flag",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_places_api_new_flag",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "is_places_api_new_enabled",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_places_api_new_enabled",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_readonly_query",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_readonly_query",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cron_job_esperado",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "cron_job_esperado",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_readonly_query",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_readonly_query",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
    }
   ],
   "guards": [
@@ -79859,6 +81904,7 @@
    "campaign_warmup_state",
    "workflow_run_events",
    "org_integrations",
+   "api_org_rate_limits",
    "deal_lost_reason_stats",
    "org_leaderboard",
    "sales_goal_progress",
@@ -79899,7 +81945,8 @@
    "api_rate_limits",
    "scheduled_report_runs",
    "qa_ingest_tokens",
-   "cron_http_archive"
+   "cron_http_archive",
+   "cron_job_esperado"
   ],
   "tenant_cov": 0.71,
   "soft_delete": [
@@ -79986,6 +82033,10 @@
    [
     "cron_http_archive",
     "archived_at"
+   ],
+   [
+    "cron_job_esperado",
+    "ativo"
    ],
    [
     "satisfaction_stats",
@@ -80373,6 +82424,13 @@
     "created_by"
    ],
    "cron_http_archive": [],
+   "api_org_rate_limits": [
+    "created_at",
+    "updated_at"
+   ],
+   "cron_job_esperado": [
+    "criado_em"
+   ],
    "deal_lost_reason_stats": [],
    "org_leaderboard": [],
    "sales_goal_progress": [],
@@ -80905,6 +82963,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `needs_review` para `delivery_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `string` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:supabase/functions/email-oauth-callback/index.ts"
@@ -81071,6 +83136,16 @@
    },
    {
     "kind": "rls",
+    "msg": "`cnpj_enrich_cache`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
+   },
+   {
+    "kind": "rls",
+    "msg": "`cnpj_enrich_rate_state`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
+   },
+   {
+    "kind": "rls",
     "msg": "`deal_lost_reason_stats`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "where": [
      "src/hooks/useLostReasons.ts"
@@ -81094,13 +83169,6 @@
     "kind": "rls",
     "msg": "`qa_ingest_tokens`: RLS ligado sem nenhuma política → só service_role acessa",
     "where": []
-   },
-   {
-    "kind": "rls",
-    "msg": "`retry_policy_advisories`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
-    "where": [
-     "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx"
-    ]
    },
    {
     "kind": "rls",
@@ -81264,6 +83332,11 @@
    {
     "kind": "tenant",
     "msg": "`cron_http_archive` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto)",
+    "where": []
+   },
+   {
+    "kind": "tenant",
+    "msg": "`cron_job_esperado` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto)",
     "where": []
    },
    {
@@ -81498,6 +83571,7 @@
    "`campaign_recipients.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`campaign_recipients.last_step_error` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`campaign_messages.step_index` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`campaign_messages.delivery_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`automation_execution_logs.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`automation_execution_logs.step_index` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`automation_execution_logs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -81507,7 +83581,7 @@
    "`robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_run_events.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "120/129 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
+   "121/131 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -82245,6 +84319,17 @@
    "temporal": [
     "timeout: 15000,",
     "{ timeout: 100, capture: true },"
+   ]
+  },
+  "scripts/closed-at-levantamento.py": {
+   "path": "scripts/closed-at-levantamento.py",
+   "lines": 51,
+   "env": [
+    "SUPABASE_DB_URL"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "with psycopg.connect(URL, connect_timeout=30) as conn:"
    ]
   },
   "scripts/gen-current-report.ts": {
@@ -85278,7 +87363,7 @@
   },
   "src/components/lux/PlacesApiNewToggle.tsx": {
    "path": "src/components/lux/PlacesApiNewToggle.tsx",
-   "lines": 119,
+   "lines": 107,
    "exports": [
     "const PlacesApiNewToggle"
    ],
@@ -85286,14 +87371,6 @@
     {
      "table": "feature_flags",
      "op": "select"
-    },
-    {
-     "table": "feature_flags",
-     "op": "select,update"
-    },
-    {
-     "table": "feature_flags",
-     "op": "insert,select"
     }
    ],
    "table_cols": {
@@ -85303,9 +87380,11 @@
      "is_enabled"
     ]
    },
+   "rpc": [
+    "set_places_api_new_flag"
+   ],
    "errors": [
-    "Falha: ${err instanceof Error ? err.message : ",
-    "Sem permissão para alterar esta flag"
+    "Falha: ${msg}"
    ]
   },
   "src/components/lux/PlacesApiUsageCard.tsx": {
@@ -85791,9 +87870,12 @@
   },
   "src/components/lux/company-filters-utils.ts": {
    "path": "src/components/lux/company-filters-utils.ts",
-   "lines": 116,
+   "lines": 133,
    "exports": [
     "type ScoreRange",
+    "const QUALIFIED_SCORE_THRESHOLD",
+    "const isQualifiedScore",
+    "const formatScore",
     "interface FacetItem",
     "const getScoreRange",
     "const getCity",
@@ -85818,6 +87900,12 @@
     {
      "name": "ScoreStyleVariant",
      "values": "padrao | anel | simples"
+    }
+   ],
+   "params": [
+    {
+     "name": "QUALIFIED_SCORE_THRESHOLD",
+     "value": "60"
     }
    ]
   },
@@ -86218,8 +88306,8 @@
    "is_test": true,
    "tests": [
     "PlacesApiNewToggle",
-    "avisa quando o UPDATE nao altera linha (RLS/sem permissao) em vez de mentir sucesso",
-    "confirma sucesso quando o UPDATE altera a linha"
+    "grava pela RPC set_places_api_new_flag, nao por UPDATE direto na tabela",
+    "mostra o erro da RPC em vez de mentir sucesso"
    ]
   },
   "src/components/lux/__tests__/ProxyFormDialog.test.tsx": {
@@ -86688,7 +88776,7 @@
   },
   "src/components/lux/automations/CompanyAutomationTable.tsx": {
    "path": "src/components/lux/automations/CompanyAutomationTable.tsx",
-   "lines": 87,
+   "lines": 88,
    "exports": [
     "function CompanyAutomationTable"
    ]
@@ -86745,7 +88833,7 @@
   },
   "src/components/lux/campaigns/CampaignTrackingDrawer.tsx": {
    "path": "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
-   "lines": 432,
+   "lines": 501,
    "exports": [
     "const CampaignTrackingDrawer"
    ],
@@ -86764,6 +88852,10 @@
     },
     {
      "table": "campaigns",
+     "op": "select"
+    },
+    {
+     "table": "campaign_messages",
      "op": "select"
     }
    ],
@@ -86800,6 +88892,15 @@
      "ab_winner_reason",
      "ab_winner_variant",
      "id"
+    ],
+    "campaign_messages": [
+     "campaign_id",
+     "delivery_status",
+     "id",
+     "recipient_id",
+     "send_error",
+     "sending_started_at",
+     "step_index"
     ]
    },
    "rpc": [
@@ -86825,6 +88926,11 @@
      "field": "status",
      "value": "pending",
      "kind": "compara"
+    },
+    {
+     "field": "delivery_status",
+     "value": "needs_review",
+     "kind": "filtra"
     },
     {
      "field": "status",
@@ -88067,7 +90173,7 @@
   },
   "src/components/lux/map/MarkerClusterLayer.tsx": {
    "path": "src/components/lux/map/MarkerClusterLayer.tsx",
-   "lines": 83,
+   "lines": 84,
    "exports": [
     "const MarkerClusterLayer"
    ],
@@ -88888,7 +90994,7 @@
   },
   "src/components/lux/monitoring/ReaperHistoryPanel.tsx": {
    "path": "src/components/lux/monitoring/ReaperHistoryPanel.tsx",
-   "lines": 244,
+   "lines": 267,
    "exports": [
     "function ReaperHistoryPanel"
    ]
@@ -88919,7 +91025,7 @@
   },
   "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx": {
    "path": "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx",
-   "lines": 339,
+   "lines": 336,
    "exports": [
     "function RetryPolicyAdvisoriesPanel"
    ],
@@ -88927,19 +91033,11 @@
     {
      "table": "retry_policy_advisories",
      "op": "select"
-    },
-    {
-     "table": "retry_policy_advisories",
-     "op": "update"
     }
    ],
-   "table_cols": {
-    "retry_policy_advisories": [
-     "id"
-    ]
-   },
    "rpc": [
     "apply_retry_advisory",
+    "dismiss_retry_advisory",
     "rollback_retry_advisory"
    ],
    "errors": [
@@ -93382,7 +95480,7 @@
   },
   "src/hooks/useReaperHistory.ts": {
    "path": "src/hooks/useReaperHistory.ts",
-   "lines": 39,
+   "lines": 44,
    "exports": [
     "interface ReaperRun",
     "function useReaperHistory"
@@ -93395,6 +95493,8 @@
    ],
    "table_cols": {
     "qa_reaper_runs": [
+     "bitrix_requeued",
+     "cnpj_requeued",
      "duration_ms",
      "id",
      "instagram_dead",
@@ -93404,7 +95504,9 @@
      "scrape_requeued",
      "stale_after_seconds",
      "web_dead",
-     "web_requeued"
+     "web_requeued",
+     "webhook_failed",
+     "webhook_requeued"
     ]
    },
    "hooks": [
@@ -94208,7 +96310,7 @@
   },
   "src/hooks/useWeeklyPerformance.ts": {
    "path": "src/hooks/useWeeklyPerformance.ts",
-   "lines": 71,
+   "lines": 72,
    "exports": [
     "function useWeeklyPerformance"
    ],
@@ -94808,7 +96910,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 7595,
+   "lines": 7664,
    "exports": [
     "type Json",
     "type Database",
@@ -94855,7 +96957,7 @@
   },
   "src/integrations/supabase/withOrg.ts": {
    "path": "src/integrations/supabase/withOrg.ts",
-   "lines": 473,
+   "lines": 474,
    "exports": [
     "const ACTIVE_ORG_STORAGE_KEY",
     "function setActiveOrgId",
@@ -96059,7 +98161,7 @@
   },
   "src/lib/orgErrorHandler.ts": {
    "path": "src/lib/orgErrorHandler.ts",
-   "lines": 606,
+   "lines": 607,
    "exports": [
     "function registerQueryClient",
     "function viewForTable",
@@ -96087,10 +98189,6 @@
     {
      "table": "companies",
      "op": "update"
-    },
-    {
-     "table": "audit_logs",
-     "op": "insert"
     }
    ],
    "table_cols": {
@@ -96098,6 +98196,9 @@
      "id"
     ]
    },
+   "rpc": [
+    "record_org_violation"
+   ],
    "errors": [
     "Falha ao reexecutar"
    ],
@@ -96117,7 +98218,8 @@
    ],
    "rule_comments": [
     "Também limpa o banner. Se a tabela não tiver mapeamento, apenas",
-    "pistas concretas do que o usuário deve fazer."
+    "pistas concretas do que o usuário deve fazer.",
+    "`authenticated` — e não deve ter, porque auditoria escrita pelo"
    ],
    "doc": "Tratamento padronizado para erros de escopo multi-tenant lançados pelo wrapper `db` (`withOrg.ts`). Mostra toast com mensagem clara e ação de recuperação (recarregar dados da org ativa). Uso típico (dentro de mutations / try-catch): try { await db.from(\"companies\").insert(...) } catch (e) { if (hand …",
    "temporal": [
@@ -96430,7 +98532,7 @@
   },
   "src/lib/__tests__/orgErrorHandler.audit.test.ts": {
    "path": "src/lib/__tests__/orgErrorHandler.audit.test.ts",
-   "lines": 211,
+   "lines": 209,
    "is_test": true,
    "errors": [
     "client offline / invariant"
@@ -100187,26 +102289,10 @@
   },
   "supabase/functions/auth-rate-limit/index.ts": {
    "path": "supabase/functions/auth-rate-limit/index.ts",
-   "lines": 122,
-   "tables": [
-    {
-     "table": "auth_rate_limits",
-     "op": "select"
-    },
-    {
-     "table": "auth_rate_limits",
-     "op": "update"
-    },
-    {
-     "table": "auth_rate_limits",
-     "op": "insert"
-    }
+   "lines": 109,
+   "rpc": [
+    "check_auth_rate_limit"
    ],
-   "table_cols": {
-    "auth_rate_limits": [
-     "identifier"
-    ]
-   },
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -100232,7 +102318,7 @@
   },
   "supabase/functions/campaign-dispatch/index.ts": {
    "path": "supabase/functions/campaign-dispatch/index.ts",
-   "lines": 821,
+   "lines": 865,
    "tables": [
     {
      "table": "campaigns",
@@ -100264,7 +102350,15 @@
     },
     {
      "table": "campaign_messages",
-     "op": "insert"
+     "op": "insert,select"
+    },
+    {
+     "table": "campaign_messages",
+     "op": "update"
+    },
+    {
+     "table": "campaign_messages",
+     "op": "update"
     },
     {
      "table": "campaign_messages",
@@ -100318,6 +102412,8 @@
      "organization_id"
     ],
     "campaign_messages": [
+     "delivery_status",
+     "id",
      "recipient_id",
      "rfc822_message_id",
      "thread_id"
@@ -100356,6 +102452,7 @@
     "load email account: ${accErr.message}",
     "load recipients: ${recErr.message}",
     "load suppressions: ${supErr.message}",
+    "reserva de ${r.email}: ${reserveErr.message}",
     "token refresh: ${e instanceof Error ? e.message : String(e)}"
    ],
    "params": [
@@ -100365,6 +102462,21 @@
     }
    ],
    "status_values": [
+    {
+     "field": "delivery_status",
+     "value": "sending",
+     "kind": "escreve"
+    },
+    {
+     "field": "delivery_status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "delivery_status",
+     "value": "failed",
+     "kind": "escreve"
+    },
     {
      "field": "type",
      "value": "email",
@@ -100388,6 +102500,16 @@
     {
      "field": "status",
      "value": "active",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "filtra"
+    },
+    {
+     "field": "delivery_status",
+     "value": "sending",
      "kind": "filtra"
     }
    ],
@@ -101264,9 +103386,10 @@
   },
   "supabase/functions/gmaps-places-search/index.ts": {
    "path": "supabase/functions/gmaps-places-search/index.ts",
-   "lines": 122,
+   "lines": 136,
    "rpc": [
     "default_org_for_current_user",
+    "is_places_api_new_enabled",
     "record_places_api_call"
    ],
    "env": [
@@ -102484,13 +104607,45 @@
   },
   "supabase/functions/mcp-query/index.ts": {
    "path": "supabase/functions/mcp-query/index.ts",
-   "lines": 97,
+   "lines": 275,
+   "tables": [
+    {
+     "table": "organization_members",
+     "op": "select"
+    },
+    {
+     "table": "audit_logs",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "organization_members": [
+     "id",
+     "role",
+     "user_id"
+    ]
+   },
    "env": [
     "MCP_SECRET",
+    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "doc": "mcp-query — Gateway MCP para SUPABASE PROMO LUX V2 Suporta: sql, sql_b64, admin (storage/auth proxy) Autenticação: x-mcp-secret header Deploy: supabase functions deploy mcp-query --project-ref pttzwlbidamibjssqiqb --no-verify-jwt",
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "* Somente leitura: so passa comando iniciado por SELECT / WITH ... SELECT /",
+    "EXPLAIN, e so uma instrucao. Lista de proibicoes (a anterior barrava apenas",
+    "Auth: apenas leitura do proprio usuario; a familia /admin/ do GoTrue"
+   ],
+   "pagination": [
+    "1"
+   ],
    "uses_service_role": true
   },
   "supabase/functions/oracle-cookies-preflight/index.ts": {
@@ -103790,7 +105945,7 @@
   },
   "supabase/functions/reaper-alerts/index.ts": {
    "path": "supabase/functions/reaper-alerts/index.ts",
-   "lines": 200,
+   "lines": 210,
    "tables": [
     {
      "table": "reaper_alert_settings",
@@ -103829,7 +105984,8 @@
      "instagram_dead",
      "ran_at",
      "scrape_dead",
-     "web_dead"
+     "web_dead",
+     "webhook_failed"
     ],
     "reaper_alert_history": [
      "reason",
@@ -107093,7 +109249,7 @@
   },
   "supabase/migrations/20261124070000_baseline_drift_schema_logico.sql": {
    "path": "supabase/migrations/20261124070000_baseline_drift_schema_logico.sql",
-   "lines": 612,
+   "lines": 603,
    "uses_service_role": true
   },
   "supabase/migrations/20261124125500_cron_evaluate_api_latency_15min.sql": {
@@ -107199,12 +109355,47 @@
    "path": "supabase/migrations/20261125170000_feature_flags_escrita_admin.sql",
    "lines": 38
   },
+  "supabase/migrations/20261125233000_prune_health_checks.sql": {
+   "path": "supabase/migrations/20261125233000_prune_health_checks.sql",
+   "lines": 43,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql": {
    "path": "supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql",
    "lines": 32,
    "role_checks": [
     "admin"
    ]
+  },
+  "supabase/migrations/20261126010000_automation_logs_delete_escopo_organizacao.sql": {
+   "path": "supabase/migrations/20261126010000_automation_logs_delete_escopo_organizacao.sql",
+   "lines": 31
+  },
+  "supabase/migrations/20261126010100_corrige_ordem_args_has_org_role.sql": {
+   "path": "supabase/migrations/20261126010100_corrige_ordem_args_has_org_role.sql",
+   "lines": 55
+  },
+  "supabase/migrations/20261126020000_caches_apollo_cnpj_sem_leitura_authenticated.sql": {
+   "path": "supabase/migrations/20261126020000_caches_apollo_cnpj_sem_leitura_authenticated.sql",
+   "lines": 32,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261126030000_policy_lc_insert_definicao_deterministica.sql": {
+   "path": "supabase/migrations/20261126030000_policy_lc_insert_definicao_deterministica.sql",
+   "lines": 29
+  },
+  "supabase/migrations/20261126050000_contagem_atomica_de_login.sql": {
+   "path": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql",
+   "lines": 110,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql": {
+   "path": "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql",
+   "lines": 103,
+   "temporal": [
+    "(v_window + interval '1 hour');"
+   ],
+   "uses_service_role": true
   },
   "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql": {
    "path": "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql",
@@ -107214,6 +109405,11 @@
   "supabase/migrations/20261126140000_job_exports_bucket.sql": {
    "path": "supabase/migrations/20261126140000_job_exports_bucket.sql",
    "lines": 23
+  },
+  "supabase/migrations/20261126170000_cron_webhook_dispatcher.sql": {
+   "path": "supabase/migrations/20261126170000_cron_webhook_dispatcher.sql",
+   "lines": 69,
+   "uses_service_role": true
   },
   "supabase/migrations/20261126180000_job_exports_retencao.sql": {
    "path": "supabase/migrations/20261126180000_job_exports_retencao.sql",
@@ -107242,20 +109438,190 @@
    "lines": 52,
    "uses_service_role": true
   },
+  "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql": {
+   "path": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql",
+   "lines": 346,
+   "status_values": [
+    {
+     "field": "enrichment_status",
+     "value": "enriched",
+     "kind": "filtra"
+    }
+   ],
+   "temporal": [
+    "AND created_at < now() - interval '1200 seconds'",
+    "AND updated_at < now() - interval '1800 seconds'"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql": {
+   "path": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql",
+   "lines": 107,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql": {
+   "path": "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql",
+   "lines": 83,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261128210000_deals_closed_at_automatico.sql": {
+   "path": "supabase/migrations/20261128210000_deals_closed_at_automatico.sql",
+   "lines": 88
+  },
   "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql": {
    "path": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql",
    "lines": 62
   },
+  "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql": {
+   "path": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql",
+   "lines": 80
+  },
   "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql": {
    "path": "supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql",
    "lines": 62
+  },
+  "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql": {
+   "path": "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql",
+   "lines": 62,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql": {
+   "path": "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql",
+   "lines": 29
+  },
+  "supabase/migrations/20261130003000_record_org_violation.sql": {
+   "path": "supabase/migrations/20261130003000_record_org_violation.sql",
+   "lines": 52,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261130010000_soft_delete_somente_admin.sql": {
+   "path": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
+   "lines": 98,
+   "role_checks": [
+    "admin"
+   ],
+   "rule_comments": [
+    "usuario sem papel administrativo NAO pode preencher `deleted_at`",
+    "usuario sem papel administrativo NAO pode restaurar (de preenchido"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql": {
+   "path": "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql",
+   "lines": 200,
+   "role_checks": [
+    "admin"
+   ]
+  },
+  "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql": {
+   "path": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql",
+   "lines": 70,
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261130052000_deals_closed_at_backfill.sql": {
+   "path": "supabase/migrations/20261130052000_deals_closed_at_backfill.sql",
+   "lines": 66
+  },
+  "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql": {
+   "path": "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql",
+   "lines": 61,
+   "rule_comments": [
+    "FROM (%s) AS consulta LIMIT %s) AS t',"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261130070000_automation_logs_delete_escopo_organizacao.sql": {
+   "path": "supabase/migrations/20261130070000_automation_logs_delete_escopo_organizacao.sql",
+   "lines": 74
+  },
+  "supabase/migrations/20261130100000_alerta_cron_parado.sql": {
+   "path": "supabase/migrations/20261130100000_alerta_cron_parado.sql",
+   "lines": 182,
+   "temporal": [
+    "and n.created_at > now() - interval '12 hours'"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql": {
+   "path": "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql",
+   "lines": 83,
+   "rule_comments": [
+    "FROM (%s) AS consulta LIMIT %s) AS t',"
+   ],
+   "side_effects": [
+    "notify"
+   ],
+   "uses_service_role": true
   }
  },
  "git": {
-  "sha": "453dedd95195672603b54a3e70145e73b461c683",
+  "sha": "fabfd8b50ea69c2c0fa0d4b5a0bc856a1aa48a44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "fabfd8b",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca/banco): incorpora 35 commits pendentes de 18 branches (#373)",
+    "files": [
+     ".github/workflows/contexto.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/VERIFICACAO-102-104.md",
+     "scripts/automation.config.json",
+     "scripts/check-migrations.sh",
+     "scripts/closed-at-levantamento.py",
+     "src/components/lux/PlacesApiNewToggle.tsx",
+     "src/components/lux/__tests__/PlacesApiNewToggle.test.tsx",
+     "src/components/lux/automations/CompanyAutomationTable.tsx",
+     "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+     "src/components/lux/company-filters-utils.ts",
+     "src/components/lux/map/MarkerClusterLayer.tsx",
+     "src/components/lux/monitoring/ReaperHistoryPanel.tsx",
+     "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx",
+     "src/hooks/useReaperHistory.ts",
+     "src/hooks/useWeeklyPerformance.ts",
+     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+     "src/integrations/supabase/types.ts",
+     "src/integrations/supabase/withOrg.ts",
+     "src/lib/__tests__/orgErrorHandler.audit.test.ts",
+     "src/lib/orgErrorHandler.ts",
+     "supabase/config.toml",
+     "supabase/functions/auth-rate-limit/index.ts",
+     "supabase/functions/campaign-dispatch/index.ts",
+     "supabase/functions/gmaps-places-search/index.ts",
+     "supabase/functions/mcp-query/index.ts",
+     "supabase/functions/reaper-alerts/index.ts",
+     "supabase/migrations/20261124070000_baseline_drift_schema_logico.sql",
+     "supabase/migrations/20261125233000_prune_health_checks.sql",
+     "supabase/migrations/20261126010000_automation_logs_delete_escopo_organizacao.sql",
+     "supabase/migrations/20261126010100_corrige_ordem_args_has_org_role.sql",
+     "supabase/migrations/20261126020000_caches_apollo_cnpj_sem_leitura_authenticated.sql",
+     "supabase/migrations/20261126030000_policy_lc_insert_definicao_deterministica.sql",
+     "supabase/migrations/20261126050000_contagem_atomica_de_login.sql",
+     "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql",
+     "supabase/migrations/20261126170000_cron_webhook_dispatcher.sql",
+     "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql",
+     "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql",
+     "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql",
+     "supabase/migrations/20261128210000_deals_closed_at_automatico.sql",
+     "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql",
+     "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql",
+     "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql",
+     "supabase/migrations/20261130003000_record_org_violation.sql",
+     "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
+     "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql",
+     "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql",
+     "supabase/migrations/20261130052000_deals_closed_at_backfill.sql",
+     "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql",
+     "supabase/migrations/20261130070000_automation_logs_delete_escopo_organizacao.sql",
+     "supabase/migrations/20261130100000_alerta_cron_parado.sql",
+     "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
+    ]
+   },
    {
     "sha": "453dedd",
     "date": "2026-12-02",
@@ -107622,15 +109988,6 @@
      "src/components/ui/use-sidebar.ts",
      "src/components/ui/use-toast.ts"
     ]
-   },
-   {
-    "sha": "5ea0d4b",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: marca etapas 259, 261, 290, 293 e 294 no progresso e anota bloqueio de 268/269 (#332)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -107645,6 +110002,14 @@
    [
     "package-lock.json",
     3
+   ],
+   [
+    "src/lib/orgErrorHandler.ts",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    2
    ],
    [
     "package.json",
@@ -107667,51 +110032,43 @@
     2
    ],
    [
-    "bun.lock",
+    ".github/workflows/contexto.yml",
     1
    ],
    [
-    "AGENTS.md",
+    "docs/qa/VERIFICACAO-102-104.md",
     1
    ],
    [
-    "src/components/lux/lusha/LushaCreditUsagePanel.tsx",
+    "scripts/automation.config.json",
     1
    ],
    [
-    "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+    "scripts/check-migrations.sh",
     1
    ],
    [
-    "src/hooks/useLushaCreditUsage.ts",
+    "scripts/closed-at-levantamento.py",
     1
    ],
    [
-    "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "src/components/lux/PlacesApiNewToggle.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/lusha-credit-log.ts",
+    "src/components/lux/__tests__/PlacesApiNewToggle.test.tsx",
     1
    ],
    [
-    "supabase/functions/lusha-reveal/index.ts",
+    "src/components/lux/automations/CompanyAutomationTable.tsx",
     1
    ],
    [
-    "src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts",
+    "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
     1
    ],
    [
-    "src/hooks/useWebhooks.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/retry-classification.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/tests/retry-classification.test.ts",
+    "src/components/lux/company-filters-utils.ts",
     1
    ]
   ]

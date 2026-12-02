@@ -1,14 +1,36 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 56,
+ "total": 57,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
   "lib": 45,
-  "python": 4
+  "python": 5
  },
  "arquivos": [
+  {
+   "arquivo": "scripts/closed-at-levantamento.py",
+   "camada": "python",
+   "exports": [],
+   "linhas": 51,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "SUPABASE_DB_URL"
+   ],
+   "externos": [
+    "os",
+    "psycopg",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
    "camada": "python",
@@ -428,7 +450,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 7595,
+   "linhas": 7664,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -468,7 +490,7 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 473,
+   "linhas": 474,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1247,11 +1269,11 @@
     "viewForTable"
    ],
    "export_default": null,
-   "linhas": 606,
-   "tabelas": [
-    "audit_logs"
+   "linhas": 607,
+   "tabelas": [],
+   "rpcs": [
+    "record_org_violation"
    ],
-   "rpcs": [],
    "edges": [],
    "env": [],
    "externos": [

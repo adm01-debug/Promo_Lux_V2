@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 583,
- "arestas": 1934,
+ "nos": 584,
+ "arestas": 1938,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cron-auth.ts",
-   "importado_por": 25
+   "importado_por": 26
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -141,6 +141,10 @@
    "importado_por": 10
   },
   {
+   "arquivo": "src/components/lux/company-filters-utils.ts",
+   "importado_por": 9
+  },
+  {
    "arquivo": "src/components/lux/lusha/types.ts",
    "importado_por": 9
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "playwright-fixture.ts",
-   "importado_por": 8
-  },
-  {
-   "arquivo": "src/components/ui/alert.tsx",
    "importado_por": 8
   }
  ],

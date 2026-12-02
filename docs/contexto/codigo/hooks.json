@@ -2092,7 +2092,7 @@
    "hooks_exportados": [
     "useReaperHistory"
    ],
-   "linhas": 39,
+   "linhas": 44,
    "dominio": "hooks",
    "tabelas": [
     "qa_reaper_runs"
@@ -2625,7 +2625,7 @@
    "hooks_exportados": [
     "useWeeklyPerformance"
    ],
-   "linhas": 71,
+   "linhas": 72,
    "dominio": "hooks",
    "tabelas": [
     "companies"

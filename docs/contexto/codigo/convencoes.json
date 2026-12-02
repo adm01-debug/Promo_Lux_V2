@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (79%)",
+  "servicos": "camelCase (77%)",
   "edge_functions": "kebab-case (95%)",
   "tabelas": "snake_case (91%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(seguranca/banco): incorpora 35 commits pendentes de 18 branches (#373)",
    "chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)",
    "chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)",
    "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#370)",
-   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#369)",
-   "feat(lusha): grava e mostra o consumo de credito por organizacao (#276)"
+   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#369)"
   ]
  },
  "pr_template": null,

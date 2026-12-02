@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `453dedd951` · branch `main` · 2026-12-02 11:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fabfd8b50e` · branch `main` · 2026-12-02 11:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -178,7 +178,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `partition_advisories` | Admins reconhecem recomendações de partição | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
 | `automation_execution_logs` | Membros veem logs de automação da sua organização | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `automation_execution_logs` | Membros registram logs na sua organização | INSERT | authenticated | permissive |  | `public.is_org_member(organization_id, auth.uid())` |
-| `automation_execution_logs` | Admins removem logs de automação | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `dlq_health_snapshots` | Org members can read DLQ snapshots | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `dlq_alert_settings` | Org members can read DLQ alert settings | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `dlq_alert_settings` | Org admins can insert DLQ alert settings | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
@@ -214,10 +213,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `circuit_breaker_alert_history` | Service role gerencia histórico | ALL | service_role | permissive | `true` | `true` |
 | `vault_cookie_snapshots` | Authenticated can read vault snapshots | SELECT | authenticated | permissive | `true` |  |
 | `vault_cookie_alert_history` | Authenticated can read vault alerts | SELECT | authenticated | permissive | `true` |  |
-| `lusha_contacts` | lc_insert | INSERT | authenticated | permissive |  | `user_id = auth.uid() AND has_org_role(organization_id, auth.uid(), 'viewer'::app_role)` |
-| `webhook_deliveries` | Admins replay deliveries | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` | `public.has_org_role(organization_id, auth.uid(), 'admin') AND status = 'pending' AND attempts = 0` |
 | `scrape_worker_state` | worker state readable by authenticated | SELECT | authenticated | permissive | `true` |  |
-| `org_scrape_rate_limits` | Org admins manage rate limits | ALL | authenticated | permissive | `public.has_org_role(auth.uid(), organization_id, 'admin')` | `public.has_org_role(auth.uid(), organization_id, 'admin')` |
 | `org_scrape_rate_limits` | Org members view rate limits | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `company_reviews` | org members read company_reviews | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `company_reviews` | org members write company_reviews | INSERT | authenticated | permissive |  | `public.is_org_member(organization_id, auth.uid())` |
@@ -228,8 +224,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `org_proxies` | org admins update org_proxies | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
 | `org_proxies` | org admins delete org_proxies | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
 | `places_api_usage` | Members can read org places usage | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| `org_retry_policies` | Org members view active policy | SELECT | authenticated | permissive | `public.is_org_member(auth.uid(), organization_id)` |  |
-| `retry_policy_advisories` | Advisories select scoped | SELECT | authenticated | permissive | `(organization_id IS NULL AND public.has_role(auth.uid(), 'admin'::app_role)) OR (organization_id IS NOT NULL AND public.has_org_role(auth.uid(), organization_id, 'admin'))` |  |
 | `web_scrape_queue` | web_scrape_queue_org_select | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `web_scrape_results` | web_scrape_results_org_select | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `web_scrape_dead_letter` | web_scrape_dl_org_select | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
@@ -255,8 +249,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `sla_alert_settings` | sla_alert_settings_admin_update | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
 | `sla_alert_history` | sla_alert_history_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
 | `sla_snapshots` | sla_snapshots_auth_select | SELECT | authenticated | permissive | `true` |  |
-| `cnpj_enrich_cache` | cnpj_cache_read_authenticated | SELECT | authenticated | permissive | `true` |  |
-| `cnpj_enrich_rate_state` | cnpj_rate_read_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `cnpj_enrich_queue` | cnpj_queue_read_own | SELECT | authenticated | permissive | `requested_by = auth.uid()` |  |
 | `cnpj_enrich_queue` | cnpj_queue_insert_own | INSERT | authenticated | permissive |  | `requested_by = auth.uid()` |
 | `queue_sla_defaults` | queue_sla_defaults_select | SELECT | authenticated | permissive | `true` |  |
@@ -264,9 +256,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `queue_sla_defaults` | queue_sla_defaults_admin_update | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` | `public.has_role(auth.uid(), 'admin'::app_role)` |
 | `queue_sla_history` | queue_sla_history_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
 | `sla_autotune_runs` | sla_autotune_runs_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
-| `apollo_search_cache` | apollo_cache_read_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `apollo_search_cache` | apollo_cache_service_all | ALL | service_role | permissive | `true` | `true` |
-| `apollo_rate_state` | apollo_rate_read_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `apollo_rate_state` | apollo_rate_service_all | ALL | service_role | permissive | `true` | `true` |
 | `api_rate_limits` | users_view_own_api_rate_limits | SELECT | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.api_keys k WHERE k.id = api_rate_limits.api_key_id AND k.user_id = auth.uid() )` |  |
 | `api_rate_limits` | service_role_full_api_rate_limits | ALL | service_role | permissive | `true` | `true` |
@@ -311,7 +301,17 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `sales_goals` | Admins delete goals | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
 | `satisfaction_surveys` | Members view surveys | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `satisfaction_surveys` | SDR+ insert surveys | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
-| … +51 linhas — lista completa em `context.json` | | | | | | |
+| `satisfaction_surveys` | SDR+ update surveys | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'sdr')` | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
+| `satisfaction_surveys` | Admins delete surveys | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
+| `satisfaction_responses` | Members view responses | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
+| `satisfaction_responses` | SDR+ insert responses | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
+| `satisfaction_responses` | Admins delete responses | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
+| `email_templates` | Members view email_templates | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid()) and deleted_at is null` |  |
+| `email_templates` | Members insert email_templates | INSERT | authenticated | permissive |  | `public.is_org_member(organization_id, auth.uid())` |
+| `email_templates` | Members update email_templates | UPDATE | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` | `public.is_org_member(organization_id, auth.uid())` |
+| `email_templates` | Admins delete email_templates | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
+| `email_templates` | Service manage email_templates | ALL | service_role | permissive | `true` | `true` |
+| … +49 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `email_sync_log` | `created_at` | default now() |
 | `oauth_sandbox_snapshots` | `id` | PK; default gen_random_uuid() |
 | `oauth_sandbox_snapshots` | `organization_id` | default public.default_org_for_current_user() |
-| … +839 linhas — lista completa em `context.json` | | |
+| … +856 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -747,7 +747,19 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_audit_stakeholders | AFTER INSERT OR UPDATE OR DELETE | `stakeholders` | `log_audit_event_safe` |  |
 | trg_audit_scheduled_reports | AFTER INSERT OR UPDATE OR DELETE | `scheduled_reports` | `log_audit_event_safe` |  |
 | trg_audit_deal_lost_reasons | AFTER INSERT OR UPDATE OR DELETE | `deal_lost_reasons` | `log_audit_event_safe` |  |
+| trg_api_org_rate_limits_updated_at | BEFORE UPDATE | `api_org_rate_limits` | `update_updated_at_column` |  |
+| trg_deals_set_closed_at | BEFORE UPDATE OF STAGE_ID | `deals` | `set_deal_closed_at` |  |
+| trg_deals_set_closed_at_insert | BEFORE INSERT | `deals` | `set_deal_closed_at_insert` |  |
 | trg_deals_a_valida_transicao_etapa | BEFORE UPDATE OF STAGE_ID | `deals` | `validate_deal_stage_transition` |  |
+| trg_deals_b_exige_motivo_perda | BEFORE UPDATE OF STAGE_ID | `deals` | `require_lost_reason_on_loss` |  |
+| trg_deals_b_exige_motivo_perda_insert | BEFORE INSERT | `deals` | `require_lost_reason_on_loss` |  |
+| trg_audit_user_roles | AFTER INSERT OR UPDATE OR DELETE | `user_roles` | `log_audit_event_safe` |  |
+| trg_audit_ip_allowlist | AFTER INSERT OR UPDATE OR DELETE | `ip_allowlist` | `log_audit_event_safe` |  |
+| trg_audit_organizations | AFTER INSERT OR UPDATE OR DELETE | `organizations` | `log_audit_event_safe` |  |
+| trg_soft_delete_admin_companies | BEFORE INSERT OR UPDATE OF DELETED_AT | `companies` | `enforce_soft_delete_admin_only` |  |
+| trg_soft_delete_admin_deals | BEFORE INSERT OR UPDATE OF DELETED_AT | `deals` | `enforce_soft_delete_admin_only` |  |
+| trg_soft_delete_admin_campaigns | BEFORE INSERT OR UPDATE OF DELETED_AT | `campaigns` | `enforce_soft_delete_admin_only` |  |
+| trg_soft_delete_admin_workflows | BEFORE INSERT OR UPDATE OF DELETED_AT | `workflows` | `enforce_soft_delete_admin_only` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -761,7 +773,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `accept_org_invite` | Convite já utilizado | `supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql` |
 | `accept_org_invite` | Convite expirado | `supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql` |
 | `record_campaign_event` | Recipient not found | `supabase/migrations/20260423120024_1d1aada5-8bc8-4099-b508-8ccbd1154e69.sql` |
-| `get_dashboard_stats` | Acesso negado à organização | `supabase/migrations/20260522142002_01f908df-71d7-469f-aa7a-fa389e561b44.sql` |
 | `pg_catalog_rls_tables` | Acesso negado: requer papel de administrador | `supabase/migrations/20260712112941_b8b623ce-a575-4757-98d5-1422d1ac9c66.sql` |
 | `pg_columns_for_insert` | Acesso negado: requer papel de administrador | `supabase/migrations/20260712112941_b8b623ce-a575-4757-98d5-1422d1ac9c66.sql` |
 | `enqueue_scrape_task` | Não autenticado | `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql` |
@@ -799,19 +810,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `validate_company_rating` | rating must be between 0 and 5, got % | `supabase/migrations/20260721164832_429da0f9-d40e-4b2e-868f-e93baeea477a.sql` |
 | `validate_company_rating` | review_count must be >= 0, got % | `supabase/migrations/20260721164832_429da0f9-d40e-4b2e-868f-e93baeea477a.sql` |
 | `record_places_api_call` | params inválidos | `supabase/migrations/20260721173318_793c82ac-697e-441f-8ec6-774c564bcad5.sql` |
-| `apply_retry_advisory` | not authenticated | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `apply_retry_advisory` | advisory not found | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `apply_retry_advisory` | advisory already applied | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `apply_retry_advisory` | advisory dismissed | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `apply_retry_advisory` | forbidden | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `apply_retry_advisory` | forbidden | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `rollback_retry_advisory` | not authenticated | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `rollback_retry_advisory` | advisory not found | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `rollback_retry_advisory` | advisory not applied | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `rollback_retry_advisory` | advisory already rolled back | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `rollback_retry_advisory` | only org-scoped advisories can be rolled back | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `rollback_retry_advisory` | forbidden | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
-| `rollback_retry_advisory` | no previous policy stored | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `complete_web_scrape_task` | Somente o worker do sistema pode concluir tarefas | `supabase/migrations/20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql` |
 | `fail_web_scrape_task` | Somente o worker do sistema pode falhar tarefas | `supabase/migrations/20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql` |
 | `fail_web_scrape_task` | Tarefa não encontrada | `supabase/migrations/20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql` |
@@ -896,6 +894,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `fn_lux_save_enriched_contact` | full_name é obrigatório | `supabase/migrations/20261124070000_baseline_drift_schema_logico.sql` |
 | `capture_api_latency_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20261124150000_api_error_rate_apenas_5xx.sql` |
 | `evaluate_api_latency_alerts` | Acesso negado | `supabase/migrations/20261124240000_api_alert_error_rate_5xx.sql` |
+| `check_auth_rate_limit` | identifier obrigatorio | `supabase/migrations/20261126050000_contagem_atomica_de_login.sql` |
 | `public_api_list` | recurso nao permitido na API publica: % | `supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql` |
 | `replay_web_dead_letter_batch` | Não autenticado | `supabase/migrations/20261126200000_dlq_replay_exige_admin.sql` |
 | `replay_web_dead_letter_batch` | Somente administradores da organização podem reprocessar a fila morta | `supabase/migrations/20261126200000_dlq_replay_exige_admin.sql` |
@@ -916,6 +915,37 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_hubspot_api_key` | Somente administradores da organizacao leem a chave do HubSpot | `supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql` |
 | `validate_deal_stage_transition` | negocio fechado (%) nao volta para etapa aberta (%) | `supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql` |
 | `validate_deal_stage_transition` | nao e possivel trocar diretamente entre ganho e perdido (% -> %) | `supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql` |
+| `require_lost_reason_on_loss` | escolha o motivo da perda para mover o negocio para uma etapa de perda | `supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql` |
+| `require_lost_reason_on_loss` | motivo da perda % nao pertence a organizacao do negocio | `supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql` |
+| `get_dashboard_stats` | Acesso negado a organizacao | `supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql` |
+| `record_org_violation` | violacao de organizacao so pode ser registrada por usuario autenticado | `supabase/migrations/20261130003000_record_org_violation.sql` |
+| `enforce_soft_delete_admin_only` | Somente administrador da organizacao pode excluir registros de % | `supabase/migrations/20261130010000_soft_delete_somente_admin.sql` |
+| `enforce_soft_delete_admin_only` | Somente administrador da organizacao pode restaurar registros de % | `supabase/migrations/20261130010000_soft_delete_somente_admin.sql` |
+| `apply_retry_advisory` | not authenticated | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `apply_retry_advisory` | advisory not found | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `apply_retry_advisory` | advisory already applied | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `apply_retry_advisory` | advisory dismissed | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `apply_retry_advisory` | forbidden | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `apply_retry_advisory` | forbidden | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `rollback_retry_advisory` | not authenticated | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `rollback_retry_advisory` | advisory not found | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `rollback_retry_advisory` | advisory not applied | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `rollback_retry_advisory` | advisory already rolled back | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `rollback_retry_advisory` | only org-scoped advisories can be rolled back | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `rollback_retry_advisory` | forbidden | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `rollback_retry_advisory` | no previous policy stored | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `dismiss_retry_advisory` | not authenticated | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `dismiss_retry_advisory` | advisory not found | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `dismiss_retry_advisory` | advisory already dismissed | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `dismiss_retry_advisory` | advisory already applied | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `dismiss_retry_advisory` | forbidden | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `dismiss_retry_advisory` | forbidden | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `set_places_api_new_flag` | not authenticated | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
+| `set_places_api_new_flag` | forbidden | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
+| `run_readonly_query` | run_readonly_query: consulta vazia | `supabase/migrations/20261202030000_run_readonly_query_endurecida.sql` |
+| `run_readonly_query` | run_readonly_query: apenas SELECT e WITH sao aceitos | `supabase/migrations/20261202030000_run_readonly_query_endurecida.sql` |
+| `run_readonly_query` | run_readonly_query: comando de escrita ou DDL nao permitido | `supabase/migrations/20261202030000_run_readonly_query_endurecida.sql` |
+| `run_readonly_query` | run_readonly_query: apenas uma instrucao por chamada | `supabase/migrations/20261202030000_run_readonly_query_endurecida.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -934,6 +964,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `campaign_recipients` | `current_step` | **livre (sem enum/CHECK)** | `0` |
 | `campaign_recipients` | `last_step_error` | **livre (sem enum/CHECK)** |  |
 | `campaign_messages` | `step_index` | **livre (sem enum/CHECK)** | `0` |
+| `campaign_messages` | `delivery_status` | **livre (sem enum/CHECK)** |  |
 | `email_sync_log` | `status` | `error`, `refresh_failed`, `skipped`, `success` |  |
 | `health_checks` | `status` | `degraded`, `healthy`, `unhealthy` |  |
 | `circuit_breakers` | `state` | `closed`, `half-open`, `open` | `closed` |
@@ -1051,7 +1082,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `not_found` | compara, escreve | `src/hooks/useCnpjEnrich.ts`<br>`supabase/functions/cnpj-enrich-worker/index.ts`<br>`supabase/functions/cnpj-enrich/index.ts`<br>`supabase/functions/cnpj-settings-status/index.ts`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
 | `status` | `ok` | compara, escreve | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/monitoring/SlaCompliancePanel.tsx`<br>`src/pages/AcceptInvite.tsx`<br>`supabase/functions/health/index.ts` |
 | `status` | `paused` | compara, escreve | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/monitoring/JobDetailsSheet.tsx`<br>`src/hooks/useScheduledReports.ts`<br>… +8 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/monitoring/JobDetailsSheet.tsx`<br>`src/hooks/useScheduledReports.ts`<br>… +9 |
 | `status` | `processed` | compara | `supabase/functions/export-scrape-job/index.ts` |
 | `status` | `processing` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts` |
 | `status` | `queued` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts`<br>`src/hooks/useScrapeQueue.ts`<br>… +6 |
@@ -1140,14 +1171,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `CEO` | escreve | `src/lib/demoData.ts` |
 | `role` | `CFO` | escreve | `src/lib/demoData.ts` |
 | `role` | `CTO` | escreve | `src/lib/demoData.ts` |
-| `role` | `admin` | compara, escreve, filtra | `src/components/lux/OrganizationsView.tsx`<br>`src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/DlqAlertSettingsCard.tsx`<br>`src/hooks/usePermissions.ts`<br>… +11 |
+| `role` | `admin` | compara, escreve, filtra | `src/components/lux/OrganizationsView.tsx`<br>`src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/DlqAlertSettingsCard.tsx`<br>`src/hooks/usePermissions.ts`<br>… +12 |
 | `role` | `agent` | compara, escreve | `src/components/lux/AIAgentView.tsx` |
 | `role` | `sdr` | compara | `src/hooks/usePermissions.ts` |
 | `role` | `system` | escreve | `supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/lead-score-ai/index.ts`<br>`supabase/functions/web-scrape-extract/index.ts` |
 | `role` | `user` | compara, escreve | `src/components/lux/AIAgentView.tsx`<br>`supabase/functions/_shared/rlsTableRegistry.ts`<br>`supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/lead-score-ai/index.ts`<br>… +1 |
 | `role` | `viewer` | compara, escreve | `src/hooks/usePermissions.ts`<br>`supabase/functions/scim/index.ts` |
 | `enrichment_status` | `bitrix_duplicate` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-bitrix/index.ts` |
-| `enrichment_status` | `enriched` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-bitrix/index.ts` |
+| `enrichment_status` | `enriched` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-bitrix/index.ts`<br>`supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql` |
 | `enrichment_status` | `enriching` | compara, escreve, filtra | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
 | `enrichment_status` | `error_bitrix` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-bitrix/index.ts` |
 | `enrichment_status` | `error_other` | escreve | `supabase/functions/oracle-enrich-contact/index.ts` |
@@ -1159,6 +1190,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `stage` | `enrichment` | compara | `src/components/lux/automations/AutomationStageBadge.tsx` |
 | `stage` | `getDatasetItems` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
 | `stage` | `startActorRun` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
+| `delivery_status` | `failed` | escreve | `supabase/functions/campaign-dispatch/index.ts` |
+| `delivery_status` | `needs_review` | filtra | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
+| `delivery_status` | `sending` | escreve, filtra | `supabase/functions/campaign-dispatch/index.ts` |
+| `delivery_status` | `sent` | escreve | `supabase/functions/campaign-dispatch/index.ts` |
 | `state` | `closed` | compara, escreve | `src/components/lux/monitoring/CircuitBreakerPanel.tsx`<br>`supabase/functions/_shared/circuit-breaker.ts` |
 | `state` | `degraded` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
 | `state` | `half-open` | compara, escreve, filtra | `supabase/functions/_shared/circuit-breaker.ts` |
@@ -1790,6 +1825,7 @@ _nenhum item encontrado_
 | `EXAMPLE_DOMAIN` | `"natura.com.br"` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `EXAMPLE_LINKEDIN` | `"linkedin.com/company/natura"` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `MAX_ATTEMPTS` | `3` | `src/components/lux/LushaIntelligenceView.tsx` |
+| `QUALIFIED_SCORE_THRESHOLD` | `60` | `src/components/lux/company-filters-utils.ts` |
 | `COUNT` | `35` | `src/components/lux/auth/FloatingParticles.tsx` |
 | `MOUSE_RADIUS` | `120` | `src/components/lux/auth/FloatingParticles.tsx` |
 | `MAX_UNREAD` | `99` | `src/components/lux/layout/MobileBottomNav.tsx` |
@@ -2002,6 +2038,10 @@ _nenhum item encontrado_
 | `where r.created > now() - interval '60 minutes'` | `supabase/migrations/20261125123000_cron_http_archive_7dias.sql` |
 | `where response_created < now() - interval '7 days';` | `supabase/migrations/20261125123000_cron_http_archive_7dias.sql` |
 | `where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'` | `supabase/migrations/20261125123000_cron_http_archive_7dias.sql` |
+| `(v_window + interval '1 hour');` | `supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql` |
+| `AND created_at < now() - interval '1200 seconds'` | `supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql` |
+| `AND updated_at < now() - interval '1800 seconds'` | `supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql` |
+| `and n.created_at > now() - interval '12 hours'` | `supabase/migrations/20261130100000_alerta_cron_parado.sql` |
 
 ### H.3 Limites de paginação
 
@@ -2073,6 +2113,7 @@ _nenhum item encontrado_
 | 10 | `supabase/functions/lead-score-ai/index.ts` |
 | 5 | `supabase/functions/lead-score-ai/index.ts` |
 | 1 | `supabase/functions/lusha-decision-makers/index.ts` |
+| 1 | `supabase/functions/mcp-query/index.ts` |
 | 2000 | `supabase/functions/oracle-search-decisors/index.ts` |
 | 50 | `supabase/functions/qa-ingest-run/index.ts` |
 | 1 | `supabase/functions/reaper-alerts/index.ts` |
@@ -2200,8 +2241,7 @@ _nenhum item encontrado_
 | Falha ao revogar | `src/components/lux/OrganizationsView.tsx` |
 | Nada para exportar | `src/components/lux/OrganizationsView.tsx` |
 | Nome muito curto | `src/components/lux/OrganizationsView.tsx` |
-| Falha: ${err instanceof Error ? err.message :  | `src/components/lux/PlacesApiNewToggle.tsx` |
-| Sem permissão para alterar esta flag | `src/components/lux/PlacesApiNewToggle.tsx` |
+| Falha: ${msg} | `src/components/lux/PlacesApiNewToggle.tsx` |
 | Falha ao salvar proxy: ${msg} | `src/components/lux/ProxyFormDialog.tsx` |
 | Erro ao excluir | `src/components/lux/RecycleBinView.tsx` |
 | Erro ao restaurar | `src/components/lux/RecycleBinView.tsx` |
@@ -2391,6 +2431,7 @@ _nenhum item encontrado_
 | >As senhas não coincidem.</p>           )}            <Button type= | `src/pages/ResetPassword.tsx` |
 | Dados inválidos | `src/pages/ResetPassword.tsx` |
 | Apify não configurado: defina APIFY_MOCK_MODE=true ou conecte o Apify (LOVABLE_API_KEY + APIFY_API_KEY). | `supabase/functions/_shared/apify-gateway.ts` |
+| [apify-gateway ${response.status}] getDatasetItems: ${body} | `supabase/functions/_shared/apify-gateway.ts` |
 | … +75 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
@@ -2414,6 +2455,9 @@ _nenhum item encontrado_
 | `true` | `supabase/functions/system-recovery-status/index.ts` |
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
+| `admin` | `supabase/migrations/20261130010000_soft_delete_somente_admin.sql` |
+| `admin` | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
+| `admin` | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
 
 ## K. Testes como especificação (1601 testes em 175 arquivos — nomes completos em `context.json`)
 
@@ -2572,7 +2616,7 @@ _nenhum item encontrado_
 | `e2e/monitoring-navigation.spec.ts` | 3 | Monitoramento — navegação · carrega a página com o título e as abas de monitoramento · troca de aba atualiza o conteúdo exibido |
 | `src/__tests__/botoes-com-manipulador.test.ts` | 3 | varredura de botões sem manipulador (etapa 080) · acusa botão oco e absolve botão com ação, gatilho asChild e link · nenhum <Button> de src/ e um controle morto |
 | `src/components/lux/__tests__/DemoNotice.test.tsx` | 3 | DemoNotice · explica qual área não tem demonstração e leva para criar conta · oferece voltar ao painel quando o layout passa a navegação |
-| `src/components/lux/__tests__/PlacesApiNewToggle.test.tsx` | 3 | PlacesApiNewToggle · avisa quando o UPDATE nao altera linha (RLS/sem permissao) em vez de mentir sucesso · confirma sucesso quando o UPDATE altera a linha |
+| `src/components/lux/__tests__/PlacesApiNewToggle.test.tsx` | 3 | PlacesApiNewToggle · grava pela RPC set_places_api_new_flag, nao por UPDATE direto na tabela · mostra o erro da RPC em vez de mentir sucesso |
 | `src/components/lux/__tests__/ProxyFormDialog.test.tsx` | 3 | ProxyFormDialog · mostra a mensagem de validacao no submit invalido em vez de lancar · envia os valores aparados quando o formulario e valido |
 | `src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx` | 3 | AuditLogExportPanel — aviso de mascaramento · avisa que o arquivo sai mascarado quando ha regra ligada · nao avisa nada quando nenhuma regra esta ligada |
 | `src/contexts/__tests__/DemoContext.test.tsx` | 3 | DemoProvider · clears the query cache when entering demo mode so real data never shows as demo · clears the query cache when leaving demo mode so sample data never leaks to a real session |
@@ -2653,6 +2697,7 @@ _nenhum item encontrado_
 | `notify_on_workflow_complete` | `supabase/migrations/20260712112638_42e21fe1-53f4-4a40-98e2-d60931b3ab61.sql` |
 | `notify` | `supabase/migrations/20260715190111_34d421ca-d6a1-4754-ad88-4566225925c9.sql` |
 | `notify_on_workflow_complete` | `supabase/migrations/20260721230244_719383a4-5877-4561-a2f0-368eb1ce49be.sql` |
+| `notify` | `supabase/migrations/20261202030000_run_readonly_query_endurecida.sql` |
 
 ## N. Regras citadas em comentários do código
 
@@ -2749,6 +2794,7 @@ _nenhum item encontrado_
 | * A view deve trocar o conteúdo pelo aviso de demonstração? */ | `src/lib/demoViews.ts` |
 | Também limpa o banner. Se a tabela não tiver mapeamento, apenas | `src/lib/orgErrorHandler.ts` |
 | pistas concretas do que o usuário deve fazer. | `src/lib/orgErrorHandler.ts` |
+| `authenticated` — e não deve ter, porque auditoria escrita pelo | `src/lib/orgErrorHandler.ts` |
 | - sdr    : day-to-day operator — can create/edit business data, cannot delete or manage workspace | `src/lib/permissions.ts` |
 | * Sanitize user input: trim, strip tags, limit length */ | `src/lib/sanitize.ts` |
 | Aqui ficam apenas transformações determinísticas — nada de I/O — para que | `src/lib/sourceQualityReport.ts` |
@@ -2863,6 +2909,9 @@ _nenhum item encontrado_
 | Reveal (V2) é crédito pago da Lusha por contato — sem limite por org, um | `supabase/functions/lusha-reveal/index.ts` |
 | ── 1b) Rate limit por organização — reveal gasta crédito pago da Lusha. | `supabase/functions/lusha-reveal/index.ts` |
 | Cliente service_role: usado no rate limit e no registro de consumo de | `supabase/functions/lusha-reveal/index.ts` |
+| * Somente leitura: so passa comando iniciado por SELECT / WITH ... SELECT / | `supabase/functions/mcp-query/index.ts` |
+| EXPLAIN, e so uma instrucao. Lista de proibicoes (a anterior barrava apenas | `supabase/functions/mcp-query/index.ts` |
+| Auth: apenas leitura do proprio usuario; a familia /admin/ do GoTrue | `supabase/functions/mcp-query/index.ts` |
 | LinkedIn é opcional para o Oracle v2 (fluxo usa apenas Lusha + LeadContact). | `supabase/functions/oracle-cookies-preflight/index.ts` |
 | * Este preflight NÃO chama a API do serviço — ele apenas lê o que o vault | `supabase/functions/oracle-cookies-preflight/index.ts` |
 | além de manipular o rate limit de uma org à qual não pertence. | `supabase/functions/oracle-push-bitrix/index.ts` |
@@ -2908,3 +2957,7 @@ _nenhum item encontrado_
 | janela de rate limit fixa de 1 hora, UPSERT atomico em api_rate_limits | `supabase/migrations/20261124180000_api_key_auth_roundtrip_unico.sql` |
 | ORDER BY created_at DESC com a mesma janela de LIMIT/OFFSET que o header | `supabase/migrations/20261124230000_public_api_list_roundtrip_unico.sql` |
 | `net._http_response` guarda apenas ~6 h (2.509 linhas no momento da | `supabase/migrations/20261125123000_cron_http_archive_7dias.sql` |
+| usuario sem papel administrativo NAO pode preencher `deleted_at` | `supabase/migrations/20261130010000_soft_delete_somente_admin.sql` |
+| usuario sem papel administrativo NAO pode restaurar (de preenchido | `supabase/migrations/20261130010000_soft_delete_somente_admin.sql` |
+| FROM (%s) AS consulta LIMIT %s) AS t', | `supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql` |
+| FROM (%s) AS consulta LIMIT %s) AS t', | `supabase/migrations/20261202030000_run_readonly_query_endurecida.sql` |
