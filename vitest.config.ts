@@ -11,11 +11,20 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html", "lcov"],
+      // Etapa 283 do docs/qa/04-PLANO.md (achado G2-2). O limite declarado era
+      // 70% em tudo e NUNCA era cobrado: o CI rodava `npm run test` (sem
+      // --coverage). Medido em 2026-12-02 na main: statements 57.45%,
+      // branches 47.27%, functions 48%, lines 60.43% — ligar 70% deixaria o
+      // portao vermelho no primeiro push. Entao o limite virou catraca no piso
+      // medido (com ~2 pontos de folga para variacao entre Node 20/22), igual
+      // ao que scripts/ci/lint-ratchet.mjs faz com o lint: hoje passa, e
+      // qualquer PR que derrube a cobertura reprova. Subir estes numeros e
+      // decisao do dono, aos poucos.
       thresholds: {
-        lines: 70,
-        functions: 70,
-        branches: 70,
-        statements: 70,
+        lines: 58,
+        functions: 45,
+        branches: 45,
+        statements: 55,
       },
       exclude: [
         "node_modules/**",
