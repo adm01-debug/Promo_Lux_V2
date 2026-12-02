@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fabfd8b50ea69c2c0fa0d4b5a0bc856a1aa48a44",
+  "commit": "0fcbfdb8f37350daac6ad81a2af1d58a7da6fa1f",
   "branch": "main",
-  "data_commit": "2026-12-02T08:22:24-03:00",
+  "data_commit": "2026-12-02T08:37:03-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "0fcbfdb",
+    "data": "2026-12-02",
+    "assunto": "docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)"
+   },
    {
     "sha": "fabfd8b",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "375cc26",
     "data": "2026-11-29",
     "assunto": "docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)"
-   },
-   {
-    "sha": "f841f47",
-    "data": "2026-11-29",
-    "assunto": "feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)"
    }
   ],
-  "arquivos_mudados_7d": 382,
+  "arquivos_mudados_7d": 389,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -188,18 +188,18 @@
     "mudancas": 11
    },
    {
-    "pasta": "supabase/functions/public-api",
+    "pasta": "AGENTS.md",
     "mudancas": 10
    },
    {
-    "pasta": ".github/workflows/db-migrations.yml",
-    "mudancas": 9
+    "pasta": "supabase/functions/public-api",
+    "mudancas": 10
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "arquivo": "package.json",
@@ -230,6 +230,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "AGENTS.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 10
    },
@@ -239,10 +243,6 @@
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "AGENTS.md",
     "mudancas": 9
    },
    {
@@ -258,19 +258,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/ESTADO_ATUAL.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/agentes/lovable-deploy.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 7
    },
    {
     "arquivo": ".github/workflows/edge-tests-daily.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/ESTADO_ATUAL.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 6
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 262
+    "commits": 263
    },
    {
     "autor": "dependabot[bot]",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1269,
+  "arquivos_total": 1278,
   "arquivos_codigo": 775,
   "linhas_codigo": 134687,
   "rotas": 12,
@@ -327,7 +327,7 @@
   "testes": 191,
   "workflows": 11,
   "scripts": 64,
-  "docs_md": 89
+  "docs_md": 98
  },
  "por_pasta": {
   "commitlint.config.cjs": {

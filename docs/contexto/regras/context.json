@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "fabfd8b50ea69c2c0fa0d4b5a0bc856a1aa48a44",
+  "sha": "0fcbfdb8f37350daac6ad81a2af1d58a7da6fa1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 11:23 UTC",
-  "files_total": 1290,
+  "generated_at": "2026-12-02 11:44 UTC",
+  "files_total": 1299,
   "code_files": 1091,
   "code_lines": 160767
  },
@@ -109558,10 +109558,33 @@
   }
  },
  "git": {
-  "sha": "fabfd8b50ea69c2c0fa0d4b5a0bc856a1aa48a44",
+  "sha": "0fcbfdb8f37350daac6ad81a2af1d58a7da6fa1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "0fcbfdb",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)",
+    "files": [
+     "AGENTS.md",
+     "docs/ESTADO_ATUAL.md",
+     "docs/agentes/banco.md",
+     "docs/agentes/github-ci.md",
+     "docs/agentes/lovable-deploy.md",
+     "docs/agentes/volta-atras.md",
+     "docs/auditoria-planejado/00-RESUMO.md",
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "docs/auditoria-planejado/03-qa-plano-001-147.md",
+     "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md",
+     "docs/auditoria-planejado/05-integracoes-lgpd.md",
+     "docs/auditoria-planejado/06-backend-banco.md",
+     "docs/auditoria-planejado/07-adrs-infra-pendencias.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "fabfd8b",
     "date": "2026-12-02",
@@ -109959,41 +109982,12 @@
      "inventario/estado/edges.json",
      "scripts/inventario/gerar-repo.mjs"
     ]
-   },
-   {
-    "sha": "9737fa9",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: remove os componentes de interface do modelo que nunca foram usados (etapa 295) (#335)",
-    "files": [
-     "src/components/ui/accordion.tsx",
-     "src/components/ui/aspect-ratio.tsx",
-     "src/components/ui/calendar.tsx",
-     "src/components/ui/carousel.tsx",
-     "src/components/ui/chart.tsx",
-     "src/components/ui/collapsible.tsx",
-     "src/components/ui/context-menu.tsx",
-     "src/components/ui/drawer.tsx",
-     "src/components/ui/form.tsx",
-     "src/components/ui/hover-card.tsx",
-     "src/components/ui/menubar.tsx",
-     "src/components/ui/navigation-menu.tsx",
-     "src/components/ui/pagination.tsx",
-     "src/components/ui/radio-group.tsx",
-     "src/components/ui/resizable.tsx",
-     "src/components/ui/sidebar.tsx",
-     "src/components/ui/toggle-group.tsx",
-     "src/components/ui/toggle.tsx",
-     "src/components/ui/use-form-field.ts",
-     "src/components/ui/use-sidebar.ts",
-     "src/components/ui/use-toast.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    9
+    10
    ],
    [
     "src/pages/Index.tsx",
@@ -110002,6 +109996,10 @@
    [
     "package-lock.json",
     3
+   ],
+   [
+    "AGENTS.md",
+    2
    ],
    [
     "src/lib/orgErrorHandler.ts",
@@ -110032,43 +110030,39 @@
     2
    ],
    [
-    ".github/workflows/contexto.yml",
+    "docs/ESTADO_ATUAL.md",
     1
    ],
    [
-    "docs/qa/VERIFICACAO-102-104.md",
+    "docs/agentes/banco.md",
     1
    ],
    [
-    "scripts/automation.config.json",
+    "docs/agentes/github-ci.md",
     1
    ],
    [
-    "scripts/check-migrations.sh",
+    "docs/agentes/lovable-deploy.md",
     1
    ],
    [
-    "scripts/closed-at-levantamento.py",
+    "docs/agentes/volta-atras.md",
     1
    ],
    [
-    "src/components/lux/PlacesApiNewToggle.tsx",
+    "docs/auditoria-planejado/00-RESUMO.md",
     1
    ],
    [
-    "src/components/lux/__tests__/PlacesApiNewToggle.test.tsx",
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     1
    ],
    [
-    "src/components/lux/automations/CompanyAutomationTable.tsx",
+    "docs/auditoria-planejado/02-gaps-enterprise.md",
     1
    ],
    [
-    "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
-    1
-   ],
-   [
-    "src/components/lux/company-filters-utils.ts",
+    "docs/auditoria-planejado/03-qa-plano-001-147.md",
     1
    ]
   ]

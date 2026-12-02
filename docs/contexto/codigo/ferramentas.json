@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (744)",
    "SQL (312)",
-   "Markdown (89)",
+   "Markdown (98)",
    "JSON (38)",
    "JavaScript (25)",
    "Shell (21)",
@@ -505,7 +505,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Promo Lux V2 (LUX IA)",
-   "linhas": 178
+   "linhas": 189
   },
   {
    "arquivo": "CHANGELOG.md",
@@ -560,7 +560,7 @@
   {
    "arquivo": "docs/ESTADO_ATUAL.md",
    "titulo": "ESTADO ATUAL DO SISTEMA — LUX IA",
-   "linhas": 181
+   "linhas": 185
   },
   {
    "arquivo": "docs/FUNCIONALIDADES.md",
@@ -639,12 +639,16 @@
    "arquivos_md": 29
   },
   {
+   "pasta": "docs/auditoria-planejado",
+   "arquivos_md": 8
+  },
+  {
    "pasta": "docs/qa",
    "arquivos_md": 8
   },
   {
    "pasta": "docs/agentes",
-   "arquivos_md": 6
+   "arquivos_md": 7
   },
   {
    "pasta": "docs/estado",

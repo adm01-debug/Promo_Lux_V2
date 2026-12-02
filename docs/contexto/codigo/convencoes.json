@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)",
    "fix(seguranca/banco): incorpora 35 commits pendentes de 18 branches (#373)",
    "chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)",
    "chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)",
-   "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#370)",
-   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#369)"
+   "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#370)"
   ]
  },
  "pr_template": null,
