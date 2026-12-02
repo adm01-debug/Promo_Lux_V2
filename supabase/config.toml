@@ -1,5 +1,24 @@
 project_id = "pttzwlbidamibjssqiqb"
 
+# Teto de linhas por resposta do PostgREST (etapa 234 do plano de QA, achado
+# G19-1). Sem esta chave vale o default da hospedagem e o corte acontece em
+# silencio: o PostgREST trunca a resposta no teto e NAO avisa o cliente, de
+# modo que lista, contador, filtro e mapa passam a mentir quando a carteira
+# cresce. Valor explicito aqui = mesmo comportamento em local, CI e producao.
+#
+# Por que 5000 e nao 1000: 5000 e o maior numero de linhas que o codigo pede
+# hoje em uma unica resposta, em tres pontos que calculam taxa a partir da
+# amostra recebida --
+#   src/components/lux/monitoring/MultiQueueResilienceCard.tsx:56  (.limit(5000))
+#   supabase/functions/retry-policy-tuner/index.ts:72              (.limit(5000))
+#   supabase/functions/retry-policy-tuner/index.ts:85              (.limit(5000))
+# Fixar 1000 antes de paginar/agregar esses tres no servidor trocaria um corte
+# implicito por um corte MENOR e igualmente silencioso, que mudaria a taxa de
+# sucesso exibida. Baixar para 1000 e tarefa das etapas 233 a 237, depois de a
+# paginacao no servidor cobrir essas leituras.
+[api]
+max_rows = 5000
+
 [functions.oracle-push-bitrix]
 verify_jwt = true
 
