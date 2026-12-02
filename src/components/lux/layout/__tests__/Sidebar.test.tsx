@@ -126,6 +126,30 @@ describe("Sidebar", () => {
     }
   });
 
+  // Etapa 160: as views que já recusam quem não tem a permissão saem do menu.
+  it("esconde do viewer as views restritas e mantém as de negócio", () => {
+    permissoes.isAdmin = false;
+    try {
+      renderSidebar();
+      for (const rotulo of ["API & Webhooks", "RLS Discovery", "Violações de Org"]) {
+        expect(screen.queryByText(rotulo)).not.toBeInTheDocument();
+      }
+      for (const rotulo of ["Dashboard", "Empresas", "Pipeline (Deals)", "Campanhas", "Workspaces"]) {
+        expect(screen.getByText(rotulo)).toBeInTheDocument();
+      }
+    } finally {
+      permissoes.isAdmin = true;
+    }
+  });
+
+  it("mostra as views restritas para o administrador", () => {
+    permissoes.isAdmin = true;
+    renderSidebar();
+    for (const rotulo of ["API & Webhooks", "RLS Discovery", "Violações de Org"]) {
+      expect(screen.getByText(rotulo)).toBeInTheDocument();
+    }
+  });
+
   it("abre a rota /monitoring pelo canal de deep link, sem chamar onNavigate", () => {
     permissoes.isAdmin = true;
     const onNavigate = vi.fn();

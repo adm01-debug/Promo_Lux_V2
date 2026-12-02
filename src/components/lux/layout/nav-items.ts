@@ -25,6 +25,7 @@ import {
   Building,
 } from "lucide-react";
 import { View } from "@/hooks/useNavigationHistory";
+import type { Action, Entity } from "@/lib/permissions";
 
 interface NavItemBase {
   label: string;
@@ -47,6 +48,31 @@ export interface NavLinkItem extends NavItemBase {
 export type NavItem = NavViewItem | NavLinkItem;
 
 export const isNavLink = (item: NavItem): item is NavLinkItem => "path" in item;
+
+/**
+ * Etapa 160: permissão mínima para a view aparecer no menu, na barra lateral e
+ * na paleta de comandos.
+ *
+ * A exigência é expressa na matriz (`src/lib/permissions.ts`, persistida em
+ * `public.role_permissions`) e não num papel escrito à mão aqui — assim menu e
+ * tela respondem à mesma fonte, e ajustar a matriz ajusta o menu.
+ *
+ * Só entra nesta lista a view que **já** recusa quem não tem a permissão, para
+ * não esconder item que o usuário poderia usar. Esconder item não protege nada:
+ * o portão real é a regra do banco (etapa 138).
+ */
+export const VIEW_PERMISSION: Partial<Record<View, { entity: Entity; action: Action }>> = {
+  // IntegrationsView.tsx:25-27 — PermissionGate integrations/view.
+  integrations: { entity: "integrations", action: "view" },
+  // settings/RLSDiscoveryView.tsx:254-256 — PermissionGate integrations/view.
+  "rls-discovery": { entity: "integrations", action: "view" },
+  // OrgViolationsView.tsx:142 — `if (!isAdmin)` devolve "Acesso restrito".
+  "org-violations": { entity: "audit_logs", action: "view" },
+};
+
+/** Requisito de permissão de um item de menu, ou `null` se não há. */
+export const navRequirement = (item: NavItem) =>
+  isNavLink(item) ? null : VIEW_PERMISSION[item.id] ?? null;
 
 export const NAV_ITEMS: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, section: "Principal" },

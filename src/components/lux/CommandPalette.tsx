@@ -10,6 +10,8 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "@/hooks/use-toast";
 import { VIEW_LABELS, sections, helpItems } from "./command-palette/commandPaletteData";
+import { VIEW_PERMISSION } from "./layout/nav-items";
+import { usePermissions } from "@/hooks/usePermissions";
 
 interface CommandPaletteProps {
   onNavigate: (view: View) => void;
@@ -27,6 +29,19 @@ export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteP
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const { activeOrgId } = useActiveOrganization();
+  const { can } = usePermissions();
+
+  // Etapa 160: a paleta lista as mesmas views da barra lateral, então aplica o
+  // mesmo filtro. Sem isto a view escondida no menu continuava a um Ctrl+K de
+  // distância, e terminava em "Acesso restrito".
+  const podeVer = (id: View) => {
+    const exigido = VIEW_PERMISSION[id];
+    return !exigido || can(exigido.entity, exigido.action);
+  };
+  const recentesVisiveis = recentViews.filter((rv) => podeVer(rv.id));
+  const secoesVisiveis = sections
+    .map((secao) => ({ ...secao, items: secao.items.filter((item) => podeVer(item.id)) }))
+    .filter((secao) => secao.items.length > 0);
 
   const { data: companies = [], isLoading: companiesLoading, isError: companiesError } = useQuery({
     queryKey: ["command-palette-companies", activeOrgId],
@@ -172,10 +187,10 @@ export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteP
           </div>
         )}
 
-        {recentViews.length > 0 && (
+        {recentesVisiveis.length > 0 && (
           <>
             <CommandGroup heading="Recentes">
-              {recentViews.map((rv) => (
+              {recentesVisiveis.map((rv) => (
                 <CommandItem key={rv.id} value={`recente ${VIEW_LABELS[rv.id]}`} onSelect={() => handleSelect(rv.id)} className="cursor-pointer">
                   <Clock className="mr-2 h-4 w-4 text-muted-foreground" /><span>{VIEW_LABELS[rv.id]}</span>
                 </CommandItem>
@@ -185,7 +200,7 @@ export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteP
           </>
         )}
 
-        {sections.map((section, i) => (
+        {secoesVisiveis.map((section, i) => (
           <div key={section.label}>
             {i > 0 && <CommandSeparator />}
             <CommandGroup heading={section.label}>
