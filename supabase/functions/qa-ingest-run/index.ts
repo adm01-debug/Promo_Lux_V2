@@ -7,6 +7,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { timingSafeEqual } from "../_shared/cron-auth.ts";
+import { qaRunKey } from "../_shared/qa-run-key.ts";
 
 interface RunPayload {
   round?: number | null;
@@ -21,6 +22,8 @@ interface RunPayload {
   commit_sha?: string | null;
   branch?: string | null;
   metadata?: Record<string, unknown>;
+  /** Etapa 166: chave natural da execucao do CI (ver `_shared/qa-run-key.ts`). */
+  run_key?: string | null;
 }
 
 function badRequest(msg: string, extra?: unknown) {
@@ -47,6 +50,7 @@ function validate(p: unknown): p is RunPayload {
     if (typeof r[k] !== "number" || !Number.isFinite(r[k] as number) || (r[k] as number) < 0) return false;
   }
   if (r.tests_skipped !== undefined && typeof r.tests_skipped !== "number") return false;
+  if (r.run_key !== undefined && r.run_key !== null && typeof r.run_key !== "string") return false;
   if (r.coverage_pct !== undefined && r.coverage_pct !== null) {
     const c = r.coverage_pct as number;
     if (typeof c !== "number" || c < 0 || c > 100) return false;
@@ -204,12 +208,32 @@ Deno.serve(async (req) => {
     commit_sha: r.commit_sha ?? null,
     branch: r.branch ?? null,
     metadata: r.metadata ?? {},
+    run_key: qaRunKey(r),
   }));
 
-  const { data, error } = await supabase.from("qa_test_runs").insert(rows).select("id");
+  // Duas linhas com a MESMA chave no mesmo corpo quebrariam o ON CONFLICT
+  // ("cannot affect row a second time"): vale a ultima.
+  const porChave = new Map<string, number>();
+  const unicas: typeof rows = [];
+  for (const row of rows) {
+    const existente = row.run_key === null ? undefined : porChave.get(row.run_key);
+    if (existente === undefined) {
+      if (row.run_key !== null) porChave.set(row.run_key, unicas.length);
+      unicas.push(row);
+    } else {
+      unicas[existente] = row;
+    }
+  }
+
+  const { data, error } = await supabase
+    .from("qa_test_runs")
+    .upsert(unicas, { onConflict: "run_key" })
+    .select("id");
   if (error) {
+    // Mensagem crua do Postgres (nome de tabela, coluna, restricao) nao vai
+    // para quem chama: fica so no log da function.
     console.error("qa-ingest-run insert failed:", error);
-    return new Response(JSON.stringify({ error: "insert_failed", details: error.message }), {
+    return new Response(JSON.stringify({ error: "insert_failed" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
