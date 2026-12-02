@@ -113,7 +113,7 @@ Base auditada: `main` = `origin/main` = `e6143c2` (2026-11-28, "marca a etapa 01
 | G1-5 | `useRolePermissions.ts:43`, `useOrganizations.ts:62` `staleTime: 15_000` |
 | G2-1 | `e2e/helpers/supabase.ts` `isReadBlocked` só aceita 401/403/códigos de permissão e lança nos demais |
 | G2-3 | `e2e/navigation.spec.ts:15,23-24` `getByRole("tab"/"button")`; `Monitoring.tsx:251` título sem mojibake (não executado) |
-| G3-1 | `rg -l 'Ã§\|Ã£\|Ãµ\|Ã©…' src supabase/functions e2e scripts` → 0 arquivos |
+| G3-1 | `rg -l 'Ã§\|Ã£\|Ãµ\|Ã©…' src supabase/functions e2e scripts` → 0 arquivos | <!-- encoding-allow-mojibake: a linha CITA a sequencia corrompida que o achado G3-1 procurava -->
 | G4-1 | chaves com `isDemoMode` (`CompaniesView.tsx:78`, `WorkflowsView.tsx:84`, `StakeholderFinderView.tsx:85`); `DemoContext.tsx:15,21` `queryClient.clear()` |
 | G5-2 / G5-3 | `CompaniesView.tsx:225-226` invalida `dashboard-stats`; teste `CompaniesViewDelete.test.tsx:114,149`; `useDealsSeed.test.ts:99,112` |
 | G7-4 | doc defasado: retenção virou 5 anos — `20261125150000_auditoria_retencao_5_anos.sql` (`prune_audit_logs(1827)`, job `daily-log-retention`), `docs/LGPD.md:39` atualizado. Execução em produção NÃO VERIFICÁVEL |
