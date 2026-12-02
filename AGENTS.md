@@ -85,7 +85,8 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   locais do que você tocou — a CI confirma, não descobre. Mergeie sem aprovação (squash, apague a branch)
   PR sua pronta: gates locais verdes, sem conflito, escopo
   comum (front, edge function, docs, config). **Deixe aberta e chame o dono**: qualquer arquivo em
-  `supabase/migrations/` (o `db-migrations.yml` aplica em produção no push da `main`); `.github/workflows/`,
+  `supabase/migrations/` (**merge em `main` chega ao banco de produção**, mas não pelo `db-migrations.yml`:
+  o job `apply` dele é `workflow_dispatch` manual — ver `banco.md`); `.github/workflows/`,
   segredos, `.env`; deleção de dado, arquitetura ou custo; conflito com PR de outro agente.
 - Conflito: rebase em `main`; `--force-with-lease` só na sua branch.
 - Merge em `main` = **deploy em produção pela Vercel** (`docs/agentes/lovable-deploy.md`): confira e reporte. Quebrou? `docs/agentes/volta-atras.md`.
@@ -108,8 +109,9 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   diagnóstico por edge function de leitura, `supabase` CLI linkado ou painel; qualquer afirmação sobre o
   banco sem isso é "NÃO VERIFICADO".
 - Diagnóstico = produção só leitura; teste = Postgres descartável (`supabase db start` + `supabase migration
-  up --local`). DDL só pelo fluxo de `banco.md` (arquivo → PR → **chame o dono** → merge → `db-migrations.yml`
-  aplica com aprovação no Environment `production`). Destrutivo, segredos e rotação: só com o dono.
+  up --local`). DDL só pelo fluxo de `banco.md` (arquivo → PR → **chame o dono** → merge →
+  `workflow_dispatch` manual do `db-migrations.yml` com `environment: Production`, que pede aprovação no
+  Environment `Production`; push em `main` só valida — lint e replay em banco efêmero). Destrutivo, segredos e rotação: só com o dono.
 - **Ledger reconciliado** (2026-11-22): 241 migrations no repo, 0 em base64, ledger e banco alinhados e
   `20260718140000` (registrada sem efeito) corrigida pela PR #108. Migration nova ainda é DDL: regra 8.
 
