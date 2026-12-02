@@ -87,10 +87,14 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
 3. **Proibido:** `ALTER DATABASE` e criar/alterar/derrubar objetos nos schemas gerenciados
    (`auth`, `storage`, `realtime`, `supabase_functions`, `vault`). Referenciar `auth.uid()` numa policy ou
    `REFERENCES auth.users` é legítimo.
-4. **Ordem obrigatória: arquivo → PR → dono aprova → merge em `main` → `db-migrations.yml` aplica.** O
-   workflow deriva o ambiente do gatilho (`pull_request` → `staging`, só valida; push em `main` →
-   `production`, aplica) e passa por `scripts/check-migration-target.sh`, que recusa ref ausente, mal
-   formado ou diferente de `EXPECTED_PROJECT_REF`. Nunca `supabase db push` à mão em produção.
+4. **Ordem obrigatória: arquivo → PR → dono aprova → merge em `main` → `workflow_dispatch` manual do
+   `db-migrations.yml` com `environment: Production`.** Push em `main` **não aplica nada**: o job `apply`
+   tem `if: github.event_name == 'workflow_dispatch'` (`.github/workflows/db-migrations.yml:176`), então
+   push e PR só validam (lint + replay em banco efêmero; o `plan` só roda em PR). Medido em 2026-12-02:
+   run 46910099581 (push em `main` com migration nova) terminou `success` com `Aplicar em Production`
+   **skipped** — quem acreditar que o merge aplica deixa a migration fora do banco. O `apply` passa por
+   `scripts/check-migration-target.sh`, que recusa ref ausente, mal formado ou diferente de
+   `EXPECTED_PROJECT_REF`, e pede aprovação no Environment `Production`. Nunca `supabase db push` à mão.
 5. **`REVOKE`, `DROP`, rename ou mudança de contrato de função usada pelo front/edges: nunca antes do deploy
    do código correspondente.** Com deploy automático pela Lovable no merge, o intervalo é curto, mas não é zero.
 6. **Não existe ledger.** `supabase_migrations.schema_migrations` não existe no projeto vivo — não há como
