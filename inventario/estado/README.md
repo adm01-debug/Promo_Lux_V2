@@ -8,6 +8,65 @@ arquivo em vez de corrigir à mão.
 |---|---|---|
 | `edges.json` | `npm run inventario:edges` (`node scripts/inventario/gerar-repo.mjs`, exige `ripgrep`) | as 58 edge functions de `supabase/functions/`: linhas, segredos lidos (`Deno.env.get`) e quem invoca cada uma (`src/`, migrations, outras edges, `e2e/`, CI) |
 | `tabelas-uso.json` (não versionado) | `node scripts/inventario/gerar-repo.mjs < lista-de-tabelas.txt` | quantos `.from('tabela')` cada tabela tem em `src/` e `supabase/functions/` |
+| `crons.json` | `npm run inventario:crons` (`node scripts/inventario/gerar-crons.mjs`) | os agendamentos `pg_cron` **declarados nas migrations**: nome, expressão, alvo (edge function ou função SQL) e a migration que manda |
+
+## Como ler `crons.json`
+
+- É o **estado líquido do versionado**: as migrations são lidas em ordem de nome (a ordem em que o
+  Supabase as aplica) e cada `cron.schedule` / `cron.unschedule` é aplicado sobre um mapa. `cron.schedule`
+  é idempotente pelo nome, então a última migration que cita um nome é a que vale — é ela que aparece no
+  campo `migration`.
+- **Não lê o banco.** Agendamento criado pelo painel, sem migration, não aparece aqui. Confrontar com
+  produção é a conferência descrita abaixo.
+- `desagendados` são nomes que uma migration removeu e nenhuma posterior recriou. `unschedule_sem_nome`
+  conta as remoções em laço por `command ilike` (sem nome literal), que o script não resolve.
+- `edges_alvo_sem_pasta_no_repo` cruza o alvo de cada job com `supabase/functions/`: job apontando para
+  edge function que saiu do repositório continua funcionando (o deploy roda sem `--prune`), então cruze
+  com `supabase/functions/retired.txt` antes de concluir qualquer coisa.
+- **Contar `cron.schedule` com grep de uma linha subconta.** `grep -rhoE "cron\.schedule\('[^']+'"`
+  devolve 18 porque não casa as chamadas quebradas em várias linhas; o estado real do versionado tem 46.
+  Foi assim que `send-scheduled-reports-hourly`
+  (`supabase/migrations/20261121230000_scheduled_reports_bulk_imports_role_permissions.sql:355`) foi
+  classificado como "não versionado" estando versionado.
+
+### Conferir contra o banco de produção (precisa de acesso SQL)
+
+Sem acesso ao banco **não há como afirmar o que está rodando** — `crons.json` diz o que o repositório
+declara, não o que o `pg_cron` executa. Com acesso (painel do projeto `pttzwlbidamibjssqiqb` → SQL
+Editor, ou `psql "$SUPABASE_DB_URL"`), rode as duas consultas abaixo, somente leitura:
+
+```sql
+-- 1. O que está agendado agora, e o que cada job chama
+select jobid, jobname, schedule, active,
+       substring(command from 'functions/v1/([a-z0-9-]+)') as edge_function
+  from cron.job
+ order by jobname;
+
+-- 2. Resultado dos últimos 30 dias por job (sucesso, falha e última execução)
+select j.jobname,
+       count(*) filter (where d.status = 'succeeded') as ok,
+       count(*) filter (where d.status <> 'succeeded') as falhas,
+       max(d.start_time)                              as ultima_execucao,
+       (array_agg(d.return_message order by d.start_time desc))[1] as ultima_mensagem
+  from cron.job_run_details d
+  join cron.job j on j.jobid = d.jobid
+ where d.start_time > now() - interval '30 days'
+ group by j.jobname
+ order by falhas desc, j.jobname;
+```
+
+Compare `jobname` da consulta 1 com os nomes de `ativos` em `crons.json`:
+
+- **no banco e não no arquivo** → agendamento só existe em produção; versione numa migration
+  idempotente, sem mudar horário nem frequência;
+- **no arquivo e não no banco** → a migration não foi aplicada, ou alguém desagendou pelo painel;
+- **em ambos com `schedule` diferente** → o painel sobrepôs a migration; decida qual vale antes de
+  reaplicar.
+
+O coletor automático desse retrato é `scripts/supabase_snapshot/snapshot.py`
+(`npm run contexto:supabase`), que publica em `docs/contexto/supabase/` na branch `contexto`. Ele
+**exige o secret `SUPABASE_DB_URL`** e, sem ele, o job sai verde sem coletar nada — por isso
+`docs/contexto/00-INDEX.md` ainda registra essa pasta como "ainda não existe — o produtor não rodou".
 
 ## Como ler `edges.json`
 
