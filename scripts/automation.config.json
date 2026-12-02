@@ -28,6 +28,14 @@
   },
   "registrations": [
     {
+      "id": "legacy-mcp-bundle-guard",
+      "kind": "legacy",
+      "files": ["scripts/ci/check-mcp-bundle.mjs"],
+      "manual": ["node", "scripts/ci/check-mcp-bundle.mjs"],
+      "triggers": ["manual"],
+      "reason": "Roda direto no job do CI; nunca foi encadeado pelo automation.mjs."
+    },
+    {
       "id": "core",
       "kind": "tool",
       "files": ["scripts/automation.mjs", "package.json"],

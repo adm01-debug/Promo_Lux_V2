@@ -127,11 +127,17 @@ test.describe("Demo Mode — Navigation", () => {
     await expect(page.getByText("Novo Workflow")).toHaveCount(0);
   });
 
-  test("navigates to Analytics and shows charts", async ({ page }) => {
-    await page.getByRole("button", { name: /Analytics/ }).click();
-    await expect(page.getByText("Analytics & Relatórios")).toBeVisible({ timeout: 5000 });
-    await expect(page.getByText("Funil de Conversão")).toBeVisible();
-    await expect(page.getByText("ROI por Campanha")).toBeVisible();
+  // Analytics, Agente IA e Configurações estão em DEMO_UNSUPPORTED_VIEWS
+  // (src/lib/demoViews.ts): na demonstração o produto troca o conteúdo pelo
+  // aviso de DemoNotice de propósito, porque não há dado de exemplo para elas.
+  // O teste cobra esse comportamento real, não o conteúdo da sessão logada.
+  // 15s porque cada view é React.lazy e o primeiro import, no vite dev,
+  // transforma o grafo do módulo sob demanda.
+  test("Analytics mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
+    await page.getByRole("button", { name: /Analytics/ }).first().click();
+    await expect(page.getByText(/não está disponível na demonstração/).first()).toBeVisible({
+      timeout: 15000,
+    });
   });
 
   test("navigates to Campanhas and shows campaigns", async ({ page }) => {
@@ -142,16 +148,18 @@ test.describe("Demo Mode — Navigation", () => {
     await expect(page.getByText("Nova Campanha")).toHaveCount(0);
   });
 
-  test("navigates to Agente IA and shows chat", async ({ page }) => {
-    await page.getByRole("button", { name: /Agente IA/ }).click();
-    await expect(page.getByText("Agente IA").first()).toBeVisible({ timeout: 5000 });
-    await expect(page.getByPlaceholder(/Pergunte sobre/)).toBeVisible();
+  test("Agente IA mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
+    await page.getByRole("button", { name: /Agente IA/ }).first().click();
+    await expect(page.getByText(/não está disponível na demonstração/).first()).toBeVisible({
+      timeout: 15000,
+    });
   });
 
-  test("navigates to Configurações and shows settings", async ({ page }) => {
-    await page.getByRole("button", { name: /Configurações/ }).click();
-    await expect(page.getByText("Informações da Conta")).toBeVisible({ timeout: 5000 });
-    await expect(page.getByText("Notificações")).toBeVisible();
+  test("Configurações mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
+    await page.getByRole("button", { name: /Configurações/ }).first().click();
+    await expect(page.getByText(/não está disponível na demonstração/).first()).toBeVisible({
+      timeout: 15000,
+    });
   });
 
   test("navigates to Configurar IPC", async ({ page }) => {
@@ -167,20 +175,21 @@ test.describe("Demo Mode — Navigation", () => {
     await expect(page.getByText("Stakeholders").first()).toBeVisible({ timeout: 5000 });
   });
 
-  test("navigates through all views sequentially without errors", async ({ page }) => {
-    const views = [
+  test("navega em sequência pelas views com dado de demonstração", async ({ page }) => {
+    // Só as views que têm dado de exemplo. As de fora estão em
+    // DEMO_UNSUPPORTED_VIEWS e mostram o aviso, já coberto nos casos acima.
+    const views: { button: RegExp; text: string | RegExp }[] = [
       { button: /Empresas/, text: "Empresas Identificadas" },
       { button: /Workflows/, text: "Workflows de Automação" },
-      { button: /Analytics/, text: "Analytics & Relatórios" },
       { button: /Campanhas/, text: "Campanhas de Outreach" },
-      { button: /Agente IA/, text: "Agente IA" },
-      { button: /Configurações/, text: "Informações da Conta" },
+      { button: /Sinais de Intenção/, text: /Sinais de Intenção/ },
+      { button: /Stakeholders/, text: /Stakeholders/ },
       { button: /Dashboard/, text: "Modo Demonstração" },
     ];
 
     for (const view of views) {
       await page.getByRole("button", { name: view.button }).first().click();
-      await expect(page.getByText(view.text).first()).toBeVisible({ timeout: 5000 });
+      await expect(page.getByText(view.text).first()).toBeVisible({ timeout: 15000 });
     }
   });
 
