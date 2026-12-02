@@ -30,8 +30,8 @@
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/sql (6)",
-   "scripts/maintenance (4)",
-   "scripts/ci (3)"
+   "scripts/ci (4)",
+   "scripts/maintenance (4)"
   ],
   "docs": [
    "docs (21)",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "infra(ci): incorpora o trabalho de CI preso em 4 PRs e liga o e2e em toda PR (#374)",
    "docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)",
    "fix(seguranca/banco): incorpora 35 commits pendentes de 18 branches (#373)",
    "chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)",
-   "chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)",
-   "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#370)"
+   "chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)"
   ]
  },
  "pr_template": null,

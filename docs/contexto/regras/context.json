@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0fcbfdb8f37350daac6ad81a2af1d58a7da6fa1f",
+  "sha": "48eb5270a2956487a853ffaf5990a9013c1aedd8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 11:44 UTC",
-  "files_total": 1299,
-  "code_files": 1091,
-  "code_lines": 160767
+  "generated_at": "2026-12-02 11:59 UTC",
+  "files_total": 1300,
+  "code_files": 1092,
+  "code_lines": 160816
  },
  "version": "1.3.2",
- "facts_hash": "31cde2406e217246",
+ "facts_hash": "135c25efcedf4ef7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -257,7 +257,7 @@
    ".ts": 431,
    ".tsx": 313,
    ".sql": 312,
-   ".mjs": 23,
+   ".mjs": 24,
    ".py": 7,
    ".js": 4,
    ".cjs": 1
@@ -34665,7 +34665,7 @@
   {
    "module": "e2e",
    "files": 20,
-   "lines": 2372,
+   "lines": 2385,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -34732,8 +34732,8 @@
   },
   {
    "module": "scripts",
-   "files": 56,
-   "lines": 18103,
+   "files": 57,
+   "lines": 18139,
    "tables": [
     "a",
     "contacts",
@@ -34846,6 +34846,7 @@
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-mcp-bundle.mjs",
     "scripts/ci/gerar-org-scoped-fixture.mjs",
     "scripts/ci/lint-ratchet.mjs",
     "scripts/ci/lint-ratchet.unit.mjs",
@@ -55894,7 +55895,7 @@
    },
    {
     "file": "e2e/navigation.spec.ts",
-    "name": "navigates to Analytics and shows charts"
+    "name": "Analytics mostra o aviso de demonstração (sem dado de exemplo)"
    },
    {
     "file": "e2e/navigation.spec.ts",
@@ -55902,11 +55903,11 @@
    },
    {
     "file": "e2e/navigation.spec.ts",
-    "name": "navigates to Agente IA and shows chat"
+    "name": "Agente IA mostra o aviso de demonstração (sem dado de exemplo)"
    },
    {
     "file": "e2e/navigation.spec.ts",
-    "name": "navigates to Configurações and shows settings"
+    "name": "Configurações mostra o aviso de demonstração (sem dado de exemplo)"
    },
    {
     "file": "e2e/navigation.spec.ts",
@@ -55918,7 +55919,7 @@
    },
    {
     "file": "e2e/navigation.spec.ts",
-    "name": "navigates through all views sequentially without errors"
+    "name": "navega em sequência pelas views com dado de demonstração"
    },
    {
     "file": "e2e/navigation.spec.ts",
@@ -83978,7 +83979,7 @@
   },
   "e2e/lusha-smoke.spec.ts": {
    "path": "e2e/lusha-smoke.spec.ts",
-   "lines": 28,
+   "lines": 32,
    "is_test": true,
    "tests": [
     "Lusha Intelligence — smoke",
@@ -84015,7 +84016,7 @@
   },
   "e2e/navigation.spec.ts": {
    "path": "e2e/navigation.spec.ts",
-   "lines": 342,
+   "lines": 351,
    "is_test": true,
    "rule_comments": [
     "testável em modo demo — cobrimos aqui apenas o gate, que é o",
@@ -84025,17 +84026,15 @@
     "await expect(breadcrumb.getByText(\"Automação\")).toBeVisible({ timeout: 5000 });",
     "await expect(breadcrumb.getByText(\"Prospecção\")).toBeVisible({ timeout: 5000 });",
     "await expect(page.getByPlaceholder(/Digite|Search|Buscar/i).first()).toBeVisible({ timeout: 3000 });",
-    "await expect(page.getByText(\"Agente IA\").first()).toBeVisible({ timeout: 5000 });",
-    "await expect(page.getByText(\"Analytics & Relatórios\")).toBeVisible({ timeout: 5000 });",
     "await expect(page.getByText(\"Campanhas de Outreach\")).toBeVisible({ timeout: 5000 });",
     "await expect(page.getByText(\"Configurações\").first()).toBeVisible({ timeout: 3000 });",
     "await expect(page.getByText(\"Empresas Identificadas\")).toBeVisible({ timeout: 5000 });",
-    "await expect(page.getByText(\"Informações da Conta\")).toBeVisible({ timeout: 5000 });",
     "await expect(page.getByText(\"Perfil de Cliente Ideal\")).toBeVisible({ timeout: 5000 });",
     "await expect(page.getByText(\"Stakeholders\").first()).toBeVisible({ timeout: 5000 });",
     "await expect(page.getByText(\"Workflows de Automação\")).toBeVisible({ timeout: 5000 });",
-    "await expect(page.getByText(view.text).first()).toBeVisible({ timeout: 5000 });",
-    "await page.waitForSelector(\"text=Dashboard\", { timeout: 10000 });"
+    "await expect(page.getByText(view.text).first()).toBeVisible({ timeout: 15000 });",
+    "await page.waitForSelector(\"text=Dashboard\", { timeout: 10000 });",
+    "timeout: 15000,"
    ],
    "tests": [
     "Login Page",
@@ -84053,13 +84052,13 @@
     "shows all sidebar navigation items",
     "navigates to Empresas and shows table",
     "navigates to Workflows and shows list",
-    "navigates to Analytics and shows charts",
+    "Analytics mostra o aviso de demonstração (sem dado de exemplo)",
     "navigates to Campanhas and shows campaigns",
-    "navigates to Agente IA and shows chat",
-    "navigates to Configurações and shows settings",
+    "Agente IA mostra o aviso de demonstração (sem dado de exemplo)",
+    "Configurações mostra o aviso de demonstração (sem dado de exemplo)",
     "navigates to Configurar IPC",
     "navigates to Stakeholders",
-    "navigates through all views sequentially without errors",
+    "navega em sequência pelas views com dado de demonstração",
     "breadcrumbs update on navigation",
     "search bar is visible in header",
     "Demo Mode — Company Creation Flow",
@@ -85079,6 +85078,17 @@
     "* vigiado (AGENTS.md e cada docs/agentes/*.md que exista na base) continua existindo com >=50% do",
     "// com >= 50% do tamanho de la. CLAUDE.md fica de fora: e so `@AGENTS.md` por design."
    ]
+  },
+  "scripts/ci/check-mcp-bundle.mjs": {
+   "path": "scripts/ci/check-mcp-bundle.mjs",
+   "lines": 36,
+   "params": [
+    {
+     "name": "ARQ",
+     "value": "\"supabase/functions/mcp/index.ts\""
+    }
+   ],
+   "doc": "Etapa 279 do docs/qa/04-PLANO.md (achado G8-1). supabase/functions/mcp/index.ts e gerado pelo plugin do Vite a partir de src/lib/mcp/, mas e versionado -- logo pode ficar para tras das dependencias sem ninguem notar. Este script roda DEPOIS do build: se o arquivo gerado diferir do versionado, o CI f …"
   },
   "scripts/ci/gerar-org-scoped-fixture.mjs": {
    "path": "scripts/ci/gerar-org-scoped-fixture.mjs",
@@ -109558,10 +109568,29 @@
   }
  },
  "git": {
-  "sha": "0fcbfdb8f37350daac6ad81a2af1d58a7da6fa1f",
+  "sha": "48eb5270a2956487a853ffaf5990a9013c1aedd8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "48eb527",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "infra(ci): incorpora o trabalho de CI preso em 4 PRs e liga o e2e em toda PR (#374)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/db-migrations.yml",
+     ".github/workflows/edge-functions-deploy.yml",
+     ".github/workflows/edge-tests-daily.yml",
+     ".github/workflows/production-smoke.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "e2e/lusha-smoke.spec.ts",
+     "e2e/navigation.spec.ts",
+     "inventario/estado/edges.json",
+     "scripts/automation.config.json",
+     "scripts/ci/check-mcp-bundle.mjs"
+    ]
+   },
    {
     "sha": "0fcbfdb",
     "date": "2026-12-02",
@@ -109972,22 +110001,12 @@
      "src/lib/__tests__/safe-next-path.test.ts",
      "src/lib/safe-next-path.ts"
     ]
-   },
-   {
-    "sha": "ad331c3",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: gera o inventario de edges tambem no Windows (etapa 297) (#337)",
-    "files": [
-     "inventario/estado/edges.json",
-     "scripts/inventario/gerar-repo.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    10
+    11
    ],
    [
     "src/pages/Index.tsx",
@@ -109996,6 +110015,10 @@
    [
     "package-lock.json",
     3
+   ],
+   [
+    "scripts/automation.config.json",
+    2
    ],
    [
     "AGENTS.md",
@@ -110030,39 +110053,35 @@
     2
    ],
    [
-    "docs/ESTADO_ATUAL.md",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "docs/agentes/banco.md",
+    ".github/workflows/db-migrations.yml",
     1
    ],
    [
-    "docs/agentes/github-ci.md",
+    ".github/workflows/edge-functions-deploy.yml",
     1
    ],
    [
-    "docs/agentes/lovable-deploy.md",
+    ".github/workflows/edge-tests-daily.yml",
     1
    ],
    [
-    "docs/agentes/volta-atras.md",
+    ".github/workflows/production-smoke.yml",
     1
    ],
    [
-    "docs/auditoria-planejado/00-RESUMO.md",
+    "e2e/lusha-smoke.spec.ts",
     1
    ],
    [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "e2e/navigation.spec.ts",
     1
    ],
    [
-    "docs/auditoria-planejado/02-gaps-enterprise.md",
-    1
-   ],
-   [
-    "docs/auditoria-planejado/03-qa-plano-001-147.md",
+    "inventario/estado/edges.json",
     1
    ]
   ]

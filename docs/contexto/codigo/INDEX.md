@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0fcbfdb8f37350daac6ad81a2af1d58a7da6fa1f` (2026-12-02T08:37:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `48eb5270a2956487a853ffaf5990a9013c1aedd8` (2026-12-02T08:58:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (744), SQL (312), Markdown (98), JSON (38), JavaScript (25), Shell (21), YAML (13), Python (7)
+- linguagens: TypeScript (744), SQL (312), Markdown (98), JSON (38), JavaScript (26), Shell (21), YAML (13), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1278 |
-| arquivos_codigo | 775 |
-| linhas_codigo | 134687 |
+| arquivos_total | 1279 |
+| arquivos_codigo | 776 |
+| linhas_codigo | 134736 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 48 |
 | testes | 191 |
 | workflows | 11 |
-| scripts | 64 |
+| scripts | 65 |
 | docs_md | 98 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (__tests__) (142), e2e/ (20), co-localizado (*.test) (17)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/sql (6), scripts/maintenance (4), scripts/ci (3)
+- scripts: scripts/sql (6), scripts/ci (4), scripts/maintenance (4)
 - docs: docs (21), (raiz) (5)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (77%)","edge_functions":"kebab-case (95%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -265,27 +265,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8543 nós · 18392 arestas · 784 comunidades · grafo do commit `0fcbfdb8`
-- comunidades maiores: lucide-react (175), @tanstack/react-query (173), react (170), LushaIntelligenceView.tsx (116), snapshot.py (101), cn (101), vitest (91), withOrg.ts (84), badge.tsx (80), gerar.mjs (80), useDemo (67), RLSDiscoveryView.tsx (66)
+- 8544 nós · 18394 arestas · 763 comunidades · grafo do commit `48eb5270`
+- comunidades maiores: lucide-react (203), react (186), @tanstack/react-query (124), Badge (124), cn (115), snapshot.py (101), NotificationsPanel.tsx (100), useActiveOrganization (98), withOrg.ts (85), gerar.mjs (80), Itens IMPLEMENTADO (prova de cobertura) (79), DealsView.tsx (78)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (62)
+- docs/qa/05-PROGRESSO.md (63)
 - package.json (24)
 - package-lock.json (23)
-- scripts/automation.config.json (13)
+- scripts/automation.config.json (14)
 - docs/GAPS-ENTERPRISE.md (12)
 - supabase/config.toml (12)
 - src/integrations/supabase/types.ts (11)
 - src/pages/Monitoring.tsx (11)
+- .github/workflows/db-migrations.yml (10)
 - AGENTS.md (10)
 - supabase/functions/gmaps-proxy/index.ts (10)
 - supabase/functions/public-api/index.ts (10)
-- .github/workflows/db-migrations.yml (9)
+- .github/workflows/ci.yml (8)
 - src/integrations/supabase/withOrg.ts (8)
 - supabase/functions/campaign-dispatch/index.ts (8)
-- .github/workflows/ci.yml (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -386,6 +386,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-02 `48eb527` infra(ci): incorpora o trabalho de CI preso em 4 PRs e liga o e2e em toda PR (#374)
 - 2026-12-02 `0fcbfdb` docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)
 - 2026-12-02 `fabfd8b` fix(seguranca/banco): incorpora 35 commits pendentes de 18 branches (#373)
 - 2026-12-02 `453dedd` chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)
@@ -400,7 +401,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `e480a3b` test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)
 - 2026-11-29 `5382c78` chore: registra etapas 247 e 248 no progresso (#354)
 - 2026-11-29 `63247c8` perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)
-- 2026-11-29 `d6e2f0f` perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

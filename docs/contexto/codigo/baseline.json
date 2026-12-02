@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0fcbfdb8f37350daac6ad81a2af1d58a7da6fa1f",
+  "commit": "48eb5270a2956487a853ffaf5990a9013c1aedd8",
   "branch": "main",
-  "data_commit": "2026-12-02T08:37:03-03:00",
+  "data_commit": "2026-12-02T08:58:34-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "48eb527",
+    "data": "2026-12-02",
+    "assunto": "infra(ci): incorpora o trabalho de CI preso em 4 PRs e liga o e2e em toda PR (#374)"
+   },
    {
     "sha": "0fcbfdb",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "a8c7f03",
     "data": "2026-11-29",
     "assunto": "fix: botoes so com icone ganham rotulo acessivel (etapa 256) (#343)"
-   },
-   {
-    "sha": "375cc26",
-    "data": "2026-11-29",
-    "assunto": "docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)"
    }
   ],
-  "arquivos_mudados_7d": 389,
+  "arquivos_mudados_7d": 390,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "scripts/automation.config.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -188,18 +188,18 @@
     "mudancas": 11
    },
    {
-    "pasta": "AGENTS.md",
+    "pasta": ".github/workflows/db-migrations.yml",
     "mudancas": 10
    },
    {
-    "pasta": "supabase/functions/public-api",
+    "pasta": "AGENTS.md",
     "mudancas": 10
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "arquivo": "package.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/GAPS-ENTERPRISE.md",
@@ -230,6 +230,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 10
+   },
+   {
     "arquivo": "AGENTS.md",
     "mudancas": 10
    },
@@ -242,8 +246,8 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 9
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -254,7 +258,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": ".github/workflows/edge-tests-daily.yml",
     "mudancas": 7
    },
    {
@@ -270,7 +274,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/edge-tests-daily.yml",
+    "arquivo": "inventario/estado/edges.json",
     "mudancas": 6
    },
    {
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/components/lux/WorkflowsView.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useDeals.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 263
+    "commits": 264
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1278,
-  "arquivos_codigo": 775,
-  "linhas_codigo": 134687,
+  "arquivos_total": 1279,
+  "arquivos_codigo": 776,
+  "linhas_codigo": 134736,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -326,7 +326,7 @@
   "cron_jobs": 48,
   "testes": 191,
   "workflows": 11,
-  "scripts": 64,
+  "scripts": 65,
   "docs_md": 98
  },
  "por_pasta": {
@@ -380,7 +380,7 @@
   },
   "e2e/lusha-smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 28
+   "linhas": 32
   },
   "e2e/mobile-screens.spec.ts": {
    "arquivos": 1,
@@ -392,7 +392,7 @@
   },
   "e2e/navigation.spec.ts": {
    "arquivos": 1,
-   "linhas": 342
+   "linhas": 351
   },
   "e2e/oracle-decisor-flow.spec.ts": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 698
   },
   "scripts/ci": {
-   "arquivos": 4,
-   "linhas": 1661
+   "arquivos": 5,
+   "linhas": 1697
   },
   "scripts/closed-at-levantamento.py": {
    "arquivos": 1,
@@ -727,7 +727,7 @@
  ],
  "qualidade": {
   "any": 24,
-  "console_log": 93,
+  "console_log": 94,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 6,
