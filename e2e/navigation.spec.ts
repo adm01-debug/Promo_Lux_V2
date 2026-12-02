@@ -127,15 +127,17 @@ test.describe("Demo Mode — Navigation", () => {
     await expect(page.getByText("Novo Workflow")).toHaveCount(0);
   });
 
-  test("navigates to Analytics and shows charts", async ({ page }) => {
-    // .first(): "Analytics" tambem aparece no card do dashboard, e sem isso o
-    // locator resolve mais de um botao.
+  // Analytics, Agente IA e Configurações estão em DEMO_UNSUPPORTED_VIEWS
+  // (src/lib/demoViews.ts): na demonstração o produto troca o conteúdo pelo
+  // aviso de DemoNotice de propósito, porque não há dado de exemplo para elas.
+  // O teste cobra esse comportamento real, não o conteúdo da sessão logada.
+  // 15s porque cada view é React.lazy e o primeiro import, no vite dev,
+  // transforma o grafo do módulo sob demanda.
+  test("Analytics mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
     await page.getByRole("button", { name: /Analytics/ }).first().click();
-    await expect(page.getByText("Analytics & Relatórios").first()).toBeVisible({ timeout: 5000 });
-    // A view virou abas (Conversao & ROI, Metas, Ranking, NPS & CSAT,
-    // Relatorios Agendados); os titulos fixos antigos nao existem mais.
-    await expect(page.getByRole("tab", { name: /Conversão & ROI/ })).toBeVisible();
-    await expect(page.getByRole("tab", { name: /Metas/ })).toBeVisible();
+    await expect(page.getByText(/não está disponível na demonstração/).first()).toBeVisible({
+      timeout: 15000,
+    });
   });
 
   test("navigates to Campanhas and shows campaigns", async ({ page }) => {
@@ -146,20 +148,18 @@ test.describe("Demo Mode — Navigation", () => {
     await expect(page.getByText("Nova Campanha")).toHaveCount(0);
   });
 
-  test("navigates to Agente IA and shows chat", async ({ page }) => {
+  test("Agente IA mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
     await page.getByRole("button", { name: /Agente IA/ }).first().click();
-    // getByText("Agente IA") casaria o botao da propria sidebar; o badge
-    // "Online" so existe no cabecalho da view, entao ele e a ancora certa.
-    await expect(page.getByRole("heading", { name: /Agente IA/ }).first()).toBeVisible({ timeout: 5000 });
-    await expect(page.getByText("Online").first()).toBeVisible();
-    // O campo de envio fica desabilitado sem sessao real, mas continua montado.
-    await expect(page.getByPlaceholder(/Pergunte sobre/).first()).toBeVisible();
+    await expect(page.getByText(/não está disponível na demonstração/).first()).toBeVisible({
+      timeout: 15000,
+    });
   });
 
-  test("navigates to Configurações and shows settings", async ({ page }) => {
+  test("Configurações mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
     await page.getByRole("button", { name: /Configurações/ }).first().click();
-    await expect(page.getByText("Informações da Conta").first()).toBeVisible({ timeout: 5000 });
-    await expect(page.getByText("Notificações").first()).toBeVisible();
+    await expect(page.getByText(/não está disponível na demonstração/).first()).toBeVisible({
+      timeout: 15000,
+    });
   });
 
   test("navigates to Configurar IPC", async ({ page }) => {
@@ -175,20 +175,21 @@ test.describe("Demo Mode — Navigation", () => {
     await expect(page.getByText("Stakeholders").first()).toBeVisible({ timeout: 5000 });
   });
 
-  test("navigates through all views sequentially without errors", async ({ page }) => {
-    const views = [
+  test("navega em sequência pelas views com dado de demonstração", async ({ page }) => {
+    // Só as views que têm dado de exemplo. As de fora estão em
+    // DEMO_UNSUPPORTED_VIEWS e mostram o aviso, já coberto nos casos acima.
+    const views: { button: RegExp; text: string | RegExp }[] = [
       { button: /Empresas/, text: "Empresas Identificadas" },
       { button: /Workflows/, text: "Workflows de Automação" },
-      { button: /Analytics/, text: "Analytics & Relatórios" },
       { button: /Campanhas/, text: "Campanhas de Outreach" },
-      { button: /Agente IA/, text: "Agente IA" },
-      { button: /Configurações/, text: "Informações da Conta" },
+      { button: /Sinais de Intenção/, text: /Sinais de Intenção/ },
+      { button: /Stakeholders/, text: /Stakeholders/ },
       { button: /Dashboard/, text: "Modo Demonstração" },
     ];
 
     for (const view of views) {
       await page.getByRole("button", { name: view.button }).first().click();
-      await expect(page.getByText(view.text).first()).toBeVisible({ timeout: 5000 });
+      await expect(page.getByText(view.text).first()).toBeVisible({ timeout: 15000 });
     }
   });
 
