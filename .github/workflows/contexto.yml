@@ -252,6 +252,14 @@ jobs:
           echo "### Levantamento das colunas de situacao (etapa 109)"
           python3 -m pip install --quiet psycopg2-binary >/dev/null 2>&1 || true
           python3 scripts/status-levantamento-109.py || echo "::warning::levantamento da etapa 109 falhou"
+
+      - name: Levantamento da etapa 101 (negocios fechados sem data)
+        # Somente leitura: conta os negocios em etapa ganho/perda com closed_at vazio
+        # para dimensionar o backfill antes de qualquer migration.
+        if: env.SNAPSHOT_SKIPPED != '1'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: python3 scripts/closed-at-levantamento.py
       - name: Guard — nenhum segredo na saída
         if: env.SNAPSHOT_SKIPPED != '1'
         run: |

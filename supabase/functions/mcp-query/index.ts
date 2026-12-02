@@ -1,20 +1,50 @@
 /**
  * mcp-query — Gateway MCP para SUPABASE PROMO LUX V2
  * Suporta: sql, sql_b64, admin (storage/auth proxy)
- * Autenticação: x-mcp-secret header
- * Deploy: supabase functions deploy mcp-query --project-ref pttzwlbidamibjssqiqb --no-verify-jwt
+ *
+ * Autenticacao (etapas 026/027, achado G11-1):
+ *   - humano: JWT de sessao + papel 'admin' em organization_members
+ *   - automacao: isCronAuthorized (credencial de servico, tempo constante)
+ *   - x-mcp-secret sobrevive como camada ADICIONAL, nunca como unica
+ *
+ * Antes disso o header x-mcp-secret era o unico portao: texto fixo, sem
+ * expiracao e sem vinculo com usuario, que ao vazar entregava SQL livre com a
+ * chave mestra do banco.
+ *
+ * Somente leitura: so passa comando iniciado por SELECT / WITH ... SELECT /
+ * EXPLAIN, e so uma instrucao. Lista de proibicoes (a anterior barrava apenas
+ * DROP/TRUNCATE/ALTER SYSTEM/RESET ALL) nao se sustenta -- comentario SQL e
+ * maiusculas derrubam qualquer regex negativa.
+ *
+ * Deploy: supabase functions deploy mcp-query --project-ref pttzwlbidamibjssqiqb
  */
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { isCronAuthorized, timingSafeEqual } from "../_shared/cron-auth.ts";
 
 const SECRET = Deno.env.get("MCP_SECRET");
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "x-mcp-secret, content-type",
+  "Access-Control-Allow-Headers": "authorization, apikey, x-mcp-secret, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const DESTRUCTIVE = /\b(DROP|TRUNCATE|ALTER\s+SYSTEM|RESET\s+ALL)\b/i;
-const IS_SELECT   = /^\s*(SELECT|WITH)\b/i;
+/**
+ * Rotas do modo admin. Cada item exige metodo + caminho exatos.
+ * `[id]` aceita uuid ou slug; nada fora daqui passa.
+ */
+const ADMIN_ROUTES: { method: string; re: RegExp }[] = [
+  // Storage: listar buckets e metadados de objeto (leitura do painel)
+  { method: "GET", re: /^storage\/v1\/bucket$/ },
+  { method: "GET", re: /^storage\/v1\/object\/info\/[A-Za-z0-9._/-]+$/ },
+  { method: "GET", re: /^storage\/v1\/object\/list\/[A-Za-z0-9._/-]+$/ },
+  { method: "POST", re: /^storage\/v1\/object\/list\/[A-Za-z0-9._/-]+$/ },
+  // Auth: apenas leitura do proprio usuario; a familia /admin/ do GoTrue
+  // (listar, criar, banir usuarios) fica de fora de proposito.
+  { method: "GET", re: /^auth\/v1\/user$/ },
+];
+
+const IS_READ_ONLY = /^\s*(SELECT|WITH|EXPLAIN)\b/i;const WRITE_KEYWORD = /\b(INSERT|UPDATE|DELETE|MERGE|TRUNCATE|DROP|ALTER|CREATE|GRANT|REVOKE|COPY|VACUUM|REINDEX|CALL|LISTEN|NOTIFY|LOCK)\b/i;
 
 function decodeB64(b64: string): string {
   const bin   = atob(b64);
@@ -30,12 +60,135 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
+/**
+ * Remove comentarios preservando strings, para que um DELETE escondido num
+ * comentario de bloco seja visto -- e para que um `--` dentro de string nao
+ * corte o resto da consulta.
+ */
+function stripComments(sql: string): string {
+  let out = "";
+  let i = 0;
+  while (i < sql.length) {
+    const c = sql[i];
+    if (c === "'") {
+      let j = i + 1;
+      while (j < sql.length) {
+        if (sql[j] === "'" && sql[j + 1] === "'") { j += 2; continue; }
+        if (sql[j] === "'") { j++; break; }
+        j++;
+      }
+      out += sql.slice(i, j);
+      i = j;
+    } else if (c === "-" && sql[i + 1] === "-") {
+      while (i < sql.length && sql[i] !== "\n") i++;
+    } else if (c === "/" && sql[i + 1] === "*") {
+      const end = sql.indexOf("*/", i + 2);
+      i = end < 0 ? sql.length : end + 2;
+      out += " ";
+    } else {
+      out += c;
+      i++;
+    }
+  }
+  return out;
+}
+
+/** true quando a consulta e de leitura e tem uma unica instrucao. */
+function isReadOnly(sql: string): boolean {
+  const limpo = stripComments(sql).trim();
+  if (!limpo) return false;
+  if (!IS_READ_ONLY.test(limpo)) return false;
+  // Palavra-chave dentro de string literal e dado, nao comando.
+  const semStrings = limpo.replace(/'(?:[^']|'')*'/g, "''");
+  if (WRITE_KEYWORD.test(semStrings)) return false;
+  // ponto e virgula so pode aparecer no final
+  const semFinal = limpo.replace(/;\s*$/, "");
+  if (semFinal.includes(";")) return false;
+  return true;
+}
+
+type Caller =
+  | { kind: "cron" }
+  | { kind: "admin"; userId: string }
+  | { kind: "denied"; status: number; reason: string };
+
+/**
+ * Portao de entrada. Aceita credencial de servico (cron) OU sessao com papel
+ * admin em alguma organizacao. O x-mcp-secret, quando configurado, e exigido
+ * em cima disso -- camada extra, nunca a unica.
+ */
+async function authorize(req: Request, supabaseUrl: string, anonKey: string, serviceKey: string): Promise<Caller> {
+  const secretHeader = req.headers.get("x-mcp-secret");
+  const secretOk = !SECRET || (!!secretHeader && timingSafeEqual(secretHeader, SECRET));
+
+  if (isCronAuthorized(req)) {
+    return secretOk ? { kind: "cron" } : { kind: "denied", status: 401, reason: "mcp_secret_invalid" };
+  }
+
+  const authHeader = req.headers.get("Authorization");
+  if (!authHeader?.startsWith("Bearer ")) {
+    return { kind: "denied", status: 401, reason: "missing_bearer_token" };
+  }
+
+  const authClient = createClient(supabaseUrl, anonKey, {
+    global: { headers: { Authorization: authHeader } },
+  });
+  const { data: claimsData, error: claimsErr } = await authClient.auth.getUser();
+  if (claimsErr || !claimsData?.user) {
+    return { kind: "denied", status: 401, reason: "invalid_jwt" };
+  }
+
+  const callerId = claimsData.user.id as string;
+  const adminClient = createClient(supabaseUrl, serviceKey);
+  const { data: adminRows } = await adminClient
+    .from("organization_members")
+    .select("id")
+    .eq("user_id", callerId)
+    .eq("role", "admin")
+    .limit(1);
+
+  if (!adminRows || adminRows.length === 0) {
+    await recordDenial(adminClient, { reason: "admin_role_required", actorId: callerId, req });
+    return { kind: "denied", status: 403, reason: "admin_role_required" };
+  }
+
+  if (!secretOk) {
+    return { kind: "denied", status: 401, reason: "mcp_secret_invalid" };
+  }
+
+  return { kind: "admin", userId: callerId };
+}
+
+async function recordDenial(
+  admin: SupabaseClient,
+  ctx: { reason: string; actorId?: string; caller?: string; req: Request },
+) {
+  try {
+    await admin.from("audit_logs").insert({
+      action: "create",
+      table_name: "__mcp_query_denied",
+      record_id: crypto.randomUUID(),
+      actor_id: ctx.actorId ?? null,
+      new_data: {
+        reason: ctx.reason,
+        caller: ctx.caller ?? null,
+        ip: ctx.req.headers.get("x-forwarded-for") ?? null,
+        user_agent: ctx.req.headers.get("user-agent") ?? null,
+        executed_at: new Date().toISOString(),
+      },
+    });
+  } catch {
+    // auditoria best-effort: nunca derruba o portao
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
-  if (!SECRET) return json({ error: "server_misconfigured" }, 500);
-  if (req.headers.get("x-mcp-secret") !== SECRET) return json({ error: "unauthorized" }, 401);
+  if (!Deno.env.get("SUPABASE_URL") || !Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || !Deno.env.get("SUPABASE_ANON_KEY")) {
+    return json({ error: "server_misconfigured" }, 500);
+  }
 
   let body: { sql?: string; sql_b64?: string; limit?: number; allow_all_rows?: boolean; admin?: { path: string; method?: string; body?: unknown } };
   try { body = await req.json(); }
@@ -43,16 +196,33 @@ Deno.serve(async (req) => {
 
   const url = Deno.env.get("SUPABASE_URL")!;
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  if (!url || !key) return json({ error: "server_misconfigured" }, 500);
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+
+  const caller = await authorize(req, url, anonKey, key);
+  if (caller.kind === "denied") {
+    return json({ error: "Unauthorized", reason: caller.reason }, caller.status);
+  }
 
   // ── Modo admin (proxy storage/auth) ─────────────────────────────────────────
+  // Etapa 028: lista explicita. O prefixo generico anterior repassava
+  // GET auth/v1/admin/users (base inteira de usuarios) e qualquer escrita, com a
+  // chave mestra. Nenhum codigo em src/ chama esta funcao; a lista e a minima
+  // que um painel de operacao precisa, nunca a familia /admin/ do GoTrue.
   if (body.admin) {
     const { path, method = "GET", body: adminBody } = body.admin;
-    if (!path || !/^(storage|auth)\/v1\//.test(path)) {
-      return json({ error: "admin.path deve começar com storage/v1/ ou auth/v1/" }, 400);
+    const verb = method.toUpperCase();
+    if (!path) return json({ error: "admin.path obrigatorio" }, 400);
+
+    const permitida = ADMIN_ROUTES.find((r) => r.method === verb && r.re.test(path));
+    if (!permitida) {
+      return json(
+        { error: "admin.path fora da lista permitida", method: verb, path },
+        403,
+      );
     }
+
     const res = await fetch(`${url}/${path}`, {
-      method: method.toUpperCase(),
+      method: verb,
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${key}`,
@@ -73,24 +243,32 @@ Deno.serve(async (req) => {
   }
   sql = sql.trim();
   if (!sql) return json({ error: "empty sql" }, 400);
-  if (DESTRUCTIVE.test(sql)) return json({ error: "Query destrutiva bloqueada (DROP/TRUNCATE/ALTER SYSTEM)" }, 400);
+  if (!isReadOnly(sql)) {
+    const adminClient = createClient(url, key);
+    await recordDenial(adminClient, { reason: "escrita_bloqueada", caller: sql.slice(0, 200), req });
+    return json(
+      { error: "Somente leitura: aceito apenas SELECT, WITH ... SELECT ou EXPLAIN, em uma unica instrucao" },
+      400,
+    );
+  }
 
   const limit   = Number(body.limit) || 100;
-  const finalSql = IS_SELECT.test(sql) && !/\blimit\b/i.test(sql) ? `${sql} LIMIT ${limit}` : sql;
+  const finalSql = IS_READ_ONLY.test(sql) && !/\blimit\b/i.test(sql) ? `${sql} LIMIT ${limit}` : sql;
 
-  const res = await fetch(`${url}/rest/v1/rpc/exec_sql`, {
+  // Etapa 029: run_readonly_query substitui exec_sql, que foi removida do banco.
+  const res = await fetch(`${url}/rest/v1/rpc/run_readonly_query`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${key}`,
       "apikey": key,
     },
-    body: JSON.stringify({ query: finalSql }),
+    body: JSON.stringify({ query: finalSql, max_rows: limit }),
   });
 
   const data = await res.json().catch(() => null);
   if (!res.ok) return json({ error: data ?? { http: res.status } }, res.status);
 
-  const rows = Array.isArray(data) ? data : [data];
+  const rows = Array.isArray(data) ? data : (Array.isArray(data?.rows) ? data.rows : [data]);
   return json({ rows, count: rows.length });
 });

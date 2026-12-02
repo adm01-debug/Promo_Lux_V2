@@ -32,11 +32,18 @@ export function ReaperHistoryPanel() {
   const kpis = useMemo(() => {
     if (!runs?.length) return { totalRequeued: 0, totalDead: 0, avgDuration: 0, runsCount: 0 };
     const totalRequeued = runs.reduce(
-      (s, r) => s + r.instagram_requeued + r.scrape_requeued + r.web_requeued,
+      (s, r) =>
+        s +
+        r.instagram_requeued +
+        r.scrape_requeued +
+        r.web_requeued +
+        (r.webhook_requeued ?? 0) +
+        (r.cnpj_requeued ?? 0) +
+        (r.bitrix_requeued ?? 0),
       0,
     );
     const totalDead = runs.reduce(
-      (s, r) => s + r.instagram_dead + r.scrape_dead + r.web_dead,
+      (s, r) => s + r.instagram_dead + r.scrape_dead + r.web_dead + (r.webhook_failed ?? 0),
       0,
     );
     const durations = runs.map((r) => r.duration_ms ?? 0).filter((d) => d > 0);
@@ -55,6 +62,8 @@ export function ReaperHistoryPanel() {
         instagram: r.instagram_requeued + r.instagram_dead,
         scrape: r.scrape_requeued + r.scrape_dead,
         web: r.web_requeued + r.web_dead,
+        integracoes:
+          (r.webhook_requeued ?? 0) + (r.webhook_failed ?? 0) + (r.cnpj_requeued ?? 0) + (r.bitrix_requeued ?? 0),
       }));
   }, [runs]);
 
@@ -152,6 +161,7 @@ export function ReaperHistoryPanel() {
                   <Line type="monotone" dataKey="instagram" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
                   <Line type="monotone" dataKey="scrape" stroke="hsl(var(--warning))" strokeWidth={2} dot={false} />
                   <Line type="monotone" dataKey="web" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="integracoes" stroke="hsl(var(--muted-foreground))" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -172,7 +182,15 @@ export function ReaperHistoryPanel() {
               <QueueBox name="Instagram" requeued={lastRun.instagram_requeued} dead={lastRun.instagram_dead} />
               <QueueBox name="Scrape (legado)" requeued={lastRun.scrape_requeued} dead={lastRun.scrape_dead} />
               <QueueBox name="Web scrape" requeued={lastRun.web_requeued} dead={lastRun.web_dead} />
+              <QueueBox name="Webhooks" requeued={lastRun.webhook_requeued ?? 0} dead={lastRun.webhook_failed ?? 0} />
+              <QueueBox name="Enriquecimento CNPJ" requeued={lastRun.cnpj_requeued ?? 0} dead={0} />
+              <QueueBox name="Envio ao Bitrix" requeued={lastRun.bitrix_requeued ?? 0} dead={0} />
             </div>
+            <p className="mt-3 text-xs text-muted-foreground">
+              Webhooks: entrega em "enviando" há mais de 20 min volta para nova tentativa; acima do
+              limite de tentativas vai para falha definitiva. CNPJ e Bitrix voltam para a fila após
+              30 min sem conclusão.
+            </p>
           </CardContent>
         </Card>
       )}
@@ -190,6 +208,7 @@ export function ReaperHistoryPanel() {
                   <th className="text-right">IG (req/dead)</th>
                   <th className="text-right">Scrape</th>
                   <th className="text-right">Web</th>
+                  <th className="text-right">Integrações</th>
                   <th className="text-right">ms</th>
                 </tr>
               </thead>
@@ -200,12 +219,16 @@ export function ReaperHistoryPanel() {
                     <td className="text-right font-mono">{r.instagram_requeued}/{r.instagram_dead}</td>
                     <td className="text-right font-mono">{r.scrape_requeued}/{r.scrape_dead}</td>
                     <td className="text-right font-mono">{r.web_requeued}/{r.web_dead}</td>
+                    <td className="text-right font-mono">
+                      {(r.webhook_requeued ?? 0) + (r.cnpj_requeued ?? 0) + (r.bitrix_requeued ?? 0)}/
+                      {r.webhook_failed ?? 0}
+                    </td>
                     <td className="text-right font-mono text-muted-foreground">{r.duration_ms ?? "—"}</td>
                   </tr>
                 ))}
                 {!runs?.length && !isLoading && (
                   <tr>
-                    <td colSpan={5} className="text-center py-6 text-muted-foreground">
+                    <td colSpan={6} className="text-center py-6 text-muted-foreground">
                       Nenhuma execução registrada ainda. O cron roda a cada minuto.
                     </td>
                   </tr>

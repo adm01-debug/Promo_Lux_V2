@@ -3,6 +3,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DEMO_PERFORMANCE } from "@/lib/demoData";
+import { isQualifiedScore } from "@/components/lux/company-filters-utils";
 
 interface DayPerformance {
   day: string;
@@ -49,7 +50,7 @@ export function useWeeklyPerformance() {
             const entry = dayMap.get(key);
             if (entry) {
               entry.raspadas++;
-              if ((c.ipc_score ?? 0) >= 60) entry.qualificadas++;
+              if (isQualifiedScore(c.ipc_score)) entry.qualificadas++;
             }
           });
 

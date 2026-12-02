@@ -5,6 +5,7 @@ import { ptBR } from "date-fns/locale";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { isQualifiedScore } from "@/components/lux/company-filters-utils";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { AutomationStageBadge } from "./AutomationStageBadge";
 import { stageStatus, type CompanyAutomationRow } from "@/hooks/useAutomationsMonitor";
@@ -66,7 +67,7 @@ export function CompanyAutomationTable({ companies }: { companies: CompanyAutoma
                     </td>
                     <td className="px-4 py-2.5">
                       {c.ipc_score != null ? (
-                        <Badge variant={c.ipc_score >= 75 ? "default" : "outline"}>{c.ipc_score}</Badge>
+                        <Badge variant={isQualifiedScore(c.ipc_score) ? "default" : "outline"}>{c.ipc_score}</Badge>
                       ) : (
                         <span className="text-muted-foreground">—</span>
                       )}

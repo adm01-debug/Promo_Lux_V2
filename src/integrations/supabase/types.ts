@@ -719,6 +719,7 @@ export type Database = {
         Row: {
           campaign_id: string
           created_at: string
+          delivery_status: string | null
           email_account_id: string | null
           id: string
           organization_id: string
@@ -726,6 +727,8 @@ export type Database = {
           provider_message_id: string | null
           recipient_id: string
           rfc822_message_id: string | null
+          send_error: string | null
+          sending_started_at: string | null
           sent_at: string
           step_index: number
           subject: string | null
@@ -735,6 +738,7 @@ export type Database = {
         Insert: {
           campaign_id: string
           created_at?: string
+          delivery_status?: string | null
           email_account_id?: string | null
           id?: string
           organization_id?: string
@@ -742,6 +746,8 @@ export type Database = {
           provider_message_id?: string | null
           recipient_id: string
           rfc822_message_id?: string | null
+          send_error?: string | null
+          sending_started_at?: string | null
           sent_at?: string
           step_index?: number
           subject?: string | null
@@ -751,6 +757,7 @@ export type Database = {
         Update: {
           campaign_id?: string
           created_at?: string
+          delivery_status?: string | null
           email_account_id?: string | null
           id?: string
           organization_id?: string
@@ -758,6 +765,8 @@ export type Database = {
           provider_message_id?: string | null
           recipient_id?: string
           rfc822_message_id?: string | null
+          send_error?: string | null
+          sending_started_at?: string | null
           sent_at?: string
           step_index?: number
           subject?: string | null
@@ -4230,6 +4239,8 @@ export type Database = {
       }
       qa_reaper_runs: {
         Row: {
+          bitrix_requeued: number
+          cnpj_requeued: number
           duration_ms: number | null
           id: string
           instagram_dead: number
@@ -4240,8 +4251,12 @@ export type Database = {
           stale_after_seconds: number
           web_dead: number
           web_requeued: number
+          webhook_failed: number
+          webhook_requeued: number
         }
         Insert: {
+          bitrix_requeued?: number
+          cnpj_requeued?: number
           duration_ms?: number | null
           id?: string
           instagram_dead?: number
@@ -4252,8 +4267,12 @@ export type Database = {
           stale_after_seconds: number
           web_dead?: number
           web_requeued?: number
+          webhook_failed?: number
+          webhook_requeued?: number
         }
         Update: {
+          bitrix_requeued?: number
+          cnpj_requeued?: number
           duration_ms?: number | null
           id?: string
           instagram_dead?: number
@@ -4264,6 +4283,8 @@ export type Database = {
           stale_after_seconds?: number
           web_dead?: number
           web_requeued?: number
+          webhook_failed?: number
+          webhook_requeued?: number
         }
         Relationships: []
       }
@@ -6133,6 +6154,19 @@ export type Database = {
         Args: { _lease_seconds?: number; _run_id: string; _worker_id: string }
         Returns: boolean
       }
+      is_places_api_new_enabled: { Args: never; Returns: boolean }
+      set_places_api_new_flag: {
+        Args: { _enabled: boolean }
+        Returns: {
+          config: Json | null
+          created_at: string
+          flag_key: string
+          id: string
+          is_enabled: boolean
+          organization_id: string | null
+          updated_at: string
+        }
+      }
       get_survey_by_token: { Args: { _token: string }; Returns: Json }
       submit_survey_response: {
         Args: {
@@ -6141,6 +6175,37 @@ export type Database = {
           _token: string
         }
         Returns: Json
+      }
+      dismiss_retry_advisory: {
+        Args: { _advisory_id: string }
+        Returns: {
+          applied_at: string | null
+          applied_by: string | null
+          applied_scope: string | null
+          candidate_dlq_rate: number
+          candidate_policy: Json
+          candidate_success_rate: number
+          confidence: number
+          created_at: string
+          current_policy: Json
+          dismissed_at: string | null
+          id: string
+          improvement_pp: number
+          notes: string | null
+          observed_success_rate: number
+          organization_id: string | null
+          previous_policy: Json | null
+          queue_kind: string
+          rolled_back_at: string | null
+          rolled_back_by: string | null
+          sample_size: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "retry_policy_advisories"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       duplicate_email_template: {
         Args: { _template_id: string; _name?: string | null }
@@ -7218,6 +7283,10 @@ export type Database = {
           _thread_id: string
         }
         Returns: string
+      }
+      record_org_violation: {
+        Args: { _expected_org: string | null; _payload: Json }
+        Returns: undefined
       }
       record_places_api_call: {
         Args: { _calls?: number; _organization_id: string; _tier: string }
