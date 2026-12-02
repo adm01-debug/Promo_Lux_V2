@@ -26,6 +26,8 @@ export interface MembershipAuditPage {
   hasMore: boolean;
   page: number;
   pageSize: number;
+  /** Total de eventos de quadro na organização (contagem exata do servidor). */
+  total: number;
 }
 
 /**
@@ -135,7 +137,8 @@ export function useMembershipAuditLog(orgId: string | null, limit = 25) {
 
 /**
  * Paginated version. Fetches one extra row beyond `pageSize` to detect `hasMore`
- * without an additional COUNT query. Uses `keepPreviousData` so navigating pages
+ * e pede a contagem exata (`count: "exact"`) no mesmo request, para a tela
+ * mostrar "exibindo X de Y". Uses `keepPreviousData` so navigating pages
  * doesn't blank the panel.
  */
 export function useMembershipAuditLogPaged(
@@ -150,9 +153,9 @@ export function useMembershipAuditLogPaged(
     queryFn: async (): Promise<MembershipAuditPage> => {
       const from = page * pageSize;
       const to = from + pageSize; // inclusive — fetches pageSize+1 rows for hasMore check
-      const { data, error } = await db
+      const { data, error, count } = await db
         .from("audit_logs")
-        .select("id, created_at, action, actor_id, old_data, new_data")
+        .select("id, created_at, action, actor_id, old_data, new_data", { count: "exact" })
         .eq("organization_id", orgId!)
         .eq("table_name", "organization_members")
         .order("created_at", { ascending: false })
@@ -162,6 +165,8 @@ export function useMembershipAuditLogPaged(
       const rows = data ?? [];
       const hasMore = rows.length > pageSize;
       const visible = hasMore ? rows.slice(0, pageSize) : rows;
+      // Sem `count` (provedor nao devolveu), cai para o que foi carregado.
+      const total = count ?? page * pageSize + visible.length;
 
       const entries: MembershipAuditEntry[] = visible.map(r => {
         const oldData = (r.old_data as Record<string, unknown> | null) ?? null;
@@ -213,7 +218,7 @@ export function useMembershipAuditLogPaged(
         }));
       }
 
-      return { entries: enriched, hasMore, page, pageSize };
+      return { entries: enriched, hasMore, page, pageSize, total };
     },
     refetchOnWindowFocus: false,
   });
