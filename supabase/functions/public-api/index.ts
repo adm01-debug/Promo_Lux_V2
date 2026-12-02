@@ -10,6 +10,11 @@
 //   POST   /deals                (write scope)
 //   GET    /stakeholders
 //   GET    /events?limit=&after=&table=&action=  (Zapier polling trigger)
+//
+// Gravacoes (POST/PATCH/DELETE) aceitam o cabecalho opcional `Idempotency-Key`:
+// o reenvio da MESMA requisicao com a MESMA chave devolve a resposta da
+// primeira vez (header `x-idempotency-hit: true`) em vez de criar um segundo
+// registro. Sem o cabecalho o comportamento e o de sempre.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import {
@@ -22,7 +27,7 @@ import { normalizeCnpj, validateCompanyPayload } from "../_shared/company-valida
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-api-key, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-api-key, x-client-info, apikey, content-type, idempotency-key",
   "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
 };
 
@@ -224,6 +229,10 @@ Deno.serve(async (req) => {
     resource: string | null;
   } = { api_key_id: null, api_key_prefix: null, organization_id: null, user_id: null, resource: null };
   let supabaseForLog: SupabaseApiClient | null = null;
+  // Reserva de Idempotency-Key ainda sem resposta gravada (etapa 165). Fica
+  // aqui fora para que uma excecao inesperada tambem a libere — senao a chave
+  // ficaria travada em "em andamento" para sempre.
+  let liberarReservaPendente: (() => Promise<void>) | null = null;
 
   const respond = async (body: unknown, status = 200, errorMessage?: string, extraHeaders: Record<string, string> = {}) => {
     const res = new Response(JSON.stringify(body), {
@@ -460,6 +469,107 @@ Deno.serve(async (req) => {
       return await respond({ error: "API key lacks 'write' scope" }, 403);
     }
 
+    // Etapa 165: chave de idempotencia nas gravacoes. Antes, o reenvio de uma
+    // requisicao (timeout do cliente, retry de integracao, duplo clique num
+    // Zapier) criava um segundo registro. A tabela `idempotency_keys` ja
+    // existia e ja era usada assim em `gmaps-proxy/index.ts:355-371,564-570`.
+    //
+    // Diferenca em relacao ao gmaps-proxy: aqui a chave e RESERVADA antes da
+    // gravacao (linha com `status_code = 0`) e so depois recebe a resposta.
+    // Com isso duas requisicoes simultaneas com a mesma chave nao gravam duas
+    // vezes: a segunda bate na unique (user_id, key) e leva 409.
+    const rotaDeGravacao = (req.method === "POST" && !id) ||
+      (req.method === "PATCH" && !!id) ||
+      (req.method === "DELETE" && !!id);
+    const idempotencyKey = isWrite && rotaDeGravacao ? req.headers.get("idempotency-key") : null;
+
+    const buscarReserva = async () => {
+      const { data } = await supabase
+        .from("idempotency_keys")
+        .select("response_body, status_code, created_at")
+        .eq("user_id", user_id)
+        .eq("key", idempotencyKey!)
+        .maybeSingle();
+      return data as { response_body: unknown; status_code: number; created_at: string } | null;
+    };
+
+    // Reserva liberada = o cliente pode tentar de novo com a MESMA chave
+    // (usada quando a gravacao nao aconteceu).
+    const liberarReserva = async () => {
+      if (!idempotencyKey) return;
+      liberarReservaPendente = null;
+      await supabase
+        .from("idempotency_keys")
+        .delete()
+        .eq("user_id", user_id)
+        .eq("key", idempotencyKey);
+    };
+
+    // Fecha uma gravacao: guarda a resposta na reserva (sucesso) ou libera a
+    // reserva (falha), e responde.
+    const respondGravacao = async (body: unknown, status: number, errorMessage?: string) => {
+      if (idempotencyKey) {
+        if (status >= 400) {
+          await liberarReserva();
+        } else {
+          liberarReservaPendente = null;
+          await supabase
+            .from("idempotency_keys")
+            .update({ response_body: body as Record<string, unknown>, status_code: status })
+            .eq("user_id", user_id)
+            .eq("key", idempotencyKey);
+        }
+      }
+      return await respond(body, status, errorMessage);
+    };
+
+    if (idempotencyKey) {
+      if (idempotencyKey.length > 255) {
+        return await respond({ error: "Idempotency-Key must be at most 255 characters" }, 400);
+      }
+      const { error: reservaErr } = await supabase
+        .from("idempotency_keys")
+        .insert({ user_id, key: idempotencyKey, response_body: {}, status_code: 0 });
+
+      if (reservaErr && reservaErr.code !== "23505") {
+        // Sem a reserva nao ha garantia nenhuma: gravar seria quebrar o
+        // contrato que o cliente pediu ao mandar a chave.
+        console.error("public-api: falha ao reservar Idempotency-Key", reservaErr);
+        return await respond(
+          { error: "Idempotency service unavailable. Retry shortly." },
+          503,
+          "idempotency_unavailable",
+          { "Retry-After": "5" },
+        );
+      }
+
+      if (reservaErr) {
+        const guardada = await buscarReserva();
+        if (!guardada) {
+          return await respond({ error: "Idempotency-Key already used" }, 409);
+        }
+        if (guardada.status_code === 0) {
+          // A primeira requisicao com esta chave ainda esta em curso — ou
+          // morreu no meio. Passados 5 minutos a reserva e considerada
+          // abandonada e liberada, para a chave nao travar para sempre; o
+          // proximo reenvio reserva de novo e grava.
+          const abandonada = Date.now() - new Date(guardada.created_at).getTime() > 5 * 60_000;
+          if (abandonada) await liberarReserva();
+          return await respond(
+            { error: "A request with this Idempotency-Key is still in progress" },
+            409,
+            undefined,
+            { "Retry-After": abandonada ? "0" : "2" },
+          );
+        }
+        return await respond(guardada.response_body, guardada.status_code, undefined, {
+          "x-idempotency-hit": "true",
+        });
+      }
+
+      liberarReservaPendente = liberarReserva;
+    }
+
     // GET list
     if (req.method === "GET" && !id) {
       const limit = Math.min(Number(url.searchParams.get("limit") ?? 50), 200);
@@ -498,27 +608,33 @@ Deno.serve(async (req) => {
     // POST create
     if (req.method === "POST" && !id) {
       const body = await req.json().catch(() => null);
-      if (!body || typeof body !== "object") return await respond({ error: "Invalid JSON body" }, 400);
+      if (!body || typeof body !== "object") return await respondGravacao({ error: "Invalid JSON body" }, 400);
       const errosPost = validatePayload(table, body as Record<string, unknown>);
-      if (errosPost.length > 0) return validationError(errosPost);
+      if (errosPost.length > 0) {
+        await liberarReserva();
+        return validationError(errosPost);
+      }
       const insert = { ...pickWritable(table, body as Record<string, unknown>), user_id };
       const { data, error } = await supabase.from(table).insert(insert).select().single();
-      if (error) return await respond({ error: error.message }, 400);
-      return await respond({ data }, 201);
+      if (error) return await respondGravacao({ error: error.message }, 400);
+      return await respondGravacao({ data }, 201);
     }
 
     // PATCH update
     if (req.method === "PATCH" && id) {
       const body = await req.json().catch(() => null);
-      if (!body || typeof body !== "object") return await respond({ error: "Invalid JSON body" }, 400);
+      if (!body || typeof body !== "object") return await respondGravacao({ error: "Invalid JSON body" }, 400);
       const errosPatch = validatePayload(table, body as Record<string, unknown>);
-      if (errosPatch.length > 0) return validationError(errosPatch);
+      if (errosPatch.length > 0) {
+        await liberarReserva();
+        return validationError(errosPatch);
+      }
       const patch = pickWritable(table, body as Record<string, unknown>);
       let updateQ = supabase.from(table).update(patch).eq("user_id", user_id).eq("id", id);
       if (SOFT_DELETE_TABLES.includes(table)) updateQ = updateQ.is("deleted_at", null);
       const { data, error } = await updateQ.select().single();
-      if (error) return await respond({ error: error.message }, 400);
-      return await respond({ data });
+      if (error) return await respondGravacao({ error: error.message }, 400);
+      return await respondGravacao({ data });
     }
 
     // DELETE
@@ -528,7 +644,7 @@ Deno.serve(async (req) => {
       // `withOrg` do front fazem. Sem a coluna nao ha lixeira, entao a rota e'
       // recusada em vez de apagar em definitivo.
       if (!SOFT_DELETE_TABLES.includes(table)) {
-        return await respond({ error: "Resource does not support deletion" }, 405);
+        return await respondGravacao({ error: "Resource does not support deletion" }, 405);
       }
       const { data, error } = await supabase
         .from(table)
@@ -538,13 +654,16 @@ Deno.serve(async (req) => {
         .is("deleted_at", null)
         .select("id")
         .maybeSingle();
-      if (error) return await respond({ error: error.message }, 400);
-      if (!data) return await respond({ error: "Not found" }, 404);
-      return await respond({ success: true });
+      if (error) return await respondGravacao({ error: error.message }, 400);
+      if (!data) return await respondGravacao({ error: "Not found" }, 404);
+      return await respondGravacao({ success: true });
     }
 
     return await respond({ error: "Method/route not supported" }, 405);
   } catch (e) {
+    if (liberarReservaPendente) {
+      try { await liberarReservaPendente(); } catch (_) { /* nunca engolir o erro original */ }
+    }
     const msg = e instanceof Error ? e.message : String(e);
     return await respond({ error: msg }, 500);
   }
