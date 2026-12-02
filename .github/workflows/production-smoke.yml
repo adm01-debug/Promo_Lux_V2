@@ -10,6 +10,17 @@ on:
   schedule:
     # 09:00 UTC = 06:00 America/Sao_Paulo (todos os dias)
     - cron: "0 9 * * *"
+  # Etapa 287 do docs/qa/04-PLANO.md (achado G22-2): o agendamento sozinho
+  # deixava um deploy quebrado às 10h passar o dia inteiro sem ninguém saber.
+  # O deploy do front NÃO é feito por workflow — é a Vercel que publica no merge
+  # em `main` —, então o gatilho tem de ser o evento de deploy, não o push.
+  # A Vercel cria Deployments do GitHub e manda deployment_status: medido em
+  # 2026-12-02, `environment` é "Production" para produção e "Preview" para PR
+  # (ex.: deployment 8225637678, criador `vercel[bot]`, ref 6f40fc31). O filtro
+  # do job abaixo é o que separa um do outro.
+  # Atenção: workflow disparado por deployment_status roda SEMPRE a versão do
+  # arquivo na branch default — este gatilho só passa a valer depois do merge.
+  deployment_status:
   workflow_dispatch:
 
 concurrency:
@@ -21,6 +32,13 @@ jobs:
     name: Verify production bundle markers
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Só roda para deploy de PRODUÇÃO concluído com sucesso. Sem este filtro,
+    # cada deploy de preview de cada PR (dezenas por dia) dispararia o smoke
+    # contra o domínio de produção — ruído puro.
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -75,3 +93,17 @@ jobs:
             fi
           done
           exit "$FAILED"
+
+  avisar-falha:
+    name: Avisar falha (etapa 286)
+    # O plano (etapa 287) pede explicitamente combinar com a 286: smoke de
+    # produção que falha em silêncio não serve para nada.
+    needs: smoke
+    if: ${{ failure() }}
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/avisar-falha.yml
+    with:
+      workflow: Production Smoke Test
+      titulo: "[producao] Smoke test de producao falhou"

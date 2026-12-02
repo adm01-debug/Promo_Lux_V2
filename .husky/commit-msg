@@ -1,0 +1,8 @@
+# Etapa 282 do docs/qa/04-PLANO.md (achado G23-3): o commitlint estava
+# instalado e configurado, mas nada o executava -- e `npx commitlint` ainda
+# falhava com "module is not defined in ES module scope" porque havia DUAS
+# configs (commitlint.config.cjs e .js) e o cosmiconfig carregava a `.js`
+# como ESM (package.json tem "type": "module"). A `.js` foi removida; este
+# hook so entrou depois de `npx commitlint` rodar limpo.
+# --no: nunca instalar pacote de rede no meio de um commit.
+npx --no -- commitlint --edit "$1"
