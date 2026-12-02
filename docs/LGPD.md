@@ -60,7 +60,7 @@ A plataforma LUX IA atende os titulares assim:
    - o atendimento substitui nome, e-mail, telefone, URLs e payloads crus por tokens irreversíveis
      derivados de SHA-256, preservando o histórico de negócio e a prova de auditoria que a lei exige
      manter (LGPD art. 16) — `supabase/migrations/20261122250000_dsar_lgpd.sql`,
-     `supabase/migrations/20261202081000_direito_eliminacao_conta.sql`.
+     `supabase/migrations/20261202084000_direito_eliminacao_conta.sql`.
 
    **O que este documento NÃO promete mais:** a versão anterior afirmava "remove permanentemente os dados
    (soft-delete por 30 dias, seguido de hard-delete)". Não existia nenhum botão, função ou rota de
@@ -86,7 +86,7 @@ A plataforma LUX IA atende os titulares assim:
   não sustentavam.
 - **MFA (autenticação em duas etapas)**: disponível a qualquer usuário em Configurações
   (`src/components/lux/settings/MFASetup.tsx`). A **obrigatoriedade para administradores** existe como
-  mecanismo desde a etapa 153 (`supabase/migrations/20261202082000_mfa_obrigatorio_administradores.sql`,
+  mecanismo desde a etapa 153 (`supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql`,
   `src/components/lux/auth/MfaEnrollmentGate.tsx`): com a política ligada, quem tem papel de
   administrador e não tem fator cadastrado é levado à tela de cadastro antes de usar o sistema.
   **A política entra DESLIGADA** e é ligada pelo dono com `select public.set_require_admin_mfa_flag(true);`
