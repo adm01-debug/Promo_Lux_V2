@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ee6add27a0cb4c7bcfa534b00807d88f709699cc",
+  "sha": "343e8865f2ce6fb1097aa283e8d2d9c6797849d9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 16:31 UTC",
+  "generated_at": "2026-12-02 18:25 UTC",
   "files_total": 1398,
   "code_files": 1183,
   "code_lines": 172171
@@ -116249,10 +116249,20 @@
   }
  },
  "git": {
-  "sha": "ee6add27a0cb4c7bcfa534b00807d88f709699cc",
+  "sha": "343e8865f2ce6fb1097aa283e8d2d9c6797849d9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "343e886",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): identifica o Supabase Branching como quem aplica migration em produção (#405)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/banco.md"
+    ]
+   },
    {
     "sha": "ee6add2",
     "date": "2026-12-02",
@@ -116845,16 +116855,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "3daae32",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: padroniza e trava o formato das mensagens de aviso de organizacao (#347)",
-    "files": [
-     "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
-     "src/lib/orgErrorHandler.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -116863,20 +116863,20 @@
     12
    ],
    [
+    "AGENTS.md",
+    4
+   ],
+   [
+    "docs/agentes/banco.md",
+    4
+   ],
+   [
     ".github/workflows/ci.yml",
     4
    ],
    [
     "package.json",
     4
-   ],
-   [
-    "AGENTS.md",
-    3
-   ],
-   [
-    "docs/agentes/banco.md",
-    3
    ],
    [
     "scripts/automation.config.json",

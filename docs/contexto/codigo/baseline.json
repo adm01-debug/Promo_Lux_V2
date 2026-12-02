@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee6add27a0cb4c7bcfa534b00807d88f709699cc",
+  "commit": "343e8865f2ce6fb1097aa283e8d2d9c6797849d9",
   "branch": "main",
-  "data_commit": "2026-12-02T13:10:21-03:00",
+  "data_commit": "2026-12-02T15:01:28-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "343e886",
+    "data": "2026-12-02",
+    "assunto": "docs(agentes): identifica o Supabase Branching como quem aplica migration em produção (#405)"
+   },
    {
     "sha": "ee6add2",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "63247c8",
     "data": "2026-11-29",
     "assunto": "perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)"
-   },
-   {
-    "sha": "d6e2f0f",
-    "data": "2026-11-29",
-    "assunto": "perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)"
    }
   ],
-  "arquivos_mudados_7d": 535,
+  "arquivos_mudados_7d": 533,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -184,16 +184,16 @@
     "mudancas": 13
    },
    {
+    "pasta": "AGENTS.md",
+    "mudancas": 12
+   },
+   {
     "pasta": "docs/GAPS-ENTERPRISE.md",
     "mudancas": 12
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 12
-   },
-   {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 11
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -222,6 +222,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "AGENTS.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/GAPS-ENTERPRISE.md",
     "mudancas": 12
    },
@@ -231,10 +235,6 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "AGENTS.md",
     "mudancas": 11
    },
    {
@@ -290,18 +290,18 @@
     "mudancas": 7
    },
    {
-    "arquivo": "inventario/estado/edges.json",
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 6
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "inventario/estado/edges.json",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 273
+    "commits": 274
    },
    {
     "autor": "dependabot[bot]",

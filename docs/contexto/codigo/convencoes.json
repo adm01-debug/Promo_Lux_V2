@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(agentes): identifica o Supabase Branching como quem aplica migration em produção (#405)",
    "docs: registra os 4 achados de hoje e corrige quem aplica migration em producao (#404)",
    "chore(automation): registra os 5 scripts que deixavam o doctor da automacao vermelho (#401)",
    "fix(seguranca): tira do papel anon a leitura de health_checks e a rpc dlq_health_metrics (#403)",
-   "fix(ci): roda o job e2e no Node 22 para a suite de garantias de acesso funcionar (#400)",
-   "docs(qa): reabre a etapa 041 e registra o achado do guarda de staging (#399)"
+   "fix(ci): roda o job e2e no Node 22 para a suite de garantias de acesso funcionar (#400)"
   ]
  },
  "pr_template": null,
