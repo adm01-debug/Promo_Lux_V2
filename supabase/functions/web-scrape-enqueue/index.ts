@@ -7,10 +7,18 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "https://esm.sh/zod@3.23.8";
+import {
+  checkFunctionRateLimit,
+  rateLimitResponseBody,
+} from "../_shared/org-function-rate-limit.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+// Etapa 232: teto por hora e por organizacao. Cada tarefa enfileirada aqui
+// vira raspagem paga no worker. Comecar folgado e apertar com o consumo real.
+const LIMITE_POR_HORA = 300;
 
 const BodySchema = z.object({
   url: z.string().url().refine((u) => u.startsWith("http://") || u.startsWith("https://"), {
@@ -100,6 +108,19 @@ Deno.serve(async (req) => {
     organizationId = (org as string | null) ?? (memberRow as { organization_id: string } | null)?.organization_id;
   }
   if (!organizationId) return json(403, { error: "no_organization" });
+
+  const recusa = await checkFunctionRateLimit(admin, {
+    functionName: "web-scrape-enqueue",
+    organizationId,
+    userId: user.id,
+    limitPerHour: LIMITE_POR_HORA,
+  });
+  if (recusa) {
+    return new Response(JSON.stringify(rateLimitResponseBody(recusa)), {
+      status: recusa.status,
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": recusa.retryAfter },
+    });
+  }
 
   const extractHash = body.extract_schema
     ? await sha256(JSON.stringify(body.extract_schema))
