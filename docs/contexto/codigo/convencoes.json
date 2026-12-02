@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(automation): registra os 5 scripts que deixavam o doctor da automacao vermelho (#401)",
    "fix(seguranca): tira do papel anon a leitura de health_checks e a rpc dlq_health_metrics (#403)",
    "fix(ci): roda o job e2e no Node 22 para a suite de garantias de acesso funcionar (#400)",
    "docs(qa): reabre a etapa 041 e registra o achado do guarda de staging (#399)",
-   "docs(qa): consolida o ledger — 286 de 300 etapas, e cria a linha da etapa 110 (#397)",
-   "feat: onda 3 — 22 etapas (CI cobrando de verdade, contratos de erro das edges, API publica por organizacao) (#394)"
+   "docs(qa): consolida o ledger — 286 de 300 etapas, e cria a linha da etapa 110 (#397)"
   ]
  },
  "pr_template": null,

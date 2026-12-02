@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33dcff6a2dc635305a1327d1179ca0fb045be858",
+  "commit": "d0ed82204d191b5bf5cf51cdd08ce60021b191b2",
   "branch": "main",
-  "data_commit": "2026-12-02T12:04:16-03:00",
+  "data_commit": "2026-12-02T12:21:10-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d0ed822",
+    "data": "2026-12-02",
+    "assunto": "chore(automation): registra os 5 scripts que deixavam o doctor da automacao vermelho (#401)"
+   },
    {
     "sha": "33dcff6",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "b096fe4",
     "data": "2026-11-29",
     "assunto": "perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)"
-   },
-   {
-    "sha": "d99fd6d",
-    "data": "2026-11-29",
-    "assunto": "chore: registra etapas 236 e 249 no progresso (#351)"
    }
   ],
-  "arquivos_mudados_7d": 538,
+  "arquivos_mudados_7d": 535,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "scripts/automation.config.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 271
+    "commits": 272
    },
    {
     "autor": "dependabot[bot]",

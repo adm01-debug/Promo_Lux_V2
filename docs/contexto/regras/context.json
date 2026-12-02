@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "33dcff6a2dc635305a1327d1179ca0fb045be858",
+  "sha": "d0ed82204d191b5bf5cf51cdd08ce60021b191b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 15:11 UTC",
+  "generated_at": "2026-12-02 15:53 UTC",
   "files_total": 1398,
   "code_files": 1183,
   "code_lines": 172171
@@ -116249,10 +116249,19 @@
   }
  },
  "git": {
-  "sha": "33dcff6a2dc635305a1327d1179ca0fb045be858",
+  "sha": "d0ed82204d191b5bf5cf51cdd08ce60021b191b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "d0ed822",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "chore(automation): registra os 5 scripts que deixavam o doctor da automacao vermelho (#401)",
+    "files": [
+     "scripts/automation.config.json"
+    ]
+   },
    {
     "sha": "33dcff6",
     "date": "2026-12-02",
@@ -116844,19 +116853,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "5d5e382",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: corrige violacoes WCAG reais achadas pelo axe (contraste e regiao rolavel) (#345)",
-    "files": [
-     "e2e/accessibility.spec.ts",
-     "playwright-fixture.ts",
-     "src/components/lux/ActivityFeed.tsx",
-     "src/components/lux/OrgErrorBanner.tsx",
-     "src/components/ui/toast.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -116871,6 +116867,10 @@
    [
     "package.json",
     4
+   ],
+   [
+    "scripts/automation.config.json",
+    3
    ],
    [
     "supabase/functions/gmaps-places-search/index.ts",
@@ -116934,10 +116934,6 @@
    ],
    [
     "supabase/functions/public-api/__tests__/idempotencia.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/qa-ingest-run/index.ts",
     2
    ]
   ]
