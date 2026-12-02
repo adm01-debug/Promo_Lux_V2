@@ -12,11 +12,16 @@ export function useVirtualCompanies(limit = 1000) {
     queryKey: ["companies-virtual", limit, activeOrgId],
     enabled: !!activeOrgId,
     queryFn: async () => {
-      // In a real 10/10 app, we'd use pagination or infinite query, 
+      // In a real 10/10 app, we'd use pagination or infinite query,
       // but for "large lists" with virtualization, 1000 is a good stress test.
+      // Etapa 237: só as colunas que `CompanyTable` desenha. `select("*")`
+      // trazia `raw_data`, `open_hours` e `popular_times` (blocos JSON do
+      // provedor, dezenas de kB por empresa) em até 1.000 linhas.
       const { data, error } = await db
         .from("companies")
-        .select("*")
+        .select(
+          "id, name, cnpj, sector, location, ipc_score, source, website, enriched, rating, review_count, thumbnail_url",
+        )
         .order("created_at", { ascending: false })
         .limit(limit);
         

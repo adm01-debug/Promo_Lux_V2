@@ -36,6 +36,7 @@
     "db:lint": "bash scripts/check-migrations.sh",
     "db:verify": "npm run db:lint && supabase db reset",
     "db:status": "supabase migration list --linked",
+    "db:tamanhos": "bash scripts/medir-tamanho-relacoes.sh",
     "db:plan": "supabase db push --dry-run --linked",
     "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
     "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
