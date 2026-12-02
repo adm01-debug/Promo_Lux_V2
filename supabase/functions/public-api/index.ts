@@ -464,6 +464,19 @@ Deno.serve(async (req) => {
     }
     const table = resource as AllowedTable;
 
+    // Etapa 128: a chave de API pertence a ORGANIZACAO
+    // (`api_keys.organization_id`, NOT NULL nesta base -- ver
+    // `20261126120000_quota_api_publica_por_organizacao.sql:13-14`), nao a uma
+    // pessoa. Filtrar por `user_id` mostrava ao integrador apenas o que o
+    // administrador dono da chave cadastrou: o que os operadores da mesma conta
+    // criaram simplesmente nao existia para a integracao, sem erro nenhum.
+    // `user_id` fica como caminho de reserva para a chave legada sem
+    // organizacao (o caminho historico de 4 round-trips le `organization_id`
+    // de `api_keys` e pode devolver nulo); sem ele uma chave assim deixaria de
+    // ver tudo de uma vez.
+    const escopoColuna = auth.organization_id ? "organization_id" : "user_id";
+    const escopoValor = auth.organization_id ?? user_id;
+
     const isWrite = ["POST", "PATCH", "DELETE"].includes(req.method);
     if (isWrite && !scopes.includes("write")) {
       return await respond({ error: "API key lacks 'write' scope" }, 403);
@@ -580,7 +593,7 @@ Deno.serve(async (req) => {
       let query = supabase
         .from(table)
         .select("*", { count: "exact" })
-        .eq("user_id", user_id);
+        .eq(escopoColuna, escopoValor);
 
       // O que esta na lixeira nao volta pela API, igual ao app (ADR-008).
       if (SOFT_DELETE_TABLES.includes(table)) query = query.is("deleted_at", null);
@@ -597,7 +610,7 @@ Deno.serve(async (req) => {
 
     // GET single
     if (req.method === "GET" && id) {
-      let single = supabase.from(table).select("*").eq("user_id", user_id).eq("id", id);
+      let single = supabase.from(table).select("*").eq(escopoColuna, escopoValor).eq("id", id);
       if (SOFT_DELETE_TABLES.includes(table)) single = single.is("deleted_at", null);
       const { data, error } = await single.maybeSingle();
       if (error) return await respond({ error: error.message }, 500);
@@ -614,7 +627,17 @@ Deno.serve(async (req) => {
         await liberarReserva();
         return validationError(errosPost);
       }
-      const insert = { ...pickWritable(table, body as Record<string, unknown>), user_id };
+      // `organization_id` e NOT NULL nas tres tabelas e o DEFAULT
+      // (`default_org_for_current_user()`) devolve NULL para a service_role,
+      // que nao tem `auth.uid()`. Sem gravar a coluna aqui o INSERT da API
+      // publica morria em "null value in column organization_id" -- e o
+      // registro criado nunca casaria com o filtro por organizacao acima.
+      // Mesmo motivo documentado em `gmaps-proxy/index.ts:238-242`.
+      const insert = {
+        ...pickWritable(table, body as Record<string, unknown>),
+        user_id,
+        ...(auth.organization_id ? { organization_id: auth.organization_id } : {}),
+      };
       const { data, error } = await supabase.from(table).insert(insert).select().single();
       if (error) return await respondGravacao({ error: error.message }, 400);
       return await respondGravacao({ data }, 201);
@@ -630,7 +653,7 @@ Deno.serve(async (req) => {
         return validationError(errosPatch);
       }
       const patch = pickWritable(table, body as Record<string, unknown>);
-      let updateQ = supabase.from(table).update(patch).eq("user_id", user_id).eq("id", id);
+      let updateQ = supabase.from(table).update(patch).eq(escopoColuna, escopoValor).eq("id", id);
       if (SOFT_DELETE_TABLES.includes(table)) updateQ = updateQ.is("deleted_at", null);
       const { data, error } = await updateQ.select().single();
       if (error) return await respondGravacao({ error: error.message }, 400);
@@ -649,7 +672,7 @@ Deno.serve(async (req) => {
       const { data, error } = await supabase
         .from(table)
         .update({ deleted_at: new Date().toISOString() })
-        .eq("user_id", user_id)
+        .eq(escopoColuna, escopoValor)
         .eq("id", id)
         .is("deleted_at", null)
         .select("id")
