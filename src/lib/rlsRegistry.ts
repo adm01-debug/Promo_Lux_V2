@@ -89,6 +89,9 @@ export const RLS_REGISTRY_EXEMPT: string[] = [
   "feature_flags",
   "health_checks",
   "idempotency_keys",
+  // Etapa 164: nonce do fluxo OAuth de e-mail. RLS ligada e policy nenhuma —
+  // so service_role (edge functions) acessa; nao e tabela multi-tenant.
+  "oauth_state_nonces",
   "partition_advisories",
   "partition_policies",
   "user_roles",

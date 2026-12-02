@@ -28,15 +28,46 @@ Deno.serve(async (req) => {
     // Parse state: userId.scopeType.orgId.nonce
     const stateParts = typeof state === "string" ? state.split(".") : [];
     const stateUserId = stateParts[0];
-    const scopeType: "user" | "organization" =
-      stateParts[1] === "organization" ? "organization" : "user";
-    const stateOrgId = stateParts[2] && stateParts[2].length >= 32 ? stateParts[2] : null;
-    if (!stateUserId || stateUserId !== userId) {
+    const nonce = stateParts[3] ?? "";
+    if (!stateUserId || stateUserId !== userId || !nonce) {
       return json({ error: "State mismatch" }, 400);
     }
 
+    // Persiste com service role para garantir gravação dos tokens
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+    // Etapa 164 (achado G18-4): antes daqui so se comparava `stateParts[0]`
+    // com o usuario logado — e o `state` inteiro vem de quem monta o link, de
+    // modo que a protecao contra conectar a caixa errada era decorativa. O
+    // DELETE abaixo E a validacao: linha nenhuma de volta significa nonce
+    // inexistente, de outro usuario, vencido (10 min) ou JA USADO. Como o
+    // DELETE e atomico, o uso unico vale tambem para dois retornos simultaneos.
+    const { data: consumido, error: nonceErr } = await admin
+      .from("oauth_state_nonces")
+      .delete()
+      .eq("nonce", nonce)
+      .eq("user_id", userId)
+      .gt("expires_at", new Date().toISOString())
+      .select("provider, scope_type, organization_id")
+      .maybeSingle();
+    if (nonceErr) {
+      console.error("email-oauth-callback: falha ao validar nonce", nonceErr);
+      return json({ error: "Não foi possível concluir a conexão. Tente novamente." }, 500);
+    }
+    if (!consumido) {
+      return json({ error: "State inválido, expirado ou já utilizado" }, 400);
+    }
+    if (consumido.provider !== provider) {
+      return json({ error: "State mismatch" }, 400);
+    }
+
+    // Escopo e organização vêm da linha guardada no início do fluxo, não do
+    // texto do `state`: é o servidor que decide o que foi autorizado.
+    const scopeType: "user" | "organization" =
+      consumido.scope_type === "organization" ? "organization" : "user";
+
     // Resolve org id
-    let orgId = stateOrgId;
+    let orgId = (consumido.organization_id as string | null) ?? null;
     if (!orgId) {
       const { data: defaultOrg } = await userClient.rpc("default_org_for_current_user");
       orgId = (defaultOrg as string | null) ?? null;
@@ -98,9 +129,6 @@ Deno.serve(async (req) => {
     if (!email) return json({ error: "Could not retrieve email" }, 400);
 
     const expiresAt = new Date(Date.now() + (tokens.expires_in - 60) * 1000).toISOString();
-
-    // Persiste com service role para garantir gravação dos tokens
-    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
     // Match existing row by (organization_id, provider, email, scope_type) to avoid cross-scope collisions
     const { data: existing } = await admin
