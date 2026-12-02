@@ -143,6 +143,14 @@ jobs:
         # so uma linha e nao pegava segredo montado em varias.
         run: bash scripts/check-no-secret-echo.sh
 
+      - name: "Guard: consulta crua em tabela de organizacao (etapa 300)"
+        # O wrapper `db` de src/integrations/supabase/withOrg.ts e convencao;
+        # este guard e a barreira. Modo estrito: qualquer `supabase.from` em
+        # tabela de ORG_SCOPED_TABLES fora de src/integrations/supabase/ falha.
+        # Chegou a zero ocorrencia na onda de 2026-12-02 (o achado G30-3 contava
+        # 50; eram 4 quando o guard foi escrito).
+        run: node scripts/ci/check-org-wrapper.mjs --strict
+
       - name: "Guard: texto com encoding corrompido (etapa 253)"
         # Etapa 253 do docs/qa/04-PLANO.md (achado G3-1). Arquivo gravado em
         # outro charset nao quebra o build, so aparece errado na tela e no

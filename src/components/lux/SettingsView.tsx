@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { Settings, User, Bell, Link2, Key, Shield, ShieldCheck, Save, Loader2, RotateCcw, Building2 } from "lucide-react";
+import { Settings, User, Bell, Link2, Key, Shield, ShieldCheck, Save, Loader2, RotateCcw, Building2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +16,7 @@ import { RLSVerificationPanel } from "@/components/lux/settings/RLSVerificationP
 import { DsarPanel } from "@/components/lux/settings/DsarPanel";
 import { RLSRegistryCoverage } from "@/components/lux/settings/RLSRegistryCoverage";
 import { MFASetup } from "@/components/lux/settings/MFASetup";
+import { AccountDeletionPanel } from "@/components/lux/settings/AccountDeletionPanel";
 import { IpAllowlistPanel } from "@/components/lux/settings/IpAllowlistPanel";
 import { ScimPanel } from "@/components/lux/settings/ScimPanel";
 import { HubSpotPanel } from "@/components/lux/settings/HubSpotPanel";
@@ -248,6 +249,15 @@ export const SettingsView = () => {
                   <Shield className="h-4 w-4 text-primary" /> Autenticação de Dois Fatores
                 </h4>
                 <MFASetup />
+              </div>
+
+              <Separator className="bg-border/30" />
+
+              <div className="space-y-4">
+                <h4 className="text-sm font-medium text-foreground flex items-center gap-2">
+                  <Trash2 className="h-4 w-4 text-destructive" /> Excluir minha conta (LGPD)
+                </h4>
+                <AccountDeletionPanel />
               </div>
 
               <Separator className="bg-border/30" />

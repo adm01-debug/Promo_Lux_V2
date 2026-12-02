@@ -99,6 +99,8 @@ export const MembershipAuditLog = memo(({ orgId, currentUserId }: Props) => {
 
   const rangeStart = page * PAGE_SIZE + 1;
   const rangeEnd = page * PAGE_SIZE + (data?.length ?? 0);
+  // Contagem exata do servidor: sem ela a tela nao diz quantos eventos existem.
+  const total = pageData?.total ?? rangeEnd;
 
   return (
     <div className="glass rounded-lg overflow-hidden">
@@ -252,7 +254,7 @@ export const MembershipAuditLog = memo(({ orgId, currentUserId }: Props) => {
       <div className="px-4 py-2 border-t border-border/30 bg-secondary/10 flex items-center justify-between gap-3 flex-wrap">
         <p className="text-[10px] text-muted-foreground">
           {(data?.length ?? 0) > 0
-            ? <>Eventos <span className="text-foreground/80 font-medium">{rangeStart}–{rangeEnd}</span>{hasMore || page > 0 ? <> · página {page + 1}</> : null}</>
+            ? <>Eventos <span className="text-foreground/80 font-medium">{rangeStart}–{rangeEnd}</span> de <span className="text-foreground/80 font-medium">{total}</span>{hasMore || page > 0 ? <> · página {page + 1}</> : null}</>
             : "Sem registros nesta página."}
           {(filter !== "all" || search.trim().length > 0) && (data?.length ?? 0) !== filtered.length && (
             <> · <span className="text-warning">{filtered.length} após filtro/busca</span></>

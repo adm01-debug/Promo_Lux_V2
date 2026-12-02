@@ -106,6 +106,10 @@ export function EmailAccountsAuditPanel() {
   const pageSize = 25;
   const { data, isLoading, isFetching } = useEmailAccountAuditLog(activeOrgId, page, pageSize);
   const entries = data?.entries ?? [];
+  // Contagem total do servidor: sem ela o rotulo mostraria so o tamanho da pagina.
+  const total = data?.total ?? entries.length;
+  const rangeStart = entries.length > 0 ? page * pageSize + 1 : 0;
+  const rangeEnd = page * pageSize + entries.length;
 
   return (
     <div className="glass rounded-lg p-4">
@@ -113,7 +117,7 @@ export function EmailAccountsAuditPanel() {
         <History className="h-4 w-4 text-primary" />
         <h3 className="text-sm font-semibold">Histórico de auditoria</h3>
         <Badge variant="outline" className="text-[10px]">
-          {entries.length} {entries.length === 1 ? "evento" : "eventos"}
+          {total} {total === 1 ? "evento" : "eventos"}
         </Badge>
         <p className="text-[11px] text-muted-foreground ml-auto">
           Conexões, atualizações e desconexões de contas OAuth desta organização.
@@ -197,7 +201,9 @@ export function EmailAccountsAuditPanel() {
           >
             <ChevronLeft className="h-3 w-3" /> Anterior
           </Button>
-          <span className="text-[11px] text-muted-foreground">Página {page + 1}</span>
+          <span className="text-[11px] text-muted-foreground">
+            Exibindo {rangeStart}–{rangeEnd} de {total} · página {page + 1}
+          </span>
           <Button
             size="sm"
             variant="ghost"

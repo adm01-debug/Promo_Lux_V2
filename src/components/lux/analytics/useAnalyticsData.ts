@@ -135,7 +135,9 @@ export function useAnalyticsData() {
         const [r5, r6, r7] = await Promise.all([
           db.from("scrape_jobs").select("status, results_count, source, created_at"),
           db.from("workflows").select("status, leads_processed, leads_qualified, success_rate"),
-          db.from("campaigns").select("*").order("created_at", { ascending: false }),
+          // Etapa 237: só os campos que `AnalyticsCampaign` usa. `select("*")`
+          // trazia `sequence` (JSON com o corpo de cada e-mail da cadência).
+          db.from("campaigns").select("id, name, prospects, sent, opened, replied, meetings").order("created_at", { ascending: false }),
         ]);
         scrapeJobs = r5.data as AnalyticsScrapeJob[] | null;
         workflows = r6.data as AnalyticsWorkflow[] | null;

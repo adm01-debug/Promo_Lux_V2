@@ -53,6 +53,28 @@ RLS está ligado em **95 de 95** tabelas. Mas: **58 das 95 tabelas estão vazias
 (8,4%)** têm trigger `log_audit_event` — a auditoria anterior que afirmava "100% auditado" é falsa — e
 `idempotency_keys` tem 3 linhas (mecanismo existe, uso marginal).
 
+## Medir tamanho e crescimento das tabelas (etapa 250)
+
+Espaço é custo direto e tabela de log sem retenção só cresce — `docs/ESTADO_ATUAL.md` §R2 registra uma que
+chegou a 1 GB antes de ganhar limpeza. A medição é versionada e **só leitura**, pode rodar em produção:
+
+```bash
+export SUPABASE_DB_URL='postgresql://...'        # projeto pttzwlbidamibjssqiqb
+npm run db:tamanhos                              # imprime na tela
+bash scripts/medir-tamanho-relacoes.sh saida.txt # grava o relatório
+```
+
+Sai em 6 seções: (1) dez maiores relações com dados/índices/TOAST e linhas vivas e mortas; (2) taxa de
+crescimento aproximada (`n_tup_ins` desde o último `stats_reset`, com o balanço inserção × remoção —
+`SO CRESCE` marca quem não apaga nada); (3) quais das dez aparecem em `DELETE`/`TRUNCATE` dentro de alguma
+função de `public`; (4) índices com `idx_scan = 0`; (5 e 6) jobs de `pg_cron` que apagam dado e todos os
+jobs, para cruzar. SQL em `scripts/sql/medir-tamanho-relacoes.sql` e `scripts/sql/medir-limpeza-cron.sql`.
+
+Sem `SUPABASE_DB_URL` o script **falha** (exit 1) em vez de sair verde: resultado vazio aqui seria lido
+como "tabelas pequenas", o contrário do que o levantamento apura (compare com a regra 8 abaixo). Leia as
+seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpeza é candidata a retenção — e
+**cada retenção nova é etapa própria, com aprovação do dono, porque apaga dado**.
+
 ## Regras de migration
 
 1. **Nome:** `<timestamp 14 dígitos>_<slug>.sql`, gerado por `supabase migration new <slug>`. Sem timestamp

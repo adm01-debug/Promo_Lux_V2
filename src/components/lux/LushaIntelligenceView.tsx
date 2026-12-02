@@ -10,6 +10,7 @@ import { LushaCookieHealthBanner } from "@/components/lux/lusha/LushaCookieHealt
 import { OracleV2Panel } from "@/components/lux/lusha/OracleV2Panel";
 import { OracleV2ErrorBoundary } from "@/components/lux/lusha/OracleV2ErrorBoundary";
 import { LushaCreditUsagePanel } from "@/components/lux/lusha/LushaCreditUsagePanel";
+import { OrgCreditBudgetCard } from "@/components/lux/lusha/OrgCreditBudgetCard";
 import { usePermissions } from "@/hooks/usePermissions";
 import { useFeatureFlag } from "@/hooks/useFeatureFlags";
 import { Progress } from "@/components/ui/progress";
@@ -2086,7 +2087,8 @@ export const LushaIntelligenceView = () => {
         </TabsContent>
 
         {isAdmin && (
-          <TabsContent value="credits">
+          <TabsContent value="credits" className="space-y-4">
+            <OrgCreditBudgetCard />
             <LushaCreditUsagePanel />
           </TabsContent>
         )}

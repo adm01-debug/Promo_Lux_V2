@@ -17,11 +17,12 @@ import { CompanyPagination } from "@/components/lux/CompanyPagination";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { ViewSkeleton } from "@/components/lux/ViewSkeleton";
 import { DataError } from "@/components/lux/DataError";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { db, ensureSameOrg, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { useToast } from "@/hooks/use-toast";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CompanyTableRow } from "./companies/CompanyTableRow";
+import { aplicaFiltrosServidor, COLUNA_ORDENACAO } from "./companies/companyListFilters";
 import { useCan } from "@/hooks/usePermissions";
 import { useConfirm } from "@/hooks/confirm-context";
 
@@ -48,6 +49,108 @@ interface Company {
   organization_id?: string | null;
 }
 
+/** Colunas que a tabela realmente exibe (etapa 248) — sem `raw_data`. */
+const COLUNAS_LISTA =
+  "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id" as const;
+
+/** Colunas mínimas que alimentam as contagens do painel de filtros. */
+const COLUNAS_FACETAS = "sector, location, source, enriched, ipc_score" as const;
+
+const ITENS_POR_PAGINA = 20;
+
+/**
+ * Teto de linhas lidas para montar as contagens do painel de filtros. O painel
+ * conta por valor (setor, cidade, fonte, faixa de nota) e o PostgREST não faz
+ * esse agrupamento, então as contagens saem de uma amostra de colunas curtas.
+ * Passando do teto a tela avisa, em vez de mentir em silêncio (achado G19-1).
+ */
+const TETO_AMOSTRA_FACETAS = 5_000;
+
+/** Lotes da exportação CSV: o servidor corta respostas grandes sem avisar. */
+const LOTE_EXPORTACAO = 1_000;
+const MAX_LOTES_EXPORTACAO = 50;
+
+interface EmpresaDb {
+  id: string;
+  name: string;
+  sector: string | null;
+  location: string | null;
+  ipc_score: number | null;
+  source: string;
+  website: string | null;
+  employees: string | null;
+  revenue: number | null;
+  email: string | null;
+  phone: string | null;
+  enriched: boolean | null;
+  starred: boolean | null;
+  version: number;
+  organization_id: string;
+}
+
+const mapeiaEmpresa = (c: EmpresaDb): Company => ({
+  id: c.id, name: c.name, sector: c.sector ?? "—", location: c.location ?? "—",
+  ipcScore: c.ipc_score ?? 0, source: c.source, website: c.website ?? undefined,
+  employees: c.employees ?? "—", revenue: c.revenue?.toString() ?? "—", email: c.email ?? undefined,
+  phone: c.phone ?? undefined, enriched: c.enriched ?? false, starred: c.starred ?? false,
+  version: c.version, organization_id: c.organization_id ?? null,
+});
+
+/** Linha mínima usada só para contar as facetas. */
+interface LinhaFaceta {
+  sector: string;
+  location: string;
+  source: string;
+  enriched: boolean;
+  ipcScore: number;
+}
+
+interface PaginaEmpresas {
+  linhas: Company[];
+  total: number;
+}
+
+/**
+ * Mesmo filtro e ordenação, em memória. Usado SÓ no modo demonstração, onde a
+ * lista é uma constante do pacote e não existe servidor para consultar.
+ */
+function filtraEmMemoria(
+  empresas: Company[],
+  filtros: CompanyFiltersState,
+  busca: string,
+  sortBy: "score" | "name" | "sector",
+  sortDir: "asc" | "desc",
+): Company[] {
+  const s = busca.toLowerCase();
+  const resultado = empresas.filter((c) => {
+    const matchSearch = !s || c.name.toLowerCase().includes(s) || c.sector.toLowerCase().includes(s) || c.location.toLowerCase().includes(s) || (c.email && c.email.toLowerCase().includes(s));
+    const matchSector = filtros.selectedSectors.size === 0 || filtros.selectedSectors.has(c.sector);
+    const matchLocation = filtros.selectedLocations.size === 0 || filtros.selectedLocations.has(getCity(c.location));
+    const matchSource = filtros.selectedSources.size === 0 || filtros.selectedSources.has(c.source);
+    const matchStatus = filtros.selectedStatus.size === 0 || (filtros.selectedStatus.has("enriched") && c.enriched) || (filtros.selectedStatus.has("pending") && !c.enriched);
+    const matchScore = filtros.selectedScores.size === 0 || filtros.selectedScores.has(getScoreRange(c.ipcScore));
+    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore;
+  });
+  resultado.sort((a, b) => {
+    let cmp = 0;
+    if (sortBy === "score") cmp = a.ipcScore - b.ipcScore;
+    else if (sortBy === "name") cmp = a.name.localeCompare(b.name);
+    else if (sortBy === "sector") cmp = a.sector.localeCompare(b.sector);
+    return sortDir === "desc" ? -cmp : cmp;
+  });
+  return resultado;
+}
+
+/** Assinatura estável dos filtros, para a chave de cache da página. */
+const assinaturaFiltros = (filtros: CompanyFiltersState, busca: string) => ({
+  busca,
+  setores: Array.from(filtros.selectedSectors).sort(),
+  locais: Array.from(filtros.selectedLocations).sort(),
+  fontes: Array.from(filtros.selectedSources).sort(),
+  situacao: Array.from(filtros.selectedStatus).sort(),
+  notas: Array.from(filtros.selectedScores).sort(),
+});
+
 export const CompaniesView = () => {
   const { isDemoMode } = useDemo();
   const { activeOrgId } = useActiveOrganization();
@@ -72,33 +175,77 @@ export const CompaniesView = () => {
   const [isBulkDeleting, setIsBulkDeleting] = useState(false);
   const [isBulkEnriching, setIsBulkEnriching] = useState(false);
   const queryClient = useQueryClient();
-  const itemsPerPage = 20;
+  const itemsPerPage = ITENS_POR_PAGINA;
 
-  const { data: rawCompanies, isLoading, error: companiesError, refetch } = useQuery<Company[]>({
-    queryKey: ["companies-list", isDemoMode, activeOrgId],
+  // A busca vai para o servidor; sem atraso sairia uma consulta por tecla.
+  const [buscaServidor, setBuscaServidor] = useState(filters.search);
+  useEffect(() => {
+    const id = setTimeout(() => setBuscaServidor(filters.search), 300);
+    return () => clearTimeout(id);
+  }, [filters.search]);
+
+  const { data: facetas } = useQuery<{ linhas: LinhaFaceta[]; total: number; truncado: boolean }>({
+    queryKey: ["companies-facets", isDemoMode, activeOrgId],
     queryFn: isDemoMode
-      ? () => DEMO_COMPANIES_FULL as unknown as Company[]
+      ? () => {
+          const todas = DEMO_COMPANIES_FULL as unknown as Company[];
+          return {
+            linhas: todas.map((c) => ({ sector: c.sector, location: c.location, source: c.source, enriched: c.enriched, ipcScore: c.ipcScore })),
+            total: todas.length,
+            truncado: false,
+          };
+        }
       : async () => {
-          const { data, error } = await db
+          const { data, error, count } = await db
             .from("companies")
-            .select(
-              "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id",
-            )
-            .order("created_at", { ascending: false });
+            .select(COLUNAS_FACETAS, { count: "exact" })
+            .range(0, TETO_AMOSTRA_FACETAS - 1);
           if (error) throw error;
-          return (data ?? []).map((c) => ({
-            id: c.id, name: c.name, sector: c.sector ?? "—", location: c.location ?? "—",
-            ipcScore: c.ipc_score ?? 0, source: c.source, website: c.website ?? undefined,
-            employees: c.employees ?? "—", revenue: c.revenue?.toString() ?? "—", email: c.email ?? undefined,
-            phone: c.phone ?? undefined, enriched: c.enriched ?? false, starred: c.starred ?? false,
-            version: c.version, organization_id: c.organization_id ?? null,
-          })) as Company[];
+          const linhas = (data ?? []).map((c) => ({
+            sector: c.sector ?? "—",
+            location: c.location ?? "—",
+            source: c.source,
+            enriched: c.enriched ?? false,
+            ipcScore: c.ipc_score ?? 0,
+          }));
+          const total = count ?? linhas.length;
+          return { linhas, total, truncado: total > TETO_AMOSTRA_FACETAS };
         },
-    staleTime: 15_000,
+    staleTime: 60_000,
     enabled: isDemoMode || !!activeOrgId,
   });
 
-  const companies = useMemo(() => rawCompanies ?? [], [rawCompanies]);
+  const inicio = (currentPage - 1) * itemsPerPage;
+  const chaveLista = useMemo(
+    () => ["companies-list", isDemoMode, activeOrgId, currentPage, sortBy, sortDir, assinaturaFiltros(filters, buscaServidor)],
+    [isDemoMode, activeOrgId, currentPage, sortBy, sortDir, filters, buscaServidor],
+  );
+
+  const { data: pagina, isLoading, isFetching, error: companiesError, refetch } = useQuery<PaginaEmpresas>({
+    queryKey: chaveLista,
+    queryFn: isDemoMode
+      ? () => {
+          const todas = filtraEmMemoria(DEMO_COMPANIES_FULL as unknown as Company[], filters, buscaServidor, sortBy, sortDir);
+          return { linhas: todas.slice(inicio, inicio + itemsPerPage), total: todas.length };
+        }
+      : async () => {
+          const consulta = db.from("companies").select(COLUNAS_LISTA, { count: "exact" });
+          const { data, error, count } = await aplicaFiltrosServidor(consulta, filters, buscaServidor)
+            .order(COLUNA_ORDENACAO[sortBy], { ascending: sortDir === "asc", nullsFirst: false })
+            .order("id", { ascending: true })
+            .range(inicio, inicio + itemsPerPage - 1);
+          if (error) throw error;
+          return { linhas: (data ?? []).map(mapeiaEmpresa), total: count ?? 0 };
+        },
+    staleTime: 15_000,
+    enabled: isDemoMode || !!activeOrgId,
+    placeholderData: keepPreviousData,
+  });
+
+  const paginatedItems = useMemo(() => pagina?.linhas ?? [], [pagina]);
+  const totalFiltrado = pagina?.total ?? 0;
+  const totalGeral = facetas?.total ?? totalFiltrado;
+  const facetCompanies = useMemo(() => facetas?.linhas ?? [], [facetas]);
 
   const toggleSet = <T extends string>(set: Set<T>, value: T): Set<T> => {
     const next = new Set(set);
@@ -106,44 +253,51 @@ export const CompaniesView = () => {
     return next;
   };
 
-  const filtered = useMemo(() => {
-    const result = companies.filter((c) => {
-      const s = filters.search.toLowerCase();
-      const matchSearch = !s || c.name.toLowerCase().includes(s) || c.sector.toLowerCase().includes(s) || c.location.toLowerCase().includes(s) || (c.email && c.email.toLowerCase().includes(s));
-      const matchSector = filters.selectedSectors.size === 0 || filters.selectedSectors.has(c.sector);
-      const matchLocation = filters.selectedLocations.size === 0 || filters.selectedLocations.has(getCity(c.location));
-      const matchSource = filters.selectedSources.size === 0 || filters.selectedSources.has(c.source);
-      const matchStatus = filters.selectedStatus.size === 0 || (filters.selectedStatus.has("enriched") && c.enriched) || (filters.selectedStatus.has("pending") && !c.enriched);
-      const matchScore = filters.selectedScores.size === 0 || filters.selectedScores.has(getScoreRange(c.ipcScore));
-      return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore;
-    });
-    result.sort((a, b) => {
-      let cmp = 0;
-      if (sortBy === "score") cmp = a.ipcScore - b.ipcScore;
-      else if (sortBy === "name") cmp = a.name.localeCompare(b.name);
-      else if (sortBy === "sector") cmp = a.sector.localeCompare(b.sector);
-      return sortDir === "desc" ? -cmp : cmp;
-    });
-    return result;
-  }, [companies, filters, sortBy, sortDir]);
-
-  useEffect(() => { setCurrentPage(1); }, [filters]);
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));
+  const totalPages = Math.max(1, Math.ceil(totalFiltrado / itemsPerPage));
   const safePage = Math.min(currentPage, totalPages);
-  const paginatedItems = filtered.slice((safePage - 1) * itemsPerPage, safePage * itemsPerPage);
+
+  // Filtro novo (ou ordenação nova) sempre volta para a primeira página.
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [buscaServidor, filters.selectedSectors, filters.selectedLocations, filters.selectedSources, filters.selectedStatus, filters.selectedScores, sortBy, sortDir]);
+
+  // Depois de filtrar, a página atual pode não existir mais.
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
+
   const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size;
 
   const handleExport = useCallback(async () => {
-    if (filtered.length === 0) { toast({ title: "Nada para exportar", variant: "destructive" }); return; }
     setIsExporting(true);
     try {
+      let linhas: Company[];
+      if (isDemoMode) {
+        linhas = filtraEmMemoria(DEMO_COMPANIES_FULL as unknown as Company[], filters, buscaServidor, sortBy, sortDir);
+      } else {
+        // A exportação leva TODOS os registros filtrados, não só a página —
+        // em lotes, porque o servidor corta resposta grande sem avisar.
+        linhas = [];
+        for (let lote = 0; lote < MAX_LOTES_EXPORTACAO; lote++) {
+          const de = lote * LOTE_EXPORTACAO;
+          const consulta = db.from("companies").select(COLUNAS_LISTA);
+          const { data, error } = await aplicaFiltrosServidor(consulta, filters, buscaServidor)
+            .order(COLUNA_ORDENACAO[sortBy], { ascending: sortDir === "asc", nullsFirst: false })
+            .order("id", { ascending: true })
+            .range(de, de + LOTE_EXPORTACAO - 1);
+          if (error) throw error;
+          const recebidas = data ?? [];
+          linhas = linhas.concat(recebidas.map(mapeiaEmpresa));
+          if (recebidas.length < LOTE_EXPORTACAO) break;
+        }
+      }
+      if (linhas.length === 0) { toast({ title: "Nada para exportar", variant: "destructive" }); return; }
       const { downloadCSV } = await import("@/lib/exportCSV");
-      downloadCSV(filtered.map((c) => ({ Nome: c.name, Setor: c.sector, Localização: c.location, "Score IPC": c.ipcScore, Fonte: c.source, Email: c.email ?? "", Telefone: c.phone ?? "", Website: c.website ?? "", Funcionários: c.employees, Receita: c.revenue, Status: c.enriched ? "Enriquecido" : "Pendente", Favorito: c.starred ? "Sim" : "Não" })), `empresas_${new Date().toISOString().split("T")[0]}.csv`);
-      toast({ title: "Exportação concluída", description: `${filtered.length} empresas exportadas.` });
+      downloadCSV(linhas.map((c) => ({ Nome: c.name, Setor: c.sector, Localização: c.location, "Score IPC": c.ipcScore, Fonte: c.source, Email: c.email ?? "", Telefone: c.phone ?? "", Website: c.website ?? "", Funcionários: c.employees, Receita: c.revenue, Status: c.enriched ? "Enriquecido" : "Pendente", Favorito: c.starred ? "Sim" : "Não" })), `empresas_${new Date().toISOString().split("T")[0]}.csv`);
+      toast({ title: "Exportação concluída", description: `${linhas.length} empresas exportadas.` });
     } catch { toast({ title: "Erro na exportação", variant: "destructive" }); }
     finally { setIsExporting(false); }
-  }, [filtered, toast]);
+  }, [isDemoMode, filters, buscaServidor, sortBy, sortDir, toast]);
 
   const toggleSort = (col: typeof sortBy) => {
     if (sortBy === col) setSortDir((d) => (d === "asc" ? "desc" : "asc"));
@@ -197,7 +351,8 @@ export const CompaniesView = () => {
       const { error } = await db.from("companies").delete().eq("id", deleteTarget.id);
       if (error) throw error;
       toast({ title: "Empresa removida", description: `"${deleteTarget.name}" foi removida.` });
-      queryClient.invalidateQueries({ queryKey: ["companies-list", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["companies-list"] });
+      queryClient.invalidateQueries({ queryKey: ["companies-facets"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
     } catch (err) {
       console.error("Falha ao excluir empresa", deleteTarget.id, err);
@@ -214,7 +369,7 @@ export const CompaniesView = () => {
       });
     }
     finally { setIsDeleting(false); setDeleteTarget(null); }
-  }, [deleteTarget, toast, queryClient, isDemoMode]);
+  }, [deleteTarget, toast, queryClient]);
 
   const toggleSelectId = (id: string) => setSelectedIds((prev) => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next; });
   const toggleSelectAll = () => { if (selectedIds.size === paginatedItems.length) setSelectedIds(new Set()); else setSelectedIds(new Set(paginatedItems.map((c) => c.id))); };
@@ -235,11 +390,12 @@ export const CompaniesView = () => {
       if (error) throw error;
       toast({ title: "Empresas removidas", description: `${selectedIds.size} removida(s).` });
       setSelectedIds(new Set());
-      queryClient.invalidateQueries({ queryKey: ["companies-list", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["companies-list"] });
+      queryClient.invalidateQueries({ queryKey: ["companies-facets"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
     } catch { toast({ title: "Erro ao remover", variant: "destructive" }); }
     finally { setIsBulkDeleting(false); }
-  }, [selectedIds, toast, queryClient, isDemoMode]);
+  }, [selectedIds, toast, queryClient]);
 
   const handleBulkEnrich = useCallback(async () => {
     if (selectedIds.size === 0) return;
@@ -249,15 +405,17 @@ export const CompaniesView = () => {
       if (error) throw error;
       toast({ title: "Empresas enriquecidas", description: `${selectedIds.size} enriquecida(s).` });
       setSelectedIds(new Set());
-      queryClient.invalidateQueries({ queryKey: ["companies-list", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["companies-list"] });
+      queryClient.invalidateQueries({ queryKey: ["companies-facets"] });
     } catch { toast({ title: "Erro ao enriquecer", variant: "destructive" }); }
     finally { setIsBulkEnriching(false); }
-  }, [selectedIds, toast, queryClient, isDemoMode]);
+  }, [selectedIds, toast, queryClient]);
 
   const handleToggleStar = useCallback(async (id: string, starred: boolean) => {
-    const company = companies.find((c) => c.id === id);
+    const company = paginatedItems.find((c) => c.id === id);
     if (!company) return;
-    queryClient.setQueryData(["companies-list", isDemoMode], (old: Company[] | undefined) => old?.map((c) => (c.id === id ? { ...c, starred } : c)));
+    queryClient.setQueryData<PaginaEmpresas>(chaveLista, (old) =>
+      old ? { ...old, linhas: old.linhas.map((c) => (c.id === id ? { ...c, starred } : c)) } : old);
     toast({ title: starred ? "⭐ Empresa favoritada" : "Favorito removido", description: `"${company.name}"` });
     const { error } = await db.from("companies").update({ starred, version: company.version }).eq("id", id);
     if (error) {
@@ -266,9 +424,9 @@ export const CompaniesView = () => {
       } else {
         toast({ title: "Erro ao favoritar", variant: "destructive" });
       }
-      queryClient.invalidateQueries({ queryKey: ["companies-list", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["companies-list"] });
     }
-  }, [companies, queryClient, toast, isDemoMode]);
+  }, [paginatedItems, chaveLista, queryClient, toast]);
 
   const activeFilterChips: { label: string; onRemove: () => void }[] = [];
   filters.selectedSectors.forEach((v) => activeFilterChips.push({ label: v, onRemove: () => setFilters((f) => ({ ...f, selectedSectors: toggleSet(f.selectedSectors, v) })) }));
@@ -286,9 +444,14 @@ export const CompaniesView = () => {
         <div>
           <h2 className="text-2xl font-bold text-foreground">Empresas Identificadas</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            {filtered.length} de {companies.length} empresas
+            {totalFiltrado} de {totalGeral} empresas
             {totalActiveFilters > 0 && ` — ${totalActiveFilters} filtro${totalActiveFilters > 1 ? "s" : ""} ativo${totalActiveFilters > 1 ? "s" : ""}`}
           </p>
+          {facetas?.truncado && (
+            <p className="text-[10px] text-muted-foreground/70 mt-0.5">
+              Contagens do painel de filtros calculadas sobre as primeiras {TETO_AMOSTRA_FACETAS.toLocaleString("pt-BR")} empresas; a lista e o total acima vêm completos do servidor.
+            </p>
+          )}
         </div>
         <div className="flex items-center gap-2">
           {selectedIds.size > 0 && (
@@ -324,7 +487,7 @@ export const CompaniesView = () => {
           onToggleStatus={(v) => setFilters((f) => ({ ...f, selectedStatus: toggleSet(f.selectedStatus, v) }))}
           onToggleScore={(v) => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v as ScoreRange) }))}
           onClearAll={resetFilters}
-          companies={companies}
+          companies={facetCompanies}
         />
 
         <div className="flex-1 space-y-3">
@@ -340,7 +503,10 @@ export const CompaniesView = () => {
           )}
 
           <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground">{filtered.length} resultado{filtered.length !== 1 ? "s" : ""}</span>
+            <span className="text-xs text-muted-foreground flex items-center gap-1.5">
+              {totalFiltrado} resultado{totalFiltrado !== 1 ? "s" : ""}
+              {isFetching && <Loader2 className="h-3 w-3 animate-spin" aria-label="Atualizando" />}
+            </span>
             <div className="flex gap-1">
               {(["score", "name", "sector"] as const).map((col) => (
                 <button key={col} onClick={() => toggleSort(col)} className={`text-[10px] px-2 py-1 rounded transition-colors ${sortBy === col ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground"}`}>
@@ -393,12 +559,12 @@ export const CompaniesView = () => {
               </table>
             </div>
 
-            {filtered.length === 0 && (
+            {totalFiltrado === 0 && (
               <EmptyState icon={Building2} title="Nenhuma empresa encontrada" description="Tente ajustar os filtros." actionLabel="Limpar filtros" onAction={resetFilters} />
             )}
 
-            {filtered.length > 0 && (
-              <CompanyPagination currentPage={safePage} totalPages={totalPages} totalItems={filtered.length} itemsPerPage={itemsPerPage} onPageChange={setCurrentPage} />
+            {totalFiltrado > 0 && (
+              <CompanyPagination currentPage={safePage} totalPages={totalPages} totalItems={totalFiltrado} itemsPerPage={itemsPerPage} onPageChange={setCurrentPage} />
             )}
           </div>
         </div>

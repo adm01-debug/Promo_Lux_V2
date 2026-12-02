@@ -51,6 +51,8 @@ export interface EmailAccountAuditPage {
   hasMore: boolean;
   page: number;
   pageSize: number;
+  /** Total de eventos no filtro (contagem exata do servidor). */
+  total: number;
 }
 
 const TOKEN_FIELDS = ["access_token", "refresh_token", "expires_at"] as const;
@@ -136,7 +138,8 @@ function toEntry(r: {
 
 /**
  * Paginated audit log for email accounts in the active organization.
- * Fetches `pageSize+1` rows to detect `hasMore` cheaply.
+ * Fetches `pageSize+1` rows to detect `hasMore` cheaply e pede a contagem
+ * exata (`count: "exact"`) para a tela mostrar "exibindo X de Y".
  */
 export function useEmailAccountAuditLog(
   orgId: string | null,
@@ -150,9 +153,12 @@ export function useEmailAccountAuditLog(
     queryFn: async (): Promise<EmailAccountAuditPage> => {
       const from = page * pageSize;
       const to = from + pageSize;
-      const { data, error } = await supabase
+      const { data, error, count } = await supabase
         .from("audit_logs")
-        .select("id, created_at, action, actor_id, record_id, organization_id, old_data, new_data")
+        .select(
+          "id, created_at, action, actor_id, record_id, organization_id, old_data, new_data",
+          { count: "exact" },
+        )
         .eq("organization_id", orgId!)
         .eq("table_name", "email_accounts")
         .order("created_at", { ascending: false })
@@ -163,6 +169,8 @@ export function useEmailAccountAuditLog(
       const hasMore = rows.length > pageSize;
       const visible = hasMore ? rows.slice(0, pageSize) : rows;
       const entries = visible.map(toEntry);
+      // Sem `count` (provedor nao devolveu), cai para o que foi carregado.
+      const total = count ?? page * pageSize + visible.length;
 
       const ids = Array.from(
         new Set(entries.map((e) => e.actor_id).filter((x): x is string => !!x)),
@@ -189,10 +197,11 @@ export function useEmailAccountAuditLog(
           hasMore,
           page,
           pageSize,
+          total,
         };
       }
 
-      return { entries, hasMore, page, pageSize };
+      return { entries, hasMore, page, pageSize, total };
     },
     refetchOnWindowFocus: false,
   });

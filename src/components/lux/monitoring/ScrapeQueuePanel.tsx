@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useScrapeQueue, useDeadLetterQueue, useReplayDeadLetter, useReplayDeadLetterBatch, usePurgeDeadLetter } from "@/hooks/useScrapeQueue";
+import { useScrapeQueueJobs } from "@/hooks/useScrapeQueueJobs";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,8 +16,27 @@ import {
   RotateCcw,
   AlertTriangle,
   Trash2,
+  Database,
 } from "lucide-react";
 import type { ScrapeQueueItem } from "@/hooks/useScrapeQueue";
+
+/** Quantas tarefas da fila a tela lista por vez. */
+const VISIBLE_LIMIT = 50;
+
+/**
+ * Rótulo PT-BR do estado do job de raspagem ligado à tarefa (etapa 269). O
+ * `status` de `scrape_jobs` é texto livre no banco (achado G20-2), então o
+ * valor desconhecido cai no próprio texto em vez de sumir da tela.
+ */
+const jobStatusLabel: Record<string, string> = {
+  pending: "aguardando",
+  running: "coletando",
+  working: "coletando",
+  completed: "coletada",
+  ok: "coletada",
+  failed: "falhou",
+  error: "falhou",
+};
 
 const statusMeta: Record<ScrapeQueueItem["status"], { label: string; className: string; icon: React.ReactNode }> = {
   queued: { label: "Na fila", className: "bg-primary/15 text-primary border-primary/30", icon: <Clock className="h-3 w-3" /> },
@@ -28,6 +48,13 @@ const statusMeta: Record<ScrapeQueueItem["status"], { label: string; className: 
 export function ScrapeQueuePanel() {
   const { data: queue, isLoading } = useScrapeQueue();
   const { data: dlq } = useDeadLetterQueue();
+  // Etapa 269: progresso real (estado + resultados) de cada tarefa visível.
+  const visible = useMemo(() => (queue ?? []).slice(0, VISIBLE_LIMIT), [queue]);
+  const jobIds = useMemo(
+    () => visible.map((q) => q.scrape_job_id).filter((id): id is string => !!id),
+    [visible],
+  );
+  const { byId: jobs, isLoading: jobsLoading, isError: jobsError } = useScrapeQueueJobs(jobIds);
   const replay = useReplayDeadLetter();
   const replayBatch = useReplayDeadLetterBatch();
   const purge = usePurgeDeadLetter();
@@ -70,8 +97,20 @@ export function ScrapeQueuePanel() {
           {!isLoading && (queue ?? []).length === 0 && (
             <p className="text-sm text-muted-foreground py-6 text-center">Nenhuma tarefa na fila.</p>
           )}
-          {(queue ?? []).slice(0, 50).map((q) => {
+          {!isLoading && (queue ?? []).length > VISIBLE_LIMIT && (
+            <p className="text-[11px] text-muted-foreground">
+              Exibindo {VISIBLE_LIMIT} de {(queue ?? []).length} tarefas carregadas.
+            </p>
+          )}
+          {jobsError && (
+            <p className="text-[11px] text-warning flex items-center gap-1">
+              <AlertTriangle className="h-3 w-3 shrink-0" />
+              Não foi possível carregar o progresso das raspagens. Estado da fila abaixo continua válido.
+            </p>
+          )}
+          {visible.map((q) => {
             const meta = statusMeta[q.status];
+            const job = q.scrape_job_id ? jobs.get(q.scrape_job_id) : undefined;
             return (
               <div key={q.id} className="flex items-start gap-3 rounded-lg border border-border/40 p-3 bg-secondary/10">
                 <Badge variant="outline" className={cn("gap-1 shrink-0", meta.className)}>
@@ -90,9 +129,39 @@ export function ScrapeQueuePanel() {
                     <span>Próxima: {format(new Date(q.next_run_at), "dd MMM HH:mm:ss", { locale: ptBR })}</span>
                     {q.locked_by && <span className="font-mono opacity-60">{q.locked_by}</span>}
                   </div>
+                  {/* Etapa 269: progresso da raspagem em si, não só da entrega. */}
+                  {q.scrape_job_id && (
+                    <div className="text-[11px] mt-1 flex flex-wrap items-center gap-x-2">
+                      {jobsLoading && !job ? (
+                        <span className="text-muted-foreground">Carregando progresso…</span>
+                      ) : job ? (
+                        <>
+                          <span className="text-muted-foreground flex items-center gap-1">
+                            <Database className="h-3 w-3 shrink-0" />
+                            Raspagem {jobStatusLabel[job.status] ?? job.status} ·{" "}
+                            <span className="font-mono text-foreground/80">{job.results_count}</span>{" "}
+                            resultado{job.results_count === 1 ? "" : "s"}
+                          </span>
+                          {(job.status === "completed" || job.status === "ok") && job.results_count === 0 && (
+                            <span className="text-warning flex items-center gap-1">
+                              <AlertTriangle className="h-3 w-3 shrink-0" />
+                              concluída sem resultados
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        <span className="text-muted-foreground">Raspagem não encontrada nesta organização.</span>
+                      )}
+                    </div>
+                  )}
                   {q.last_error && (
                     <p className="text-[11px] text-destructive/80 font-mono truncate mt-1 flex items-center gap-1">
                       <AlertTriangle className="h-3 w-3 shrink-0" />{q.last_error}
+                    </p>
+                  )}
+                  {!q.last_error && job?.error_message && (
+                    <p className="text-[11px] text-destructive/80 truncate mt-1 flex items-center gap-1">
+                      <AlertTriangle className="h-3 w-3 shrink-0" />{job.error_message}
                     </p>
                   )}
                 </div>

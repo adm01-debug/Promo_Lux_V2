@@ -1,11 +1,11 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { ViewSkeleton } from "@/components/lux/ViewSkeleton";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DEMO_STAKEHOLDERS } from "@/lib/demoData";
 import { DataError } from "@/components/lux/DataError";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Users, Search, Filter, Crown, Briefcase, Building2, Mail, X, Zap, UserCheck, UserX, Shield, Target, TrendingUp, Eye, Brain, Loader2 } from "lucide-react";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
+import { Users, Search, Filter, Crown, Briefcase, Building2, Mail, X, Zap, UserCheck, UserX, Shield, Target, TrendingUp, Eye, Brain, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
 import { supabase } from "@/integrations/supabase/client";
@@ -17,6 +17,11 @@ import { StakeholderCard } from "./stakeholders/StakeholderCard";
 import { StakeholderListRow } from "./stakeholders/StakeholderListRow";
 import { useLeadScores } from "@/hooks/useLeadScores";
 
+/**
+ * Só os campos que esta tela exibe. `raw_data` (bloco JSON do provedor),
+ * `notes`, `phone`, `source` e as datas ficaram fora da consulta na etapa 237:
+ * nenhum card nem linha da lista lê qualquer um deles.
+ */
 interface Stakeholder {
   id: string;
   full_name: string;
@@ -24,14 +29,105 @@ interface Stakeholder {
   department: string | null;
   seniority: string | null;
   email: string | null;
-  phone: string | null;
   linkedin_url: string | null;
   confidence_score: number | null;
-  source: string | null;
   tags: string[] | null;
-  notes: string | null;
-  last_contacted_at: string | null;
-  created_at: string;
+}
+
+/** Colunas pedidas ao servidor para a lista. */
+const COLUNAS_LISTA =
+  "id, full_name, role, department, seniority, email, linkedin_url, confidence_score, tags" as const;
+
+/** Colunas mínimas que alimentam os cartões de resumo e as facetas. */
+const COLUNAS_RESUMO = "department, seniority, email, linkedin_url, confidence_score" as const;
+
+const ITENS_POR_PAGINA = 24;
+
+/**
+ * Teto de linhas lidas para os cartões de resumo e as contagens das facetas:
+ * o PostgREST não agrupa nem calcula média, então esses números saem de uma
+ * amostra de colunas curtas. Passando do teto a tela avisa (achado G19-1).
+ */
+const TETO_AMOSTRA_RESUMO = 5_000;
+
+/** Escapa um valor para dentro de `.or(...)` do PostgREST. */
+const valorOr = (valor: string) =>
+  `"${valor.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+
+/** Superfície mínima do query builder usada pelo tradutor de filtros. */
+interface CadeiaFiltro {
+  or(filtro: string): CadeiaFiltro;
+  in(coluna: string, valores: string[]): CadeiaFiltro;
+}
+
+/**
+ * Traduz busca e facetas para filtros do servidor (etapa 235). Sem isso a
+ * página 2 filtraria apenas o que veio na página 2.
+ *
+ * Limite conhecido: a busca livre não cobre mais um PEDAÇO de etiqueta —
+ * `tags` é um array e o PostgREST só compara elemento inteiro (`cs`). Digitar
+ * a etiqueta completa continua funcionando.
+ */
+function aplicaFiltrosServidor<Q>(
+  query: Q,
+  busca: string,
+  departamentos: Set<string>,
+  senioridades: Set<string>,
+): Q {
+  let q = query as unknown as CadeiaFiltro;
+
+  const termo = busca.trim();
+  if (termo) {
+    const alvo = valorOr(`%${termo}%`);
+    const alternativas = [
+      `full_name.ilike.${alvo}`,
+      `role.ilike.${alvo}`,
+      `department.ilike.${alvo}`,
+      `email.ilike.${alvo}`,
+    ];
+    if (!/[{},"\\]/.test(termo)) alternativas.push(`tags.cs.{${termo}}`);
+    q = q.or(alternativas.join(","));
+  }
+
+  const depts = Array.from(departamentos);
+  if (depts.length > 0) {
+    const reais = depts.filter((d) => d !== "Outro");
+    const alternativas = reais.map((d) => `department.eq.${valorOr(d)}`);
+    if (reais.length !== depts.length) {
+      alternativas.push("department.is.null", 'department.eq.""');
+    }
+    q = q.or(alternativas.join(","));
+  }
+
+  const sens = Array.from(senioridades);
+  if (sens.length > 0) {
+    const reais = sens.filter((s) => s !== "unknown");
+    if (reais.length === sens.length) {
+      q = q.in("seniority", reais);
+    } else {
+      const alternativas = reais.map((s) => `seniority.eq.${valorOr(s)}`);
+      alternativas.push("seniority.is.null", 'seniority.eq.""', "seniority.eq.unknown");
+      q = q.or(alternativas.join(","));
+    }
+  }
+
+  return q as unknown as Q;
+}
+
+/** Mesmo filtro, em memória. Usado SÓ no modo demonstração. */
+function filtraEmMemoria(
+  lista: Stakeholder[],
+  busca: string,
+  departamentos: Set<string>,
+  senioridades: Set<string>,
+): Stakeholder[] {
+  const termo = busca.toLowerCase();
+  return lista.filter((s) => {
+    const matchSearch = !termo || s.full_name.toLowerCase().includes(termo) || (s.role && s.role.toLowerCase().includes(termo)) || (s.department && s.department.toLowerCase().includes(termo)) || (s.email && s.email.toLowerCase().includes(termo)) || (s.tags && s.tags.some((t) => t.toLowerCase().includes(termo)));
+    const matchDept = departamentos.size === 0 || departamentos.has(s.department || "Outro");
+    const matchSen = senioridades.size === 0 || senioridades.has(s.seniority || "unknown");
+    return matchSearch && matchDept && matchSen;
+  });
 }
 
 const seniorityConfig: Record<string, { label: string; icon: React.ReactNode; color: string; priority: number }> = {
@@ -47,6 +143,45 @@ const seniorityConfig: Record<string, { label: string; icon: React.ReactNode; co
 
 const getSeniority = (s: string | null) => seniorityConfig[s || "unknown"] || seniorityConfig["unknown"];
 
+/** Linha mínima usada só para os cartões de resumo e as facetas. */
+interface LinhaResumo {
+  department: string | null;
+  seniority: string | null;
+  email: string | null;
+  linkedin_url: string | null;
+  confidence_score: number | null;
+}
+
+/** Monta facetas e cartões de resumo a partir da amostra lida do servidor. */
+function resumeLinhas(linhas: LinhaResumo[], total: number) {
+  const porDept = new Map<string, number>();
+  const porSen = new Map<string, number>();
+  let decisores = 0;
+  let comEmail = 0;
+  let comLinkedin = 0;
+  let somaScore = 0;
+  for (const s of linhas) {
+    const dept = s.department || "Outro";
+    porDept.set(dept, (porDept.get(dept) || 0) + 1);
+    const sen = s.seniority || "unknown";
+    porSen.set(sen, (porSen.get(sen) || 0) + 1);
+    if (["c-level", "vp", "director"].includes(s.seniority || "")) decisores++;
+    if (s.email) comEmail++;
+    if (s.linkedin_url) comLinkedin++;
+    somaScore += s.confidence_score || 0;
+  }
+  return {
+    departments: Array.from(porDept.entries()).sort((a, b) => b[1] - a[1]),
+    seniorityGroups: Array.from(porSen.entries()).sort((a, b) => (seniorityConfig[a[0]]?.priority ?? 99) - (seniorityConfig[b[0]]?.priority ?? 99)),
+    total,
+    decisores,
+    comEmail,
+    comLinkedin,
+    avgScore: linhas.length > 0 ? Math.round(somaScore / linhas.length) : 0,
+    truncado: total > linhas.length,
+  };
+}
+
 export const StakeholderFinderView = () => {
   const { isDemoMode } = useDemo();
   const { activeOrgId } = useActiveOrganization();
@@ -56,6 +191,18 @@ export const StakeholderFinderView = () => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // A busca vai para o servidor; sem atraso sairia uma consulta por tecla.
+  const [buscaServidor, setBuscaServidor] = useState("");
+  useEffect(() => {
+    const id = setTimeout(() => setBuscaServidor(search), 300);
+    return () => clearTimeout(id);
+  }, [search]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [buscaServidor, selectedDepts, selectedSeniority]);
 
   // Scores de lead (cargo + canais + engajamento) vêm materializados do banco.
   const { byId: leadScoreById, refresh: refreshScores } = useLeadScores();
@@ -78,38 +225,73 @@ export const StakeholderFinderView = () => {
     onError: (err: Error) => toast({ title: "Erro no score IA", description: err.message, variant: "destructive" }),
   });
 
-  const { data: stakeholders = [], isLoading, error: stakeholdersError, refetch } = useQuery({
-    queryKey: ["stakeholders", isDemoMode, activeOrgId],
+  const inicio = (currentPage - 1) * ITENS_POR_PAGINA;
+
+  const { data: pagina, isLoading, isFetching, error: stakeholdersError, refetch } = useQuery<{ linhas: Stakeholder[]; total: number }>({
+    queryKey: [
+      "stakeholders", isDemoMode, activeOrgId, currentPage, buscaServidor,
+      Array.from(selectedDepts).sort(), Array.from(selectedSeniority).sort(),
+    ],
     queryFn: isDemoMode
-      ? () => DEMO_STAKEHOLDERS as Stakeholder[]
+      ? () => {
+          const todos = filtraEmMemoria(DEMO_STAKEHOLDERS as Stakeholder[], buscaServidor, selectedDepts, selectedSeniority);
+          return { linhas: todos.slice(inicio, inicio + ITENS_POR_PAGINA), total: todos.length };
+        }
       : async () => {
-          const { data, error } = await db.from("stakeholders").select("*").order("confidence_score", { ascending: false });
+          const consulta = db.from("stakeholders").select(COLUNAS_LISTA, { count: "exact" });
+          const { data, error, count } = await aplicaFiltrosServidor(consulta, buscaServidor, selectedDepts, selectedSeniority)
+            .order("confidence_score", { ascending: false, nullsFirst: false })
+            .order("id", { ascending: true })
+            .range(inicio, inicio + ITENS_POR_PAGINA - 1);
           if (error) throw error;
-          return data as Stakeholder[];
+          return { linhas: (data ?? []) as Stakeholder[], total: count ?? 0 };
         },
+    enabled: isDemoMode || !!activeOrgId,
+    placeholderData: keepPreviousData,
+  });
+
+  const filtered = useMemo(() => pagina?.linhas ?? [], [pagina]);
+  const totalFiltrado = pagina?.total ?? 0;
+  const totalPaginas = Math.max(1, Math.ceil(totalFiltrado / ITENS_POR_PAGINA));
+  const paginaSegura = Math.min(currentPage, totalPaginas);
+
+  useEffect(() => {
+    if (currentPage > totalPaginas) setCurrentPage(totalPaginas);
+  }, [currentPage, totalPaginas]);
+
+  // Resumo e facetas: contagens de toda a organização, não só da página.
+  const { data: resumo } = useQuery<{
+    departments: [string, number][];
+    seniorityGroups: [string, number][];
+    total: number;
+    decisores: number;
+    comEmail: number;
+    comLinkedin: number;
+    avgScore: number;
+    truncado: boolean;
+  }>({
+    queryKey: ["stakeholders-resumo", isDemoMode, activeOrgId],
+    queryFn: isDemoMode
+      ? () => resumeLinhas(DEMO_STAKEHOLDERS as Stakeholder[], (DEMO_STAKEHOLDERS as Stakeholder[]).length)
+      : async () => {
+          const { data, error, count } = await db
+            .from("stakeholders")
+            .select(COLUNAS_RESUMO, { count: "exact" })
+            .range(0, TETO_AMOSTRA_RESUMO - 1);
+          if (error) throw error;
+          const linhas = (data ?? []).map((s) => ({
+            department: s.department, seniority: s.seniority, email: s.email,
+            linkedin_url: s.linkedin_url, confidence_score: s.confidence_score,
+          }));
+          return resumeLinhas(linhas, count ?? linhas.length);
+        },
+    staleTime: 60_000,
     enabled: isDemoMode || !!activeOrgId,
   });
 
-  const departments = useMemo(() => {
-    const map = new Map<string, number>();
-    stakeholders.forEach((s) => { const dept = s.department || "Outro"; map.set(dept, (map.get(dept) || 0) + 1); });
-    return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
-  }, [stakeholders]);
-
-  const seniorityGroups = useMemo(() => {
-    const map = new Map<string, number>();
-    stakeholders.forEach((s) => { const sen = s.seniority || "unknown"; map.set(sen, (map.get(sen) || 0) + 1); });
-    return Array.from(map.entries()).sort((a, b) => (seniorityConfig[a[0]]?.priority ?? 99) - (seniorityConfig[b[0]]?.priority ?? 99));
-  }, [stakeholders]);
-
-  const filtered = useMemo(() => {
-    return stakeholders.filter((s) => {
-      const matchSearch = !search || s.full_name.toLowerCase().includes(search.toLowerCase()) || (s.role && s.role.toLowerCase().includes(search.toLowerCase())) || (s.department && s.department.toLowerCase().includes(search.toLowerCase())) || (s.email && s.email.toLowerCase().includes(search.toLowerCase())) || (s.tags && s.tags.some((t) => t.toLowerCase().includes(search.toLowerCase())));
-      const matchDept = selectedDepts.size === 0 || selectedDepts.has(s.department || "Outro");
-      const matchSen = selectedSeniority.size === 0 || selectedSeniority.has(s.seniority || "unknown");
-      return matchSearch && matchDept && matchSen;
-    });
-  }, [stakeholders, search, selectedDepts, selectedSeniority]);
+  const departments = resumo?.departments ?? [];
+  const seniorityGroups = resumo?.seniorityGroups ?? [];
+  const stakeholdersTotal = resumo?.total ?? totalFiltrado;
 
   const toggleSet = (set: Set<string>, value: string, setter: (s: Set<string>) => void) => {
     const next = new Set(set);
@@ -127,22 +309,27 @@ export const StakeholderFinderView = () => {
   const clearFilters = () => { setSelectedDepts(new Set()); setSelectedSeniority(new Set()); setSearch(""); };
   const totalFilters = selectedDepts.size + selectedSeniority.size;
 
-  const decisores = stakeholders.filter((s) => ["c-level", "vp", "director"].includes(s.seniority || "")).length;
-  const comEmail = stakeholders.filter((s) => s.email).length;
-  const comLinkedin = stakeholders.filter((s) => s.linkedin_url).length;
-  const avgScore = stakeholders.length > 0 ? Math.round(stakeholders.reduce((sum, s) => sum + (s.confidence_score || 0), 0) / stakeholders.length) : 0;
+  const decisores = resumo?.decisores ?? 0;
+  const comEmail = resumo?.comEmail ?? 0;
+  const comLinkedin = resumo?.comLinkedin ?? 0;
+  const avgScore = resumo?.avgScore ?? 0;
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h2 className="text-2xl font-bold text-foreground flex items-center gap-2"><Users className="h-6 w-6 text-primary" /> Stakeholder Finder</h2>
-          <p className="text-sm text-muted-foreground mt-1">Descubra decisores e influenciadores — {stakeholders.length} stakeholders mapeados</p>
+          <p className="text-sm text-muted-foreground mt-1">Descubra decisores e influenciadores — {stakeholdersTotal} stakeholders mapeados</p>
+          {resumo?.truncado && (
+            <p className="text-[10px] text-muted-foreground/70 mt-0.5">
+              Cartões de resumo e contagens dos filtros calculados sobre os primeiros {TETO_AMOSTRA_RESUMO.toLocaleString("pt-BR")} stakeholders; a lista e o total acima vêm completos do servidor.
+            </p>
+          )}
         </div>
         <div className="flex gap-2 flex-wrap">
           <Button
             size="sm" variant="outline"
-            disabled={aiScoreAllMutation.isPending || stakeholders.length === 0}
+            disabled={aiScoreAllMutation.isPending || filtered.length === 0}
             onClick={() => aiScoreAllMutation.mutate(filtered.slice(0, 20).map((s) => s.id))}
             title="Recalcula os scores dos stakeholders visíveis usando Gemini AI (máx 20)"
             className="gap-1.5 text-xs"
@@ -160,8 +347,8 @@ export const StakeholderFinderView = () => {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           { label: "Decisores", value: decisores, sub: "C-Level + VP + Dir", color: "text-primary", icon: <Crown className="h-4 w-4 text-primary" /> },
-          { label: "Com Email", value: comEmail, sub: `${Math.round((comEmail / Math.max(stakeholders.length, 1)) * 100)}% cobertura`, color: "text-success", icon: <Mail className="h-4 w-4 text-success" /> },
-          { label: "Com LinkedIn", value: comLinkedin, sub: `${Math.round((comLinkedin / Math.max(stakeholders.length, 1)) * 100)}% perfis`, color: "text-blue-400", icon: <Linkedin className="h-4 w-4 text-blue-400" /> },
+          { label: "Com Email", value: comEmail, sub: `${Math.round((comEmail / Math.max(stakeholdersTotal, 1)) * 100)}% cobertura`, color: "text-success", icon: <Mail className="h-4 w-4 text-success" /> },
+          { label: "Com LinkedIn", value: comLinkedin, sub: `${Math.round((comLinkedin / Math.max(stakeholdersTotal, 1)) * 100)}% perfis`, color: "text-blue-400", icon: <Linkedin className="h-4 w-4 text-blue-400" /> },
           { label: "Score Médio", value: avgScore, sub: "Confiança de dados", color: "text-primary", icon: <Zap className="h-4 w-4 text-primary" /> },
         ].map((stat) => (
           <div key={stat.label} className="glass rounded-lg p-4 group hover:border-primary/30 transition-colors">
@@ -215,7 +402,10 @@ export const StakeholderFinderView = () => {
 
         <div className="flex-1 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground">{filtered.length} stakeholder{filtered.length !== 1 ? "s" : ""} encontrado{filtered.length !== 1 ? "s" : ""}</span>
+            <span className="text-xs text-muted-foreground flex items-center gap-1.5">
+              {totalFiltrado} stakeholder{totalFiltrado !== 1 ? "s" : ""} encontrado{totalFiltrado !== 1 ? "s" : ""}
+              {isFetching && <Loader2 className="h-3 w-3 animate-spin" aria-label="Atualizando" />}
+            </span>
           </div>
 
           {stakeholdersError ? (
@@ -264,6 +454,35 @@ export const StakeholderFinderView = () => {
                   ))}
                 </tbody>
               </table>
+            </div>
+          )}
+
+          {totalFiltrado > 0 && (
+            <div className="glass rounded-lg flex items-center justify-between px-4 py-3">
+              <span className="text-xs text-muted-foreground">
+                Mostrando {inicio + 1}–{Math.min(inicio + ITENS_POR_PAGINA, totalFiltrado)} de {totalFiltrado} stakeholders
+              </span>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost" size="icon" className="h-7 w-7"
+                  disabled={paginaSegura <= 1}
+                  onClick={() => setCurrentPage(paginaSegura - 1)}
+                  aria-label="Pagina anterior"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </Button>
+                <span className="text-xs text-muted-foreground font-mono">
+                  {paginaSegura} / {totalPaginas}
+                </span>
+                <Button
+                  variant="ghost" size="icon" className="h-7 w-7"
+                  disabled={paginaSegura >= totalPaginas}
+                  onClick={() => setCurrentPage(paginaSegura + 1)}
+                  aria-label="Proxima pagina"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
           )}
         </div>

@@ -6,8 +6,10 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AlertCircle, CheckCircle2, KeyRound, RefreshCw, Zap } from "lucide-react";
+import { AlertCircle, CheckCircle2, KeyRound, RefreshCw, Zap, SearchX } from "lucide-react";
 import { toast } from "sonner";
+import { useCnpjEnrichFailures } from "@/hooks/useCnpjEnrichFailures";
+import { describeEnrichFailure } from "@/lib/enrichFailureMessages";
 
 interface StatusResponse {
   hasKey: boolean;
@@ -133,6 +135,9 @@ export default function CnpjSettingsPage() {
         </CardContent>
       </Card>
 
+      {/* Etapa 270: por que uma empresa não pôde ser enriquecida */}
+      <EnrichFailuresCard />
+
       {/* Métricas */}
       <Card>
         <CardHeader>
@@ -162,6 +167,94 @@ export default function CnpjSettingsPage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+/**
+ * Lista os enriquecimentos do usuário que não concluíram, com o motivo
+ * resumido. O texto cru do provedor nunca aparece — só a tradução de
+ * `describeEnrichFailure`.
+ */
+function EnrichFailuresCard() {
+  const { data, isLoading, isError, error, refetch, isFetching } = useCnpjEnrichFailures();
+  const failures = data ?? [];
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-start justify-between gap-3 flex-wrap">
+          <div>
+            <CardTitle className="flex items-center gap-2">
+              <SearchX className="h-5 w-5" />
+              Empresas que não puderam ser enriquecidas
+            </CardTitle>
+            <CardDescription>
+              Últimas {failures.length > 0 ? failures.length : ""} consultas suas que terminaram sem dados,
+              com o motivo em linguagem simples.
+            </CardDescription>
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => void refetch()}
+            disabled={isFetching}
+            aria-label="Recarregar lista de enriquecimentos que falharam"
+          >
+            <RefreshCw className={`mr-1 h-4 w-4 ${isFetching ? "animate-spin" : ""}`} /> Atualizar
+          </Button>
+        </div>
+      </CardHeader>
+      <CardContent>
+        {isLoading ? (
+          <div className="space-y-2">
+            {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-16 w-full" />)}
+          </div>
+        ) : isError ? (
+          <div className="flex items-center gap-2 text-destructive text-sm">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            Não foi possível carregar a lista: {error instanceof Error ? error.message : "erro desconhecido"}
+          </div>
+        ) : failures.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Nenhum enriquecimento seu falhou. Quando um CNPJ não puder ser consultado, o motivo aparece aqui.
+          </p>
+        ) : (
+          <ul className="space-y-2">
+            {failures.map((f) => {
+              const motivo = describeEnrichFailure(f.status, f.lastError);
+              return (
+                <li key={f.id} className="rounded-md border border-border/50 p-3">
+                  <div className="flex items-start justify-between gap-3 flex-wrap">
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium truncate">
+                        {f.companyName ?? "Empresa não cadastrada nesta organização"}
+                      </p>
+                      <p className="text-xs text-muted-foreground font-mono">{f.cnpjFormatted}</p>
+                    </div>
+                    <Badge
+                      variant="outline"
+                      className={
+                        motivo.severity === "error"
+                          ? "border-destructive/50 text-destructive"
+                          : "border-amber-500/50 text-amber-500"
+                      }
+                    >
+                      {motivo.title}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-2">{motivo.description}</p>
+                  <p className="text-xs mt-1">{motivo.actionHint}</p>
+                  <p className="text-[11px] text-muted-foreground mt-1">
+                    {f.attempts} de {f.maxAttempts} tentativas · última em{" "}
+                    {new Date(f.updatedAt).toLocaleString("pt-BR")}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 

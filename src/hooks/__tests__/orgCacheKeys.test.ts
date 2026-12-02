@@ -100,6 +100,8 @@ import { useApiLatency, useApiLatencyTrend } from "@/hooks/useApiLatency";
 import { useAuditTables, useAuditTrail } from "@/hooks/useAuditTrail";
 import { useRecentActivity, useRecentCompanies } from "@/hooks/useDashboardData";
 import { useAutomationsMonitor } from "@/hooks/useAutomationsMonitor";
+import { useScrapeQueueJobs } from "@/hooks/useScrapeQueueJobs";
+import { useCnpjEnrichFailures } from "@/hooks/useCnpjEnrichFailures";
 import { useScheduledReports } from "@/hooks/useScheduledReports";
 
 const CASOS: Array<{ nome: string; rodar: () => unknown }> = [
@@ -130,6 +132,8 @@ const CASOS: Array<{ nome: string; rodar: () => unknown }> = [
   { nome: "empresas recentes do painel", rodar: () => useRecentCompanies() },
   { nome: "atividade recente do painel", rodar: () => useRecentActivity() },
   { nome: "monitoramento de automacoes", rodar: () => useAutomationsMonitor() },
+  { nome: "progresso dos jobs da fila de raspagem", rodar: () => useScrapeQueueJobs(["job-1"]) },
+  { nome: "enriquecimentos que falharam", rodar: () => useCnpjEnrichFailures() },
 ];
 
 /** Chaves registradas ao montar o hook com a organizacao informada. */

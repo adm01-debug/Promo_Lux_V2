@@ -2,43 +2,147 @@
 
 Este documento descreve as práticas de tratamento de dados pessoais na plataforma LUX IA, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
 
+> **Regra deste documento (etapa 155 do `docs/qa/04-PLANO.md`):** cada afirmação aqui foi conferida contra o
+> código e carrega evidência (`arquivo:linha`) ou a marca **NÃO VERIFICADO** com o motivo. Afirmação sem
+> evidência não entra. A tabela de conferência está na seção 8.
+
 ## 1. Agentes de Tratamento
 - **Controlador**: LUX IA (ou a organização contratante, no modelo multi-tenant).
-- **Operador**: Lovable Cloud / Supabase (Infraestrutura de banco de dados e autenticação).
-- **DPO (Encarregado)**: [NOME DO DPO/CONTATO] - `dpo@lux-ia.com.br`.
+- **Operador**: Supabase (banco de dados e autenticação — projeto `pttzwlbidamibjssqiqb`) e Vercel
+  (hospedagem do front em `https://promo-lux-v2.vercel.app`). A Lovable aparecia aqui como operadora e
+  **não é mais**: o ambiente Lovable é legado e serve pacote de maio/2026 apontando para um projeto
+  Supabase extinto (`docs/agentes/lovable-deploy.md`).
+- **DPO (Encarregado)**: <!-- PENDENTE: nome e e-mail do encarregado — só o dono pode preencher (etapa 154) -->
+  **não designado neste documento.** O campo estava preenchido com o texto de modelo
+  `[NOME DO DPO/CONTATO]` e o endereço `dpo@lux-ia.com.br`, cuja existência e monitoramento não foram
+  confirmados — prometer um canal que talvez não exista é pior que admitir a lacuna. A LGPD (art. 41) exige
+  encarregado identificado: **enquanto este campo não for preenchido pelo dono, o documento está
+  incompleto para fins de conformidade.** Nenhum nome foi inventado aqui de propósito.
 
 ## 2. Tipos de Dados Coletados
 ### 2.1. Dados de Usuários (B2C)
-- Nome, E-mail, Senha (criptografada).
-- Endereço IP e Logs de acesso.
-- Metadados de uso da plataforma.
+- Nome, E-mail, Senha (armazenada e verificada pelo Supabase Auth, nunca pela aplicação).
+- Endereço IP e registros de acesso (`api_request_logs.ip_address` —
+  `src/integrations/supabase/types.ts:229`; `campaign_events.ip_address`; `ip_allowlist` por organização).
+- Metadados de uso da plataforma (trilha de auditoria em `audit_logs`: ator, tabela, registro, ação,
+  estado anterior e posterior).
 
 ### 2.2. Dados de Prospecção (B2B) — Raspagem Google Maps
 - Nome da empresa, Endereço, Telefone, E-mail corporativo (se público), Website, Setor.
-- *Nota*: A raspagem foca em dados públicos de pessoas jurídicas. Caso dados de pessoas físicas (ex: proprietários) sejam coletados acidentalmente, aplicam-se as políticas de exclusão.
+- *Nota*: A raspagem foca em dados públicos de pessoas jurídicas. Caso dados de pessoas físicas (ex: proprietários) sejam coletados acidentalmente, aplicam-se as políticas de exclusão da seção 4.
 
 ## 3. Base Legal para o Tratamento
 - **Execução de Contrato**: Para prestação do serviço de CRM e prospecção.
 - **Legítimo Interesse**: Para melhoria da IA e segurança da plataforma.
 - **Consentimento**: Para comunicações de marketing.
 
-## 4. Direitos dos Titulares
-A plataforma LUX IA garante aos titulares (via painel de Configurações):
-1. **Confirmação e Acesso**: O usuário pode visualizar seus dados e logs de auditoria.
-2. **Correção**: Edição de perfil a qualquer momento.
-3. **Anonimização/Eliminação**: Função "Excluir Conta" que remove permanentemente os dados (soft-delete por 30 dias para segurança, seguido de hard-delete).
-4. **Portabilidade**: Exportação de dados de prospecção via CSV/JSON.
+Base legal é decisão jurídica do controlador, não um fato do código: estas três linhas **não são
+verificáveis no repositório** e valem como declaração do controlador.
 
-## 5. Medidas de Segurança (SRE-grade)
-- **Criptografia**: Dados em repouso (AES-256) e em trânsito (TLS 1.3).
-- **Isolamento Multi-tenant**: RLS (Row Level Security) garante que uma organização nunca acesse dados de outra.
-- **MFA**: Autenticação de dois fatores obrigatória para administradores.
-- **Audit Logs**: Registro de todas as ações sensíveis (acesso, alteração, exportação).
+## 4. Direitos dos Titulares
+A plataforma LUX IA atende os titulares assim:
+
+1. **Confirmação e Acesso**: o titular edita e vê o próprio perfil em Configurações; a exportação
+   integral dos dados do titular é feita pelo administrador da organização, no painel de pedidos LGPD
+   (`src/components/lux/settings/DsarPanel.tsx`, função `export_subject_data`).
+   **Limite honesto:** a trilha de auditoria é visível ao **administrador** da organização, não a
+   qualquer usuário — a regra de acesso de `audit_logs` restringe a leitura a administrador da própria
+   organização (`supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql`).
+2. **Correção**: edição de perfil a qualquer momento (`src/components/lux/SettingsView.tsx`), e pedido de
+   retificação registrável no painel de pedidos LGPD.
+3. **Eliminação / Anonimização**: Configurações › **"Excluir minha conta (LGPD)"**
+   (`src/components/lux/settings/AccountDeletionPanel.tsx`). O que acontece, exatamente:
+   - o titular confirma digitando `EXCLUIR MINHA CONTA` (a frase é validada também no banco, não só na
+     tela) e o pedido abre o prazo legal de **30 dias**;
+   - o pedido **não apaga nada no ato**: ele registra um pedido de esquecimento em cada organização da
+     qual o titular participa, atendido pelo administrador no painel de pedidos LGPD;
+   - **enquanto estiver pendente, o próprio titular cancela** e a conta continua ativa;
+   - o atendimento substitui nome, e-mail, telefone, URLs e payloads crus por tokens irreversíveis
+     derivados de SHA-256, preservando o histórico de negócio e a prova de auditoria que a lei exige
+     manter (LGPD art. 16) — `supabase/migrations/20261122250000_dsar_lgpd.sql`,
+     `supabase/migrations/20261202084000_direito_eliminacao_conta.sql`.
+
+   **O que este documento NÃO promete mais:** a versão anterior afirmava "remove permanentemente os dados
+   (soft-delete por 30 dias, seguido de hard-delete)". Não existia nenhum botão, função ou rota de
+   exclusão de conta no sistema, e o `hard-delete` de linhas não é o que a plataforma faz: a eliminação é
+   por pseudonimização irreversível dos identificadores, que é o que a lei pede e o que preserva a
+   auditoria obrigatória. Texto corrigido para descrever o comportamento real.
+4. **Portabilidade**: exportação dos dados de prospecção em CSV pela tela de empresas
+   (`src/components/lux/CompaniesView.tsx:141,310`) e em JSON pelo atendimento do pedido de portabilidade
+   (`export_subject_data`).
+
+## 5. Medidas de Segurança
+- **Criptografia**: em repouso (AES-256) e em trânsito (TLS 1.3) — garantia da plataforma Supabase/Vercel.
+  **NÃO VERIFICADO neste repositório**: é configuração do provedor, não há como comprovar pelo código.
+- **Isolamento Multi-tenant**: as regras de acesso (RLS) escopam os dados por organização. Duas falhas
+  reais de isolamento foram encontradas na auditoria e **corrigidas** no código versionado: a trilha de
+  auditoria era legível entre organizações (`20261126000000_audit_logs_escopo_organizacao.sql`) e dois
+  caches de enriquecimento eram legíveis por qualquer usuário logado
+  (`20261126020000_caches_apollo_cnpj_sem_leitura_authenticated.sql`).
+  **Ressalva obrigatória:** 11 políticas foram criadas com guarda por nome, o que impede afirmar pelo
+  repositório qual regra vale em produção nessas tabelas (achado G14-3 em `docs/qa/03-ACHADOS.md`) — o
+  estado efetivo em produção é **NÃO VERIFICADO**. Por isso a frase anterior ("RLS garante que uma
+  organização nunca acesse dados de outra") foi substituída: ela era uma garantia absoluta que os fatos
+  não sustentavam.
+- **MFA (autenticação em duas etapas)**: disponível a qualquer usuário em Configurações
+  (`src/components/lux/settings/MFASetup.tsx`). A **obrigatoriedade para administradores** existe como
+  mecanismo desde a etapa 153 (`supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql`,
+  `src/components/lux/auth/MfaEnrollmentGate.tsx`): com a política ligada, quem tem papel de
+  administrador e não tem fator cadastrado é levado à tela de cadastro antes de usar o sistema.
+  **A política entra DESLIGADA** e é ligada pelo dono com `select public.set_require_admin_mfa_flag(true);`
+  — desligar é o caminho de recuperação para o administrador que perder o dispositivo. **Enquanto não for
+  ligada, não há obrigatoriedade**, e este documento não afirma que há. A versão anterior afirmava
+  "obrigatória para administradores" quando o sistema só exigia o código de quem já tinha cadastrado um
+  fator por conta própria.
+- **Trilha de auditoria**: registro automático de criação, alteração e exclusão nas tabelas de negócio e
+  de permissão cobertas por gatilho (`campaigns`, `companies`, `deals`, `email_accounts`,
+  `organization_members`, `scrape_jobs`, `workflows`, `workflow_runs`, `user_roles`, `ip_allowlist`,
+  `organizations`, `api_keys`, `role_permissions`, além das tabelas de teto de gasto e de pedido de
+  exclusão criadas nas etapas 151 e 152). A topologia é verificada por
+  `scripts/sql/check-audit-triggers.sql`. A versão anterior dizia "registro de todas as ações sensíveis":
+  é a lista acima, não "todas".
 
 ## 6. Retenção de Dados
-- **Logs de Auditoria**: Retidos por **5 anos** (1.827 dias) — prazo necessário para uso legal do registro de quem fez o quê no sistema. O expurgo é automático, diário, pelo job `daily-log-retention`; nada é removido antes disso.
-- **Dados de CRM**: Mantidos enquanto a conta estiver ativa.
-- **Dados Pós-Exclusão**: Backup mantido por até 90 dias para fins de Disaster Recovery, sem acesso operacional.
+- **Logs de Auditoria**: retidos por **5 anos** (1.827 dias), prazo necessário para uso legal do registro
+  de quem fez o quê. O expurgo é diário, pelo agendamento `daily-log-retention` chamando
+  `prune_audit_logs(1827)` — `supabase/migrations/20261125150000_auditoria_retencao_5_anos.sql:57-59`.
+  **Ressalva:** os agendamentos vivem no banco; o estado efetivo do `cron.job` em produção é
+  **NÃO VERIFICADO** nesta revisão (sem acesso SQL ao projeto oficial).
+- **Dados de CRM**: mantidos enquanto a conta estiver ativa.
+- **Dados Pós-Exclusão**: backup mantido por até 90 dias para fins de recuperação de desastre, sem acesso
+  operacional. **NÃO VERIFICADO neste repositório**: é política de backup do provedor.
+
+## 7. Controle de Custo em Integrações Pagas
+Cada organização pode ter um **teto mensal de crédito** nas integrações pagas (etapa 151). Sem teto
+definido, nada limita o gasto; com teto, a chamada paga que o ultrapassaria é recusada, e a verificação
+que falha também recusa — `supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql`,
+`supabase/functions/_shared/org-credit-budget.ts`. O teto é definido pelo administrador em
+Lusha › Consumo de créditos.
+
+## 8. Conferência deste documento contra o sistema (etapa 155)
+
+| Afirmação | Veredito | Evidência / o que falta |
+| --- | --- | --- |
+| Operador: Lovable Cloud / Supabase | **falsa — documento corrigido** | Lovable é legado morto (pacote de maio/2026, projeto Supabase extinto); produção é Vercel + `pttzwlbidamibjssqiqb` (`docs/agentes/lovable-deploy.md`) |
+| DPO identificado | **falsa — lacuna registrada** | campo de modelo `[NOME DO DPO/CONTATO]`; só o dono pode preencher (etapa 154) |
+| Dados de usuário: nome, e-mail, senha, IP, logs | **verdadeira** | `profiles`, Supabase Auth, `auth_rate_limits.ip_address`, `audit_logs` |
+| Dados de prospecção B2B | **verdadeira** | `companies`, `stakeholders`, `lusha_contacts` |
+| Bases legais (contrato, legítimo interesse, consentimento) | **não verificável em código** | decisão jurídica do controlador |
+| Direito de acesso pelo painel | **parcialmente verdadeira — texto ajustado** | perfil é do titular; exportação e trilha de auditoria passam pelo administrador (`DsarPanel.tsx`, RLS de `audit_logs`) |
+| Direito de correção | **verdadeira** | `SettingsView.tsx` (perfil) + pedido de retificação no painel LGPD |
+| "Excluir Conta" com hard-delete | **falsa — sistema corrigido e texto corrigido** | não existia nada (`"Excluir Conta"`, `delete-account`, `deleteAccount` = 0 ocorrências na auditoria); agora há pedido do titular com 30 dias, cancelável, atendido por pseudonimização (etapa 152) |
+| Portabilidade por CSV/JSON | **verdadeira** | `CompaniesView.tsx:141,310`; `export_subject_data` |
+| Criptografia em repouso e em trânsito | **NÃO VERIFICADO** | configuração do provedor; não há evidência no repositório |
+| "RLS garante que uma organização nunca acesse dados de outra" | **falsa — corrigida no código, ressalva mantida** | G14-1 e G14-2 corrigidos (`20261126000000`, `20261126020000`); G14-3 (11 políticas com guarda por nome) impede afirmar o estado de produção |
+| MFA obrigatória para administradores | **era falsa — mecanismo implementado, política desligada** | antes: `AuthContext` só exigia código de quem já tinha fator; agora: etapa 153, ligada por `set_require_admin_mfa_flag(true)` |
+| "Audit logs de todas as ações sensíveis" | **exagerada — texto corrigido para a lista real** | gatilhos por tabela; topologia verificada em `scripts/sql/check-audit-triggers.sql` |
+| Retenção de auditoria por 5 anos | **verdadeira no código versionado** | `20261125150000_auditoria_retencao_5_anos.sql:57-59`; estado do `cron.job` em produção **NÃO VERIFICADO** |
+| Backup pós-exclusão por 90 dias | **NÃO VERIFICADO** | política de backup do provedor |
+
+Pendências para o dono, nesta ordem: (1) preencher o encarregado de dados na seção 1 e confirmar que o
+canal de e-mail existe e é monitorado; (2) decidir se liga a obrigatoriedade de segundo fator para
+administradores; (3) confirmar no banco, com acesso SQL ao projeto oficial, o agendamento
+`daily-log-retention` e as 11 políticas com guarda por nome (G14-3).
 
 ---
-*Última atualização: 13 de Maio de 2026*
+*Última atualização: 2 de Dezembro de 2026 — revisão afirmação por afirmação (etapas 152 a 155 do `docs/qa/04-PLANO.md`).*

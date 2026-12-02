@@ -8,6 +8,8 @@ import { CheckCircle2, AlertCircle, KeyRound, Clock, Inbox, ChevronLeft, Chevron
 import { useEmailSyncLog, type EmailSyncLogEntry } from "@/hooks/useEmailSyncLog";
 import { describeEmailError } from "@/lib/emailErrorMessages";
 
+const PAGE_SIZE = 20;
+
 interface AccountLite {
   id: string;
   email: string;
@@ -62,7 +64,7 @@ function formatDuration(ms: number | null) {
 export function EmailSyncHistorySheet({ account, open, onOpenChange }: Props) {
   const [page, setPage] = useState(0);
   const accountId = account?.id ?? null;
-  const { data, isLoading } = useEmailSyncLog(accountId, page, 20);
+  const { data, isLoading } = useEmailSyncLog(accountId, page, PAGE_SIZE);
 
   // Reset page when switching accounts
   const handleOpenChange = (o: boolean) => {
@@ -71,6 +73,10 @@ export function EmailSyncHistorySheet({ account, open, onOpenChange }: Props) {
   };
 
   const entries = data?.entries ?? [];
+  // Contagem total do servidor, para o usuario saber se esta vendo tudo.
+  const total = data?.total ?? entries.length;
+  const rangeStart = entries.length > 0 ? page * PAGE_SIZE + 1 : 0;
+  const rangeEnd = page * PAGE_SIZE + entries.length;
 
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
@@ -202,7 +208,9 @@ export function EmailSyncHistorySheet({ account, open, onOpenChange }: Props) {
             >
               <ChevronLeft className="h-3.5 w-3.5" /> Anterior
             </Button>
-            <span className="text-[11px] text-muted-foreground">Página {page + 1}</span>
+            <span className="text-[11px] text-muted-foreground">
+              Exibindo {rangeStart}–{rangeEnd} de {total} · página {page + 1}
+            </span>
             <Button
               size="sm"
               variant="ghost"

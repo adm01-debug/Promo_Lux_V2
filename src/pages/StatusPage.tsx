@@ -123,7 +123,7 @@ export default function StatusPage() {
               <h2 className="text-sm font-semibold text-foreground">Incidentes (30 dias)</h2>
               {(data?.incidents ?? []).length === 0 ? (
                 <p className="text-xs text-muted-foreground">
-                  Nenhum incidente registrado no periodo.
+                  Nenhum incidente divulgado no periodo.
                 </p>
               ) : (
                 <ul className="space-y-2">
