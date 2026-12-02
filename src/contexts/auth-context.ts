@@ -11,6 +11,14 @@ export type AuthContextType = {
    */
   mfaRequired: boolean;
   setMfaRequired: (v: boolean) => void;
+  /**
+   * true quando o usuário tem papel de administrador, a política
+   * `require_admin_mfa` está ligada e ele ainda não cadastrou segundo fator
+   * (etapa 153). Diferente de `mfaRequired`: lá falta digitar o código, aqui
+   * falta cadastrar o autenticador.
+   */
+  mfaEnrollmentRequired: boolean;
+  refreshMfaEnrollment: () => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -20,6 +28,8 @@ export const AuthContext = createContext<AuthContextType>({
   loading: true,
   mfaRequired: false,
   setMfaRequired: () => {},
+  mfaEnrollmentRequired: false,
+  refreshMfaEnrollment: async () => {},
   signOut: async () => {},
 });
 

@@ -54,6 +54,7 @@
     "notifications",
     "oauth_sandbox_snapshots",
     "oracle_rate_limits",
+    "org_credit_budgets",
     "org_integrations",
     "org_proxies",
     "org_retry_policies",

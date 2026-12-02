@@ -26,6 +26,7 @@ import { PageTransition } from "@/components/lux/PageTransition";
 import { OrgErrorBanner } from "@/components/lux/OrgErrorBanner";
 import { AutoTopProgressBar } from "@/components/lux/AutoTopProgressBar";
 import { UnsavedChangesDialog } from "@/components/lux/UnsavedChangesDialog";
+import { MfaEnrollmentGate } from "@/components/lux/auth/MfaEnrollmentGate";
 import { useEffect } from "react";
 import {
   registerQueryClient,
@@ -130,7 +131,7 @@ function PageLoader() {
 }
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { user, loading, mfaRequired } = useAuth();
+  const { user, loading, mfaRequired, mfaEnrollmentRequired } = useAuth();
   const { isDemoMode } = useDemo();
   if (isDemoMode) return <>{children}</>;
   if (loading) return <PageLoader />;
@@ -138,6 +139,9 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   // Sessao existente mas ainda em AAL1 com fator ativo: exige o codigo do
   // autenticador antes de liberar o dashboard.
   if (mfaRequired) return <Navigate to="/login" replace />;
+  // Etapa 153: admin com a politica de MFA ligada e sem fator cadastrado —
+  // cadastra aqui antes de usar o sistema.
+  if (mfaEnrollmentRequired) return <MfaEnrollmentGate />;
   return <>{children}</>;
 }
 

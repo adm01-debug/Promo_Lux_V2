@@ -191,6 +191,7 @@ export const ORG_UNSCOPED_TABLES = new Set<string>([
   "feature_flags",             // leitura via supabase.from + RLS (useFeatureFlags)
   "job_exports",               // gerado/consumido por edge functions
   "lusha_contacts",            // Rodada #27: escrita via edges Oracle (INSERT com onConflict); leitura direta via LushaIntelligenceView com RLS explícita
+  "org_credit_budgets",        // etapa 151: teto de gasto por organizacao, lido/escrito so por RPC SECURITY DEFINER (org_credit_budget_status/set_org_credit_budget) e pelas edges pagas
   "lusha_credit_usage_log",    // Rodada #27: append-only por edge functions Lusha (service_role)
   "lusha_dm_search_history",   // Rodada #27: gravado por edges Oracle; leitura direta via useLusha* hooks com RLS
   "lusha_search_sessions",     // Rodada #27: escrita via oracle-search-decisors com trace/session id; leitura via LushaIntelligenceView
