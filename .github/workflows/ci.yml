@@ -88,7 +88,19 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 20
+          # 22, nao 20, SO neste job. e2e/rls-guarantees.spec.ts chama
+          # createClient() em e2e/helpers/supabase.ts:37 e o
+          # @supabase/realtime-js embutido exige `globalThis.WebSocket`, que o
+          # Node 20 nao tem: no Node 20 o construtor aborta com
+          # "Node.js detected but native WebSocket not found. Suggested
+          # solution: Ensure you are running Node.js 22+ or provide a WebSocket
+          # implementation via the transport option." — e a propria biblioteca
+          # manda usar Node 22+. Reproduzido fora do CI: com WebSocket global o
+          # createClient passa; com `delete globalThis.WebSocket` ele lanca essa
+          # mensagem exata. O `quality-gate` fica em 20 de proposito (e ele que
+          # roda o build de producao); aqui os outros specs sao de browser e nao
+          # dependem da versao do Node.
+          node-version: 22
           cache: 'npm'
 
       - name: Install dependencies
