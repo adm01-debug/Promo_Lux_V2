@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f40fc31d5b20d82118f5e739c15e01626ea689c",
+  "commit": "f3688cc5d6275223d8adec9a247411485d6eb0a5",
   "branch": "main",
-  "data_commit": "2026-12-02T09:14:40-03:00",
+  "data_commit": "2026-12-02T09:57:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3688cc",
+    "data": "2026-12-02",
+    "assunto": "fix(seguranca/lgpd/perf): onda 2 — fecha vazamento da pagina publica e entrega 17 etapas (#390)"
+   },
    {
     "sha": "6f40fc3",
     "data": "2026-12-02",
@@ -126,18 +131,13 @@
     "sha": "5d5e382",
     "data": "2026-11-29",
     "assunto": "fix: corrige violacoes WCAG reais achadas pelo axe (contraste e regiao rolavel) (#345)"
-   },
-   {
-    "sha": "cfd0662",
-    "data": "2026-11-29",
-    "assunto": "feat: aviso claro enquanto a organizacao ativa carrega (etapa 258) (#344)"
    }
   ],
-  "arquivos_mudados_7d": 465,
+  "arquivos_mudados_7d": 506,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 278
+    "mudancas": 296
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -145,15 +145,19 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 58
+    "mudancas": 60
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 39
+    "mudancas": 43
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 28
    },
    {
     "pasta": "package.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "src/components/ui",
@@ -162,10 +166,6 @@
    {
     "pasta": "package-lock.json",
     "mudancas": 23
-   },
-   {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 22
    },
    {
     "pasta": "scripts/automation.config.json",
@@ -184,16 +184,16 @@
     "mudancas": 12
    },
    {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 12
+   },
+   {
     "pasta": "supabase/functions/public-api",
     "mudancas": 12
    },
    {
     "pasta": "src/pages/Monitoring.tsx",
     "mudancas": 11
-   },
-   {
-    "pasta": ".github/workflows/db-migrations.yml",
-    "mudancas": 10
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "package-lock.json",
@@ -214,15 +214,15 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 13
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 13
    },
    {
     "arquivo": "docs/GAPS-ENTERPRISE.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
    {
@@ -242,11 +242,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
@@ -254,7 +258,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 8
    },
    {
@@ -278,7 +282,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 7
    },
    {
@@ -286,22 +294,14 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/lux/DealsView.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/lux/SettingsView.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 265
+    "commits": 266
    },
    {
     "autor": "dependabot[bot]",
@@ -310,23 +310,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1330,
-  "arquivos_codigo": 796,
-  "linhas_codigo": 137563,
+  "arquivos_total": 1361,
+  "arquivos_codigo": 818,
+  "linhas_codigo": 140890,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
   "itens_menu": 28,
   "modulos": 23,
-  "componentes": 257,
-  "hooks": 96,
+  "componentes": 260,
+  "hooks": 100,
   "edge_functions": 63,
-  "tabelas": 124,
-  "migrations": 334,
+  "tabelas": 126,
+  "migrations": 339,
   "cron_jobs": 48,
-  "testes": 204,
+  "testes": 216,
   "workflows": 11,
-  "scripts": 68,
+  "scripts": 71,
   "docs_md": 98
  },
  "por_pasta": {
@@ -564,31 +564,31 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 329
+   "linhas": 333
   },
   "src/__tests__": {
    "arquivos": 1,
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 314,
-   "linhas": 54241
+   "arquivos": 320,
+   "linhas": 55613
   },
   "src/contexts": {
    "arquivos": 10,
-   "linhas": 617
+   "linhas": 679
   },
   "src/hooks": {
-   "arquivos": 120,
-   "linhas": 14308
+   "arquivos": 129,
+   "linhas": 15392
   },
   "src/integrations": {
-   "arquivos": 16,
-   "linhas": 9587
+   "arquivos": 17,
+   "linhas": 9709
   },
   "src/lib": {
-   "arquivos": 70,
-   "linhas": 7168
+   "arquivos": 74,
+   "linhas": 7489
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -596,19 +596,19 @@
   },
   "src/pages": {
    "arquivos": 11,
-   "linhas": 2296
+   "linhas": 2389
   },
   "src/test": {
    "arquivos": 4,
-   "linhas": 174
+   "linhas": 179
   },
   "src/tests": {
    "arquivos": 3,
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 163,
-   "linhas": 29212
+   "arquivos": 165,
+   "linhas": 29476
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -626,11 +626,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 7688
+   "linhas": 7723
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 2326
+   "linhas": 2328
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -705,6 +705,10 @@
    "linhas": 602
   },
   {
+   "arquivo": "src/components/lux/CompaniesView.tsx",
+   "linhas": 593
+  },
+  {
    "arquivo": "supabase/functions/lusha-search/index.ts",
    "linhas": 578
   },
@@ -719,10 +723,6 @@
   {
    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
    "linhas": 545
-  },
-  {
-   "arquivo": "src/components/lux/monitoring/QaHistoryPanel.tsx",
-   "linhas": 543
   }
  ],
  "qualidade": {
@@ -730,10 +730,16 @@
   "console_log": 101,
   "ts_ignore": 0,
   "eslint_disable": 0,
-  "todos": 6,
-  "arquivos_acima_500_linhas": 32
+  "todos": 7,
+  "arquivos_acima_500_linhas": 33
  },
  "todos": [
+  {
+   "arquivo": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+   "linha": 8,
+   "tipo": "TODO",
+   "texto": "filtro da tela saia como filtro do servidor — se um ficar no"
+  },
   {
    "arquivo": "src/components/lux/settings/RLSDiscoveryView.tsx",
    "linha": 43,
@@ -812,7 +818,6 @@
    "Toaster"
   ],
   "scripts_orfaos": [
-   "scripts/ci/check-org-wrapper.mjs",
    "scripts/sql/check-audit-trail-readers.sql",
    "scripts/sql/check-chave-hubspot.sql",
    "scripts/sql/check-dsar-erasure.sql"

@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (760)",
-   "SQL (341)",
+   "TypeScript (782)",
+   "SQL (349)",
    "Markdown (98)",
    "JSON (40)",
    "JavaScript (30)",
-   "Shell (21)",
+   "Shell (22)",
    "YAML (13)",
    "Python (7)"
   ],
@@ -69,6 +69,7 @@
    "db:start": "supabase start",
    "db:status": "supabase migration list --linked",
    "db:stop": "supabase stop",
+   "db:tamanhos": "bash scripts/medir-tamanho-relacoes.sh",
    "db:verify": "npm run db:lint && supabase db reset",
    "dev": "node scripts/patch-mcp-plugin.mjs && vite",
    "format": "prettier --write .",
@@ -209,6 +210,7 @@
     "scripts/check-queue-kind-coverage.sh",
     "scripts/check-security-definer.sh",
     "scripts/ci/check-mcp-bundle.mjs",
+    "scripts/ci/check-org-wrapper.mjs",
     "scripts/ci/lint-ratchet.mjs"
    ],
    "npm_scripts": [
@@ -584,7 +586,7 @@
   {
    "arquivo": "docs/LGPD.md",
    "titulo": "🛡️ Relatório de Conformidade LGPD — LUX IA",
-   "linhas": 45
+   "linhas": 149
   },
   {
    "arquivo": "docs/LUSHA-INTEGRATION.md",
@@ -861,6 +863,10 @@
     "arquivos": 4
    },
    {
+    "host": "api.cnpja.com",
+    "arquivos": 3
+   },
+   {
     "host": "api.lusha.com",
     "arquivos": 3
    },
@@ -874,10 +880,6 @@
    },
    {
     "host": "a.com",
-    "arquivos": 2
-   },
-   {
-    "host": "api.cnpja.com",
     "arquivos": 2
    },
    {
@@ -1398,6 +1400,7 @@
    }
   ],
   "rpcs_de_autorizacao": [
+   "admin_mfa_policy",
    "authenticate_api_key",
    "check_auth_rate_limit",
    "default_role_permissions",

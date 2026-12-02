@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6f40fc31d5b20d82118f5e739c15e01626ea689c",
+  "sha": "f3688cc5d6275223d8adec9a247411485d6eb0a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 12:24 UTC",
-  "files_total": 1351,
-  "code_files": 1141,
-  "code_lines": 165809
+  "generated_at": "2026-12-02 13:11 UTC",
+  "files_total": 1382,
+  "code_files": 1171,
+  "code_lines": 170382
  },
  "version": "1.3.2",
- "facts_hash": "7e951b5656980347",
+ "facts_hash": "d53f9a39c85b5a17",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -125,6 +125,7 @@
    "db:lint": "bash scripts/check-migrations.sh",
    "db:verify": "npm run db:lint && supabase db reset",
    "db:status": "supabase migration list --linked",
+   "db:tamanhos": "bash scripts/medir-tamanho-relacoes.sh",
    "db:plan": "supabase db push --dry-run --linked",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
@@ -257,9 +258,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 447,
-   ".sql": 341,
-   ".tsx": 313,
+   ".ts": 465,
+   ".sql": 349,
+   ".tsx": 317,
    ".mjs": 28,
    ".py": 7,
    ".js": 4,
@@ -10721,6 +10722,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261122210000_status_page.sql"
+     },
+     {
+      "name": "is_public",
+      "type": "boolean not null default false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
      }
     ],
     "constraints": [],
@@ -11654,6 +11662,162 @@
     "constraints": [],
     "src": "supabase/migrations/20261202052200_oauth_state_nonces.sql",
     "comment": "Etapa 164: nonce de uso unico do fluxo OAuth de e-mail (10 min). Apagado no callback; so service_role acessa.",
+    "origin": "migration"
+   },
+   "org_credit_budgets": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE",
+      "fk": "organizations.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+     },
+     {
+      "name": "provider",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+     },
+     {
+      "name": "monthly_credit_limit",
+      "type": "integer NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+     },
+     {
+      "name": "updated_by",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT org_credit_budgets_provider_chk CHECK (provider IN ('lusha'))",
+     "CONSTRAINT org_credit_budgets_limit_chk CHECK (monthly_credit_limit >= 0)",
+     "CONSTRAINT org_credit_budgets_org_provider_key UNIQUE (organization_id, provider)"
+    ],
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+    "comment": "Etapa 151: teto mensal de credito pago por organizacao e provedor. Sem linha = sem teto.",
+    "origin": "migration"
+   },
+   "account_deletion_requests": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     },
+     {
+      "name": "subject_email",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'pending'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     },
+     {
+      "name": "reason",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     },
+     {
+      "name": "requested_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     },
+     {
+      "name": "due_at",
+      "type": "timestamptz NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     },
+     {
+      "name": "cancelled_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     },
+     {
+      "name": "completed_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     },
+     {
+      "name": "dsar_request_ids",
+      "type": "uuid[] NOT NULL DEFAULT ARRAY[]::uuid[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT account_deletion_requests_status_chk CHECK (status IN ('pending', 'cancelled', 'completed'))",
+     "CONSTRAINT account_deletion_requests_email_chk CHECK (position('@' in subject_email) > 1)"
+    ],
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+    "comment": "Etapa 152: pedido de eliminacao de conta aberto pelo proprio titular. Nao apaga dado nenhum; abre o prazo de 30 dias e espelha pedidos DSAR de erasure.",
     "origin": "migration"
    },
    "deal_lost_reason_stats": {
@@ -15891,6 +16055,46 @@
     "using": "is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL",
     "check": "",
     "src": "supabase/migrations/20261202062000_stakeholders_soft_delete_cascata.sql"
+   },
+   {
+    "name": "org_credit_budgets_select_admin",
+    "table": "org_credit_budgets",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "name": "org_credit_budgets_service_role",
+    "table": "org_credit_budgets",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "name": "adr_select_own",
+    "table": "account_deletion_requests",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "name": "adr_service_role",
+    "table": "account_deletion_requests",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
    }
   ],
   "triggers": [
@@ -17153,6 +17357,51 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261202064000_ipc_config_unico_ativo.sql"
+   },
+   {
+    "name": "trg_org_credit_budgets_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "org_credit_budgets",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "name": "trg_audit_org_credit_budgets",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "org_credit_budgets",
+    "function": "log_audit_event_safe",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "name": "trg_account_deletion_requests_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "account_deletion_requests",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "name": "trg_audit_account_deletion_requests",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "account_deletion_requests",
+    "function": "log_audit_event_safe",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "name": "trg_incidents_is_public_admin",
+    "when": "BEFORE INSERT OR UPDATE OF IS_PUBLIC",
+    "table": "incidents",
+    "function": "enforce_incident_public_admin",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
    }
   ],
   "functions": {
@@ -19304,7 +19553,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261122210000_status_page.sql",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
     "security_definer": true,
     "search_path": true,
     "body": "with comps as ( select source as component, count(*) filter (where created_at >= now() - interval '24 hours') as events_24h, count(*) filter ( where status in ('failed','dead') and created_at >= now() - interval '24 hours' ) as failures_24h, max(created_at) as last_event_at from public.automation_execution_logs where created_at >= now() - interval '7 days' group by source ), ranked as ( select component, events_24h, failures_24h, last_event_at, case when events_24h = 0 then 'unknown' when failures_24h = 0 then 'operational' when failures_24h::numeric / nullif(events_24h, 0) < 0.1 then 'degraded' else 'outage' end as state from comps ) select jsonb_build_object( 'generated_at', now(), 'overal …",
@@ -20726,6 +20975,83 @@
      "ipc_config"
     ]
    },
+   "_utc_month_start": {
+    "args": "",
+    "returns": "timestamptz",
+    "lang": "sql",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC';",
+    "raises": [],
+    "tables": []
+   },
+   "_org_credit_used": {
+    "args": "_org_id uuid, _provider text",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE(SUM(GREATEST(l.credits_charged, 0)), 0)::integer FROM public.lusha_credit_usage_log l WHERE _provider = 'lusha' AND l.organization_id = _org_id AND l.created_at >= public._utc_month_start();",
+    "raises": [],
+    "tables": [
+     "lusha_credit_usage_log"
+    ]
+   },
+   "check_org_credit_budget": {
+    "args": "_org_id uuid, _provider text DEFAULT 'lusha', _units integer DEFAULT 1",
+    "returns": "TABLE (\n  allowed boolean,\n  configured boolean,\n  monthly_credit_limit integer,\n  used_credits integer,\n  remaining_credits integer,\n  period_start timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _limit integer; _used integer; _units_norm integer := GREATEST(COALESCE(_units, 1), 0); BEGIN IF _org_id IS NULL THEN RAISE EXCEPTION 'organizacao obrigatoria para verificar teto de credito' USING ERRCODE = '22023'; END IF; SELECT b.monthly_credit_limit INTO _limit FROM public.org_credit_budgets b WHERE b.organization_id = _org_id AND b.provider = _provider; IF _limit IS NULL THEN RETURN QUERY SELECT true, false, NULL::integer, public._org_credit_used(_org_id, _provider), NULL::integer, public._utc_month_start(); RETURN; END IF; _used := public._org_credit_used(_org_id, _provider); RETURN QUERY SELECT (_used + _units_norm) <= _limit, true, _limit, _used, GREATEST(_limit - _used, 0), …",
+    "raises": [
+     "organizacao obrigatoria para verificar teto de credito"
+    ],
+    "tables": [
+     "_limit",
+     "org_credit_budgets"
+    ]
+   },
+   "org_credit_budget_status": {
+    "args": "_org_id uuid, _provider text DEFAULT 'lusha'",
+    "returns": "TABLE (\n  configured boolean,\n  monthly_credit_limit integer,\n  used_credits integer,\n  remaining_credits integer,\n  exceeded boolean,\n  period_start timestamptz,\n  updated_at timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _limit integer; _used integer; _updated timestamptz; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas admin da organizacao pode consultar teto de credito' USING ERRCODE = '42501'; END IF; SELECT b.monthly_credit_limit, b.updated_at INTO _limit, _updated FROM public.org_credit_budgets b WHERE b.organization_id = _org_id AND b.provider = _provider; _used := public._org_credit_used(_org_id, _provider); RETURN QUERY SELECT (_limit IS NOT NULL), _limit, _used, CASE WHEN _limit IS NULL THEN NULL ELSE GREATEST(_limit - _used, 0) END, (_lim …",
+    "raises": [
+     "nao autenticado",
+     "apenas admin da organizacao pode consultar teto de credito"
+    ],
+    "tables": [
+     "_limit",
+     "org_credit_budgets"
+    ]
+   },
+   "set_org_credit_budget": {
+    "args": "_org_id uuid, _monthly_credit_limit integer, _provider text DEFAULT 'lusha'",
+    "returns": "TABLE (\n  configured boolean,\n  monthly_credit_limit integer,\n  used_credits integer,\n  remaining_credits integer,\n  exceeded boolean,\n  period_start timestamptz,\n  updated_at timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas admin da organizacao pode definir teto de credito' USING ERRCODE = '42501'; END IF; IF _provider IS NULL OR _provider NOT IN ('lusha') THEN RAISE EXCEPTION 'provedor sem teto suportado: %', coalesce(_provider, 'null') USING ERRCODE = '22023'; END IF; IF _monthly_credit_limit IS NULL THEN DELETE FROM public.org_credit_budgets WHERE organization_id = _org_id AND provider = _provider; ELSE IF _monthly_credit_limit < 0 THEN RAISE EXCEPTION 'teto de credito nao pode ser negativo' USING ERRCODE = ' …",
+    "raises": [
+     "nao autenticado",
+     "apenas admin da organizacao pode definir teto de credito",
+     "provedor sem teto suportado: %",
+     "teto de credito nao pode ser negativo"
+    ],
+    "tables": [
+     "SET",
+     "org_credit_budget_status",
+     "org_credit_budgets"
+    ]
+   },
    "has_permission": {
     "args": "_org_id uuid, _user_id uuid, _resource text, _action text",
     "returns": "boolean",
@@ -20743,6 +21069,125 @@
      "papel",
      "role_permissions"
     ]
+   },
+   "request_account_deletion": {
+    "args": "_confirmation text, _reason text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _email text; _id uuid; _due timestamptz := now() + interval '30 days'; _org record; _dsar_id uuid; _dsar_ids uuid[] := ARRAY[]::uuid[]; BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF upper(btrim(coalesce(_confirmation, ''))) <> 'EXCLUIR MINHA CONTA' THEN RAISE EXCEPTION 'confirmacao invalida: digite exatamente EXCLUIR MINHA CONTA' USING ERRCODE = '22023'; END IF; BEGIN SELECT u.email INTO _email FROM auth.users u WHERE u.id = _uid; EXCEPTION WHEN insufficient_privilege OR undefined_table THEN _email := NULL; END; IF _email IS NULL OR position('@' in _email) <= 1 THEN _email := nullif(btrim(coalesce(auth.jwt() …",
+    "raises": [
+     "nao autenticado",
+     "confirmacao invalida: digite exatamente EXCLUIR MINHA CONTA",
+     "conta sem e-mail valido: fale com o encarregado de dados",
+     "ja existe um pedido de eliminacao em andamento para esta conta"
+    ],
+    "tables": [
+     "_dsar_id",
+     "_email",
+     "_id",
+     "account_deletion_requests",
+     "auth",
+     "data_subject_requests",
+     "organization_members"
+    ]
+   },
+   "cancel_account_deletion": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _req public.account_deletion_requests%ROWTYPE; _cancelados integer := 0; BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; SELECT * INTO _req FROM public.account_deletion_requests WHERE user_id = _uid AND status = 'pending' FOR UPDATE; IF NOT FOUND THEN RETURN jsonb_build_object('status', 'nothing_to_cancel'); END IF; UPDATE public.data_subject_requests SET status = 'rejected', rejection_reason = 'Cancelado pelo titular (pedido de exclusao de conta ' || _req.id::text || ').', updated_at = now() WHERE id = ANY (_req.dsar_request_ids) AND status IN ('pending', 'processing'); GET DIAGNOSTICS _cancelados = ROW_COUNT; UP …",
+    "raises": [
+     "nao autenticado"
+    ],
+    "tables": [
+     "_req",
+     "account_deletion_requests",
+     "data_subject_requests"
+    ]
+   },
+   "my_account_deletion_request": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _req public.account_deletion_requests%ROWTYPE; _pendentes integer; BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; SELECT * INTO _req FROM public.account_deletion_requests WHERE user_id = _uid ORDER BY requested_at DESC LIMIT 1; IF NOT FOUND THEN RETURN jsonb_build_object('status', 'none'); END IF; SELECT count(*)::integer INTO _pendentes FROM public.data_subject_requests WHERE id = ANY (_req.dsar_request_ids) AND status IN ('pending', 'processing'); IF _req.status = 'pending' AND coalesce(array_length(_req.dsar_request_ids, 1), 0) > 0 AND _pendentes = 0 THEN UPDATE public.account_deletion_requests SET status = 'c …",
+    "raises": [
+     "nao autenticado"
+    ],
+    "tables": [
+     "_pendentes",
+     "_req",
+     "account_deletion_requests",
+     "data_subject_requests"
+    ]
+   },
+   "admin_mfa_policy": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _enforced boolean; _is_admin boolean; BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; SELECT COALESCE( (SELECT f.is_enabled FROM public.feature_flags f WHERE f.flag_key = 'require_admin_mfa'), false ) INTO _enforced; SELECT ( public.has_role(_uid, 'admin'::public.app_role) OR EXISTS ( SELECT 1 FROM public.organization_members m WHERE m.user_id = _uid AND m.role = 'admin'::public.app_role ) ) INTO _is_admin; RETURN jsonb_build_object( 'enforced', _enforced, 'is_admin', _is_admin, 'enrollment_required', (_enforced AND _is_admin) ); END;",
+    "raises": [
+     "nao autenticado"
+    ],
+    "tables": [
+     "_enforced",
+     "_is_admin",
+     "feature_flags",
+     "organization_members"
+    ]
+   },
+   "set_require_admin_mfa_flag": {
+    "args": "_enabled boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _row public.feature_flags%ROWTYPE; BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF NOT public.has_role(_uid, 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas administrador da plataforma pode mudar a politica de MFA' USING ERRCODE = '42501'; END IF; INSERT INTO public.feature_flags (flag_key, is_enabled, config) VALUES ( 'require_admin_mfa', COALESCE(_enabled, false), jsonb_build_object( 'description', 'Etapa 153 — exige segundo fator cadastrado de quem tem papel admin (plataforma ou organizacao) antes de liberar o app.', 'recovery', 'Desligar esta flag devolve o acesso ao administrador que perdeu o dispos …",
+    "raises": [
+     "nao autenticado",
+     "apenas administrador da plataforma pode mudar a politica de MFA"
+    ],
+    "tables": [
+     "SET",
+     "_row",
+     "feature_flags"
+    ]
+   },
+   "enforce_incident_public_admin": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin if tg_op = 'INSERT' then if coalesce(new.is_public, false) = false then return new; end if; elsif coalesce(new.is_public, false) = coalesce(old.is_public, false) then return new; end if; if current_user <> 'authenticated' then return new; end if; if auth.uid() is null or not public.has_org_role(new.organization_id, auth.uid(), 'admin') then raise exception 'Apenas admin da organizacao pode divulgar um incidente na pagina publica de status' using errcode = '42501'; end if; return new; end;",
+    "raises": [
+     "Apenas admin da organizacao pode divulgar um incidente na pagina publica de status"
+    ],
+    "tables": []
+   },
+   "atuar_como": {
+    "args": "_uid text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/status_page_incidente_publico.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "begin perform set_config('request.jwt.claim.sub', coalesce(_uid, ''), true); perform set_config('request.jwt.claims', case when _uid is null then '' else format('{\"sub\":\"%s\",\"role\":\"authenticated\"}', _uid) end, true); end",
+    "raises": [],
+    "tables": []
    },
    "Args": {
     "args": "",
@@ -24251,6 +24696,62 @@
     "unique": true,
     "where": "WHERE is_active",
     "src": "supabase/migrations/20261202064000_ipc_config_unico_ativo.sql"
+   },
+   {
+    "name": "idx_companies_name_trgm",
+    "table": "companies",
+    "columns": "name gin_trgm_ops",
+    "unique": false,
+    "where": "WHERE deleted_at IS NULL",
+    "src": "supabase/migrations/20261202082000_companies_indice_busca_texto.sql"
+   },
+   {
+    "name": "idx_companies_sector_trgm",
+    "table": "companies",
+    "columns": "sector gin_trgm_ops",
+    "unique": false,
+    "where": "WHERE deleted_at IS NULL",
+    "src": "supabase/migrations/20261202082000_companies_indice_busca_texto.sql"
+   },
+   {
+    "name": "idx_companies_location_trgm",
+    "table": "companies",
+    "columns": "location gin_trgm_ops",
+    "unique": false,
+    "where": "WHERE deleted_at IS NULL",
+    "src": "supabase/migrations/20261202082000_companies_indice_busca_texto.sql"
+   },
+   {
+    "name": "idx_companies_email_trgm",
+    "table": "companies",
+    "columns": "email gin_trgm_ops",
+    "unique": false,
+    "where": "WHERE deleted_at IS NULL",
+    "src": "supabase/migrations/20261202082000_companies_indice_busca_texto.sql"
+   },
+   {
+    "name": "idx_account_deletion_requests_pendente",
+    "table": "account_deletion_requests",
+    "columns": "user_id",
+    "unique": true,
+    "where": "WHERE status = 'pending'",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "name": "idx_account_deletion_requests_due",
+    "table": "account_deletion_requests",
+    "columns": "status, due_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "name": "idx_incidents_public",
+    "table": "incidents",
+    "columns": "started_at desc",
+    "unique": false,
+    "where": "where is_public and deleted_at is null",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
    }
   ],
   "cron_jobs": [
@@ -24677,7 +25178,13 @@
    "supabase/migrations/20261202063000_fk_organization_id_restrict.sql",
    "supabase/migrations/20261202063100_fk_organization_id_cascade.sql",
    "supabase/migrations/20261202064000_ipc_config_unico_ativo.sql",
+   "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
    "supabase/migrations/20261202081000_has_permission_matriz_no_banco.sql",
+   "supabase/migrations/20261202082000_companies_indice_busca_texto.sql",
+   "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+   "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
+   "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
+   "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -24807,7 +25314,9 @@
    "cron_http_archive": "enabled",
    "api_org_rate_limits": "enabled",
    "cron_job_esperado": "enabled",
-   "oauth_state_nonces": "enabled"
+   "oauth_state_nonces": "enabled",
+   "org_credit_budgets": "enabled",
+   "account_deletion_requests": "enabled"
   },
   "grants": [
    {
@@ -31157,6 +31666,110 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "org_credit_budgets",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "org_credit_budgets",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "org_credit_budgets",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_utc_month_start",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_utc_month_start",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_org_credit_used",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_org_credit_used",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_org_credit_budget",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_org_credit_budget",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "org_credit_budget_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "org_credit_budget_status",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_org_credit_budget",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_org_credit_budget",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "has_permission",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -31169,6 +31782,134 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261202081000_has_permission_matriz_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "account_deletion_requests",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "account_deletion_requests",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "account_deletion_requests",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "request_account_deletion",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "request_account_deletion",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cancel_account_deletion",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cancel_account_deletion",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "my_account_deletion_request",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "my_account_deletion_request",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_mfa_policy",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_mfa_policy",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_require_admin_mfa_flag",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_require_admin_mfa_flag",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "incidents",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
    }
   ],
   "raises": [
@@ -32116,6 +32857,91 @@
     "function": "lixeira_listar",
     "msg": "coluna de rotulo invalida para %: %",
     "src": "supabase/migrations/20261202060900_lixeira_acesso_admin.sql"
+   },
+   {
+    "function": "check_org_credit_budget",
+    "msg": "organizacao obrigatoria para verificar teto de credito",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "org_credit_budget_status",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "org_credit_budget_status",
+    "msg": "apenas admin da organizacao pode consultar teto de credito",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "set_org_credit_budget",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "set_org_credit_budget",
+    "msg": "apenas admin da organizacao pode definir teto de credito",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "set_org_credit_budget",
+    "msg": "provedor sem teto suportado: %",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "set_org_credit_budget",
+    "msg": "teto de credito nao pode ser negativo",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "request_account_deletion",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "request_account_deletion",
+    "msg": "confirmacao invalida: digite exatamente EXCLUIR MINHA CONTA",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "request_account_deletion",
+    "msg": "conta sem e-mail valido: fale com o encarregado de dados",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "request_account_deletion",
+    "msg": "ja existe um pedido de eliminacao em andamento para esta conta",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "cancel_account_deletion",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "my_account_deletion_request",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "admin_mfa_policy",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "function": "set_require_admin_mfa_flag",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "function": "set_require_admin_mfa_flag",
+    "msg": "apenas administrador da plataforma pode mudar a politica de MFA",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "function": "enforce_incident_public_admin",
+    "msg": "Apenas admin da organizacao pode divulgar um incidente na pagina publica de status",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
    }
   ],
   "seed": [],
@@ -32154,7 +32980,10 @@
    "table:oauth_state_nonces": "Etapa 164: nonce de uso unico do fluxo OAuth de e-mail (10 min). Apagado no callback; so service_role acessa.",
    "table:idempotency_keys": "Resposta guardada por (user_id, key) para reenvio de gravacao. Usada por public-api (etapa 165) e gmaps-proxy. Sem rotina de expurgo ativa: a funcao cleanup_old_idempotency_keys nao esta ligada a trigger nem a cron.",
    "column:qa_test_runs.run_key": "Etapa 166: chave natural da execucao do CI (execucao|kind|suite|round). NULL = publicacao sem identificador de execucao, sem deduplicacao.",
-   "column:stakeholders.deleted_at": "Etapa 131: preenchido junto com a empresa (gatilho em companies). Nao ha tela de lixeira de contato: ele volta quando a empresa e restaurada."
+   "column:stakeholders.deleted_at": "Etapa 131: preenchido junto com a empresa (gatilho em companies). Nao ha tela de lixeira de contato: ele volta quando a empresa e restaurada.",
+   "table:org_credit_budgets": "Etapa 151: teto mensal de credito pago por organizacao e provedor. Sem linha = sem teto.",
+   "table:account_deletion_requests": "Etapa 152: pedido de eliminacao de conta aberto pelo proprio titular. Nao apaga dado nenhum; abre o prazo de 30 dias e espelha pedidos DSAR de erasure.",
+   "column:incidents.is_public": "Divulgar este incidente na pagina publica /status. Default false: incidente e "
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -32182,10 +33011,21 @@
     "path": "",
     "file": "src/pages/CnpjSettingsPage.tsx",
     "component": "CnpjSettingsPage",
-    "tables_transitive": [],
+    "tables_transitive": [
+     "cnpj_enrich_queue",
+     "companies",
+     "organization_invites",
+     "organization_members",
+     "organizations",
+     "profiles"
+    ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 11
+    "rpc_transitive": [
+     "lixeira_excluir_definitivo",
+     "lixeira_listar",
+     "lixeira_restaurar"
+    ],
+    "deps_count": 18
    },
    {
     "path": "",
@@ -32303,7 +33143,7 @@
      "sla_recommendations",
      "source_quality_report"
     ],
-    "deps_count": 134
+    "deps_count": 135
    },
    {
     "path": "",
@@ -32337,14 +33177,18 @@
     "file": "src/pages/StatusPage.tsx",
     "component": "StatusPage",
     "tables_transitive": [
+     "companies",
      "incidents"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "get_public_status",
-     "get_public_uptime"
+     "get_public_uptime",
+     "lixeira_excluir_definitivo",
+     "lixeira_listar",
+     "lixeira_restaurar"
     ],
-    "deps_count": 3
+    "deps_count": 4
    },
    {
     "path": "",
@@ -34504,7 +35348,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 314,
+  "components_count": 320,
   "hooks": [
    {
     "name": "useContacts",
@@ -34537,6 +35381,10 @@
    {
     "name": "useIsMobile",
     "file": "src/hooks/use-mobile.tsx"
+   },
+   {
+    "name": "useAccountDeletion",
+    "file": "src/hooks/useAccountDeletion.ts"
    },
    {
     "name": "useActiveSessions",
@@ -34625,6 +35473,10 @@
    {
     "name": "useCnpjEnrich",
     "file": "src/hooks/useCnpjEnrich.ts"
+   },
+   {
+    "name": "useCnpjEnrichFailures",
+    "file": "src/hooks/useCnpjEnrichFailures.ts"
    },
    {
     "name": "useCompanyDetails",
@@ -34883,6 +35735,10 @@
     "file": "src/hooks/useOracleV2.ts"
    },
    {
+    "name": "useOrgCreditBudget",
+    "file": "src/hooks/useOrgCreditBudget.ts"
+   },
+   {
     "name": "useOrgProxies",
     "file": "src/hooks/useOrgProxies.ts"
    },
@@ -35089,6 +35945,10 @@
    {
     "name": "usePurgeDeadLetter",
     "file": "src/hooks/useScrapeQueue.ts"
+   },
+   {
+    "name": "useScrapeQueueJobs",
+    "file": "src/hooks/useScrapeQueueJobs.ts"
    },
    {
     "name": "useSidebarState",
@@ -35351,8 +36211,8 @@
   },
   {
    "module": "scripts",
-   "files": 61,
-   "lines": 18566,
+   "files": 63,
+   "lines": 18716,
    "tables": [
     "a",
     "contacts",
@@ -35492,6 +36352,8 @@
     "scripts/sql/check-dsar-erasure.sql",
     "scripts/sql/check-function-grants.sql",
     "scripts/sql/check-queue-kind-coverage.sql",
+    "scripts/sql/medir-limpeza-cron.sql",
+    "scripts/sql/medir-tamanho-relacoes.sql",
     "scripts/staged-autofix/run.mjs",
     "scripts/staged-autofix/run.unit.mjs",
     "scripts/supabase_snapshot/snapshot.py",
@@ -35501,7 +36363,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 379,
+   "lines": 383,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -35553,8 +36415,8 @@
   },
   {
    "module": "src/components",
-   "files": 314,
-   "lines": 54241,
+   "files": 320,
+   "lines": 55613,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -35754,6 +36616,7 @@
     "src/components/lux/__tests__/CampaignsView.test.tsx",
     "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
     "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
+    "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
     "src/components/lux/__tests__/CompaniesView.test.tsx",
     "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
@@ -35761,14 +36624,13 @@
     "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx",
     "src/components/lux/__tests__/CompanyTable.integration.test.tsx",
     "src/components/lux/__tests__/CompanyTable.test.tsx",
-    "src/components/lux/__tests__/CompanyTableRow.test.tsx",
-    "src/components/lux/__tests__/DashboardView.test.tsx"
+    "src/components/lux/__tests__/CompanyTableRow.test.tsx"
    ]
   },
   {
    "module": "src/contexts",
    "files": 10,
-   "lines": 617,
+   "lines": 679,
    "tables": [],
    "exports": [
     "ActiveOrgContext.tsx: ActiveOrgProvider",
@@ -35788,7 +36650,8 @@
    ],
    "imports_modules": [
     "src/hooks",
-    "src/integrations"
+    "src/integrations",
+    "src/lib"
    ],
    "file_list": [
     "src/contexts/ActiveOrgContext.tsx",
@@ -35805,8 +36668,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 120,
-   "lines": 14308,
+   "files": 129,
+   "lines": 15392,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -35870,6 +36733,7 @@
     "scheduled_report_runs",
     "scheduled_reports",
     "scrape_dead_letter",
+    "scrape_jobs",
     "scrape_queue",
     "stakeholders",
     "warmup_profiles",
@@ -35884,6 +36748,7 @@
     "unsaved-changes-context.ts: UnsavedChangesContextType, UnsavedChangesContext, useUnsavedChanges",
     "use-mobile.tsx: useIsMobile",
     "use-toast.ts: reducer",
+    "useAccountDeletion.ts: DELETION_CONFIRMATION_PHRASE, AccountDeletionStatus, AccountDeletionRequest, parseAccountDeletionRequest, useAccountDeletion",
     "useActiveSessions.ts: ActiveSession, useActiveSessions, describeUserAgent",
     "useApiKeys.ts: ApiKey, useApiKeys",
     "useApiLatency.ts: ApiLatencyStat, LatencySeverity, LATENCY_THRESHOLDS, latencySeverity, useApiLatency, ApiLatencyTrendPoint",
@@ -35898,6 +36763,7 @@
     "useCircuitBreakers.ts: CircuitBreakerState, CircuitBreaker, useCircuitBreakers, useResetCircuitBreaker",
     "useCnpjAutoEnrichSetting.ts: useCnpjAutoEnrichSetting",
     "useCnpjEnrich.ts: CnpjPartner, CnpjActivity, CnpjEnrichData, CnpjEnrichStatus, useCnpjEnrich",
+    "useCnpjEnrichFailures.ts: CnpjEnrichFailure, useCnpjEnrichFailures",
     "useCompanyDetails.ts: CompanyStakeholder, CompanySignal, CompanyTimelineEntry, CompanyDetails, useCompanyDetails",
     "useCompanyReviews.ts: CompanyReview, useCompanyReviews",
     "useConfirm.tsx: ConfirmProvider",
@@ -35916,12 +36782,11 @@
     "useEmailSuppressions.ts: SuppressionReason, EmailSuppression, SUPPRESSION_REASON_LABELS, useEmailSuppressions",
     "useEmailSyncLog.ts: EmailSyncStatus, EmailSyncLogEntry, useEmailSyncLog",
     "useEmailTemplates.ts: EmailTemplate, EmailTemplateInput, EmailTemplateStat, TEMPLATE_CATEGORIES, TEMPLATE_VARIABLES, useEmailTemplates",
-    "useEnvProfiles.ts: EnvProfile, useEnvProfiles",
-    "useFeatureFlags.ts: FeatureFlag, useFeatureFlags, useFeatureFlag",
-    "useFocusMode.ts: useFocusMode"
+    "useEnvProfiles.ts: EnvProfile, useEnvProfiles"
    ],
    "docs": [
     "oracleV2Helpers.ts: Helpers puros de UI/formatação do Oracle v2. Extraídos para permitir testes unitários sem montar contexto de React/Query.",
+    "contagemTotalListas.test.ts: eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados dentro de `renderHook`; o lint nao reconhece o callback como componente",
     "orgCacheKeys.test.ts: eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados dentro de `renderHook`; o lint nao reconhece o callback como componente",
     "orgGateQueries.test.ts: eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados direto porque `useQuery`, `useActiveOrganization`, `useDemo` e `useAuth` estao todos mockados: nenhum hook real executa."
    ],
@@ -35950,6 +36815,7 @@
     "src/hooks/unsaved-changes-context.ts",
     "src/hooks/use-mobile.tsx",
     "src/hooks/use-toast.ts",
+    "src/hooks/useAccountDeletion.ts",
     "src/hooks/useActiveSessions.ts",
     "src/hooks/useApiKeys.ts",
     "src/hooks/useApiLatency.ts",
@@ -35964,6 +36830,7 @@
     "src/hooks/useCircuitBreakers.ts",
     "src/hooks/useCnpjAutoEnrichSetting.ts",
     "src/hooks/useCnpjEnrich.ts",
+    "src/hooks/useCnpjEnrichFailures.ts",
     "src/hooks/useCompanyDetails.ts",
     "src/hooks/useCompanyReviews.ts",
     "src/hooks/useConfirm.tsx",
@@ -36002,6 +36869,7 @@
     "src/hooks/useOAuthSandboxSnapshots.ts",
     "src/hooks/useOnboardingState.ts",
     "src/hooks/useOracleV2.ts",
+    "src/hooks/useOrgCreditBudget.ts",
     "src/hooks/useOrgProxies.ts",
     "src/hooks/useOrgRateLimit.ts",
     "src/hooks/useOrganizations.ts",
@@ -36021,16 +36889,13 @@
     "src/hooks/useResilienceComparison.ts",
     "src/hooks/useResilienceSimulator.ts",
     "src/hooks/useRolePermissions.ts",
-    "src/hooks/useSalesGoals.ts",
-    "src/hooks/useSatisfaction.ts",
-    "src/hooks/useScheduledReports.ts",
-    "src/hooks/useScrapeQueue.ts"
+    "src/hooks/useSalesGoals.ts"
    ]
   },
   {
    "module": "src/integrations",
-   "files": 16,
-   "lines": 9587,
+   "files": 17,
+   "lines": 9709,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -36073,6 +36938,7 @@
     "src/integrations/supabase/withOrg.ts",
     "src/integrations/supabase/__tests__/orgFixtureSync.test.ts",
     "src/integrations/supabase/__tests__/orgScopedCallSites.test.ts",
+    "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
     "src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts",
     "src/integrations/supabase/__tests__/trashLabelColumns.test.ts",
     "src/integrations/supabase/__tests__/withOrg.batch.test.ts",
@@ -36086,8 +36952,8 @@
   },
   {
    "module": "src/lib",
-   "files": 70,
-   "lines": 7168,
+   "files": 74,
+   "lines": 7489,
    "tables": [
     "campaigns",
     "companies",
@@ -36106,9 +36972,11 @@
     "demoViews.ts: DEMO_UNSUPPORTED_VIEWS, shouldShowDemoNotice",
     "dsar.ts: diasDeAtraso",
     "emailErrorMessages.ts: EmailErrorKind, EmailErrorSeverity, EmailErrorInfo, describeEmailError, isAuthErrorMessage",
+    "enrichFailureMessages.ts: EnrichFailureSeverity, EnrichFailureInfo, describeEnrichFailure",
     "exportAnalyticsPDF.ts: exportAnalyticsPDF",
     "exportCSV.ts: DANGEROUS_PREFIXES, sanitizeCell, downloadCSV",
     "exportRLSReport.ts: exportReportCSV, exportHistoryCSV, exportReportPDF, exportHistoryEntryPDF",
+    "mfa-policy.ts: AdminMfaPolicy, ADMIN_MFA_POLICY_OFF, parseAdminMfaPolicy, MfaFactorLike, hasVerifiedTotpFactor, adminMfaEnrollmentRequired",
     "money.ts: CurrencyTotal, groupByCurrency, formatMoney, formatCurrencyTotals",
     "orgErrorHandler.ts: registerQueryClient, viewForTable, navigateAfterOrgMismatch, runWithOrgRetry, OrgErrorBannerState, subscribeOrgErrorBanner",
     "permissions.ts: AppRole, Action, Entity, PERMISSION_MATRIX, can, ROLE_LABEL",
@@ -36133,9 +37001,7 @@
     "list-decision-makers.ts: defineTool",
     "list-scrape-jobs.ts: defineTool",
     "autotune.ts: SlaBand, DEFAULT_SLA_BANDS, TuningWeights, DEFAULT_WEIGHTS, PolicyGrid, DEFAULT_POLICY_GRID",
-    "compareReport.ts: SnapshotRow, SnapshotFile, Classification, ComparisonRow, ComparisonReport, IMPROVE_SUCCESS_DELTA",
-    "report.ts: GapSeverity, GapThresholds, DEFAULT_THRESHOLDS, Gap, GapReport, buildGapReport",
-    "scenarios.ts: ScenarioGridConfig, generateScenarios, transientCount"
+    "compareReport.ts: SnapshotRow, SnapshotFile, Classification, ComparisonRow, ComparisonReport, IMPROVE_SUCCESS_DELTA"
    ],
    "docs": [
     "campaigns.ts: Etapa 108 (achado G29-2): transicoes validas de campanha num unico lugar. O botao da tela era uma alternancia de dois estados (\"active\" <-> qualquer outra coisa) numa entidade que tem quatro. Consequencia: rascunho virava ativa por um clique e, pior, campanha CONCLUIDA voltava a ativa e recomecava a …",
@@ -36175,9 +37041,11 @@
     "src/lib/demoViews.ts",
     "src/lib/dsar.ts",
     "src/lib/emailErrorMessages.ts",
+    "src/lib/enrichFailureMessages.ts",
     "src/lib/exportAnalyticsPDF.ts",
     "src/lib/exportCSV.ts",
     "src/lib/exportRLSReport.ts",
+    "src/lib/mfa-policy.ts",
     "src/lib/money.ts",
     "src/lib/orgErrorHandler.ts",
     "src/lib/permissions.ts",
@@ -36195,7 +37063,9 @@
     "src/lib/__tests__/deal-stages.test.ts",
     "src/lib/__tests__/demoViews.test.ts",
     "src/lib/__tests__/dsar.test.ts",
+    "src/lib/__tests__/enrichFailureMessages.test.ts",
     "src/lib/__tests__/exportCSV.test.ts",
+    "src/lib/__tests__/mfa-policy.test.ts",
     "src/lib/__tests__/money.test.ts",
     "src/lib/__tests__/orgErrorHandler.audit.test.ts",
     "src/lib/__tests__/orgErrorHandler.e2e.test.ts",
@@ -36240,7 +37110,7 @@
   {
    "module": "src/pages",
    "files": 11,
-   "lines": 2296,
+   "lines": 2389,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -36292,7 +37162,7 @@
   {
    "module": "src/test",
    "files": 4,
-   "lines": 174,
+   "lines": 179,
    "tables": [],
    "exports": [
     "mockFramerMotion.ts: mockFramerMotion",
@@ -36340,8 +37210,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 163,
-   "lines": 29212,
+   "files": 165,
+   "lines": 29476,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -36439,6 +37309,7 @@
     "lusha-departments.ts: LUSHA_DEPARTMENTS, DEPARTMENT_MAP, normalizeDepartmentKey, mapDepartment, DepartmentResolution, resolveDepartments",
     "omkar-gmaps-config.ts: LuxScrapeConfig, OmkarReviewsSort, OmkarTaskInput, OmkarMapResult, normalizeLang, MapOptions",
     "oracle-logger.ts: OracleLoggerInit, LogLevel, LogEntry, OracleLogger",
+    "org-credit-budget.ts: OrgCreditBudgetDecision, parseOrgCreditBudgetDecision, OrgCreditBudgetClient, OrgCreditBudgetCheck, checkOrgCreditBudget, budgetRefusalMessage",
     "org-membership.ts: getUserOrgIds, isUserOrgMember",
     "phone-br.ts: NormalizedPhone, normalizePhoneBR, formatPhoneBitrix",
     "places-fallback.ts: placeToRow, fetchPlacesResults, checkPlacesApi",
@@ -36450,8 +37321,7 @@
     "scim-core.ts: SCIM_USER_SCHEMA, SCIM_LIST_SCHEMA, MemberRow, AuthUserInfo, normalizeScimPath, parseUserNameFilter",
     "scrape-results-save.ts: IPCCriteriaEntrada, SaveScrapeResultsOptions, SaveScrapeResultsOutcome, loadIpcCriteria, saveScrapeResults",
     "ssrf-guard.ts: isPrivateOrReservedIPv4, isPrivateOrReservedIPv6, isDisallowedHostLiteral, UrlSafetyVerdict, checkUrlSyncPart, assertSafeOutboundUrl",
-    "tracing.ts: generateTraceId, generateSpanId, getTraceparent, createTraceparent, parseTraceparent",
-    "tracking-links.ts: openTrackingUrl, clickTrackingUrl, applyEmailTracking"
+    "tracing.ts: generateTraceId, generateSpanId, getTraceparent, createTraceparent, parseTraceparent"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -36501,6 +37371,7 @@
     "supabase/functions/_shared/lusha-departments.ts",
     "supabase/functions/_shared/omkar-gmaps-config.ts",
     "supabase/functions/_shared/oracle-logger.ts",
+    "supabase/functions/_shared/org-credit-budget.ts",
     "supabase/functions/_shared/org-membership.ts",
     "supabase/functions/_shared/phone-br.ts",
     "supabase/functions/_shared/places-fallback.ts",
@@ -36540,6 +37411,7 @@
     "supabase/functions/_shared/__tests__/lusha-client.test.ts",
     "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
     "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
+    "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
     "supabase/functions/_shared/__tests__/phone-br.test.ts",
     "supabase/functions/_shared/__tests__/places-fallback.test.ts",
     "supabase/functions/_shared/__tests__/qa-run-key.test.ts",
@@ -36550,15 +37422,13 @@
     "supabase/functions/_shared/__tests__/tracking-signature.test.ts",
     "supabase/functions/_shared/__tests__/web-scrape.test.ts",
     "supabase/functions/_shared/__tests__/webhook-backoff.test.ts",
-    "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
-    "supabase/functions/_shared/domain/scrape-job-machine.ts",
-    "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts"
+    "supabase/functions/_shared/__tests__/workflow-phases.test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 334,
-   "lines": 26053,
+   "files": 339,
+   "lines": 27010,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36645,6 +37515,19 @@
     "supabase/migrations/20260529192436_e9ae6a02-9480-457e-9348-b74fd77f7ac7.sql",
     "supabase/migrations/20260711153030_aa1d1717-df92-42e1-b3b4-639bb3547ce1.sql",
     "supabase/migrations/20260711153051_650d9a36-dbaf-4eb1-bef0-39d6d56d94d1.sql"
+   ]
+  },
+  {
+   "module": "supabase/tests",
+   "files": 1,
+   "lines": 139,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/tests/status_page_incidente_publico.sql"
    ]
   }
  ],
@@ -36870,6 +37753,7 @@
    "cnpj_enrich_queue": {
     "select": [
      "src/hooks/useCnpjEnrich.ts",
+     "src/hooks/useCnpjEnrichFailures.ts",
      "supabase/functions/cnpj-enrich/index.ts",
      "supabase/functions/cnpj-settings-status/index.ts"
     ],
@@ -36898,6 +37782,7 @@
      "src/components/lux/ScrapeResultsView.tsx",
      "src/components/lux/companies/ImportCompaniesDialog.tsx",
      "src/hooks/useAutomationsMonitor.ts",
+     "src/hooks/useCnpjEnrichFailures.ts",
      "src/hooks/useCompanyDetails.ts",
      "src/hooks/useDashboardData.ts",
      "src/hooks/useVirtualCompanies.ts",
@@ -37843,6 +38728,7 @@
      "src/components/lux/ScrapeResultsView.tsx",
      "src/components/lux/analytics/useAnalyticsData.ts",
      "src/components/lux/monitoring/JobDetailsSheet.tsx",
+     "src/hooks/useScrapeQueueJobs.ts",
      "src/lib/exportAnalyticsPDF.ts",
      "src/lib/mcp/tools/list-scrape-jobs.ts",
      "src/pages/Monitoring.tsx",
@@ -38300,10 +39186,14 @@
     "status"
    ],
    "cnpj_enrich_queue": [
+    "attempts",
+    "cnpj",
     "id",
     "last_error",
+    "max_attempts",
     "result",
-    "status"
+    "status",
+    "updated_at"
    ],
    "cnpj_enrich_rate_state": [
     "source"
@@ -38338,9 +39228,9 @@
     "sector",
     "source",
     "starred",
+    "thumbnail_url",
     "updated_at",
     "user_id",
-    "version",
     "website"
    ],
    "company_reviews": [
@@ -39561,6 +40451,9 @@
    "accept_org_invite": [
     "src/pages/AcceptInvite.tsx"
    ],
+   "admin_mfa_policy": [
+    "src/contexts/AuthContext.tsx"
+   ],
    "advance_recipient_step": [
     "supabase/functions/campaign-dispatch/index.ts"
    ],
@@ -39601,6 +40494,9 @@
    "campaign_ab_stats": [
     "src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
    ],
+   "cancel_account_deletion": [
+    "src/hooks/useAccountDeletion.ts"
+   ],
    "capture_circuit_breaker_snapshots": [
     "supabase/functions/circuit-breaker-alerts/index.ts"
    ],
@@ -39617,6 +40513,9 @@
     "supabase/functions/lusha-reveal/index.ts",
     "supabase/functions/oracle-push-bitrix/index.ts",
     "supabase/functions/oracle-search-decisors/index.ts"
+   ],
+   "check_org_credit_budget": [
+    "supabase/functions/_shared/org-credit-budget.ts"
    ],
    "claim_instagram_job": [
     "supabase/functions/instagram-worker/index.ts"
@@ -39834,8 +40733,14 @@
    "mark_email_template_used": [
     "src/hooks/useEmailTemplates.ts"
    ],
+   "my_account_deletion_request": [
+    "src/hooks/useAccountDeletion.ts"
+   ],
    "nome": [
     "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "org_credit_budget_status": [
+    "src/hooks/useOrgCreditBudget.ts"
    ],
    "pg_catalog_rls_tables": [
     "src/components/lux/settings/RLSDiscoveryView.tsx",
@@ -39912,6 +40817,9 @@
     "e2e/dlq-web-smoke.spec.ts",
     "supabase/functions/web-dlq-replay/index.ts"
    ],
+   "request_account_deletion": [
+    "src/hooks/useAccountDeletion.ts"
+   ],
    "reset_circuit_breaker": [
     "src/hooks/useCircuitBreakers.ts"
    ],
@@ -39926,6 +40834,9 @@
    ],
    "runtime_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "set_org_credit_budget": [
+    "src/hooks/useOrgCreditBudget.ts"
    ],
    "set_pii_rule": [
     "src/hooks/usePiiRules.ts"
@@ -40152,6 +41063,10 @@
     "count": 2
    },
    {
+    "file": "src/hooks/__tests__/contagemTotalListas.test.ts",
+    "count": 2
+   },
+   {
     "file": "src/integrations/supabase/withOrg.ts",
     "count": 1
    },
@@ -40278,7 +41193,8 @@
     "workflow_run_events",
     "org_integrations",
     "api_org_rate_limits",
-    "oauth_state_nonces"
+    "oauth_state_nonces",
+    "org_credit_budgets"
    ],
    "deals": [
     "deal_activities",
@@ -40342,6 +41258,7 @@
    "tx"
   ],
   "tables_only_in_schema": [
+   "account_deletion_requests",
    "api_latency_snapshots",
    "api_org_rate_limits",
    "api_rate_limits",
@@ -40355,6 +41272,7 @@
    "next_best_actions",
    "oracle_rate_limits",
    "oracle_v2_health",
+   "org_credit_budgets",
    "org_retry_policies",
    "pii_redaction_rules",
    "sales_goal_progress",
@@ -40886,6 +41804,11 @@
     "values": "all | pending | accepted | revoked | expired"
    },
    {
+    "file": "src/hooks/useAccountDeletion.ts",
+    "name": "AccountDeletionStatus",
+    "values": "none | pending | cancelled | completed"
+   },
+   {
     "file": "src/hooks/useApiLatency.ts",
     "name": "LatencySeverity",
     "values": "critical | warning | ok"
@@ -41094,6 +42017,11 @@
     "file": "src/lib/emailErrorMessages.ts",
     "name": "EmailErrorSeverity",
     "values": "warning | error | fatal"
+   },
+   {
+    "file": "src/lib/enrichFailureMessages.ts",
+    "name": "EnrichFailureSeverity",
+    "values": "warning | error"
    },
    {
     "file": "src/lib/permissions.ts",
@@ -42021,6 +42949,14 @@
     "msg": "useConfirm must be used within <ConfirmProvider>"
    },
    {
+    "file": "src/hooks/useAccountDeletion.ts",
+    "msg": "Falha ao cancelar o pedido"
+   },
+   {
+    "file": "src/hooks/useAccountDeletion.ts",
+    "msg": "Falha ao registrar o pedido"
+   },
+   {
     "file": "src/hooks/useActiveSessions.ts",
     "msg": "Falha ao encerrar sessão"
    },
@@ -42259,6 +43195,14 @@
    {
     "file": "src/hooks/useOracleV2.ts",
     "msg": "Rate limit atingido. ${enriched} enriquecidos, ${error_rate_limit} pendentes."
+   },
+   {
+    "file": "src/hooks/useOrgCreditBudget.ts",
+    "msg": "Falha ao salvar o teto"
+   },
+   {
+    "file": "src/hooks/useOrgCreditBudget.ts",
+    "msg": "Organização não selecionada"
    },
    {
     "file": "src/hooks/useOrgProxies.ts",
@@ -42803,6 +43747,10 @@
     "value": "input"
    },
    {
+    "file": "src/lib/mfa-policy.ts",
+    "value": "true"
+   },
+   {
     "file": "supabase/functions/hubspot-sync/index.ts",
     "value": "admin"
    },
@@ -42832,6 +43780,10 @@
    },
    {
     "file": "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
     "value": "admin"
    }
   ],
@@ -42925,6 +43877,14 @@
     "text": "confiável, o que fazia o \"cancelar\" ser apenas cosmético."
    },
    {
+    "file": "src/components/lux/StakeholderFinderView.tsx",
+    "text": "página 2 filtraria apenas o que veio na página 2."
+   },
+   {
+    "file": "src/components/lux/StakeholderFinderView.tsx",
+    "text": "* Limite conhecido: a busca livre não cobre mais um PEDAÇO de etiqueta —"
+   },
+   {
     "file": "src/components/lux/analytics/ScheduledReportsTab.tsx",
     "text": "`active` do registro em edicao: salvar nao pode reativar um relatorio"
    },
@@ -42935,6 +43895,14 @@
    {
     "file": "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
     "text": "Falha de carregamento não pode virar \"zero\" silencioso: os KPIs abaixo"
+   },
+   {
+    "file": "src/components/lux/companies/companyListFilters.ts",
+    "text": "só no navegador, a página 2 passa a filtrar apenas o que veio na página 2."
+   },
+   {
+    "file": "src/components/lux/companies/companyListFilters.ts",
+    "text": "* Limite conhecido: o filtro de cidade compara o trecho antes da primeira"
    },
    {
     "file": "src/components/lux/deals/LostReasonPromptDialog.tsx",
@@ -43037,8 +44005,16 @@
     "text": "* Acesso: apenas admins (gate feito por `usePermissions` no caller)."
    },
    {
+    "file": "src/components/lux/settings/AccountDeletionPanel.tsx",
+    "text": "* Abrir o pedido não apaga nada: inicia o prazo legal de 30 dias e registra um"
+   },
+   {
     "file": "src/hooks/oracleV2Helpers.ts",
     "text": "Regras: company_id não vazio; user_id somente dígitos."
+   },
+   {
+    "file": "src/hooks/useAccountDeletion.ts",
+    "text": "apaga nada — inicia o prazo legal de 30 dias e espelha um pedido DSAR de"
    },
    {
     "file": "src/hooks/useApiLatencyAlertSettings.ts",
@@ -43051,6 +44027,10 @@
    {
     "file": "src/hooks/useCircuitBreakerAlerts.ts",
     "text": "* Configuração global (singleton) dos alertas de disjuntor. Somente admins"
+   },
+   {
+    "file": "src/hooks/useCnpjEnrichFailures.ts",
+    "text": "leitura devolve apenas o que o próprio usuário pediu — não há vazamento"
    },
    {
     "file": "src/hooks/useDeals.ts",
@@ -43231,6 +44211,14 @@
    {
     "file": "src/lib/dsar.ts",
     "text": "oferece). O calculo do prazo em si, no banco, nao foi tocado."
+   },
+   {
+    "file": "src/lib/enrichFailureMessages.ts",
+    "text": "* Causa provável, em linguagem de negócio. */"
+   },
+   {
+    "file": "src/lib/mfa-policy.ts",
+    "text": "20261202082000) e a regra de bloqueio é esta função pura. A política entra"
    },
    {
     "file": "src/lib/orgErrorHandler.ts",
@@ -43531,6 +44519,26 @@
    {
     "file": "supabase/functions/_shared/omkar-gmaps-config.ts",
     "text": "* O omkar aceita apenas o código base ISO-639-1 (\"pt-BR\" → \"pt\"). */"
+   },
+   {
+    "file": "supabase/functions/_shared/org-credit-budget.ts",
+    "text": "20261202080000). Aqui fica só a leitura da resposta e a regra de recusa,"
+   },
+   {
+    "file": "supabase/functions/_shared/org-credit-budget.ts",
+    "text": "// Regra de ouro, e o motivo desta função existir: **teto que falha abrindo não"
+   },
+   {
+    "file": "supabase/functions/_shared/org-credit-budget.ts",
+    "text": "a chamada paga é RECUSADA. É o oposto do que `_shared/api-rate-limit.ts`"
+   },
+   {
+    "file": "supabase/functions/_shared/org-credit-budget.ts",
+    "text": "* Cliente mínimo: só a RPC é usada, e só com service_role. */"
+   },
+   {
+    "file": "supabase/functions/_shared/org-credit-budget.ts",
+    "text": "* Créditos que a chamada deve consumir. Default 1. */"
    },
    {
     "file": "supabase/functions/_shared/retry-classification.ts",
@@ -44027,6 +45035,10 @@
    {
     "file": "supabase/migrations/20261202052200_oauth_state_nonces.sql",
     "text": "a tabela guarda resposta de API por 24 h, prazo errado para um nonce;"
+   },
+   {
+    "file": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+    "text": "O pedido NAO apaga nada. Ele abre a janela de 30 dias (prazo legal da"
    }
   ],
   "db_constraints": [
@@ -49121,6 +50133,11 @@
     "rule": "default now()"
    },
    {
+    "table": "incidents",
+    "column": "is_public",
+    "rule": "default false"
+   },
+   {
     "table": "ip_allowlist",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -49671,6 +50688,106 @@
     "rule": "default (now()"
    },
    {
+    "table": "org_credit_budgets",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "org_credit_budgets",
+    "column": "organization_id",
+    "rule": "obrigatório; FK → organizations.id ON DELETE CASCADE"
+   },
+   {
+    "table": "org_credit_budgets",
+    "column": "provider",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "org_credit_budgets",
+    "column": "monthly_credit_limit",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "org_credit_budgets",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "org_credit_budgets",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "org_credit_budgets",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT org_credit_budgets_provider_chk CHECK (provider IN ('lusha'))"
+   },
+   {
+    "table": "org_credit_budgets",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT org_credit_budgets_limit_chk CHECK (monthly_credit_limit >= 0)"
+   },
+   {
+    "table": "org_credit_budgets",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT org_credit_budgets_org_provider_key UNIQUE (organization_id, provider)"
+   },
+   {
+    "table": "account_deletion_requests",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "account_deletion_requests",
+    "column": "user_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "account_deletion_requests",
+    "column": "subject_email",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "account_deletion_requests",
+    "column": "status",
+    "rule": "default 'pending'"
+   },
+   {
+    "table": "account_deletion_requests",
+    "column": "requested_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "account_deletion_requests",
+    "column": "due_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "account_deletion_requests",
+    "column": "dsar_request_ids",
+    "rule": "default ARRAY[]::uuid[]"
+   },
+   {
+    "table": "account_deletion_requests",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "account_deletion_requests",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "account_deletion_requests",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT account_deletion_requests_status_chk CHECK (status IN ('pending', 'cancelled', 'completed'))"
+   },
+   {
+    "table": "account_deletion_requests",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT account_deletion_requests_email_chk CHECK (position('@' in subject_email) > 1)"
+   },
+   {
     "table": "org_leaderboard",
     "column": "activities",
     "rule": "obrigatório"
@@ -49873,6 +50990,31 @@
     "value": "2000"
    },
    {
+    "file": "src/components/lux/CompaniesView.tsx",
+    "name": "COLUNAS_FACETAS",
+    "value": "\"sector, location, source, enriched, ipc_score\""
+   },
+   {
+    "file": "src/components/lux/CompaniesView.tsx",
+    "name": "ITENS_POR_PAGINA",
+    "value": "20"
+   },
+   {
+    "file": "src/components/lux/CompaniesView.tsx",
+    "name": "TETO_AMOSTRA_FACETAS",
+    "value": "5"
+   },
+   {
+    "file": "src/components/lux/CompaniesView.tsx",
+    "name": "LOTE_EXPORTACAO",
+    "value": "1"
+   },
+   {
+    "file": "src/components/lux/CompaniesView.tsx",
+    "name": "MAX_LOTES_EXPORTACAO",
+    "value": "50"
+   },
+   {
     "file": "src/components/lux/LushaIntelligenceView.tsx",
     "name": "EXAMPLE_DOMAIN",
     "value": "\"natura.com.br\""
@@ -49888,6 +51030,21 @@
     "value": "3"
    },
    {
+    "file": "src/components/lux/StakeholderFinderView.tsx",
+    "name": "COLUNAS_RESUMO",
+    "value": "\"department, seniority, email, linkedin_url, confidence_score\""
+   },
+   {
+    "file": "src/components/lux/StakeholderFinderView.tsx",
+    "name": "ITENS_POR_PAGINA",
+    "value": "24"
+   },
+   {
+    "file": "src/components/lux/StakeholderFinderView.tsx",
+    "name": "TETO_AMOSTRA_RESUMO",
+    "value": "5"
+   },
+   {
     "file": "src/components/lux/company-filters-utils.ts",
     "name": "QUALIFIED_SCORE_THRESHOLD",
     "value": "60"
@@ -49901,6 +51058,11 @@
     "file": "src/components/lux/auth/FloatingParticles.tsx",
     "name": "MOUSE_RADIUS",
     "value": "120"
+   },
+   {
+    "file": "src/components/lux/integrations/EmailSyncHistorySheet.tsx",
+    "name": "PAGE_SIZE",
+    "value": "20"
    },
    {
     "file": "src/components/lux/layout/MobileBottomNav.tsx",
@@ -49936,6 +51098,11 @@
     "file": "src/components/lux/monitoring/DlqAlertSettingsCard.tsx",
     "name": "DEFAULT_PAGE_SIZE",
     "value": "5"
+   },
+   {
+    "file": "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
+    "name": "VISIBLE_LIMIT",
+    "value": "50"
    },
    {
     "file": "src/components/lux/monitoring/SlaAutoTuneBlockedCard.tsx",
@@ -49993,6 +51160,11 @@
     "value": "1000000"
    },
    {
+    "file": "src/hooks/useAccountDeletion.ts",
+    "name": "DELETION_CONFIRMATION_PHRASE",
+    "value": "\"EXCLUIR MINHA CONTA\""
+   },
+   {
     "file": "src/hooks/useAuditLogExport.ts",
     "name": "PAGE",
     "value": "1000"
@@ -50016,6 +51188,11 @@
     "file": "src/hooks/useCnpjEnrich.ts",
     "name": "POLL_TIMEOUT_MS",
     "value": "90"
+   },
+   {
+    "file": "src/hooks/useCnpjEnrichFailures.ts",
+    "name": "LIMIT",
+    "value": "20"
    },
    {
     "file": "src/hooks/useDbHealth.ts",
@@ -52116,6 +53293,18 @@
     "kind": "filtra"
    },
    {
+    "file": "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
+    "field": "status",
+    "value": "ok",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/lux/monitoring/SlaCompliancePanel.tsx",
     "field": "status",
     "value": "ok",
@@ -52174,6 +53363,24 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/lux/settings/AccountDeletionPanel.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/settings/AccountDeletionPanel.tsx",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/settings/AccountDeletionPanel.tsx",
+    "field": "status",
+    "value": "cancelled",
+    "kind": "compara"
    },
    {
     "file": "src/components/lux/settings/DsarPanel.tsx",
@@ -53082,9 +54289,27 @@
     "kind": "escreve"
    },
    {
+    "file": "src/lib/enrichFailureMessages.ts",
+    "field": "status",
+    "value": "not_found",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/enrichFailureMessages.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/exportAnalyticsPDF.ts",
     "field": "status",
     "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/mfa-policy.ts",
+    "field": "status",
+    "value": "verified",
     "kind": "compara"
    },
    {
@@ -55532,6 +56757,12 @@
     "body": "let s = 50; if (pickString(raw, [\"email\"])) s += 15; if (pickString(raw, [\"phone\"])) s += 10; if (pickString(raw, [\"website\", \"web_site\"])) s += 10; const rating = pickString(raw, [\"rating\"]); if (rating && parseFloat(rating) >= 4) s += 15; return Math.min(s, 100);"
    },
    {
+    "file": "src/components/lux/StakeholderFinderView.tsx",
+    "name": "valorOr",
+    "params": "valor: string",
+    "body": ""
+   },
+   {
     "file": "src/components/lux/StatsGrid.tsx",
     "name": "generateSparkData",
     "params": "seed: number, points = 7",
@@ -55548,6 +56779,12 @@
     "name": "apply",
     "params": "id: string",
     "body": "const t = templates.find((x) => x.id === id); if (!t) return; const steps: SequenceStep[] = t.sequence && t.sequence.length > 0 ? t.sequence.map((s, i) => ({ ...s, id: s.id || `t${Date.now()}-${i}` })) : [{ id: `t${Date.now()}`, type: \"email\", label: t.name, subject: t.subject ?? \"\", body: t.body ?? \"\" }]; onApply(steps); void markEmailTemplateUsed(t.id);"
+   },
+   {
+    "file": "src/components/lux/companies/companyListFilters.ts",
+    "name": "valorOr",
+    "params": "valor: string",
+    "body": ""
    },
    {
     "file": "src/components/lux/deals/DealCard.tsx",
@@ -55598,10 +56835,22 @@
     "body": "try { const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel(); if (error || !data) return false; const { currentLevel, nextLevel } = data; return nextLevel === \"aal2\" && currentLevel !== \"aal2\"; } catch { return false; }"
    },
    {
+    "file": "src/contexts/AuthContext.tsx",
+    "name": "computeMfaEnrollmentRequired",
+    "params": "",
+    "body": "try { const [policyResult, factorsResult] = await Promise.all([ supabase.rpc(\"admin_mfa_policy\"), supabase.auth.mfa.listFactors(), ]); const policy = policyResult.error ? ADMIN_MFA_POLICY_OFF : parseAdminMfaPolicy(policyResult.data); if (!policy.enforced || !policy.isAdmin) return false; const factors = factorsResult.error ? [] : factorsResult.data?.all ?? []; return adminMfaEnrollmentRequired({ policy, hasVerifiedFactor: hasVerifiedTotpFactor(factors), }); } catch { return false; }"
+   },
+   {
     "file": "src/hooks/oracleV2Helpers.ts",
     "name": "computeBitrixReadiness",
     "params": "bitrixCompanyId: string, bitrixUserId: string,",
     "body": "const companyOk = bitrixCompanyId.trim().length > 0; const userTrim = bitrixUserId.trim(); const userOk = userTrim.length > 0 && /^\\d+$/.test(userTrim); if (companyOk && userOk) return { pronto: true, motivoBloqueio: null }; const faltas: string[] = []; if (!companyOk) faltas.push(\"ID da empresa no Bitrix\"); if (userTrim.length === 0) faltas.push(\"ID do responsável no Bitrix\"); else if (!/^\\d+$/.test(userTrim)) faltas.push(\"ID do responsável precisa ser numérico\"); return { pronto: false, motivo …"
+   },
+   {
+    "file": "src/hooks/useAccountDeletion.ts",
+    "name": "invalidate",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: [\"account-deletion-request\", user?.id] });"
    },
    {
     "file": "src/hooks/useApiKeys.ts",
@@ -56326,6 +57575,26 @@
    {
     "file": "supabase/migrations/20261202053300_idempotency_keys_indice_created_at.sql",
     "line": "-- `DELETE FROM public.idempotency_keys WHERE created_at < now() - interval '24 hours'`"
+   },
+   {
+    "file": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+    "line": "_due timestamptz := now() + interval '30 days';"
+   },
+   {
+    "file": "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
+    "line": "and started_at >= now() - interval '30 days'"
+   },
+   {
+    "file": "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
+    "line": "count(*) filter (where created_at >= now() - interval '24 hours') as events_24h,"
+   },
+   {
+    "file": "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
+    "line": "where created_at >= now() - interval '7 days'"
+   },
+   {
+    "file": "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
+    "line": "where status in ('failed','dead') and created_at >= now() - interval '24 hours'"
    }
   ],
   "percents": [
@@ -57200,6 +58469,58 @@
     "name": "pede so as colunas que a tabela usa, sem o bloco de dados brutos"
    },
    {
+    "file": "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
+    "name": "pagina no servidor: pede contagem exata e uma faixa de linhas"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "aplicaFiltrosServidor"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "sem filtro nenhum, nao adiciona nada a consulta"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "busca cobre nome, setor, localizacao e e-mail"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "escapa virgula e aspas no termo buscado"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "setores escolhidos viram IN no servidor"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "setor sem valor (rotulo —) vira IS NULL"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "setor real somado ao rotulo — vira OR com IS NULL"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "cidade cobre o valor exato e o prefixo antes da virgula"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "situacao enriquecida vira igualdade; pendente aceita falso ou nulo"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "as duas situacoes marcadas equivalem a nao filtrar"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "faixas de nota viram intervalos; a faixa mais baixa inclui nota nula"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "combina busca, setor, situacao e nota na mesma consulta"
+   },
+   {
     "file": "src/components/lux/__tests__/CompaniesView.test.tsx",
     "name": "CompaniesView — P0 Mobile Actions & P1 Score Tooltip"
    },
@@ -57794,6 +59115,14 @@
    {
     "file": "src/components/lux/__tests__/StakeholderCard.test.tsx",
     "name": "shows "
+   },
+   {
+    "file": "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx",
+    "name": "StakeholderFinderView — paginacao no servidor"
+   },
+   {
+    "file": "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx",
+    "name": "pede uma faixa de linhas, contagem exata e nenhuma coluna de dados brutos"
    },
    {
     "file": "src/components/lux/__tests__/StatsGrid.test.tsx",
@@ -58636,6 +59965,22 @@
     "name": "clears the query cache when leaving demo mode so sample data never leaks to a real session"
    },
    {
+    "file": "src/hooks/__tests__/contagemTotalListas.test.ts",
+    "name": "contagem total das listas paginadas (etapa 268)"
+   },
+   {
+    "file": "src/hooks/__tests__/contagemTotalListas.test.ts",
+    "name": "$nome pede a contagem exata ao servidor"
+   },
+   {
+    "file": "src/hooks/__tests__/contagemTotalListas.test.ts",
+    "name": "$nome devolve o total vindo do servidor"
+   },
+   {
+    "file": "src/hooks/__tests__/contagemTotalListas.test.ts",
+    "name": "$nome cai para o que foi carregado quando o servidor nao manda contagem"
+   },
+   {
     "file": "src/hooks/__tests__/oracleV2Helpers.test.ts",
     "name": "computeBitrixReadiness"
    },
@@ -58770,6 +60115,34 @@
    {
     "file": "src/hooks/__tests__/useAutomationsMonitor.test.ts",
     "name": "recria o canal com a organização nova quando ela muda"
+   },
+   {
+    "file": "src/hooks/__tests__/useCnpjEnrichFailures.test.ts",
+    "name": "useCnpjEnrichFailures"
+   },
+   {
+    "file": "src/hooks/__tests__/useCnpjEnrichFailures.test.ts",
+    "name": "lista apenas o que terminou sem dados, nao o que ainda esta na fila"
+   },
+   {
+    "file": "src/hooks/__tests__/useCnpjEnrichFailures.test.ts",
+    "name": "nao consulta empresas quando a fila nao tem falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useCnpjEnrichFailures.test.ts",
+    "name": "procura o CNPJ com e sem mascara, porque companies.cnpj e texto livre"
+   },
+   {
+    "file": "src/hooks/__tests__/useCnpjEnrichFailures.test.ts",
+    "name": "casa a empresa cadastrada com mascara"
+   },
+   {
+    "file": "src/hooks/__tests__/useCnpjEnrichFailures.test.ts",
+    "name": "mostra o motivo mesmo sem empresa cadastrada na organizacao"
+   },
+   {
+    "file": "src/hooks/__tests__/useCnpjEnrichFailures.test.ts",
+    "name": "propaga erro da fila em vez de mostrar lista vazia"
    },
    {
     "file": "src/hooks/__tests__/useConfirm.test.tsx",
@@ -59034,6 +60407,50 @@
    {
     "file": "src/hooks/__tests__/useOraclePushBitrix.test.ts",
     "name": "aceita resposta com status variados no results[]"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+    "name": "parseOrgCreditBudget"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+    "name": "lê a linha da RPC (array de uma linha)"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+    "name": "organização sem teto: consumo continua visível, teto não"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+    "name": "resposta vazia ou inválida vira "
+   },
+   {
+    "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+    "name": "não marca estouro quando não há teto definido"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+    "name": "marca estouro quando o banco diz que estourou"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+    "name": "teto zero é teto: bloqueia tudo e não é tratado como ausência"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+    "name": "budgetUsagePercent"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+    "name": "calcula o percentual consumido"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+    "name": "limita a 100 quando o consumo passou do teto"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+    "name": "devolve null sem teto ou com teto zero (evita divisão por zero)"
    },
    {
     "file": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
@@ -59684,6 +61101,30 @@
     "name": "preserva o active recebido e nao reativa relatorio pausado"
    },
    {
+    "file": "src/hooks/__tests__/useScrapeQueueJobs.test.ts",
+    "name": "useScrapeQueueJobs"
+   },
+   {
+    "file": "src/hooks/__tests__/useScrapeQueueJobs.test.ts",
+    "name": "usa o prefixo que o realtime de scrape_jobs invalida"
+   },
+   {
+    "file": "src/hooks/__tests__/useScrapeQueueJobs.test.ts",
+    "name": "nao consulta quando nenhuma tarefa tem job ligado"
+   },
+   {
+    "file": "src/hooks/__tests__/useScrapeQueueJobs.test.ts",
+    "name": "deduplica e ordena os ids para a chave nao variar com a ordem da fila"
+   },
+   {
+    "file": "src/hooks/__tests__/useScrapeQueueJobs.test.ts",
+    "name": "indexa por id e normaliza results_count nulo para 0"
+   },
+   {
+    "file": "src/hooks/__tests__/useScrapeQueueJobs.test.ts",
+    "name": "propaga erro da consulta em vez de devolver lista vazia"
+   },
+   {
     "file": "src/hooks/__tests__/useSidebarState.test.ts",
     "name": "useSidebarState"
    },
@@ -59706,6 +61147,34 @@
    {
     "file": "src/hooks/__tests__/useSidebarState.test.ts",
     "name": "controls mobile open/close"
+   },
+   {
+    "file": "src/hooks/__tests__/useStatusPage.test.ts",
+    "name": "useSaveIncident / divulgacao na pagina publica"
+   },
+   {
+    "file": "src/hooks/__tests__/useStatusPage.test.ts",
+    "name": "nao manda is_public quando o chamador nao decidiu (incidente nasce interno)"
+   },
+   {
+    "file": "src/hooks/__tests__/useStatusPage.test.ts",
+    "name": "manda is_public = true quando o admin decide divulgar"
+   },
+   {
+    "file": "src/hooks/__tests__/useStatusPage.test.ts",
+    "name": "permite tirar da pagina publica (is_public = false) num incidente existente"
+   },
+   {
+    "file": "src/hooks/__tests__/useStatusPage.test.ts",
+    "name": "incidents passa pelo wrapper de organizacao (etapa 300)"
+   },
+   {
+    "file": "src/hooks/__tests__/useStatusPage.test.ts",
+    "name": "a leitura usa db.from, nao supabase.from"
+   },
+   {
+    "file": "src/hooks/__tests__/useStatusPage.test.ts",
+    "name": "resolver um incidente usa db.from"
    },
    {
     "file": "src/hooks/__tests__/useWeeklyPerformance.test.tsx",
@@ -59754,6 +61223,34 @@
    {
     "file": "src/integrations/supabase/__tests__/orgScopedCallSites.test.ts",
     "name": "${arquivo} ${op === "
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
+    "name": "get_public_status() nao devolve incidente de outra organizacao"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
+    "name": "filtra por is_public no bloco de incidentes"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
+    "name": "continua escondendo incidente na lixeira"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
+    "name": "nao expoe a organizacao do incidente no payload publico"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
+    "name": "marca de divulgacao fecha por padrao"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
+    "name": "incidents.is_public e not null com default false"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
+    "name": "ligar a marca exige papel de admin, verificado no banco"
    },
    {
     "file": "src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts",
@@ -60280,6 +61777,42 @@
     "name": "data invalida nao derruba a tela"
    },
    {
+    "file": "src/lib/__tests__/enrichFailureMessages.test.ts",
+    "name": "describeEnrichFailure"
+   },
+   {
+    "file": "src/lib/__tests__/enrichFailureMessages.test.ts",
+    "name": "usa o status not_found antes de olhar o erro cru"
+   },
+   {
+    "file": "src/lib/__tests__/enrichFailureMessages.test.ts",
+    "name": "aponta o CNPJ fora do padrão como causa acionável pelo usuário"
+   },
+   {
+    "file": "src/lib/__tests__/enrichFailureMessages.test.ts",
+    "name": "separa limite do provedor de credencial recusada"
+   },
+   {
+    "file": "src/lib/__tests__/enrichFailureMessages.test.ts",
+    "name": "trata instabilidade como transitória, sem pedir ação"
+   },
+   {
+    "file": "src/lib/__tests__/enrichFailureMessages.test.ts",
+    "name": "cai no genérico quando o erro cru não casa com nenhum padrão"
+   },
+   {
+    "file": "src/lib/__tests__/enrichFailureMessages.test.ts",
+    "name": "nunca devolve o texto cru do provedor em nenhum campo"
+   },
+   {
+    "file": "src/lib/__tests__/enrichFailureMessages.test.ts",
+    "name": "status sem erro registrado aparece como ainda na fila"
+   },
+   {
+    "file": "src/lib/__tests__/enrichFailureMessages.test.ts",
+    "name": "failed sem last_error cai no genérico, não em "
+   },
+   {
     "file": "src/lib/__tests__/exportCSV.test.ts",
     "name": "sanitizeCell"
    },
@@ -60326,6 +61859,54 @@
    {
     "file": "src/lib/__tests__/exportCSV.test.ts",
     "name": "handles CSV injection prefixes"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "parseAdminMfaPolicy"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "lê a resposta da RPC"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "trata resposta ausente ou inválida como política desligada"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "não aceita valor que não seja booleano true"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "hasVerifiedTotpFactor"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "exige fator verificado"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "lista vazia ou ausente não conta"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "adminMfaEnrollmentRequired"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "não exige nada com a política desligada, mesmo de admin sem fator"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "não exige de quem não é admin"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "exige do admin sem fator quando a política está ligada"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-policy.test.ts",
+    "name": "não exige do admin que já cadastrou fator"
    },
    {
     "file": "src/lib/__tests__/money.test.ts",
@@ -62470,6 +64051,66 @@
    {
     "file": "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
     "name": "expõe as rotas da Botasaurus Desktop API"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "parseOrgCreditBudgetDecision"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "lê a linha devolvida pela RPC (array de uma linha)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "aceita o objeto solto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "recusa (fail-closed) quando a resposta não é uma decisão"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "preserva a recusa do banco quando o teto estourou"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "trata organização sem teto como liberada e não configurada"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "checkOrgCreditBudget"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "chama a RPC com provedor e unidades normalizadas"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "recusa sem cliente service_role"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "recusa chamada paga sem organização"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "recusa quando a RPC devolve erro"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "recusa quando a RPC explode"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "mensagem e código da recusa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "402 com texto de teto atingido quando a decisão veio do banco"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "name": "503 com texto de verificação indisponível quando o portão não respondeu"
    },
    {
     "file": "supabase/functions/_shared/__tests__/phone-br.test.ts",
@@ -67165,6 +68806,46 @@
     "using": "is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL",
     "check": "",
     "src": "supabase/migrations/20261202062000_stakeholders_soft_delete_cascata.sql"
+   },
+   {
+    "name": "org_credit_budgets_select_admin",
+    "table": "org_credit_budgets",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "name": "org_credit_budgets_service_role",
+    "table": "org_credit_budgets",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "name": "adr_select_own",
+    "table": "account_deletion_requests",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "name": "adr_service_role",
+    "table": "account_deletion_requests",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
    }
   ],
   "db_triggers": [
@@ -68427,6 +70108,51 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261202064000_ipc_config_unico_ativo.sql"
+   },
+   {
+    "name": "trg_org_credit_budgets_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "org_credit_budgets",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "name": "trg_audit_org_credit_budgets",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "org_credit_budgets",
+    "function": "log_audit_event_safe",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "name": "trg_account_deletion_requests_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "account_deletion_requests",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "name": "trg_audit_account_deletion_requests",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "account_deletion_requests",
+    "function": "log_audit_event_safe",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "name": "trg_incidents_is_public_admin",
+    "when": "BEFORE INSERT OR UPDATE OF IS_PUBLIC",
+    "table": "incidents",
+    "function": "enforce_incident_public_admin",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
    }
   ],
   "db_functions": {
@@ -70578,7 +72304,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261122210000_status_page.sql",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
     "security_definer": true,
     "search_path": true,
     "body": "with comps as ( select source as component, count(*) filter (where created_at >= now() - interval '24 hours') as events_24h, count(*) filter ( where status in ('failed','dead') and created_at >= now() - interval '24 hours' ) as failures_24h, max(created_at) as last_event_at from public.automation_execution_logs where created_at >= now() - interval '7 days' group by source ), ranked as ( select component, events_24h, failures_24h, last_event_at, case when events_24h = 0 then 'unknown' when failures_24h = 0 then 'operational' when failures_24h::numeric / nullif(events_24h, 0) < 0.1 then 'degraded' else 'outage' end as state from comps ) select jsonb_build_object( 'generated_at', now(), 'overal …",
@@ -72000,6 +73726,83 @@
      "ipc_config"
     ]
    },
+   "_utc_month_start": {
+    "args": "",
+    "returns": "timestamptz",
+    "lang": "sql",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC';",
+    "raises": [],
+    "tables": []
+   },
+   "_org_credit_used": {
+    "args": "_org_id uuid, _provider text",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE(SUM(GREATEST(l.credits_charged, 0)), 0)::integer FROM public.lusha_credit_usage_log l WHERE _provider = 'lusha' AND l.organization_id = _org_id AND l.created_at >= public._utc_month_start();",
+    "raises": [],
+    "tables": [
+     "lusha_credit_usage_log"
+    ]
+   },
+   "check_org_credit_budget": {
+    "args": "_org_id uuid, _provider text DEFAULT 'lusha', _units integer DEFAULT 1",
+    "returns": "TABLE (\n  allowed boolean,\n  configured boolean,\n  monthly_credit_limit integer,\n  used_credits integer,\n  remaining_credits integer,\n  period_start timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _limit integer; _used integer; _units_norm integer := GREATEST(COALESCE(_units, 1), 0); BEGIN IF _org_id IS NULL THEN RAISE EXCEPTION 'organizacao obrigatoria para verificar teto de credito' USING ERRCODE = '22023'; END IF; SELECT b.monthly_credit_limit INTO _limit FROM public.org_credit_budgets b WHERE b.organization_id = _org_id AND b.provider = _provider; IF _limit IS NULL THEN RETURN QUERY SELECT true, false, NULL::integer, public._org_credit_used(_org_id, _provider), NULL::integer, public._utc_month_start(); RETURN; END IF; _used := public._org_credit_used(_org_id, _provider); RETURN QUERY SELECT (_used + _units_norm) <= _limit, true, _limit, _used, GREATEST(_limit - _used, 0), …",
+    "raises": [
+     "organizacao obrigatoria para verificar teto de credito"
+    ],
+    "tables": [
+     "_limit",
+     "org_credit_budgets"
+    ]
+   },
+   "org_credit_budget_status": {
+    "args": "_org_id uuid, _provider text DEFAULT 'lusha'",
+    "returns": "TABLE (\n  configured boolean,\n  monthly_credit_limit integer,\n  used_credits integer,\n  remaining_credits integer,\n  exceeded boolean,\n  period_start timestamptz,\n  updated_at timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _limit integer; _used integer; _updated timestamptz; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas admin da organizacao pode consultar teto de credito' USING ERRCODE = '42501'; END IF; SELECT b.monthly_credit_limit, b.updated_at INTO _limit, _updated FROM public.org_credit_budgets b WHERE b.organization_id = _org_id AND b.provider = _provider; _used := public._org_credit_used(_org_id, _provider); RETURN QUERY SELECT (_limit IS NOT NULL), _limit, _used, CASE WHEN _limit IS NULL THEN NULL ELSE GREATEST(_limit - _used, 0) END, (_lim …",
+    "raises": [
+     "nao autenticado",
+     "apenas admin da organizacao pode consultar teto de credito"
+    ],
+    "tables": [
+     "_limit",
+     "org_credit_budgets"
+    ]
+   },
+   "set_org_credit_budget": {
+    "args": "_org_id uuid, _monthly_credit_limit integer, _provider text DEFAULT 'lusha'",
+    "returns": "TABLE (\n  configured boolean,\n  monthly_credit_limit integer,\n  used_credits integer,\n  remaining_credits integer,\n  exceeded boolean,\n  period_start timestamptz,\n  updated_at timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas admin da organizacao pode definir teto de credito' USING ERRCODE = '42501'; END IF; IF _provider IS NULL OR _provider NOT IN ('lusha') THEN RAISE EXCEPTION 'provedor sem teto suportado: %', coalesce(_provider, 'null') USING ERRCODE = '22023'; END IF; IF _monthly_credit_limit IS NULL THEN DELETE FROM public.org_credit_budgets WHERE organization_id = _org_id AND provider = _provider; ELSE IF _monthly_credit_limit < 0 THEN RAISE EXCEPTION 'teto de credito nao pode ser negativo' USING ERRCODE = ' …",
+    "raises": [
+     "nao autenticado",
+     "apenas admin da organizacao pode definir teto de credito",
+     "provedor sem teto suportado: %",
+     "teto de credito nao pode ser negativo"
+    ],
+    "tables": [
+     "SET",
+     "org_credit_budget_status",
+     "org_credit_budgets"
+    ]
+   },
    "has_permission": {
     "args": "_org_id uuid, _user_id uuid, _resource text, _action text",
     "returns": "boolean",
@@ -72017,6 +73820,125 @@
      "papel",
      "role_permissions"
     ]
+   },
+   "request_account_deletion": {
+    "args": "_confirmation text, _reason text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _email text; _id uuid; _due timestamptz := now() + interval '30 days'; _org record; _dsar_id uuid; _dsar_ids uuid[] := ARRAY[]::uuid[]; BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF upper(btrim(coalesce(_confirmation, ''))) <> 'EXCLUIR MINHA CONTA' THEN RAISE EXCEPTION 'confirmacao invalida: digite exatamente EXCLUIR MINHA CONTA' USING ERRCODE = '22023'; END IF; BEGIN SELECT u.email INTO _email FROM auth.users u WHERE u.id = _uid; EXCEPTION WHEN insufficient_privilege OR undefined_table THEN _email := NULL; END; IF _email IS NULL OR position('@' in _email) <= 1 THEN _email := nullif(btrim(coalesce(auth.jwt() …",
+    "raises": [
+     "nao autenticado",
+     "confirmacao invalida: digite exatamente EXCLUIR MINHA CONTA",
+     "conta sem e-mail valido: fale com o encarregado de dados",
+     "ja existe um pedido de eliminacao em andamento para esta conta"
+    ],
+    "tables": [
+     "_dsar_id",
+     "_email",
+     "_id",
+     "account_deletion_requests",
+     "auth",
+     "data_subject_requests",
+     "organization_members"
+    ]
+   },
+   "cancel_account_deletion": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _req public.account_deletion_requests%ROWTYPE; _cancelados integer := 0; BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; SELECT * INTO _req FROM public.account_deletion_requests WHERE user_id = _uid AND status = 'pending' FOR UPDATE; IF NOT FOUND THEN RETURN jsonb_build_object('status', 'nothing_to_cancel'); END IF; UPDATE public.data_subject_requests SET status = 'rejected', rejection_reason = 'Cancelado pelo titular (pedido de exclusao de conta ' || _req.id::text || ').', updated_at = now() WHERE id = ANY (_req.dsar_request_ids) AND status IN ('pending', 'processing'); GET DIAGNOSTICS _cancelados = ROW_COUNT; UP …",
+    "raises": [
+     "nao autenticado"
+    ],
+    "tables": [
+     "_req",
+     "account_deletion_requests",
+     "data_subject_requests"
+    ]
+   },
+   "my_account_deletion_request": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _req public.account_deletion_requests%ROWTYPE; _pendentes integer; BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; SELECT * INTO _req FROM public.account_deletion_requests WHERE user_id = _uid ORDER BY requested_at DESC LIMIT 1; IF NOT FOUND THEN RETURN jsonb_build_object('status', 'none'); END IF; SELECT count(*)::integer INTO _pendentes FROM public.data_subject_requests WHERE id = ANY (_req.dsar_request_ids) AND status IN ('pending', 'processing'); IF _req.status = 'pending' AND coalesce(array_length(_req.dsar_request_ids, 1), 0) > 0 AND _pendentes = 0 THEN UPDATE public.account_deletion_requests SET status = 'c …",
+    "raises": [
+     "nao autenticado"
+    ],
+    "tables": [
+     "_pendentes",
+     "_req",
+     "account_deletion_requests",
+     "data_subject_requests"
+    ]
+   },
+   "admin_mfa_policy": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _enforced boolean; _is_admin boolean; BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; SELECT COALESCE( (SELECT f.is_enabled FROM public.feature_flags f WHERE f.flag_key = 'require_admin_mfa'), false ) INTO _enforced; SELECT ( public.has_role(_uid, 'admin'::public.app_role) OR EXISTS ( SELECT 1 FROM public.organization_members m WHERE m.user_id = _uid AND m.role = 'admin'::public.app_role ) ) INTO _is_admin; RETURN jsonb_build_object( 'enforced', _enforced, 'is_admin', _is_admin, 'enrollment_required', (_enforced AND _is_admin) ); END;",
+    "raises": [
+     "nao autenticado"
+    ],
+    "tables": [
+     "_enforced",
+     "_is_admin",
+     "feature_flags",
+     "organization_members"
+    ]
+   },
+   "set_require_admin_mfa_flag": {
+    "args": "_enabled boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _row public.feature_flags%ROWTYPE; BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF NOT public.has_role(_uid, 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas administrador da plataforma pode mudar a politica de MFA' USING ERRCODE = '42501'; END IF; INSERT INTO public.feature_flags (flag_key, is_enabled, config) VALUES ( 'require_admin_mfa', COALESCE(_enabled, false), jsonb_build_object( 'description', 'Etapa 153 — exige segundo fator cadastrado de quem tem papel admin (plataforma ou organizacao) antes de liberar o app.', 'recovery', 'Desligar esta flag devolve o acesso ao administrador que perdeu o dispos …",
+    "raises": [
+     "nao autenticado",
+     "apenas administrador da plataforma pode mudar a politica de MFA"
+    ],
+    "tables": [
+     "SET",
+     "_row",
+     "feature_flags"
+    ]
+   },
+   "enforce_incident_public_admin": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin if tg_op = 'INSERT' then if coalesce(new.is_public, false) = false then return new; end if; elsif coalesce(new.is_public, false) = coalesce(old.is_public, false) then return new; end if; if current_user <> 'authenticated' then return new; end if; if auth.uid() is null or not public.has_org_role(new.organization_id, auth.uid(), 'admin') then raise exception 'Apenas admin da organizacao pode divulgar um incidente na pagina publica de status' using errcode = '42501'; end if; return new; end;",
+    "raises": [
+     "Apenas admin da organizacao pode divulgar um incidente na pagina publica de status"
+    ],
+    "tables": []
+   },
+   "atuar_como": {
+    "args": "_uid text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/status_page_incidente_publico.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "begin perform set_config('request.jwt.claim.sub', coalesce(_uid, ''), true); perform set_config('request.jwt.claims', case when _uid is null then '' else format('{\"sub\":\"%s\",\"role\":\"authenticated\"}', _uid) end, true); end",
+    "raises": [],
+    "tables": []
    },
    "Args": {
     "args": "",
@@ -73054,6 +74976,91 @@
     "function": "lixeira_listar",
     "msg": "coluna de rotulo invalida para %: %",
     "src": "supabase/migrations/20261202060900_lixeira_acesso_admin.sql"
+   },
+   {
+    "function": "check_org_credit_budget",
+    "msg": "organizacao obrigatoria para verificar teto de credito",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "org_credit_budget_status",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "org_credit_budget_status",
+    "msg": "apenas admin da organizacao pode consultar teto de credito",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "set_org_credit_budget",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "set_org_credit_budget",
+    "msg": "apenas admin da organizacao pode definir teto de credito",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "set_org_credit_budget",
+    "msg": "provedor sem teto suportado: %",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "set_org_credit_budget",
+    "msg": "teto de credito nao pode ser negativo",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "function": "request_account_deletion",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "request_account_deletion",
+    "msg": "confirmacao invalida: digite exatamente EXCLUIR MINHA CONTA",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "request_account_deletion",
+    "msg": "conta sem e-mail valido: fale com o encarregado de dados",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "request_account_deletion",
+    "msg": "ja existe um pedido de eliminacao em andamento para esta conta",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "cancel_account_deletion",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "my_account_deletion_request",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "function": "admin_mfa_policy",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "function": "set_require_admin_mfa_flag",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "function": "set_require_admin_mfa_flag",
+    "msg": "apenas administrador da plataforma pode mudar a politica de MFA",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "function": "enforce_incident_public_admin",
+    "msg": "Apenas admin da organizacao pode divulgar um incidente na pagina publica de status",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
    }
   ],
   "db_generated": [],
@@ -73117,6 +75124,10 @@
     "limit": "50"
    },
    {
+    "file": "src/components/lux/CompaniesView.tsx",
+    "limit": "0"
+   },
+   {
     "file": "src/components/lux/IntentSignalsView.tsx",
     "limit": "50"
    },
@@ -73143,6 +75154,10 @@
    {
     "file": "src/components/lux/ScrapeResultsView.tsx",
     "limit": "500"
+   },
+   {
+    "file": "src/components/lux/StakeholderFinderView.tsx",
+    "limit": "0"
    },
    {
     "file": "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
@@ -73915,6 +75930,18 @@
      "type": "text"
     },
     {
+     "table": "account_deletion_requests",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "cancelled",
+      "completed",
+      "pending"
+     ],
+     "default": "pending",
+     "type": "text NOT NULL DEFAULT 'pending'"
+    },
+    {
      "table": "v_lux_enrichment_health",
      "column": "cnt_other_status",
      "enum": "",
@@ -74043,6 +76070,7 @@
       "compara:src/components/auth/MFAVerify.tsx",
       "compara:src/components/lux/settings/MFASetup.tsx",
       "compara:src/hooks/useMFA.ts",
+      "compara:src/lib/mfa-policy.ts",
       "compara:supabase/functions/_shared/leadcontact-client.ts",
       "escreve:src/hooks/useMFA.ts"
      ],
@@ -74089,6 +76117,8 @@
       "compara:src/components/lux/automations/AutomationEventsFeed.tsx",
       "compara:src/components/lux/monitoring/AutomationStatusPanel.tsx",
       "compara:src/components/lux/monitoring/JobDetailsSheet.tsx",
+      "compara:src/components/lux/monitoring/ScrapeQueuePanel.tsx",
+      "compara:src/components/lux/settings/AccountDeletionPanel.tsx",
       "compara:src/components/lux/settings/DsarPanel.tsx",
       "compara:src/hooks/useCnpjEnrich.ts",
       "compara:src/hooks/useDsar.ts",
@@ -74113,6 +76143,7 @@
      ],
      "ok": [
       "compara:src/components/lux/GmapsScraperView.tsx",
+      "compara:src/components/lux/monitoring/ScrapeQueuePanel.tsx",
       "compara:src/components/lux/monitoring/SlaCompliancePanel.tsx",
       "compara:src/pages/AcceptInvite.tsx",
       "escreve:src/components/lux/monitoring/SlaCompliancePanel.tsx",
@@ -74127,6 +76158,7 @@
       "compara:src/components/lux/GmapsScraperView.tsx",
       "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
       "compara:src/components/lux/monitoring/JobDetailsSheet.tsx",
+      "compara:src/components/lux/settings/AccountDeletionPanel.tsx",
       "escreve:src/components/lux/analytics/useAnalyticsData.ts",
       "escreve:src/components/lux/monitoring/JobDetailsSheet.tsx",
       "escreve:src/hooks/useScheduledReports.ts",
@@ -74155,6 +76187,7 @@
       "compara:src/hooks/useCnpjEnrich.ts",
       "compara:src/hooks/useRealtimeScrapeJobs.ts",
       "compara:src/hooks/useWebhooks.ts",
+      "compara:src/lib/enrichFailureMessages.ts",
       "compara:src/pages/Monitoring.tsx",
       "compara:supabase/functions/retry-policy-tuner/index.ts",
       "compara:supabase/functions/send-scheduled-reports/index.ts",
@@ -74205,6 +76238,7 @@
      ],
      "cancelled": [
       "compara:src/components/lux/LushaIntelligenceView.tsx",
+      "compara:src/components/lux/settings/AccountDeletionPanel.tsx",
       "escreve:src/components/lux/LushaIntelligenceView.tsx"
      ],
      "SUBSCRIBED": [
@@ -74342,6 +76376,7 @@
      ],
      "not_found": [
       "compara:src/hooks/useCnpjEnrich.ts",
+      "compara:src/lib/enrichFailureMessages.ts",
       "compara:supabase/functions/cnpj-enrich/index.ts",
       "compara:supabase/functions/cnpj-settings-status/index.ts",
       "compara:supabase/functions/oracle-enrich-contact/index.ts",
@@ -74969,6 +77004,22 @@
    "is_org_member"
   ],
   "matrix": {
+   "account_deletion_requests": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)",
+     "service_role: true"
+    ],
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
+    ]
+   },
    "agent_chat_messages": {
     "rls": "enabled",
     "SELECT": [
@@ -76038,6 +78089,22 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "org_credit_budgets": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+     "service_role: true"
+    ],
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
+    ]
+   },
    "org_integrations": {
     "rls": "enabled",
     "SELECT": [
@@ -76862,9 +78929,11 @@
    "src/lib/rlsRegistry.ts",
    "supabase/functions/_shared/__tests__/cron-auth.test.ts",
    "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+   "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
    "supabase/functions/_shared/apollo-cache.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/lusha-credit-log.ts",
+   "supabase/functions/_shared/org-credit-budget.ts",
    "supabase/functions/_shared/org-membership.ts",
    "supabase/functions/_shared/rlsTableRegistry.ts",
    "supabase/functions/_shared/scrape-results-save.ts",
@@ -77085,12 +79154,18 @@
    "supabase/migrations/20261202052100_abertura_unica_campanha.sql",
    "supabase/migrations/20261202052200_oauth_state_nonces.sql",
    "supabase/migrations/20261202061600_rls_soft_delete_email_accounts.sql",
-   "supabase/migrations/20261202081000_has_permission_matriz_no_banco.sql"
+   "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+   "supabase/migrations/20261202081000_has_permission_matriz_no_banco.sql",
+   "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+   "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
+   "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
+   "_org_credit_used",
    "_pii_redact_jsonb",
    "accept_org_invite",
+   "admin_mfa_policy",
    "advance_recipient_step",
    "api_latency_percentiles",
    "api_latency_stats",
@@ -77108,6 +79183,7 @@
    "auto_tune_queue_slas",
    "campaign_ab_stats",
    "can_access",
+   "cancel_account_deletion",
    "capture_api_latency_snapshots",
    "capture_circuit_breaker_snapshots",
    "capture_db_health_snapshot",
@@ -77118,6 +79194,7 @@
    "check_api_key_rate_limit",
    "check_auth_rate_limit",
    "check_oracle_rate_limit",
+   "check_org_credit_budget",
    "claim_instagram_job",
    "claim_instagram_tasks",
    "claim_scrape_tasks",
@@ -77206,8 +79283,10 @@
    "log_deal_stage_change",
    "log_queue_sla_change",
    "mark_email_template_used",
+   "my_account_deletion_request",
    "notify_on_enrichment",
    "notify_on_workflow_complete",
+   "org_credit_budget_status",
    "pg_catalog_rls_tables",
    "pg_columns_for_insert",
    "pg_net_health",
@@ -77252,6 +79331,7 @@
    "replay_dead_letter_batch",
    "replay_instagram_dead_letter_batch",
    "replay_web_dead_letter_batch",
+   "request_account_deletion",
    "require_lost_reason_on_loss",
    "reset_circuit_breaker",
    "revoke_my_session",
@@ -77262,8 +79342,10 @@
    "seed_role_permissions",
    "set_deal_closed_at",
    "set_deal_closed_at_insert",
+   "set_org_credit_budget",
    "set_pii_rule",
    "set_places_api_new_flag",
+   "set_require_admin_mfa_flag",
    "sla_autotune_blocked_streaks",
    "sla_compliance_stats",
    "sla_recommendations",
@@ -83657,6 +85739,110 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "org_credit_budgets",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "org_credit_budgets",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "org_credit_budgets",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_utc_month_start",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_utc_month_start",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_org_credit_used",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_org_credit_used",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_org_credit_budget",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_org_credit_budget",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "org_credit_budget_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "org_credit_budget_status",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_org_credit_budget",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_org_credit_budget",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "has_permission",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -83669,6 +85855,134 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261202081000_has_permission_matriz_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "account_deletion_requests",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "account_deletion_requests",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "account_deletion_requests",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "request_account_deletion",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "request_account_deletion",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cancel_account_deletion",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cancel_account_deletion",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "my_account_deletion_request",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "my_account_deletion_request",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_mfa_policy",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_mfa_policy",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_require_admin_mfa_flag",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_require_admin_mfa_flag",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "incidents",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
    }
   ],
   "guards": [
@@ -83833,6 +86147,7 @@
    "org_integrations",
    "api_org_rate_limits",
    "oauth_state_nonces",
+   "org_credit_budgets",
    "deal_lost_reason_stats",
    "org_leaderboard",
    "sales_goal_progress",
@@ -83874,7 +86189,8 @@
    "scheduled_report_runs",
    "qa_ingest_tokens",
    "cron_http_archive",
-   "cron_job_esperado"
+   "cron_job_esperado",
+   "account_deletion_requests"
   ],
   "tenant_cov": 0.71,
   "soft_delete": [
@@ -84366,6 +86682,15 @@
    "oauth_state_nonces": [
     "created_at"
    ],
+   "org_credit_budgets": [
+    "created_at",
+    "updated_at",
+    "updated_by"
+   ],
+   "account_deletion_requests": [
+    "created_at",
+    "updated_at"
+   ],
    "deal_lost_reason_stats": [],
    "org_leaderboard": [],
    "sales_goal_progress": [],
@@ -84769,7 +87094,7 @@
      "compara:src/components/auth/MFAVerify.tsx",
      "compara:src/components/lux/settings/MFASetup.tsx",
      "compara:src/hooks/useMFA.ts",
-     "compara:supabase/functions/_shared/leadcontact-client.ts"
+     "compara:src/lib/mfa-policy.ts"
     ]
    },
    {
@@ -85295,6 +87620,11 @@
     "where": []
    },
    {
+    "kind": "tenant",
+    "msg": "`account_deletion_requests` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto)",
+    "where": []
+   },
+   {
     "kind": "edge",
     "msg": "edge function `dashboard-edge` invocada mas não existe em supabase/functions/",
     "where": [
@@ -85457,6 +87787,13 @@
    },
    {
     "kind": "dinâmico",
+    "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/hooks/__tests__/contagemTotalListas.test.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/integrations/supabase/withOrg.ts"
@@ -85536,7 +87873,7 @@
    "`robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_run_events.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "120/132 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
+   "120/134 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -87517,6 +89854,17 @@
     "WHERE updated_at >= now() - interval '24 hours' AND queue_kind IS NULL;"
    ]
   },
+  "scripts/sql/medir-limpeza-cron.sql": {
+   "path": "scripts/sql/medir-limpeza-cron.sql",
+   "lines": 30
+  },
+  "scripts/sql/medir-tamanho-relacoes.sql": {
+   "path": "scripts/sql/medir-tamanho-relacoes.sql",
+   "lines": 120,
+   "temporal": [
+    "EXTRACT(EPOCH FROM (now() - COALESCE(stats_reset, now() - interval '1 day'))) / 86400,"
+   ]
+  },
   "scripts/staged-autofix/run.mjs": {
    "path": "scripts/staged-autofix/run.mjs",
    "lines": 89,
@@ -87698,7 +90046,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 329,
+   "lines": 333,
    "exports": [
     "default App"
    ],
@@ -88422,11 +90770,19 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 427,
+   "lines": 593,
    "exports": [
     "const CompaniesView"
    ],
    "tables": [
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "select"
+    },
     {
      "table": "companies",
      "op": "select"
@@ -88450,21 +90806,7 @@
    ],
    "table_cols": {
     "companies": [
-     "email",
-     "employees",
-     "enriched",
-     "id",
-     "ipc_score",
-     "location",
-     "name",
-     "organization_id",
-     "phone",
-     "revenue",
-     "sector",
-     "source",
-     "starred",
-     "version",
-     "website"
+     "id"
     ]
    },
    "errors": [
@@ -88476,6 +90818,31 @@
     "Nada para exportar",
     "Não é possível ${action} um registro de outra organização.",
     "Organização não carregada"
+   ],
+   "params": [
+    {
+     "name": "COLUNAS_FACETAS",
+     "value": "\"sector, location, source, enriched, ipc_score\""
+    },
+    {
+     "name": "ITENS_POR_PAGINA",
+     "value": "20"
+    },
+    {
+     "name": "TETO_AMOSTRA_FACETAS",
+     "value": "5"
+    },
+    {
+     "name": "LOTE_EXPORTACAO",
+     "value": "1"
+    },
+    {
+     "name": "MAX_LOTES_EXPORTACAO",
+     "value": "50"
+    }
+   ],
+   "pagination": [
+    "0"
    ]
   },
   "src/components/lux/CompanyDetailModal.tsx": {
@@ -88917,7 +91284,7 @@
   },
   "src/components/lux/LushaIntelligenceView.tsx": {
    "path": "src/components/lux/LushaIntelligenceView.tsx",
-   "lines": 2326,
+   "lines": 2328,
    "exports": [
     "const LushaIntelligenceView"
    ],
@@ -89595,7 +91962,7 @@
   },
   "src/components/lux/SettingsView.tsx": {
    "path": "src/components/lux/SettingsView.tsx",
-   "lines": 431,
+   "lines": 441,
    "exports": [
     "const SettingsView"
    ],
@@ -89670,11 +92037,15 @@
   },
   "src/components/lux/StakeholderFinderView.tsx": {
    "path": "src/components/lux/StakeholderFinderView.tsx",
-   "lines": 274,
+   "lines": 493,
    "exports": [
     "const StakeholderFinderView"
    ],
    "tables": [
+    {
+     "table": "stakeholders",
+     "op": "select"
+    },
     {
      "table": "stakeholders",
      "op": "select"
@@ -89686,6 +92057,20 @@
    "errors": [
     "Erro no score IA"
    ],
+   "params": [
+    {
+     "name": "COLUNAS_RESUMO",
+     "value": "\"department, seniority, email, linkedin_url, confidence_score\""
+    },
+    {
+     "name": "ITENS_POR_PAGINA",
+     "value": "24"
+    },
+    {
+     "name": "TETO_AMOSTRA_RESUMO",
+     "value": "5"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -89693,11 +92078,25 @@
      "kind": "compara"
     }
    ],
+   "rule_comments": [
+    "página 2 filtraria apenas o que veio na página 2.",
+    "* Limite conhecido: a busca livre não cobre mais um PEDAÇO de etiqueta —"
+   ],
+   "calc_fns": [
+    {
+     "name": "valorOr",
+     "params": "valor: string",
+     "body": ""
+    }
+   ],
    "temporal": [
     "setTimeout(() => setCopiedEmail(null), 2000);"
    ],
    "side_effects": [
     "invoke("
+   ],
+   "pagination": [
+    "0"
    ]
   },
   "src/components/lux/StatsGrid.tsx": {
@@ -90010,11 +92409,34 @@
   },
   "src/components/lux/__tests__/CompaniesView.colunas.test.tsx": {
    "path": "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
-   "lines": 86,
+   "lines": 129,
    "is_test": true,
    "tests": [
     "CompaniesView — volume da consulta da lista",
-    "pede so as colunas que a tabela usa, sem o bloco de dados brutos"
+    "pede so as colunas que a tabela usa, sem o bloco de dados brutos",
+    "pagina no servidor: pede contagem exata e uma faixa de linhas"
+   ]
+  },
+  "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts": {
+   "path": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+   "lines": 142,
+   "is_test": true,
+   "rule_comments": [
+    "navegador, a pagina 2 passa a filtrar apenas o que veio na pagina 2."
+   ],
+   "tests": [
+    "aplicaFiltrosServidor",
+    "sem filtro nenhum, nao adiciona nada a consulta",
+    "busca cobre nome, setor, localizacao e e-mail",
+    "escapa virgula e aspas no termo buscado",
+    "setores escolhidos viram IN no servidor",
+    "setor sem valor (rotulo —) vira IS NULL",
+    "setor real somado ao rotulo — vira OR com IS NULL",
+    "cidade cobre o valor exato e o prefixo antes da virgula",
+    "situacao enriquecida vira igualdade; pendente aceita falso ou nulo",
+    "as duas situacoes marcadas equivalem a nao filtrar",
+    "faixas de nota viram intervalos; a faixa mais baixa inclui nota nula",
+    "combina busca, setor, situacao e nota na mesma consulta"
    ]
   },
   "src/components/lux/__tests__/CompaniesView.test.tsx": {
@@ -90378,6 +92800,15 @@
     "shows "
    ]
   },
+  "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx": {
+   "path": "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx",
+   "lines": 89,
+   "is_test": true,
+   "tests": [
+    "StakeholderFinderView — paginacao no servidor",
+    "pede uma faixa de linhas, contagem exata e nenhuma coluna de dados brutos"
+   ]
+  },
   "src/components/lux/__tests__/StatsGrid.test.tsx": {
    "path": "src/components/lux/__tests__/StatsGrid.test.tsx",
    "lines": 129,
@@ -90525,7 +92956,7 @@
   },
   "src/components/lux/analytics/useAnalyticsData.ts": {
    "path": "src/components/lux/analytics/useAnalyticsData.ts",
-   "lines": 258,
+   "lines": 260,
    "exports": [
     "interface AnalyticsCampaign",
     "interface AnalyticsGrowthPoint",
@@ -90557,6 +92988,15 @@
      "leads_qualified",
      "status",
      "success_rate"
+    ],
+    "campaigns": [
+     "id",
+     "meetings",
+     "name",
+     "opened",
+     "prospects",
+     "replied",
+     "sent"
     ]
    },
    "rpc": [
@@ -90688,9 +93128,19 @@
   },
   "src/components/lux/auth/LoginCard.tsx": {
    "path": "src/components/lux/auth/LoginCard.tsx",
-   "lines": 203,
+   "lines": 217,
    "exports": [
     "function LoginCard"
+   ],
+   "navigates": [
+    "/status"
+   ]
+  },
+  "src/components/lux/auth/MfaEnrollmentGate.tsx": {
+   "path": "src/components/lux/auth/MfaEnrollmentGate.tsx",
+   "lines": 71,
+   "exports": [
+    "function MfaEnrollmentGate"
    ]
   },
   "src/components/lux/auth/PasswordInput.tsx": {
@@ -91095,6 +93545,25 @@
     "5"
    ]
   },
+  "src/components/lux/companies/companyListFilters.ts": {
+   "path": "src/components/lux/companies/companyListFilters.ts",
+   "lines": 113,
+   "exports": [
+    "const COLUNA_ORDENACAO",
+    "function aplicaFiltrosServidor"
+   ],
+   "rule_comments": [
+    "só no navegador, a página 2 passa a filtrar apenas o que veio na página 2.",
+    "* Limite conhecido: o filtro de cidade compara o trecho antes da primeira"
+   ],
+   "calc_fns": [
+    {
+     "name": "valorOr",
+     "params": "valor: string",
+     "body": ""
+    }
+   ]
+  },
   "src/components/lux/dashboard/PerformanceChart.tsx": {
    "path": "src/components/lux/dashboard/PerformanceChart.tsx",
    "lines": 142,
@@ -91292,7 +93761,7 @@
   },
   "src/components/lux/integrations/EmailAccountsAuditPanel.tsx": {
    "path": "src/components/lux/integrations/EmailAccountsAuditPanel.tsx",
-   "lines": 214,
+   "lines": 220,
    "exports": [
     "function EmailAccountsAuditPanel"
    ],
@@ -91357,9 +93826,15 @@
   },
   "src/components/lux/integrations/EmailSyncHistorySheet.tsx": {
    "path": "src/components/lux/integrations/EmailSyncHistorySheet.tsx",
-   "lines": 220,
+   "lines": 228,
    "exports": [
     "function EmailSyncHistorySheet"
+   ],
+   "params": [
+    {
+     "name": "PAGE_SIZE",
+     "value": "20"
+    }
    ],
    "status_values": [
     {
@@ -91898,6 +94373,13 @@
    ],
    "temporal": [
     "setTimeout(() => setCopied(false), 1500);"
+   ]
+  },
+  "src/components/lux/lusha/OrgCreditBudgetCard.tsx": {
+   "path": "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
+   "lines": 140,
+   "exports": [
+    "function OrgCreditBudgetCard"
    ]
   },
   "src/components/lux/lusha/SessionsPanel.test.tsx": {
@@ -92545,7 +95027,7 @@
   },
   "src/components/lux/monitoring/IncidentsPanel.tsx": {
    "path": "src/components/lux/monitoring/IncidentsPanel.tsx",
-   "lines": 188,
+   "lines": 248,
    "exports": [
     "function IncidentsPanel"
    ],
@@ -93102,9 +95584,27 @@
   },
   "src/components/lux/monitoring/ScrapeQueuePanel.tsx": {
    "path": "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
-   "lines": 194,
+   "lines": 263,
    "exports": [
     "function ScrapeQueuePanel"
+   ],
+   "params": [
+    {
+     "name": "VISIBLE_LIMIT",
+     "value": "50"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/lux/monitoring/SlaAlertSettingsCard.tsx": {
@@ -93811,7 +96311,7 @@
   },
   "src/components/lux/organizations/MembershipAuditLog.tsx": {
    "path": "src/components/lux/organizations/MembershipAuditLog.tsx",
-   "lines": 297,
+   "lines": 299,
    "exports": [
     "const MembershipAuditLog"
    ],
@@ -93929,6 +96429,33 @@
    ],
    "pagination": [
     "20"
+   ]
+  },
+  "src/components/lux/settings/AccountDeletionPanel.tsx": {
+   "path": "src/components/lux/settings/AccountDeletionPanel.tsx",
+   "lines": 216,
+   "exports": [
+    "function AccountDeletionPanel"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Abrir o pedido não apaga nada: inicia o prazo legal de 30 dias e registra um"
    ]
   },
   "src/components/lux/settings/ActiveSessionsPanel.tsx": {
@@ -94470,15 +96997,23 @@
   },
   "src/contexts/AuthContext.tsx": {
    "path": "src/contexts/AuthContext.tsx",
-   "lines": 83,
+   "lines": 135,
    "exports": [
     "function AuthProvider"
+   ],
+   "rpc": [
+    "admin_mfa_policy"
    ],
    "calc_fns": [
     {
      "name": "computeMfaRequired",
      "params": "",
      "body": "try { const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel(); if (error || !data) return false; const { currentLevel, nextLevel } = data; return nextLevel === \"aal2\" && currentLevel !== \"aal2\"; } catch { return false; }"
+    },
+    {
+     "name": "computeMfaEnrollmentRequired",
+     "params": "",
+     "body": "try { const [policyResult, factorsResult] = await Promise.all([ supabase.rpc(\"admin_mfa_policy\"), supabase.auth.mfa.listFactors(), ]); const policy = policyResult.error ? ADMIN_MFA_POLICY_OFF : parseAdminMfaPolicy(policyResult.data); if (!policy.enforced || !policy.isAdmin) return false; const factors = factorsResult.error ? [] : factorsResult.data?.all ?? []; return adminMfaEnrollmentRequired({ policy, hasVerifiedFactor: hasVerifiedTotpFactor(factors), }); } catch { return false; }"
     }
    ]
   },
@@ -94503,7 +97038,7 @@
   },
   "src/contexts/auth-context.ts": {
    "path": "src/contexts/auth-context.ts",
-   "lines": 27,
+   "lines": 37,
    "exports": [
     "type AuthContextType",
     "const AuthContext",
@@ -94693,6 +97228,51 @@
      "field": "type",
      "value": "REMOVE_TOAST",
      "kind": "compara"
+    }
+   ]
+  },
+  "src/hooks/useAccountDeletion.ts": {
+   "path": "src/hooks/useAccountDeletion.ts",
+   "lines": 153,
+   "exports": [
+    "const DELETION_CONFIRMATION_PHRASE",
+    "type AccountDeletionStatus",
+    "interface AccountDeletionRequest",
+    "function parseAccountDeletionRequest",
+    "function useAccountDeletion"
+   ],
+   "rpc": [
+    "cancel_account_deletion",
+    "my_account_deletion_request",
+    "request_account_deletion"
+   ],
+   "errors": [
+    "Falha ao cancelar o pedido",
+    "Falha ao registrar o pedido"
+   ],
+   "enums": [
+    {
+     "name": "AccountDeletionStatus",
+     "values": "none | pending | cancelled | completed"
+    }
+   ],
+   "params": [
+    {
+     "name": "DELETION_CONFIRMATION_PHRASE",
+     "value": "\"EXCLUIR MINHA CONTA\""
+    }
+   ],
+   "rule_comments": [
+    "apaga nada — inicia o prazo legal de 30 dias e espelha um pedido DSAR de"
+   ],
+   "hooks": [
+    "useAccountDeletion"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidate",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: [\"account-deletion-request\", user?.id] });"
     }
    ]
   },
@@ -94946,7 +97526,7 @@
   },
   "src/hooks/useAutomationLogs.ts": {
    "path": "src/hooks/useAutomationLogs.ts",
-   "lines": 69,
+   "lines": 75,
    "exports": [
     "interface AutomationExecutionLog",
     "interface AutomationLogFilters",
@@ -95330,6 +97910,52 @@
    ],
    "hooks": [
     "useCnpjEnrich"
+   ]
+  },
+  "src/hooks/useCnpjEnrichFailures.ts": {
+   "path": "src/hooks/useCnpjEnrichFailures.ts",
+   "lines": 96,
+   "exports": [
+    "interface CnpjEnrichFailure",
+    "function useCnpjEnrichFailures"
+   ],
+   "tables": [
+    {
+     "table": "cnpj_enrich_queue",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "cnpj_enrich_queue": [
+     "attempts",
+     "cnpj",
+     "id",
+     "last_error",
+     "max_attempts",
+     "status",
+     "updated_at"
+    ],
+    "companies": [
+     "cnpj",
+     "id",
+     "name"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMIT",
+     "value": "20"
+    }
+   ],
+   "rule_comments": [
+    "leitura devolve apenas o que o próprio usuário pediu — não há vazamento"
+   ],
+   "hooks": [
+    "useCnpjEnrichFailures"
    ]
   },
   "src/hooks/useCompanyDetails.ts": {
@@ -95965,7 +98591,7 @@
   },
   "src/hooks/useEmailAccountAuditLog.ts": {
    "path": "src/hooks/useEmailAccountAuditLog.ts",
-   "lines": 199,
+   "lines": 208,
    "exports": [
     "type EmailAccountAuditAction",
     "interface EmailAccountAuditEntry",
@@ -96059,7 +98685,7 @@
   },
   "src/hooks/useEmailSyncLog.ts": {
    "path": "src/hooks/useEmailSyncLog.ts",
-   "lines": 71,
+   "lines": 76,
    "exports": [
     "type EmailSyncStatus",
     "interface EmailSyncLogEntry",
@@ -96691,7 +99317,7 @@
   },
   "src/hooks/useMembershipAuditLog.ts": {
    "path": "src/hooks/useMembershipAuditLog.ts",
-   "lines": 220,
+   "lines": 225,
    "exports": [
     "type MembershipAuditAction",
     "type AppRole",
@@ -96966,6 +99592,28 @@
     "useOracleSearchDecisors",
     "useOracleEnrichContact",
     "useOraclePushBitrix"
+   ]
+  },
+  "src/hooks/useOrgCreditBudget.ts": {
+   "path": "src/hooks/useOrgCreditBudget.ts",
+   "lines": 141,
+   "exports": [
+    "interface OrgCreditBudget",
+    "const ORG_CREDIT_BUDGET_UNSET",
+    "function parseOrgCreditBudget",
+    "function budgetUsagePercent",
+    "function useOrgCreditBudget"
+   ],
+   "rpc": [
+    "org_credit_budget_status",
+    "set_org_credit_budget"
+   ],
+   "errors": [
+    "Falha ao salvar o teto",
+    "Organização não selecionada"
+   ],
+   "hooks": [
+    "useOrgCreditBudget"
    ]
   },
   "src/hooks/useOrgProxies.ts": {
@@ -97942,6 +100590,32 @@
     "200"
    ]
   },
+  "src/hooks/useScrapeQueueJobs.ts": {
+   "path": "src/hooks/useScrapeQueueJobs.ts",
+   "lines": 52,
+   "exports": [
+    "interface ScrapeQueueJobProgress",
+    "function useScrapeQueueJobs"
+   ],
+   "tables": [
+    {
+     "table": "scrape_jobs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "scrape_jobs": [
+     "error_message",
+     "id",
+     "name",
+     "results_count",
+     "status"
+    ]
+   },
+   "hooks": [
+    "useScrapeQueueJobs"
+   ]
+  },
   "src/hooks/useSidebarState.ts": {
    "path": "src/hooks/useSidebarState.ts",
    "lines": 34,
@@ -97987,7 +100661,7 @@
   },
   "src/hooks/useStatusPage.ts": {
    "path": "src/hooks/useStatusPage.ts",
-   "lines": 168,
+   "lines": 179,
    "exports": [
     "type ComponentState",
     "type StatusComponent",
@@ -98125,7 +100799,7 @@
   },
   "src/hooks/useVirtualCompanies.ts": {
    "path": "src/hooks/useVirtualCompanies.ts",
-   "lines": 30,
+   "lines": 35,
    "exports": [
     "function useVirtualCompanies"
    ],
@@ -98135,6 +100809,22 @@
      "op": "select"
     }
    ],
+   "table_cols": {
+    "companies": [
+     "cnpj",
+     "enriched",
+     "id",
+     "ipc_score",
+     "location",
+     "name",
+     "rating",
+     "review_count",
+     "sector",
+     "source",
+     "thumbnail_url",
+     "website"
+    ]
+   },
    "hooks": [
     "useVirtualCompanies"
    ]
@@ -98391,6 +101081,19 @@
     "useWeeklyPerformance"
    ]
   },
+  "src/hooks/__tests__/contagemTotalListas.test.ts": {
+   "path": "src/hooks/__tests__/contagemTotalListas.test.ts",
+   "lines": 132,
+   "is_test": true,
+   "dyn_from": 2,
+   "doc": "eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados dentro de `renderHook`; o lint nao reconhece o callback como componente",
+   "tests": [
+    "contagem total das listas paginadas (etapa 268)",
+    "$nome pede a contagem exata ao servidor",
+    "$nome devolve o total vindo do servidor",
+    "$nome cai para o que foi carregado quando o servidor nao manda contagem"
+   ]
+  },
   "src/hooks/__tests__/oracleV2Helpers.test.ts": {
    "path": "src/hooks/__tests__/oracleV2Helpers.test.ts",
    "lines": 77,
@@ -98410,7 +101113,7 @@
   },
   "src/hooks/__tests__/orgCacheKeys.test.ts": {
    "path": "src/hooks/__tests__/orgCacheKeys.test.ts",
-   "lines": 181,
+   "lines": 185,
    "is_test": true,
    "doc": "eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados dentro de `renderHook`; o lint nao reconhece o callback como componente",
    "tests": [
@@ -98466,6 +101169,20 @@
     "useAutomationsMonitor — canal em tempo real",
     "abre o canal com a organização ativa",
     "recria o canal com a organização nova quando ela muda"
+   ]
+  },
+  "src/hooks/__tests__/useCnpjEnrichFailures.test.ts": {
+   "path": "src/hooks/__tests__/useCnpjEnrichFailures.test.ts",
+   "lines": 135,
+   "is_test": true,
+   "tests": [
+    "useCnpjEnrichFailures",
+    "lista apenas o que terminou sem dados, nao o que ainda esta na fila",
+    "nao consulta empresas quando a fila nao tem falha",
+    "procura o CNPJ com e sem mascara, porque companies.cnpj e texto livre",
+    "casa a empresa cadastrada com mascara",
+    "mostra o motivo mesmo sem empresa cadastrada na organizacao",
+    "propaga erro da fila em vez de mostrar lista vazia"
    ]
   },
   "src/hooks/__tests__/useConfirm.test.tsx": {
@@ -98608,6 +101325,24 @@
     "envia payload com contact_ids + destino Bitrix opcional",
     "propaga erro da edge (bitrix_open) para onError",
     "aceita resposta com status variados no results[]"
+   ]
+  },
+  "src/hooks/__tests__/useOrgCreditBudget.test.ts": {
+   "path": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+   "lines": 94,
+   "is_test": true,
+   "tests": [
+    "parseOrgCreditBudget",
+    "lê a linha da RPC (array de uma linha)",
+    "organização sem teto: consumo continua visível, teto não",
+    "resposta vazia ou inválida vira ",
+    "não marca estouro quando não há teto definido",
+    "marca estouro quando o banco diz que estourou",
+    "teto zero é teto: bloqueia tudo e não é tratado como ausência",
+    "budgetUsagePercent",
+    "calcula o percentual consumido",
+    "limita a 100 quando o consumo passou do teto",
+    "devolve null sem teto ou com teto zero (evita divisão por zero)"
    ]
   },
   "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts": {
@@ -98933,6 +101668,19 @@
     "preserva o active recebido e nao reativa relatorio pausado"
    ]
   },
+  "src/hooks/__tests__/useScrapeQueueJobs.test.ts": {
+   "path": "src/hooks/__tests__/useScrapeQueueJobs.test.ts",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "useScrapeQueueJobs",
+    "usa o prefixo que o realtime de scrape_jobs invalida",
+    "nao consulta quando nenhuma tarefa tem job ligado",
+    "deduplica e ordena os ids para a chave nao variar com a ordem da fila",
+    "indexa por id e normaliza results_count nulo para 0",
+    "propaga erro da consulta em vez de devolver lista vazia"
+   ]
+  },
   "src/hooks/__tests__/useSidebarState.test.ts": {
    "path": "src/hooks/__tests__/useSidebarState.test.ts",
    "lines": 44,
@@ -98944,6 +101692,23 @@
     "persists collapsed state to localStorage",
     "loads collapsed state from localStorage",
     "controls mobile open/close"
+   ]
+  },
+  "src/hooks/__tests__/useStatusPage.test.ts": {
+   "path": "src/hooks/__tests__/useStatusPage.test.ts",
+   "lines": 132,
+   "is_test": true,
+   "errors": [
+    "incidents nao pode usar supabase.from cru (etapa 300)"
+   ],
+   "tests": [
+    "useSaveIncident / divulgacao na pagina publica",
+    "nao manda is_public quando o chamador nao decidiu (incidente nasce interno)",
+    "manda is_public = true quando o admin decide divulgar",
+    "permite tirar da pagina publica (is_public = false) num incidente existente",
+    "incidents passa pelo wrapper de organizacao (etapa 300)",
+    "a leitura usa db.from, nao supabase.from",
+    "resolver um incidente usa db.from"
    ]
   },
   "src/hooks/__tests__/useWeeklyPerformance.test.tsx": {
@@ -98987,7 +101752,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 7688,
+   "lines": 7723,
    "exports": [
     "type Json",
     "type Database",
@@ -99034,7 +101799,7 @@
   },
   "src/integrations/supabase/withOrg.ts": {
    "path": "src/integrations/supabase/withOrg.ts",
-   "lines": 499,
+   "lines": 500,
    "exports": [
     "const ACTIVE_ORG_STORAGE_KEY",
     "function setActiveOrgId",
@@ -99099,6 +101864,20 @@
    "tests": [
     "telas do painel consultam tabelas multi-tenant pelo wrapper",
     "${arquivo} ${op === "
+   ]
+  },
+  "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts": {
+   "path": "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
+   "lines": 86,
+   "is_test": true,
+   "tests": [
+    "get_public_status() nao devolve incidente de outra organizacao",
+    "filtra por is_public no bloco de incidentes",
+    "continua escondendo incidente na lixeira",
+    "nao expoe a organizacao do incidente no payload publico",
+    "marca de divulgacao fecha por padrao",
+    "incidents.is_public e not null com default false",
+    "ligar a marca exige papel de admin, verificado no banco"
    ]
   },
   "src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts": {
@@ -100182,6 +102961,37 @@
    ],
    "doc": "Tradução e padronização de mensagens de erro de OAuth/sync de e-mail. Recebe a string crua retornada pelos provedores (Google, Microsoft) ou pela Edge Function de polling e devolve uma versão amigável em PT-BR explicando o que aconteceu e qual ação o usuário precisa tomar. Mantida fora dos component …"
   },
+  "src/lib/enrichFailureMessages.ts": {
+   "path": "src/lib/enrichFailureMessages.ts",
+   "lines": 127,
+   "exports": [
+    "type EnrichFailureSeverity",
+    "interface EnrichFailureInfo",
+    "function describeEnrichFailure"
+   ],
+   "enums": [
+    {
+     "name": "EnrichFailureSeverity",
+     "values": "warning | error"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "not_found",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Causa provável, em linguagem de negócio. */"
+   ],
+   "doc": "Resumo em PT-BR do motivo de um enriquecimento por CNPJ não ter concluído (etapa 269/270 do plano de QA). A fila `cnpj_enrich_queue` guarda `status` e `last_error` cru, que vem do provedor (CNPJá) ou do próprio worker. A tela NUNCA mostra esse texto: ele pode conter URL com parâmetro, corpo de respo …"
+  },
   "src/lib/exportAnalyticsPDF.ts": {
    "path": "src/lib/exportAnalyticsPDF.ts",
    "lines": 154,
@@ -100262,6 +103072,31 @@
    ],
    "errors": [
     "Bloqueado por pop-up. Permita pop-ups para exportar PDF."
+   ]
+  },
+  "src/lib/mfa-policy.ts": {
+   "path": "src/lib/mfa-policy.ts",
+   "lines": 64,
+   "exports": [
+    "interface AdminMfaPolicy",
+    "const ADMIN_MFA_POLICY_OFF",
+    "function parseAdminMfaPolicy",
+    "interface MfaFactorLike",
+    "function hasVerifiedTotpFactor",
+    "function adminMfaEnrollmentRequired"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "verified",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "true"
+   ],
+   "rule_comments": [
+    "20261202082000) e a regra de bloqueio é esta função pura. A política entra"
    ]
   },
   "src/lib/money.ts": {
@@ -100645,6 +103480,22 @@
     "data invalida nao derruba a tela"
    ]
   },
+  "src/lib/__tests__/enrichFailureMessages.test.ts": {
+   "path": "src/lib/__tests__/enrichFailureMessages.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "describeEnrichFailure",
+    "usa o status not_found antes de olhar o erro cru",
+    "aponta o CNPJ fora do padrão como causa acionável pelo usuário",
+    "separa limite do provedor de credencial recusada",
+    "trata instabilidade como transitória, sem pedir ação",
+    "cai no genérico quando o erro cru não casa com nenhum padrão",
+    "nunca devolve o texto cru do provedor em nenhum campo",
+    "status sem erro registrado aparece como ainda na fila",
+    "failed sem last_error cai no genérico, não em "
+   ]
+  },
   "src/lib/__tests__/exportCSV.test.ts": {
    "path": "src/lib/__tests__/exportCSV.test.ts",
    "lines": 78,
@@ -100665,6 +103516,25 @@
     "handles null and undefined values",
     "quotes values containing commas",
     "handles CSV injection prefixes"
+   ]
+  },
+  "src/lib/__tests__/mfa-policy.test.ts": {
+   "path": "src/lib/__tests__/mfa-policy.test.ts",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "parseAdminMfaPolicy",
+    "lê a resposta da RPC",
+    "trata resposta ausente ou inválida como política desligada",
+    "não aceita valor que não seja booleano true",
+    "hasVerifiedTotpFactor",
+    "exige fator verificado",
+    "lista vazia ou ausente não conta",
+    "adminMfaEnrollmentRequired",
+    "não exige nada com a política desligada, mesmo de admin sem fator",
+    "não exige de quem não é admin",
+    "exige do admin sem fator quando a política está ligada",
+    "não exige do admin que já cadastrou fator"
    ]
   },
   "src/lib/__tests__/money.test.ts": {
@@ -101753,7 +104623,7 @@
   },
   "src/pages/CnpjSettingsPage.tsx": {
    "path": "src/pages/CnpjSettingsPage.tsx",
-   "lines": 177,
+   "lines": 270,
    "exports": [
     "function CnpjSettingsPage"
    ]
@@ -101957,7 +104827,7 @@
   },
   "src/test/mockSupabaseClient.ts": {
    "path": "src/test/mockSupabaseClient.ts",
-   "lines": 87,
+   "lines": 92,
    "is_test": true,
    "exports": [
     "interface SupabaseCall",
@@ -103094,6 +105964,31 @@
    ],
    "doc": "============================================================================ _shared/oracle-logger.ts Logger estruturado para as edges do Oracle v2. Grava em automation_execution_logs e emite JSON no stdout (ADR-006). ============================================================================"
   },
+  "supabase/functions/_shared/org-credit-budget.ts": {
+   "path": "supabase/functions/_shared/org-credit-budget.ts",
+   "lines": 138,
+   "exports": [
+    "interface OrgCreditBudgetDecision",
+    "function parseOrgCreditBudgetDecision",
+    "interface OrgCreditBudgetClient",
+    "interface OrgCreditBudgetCheck",
+    "function checkOrgCreditBudget",
+    "function budgetRefusalMessage",
+    "function budgetRefusalStatus"
+   ],
+   "rpc": [
+    "check_org_credit_budget"
+   ],
+   "rule_comments": [
+    "20261202080000). Aqui fica só a leitura da resposta e a regra de recusa,",
+    "// Regra de ouro, e o motivo desta função existir: **teto que falha abrindo não",
+    "a chamada paga é RECUSADA. É o oposto do que `_shared/api-rate-limit.ts`",
+    "* Cliente mínimo: só a RPC é usada, e só com service_role. */",
+    "* Créditos que a chamada deve consumir. Default 1. */"
+   ],
+   "doc": "_shared/org-credit-budget.ts Etapa 151 (achado G18-2): portão de teto de gasto por organização nas integrações pagas. A decisão vive no banco (`public.check_org_credit_budget`, migration 20261202080000). Aqui fica só a leitura da resposta e a regra de recusa, extraída para teste unitário — convenção …",
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/org-membership.ts": {
    "path": "supabase/functions/_shared/org-membership.ts",
    "lines": 35,
@@ -104045,6 +106940,32 @@
     "OMKAR_ROUTES",
     "expõe as rotas da Botasaurus Desktop API"
    ]
+  },
+  "supabase/functions/_shared/__tests__/org-credit-budget.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+   "lines": 126,
+   "is_test": true,
+   "errors": [
+    "timeout"
+   ],
+   "tests": [
+    "parseOrgCreditBudgetDecision",
+    "lê a linha devolvida pela RPC (array de uma linha)",
+    "aceita o objeto solto",
+    "recusa (fail-closed) quando a resposta não é uma decisão",
+    "preserva a recusa do banco quando o teto estourou",
+    "trata organização sem teto como liberada e não configurada",
+    "checkOrgCreditBudget",
+    "chama a RPC com provedor e unidades normalizadas",
+    "recusa sem cliente service_role",
+    "recusa chamada paga sem organização",
+    "recusa quando a RPC devolve erro",
+    "recusa quando a RPC explode",
+    "mensagem e código da recusa",
+    "402 com texto de teto atingido quando a decisão veio do banco",
+    "503 com texto de verificação indisponível quando o portão não respondeu"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/_shared/__tests__/phone-br.test.ts": {
    "path": "supabase/functions/_shared/__tests__/phone-br.test.ts",
@@ -112282,17 +115203,136 @@
    "path": "supabase/migrations/20261202064000_ipc_config_unico_ativo.sql",
    "lines": 78
   },
+  "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql": {
+   "path": "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+   "lines": 283,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261202081000_has_permission_matriz_no_banco.sql": {
    "path": "supabase/migrations/20261202081000_has_permission_matriz_no_banco.sql",
    "lines": 95,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261202082000_companies_indice_busca_texto.sql": {
+   "path": "supabase/migrations/20261202082000_companies_indice_busca_texto.sql",
+   "lines": 77
+  },
+  "supabase/migrations/20261202084000_direito_eliminacao_conta.sql": {
+   "path": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+   "lines": 301,
+   "rule_comments": [
+    "O pedido NAO apaga nada. Ele abre a janela de 30 dias (prazo legal da"
+   ],
+   "temporal": [
+    "_due timestamptz := now() + interval '30 days';"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql": {
+   "path": "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
+   "lines": 106,
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261202090000_status_page_incidente_publico.sql": {
+   "path": "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
+   "lines": 190,
+   "temporal": [
+    "and started_at >= now() - interval '30 days'",
+    "count(*) filter (where created_at >= now() - interval '24 hours') as events_24h,",
+    "where created_at >= now() - interval '7 days'",
+    "where status in ('failed','dead') and created_at >= now() - interval '24 hours'"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/tests/status_page_incidente_publico.sql": {
+   "path": "supabase/tests/status_page_incidente_publico.sql",
+   "lines": 139,
+   "is_test": true,
+   "temporal": [
+    "'Texto interno da organizacao B.', 'major', 'investigating', now() - interval '1 day');"
+   ]
   }
  },
  "git": {
-  "sha": "6f40fc31d5b20d82118f5e739c15e01626ea689c",
+  "sha": "f3688cc5d6275223d8adec9a247411485d6eb0a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "f3688cc",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca/lgpd/perf): onda 2 — fecha vazamento da pagina publica e entrega 17 etapas (#390)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/LGPD.md",
+     "docs/agentes/banco.md",
+     "package.json",
+     "scripts/ci/org-wrapper-baseline.json",
+     "scripts/medir-tamanho-relacoes.sh",
+     "scripts/sql/medir-limpeza-cron.sql",
+     "scripts/sql/medir-tamanho-relacoes.sql",
+     "src/App.tsx",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/LushaIntelligenceView.tsx",
+     "src/components/lux/SettingsView.tsx",
+     "src/components/lux/StakeholderFinderView.tsx",
+     "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
+     "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+     "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx",
+     "src/components/lux/analytics/useAnalyticsData.ts",
+     "src/components/lux/auth/LoginCard.tsx",
+     "src/components/lux/auth/MfaEnrollmentGate.tsx",
+     "src/components/lux/companies/companyListFilters.ts",
+     "src/components/lux/integrations/EmailAccountsAuditPanel.tsx",
+     "src/components/lux/integrations/EmailSyncHistorySheet.tsx",
+     "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
+     "src/components/lux/monitoring/IncidentsPanel.tsx",
+     "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
+     "src/components/lux/organizations/MembershipAuditLog.tsx",
+     "src/components/lux/settings/AccountDeletionPanel.tsx",
+     "src/contexts/AuthContext.tsx",
+     "src/contexts/auth-context.ts",
+     "src/hooks/__tests__/contagemTotalListas.test.ts",
+     "src/hooks/__tests__/orgCacheKeys.test.ts",
+     "src/hooks/__tests__/useCnpjEnrichFailures.test.ts",
+     "src/hooks/__tests__/useOrgCreditBudget.test.ts",
+     "src/hooks/__tests__/useScrapeQueueJobs.test.ts",
+     "src/hooks/__tests__/useStatusPage.test.ts",
+     "src/hooks/useAccountDeletion.ts",
+     "src/hooks/useAutomationLogs.ts",
+     "src/hooks/useCnpjEnrichFailures.ts",
+     "src/hooks/useEmailAccountAuditLog.ts",
+     "src/hooks/useEmailSyncLog.ts",
+     "src/hooks/useMembershipAuditLog.ts",
+     "src/hooks/useOrgCreditBudget.ts",
+     "src/hooks/useScrapeQueueJobs.ts",
+     "src/hooks/useStatusPage.ts",
+     "src/hooks/useVirtualCompanies.ts",
+     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+     "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
+     "src/integrations/supabase/types.ts",
+     "src/integrations/supabase/withOrg.ts",
+     "src/lib/__tests__/enrichFailureMessages.test.ts",
+     "src/lib/__tests__/mfa-policy.test.ts",
+     "src/lib/enrichFailureMessages.ts",
+     "src/lib/mfa-policy.ts",
+     "src/pages/CnpjSettingsPage.tsx",
+     "src/pages/StatusPage.tsx",
+     "src/test/mockSupabaseClient.ts",
+     "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+     "supabase/functions/_shared/org-credit-budget.ts",
+     "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
+     "supabase/migrations/20261202082000_companies_indice_busca_texto.sql",
+     "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
+     "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
+     "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
+     "supabase/tests/status_page_incidente_publico.sql"
+    ]
+   },
    {
     "sha": "6f40fc3",
     "date": "2026-12-02",
@@ -112820,15 +115860,6 @@
      "src/pages/Monitoring.tsx",
      "src/tests/fuzzing-validation.test.ts"
     ]
-   },
-   {
-    "sha": "91fa2bb",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "docs: justifica o verify_jwt=false de admin-list-companies (etapa 167) (#339)",
-    "files": [
-     "supabase/config.toml"
-    ]
    }
   ],
   "hot_files": [
@@ -112837,20 +115868,60 @@
     11
    ],
    [
+    "package.json",
+    4
+   ],
+   [
     "src/pages/Index.tsx",
     4
    ],
    [
-    "package.json",
+    "src/components/lux/CompaniesView.tsx",
     3
    ],
    [
-    "supabase/config.toml",
+    "src/components/lux/LushaIntelligenceView.tsx",
+    3
+   ],
+   [
+    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "src/integrations/supabase/withOrg.ts",
     3
    ],
    [
     "package-lock.json",
     3
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "docs/agentes/banco.md",
+    2
+   ],
+   [
+    "scripts/ci/org-wrapper-baseline.json",
+    2
+   ],
+   [
+    "src/components/lux/SettingsView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/StakeholderFinderView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
+    2
    ],
    [
     "src/components/lux/CommandPalette.tsx",
@@ -112869,47 +115940,7 @@
     2
    ],
    [
-    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/integrations/supabase/withOrg.ts",
-    2
-   ],
-   [
-    "supabase/functions/campaign-dispatch/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/gmaps-places-search/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/lusha-reveal/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/mcp-query/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/public-api/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/webhook-dispatcher/index.ts",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
-    "AGENTS.md",
+    "supabase/config.toml",
     2
    ]
   ]

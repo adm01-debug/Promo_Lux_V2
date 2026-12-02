@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 257,
+ "total": 260,
  "orfaos": 2,
  "nomes_duplicados": {
   "Toaster": [
@@ -16,7 +16,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 329,
+   "linhas": 333,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -411,7 +411,23 @@
     "LoginCard"
    ],
    "export_default": null,
-   "linhas": 203,
+   "linhas": 217,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/auth/MfaEnrollmentGate.tsx",
+   "exports": [
+    "MfaEnrollmentGate"
+   ],
+   "export_default": null,
+   "linhas": 71,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth"
@@ -774,7 +790,7 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 427,
+   "linhas": 593,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -826,7 +842,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1363,7 +1379,7 @@
     "EmailAccountsAuditPanel"
    ],
    "export_default": null,
-   "linhas": 214,
+   "linhas": 220,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -1403,7 +1419,7 @@
     "EmailSyncHistorySheet"
    ],
    "export_default": null,
-   "linhas": 220,
+   "linhas": 228,
    "dominio": "components/lux",
    "hooks_locais": [
     "useEmailSyncLog"
@@ -1703,6 +1719,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
+   "exports": [
+    "OrgCreditBudgetCard"
+   ],
+   "export_default": null,
+   "linhas": 140,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useOrgCreditBudget",
+    "usePermissions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/lusha/SessionsPanel.tsx",
    "exports": [
     "RetryOutcome",
@@ -1743,7 +1776,7 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2326,
+   "linhas": 2328,
    "dominio": "components/lux",
    "hooks_locais": [
     "useFeatureFlag",
@@ -2029,10 +2062,11 @@
     "IncidentsPanel"
    ],
    "export_default": null,
-   "linhas": 188,
+   "linhas": 248,
    "dominio": "components/lux",
    "hooks_locais": [
     "useIncidents",
+    "usePermissions",
     "usePublicStatus",
     "useResolveIncident",
     "useSaveIncident"
@@ -2215,7 +2249,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -2377,14 +2411,15 @@
     "ScrapeQueuePanel"
    ],
    "export_default": null,
-   "linhas": 194,
+   "linhas": 263,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDeadLetterQueue",
     "usePurgeDeadLetter",
     "useReplayDeadLetter",
     "useReplayDeadLetterBatch",
-    "useScrapeQueue"
+    "useScrapeQueue",
+    "useScrapeQueueJobs"
    ],
    "tabelas": [],
    "edges": [],
@@ -2761,7 +2796,7 @@
     "MembershipAuditLog"
    ],
    "export_default": null,
-   "linhas": 297,
+   "linhas": 299,
    "dominio": "components/lux",
    "hooks_locais": [
     "useMembershipAuditLogPaged"
@@ -3046,6 +3081,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/settings/AccountDeletionPanel.tsx",
+   "exports": [
+    "AccountDeletionPanel"
+   ],
+   "export_default": null,
+   "linhas": 216,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useAccountDeletion"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/settings/ActiveSessionsPanel.tsx",
    "exports": [
     "ActiveSessionsPanel"
@@ -3141,7 +3192,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -3268,7 +3319,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 431,
+   "linhas": 441,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -3343,7 +3394,7 @@
     "StakeholderFinderView"
    ],
    "export_default": null,
-   "linhas": 274,
+   "linhas": 493,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -3547,7 +3598,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -3594,7 +3645,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 117,
+   "usado_por": 119,
    "orfao": false
   },
   {
@@ -3629,7 +3680,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 143,
+   "usado_por": 146,
    "orfao": false
   },
   {
@@ -3648,7 +3699,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 64,
+   "usado_por": 65,
    "orfao": false
   },
   {
@@ -3766,7 +3817,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 65,
+   "usado_por": 67,
    "orfao": false
   },
   {
@@ -3780,7 +3831,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 50,
+   "usado_por": 52,
    "orfao": false
   },
   {
@@ -3810,7 +3861,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "orfao": false
   },
   {
@@ -3941,7 +3992,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -3994,7 +4045,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "orfao": false
   },
   {
@@ -4073,7 +4124,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 135,
    "dominio": "contexts",
    "hooks_locais": [],
    "tabelas": [],
@@ -4159,10 +4210,11 @@
     "CnpjSettingsPage"
    ],
    "export_default": "CnpjSettingsPage",
-   "linhas": 177,
+   "linhas": 270,
    "dominio": "pages",
    "hooks_locais": [
-    "useCnpjAutoEnrichSetting"
+    "useCnpjAutoEnrichSetting",
+    "useCnpjEnrichFailures"
    ],
    "tabelas": [],
    "edges": [

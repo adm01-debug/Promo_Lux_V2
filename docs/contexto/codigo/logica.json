@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 58,
+ "total": 60,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 46,
+  "lib": 48,
   "python": 5
  },
  "arquivos": [
@@ -304,7 +304,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 48,
+   "usado_por": 51,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -323,7 +323,7 @@
     "useAuth"
    ],
    "export_default": null,
-   "linhas": 27,
+   "linhas": 37,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -335,7 +335,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 39,
+   "usado_por": 41,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -422,7 +422,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 120,
+   "usado_por": 123,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -450,7 +450,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 7688,
+   "linhas": 7723,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -491,7 +491,7 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 499,
+   "linhas": 500,
    "tabelas": [],
    "rpcs": [
     "lixeira_excluir_definitivo",
@@ -504,7 +504,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 59,
+   "usado_por": 62,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -626,7 +626,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "hooks",
     "lib/schemas"
@@ -915,6 +915,31 @@
     "components/lux"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/enrichFailureMessages.ts",
+   "camada": "lib",
+   "exports": [
+    "EnrichFailureInfo",
+    "EnrichFailureSeverity",
+    "describeEnrichFailure"
+   ],
+   "export_default": null,
+   "linhas": 127,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -1248,6 +1273,34 @@
     "lib/mcp"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/mfa-policy.ts",
+   "camada": "lib",
+   "exports": [
+    "ADMIN_MFA_POLICY_OFF",
+    "AdminMfaPolicy",
+    "MfaFactorLike",
+    "adminMfaEnrollmentRequired",
+    "hasVerifiedTotpFactor",
+    "parseAdminMfaPolicy"
+   ],
+   "export_default": null,
+   "linhas": 64,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "contexts"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

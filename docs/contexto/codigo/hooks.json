@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 96,
+ "total": 100,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
    "hooks_exportados": [
     "useAnalyticsData"
    ],
-   "linhas": 258,
+   "linhas": 260,
    "dominio": "components/lux",
    "tabelas": [
     "campaigns",
@@ -50,7 +50,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 48,
+   "usado_por": 51,
    "usado_por_arquivos": [
     "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
@@ -69,6 +69,7 @@
     "src/hooks/useApiLatency.ts",
     "src/hooks/useAuditLogExport.ts",
     "src/hooks/useAutomationsMonitor.ts",
+    "src/hooks/useCnpjEnrichFailures.ts",
     "src/hooks/useDeals.ts",
     "src/hooks/useDlqItems.ts",
     "src/hooks/useDlqReplay.ts",
@@ -80,8 +81,7 @@
     "src/hooks/useIpAllowlist.ts",
     "src/hooks/useLeaderboard.ts",
     "src/hooks/useLostReasons.ts",
-    "src/hooks/useLushaCreditUsage.ts",
-    "src/hooks/useNextBestActions.ts"
+    "src/hooks/useLushaCreditUsage.ts"
    ],
    "coberto_por_testes": 2
   },
@@ -90,7 +90,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 27,
+   "linhas": 37,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -99,7 +99,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 39,
+   "usado_por": 41,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -112,10 +112,12 @@
     "src/components/lux/ScrapeResultsView.tsx",
     "src/components/lux/SettingsView.tsx",
     "src/components/lux/auth/LoginCard.tsx",
+    "src/components/lux/auth/MfaEnrollmentGate.tsx",
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/lusha/OracleV2Panel.tsx",
     "src/contexts/ActiveOrgContext.tsx",
     "src/contexts/AuthContext.tsx",
+    "src/hooks/useAccountDeletion.ts",
     "src/hooks/useApiKeys.ts",
     "src/hooks/useAutomationsMonitor.ts",
     "src/hooks/useChangelog.ts",
@@ -128,9 +130,7 @@
     "src/hooks/useLeadScores.ts",
     "src/hooks/useLostReasons.ts",
     "src/hooks/useOnboardingState.ts",
-    "src/hooks/useOrganizations.ts",
-    "src/hooks/usePermissions.ts",
-    "src/hooks/useRealtimeCompanies.ts"
+    "src/hooks/useOrganizations.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -257,7 +257,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 54,
+   "usado_por": 56,
    "usado_por_arquivos": [
     "src/components/auth/MFAEnroll.tsx",
     "src/components/lux/AIAgentView.tsx",
@@ -289,6 +289,33 @@
     "src/components/lux/integrations/OAuthSandboxPanel.tsx",
     "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
     "src/components/lux/integrations/RedirectUriChecklist.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useAccountDeletion.ts",
+   "hooks_exportados": [
+    "useAccountDeletion"
+   ],
+   "linhas": 153,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "cancel_account_deletion",
+    "my_account_deletion_request",
+    "request_account_deletion"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/settings/AccountDeletionPanel.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -460,7 +487,7 @@
    "hooks_exportados": [
     "useAutomationLogs"
    ],
-   "linhas": 69,
+   "linhas": 75,
    "dominio": "hooks",
    "tabelas": [
     "automation_execution_logs"
@@ -667,6 +694,30 @@
     "src/components/lux/CompanyDetailModal.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCnpjEnrichFailures.ts",
+   "hooks_exportados": [
+    "useCnpjEnrichFailures"
+   ],
+   "linhas": 96,
+   "dominio": "hooks",
+   "tabelas": [
+    "cnpj_enrich_queue",
+    "companies"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/CnpjSettingsPage.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useCompanyDetails.ts",
@@ -1049,7 +1100,7 @@
    "hooks_exportados": [
     "useEmailAccountAuditLog"
    ],
-   "linhas": 199,
+   "linhas": 208,
    "dominio": "hooks",
    "tabelas": [
     "audit_logs",
@@ -1065,7 +1116,7 @@
    "usado_por_arquivos": [
     "src/components/lux/integrations/EmailAccountsAuditPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useEmailSuppressions.ts",
@@ -1098,7 +1149,7 @@
    "hooks_exportados": [
     "useEmailSyncLog"
    ],
-   "linhas": 71,
+   "linhas": 76,
    "dominio": "hooks",
    "tabelas": [
     "email_sync_log"
@@ -1113,7 +1164,7 @@
    "usado_por_arquivos": [
     "src/components/lux/integrations/EmailSyncHistorySheet.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useEmailTemplates.ts",
@@ -1455,7 +1506,7 @@
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged"
    ],
-   "linhas": 220,
+   "linhas": 225,
    "dominio": "hooks",
    "tabelas": [
     "audit_logs",
@@ -1472,7 +1523,7 @@
     "src/components/lux/organizations/MembershipAuditDetailSheet.tsx",
     "src/components/lux/organizations/MembershipAuditLog.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useMFA.ts",
@@ -1732,6 +1783,32 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useOrgCreditBudget.ts",
+   "hooks_exportados": [
+    "useOrgCreditBudget"
+   ],
+   "linhas": 141,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "org_credit_budget_status",
+    "set_org_credit_budget"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/lusha/OrgCreditBudgetCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useOrgProxies.ts",
    "hooks_exportados": [
     "useCreateProxy",
@@ -1837,7 +1914,7 @@
     "useRolePermissions"
    ],
    "canais_realtime": [],
-   "usado_por": 15,
+   "usado_por": 17,
    "usado_por_arquivos": [
     "src/components/lux/AutomationsList.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -1851,6 +1928,8 @@
     "src/components/lux/integrations/OAuthSandboxPanel.tsx",
     "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
     "src/components/lux/layout/Sidebar.tsx",
+    "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
+    "src/components/lux/monitoring/IncidentsPanel.tsx",
     "src/components/lux/monitoring/ReaperHistoryPanel.tsx",
     "src/components/lux/permissions/PermissionGate.tsx",
     "src/pages/Monitoring.tsx"
@@ -2326,6 +2405,29 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useScrapeQueueJobs.ts",
+   "hooks_exportados": [
+    "useScrapeQueueJobs"
+   ],
+   "linhas": 52,
+   "dominio": "hooks",
+   "tabelas": [
+    "scrape_jobs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/monitoring/ScrapeQueuePanel.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useSidebarState.ts",
    "hooks_exportados": [
     "useSidebarState"
@@ -2379,7 +2481,7 @@
     "useResolveIncident",
     "useSaveIncident"
    ],
-   "linhas": 168,
+   "linhas": 179,
    "dominio": "hooks",
    "tabelas": [
     "incidents"
@@ -2401,7 +2503,7 @@
     "src/components/lux/monitoring/MonitoringView.tsx",
     "src/pages/StatusPage.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useSwipeGesture.ts",
@@ -2496,7 +2598,7 @@
    "hooks_exportados": [
     "useVirtualCompanies"
    ],
-   "linhas": 30,
+   "linhas": 35,
    "dominio": "hooks",
    "tabelas": [
     "companies"

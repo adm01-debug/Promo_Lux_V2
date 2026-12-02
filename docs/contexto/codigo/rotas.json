@@ -25,6 +25,7 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useAccountDeletion",
     "useActiveOrganization",
     "useActiveSessions",
     "useAnalyticsData",
@@ -113,6 +114,7 @@
     "useOraclePreflight",
     "useOraclePushBitrix",
     "useOracleSearchDecisors",
+    "useOrgCreditBudget",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
@@ -169,6 +171,7 @@
     "useWeeklyPerformance"
    ],
    "hooks_locais": [
+    "useAccountDeletion",
     "useActiveOrganization",
     "useActiveSessions",
     "useAnalyticsData",
@@ -243,6 +246,7 @@
     "useOraclePreflight",
     "useOraclePushBitrix",
     "useOracleSearchDecisors",
+    "useOrgCreditBudget",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
@@ -363,6 +367,7 @@
     "api_latency_trend",
     "audit_log_facets",
     "campaign_ab_stats",
+    "cancel_account_deletion",
     "company_analytics_summary",
     "company_growth_trend",
     "company_ipc_distribution",
@@ -395,6 +400,8 @@
     "lixeira_listar",
     "lixeira_restaurar",
     "mark_email_template_used",
+    "my_account_deletion_request",
+    "org_credit_budget_status",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
     "pii_redact_text",
@@ -403,8 +410,10 @@
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
+    "request_account_deletion",
     "revoke_my_session",
     "revoke_other_sessions",
+    "set_org_credit_budget",
     "set_pii_rule",
     "set_places_api_new_flag",
     "submit_survey_response",
@@ -476,7 +485,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 289
+   "arquivos_puxados": 294
   },
   {
    "protegida": true,
@@ -775,6 +784,7 @@
     "useSaveDlqAlertSettings",
     "useSaveIncident",
     "useScrapeQueue",
+    "useScrapeQueueJobs",
     "useSnapshotHistory",
     "useState",
     "useToast",
@@ -860,6 +870,7 @@
     "useSaveDlqAlertSettings",
     "useSaveIncident",
     "useScrapeQueue",
+    "useScrapeQueueJobs",
     "useToast",
     "useUpdateMemberRole",
     "useUpdateProxy",
@@ -975,7 +986,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 134
+   "arquivos_puxados": 135
   },
   {
    "protegida": false,
@@ -1029,23 +1040,60 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useActiveOrganization",
+    "useAuth",
     "useCallback",
     "useCnpjAutoEnrichSetting",
+    "useCnpjEnrichFailures",
+    "useContext",
+    "useCreateInvite",
+    "useCreateOrganization",
     "useEffect",
-    "useState"
+    "useMutation",
+    "useMyOrganizations",
+    "useOrgInvites",
+    "useOrgMembers",
+    "useQuery",
+    "useQueryClient",
+    "useRemoveMember",
+    "useRevokeInvite",
+    "useState",
+    "useUpdateMemberRole"
    ],
    "hooks_locais": [
-    "useCnpjAutoEnrichSetting"
+    "useActiveOrganization",
+    "useAuth",
+    "useCnpjAutoEnrichSetting",
+    "useCnpjEnrichFailures",
+    "useCreateInvite",
+    "useCreateOrganization",
+    "useMyOrganizations",
+    "useOrgInvites",
+    "useOrgMembers",
+    "useRemoveMember",
+    "useRevokeInvite",
+    "useUpdateMemberRole"
    ],
-   "tabelas": [],
-   "rpcs": [],
+   "tabelas": [
+    "cnpj_enrich_queue",
+    "companies",
+    "organization_invites",
+    "organization_members",
+    "organizations",
+    "profiles"
+   ],
+   "rpcs": [
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
+   ],
    "edges": [
     "cnpj-settings-status"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 18
   },
   {
    "protegida": false,
@@ -1083,13 +1131,16 @@
    ],
    "rpcs": [
     "get_public_status",
-    "get_public_uptime"
+    "get_public_uptime",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
    ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 3
+   "arquivos_puxados": 4
   },
   {
    "protegida": false,
@@ -1608,7 +1659,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 62
   },
   {
    "id": "dashboard",
@@ -1616,6 +1667,7 @@
    "arquivo": "src/components/lux/DashboardView.tsx",
    "registrada_em": "src/lib/viewRegistry.ts",
    "hooks": [
+    "useAccountDeletion",
     "useActiveOrganization",
     "useActiveSessions",
     "useAnalyticsData",
@@ -1697,6 +1749,7 @@
     "useOraclePreflight",
     "useOraclePushBitrix",
     "useOracleSearchDecisors",
+    "useOrgCreditBudget",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
@@ -1747,6 +1800,7 @@
     "useWeeklyPerformance"
    ],
    "hooks_locais": [
+    "useAccountDeletion",
     "useActiveOrganization",
     "useActiveSessions",
     "useAnalyticsData",
@@ -1815,6 +1869,7 @@
     "useOraclePreflight",
     "useOraclePushBitrix",
     "useOracleSearchDecisors",
+    "useOrgCreditBudget",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
@@ -1928,6 +1983,7 @@
     "api_latency_trend",
     "audit_log_facets",
     "campaign_ab_stats",
+    "cancel_account_deletion",
     "company_analytics_summary",
     "company_growth_trend",
     "company_ipc_distribution",
@@ -1960,6 +2016,8 @@
     "lixeira_listar",
     "lixeira_restaurar",
     "mark_email_template_used",
+    "my_account_deletion_request",
+    "org_credit_budget_status",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
     "pii_redact_text",
@@ -1968,8 +2026,10 @@
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
+    "request_account_deletion",
     "revoke_my_session",
     "revoke_other_sessions",
+    "set_org_credit_budget",
     "set_pii_rule",
     "set_places_api_new_flag",
     "submit_survey_response",
@@ -2032,7 +2092,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 250
+   "arquivos_puxados": 255
   },
   {
    "id": "deals",
@@ -2465,6 +2525,7 @@
     "useOraclePreflight",
     "useOraclePushBitrix",
     "useOracleSearchDecisors",
+    "useOrgCreditBudget",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
@@ -2492,6 +2553,7 @@
     "useOraclePreflight",
     "useOraclePushBitrix",
     "useOracleSearchDecisors",
+    "useOrgCreditBudget",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
@@ -2518,7 +2580,9 @@
     "default_role_permissions",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "org_credit_budget_status",
+    "set_org_credit_budget"
    ],
    "edges": [
     "email-verify",
@@ -2545,7 +2609,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 51
   },
   {
    "id": "map",
@@ -2972,6 +3036,7 @@
    "arquivo": "src/components/lux/SettingsView.tsx",
    "registrada_em": "src/lib/viewRegistry.ts",
    "hooks": [
+    "useAccountDeletion",
     "useActiveOrganization",
     "useActiveSessions",
     "useAuditLogExport",
@@ -3008,6 +3073,7 @@
     "useWarmupProfile"
    ],
    "hooks_locais": [
+    "useAccountDeletion",
     "useActiveOrganization",
     "useActiveSessions",
     "useAuditLogExport",
@@ -3048,6 +3114,7 @@
    ],
    "rpcs": [
     "audit_log_facets",
+    "cancel_account_deletion",
     "count_audit_logs",
     "create_dsar_request",
     "default_role_permissions",
@@ -3065,10 +3132,12 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
+    "my_account_deletion_request",
     "pg_catalog_rls_tables",
     "pii_redact_text",
     "pii_scan",
     "refresh_next_best_actions",
+    "request_account_deletion",
     "revoke_my_session",
     "revoke_other_sessions",
     "set_pii_rule",
@@ -3087,7 +3156,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 55
   },
   {
    "id": "stakeholders",

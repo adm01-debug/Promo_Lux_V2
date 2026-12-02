@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6f40fc31d5b20d82118f5e739c15e01626ea689c` (2026-12-02T09:14:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f3688cc5d6275223d8adec9a247411485d6eb0a5` (2026-12-02T09:57:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (760), SQL (341), Markdown (98), JSON (40), JavaScript (30), Shell (21), YAML (13), Python (7)
+- linguagens: TypeScript (782), SQL (349), Markdown (98), JSON (40), JavaScript (30), Shell (22), YAML (13), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,49 +34,49 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1330 |
-| arquivos_codigo | 796 |
-| linhas_codigo | 137563 |
+| arquivos_total | 1361 |
+| arquivos_codigo | 818 |
+| linhas_codigo | 140890 |
 | rotas | 12 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
 | itens_menu | 28 |
 | modulos | 23 |
-| componentes | 257 |
-| hooks | 96 |
+| componentes | 260 |
+| hooks | 100 |
 | edge_functions | 63 |
-| tabelas | 124 |
-| migrations | 334 |
+| tabelas | 126 |
+| migrations | 339 |
 | cron_jobs | 48 |
-| testes | 204 |
+| testes | 216 |
 | workflows | 11 |
-| scripts | 68 |
+| scripts | 71 |
 | docs_md | 98 |
 
 ## Onde ficam as coisas
 - telas: src/components (23), src/pages (11)
-- componentes: src/components (240), src/pages (11), src/contexts (3)
-- hooks: src/hooks (92), src/contexts (3), src/components (1)
-- servicos_logica: src/lib (46), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (154), e2e/ (20), co-localizado (*.test) (17)
+- componentes: src/components (243), src/pages (11), src/contexts (3)
+- hooks: src/hooks (96), src/contexts (3), src/components (1)
+- servicos_logica: src/lib (48), src/integrations (4), src/contexts (3)
+- testes: co-localizado (__tests__) (165), e2e/ (20), co-localizado (*.test) (17)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/sql (6), scripts/ci (5), scripts/inventario (4)
+- scripts: scripts/sql (8), scripts/ci (5), scripts/inventario (4)
 - docs: docs (21), (raiz) (5)
-- nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (78%)","edge_functions":"kebab-case (95%)","tabelas":"snake_case (91%)"}
+- nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (77%)","edge_functions":"kebab-case (95%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/lux | 26 | 23 | 226 | 159 | 35 | 99 |
+| components/lux | 26 | 23 | 230 | 162 | 35 | 99 |
 | components/ui | 0 | 0 | 33 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 10 | 0 | 4 |
-| hooks | 0 | 0 | 93 | 163 | 30 | 89 |
-| lib | 0 | 0 | 24 | 105 | 29 | 68 |
+| hooks | 0 | 0 | 97 | 167 | 30 | 89 |
+| lib | 0 | 0 | 26 | 107 | 29 | 68 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 2 | 11 | 11 | 168 | 37 | 100 |
+| pages | 2 | 11 | 11 | 172 | 37 | 100 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
@@ -237,7 +237,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, react-query, zod
-- hosts mais citados: promo-lux-v2.vercel.app, linkedin.com, graph.microsoft.com, oauth2.googleapis.com, ai.gateway.lovable.dev, instagram.com, login.microsoftonline.com, supabase.atomicabr.com.br, br.linkedin.com, empresa.com, gmail.googleapis.com, gmaps.atomicabr.com.br, www.linkedin.com, x.com, api.lusha.com
+- hosts mais citados: promo-lux-v2.vercel.app, linkedin.com, graph.microsoft.com, oauth2.googleapis.com, ai.gateway.lovable.dev, instagram.com, login.microsoftonline.com, supabase.atomicabr.com.br, br.linkedin.com, empresa.com, gmail.googleapis.com, gmaps.atomicabr.com.br, www.linkedin.com, x.com, api.cnpja.com
 - webhooks recebidos: admin-list-companies, campaign-dispatch, circuit-breaker-alerts, dlq-alerts, email-oauth-callback, email-poll-replies, gmaps-proxy, hubspot-sync, mcp, pg-net-watchdog, prune-job-exports, public-api, purge-soft-deleted, qa-ingest-run, reaper-alerts, retry-policy-tuner, scim, scrape-queue-worker, send-scheduled-reports, sla-alerts, sla-auto-tune, track-click, track-open, vault-cookie-health, web-scrape-worker
 - env de integração (só nomes): APIFY_API_KEY, APIFY_TOKEN, APOLLO_API_KEY, BITRIX_WEBHOOK_BASE, BRIGHTDATA_API_TOKEN, CNPJA_API_KEY, GMAPS_OMKAR_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, HIKER_API_KEY, LOVABLE_API_KEY, LUSHA_API_KEY, MCP_SECRET, MS_OAUTH_CLIENT_ID, MS_OAUTH_CLIENT_SECRET, QA_INGEST_TOKEN, TRACKING_SIGNING_SECRET
 
@@ -259,33 +259,33 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 2 — ex.: src/components/auth/MFAEnroll.tsx, src/components/NavLink.tsx
 - componentes_com_nome_duplicado: 1 — ex.: Toaster
-- scripts_orfaos: 4 — ex.: scripts/ci/check-org-wrapper.mjs, scripts/sql/check-audit-trail-readers.sql, scripts/sql/check-chave-hubspot.sql
+- scripts_orfaos: 3 — ex.: scripts/sql/check-audit-trail-readers.sql, scripts/sql/check-chave-hubspot.sql, scripts/sql/check-dsar-erasure.sql
 - env_usadas_nao_declaradas: 7 — ex.: DEV, PROD, SUPABASE_PUBLISHABLE_KEY
 - ciclos_de_import: 7
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8736 nós · 18733 arestas · 814 comunidades · grafo do commit `6f40fc31`
-- comunidades maiores: Monitoring.tsx (186), button.tsx (128), lucide-react (112), react (96), ref_node_fs (93), framer-motion (93), cn (93), OrganizationsView.tsx (89), vitest (88), gerar.mjs (79), EmailTemplatesTab.tsx (78), useCnpjEnrich.ts (68)
+- 8921 nós · 19135 arestas · 810 comunidades · grafo do commit `f3688cc5`
+- comunidades maiores: Monitoring.tsx (168), lucide-react (151), cn (133), react (129), snapshot.py (101), badge.tsx (88), CompaniesView.tsx (83), withOrg.ts (82), ref_node_fs (81), gerar.mjs (79), isCronAuthorized (74), generate.py (73)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (63)
-- package.json (25)
+- package.json (26)
 - package-lock.json (23)
 - scripts/automation.config.json (14)
+- src/integrations/supabase/types.ts (13)
 - supabase/config.toml (13)
 - docs/GAPS-ENTERPRISE.md (12)
-- src/integrations/supabase/types.ts (12)
 - src/pages/Monitoring.tsx (11)
 - supabase/functions/public-api/index.ts (11)
 - .github/workflows/db-migrations.yml (10)
 - AGENTS.md (10)
+- src/integrations/supabase/withOrg.ts (10)
 - supabase/functions/gmaps-proxy/index.ts (10)
-- src/integrations/supabase/withOrg.ts (9)
+- .github/workflows/ci.yml (9)
 - supabase/functions/campaign-dispatch/index.ts (9)
-- .github/workflows/ci.yml (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -333,6 +333,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `db:lint`: `bash scripts/check-migrations.sh`
 - `db:verify`: `npm run db:lint && supabase db reset`
 - `db:status`: `supabase migration list --linked`
+- `db:tamanhos`: `bash scripts/medir-tamanho-relacoes.sh`
 - `db:plan`: `supabase db push --dry-run --linked`
 - `contexto:ia`: `node scripts/ai-context/gerar.mjs --out docs/contexto/codigo`
 - `contexto:ia:test`: `node --test scripts/ai-context/gerar.unit.mjs`
@@ -373,7 +374,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — LUX IA (185 linhas)
 - `docs/FUNCIONALIDADES.md` — LUX IA — Análise Executiva de Funcionalidades (455 linhas)
 - `docs/GAPS-ENTERPRISE.md` — LUX IA — Gaps Enterprise (433 linhas)
-- `docs/LGPD.md` — 🛡️ Relatório de Conformidade LGPD — LUX IA (45 linhas)
+- `docs/LGPD.md` — 🛡️ Relatório de Conformidade LGPD — LUX IA (149 linhas)
 - `docs/LUSHA-INTEGRATION.md` — Lusha Intelligence — Integração LUX (181 linhas)
 - `docs/ORACLE_V2.md` — Oracle v2 — Runbook (123 linhas)
 - `docs/apify-mock-mode.md` — Apify Mock Mode (Dev / E2E) (51 linhas)
@@ -389,6 +390,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-02 `f3688cc` fix(seguranca/lgpd/perf): onda 2 — fecha vazamento da pagina publica e entrega 17 etapas (#390)
 - 2026-12-02 `6f40fc3` feat: onda de 42 etapas — integração verificada das PRs #376 a #384 (#385)
 - 2026-12-02 `48eb527` infra(ci): incorpora o trabalho de CI preso em 4 PRs e liga o e2e em toda PR (#374)
 - 2026-12-02 `0fcbfdb` docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)
@@ -403,7 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `87001c2` feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)
 - 2026-11-29 `f9f6814` fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)
 - 2026-11-29 `e480a3b` test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)
-- 2026-11-29 `5382c78` chore: registra etapas 247 e 248 no progresso (#354)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

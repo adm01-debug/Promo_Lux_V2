@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 68,
+ "total": 71,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -240,8 +240,10 @@
    "linhas": 124,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
-   "orfao": true
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
   },
   {
    "arquivo": "scripts/ci/gerar-org-scoped-fixture.mjs",
@@ -567,6 +569,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/medir-tamanho-relacoes.sh",
+   "descricao": "============================================================================= Etapa 250 — Medir e registrar o tamanho das maiores tabelas (achado G19-2)",
+   "linhas": 65,
+   "env": [],
+   "npm_scripts": [
+    "db:tamanhos"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/patch-mcp-plugin.mjs",
    "descricao": "* Workaround for a bug in @lovable.dev/mcp-js on Windows.",
    "linhas": 50,
@@ -691,6 +704,24 @@
    "arquivo": "scripts/sql/check-queue-kind-coverage.sql",
    "descricao": null,
    "linhas": 58,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/medir-limpeza-cron.sql",
+   "descricao": null,
+   "linhas": 30,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/medir-tamanho-relacoes.sql",
+   "descricao": null,
+   "linhas": 120,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

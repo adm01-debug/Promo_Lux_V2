@@ -1,12 +1,13 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f40fc31d5` · branch `main` · 2026-12-02 12:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3688cc5d6` · branch `main` · 2026-12-02 13:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
 
 | Termo | Significado / valores | Tamanho | Origem |
 |---|---|---|---|
+| `account_deletion_requests` | Etapa 152: pedido de eliminacao de conta aberto pelo proprio titular. Nao apaga dado nenhum; abre o prazo de 30 dias e espelha pedidos DSAR de erasure. | 12 colunas | migration |
 | `agent_chat_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `api_keys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `api_latency_alert_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -62,7 +63,7 @@
 | `feature_flags` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `health_checks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `idempotency_keys` | Resposta guardada por (user_id, key) para reenvio de gravacao. Usada por public-api (etapa 165) e gmaps-proxy. Sem rotina de expurgo ativa: a funcao cleanup_old_idempotency_keys nao esta ligada a trigger nem a cron. | 7 colunas | migration |
-| `incidents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `incidents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `instagram_scrape_dead_letter` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `instagram_scrape_queue` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `instagram_scrape_results` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -81,6 +82,7 @@
 | `oauth_state_nonces` | Etapa 164: nonce de uso unico do fluxo OAuth de e-mail (10 min). Apagado no callback; so service_role acessa. | 7 colunas | migration |
 | `oracle_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `oracle_v2_health` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
+| `org_credit_budgets` | Etapa 151: teto mensal de credito pago por organizacao e provedor. Sem linha = sem teto. | 7 colunas | migration |
 | `org_integrations` | Integracoes externas por org (HubSpot, Salesforce, Slack, etc.) | 8 colunas | migration |
 | `org_leaderboard` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `org_proxies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -153,6 +155,7 @@
 | `ScoreStyleVariant` (TS) | padrao \| anel \| simples |  | `src/components/lux/company-filters-utils.ts` |
 | `DMHistoryStatus` (TS) | done \| failed \| cancelled \| processing \| queued |  | `src/components/lux/lusha/historyUtils.ts` |
 | `InviteFilter` (TS) | all \| pending \| accepted \| revoked \| expired |  | `src/components/lux/organizations/InviteSection.tsx` |
+| `AccountDeletionStatus` (TS) | none \| pending \| cancelled \| completed |  | `src/hooks/useAccountDeletion.ts` |
 | `LatencySeverity` (TS) | critical \| warning \| ok |  | `src/hooks/useApiLatency.ts` |
 | `AUTOMATION_TABLES` (TS) | "scrape_jobs", "workflow_runs", "workflows", "automation_steps", |  | `src/hooks/useAuditTrail.ts` |
 | `AutomationStage` (TS) | scraping \| enrichment \| localization |  | `src/hooks/useAutomationsMonitor.ts` |
@@ -195,6 +198,7 @@
 | `StageType` (TS) | open \| won \| lost |  | `src/lib/deal-stages.ts` |
 | `EmailErrorKind` (TS) | auth \| sync |  | `src/lib/emailErrorMessages.ts` |
 | `EmailErrorSeverity` (TS) | warning \| error \| fatal |  | `src/lib/emailErrorMessages.ts` |
+| `EnrichFailureSeverity` (TS) | warning \| error |  | `src/lib/enrichFailureMessages.ts` |
 | `AppRole` (TS) | admin \| sdr \| viewer |  | `src/lib/permissions.ts` |
 | `Action` (TS) | view \| create \| edit \| delete \| manage |  | `src/lib/permissions.ts` |
 | `Entity` (TS) | companies \| stakeholders \| deals \| campaigns \| workflows \| scrape_jobs \| integrations \| members \| invites \| audit_logs |  | `src/lib/permissions.ts` |
@@ -265,7 +269,7 @@ _nenhum item encontrado_
 | status | valor `dedup_leads` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-search-decisors/index.ts` |
 | status | valor `insert_contacts` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-search-decisors/index.ts` |
 | status | valor `search_done` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-search-decisors/index.ts` |
-| status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFAVerify.tsx`<br>`compara:src/components/lux/settings/MFASetup.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:supabase/functions/_shared/leadcontact-client.ts` |
+| status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFAVerify.tsx`<br>`compara:src/components/lux/settings/MFASetup.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:src/lib/mfa-policy.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx` |
 | status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/StakeholderFinderView.tsx`<br>`compara:supabase/functions/oracle-enrich-contact/index.ts` |
@@ -351,6 +355,7 @@ _nenhum item encontrado_
 | tenant | `qa_ingest_tokens` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `cron_http_archive` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `cron_job_esperado` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
+| tenant | `account_deletion_requests` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -374,6 +379,7 @@ _nenhum item encontrado_
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `e2e/rls-guarantees.spec.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
+| dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/__tests__/contagemTotalListas.test.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/integrations/supabase/withOrg.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/integrations/supabase/__tests__/withOrg.batch.test.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts` |
@@ -402,7 +408,7 @@ _nenhum item encontrado_
 - `robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_run_events.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 120/132 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
+- 120/134 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

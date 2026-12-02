@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 334,
+ "migrations": 339,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -15,7 +15,8 @@
  ],
  "extensoes": [
   "pg_cron",
-  "pg_net"
+  "pg_net",
+  "pg_trgm"
  ],
  "enums": {
   "app_role": [
@@ -89,9 +90,12 @@
  ],
  "funcoes": [
   "_dsar_pseudonymize",
+  "_org_credit_used",
   "_pii_redact_jsonb",
+  "_utc_month_start",
   "ab_two_proportion_test",
   "accept_org_invite",
+  "admin_mfa_policy",
   "advance_recipient_step",
   "api_latency_percentiles",
   "api_latency_stats",
@@ -109,6 +113,7 @@
   "auto_tune_queue_slas",
   "campaign_ab_stats",
   "can_access",
+  "cancel_account_deletion",
   "capture_api_latency_snapshots",
   "capture_circuit_breaker_snapshots",
   "capture_db_health_snapshot",
@@ -119,6 +124,7 @@
   "check_api_key_rate_limit",
   "check_auth_rate_limit",
   "check_oracle_rate_limit",
+  "check_org_credit_budget",
   "circuit_breaker_settings_touch",
   "claim_instagram_job",
   "claim_instagram_tasks",
@@ -159,6 +165,7 @@
   "dsar_sla_alerts",
   "dsar_token",
   "duplicate_email_template",
+  "enforce_incident_public_admin",
   "enforce_soft_delete_admin_only",
   "enqueue_scrape_task",
   "enqueue_webhook_event",
@@ -225,11 +232,13 @@
   "log_deal_stage_change",
   "log_queue_sla_change",
   "mark_email_template_used",
+  "my_account_deletion_request",
   "nba_recommend",
   "normal_two_sided_p",
   "normalize_suppression_email",
   "notify_on_enrichment",
   "notify_on_workflow_complete",
+  "org_credit_budget_status",
   "pg_catalog_rls_tables",
   "pg_columns_for_insert",
   "pg_net_health",
@@ -279,6 +288,7 @@
   "replay_dead_letter_batch",
   "replay_instagram_dead_letter_batch",
   "replay_web_dead_letter_batch",
+  "request_account_deletion",
   "require_lost_reason_on_loss",
   "reset_circuit_breaker",
   "revoke_my_session",
@@ -290,8 +300,10 @@
   "seed_role_permissions",
   "set_deal_closed_at",
   "set_deal_closed_at_insert",
+  "set_org_credit_budget",
   "set_pii_rule",
   "set_places_api_new_flag",
+  "set_require_admin_mfa_flag",
   "sla_autotune_blocked_streaks",
   "sla_compliance_stats",
   "sla_deadline",
@@ -317,6 +329,20 @@
   "worker_should_run"
  ],
  "triggers": [
+  {
+   "nome": "trg_account_deletion_requests_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "account_deletion_requests",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_audit_account_deletion_requests",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "account_deletion_requests",
+   "funcao": "log_audit_event_safe"
+  },
   {
    "nome": "trg_prevent_user_id_change_agent_chat",
    "quando": "before",
@@ -752,6 +778,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_incidents_is_public_admin",
+   "quando": "before",
+   "evento": "insert or update of is_public",
+   "tabela": "incidents",
+   "funcao": "enforce_incident_public_admin"
+  },
+  {
    "nome": "trg_incidents_updated",
    "quando": "before",
    "evento": "update",
@@ -896,6 +929,20 @@
    "quando": "before",
    "evento": "update",
    "tabela": "oracle_rate_limits",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_audit_org_credit_budgets",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "org_credit_budgets",
+   "funcao": "log_audit_event_safe"
+  },
+  {
+   "nome": "trg_org_credit_budgets_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "org_credit_budgets",
    "funcao": "update_updated_at_column"
   },
   {
@@ -1595,6 +1642,131 @@
   }
  ],
  "tabelas": {
+  "account_deletion_requests": {
+   "colunas": {
+    "cancelled_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "completed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dsar_request_ids": {
+     "tipo": "uuid[]",
+     "nn": true,
+     "pk": false,
+     "default": "ARRAY[]::uuid[]",
+     "ref": null
+    },
+    "due_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "requested_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pending'",
+     "ref": null
+    },
+    "subject_email": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "adr_select_own",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "adr_service_role",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_account_deletion_requests_due",
+     "colunas": "status, due_at",
+     "unico": false
+    },
+    {
+     "nome": "idx_account_deletion_requests_pendente",
+     "colunas": "user_id",
+     "unico": true
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261202084000_direito_eliminacao_conta.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_account_deletion_requests_updated_at",
+    "trg_audit_account_deletion_requests"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "agent_chat_messages": {
    "colunas": {
     "content": {
@@ -5775,7 +5947,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "cnpj-enrich",
     "cnpj-enrich-worker",
@@ -6258,6 +6430,11 @@
      "unico": false
     },
     {
+     "nome": "idx_companies_email_trgm",
+     "colunas": "email gin_trgm_ops",
+     "unico": false
+    },
+    {
      "nome": "idx_companies_enriched",
      "colunas": "enriched",
      "unico": false
@@ -6273,6 +6450,16 @@
      "unico": false
     },
     {
+     "nome": "idx_companies_location_trgm",
+     "colunas": "location gin_trgm_ops",
+     "unico": false
+    },
+    {
+     "nome": "idx_companies_name_trgm",
+     "colunas": "name gin_trgm_ops",
+     "unico": false
+    },
+    {
      "nome": "idx_companies_org",
      "colunas": "organization_id",
      "unico": false
@@ -6280,6 +6467,11 @@
     {
      "nome": "idx_companies_sector",
      "colunas": "sector",
+     "unico": false
+    },
+    {
+     "nome": "idx_companies_sector_trgm",
+     "colunas": "sector gin_trgm_ops",
      "unico": false
     },
     {
@@ -6377,7 +6569,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 16,
+   "usada_no_front": 17,
    "usada_em_edges": [
     "_shared",
     "admin-list-companies",
@@ -9701,6 +9893,13 @@
      "default": "'minor'",
      "ref": null
     },
+    "is_public": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
     "organization_id": {
      "tipo": "uuid",
      "nn": true,
@@ -9801,6 +10000,11 @@
      "nome": "idx_incidents_org",
      "colunas": "organization_id, started_at desc",
      "unico": false
+    },
+    {
+     "nome": "idx_incidents_public",
+     "colunas": "started_at desc",
+     "unico": false
     }
    ],
    "fks": [
@@ -9814,6 +10018,7 @@
     "deleted_at": "string | null",
     "id": "string",
     "impact": "string",
+    "is_public": "boolean",
     "organization_id": "string",
     "postmortem": "string | null",
     "resolved_at": "string | null",
@@ -9830,6 +10035,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
+    "trg_incidents_is_public_admin",
     "trg_incidents_updated"
    ],
    "sem_rls": false,
@@ -13077,6 +13283,87 @@
    "usada_em_edges": [],
    "triggers": [
     "trg_oracle_rate_limits_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "org_credit_budgets": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "monthly_credit_limit": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "provider": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "updated_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "org_credit_budgets_select_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "org_credit_budgets_service_role",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
+   "criada_em": "20261202080000_teto_gasto_credito_por_organizacao.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_audit_org_credit_budgets",
+    "trg_org_credit_budgets_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": true
@@ -17264,7 +17551,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "ai-agent",
     "export-scrape-job",
@@ -20444,6 +20731,11 @@
    "usada_em": 1
   },
   {
+   "nome": "admin_mfa_policy",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "advance_recipient_step",
    "definida": true,
    "usada_em": 1
@@ -20509,6 +20801,11 @@
    "usada_em": 1
   },
   {
+   "nome": "cancel_account_deletion",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "capture_circuit_breaker_snapshots",
    "definida": true,
    "usada_em": 1
@@ -20527,6 +20824,11 @@
    "nome": "check_oracle_rate_limit",
    "definida": true,
    "usada_em": 3
+  },
+  {
+   "nome": "check_org_credit_budget",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "claim_instagram_job",
@@ -20834,6 +21136,16 @@
    "usada_em": 1
   },
   {
+   "nome": "my_account_deletion_request",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "org_credit_budget_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "pg_catalog_rls_tables",
    "definida": true,
    "usada_em": 3
@@ -20944,6 +21256,11 @@
    "usada_em": 1
   },
   {
+   "nome": "request_account_deletion",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "reset_circuit_breaker",
    "definida": true,
    "usada_em": 1
@@ -20960,6 +21277,11 @@
   },
   {
    "nome": "rollback_retry_advisory",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "set_org_credit_budget",
    "definida": true,
    "usada_em": 1
   },
