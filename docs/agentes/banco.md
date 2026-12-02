@@ -98,9 +98,17 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
      disparar o workflow: a suíte da etapa 285, que falava com a Data API de produção e falhava em 2 casos
      (`anon` lia `health_checks` e executava `dlq_health_metrics`), passou a 78/78 no run 46913530884
      enquanto o `apply` ainda estava na fila. Mesmo padrão da etapa 029 (remoção de `exec_sql`).
-   **Qual mecanismo aplica é NÃO VERIFICADO** — a hipótese é a integração Supabase/Lovable Cloud deste
-   projeto, e esta sessão não tem token de Management API (`api.supabase.com` responde
-   `401 Invalid access token`) nem MCP de SQL para confirmar. Consequência prática: **nunca mergeie
+   **Quem aplica, identificado com evidência: o Supabase Branching ("Supabase for Git"), ligado neste
+   repositório para o projeto `pttzwlbidamibjssqiqb`.** Em cada pull request o bot `supabase[bot]` cria um
+   banco de prévia e aplica ali as migrations novas; no merge para a branch de produção (`main`) ele
+   promove para o banco de produção. Evidência na PR #403: comentário do `supabase[bot]` com
+   `[supa]:svnuzxnsrxokeyfvecxm` (banco de prévia da branch), `Migrations ✅ Wed, 02 Dec 2026 14:46:27 UTC`
+   e `Database/Services/APIs ✅`; o check `Supabase Preview` saiu `success` no head `9e46be0c`. O próprio
+   comentário avisa: "Tasks are run on every commit but only new migration files are pushed" — ou seja,
+   arquivo de migration novo é aplicado; mudar um arquivo já aplicado não refaz nada.
+   Consequência: `api.supabase.com` responde `401 Invalid access token` nesta sessão e não há MCP de SQL
+   para o projeto, então **a confirmação do estado do banco se faz pela suíte da etapa 285**, que fala com
+   a Data API de produção. Consequência prática: **nunca mergeie
    migration contando que ela só vai para o banco depois de alguém aprovar.** O `apply` manual continua
    servindo para reconciliar o histórico e passa por `scripts/check-migration-target.sh`, que recusa ref
    ausente, mal formado ou diferente de `EXPECTED_PROJECT_REF`, com aprovação no Environment `Production`.
