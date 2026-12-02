@@ -6,6 +6,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "https://esm.sh/zod@3.23.8";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -67,7 +68,7 @@ Deno.serve(async (req) => {
   if (!result?.markdown) return json(400, { error: "no_markdown_to_extract" });
 
   const started = Date.now();
-  const aiRes = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+  const aiRes = await fetchComPrazo("https://ai.gateway.lovable.dev/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -83,7 +84,7 @@ Deno.serve(async (req) => {
       temperature: 0.1,
       max_tokens: 2000,
     }),
-  });
+  }, { prazoMs: PRAZOS_MS.ia });
 
   if (!aiRes.ok) {
     const errTxt = await aiRes.text();

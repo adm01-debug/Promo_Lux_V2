@@ -1,6 +1,7 @@
 // Polling de respostas Gmail/Outlook — chamado por cron a cada 5 min
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -247,11 +248,11 @@ async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promi
   }
   if (!clientId || !secret) throw new Error(`OAuth credentials not configured for ${acc.provider}`);
 
-  const r = await fetch(tokenUrl, {
+  const r = await fetchComPrazo(tokenUrl, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ client_id: clientId, client_secret: secret, refresh_token: acc.refresh_token, grant_type: "refresh_token" }),
-  });
+  }, { prazoMs: PRAZOS_MS.oauth });
   const tokens = await r.json();
   if (!r.ok) {
     // Guarda só error/error_description (nunca o corpo bruto): last_error é
@@ -280,18 +281,18 @@ async function pollGmail(admin: SupabaseClient, acc: EmailAccount) {
   // Busca mensagens recebidas após last_polled_at (fallback: últimas 24h)
   const since = acc.last_polled_at ? Math.floor(new Date(acc.last_polled_at).getTime() / 1000) : Math.floor((Date.now() - 86400_000) / 1000);
   const q = encodeURIComponent(`in:inbox after:${since}`);
-  const listRes = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages?q=${q}&maxResults=50`, {
+  const listRes = await fetchComPrazo(`https://gmail.googleapis.com/gmail/v1/users/me/messages?q=${q}&maxResults=50`, {
     headers: { Authorization: `Bearer ${acc.access_token}` },
-  });
+  }, { prazoMs: PRAZOS_MS.leituraEmail });
   const list = await listRes.json();
   if (!listRes.ok) throw new Error(`Gmail list: ${JSON.stringify(list)}`);
 
   let inserted = 0, scanned = 0;
   for (const m of list.messages ?? []) {
     scanned++;
-    const msgRes = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${m.id}?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=In-Reply-To&metadataHeaders=References&metadataHeaders=Date`, {
+    const msgRes = await fetchComPrazo(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${m.id}?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=In-Reply-To&metadataHeaders=References&metadataHeaders=Date`, {
       headers: { Authorization: `Bearer ${acc.access_token}` },
-    });
+    }, { prazoMs: PRAZOS_MS.leituraEmail });
     const msg = await msgRes.json();
     if (!msgRes.ok) continue;
 
@@ -325,7 +326,7 @@ async function pollOutlook(admin: SupabaseClient, acc: EmailAccount) {
   const since = acc.last_polled_at ?? new Date(Date.now() - 86400_000).toISOString();
   const filter = encodeURIComponent(`receivedDateTime ge ${since}`);
   const url = `https://graph.microsoft.com/v1.0/me/mailFolders/inbox/messages?$filter=${filter}&$top=50&$select=id,conversationId,subject,from,receivedDateTime,bodyPreview,internetMessageHeaders,internetMessageId&$orderby=receivedDateTime desc`;
-  const r = await fetch(url, { headers: { Authorization: `Bearer ${acc.access_token}` } });
+  const r = await fetchComPrazo(url, { headers: { Authorization: `Bearer ${acc.access_token}` } }, { prazoMs: PRAZOS_MS.leituraEmail });
   const data = await r.json();
   if (!r.ok) throw new Error(`Outlook list: ${JSON.stringify(data)}`);
 

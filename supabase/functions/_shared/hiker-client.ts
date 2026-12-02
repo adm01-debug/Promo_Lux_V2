@@ -11,6 +11,12 @@
  *  - Base 15s, cap 600s, max 4 tentativas, jitter ±20%.
  *  - Respeita `Retry-After` (segundos ou HTTP-date) em 429/503.
  *  - Erros classificados: rate_limit | server | network | client | not_found | auth.
+ *  - A espera somada DENTRO de uma invocação tem teto (`esperaTotalMaxMs`,
+ *    padrão 20s — etapa 171 de docs/qa/04-PLANO.md). Quando o próximo recuo
+ *    não cabe no teto, o cliente desiste já devolvendo o erro retryable: quem
+ *    chama (instagram-worker) devolve a tarefa para a fila com `next_run_at` e
+ *    o ciclo seguinte do cron retoma. Antes, o cliente dormia até 600s na
+ *    mesma invocação e estourava o tempo da plataforma.
  *
  * Cada método devolve `{ items: NormalizedInstagramItem[], raw: unknown }`.
  */
@@ -58,6 +64,8 @@ export interface HikerClientOptions {
   baseDelayMs?: number;
   capDelayMs?: number;
   timeoutMs?: number;
+  /** Teto da espera somada dentro de uma mesma invocação. Padrão: 20s. */
+  esperaTotalMaxMs?: number;
   fetchImpl?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
 }
@@ -105,6 +113,13 @@ export function computeBackoff(
 
 const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
+/**
+ * Teto da espera somada dentro de uma invocação (etapa 171). Bem abaixo do
+ * tempo da plataforma: o recuo longo é responsabilidade da fila, via
+ * `next_run_at`, e não do `sleep` dentro da função.
+ */
+const ESPERA_TOTAL_MAX_MS = 20_000;
+
 // -------------- Client --------------
 export class HikerClient {
   private readonly apiKey: string;
@@ -114,6 +129,7 @@ export class HikerClient {
   private readonly baseDelayMs: number;
   private readonly capDelayMs: number;
   private readonly timeoutMs: number;
+  private readonly esperaTotalMaxMs: number;
   private readonly fetchImpl: typeof fetch;
   private readonly sleep: (ms: number) => Promise<void>;
 
@@ -132,6 +148,7 @@ export class HikerClient {
     this.baseDelayMs = opts.baseDelayMs ?? 15_000;
     this.capDelayMs = opts.capDelayMs ?? 600_000;
     this.timeoutMs = opts.timeoutMs ?? 30_000;
+    this.esperaTotalMaxMs = opts.esperaTotalMaxMs ?? ESPERA_TOTAL_MAX_MS;
     this.fetchImpl = opts.fetchImpl ?? fetch;
     this.sleep = opts.sleep ?? defaultSleep;
   }
@@ -180,6 +197,7 @@ export class HikerClient {
     }
 
     let lastErr: HikerError | undefined;
+    let esperaAcumuladaMs = 0;
     for (let attempt = 1; attempt <= this.maxAttempts; attempt++) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), this.timeoutMs);
@@ -215,6 +233,13 @@ export class HikerClient {
           this.capDelayMs,
           retryAfterMs,
         );
+        if (!this.cabeNaInvocacao(esperaAcumuladaMs, delay)) {
+          // `break` e não `throw`: um throw aqui cairia no catch deste mesmo
+          // laço e voltaria a dormir.
+          lastErr = this.adiarParaAFila(lastErr, delay);
+          break;
+        }
+        esperaAcumuladaMs += delay;
         await this.sleep(delay);
         continue;
       } catch (err) {
@@ -231,10 +256,32 @@ export class HikerClient {
           if (attempt === this.maxAttempts) throw lastErr;
         }
         const delay = computeBackoff(attempt, this.baseDelayMs, this.capDelayMs);
+        if (!this.cabeNaInvocacao(esperaAcumuladaMs, delay)) throw this.adiarParaAFila(lastErr, delay);
+        esperaAcumuladaMs += delay;
         await this.sleep(delay);
       }
     }
     throw lastErr ?? new HikerError("network", "retry esgotado sem erro registrado");
+  }
+
+  /** O próximo recuo ainda cabe no teto de espera desta invocação? */
+  private cabeNaInvocacao(esperaAcumuladaMs: number, proximoRecuoMs: number): boolean {
+    return esperaAcumuladaMs + proximoRecuoMs <= this.esperaTotalMaxMs;
+  }
+
+  /**
+   * Erro devolvido quando o recuo não cabe na invocação: mantém a classe (e
+   * portanto `retryable`) e o `Retry-After`, para a fila reagendar com o mesmo
+   * prazo em vez de a função dormir esperando.
+   */
+  private adiarParaAFila(erro: HikerError, recuoMs: number): HikerError {
+    return new HikerError(
+      erro.errorClass,
+      `${erro.message} — recuo de ${recuoMs}ms excede o teto de ${this.esperaTotalMaxMs}ms por invocação; reagendado pela fila`,
+      erro.status,
+      erro.retryAfterMs ?? recuoMs,
+      erro.body,
+    );
   }
 
   private wrap(

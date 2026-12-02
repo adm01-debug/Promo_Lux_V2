@@ -20,6 +20,7 @@
 // portas (cron ou usuario autenticado) e o de `webhook-dispatcher`.
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -271,7 +272,7 @@ async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promi
   }
   if (!clientId || !secret) throw new Error(`OAuth nao configurado para ${acc.provider}`);
 
-  const r = await fetch(tokenUrl, {
+  const r = await fetchComPrazo(tokenUrl, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
@@ -280,7 +281,7 @@ async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promi
       refresh_token: acc.refresh_token,
       grant_type: "refresh_token",
     }),
-  });
+  }, { prazoMs: PRAZOS_MS.oauth });
   const tokens = await r.json();
   if (!r.ok) {
     const code = typeof tokens?.error === "string" ? tokens.error : "unknown_error";
@@ -326,11 +327,11 @@ async function sendMail(acc: EmailAccount, to: string, subject: string, text: st
   const raw = encodeBase64Url(mime);
 
   if (acc.provider === "gmail") {
-    const res = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+    const res = await fetchComPrazo("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
       method: "POST",
       headers: { Authorization: `Bearer ${acc.access_token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ raw }),
-    });
+    }, { prazoMs: PRAZOS_MS.envioEmail });
     if (!res.ok) {
       const body = await res.text();
       throw new Error(`Gmail send [${res.status}]: ${body.slice(0, 300)}`);
@@ -339,11 +340,11 @@ async function sendMail(acc: EmailAccount, to: string, subject: string, text: st
   }
 
   // Outlook / Microsoft Graph: usa o endpoint sendMail com o MIME cru.
-  const res = await fetch("https://graph.microsoft.com/v1.0/me/sendMail", {
+  const res = await fetchComPrazo("https://graph.microsoft.com/v1.0/me/sendMail", {
     method: "POST",
     headers: { Authorization: `Bearer ${acc.access_token}`, "Content-Type": "text/plain" },
     body: mime,
-  });
+  }, { prazoMs: PRAZOS_MS.envioEmail });
   if (!res.ok) {
     const body = await res.text();
     throw new Error(`Outlook send [${res.status}]: ${body.slice(0, 300)}`);

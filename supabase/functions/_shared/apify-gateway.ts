@@ -17,6 +17,7 @@ import {
   MOCK_DATASET_FIXTURES,
   type NormalizedInstagramItem,
 } from "./apify-fixtures.ts";
+import { fetchComPrazo, PRAZOS_MS } from "./fetch-timeout.ts";
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/apify";
 
@@ -274,11 +275,11 @@ export async function startActorRun(
     };
   }
 
-  const response = await fetch(`${GATEWAY_URL}/acts/${actorId}/runs`, {
+  const response = await fetchComPrazo(`${GATEWAY_URL}/acts/${actorId}/runs`, {
     method: "POST",
     headers: authHeaders(opts),
     body: JSON.stringify(actorInput),
-  });
+  }, { prazoMs: PRAZOS_MS.automacaoExterna });
 
   if (!response.ok) {
     const body = await response.text();
@@ -311,10 +312,10 @@ export async function getRunStatus(
     };
   }
 
-  const response = await fetch(`${GATEWAY_URL}/actor-runs/${runId}`, {
+  const response = await fetchComPrazo(`${GATEWAY_URL}/actor-runs/${runId}`, {
     method: "GET",
     headers: authHeaders(opts),
-  });
+  }, { prazoMs: PRAZOS_MS.automacaoExterna });
 
   if (!response.ok) {
     const body = await response.text();
@@ -364,12 +365,13 @@ export async function getDatasetItems(
     return items;
   }
 
-  const response = await fetch(
+  const response = await fetchComPrazo(
     `${GATEWAY_URL}/datasets/${datasetId}/items?limit=${limit}&clean=true`,
     {
       method: "GET",
       headers: authHeaders(opts),
     },
+    { prazoMs: PRAZOS_MS.automacaoExterna },
   );
 
   if (!response.ok) {
