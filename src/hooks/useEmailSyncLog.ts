@@ -34,7 +34,8 @@ export interface EmailSyncLogEntry {
 
 /**
  * Lista paginada do histórico de sync de UMA conta.
- * Busca `pageSize+1` para detectar `hasMore` sem `count: exact`.
+ * Busca `pageSize+1` para detectar `hasMore` e pede a contagem exata
+ * (`count: "exact"`) para a tela mostrar "exibindo X de Y".
  */
 export function useEmailSyncLog(
   accountId: string | null,
@@ -48,10 +49,11 @@ export function useEmailSyncLog(
     queryFn: async () => {
       const from = page * pageSize;
       const to = from + pageSize;
-      const { data, error } = await supabase
+      const { data, error, count } = await supabase
         .from("email_sync_log")
         .select(
           "id,email_account_id,organization_id,scope_type,provider,status,scanned,inserted,attempt,max_attempts,next_retry_at,reconnect_required,fatal,skipped_reason,error_message,duration_ms,created_at",
+          { count: "exact" },
         )
         .eq("email_account_id", accountId!)
         .order("created_at", { ascending: false })
@@ -59,11 +61,14 @@ export function useEmailSyncLog(
       if (error) throw error;
       const rows = (data ?? []) as EmailSyncLogEntry[];
       const hasMore = rows.length > pageSize;
+      const visible = hasMore ? rows.slice(0, pageSize) : rows;
       return {
-        entries: hasMore ? rows.slice(0, pageSize) : rows,
+        entries: visible,
         hasMore,
         page,
         pageSize,
+        /** Total de execuções da conta — contagem exata do servidor. */
+        total: count ?? page * pageSize + visible.length,
       };
     },
     refetchOnWindowFocus: false,
