@@ -14,7 +14,7 @@
  * Não expõe payload sensível — retorna somente resumo.
  */
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { corsHeaders } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { HikerClient, HikerError, computeBackoff } from "../_shared/hiker-client.ts";
 import type { NormalizedInstagramItem } from "../_shared/apify-fixtures.ts";
