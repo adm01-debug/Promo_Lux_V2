@@ -9,10 +9,18 @@
 // (report_id, period_start) com status pending/sent, entao duas invocacoes
 // concorrentes nao geram dois envios do mesmo periodo.
 //
-// Isolamento multi-tenant: envia apenas pela conta de e-mail da MESMA
-// organization_id do agendamento. Nunca ha envio cruzado.
+// Isolamento multi-tenant: tanto o remetente quanto os NUMEROS saem da mesma
+// organization_id do agendamento — `collectMetrics` filtra toda consulta por
+// ela, e agendamento sem organizacao e recusado (`processReport`). Antes da
+// etapa 143 as consultas rodavam com o client de service_role sem filtro
+// nenhum: o e-mail de cada cliente levava o total do banco inteiro.
+//
+// Disparo manual: a aba de Analytics chama esta funcao com `{report_id}` e o
+// JWT do usuario, que precisa ser o dono do agendamento. O padrao de duas
+// portas (cron ou usuario autenticado) e o de `webhook-dispatcher`.
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -114,12 +122,17 @@ async function collectMetrics(
 ): Promise<{ title: string; rows: Section[] }> {
   const fromIso = start.toISOString();
   const toIso = end.toISOString();
+  // O client e de service_role: ignora RLS. O filtro de organizacao aqui e a
+  // UNICA coisa que separa os numeros de um cliente dos de outro.
+  const org = r.organization_id!;
 
   if (r.metric === "conversion") {
     const [prospects, meetings] = await Promise.all([
       admin.from("companies").select("id", { count: "exact", head: true })
+        .eq("organization_id", org)
         .gte("created_at", fromIso).lte("created_at", toIso).is("deleted_at", null),
       admin.from("deals").select("id", { count: "exact", head: true })
+        .eq("organization_id", org)
         .gte("created_at", fromIso).lte("created_at", toIso),
     ]);
     const p = prospects.count ?? 0;
@@ -137,8 +150,10 @@ async function collectMetrics(
   if (r.metric === "enrichment") {
     const [total, enriched] = await Promise.all([
       admin.from("companies").select("id", { count: "exact", head: true })
+        .eq("organization_id", org)
         .gte("created_at", fromIso).lte("created_at", toIso).is("deleted_at", null),
       admin.from("companies").select("id", { count: "exact", head: true })
+        .eq("organization_id", org)
         .gte("created_at", fromIso).lte("created_at", toIso)
         .is("deleted_at", null).eq("enriched", true),
     ]);
@@ -158,6 +173,7 @@ async function collectMetrics(
     const { data } = await admin
       .from("deals")
       .select("value")
+      .eq("organization_id", org)
       .gte("created_at", fromIso)
       .lte("created_at", toIso)
       .is("deleted_at", null);
@@ -177,6 +193,7 @@ async function collectMetrics(
   const { data } = await admin
     .from("campaign_events")
     .select("event_type")
+    .eq("organization_id", org)
     .gte("occurred_at", fromIso)
     .lte("occurred_at", toIso);
   const counts: Record<string, number> = {};
@@ -255,7 +272,7 @@ async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promi
   }
   if (!clientId || !secret) throw new Error(`OAuth nao configurado para ${acc.provider}`);
 
-  const r = await fetch(tokenUrl, {
+  const r = await fetchComPrazo(tokenUrl, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
@@ -264,7 +281,7 @@ async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promi
       refresh_token: acc.refresh_token,
       grant_type: "refresh_token",
     }),
-  });
+  }, { prazoMs: PRAZOS_MS.oauth });
   const tokens = await r.json();
   if (!r.ok) {
     const code = typeof tokens?.error === "string" ? tokens.error : "unknown_error";
@@ -310,11 +327,11 @@ async function sendMail(acc: EmailAccount, to: string, subject: string, text: st
   const raw = encodeBase64Url(mime);
 
   if (acc.provider === "gmail") {
-    const res = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+    const res = await fetchComPrazo("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
       method: "POST",
       headers: { Authorization: `Bearer ${acc.access_token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ raw }),
-    });
+    }, { prazoMs: PRAZOS_MS.envioEmail });
     if (!res.ok) {
       const body = await res.text();
       throw new Error(`Gmail send [${res.status}]: ${body.slice(0, 300)}`);
@@ -323,11 +340,11 @@ async function sendMail(acc: EmailAccount, to: string, subject: string, text: st
   }
 
   // Outlook / Microsoft Graph: usa o endpoint sendMail com o MIME cru.
-  const res = await fetch("https://graph.microsoft.com/v1.0/me/sendMail", {
+  const res = await fetchComPrazo("https://graph.microsoft.com/v1.0/me/sendMail", {
     method: "POST",
     headers: { Authorization: `Bearer ${acc.access_token}`, "Content-Type": "text/plain" },
     body: mime,
-  });
+  }, { prazoMs: PRAZOS_MS.envioEmail });
   if (!res.ok) {
     const body = await res.text();
     throw new Error(`Outlook send [${res.status}]: ${body.slice(0, 300)}`);
@@ -342,20 +359,22 @@ async function processReport(
   const start = periodStart(now, r.frequency);
   const end = now;
 
+  // Sem organizacao nao da para isolar os numeros: `collectMetrics` roda com
+  // service_role e devolveria o total de todos os clientes. A coluna e
+  // nullable por legado — tudo criado pela interface passa por
+  // `withOrg`/ORG_SCOPED_TABLES e chega com a organizacao preenchida.
+  if (!r.organization_id) {
+    return { id: r.id, status: "skipped", detail: "Agendamento sem organizacao: numeros nao podem ser isolados" };
+  }
+
   // Conta remetente: precisa ser da mesma organizacao do agendamento.
-  let accountsQuery = admin
+  const { data: accounts } = await admin
     .from("email_accounts")
     .select("id,user_id,provider,email,display_name,access_token,refresh_token,expires_at,organization_id,reconnect_required")
     .eq("reconnect_required", false)
+    .eq("organization_id", r.organization_id)
     .order("created_at", { ascending: true })
     .limit(1);
-  if (r.organization_id) {
-    accountsQuery = accountsQuery.eq("organization_id", r.organization_id);
-  } else {
-    accountsQuery = accountsQuery.eq("user_id", r.user_id);
-  }
-
-  const { data: accounts } = await accountsQuery;
   const account = (accounts ?? [])[0] as EmailAccount | undefined;
   if (!account) {
     return { id: r.id, status: "skipped", detail: "Nenhuma conta de e-mail ativa na organizacao" };
@@ -420,21 +439,70 @@ async function processReport(
   }
 }
 
+const SELECT_REPORT =
+  "id,user_id,organization_id,name,metric,frequency,day_of_week,day_of_month,hour_utc,recipients,filters,last_sent_at";
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (!isCronAuthorized(req)) return json({ error: "unauthorized" }, 401);
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+
+  // Duas portas. Cron: processa tudo o que venceu. Usuario autenticado com JWT
+  // real: dispara UM agendamento que ele mesmo criou. A anon key nao abre a
+  // segunda porta — ela vai no bundle publico do front.
+  const isCron = isCronAuthorized(req);
+  let authedUserId: string | null = null;
+  if (!isCron) {
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401);
+    const anonClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const { data: { user } } = await anonClient.auth.getUser();
+    if (!user) return json({ error: "unauthorized" }, 401);
+    authedUserId = user.id;
+  }
+
+  let reportId: string | null = null;
+  if (req.method === "POST") {
+    const body = await req.json().catch(() => ({}));
+    if (typeof body?.report_id === "string") reportId = body.report_id;
+  }
 
   const admin = createClient(
-    Deno.env.get("SUPABASE_URL")!,
+    supabaseUrl,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     { auth: { persistSession: false } },
   );
 
   try {
     const now = new Date();
+
+    // Disparo manual: o client de service_role ignora RLS, entao o dono do
+    // agendamento e conferido aqui. Sem `report_id` o usuario nao dispara nada
+    // em lote — isso e trabalho do cron.
+    if (authedUserId) {
+      if (!reportId) return json({ error: "report_id_obrigatorio" }, 400);
+      const { data: alvo, error: alvoErr } = await admin
+        .from("scheduled_reports")
+        .select(SELECT_REPORT)
+        .eq("id", reportId)
+        .is("deleted_at", null)
+        .maybeSingle();
+      if (alvoErr) throw new Error(`leitura do agendamento: ${alvoErr.message}`);
+      if (!alvo) return json({ error: "report_not_found" }, 404);
+      if ((alvo as ScheduledReport).user_id !== authedUserId) return json({ error: "forbidden" }, 403);
+
+      // Manual ignora `isDue` de proposito (o dono pediu agora), mas a reserva
+      // por periodo continua valendo: o segundo clique no mesmo periodo volta
+      // como `skipped`, sem segundo e-mail.
+      const resultado = await processReport(admin, alvo as ScheduledReport, now);
+      return json({ ok: true, manual: true, report_id: resultado.id, status: resultado.status, detail: resultado.detail ?? null });
+    }
+
     const { data: reports, error } = await admin
       .from("scheduled_reports")
-      .select("id,user_id,organization_id,name,metric,frequency,day_of_week,day_of_month,hour_utc,recipients,filters,last_sent_at")
+      .select(SELECT_REPORT)
       .eq("active", true)
       .is("deleted_at", null);
 

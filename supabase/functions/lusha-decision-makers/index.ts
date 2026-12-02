@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_API_URL = "https://api.lusha.com/v3/contacts/decision-makers";
@@ -433,7 +434,7 @@ serve(async (req) => {
       // ── 3. Chamada Lusha V3 (apenas domínios sem cache) ──
       let lushaResp: Response;
       try {
-        lushaResp = await fetch(LUSHA_API_URL, {
+        lushaResp = await fetchComPrazo(LUSHA_API_URL, {
           method: "POST",
           headers: {
             "x-api-key": LUSHA_API_KEY,
@@ -441,8 +442,14 @@ serve(async (req) => {
             "Accept": "application/json",
           },
           body: JSON.stringify({ companies }),
-        });
+        }, { prazoMs: PRAZOS_MS.enriquecimento, rotulo: "Lusha decision makers" });
       } catch (fetchErr) {
+        // Desistência por prazo tem código próprio: a chamada é paga e o
+        // registro precisa separar "não respondeu a tempo" de "inalcançável".
+        if (fetchErr instanceof TempoLimiteExcedidoError) {
+          log("error", correlationId, "lusha_timeout", { prazo_ms: fetchErr.prazoMs, dominios: pendingDomains.length });
+          return errorResponse(correlationId, 504, "lusha_timeout", "Lusha não respondeu no prazo", fetchErr.message);
+        }
         log("error", correlationId, "lusha_fetch_failed", { detail: (fetchErr as Error).message });
         return errorResponse(correlationId, 502, "lusha_unreachable", "Falha ao contatar Lusha", (fetchErr as Error).message);
       }

@@ -85,6 +85,13 @@ export function getActiveOrgId(): string | null {
  * escopadas pela org ativa.
  */
 export const ORG_SCOPED_TABLES = new Set<string>([
+  // Etapa 209: a fila de raspagem e sua fila morta passaram a ser lidas pelo
+  // wrapper. Antes estavam em ORG_UNSCOPED_TABLES ("leitura via supabase.from
+  // + RLS"), o que deixava a barreira só na policy; agora o filtro por
+  // organizacao ativa e acrescentado na consulta e a leitura sem organizacao
+  // falha fechada.
+  "scrape_dead_letter",
+  "scrape_queue",
   "agent_chat_messages",
   "api_keys",
   "api_request_logs",
@@ -201,10 +208,9 @@ export const ORG_UNSCOPED_TABLES = new Set<string>([
   "org_scrape_rate_limits",    // Rodada #27: leitura via useOrgRateLimit + RLS admin-only
   "org_violation_alert_settings", // painel de segurança via supabase.from + RLS
   "org_violation_alerts",      // painel de segurança via supabase.from + RLS
-  "scrape_dead_letter",        // DLQ: leitura via supabase.from + RPC de replay
-  "scrape_queue",              // fila: escrita via RPC, leitura via supabase.from + RLS
   "campaign_warmup_state",     // contador de aquecimento: leitura via supabase.from + RLS; escrita SO por RPC get/consume_warmup_slot (SECURITY DEFINER)
   "bulk_imports",              // historico de importacao CSV: leitura/escrita via supabase.from + RLS (ImportCompaniesDialog)
+  "oauth_state_nonces",        // Etapa 164: nonce do fluxo OAuth de e-mail — so as edges email-oauth-connect/callback (service_role) leem e escrevem; o front nunca toca
   "instagram_scrape_dead_letter", // DLQ do motor Instagram: leitura via supabase.from + RPC de replay
   "instagram_scrape_queue",    // fila do motor Instagram: escrita por edge instagram-enqueue, leitura por edge/worker
   "instagram_scrape_results",  // resultado do motor Instagram: gravado pelas edges instagram-worker
@@ -425,49 +431,68 @@ export const TRASH_LABEL_COLUMN: Record<SoftDeleteTable, string> = {
   webhooks: "name",
 };
 
+/** Uma linha da lixeira, como as funções de administrador do banco devolvem. */
+export interface TrashRow {
+  id: string;
+  rotulo: string;
+  deleted_at: string;
+}
+
 /**
- * Builder de SELECT para a LIXEIRA: registros com `deleted_at IS NOT NULL`,
- * sempre escopados pela org ativa. Ex.: `db.trash("companies").select("*")`.
+ * LIXEIRA (etapa 130, achado G20-4): desde
+ * `supabase/migrations/20261202061000..061800`, as políticas de leitura das
+ * nove tabelas com `deleted_at` exigem `deleted_at IS NULL` — o registro
+ * excluído não sai mais do banco por consulta comum, nem quando a consulta
+ * não passa por este wrapper.
+ *
+ * Consequência medida em Postgres 16 com as migrations aplicadas: com a
+ * política filtrada, `UPDATE ... WHERE id = $1` sobre um registro na lixeira
+ * afeta ZERO linhas (o Postgres aplica as políticas de SELECT quando o comando
+ * tem WHERE sobre colunas da tabela). Por isso lixeira, restauração e exclusão
+ * definitiva passaram a usar funções `SECURITY DEFINER` restritas a
+ * administrador da organização (`20261202060900_lixeira_acesso_admin.sql`), em
+ * vez de ler e escrever a tabela direto.
  */
-function trashFrom(table: SoftDeleteTable) {
+async function trashList(table: SoftDeleteTable, limite = 200) {
   const orgId = getActiveOrgId();
-  const builder = supabase.from(table);
-  return {
-    select: (...args: Parameters<typeof builder.select>) => {
-      if (!orgId) raise(new MissingOrgContextError(table, "trash.select"));
-      const dispatch = builder as unknown as OrgDispatchBuilder;
-      return dispatch.select(...args).eq("organization_id", orgId).not("deleted_at", "is", null) as unknown as ReturnType<typeof builder.select>;
-    },
-  };
+  if (!orgId) raise(new MissingOrgContextError(table, "trash.list"));
+  const { data, error } = await supabase.rpc("lixeira_listar", {
+    _org_id: orgId,
+    _tabela: table,
+    _coluna_rotulo: TRASH_LABEL_COLUMN[table],
+    _limite: limite,
+  });
+  return { data: (data ?? []) as TrashRow[], error };
 }
 
 /** Restaura um registro da lixeira (deleted_at = null), escopado por org. */
 async function restoreRow(table: SoftDeleteTable, id: string) {
   const orgId = getActiveOrgId();
   if (!orgId) raise(new MissingOrgContextError(table, "restore"));
-  const dispatch = supabase.from(table) as unknown as OrgDispatchBuilder;
-  return dispatch
-    .update({ deleted_at: null })
-    .eq("id", id)
-    .eq("organization_id", orgId) as unknown as Promise<{ error: unknown }>;
+  const { error } = await supabase.rpc("lixeira_restaurar", {
+    _org_id: orgId,
+    _tabela: table,
+    _id: id,
+  });
+  return { error };
 }
 
 /** Exclusão permanente (hard delete) de um item já na lixeira, escopado por org. */
 async function hardDeleteRow(table: SoftDeleteTable, id: string) {
   const orgId = getActiveOrgId();
   if (!orgId) raise(new MissingOrgContextError(table, "hardDelete"));
-  return supabase
-    .from(table)
-    .delete()
-    .eq("id", id)
-    .eq("organization_id", orgId)
-    .not("deleted_at", "is", null);
+  const { error } = await supabase.rpc("lixeira_excluir_definitivo", {
+    _org_id: orgId,
+    _tabela: table,
+    _id: id,
+  });
+  return { error };
 }
 
 /** API conveniente: `db.from("companies").select("*")`. */
 export const db = {
   from: fromOrg,
-  trash: trashFrom,
+  trash: trashList,
   restore: restoreRow,
   hardDelete: hardDeleteRow,
 };

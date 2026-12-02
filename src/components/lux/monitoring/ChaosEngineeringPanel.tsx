@@ -4,9 +4,11 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
-import { Zap, Activity } from "lucide-react";
+import { Zap, Activity, ShieldAlert } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { DataError } from "@/components/lux/DataError";
+import { EmptyState } from "@/components/lux/EmptyState";
+import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
 
 interface FeatureFlag {
   id: string;
@@ -81,7 +83,22 @@ export function ChaosEngineeringPanel() {
     }),
   });
 
+  // Etapa 158: ferramenta que provoca falhas de propósito no sistema. O portão
+  // real é a regra do banco: feature_flags só aceita escrita de administrador
+  // (supabase/migrations/20261125170000_feature_flags_escrita_admin.sql:32-38).
+  // Aqui a interface deixa de oferecer o que o banco vai recusar.
   return (
+    <PermissionGate
+      entity="integrations"
+      action="manage"
+      fallback={
+        <EmptyState
+          icon={ShieldAlert}
+          title="Acesso restrito a administradores"
+          description="O simulador de falhas injeta erros sintéticos em tarefas reais de produção e só pode ser acionado por administradores do workspace."
+        />
+      }
+    >
     <div className="space-y-4">
       <Card className="glass-card">
         <CardHeader>
@@ -148,5 +165,6 @@ export function ChaosEngineeringPanel() {
         </CardContent>
       </Card>
     </div>
+    </PermissionGate>
   );
 }

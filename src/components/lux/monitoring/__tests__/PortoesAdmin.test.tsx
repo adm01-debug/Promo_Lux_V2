@@ -4,9 +4,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
 /**
- * Etapas 156/157/159: os paineis restritos a administrador nao devem nem montar
- * para viewer/sdr. O portao real e a regra do banco (migration da etapa 018 e as
- * RPCs com has_role); isto prova que a interface nao oferece o que sera recusado.
+ * Etapas 156/157/158/159: os paineis restritos a administrador nao devem nem
+ * montar para viewer/sdr. O portao real e a regra do banco (migration da etapa
+ * 018, as RPCs com has_role e, no caso do chaos, a policy de escrita de
+ * feature_flags); isto prova que a interface nao oferece o que sera recusado.
  */
 const acesso = vi.hoisted(() => ({ permitido: true }));
 
@@ -48,6 +49,7 @@ vi.mock("@/hooks/usePermissions", () => ({
 
 import { AuditTrailPanel } from "../AuditTrailPanel";
 import { VaultCookiesPanel } from "../VaultCookiesPanel";
+import { ChaosEngineeringPanel } from "../ChaosEngineeringPanel";
 import { RLSDiscoveryView } from "../../settings/RLSDiscoveryView";
 
 function montar(ui: ReactNode) {
@@ -61,6 +63,7 @@ const RESTRITO = /Acesso restrito a administradores/i;
 const paineis = [
   ["AuditTrailPanel", () => <AuditTrailPanel />],
   ["VaultCookiesPanel", () => <VaultCookiesPanel />],
+  ["ChaosEngineeringPanel", () => <ChaosEngineeringPanel />],
   ["RLSDiscoveryView", () => <RLSDiscoveryView />],
 ] as const;
 

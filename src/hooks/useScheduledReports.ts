@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
@@ -89,6 +90,8 @@ export function useScheduledReports() {
   });
 
   const update = useMutation({
+    // `active` vem de quem chama: editar um relatorio pausado nao pode
+    // reativa-lo sem o usuario pedir (o formulario mandava `active: true` fixo).
     mutationFn: async (input: ReportInput & { id: string; active: boolean }) => {
       const { id, ...rest } = input;
       const { error } = await db.from("scheduled_reports").update(rest as never).eq("id", id);
@@ -126,5 +129,26 @@ export function useScheduledReports() {
     onError: (e: Error) => toast.error("Erro ao excluir", { description: e.message }),
   });
 
-  return { ...query, runs, create, update, toggleActive, remove };
+  // Disparo manual: a edge function aceita o JWT do usuario com `report_id` e
+  // confere que ele e o dono. A reserva por periodo continua valendo, entao um
+  // segundo clique no mesmo periodo volta como `skipped` em vez de reenviar.
+  const sendNow = useMutation({
+    mutationFn: async (id: string) => {
+      const { data, error } = await supabase.functions.invoke("send-scheduled-reports", {
+        body: { report_id: id },
+      });
+      if (error) throw error;
+      return data as { status?: string; detail?: string | null };
+    },
+    onSuccess: (res) => {
+      qc.invalidateQueries({ queryKey: key });
+      qc.invalidateQueries({ queryKey: ["scheduled_report_runs", user?.id] });
+      if (res?.status === "sent") toast.success("Relatório enviado");
+      else if (res?.status === "skipped") toast.info("Nada a enviar", { description: res.detail ?? undefined });
+      else toast.error("Falha no envio", { description: res?.detail ?? undefined });
+    },
+    onError: (e: Error) => toast.error("Erro ao enviar agora", { description: e.message }),
+  });
+
+  return { ...query, runs, create, update, toggleActive, remove, sendNow };
 }

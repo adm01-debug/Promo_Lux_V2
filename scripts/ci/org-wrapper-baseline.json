@@ -1,0 +1,25 @@
+{
+  "teto": 4,
+  "achados": [
+    {
+      "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+      "linha": 183,
+      "tabela": "companies"
+    },
+    {
+      "arquivo": "src/hooks/useIpAllowlist.ts",
+      "linha": 88,
+      "tabela": "ip_allowlist"
+    },
+    {
+      "arquivo": "src/hooks/useIpAllowlist.ts",
+      "linha": 105,
+      "tabela": "ip_allowlist"
+    },
+    {
+      "arquivo": "src/hooks/useStatusPage.ts",
+      "linha": 134,
+      "tabela": "incidents"
+    }
+  ]
+}

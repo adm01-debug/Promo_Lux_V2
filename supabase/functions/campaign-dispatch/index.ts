@@ -21,6 +21,7 @@
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { applyEmailTracking } from "../_shared/tracking-links.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -688,7 +689,7 @@ async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promi
   }
   if (!clientId || !secret) throw new Error(`OAuth credentials not configured for ${acc.provider}`);
 
-  const r = await fetch(tokenUrl, {
+  const r = await fetchComPrazo(tokenUrl, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
@@ -697,7 +698,7 @@ async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promi
       refresh_token: acc.refresh_token,
       grant_type: "refresh_token",
     }),
-  });
+  }, { prazoMs: PRAZOS_MS.oauth });
   const tokens = await r.json();
   if (!r.ok) {
     // Guarda só error/error_description (nunca o corpo bruto): last_error é
@@ -784,14 +785,14 @@ async function sendGmail(
     const payload: Record<string, unknown> = { raw: encodeBase64Url(mime) };
     if (thread?.threadId) payload.threadId = thread.threadId;
 
-    const res = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+    const res = await fetchComPrazo("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${acc.access_token}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify(payload),
-    });
+    }, { prazoMs: PRAZOS_MS.envioEmail });
     const data = await res.json();
     if (!res.ok) throw new Error(`Gmail send [${res.status}]: ${JSON.stringify(data)}`);
     return { providerMessageId: data.id ?? null, rfc822MessageId: rfc822Id, threadId: data.threadId ?? null };
@@ -809,14 +810,14 @@ async function sendGmail(
   const payload: Record<string, unknown> = { raw: encodeBase64Url(mime) };
   if (thread?.threadId) payload.threadId = thread.threadId;
 
-  const res = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+  const res = await fetchComPrazo("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${acc.access_token}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
-  });
+  }, { prazoMs: PRAZOS_MS.envioEmail });
   const data = await res.json();
   if (!res.ok) throw new Error(`Gmail send [${res.status}]: ${JSON.stringify(data)}`);
   return { providerMessageId: data.id ?? null, rfc822MessageId: rfc822Id, threadId: data.threadId ?? null };
@@ -824,7 +825,7 @@ async function sendGmail(
 
 
 async function sendOutlook(acc: EmailAccount, to: string, subject: string, body: string, htmlBody?: string | null): Promise<SendMeta> {
-  const res = await fetch("https://graph.microsoft.com/v1.0/me/sendMail", {
+  const res = await fetchComPrazo("https://graph.microsoft.com/v1.0/me/sendMail", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${acc.access_token}`,
@@ -840,7 +841,7 @@ async function sendOutlook(acc: EmailAccount, to: string, subject: string, body:
       },
       saveToSentItems: true,
     }),
-  });
+  }, { prazoMs: PRAZOS_MS.envioEmail });
   if (!res.ok) {
     const txt = await res.text();
     throw new Error(`Outlook send [${res.status}]: ${txt}`);

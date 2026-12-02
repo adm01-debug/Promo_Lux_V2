@@ -199,3 +199,36 @@ Cleanup automático dos dados de teste após execução.
   "results": [...]
 }
 ```
+
+---
+
+## public-api
+
+**Endpoint**: `GET|POST|PATCH|DELETE /functions/v1/public-api/<recurso>`
+
+API REST que integrações externas consomem, autenticada por `X-API-Key`
+(escopo `write` obrigatório para gravar).
+
+### Idempotência das gravações (etapa 165)
+
+`POST`, `PATCH` e `DELETE` aceitam o cabeçalho opcional **`Idempotency-Key`**
+(até 255 caracteres, único por operação):
+
+- **primeira vez** — a requisição é executada e a resposta fica guardada em
+  `public.idempotency_keys` por `(user_id, key)`;
+- **reenvio com a mesma chave** — devolve a resposta guardada, com
+  `x-idempotency-hit: true`, sem criar um segundo registro;
+- **reenvio enquanto a primeira está em curso** — `409` com `Retry-After`
+  (a chave é reservada antes da gravação, então duas requisições simultâneas
+  não gravam duas vezes);
+- **gravação recusada** (400/404/405) — a chave é liberada, e o cliente pode
+  corrigir o corpo e tentar de novo com a mesma chave;
+- **sem o cabeçalho** — comportamento anterior, inalterado.
+
+```bash
+curl -X POST "$SUPABASE_URL/functions/v1/public-api/companies" \
+  -H "X-API-Key: lux_..." \
+  -H "Idempotency-Key: 7f1c...-uuid" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Empresa X"}'
+```

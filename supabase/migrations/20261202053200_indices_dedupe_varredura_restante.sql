@@ -1,0 +1,46 @@
+-- =============================================================================
+-- Etapa 240: varredura dos demais grupos de indice duplicado
+-- =============================================================================
+-- A auditoria contou 11 grupos (docs/qa/03-ACHADOS.md, G19-2). Varredura feita
+-- sobre as 310 migrations versionadas, aplicando CREATE/DROP INDEX e DROP TABLE
+-- na ordem dos arquivos. Os 11 grupos e o estado de cada um:
+--
+--  1. automation_execution_logs (organization_id, created_at DESC) x3 -> etapa 238
+--  2. companies     (organization_id) -> idx_companies_org_id      ja removido (20260712115310:4)
+--  3. deals         (organization_id) -> idx_deals_org_id          ja removido (20260711192630:21)
+--  4. stakeholders  (organization_id) -> idx_stakeholders_org_id   ja removido (20260712115533:6)
+--  5. campaigns     (organization_id) -> idx_campaigns_org_id      ja removido (20260712115533:5)
+--  6. workflow_runs (organization_id) -> idx_workflow_runs_org_id  ja removido (20260711192630:22)
+--  7. companies    (user_id, ipc_score DESC) -> idx_companies_user_score   ja removido (20260712115310:5)
+--  8. stakeholders (company_id)              -> idx_stakeholders_company_id ja removido (20260712115533:7)
+--  9. scrape_results (job_id)                -> idx_scrape_results_job_id   ja removido (20260712115533:8)
+-- 10. scrape_jobs  (organization_id, status) -> idx_scrape_jobs_status_org   ja removido (20260712115533:9)
+-- 11. lusha_search_sessions (organization_id, idempotency_key)
+--     WHERE idempotency_key IS NOT NULL -> ESTE arquivo.
+--
+-- Grupo 11, o unico ainda duplicado no versionado:
+--   idx_lss_org_idem                   20260715164000_search_sessions_redeclara.sql:74-76
+--   idx_lusha_search_sessions_org_idem 20260715173951_fc973fc4-...sql:4-6
+--
+-- Qual remover: scripts/schema-drift-baseline.txt:25-27 registra, conferido
+-- contra o catalogo real de pttzwlbidamibjssqiqb (pg_index) em 2026-11-24, que
+-- no ALVO existe `idx_lusha_search_sessions_org_idem` e que `idx_lss_org_idem`
+-- aparece como ausente no diff (linha 39 do baseline). Ou seja: em producao o
+-- indice existe com UM nome so. Remover o nome que o alvo tem deixaria a
+-- tabela SEM o indice; por isso remove-se `idx_lss_org_idem`, que so existe no
+-- replay das migrations, e mantem-se `idx_lusha_search_sessions_org_idem`.
+--
+-- Definicao exata do removido, para reverter:
+--   CREATE INDEX idx_lss_org_idem
+--     ON public.lusha_search_sessions (organization_id, idempotency_key)
+--     WHERE idempotency_key IS NOT NULL;
+--
+-- Efeito colateral esperado e aceito: a linha `create index idx_lss_org_idem`
+-- de scripts/schema-drift-baseline.txt fica obsoleta. O guarda
+-- check-schema-replay-drift.sh emite apenas `::warning::Baseline obsoleto`
+-- nesse caso (scripts/check-schema-replay-drift.sh:146-149), nao falha.
+--
+-- Sem CONCURRENTLY: mesma razao da migration 20261202053000.
+-- =============================================================================
+
+DROP INDEX IF EXISTS public.idx_lss_org_idem;

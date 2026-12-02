@@ -36,6 +36,22 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 vi.mock("../SlaAlertSettingsCard", () => ({ SlaAlertSettingsCard: () => null }));
 
+// Etapa 158: o simulador de caos passou a ficar atras de PermissionGate. Este
+// arquivo testa o tratamento de erro de leitura, nao o portao (isso e
+// PortoesAdmin.test.tsx), entao monta como administrador.
+vi.mock("@/hooks/usePermissions", () => ({
+  useCan: () => true,
+  usePermissions: () => ({
+    role: "admin",
+    papelConhecido: true,
+    isOwner: true,
+    isAdmin: true,
+    isSDR: false,
+    isViewer: false,
+    can: () => true,
+  }),
+}));
+
 // O painel da trilha lê as regras de mascaramento de PII para avisar o usuário.
 vi.mock("@/hooks/usePiiRules", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/hooks/usePiiRules")>();

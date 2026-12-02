@@ -53,6 +53,7 @@
     "next_best_actions",
     "notifications",
     "oauth_sandbox_snapshots",
+    "oauth_state_nonces",
     "oracle_rate_limits",
     "org_integrations",
     "org_proxies",

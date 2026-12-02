@@ -76,7 +76,8 @@ Deno.serve(async (req) => {
     }
 
     // State carries: userId.scopeType.orgId.nonce
-    const state = `${userId}.${scopeType}.${orgId}.${crypto.randomUUID()}`;
+    const nonce = crypto.randomUUID();
+    const state = `${userId}.${scopeType}.${orgId}.${nonce}`;
     const scopes = provider === "gmail" ? GMAIL_SCOPES : OUTLOOK_SCOPES;
 
     let authUrl: string;
@@ -124,6 +125,37 @@ Deno.serve(async (req) => {
         auth_url_preview: authUrl,
         warnings: buildWarnings(redirectParsed, provider),
       });
+    }
+
+    // Etapa 164 (achado G18-4): o nonce era gerado e jogado fora — o callback
+    // so comparava `stateParts[0] === userId`, valor que quem monta o link
+    // escolhe. Agora ele fica guardado com o dono, o provedor, o escopo e um
+    // prazo de 10 minutos; o callback exige que exista, seja do usuario
+    // autenticado e esteja no prazo, e o apaga ao usar (uso unico).
+    //
+    // Gravado com service_role de proposito: a tabela nao tem policy nenhuma,
+    // ninguem alem das edge functions a le ou escreve.
+    const admin = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+    // Tentativa abandonada nao fica para sempre: limpa as vencidas deste usuario.
+    await admin
+      .from("oauth_state_nonces")
+      .delete()
+      .eq("user_id", userId)
+      .lt("expires_at", new Date().toISOString());
+
+    const { error: nonceErr } = await admin.from("oauth_state_nonces").insert({
+      nonce,
+      user_id: userId,
+      provider,
+      scope_type: scopeType,
+      organization_id: orgId,
+    });
+    if (nonceErr) {
+      console.error("email-oauth-connect: falha ao guardar nonce", nonceErr);
+      return json({ error: "Não foi possível iniciar a conexão. Tente novamente." }, 500);
     }
 
     return json({ url: authUrl, state });

@@ -4,6 +4,7 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
+import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -92,53 +93,24 @@ async function callerRoleIn(admin: SupabaseClient, userId: string, organizationI
 }
 
 // ── Pontuacao IPC ──
-// Extraida do action=run (etapa 098) para que o recalculo em massa use
-// exatamente a mesma formula da pontuacao incremental. Duas copias divergiriam
-// e a nota passaria a depender de qual caminho pontuou (etapa 095).
-type IpcCriteria = { sectors: string[]; locations: string[] };
-
-function parseIpcCriteria(config: { criteria?: unknown } | null): IpcCriteria {
-  const criteria = ((config?.criteria || {}) as Record<string, unknown>);
-  return {
-    sectors: (criteria.sectors || []) as string[],
-    locations: (criteria.locations || []) as string[],
-  };
+// Etapa 095: isto era uma copia da formula, com valores proprios (setor +30/+5,
+// local +25/+5, +15/+10 quando nada estava configurado, +5 por volume de
+// avaliacoes). A mesma empresa recebia uma nota aqui e outra na raspagem
+// (`_shared/scrape-results-save.ts`). A copia saiu; a formula unica vive em
+// `_shared/domain/ipc/scoring.ts`, que le tanto `sector`/`location`/
+// `raw_data.rating` (colunas de `companies`) quanto `category`/`address`/
+// `rating` (mapeamento do GMaps).
+//
+// `criteria` vai cru para o calculo: ele aceita a lista que a tela grava e o
+// objeto legado `{ sectors, locations }` (etapa 093). Sem perfil ativo passa
+// `undefined`, que mantem a linha de base de 50 pontos.
+function ipcCriteriaDe(config: { criteria?: unknown } | null): unknown {
+  return config?.criteria ?? undefined;
 }
 
-function computeIpcScore(
-  company: { sector?: string | null; location?: string | null; email?: string | null; phone?: string | null; website?: string | null; raw_data?: unknown },
-  criter: IpcCriteria,
-): number {
-  let score = 0;
-
-  if (criter.sectors.length > 0) {
-    const matches = criter.sectors.some((s) =>
-      company.sector?.toLowerCase().includes(s.toLowerCase())
-    );
-    score += matches ? 30 : 5;
-  } else {
-    score += 15;
-  }
-
-  if (criter.locations.length > 0) {
-    const matches = criter.locations.some((l) =>
-      company.location?.toLowerCase().includes(l.toLowerCase())
-    );
-    score += matches ? 25 : 5;
-  } else {
-    score += 10;
-  }
-
-  if (company.email) score += 15;
-  if (company.phone) score += 10;
-  if (company.website) score += 10;
-
-  const raw = (company.raw_data || {}) as Record<string, unknown>;
-  if (raw.rating && parseFloat(String(raw.rating)) >= 4.0) score += 10;
-  if (raw.reviews_count && parseInt(String(raw.reviews_count)) > 50) score += 5;
-
-  return Math.min(score, 100);
-}
+/** Colunas que a formula le; faltar uma faz a nota divergir do outro caminho. */
+const IPC_SCORE_COLUMNS =
+  "id, sector, location, email, phone, website, instagram_url, linkedin_url, employees, revenue, rating, raw_data, ipc_score";
 
 const IPC_SCORE_BATCH = 500;
 const IPC_RECALC_MAX_BATCHES = 20;
@@ -456,7 +428,7 @@ serve(async (req) => {
         .eq("organization_id", orgId)
         .limit(1)
         .maybeSingle();
-      const criter = parseIpcCriteria(ipcConfig);
+      const criter = ipcCriteriaDe(ipcConfig);
 
       let reprocessed = 0;
       let changed = 0;
@@ -470,7 +442,7 @@ serve(async (req) => {
       for (let batch = 0; batch < IPC_RECALC_MAX_BATCHES; batch++) {
         let query = supabase
           .from("companies")
-          .select("id, sector, location, email, phone, website, raw_data, ipc_score")
+          .select(IPC_SCORE_COLUMNS)
           .eq("organization_id", orgId)
           .is("deleted_at", null)
           .order("id", { ascending: true })
@@ -483,7 +455,7 @@ serve(async (req) => {
 
         let touched = 0;
         for (const company of rows) {
-          const score = computeIpcScore(company, criter);
+          const score = calculateIPCScore(company, criter);
           if (company.ipc_score !== score) {
             const { error } = await supabase.from("companies").update({ ipc_score: score }).eq("id", company.id);
             if (error) {
@@ -886,7 +858,7 @@ serve(async (req) => {
             .limit(1)
             .maybeSingle();
 
-          const criter = parseIpcCriteria(ipcConfig);
+          const criter = ipcCriteriaDe(ipcConfig);
 
           const idsThisRun = Array.from(touchedCompanyIds);
 
@@ -910,7 +882,7 @@ serve(async (req) => {
 
             if (unscoredCompanies) {
               for (const company of unscoredCompanies) {
-                const score = computeIpcScore(company, criter);
+                const score = calculateIPCScore(company, criter);
 
                 await supabase
                   .from("companies")

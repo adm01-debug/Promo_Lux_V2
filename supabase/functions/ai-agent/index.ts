@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -156,7 +157,7 @@ Você pode:
 Se o usuário pedir algo que requer ação (criar workflow, raspar, etc.), descreva os passos e sugira usar a interface correspondente.`;
 
     // Call Lovable AI (Google Gemini)
-    const aiResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const aiResponse = await fetchComPrazo("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -171,7 +172,7 @@ Se o usuário pedir algo que requer ação (criar workflow, raspar, etc.), descr
         max_tokens: 1500,
         temperature: 0.7,
       }),
-    });
+    }, { prazoMs: PRAZOS_MS.ia });
 
     if (!aiResponse.ok) {
       const errBody = await aiResponse.text();

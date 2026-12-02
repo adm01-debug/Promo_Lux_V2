@@ -1,5 +1,6 @@
 // Troca code -> tokens, busca email do usuário e persiste em email_accounts
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -28,15 +29,46 @@ Deno.serve(async (req) => {
     // Parse state: userId.scopeType.orgId.nonce
     const stateParts = typeof state === "string" ? state.split(".") : [];
     const stateUserId = stateParts[0];
-    const scopeType: "user" | "organization" =
-      stateParts[1] === "organization" ? "organization" : "user";
-    const stateOrgId = stateParts[2] && stateParts[2].length >= 32 ? stateParts[2] : null;
-    if (!stateUserId || stateUserId !== userId) {
+    const nonce = stateParts[3] ?? "";
+    if (!stateUserId || stateUserId !== userId || !nonce) {
       return json({ error: "State mismatch" }, 400);
     }
 
+    // Persiste com service role para garantir gravação dos tokens
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+    // Etapa 164 (achado G18-4): antes daqui so se comparava `stateParts[0]`
+    // com o usuario logado — e o `state` inteiro vem de quem monta o link, de
+    // modo que a protecao contra conectar a caixa errada era decorativa. O
+    // DELETE abaixo E a validacao: linha nenhuma de volta significa nonce
+    // inexistente, de outro usuario, vencido (10 min) ou JA USADO. Como o
+    // DELETE e atomico, o uso unico vale tambem para dois retornos simultaneos.
+    const { data: consumido, error: nonceErr } = await admin
+      .from("oauth_state_nonces")
+      .delete()
+      .eq("nonce", nonce)
+      .eq("user_id", userId)
+      .gt("expires_at", new Date().toISOString())
+      .select("provider, scope_type, organization_id")
+      .maybeSingle();
+    if (nonceErr) {
+      console.error("email-oauth-callback: falha ao validar nonce", nonceErr);
+      return json({ error: "Não foi possível concluir a conexão. Tente novamente." }, 500);
+    }
+    if (!consumido) {
+      return json({ error: "State inválido, expirado ou já utilizado" }, 400);
+    }
+    if (consumido.provider !== provider) {
+      return json({ error: "State mismatch" }, 400);
+    }
+
+    // Escopo e organização vêm da linha guardada no início do fluxo, não do
+    // texto do `state`: é o servidor que decide o que foi autorizado.
+    const scopeType: "user" | "organization" =
+      consumido.scope_type === "organization" ? "organization" : "user";
+
     // Resolve org id
-    let orgId = stateOrgId;
+    let orgId = (consumido.organization_id as string | null) ?? null;
     if (!orgId) {
       const { data: defaultOrg } = await userClient.rpc("default_org_for_current_user");
       orgId = (defaultOrg as string | null) ?? null;
@@ -62,34 +94,34 @@ Deno.serve(async (req) => {
       const clientId = Deno.env.get("GOOGLE_OAUTH_CLIENT_ID");
       const secret = Deno.env.get("GOOGLE_OAUTH_CLIENT_SECRET");
       if (!clientId || !secret) return json({ error: "Google OAuth not configured" }, 500);
-      const r = await fetch("https://oauth2.googleapis.com/token", {
+      const r = await fetchComPrazo("https://oauth2.googleapis.com/token", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({ code, client_id: clientId, client_secret: secret, redirect_uri, grant_type: "authorization_code" }),
-      });
+      }, { prazoMs: PRAZOS_MS.oauth });
       tokens = await r.json();
       if (!r.ok) return json({ error: "Token exchange failed", details: tokens }, 400);
 
-      const profileRes = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
+      const profileRes = await fetchComPrazo("https://www.googleapis.com/oauth2/v2/userinfo", {
         headers: { Authorization: `Bearer ${tokens.access_token}` },
-      });
+      }, { prazoMs: PRAZOS_MS.oauth });
       const profile = await profileRes.json();
       email = profile.email; displayName = profile.name ?? "";
     } else {
       const clientId = Deno.env.get("MS_OAUTH_CLIENT_ID");
       const secret = Deno.env.get("MS_OAUTH_CLIENT_SECRET");
       if (!clientId || !secret) return json({ error: "Microsoft OAuth not configured" }, 500);
-      const r = await fetch("https://login.microsoftonline.com/common/oauth2/v2.0/token", {
+      const r = await fetchComPrazo("https://login.microsoftonline.com/common/oauth2/v2.0/token", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({ code, client_id: clientId, client_secret: secret, redirect_uri, grant_type: "authorization_code" }),
-      });
+      }, { prazoMs: PRAZOS_MS.oauth });
       tokens = await r.json();
       if (!r.ok) return json({ error: "Token exchange failed", details: tokens }, 400);
 
-      const profileRes = await fetch("https://graph.microsoft.com/v1.0/me", {
+      const profileRes = await fetchComPrazo("https://graph.microsoft.com/v1.0/me", {
         headers: { Authorization: `Bearer ${tokens.access_token}` },
-      });
+      }, { prazoMs: PRAZOS_MS.oauth });
       const profile = await profileRes.json();
       email = profile.mail || profile.userPrincipalName;
       displayName = profile.displayName ?? "";
@@ -98,9 +130,6 @@ Deno.serve(async (req) => {
     if (!email) return json({ error: "Could not retrieve email" }, 400);
 
     const expiresAt = new Date(Date.now() + (tokens.expires_in - 60) * 1000).toISOString();
-
-    // Persiste com service role para garantir gravação dos tokens
-    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
     // Match existing row by (organization_id, provider, email, scope_type) to avoid cross-scope collisions
     const { data: existing } = await admin

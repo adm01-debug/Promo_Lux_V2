@@ -7,6 +7,12 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "*",
 };
 
+// Etapa 163: limite de frequencia por assinatura. O mesmo link clicado varias
+// vezes em seguida (duplo clique, prefetch do cliente de email, reenvio do
+// navegador) conta UM clique por janela; o redirect continua acontecendo
+// sempre, so a metrica para de inflar.
+const CLICK_THROTTLE_MS = 60_000;
+
 function isSafeUrl(u: string): boolean {
   try {
     const parsed = new URL(u);
@@ -23,6 +29,9 @@ Deno.serve(async (req) => {
   const recipientId = url.searchParams.get("r");
   const target = url.searchParams.get("u");
   const signature = url.searchParams.get("s");
+  // `t` e a data de emissao assinada. Link sem `t` e do formato antigo (email
+  // ja enviado) e segue aceito na janela de transicao.
+  const issuedAt = url.searchParams.get("t");
 
   if (!target || !isSafeUrl(target)) {
     return new Response("Invalid URL", { status: 400, headers: corsHeaders });
@@ -42,7 +51,7 @@ Deno.serve(async (req) => {
     console.error("track-click: TRACKING_SIGNING_SECRET não configurado");
     return new Response("Not configured", { status: 500, headers: corsHeaders });
   }
-  if (!(await verifyTrackingParams(recipientId, target, signature, secret))) {
+  if (!(await verifyTrackingParams(recipientId, target, signature, secret, issuedAt))) {
     return new Response("Invalid signature", { status: 403, headers: corsHeaders });
   }
 
@@ -53,13 +62,26 @@ Deno.serve(async (req) => {
     );
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
     const ua = req.headers.get("user-agent") ?? null;
-    await supabase.rpc("record_campaign_event", {
-      _recipient_id: recipientId,
-      _event_type: "click",
-      _url: target,
-      _ip: ip,
-      _ua: ua,
-    });
+
+    const { data: recente } = await supabase
+      .from("campaign_events")
+      .select("id")
+      .eq("recipient_id", recipientId)
+      .eq("event_type", "click")
+      .eq("url", target)
+      .gte("occurred_at", new Date(Date.now() - CLICK_THROTTLE_MS).toISOString())
+      .limit(1)
+      .maybeSingle();
+
+    if (!recente) {
+      await supabase.rpc("record_campaign_event", {
+        _recipient_id: recipientId,
+        _event_type: "click",
+        _url: target,
+        _ip: ip,
+        _ua: ua,
+      });
+    }
   } catch (e) {
     console.error("track-click error", e);
   }

@@ -1,0 +1,35 @@
+-- =============================================================================
+-- Etapa 241: indices na tabela de chaves de idempotencia
+-- =============================================================================
+-- O que a tabela JA TEM (conferido na definicao versionada,
+-- 20260513140150_d44106d4-...sql:2-10):
+--   * PRIMARY KEY (id)                -> indice idempotency_keys_pkey
+--   * UNIQUE (user_id, key)           -> indice idempotency_keys_user_id_key_key
+-- O achado G19-2 diz "nenhum indice"; isso vale para `CREATE INDEX`, nao para
+-- os indices implicitos das restricoes acima. Registrado aqui porque muda a
+-- decisao.
+--
+-- Por isso NAO se cria indice unico sobre a chave, como o texto da etapa
+-- sugeria: o caminho de leitura e
+-- `.eq("key", ...).eq("user_id", ...)` (supabase/functions/gmaps-proxy/index.ts:358-362)
+-- e e servido inteiramente pelo UNIQUE (user_id, key) existente. Um unique em
+-- `key` sozinho, alem de redundante, QUEBRARIA a semantica atual: a mesma
+-- chave de idempotencia enviada por dois usuarios diferentes e legitima hoje e
+-- passaria a dar conflito.
+--
+-- A lacuna real e a limpeza periodica: `cleanup_old_idempotency_keys()`
+-- (20260513140150:27-31) roda
+-- `DELETE FROM public.idempotency_keys WHERE created_at < now() - interval '24 hours'`
+-- e, sem indice em created_at, varre a tabela inteira a cada execucao.
+--
+-- Nao se indexa organization_id: a coluna NAO existe na tabela real. A
+-- migration de 16:53 (20260513165326_4ad435d8-...sql:6-15) redeclarou a
+-- tabela com a coluna na forma "IF NOT EXISTS", mas ela ja existia desde
+-- 14:01 e o statement foi no-op — documentado em
+-- scripts/ci/gerar-org-scoped-fixture.mjs:50-59.
+--
+-- Sem CONCURRENTLY: mesma razao da migration 20261202053000.
+-- =============================================================================
+
+CREATE INDEX IF NOT EXISTS idx_idempotency_keys_created_at
+  ON public.idempotency_keys (created_at);
