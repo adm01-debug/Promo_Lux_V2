@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "343e8865f2ce6fb1097aa283e8d2d9c6797849d9",
+  "sha": "e4d4e481cafe9a9a9e4ddfa2de5db78affb8de2c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 18:25 UTC",
-  "files_total": 1398,
+  "generated_at": "2026-12-02 18:49 UTC",
+  "files_total": 1399,
   "code_files": 1183,
   "code_lines": 172171
  },
@@ -116249,10 +116249,29 @@
   }
  },
  "git": {
-  "sha": "343e8865f2ce6fb1097aa283e8d2d9c6797849d9",
+  "sha": "e4d4e481cafe9a9a9e4ddfa2de5db78affb8de2c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e4d4e48",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs(qa): auditoria byte a byte das 99 branches de agentes (#408)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/AUDITORIA-BRANCHES-261202.md"
+    ]
+   },
+   {
+    "sha": "f174b96",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(docs): reabre a etapa 040 — o token de painel admin que vazou ainda estava na Vercel (#406)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "343e886",
     "date": "2026-12-02",
@@ -116837,30 +116856,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "ed9f310",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: carrega o gerador de PDF sob demanda e remove hook morto na tela de analytics (#349)",
-    "files": [
-     "src/components/lux/AnalyticsView.tsx"
-    ]
-   },
-   {
-    "sha": "8af1ec2",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: fecha etapa 264 no progresso (#348)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
+    13
    ],
    [
     "AGENTS.md",

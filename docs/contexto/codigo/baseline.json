@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "343e8865f2ce6fb1097aa283e8d2d9c6797849d9",
+  "commit": "e4d4e481cafe9a9a9e4ddfa2de5db78affb8de2c",
   "branch": "main",
-  "data_commit": "2026-12-02T15:01:28-03:00",
+  "data_commit": "2026-12-02T15:43:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e4d4e48",
+    "data": "2026-12-02",
+    "assunto": "docs(qa): auditoria byte a byte das 99 branches de agentes (#408)"
+   },
+   {
+    "sha": "f174b96",
+    "data": "2026-12-02",
+    "assunto": "fix(docs): reabre a etapa 040 — o token de painel admin que vazou ainda estava na Vercel (#406)"
+   },
    {
     "sha": "343e886",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "e480a3b",
     "data": "2026-11-29",
     "assunto": "test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)"
-   },
-   {
-    "sha": "5382c78",
-    "data": "2026-11-29",
-    "assunto": "chore: registra etapas 247 e 248 no progresso (#354)"
-   },
-   {
-    "sha": "63247c8",
-    "data": "2026-11-29",
-    "assunto": "perf(painel): tira o recharts do carregamento inicial e isola o grafico num chunk proprio (#353)"
    }
   ],
-  "arquivos_mudados_7d": 533,
+  "arquivos_mudados_7d": 534,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 66
+    "mudancas": 68
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 66
+    "mudancas": 68
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 274
+    "commits": 276
    },
    {
     "autor": "dependabot[bot]",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1376,
+  "arquivos_total": 1377,
   "arquivos_codigo": 825,
   "linhas_codigo": 142205,
   "rotas": 12,
@@ -327,7 +327,7 @@
   "testes": 220,
   "workflows": 12,
   "scripts": 73,
-  "docs_md": 101
+  "docs_md": 102
  },
  "por_pasta": {
   "commitlint.config.cjs": {
