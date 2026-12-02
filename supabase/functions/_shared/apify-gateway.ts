@@ -18,6 +18,13 @@ import {
   type NormalizedInstagramItem,
 } from "./apify-fixtures.ts";
 import { fetchComPrazo, PRAZOS_MS } from "./fetch-timeout.ts";
+import {
+  exigirLista,
+  exigirObjeto,
+  exigirTexto,
+  exigirUmDe,
+  textoOpcional,
+} from "./forma-resposta.ts";
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/apify";
 
@@ -190,6 +197,40 @@ export interface ApifyRun {
   finishedAt: string | null;
 }
 
+const APIFY_STATUS: readonly ApifyRunStatus[] = [
+  "READY",
+  "RUNNING",
+  "SUCCEEDED",
+  "FAILED",
+  "TIMING-OUT",
+  "TIMED-OUT",
+  "ABORTING",
+  "ABORTED",
+];
+
+/**
+ * Confere a forma da execução devolvida pelo portal antes de usá-la (etapa 176
+ * de docs/qa/04-PLANO.md, achado G18-3).
+ *
+ * Antes era `payload.data as ApifyRun`: conversão de tipo, não validação. Se o
+ * portal mudasse o envelope, `id` e `defaultDatasetId` viravam `undefined` e o
+ * worker seguia consultando uma execução que não existe, sem nada acusar.
+ *
+ * `finishedAt` segue opcional de propósito: execução em andamento não tem fim.
+ */
+function validarApifyRun(bruto: unknown, operacao: string): ApifyRun {
+  const envelope = exigirObjeto(bruto, "apify-gateway", operacao);
+  const run = exigirObjeto(envelope.data, "apify-gateway", `${operacao}.data`);
+  return {
+    id: exigirTexto(run, "id", "apify-gateway", operacao),
+    actId: exigirTexto(run, "actId", "apify-gateway", operacao),
+    status: exigirUmDe(run, "status", APIFY_STATUS, "apify-gateway", operacao),
+    defaultDatasetId: exigirTexto(run, "defaultDatasetId", "apify-gateway", operacao),
+    startedAt: exigirTexto(run, "startedAt", "apify-gateway", operacao),
+    finishedAt: textoOpcional(run, "finishedAt"),
+  };
+}
+
 export interface ApifyClientOptions {
   lovableApiKey: string;
   connectionApiKey: string;
@@ -287,7 +328,7 @@ export async function startActorRun(
   }
 
   const payload = await response.json();
-  return payload.data as ApifyRun;
+  return validarApifyRun(payload, "startActorRun");
 }
 
 /**
@@ -323,7 +364,7 @@ export async function getRunStatus(
   }
 
   const payload = await response.json();
-  return payload.data as ApifyRun;
+  return validarApifyRun(payload, "getRunStatus");
 }
 
 /**
@@ -379,7 +420,9 @@ export async function getDatasetItems(
     throw new Error(`[apify-gateway ${response.status}] getDatasetItems: ${body}`);
   }
 
-  return await response.json() as unknown[];
+  // Etapa 176: `as unknown[]` deixava um objeto de erro passar por lista e o
+  // chamador recebia zero item como se o dataset estivesse vazio.
+  return exigirLista(await response.json(), "apify-gateway", "getDatasetItems");
 }
 
 export type { NormalizedInstagramItem };

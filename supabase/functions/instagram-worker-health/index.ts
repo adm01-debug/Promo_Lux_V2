@@ -18,6 +18,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { getMockStats } from "../_shared/apify-gateway.ts";
+import { isCronAuthorized } from "../_shared/cron-auth.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -29,17 +30,17 @@ function json(status: number, body: unknown) {
   });
 }
 
-function isServiceRole(authHeader: string | null): boolean {
-  if (!authHeader) return false;
-  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
-  return token === SERVICE_ROLE;
-}
-
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "GET") return json(405, { error: "method_not_allowed" });
 
-  if (!isServiceRole(req.headers.get("authorization"))) {
+  // Etapa 146: o gate passa a ser `isCronAuthorized` (_shared/cron-auth.ts),
+  // que compara em tempo constante e aceita `CRON_SERVICE_KEY`. A comparacao
+  // anterior era `token === SUPABASE_SERVICE_ROLE_KEY`, e o proprio
+  // cron-auth.ts registra que esse valor em runtime nao corresponde a nenhuma
+  // chave listavel do projeto -- ou seja, a rota recusava 401 para todo mundo,
+  // inclusive para o agendamento.
+  if (!isCronAuthorized(req)) {
     return json(401, { error: "unauthorized", hint: "service_role required" });
   }
 

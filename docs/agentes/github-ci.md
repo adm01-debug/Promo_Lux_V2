@@ -13,12 +13,31 @@ workflow falhar de forma estranha.
   no mesmo commit (1 commit atômico).
 - `git push`/`gh` só quando o repo estiver entre as fontes autorizadas da sessão; fora disso o proxy devolve
   403 e a escrita vai pelo MCP.
-- Commits: Conventional Commits `<tipo>(<escopo>): <assunto>`. **Nenhum hook valida isso**: `.husky/` tem só
-  `pre-commit`; o `commitlint` está instalado com config duplicada (`commitlint.config.cjs` **e**
-  `commitlint.config.js`) e nada o chama. Siga o padrão mesmo assim.
+- Commits: Conventional Commits `<tipo>(<escopo>): <assunto>`. **Validado por hook desde a etapa 282**:
+  `.husky/commit-msg` roda `npx --no -- commitlint --edit`, e a config é uma só (`commitlint.config.cjs`;
+  a `commitlint.config.js` foi removida porque `package.json` tem `"type": "module"` e o cosmiconfig
+  carregava a `.js` como ESM, estourando `module is not defined in ES module scope`). O hook só vale em
+  clone que rodou `npm install` (o `prepare: husky` é que aponta `core.hooksPath` para `.husky/`) — não é
+  portão de CI. Mensagem fora do padrão é recusada com a lista de problemas do commitlint.
 - Para listar PRs abertas com os arquivos que tocam numa chamada só, use `github_graphql`
   (`pullRequests(states:OPEN){ nodes { number files { nodes { path } } } }`):
   `github_list_pull_requests` devolve o repositório inteiro em cada nó e estoura o contexto.
+
+## Gerenciador de pacotes — npm, decidido na etapa 281
+
+**npm é o gerenciador oficial.** Decidido em 2026-12-02 (etapa 281 do `docs/qa/04-PLANO.md`, achado G23-7):
+conviviam três travas (`package-lock.json`, `bun.lock`, `bun.lockb`), ou seja três árvores de dependência
+possíveis. `bun.lock` e `bun.lockb` foram removidos. O argumento é o CI: todos os workflows instalam com
+npm, e nenhum usa bun.
+
+- Reproduzir o CI: **`npm ci --legacy-peer-deps`**. É instalação fiel à trava (não reescreve
+  `package-lock.json`) e falha se a trava divergir de `package.json` — medido em 2026-12-02: 774 pacotes,
+  lock byte a byte idêntico. `--legacy-peer-deps` continua obrigatório (peer ranges de React 17/18 e
+  date-fns 2/3 na árvore; sem a flag, ERESOLVE antes de instalar nada).
+- **Não use `npm install` em workflow**: ele resolve a árvore e reescreve a trava (era o achado G8-2).
+- `bun` ainda é exigido por **um** script: `npm run generate-audit-pdf` (`bun scripts/generate-audit-pdf.ts`).
+  Ele não precisa de trava do bun — roda sobre o `node_modules` que o npm instalou. Nenhum workflow o chama.
+- `.husky/pre-commit` usa **node** (`node node_modules/lint-staged/bin/lint-staged.js`), não bun.
 
 ## Perímetro do GitHub — estado canônico
 
@@ -42,10 +61,11 @@ manualmente (ou aceite que fica, o que não afeta nada).
 
 ## Workflows — estado real, não aparência
 
-São **11** arquivos em `.github/workflows/` (medido em 2026-11-29): `ci.yml`, `db-migrations.yml`,
+São **12** arquivos em `.github/workflows/` (medido em 2026-12-02): `ci.yml`, `db-migrations.yml`,
 `edge-tests-daily.yml`, `edge-functions-deploy.yml`, `functions-retirement.yml`, `deploy-watchdog.yml`,
-`production-smoke.yml`, `dependency-review.yml`, `automation-local.yml`, `contexto.yml` e
-`inventario-estado-semanal.yml`.
+`production-smoke.yml`, `dependency-review.yml`, `automation-local.yml`, `contexto.yml`,
+`inventario-estado-semanal.yml` e `avisar-falha.yml` (este último é **reutilizável**: só tem
+`workflow_call` e nunca roda sozinho — ver "Aviso de falha" abaixo).
 
 **Todos concluem com sucesso.** Últimas 5 execuções de cada um (evidência:
 `gh api repos/adm01-debug/Promo_Lux_V2/actions/workflows/<id>/runs?per_page=5`):
@@ -71,14 +91,49 @@ Uma falha isolada numa janela de 5 não significa esteira quebrada — leia o ru
    rebase antes de mergear. `UNSTABLE` (Vercel NEUTRAL, Supabase CANCELLED/SKIPPED) **mergeia**.
 3. **`gh pr merge N --squash --delete-branch` falha** com o ruleset `deletion` ativo, e o erro aparece
    disfarçado de "required status checks are expected". Use `gh pr merge N --squash` sem `--delete-branch`.
-4. **O e2e (Playwright) não roda em nenhum workflow.** `e2e/*.spec.ts` só executa localmente
-   (`npm run test:e2e`, porta 8080) e, numa máquina onde a 8080 está ocupada, com `E2E_BASE_URL` apontando
-   para outro Vite. Verde na CI **não** cobre e2e.
+4. **O e2e (Playwright) roda desde as etapas 284/285 — mas parcialmente.** O job `E2E (Playwright)` do
+   `ci.yml` executa `navigation`, `accessibility`, `monitoring-navigation`, `lusha-smoke` e
+   `rls-guarantees`. As demais specs exigem Supabase real com org, serviço e credencial de usuário e
+   **continuam fora**. Em `rls-guarantees`, os 2 casos de isolamento entre inquilinos se auto-pulam
+   enquanto `E2E_USER_A_*`/`E2E_USER_B_*` não existirem como segredos. E o job **não é check obrigatório**
+   (o ruleset cobra 3 checks, ver tabela acima) — verde na `main` não prova que o e2e passou.
+## Aviso de falha — issue do repositório (etapa 286)
+
+Antes da etapa 286 **nenhum** workflow avisava falha (achado G22-2): o único `if: failure()` do repositório
+escrevia no resumo da execução, que só aparece para quem abre a página do Actions.
+
+- Canal: **issue deste repositório**, com título fixo. Não exige segredo novo e o GitHub já manda e-mail de
+  issue nova para quem acompanha o repositório. Não há webhook de Slack nem SMTP configurado aqui — se o
+  dono quiser Slack/e-mail transacional, é ele que cadastra o segredo.
+- Implementação: `.github/workflows/avisar-falha.yml` (`workflow_call`, entradas `workflow` e `titulo`).
+  O job que chama precisa conceder `issues: write`.
+- Quem chama hoje: `ci.yml` (`[ci] CI Pipeline falhou na main`, só em **push na `main`** — em PR a falha já
+  aparece no PR) e `production-smoke.yml` (`[producao] Smoke test de producao falhou`).
+- Idempotente: enquanto a issue de título fixo estiver aberta, a falha seguinte entra como **comentário**.
+  **Fechar é manual** — de propósito: fechar sozinho esconderia uma falha que voltou. Mesmo padrão de
+  `deploy-watchdog.yml`, que por ser vigia de estado fecha sozinho.
+
+## Smoke de produção — agendado **e** por deploy (etapa 287)
+
+`production-smoke.yml` roda em três gatilhos: `schedule` (09:00 UTC), `workflow_dispatch` e
+**`deployment_status`**. O deploy do front não é feito por workflow — a Vercel publica no merge em `main` —,
+então o gatilho pós-mudança é o Deployment do GitHub que a Vercel cria. O job filtra
+`deployment_status.state == 'success'` **e** `deployment.environment == 'Production'` (medido em 2026-12-02:
+a Vercel usa `Production` para produção e `Preview` para PR); sem esse filtro cada preview de cada PR
+disparava o smoke. Armadilha do GitHub: workflow disparado por `deployment_status` roda **sempre** a versão
+do arquivo na branch default — o gatilho só passa a valer depois do merge.
+
 ## Guards que você pode rodar antes do PR
 
 - `node scripts/ci/check-claude-md-integrity.mjs` — exige os cabeçalhos do `AGENTS.md` e barra o conjunto
   `AGENTS.md` + `CLAUDE.md` + `docs/agentes/*.md` encolher >30% (ou qualquer arquivo vigiado encolher >50%).
-  Rode sempre que mexer em `AGENTS.md` ou `docs/agentes/`.
+  Rode sempre que mexer em `AGENTS.md` ou `docs/agentes/`. **Desde a etapa 289 está no `quality-gate`**
+  (com `CLAUDE_MD_BASE=origin/main`), logo não é mais só conferência manual.
+- `npm run test:coverage` — desde a etapa 283 é o que o `quality-gate` roda no lugar de `npm run test`:
+  mesma suíte, e reprova se a cobertura cair abaixo da catraca de `vitest.config.ts`. O limite declarado
+  era 70% e nunca era cobrado; o piso medido na `main` em 2026-12-02 foi statements 57.45% / branches
+  47.27% / functions 48% / lines 60.43%, então a catraca ficou nesse piso (55/45/45/58) para nascer verde.
+  Subir é decisão do dono.
 - `npm run db:lint` (`scripts/check-migrations.sh`) — nomes, ordem e conteúdo das migrations, sem tocar banco.
 - `npm run test:grants`, `npm run test:audit-triggers`, `bash scripts/check-security-definer.sh`,
   `bash scripts/check-queue-kind-coverage.sh` — **só com `SUPABASE_DB_URL` exportada** (ver armadilha 3).

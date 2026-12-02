@@ -21,7 +21,9 @@ describe("public-api: Idempotency-Key nas gravacoes", () => {
 
   it("reserva a chave ANTES de gravar no recurso", () => {
     const reserva = fonte.indexOf('.insert({ user_id, key: idempotencyKey, response_body: {}, status_code: 0 })');
-    const gravacao = fonte.indexOf("const insert = { ...pickWritable(");
+    // Etapa 128 quebrou o literal em varias linhas (passou a gravar tambem
+    // `organization_id`); o que o teste garante continua sendo a ORDEM.
+    const gravacao = fonte.indexOf("const insert = {");
     expect(reserva).toBeGreaterThan(0);
     expect(gravacao).toBeGreaterThan(reserva);
   });
