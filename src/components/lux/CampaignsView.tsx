@@ -22,7 +22,7 @@ import { useCan } from "@/hooks/usePermissions";
 import type { Tables } from "@/integrations/supabase/types";
 import { motion } from "framer-motion";
 
-import { checkCampaignTransition, campaignToggleAction, type CampaignStatus } from "@/lib/campaigns";
+import { checkCampaignTransition, checkCampaignActivation, campaignToggleAction, type CampaignStatus } from "@/lib/campaigns";
 
 const statusConfig: Record<CampaignStatus, { label: string; color: string; icon: React.ReactNode }> = {
   active: { label: "Ativa", color: "bg-success/20 text-success border-success/30", icon: <Play className="h-3 w-3" /> },
@@ -169,13 +169,17 @@ export const CampaignsView = () => {
   });
 
   const toggleMutation = useMutation({
-    mutationFn: async ({ id, status }: { id: string; status: string }) => {
+    mutationFn: async ({ id, status, sequence }: { id: string; status: string; sequence: unknown }) => {
       const action = campaignToggleAction(status);
       if (!action) {
         throw new Error("Campanha concluida nao volta a ativa. Para disparar de novo, duplique a campanha.");
       }
       const check = checkCampaignTransition(status, action.next);
       if (!check.allowed) throw new Error(check.reason);
+      if (action.next === "active") {
+        const ativacao = checkCampaignActivation(sequence);
+        if (!ativacao.allowed) throw new Error(ativacao.reason);
+      }
       const { error } = await db.from("campaigns").update({ status: action.next }).eq("id", id);
       if (error) throw error;
     },
@@ -406,7 +410,7 @@ export const CampaignsView = () => {
                       size="sm"
                       variant="outline"
                       className="gap-1 text-xs h-8"
-                      onClick={() => toggleMutation.mutate({ id: campaign.id, status: campaign.status })}
+                      onClick={() => toggleMutation.mutate({ id: campaign.id, status: campaign.status, sequence: campaign.sequence })}
                     >
                       {campaign.status === "active" ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                       {campaign.status === "active" ? "Pausar" : "Ativar"}

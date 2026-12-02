@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { campaignToggleAction, checkCampaignTransition } from "../campaigns";
+import { campaignHasEmailStep, campaignToggleAction, checkCampaignActivation, checkCampaignTransition } from "../campaigns";
 
 describe("checkCampaignTransition (etapa 108)", () => {
   it("campanha concluida nao volta a ativa", () => {
@@ -39,5 +39,26 @@ describe("campaignToggleAction (etapa 108)", () => {
     expect(campaignToggleAction("active")?.next).toBe("paused");
     expect(campaignToggleAction("draft")?.next).toBe("active");
     expect(campaignToggleAction("paused")?.next).toBe("active");
+  });
+});
+
+describe("checkCampaignActivation (etapa 108)", () => {
+  it("sequencia com etapa de e-mail ativa", () => {
+    expect(
+      checkCampaignActivation([{ type: "email", subject: "oi" }]).allowed,
+    ).toBe(true);
+  });
+
+  it("sequencia vazia, ausente ou so com espera nao ativa e explica o motivo", () => {
+    for (const seq of [[], null, undefined, "nao e lista", [{ type: "wait" }, { type: "delay" }]]) {
+      const r = checkCampaignActivation(seq);
+      expect(r.allowed).toBe(false);
+      expect(r.reason).toMatch(/sem etapa de e-mail/);
+    }
+  });
+
+  it("campaignHasEmailStep ignora item que nao e objeto", () => {
+    expect(campaignHasEmailStep([null, 1, "x"])).toBe(false);
+    expect(campaignHasEmailStep([{ type: "WAIT" }, { type: "Email" }])).toBe(true);
   });
 });
