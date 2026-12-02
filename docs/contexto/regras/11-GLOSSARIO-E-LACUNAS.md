@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3688cc5d6` · branch `main` · 2026-12-02 13:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ca52f279bb` · branch `main` · 2026-12-02 13:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -83,6 +83,7 @@
 | `oracle_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `oracle_v2_health` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `org_credit_budgets` | Etapa 151: teto mensal de credito pago por organizacao e provedor. Sem linha = sem teto. | 7 colunas | migration |
+| `org_function_rate_limits` | Etapa 232: contador de requisicoes por (funcao, escopo, hora) das edge functions pagas. Escrito e lido so pela service_role. | 8 colunas | migration |
 | `org_integrations` | Integracoes externas por org (HubSpot, Salesforce, Slack, etc.) | 8 colunas | migration |
 | `org_leaderboard` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `org_proxies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -273,6 +274,7 @@ _nenhum item encontrado_
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx` |
 | status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/StakeholderFinderView.tsx`<br>`compara:supabase/functions/oracle-enrich-contact/index.ts` |
+| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
 | status | valor `expiring_soon` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
 | status | valor `crit` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/monitoring/SlaCompliancePanel.tsx` |
 | status | valor `already_completed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDsar.ts` |
@@ -356,6 +358,7 @@ _nenhum item encontrado_
 | tenant | `cron_http_archive` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `cron_job_esperado` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `account_deletion_requests` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
+| tenant | `org_function_rate_limits` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -408,7 +411,7 @@ _nenhum item encontrado_
 - `robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_run_events.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 120/134 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
+- 120/135 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

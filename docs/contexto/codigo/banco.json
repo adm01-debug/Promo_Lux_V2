@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 339,
+ "migrations": 341,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "29 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "30 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -125,6 +125,7 @@
   "check_auth_rate_limit",
   "check_oracle_rate_limit",
   "check_org_credit_budget",
+  "check_org_function_rate_limit",
   "circuit_breaker_settings_touch",
   "claim_instagram_job",
   "claim_instagram_tasks",
@@ -943,6 +944,13 @@
    "quando": "before",
    "evento": "update",
    "tabela": "org_credit_budgets",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_org_function_rate_limits_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "org_function_rate_limits",
    "funcao": "update_updated_at_column"
   },
   {
@@ -13368,6 +13376,85 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "org_function_rate_limits": {
+   "colunas": {
+    "count": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "function_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "scope_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "scope_kind": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "window_start": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "date_trunc('hour', now())",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "service_role_full_org_function_rate_limits",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261202132100_limite_requisicoes_funcoes_pagas.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_org_function_rate_limits_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "org_integrations": {
    "colunas": {
     "config": {
@@ -20827,6 +20914,11 @@
   },
   {
    "nome": "check_org_credit_budget",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "check_org_function_rate_limit",
    "definida": true,
    "usada_em": 1
   },

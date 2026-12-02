@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3688cc5d6275223d8adec9a247411485d6eb0a5",
+  "commit": "ca52f279bb14e8877332b825ac480a240d9755de",
   "branch": "main",
-  "data_commit": "2026-12-02T09:57:51-03:00",
+  "data_commit": "2026-12-02T10:17:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ca52f27",
+    "data": "2026-12-02",
+    "assunto": "feat: onda 3 — 22 etapas (CI cobrando de verdade, contratos de erro das edges, API publica por organizacao) (#394)"
+   },
    {
     "sha": "f3688cc",
     "data": "2026-12-02",
@@ -126,26 +131,21 @@
     "sha": "ea152ce",
     "data": "2026-11-29",
     "assunto": "chore: fecha etapas 254 e 258 no progresso (#346)"
-   },
-   {
-    "sha": "5d5e382",
-    "data": "2026-11-29",
-    "assunto": "fix: corrige violacoes WCAG reais achadas pelo axe (contraste e regiao rolavel) (#345)"
    }
   ],
-  "arquivos_mudados_7d": 506,
+  "arquivos_mudados_7d": 537,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 296
+    "mudancas": 297
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 71
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 63
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 60
    },
    {
     "pasta": "src/integrations/supabase",
@@ -172,11 +172,15 @@
     "mudancas": 14
    },
    {
-    "pasta": "supabase/config.toml",
-    "mudancas": 13
+    "pasta": "supabase/functions/gmaps-proxy",
+    "mudancas": 14
    },
    {
-    "pasta": "supabase/functions/gmaps-proxy",
+    "pasta": "supabase/functions/public-api",
+    "mudancas": 14
+   },
+   {
+    "pasta": "supabase/config.toml",
     "mudancas": 13
    },
    {
@@ -185,10 +189,6 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 12
-   },
-   {
-    "pasta": "supabase/functions/public-api",
     "mudancas": 12
    },
    {
@@ -226,12 +226,20 @@
     "mudancas": 12
    },
    {
+    "arquivo": "supabase/functions/public-api/index.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/public-api/index.ts",
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
@@ -246,23 +254,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    "mudancas": 8
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 8
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 266
+    "commits": 267
    },
    {
     "autor": "dependabot[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1361,
-  "arquivos_codigo": 818,
-  "linhas_codigo": 140890,
+  "arquivos_total": 1375,
+  "arquivos_codigo": 825,
+  "linhas_codigo": 142205,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -321,20 +321,16 @@
   "componentes": 260,
   "hooks": 100,
   "edge_functions": 63,
-  "tabelas": 126,
-  "migrations": 339,
+  "tabelas": 127,
+  "migrations": 341,
   "cron_jobs": 48,
-  "testes": 216,
-  "workflows": 11,
-  "scripts": 71,
-  "docs_md": 98
+  "testes": 220,
+  "workflows": 12,
+  "scripts": 73,
+  "docs_md": 101
  },
  "por_pasta": {
   "commitlint.config.cjs": {
-   "arquivos": 1,
-   "linhas": 2
-  },
-  "commitlint.config.js": {
    "arquivos": 1,
    "linhas": 2
   },
@@ -572,7 +568,7 @@
   },
   "src/components": {
    "arquivos": 320,
-   "linhas": 55613
+   "linhas": 55628
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,7 +584,7 @@
   },
   "src/lib": {
    "arquivos": 74,
-   "linhas": 7489
+   "linhas": 7496
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -607,8 +603,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 165,
-   "linhas": 29476
+   "arquivos": 173,
+   "linhas": 30762
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -620,7 +616,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 75
+   "linhas": 84
   }
  },
  "maiores_arquivos": [
@@ -650,7 +646,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/index.ts",
-   "linhas": 1124
+   "linhas": 1135
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
@@ -674,7 +670,7 @@
   },
   {
    "arquivo": "supabase/functions/lusha-decision-makers/index.ts",
-   "linhas": 766
+   "linhas": 774
   },
   {
    "arquivo": "src/pages/Monitoring.tsx",
@@ -685,12 +681,12 @@
    "linhas": 735
   },
   {
-   "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-   "linhas": 685
+   "arquivo": "supabase/functions/public-api/index.ts",
+   "linhas": 694
   },
   {
-   "arquivo": "supabase/functions/public-api/index.ts",
-   "linhas": 671
+   "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
+   "linhas": 685
   },
   {
    "arquivo": "scripts/ci/lint-ratchet.mjs",
@@ -701,16 +697,16 @@
    "linhas": 607
   },
   {
+   "arquivo": "supabase/functions/lusha-search/index.ts",
+   "linhas": 604
+  },
+  {
    "arquivo": "src/components/lux/integrations/EmailAccountsPanel.tsx",
    "linhas": 602
   },
   {
    "arquivo": "src/components/lux/CompaniesView.tsx",
    "linhas": 593
-  },
-  {
-   "arquivo": "supabase/functions/lusha-search/index.ts",
-   "linhas": 578
   },
   {
    "arquivo": "supabase/functions/_shared/hiker-client.ts",

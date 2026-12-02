@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 71,
+ "total": 73,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -220,7 +220,9 @@
     "CLAUDE_MD_BASE"
    ],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {
@@ -704,6 +706,24 @@
    "arquivo": "scripts/sql/check-queue-kind-coverage.sql",
    "descricao": null,
    "linhas": 58,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/levantamento-055-jobs-importados.sql",
+   "descricao": null,
+   "linhas": 94,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/levantamento-057-entregas-webhook.sql",
+   "descricao": null,
+   "linhas": 92,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

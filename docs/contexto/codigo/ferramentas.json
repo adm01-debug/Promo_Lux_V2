@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (782)",
-   "SQL (349)",
-   "Markdown (98)",
+   "TypeScript (790)",
+   "SQL (353)",
+   "Markdown (101)",
    "JSON (40)",
-   "JavaScript (30)",
+   "JavaScript (29)",
    "Shell (22)",
-   "YAML (13)",
+   "YAML (14)",
    "Python (7)"
   ],
   "linguagem_principal": "TypeScript",
@@ -29,7 +29,7 @@
   "estado": [
    "react-query"
   ],
-  "gerenciador_pacotes": "bun",
+  "gerenciador_pacotes": "npm",
   "node": null,
   "python": null,
   "deploy": [
@@ -132,11 +132,11 @@
  },
  "configs": [
   ".github/dependabot.yml",
+  ".husky/commit-msg",
   ".husky/pre-commit",
   ".prettierrc",
   "ai-context.config.json",
   "commitlint.config.cjs",
-  "commitlint.config.js",
   "components.json",
   "eslint.config.js",
   "package.json",
@@ -181,6 +181,26 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/avisar-falha.yml",
+   "nome": "Avisar falha",
+   "gatilhos": [
+    "workflow_call"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "avisar"
+   ],
+   "permissoes": [
+    "contents: read",
+    "issues: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": []
+  },
+  {
    "arquivo": ".github/workflows/ci.yml",
    "nome": "CI Pipeline",
    "gatilhos": [
@@ -197,7 +217,8 @@
     "quality-gate",
     "e2e",
     "security-scan",
-    "db-guards"
+    "db-guards",
+    "avisar-falha"
    ],
    "permissoes": [],
    "scripts_usados": [
@@ -209,15 +230,21 @@
     "scripts/check-no-secret-echo.sh",
     "scripts/check-queue-kind-coverage.sh",
     "scripts/check-security-definer.sh",
+    "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-mcp-bundle.mjs",
     "scripts/ci/check-org-wrapper.mjs",
     "scripts/ci/lint-ratchet.mjs"
    ],
    "npm_scripts": [
     "build",
-    "test"
+    "test",
+    "test:coverage"
    ],
    "secrets": [
+    "E2E_USER_A_EMAIL",
+    "E2E_USER_A_PASSWORD",
+    "E2E_USER_B_EMAIL",
+    "E2E_USER_B_PASSWORD",
     "SUPABASE_DB_URL",
     "VITE_SUPABASE_PROJECT_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -485,6 +512,7 @@
    "arquivo": ".github/workflows/production-smoke.yml",
    "nome": "Production Smoke Test",
    "gatilhos": [
+    "deployment_status",
     "schedule",
     "workflow_dispatch"
    ],
@@ -493,7 +521,8 @@
    ],
    "branches": [],
    "jobs": [
-    "smoke"
+    "smoke",
+    "avisar-falha"
    ],
    "permissoes": [],
    "scripts_usados": [],
@@ -505,6 +534,12 @@
   }
  ],
  "hooks_git": [
+  {
+   "arquivo": ".husky/commit-msg",
+   "comandos": [
+    "npx --no -- commitlint --edit \"$1\""
+   ]
+  },
   {
    "arquivo": ".husky/pre-commit",
    "comandos": [
@@ -650,11 +685,11 @@
    "arquivos_md": 29
   },
   {
-   "pasta": "docs/auditoria-planejado",
-   "arquivos_md": 8
+   "pasta": "docs/qa",
+   "arquivos_md": 11
   },
   {
-   "pasta": "docs/qa",
+   "pasta": "docs/auditoria-planejado",
    "arquivos_md": 8
   },
   {
@@ -762,6 +797,10 @@
    "VITE_SUPABASE_URL"
   ],
   "secrets_em_workflows": [
+   "E2E_USER_A_EMAIL",
+   "E2E_USER_A_PASSWORD",
+   "E2E_USER_B_EMAIL",
+   "E2E_USER_B_PASSWORD",
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_PASSWORD",
    "SUPABASE_DB_URL",
@@ -1060,6 +1099,10 @@
    },
    {
     "host": "example.test",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.test",
     "arquivos": 1
    },
    {

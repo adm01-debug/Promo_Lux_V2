@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 603,
- "arestas": 2006,
+ "nos": 606,
+ "arestas": 2033,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cron-auth.ts",
-   "importado_por": 26
+   "importado_por": 27
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -106,6 +106,10 @@
   },
   {
    "arquivo": "src/lib/resilience/simulator.ts",
+   "importado_por": 16
+  },
+  {
+   "arquivo": "supabase/functions/_shared/cors.ts",
    "importado_por": 16
   },
   {
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/components/ui/sheet.tsx",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "src/hooks/confirm-context.ts",
    "importado_por": 9
   }
  ],

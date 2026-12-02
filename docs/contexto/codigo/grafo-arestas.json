@@ -2634,10 +2634,14 @@
   ],
   "supabase/functions/_shared/apify-gateway.ts": [
    "supabase/functions/_shared/apify-fixtures.ts",
-   "supabase/functions/_shared/fetch-timeout.ts"
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/forma-resposta.ts"
   ],
   "supabase/functions/_shared/apollo-departments.ts": [
    "supabase/functions/_shared/lusha-departments.ts"
+  ],
+  "supabase/functions/_shared/bitrix-client.ts": [
+   "supabase/functions/_shared/forma-resposta.ts"
   ],
   "supabase/functions/_shared/dns-guard.ts": [
    "supabase/functions/_shared/ssrf-guard.ts"
@@ -2664,6 +2668,9 @@
    "supabase/functions/_shared/cookies.ts",
    "supabase/functions/_shared/lusha-departments.ts"
   ],
+  "supabase/functions/_shared/org-function-rate-limit.ts": [
+   "supabase/functions/_shared/api-rate-limit.ts"
+  ],
   "supabase/functions/_shared/places-fallback.ts": [
    "supabase/functions/_shared/gmaps-mapper.ts"
   ],
@@ -2679,7 +2686,8 @@
    "supabase/functions/_shared/tracking-signature.ts"
   ],
   "supabase/functions/ai-agent/index.ts": [
-   "supabase/functions/_shared/fetch-timeout.ts"
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/org-function-rate-limit.ts"
   ],
   "supabase/functions/campaign-dispatch/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
@@ -2690,7 +2698,14 @@
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/cnpj-enrich-worker/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
+  ],
+  "supabase/functions/cnpj-enrich/index.ts": [
+   "supabase/functions/_shared/cors.ts"
+  ],
+  "supabase/functions/cnpj-settings-status/index.ts": [
+   "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/deliverability-check/index.ts": [
    "supabase/functions/_shared/dns-guard.ts"
@@ -2708,8 +2723,13 @@
   "supabase/functions/email-verify/index.ts": [
    "supabase/functions/_shared/dns-guard.ts"
   ],
+  "supabase/functions/export-scrape-job/index.ts": [
+   "supabase/functions/_shared/cors.ts"
+  ],
   "supabase/functions/gmaps-places-search/index.ts": [
-   "supabase/functions/_shared/fetch-timeout.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/org-function-rate-limit.ts"
   ],
   "supabase/functions/gmaps-proxy/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
@@ -2728,16 +2748,23 @@
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/instagram-connection-status/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
+  "supabase/functions/instagram-dlq-replay/index.ts": [
+   "supabase/functions/_shared/cors.ts"
+  ],
   "supabase/functions/instagram-enqueue/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/instagram-config-hash.ts"
   ],
   "supabase/functions/instagram-worker-health/index.ts": [
-   "supabase/functions/_shared/apify-gateway.ts"
+   "supabase/functions/_shared/apify-gateway.ts",
+   "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/instagram-worker/index.ts": [
    "supabase/functions/_shared/apify-fixtures.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/hiker-client.ts"
   ],
@@ -2749,10 +2776,12 @@
    "supabase/functions/_shared/lusha-credit-log.ts"
   ],
   "supabase/functions/lusha-search/index.ts": [
+   "supabase/functions/_shared/api-rate-limit.ts",
    "supabase/functions/_shared/departmentMap.ts"
   ],
   "supabase/functions/mcp-query/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/oracle-enrich-contact/index.ts": [
@@ -2800,9 +2829,11 @@
    "supabase/functions/_shared/company-validation.ts"
   ],
   "supabase/functions/purge-soft-deleted/index.ts": [
-   "supabase/functions/_shared/cron-auth.ts"
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts"
   ],
   "supabase/functions/qa-ingest-run/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/qa-run-key.ts"
   ],
@@ -2845,11 +2876,24 @@
   "supabase/functions/vault-cookie-health/index.ts": [
    "supabase/functions/_shared/cron-auth.ts"
   ],
+  "supabase/functions/web-dlq-replay/index.ts": [
+   "supabase/functions/_shared/cors.ts"
+  ],
+  "supabase/functions/web-scrape-enqueue/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/org-function-rate-limit.ts"
+  ],
   "supabase/functions/web-scrape-extract/index.ts": [
-   "supabase/functions/_shared/fetch-timeout.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/org-function-rate-limit.ts"
+  ],
+  "supabase/functions/web-scrape-status/index.ts": [
+   "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/web-scrape-worker/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/web-scrape/chaos.ts",
    "supabase/functions/_shared/web-scrape/heuristics.ts",
@@ -2866,6 +2910,7 @@
   "supabase/functions/workflow-engine/index.ts": [
    "supabase/functions/_shared/companies-upsert.ts",
    "supabase/functions/_shared/domain/ipc/scoring.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/workflow-phases.ts"
   ]
  }

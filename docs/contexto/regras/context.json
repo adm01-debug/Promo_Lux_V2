@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3688cc5d6275223d8adec9a247411485d6eb0a5",
+  "sha": "ca52f279bb14e8877332b825ac480a240d9755de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 13:11 UTC",
-  "files_total": 1382,
-  "code_files": 1171,
-  "code_lines": 170382
+  "generated_at": "2026-12-02 13:32 UTC",
+  "files_total": 1397,
+  "code_files": 1182,
+  "code_lines": 172127
  },
  "version": "1.3.2",
- "facts_hash": "d53f9a39c85b5a17",
+ "facts_hash": "059e39063ee9e747",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -172,6 +172,11 @@
     ]
    },
    {
+    "file": ".github/workflows/avisar-falha.yml",
+    "name": "Avisar falha",
+    "triggers": []
+   },
+   {
     "file": ".github/workflows/ci.yml",
     "name": "CI Pipeline",
     "triggers": [
@@ -256,14 +261,14 @@
     ]
    }
   ],
-  "package_manager": "bun",
+  "package_manager": "npm",
   "languages": {
-   ".ts": 465,
-   ".sql": 349,
+   ".ts": 473,
+   ".sql": 353,
    ".tsx": 317,
    ".mjs": 28,
    ".py": 7,
-   ".js": 4,
+   ".js": 3,
    ".cjs": 1
   },
   "monorepo_packages": [],
@@ -11820,6 +11825,72 @@
     "comment": "Etapa 152: pedido de eliminacao de conta aberto pelo proprio titular. Nao apaga dado nenhum; abre o prazo de 30 dias e espelha pedidos DSAR de erasure.",
     "origin": "migration"
    },
+   "org_function_rate_limits": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+     },
+     {
+      "name": "function_name",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+     },
+     {
+      "name": "scope_kind",
+      "type": "TEXT NOT NULL CHECK (scope_kind IN ('organization', 'user'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+     },
+     {
+      "name": "scope_id",
+      "type": "UUID NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+     },
+     {
+      "name": "window_start",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT date_trunc('hour', now())",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+     },
+     {
+      "name": "count",
+      "type": "INTEGER NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT org_function_rate_limits_window_key UNIQUE (function_name, scope_kind, scope_id, window_start)"
+    ],
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
+    "comment": "Etapa 232: contador de requisicoes por (funcao, escopo, hora) das edge functions pagas. Escrito e lido so pela service_role.",
+    "origin": "migration"
+   },
    "deal_lost_reason_stats": {
     "columns": [
      {
@@ -16095,6 +16166,16 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "name": "service_role_full_org_function_rate_limits",
+    "table": "org_function_rate_limits",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
    }
   ],
   "triggers": [
@@ -17402,6 +17483,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   },
+   {
+    "name": "trg_org_function_rate_limits_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "org_function_rate_limits",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
    }
   ],
   "functions": {
@@ -20508,7 +20598,7 @@
     "args": "_key_hash TEXT, _table_name TEXT, _limit INTEGER DEFAULT 50, _offset INTEGER DEFAULT 0, _name TEXT DEFAULT NULL, _sector TEXT DEFAULT NULL",
     "returns": "JSON",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql",
+    "src": "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_auth RECORD; v_limit INTEGER := greatest(coalesce(_limit, 50), 1); v_offset INTEGER := greatest(coalesce(_offset, 0), 0); v_where TEXT; v_items JSON; v_total BIGINT; BEGIN PERFORM set_config('TimeZone', 'UTC', true); IF _table_name IS NULL OR _table_name NOT IN ('companies', 'deals', 'stakeholders') THEN RAISE EXCEPTION 'recurso nao permitido na API publica: %', _table_name; END IF; SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN json_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN json_build_object( 'status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at ); END IF; …",
@@ -21177,6 +21267,24 @@
      "Apenas admin da organizacao pode divulgar um incidente na pagina publica de status"
     ],
     "tables": []
+   },
+   "check_org_function_rate_limit": {
+    "args": "_function_name TEXT, _scope_kind TEXT, _scope_id UUID, _limit INTEGER",
+    "returns": "TABLE(\n  allowed BOOLEAN,\n  current_count INTEGER,\n  reset_at TIMESTAMPTZ\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_window TIMESTAMPTZ := date_trunc('hour', now()); v_count INTEGER; BEGIN IF _function_name IS NULL OR _scope_id IS NULL OR _limit IS NULL OR _limit < 1 THEN RAISE EXCEPTION 'check_org_function_rate_limit: argumentos obrigatorios ausentes'; END IF; IF _scope_kind NOT IN ('organization', 'user') THEN RAISE EXCEPTION 'check_org_function_rate_limit: scope_kind invalido: %', _scope_kind; END IF; INSERT INTO public.org_function_rate_limits (function_name, scope_kind, scope_id, window_start, count) VALUES (_function_name, _scope_kind, _scope_id, v_window, 1) ON CONFLICT ON CONSTRAINT org_function_rate_limits_window_key DO UPDATE SET count = public.org_function_rate_limits.count + 1, update …",
+    "raises": [
+     "check_org_function_rate_limit: argumentos obrigatorios ausentes",
+     "check_org_function_rate_limit: scope_kind invalido: %"
+    ],
+    "tables": [
+     "SET",
+     "org_function_rate_limits",
+     "v_count"
+    ]
    },
    "atuar_como": {
     "args": "_uid text",
@@ -25184,6 +25292,8 @@
    "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
    "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
    "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
+   "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
+   "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -25316,7 +25426,8 @@
    "cron_job_esperado": "enabled",
    "oauth_state_nonces": "enabled",
    "org_credit_budgets": "enabled",
-   "account_deletion_requests": "enabled"
+   "account_deletion_requests": "enabled",
+   "org_function_rate_limits": "enabled"
   },
   "grants": [
    {
@@ -31910,6 +32021,54 @@
     "objkind": "function",
     "roles": "anon, authenticated",
     "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_list",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_list",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "org_function_rate_limits",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "org_function_rate_limits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "check_org_function_rate_limit",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_org_function_rate_limit",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
    }
   ],
   "raises": [
@@ -32544,11 +32703,6 @@
     "src": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql"
    },
    {
-    "function": "public_api_list",
-    "msg": "recurso nao permitido na API publica: %",
-    "src": "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql"
-   },
-   {
     "function": "replay_web_dead_letter_batch",
     "msg": "Não autenticado",
     "src": "supabase/migrations/20261126200000_dlq_replay_exige_admin.sql"
@@ -32942,6 +33096,21 @@
     "function": "enforce_incident_public_admin",
     "msg": "Apenas admin da organizacao pode divulgar um incidente na pagina publica de status",
     "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   },
+   {
+    "function": "public_api_list",
+    "msg": "recurso nao permitido na API publica: %",
+    "src": "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql"
+   },
+   {
+    "function": "check_org_function_rate_limit",
+    "msg": "check_org_function_rate_limit: argumentos obrigatorios ausentes",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "function": "check_org_function_rate_limit",
+    "msg": "check_org_function_rate_limit: scope_kind invalido: %",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
    }
   ],
   "seed": [],
@@ -32983,7 +33152,8 @@
    "column:stakeholders.deleted_at": "Etapa 131: preenchido junto com a empresa (gatilho em companies). Nao ha tela de lixeira de contato: ele volta quando a empresa e restaurada.",
    "table:org_credit_budgets": "Etapa 151: teto mensal de credito pago por organizacao e provedor. Sem linha = sem teto.",
    "table:account_deletion_requests": "Etapa 152: pedido de eliminacao de conta aberto pelo proprio titular. Nao apaga dado nenhum; abre o prazo de 30 dias e espelha pedidos DSAR de erasure.",
-   "column:incidents.is_public": "Divulgar este incidente na pagina publica /status. Default false: incidente e "
+   "column:incidents.is_public": "Divulgar este incidente na pagina publica /status. Default false: incidente e ",
+   "table:org_function_rate_limits": "Etapa 232: contador de requisicoes por (funcao, escopo, hora) das edge functions pagas. Escrito e lido so pela service_role."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -34346,9 +34516,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Unauthorized"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -34682,7 +34850,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Redirect 302 com tracking de click — público, sem JWT",
+    "doc": "Redirect 302 com tracking de click — público, sem JWT Etapa 179: esta função fica FORA do formato único de erro de `_shared/erro-resposta.ts`, de propósito. Quem a chama é o navegador do destinatário do e-mail, clicando num link; o corpo da resposta é lido por uma pessoa, não por um programa (`_shar …",
     "errors": [
      "Invalid URL",
      "Invalid recipient",
@@ -36082,8 +36250,8 @@
  "modules": [
   {
    "module": "(raiz)",
-   "files": 9,
-   "lines": 359,
+   "files": 8,
+   "lines": 366,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -36114,7 +36282,6 @@
    "imports_modules": [],
    "file_list": [
     "commitlint.config.cjs",
-    "commitlint.config.js",
     "eslint.config.js",
     "playwright-fixture.ts",
     "playwright.config.ts",
@@ -36211,8 +36378,8 @@
   },
   {
    "module": "scripts",
-   "files": 63,
-   "lines": 18716,
+   "files": 65,
+   "lines": 18902,
    "tables": [
     "a",
     "contacts",
@@ -36352,6 +36519,8 @@
     "scripts/sql/check-dsar-erasure.sql",
     "scripts/sql/check-function-grants.sql",
     "scripts/sql/check-queue-kind-coverage.sql",
+    "scripts/sql/levantamento-055-jobs-importados.sql",
+    "scripts/sql/levantamento-057-entregas-webhook.sql",
     "scripts/sql/medir-limpeza-cron.sql",
     "scripts/sql/medir-tamanho-relacoes.sql",
     "scripts/staged-autofix/run.mjs",
@@ -36416,7 +36585,7 @@
   {
    "module": "src/components",
    "files": 320,
-   "lines": 55613,
+   "lines": 55628,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -36953,7 +37122,7 @@
   {
    "module": "src/lib",
    "files": 74,
-   "lines": 7489,
+   "lines": 7496,
    "tables": [
     "campaigns",
     "companies",
@@ -37210,8 +37379,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 165,
-   "lines": 29476,
+   "files": 173,
+   "lines": 30762,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -37294,10 +37463,13 @@
     "company-domain.ts: normalizeDomain, DomainCandidates, ResolvedDomain, resolveCompanyDomain",
     "company-validation.ts: normalizeCnpj, isValidCnpj, validateCompanyPayload",
     "cookies.ts: ServicoCookie, VaultCookie, CookieVaultUnavailable, CookieNotReady, fetchAllCookies, getCookie",
+    "cors.ts: CorsHeaders, corsHeaders",
     "cron-auth.ts: timingSafeEqual, requestToken, isCronAuthorized",
     "departmentMap.ts: DEPT_MAP, SUGGESTED_DEPARTMENTS_PT, DepartmentResolution, resolveDepartments, findPtLabelForEn",
     "dns-guard.ts: isBlockedLookupDomain, isNullMx, usableMx, isRevokedDkim",
+    "erro-resposta.ts: CABECALHO_CORRELACAO, CorpoErro, OpcoesRespostaErro, novaCorrelacao, detalheParaLog, registrarErroInterno",
     "fetch-timeout.ts: PRAZOS_MS, PRAZO_PADRAO_MS, TempoLimiteExcedidoError, OpcoesFetchComPrazo, rotuloDoDestino, fetchComPrazo",
+    "forma-resposta.ts: RespostaInesperadaError, resumoSeguro, exigirObjeto, exigirLista, exigirTexto, textoOpcional",
     "gmaps-mapper.ts: RawGmapsRow, MappedCompany, mapGmapsRow, parseCsv",
     "hiker-client.ts: HikerErrorClass, HikerError, HikerClientOptions, FetchResult, computeBackoff, HikerClient",
     "instagram-config-hash.ts: InstagramTargetType, ConfigHashInput, normalizeTarget, clampLimit, canonicalizeConfig, computeConfigHash",
@@ -37310,6 +37482,7 @@
     "omkar-gmaps-config.ts: LuxScrapeConfig, OmkarReviewsSort, OmkarTaskInput, OmkarMapResult, normalizeLang, MapOptions",
     "oracle-logger.ts: OracleLoggerInit, LogLevel, LogEntry, OracleLogger",
     "org-credit-budget.ts: OrgCreditBudgetDecision, parseOrgCreditBudgetDecision, OrgCreditBudgetClient, OrgCreditBudgetCheck, checkOrgCreditBudget, budgetRefusalMessage",
+    "org-function-rate-limit.ts: RpcCapableClient, FunctionRateLimitInput, FunctionRateLimitDecision, checkFunctionRateLimit, rateLimitResponseBody",
     "org-membership.ts: getUserOrgIds, isUserOrgMember",
     "phone-br.ts: NormalizedPhone, normalizePhoneBR, formatPhoneBitrix",
     "places-fallback.ts: placeToRow, fetchPlacesResults, checkPlacesApi",
@@ -37317,11 +37490,7 @@
     "retry-classification.ts: isTransientFailure, isRateLimited",
     "rlsTableRegistry.ts: AppEnv, RlsTableSpec, RLS_TABLES, RLS_TABLES_EXEMPT, ENV_EXEMPT_TABLES",
     "safe-update.ts: updateContact",
-    "schemas.ts: ScrapeJobConfigSchema, CreateScrapeJobSchema, ScoringCriteriaSchema, IPCConfigSchema",
-    "scim-core.ts: SCIM_USER_SCHEMA, SCIM_LIST_SCHEMA, MemberRow, AuthUserInfo, normalizeScimPath, parseUserNameFilter",
-    "scrape-results-save.ts: IPCCriteriaEntrada, SaveScrapeResultsOptions, SaveScrapeResultsOutcome, loadIpcCriteria, saveScrapeResults",
-    "ssrf-guard.ts: isPrivateOrReservedIPv4, isPrivateOrReservedIPv6, isDisallowedHostLiteral, UrlSafetyVerdict, checkUrlSyncPart, assertSafeOutboundUrl",
-    "tracing.ts: generateTraceId, generateSpanId, getTraceparent, createTraceparent, parseTraceparent"
+    "schemas.ts: ScrapeJobConfigSchema, CreateScrapeJobSchema, ScoringCriteriaSchema, IPCConfigSchema"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -37356,10 +37525,13 @@
     "supabase/functions/_shared/company-domain.ts",
     "supabase/functions/_shared/company-validation.ts",
     "supabase/functions/_shared/cookies.ts",
+    "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/cron-auth.ts",
     "supabase/functions/_shared/departmentMap.ts",
     "supabase/functions/_shared/dns-guard.ts",
+    "supabase/functions/_shared/erro-resposta.ts",
     "supabase/functions/_shared/fetch-timeout.ts",
+    "supabase/functions/_shared/forma-resposta.ts",
     "supabase/functions/_shared/gmaps-mapper.ts",
     "supabase/functions/_shared/hiker-client.ts",
     "supabase/functions/_shared/instagram-config-hash.ts",
@@ -37372,6 +37544,7 @@
     "supabase/functions/_shared/omkar-gmaps-config.ts",
     "supabase/functions/_shared/oracle-logger.ts",
     "supabase/functions/_shared/org-credit-budget.ts",
+    "supabase/functions/_shared/org-function-rate-limit.ts",
     "supabase/functions/_shared/org-membership.ts",
     "supabase/functions/_shared/phone-br.ts",
     "supabase/functions/_shared/places-fallback.ts",
@@ -37397,9 +37570,12 @@
     "supabase/functions/_shared/__tests__/chaos.test.ts",
     "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
     "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "supabase/functions/_shared/__tests__/cors.test.ts",
     "supabase/functions/_shared/__tests__/cron-auth.test.ts",
     "supabase/functions/_shared/__tests__/dns-guard.test.ts",
+    "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
     "supabase/functions/_shared/__tests__/fetch-timeout.test.ts",
+    "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
     "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts",
     "supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts",
     "supabase/functions/_shared/__tests__/hiker-normalize-extra.test.ts",
@@ -37412,23 +37588,16 @@
     "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
     "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
     "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+    "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
     "supabase/functions/_shared/__tests__/phone-br.test.ts",
     "supabase/functions/_shared/__tests__/places-fallback.test.ts",
-    "supabase/functions/_shared/__tests__/qa-run-key.test.ts",
-    "supabase/functions/_shared/__tests__/scim-core.test.ts",
-    "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
-    "supabase/functions/_shared/__tests__/ssrf-guard.test.ts",
-    "supabase/functions/_shared/__tests__/tracking-links.test.ts",
-    "supabase/functions/_shared/__tests__/tracking-signature.test.ts",
-    "supabase/functions/_shared/__tests__/web-scrape.test.ts",
-    "supabase/functions/_shared/__tests__/webhook-backoff.test.ts",
-    "supabase/functions/_shared/__tests__/workflow-phases.test.ts"
+    "supabase/functions/_shared/__tests__/qa-run-key.test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 339,
-   "lines": 27010,
+   "files": 341,
+   "lines": 27254,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -40517,6 +40686,9 @@
    "check_org_credit_budget": [
     "supabase/functions/_shared/org-credit-budget.ts"
    ],
+   "check_org_function_rate_limit": [
+    "supabase/functions/_shared/org-function-rate-limit.ts"
+   ],
    "claim_instagram_job": [
     "supabase/functions/instagram-worker/index.ts"
    ],
@@ -41273,6 +41445,7 @@
    "oracle_rate_limits",
    "oracle_v2_health",
    "org_credit_budgets",
+   "org_function_rate_limits",
    "org_retry_policies",
    "pii_redaction_rules",
    "sales_goal_progress",
@@ -43410,6 +43583,10 @@
    },
    {
     "file": "supabase/functions/_shared/bitrix-client.ts",
+    "msg": "${method}: ${err.message}"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix-client.ts",
     "msg": "${method}: HTTP ${res.status} — ${text.slice(0, 180)}"
    },
    {
@@ -43431,6 +43608,10 @@
    {
     "file": "supabase/functions/_shared/cookies.ts",
     "msg": "vault HTTP ${res.status}: ${body.slice(0, 200)}"
+   },
+   {
+    "file": "supabase/functions/_shared/erro-resposta.ts",
+    "msg": "respostaDeErro exige status >= 400; recebeu ${opcoes.status}"
    },
    {
     "file": "supabase/functions/_shared/fetch-timeout.ts",
@@ -43575,10 +43756,6 @@
    {
     "file": "supabase/functions/prune-job-exports/index.ts",
     "msg": "job_exports: ${leituraErro.message}"
-   },
-   {
-    "file": "supabase/functions/purge-soft-deleted/index.ts",
-    "msg": "Unauthorized"
    },
    {
     "file": "supabase/functions/retry-policy-tuner/index.ts",
@@ -43791,6 +43968,14 @@
    {
     "file": "playwright-fixture.ts",
     "text": "* O axe deve enxergar a página já assentada: no primeiro instante após o modo"
+   },
+   {
+    "file": "vitest.config.ts",
+    "text": "Etapa 283 do docs/qa/04-PLANO.md (achado G2-2). O limite declarado era"
+   },
+   {
+    "file": "vitest.config.ts",
+    "text": "portao vermelho no primeiro push. Entao o limite virou catraca no piso"
    },
    {
     "file": "src/App.tsx",
@@ -44362,6 +44547,10 @@
    },
    {
     "file": "supabase/functions/_shared/apify-gateway.ts",
+    "text": "* Antes era `payload.data as ApifyRun`: conversão de tipo, não validação. Se o"
+   },
+   {
+    "file": "supabase/functions/_shared/apify-gateway.ts",
     "text": "In mock mode dispatches by actorId → static fixture. `limit` is honored."
    },
    {
@@ -44433,6 +44622,10 @@
     "text": "* true quando o domínio NÃO pode ser consultado (interno, reservado ou IP literal). */"
    },
    {
+    "file": "supabase/functions/_shared/erro-resposta.ts",
+    "text": "Vai **somente** para o log, junto da correlação. Nunca para o corpo."
+   },
+   {
     "file": "supabase/functions/_shared/fetch-timeout.ts",
     "text": "Tempo-limite para chamadas a serviços externos (etapas 181–190 de"
    },
@@ -44467,6 +44660,10 @@
    {
     "file": "supabase/functions/_shared/fetch-timeout.ts",
     "text": "`estourouPrazo` é a prova de que o aborto veio do nosso prazo, e não de"
+   },
+   {
+    "file": "supabase/functions/_shared/forma-resposta.ts",
+    "text": "`json.result as T` são **conversão de tipo**, não validação — o TypeScript"
    },
    {
     "file": "supabase/functions/_shared/gmaps-mapper.ts",
@@ -44541,6 +44738,14 @@
     "text": "* Créditos que a chamada deve consumir. Default 1. */"
    },
    {
+    "file": "supabase/functions/_shared/org-function-rate-limit.ts",
+    "text": "* `_shared/api-rate-limit.ts` resolve o caso da API publica, onde a contagem"
+   },
+   {
+    "file": "supabase/functions/_shared/org-function-rate-limit.ts",
+    "text": "* Regra de falha, igual a da etapa 038: FECHADO. Sem decisao da RPC a chamada"
+   },
+   {
     "file": "supabase/functions/_shared/retry-classification.ts",
     "text": "* A regra ? a mesma usada pelo worker de raspagem: erro de rede/timeout e"
    },
@@ -44563,6 +44768,10 @@
    {
     "file": "supabase/functions/_shared/rlsTableRegistry.ts",
     "text": "* Ambientes nos quais esta tabela ainda não existe ou deve ser ignorada no teste de isolamento."
+   },
+   {
+    "file": "supabase/functions/_shared/scrape-results-save.ts",
+    "text": "empresa raspada e gravada com `organization_id`, e o banco garante no maximo"
    },
    {
     "file": "supabase/functions/_shared/ssrf-guard.ts",
@@ -44786,7 +44995,7 @@
    },
    {
     "file": "supabase/functions/lusha-cookie-health/index.ts",
-    "text": "500, nao 200: a falha nao pode chegar como sucesso a quem monitora."
+    "text": "500, nao 200: a falha nao pode chegar como sucesso a quem monitora"
    },
    {
     "file": "supabase/functions/lusha-decision-makers/index.ts",
@@ -44821,6 +45030,10 @@
     "text": "Desistir por prazo não garante que a Lusha não cobrou: a tentativa é"
    },
    {
+    "file": "supabase/functions/lusha-search/index.ts",
+    "text": "`_shared/api-rate-limit.ts` (mesma regra da etapa 038) cobre o soluco"
+   },
+   {
     "file": "supabase/functions/mcp-query/index.ts",
     "text": "* Somente leitura: so passa comando iniciado por SELECT / WITH ... SELECT /"
    },
@@ -44831,6 +45044,10 @@
    {
     "file": "supabase/functions/mcp-query/index.ts",
     "text": "Auth: apenas leitura do proprio usuario; a familia /admin/ do GoTrue"
+   },
+   {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "text": "Etapa 180: a mensagem do tempo-limite carrega o host do destino; ela"
    },
    {
     "file": "supabase/functions/mcp-query/index.ts",
@@ -44919,6 +45136,10 @@
    {
     "file": "supabase/functions/public-api/index.ts",
     "text": "Rate limit server-side por API key (janela fixa de 1h, RPC atômica)"
+   },
+   {
+    "file": "supabase/functions/public-api/index.ts",
+    "text": "pessoa. Filtrar por `user_id` mostrava ao integrador apenas o que o"
    },
    {
     "file": "supabase/functions/qa-ingest-run/index.ts",
@@ -50788,6 +51009,51 @@
     "rule": "CONSTRAINT account_deletion_requests_email_chk CHECK (position('@' in subject_email) > 1)"
    },
    {
+    "table": "org_function_rate_limits",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "org_function_rate_limits",
+    "column": "function_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "org_function_rate_limits",
+    "column": "scope_kind",
+    "rule": "obrigatório; CHECK scope_kind IN ('organization', 'user')"
+   },
+   {
+    "table": "org_function_rate_limits",
+    "column": "scope_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "org_function_rate_limits",
+    "column": "window_start",
+    "rule": "default date_trunc('hour'"
+   },
+   {
+    "table": "org_function_rate_limits",
+    "column": "count",
+    "rule": "default 0"
+   },
+   {
+    "table": "org_function_rate_limits",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "org_function_rate_limits",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "org_function_rate_limits",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT org_function_rate_limits_window_key UNIQUE (function_name, scope_kind, scope_id, window_start)"
+   },
+   {
     "table": "org_leaderboard",
     "column": "activities",
     "rule": "obrigatório"
@@ -51295,6 +51561,11 @@
     "value": "3000"
    },
    {
+    "file": "supabase/functions/_shared/erro-resposta.ts",
+    "name": "CABECALHO_CORRELACAO",
+    "value": "\"x-correlation-id\""
+   },
+   {
     "file": "supabase/functions/_shared/fetch-timeout.ts",
     "name": "PRAZO_PADRAO_MS",
     "value": "20"
@@ -51360,6 +51631,11 @@
     "value": "50"
    },
    {
+    "file": "supabase/functions/ai-agent/index.ts",
+    "name": "LIMITE_POR_HORA",
+    "value": "120"
+   },
+   {
     "file": "supabase/functions/auth-rate-limit/index.ts",
     "name": "MAX_ATTEMPTS",
     "value": "5"
@@ -51416,6 +51692,11 @@
    },
    {
     "file": "supabase/functions/gmaps-places-search/index.ts",
+    "name": "LIMITE_POR_HORA",
+    "value": "240"
+   },
+   {
+    "file": "supabase/functions/gmaps-places-search/index.ts",
     "name": "GATEWAY",
     "value": "\"https://connector-gateway.lovable.dev/google_maps\""
    },
@@ -51443,6 +51724,11 @@
     "file": "supabase/functions/lusha-reveal/index.ts",
     "name": "REVEAL_RATE_LIMIT_PER_HOUR",
     "value": "50"
+   },
+   {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "name": "ESCOPO",
+    "value": "\"mcp-query\""
    },
    {
     "file": "supabase/functions/org-violation-alerts/index.ts",
@@ -51505,6 +51791,11 @@
     "value": "600"
    },
    {
+    "file": "supabase/functions/purge-soft-deleted/index.ts",
+    "name": "ESCOPO",
+    "value": "\"purge-soft-deleted\""
+   },
+   {
     "file": "supabase/functions/scim/index.ts",
     "name": "SCIM_ERROR_SCHEMA",
     "value": "\"urn:ietf:params:scim:api:messages:2.0:Error\""
@@ -51548,6 +51839,16 @@
     "file": "supabase/functions/track-click/index.ts",
     "name": "CLICK_THROTTLE_MS",
     "value": "60"
+   },
+   {
+    "file": "supabase/functions/web-scrape-enqueue/index.ts",
+    "name": "LIMITE_POR_HORA",
+    "value": "300"
+   },
+   {
+    "file": "supabase/functions/web-scrape-extract/index.ts",
+    "name": "LIMITE_POR_HORA",
+    "value": "120"
    },
    {
     "file": "supabase/functions/web-scrape-worker/index.ts",
@@ -52811,6 +53112,12 @@
     "field": "status",
     "value": "healthy",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
+    "field": "status",
+    "value": "string",
+    "kind": "compara"
    },
    {
     "file": "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
@@ -55305,6 +55612,12 @@
    {
     "file": "supabase/functions/lusha-cookie-health/index.ts",
     "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/lusha-cookie-health/index.ts",
+    "field": "status",
     "value": "expired",
     "kind": "escreve"
    },
@@ -57015,6 +57328,12 @@
     "body": "const result = scrapeJobSchema.safeParse(data); if (result.success) return { success: true as const, data: result.data }; const errors: Record<string, string> = {}; for (const issue of result.error.issues) { const key = issue.path[0]; if (typeof key === \"string\" && !errors[key]) errors[key] = issue.message; } return { success: false as const, errors };"
    },
    {
+    "file": "supabase/functions/_shared/apify-gateway.ts",
+    "name": "validarApifyRun",
+    "params": "bruto: unknown, operacao: string",
+    "body": "const envelope = exigirObjeto(bruto, \"apify-gateway\", operacao); const run = exigirObjeto(envelope.data, \"apify-gateway\", `${operacao}.data`); return { id: exigirTexto(run, \"id\", \"apify-gateway\", operacao), actId: exigirTexto(run, \"actId\", \"apify-gateway\", operacao), status: exigirUmDe(run, \"status\", APIFY_STATUS, \"apify-gateway\", operacao), defaultDatasetId: exigirTexto(run, \"defaultDatasetId\", \"apify-gateway\", operacao), startedAt: exigirTexto(run, \"startedAt\", \"apify-gateway\", operacao), fini …"
+   },
+   {
     "file": "supabase/functions/_shared/circuit-breaker.ts",
     "name": "invalidateClosedCache",
     "params": "serviceName: string",
@@ -57595,9 +57914,29 @@
    {
     "file": "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
     "line": "where status in ('failed','dead') and created_at >= now() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
+    "line": "AND window_start < v_window - interval '7 days';"
+   },
+   {
+    "file": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
+    "line": "RETURN QUERY SELECT (v_count <= _limit)::boolean, v_count, (v_window + interval '1 hour');"
    }
   ],
   "percents": [
+   {
+    "file": "vitest.config.ts",
+    "line": "// --coverage). Medido em 2026-12-02 na main: statements 57.45%,"
+   },
+   {
+    "file": "vitest.config.ts",
+    "line": "// 70% em tudo e NUNCA era cobrado: o CI rodava `npm run test` (sem"
+   },
+   {
+    "file": "vitest.config.ts",
+    "line": "// branches 47.27%, functions 48%, lines 60.43% — ligar 70% deixaria o"
+   },
    {
     "file": "src/components/lux/ActivityFeed.tsx",
     "line": "transition={{ delay: i * 0.07 + 0.1, type: \"spring\" as const, stiffness: 400, damping: 15 }}"
@@ -63205,6 +63544,26 @@
     "name": "recusa name vazio mas aceita PATCH sem name"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/cors.test.ts",
+    "name": "corsHeaders"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cors.test.ts",
+    "name": "tem as três chaves que as funções espalham na resposta"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cors.test.ts",
+    "name": "libera todo cabeçalho que o cliente Supabase manda"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cors.test.ts",
+    "name": "libera os métodos que o cliente Supabase usa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cors.test.ts",
+    "name": "mantém a origem curinga que estava em uso"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/cron-auth.test.ts",
     "name": "timingSafeEqual"
    },
@@ -63301,6 +63660,70 @@
     "name": "sem p= não é tratada como revogada"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "respostaDeErro — formato único (etapa 179)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "devolve sempre error + code + correlation_id"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "preserva os cabeçalhos de CORS que a função passou"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "repete a correlação no cabeçalho, para rastrear sem ler o corpo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "reaproveita a correlação já emitida pela função"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "recusa status de sucesso — erro com 2xx é o defeito das etapas 191/192"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "respostaDeErro — detalhe interno não vaza (etapa 180)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "manda o detalhe para o log e NÃO para o corpo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "não leva o host do fornecedor no corpo quando o detalhe é uma exceção"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "auxiliares"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "detalheParaLog resume Error, texto, objeto e vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "detalheParaLog trunca em 500 caracteres — log é cobrado por volume"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "detalheParaLog sobrevive a objeto circular"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "registrarErroInterno omite detail quando não há detalhe"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "novaCorrelacao gera identificadores distintos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+    "name": "corpoDeErro monta o corpo sem Response"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/fetch-timeout.test.ts",
     "name": "fetchComPrazo"
    },
@@ -63331,6 +63754,82 @@
    {
     "file": "supabase/functions/_shared/__tests__/fetch-timeout.test.ts",
     "name": "todos os prazos nomeados são positivos e o padrão existe"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "resumoSeguro — só tipo e chaves, nunca valores"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "não expõe valores do fornecedor"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "descreve lista, nulo e primitivo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "corta a lista de chaves longa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "exigirObjeto / exigirLista"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "passa o objeto adiante"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "falha explicitamente com nulo, lista ou primitivo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "exigirLista recusa objeto de erro no lugar da lista"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "a mensagem identifica fornecedor, operação e o que veio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "exigirTexto / textoOpcional"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "aceita texto preenchido"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "recusa ausente, vazio e não-texto — o caso do "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "textoOpcional devolve null em vez de falhar"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "exigirUmDe"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "aceita valor conhecido"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "para o fluxo num estado novo do fornecedor"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "exigirPrimeiroPresente"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "aceita qualquer uma das grafias do identificador"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+    "name": "falha quando nenhuma vem — em vez de seguir com nulo pelo caminho pago"
    },
    {
     "file": "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts",
@@ -64111,6 +64610,50 @@
    {
     "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
     "name": "503 com texto de verificação indisponível quando o portão não respondeu"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+    "name": "checkFunctionRateLimit"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+    "name": "libera (null) quando a RPC devolve allowed=true"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+    "name": "recusa com 429 quando o teto foi atingido"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+    "name": "usa escopo de usuario quando nao ha organizacao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+    "name": "falha FECHADO (503) quando a RPC devolve erro"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+    "name": "falha FECHADO quando a resposta nao tem decisao booleana"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+    "name": "falha FECHADO quando nao ha escopo nenhum"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+    "name": "tolera um soluco quando houve contagem bem-sucedida nos ultimos 60 s"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+    "name": "rateLimitResponseBody"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+    "name": "diz o teto e a janela no 429"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+    "name": "nao promete contagem no 503"
    },
    {
     "file": "supabase/functions/_shared/__tests__/phone-br.test.ts",
@@ -68846,6 +69389,16 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql"
+   },
+   {
+    "name": "service_role_full_org_function_rate_limits",
+    "table": "org_function_rate_limits",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
    }
   ],
   "db_triggers": [
@@ -70153,6 +70706,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   },
+   {
+    "name": "trg_org_function_rate_limits_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "org_function_rate_limits",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
    }
   ],
   "db_functions": {
@@ -73259,7 +73821,7 @@
     "args": "_key_hash TEXT, _table_name TEXT, _limit INTEGER DEFAULT 50, _offset INTEGER DEFAULT 0, _name TEXT DEFAULT NULL, _sector TEXT DEFAULT NULL",
     "returns": "JSON",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql",
+    "src": "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_auth RECORD; v_limit INTEGER := greatest(coalesce(_limit, 50), 1); v_offset INTEGER := greatest(coalesce(_offset, 0), 0); v_where TEXT; v_items JSON; v_total BIGINT; BEGIN PERFORM set_config('TimeZone', 'UTC', true); IF _table_name IS NULL OR _table_name NOT IN ('companies', 'deals', 'stakeholders') THEN RAISE EXCEPTION 'recurso nao permitido na API publica: %', _table_name; END IF; SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN json_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN json_build_object( 'status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at ); END IF; …",
@@ -73928,6 +74490,24 @@
      "Apenas admin da organizacao pode divulgar um incidente na pagina publica de status"
     ],
     "tables": []
+   },
+   "check_org_function_rate_limit": {
+    "args": "_function_name TEXT, _scope_kind TEXT, _scope_id UUID, _limit INTEGER",
+    "returns": "TABLE(\n  allowed BOOLEAN,\n  current_count INTEGER,\n  reset_at TIMESTAMPTZ\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_window TIMESTAMPTZ := date_trunc('hour', now()); v_count INTEGER; BEGIN IF _function_name IS NULL OR _scope_id IS NULL OR _limit IS NULL OR _limit < 1 THEN RAISE EXCEPTION 'check_org_function_rate_limit: argumentos obrigatorios ausentes'; END IF; IF _scope_kind NOT IN ('organization', 'user') THEN RAISE EXCEPTION 'check_org_function_rate_limit: scope_kind invalido: %', _scope_kind; END IF; INSERT INTO public.org_function_rate_limits (function_name, scope_kind, scope_id, window_start, count) VALUES (_function_name, _scope_kind, _scope_id, v_window, 1) ON CONFLICT ON CONSTRAINT org_function_rate_limits_window_key DO UPDATE SET count = public.org_function_rate_limits.count + 1, update …",
+    "raises": [
+     "check_org_function_rate_limit: argumentos obrigatorios ausentes",
+     "check_org_function_rate_limit: scope_kind invalido: %"
+    ],
+    "tables": [
+     "SET",
+     "org_function_rate_limits",
+     "v_count"
+    ]
    },
    "atuar_como": {
     "args": "_uid text",
@@ -74663,11 +75243,6 @@
     "src": "supabase/migrations/20261126050000_contagem_atomica_de_login.sql"
    },
    {
-    "function": "public_api_list",
-    "msg": "recurso nao permitido na API publica: %",
-    "src": "supabase/migrations/20261126130000_api_publica_sem_exclusao_fisica.sql"
-   },
-   {
     "function": "replay_web_dead_letter_batch",
     "msg": "Não autenticado",
     "src": "supabase/migrations/20261126200000_dlq_replay_exige_admin.sql"
@@ -75061,6 +75636,21 @@
     "function": "enforce_incident_public_admin",
     "msg": "Apenas admin da organizacao pode divulgar um incidente na pagina publica de status",
     "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   },
+   {
+    "function": "public_api_list",
+    "msg": "recurso nao permitido na API publica: %",
+    "src": "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql"
+   },
+   {
+    "function": "check_org_function_rate_limit",
+    "msg": "check_org_function_rate_limit: argumentos obrigatorios ausentes",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "function": "check_org_function_rate_limit",
+    "msg": "check_org_function_rate_limit: scope_kind invalido: %",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
    }
   ],
   "db_generated": [],
@@ -76335,6 +76925,9 @@
       "escreve:supabase/functions/_shared/places-fallback.ts",
       "escreve:supabase/functions/health/index.ts",
       "escreve:supabase/functions/lusha-cookie-health/index.ts"
+     ],
+     "string": [
+      "compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx"
      ],
      "unknown": [
       "compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx",
@@ -78105,6 +78698,21 @@
      "service_role: true"
     ]
    },
+   "org_function_rate_limits": {
+    "rls": "enabled",
+    "SELECT": [
+     "service_role: true"
+    ],
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
+    ]
+   },
    "org_integrations": {
     "rls": "enabled",
     "SELECT": [
@@ -79158,7 +79766,9 @@
    "supabase/migrations/20261202081000_has_permission_matriz_no_banco.sql",
    "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
    "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
-   "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
+   "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
+   "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -79195,6 +79805,7 @@
    "check_auth_rate_limit",
    "check_oracle_rate_limit",
    "check_org_credit_budget",
+   "check_org_function_rate_limit",
    "claim_instagram_job",
    "claim_instagram_tasks",
    "claim_scrape_tasks",
@@ -85983,6 +86594,54 @@
     "objkind": "function",
     "roles": "anon, authenticated",
     "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_list",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_list",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "org_function_rate_limits",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "org_function_rate_limits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "check_org_function_rate_limit",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_org_function_rate_limit",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
    }
   ],
   "guards": [
@@ -86190,9 +86849,10 @@
    "qa_ingest_tokens",
    "cron_http_archive",
    "cron_job_esperado",
-   "account_deletion_requests"
+   "account_deletion_requests",
+   "org_function_rate_limits"
   ],
-  "tenant_cov": 0.71,
+  "tenant_cov": 0.7,
   "soft_delete": [
    [
     "companies",
@@ -86691,6 +87351,10 @@
     "created_at",
     "updated_at"
    ],
+   "org_function_rate_limits": [
+    "created_at",
+    "updated_at"
+   ],
    "deal_lost_reason_stats": [],
    "org_leaderboard": [],
    "sales_goal_progress": [],
@@ -87117,6 +87781,13 @@
     "where": [
      "compara:src/components/lux/StakeholderFinderView.tsx",
      "compara:supabase/functions/oracle-enrich-contact/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `string` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx"
     ]
    },
    {
@@ -87625,6 +88296,11 @@
     "where": []
    },
    {
+    "kind": "tenant",
+    "msg": "`org_function_rate_limits` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto)",
+    "where": []
+   },
+   {
     "kind": "edge",
     "msg": "edge function `dashboard-edge` invocada mas não existe em supabase/functions/",
     "where": [
@@ -87873,7 +88549,7 @@
    "`robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_run_events.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "120/134 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
+   "120/135 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -87882,10 +88558,6 @@
  "code_files": {
   "commitlint.config.cjs": {
    "path": "commitlint.config.cjs",
-   "lines": 2
-  },
-  "commitlint.config.js": {
-   "path": "commitlint.config.js",
    "lines": 2
   },
   "eslint.config.js": {
@@ -87938,9 +88610,18 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 75,
+   "lines": 84,
    "exports": [
     "default defineConfig"
+   ],
+   "rule_comments": [
+    "Etapa 283 do docs/qa/04-PLANO.md (achado G2-2). O limite declarado era",
+    "portao vermelho no primeiro push. Entao o limite virou catraca no piso"
+   ],
+   "percents": [
+    "// --coverage). Medido em 2026-12-02 na main: statements 57.45%,",
+    "// 70% em tudo e NUNCA era cobrado: o CI rodava `npm run test` (sem",
+    "// branches 47.27%, functions 48%, lines 60.43% — ligar 70% deixaria o"
    ]
   },
   "docs/openapi.ts": {
@@ -89852,6 +90533,22 @@
     "WHERE created_at >= now() - interval '24 hours' AND queue_kind IS NULL;",
     "WHERE triggered_at >= now() - interval '24 hours' AND queue_kind IS NULL;",
     "WHERE updated_at >= now() - interval '24 hours' AND queue_kind IS NULL;"
+   ]
+  },
+  "scripts/sql/levantamento-055-jobs-importados.sql": {
+   "path": "scripts/sql/levantamento-055-jobs-importados.sql",
+   "lines": 94
+  },
+  "scripts/sql/levantamento-057-entregas-webhook.sql": {
+   "path": "scripts/sql/levantamento-057-entregas-webhook.sql",
+   "lines": 92,
+   "temporal": [
+    "WHEN d.created_at >= now() - interval '24 hours' THEN '1. ate 24h'",
+    "WHEN d.created_at >= now() - interval '30 days' THEN '3. 7-30 dias'",
+    "WHEN d.created_at >= now() - interval '7 days' THEN '2. 1-7 dias'",
+    "WHEN d.created_at >= now() - interval '90 days' THEN '4. 30-90 dias'",
+    "count(*) FILTER (WHERE d.created_at < now() - interval '30 days')AS mais_velhas_que_30_dias,",
+    "count(*) FILTER (WHERE d.created_at < now() - interval '7 days') AS mais_velhas_que_7_dias,"
    ]
   },
   "scripts/sql/medir-limpeza-cron.sql": {
@@ -94239,7 +94936,7 @@
   },
   "src/components/lux/lusha/LushaCookieHealthBanner.tsx": {
    "path": "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
-   "lines": 80,
+   "lines": 95,
    "exports": [
     "function LushaCookieHealthBanner",
     "const LushaCookieHealthOk"
@@ -94249,6 +94946,11 @@
      "field": "status",
      "value": "healthy",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "string",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -102912,7 +103614,7 @@
   },
   "src/lib/demoViews.ts": {
    "path": "src/lib/demoViews.ts",
-   "lines": 33,
+   "lines": 40,
    "exports": [
     "const DEMO_UNSUPPORTED_VIEWS",
     "const shouldShowDemoNotice"
@@ -105038,7 +105740,7 @@
   },
   "supabase/functions/_shared/apify-gateway.ts": {
    "path": "supabase/functions/_shared/apify-gateway.ts",
-   "lines": 386,
+   "lines": 429,
    "exports": [
     "type FaultKind",
     "interface FaultSpec",
@@ -105128,9 +105830,17 @@
    ],
    "rule_comments": [
     "- \"actor_run_failed\"  → startActorRun retorna run FAILED (worker deve reagir)",
+    "* Antes era `payload.data as ApifyRun`: conversão de tipo, não validação. Se o",
     "In mock mode dispatches by actorId → static fixture. `limit` is honored."
    ],
-   "doc": "Apify Gateway wrapper with dev-mode mocking. Set `APIFY_MOCK_MODE=true` in Edge Function secrets to bypass the real connector-gateway and return deterministic fixtures. This lets the Instagram worker + queue + DLQ + UI be validated end-to-end without an active Apify connection. Real mode: routes thr …"
+   "doc": "Apify Gateway wrapper with dev-mode mocking. Set `APIFY_MOCK_MODE=true` in Edge Function secrets to bypass the real connector-gateway and return deterministic fixtures. This lets the Instagram worker + queue + DLQ + UI be validated end-to-end without an active Apify connection. Real mode: routes thr …",
+   "calc_fns": [
+    {
+     "name": "validarApifyRun",
+     "params": "bruto: unknown, operacao: string",
+     "body": "const envelope = exigirObjeto(bruto, \"apify-gateway\", operacao); const run = exigirObjeto(envelope.data, \"apify-gateway\", `${operacao}.data`); return { id: exigirTexto(run, \"id\", \"apify-gateway\", operacao), actId: exigirTexto(run, \"actId\", \"apify-gateway\", operacao), status: exigirUmDe(run, \"status\", APIFY_STATUS, \"apify-gateway\", operacao), defaultDatasetId: exigirTexto(run, \"defaultDatasetId\", \"apify-gateway\", operacao), startedAt: exigirTexto(run, \"startedAt\", \"apify-gateway\", operacao), fini …"
+    }
+   ]
   },
   "supabase/functions/_shared/apollo-cache.ts": {
    "path": "supabase/functions/_shared/apollo-cache.ts",
@@ -105260,7 +105970,7 @@
   },
   "supabase/functions/_shared/bitrix-client.ts": {
    "path": "supabase/functions/_shared/bitrix-client.ts",
-   "lines": 241,
+   "lines": 265,
    "exports": [
     "const BITRIX_ENTITY_TYPE_ID",
     "const BITRIX_CATEGORY_ID",
@@ -105284,6 +105994,7 @@
    ],
    "errors": [
     "${method}: ${code} — ${desc}",
+    "${method}: ${err.message}",
     "${method}: HTTP ${res.status} — ${text.slice(0, 180)}",
     "${method}: resposta não-JSON (${res.status}): ${text.slice(0, 180)}",
     "BITRIX_WEBHOOK_BASE ausente nos secrets",
@@ -105535,6 +106246,15 @@
     "const jitter = base * 0.3 * (Math.random() * 2 - 1);"
    ]
   },
+  "supabase/functions/_shared/cors.ts": {
+   "path": "supabase/functions/_shared/cors.ts",
+   "lines": 64,
+   "exports": [
+    "type CorsHeaders",
+    "const corsHeaders"
+   ],
+   "doc": "Cabeçalho de origem das edge functions (etapa 178 de docs/qa/04-PLANO.md, achado G23-4). Problema que este módulo resolve: 16 funções importavam `corsHeaders` de `npm:@supabase/supabase-js@2/cors` — um subcaminho **não essencial** da biblioteca, preso só na linha principal (`@2`). Qualquer publicaçã …"
+  },
   "supabase/functions/_shared/cron-auth.ts": {
    "path": "supabase/functions/_shared/cron-auth.ts",
    "lines": 46,
@@ -105585,6 +106305,33 @@
    ],
    "doc": "============================================================================ _shared/dns-guard.ts Regras PURAS (sem rede) para funções que só consultam DNS de um domínio informado pelo usuário (deliverability-check, email-verify). Essas funções nunca abrem conexão com o alvo, então o risco é virar o …"
   },
+  "supabase/functions/_shared/erro-resposta.ts": {
+   "path": "supabase/functions/_shared/erro-resposta.ts",
+   "lines": 151,
+   "exports": [
+    "const CABECALHO_CORRELACAO",
+    "interface CorpoErro",
+    "interface OpcoesRespostaErro",
+    "function novaCorrelacao",
+    "function detalheParaLog",
+    "function registrarErroInterno",
+    "function corpoDeErro",
+    "function respostaDeErro"
+   ],
+   "errors": [
+    "respostaDeErro exige status >= 400; recebeu ${opcoes.status}"
+   ],
+   "params": [
+    {
+     "name": "CABECALHO_CORRELACAO",
+     "value": "\"x-correlation-id\""
+    }
+   ],
+   "rule_comments": [
+    "Vai **somente** para o log, junto da correlação. Nunca para o corpo."
+   ],
+   "doc": "Formato único das respostas de erro das edge functions (etapas 179 e 180 de docs/qa/04-PLANO.md, achados G22-7 e G22-6). Problema que este módulo resolve: 179 — três contratos de erro conviviam: `{error}` (24 funções), `{ok,error}` (15) e texto puro. Quem integra precisava tratar os três, e a tela n …"
+  },
   "supabase/functions/_shared/fetch-timeout.ts": {
    "path": "supabase/functions/_shared/fetch-timeout.ts",
    "lines": 126,
@@ -105617,6 +106364,24 @@
     "`estourouPrazo` é a prova de que o aborto veio do nosso prazo, e não de"
    ],
    "doc": "Tempo-limite para chamadas a serviços externos (etapas 181–190 de docs/qa/04-PLANO.md, achado G18-1). Problema que este módulo resolve: `fetch` sem `signal` espera indefinidamente. Quando o fornecedor fica lento, a edge function trava até o limite da plataforma, o ciclo seguinte do cron se sobrepõe …"
+  },
+  "supabase/functions/_shared/forma-resposta.ts": {
+   "path": "supabase/functions/_shared/forma-resposta.ts",
+   "lines": 144,
+   "exports": [
+    "class RespostaInesperadaError",
+    "function resumoSeguro",
+    "function exigirObjeto",
+    "function exigirLista",
+    "function exigirTexto",
+    "function textoOpcional",
+    "function exigirUmDe",
+    "function exigirPrimeiroPresente"
+   ],
+   "rule_comments": [
+    "`json.result as T` são **conversão de tipo**, não validação — o TypeScript"
+   ],
+   "doc": "Conferência da forma das respostas de provedor externo (etapa 176 de docs/qa/04-PLANO.md, achado G18-3). Problema que este módulo resolve: `payload.data as ApifyRun` e `json.result as T` são **conversão de tipo**, não validação — o TypeScript acredita e o código segue com `undefined` onde esperava u …"
   },
   "supabase/functions/_shared/gmaps-mapper.ts": {
    "path": "supabase/functions/_shared/gmaps-mapper.ts",
@@ -105989,6 +106754,24 @@
    "doc": "_shared/org-credit-budget.ts Etapa 151 (achado G18-2): portão de teto de gasto por organização nas integrações pagas. A decisão vive no banco (`public.check_org_credit_budget`, migration 20261202080000). Aqui fica só a leitura da resposta e a regra de recusa, extraída para teste unitário — convenção …",
    "uses_service_role": true
   },
+  "supabase/functions/_shared/org-function-rate-limit.ts": {
+   "path": "supabase/functions/_shared/org-function-rate-limit.ts",
+   "lines": 139,
+   "exports": [
+    "interface RpcCapableClient",
+    "interface FunctionRateLimitInput",
+    "interface FunctionRateLimitDecision",
+    "function checkFunctionRateLimit",
+    "function rateLimitResponseBody"
+   ],
+   "rpc": [
+    "check_org_function_rate_limit"
+   ],
+   "rule_comments": [
+    "* `_shared/api-rate-limit.ts` resolve o caso da API publica, onde a contagem",
+    "* Regra de falha, igual a da etapa 038: FECHADO. Sem decisao da RPC a chamada"
+   ]
+  },
   "supabase/functions/_shared/org-membership.ts": {
    "path": "supabase/functions/_shared/org-membership.ts",
    "lines": 35,
@@ -106228,7 +107011,7 @@
   },
   "supabase/functions/_shared/scrape-results-save.ts": {
    "path": "supabase/functions/_shared/scrape-results-save.ts",
-   "lines": 186,
+   "lines": 197,
    "exports": [
     "type IPCCriteriaEntrada",
     "interface SaveScrapeResultsOptions",
@@ -106248,10 +107031,12 @@
    ],
    "table_cols": {
     "ipc_config": [
-     "is_active",
-     "user_id"
+     "is_active"
     ]
    },
+   "rule_comments": [
+    "empresa raspada e gravada com `organization_id`, e o banco garante no maximo"
+   ],
    "doc": "============================================================================ _shared/scrape-results-save.ts Grava o resultado de uma raspagem do Google Maps: upsert em `companies` e uma linha crua por resultado em `scrape_results`. Antes este laco vivia so dentro de `gmaps-proxy` (action=sync-result …",
    "pagination": [
     "1"
@@ -106568,6 +107353,19 @@
     "recusa name vazio mas aceita PATCH sem name"
    ]
   },
+  "supabase/functions/_shared/__tests__/cors.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/cors.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "doc": "Teste do cabeçalho de origem próprio (etapa 178 de docs/qa/04-PLANO.md, achado G23-4). Garante que a troca de `npm:@supabase/supabase-js@2/cors` por `_shared/cors.ts` manteve exatamente os mesmos valores — se divergir, o pré-vôo das 15 funções passa a falhar em produção, e isso não aparece em typech …",
+   "tests": [
+    "corsHeaders",
+    "tem as três chaves que as funções espalham na resposta",
+    "libera todo cabeçalho que o cliente Supabase manda",
+    "libera os métodos que o cliente Supabase usa",
+    "mantém a origem curinga que estava em uso"
+   ]
+  },
   "supabase/functions/_shared/__tests__/cron-auth.test.ts": {
    "path": "supabase/functions/_shared/__tests__/cron-auth.test.ts",
    "lines": 81,
@@ -106620,6 +107418,30 @@
     "sem p= não é tratada como revogada"
    ]
   },
+  "supabase/functions/_shared/__tests__/erro-resposta.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+   "lines": 146,
+   "is_test": true,
+   "doc": "Teste do formato único de erro das edge functions (etapas 179 e 180 de docs/qa/04-PLANO.md, achados G22-7 e G22-6).",
+   "tests": [
+    "respostaDeErro — formato único (etapa 179)",
+    "devolve sempre error + code + correlation_id",
+    "preserva os cabeçalhos de CORS que a função passou",
+    "repete a correlação no cabeçalho, para rastrear sem ler o corpo",
+    "reaproveita a correlação já emitida pela função",
+    "recusa status de sucesso — erro com 2xx é o defeito das etapas 191/192",
+    "respostaDeErro — detalhe interno não vaza (etapa 180)",
+    "manda o detalhe para o log e NÃO para o corpo",
+    "não leva o host do fornecedor no corpo quando o detalhe é uma exceção",
+    "auxiliares",
+    "detalheParaLog resume Error, texto, objeto e vazio",
+    "detalheParaLog trunca em 500 caracteres — log é cobrado por volume",
+    "detalheParaLog sobrevive a objeto circular",
+    "registrarErroInterno omite detail quando não há detalhe",
+    "novaCorrelacao gera identificadores distintos",
+    "corpoDeErro monta o corpo sem Response"
+   ]
+  },
   "supabase/functions/_shared/__tests__/fetch-timeout.test.ts": {
    "path": "supabase/functions/_shared/__tests__/fetch-timeout.test.ts",
    "lines": 106,
@@ -106640,6 +107462,36 @@
     "usa o rótulo informado em vez do host, e recusa prazo inválido",
     "rotuloDoDestino expõe só o host, nunca a query string",
     "todos os prazos nomeados são positivos e o padrão existe"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/forma-resposta.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+   "lines": 116,
+   "is_test": true,
+   "errors": [
+    "devia ter falhado"
+   ],
+   "doc": "Teste da conferência de forma das respostas de provedor externo (etapa 176 de docs/qa/04-PLANO.md, achado G18-3).",
+   "tests": [
+    "resumoSeguro — só tipo e chaves, nunca valores",
+    "não expõe valores do fornecedor",
+    "descreve lista, nulo e primitivo",
+    "corta a lista de chaves longa",
+    "exigirObjeto / exigirLista",
+    "passa o objeto adiante",
+    "falha explicitamente com nulo, lista ou primitivo",
+    "exigirLista recusa objeto de erro no lugar da lista",
+    "a mensagem identifica fornecedor, operação e o que veio",
+    "exigirTexto / textoOpcional",
+    "aceita texto preenchido",
+    "recusa ausente, vazio e não-texto — o caso do ",
+    "textoOpcional devolve null em vez de falhar",
+    "exigirUmDe",
+    "aceita valor conhecido",
+    "para o fluxo num estado novo do fornecedor",
+    "exigirPrimeiroPresente",
+    "aceita qualquer uma das grafias do identificador",
+    "falha quando nenhuma vem — em vez de seguir com nulo pelo caminho pago"
    ]
   },
   "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts": {
@@ -106966,6 +107818,24 @@
     "503 com texto de verificação indisponível quando o portão não respondeu"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+   "lines": 147,
+   "is_test": true,
+   "tests": [
+    "checkFunctionRateLimit",
+    "libera (null) quando a RPC devolve allowed=true",
+    "recusa com 429 quando o teto foi atingido",
+    "usa escopo de usuario quando nao ha organizacao",
+    "falha FECHADO (503) quando a RPC devolve erro",
+    "falha FECHADO quando a resposta nao tem decisao booleana",
+    "falha FECHADO quando nao ha escopo nenhum",
+    "tolera um soluco quando houve contagem bem-sucedida nos ultimos 60 s",
+    "rateLimitResponseBody",
+    "diz o teto e a janela no 429",
+    "nao promete contagem no 503"
+   ]
   },
   "supabase/functions/_shared/__tests__/phone-br.test.ts": {
    "path": "supabase/functions/_shared/__tests__/phone-br.test.ts",
@@ -107505,7 +108375,7 @@
   },
   "supabase/functions/ai-agent/index.ts": {
    "path": "supabase/functions/ai-agent/index.ts",
-   "lines": 201,
+   "lines": 228,
    "tables": [
     {
      "table": "companies",
@@ -107581,6 +108451,12 @@
      "body": "{ message: z.string().min(1, \"Message is required\").max(2000, \"Message too long\"), }",
      "refines": [],
      "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_POR_HORA",
+     "value": "120"
     }
    ],
    "status_values": [
@@ -108768,7 +109644,7 @@
   },
   "supabase/functions/gmaps-places-search/index.ts": {
    "path": "supabase/functions/gmaps-places-search/index.ts",
-   "lines": 137,
+   "lines": 161,
    "rpc": [
     "default_org_for_current_user",
     "is_places_api_new_enabled",
@@ -108791,6 +109667,10 @@
     }
    ],
    "params": [
+    {
+     "name": "LIMITE_POR_HORA",
+     "value": "240"
+    },
     {
      "name": "GATEWAY",
      "value": "\"https://connector-gateway.lovable.dev/google_maps\""
@@ -109478,7 +110358,7 @@
   },
   "supabase/functions/instagram-worker-health/index.ts": {
    "path": "supabase/functions/instagram-worker-health/index.ts",
-   "lines": 88,
+   "lines": 89,
    "tables": [
     {
      "table": "instagram_scrape_queue",
@@ -109603,7 +110483,7 @@
   },
   "supabase/functions/lusha-cookie-health/index.ts": {
    "path": "supabase/functions/lusha-cookie-health/index.ts",
-   "lines": 173,
+   "lines": 194,
    "env": [
     "EXTERNAL_VAULT_ANON_KEY",
     "SUPABASE_ANON_KEY",
@@ -109620,6 +110500,11 @@
     {
      "field": "status",
      "value": "unknown",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
      "kind": "escreve"
     },
     {
@@ -109659,12 +110544,12 @@
     }
    ],
    "rule_comments": [
-    "500, nao 200: a falha nao pode chegar como sucesso a quem monitora."
+    "500, nao 200: a falha nao pode chegar como sucesso a quem monitora"
    ]
   },
   "supabase/functions/lusha-decision-makers/index.ts": {
    "path": "supabase/functions/lusha-decision-makers/index.ts",
-   "lines": 766,
+   "lines": 774,
    "tables": [
     {
      "table": "organization_members",
@@ -109755,7 +110640,7 @@
   },
   "supabase/functions/lusha-search/index.ts": {
    "path": "supabase/functions/lusha-search/index.ts",
-   "lines": 578,
+   "lines": 604,
    "tables": [
     {
      "table": "lusha_search_sessions",
@@ -109890,6 +110775,9 @@
      "kind": "compara"
     }
    ],
+   "rule_comments": [
+    "`_shared/api-rate-limit.ts` (mesma regra da etapa 038) cobre o soluco"
+   ],
    "temporal": [
     "await new Promise(r => setTimeout(r, 1500));"
    ],
@@ -110012,7 +110900,7 @@
   },
   "supabase/functions/mcp-query/index.ts": {
    "path": "supabase/functions/mcp-query/index.ts",
-   "lines": 291,
+   "lines": 340,
    "tables": [
     {
      "table": "organization_members",
@@ -110036,6 +110924,12 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
+   "params": [
+    {
+     "name": "ESCOPO",
+     "value": "\"mcp-query\""
+    }
+   ],
    "status_values": [
     {
      "field": "role",
@@ -110047,6 +110941,7 @@
     "* Somente leitura: so passa comando iniciado por SELECT / WITH ... SELECT /",
     "EXPLAIN, e so uma instrucao. Lista de proibicoes (a anterior barrava apenas",
     "Auth: apenas leitura do proprio usuario; a familia /admin/ do GoTrue",
+    "Etapa 180: a mensagem do tempo-limite carrega o host do destino; ela",
     "O prazo abaixo corta a ESPERA desta funcao; o cancelamento do lado do banco"
    ],
    "pagination": [
@@ -111191,7 +112086,7 @@
   },
   "supabase/functions/public-api/index.ts": {
    "path": "supabase/functions/public-api/index.ts",
-   "lines": 671,
+   "lines": 694,
    "tables": [
     {
      "table": "api_keys",
@@ -111259,7 +112154,8 @@
     "Autentica a API key e devolve metadados + decisao de rate limit em UM",
     "historico logo abaixo - min(Number(limit ?? 50), 200) e max(Number(offset",
     "(?limit=abc, ?limit=0, ?limit=-5) cai no caminho antigo, para nao trocar o",
-    "Rate limit server-side por API key (janela fixa de 1h, RPC atômica)"
+    "Rate limit server-side por API key (janela fixa de 1h, RPC atômica)",
+    "pessoa. Filtrar por `user_id` mostrava ao integrador apenas o que o"
    ],
    "doc": "Public REST API authenticated via X-API-Key header Endpoints: GET /me (returns current API key info) GET /companies?limit=&offset= POST /companies (write scope) GET /companies/:id PATCH /companies/:id (write scope) DELETE /companies/:id (write scope)",
    "calc_fns": [
@@ -111278,7 +112174,7 @@
   },
   "supabase/functions/public-api/__tests__/idempotencia.test.ts": {
    "path": "supabase/functions/public-api/__tests__/idempotencia.test.ts",
-   "lines": 63,
+   "lines": 65,
    "is_test": true,
    "rule_comments": [
     "// O entry point e Deno + IO (auth, rate limit, PostgREST), entao o contrato e"
@@ -111299,7 +112195,7 @@
   },
   "supabase/functions/purge-soft-deleted/index.ts": {
    "path": "supabase/functions/purge-soft-deleted/index.ts",
-   "lines": 43,
+   "lines": 60,
    "rpc": [
     "purge_soft_deleted"
    ],
@@ -111307,8 +112203,11 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Unauthorized"
+   "params": [
+    {
+     "name": "ESCOPO",
+     "value": "\"purge-soft-deleted\""
+    }
    ],
    "uses_service_role": true
   },
@@ -112476,7 +113375,7 @@
   },
   "supabase/functions/track-click/index.ts": {
    "path": "supabase/functions/track-click/index.ts",
-   "lines": 93,
+   "lines": 101,
    "tables": [
     {
      "table": "campaign_events",
@@ -112513,7 +113412,7 @@
    "rule_comments": [
     "Etapa 163: limite de frequencia por assinatura. O mesmo link clicado varias"
    ],
-   "doc": "Redirect 302 com tracking de click — público, sem JWT",
+   "doc": "Redirect 302 com tracking de click — público, sem JWT Etapa 179: esta função fica FORA do formato único de erro de `_shared/erro-resposta.ts`, de propósito. Quem a chama é o navegador do destinatário do e-mail, clicando num link; o corpo da resposta é lido por uma pessoa, não por um programa (`_shar …",
    "pagination": [
     "1"
    ],
@@ -112588,7 +113487,7 @@
   },
   "supabase/functions/web-scrape-enqueue/index.ts": {
    "path": "supabase/functions/web-scrape-enqueue/index.ts",
-   "lines": 148,
+   "lines": 169,
    "tables": [
     {
      "table": "organization_members",
@@ -112639,6 +113538,12 @@
      "chain": []
     }
    ],
+   "params": [
+    {
+     "name": "LIMITE_POR_HORA",
+     "value": "300"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -112654,7 +113559,7 @@
   },
   "supabase/functions/web-scrape-extract/index.ts": {
    "path": "supabase/functions/web-scrape-extract/index.ts",
-   "lines": 116,
+   "lines": 137,
    "tables": [
     {
      "table": "feature_flags",
@@ -112702,6 +113607,12 @@
      "body": "{ task_id: z.string().uuid(), schema: z.record(z.unknown()), instruction: z.string().min(1).max(1000).default(\"Extraia os campos do schema a partir do markdown.\"), }",
      "refines": [],
      "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_POR_HORA",
+     "value": "120"
     }
    ],
    "status_values": [
@@ -113025,7 +113936,7 @@
   },
   "supabase/functions/workflow-engine/index.ts": {
    "path": "supabase/functions/workflow-engine/index.ts",
-   "lines": 1124,
+   "lines": 1135,
    "tables": [
     {
      "table": "organization_members",
@@ -115247,6 +116158,20 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql": {
+   "path": "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
+   "lines": 124,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql": {
+   "path": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
+   "lines": 120,
+   "temporal": [
+    "AND window_start < v_window - interval '7 days';",
+    "RETURN QUERY SELECT (v_count <= _limit)::boolean, v_count, (v_window + interval '1 hour');"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -115257,10 +116182,75 @@
   }
  },
  "git": {
-  "sha": "f3688cc5d6275223d8adec9a247411485d6eb0a5",
+  "sha": "ca52f279bb14e8877332b825ac480a240d9755de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ca52f27",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat: onda 3 — 22 etapas (CI cobrando de verdade, contratos de erro das edges, API publica por organizacao) (#394)",
+    "files": [
+     ".github/workflows/avisar-falha.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/dependency-review.yml",
+     ".github/workflows/production-smoke.yml",
+     ".husky/commit-msg",
+     "bun.lock",
+     "bun.lockb",
+     "commitlint.config.js",
+     "docs/agentes/github-ci.md",
+     "docs/qa/07-VARREDURA-ERRO-200.md",
+     "docs/qa/DECISAO-092-modo-demonstracao.md",
+     "docs/qa/LEVANTAMENTO-055-057.md",
+     "scripts/sql/levantamento-055-jobs-importados.sql",
+     "scripts/sql/levantamento-057-entregas-webhook.sql",
+     "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
+     "src/lib/demoViews.ts",
+     "supabase/functions/_shared/__tests__/cors.test.ts",
+     "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+     "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+     "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+     "supabase/functions/_shared/apify-gateway.ts",
+     "supabase/functions/_shared/bitrix-client.ts",
+     "supabase/functions/_shared/cors.ts",
+     "supabase/functions/_shared/erro-resposta.ts",
+     "supabase/functions/_shared/forma-resposta.ts",
+     "supabase/functions/_shared/org-function-rate-limit.ts",
+     "supabase/functions/_shared/scrape-results-save.ts",
+     "supabase/functions/ai-agent/index.ts",
+     "supabase/functions/cnpj-enrich-worker/index.ts",
+     "supabase/functions/cnpj-enrich/index.ts",
+     "supabase/functions/cnpj-settings-status/index.ts",
+     "supabase/functions/export-scrape-job/index.ts",
+     "supabase/functions/gmaps-places-search/index.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/instagram-connection-status/index.ts",
+     "supabase/functions/instagram-dlq-replay/index.ts",
+     "supabase/functions/instagram-enqueue/index.ts",
+     "supabase/functions/instagram-worker-health/index.ts",
+     "supabase/functions/instagram-worker/index.ts",
+     "supabase/functions/lusha-cookie-health/index.ts",
+     "supabase/functions/lusha-decision-makers/index.ts",
+     "supabase/functions/lusha-search/index.ts",
+     "supabase/functions/mcp-query/index.ts",
+     "supabase/functions/public-api/__tests__/idempotencia.test.ts",
+     "supabase/functions/public-api/index.ts",
+     "supabase/functions/purge-soft-deleted/index.ts",
+     "supabase/functions/qa-ingest-run/index.ts",
+     "supabase/functions/track-click/index.ts",
+     "supabase/functions/web-dlq-replay/index.ts",
+     "supabase/functions/web-scrape-enqueue/index.ts",
+     "supabase/functions/web-scrape-extract/index.ts",
+     "supabase/functions/web-scrape-status/index.ts",
+     "supabase/functions/web-scrape-worker/index.ts",
+     "supabase/functions/workflow-engine/index.ts",
+     "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
+     "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
+     "vitest.config.ts"
+    ]
+   },
    {
     "sha": "f3688cc",
     "date": "2026-12-02",
@@ -115811,55 +116801,6 @@
      "src/pages/AdminCompanies.tsx",
      "supabase/functions/admin-list-companies/index.ts"
     ]
-   },
-   {
-    "sha": "802dca2",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)",
-    "files": [
-     "src/components/automation/WorkflowEditor.tsx",
-     "src/components/lux/ActivityFeed.tsx",
-     "src/components/lux/AddCompanyDialog.tsx",
-     "src/components/lux/ChangelogDialog.tsx",
-     "src/components/lux/CommandPalette.tsx",
-     "src/components/lux/CompaniesView.tsx",
-     "src/components/lux/CompanyFilters.tsx",
-     "src/components/lux/EditCompanyDialog.tsx",
-     "src/components/lux/GmapsScraperView.tsx",
-     "src/components/lux/ICPConfigView.tsx",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/OrganizationsView.tsx",
-     "src/components/lux/SettingsView.tsx",
-     "src/components/lux/StakeholderFinderView.tsx",
-     "src/components/lux/StatsGrid.tsx",
-     "src/components/lux/StickySaveBar.tsx",
-     "src/components/lux/WorkflowsView.tsx",
-     "src/components/lux/__tests__/ErrorBoundary.test.tsx",
-     "src/components/lux/__tests__/WorkflowsView.test.tsx",
-     "src/components/lux/analytics/AnimatedCounter.tsx",
-     "src/components/lux/analytics/ScheduledReportsTab.tsx",
-     "src/components/lux/integrations/ApiKeysPanel.tsx",
-     "src/components/lux/integrations/WebhooksPanel.tsx",
-     "src/components/lux/layout/MobileBottomNav.tsx",
-     "src/components/lux/layout/Sidebar.tsx",
-     "src/components/lux/monitoring/AutomationLogsPanel.tsx",
-     "src/components/lux/monitoring/JobDetailsSheet.tsx",
-     "src/components/lux/monitoring/ResilienceReport.tsx",
-     "src/components/lux/settings/HubSpotPanel.tsx",
-     "src/components/lux/settings/PiiMaskingPanel.tsx",
-     "src/components/lux/skeletons/SkeletonPrimitives.tsx",
-     "src/hooks/__tests__/useRecentViews.test.ts",
-     "src/hooks/__tests__/useSidebarState.test.ts",
-     "src/hooks/useApiKeys.ts",
-     "src/hooks/useICPConfig.ts",
-     "src/hooks/useKeyboardShortcuts.ts",
-     "src/hooks/useOAuthSandboxSnapshots.ts",
-     "src/hooks/useVirtualization.ts",
-     "src/pages/Index.tsx",
-     "src/pages/Monitoring.tsx",
-     "src/tests/fuzzing-validation.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -115872,15 +116813,19 @@
     4
    ],
    [
-    "src/pages/Index.tsx",
-    4
-   ],
-   [
-    "src/components/lux/CompaniesView.tsx",
+    ".github/workflows/ci.yml",
     3
    ],
    [
-    "src/components/lux/LushaIntelligenceView.tsx",
+    "supabase/functions/gmaps-places-search/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/mcp-query/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/public-api/index.ts",
     3
    ],
    [
@@ -115900,47 +116845,43 @@
     3
    ],
    [
-    ".github/workflows/ci.yml",
+    "src/pages/Index.tsx",
+    3
+   ],
+   [
+    ".github/workflows/production-smoke.yml",
     2
    ],
    [
-    "docs/agentes/banco.md",
+    "bun.lock",
     2
    ],
    [
-    "scripts/ci/org-wrapper-baseline.json",
+    "docs/agentes/github-ci.md",
     2
    ],
    [
-    "src/components/lux/SettingsView.tsx",
+    "supabase/functions/_shared/apify-gateway.ts",
     2
    ],
    [
-    "src/components/lux/StakeholderFinderView.tsx",
+    "supabase/functions/ai-agent/index.ts",
     2
    ],
    [
-    "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
+    "supabase/functions/instagram-enqueue/index.ts",
     2
    ],
    [
-    "src/components/lux/CommandPalette.tsx",
+    "supabase/functions/instagram-worker/index.ts",
     2
    ],
    [
-    "src/components/lux/analytics/ScheduledReportsTab.tsx",
+    "supabase/functions/lusha-cookie-health/index.ts",
     2
    ],
    [
-    "src/components/lux/layout/Sidebar.tsx",
-    2
-   ],
-   [
-    "src/hooks/useICPConfig.ts",
-    2
-   ],
-   [
-    "supabase/config.toml",
+    "supabase/functions/lusha-decision-makers/index.ts",
     2
    ]
   ]

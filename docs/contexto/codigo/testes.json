@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 216,
+ "total": 220,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 192
+  "unit": 196
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 165
+   "arquivos": 169
   },
   {
    "padrao": "e2e/",
@@ -1674,6 +1674,15 @@
    "casos": 12
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/cors.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "supabase/functions/_shared/cors.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/cron-auth.test.ts",
    "tipo": "unit",
    "linhas": 81,
@@ -1692,6 +1701,15 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
+   "tipo": "unit",
+   "linhas": 146,
+   "testa": [
+    "supabase/functions/_shared/erro-resposta.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/fetch-timeout.test.ts",
    "tipo": "unit",
    "linhas": 106,
@@ -1699,6 +1717,15 @@
     "supabase/functions/_shared/fetch-timeout.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
+   "tipo": "unit",
+   "linhas": 116,
+   "testa": [
+    "supabase/functions/_shared/forma-resposta.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts",
@@ -1810,6 +1837,16 @@
     "supabase/functions/_shared/org-credit-budget.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+   "tipo": "unit",
+   "linhas": 147,
+   "testa": [
+    "supabase/functions/_shared/api-rate-limit.ts",
+    "supabase/functions/_shared/org-function-rate-limit.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/phone-br.test.ts",
@@ -1999,7 +2036,7 @@
   {
    "arquivo": "supabase/functions/public-api/__tests__/idempotencia.test.ts",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 65,
    "testa": [],
    "casos": 9
   },
@@ -2184,7 +2221,7 @@
   "src/lib/validarEnv.ts": 1,
   "src/lib/viewRegistry.ts": 1,
   "src/pages/Monitoring.tsx": 1,
-  "supabase/functions/_shared/api-rate-limit.ts": 1,
+  "supabase/functions/_shared/api-rate-limit.ts": 2,
   "supabase/functions/_shared/apify-fixtures.ts": 2,
   "supabase/functions/_shared/apify-gateway.ts": 1,
   "supabase/functions/_shared/apollo-cache.ts": 1,
@@ -2194,11 +2231,14 @@
   "supabase/functions/_shared/companies-upsert.ts": 1,
   "supabase/functions/_shared/company-domain.ts": 1,
   "supabase/functions/_shared/company-validation.ts": 1,
+  "supabase/functions/_shared/cors.ts": 1,
   "supabase/functions/_shared/cron-auth.ts": 1,
   "supabase/functions/_shared/dns-guard.ts": 1,
   "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": 1,
   "supabase/functions/_shared/domain/ipc/scoring.ts": 3,
+  "supabase/functions/_shared/erro-resposta.ts": 1,
   "supabase/functions/_shared/fetch-timeout.ts": 1,
+  "supabase/functions/_shared/forma-resposta.ts": 1,
   "supabase/functions/_shared/gmaps-mapper.ts": 2,
   "supabase/functions/_shared/hiker-client.ts": 3,
   "supabase/functions/_shared/instagram-config-hash.ts": 1,
@@ -2210,6 +2250,7 @@
   "supabase/functions/_shared/lusha-departments.ts": 1,
   "supabase/functions/_shared/omkar-gmaps-config.ts": 1,
   "supabase/functions/_shared/org-credit-budget.ts": 1,
+  "supabase/functions/_shared/org-function-rate-limit.ts": 1,
   "supabase/functions/_shared/phone-br.ts": 1,
   "supabase/functions/_shared/places-fallback.ts": 1,
   "supabase/functions/_shared/qa-run-key.ts": 1,

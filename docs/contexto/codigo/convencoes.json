@@ -22,14 +22,14 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (165)",
+   "co-localizado (__tests__) (169)",
    "e2e/ (20)",
    "co-localizado (*.test) (17)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/sql (8)",
+   "scripts/sql (10)",
    "scripts/ci (5)",
    "scripts/inventario (4)"
   ],
@@ -56,13 +56,13 @@
   }
  },
  "commits": {
-  "convencao": "commitlint",
+  "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: onda 3 — 22 etapas (CI cobrando de verdade, contratos de erro das edges, API publica por organizacao) (#394)",
    "fix(seguranca/lgpd/perf): onda 2 — fecha vazamento da pagina publica e entrega 17 etapas (#390)",
    "feat: onda de 42 etapas — integração verificada das PRs #376 a #384 (#385)",
    "infra(ci): incorpora o trabalho de CI preso em 4 PRs e liga o e2e em toda PR (#374)",
-   "docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)",
-   "fix(seguranca/banco): incorpora 35 commits pendentes de 18 branches (#373)"
+   "docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)"
   ]
  },
  "pr_template": null,
