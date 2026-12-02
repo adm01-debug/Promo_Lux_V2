@@ -8,7 +8,8 @@
     "scripts/graphify-local.unit.mjs",
     "scripts/staged-autofix/run.unit.mjs",
     "scripts/ci/lint-ratchet.unit.mjs",
-    "scripts/lib/seguranca-processo.unit.mjs"
+    "scripts/lib/seguranca-processo.unit.mjs",
+    "scripts/inventario/crons.unit.mjs"
   ],
   "motor": ["sh", "scripts/maintenance/run.sh"],
   "motorConfig": "scripts/maintenance/config.json",
@@ -51,7 +52,8 @@
         "scripts/graphify-local.unit.mjs",
         "scripts/staged-autofix/run.unit.mjs",
         "scripts/ci/lint-ratchet.unit.mjs",
-        "scripts/lib/seguranca-processo.unit.mjs"
+        "scripts/lib/seguranca-processo.unit.mjs",
+        "scripts/inventario/crons.unit.mjs"
       ],
       "manual": ["node", "scripts/automation.mjs", "test"],
       "triggers": ["manual", "precommit", "prepush", "PR", "pushmain"]
@@ -538,6 +540,37 @@
       "manual": ["python3", "scripts/supabase_snapshot/test_snapshot.py"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/contexto.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-org-wrapper-gate",
+      "kind": "legacy",
+      "files": ["scripts/ci/check-org-wrapper.mjs"],
+      "manual": ["node", "scripts/ci/check-org-wrapper.mjs", "--strict"],
+      "triggers": ["manual"],
+      "reason": "Guarda da etapa 300 executado pelo job security-scan de .github/workflows/ci.yml e por npm run check:org-wrapper; roda fora do dispatcher, como os demais scripts chamados direto por workflow."
+    },
+    {
+      "id": "inventario-crons-leitor",
+      "kind": "helper",
+      "files": ["scripts/inventario/crons.mjs"],
+      "triggers": ["manual"],
+      "callers": ["scripts/inventario/gerar-crons.mjs", "scripts/inventario/crons.unit.mjs"]
+    },
+    {
+      "id": "legacy-inventario-crons-gerador",
+      "kind": "legacy",
+      "files": ["scripts/inventario/gerar-crons.mjs"],
+      "manual": ["node", "scripts/inventario/gerar-crons.mjs", "--check"],
+      "triggers": ["manual"],
+      "reason": "Gerador de inventario/estado/crons.json chamado por npm run inventario:crons e inventario:crons:check; nenhum workflow o executa (o semanal roda gerar-repo.mjs). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-medir-tamanho-relacoes",
+      "kind": "legacy",
+      "files": ["scripts/medir-tamanho-relacoes.sh"],
+      "manual": ["bash", "scripts/medir-tamanho-relacoes.sh"],
+      "triggers": ["manual"],
+      "reason": "Levantamento somente leitura do banco (npm run db:tamanhos, etapa 250) que exige SUPABASE_DB_URL do dono; não pode rodar sozinho em CI nem em hook. O dispatcher não executa esta operação."
     }
   ],
   "ci": [

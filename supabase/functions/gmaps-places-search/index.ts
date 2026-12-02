@@ -7,15 +7,24 @@
 // Resposta: { source: "places_api_new" | "unavailable"; places: any[]; trace_id }
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { corsHeaders } from "../_shared/cors.ts";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import {
+  checkFunctionRateLimit,
+  rateLimitResponseBody,
+} from "../_shared/org-function-rate-limit.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
 const GOOGLE_MAPS_API_KEY = Deno.env.get("GOOGLE_MAPS_API_KEY");
+
+// Etapa 232: teto por hora e por organizacao. Cada chamada e uma consulta paga
+// a Places API (tier "pro", pelo FIELD_MASK abaixo). Comecar folgado e apertar
+// com o consumo real.
+const LIMITE_POR_HORA = 240;
 
 const GATEWAY = "https://connector-gateway.lovable.dev/google_maps";
 const FIELD_MASK = [
@@ -86,6 +95,23 @@ Deno.serve(async (req) => {
       return json(400, { error: "invalid_body", details: parsed.error.flatten(), trace_id: traceId });
     }
 
+    // A organizacao sai daqui porque e ela que paga: antes so era resolvida
+    // DEPOIS da chamada, para a contabilidade (`record_places_api_call`).
+    const { data: orgIdRaw } = await supabase.rpc("default_org_for_current_user");
+    const orgId = typeof orgIdRaw === "string" ? orgIdRaw : null;
+
+    const recusa = await checkFunctionRateLimit(admin, {
+      functionName: "gmaps-places-search",
+      organizationId: orgId,
+      userId: user.id,
+      limitPerHour: LIMITE_POR_HORA,
+    });
+    if (recusa) {
+      return json(recusa.status, { ...rateLimitResponseBody(recusa), trace_id: traceId }, {
+        "Retry-After": recusa.retryAfter,
+      });
+    }
+
     const res = await fetchComPrazo(`${GATEWAY}/places/v1/places:searchText`, {
       method: "POST",
       headers: {
@@ -114,8 +140,6 @@ Deno.serve(async (req) => {
     // Falha silenciosa: contabilidade não deve derrubar a resposta.
     try {
       if (SUPABASE_SERVICE_ROLE_KEY && places.length > 0) {
-        const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-        const { data: orgId } = await supabase.rpc("default_org_for_current_user");
         if (orgId) {
           await admin.rpc("record_places_api_call", {
             _organization_id: orgId,

@@ -28,7 +28,22 @@ export function LushaCookieHealthBanner() {
         "lusha-cookie-health",
         { method: "GET" }
       );
-      if (error) throw error;
+      // Etapas 191/192: a função passou a responder 500 quando o vault está
+      // fora do ar — o código HTTP existe para quem monitora. Nesse caso o
+      // `invoke` do supabase-js devolve `data: null` e um `FunctionsHttpError`
+      // com a resposta original em `context`; o corpo ainda traz o estado, e é
+      // ele que faz o banner vermelho aparecer em vez de o banner desaparecer.
+      if (error) {
+        const resposta = (error as { context?: unknown }).context;
+        if (resposta instanceof Response) {
+          const corpo = await resposta
+            .clone()
+            .json()
+            .catch(() => null) as LushaCookieHealth | null;
+          if (corpo && typeof corpo.status === "string") return corpo;
+        }
+        throw error;
+      }
       return data!;
     },
     staleTime: 60_000,

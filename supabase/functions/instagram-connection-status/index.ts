@@ -1,7 +1,7 @@
 // Diagnóstico das credenciais dos motores de Instagram (HikerAPI / Bright Data / Apify).
 // Retorna presença de secrets e testa conectividade real quando possível.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { corsHeaders } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 
 interface ProviderStatus {

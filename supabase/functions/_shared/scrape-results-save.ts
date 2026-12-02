@@ -62,19 +62,30 @@ export interface SaveScrapeResultsOutcome {
   strategy: UpsertStrategy | null;
 }
 
-/** Le a configuracao de IPC ativa do usuario (entra no `ipc_score`). */
+/**
+ * Le a configuracao de IPC ativa que vale para a gravacao.
+ *
+ * Etapa 115 (G28-1, G29-3): o escopo correto e a ORGANIZACAO, nao a pessoa. A
+ * empresa raspada e gravada com `organization_id`, e o banco garante no maximo
+ * um perfil ativo por organizacao (indice `ipc_config_um_ativo_por_org`,
+ * `20261202064000_ipc_config_unico_ativo.sql`). Ler por `user_id` pontuava com
+ * o criterio de quem apertou o botao e guardava na conta da organizacao --
+ * dois criterios diferentes para a mesma carteira.
+ *
+ * `userId` continua sendo o caminho de reserva para o chamador que ainda nao
+ * tem a organizacao em maos.
+ */
 export async function loadIpcCriteria(
   supabase: SupabaseClient,
   userId: string | null,
+  organizationId?: string | null,
 ): Promise<IPCCriteriaEntrada | undefined> {
-  if (!userId) return undefined;
-  const { data } = await supabase
-    .from("ipc_config")
-    .select("*")
-    .eq("is_active", true)
-    .eq("user_id", userId)
-    .limit(1)
-    .maybeSingle();
+  if (!organizationId && !userId) return undefined;
+  const base = supabase.from("ipc_config").select("*").eq("is_active", true);
+  const escopada = organizationId
+    ? base.eq("organization_id", organizationId)
+    : base.eq("user_id", userId as string);
+  const { data } = await escopada.limit(1).maybeSingle();
   return (data?.criteria ?? undefined) as IPCCriteriaEntrada | undefined;
 }
 

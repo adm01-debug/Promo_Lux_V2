@@ -163,6 +163,13 @@ serve(async (req) => {
   // concorrentes no mesmo isolate (um `let` de módulo reatribuído por
   // request permitiria uma resposta sair com o Allow-Origin de outra).
   const cors = corsHeadersFor(req);
+  /**
+   * Resposta de erro desta função. Etapa 180 (achado G22-6): `detail` serve
+   * SÓ para devolver ao chamador aquilo que ele mesmo mandou (ex.: quais
+   * domínios foram recusados). Detalhe interno — mensagem de exceção, corpo de
+   * resposta da Lusha, host de destino — vai para o `log` com o mesmo
+   * `correlation_id`, nunca para o corpo.
+   */
   function errorResponse(
     correlationId: string,
     status: number,
@@ -448,10 +455,10 @@ serve(async (req) => {
         // registro precisa separar "não respondeu a tempo" de "inalcançável".
         if (fetchErr instanceof TempoLimiteExcedidoError) {
           log("error", correlationId, "lusha_timeout", { prazo_ms: fetchErr.prazoMs, dominios: pendingDomains.length });
-          return errorResponse(correlationId, 504, "lusha_timeout", "Lusha não respondeu no prazo", fetchErr.message);
+          return errorResponse(correlationId, 504, "lusha_timeout", "Lusha não respondeu no prazo");
         }
         log("error", correlationId, "lusha_fetch_failed", { detail: (fetchErr as Error).message });
-        return errorResponse(correlationId, 502, "lusha_unreachable", "Falha ao contatar Lusha", (fetchErr as Error).message);
+        return errorResponse(correlationId, 502, "lusha_unreachable", "Falha ao contatar Lusha");
       }
 
       if (!lushaResp.ok) {
@@ -501,12 +508,14 @@ serve(async (req) => {
           status: lushaResp.status,
           detail: errText.slice(0, 500),
         });
+        // `errText` é o corpo cru da Lusha: já está no log acima, truncado,
+        // com a mesma correlação. Devolvê-lo entregaria ao cliente o formato
+        // interno do fornecedor (etapa 180).
         return errorResponse(
           correlationId,
           lushaResp.status,
           "lusha_api_error",
-          `Lusha retornou status ${lushaResp.status}`,
-          errText
+          `Lusha retornou status ${lushaResp.status}`
         );
       }
 
@@ -758,8 +767,7 @@ serve(async (req) => {
       correlationId,
       500,
       "internal_error",
-      "Erro interno na função",
-      (err as Error).message
+      "Erro interno na função"
     );
   }
 });

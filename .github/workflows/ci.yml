@@ -27,11 +27,16 @@ jobs:
         # --legacy-peer-deps: parte da árvore (next-themes@0.3, react-day-picker@8
         # + date-fns@4) ainda declara peer ranges de React 17/18 e date-fns 2/3,
         # sem ter sido republicada para as versões usadas aqui (React 19,
-        # date-fns 4). Funcionam na prática (é assim que o projeto já roda via
-        # `bun install`, mais permissivo por padrão) — sem essa flag, um
-        # `npm install` limpo aborta com ERESOLVE antes de instalar qualquer
-        # coisa.
-        run: npm install --legacy-peer-deps
+        # date-fns 4). Funcionam na prática — sem essa flag, uma instalação
+        # limpa aborta com ERESOLVE antes de instalar qualquer coisa.
+        #
+        # Etapa 280 do docs/qa/04-PLANO.md (achado G8-2): era `npm install`, que
+        # RESOLVE a árvore e reescreve package-lock.json — duas execuções do mesmo
+        # commit podiam instalar versões diferentes. `npm ci` só obedece a trava e
+        # falha se ela divergir de package.json. Medido em 2026-12-02 (npm 10.9.9,
+        # lockfileVersion 3): `npm ci --legacy-peer-deps` instala 774 pacotes e
+        # deixa package-lock.json byte a byte idêntico, com o postinstall real.
+        run: npm ci --legacy-peer-deps
 
       - name: Lint (ratchet — só falha em novas ocorrências)
         run: node scripts/ci/lint-ratchet.mjs
@@ -41,11 +46,31 @@ jobs:
         # na raiz não verificava NENHUM arquivo. Verifica cada projeto de verdade.
         run: npx tsc --noEmit -p tsconfig.app.json && npx tsc --noEmit -p tsconfig.node.json
 
-      - name: Unit & Integration Tests
-        run: npm run test
+      - name: Unit & Integration Tests (+ cobertura — etapa 283)
+        # Etapa 283 do docs/qa/04-PLANO.md (achado G2-2). `npm run test` rodava
+        # sem --coverage, então o limite declarado em vitest.config.ts nunca era
+        # cobrado. `test:coverage` roda a MESMA suíte e, no fim, reprova se a
+        # cobertura cair abaixo da catraca (piso medido, ver vitest.config.ts).
+        # Custo medido localmente: 48 s no total (a suíte sem cobertura já levava
+        # a maior parte disso) — não vale um job separado.
+        run: npm run test:coverage
 
       - name: Build
         run: npm run build
+
+      - name: "Guard: integridade das instruções de agente (etapa 289)"
+        # Etapa 289 do docs/qa/04-PLANO.md (achado G24-1). O script existia e não
+        # estava em portão nenhum — só como execução manual —, por isso as oito
+        # divergências do achado passaram. Cobra as 8 seções obrigatórias de
+        # AGENTS.md, que CLAUDE.md seja só `@AGENTS.md`, e que o conjunto
+        # AGENTS.md + docs/agentes/*.md não encolha (>30% no conjunto, >50% em
+        # qualquer arquivo) — o cenário de uma sessão paralela apagar instrução.
+        # O checkout do CI tem profundidade 1, então a `main` precisa ser buscada
+        # à parte; sem ela o script ainda cobra seções e CLAUDE.md, só pula a
+        # comparação de tamanho. Passa na main hoje (medido: 58931 bytes, 9 arquivos).
+        run: |
+          git fetch --depth=1 origin main:refs/remotes/origin/main 2>/dev/null || true
+          CLAUDE_MD_BASE=origin/main node scripts/ci/check-claude-md-integrity.mjs
 
   e2e:
     name: E2E (Playwright)
@@ -63,11 +88,24 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 20
+          # 22, nao 20, SO neste job. e2e/rls-guarantees.spec.ts chama
+          # createClient() em e2e/helpers/supabase.ts:37 e o
+          # @supabase/realtime-js embutido exige `globalThis.WebSocket`, que o
+          # Node 20 nao tem: no Node 20 o construtor aborta com
+          # "Node.js detected but native WebSocket not found. Suggested
+          # solution: Ensure you are running Node.js 22+ or provide a WebSocket
+          # implementation via the transport option." — e a propria biblioteca
+          # manda usar Node 22+. Reproduzido fora do CI: com WebSocket global o
+          # createClient passa; com `delete globalThis.WebSocket` ele lanca essa
+          # mensagem exata. O `quality-gate` fica em 20 de proposito (e ele que
+          # roda o build de producao); aqui os outros specs sao de browser e nao
+          # dependem da versao do Node.
+          node-version: 22
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
+        # Etapa 280: mesma troca do quality-gate — instalação fiel à trava.
+        run: npm ci --legacy-peer-deps
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
@@ -88,6 +126,37 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
+
+      - name: "Suíte de garantias de acesso (RLS) — etapa 285"
+        # Etapa 285 do docs/qa/04-PLANO.md (achado G2-1). e2e/rls-guarantees.spec.ts
+        # não usa browser: fala direto com a Data API usando a chave PUBLICÁVEL
+        # (pública por projeto, sem privilégio) e prova que `anon` não lê nenhuma
+        # tabela multi-tenant nem tabela isenta sensível, e que as RPCs
+        # SECURITY DEFINER tiveram EXECUTE revogado de anon. Só leitura: não
+        # escreve nada em produção (conferido lendo o spec).
+        #
+        # NÃO depende de SUPABASE_DB_URL (que não existe neste repositório) — por
+        # isso entra aqui, no job `e2e`, e não no `db-guards`.
+        #
+        # Os 2 casos de isolamento entre inquilinos se auto-pulam
+        # (test.describe.skip em e2e/rls-guarantees.spec.ts:95) porque
+        # E2E_USER_A_*/E2E_USER_B_* não estão cadastrados — depende do dono criar
+        # dois usuários de teste em organizações distintas.
+        run: |
+          set -euo pipefail
+          if [ -z "${VITE_SUPABASE_URL:-}" ] || [ -z "${VITE_SUPABASE_PUBLISHABLE_KEY:-}" ]; then
+            echo "::notice::VITE_SUPABASE_* ausente (PR de fork não recebe segredo) — suíte de garantias de acesso pulada."
+            exit 0
+          fi
+          npx playwright test e2e/rls-guarantees.spec.ts --trace off
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
+          E2E_USER_A_EMAIL: ${{ secrets.E2E_USER_A_EMAIL }}
+          E2E_USER_A_PASSWORD: ${{ secrets.E2E_USER_A_PASSWORD }}
+          E2E_USER_B_EMAIL: ${{ secrets.E2E_USER_B_EMAIL }}
+          E2E_USER_B_PASSWORD: ${{ secrets.E2E_USER_B_PASSWORD }}
 
       - name: Upload Playwright report on failure
         if: failure()
@@ -225,3 +294,24 @@ jobs:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: bash scripts/check-queue-kind-coverage.sh
+
+  avisar-falha:
+    name: Avisar falha (etapa 286)
+    # Etapa 286 do docs/qa/04-PLANO.md (achado G22-2). Nenhum workflow avisava
+    # falha: o deploy podia quebrar produção e a única pista ficava na página do
+    # Actions, que ninguém abre. Aqui o aviso é uma issue do próprio repositório
+    # — não exige segredo novo (webhook de Slack/e-mail precisaria), reaproveita
+    # o padrão já em produção em deploy-watchdog.yml e chega por e-mail a quem
+    # acompanha o repositório.
+    #
+    # Só em push na `main`: em PR a falha já aparece no próprio PR, e abrir issue
+    # a cada PR vermelho viraria ruído que ninguém lê.
+    needs: [quality-gate, e2e, security-scan, db-guards]
+    if: ${{ failure() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/avisar-falha.yml
+    with:
+      workflow: CI Pipeline
+      titulo: "[ci] CI Pipeline falhou na main"

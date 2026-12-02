@@ -87,10 +87,24 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
 3. **Proibido:** `ALTER DATABASE` e criar/alterar/derrubar objetos nos schemas gerenciados
    (`auth`, `storage`, `realtime`, `supabase_functions`, `vault`). Referenciar `auth.uid()` numa policy ou
    `REFERENCES auth.users` é legítimo.
-4. **Ordem obrigatória: arquivo → PR → dono aprova → merge em `main` → `db-migrations.yml` aplica.** O
-   workflow deriva o ambiente do gatilho (`pull_request` → `staging`, só valida; push em `main` →
-   `production`, aplica) e passa por `scripts/check-migration-target.sh`, que recusa ref ausente, mal
-   formado ou diferente de `EXPECTED_PROJECT_REF`. Nunca `supabase db push` à mão em produção.
+4. **Ordem obrigatória: arquivo → PR → dono aprova → merge em `main`. Trate o merge como aplicação em
+   produção — e saiba que não é o `db-migrations.yml` que aplica.** Dois fatos medidos em 2026-12-02 que
+   não batem com o que estava escrito aqui:
+   - o job `apply` do `db-migrations.yml` tem `if: github.event_name == 'workflow_dispatch'`
+     (`.github/workflows/db-migrations.yml:176`); no run 46910099581 (push em `main` com migration nova)
+     ele saiu **skipped** e o run terminou `success`. Push e PR só validam (lint + replay em banco
+     efêmero; o `plan` só roda em PR);
+   - mesmo assim a migration **chegou ao banco de produção** poucos minutos depois do merge, sem ninguém
+     disparar o workflow: a suíte da etapa 285, que falava com a Data API de produção e falhava em 2 casos
+     (`anon` lia `health_checks` e executava `dlq_health_metrics`), passou a 78/78 no run 46913530884
+     enquanto o `apply` ainda estava na fila. Mesmo padrão da etapa 029 (remoção de `exec_sql`).
+   **Qual mecanismo aplica é NÃO VERIFICADO** — a hipótese é a integração Supabase/Lovable Cloud deste
+   projeto, e esta sessão não tem token de Management API (`api.supabase.com` responde
+   `401 Invalid access token`) nem MCP de SQL para confirmar. Consequência prática: **nunca mergeie
+   migration contando que ela só vai para o banco depois de alguém aprovar.** O `apply` manual continua
+   servindo para reconciliar o histórico e passa por `scripts/check-migration-target.sh`, que recusa ref
+   ausente, mal formado ou diferente de `EXPECTED_PROJECT_REF`, com aprovação no Environment `Production`.
+   Nunca `supabase db push` à mão.
 5. **`REVOKE`, `DROP`, rename ou mudança de contrato de função usada pelo front/edges: nunca antes do deploy
    do código correspondente.** Com deploy automático pela Lovable no merge, o intervalo é curto, mas não é zero.
 6. **Não existe ledger.** `supabase_migrations.schema_migrations` não existe no projeto vivo — não há como

@@ -90,14 +90,25 @@ serve(async (req) => {
     );
 
     if (!res.ok) {
+      // Etapa 192 (achado G22-4): este ramo devolvia HTTP 200 com
+      // `status:"error"` no corpo — o mesmo defeito que a etapa 191 corrigiu no
+      // bloco de captura abaixo, dez linhas adiante, e que passou batido aqui.
+      // Quem monitora lê o código HTTP: com 200 o vault pode estar fora do ar
+      // com o indicador verde na tela.
+      console.error(JSON.stringify({
+        level: "error",
+        scope: "lusha-cookie-health",
+        code: "vault_http_error",
+        http_status: res.status,
+      }));
       return new Response(
         JSON.stringify({
           status: "error",
-          message: `Falha ao consultar vault (HTTP ${res.status}).`,
+          message: "Falha ao consultar o vault de cookies.",
           days_since_update: null,
           expires_in_days: null,
         }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
@@ -156,13 +167,23 @@ serve(async (req) => {
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (err) {
-    // 500, nao 200: a falha nao pode chegar como sucesso a quem monitora.
-    // O painel (LushaCookieHealthBanner) le o corpo e continua funcionando,
-    // mas o codigo HTTP agora diz a verdade.
+    // 500, nao 200: a falha nao pode chegar como sucesso a quem monitora
+    // (etapa 191). O painel (LushaCookieHealthBanner) continua mostrando o
+    // estado porque le o corpo da resposta de erro -- ver o tratamento de
+    // `error.context` no componente.
+    //
+    // Etapa 180: a mensagem da excecao traz host e motivo de rede; vai para o
+    // log, nao para o corpo.
+    console.error(JSON.stringify({
+      level: "error",
+      scope: "lusha-cookie-health",
+      code: "vault_fetch_failed",
+      detail: (err as Error).message,
+    }));
     return new Response(
       JSON.stringify({
         status: "error",
-        message: `Falha ao consultar vault: ${(err as Error).message}`,
+        message: "Falha ao consultar o vault de cookies.",
         days_since_update: null,
         expires_in_days: null,
       }),
