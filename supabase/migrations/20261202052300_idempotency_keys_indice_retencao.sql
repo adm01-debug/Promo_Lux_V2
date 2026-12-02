@@ -20,6 +20,13 @@
 --    Resolver a divergencia e decisao do dono: ou a coluna entra por ALTER
 --    TABLE, ou a declaracao sai do versionado. Nao foi tocada.
 
+-- SOBREPOSICAO CONHECIDA: a PR #376 (branch claude/infra-indices-banco-261202-0530,
+-- aberta em paralelo) cria o MESMO indice em
+-- `20261202053300_idempotency_keys_indice_created_at.sql`, com a mesma
+-- conclusao sobre o achado G19-2. Os dois statements sao `IF NOT EXISTS`:
+-- quem aplicar primeiro cria, o outro vira no-op, e nao ha conflito de git
+-- (arquivos diferentes). Se as duas PRs forem mergeadas, uma das duas
+-- migrations pode ser apagada depois, sem efeito no banco.
 CREATE INDEX IF NOT EXISTS idx_idempotency_keys_created_at
   ON public.idempotency_keys (created_at);
 
