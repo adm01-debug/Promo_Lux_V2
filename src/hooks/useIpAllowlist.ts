@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "@/hooks/use-toast";
 
@@ -85,7 +86,7 @@ export function useIpAllowlist() {
   const addRule = useMutation({
     mutationFn: async (input: { cidr: string; label?: string | null }) => {
       if (!orgId) throw new Error("Organização não selecionada");
-      const { error } = await supabase.from("ip_allowlist").insert({
+      const { error } = await db.from("ip_allowlist").insert({
         organization_id: orgId,
         cidr: input.cidr.trim(),
         label: input.label?.trim() || null,
@@ -102,7 +103,7 @@ export function useIpAllowlist() {
 
   const removeRule = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("ip_allowlist").delete().eq("id", id);
+      const { error } = await db.from("ip_allowlist").delete().eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {

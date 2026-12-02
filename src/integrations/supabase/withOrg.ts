@@ -85,6 +85,13 @@ export function getActiveOrgId(): string | null {
  * escopadas pela org ativa.
  */
 export const ORG_SCOPED_TABLES = new Set<string>([
+  // Etapa 209: a fila de raspagem e sua fila morta passaram a ser lidas pelo
+  // wrapper. Antes estavam em ORG_UNSCOPED_TABLES ("leitura via supabase.from
+  // + RLS"), o que deixava a barreira só na policy; agora o filtro por
+  // organizacao ativa e acrescentado na consulta e a leitura sem organizacao
+  // falha fechada.
+  "scrape_dead_letter",
+  "scrape_queue",
   "agent_chat_messages",
   "api_keys",
   "api_request_logs",
@@ -201,8 +208,6 @@ export const ORG_UNSCOPED_TABLES = new Set<string>([
   "org_scrape_rate_limits",    // Rodada #27: leitura via useOrgRateLimit + RLS admin-only
   "org_violation_alert_settings", // painel de segurança via supabase.from + RLS
   "org_violation_alerts",      // painel de segurança via supabase.from + RLS
-  "scrape_dead_letter",        // DLQ: leitura via supabase.from + RPC de replay
-  "scrape_queue",              // fila: escrita via RPC, leitura via supabase.from + RLS
   "campaign_warmup_state",     // contador de aquecimento: leitura via supabase.from + RLS; escrita SO por RPC get/consume_warmup_slot (SECURITY DEFINER)
   "bulk_imports",              // historico de importacao CSV: leitura/escrita via supabase.from + RLS (ImportCompaniesDialog)
   "instagram_scrape_dead_letter", // DLQ do motor Instagram: leitura via supabase.from + RPC de replay
