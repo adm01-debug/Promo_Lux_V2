@@ -85,8 +85,8 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   locais do que você tocou — a CI confirma, não descobre. Mergeie sem aprovação (squash, apague a branch)
   PR sua pronta: gates locais verdes, sem conflito, escopo
   comum (front, edge function, docs, config). **Deixe aberta e chame o dono**: qualquer arquivo em
-  `supabase/migrations/` (o `db-migrations.yml` **não** aplica em push nem em PR: o job `apply` é
-  `workflow_dispatch` manual com `environment: Production`); `.github/workflows/`,
+  `supabase/migrations/` (**merge em `main` chega ao banco de produção**, mas não pelo `db-migrations.yml`:
+  o job `apply` dele é `workflow_dispatch` manual — ver `banco.md`); `.github/workflows/`,
   segredos, `.env`; deleção de dado, arquitetura ou custo; conflito com PR de outro agente.
 - Conflito: rebase em `main`; `--force-with-lease` só na sua branch.
 - Merge em `main` = **deploy em produção pela Vercel** (`docs/agentes/lovable-deploy.md`): confira e reporte. Quebrou? `docs/agentes/volta-atras.md`.
