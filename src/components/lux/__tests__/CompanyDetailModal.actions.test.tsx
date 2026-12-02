@@ -5,9 +5,20 @@ import type { SupabaseCall } from "@/test/mockSupabaseClient";
 
 const { invokeMock, updateMock, toastMock } = vi.hoisted(() => ({
   invokeMock: vi.fn(),
-  updateMock: vi.fn(() => ({
-    eq: vi.fn(() => Promise.resolve({ error: null })),
-  })),
+  // O wrapper `db` de withOrg acrescenta `.eq("organization_id", ...)` antes do
+  // `.eq("id", ...)` do componente, entao a cadeia tem DOIS `eq`. O mock precisa
+  // ser encadeavel e aguardavel em qualquer ponto; com um `eq` so que ja
+  // resolvia a promise, o segundo `.eq` caia em `undefined` e o componente ia
+  // para o `catch` sem invalidar as consultas.
+  updateMock: vi.fn(() => {
+    const cadeia: Record<string, unknown> = {};
+    cadeia.eq = vi.fn(() => cadeia);
+    cadeia.then = (
+      onFulfilled?: (v: { error: null }) => unknown,
+      onRejected?: (r: unknown) => unknown,
+    ) => Promise.resolve({ error: null }).then(onFulfilled, onRejected);
+    return cadeia;
+  }),
   toastMock: vi.fn(),
 }));
 const chamadas = vi.hoisted(() => [] as SupabaseCall[]);
