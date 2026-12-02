@@ -32,6 +32,30 @@ edge `rls-tests`. **Tabela nova com RLS por organização sem entrada aqui faz o
 auxiliares criadas antes) e `excludeFromAnon` (para tabelas só de `service_role`, como
 `webhook_deliveries`). ADR-002 e ADR-007 explicam o modelo.
 
+## Pontuação IPC — uma formula só, em `_shared/domain/ipc/scoring.ts`
+
+- `calculateIPCScore` (`supabase/functions/_shared/domain/ipc/scoring.ts`) é a **única** implementação que
+  persiste `ipc_score`. Quem pontua chama ela: a raspagem (`_shared/scrape-results-save.ts`) e o motor de
+  fluxos (`workflow-engine/index.ts`, nos dois caminhos — `action=run` e `action=recalculate-scores`).
+  Nunca recrie cópia: até a etapa 095 o motor tinha a sua, com valores próprios, e a mesma empresa recebia
+  duas notas.
+- A nota é **50 pontos de aderência ao perfil ideal + 50 de sinais de contato** (e-mail 15, telefone 10,
+  site 10, avaliação 15 a partir de 4,5 / 10 a partir de 4,0), arredondada e limitada a 0–100.
+- Os 50 pontos de perfil são repartidos entre os critérios **na proporção dos pesos** que o dono define na
+  tela de perfil ideal (etapa 096): a fatia de cada critério é `50 × peso / soma dos pesos`. Critério que
+  o dono declara mas a empresa não atende (ou não tem dado para avaliar) vale zero e **continua no
+  divisor** — tirar peso é a forma de tirar o critério da conta (slider em 0). Todos os pesos em zero =
+  nenhum ponto de perfil.
+- Critérios avaliados (ids gravados por `ICPConfigView`): `sector`, `location`, `employees` (texto livre na
+  coluna; só pontua quando traz número), `revenue` (coluna numérica) e `online_presence` (`strong` = site +
+  Instagram/LinkedIn, `medium` = site, `any` = sempre atende). Raspagem do GMaps **não** preenche
+  `employees` nem `revenue`: para empresa raspada essas fatias são sempre zero.
+- `ipc_config.criteria` chega em dois formatos (lista da tela e objeto legado `{ sectors, locations }`);
+  `normalizarCriterios` aceita os dois. No objeto legado, sem peso gravado, valem os pesos da fórmula
+  antiga (setor 30 / local 20), o que devolve exatamente a nota anterior. Sem perfil ativo, a linha de base
+  é 50.
+- Limite de lead qualificado: 60 (`src/components/lux/company-filters-utils.ts`, etapa 099).
+
 ## Update que não pode falhar em silêncio
 
 `lusha_contacts` tem 4 colunas `GENERATED` e 6 `CHECK`s: um `.update()` sem checar o retorno transforma
