@@ -126,6 +126,9 @@ export const RLS_TABLES_EXEMPT: string[] = [
   "workflow_runs",
   "idempotency_keys",
   "user_roles",
+  // Etapa 164: nonce do fluxo OAuth de e-mail. RLS ligada e policy nenhuma —
+  // so service_role (edge functions) acessa; nao e tabela multi-tenant.
+  "oauth_state_nonces",
   // Mesma auditoria acima: tabelas globais/operacionais sem organization_id
   // (dashboards internos de saúde/circuit-breaker/vault, rate limiting por
   // identificador, flags globais).

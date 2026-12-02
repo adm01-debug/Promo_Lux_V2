@@ -210,6 +210,7 @@ export const ORG_UNSCOPED_TABLES = new Set<string>([
   "org_violation_alerts",      // painel de segurança via supabase.from + RLS
   "campaign_warmup_state",     // contador de aquecimento: leitura via supabase.from + RLS; escrita SO por RPC get/consume_warmup_slot (SECURITY DEFINER)
   "bulk_imports",              // historico de importacao CSV: leitura/escrita via supabase.from + RLS (ImportCompaniesDialog)
+  "oauth_state_nonces",        // Etapa 164: nonce do fluxo OAuth de e-mail — so as edges email-oauth-connect/callback (service_role) leem e escrevem; o front nunca toca
   "instagram_scrape_dead_letter", // DLQ do motor Instagram: leitura via supabase.from + RPC de replay
   "instagram_scrape_queue",    // fila do motor Instagram: escrita por edge instagram-enqueue, leitura por edge/worker
   "instagram_scrape_results",  // resultado do motor Instagram: gravado pelas edges instagram-worker

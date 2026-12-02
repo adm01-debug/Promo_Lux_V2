@@ -25,6 +25,21 @@ export function ApiDocsCard() {
         </ul>
       </div>
       <div>
+        <h3 className="font-semibold mb-1">Idempotência</h3>
+        <p className="text-xs text-muted-foreground mb-2">
+          Em <code>POST</code>, <code>PATCH</code> e <code>DELETE</code>, envie <code>Idempotency-Key</code> com um
+          valor único por operação (até 255 caracteres). Reenviar a mesma requisição com a mesma chave devolve a
+          resposta da primeira vez, com o cabeçalho <code>x-idempotency-hit: true</code>, em vez de criar um segundo
+          registro. Sem o cabeçalho, nada muda. Enquanto a primeira requisição estiver em curso, a repetição recebe
+          <code> 409</code>.
+        </p>
+        <pre className="p-3 rounded bg-secondary/40 text-[11px] font-mono overflow-x-auto">{`curl -X POST ${BASE}/companies \\
+  -H "X-API-Key: lux_..." \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -H "Content-Type: application/json" \\
+  -d '{"name":"Empresa X"}'`}</pre>
+      </div>
+      <div>
         <h3 className="font-semibold mb-1">Webhooks</h3>
         <p className="text-xs text-muted-foreground">
           Cada entrega traz os cabeçalhos <code>X-Webhook-Event</code>, <code>X-Webhook-Delivery</code> e
