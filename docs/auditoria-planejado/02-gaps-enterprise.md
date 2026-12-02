@@ -1,0 +1,275 @@
+# Bloco B — Roadmap enterprise (`docs/GAPS-ENTERPRISE.md`)
+
+**Documento coberto:** `docs/GAPS-ENTERPRISE.md` (432 linhas, inteiro): §1 Resumo Executivo, §2.1–§2.10 (cada gap), §3 Matriz Comparativa (50 linhas), §4 Roadmap 4 fases (30 itens), §5 Quick Wins (10), §6 Ameaças/Posicionamento, Resumo Final.
+
+**Método:** `graphify query` para orientar; depois `rg`/leitura em `src/`, `supabase/functions/`, `supabase/migrations/`, `inventario/estado/edges.json` (gerado 2026-11-24). O snapshot do banco real (`origin/contexto:docs/contexto/supabase/`) **não existe** ("ainda não gerado" em `00-INDEX.md`), e não há acesso SQL a `pttzwlbidamibjssqiqb`. Tudo que depende de produção fica **NÃO VERIFICADO (sem acesso ao banco)**. Os crons foram buscados só em `cron.schedule` das migrations; um cron criado direto no banco fica invisível.
+
+## Contagem por status (itens únicos de §1, §2, §4, §5 e §6; a §3 vem à parte)
+
+| Status | Qtde |
+|---|---|
+| IMPLEMENTADO | 53 |
+| PARCIAL | 59 |
+| AUSENTE | 31 |
+| NÃO VERIFICÁVEL | 7 |
+| **Total** | **150** |
+
+**Matriz §3 (50 linhas) revalidada:** 24 IMPLEMENTADO · 19 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
+
+### Inconsistências internas do próprio doc
+- Linhas 290–305: "45/50 completos", depois "Ausentes de verdade (4)" e logo abaixo "Ausentes de verdade (5)", com `scim` contado como ausente e também como ✅ (#5). A linha 305 diz que "#43 a11y é parcial", mas a linha 281 marca #43 ✅.
+- A §2.3 diz "`campaigns.sequence` … **não envia nada**", a §2.8 diz "SCIM Inexistente" e "Session management: sessão única", e a §2.10 diz "Soft delete: Hard delete". A própria matriz e o código mostram o contrário: **a §2 está defasada**.
+- O Resumo Final repete a linha "CRM" duas vezes e ainda marca "Integrações ❌ Nenhuma", o que já é falso (`public-api`, `hubspot-sync`, `oracle-push-bitrix`).
+- §2.1 "Convite": cita `useOrganizations.ts:93,152`. O arquivo existe, mas as funções são `useOrgInvites` (linha 92) e `useCreateInvite` (linha 151).
+- Matriz #42: cita `vite-plugin-pwa` como evidência, mas ele **não** está em `package.json` nem em `vite.config.ts`. O PWA é feito à mão (`public/sw.js` registrado em `src/main.tsx:31`).
+- Matriz #14: diz "IMAP", mas o código usa Gmail API e Microsoft Graph (`email-poll-replies/index.ts:283,327`).
+
+---
+
+## Itens AUSENTE / PARCIAL / NÃO VERIFICÁVEL (detalhe)
+
+### GAPS-ENTERPRISE.md (§1 Resumo Executivo)
+| # | Item planejado (como o doc descreve) | Fonte (doc:linha) | Status | Evidência (arquivo:linha / comando e resultado) | O que falta exatamente |
+|---|---|---|---|---|---|
+| 1.1 | "Arquitetura segura por tenant via RLS (100% das tabelas)" | GAPS:40 | NÃO VERIFICÁVEL | Há `ENABLE ROW LEVEL SECURITY` nas migrations, mas o snapshot do banco real não foi gerado (`origin/contexto:docs/contexto/00-INDEX.md`: "ainda não gerado") | Rodar `npm run contexto:supabase` com `SUPABASE_DB_URL` para provar os 100% em produção |
+| 1.7 | "Sem SSO/SAML, MFA, SOC 2 — bloqueia venda enterprise" | GAPS:50 | PARCIAL | MFA existe (`src/components/lux/settings/MFASetup.tsx`, montado em `SettingsView.tsx:251`). SSO: `rg -il "saml\|signInWithSSO\|sso_provider" src supabase` → 0 | SSO/SAML ausente; SOC 2 é processo externo |
+
+### GAPS-ENTERPRISE.md (§2.1 Multi-tenancy & Organizações)
+| # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| A2 | Convite de membros: "Email invite + onboarding por organização" (doc: ✅) | GAPS:63 | PARCIAL | `OrganizationsView.tsx:181-182` gera `${origin}/invite/${token}` e **copia o link**. Há rota `/invite/:token` (`App.tsx:204`) e `AcceptInvite.tsx:31` → `rpc accept_org_invite`. Nenhuma edge envia e-mail de convite (`rg organization_invites supabase/functions` → 0) | Enviar o convite por e-mail (edge com provedor) e criar um onboarding por organização. Hoje o admin precisa copiar e mandar o link à mão |
+| A3 | Roles: "Admin, Manager, SDR, Viewer com matriz de permissões" (doc: ✅) | GAPS:64 | PARCIAL | O enum `app_role` tem só `'admin','sdr','viewer'` (`20261124070000_baseline_drift_schema_logico.sql:42-46`). `role_permissions` e `usePermissions` (13 usos) existem; `has_org_role`/`has_role` estão em `20260713105447_*.sql:31-32` | Papel **Manager** ausente |
+| A4 | Compartilhamento: "Visibilidade configurável (privado/time/org)" | GAPS:65 | PARCIAL | O doc diz "Tudo privado por user", mas isso está defasado: os dados são escopados por org (`src/integrations/supabase/withOrg.ts:1-17`). Não há coluna `visibility` (`rg visibility migrations` → 0 colunas) | Visibilidade por registro (privado/time/org) e o conceito de "time" |
+| A5 | Billing por seat (Stripe/Paddle + limites por plano) | GAPS:66 | AUSENTE | `rg -il "stripe\|paddle\|seat\|plan_limit" src supabase` → só falsos positivos (`redirectUriChecklist.ts`, `technographics-detect`). Não há tabelas `subscriptions`/`plans`/`billing` | Tudo: tabelas de plano/assinatura, integração de pagamento, limites por plano e gate na UI |
+| A7 | Transferência de propriedade (reassign de empresas/campanhas) | GAPS:68 | AUSENTE | `rg -i "transfer_owner\|reassign\|transferir\|change_owner"` → 0. Existe `organizations.owner_id` (`20260422201601_*.sql:10`), mas sem fluxo de troca | Função/RPC de reassign de registros entre membros, troca de owner da org e UI |
+
+### GAPS-ENTERPRISE.md (§2.2 CRM & Pipeline)
+| # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| B3 | Activities timeline: "Timeline unificada por empresa/contato" (doc: ✅) | GAPS:80 | PARCIAL | `deal_activities` só é lida por `deal_id` (`src/hooks/useDeals.ts:239-255`) e mostrada no `DealDetailDrawer` | Timeline por empresa/contato que agregue deals, e-mails de campanha (`campaign_events`), respostas e tarefas |
+| B4 | Tasks & reminders: "Due dates, assignee, recurring, snooze" | GAPS:81 | PARCIAL | `deal_tasks` tem `due_at`, `remind_at`, `reminded` e `priority`, sem `assignee`, recorrência ou snooze (`20260422202642_*.sql:68-82`). O lembrete roda **só no navegador**, via `useTaskReminders` montado em `DealsView` (`useTaskReminders.ts:29-46`) | Coluna de responsável, recorrência, snooze e um lembrete server-side (cron/notificação) que funcione com a tela fechada |
+| B5 | Lifecycle stages: "MQL → SQL → Opportunity → Customer → Churn" | GAPS:82 | AUSENTE | `rg -il "lifecycle_stage\|MQL"` → 0 (só falso positivo em `use-mobile.tsx`) | Coluna/enum de estágio de ciclo de vida em companies/stakeholders, transições e UI |
+
+### GAPS-ENTERPRISE.md (§2.3 Outreach & Engagement)
+| # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| C1 | Motor de envio ("worker que dispara emails reais") | GAPS:93 | IMPLEMENTADO no código · produção NÃO VERIFICADA | O doc está defasado ("não envia nada"). `campaign-dispatch/index.ts:226-388` processa a sequência email/wait, a supressão, o warm-up e o A/B. Cron `campaign-dispatch-10min` está em migration | Confirmar em produção que o cron está ativo e que há envios reais (sem acesso ao banco) |
+| C3 | Email tracking: "Pixel de open + link tracking + UTMs" | GAPS:95 | PARCIAL | Pixel e link: `applyEmailTracking` (`campaign-dispatch/index.ts:17`), `track-open` e `track-click` (chamados por outras 2 edges, `edges.json`). UTMs: `rg utm _shared/tracking-links.ts` → 0 | Acrescentar UTMs aos links rastreados |
+| C6 | Send time optimization | GAPS:98 | AUSENTE | `rg -il "send_time\|sendTime\|best_time"` → 0 | Modelo/heurística de horário por timezone e por padrão de abertura |
+| C8 | Multi-canal (LinkedIn touches, dialer, WhatsApp, SMS) | GAPS:100 | AUSENTE | `rg -il "twilio\|whatsapp\|linkedin_touch\|dialer" src/components supabase/functions` → 0. Os steps de sequência são só `email`/`wait` (`CampaignFormFields.tsx:183,189`) | Steps de outros canais, provedores e tarefas manuais de LinkedIn/ligação |
+| C9 | Templates compartilhados por org "com versionamento" (doc: ✅) | GAPS:101 | PARCIAL | Existem a tabela, a UI (`EmailTemplatesTab`, `EmailTemplatePicker`) e o versionamento por clone (`20261122200000_email_templates.sql:24,77-106`). **Bug:** a UI sugere `{{empresa}}`, `{{contato}}` e `{{segmento}}` (`EmailTemplatesTab.tsx:248,258`), mas o envio só substitui `{{nome}}` e `{{email}}` (`campaign-dispatch/index.ts:600-606`). As outras variáveis saem **literais** no e-mail | Renderizar as variáveis de empresa/contato/segmento no `personalize()` (ou restringir a UI às variáveis suportadas) |
+| C10 | (implícito em deliverability/LGPD) Descadastro no próprio e-mail | GAPS:99 | AUSENTE | `rg -i "list-unsubscribe" supabase/functions` → 0. O dispatch só **consulta** `email_suppressions` (`campaign-dispatch:270-292`). Nenhum link nem header de opt-out é gerado | Header `List-Unsubscribe` e link de descadastro que grave em `email_suppressions` (exigência de Gmail/Yahoo para remetentes em massa e de LGPD) |
+
+### GAPS-ENTERPRISE.md (§2.4 Data Enrichment)
+| # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| D1 | Fontes: "Apollo, ZoomInfo, Clearbit, Hunter, Snov, Lusha, Cognism" | GAPS:111 | PARCIAL | O doc está defasado ("Apenas Google Maps"). Há `gmaps-*`, `lusha-*`, `cnpj-enrich*`, `oracle-*`, `instagram-*` (Apify/Hiker) e `web-scrape-*` (`ls supabase/functions`) | Apollo, ZoomInfo, Clearbit, Hunter, Snov e Cognism ausentes |
+| D2 | Email verification: "SMTP ping + catch-all + role detection" (doc: ✅) | GAPS:112 | PARCIAL | `email-verify/index.ts:179-230` só checa formato, conta de papel, domínio descartável, domínio e MX. `rg "Deno.connect\|smtp\|catch" email-verify` → 0. O badge só aparece no `OracleV2Panel` (aba Lusha) | SMTP ping e detecção de catch-all (o doc afirma ambos, mas o código não faz nenhum dos dois) e o badge nas listas de empresas/campanhas |
+| D4 | Firmographics completos: "Funding, headcount growth, NAICS/CNAE, parent company" | GAPS:114 | PARCIAL | Há CNAE (`cnpj-enrich/index.ts:100-104` `cnae_code`/`cnae_text`) | Funding, crescimento de headcount, empresa-mãe/grupo |
+| D5 | News & triggers: "Funding rounds, hiring, layoffs, exec changes" | GAPS:115 | PARCIAL | Os tipos `hiring`/`funding` existem em `IntentSignalsView.tsx:24-29`, mas a entrada é **manual**. A única fonte automática é a technographics (`tech_adoption`) | Fonte automática de notícias/vagas/rodadas e um cron de coleta |
+| D6 | Social signals: "Posts recentes, sentiment, engagement" | GAPS:116 | PARCIAL | `instagram-worker/index.ts:36,48` coleta perfil e posts; a UI fica só nos painéis de Monitoring (`InstagramEnqueuePanel`) | Ligar os sinais sociais à empresa/lead, com sentimento e engajamento na ficha |
+| D7 | Waterfall enrichment com cost tracking | GAPS:117 | AUSENTE | "Waterfall" só aparece como **rótulo** em `WorkflowsView.tsx:52` e em `src/lib/demoData.ts:75-81`. `rg -il "enrichment_cost\|provider_cost\|credits_used"` → 0 | Orquestrador provider 1→2→3 com fallback e registro de custo |
+| D8 | Refresh automático (re-enriquecer a cada N dias) | GAPS:118 | AUSENTE | Não há cron de re-enfileiramento: `rg "interval '[0-9]+ days'"` filtrado por enrich/refresh → 0. O `cnpj-enrich-worker` só drena a fila | Cron que re-enfileire registros com `enriched_at` velho |
+
+### GAPS-ENTERPRISE.md (§2.5 Workflows & Automação)
+| # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| E1 | Editor visual drag-and-drop (doc §2.5: "sem UI"; matriz #31: ✅ "9 tipos") | GAPS:126, GAPS:269 | PARCIAL | `WorkflowEditor.tsx:11-19` oferece 9 tipos e salva em `workflows.steps` (`WorkflowsView.tsx:111`). **O motor ignora 6 dos 9:** `workflow-engine/index.ts:504,596,719` só executa as fases `scrape`/`enrich`/`ipc_score` via `phaseEnabled` (`_shared/workflow-phases.ts:19-23`), e só `scrape`, `enrich` e `filter` têm `phase` (`WorkflowEditor.tsx:38-40`). Os steps `email`/`wait`/`condition`/`notify`/`webhook`/`tag` são descartados em silêncio | Executor para os 6 tipos restantes, ou esconder esses tipos da UI. Hoje o usuário configura algo que nunca roda |
+| E2 | Agendamento (cron, recurring, time-based); matriz #32 ✅ | GAPS:127, GAPS:270 | AUSENTE | Nenhum `cron.schedule` chama `workflow-engine` (`rg workflow-engine supabase/migrations` → só comentários em `20261124030000_d18_durable_workflow_execution.sql:127`: "onde o usuario clica 'executar'") | Campo de agenda em `workflows` e um cron que dispare as execuções vencidas |
+| E3 | Triggers por evento (novo lead, mudança de status, signal) | GAPS:128 | AUSENTE | `rg -i "on_new_lead\|trigger_event\|event_trigger"` → 0 | Gatilhos por trigger de banco/webhook ligados aos workflows |
+| E4 | Branching condicional (if/else) | GAPS:129 | PARCIAL | Só na UI (`WorkflowEditor.tsx:102` `condition`); o motor ignora (ver E1). As campanhas também não têm branch | Avaliação de condição no motor |
+| E5 | Delays entre etapas | GAPS:130 | PARCIAL | No workflow, o `wait` fica só na UI (`WorkflowEditor.tsx:80`) e o motor ignora. Nas **campanhas** o delay funciona (`campaign-dispatch:332-341`) | Delay no motor de workflow (execução durável com retomada) |
+| E6 | Webhooks externos (chamar HubSpot/Slack/Zapier) a partir do fluxo | GAPS:131 | PARCIAL | O step `webhook` fica só na UI (`WorkflowEditor.tsx:137`) e o motor ignora. Os webhooks de saída de sistema existem (ver G3) | Executor do step webhook |
+| E8 | Templates marketplace | GAPS:133 | AUSENTE | `rg -i "template\|preset" WorkflowsView.tsx` → 0. Só há `defaultSteps` fixos | Biblioteca de workflows prontos |
+| E9 | (implícito) Alerta ao concluir job | GAPS:128 | PARCIAL | `workflow-engine/index.ts:872-874` lê `automation_alerts` e só faz `log.info` com o comentário "In a real scenario, we'd trigger an email function or push notification here" (stub) | Enviar a notificação de verdade (e-mail/push/`notifications`) |
+
+### GAPS-ENTERPRISE.md (§2.6 Analytics & Reporting)
+| # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| F1 | Dashboards customizáveis: "Drag widgets, salvar layouts por usuário/org" (matriz #33 ✅) | GAPS:141, GAPS:271 | PARCIAL | `DashboardView.tsx:71-102` permite só **reordenar** widgets fixos por drag, persistidos em `dashboard_layouts` (`useDashboardLayout.ts`) | Adicionar, remover e redimensionar widgets; layout padrão por org |
+| F3 | Funil customizável (stages configuráveis) | GAPS:143 | AUSENTE | O funil está hardcoded (Prospects→Enviados→Abertos→Respondidos→Reuniões) em `analytics/useAnalyticsData.ts:226-232` | Funil a partir de `deal_stages` ou configurável |
+| F4 | Cohort analysis | GAPS:144 | AUSENTE | `rg -il "cohort\|coorte" src/components/lux/analytics` → 0 | Tudo |
+| F5 | Attribution (multi-touch) | GAPS:145 | AUSENTE | `rg -il "attribution\|atribui" src/components/lux/analytics` → 0 | Tudo |
+| F8 | Export: "+ Excel multi-aba, API de relatórios, embedded BI" | GAPS:148 | PARCIAL | PDF (`src/lib/exportAnalyticsPDF.ts`, `jspdf` em `package.json:115`) e CSV (`src/lib/exportCSV.ts`). Sem `xlsx`/`exceljs` | Excel multi-aba, endpoint de relatórios em `public-api`, BI embutido |
+
+### GAPS-ENTERPRISE.md (§2.7 Integrações & API)
+| # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| G1 | API pública "REST + GraphQL com OpenAPI spec" | GAPS:156 | PARCIAL | O REST funciona (`public-api/index.ts:4-12`: companies CRUD, deals, stakeholders, `/events`). `docs/openapi.ts` só cobre `gmaps-proxy` e afins: `rg "public-api\|/companies\|/events" docs/openapi.ts` → 0 | Spec OpenAPI da `public-api` publicada; GraphQL ausente |
+| G3 | Webhooks de saída (matriz #19 ✅) | GAPS:158, GAPS:258 | PARCIAL | O enfileiramento por trigger em companies/deals/stakeholders existe (`20260422203255_*.sql:92-125`), com dispatcher HMAC e retry (`webhook-dispatcher/index.ts:132-224`). **Não há `cron.schedule` para `webhook-dispatcher` no repo** (`rg webhook-dispatcher supabase/migrations` → só comentários). Usuário só pode reenviar uma entrega específica (`index.ts:86-92`, `useWebhooks.ts:127`) | Cron versionado que drene `webhook_deliveries` pendentes. Sem ele, a entrega automática depende de cron fora do repo (NÃO VERIFICADO) |
+| G4 | Rate limiting "Server-side por org/key com quotas" | GAPS:159 | PARCIAL | O doc está defasado ("Apenas client-side"). Server-side existe: `check_api_key_rate_limit` (`public-api/index.ts:172`), edge `auth-rate-limit` (`useRateLimit.ts:99`), `org_scrape_rate_limits` | Quotas por plano (depende de billing, A5) |
+| G5 | Zapier/Make/n8n "App publicado em marketplaces" (matriz #20 ✅) | GAPS:160, GAPS:259 | PARCIAL | Só `GET /events` (polling) em `public-api/index.ts:12` | App publicado no Zapier/Make e n8n node |
+| G6 | CRM nativo "HubSpot, Salesforce, Pipedrive bidirecional" | GAPS:161 | PARCIAL | HubSpot: `hubspot-sync` empurra só companies, one-way (`hubspot-sync/index.ts:75-97`), disparado manualmente por `HubSpotPanel`. O comentário da linha 2 fala em "e deals", mas o código não envia deals. **Sem cron no repo**, embora a matriz diga "cron+manual". Bitrix: push one-way por `oracle-push-bitrix` (`useOracleV2.ts`). Salesforce/Pipedrive/RD: `rg -il "salesforce\|pipedrive\|rdstation"` → 0 | Salesforce e Pipedrive; sync bidirecional; deals/contatos no HubSpot; cron |
+| G7 | Comunicação: Slack, Teams, Discord (matriz #22 ✅ "webhook genérico") | GAPS:162, GAPS:261 | PARCIAL | O dispatcher manda o JSON cru `{event,data,timestamp}` (`20260422203255_*.sql:103-106`; `webhook-dispatcher/index.ts:206-212`). `rg -i "slack\|teams\|discord" webhook-dispatcher` → 0 | Adaptador de payload para Slack (`text`/`blocks`), Teams e Discord. O Incoming Webhook do Slack exige `text`; a rejeição do payload cru não foi testada em runtime (NÃO VERIFICADO) |
+| G8 | Calendário (Google Calendar, Outlook, Calendly) | GAPS:163 | AUSENTE | `rg -il "google calendar\|calendar.google\|calendly"` → só falso positivo em technographics | Tudo |
+| G9 | Mensageria (WhatsApp Business, Twilio SMS) | GAPS:164 | AUSENTE | `rg -il "twilio\|whatsapp" src/components supabase/functions` → 0 | Tudo |
+| G10 | Chrome Extension (LinkedIn → LUX) | GAPS:165 | AUSENTE | `rg -il "chrome.runtime\|manifest_version"` → 0 | Tudo (app separado) |
+| G11 | Mobile nativo "iOS/Android com push" (matriz #24 ✅ "PWA completo") | GAPS:166, GAPS:262 | PARCIAL | Só PWA: `public/manifest.json` + `public/sw.js` registrado (`src/main.tsx:31`). `rg "push\|notificationclick" public/sw.js` → 0 | App nativo e push notifications (nem o PWA trata push) |
+
+### GAPS-ENTERPRISE.md (§2.8 Segurança & Compliance)
+| # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| H1 | SSO/SAML (Okta, Azure AD, Google Workspace) | GAPS:176, GAPS:243 | AUSENTE | `rg -il "saml\|signInWithSSO\|sso_provider" src supabase` → 0 | Tudo (decisão de custo/produto) |
+| H2 | SCIM (doc §2.8 diz "Inexistente"; matriz #5 diz ✅) | GAPS:177, GAPS:244 | PARCIAL | `scim/index.ts:7-13` cobre ServiceProviderConfig e Users (GET/POST/PUT/PATCH/DELETE), com `verify_scim_token` (linha 79); `ScimPanel` montado (`SettingsView.tsx:394`) chama `generate_scim_token` | Endpoint `/Groups` (mapear grupo→papel). Sem SSO, o usuário provisionado ainda entra por senha |
+| H3 | MFA/2FA "TOTP obrigatório por org" | GAPS:178 | PARCIAL | TOTP opt-in (`MFASetup.tsx`, `MFAVerify` em `LoginCard`, elevação para AAL2 em `AuthContext.tsx:9-42`). `rg "require_mfa\|mfa_required\|enforce_mfa"` → 0 | Política "MFA obrigatório" por organização |
+| H4 | IP allowlist por org com CIDR (matriz #46 ✅) | GAPS:179, GAPS:284 | PARCIAL | Tabela, toggle, `is_ip_allowed` e `get_my_ip_status` existem (`20261122220000_ip_allowlist.sql:37,96,121`); a UI é `IpAllowlistPanel`. **Nada aplica a regra:** `is_ip_allowed` só aparece na própria migration (`rg -l "is_ip_allowed" supabase src` → 1 arquivo). Nenhuma policy, edge ou gate no front bloqueia | Enforcement: policy RLS, middleware de edge e/ou bloqueio no front com base em `is_ip_allowed` |
+| H6 | SOC 2 Type II | GAPS:181, GAPS:246 | NÃO VERIFICÁVEL | Processo externo; nada no repo | Auditoria (Vanta/Drata) |
+| H7 | ISO 27001 | GAPS:182 | NÃO VERIFICÁVEL | Idem | SGSI e certificação |
+| H8 | GDPR/LGPD docs: "DPA, Privacy Policy, ROPA, DPIA" (matriz #8 ✅) | GAPS:183, GAPS:247 | PARCIAL | Só existe `docs/LGPD.md`, com placeholder `[NOME DO DPO/CONTATO]` (linha 8). A linha 28 promete "Função 'Excluir Conta'…", mas `rg -i "excluir conta\|delete_my_account"` → 0. `find docs -iname "*privac*\|*dpa*\|*ropa*\|*dpia*"` → 0. A matriz usa DSAR/PII como evidência de "docs" | DPA, Política de Privacidade pública, ROPA e DPIA; nome do DPO; implementar "Excluir conta" ou corrigir o doc |
+| H9 | Data residency por org | GAPS:184 | NÃO VERIFICÁVEL | Região fixa do projeto Supabase; depende do painel | Multi-região |
+| H10 | Audit log exportável: "Immutable, retention 5 anos, export SIEM" | GAPS:185 | PARCIAL | Export, contagem e facetas: `export_audit_logs`/`count_audit_logs`/`audit_log_facets` (front RPCs). Retenção de 5 anos: `prune_audit_logs(1827)` (`20261125150000_auditoria_retencao_5_anos.sql:28`). Imutabilidade: nenhum trigger ou `REVOKE UPDATE/DELETE` encontrado (`rg` → 0) | Tornar `audit_logs` append-only e criar export/stream para SIEM |
+| H12 | BYOK (KMS do cliente) | GAPS:187 | AUSENTE | Nada no repo | Tudo |
+| H14 | Pen test report anual | GAPS:189 | AUSENTE | Nada no repo | Contratar e publicar o pentest |
+| H15 | Vulnerability disclosure / bug bounty | GAPS:190 | AUSENTE | Não há `SECURITY.md` nem `security.txt` (`find . -name security.txt` → 0) | `SECURITY.md` + `/.well-known/security.txt` |
+| H16 | (posicionamento LGPD §6) Consentimento/base legal por lead | GAPS:411 | AUSENTE | Não há tabelas `consents`/`consent_records` (0 `CREATE TABLE`); sem opt-out no e-mail (C10) | Registro de base legal/consentimento por titular e link de descadastro |
+
+### GAPS-ENTERPRISE.md (§2.9 IA & ML)
+| # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| I2 | Lead scoring por ML "Modelo treinado em dados históricos do tenant" (matriz #28 ✅) | GAPS:201, GAPS:266 | PARCIAL | Score heurístico em SQL (`refresh_lead_score`, cron `refresh-scores-daily` em `20261121193000_*.sql:451`) + LLM por prompt (`lead-score-ai/index.ts:32,135`, Gemini 2.5 Flash), chamado em `StakeholderFinderView.tsx:71` | Modelo treinado no histórico de ganhos/perdas do tenant |
+| I3 | Next best action "Sugestão por contato" (matriz #49 ✅) | GAPS:202, GAPS:287 | PARCIAL | As RPCs existem e o painel também, mas só dentro de Configurações e só para admin (`SettingsView.tsx:288-305`, `isAdmin = useCan("audit_logs","view")`) | Mostrar a NBA no deal/contato para SDR (`DealDetailDrawer`/`StakeholderFinderView`) |
+| I4 | Email writer em massa (matriz #30 ✅ "ai-agent") | GAPS:203, GAPS:268 | AUSENTE | `ai-agent` é um chat unitário com contexto das top 10 empresas por `user_id` (`ai-agent/index.ts:116-120`). `rg -i "bulk\|lote\|personaliz" ai-agent` → 0 | Geração em lote por prospect, ligada a campanha/template |
+| I5 | Conversation intelligence "Transcrever calls, summary, sentiment, talk ratio" (matriz #29 ✅) | GAPS:204, GAPS:267 | PARCIAL | `conversation-intel/index.ts:3,38,101` analisa texto colado (sentimento, sinais de compra, próximos passos); chamado em `DealDetailDrawer.tsx:47` | Transcrição de áudio e talk ratio |
+| I7 | Buyer intent agregado (Bombora, G2) | GAPS:206 | AUSENTE | Só sinais manuais + technographics | Provedor externo de intent |
+| I8 | Content recommendation | GAPS:207 | AUSENTE | Nada | Tudo |
+| I9 | Voice agent | GAPS:208 | AUSENTE | Nada | Tudo |
+
+### GAPS-ENTERPRISE.md (§2.10 Operações & DevEx)
+| # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| J4 | Help center (artigos, vídeos, chat) | GAPS:219 | PARCIAL | Só um link externo, "Central de Ajuda" → `https://docs.lux-ai.com.br` (`command-palette/commandPaletteData.ts:61`). Se o site existe: NÃO VERIFICADO (proxy 403) | Conteúdo de ajuda real e chat de suporte |
+| J6 | Observabilidade "Sentry, Datadog, New Relic front+back" | GAPS:221 | PARCIAL | Só logs estruturados. `rg '"@sentry' package.json` → 0 | APM/erro de front e back |
+| J7 | Backup PITR + DR runbook | GAPS:222 | PARCIAL | O runbook existe (`docs/runbooks/disaster-recovery.md:4`, RPO ≤15 min/RTO ≤30 min). Se o PITR está ativo é config de painel (NÃO VERIFICÁVEL) | Confirmar PITR no plano Supabase e testar o restore |
+| J8 | Sandbox/staging "Ambiente cliente para testes" | GAPS:223 | PARCIAL | Existe o Environment `staging` só para o deploy de edge (`.github/workflows/edge-functions-deploy.yml:49`) | Sandbox por cliente/org |
+| J12 | Onboarding self-serve "+ checklist progressivo + sample data" | GAPS:227 | PARCIAL | `OnboardingTour` em `pages/Index.tsx` + modo demo com dados fake (`contexts/demo-context`, `lib/demoData.ts`) | Checklist progressivo |
+
+### GAPS-ENTERPRISE.md (§3 Matriz Comparativa — linhas que divergem do ✅ do doc)
+| # | Capacidade | Doc | Real | Evidência / o que falta |
+|---|---|---|---|---|
+| 5 | SCIM | ✅ | PARCIAL | Sem `/Groups` (H2) |
+| 6 | MFA/2FA | ✅ | PARCIAL | Sem enforcement por org (H3) |
+| 7 | SOC 2 | 🟡 | NÃO VERIFICÁVEL | Processo externo |
+| 8 | GDPR/LGPD docs | ✅ | PARCIAL | Faltam DPA, Política de Privacidade, ROPA e DPIA (H8) |
+| 10 | Activities timeline | ✅ | PARCIAL | Só por deal (B3) |
+| 11 | Tasks & reminders | ✅ | PARCIAL | Sem assignee/recorrência; lembrete só client-side (B4) |
+| 16 | LinkedIn touches | ✅ | AUSENTE | `lusha-*`/`StakeholderFinderView` fazem **enriquecimento**; não há toque/outreach no LinkedIn (C8) |
+| 19 | Webhooks de saída | ✅ | PARCIAL | Sem cron versionado do dispatcher (G3) |
+| 20 | Zapier/Make app | ✅ | PARCIAL | Só polling `/events` (G5) |
+| 21 | HubSpot/Salesforce | 🟡 | PARCIAL | HubSpot one-way companies, sem cron no repo; Salesforce ausente (G6) |
+| 22 | Slack | ✅ | PARCIAL | Payload genérico sem adaptador (G7) |
+| 24 | Mobile native | ✅ | PARCIAL | Só PWA, sem push (G11) |
+| 28 | Lead scoring ML | ✅ | PARCIAL | Heurística + LLM, sem modelo treinado (I2) |
+| 29 | Conversation intel | ✅ | PARCIAL | Sem transcrição (I5) |
+| 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário; em massa = AUSENTE (I4) |
+| 31 | Workflow visual editor | ✅ | PARCIAL | 6 de 9 tipos não executam (E1) |
+| 32 | Workflow scheduling | ✅ | AUSENTE | Nenhum cron chama `workflow-engine` (E2) |
+| 33 | Custom dashboards | ✅ | PARCIAL | Só reordenar (F1) |
+| 41 | RLS por tenant | ✅ | NÃO VERIFICÁVEL | Sem snapshot do banco (1.1) |
+| 43 | a11y WCAG AA | ✅ | PARCIAL | O próprio doc diz "44 de 50 critérios" (GAPS:305); existe `e2e/accessibility.spec.ts` |
+| 46 | IP allowlist | ✅ | PARCIAL | Sem enforcement (H4) |
+| 48 | Email templates por org | ✅ | PARCIAL | Variáveis da UI não renderizadas no envio (C9) |
+| 49 | Next best action | ✅ | PARCIAL | Só no painel admin de Configurações (I3) |
+| 4, 17, 23 | SSO/SAML, dialer, Chrome Ext. | ❌ | AUSENTE | Confirmado: 0 código |
+
+### GAPS-ENTERPRISE.md (§4 Roadmap — itens não concluídos)
+| # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| R1.2 | `has_role` SECURITY DEFINER + "atualização de **todas** as RLS para incluir organization_id" | GAPS:315 | NÃO VERIFICÁVEL | `has_role`/`has_org_role` existem (`20260713105447_*.sql:31-32`); "todas" exige o banco | Snapshot do banco |
+| R1.3 | Convite por email + onboarding de membros | GAPS:316 | PARCIAL | Ver A2 | Envio do e-mail |
+| R1.5 | Soft delete + recycle bin "em todas as tabelas" | GAPS:318 | PARCIAL | `purge_soft_deleted` cobre 8 tabelas (api_keys, campaigns, companies, deals, email_accounts, email_suppressions, webhooks, workflows); `RecycleBinView` está no menu (`nav-items.ts:76`) | Demais tabelas (stakeholders, deal_tasks, templates…) |
+| R1.6 | Audit log "via trigger genérico em todas as tabelas" | GAPS:319 | PARCIAL | Cerca de 13 tabelas com trigger (8 medidas em produção + 5 de `20261125160000_auditoria_tabelas_criticas.sql:1-8`) | Cobertura total ou uma lista explícita do que fica fora |
+| R2.5 | Editor visual de sequência "com delay/branch" | GAPS:334 | PARCIAL | Só os steps `email` e `wait` (`CampaignFormFields.tsx:183,189`) | Branch condicional (ex.: se abriu/não abriu) |
+| R2.6 | Templates "com variáveis `{{first_name}}`, `{{company}}`" | GAPS:335 | PARCIAL | Só `{{nome}}`/`{{email}}` (`campaign-dispatch:600-606`) | Variável de empresa e demais (C9) |
+| R3.2 | Tabela `activities` + timeline unificada | GAPS:347 | PARCIAL | Ver B3 | Timeline por empresa/contato |
+| R3.3 | Tabela `tasks` com assignee e recurrence | GAPS:348 | PARCIAL | Ver B4 | Assignee, recorrência |
+| R3.4 | API REST "com OpenAPI spec + rate limiting server-side por API key" | GAPS:349 | PARCIAL | Rate limit OK (`public-api:172`); OpenAPI ausente (G1) | Spec da `public-api` |
+| R3.5 | Tabela `webhooks` + worker | GAPS:350 | PARCIAL | Ver G3 | Cron do worker |
+| R3.6 | Conectores HubSpot, Salesforce (bi), Slack, Google Calendar | GAPS:351 | PARCIAL | Só HubSpot one-way (G6) | Salesforce, Slack nativo, Calendar |
+| R3.7 | Chrome Extension | GAPS:352 | AUSENTE | Ver G10 | Tudo |
+| R4.1 | SSO/SAML via `configure_saml_sso` | GAPS:362 | AUSENTE | Ver H1 | Tudo |
+| R4.2 | SCIM 2.0 | GAPS:363 | PARCIAL | Ver H2 | `/Groups` |
+| R4.3 | IP allowlist + session management UI | GAPS:364 | PARCIAL | Sessões OK (`list_my_sessions`/`revoke_my_session`, `ActiveSessionsPanel`); allowlist sem enforcement (H4) | Enforcement |
+| R4.4 | Auditoria SOC 2 Type II (Vanta/Drata) | GAPS:365 | NÃO VERIFICÁVEL | Externo | — |
+| R4.5 | DPA, Privacy Policy, ROPA, DPIA documentados | GAPS:366 | AUSENTE | Ver H8 (só `LGPD.md`) | Os 4 documentos |
+| R4.6 | Lead scoring por ML treinado | GAPS:367 | PARCIAL | Ver I2 | Modelo treinado |
+| R4.7 | Email writer IA em massa | GAPS:368 | AUSENTE | Ver I4 | Tudo |
+| R4.8 | Conversation intelligence "transcrição + sentiment via Gemini Pro" | GAPS:369 | PARCIAL | Sentimento com Gemini **Flash**, sem transcrição (I5) | Transcrição |
+| R4.9 | Dashboards customizáveis (drag-and-drop widgets) | GAPS:370 | PARCIAL | Ver F1 | Adicionar/remover/redimensionar |
+
+### GAPS-ENTERPRISE.md (§5 Quick Wins — não concluídos)
+| # | Quick Win | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| Q1 | Soft delete "em todas as tabelas" | GAPS:382 | PARCIAL | 8 tabelas (ver R1.5) | Demais tabelas |
+| Q6 | Webhooks de saída (tabela + trigger emitter) | GAPS:387 | PARCIAL | O emitter existe; falta o cron do dispatcher (G3) | Cron versionado |
+
+### GAPS-ENTERPRISE.md (§6 Ameaças / posicionamento)
+| # | Item | Fonte | Status | Evidência | O que falta exatamente |
+|---|---|---|---|---|---|
+| P1 | "Foco em LGPD" | GAPS:411 | PARCIAL | DSAR e PII existem; consentimento e opt-out em e-mail não (C10, H16) | Base legal/consentimento + descadastro |
+| P3 | "Integrações locais (RD Station, Pipedrive BR)" | GAPS:411 | AUSENTE | `rg -il "rdstation\|rd station\|pipedrive"` → 0 | Os dois conectores |
+
+### GAPS-ENTERPRISE.md (Resumo Final)
+| # | Item | Fonte | Status | Evidência | O que falta |
+|---|---|---|---|---|---|
+| RF1 | "Integrações ❌ Nenhuma" | GAPS:427 | PARCIAL (doc defasado) | `public-api`, webhooks, `hubspot-sync`, `oracle-push-bitrix` | Corrigir o doc; os conectores seguem incompletos (G6) |
+| RF2 | "Compliance ❌ Nenhuma cert" | GAPS:428 | NÃO VERIFICÁVEL | Certificação externa | — |
+
+---
+
+## Itens IMPLEMENTADO (prova de cobertura)
+
+| Item (seção) | Evidência curta |
+|---|---|
+| §1 IA conversacional Gemini | `supabase/functions/ai-agent`, `AIAgentView` (view `ai-agent`) |
+| §1 Realtime/PWA/testes E2E | `.channel(` em 9 arquivos de `src/`; `public/sw.js` + `src/main.tsx:31`; `e2e/*.spec.ts` (17 specs); 140 arquivos `*.test.ts*` |
+| §1 "12 módulos" (doc defasado: são 23 views) | `src/lib/viewRegistry.ts:10-32` |
+| §1/§2.3 Motor de envio (doc diz que não envia) | `campaign-dispatch/index.ts:226-388` + cron `campaign-dispatch-10min` (produção NÃO VERIFICADA) |
+| §1/§2.7 API pública e webhooks existem | `public-api`, `webhook-dispatcher`, `IntegrationsView` (view `integrations`) |
+| A1 Org/Workspace | `organizations`/`organization_members` (`20260422201601`), `useMyOrganizations`, `OrganizationsView`, `withOrg.ts` |
+| A6 Audit log | `audit_logs` + `log_audit_event_safe` (`20261125160000`), `AuditTrailPanel` (`Monitoring.tsx:674`, rota `/monitoring`) |
+| B1 Deals Kanban + stages por org | `DealsView.tsx:141` (DndContext), `StagesManagerDialog` (CRUD `useDeals.ts:45-86`) |
+| B2 Pipeline value / forecast | `refresh_deal_prediction` (`20261121193000:366-398`), cron `refresh-scores-daily`, `DealCard` + `useDealPredictions` |
+| B6 Lost reasons | `deal_lost_reasons` (`20261122160000`), `LostReasonsDialog` (`DealsView.tsx:170`) |
+| C2 OAuth Gmail/Outlook | `email-oauth-connect`/`-callback`/`-disconnect`, `EmailAccountsPanel` |
+| C4 Reply detection (via Gmail API/Graph, não IMAP) | `email-poll-replies/index.ts:283,306,327` + cron `email-poll-replies-5min`; dispatch exclui `replied` (`:243`) |
+| C5 A/B testing | `ab_test_enabled`/`ab_winner_variant` (`campaign-dispatch:382-388`), `campaign_ab_stats`, `20261122310000_c14_ab_significance.sql` |
+| C7 Deliverability + warm-up | `deliverability-check` (SPF/DKIM/DMARC, nota A+…F) via `DeliverabilityCheckDialog`; `get_warmup_slot` (`campaign-dispatch:254`); `WarmupPanel` |
+| D3 Technographics | `technographics-detect` (42 fingerprints), chamado em `IntentSignalsView.tsx:135` |
+| E7 Logs de execução com drill-down (doc defasado) | `automation_steps` + `JobDetailsSheet`, `retry-step` (`workflow-engine:280`) |
+| F2 Relatórios agendados | `ScheduledReportsTab` (aba `agendados`, `AnalyticsView.tsx:123,163`), cron `send-scheduled-reports-hourly` (`20261121230000:355`), envio por Gmail/Graph |
+| F6 Leaderboards | `org_leaderboard` (`useLeaderboard.ts:34`), `LeaderboardTab` |
+| F7 Goals & quotas | `sales_goals`, `GoalsTab` (aba `metas`) |
+| G2 API keys com scopes | `api_keys` + `ApiKeysPanel` |
+| H5 Session management (doc §2.8 defasado) | `list_my_sessions`/`revoke_my_session`/`revoke_other_sessions`, `ActiveSessionsPanel` |
+| H11 DSAR | `data_subject_requests`, RPCs `create/fulfill_dsar_request`, `export_subject_data`, `erase_subject_data` (`20261126240000`), `DsarPanel` |
+| H13 DLP/PII masking | `pii_redaction_rules`, `list_pii_rules`/`set_pii_rule`/`pii_scan` (`usePiiRules.ts:78-116`), `read_audit_logs_safe`, `PiiMaskingPanel` |
+| I1 Chat IA | `ai-agent` (contexto por `user_id`, não por org: `ai-agent:116-120`) |
+| I6 Deal risk prediction (doc diz inexistente; é heurístico) | `deal_predictions.win_probability` + cron diário |
+| J1 Status page | rota `/status` (`App.tsx:260`), `get_public_status`, `IncidentsPanel` (CRUD `useStatusPage.ts:134-159`) |
+| J2 Changelog in-app | `ChangelogDialog` em `Header.tsx`, `useChangelog` |
+| J3 Feature flags | `feature_flags` (11 usos em `src/`), `useFeatureFlag(s)` (consumidos só em `LushaIntelligenceView`) |
+| J5 NPS/CSAT | `satisfaction_surveys/responses`, `SatisfactionTab`, rota `/survey/:token` (`submit_survey_response`) |
+| J9 Bulk import/export | `ImportCompaniesDialog` (mapeamento automático por aliases `:15,101`, dedup CNPJ/nome `:106-141`, `bulk_imports`); `downloadCSV` |
+| J10 Soft delete + lixeira (doc §2.10 defasado) | `RecycleBinView` (menu `nav-items.ts:76`), cron `purge-soft-deleted-daily` |
+| J11 Field-level history | `audit_logs.old_data/new_data` + `AuditTrailPanel` |
+| Matriz #1, 2, 3, 9, 12, 13, 14, 15, 18, 25, 26, 27, 34, 35, 36, 37, 38, 39, 40, 42, 44, 45, 47, 50 | Mesmas evidências acima. #2 sem Manager; #18 sem OpenAPI; #42 PWA manual (sem `vite-plugin-pwa`); #44 `rls-tests` excluída do `edge-tests-daily.yml:57` |
+| R1.1 Tabelas org/members/user_roles/audit | migrations `20260422201601`, `20260513140617`, `20260422202021` |
+| R1.4 MFA TOTP | `useMFA`, `MFAEnroll`, `MFAVerify` |
+| R1.7 UI Members/Roles/Audit | `OrganizationsView` (membros, papéis, convites), `AuditLogExportPanel` (Settings), `AuditTrailPanel` (/monitoring) |
+| R2.1 OAuth Google/M365 | ver C2 |
+| R2.2 `email_messages` + worker (equivalente) | `campaign_recipients`/`campaign_events` + `campaign-dispatch` (a tabela `email_messages` não existe; o desenho é outro) |
+| R2.3 Pixel + link tracking | `track-open`, `track-click`, `_shared/tracking-links.ts` |
+| R2.4 Polling de resposta → pausar sequência | ver C4 |
+| R2.7 SPF/DKIM/DMARC + warmup | ver C7 |
+| R3.1 `deals` (stage/value/close_date/owner) + Kanban | `20260422202642:25-40` (`stage_id`, `value`, `expected_close_date`, `user_id`) + `DealsView` |
+| Q2 Audit trigger genérico | `log_audit_event_safe` |
+| Q3 Field-level history | ver J11 |
+| Q4 Bulk import CSV + dedup | ver J9 (sem UI de mapeamento manual) |
+| Q5 API key + REST mínimo | `public-api` GET/POST `/companies` |
+| Q7 2FA TOTP | ver R1.4 |
+| Q8 Status page | ver J1 (própria, não Better Stack) |
+| Q9 Changelog | ver J2 |
+| Q10 Rate limit server-side | `check_api_key_rate_limit`, `auth-rate-limit` (em Postgres, não em KV) |
+| P2 CNAE | `cnpj-enrich/index.ts:100-104` |
+| P4 IA generativa (Gemini via Lovable AI Gateway) | `lead-score-ai:135`, `conversation-intel:101` (`google/gemini-2.5-flash`) |
+| P5 Time-to-value (PWA + onboarding guiado) | `OnboardingTour`, modo demo |

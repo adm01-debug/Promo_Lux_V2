@@ -12,12 +12,16 @@
 
 O LUX IA **não é um protótipo e não está em estado de emergência**. Medido hoje:
 
-- **70.751 linhas** em `src/` (457 arquivos TS/TSX) e **21.755 linhas** em `supabase/functions/` (123 arquivos).
-- **220 migrations** versionadas, **todas legíveis** (zero em base64) e **registradas no ledger** `supabase_migrations.schema_migrations` (220 linhas).
+- **70.751 linhas** em `src/` (**544 arquivos TS/TSX**) e **21.755 linhas** em `supabase/functions/` (123 arquivos).
+- **281 migrations** versionadas, **todas legíveis** (zero em base64), registradas no ledger
+  `supabase_migrations.schema_migrations`.
 - **96 tabelas** de negócio, **96 com RLS ligado**, **zero** com RLS sem nenhuma policy.
 - **59 Edge Functions** em produção, todas presentes no repositório (zero órfãs).
 - **30 jobs de cron ativos**, com **293.319 execuções bem-sucedidas nos últimos 30 dias e zero falhas**.
-- **987 testes** passando em 69 arquivos; `tsc --noEmit` exit 0; eslint 0 errors; `vite build` OK.
+- **1.313 testes** passando em 143 arquivos; `tsc --noEmit` exit 0; eslint **21 errors**; `vite build` OK.
+  Os 21 erros são herdados de `scripts/gen-round18-preflight.ts`, `supabase/functions/_shared/hiker-client.ts`,
+  `supabase/functions/instagram-enqueue/index.ts` e `supabase/functions/instagram-worker/index.ts`
+  (evidência: `npx eslint .` → `✖ 21 problems (21 errors, 0 warnings)`, 2026-11-29).
 - **CI verde**: `CI Pipeline` (`quality-gate`, `security-scan`, `db-guards`), `Edge Functions Daily Tests`, `Automação local`, `Edge Functions Deploy`, `Dependency Review`.
 
 **Tradução para decisão:** a base que estava faltando em agosto (CI, ledger, migrations íntegras, testes rodando) **foi construída**. O que resta não é consertar a fundação — é decidir sobre as **7 funcionalidades "enterprise" que nunca foram construídas** e sobre dois pontos de **retenção de dados** que já têm correção pronta e aguardando sua autorização.
@@ -37,9 +41,9 @@ O LUX IA **não é um protótipo e não está em estado de emergência**. Medido
 | Migrations ilegíveis / em base64 | **0** | varredura byte a byte |
 | Jobs de cron ativos | **30** de 32 | `cron.job` |
 | Execuções de cron (30 d) | **293.319 succeeded / 0 failed** | `cron.job_run_details` |
-| Testes automatizados | **987 passed / 69 arquivos** | `vitest` |
+| Testes automatizados | **1.313 passed / 143 arquivos** | `npx vitest run` |
 | `tsc --noEmit` | **exit 0** | CI + local |
-| eslint | **0 errors** (4 warnings) em 457 arquivos | `npm run lint` |
+| eslint | **21 errors** (0 warnings) — herdados de 4 arquivos de `scripts/` e `supabase/functions/`, não de `src/` | `npx eslint .` |
 | `vite build` | **OK (15,25 s)** | local |
 | Views na UI | **23 registradas** em `src/lib/viewRegistry.ts` | leitura do arquivo |
 
@@ -92,7 +96,7 @@ A maior relação do banco inteiro: **1.108.334 linhas, ~1013 MB, +4 MB/dia**. `
 - **Nenhuma tabela com RLS aberta.** 96/96 com RLS, nenhuma sem policy. Matriz de bypass 9 × 7 (anon, chave falsa, service_role): **anônimo e chave falsa = 401 em 100% dos casos; service_role = 200 em 100%**. Zero bypass.
 - **Cron não silencia falha.** 293.319 execuções em 30 dias, 0 falhas. Os 401 que apareceram em 21/11 foram entre 18:40–18:49Z, antes do rewrite do gate; depois de 19:05Z, 198 respostas e todas 200.
 - **Sem código morto no front.** 258 arquivos `.tsx` em `src/components`, dos quais 25 são `*.test.tsx` (233 de código). Varredura de referência: os arquivos sem referência externa são **todos** testes.
-- **`exec_sql` fechado.** O RCE que existia (executável por `anon`/`authenticated` via REST RPC) foi fechado pela migration `20261113185209`: ACL só `postgres`/`service_role`, `has_function_privilege` = false para `anon` e `authenticated`. **Ressalva (etapa 030):** o comentário dessa migration afirma "nenhum chamador em `src/` ou `supabase/functions/`", e isso era verdade só quando foi escrito — `supabase/functions/mcp-query/index.ts` passou a chamá-la depois. O `REVOKE` também não tira a função de quem usa a chave mestra (`service_role`), então o risco só fecha de fato com a **etapa 029**, que troca a chamada pela RPC somente-leitura `mcp_query` e faz `DROP FUNCTION IF EXISTS public.exec_sql(text)` (`supabase/migrations/20261125234500_mcp_query_read_only.sql`, PR #245).
+- **`exec_sql` REMOVIDA.** O RCE que existia (executável por `anon`/`authenticated` via REST RPC) teve a ACL fechada pela migration `20261113185209` (só `postgres`/`service_role`). **Correção do registro (etapa 030):** o comentário em `20261113185209_*.sql:2-5` afirma que não existia chamador em `src/` nem em `supabase/functions/`, e essa afirmação levou uma auditoria anterior a dar o risco por encerrado — estava **errada**: `supabase/functions/mcp-query/index.ts` chamava `exec_sql` com a chave mestra, e o `REVOKE` não tira a função de quem usa `service_role`. O risco só foi fechado de fato em 2026-12-02, pela PR #373: `supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql` faz `DROP FUNCTION IF EXISTS public.exec_sql` (com bloco que levanta exceção se a função sobreviver) e publica `run_readonly_query`, concedida apenas a `service_role`; `supabase/migrations/20261202030000_run_readonly_query_endurecida.sql` acrescenta portão positivo (`SELECT`/`WITH`), portão negativo em qualquer posição (inclusive dentro de CTE), instrução única e transação somente leitura por `set_config`. As migrations antigas não foram editadas: arquivo de migration é histórico. (Registro vindo da PR #245, com os nomes de migration corrigidos para as que de fato entraram.)
 - **Segredo não está no histórico.** `MCP_SECRET` nunca apareceu em `git log --all -S`. `VITE_ADMIN_LIST_TOKEN` foi **eliminado** (PR #144): o endpoint `admin-list-companies` agora exige JWT + papel `admin` em `organization_members`, então não há mais segredo a vazar.
 
 ---

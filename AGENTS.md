@@ -66,7 +66,8 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   `Próximos passos: nada pendente neste escopo.`
 
 ## Fluxo Git — detalhe em `docs/agentes/github-ci.md`
-- Repo `adm01-debug/Promo_Lux_V2`, `main`, **privado**. Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`**
+- Repo `adm01-debug/Promo_Lux_V2`, `main`, **público** (`gh repo view --json visibility` → `PUBLIC`, 2026-11-29).
+  Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`**
   (`github_push_files`: `files` + `delete` num commit); `git push`/`gh` só em repo autorizado na sessão.
 - Nunca commite em `main`. Só escreva em branch que **você** criou nesta sessão; branch alheia ou já
   existente é somente leitura. Antes do push, confira que o último commit é seu.
@@ -76,24 +77,32 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   neste repo** — o `commitlint` está instalado e configurado (em dobro: `commitlint.config.cjs` e `.js`) mas
   nada o executa; siga o padrão mesmo assim.
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência.
-- **Não há branch protection e não há CI verde** (`branchProtectionRules` vazio; `ci.yml` em base64). "CI
-  verde" não é critério utilizável aqui: o critério é **os gates locais passando no que você tocou**.
-  Mergeie sem aprovação (squash, apague a branch) PR sua pronta: gates locais verdes, sem conflito, escopo
+- **Há branch protection e há CI**: o ruleset `main - pull request e checks obrigatorios` (`id` 27261319,
+  `enforcement: active`) exige PR, histórico linear, não-fast-forward, proibição de deletar a branch e **3
+  checks obrigatórios** — `quality-gate`, `Security Scan (console.log + hardcoded secrets)` e
+  `Database Guards (Grants/RLS + Audit Triggers)`. `ci.yml` é YAML legível (162 linhas, zero base64).
+  Evidência: `gh api repos/:owner/:repo/rulesets/27261319`. Ainda assim, valide antes do push com os gates
+  locais do que você tocou — a CI confirma, não descobre. Mergeie sem aprovação (squash, apague a branch)
+  PR sua pronta: gates locais verdes, sem conflito, escopo
   comum (front, edge function, docs, config). **Deixe aberta e chame o dono**: qualquer arquivo em
   `supabase/migrations/` (o `db-migrations.yml` aplica em produção no push da `main`); `.github/workflows/`,
   segredos, `.env`; deleção de dado, arquitetura ou custo; conflito com PR de outro agente.
 - Conflito: rebase em `main`; `--force-with-lease` só na sua branch.
-- Merge em `main` = **deploy em produção pela Lovable** (`docs/agentes/lovable-deploy.md`): confira e reporte.
+- Merge em `main` = **deploy em produção pela Vercel** (`docs/agentes/lovable-deploy.md`): confira e reporte. Quebrou? `docs/agentes/volta-atras.md`.
 - Hermes/multi-agente: isolamento por worktree é obrigatório — ver `.hermes.md`.
 - Fim: link da PR + estado.
 
 ## Banco — ler `docs/agentes/banco.md` antes de SQL, migration ou deploy
 - Oficial: Supabase **`pttzwlbidamibjssqiqb`** ("Promo Lux - V2", provisionado via Vercel/Lovable Cloud) —
   evidência: `supabase/.temp/linked-project.json`, `.env`, `.lovable/mcp/manifest.json`,
-  `supabase/functions/mcp/index.ts:220`.
-- **`pesfxhlbsjfmlysdkzhr` NÃO é o projeto vivo** e está cravado em `supabase/config.toml:1`,
-  `src/hooks/useWebScrape.ts:45` e `e2e/helpers/supabase.ts:18`. `supabase link`/CLI sem `--project-ref`
-  explícito aponta para o projeto errado. Divergência não resolvida — **não "consertar" por conta própria**.
+  `supabase/config.toml:1` (`project_id = "pttzwlbidamibjssqiqb"`) e
+  `supabase/functions/mcp/index.ts:220` (`var projectRef = "pttzwlbidamibjssqiqb"`) — os dois batem com o
+  projeto oficial hoje.
+- **`pesfxhlbsjfmlysdkzhr` não aparece mais em código nenhum** deste repositório (varredura de `src/`,
+  `supabase/`, `e2e/`: zero ocorrências). As duas referências erradas que existiam já foram corrigidas —
+  `e2e/helpers/supabase.ts:18` na etapa 006 e o pacote da função MCP na etapa 046. Se algum arquivo voltar a
+  citar esse ref, é regressão: pare e chame o dono. Ao rodar `supabase link`/CLI, passe `--project-ref`
+  explícito mesmo assim.
 - **Nesta sessão não há MCP de SQL para `pttzwlbidamibjssqiqb`** (os MCPs Supabase carregados servem
   `pgxfvjmuubtbowutlide` e `doufsxqlfjyuvxuezpln`, de outros projetos — não escrever neles). Sem MCP:
   diagnóstico por edge function de leitura, `supabase` CLI linkado ou painel; qualquer afirmação sobre o
@@ -123,11 +132,13 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   (`withOrg`), filas/DLQ, soft delete ou fixtures de E2E.
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
-- Vite 5 + React 19 + TS 5 (`src/`), Tailwind 3 + shadcn/ui, TanStack Query, React Router 6; Supabase
+- Vite **8.3.8** + React 19 + TS 5 (`src/`), Tailwind 3 + shadcn/ui, TanStack Query, React Router 6; Supabase
   (`supabase/functions/` Deno, `supabase/migrations/`), Playwright (`e2e/`), Vitest (projetos `app` e `edge`).
+  Evidência da versão: `node -p "require('./node_modules/vite/package.json').version"`.
 - **Dois gerenciadores convivendo**: há `package-lock.json`, `bun.lock` e `bun.lockb`. O CI usa
   `npm install --legacy-peer-deps` (a árvore tem peer ranges de React 17/18 e date-fns 2/3) e o `pre-commit`
-  usa `bun`. Use `npm install --legacy-peer-deps` para reproduzir o CI; `bun install` para reproduzir o hook.
+  usa `node` (`.husky/pre-commit:1` → `node node_modules/lint-staged/bin/lint-staged.js`). Use
+  `npm install --legacy-peer-deps` para reproduzir o CI.
 - `npx vitest run <caminho>`; `npx tsc --noEmit -p tsconfig.app.json`; `npx eslint <arquivos>`; `npm run test:e2e` (Playwright,
   porta 8080); cobertura `npm run test:coverage` (limiar 70% em `vitest.config.ts`).
 - Banco: `npm run db:lint`, `npm run db:start`, `npm run db:reset`, `npm run db:plan` (dry-run), `npm run db:status`.
