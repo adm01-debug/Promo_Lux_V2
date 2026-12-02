@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): roda o job e2e no Node 22 para a suite de garantias de acesso funcionar (#400)",
    "docs(qa): reabre a etapa 041 e registra o achado do guarda de staging (#399)",
    "docs(qa): consolida o ledger — 286 de 300 etapas, e cria a linha da etapa 110 (#397)",
    "feat: onda 3 — 22 etapas (CI cobrando de verdade, contratos de erro das edges, API publica por organizacao) (#394)",
-   "fix(seguranca/lgpd/perf): onda 2 — fecha vazamento da pagina publica e entrega 17 etapas (#390)",
-   "feat: onda de 42 etapas — integração verificada das PRs #376 a #384 (#385)"
+   "fix(seguranca/lgpd/perf): onda 2 — fecha vazamento da pagina publica e entrega 17 etapas (#390)"
   ]
  },
  "pr_template": null,

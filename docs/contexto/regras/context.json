@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e36d1542120b520cf890e2958f161094bf205dfe",
+  "sha": "8f2268bb95a21eb5ac76b5e7573b44e3034007ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 14:29 UTC",
+  "generated_at": "2026-12-02 14:57 UTC",
   "files_total": 1397,
   "code_files": 1182,
   "code_lines": 172127
@@ -116182,10 +116182,19 @@
   }
  },
  "git": {
-  "sha": "e36d1542120b520cf890e2958f161094bf205dfe",
+  "sha": "8f2268bb95a21eb5ac76b5e7573b44e3034007ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "8f2268b",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(ci): roda o job e2e no Node 22 para a suite de garantias de acesso funcionar (#400)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "e36d154",
     "date": "2026-12-02",
@@ -116784,22 +116793,6 @@
      "src/contexts/active-org-context.ts",
      "src/pages/Index.tsx"
     ]
-   },
-   {
-    "sha": "a8c7f03",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: botoes so com icone ganham rotulo acessivel (etapa 256) (#343)",
-    "files": [
-     "src/components/auth/MFAEnroll.tsx",
-     "src/components/lux/CompanyPagination.tsx",
-     "src/components/lux/EmailSuppressionsView.tsx",
-     "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx",
-     "src/components/lux/organizations/MemberRow.tsx",
-     "src/components/lux/settings/MFASetup.tsx",
-     "src/pages/Index.tsx",
-     "supabase/functions/lusha-cookie-health/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -116808,12 +116801,12 @@
     12
    ],
    [
-    "package.json",
+    ".github/workflows/ci.yml",
     4
    ],
    [
-    ".github/workflows/ci.yml",
-    3
+    "package.json",
+    4
    ],
    [
     "supabase/functions/gmaps-places-search/index.ts",
@@ -116841,10 +116834,6 @@
    ],
    [
     "package-lock.json",
-    3
-   ],
-   [
-    "src/pages/Index.tsx",
     3
    ],
    [
@@ -116876,11 +116865,15 @@
     2
    ],
    [
-    "supabase/functions/lusha-cookie-health/index.ts",
+    "supabase/functions/lusha-decision-makers/index.ts",
     2
    ],
    [
-    "supabase/functions/lusha-decision-makers/index.ts",
+    "supabase/functions/public-api/__tests__/idempotencia.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/qa-ingest-run/index.ts",
     2
    ]
   ]

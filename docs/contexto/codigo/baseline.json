@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e36d1542120b520cf890e2958f161094bf205dfe",
+  "commit": "8f2268bb95a21eb5ac76b5e7573b44e3034007ce",
   "branch": "main",
-  "data_commit": "2026-12-02T11:05:48-03:00",
+  "data_commit": "2026-12-02T11:45:31-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "8f2268b",
+    "data": "2026-12-02",
+    "assunto": "fix(ci): roda o job e2e no Node 22 para a suite de garantias de acesso funcionar (#400)"
+   },
    {
     "sha": "e36d154",
     "data": "2026-12-02",
@@ -126,11 +131,6 @@
     "sha": "ed9f310",
     "data": "2026-11-29",
     "assunto": "chore: carrega o gerador de PDF sob demanda e remove hook morto na tela de analytics (#349)"
-   },
-   {
-    "sha": "8af1ec2",
-    "data": "2026-11-29",
-    "assunto": "chore: fecha etapa 264 no progresso (#348)"
    }
   ],
   "arquivos_mudados_7d": 537,
@@ -192,7 +192,7 @@
     "mudancas": 12
    },
    {
-    "pasta": "src/pages/Monitoring.tsx",
+    "pasta": ".github/workflows/ci.yml",
     "mudancas": 11
    }
   ],
@@ -230,16 +230,16 @@
     "mudancas": 12
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 269
+    "commits": 270
    },
    {
     "autor": "dependabot[bot]",
