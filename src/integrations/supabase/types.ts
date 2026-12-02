@@ -2580,6 +2580,7 @@ export type Database = {
           deleted_at: string | null
           id: string
           impact: string
+          is_public: boolean
           organization_id: string
           postmortem: string | null
           resolved_at: string | null
@@ -2596,6 +2597,7 @@ export type Database = {
           deleted_at?: string | null
           id?: string
           impact?: string
+          is_public?: boolean
           organization_id?: string
           postmortem?: string | null
           resolved_at?: string | null
@@ -2612,6 +2614,7 @@ export type Database = {
           deleted_at?: string | null
           id?: string
           impact?: string
+          is_public?: boolean
           organization_id?: string
           postmortem?: string | null
           resolved_at?: string | null

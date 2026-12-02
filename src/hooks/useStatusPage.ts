@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/supabase/withOrg";
 
 export type ComponentState = "operational" | "degraded" | "outage" | "unknown";
 
@@ -39,6 +40,8 @@ export type UptimeDay = {
 export type Incident = {
   id: string;
   organization_id: string;
+  /** Divulgado na pagina publica /status. Default false: incidente e interno. */
+  is_public: boolean;
   title: string;
   impact: PublicIncident["impact"];
   status: PublicIncident["status"];
@@ -94,12 +97,12 @@ export function usePublicUptime(days = 30) {
   });
 }
 
-/** Lista de incidentes para o operador (RLS por organizacao). */
+/** Lista de incidentes para o operador (wrapper de org + RLS). */
 export function useIncidents() {
   return useQuery({
     queryKey: ["incidents"],
     queryFn: async () => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("incidents")
         .select("*")
         .is("deleted_at", null)
@@ -121,6 +124,13 @@ export function useSaveIncident() {
       components: string[];
       body?: string | null;
       resolved_at?: string | null;
+      /**
+       * Divulgar na pagina publica /status. Omitido = nao mexe na marca
+       * (no insert, o banco grava o default `false`). So admin da organizacao
+       * consegue ligar/desligar: o trigger `trg_incidents_is_public_admin`
+       * recusa qualquer outro papel.
+       */
+      is_public?: boolean;
     }) => {
       const payload = {
         title: input.title.trim(),
@@ -129,13 +139,14 @@ export function useSaveIncident() {
         components: input.components,
         body: input.body ?? null,
         resolved_at: input.status === "resolved" ? (input.resolved_at ?? new Date().toISOString()) : null,
+        ...(input.is_public === undefined ? {} : { is_public: input.is_public }),
       };
       if (input.id) {
-        const { error } = await supabase.from("incidents").update(payload).eq("id", input.id);
+        const { error } = await db.from("incidents").update(payload).eq("id", input.id);
         if (error) throw error;
         return input.id;
       }
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("incidents")
         .insert(payload)
         .select("id")
@@ -154,7 +165,7 @@ export function useResolveIncident() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
+      const { error } = await db
         .from("incidents")
         .update({ status: "resolved", resolved_at: new Date().toISOString() })
         .eq("id", id);
