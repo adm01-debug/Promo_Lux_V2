@@ -1,4 +1,4 @@
-import { Mail, Sparkles } from "lucide-react";
+import { Activity, Mail, Sparkles } from "lucide-react";
 import { Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -173,6 +173,20 @@ export function LoginCard(props: LoginCardProps) {
           </div>
         </Tabs>
       </motion.div>
+
+      {/* Etapa 068: a pagina publica de status passa a ter porta de entrada.
+          Abre em outra aba para nao descartar o que o usuario ja digitou. */}
+      <motion.p variants={fadeUp} className="text-[11px] text-muted-foreground/70 text-center">
+        <a
+          href="/status"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-primary transition-colors duration-200"
+        >
+          <Activity className="h-3 w-3" aria-hidden="true" />
+          Status da plataforma
+        </a>
+      </motion.p>
 
       <motion.p variants={fadeUp} className="text-[11px] text-muted-foreground/70 text-center leading-relaxed">
         Ao entrar, você concorda com nossos{" "}
