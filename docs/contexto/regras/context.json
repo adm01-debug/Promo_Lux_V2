@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e4d4e481cafe9a9a9e4ddfa2de5db78affb8de2c",
+  "sha": "7923b0cac2a3edb5fb40506eb1c651be947317a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 18:49 UTC",
+  "generated_at": "2026-12-02 19:19 UTC",
   "files_total": 1399,
   "code_files": 1183,
   "code_lines": 172171
@@ -116249,10 +116249,20 @@
   }
  },
  "git": {
-  "sha": "e4d4e481cafe9a9a9e4ddfa2de5db78affb8de2c",
+  "sha": "7923b0cac2a3edb5fb40506eb1c651be947317a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "7923b0c",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(ci): plano contra staging não falha quando o Environment não dá credencial (#409)",
+    "files": [
+     ".github/workflows/edge-functions-deploy.yml",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "e4d4e48",
     "date": "2026-12-02",
@@ -116847,15 +116857,6 @@
      "src/components/lux/CompaniesMapView.tsx",
      "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx"
     ]
-   },
-   {
-    "sha": "d99fd6d",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: registra etapas 236 e 249 no progresso (#351)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -116912,6 +116913,10 @@
     3
    ],
    [
+    ".github/workflows/edge-functions-deploy.yml",
+    2
+   ],
+   [
     ".github/workflows/production-smoke.yml",
     2
    ],
@@ -116933,10 +116938,6 @@
    ],
    [
     "supabase/functions/instagram-enqueue/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/instagram-worker/index.ts",
     2
    ]
   ]

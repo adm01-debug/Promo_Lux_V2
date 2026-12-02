@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e4d4e481cafe9a9a9e4ddfa2de5db78affb8de2c",
+  "commit": "7923b0cac2a3edb5fb40506eb1c651be947317a6",
   "branch": "main",
-  "data_commit": "2026-12-02T15:43:24-03:00",
+  "data_commit": "2026-12-02T16:13:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7923b0c",
+    "data": "2026-12-02",
+    "assunto": "fix(ci): plano contra staging não falha quando o Environment não dá credencial (#409)"
+   },
    {
     "sha": "e4d4e48",
     "data": "2026-12-02",
@@ -126,11 +131,6 @@
     "sha": "f9f6814",
     "data": "2026-11-29",
     "assunto": "fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)"
-   },
-   {
-    "sha": "e480a3b",
-    "data": "2026-11-29",
-    "assunto": "test: cobre as telas principais em largura de celular e corrige rolagem horizontal (#356)"
    }
   ],
   "arquivos_mudados_7d": 534,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "arquivo": "package.json",
@@ -290,18 +290,18 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/banco.md",
+    "arquivo": ".github/workflows/edge-functions-deploy.yml",
     "mudancas": 6
    },
    {
-    "arquivo": "inventario/estado/edges.json",
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 276
+    "commits": 277
    },
    {
     "autor": "dependabot[bot]",
