@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ca52f279bb14e8877332b825ac480a240d9755de",
+  "commit": "9d4cc5beeb41d15a8dc7d5696d7ddecc9eeade18",
   "branch": "main",
-  "data_commit": "2026-12-02T10:17:35-03:00",
+  "data_commit": "2026-12-02T10:42:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "9d4cc5b",
+    "data": "2026-12-02",
+    "assunto": "docs(qa): consolida o ledger — 286 de 300 etapas, e cria a linha da etapa 110 (#397)"
+   },
    {
     "sha": "ca52f27",
     "data": "2026-12-02",
@@ -126,11 +131,6 @@
     "sha": "3daae32",
     "data": "2026-11-29",
     "assunto": "chore: padroniza e trava o formato das mensagens de aviso de organizacao (#347)"
-   },
-   {
-    "sha": "ea152ce",
-    "data": "2026-11-29",
-    "assunto": "chore: fecha etapas 254 e 258 no progresso (#346)"
    }
   ],
   "arquivos_mudados_7d": 537,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 267
+    "commits": 268
    },
    {
     "autor": "dependabot[bot]",

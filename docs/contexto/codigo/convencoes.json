@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(qa): consolida o ledger — 286 de 300 etapas, e cria a linha da etapa 110 (#397)",
    "feat: onda 3 — 22 etapas (CI cobrando de verdade, contratos de erro das edges, API publica por organizacao) (#394)",
    "fix(seguranca/lgpd/perf): onda 2 — fecha vazamento da pagina publica e entrega 17 etapas (#390)",
    "feat: onda de 42 etapas — integração verificada das PRs #376 a #384 (#385)",
-   "infra(ci): incorpora o trabalho de CI preso em 4 PRs e liga o e2e em toda PR (#374)",
-   "docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)"
+   "infra(ci): incorpora o trabalho de CI preso em 4 PRs e liga o e2e em toda PR (#374)"
   ]
  },
  "pr_template": null,

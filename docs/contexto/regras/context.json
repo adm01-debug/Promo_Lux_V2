@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ca52f279bb14e8877332b825ac480a240d9755de",
+  "sha": "9d4cc5beeb41d15a8dc7d5696d7ddecc9eeade18",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 13:32 UTC",
+  "generated_at": "2026-12-02 13:49 UTC",
   "files_total": 1397,
   "code_files": 1182,
   "code_lines": 172127
@@ -116182,10 +116182,19 @@
   }
  },
  "git": {
-  "sha": "ca52f279bb14e8877332b825ac480a240d9755de",
+  "sha": "9d4cc5beeb41d15a8dc7d5696d7ddecc9eeade18",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "9d4cc5b",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs(qa): consolida o ledger — 286 de 300 etapas, e cria a linha da etapa 110 (#397)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "ca52f27",
     "date": "2026-12-02",
@@ -116791,22 +116800,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "f841f47",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: nome da organizacao vem do banco em vez de lista no codigo (etapa 161) (#340)",
-    "files": [
-     "src/pages/AdminCompanies.tsx",
-     "supabase/functions/admin-list-companies/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
+    12
    ],
    [
     "package.json",
