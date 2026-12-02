@@ -11,6 +11,7 @@
 # --- Group A: RLS helpers (would cause recursive RLS if INVOKER) ------------
 has_role
 has_org_role
+has_permission
 is_org_member
 default_org_for_current_user
 

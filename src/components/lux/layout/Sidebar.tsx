@@ -7,7 +7,7 @@ import { Sparkles, X, PanelLeftClose, PanelLeft } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { View } from "@/hooks/useNavigationHistory";
-import { NAV_ITEMS, isNavLink, type NavItem } from "./nav-items";
+import { NAV_ITEMS, isNavLink, navRequirement, type NavItem } from "./nav-items";
 import { usePermissions } from "@/hooks/usePermissions";
 import { navigateToPath } from "@/lib/deepLink";
 
@@ -57,7 +57,7 @@ export const Sidebar = memo(({
     refetchInterval: 60_000,
   });
   // Pre-compute grouped nav items to avoid mutable variable during render
-  const { isAdmin } = usePermissions();
+  const { isAdmin, can } = usePermissions();
   const groupedItems = useMemo(() => {
     let lastSection = "";
     return NAV_ITEMS.map((item) => {
@@ -70,6 +70,7 @@ export const Sidebar = memo(({
           linkPath: item.path,
           viewId: null as View | null,
           adminOnly: !!item.adminOnly,
+          requires: null,
           showSection,
         };
       }
@@ -79,6 +80,7 @@ export const Sidebar = memo(({
         linkPath: null as string | null,
         viewId: item.id as View | null,
         adminOnly: false,
+        requires: navRequirement(item),
         showSection,
       };
     });
@@ -132,8 +134,11 @@ export const Sidebar = memo(({
 
       {/* Navigation */}
       <nav className={cn("flex-1 overflow-y-auto", collapsed ? "p-2 space-y-1" : "p-3 space-y-0.5")}>
-        {groupedItems.map(({ item, key, linkPath, viewId, adminOnly, showSection }) => {
+        {groupedItems.map(({ item, key, linkPath, viewId, adminOnly, requires, showSection }) => {
           if (adminOnly && !isAdmin) return null;
+          // Etapa 160: a view já recusa quem não tem a permissão — o menu deixa
+          // de oferecer o caminho que termina em "Acesso restrito".
+          if (requires && !can(requires.entity, requires.action)) return null;
           const isActive = linkPath
             ? typeof window !== "undefined" && window.location.pathname === linkPath
             : viewId !== null && activeView === viewId;
