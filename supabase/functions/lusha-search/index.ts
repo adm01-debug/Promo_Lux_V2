@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { resolveDepartments, findPtLabelForEn } from "../_shared/departmentMap.ts";
+import { noteRateLimitSuccess, withinFailOpenTolerance } from "../_shared/api-rate-limit.ts";
 
 // ── Quota diária por usuário (server-side) ──
 const DAILY_SEARCH_QUOTA = Number(Deno.env.get("LUSHA_DAILY_QUOTA") ?? "50");
@@ -293,27 +294,52 @@ serve(async (req) => {
     .eq("user_id", user.id)
     .gte("created_at", startOfDayIso);
   if (quotaErr) {
+    // Etapa 231: falha fechado. Antes a contagem indisponivel LIBERAVA a busca
+    // paga -- um erro de banco (ou um laco de repeticao que o provoque) tirava
+    // o teto diario do ar sem aviso. A tolerancia curta de
+    // `_shared/api-rate-limit.ts` (mesma regra da etapa 038) cobre o soluco
+    // momentaneo: se esta instancia contou com sucesso nos ultimos 60 s, o
+    // request passa; passado isso, a resposta e 503.
     log.warn("quota_check_failed", { error: quotaErr.message });
-  } else if ((todayCount ?? 0) >= DAILY_SEARCH_QUOTA) {
-    log.warn("quota_exceeded", { user_id: user.id, used: todayCount, limit: DAILY_SEARCH_QUOTA });
-    return new Response(
-      JSON.stringify({
-        error: "quota_exceeded",
-        detail: `Limite diário de ${DAILY_SEARCH_QUOTA} buscas atingido. Tente novamente amanhã.`,
-        used: todayCount,
-        limit: DAILY_SEARCH_QUOTA,
-      }),
-      {
-        status: 429,
-        headers: {
-          ...corsHeaders,
-          "Content-Type": "application/json",
-          "Retry-After": "3600",
-          "X-RateLimit-Limit": String(DAILY_SEARCH_QUOTA),
-          "X-RateLimit-Remaining": "0",
+    if (!withinFailOpenTolerance()) {
+      return new Response(
+        JSON.stringify({
+          error: "quota_unavailable",
+          detail: "Nao foi possivel verificar a cota diaria. Tente novamente em instantes.",
+        }),
+        {
+          status: 503,
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+            "Retry-After": "5",
+          },
         },
-      }
-    );
+      );
+    }
+  } else {
+    noteRateLimitSuccess();
+    if ((todayCount ?? 0) >= DAILY_SEARCH_QUOTA) {
+      log.warn("quota_exceeded", { user_id: user.id, used: todayCount, limit: DAILY_SEARCH_QUOTA });
+      return new Response(
+        JSON.stringify({
+          error: "quota_exceeded",
+          detail: `Limite diário de ${DAILY_SEARCH_QUOTA} buscas atingido. Tente novamente amanhã.`,
+          used: todayCount,
+          limit: DAILY_SEARCH_QUOTA,
+        }),
+        {
+          status: 429,
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+            "Retry-After": "3600",
+            "X-RateLimit-Limit": String(DAILY_SEARCH_QUOTA),
+            "X-RateLimit-Remaining": "0",
+          },
+        }
+      );
+    }
   }
 
   const { mapped: deptsMapped, notFound: deptsNotFound } = resolveDepartments(input.departments);
