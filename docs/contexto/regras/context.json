@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9d4cc5beeb41d15a8dc7d5696d7ddecc9eeade18",
+  "sha": "e36d1542120b520cf890e2958f161094bf205dfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 13:49 UTC",
+  "generated_at": "2026-12-02 14:29 UTC",
   "files_total": 1397,
   "code_files": 1182,
   "code_lines": 172127
@@ -116182,10 +116182,19 @@
   }
  },
  "git": {
-  "sha": "9d4cc5beeb41d15a8dc7d5696d7ddecc9eeade18",
+  "sha": "e36d1542120b520cf890e2958f161094bf205dfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e36d154",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs(qa): reabre a etapa 041 e registra o achado do guarda de staging (#399)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "9d4cc5b",
     "date": "2026-12-02",
@@ -116790,15 +116799,6 @@
      "src/components/lux/settings/MFASetup.tsx",
      "src/pages/Index.tsx",
      "supabase/functions/lusha-cookie-health/index.ts"
-    ]
-   },
-   {
-    "sha": "375cc26",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "docs: progresso das etapas 161, 167, 173, 267, 276, 277, 295, 296 e 297 (#341)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
     ]
    }
   ],

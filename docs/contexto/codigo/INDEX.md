@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9d4cc5beeb41d15a8dc7d5696d7ddecc9eeade18` (2026-12-02T10:42:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e36d1542120b520cf890e2958f161094bf205dfe` (2026-12-02T11:05:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -265,13 +265,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8987 nós · 19325 arestas · 819 comunidades · grafo do commit `9d4cc5be`
+- 8987 nós · 19325 arestas · 819 comunidades · grafo do commit `e36d1542`
 - comunidades maiores: Monitoring.tsx (208), react (154), @tanstack/react-query (146), cn (104), lucide-react (93), gerar.mjs (83), withOrg.ts (79), isCronAuthorized (79), ref_node_fs (79), useActiveOrganization (72), generate.py (71), vitest (71)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (64)
+- docs/qa/05-PROGRESSO.md (65)
 - package.json (26)
 - package-lock.json (23)
 - scripts/automation.config.json (14)
@@ -391,6 +391,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-02 `e36d154` docs(qa): reabre a etapa 041 e registra o achado do guarda de staging (#399)
 - 2026-12-02 `9d4cc5b` docs(qa): consolida o ledger — 286 de 300 etapas, e cria a linha da etapa 110 (#397)
 - 2026-12-02 `ca52f27` feat: onda 3 — 22 etapas (CI cobrando de verdade, contratos de erro das edges, API publica por organizacao) (#394)
 - 2026-12-02 `f3688cc` fix(seguranca/lgpd/perf): onda 2 — fecha vazamento da pagina publica e entrega 17 etapas (#390)
@@ -405,7 +406,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `cd49d6f` feat(lusha): grava e mostra o consumo de credito por organizacao (#276)
 - 2026-11-29 `31c5acf` feat: mostra quando o webhook parou de entregar e por que (etapa 267) (#334)
 - 2026-11-29 `f6e5040` fix: webhook para de tentar de novo quando o endereco de destino recusa (#333)
-- 2026-11-29 `87001c2` feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
