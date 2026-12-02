@@ -5264,6 +5264,7 @@ export type Database = {
           company_id: string | null
           confidence_score: number | null
           created_at: string
+          deleted_at: string | null
           department: string | null
           email: string | null
           full_name: string
@@ -5286,6 +5287,7 @@ export type Database = {
           company_id?: string | null
           confidence_score?: number | null
           created_at?: string
+          deleted_at?: string | null
           department?: string | null
           email?: string | null
           full_name: string
@@ -5308,6 +5310,7 @@ export type Database = {
           company_id?: string | null
           confidence_score?: number | null
           created_at?: string
+          deleted_at?: string | null
           department?: string | null
           email?: string | null
           full_name?: string
@@ -6155,6 +6158,27 @@ export type Database = {
         Returns: boolean
       }
       is_places_api_new_enabled: { Args: never; Returns: boolean }
+      lixeira_listar: {
+        Args: {
+          _coluna_rotulo: string
+          _limite?: number
+          _org_id: string
+          _tabela: string
+        }
+        Returns: {
+          deleted_at: string
+          id: string
+          rotulo: string
+        }[]
+      }
+      lixeira_restaurar: {
+        Args: { _id: string; _org_id: string; _tabela: string }
+        Returns: number
+      }
+      lixeira_excluir_definitivo: {
+        Args: { _id: string; _org_id: string; _tabela: string }
+        Returns: number
+      }
       set_places_api_new_flag: {
         Args: { _enabled: boolean }
         Returns: {

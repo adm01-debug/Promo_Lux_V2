@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Trash2, RotateCcw, Building2, Kanban, Mail, Workflow, KeyRound, Webhook, AtSign, ShieldBan, Loader2 } from "lucide-react";
-import { db, type SoftDeleteTable, TRASH_LABEL_COLUMN } from "@/integrations/supabase/withOrg";
+import { db, type SoftDeleteTable } from "@/integrations/supabase/withOrg";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
@@ -39,16 +39,14 @@ function TrashList({ table }: { table: SoftDeleteTable }) {
   const { data, isLoading } = useQuery<TrashItem[]>({
     queryKey: ["trash", table],
     queryFn: async () => {
-      const label = TRASH_LABEL_COLUMN[table];
-      const { data, error } = await db
-        .trash(table)
-        .select(`id, ${label}, deleted_at`)
-        .order("deleted_at", { ascending: false });
+      // Etapa 130: a leitura da lixeira passa por função de administrador no
+      // banco, porque a política de leitura comum agora esconde o excluído.
+      const { data, error } = await db.trash(table);
       if (error) throw error;
-      return ((data ?? []) as Record<string, unknown>[]).map((row) => ({
-        id: String(row.id ?? ""),
-        label: String(row[label] ?? "") || "Sem nome",
-        deleted_at: String(row.deleted_at ?? ""),
+      return data.map((row) => ({
+        id: row.id,
+        label: row.rotulo || "Sem nome",
+        deleted_at: row.deleted_at,
       }));
     },
   });
