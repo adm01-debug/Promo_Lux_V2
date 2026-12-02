@@ -1,10 +1,15 @@
 // Picks pending/retrying webhook_deliveries and sends them with HMAC signature.
-// Retry policy: exponential backoff up to 5 attempts.
+// Retry policy: ate 5 tentativas, esperando 1min / 5min / 15min / 1h / 6h
+// (docs/webhooks.md:109 — etapa 175). Cada destino tem disjuntor proprio
+// (etapa 174): host com falha repetida fica de quarentena e para de consumir
+// o lote dos outros clientes.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { isTransientFailure, isRateLimited } from "../_shared/retry-classification.ts";
+import { webhookCircuitService, webhookRetryDelayMs } from "../_shared/webhook-backoff.ts";
+import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/circuit-breaker.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -27,9 +32,7 @@ async function hmacHex(secret: string, payload: string): Promise<string> {
 }
 
 function nextRetry(attempts: number): Date {
-  // 30s, 2m, 8m, 30m
-  const minutes = Math.min(30, Math.pow(4, attempts) / 8);
-  return new Date(Date.now() + minutes * 60 * 1000);
+  return new Date(Date.now() + webhookRetryDelayMs(attempts));
 }
 
 Deno.serve(async (req) => {
@@ -201,6 +204,25 @@ Deno.serve(async (req) => {
       continue;
     }
 
+    // Etapa 174 (G17-5): disjuntor POR DESTINO, reusando `circuit_breakers`
+    // (as mesmas tabelas e o mesmo helper dos workers de raspagem). Sem isso,
+    // um cliente com endpoint fora do ar queimava o tempo de invocacao do lote
+    // de 25 entregas e atrasava a entrega de todos os outros. Com o disjuntor
+    // aberto a entrega volta para a fila SEM consumir tentativa — o destino
+    // nao foi tentado — e o proprio helper libera uma sonda quando passa o
+    // tempo de recuperacao (`reset_timeout_ms`, 60s por padrao), entao o
+    // disjuntor nunca fica aberto para sempre.
+    const circuitService = webhookCircuitService(wh.url);
+    if (!(await checkCircuitBreaker(supabase, circuitService))) {
+      await supabase.from("webhook_deliveries").update({
+        status: "retrying",
+        next_retry_at: new Date(Date.now() + webhookRetryDelayMs(1)).toISOString(),
+        error_message: "Destino em quarentena (disjuntor aberto): nenhuma tentativa consumida",
+      }).eq("id", d.id);
+      results.push({ id: d.id, status: "circuit_open", service: circuitService });
+      continue;
+    }
+
     try {
       const ctrl = new AbortController();
       const timeout = setTimeout(() => ctrl.abort(), 10000);
@@ -227,6 +249,7 @@ Deno.serve(async (req) => {
         await supabase.from("webhooks").update({
           total_sent: (wh.total_sent ?? 0) + 1, last_triggered_at: new Date().toISOString(),
         }).eq("id", wh.id);
+        await reportSuccess(supabase, circuitService);
       } else {
         // 4xx do destino (404 de endereco errado, 401 de segredo trocado) nao
         // melhora com nova tentativa: vai direto para a fila morta com o motivo.
@@ -248,6 +271,10 @@ Deno.serve(async (req) => {
         if (isFinal) {
           await supabase.from("webhooks").update({ total_failed: (wh.total_failed ?? 0) + 1 }).eq("id", wh.id);
         }
+        // So falha temporaria (5xx/408/425/429) indica destino doente. 4xx
+        // definitivo e erro da nossa requisicao ou do cadastro: abrir o
+        // disjuntor nesse caso penalizaria um host que esta de pe.
+        if (!permanente) await reportFailure(supabase, circuitService);
       }
       results.push({ id: d.id, status: ok ? "success" : "failed", code: res.status });
     } catch (e) {
@@ -262,6 +289,8 @@ Deno.serve(async (req) => {
       if (isFinal) {
         await supabase.from("webhooks").update({ total_failed: (wh.total_failed ?? 0) + 1 }).eq("id", wh.id);
       }
+      // Rede, DNS ou tempo esgotado: destino inacessivel, conta no disjuntor.
+      await reportFailure(supabase, circuitService);
       results.push({ id: d.id, status: "error", error: msg });
     }
   }

@@ -1,10 +1,13 @@
 // Alertas proativos de DLQ — cron a cada 15 min.
-// Rodada #17: processa duas filas em uma execução:
-//   - 'scrape' (dead letter da fila legada) — snapshots já capturados por cron.
-//   - 'web'    (dead letter do motor web nativo) — snapshots capturados aqui via
-//     RPC `capture_web_dlq_health_snapshots` antes da avaliação.
 // Cada `queue_kind` tem settings/history independentes na chave
 // (organization_id, queue_kind) e cooldown próprio.
+//
+// Etapa 172 (G17-4): a lista de filas era escrita à mão (`"scrape"` e `"web"`),
+// e a fila morta do Instagram — que consome API paga — não gerava alerta
+// nenhum. Agora a lista vem de `dlq_alert_settings`: a fila entra no alerta no
+// momento em que tem configuração ligada, sem novo deploy desta função.
+// Snapshots: 'scrape' tem cron próprio (`capture_dlq_health_snapshots`); as
+// demais são capturadas aqui, antes da avaliação, pelas RPC de SNAPSHOT_RPC.
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 
@@ -13,7 +16,35 @@ const CORS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-type QueueKind = "scrape" | "web";
+type QueueKind = string;
+
+// Fila -> RPC que grava o snapshot fresco em `dlq_health_snapshots`.
+// 'scrape' fica de fora de propósito: `capture_dlq_health_snapshots` já roda
+// em cron próprio. Fila sem entrada aqui é avaliada com o snapshot que existir.
+const SNAPSHOT_RPC: Record<string, string> = {
+  web: "capture_web_dlq_health_snapshots",
+  instagram: "capture_instagram_dlq_health_snapshots",
+};
+
+const KIND_LABEL: Record<string, string> = {
+  scrape: "DLQ crítica",
+  web: "DLQ web crítica",
+  instagram: "DLQ Instagram crítica",
+};
+
+/** Filas a avaliar: as que têm configuração de alerta ligada no banco. */
+async function activeKinds(supa: SupabaseClient): Promise<QueueKind[]> {
+  const { data, error } = await supa
+    .from("dlq_alert_settings")
+    .select("queue_kind")
+    .eq("enabled", true);
+  if (error) throw new Error(`queue_kinds_query_failed: ${error.message}`);
+  const kinds = new Set<string>();
+  for (const r of (data ?? []) as { queue_kind: string }[]) {
+    if (r.queue_kind) kinds.add(r.queue_kind);
+  }
+  return [...kinds].sort();
+}
 
 interface Setting {
   organization_id: string;
@@ -74,7 +105,7 @@ async function processKind(supa: SupabaseClient, kind: QueueKind): Promise<numbe
       .eq("organization_id", s.organization_id)
       .eq("role", "admin");
 
-    const kindLabel = kind === "web" ? "DLQ web crítica" : "DLQ crítica";
+    const kindLabel = KIND_LABEL[kind] ?? `DLQ crítica (${kind})`;
     for (const a of (admins ?? []) as { user_id: string }[]) {
       await supa.from("notifications").insert({
         user_id: a.user_id,
@@ -106,16 +137,28 @@ Deno.serve(async (req) => {
   try {
     const supa = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey);
 
-    // Garante snapshot fresco da DLQ web antes de avaliar.
-    try {
-      await supa.rpc("capture_web_dlq_health_snapshots");
-    } catch (_e) { /* snapshot best-effort */ }
+    // Snapshot fresco de cada fila, independente de existir alerta
+    // configurado: a serie historica de `dlq_health_snapshots` alimenta o
+    // painel de saude da DLQ, nao so o alerta. Best-effort — sem snapshot a
+    // avaliacao apenas nao encontra historico suficiente e nao dispara.
+    for (const rpc of Object.values(SNAPSHOT_RPC)) {
+      try {
+        await supa.rpc(rpc);
+      } catch (_e) { /* snapshot best-effort */ }
+    }
 
-    const scrapeTriggered = await processKind(supa, "scrape");
-    const webTriggered = await processKind(supa, "web");
+    const kinds = await activeKinds(supa);
+    const byKind: Record<string, number> = {};
+    let total = 0;
+
+    for (const kind of kinds) {
+      const triggered = await processKind(supa, kind);
+      byKind[kind] = triggered;
+      total += triggered;
+    }
 
     return new Response(
-      JSON.stringify({ ok: true, triggered: scrapeTriggered + webTriggered, by_kind: { scrape: scrapeTriggered, web: webTriggered } }),
+      JSON.stringify({ ok: true, triggered: total, by_kind: byKind }),
       { headers: { ...CORS, "Content-Type": "application/json" } },
     );
   } catch (e) {

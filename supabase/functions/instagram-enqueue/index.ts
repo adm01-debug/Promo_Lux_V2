@@ -1,11 +1,14 @@
-// deno-lint-ignore-file no-explicit-any
 /**
  * instagram-enqueue — enfileira uma tarefa de coleta no Instagram.
  *
  * Contrato:
  *  POST { target_type: 'profile'|'posts'|'hashtag'|'comments',
  *         target_value: string,
- *         params?: { limit?: number, correlation_id?: string, max_attempts?: number } }
+ *         organization_id?: uuid,
+ *         params?: { limit?: number, max_attempts?: number, sla_seconds?: number,
+ *                    correlation_id?: string } }
+ *
+ *  Corpo validado por esquema (zod): campo desconhecido e descartado.
  *
  *  200 { queue_id, trace_id, deduplicated: boolean }
  *
@@ -14,6 +17,7 @@
  */
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { z } from "npm:zod@3.23.8";
 import {
   clampLimit,
   computeConfigHash,
@@ -25,7 +29,28 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SUPABASE_SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
-const TARGET_TYPES = new Set(["profile", "posts", "hashtag", "comments"]);
+// Validacao por esquema (etapa 168): a validacao manual anterior deixava
+// qualquer campo do corpo passar para dentro de `params`, e o espalhamento
+// `{ limit, ...params }` em seguida sobrescrevia o `limit` ja validado. O zod
+// descarta chave desconhecida, entao `params` so carrega o que esta declarado
+// aqui. Faixas iguais as que o codigo antigo aplicava por clamp, para nao
+// recusar chamada legitima do front (`InstagramEnqueuePanel.tsx:62`, que envia
+// apenas target_type, target_value, params.limit e organization_id).
+const ParamsSchema = z
+  .object({
+    limit: z.number().int().min(1).max(1000).optional(),
+    max_attempts: z.number().int().min(1).max(10).optional(),
+    sla_seconds: z.number().int().min(10).max(3600).optional(),
+    correlation_id: z.string().min(1).max(200).optional(),
+  })
+  .default({});
+
+const BodySchema = z.object({
+  target_type: z.enum(["profile", "posts", "hashtag", "comments"]),
+  target_value: z.string().trim().min(1).max(500),
+  organization_id: z.string().uuid().optional(),
+  params: ParamsSchema,
+});
 
 function json(status: number, body: unknown) {
   return new Response(JSON.stringify(body), {
@@ -48,22 +73,19 @@ Deno.serve(async (req) => {
   if (claimsErr || !claims?.user) return json(401, { error: "unauthorized" });
   const userId = claims.user.id;
 
-  let body: any;
+  let body: z.infer<typeof BodySchema>;
   try {
-    body = await req.json();
-  } catch {
-    return json(400, { error: "invalid_json" });
+    body = BodySchema.parse(await req.json());
+  } catch (e) {
+    return json(400, { error: "invalid_body", details: (e as Error).message });
   }
 
-  const target_type = String(body?.target_type ?? "");
-  const target_value = String(body?.target_value ?? "").trim();
-  const params = (body?.params ?? {}) as Record<string, any>;
-
-  if (!TARGET_TYPES.has(target_type)) return json(400, { error: "invalid_target_type" });
-  if (!target_value) return json(400, { error: "missing_target_value" });
+  const target_type = body.target_type;
+  const target_value = body.target_value;
+  const params = body.params;
 
   const limit = clampLimit(params.limit, 200);
-  const maxAttempts = Math.max(1, Math.min(10, Number(params.max_attempts ?? 4)));
+  const maxAttempts = params.max_attempts ?? 4;
   const correlation_id = params.correlation_id ?? null;
 
   // SLA sensível ao tipo de alvo e ao volume solicitado.
@@ -79,10 +101,7 @@ Deno.serve(async (req) => {
     30,
     Math.min(3600, Math.round(60 + perItem[target_type as InstagramTargetType] * limit)),
   );
-  const slaSeconds =
-    Number.isFinite(Number(params.sla_seconds))
-      ? Math.max(10, Math.min(3600, Number(params.sla_seconds)))
-      : derivedSla;
+  const slaSeconds = params.sla_seconds ?? derivedSla;
 
   const service = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE, {
     auth: { persistSession: false },
@@ -90,7 +109,7 @@ Deno.serve(async (req) => {
 
   // Organizacao ativa da tela. Sem ela, cai na primeira associacao do usuario,
   // que e o comportamento antigo (compativel com clientes ja publicados).
-  const requestedOrgId = typeof body?.organization_id === "string" ? body.organization_id.trim() : "";
+  const requestedOrgId = body.organization_id ?? "";
   let organization_id: string;
   if (requestedOrgId) {
     // service_role ignora RLS: sem esta checagem um usuario autenticado em
@@ -122,25 +141,20 @@ Deno.serve(async (req) => {
     limit,
   });
 
-  // dedup
-  const { data: existing } = await service
-    .from("instagram_scrape_queue")
-    .select("id, trace_id")
-    .eq("organization_id", organization_id)
-    .eq("config_hash", config_hash)
-    .in("status", ["queued", "running"])
-    .maybeSingle();
-  if (existing) {
-    return json(200, { queue_id: existing.id, trace_id: existing.trace_id, deduplicated: true });
-  }
-
+  // Deduplicacao (etapa 169): insere primeiro e trata o conflito, em vez de
+  // consultar-depois-inserir. O indice unico parcial
+  // `idx_ig_queue_config_hash_active (organization_id, config_hash) WHERE
+  // status IN ('queued','running')` (migration 20260723105701:46-47) e quem
+  // garante a unicidade — com verificar-entao-inserir, duas requisicoes
+  // simultaneas passavam as duas pela leitura e enfileiravam a mesma coleta
+  // paga duas vezes. Mesmo padrao de web-scrape-enqueue/index.ts:131-143.
   const { data: inserted, error: insErr } = await service
     .from("instagram_scrape_queue")
     .insert({
       organization_id,
       target_type,
       target_value: normalizedTarget,
-      params: { limit, ...params },
+      params: { ...params, limit },
       config_hash,
       max_attempts: maxAttempts,
       sla_seconds: slaSeconds,
@@ -151,6 +165,20 @@ Deno.serve(async (req) => {
     .single();
 
   if (insErr) {
+    // 23505 = unique_violation: ja existe tarefa ativa com o mesmo
+    // (organization_id, config_hash). Devolve a existente.
+    if ((insErr.code ?? "").startsWith("23")) {
+      const { data: existing } = await service
+        .from("instagram_scrape_queue")
+        .select("id, trace_id")
+        .eq("organization_id", organization_id)
+        .eq("config_hash", config_hash)
+        .in("status", ["queued", "running"])
+        .maybeSingle();
+      if (existing) {
+        return json(200, { queue_id: existing.id, trace_id: existing.trace_id, deduplicated: true });
+      }
+    }
     console.error("[instagram-enqueue] insert failed", insErr);
     return json(500, { error: "insert_failed", details: insErr.message });
   }
