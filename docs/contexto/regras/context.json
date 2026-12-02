@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4cb8c83034f0ff3522c158ec6a93dc00418190ac",
+  "sha": "2217b48ac3cf4aed38edabdc3acdee9467336cfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-01 11:36 UTC",
+  "generated_at": "2026-12-02 11:03 UTC",
   "files_total": 1264,
   "code_files": 1066,
   "code_lines": 158168
@@ -107252,10 +107252,20 @@
   }
  },
  "git": {
-  "sha": "4cb8c83034f0ff3522c158ec6a93dc00418190ac",
+  "sha": "2217b48ac3cf4aed38edabdc3acdee9467336cfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "2217b48",
+    "date": "2026-12-02",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "4cb8c83",
     "date": "2026-12-01",
@@ -107622,19 +107632,6 @@
      "docs/estado/05-infra-ci-testes.md",
      "package.json"
     ]
-   },
-   {
-    "sha": "25743c4",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: fonte unica para a classificacao de empresa por nota (etapa 261) (#329)",
-    "files": [
-     "src/components/lux/CompanyDetailModal.tsx",
-     "src/components/lux/CompanyTable.tsx",
-     "src/components/lux/__tests__/company-filters-utils.test.ts",
-     "src/components/lux/companies/CompanyTableRow.tsx",
-     "src/components/lux/company-filters-utils.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -107647,15 +107644,19 @@
     4
    ],
    [
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
     "src/components/lux/LushaIntelligenceView.tsx",
     2
    ],
    [
     "src/components/lux/integrations/WebhooksPanel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/companies/CompanyTableRow.tsx",
     2
    ],
    [
@@ -107668,10 +107669,6 @@
    ],
    [
     "bun.lock",
-    1
-   ],
-   [
-    "package-lock.json",
     1
    ],
    [

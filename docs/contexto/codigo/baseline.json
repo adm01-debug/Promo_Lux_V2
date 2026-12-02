@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4cb8c83034f0ff3522c158ec6a93dc00418190ac",
+  "commit": "2217b48ac3cf4aed38edabdc3acdee9467336cfe",
   "branch": "main",
-  "data_commit": "2026-12-01T08:25:33-03:00",
+  "data_commit": "2026-12-02T08:03:12-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "2217b48",
+    "data": "2026-12-02",
+    "assunto": "chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)"
+   },
    {
     "sha": "4cb8c83",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "91fa2bb",
     "data": "2026-11-29",
     "assunto": "docs: justifica o verify_jwt=false de admin-list-companies (etapa 167) (#339)"
-   },
-   {
-    "sha": "81a1b99",
-    "data": "2026-11-29",
-    "assunto": "chore(lint): zera os warnings herdados de App.tsx e SourceComparisonReport (#338)"
    }
   ],
-  "arquivos_mudados_7d": 385,
+  "arquivos_mudados_7d": 351,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/GAPS-ENTERPRISE.md",
@@ -305,7 +305,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 12
    }
   ]
  },
