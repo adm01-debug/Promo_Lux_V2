@@ -133,16 +133,14 @@ Deno.serve(async (req) => {
         );
         const nextRun = new Date(Date.now() + backoffMs).toISOString();
 
-        // G6 (Rodada #39): erros puramente de infra (network/timeout) NÃO
-        // devem consumir tentativa — indicam problema do worker, não do alvo.
-        // Devolvemos `attempt` ao valor anterior ao claim para evitar que uma
-        // instabilidade transitória mate a tarefa prematuramente.
-        const isInfraTransient =
-          errorClass === "network" || errorClass === "timeout";
-        const restoredAttempt = isInfraTransient
-          ? Math.max(0, attempt - 1)
-          : attempt;
-
+        // Etapa 170 (G17-4): TODA falha consome tentativa. A regra anterior
+        // devolvia o contador ao valor de antes do claim quando o erro era de
+        // infra (network/timeout), e o efeito pratico era teto nenhum: uma
+        // tarefa que falha sempre por timeout ficava chamando a API paga em
+        // circulo, sem nunca chegar a `dead` nem acionar alerta de DLQ. O
+        // backoff exponencial (`computeBackoff`) ja absorve instabilidade
+        // transitoria sem precisar queimar o teto; se o alvo voltar antes de
+        // esgotar `max_attempts`, a tarefa termina normalmente.
         await service
           .from("instagram_scrape_queue")
           .update({
@@ -150,16 +148,16 @@ Deno.serve(async (req) => {
             locked_at: null,
             locked_by: null,
             next_run_at: nextRun,
-            attempt: restoredAttempt,
-            last_error: `[${errorClass}]${isInfraTransient ? "[no-consume]" : ""} ${errorMsg}`.slice(0, 1000),
+            attempt,
+            last_error: `[${errorClass}] ${errorMsg}`.slice(0, 1000),
             updated_at: new Date().toISOString(),
           })
           .eq("id", job.id);
         summary.push({
           queue_id: job.id,
           status: "retry",
-          attempt: restoredAttempt,
-          attempt_consumed: !isInfraTransient,
+          attempt,
+          attempt_consumed: true,
           next_run_at: nextRun,
           error_class: errorClass,
         });
