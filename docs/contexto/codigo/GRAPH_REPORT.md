@@ -1,17 +1,17 @@
 # Graph Report - Promo_Lux_V2  (2026-12-02)
 
 ## Corpus Check
-- 1349 files · ~986,993 words
+- 1350 files · ~987,347 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 22 file(s) not represented in the graph (top: (none) 14, .toml 5, .css 2)
 
 ## Summary
-- 8987 nodes · 19325 edges · 819 communities (470 shown, 349 thin omitted)
+- 8988 nodes · 19325 edges · 820 communities (470 shown, 350 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 917 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8f2268bb`
+- Built from commit: `33dcff6a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -694,7 +694,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (819 total, 349 thin omitted)
+## Communities (820 total, 350 thin omitted)
 
 ### Community 0 - "Monitoring.tsx"
 Cohesion: 0.03
@@ -2578,18 +2578,18 @@ Nodes (3): idx_retry_policy_advisories_applied_by, idx_retry_policy_advisories_r
 
 ## Knowledge Gaps
 - **2811 isolated node(s):** `session-start.sh script`, `PATH`, `version`, `sdk_version`, `path` (+2806 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4156 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **349 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4157 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **350 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vitest` connect `vitest` to `Monitoring.tsx`, `@tanstack/react-query`, `cn`, `withOrg.ts`, `isCronAuthorized`, `ref_node_fs`, `useActiveOrganization`, `oracle-search-decisors/index.ts`, `useDemo`, `useAuth`, `package.json`, `useInstagramResults.ts`, `orgErrorHandler.ts`, `cors.ts`, `lusha-client.ts`, `tooltip.tsx`, `VaultCookiesPanel.tsx`, `DealsView.tsx`, `oracle-enrich-contact/index.ts`, `Index.tsx`, `ref_https`, `web-scrape-worker/index.ts`, `orgCacheKeys.test.ts`, `scrape-queue-worker/index.ts`, `gmaps-places-search/index.ts`, `DlqHealthCard.tsx`, `AutomationsList.test.tsx`, `deliverability-check/index.ts`, `useICPConfig.ts`, `Sidebar.tsx`, `fetchComPrazo`, `DlqAlertSettingsCard.tsx`, `SourceComparisonSummary.tsx`, `ref_node_url`, `tracking-signature.ts`, `OnboardingTour.tsx`, `useCnpjEnrichFailures.ts`, `useStatusPage.ts`, `useMembershipAuditLog.ts`, `public-api/index.ts`, `aggregations.ts`, `bitrix-client.ts`, `Analisado`, `LushaIntelligenceView`, `useLoginForm.ts`, `HikerClient`, `CompanyTable.tsx`, `usePiiRules.ts`, `useOracleV2.ts`, `lusha-reveal/index.ts`, `useDlqReplay.ts`, `Backlog verificado — Promo_Lux_V2`, `StakeholderCard.tsx`, `generateScenarios`, `company-filters-utils.ts`, `useRateLimit.logic.test.ts`, `02 — MATRIZ DE CENÁRIOS POR JORNADA`, `scoring.ts`, `useReaperAlertSettings.test.ts`, `AuthContext.tsx`, `autotune.ts`, `qa-ingest-run/index.ts`, `useDlqItems.ts`, `recharts`, `CompanyFilters.tsx`, `compareReport.ts`, `normalizarCriterios.ts`, `validarEnv.ts`, `useDbHealth.ts`, `useLushaCreditUsage.ts`, `sanitize.ts`, `cronFreshness.ts`, `useOrgCreditBudget.ts`, `org-credit-budget.ts`, `forma-resposta.ts`, `vite.config.ts`, `enrichFailureMessages.ts`, `validation.test.ts`, `ErrorBoundary`, `SessionsPanel.test.tsx`, `DealsView.currency.test.tsx`, `lusha/departmentMap.ts`, `DecisionMakersGrid.test.tsx`, `useEmailSuppressions.test.ts`, `useRolePermissions.test.tsx`, `scenarios.ts`, `escopo-e-disparo-manual.test.ts`?**
-  _High betweenness centrality (0.153) - this node is a cross-community bridge._
+  _High betweenness centrality (0.149) - this node is a cross-community bridge._
 - **Why does `react` connect `react` to `ConversionTab.tsx`, `Monitoring.tsx`, `@tanstack/react-query`, `MapMarkerIcons.tsx`, `lucide-react`, `cn`, `useRolePermissions.test.tsx`, `GoalsTab.tsx`, `SatisfactionTab.tsx`, `useActiveOrganization`, `vitest`, `CompaniesView.tsx`, `useDemo`, `Itens IMPLEMENTADO (prova de cobertura)`, `Header.tsx`, `useAuth`, `package.json`, `JobDetailsSheet.tsx`, `AuthContext.tsx`, `useInstagramResults.ts`, `useReaperAlertSettings.test.ts`, `orgErrorHandler.ts`, `useResilienceSimulator.ts`, `PasswordStrengthMeter.tsx`, `recharts`, `tooltip.tsx`, `ThemeToggle.tsx`, `VaultCookiesPanel.tsx`, `CompanyFilters.tsx`, `RLSDiscoveryView.tsx`, `DealsView.tsx`, `LeaderboardTab.tsx`, `Index.tsx`, `orgCacheKeys.test.ts`, `useLushaCreditUsage.ts`, `WorkflowsView.tsx`, `App.tsx`, `DlqHealthCard.tsx`, `sanitize.ts`, `AutomationsList.test.tsx`, `useEnvProfiles.ts`, `DealsView.currency.test.tsx`, `toast.tsx`, `MonitoringView.tsx`, `Sidebar.tsx`, `SlaRecommendationsCard.tsx`, `View`, `DlqAlertSettingsCard.tsx`, `PermissionsMatrix.tsx`, `Login.tsx`, `MFAEnroll.tsx`, `AppBreadcrumbs.tsx`, `useBottomNavSwipe.ts`, `CircuitBreakerAlertSettingsCard.tsx`, `OnboardingTour.tsx`, `useCnpjEnrichFailures.ts`, `useStatusPage.ts`, `useWebScrape.ts`, `useLoginForm.ts`, `PerformanceChart.tsx`, `StatsGrid.tsx`, `CompanyTable.tsx`, `useDlqReplay.ts`, `CommandPalette.tsx`, `StakeholderCard.tsx`, `GradientAvatar.tsx`, `useEmailSuppressions.test.ts`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Why does `useActiveOrganization()` connect `useActiveOrganization` to `Monitoring.tsx`, `react`, `@tanstack/react-query`, `lucide-react`, `GoalsTab.tsx`, `SatisfactionTab.tsx`, `CompaniesView.tsx`, `useDemo`, `Itens IMPLEMENTADO (prova de cobertura)`, `Header.tsx`, `useAuth`, `JobDetailsSheet.tsx`, `useInstagramResults.ts`, `useDlqItems.ts`, `DealsView.tsx`, `LeaderboardTab.tsx`, `Index.tsx`, `CompanyTableRow.tsx`, `useConfirm`, `orgCacheKeys.test.ts`, `useLushaCreditUsage.ts`, `WorkflowsView.tsx`, `DlqHealthCard.tsx`, `useICPConfig.ts`, `Itens AUSENTE / PARCIAL / NÃO VERIFICÁVEL (detalhe)`, `MonitoringView.tsx`, `useFeatureFlags`, `DlqAlertSettingsCard.tsx`, `PermissionsMatrix.tsx`, `useOrgCreditBudget.ts`, `CircuitBreakerAlertSettingsCard.tsx`, `useWebScrape.ts`, `useCnpjEnrichFailures.ts`, `useScheduledReports.ts`, `CompanyTable.tsx`, `usePiiRules.ts`, `useOracleV2.ts`, `useDlqReplay.ts`, `CommandPalette.tsx`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `useActiveOrganization()` (e.g. with `Etapa 011 — Condicionar as consultas do painel inicial à existência da organização ativa` and `Onda 1 — Segurança e risco de perda de dado`) actually correct?**
   _`useActiveOrganization()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `session-start.sh script`, `PATH`, `version` to the rest of the system?**

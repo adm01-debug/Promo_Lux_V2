@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8f2268bb95a21eb5ac76b5e7573b44e3034007ce",
+  "sha": "33dcff6a2dc635305a1327d1179ca0fb045be858",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 14:57 UTC",
-  "files_total": 1397,
-  "code_files": 1182,
-  "code_lines": 172127
+  "generated_at": "2026-12-02 15:11 UTC",
+  "files_total": 1398,
+  "code_files": 1183,
+  "code_lines": 172171
  },
  "version": "1.3.2",
- "facts_hash": "059e39063ee9e747",
+ "facts_hash": "3d59d9e0a89a0976",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 473,
-   ".sql": 353,
+   ".sql": 354,
    ".tsx": 317,
    ".mjs": 28,
    ".py": 7,
@@ -4196,7 +4196,7 @@
      "constraint health_checks_status_check CHECK (status IN ('healthy','degraded','unhealthy'))"
     ],
     "src": "supabase/migrations/20260513142941_0c428fd9-e0be-42ff-b2ac-61530544e704.sql",
-    "comment": "",
+    "comment": "Historico de health check do sistema. Escrita: edge function health (service_role). Leitura: apenas usuario autenticado — o papel anon perdeu SELECT na etapa 285 (issue #402); a pagina publica /status usa get_public_status()/get_public_uptime().",
     "origin": "migration"
    },
    "circuit_breakers": {
@@ -15828,16 +15828,6 @@
     "src": "supabase/migrations/20261124060000_baseline_drift_indexes_policies_triggers.sql"
    },
    {
-    "name": "Public can view health status",
-    "table": "health_checks",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261124060000_baseline_drift_indexes_policies_triggers.sql"
-   },
-   {
     "name": "Admins can delete settings",
     "table": "org_violation_alert_settings",
     "cmd": "DELETE",
@@ -25294,6 +25284,7 @@
    "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
    "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
    "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
+   "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -32069,6 +32060,46 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "health_checks",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "dlq_health_metrics",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "dlq_health_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dlq_health_metrics",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dlq_health_metrics",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
    }
   ],
   "raises": [
@@ -33153,7 +33184,8 @@
    "table:org_credit_budgets": "Etapa 151: teto mensal de credito pago por organizacao e provedor. Sem linha = sem teto.",
    "table:account_deletion_requests": "Etapa 152: pedido de eliminacao de conta aberto pelo proprio titular. Nao apaga dado nenhum; abre o prazo de 30 dias e espelha pedidos DSAR de erasure.",
    "column:incidents.is_public": "Divulgar este incidente na pagina publica /status. Default false: incidente e ",
-   "table:org_function_rate_limits": "Etapa 232: contador de requisicoes por (funcao, escopo, hora) das edge functions pagas. Escrito e lido so pela service_role."
+   "table:org_function_rate_limits": "Etapa 232: contador de requisicoes por (funcao, escopo, hora) das edge functions pagas. Escrito e lido so pela service_role.",
+   "table:health_checks": "Historico de health check do sistema. Escrita: edge function health (service_role). Leitura: apenas usuario autenticado — o papel anon perdeu SELECT na etapa 285 (issue #402); a pagina publica /status usa get_public_status()/get_public_uptime()."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -37596,8 +37628,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 341,
-   "lines": 27254,
+   "files": 342,
+   "lines": 27298,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -69051,16 +69083,6 @@
     "src": "supabase/migrations/20261124060000_baseline_drift_indexes_policies_triggers.sql"
    },
    {
-    "name": "Public can view health status",
-    "table": "health_checks",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261124060000_baseline_drift_indexes_policies_triggers.sql"
-   },
-   {
     "name": "Admins can delete settings",
     "table": "org_violation_alert_settings",
     "cmd": "DELETE",
@@ -78361,8 +78383,7 @@
    "health_checks": {
     "rls": "enabled",
     "SELECT": [
-     "public: auth.role() = 'authenticated'",
-     "public: true"
+     "public: auth.role() = 'authenticated'"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -79768,7 +79789,8 @@
    "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
    "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
    "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
-   "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
+   "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -86642,6 +86664,46 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "health_checks",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "dlq_health_metrics",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "dlq_health_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dlq_health_metrics",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dlq_health_metrics",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
    }
   ],
   "guards": [
@@ -88549,7 +88611,7 @@
    "`robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_run_events.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "120/135 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
+   "119/135 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -116172,6 +116234,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql": {
+   "path": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql",
+   "lines": 44,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -116182,10 +116249,19 @@
   }
  },
  "git": {
-  "sha": "8f2268bb95a21eb5ac76b5e7573b44e3034007ce",
+  "sha": "33dcff6a2dc635305a1327d1179ca0fb045be858",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "33dcff6",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): tira do papel anon a leitura de health_checks e a rpc dlq_health_metrics (#403)",
+    "files": [
+     "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+    ]
+   },
    {
     "sha": "8f2268b",
     "date": "2026-12-02",
@@ -116780,18 +116856,6 @@
      "src/components/lux/ActivityFeed.tsx",
      "src/components/lux/OrgErrorBanner.tsx",
      "src/components/ui/toast.tsx"
-    ]
-   },
-   {
-    "sha": "cfd0662",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: aviso claro enquanto a organizacao ativa carrega (etapa 258) (#344)",
-    "files": [
-     "src/contexts/ActiveOrgContext.tsx",
-     "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
-     "src/contexts/active-org-context.ts",
-     "src/pages/Index.tsx"
     ]
    }
   ],

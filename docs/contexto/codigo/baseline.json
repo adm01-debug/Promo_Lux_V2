@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f2268bb95a21eb5ac76b5e7573b44e3034007ce",
+  "commit": "33dcff6a2dc635305a1327d1179ca0fb045be858",
   "branch": "main",
-  "data_commit": "2026-12-02T11:45:31-03:00",
+  "data_commit": "2026-12-02T12:04:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "33dcff6",
+    "data": "2026-12-02",
+    "assunto": "fix(seguranca): tira do papel anon a leitura de health_checks e a rpc dlq_health_metrics (#403)"
+   },
    {
     "sha": "8f2268b",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "d99fd6d",
     "data": "2026-11-29",
     "assunto": "chore: registra etapas 236 e 249 no progresso (#351)"
-   },
-   {
-    "sha": "ed9f310",
-    "data": "2026-11-29",
-    "assunto": "chore: carrega o gerador de PDF sob demanda e remove hook morto na tela de analytics (#349)"
    }
   ],
-  "arquivos_mudados_7d": 537,
+  "arquivos_mudados_7d": 538,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 270
+    "commits": 271
    },
    {
     "autor": "dependabot[bot]",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1375,
+  "arquivos_total": 1376,
   "arquivos_codigo": 825,
   "linhas_codigo": 142205,
   "rotas": 12,
@@ -322,7 +322,7 @@
   "hooks": 100,
   "edge_functions": 63,
   "tabelas": 127,
-  "migrations": 341,
+  "migrations": 342,
   "cron_jobs": 48,
   "testes": 220,
   "workflows": 12,
