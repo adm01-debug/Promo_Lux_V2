@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2217b48ac3cf4aed38edabdc3acdee9467336cfe",
+  "commit": "453dedd95195672603b54a3e70145e73b461c683",
   "branch": "main",
-  "data_commit": "2026-12-02T08:03:12-03:00",
+  "data_commit": "2026-12-02T08:15:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "453dedd",
+    "data": "2026-12-02",
+    "assunto": "chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)"
+   },
    {
     "sha": "2217b48",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "802dca2",
     "data": "2026-11-29",
     "assunto": "chore: remove as importacoes que o codigo nao usava (etapa 296) (#336)"
-   },
-   {
-    "sha": "91fa2bb",
-    "data": "2026-11-29",
-    "assunto": "docs: justifica o verify_jwt=false de admin-list-companies (etapa 167) (#339)"
    }
   ],
-  "arquivos_mudados_7d": 351,
+  "arquivos_mudados_7d": 348,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/GAPS-ENTERPRISE.md",
@@ -305,7 +305,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 12
+    "commits": 13
    }
   ]
  },

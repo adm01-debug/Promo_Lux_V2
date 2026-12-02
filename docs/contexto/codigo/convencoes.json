@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)",
    "chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)",
    "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#370)",
    "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#369)",
-   "feat(lusha): grava e mostra o consumo de credito por organizacao (#276)",
-   "feat: mostra quando o webhook parou de entregar e por que (etapa 267) (#334)"
+   "feat(lusha): grava e mostra o consumo de credito por organizacao (#276)"
   ]
  },
  "pr_template": null,

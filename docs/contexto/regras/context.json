@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2217b48ac3cf4aed38edabdc3acdee9467336cfe",
+  "sha": "453dedd95195672603b54a3e70145e73b461c683",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 11:03 UTC",
+  "generated_at": "2026-12-02 11:16 UTC",
   "files_total": 1264,
   "code_files": 1066,
   "code_lines": 158168
@@ -107252,10 +107252,20 @@
   }
  },
  "git": {
-  "sha": "2217b48ac3cf4aed38edabdc3acdee9467336cfe",
+  "sha": "453dedd95195672603b54a3e70145e73b461c683",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "453dedd",
+    "date": "2026-12-02",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "2217b48",
     "date": "2026-12-02",
@@ -107621,17 +107631,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "5f6f972",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore: tira a geracao do PDF de auditoria do build (etapa 290) (#331)",
-    "files": [
-     "docs/agentes/lovable-deploy.md",
-     "docs/estado/05-infra-ci-testes.md",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -107645,7 +107644,7 @@
    ],
    [
     "package-lock.json",
-    2
+    3
    ],
    [
     "package.json",
