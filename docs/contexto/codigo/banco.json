@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 305,
+ "migrations": 334,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "25 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "29 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -113,6 +113,7 @@
   "capture_circuit_breaker_snapshots",
   "capture_db_health_snapshot",
   "capture_dlq_health_snapshots",
+  "capture_instagram_dlq_health_snapshots",
   "capture_sla_snapshot",
   "capture_web_dlq_health_snapshots",
   "check_api_key_rate_limit",
@@ -197,10 +198,13 @@
   "handle_new_user",
   "handle_updated_at",
   "has_org_role",
+  "has_permission",
   "has_role",
   "heartbeat_workflow_run",
+  "herda_soft_delete_da_empresa",
   "increment_version",
   "ip_in_cidr",
+  "ipc_config_unico_ativo",
   "ipc_qualified_threshold",
   "is_ip_allowed",
   "is_org_member",
@@ -210,6 +214,11 @@
   "list_my_sessions",
   "list_next_best_actions",
   "list_pii_rules",
+  "lixeira_excluir_definitivo",
+  "lixeira_exige_admin",
+  "lixeira_listar",
+  "lixeira_restaurar",
+  "lixeira_tabela_permitida",
   "log_audit_event",
   "log_audit_event_safe",
   "log_automation_event",
@@ -235,6 +244,7 @@
   "pii_scan",
   "prevent_user_id_change",
   "prevent_workflow_run_events_update",
+  "propaga_soft_delete_stakeholders",
   "prune_api_latency_snapshots",
   "prune_api_request_logs",
   "prune_audit_logs",
@@ -495,6 +505,13 @@
    "evento": "update",
    "tabela": "companies",
    "funcao": "prevent_user_id_change"
+  },
+  {
+   "nome": "trg_companies_propaga_soft_delete",
+   "quando": "after",
+   "evento": "update of deleted_at",
+   "tabela": "companies",
+   "funcao": "propaga_soft_delete_stakeholders"
   },
   {
    "nome": "trg_companies_updated_at",
@@ -775,6 +792,13 @@
    "evento": "update",
    "tabela": "ipc_config",
    "funcao": "prevent_user_id_change"
+  },
+  {
+   "nome": "trg_ipc_config_unico_ativo",
+   "quando": "before",
+   "evento": "insert or update of is_active",
+   "tabela": "ipc_config",
+   "funcao": "ipc_config_unico_ativo"
   },
   {
    "nome": "trg_ipc_config_updated_at",
@@ -1139,6 +1163,13 @@
    "evento": "update",
    "tabela": "stakeholders",
    "funcao": "prevent_user_id_change"
+  },
+  {
+   "nome": "trg_stakeholders_herda_soft_delete",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "stakeholders",
+   "funcao": "herda_soft_delete_da_empresa"
   },
   {
    "nome": "trg_stakeholders_prevent_uid_change",
@@ -1637,7 +1668,9 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260404141126_5ea352ea-2ceb-435e-ba84-4aa79ef36d1e.sql",
    "colunas_types": {
     "content": "string",
@@ -1801,7 +1834,9 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260422203255_3b2aeb56-1914-4579-8d43-456aecec6dc6.sql",
    "colunas_types": {
     "active": "boolean",
@@ -2481,7 +2516,9 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260423120419_d02ef035-594f-4c5b-91c8-a1d7606f1e38.sql",
    "colunas_types": {
     "api_key_id": "string | null",
@@ -3356,16 +3393,6 @@
      "unico": false
     },
     {
-     "nome": "idx_automation_logs_org_created",
-     "colunas": "organization_id, created_at DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_automation_logs_org_date",
-     "colunas": "organization_id, created_at DESC",
-     "unico": false
-    },
-    {
      "nome": "idx_automation_logs_source_status_date",
      "colunas": "source, status, created_at DESC",
      "unico": false
@@ -3849,6 +3876,11 @@
      "unico": false
     },
     {
+     "nome": "idx_campaign_events_recipient_type_url_time",
+     "colunas": "recipient_id, event_type, occurred_at DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_campaign_events_type_time",
      "colunas": "event_type, occurred_at DESC",
      "unico": false
@@ -3856,6 +3888,7 @@
    ],
    "fks": [
     "campaign_id->campaigns",
+    "organization_id->organizations",
     "recipient_id->campaign_recipients"
    ],
    "criada_em": "20260422204954_b247c851-91f0-4dff-a45b-d9f3adc4937b.sql",
@@ -3877,7 +3910,8 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
-    "send-scheduled-reports"
+    "send-scheduled-reports",
+    "track-click"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -4043,6 +4077,11 @@
      "unico": false
     },
     {
+     "nome": "idx_campaign_messages_org_created",
+     "colunas": "organization_id, created_at DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_campaign_messages_recipient",
      "colunas": "recipient_id",
      "unico": false
@@ -4071,6 +4110,7 @@
    "fks": [
     "campaign_id->campaigns",
     "email_account_id->email_accounts",
+    "organization_id->organizations",
     "recipient_id->campaign_recipients"
    ],
    "criada_em": "20260423104533_19b8cd82-90e8-416b-bb5e-9567539b58ef.sql",
@@ -4362,6 +4402,7 @@
    "fks": [
     "campaign_id->campaigns",
     "company_id->companies",
+    "organization_id->organizations",
     "stakeholder_id->stakeholders"
    ],
    "criada_em": "20260422204954_b247c851-91f0-4dff-a45b-d9f3adc4937b.sql",
@@ -4561,6 +4602,11 @@
      "unico": false
     },
     {
+     "nome": "idx_campaign_replies_org_received",
+     "colunas": "organization_id, received_at DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_campaign_replies_provider_msg",
      "colunas": "provider, provider_message_id",
      "unico": true
@@ -4575,6 +4621,7 @@
     "campaign_id->campaigns",
     "email_account_id->email_accounts",
     "message_id->campaign_messages",
+    "organization_id->organizations",
     "recipient_id->campaign_recipients"
    ],
    "criada_em": "20260423104533_19b8cd82-90e8-416b-bb5e-9567539b58ef.sql",
@@ -4961,6 +5008,7 @@
     }
    ],
    "fks": [
+    "organization_id->organizations",
     "user_id->auth"
    ],
    "criada_em": "20260403110857_b35a6a5c-ab23-4bbe-9a31-cfb59de97723.sql",
@@ -6271,6 +6319,7 @@
     }
    ],
    "fks": [
+    "organization_id->organizations",
     "user_id->auth"
    ],
    "criada_em": "20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql",
@@ -6348,6 +6397,7 @@
     "tr_companies_version",
     "trg_companies_enrichment_notify",
     "trg_companies_prevent_uid_change",
+    "trg_companies_propaga_soft_delete",
     "trg_companies_updated_at",
     "trg_companies_validate_ipc",
     "trg_notify_enrichment",
@@ -7209,7 +7259,8 @@
     }
    ],
    "fks": [
-    "deal_id->deals"
+    "deal_id->deals",
+    "organization_id->organizations"
    ],
    "criada_em": "20260422202642_9410556c-61fb-4602-976b-7856c033c13d.sql",
    "colunas_types": {
@@ -7638,7 +7689,9 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260422202642_9410556c-61fb-4602-976b-7856c033c13d.sql",
    "colunas_types": {
     "color": "string",
@@ -7810,7 +7863,8 @@
     }
    ],
    "fks": [
-    "deal_id->deals"
+    "deal_id->deals",
+    "organization_id->organizations"
    ],
    "criada_em": "20260422202642_9410556c-61fb-4602-976b-7856c033c13d.sql",
    "colunas_types": {
@@ -8069,6 +8123,7 @@
    "fks": [
     "company_id->companies",
     "lost_reason_id->deal_lost_reasons",
+    "organization_id->organizations",
     "stage_id->deal_stages",
     "stakeholder_id->stakeholders"
    ],
@@ -8688,7 +8743,9 @@
      "unico": true
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260423104533_19b8cd82-90e8-416b-bb5e-9567539b58ef.sql",
    "colunas_types": {
     "access_token": "string | null",
@@ -9046,7 +9103,8 @@
     }
    ],
    "fks": [
-    "email_account_id->email_accounts"
+    "email_account_id->email_accounts",
+    "organization_id->organizations"
    ],
    "criada_em": "20260423133137_5b637dfd-6a96-4239-a9a4-3a3711f01978.sql",
    "colunas_types": {
@@ -9382,7 +9440,9 @@
      "unico": true
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260513142941_0c428fd9-e0be-42ff-b2ac-61530544e704.sql",
    "colunas_types": {
     "config": "Json | null",
@@ -9560,7 +9620,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_idempotency_keys_created_at",
+     "colunas": "created_at",
+     "unico": false
+    }
+   ],
    "fks": [
     "organization_id->organizations",
     "user_id->auth"
@@ -9584,7 +9650,8 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [
-    "gmaps-proxy"
+    "gmaps-proxy",
+    "public-api"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -10412,6 +10479,7 @@
    ],
    "fks": [
     "company_id->companies",
+    "organization_id->organizations",
     "user_id->auth"
    ],
    "criada_em": "20260403110751_e7e083e1-46e4-440e-a46f-840d9e368c64.sql",
@@ -10657,6 +10725,11 @@
      "nome": "idx_ipc_config_user_id",
      "colunas": "user_id",
      "unico": false
+    },
+    {
+     "nome": "ipc_config_um_ativo_por_org",
+     "colunas": "organization_id",
+     "unico": true
     }
    ],
    "fks": [
@@ -10686,6 +10759,7 @@
    ],
    "triggers": [
     "prevent_user_id_change_ipc_config",
+    "trg_ipc_config_unico_ativo",
     "trg_ipc_config_updated_at",
     "trg_prevent_user_id_change_ipc_config",
     "update_ipc_config_updated_at"
@@ -11547,7 +11621,9 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260715135053_8bd5f8d2-3d61-4cc7-9fb0-b59a874192f5.sql",
    "colunas_types": {
     "bitrix_card_id": "string | null",
@@ -11769,7 +11845,9 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260715150000_lusha_credit_usage_log_redeclara.sql",
    "colunas_types": {
     "api_version": "string | null",
@@ -11899,6 +11977,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_lusha_dm_hist_org_created",
+     "colunas": "organization_id, created_at DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_lusha_dm_hist_user_created",
      "colunas": "user_id, created_at DESC",
      "unico": false
@@ -11915,6 +11998,7 @@
     }
    ],
    "fks": [
+    "organization_id->organizations",
     "user_id->auth"
    ],
    "criada_em": "20260715110637_3b3c9da2-985e-4da4-82bf-37c8c8fc1b1d.sql",
@@ -12205,11 +12289,6 @@
      "unico": false
     },
     {
-     "nome": "idx_lss_org_idem",
-     "colunas": "organization_id, idempotency_key",
-     "unico": false
-    },
-    {
      "nome": "idx_lss_org_status",
      "colunas": "organization_id, status, created_at DESC",
      "unico": false
@@ -12241,7 +12320,8 @@
     }
    ],
    "fks": [
-    "company_id->companies"
+    "company_id->companies",
+    "organization_id->organizations"
    ],
    "criada_em": "20260715164000_search_sessions_redeclara.sql",
    "colunas_types": {
@@ -12599,6 +12679,7 @@
     }
    ],
    "fks": [
+    "organization_id->organizations",
     "user_id->auth"
    ],
    "criada_em": "20260330103933_75d0c0e8-bff6-4ebe-9593-0d6ee62a418a.sql",
@@ -12795,7 +12876,9 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260423133918_84d3ccb8-e713-4324-8670-2d2db1abbdd6.sql",
    "colunas_types": {
     "auth_url_preview": "string | null",
@@ -12820,6 +12903,81 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "oauth_state_nonces": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "expires_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "(now() + interval '10 minutes')",
+     "ref": null
+    },
+    "nonce": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "provider": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "scope_type": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_oauth_state_nonces_user_expires",
+     "colunas": "user_id, expires_at",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "organization_id->organizations",
+    "user_id->auth"
+   ],
+   "criada_em": "20261202052200_oauth_state_nonces.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "email-oauth-callback",
+    "email-oauth-connect"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -12898,7 +13056,9 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260715170326_8df3cb34-aee7-4980-903a-e98875f35c75.sql",
    "colunas_types": {
     "action": "string",
@@ -14965,6 +15125,13 @@
      "default": null,
      "ref": null
     },
+    "run_key": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "suite": {
      "tipo": "text",
      "nn": false,
@@ -15031,6 +15198,11 @@
      "nome": "idx_qa_test_runs_round",
      "colunas": "round DESC NULLS LAST",
      "unico": false
+    },
+    {
+     "nome": "qa_test_runs_run_key_key",
+     "colunas": "run_key",
+     "unico": true
     }
    ],
    "fks": [],
@@ -15052,7 +15224,9 @@
     "tests_total": "number"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "run_key"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -16103,6 +16277,13 @@
   },
   "satisfaction_responses": {
    "colunas": {
+    "attempts": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
     "comment": {
      "tipo": "text",
      "nn": false,
@@ -16129,6 +16310,13 @@
      "nn": true,
      "pk": false,
      "default": "now()",
+     "ref": null
+    },
+    "expires_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "(now() + interval '30 days')",
      "ref": null
     },
     "id": {
@@ -16236,7 +16424,10 @@
     "token": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "expires_at",
+     "attempts"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -16807,7 +16998,9 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql",
    "colunas_types": {
     "attempts": "number",
@@ -17043,6 +17236,7 @@
     }
    ],
    "fks": [
+    "organization_id->organizations",
     "user_id->auth"
    ],
    "criada_em": "20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql",
@@ -17281,6 +17475,7 @@
     }
    ],
    "fks": [
+    "organization_id->organizations",
     "scrape_job_id->scrape_jobs"
    ],
    "criada_em": "20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql",
@@ -17451,6 +17646,7 @@
    "fks": [
     "company_id->companies",
     "job_id->scrape_jobs",
+    "organization_id->organizations",
     "user_id->auth"
    ],
    "criada_em": "20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql",
@@ -18040,6 +18236,13 @@
      "default": "now()",
      "ref": null
     },
+    "deleted_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "department": {
      "tipo": "text",
      "nn": false,
@@ -18193,6 +18396,11 @@
      "unico": false
     },
     {
+     "nome": "idx_stakeholders_company_vivos",
+     "colunas": "company_id",
+     "unico": false
+    },
+    {
      "nome": "idx_stakeholders_department",
      "colunas": "department",
      "unico": false
@@ -18225,6 +18433,7 @@
    ],
    "fks": [
     "company_id->companies",
+    "organization_id->organizations",
     "user_id->auth"
    ],
    "criada_em": "20260329210127_fcc12cf8-75cd-4115-bc0c-044112253d94.sql",
@@ -18233,6 +18442,7 @@
     "company_id": "string | null",
     "confidence_score": "number | null",
     "created_at": "string",
+    "deleted_at": "string | null",
     "department": "string | null",
     "email": "string | null",
     "full_name": "string",
@@ -18262,6 +18472,7 @@
     "prevent_user_id_change_stakeholders",
     "trg_audit_stakeholders",
     "trg_prevent_user_id_change_stakeholders",
+    "trg_stakeholders_herda_soft_delete",
     "trg_stakeholders_prevent_uid_change",
     "trg_stakeholders_updated_at",
     "trg_wh_stakeholders",
@@ -19434,6 +19645,7 @@
     }
    ],
    "fks": [
+    "organization_id->organizations",
     "webhook_id->webhooks"
    ],
    "criada_em": "20260422203255_3b2aeb56-1914-4579-8d43-456aecec6dc6.sql",
@@ -19622,7 +19834,9 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20260422203255_3b2aeb56-1914-4579-8d43-456aecec6dc6.sql",
    "colunas_types": {
     "active": "boolean",
@@ -19964,6 +20178,7 @@
     }
    ],
    "fks": [
+    "organization_id->organizations",
     "user_id->auth",
     "workflow_id->workflows"
    ],
@@ -20177,6 +20392,7 @@
     }
    ],
    "fks": [
+    "organization_id->organizations",
     "user_id->auth"
    ],
    "criada_em": "20260329204931_19a5a6fe-5bc6-49cb-b527-b0e6c4c00b68.sql",
@@ -20294,11 +20510,6 @@
   },
   {
    "nome": "capture_circuit_breaker_snapshots",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "capture_web_dlq_health_snapshots",
    "definida": true,
    "usada_em": 1
   },
@@ -20594,6 +20805,21 @@
   },
   {
    "nome": "list_pii_rules",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "lixeira_excluir_definitivo",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "lixeira_listar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "lixeira_restaurar",
    "definida": true,
    "usada_em": 1
   },

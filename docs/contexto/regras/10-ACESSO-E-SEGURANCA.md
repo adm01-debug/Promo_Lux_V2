@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `48eb5270a2` · branch `main` · 2026-12-02 11:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f40fc31d5` · branch `main` · 2026-12-02 12:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -17,7 +17,7 @@
 | Tabela | RLS | SELECT | INSERT | UPDATE | DELETE |
 |---|---|---|---|---|---|
 | `agent_chat_messages` | enabled | authenticated: user_id = auth.uid() | authenticated: user_id = auth.uid() | — | authenticated: user_id = auth.uid() |
-| `api_keys` | enabled | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
+| `api_keys` | enabled | service_role: true<br>authenticated: has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND deleted_at IS NULL | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `api_latency_alert_history` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | — | — | — |
 | `api_latency_alert_settings` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `api_latency_snapshots` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | — | — | — |
@@ -37,7 +37,7 @@
 | `campaign_recipients` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `campaign_replies` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | — | — | — |
 | `campaign_warmup_state` | enabled | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | service_role: true | service_role: true | service_role: true |
-| `campaigns` | enabled | service_role: true<br>authenticated: public.is_org_member(organization_id, auth.uid()) | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
+| `campaigns` | enabled | service_role: true<br>authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `changelog_entries` | enabled | authenticated: true<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `circuit_breaker_alert_history` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `circuit_breaker_alert_settings` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true |
@@ -46,7 +46,7 @@
 | `cnpj_enrich_cache` | enabled | — | — | — | — |
 | `cnpj_enrich_queue` | enabled | authenticated: requested_by = auth.uid() | authenticated: requested_by = auth.uid() | — | — |
 | `cnpj_enrich_rate_state` | enabled | — | — | — | — |
-| `companies` | enabled | service_role: true<br>authenticated: public.is_org_member(organization_id, auth.uid()) | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
+| `companies` | enabled | service_role: true<br>authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `company_reviews` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.is_org_member(organization_id, auth.uid()) |
 | `cron_http_archive` | enabled | — | — | — | — |
 | `cron_job_esperado` | enabled | — | — | — | — |
@@ -59,12 +59,12 @@
 | `deal_predictions` | enabled | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>service_role: true |
 | `deal_stages` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `deal_tasks` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
-| `deals` | enabled | service_role: true<br>authenticated: public.is_org_member(organization_id, auth.uid()) | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
+| `deals` | enabled | service_role: true<br>authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `dlq_alert_history` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | — | — | — |
 | `dlq_alert_settings` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `dlq_health_snapshots` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | — | — | — |
-| `email_accounts` | enabled | authenticated: (scope_type = 'user' AND user_id = auth.uid()) OR (scope_type = 'organization' AND public.is_org_member(organization_id, auth<br>service_role: true | authenticated: (scope_type = 'user' AND user_id = auth.uid()) OR (scope_type = 'organization' AND public.has_org_role(organization_id, auth.<br>service_role: true | authenticated: (scope_type = 'user' AND user_id = auth.uid()) OR (scope_type = 'organization' AND public.has_org_role(organization_id, auth.<br>service_role: true | authenticated: (scope_type = 'user' AND user_id = auth.uid()) OR (scope_type = 'organization' AND public.has_org_role(organization_id, auth.<br>service_role: true |
-| `email_suppressions` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.is_org_member(organization_id, auth.uid()) |
+| `email_accounts` | enabled | service_role: true<br>authenticated: (((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND is_org_member(organizat | authenticated: (scope_type = 'user' AND user_id = auth.uid()) OR (scope_type = 'organization' AND public.has_org_role(organization_id, auth.<br>service_role: true | authenticated: (scope_type = 'user' AND user_id = auth.uid()) OR (scope_type = 'organization' AND public.has_org_role(organization_id, auth.<br>service_role: true | authenticated: (scope_type = 'user' AND user_id = auth.uid()) OR (scope_type = 'organization' AND public.has_org_role(organization_id, auth.<br>service_role: true |
+| `email_suppressions` | enabled | authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.is_org_member(organization_id, auth.uid()) |
 | `email_sync_log` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.email_accounts ea WHERE ea.id = email_sync_log.email_account_id AND ( (ea.scope_type = 'user' A<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `email_template_stats` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `email_templates` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) and deleted_at is null<br>service_role: true | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>service_role: true |
@@ -87,6 +87,7 @@
 | `next_best_actions` | enabled | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>service_role: true |
 | `notifications` | enabled | authenticated: user_id = auth.uid()<br>service_role: true | authenticated: user_id = auth.uid()<br>service_role: true | authenticated: user_id = auth.uid()<br>service_role: true | authenticated: user_id = auth.uid()<br>service_role: true |
 | `oauth_sandbox_snapshots` | enabled | authenticated: public.is_org_member(organization_id, auth.uid())<br>public: organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() )<br>public: organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() AND role = 'admin' ) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND user_id = auth.uid()<br>public: organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() AND role = 'admin' ) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)<br>public: organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() AND role = 'admin' ) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)<br>public: organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() AND role = 'admin' ) |
+| `oauth_state_nonces` | enabled | — | — | — | — |
 | `oracle_rate_limits` | enabled | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `oracle_v2_health` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `org_integrations` | enabled | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
@@ -97,7 +98,7 @@
 | `org_violation_alert_settings` | enabled | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: has_org_role(organization_id, auth.uid(), 'admin'::app_role) |
 | `org_violation_alerts` | enabled | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | — | — | — |
 | `organization_invites` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') AND created_by = auth.uid() | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
-| `organization_members` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') OR user_id = auth.uid() |
+| `organization_members` | enabled | authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') OR user_id = auth.uid() |
 | `organizations` | enabled | authenticated: public.is_org_member(id, auth.uid()) | authenticated: owner_id = auth.uid() | authenticated: public.has_org_role(id, auth.uid(), 'admin') | authenticated: owner_id = auth.uid() |
 | `partition_advisories` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | — | authenticated: public.has_role(auth.uid(), 'admin') | — |
 | `partition_policies` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
@@ -132,7 +133,7 @@
 | `sla_alert_settings` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `sla_autotune_runs` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | — | — | — |
 | `sla_snapshots` | enabled | authenticated: true | — | — | — |
-| `stakeholders` | enabled | service_role: true<br>authenticated: public.is_org_member(organization_id, auth.uid()) | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
+| `stakeholders` | enabled | service_role: true<br>authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `user_roles` | enabled | authenticated: auth.uid() = user_id<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `v_lusha_cache_stats` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `v_lux_enrichment_health` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
@@ -143,14 +144,14 @@
 | `web_scrape_queue` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | — | — | — |
 | `web_scrape_results` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | — | — | — |
 | `webhook_deliveries` | enabled | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | service_role: true | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) | service_role: true |
-| `webhooks` | enabled | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
+| `webhooks` | enabled | service_role: true<br>authenticated: has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND deleted_at IS NULL | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `workflow_run_events` | enabled | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `workflow_runs` | enabled | service_role: true<br>authenticated: public.is_org_member(organization_id, auth.uid()) | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>authenticated: user_id = auth.uid() |
-| `workflows` | enabled | service_role: true<br>authenticated: public.is_org_member(organization_id, auth.uid()) | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
+| `workflows` | enabled | service_role: true<br>authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 232 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 240 arquivo(s)
 
 - `e2e/dlq-web-smoke.spec.ts`
 - `e2e/instagram-dlq-replay.spec.ts`
@@ -165,6 +166,7 @@
 - `src/integrations/supabase/withOrg.ts`
 - `src/lib/api/workflows.ts`
 - `src/lib/mcp/supabase.ts`
+- `src/lib/rlsRegistry.ts`
 - `supabase/functions/_shared/__tests__/cron-auth.test.ts`
 - `supabase/functions/_shared/__tests__/lusha-credit-log.test.ts`
 - `supabase/functions/_shared/apollo-cache.ts`
@@ -184,6 +186,7 @@
 - `supabase/functions/conversation-intel/index.ts`
 - `supabase/functions/dlq-alerts/index.ts`
 - `supabase/functions/email-oauth-callback/index.ts`
+- `supabase/functions/email-oauth-connect/index.ts`
 - `supabase/functions/email-oauth-disconnect/index.ts`
 - `supabase/functions/email-poll-replies/index.ts`
 - `supabase/functions/export-scrape-job/index.ts`
@@ -216,6 +219,7 @@
 - `supabase/functions/rls-tests/index.ts`
 - `supabase/functions/scim/index.ts`
 - `supabase/functions/scrape-queue-worker/index.ts`
+- `supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts`
 - `supabase/functions/send-scheduled-reports/index.ts`
 - `supabase/functions/sla-alerts/index.ts`
 - `supabase/functions/sla-auto-tune/index.ts`
@@ -299,10 +303,7 @@
 - `supabase/migrations/20260721165045_6f6a09bf-e24c-45b7-934e-ea11eccdbb0a.sql`
 - `supabase/migrations/20260721173318_793c82ac-697e-441f-8ec6-774c564bcad5.sql`
 - `supabase/migrations/20260721202447_89e985ca-54bf-4b99-820b-fd8f8622ee5c.sql`
-- `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql`
-- `supabase/migrations/20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql`
-- `supabase/migrations/20260721224926_272e3afc-5f57-4804-89b2-f246c4a8f56b.sql`
-- … +82 (lista completa em `context.json`)
+- … +90 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -330,6 +331,7 @@
 - `capture_circuit_breaker_snapshots`
 - `capture_db_health_snapshot`
 - `capture_dlq_health_snapshots`
+- `capture_instagram_dlq_health_snapshots`
 - `capture_sla_snapshot`
 - `capture_web_dlq_health_snapshots`
 - `check_api_key_rate_limit`
@@ -403,6 +405,7 @@
 - `handle_new_organization`
 - `handle_new_user`
 - `has_org_role`
+- `has_permission`
 - `has_role`
 - `heartbeat_workflow_run`
 - `is_ip_allowed`
@@ -413,6 +416,9 @@
 - `list_my_sessions`
 - `list_next_best_actions`
 - `list_pii_rules`
+- `lixeira_excluir_definitivo`
+- `lixeira_listar`
+- `lixeira_restaurar`
 - `log_audit_event`
 - `log_audit_event_safe`
 - `log_automation_event`
@@ -541,9 +547,9 @@ Middleware matcher (Next.js): nenhum
 
 | Ação | Para/De | Privilégios | Objetos |
 |---|---|---|---|
-| grant | anon | execute | `get_survey_by_token`, `submit_survey_response` |
+| grant | anon | execute | `get_survey_by_token`, `submit_survey_response`, `get_survey_by_token`, `submit_survey_response` |
 | grant | anon, authenticated | execute | `get_public_status`, `get_public_uptime` |
-| grant | authenticated | execute | `get_sector_summary`, `get_dashboard_stats`, `campaign_ab_stats`, `decide_ab_winner`, `accept_org_invite`, `get_dashboard_stats`, `get_sector_summary`, `campaign_ab_stats`, `create_default_deal_stages`, `pg_catalog_rls_tables`, `pg_columns_for_insert`, `evaluate_partition_policies`, `log_automation_event`, `replay_dead_letter_batch`, `reset_circuit_breaker` … +77 |
+| grant | authenticated | execute | `get_sector_summary`, `get_dashboard_stats`, `campaign_ab_stats`, `decide_ab_winner`, `accept_org_invite`, `get_dashboard_stats`, `get_sector_summary`, `campaign_ab_stats`, `create_default_deal_stages`, `pg_catalog_rls_tables`, `pg_columns_for_insert`, `evaluate_partition_policies`, `log_automation_event`, `replay_dead_letter_batch`, `reset_circuit_breaker` … +82 |
 | grant | authenticated | insert, update | `circuit_breaker_alert_settings` |
 | grant | authenticated | insert, update, delete | `role_permissions`, `warmup_profiles` |
 | grant | authenticated | select | `db_health_snapshots`, `scrape_queue`, `scrape_dead_letter`, `dlq_health_snapshots`, `dlq_alert_history`, `api_latency_snapshots`, `api_latency_alert_history`, `lusha_credit_usage_log`, `lusha_credit_usage_log`, `oracle_rate_limits`, `oracle_v2_health`, `circuit_breaker_snapshots`, `circuit_breaker_alert_settings`, `circuit_breaker_alert_history`, `vault_cookie_snapshots` … +35 |
@@ -552,18 +558,18 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select, insert, update | `data_subject_requests`, `job_exports` |
 | grant | authenticated | select, insert, update, delete | `email_suppressions`, `partition_policies`, `partition_advisories`, `dlq_alert_settings`, `api_latency_alert_settings`, `lusha_dm_search_history`, `lusha_contacts`, `lusha_search_sessions`, `org_scrape_rate_limits`, `company_reviews`, `org_proxies`, `instagram_scrape_queue`, `sla_alert_settings`, `lead_scores`, `dashboard_layouts` … +12 |
 | grant | authenticated | select, update | `retry_policy_advisories`, `reaper_alert_settings` |
-| grant | authenticated, service_role | execute | `pg_columns_for_insert`, `decide_ab_winner`, `has_role`, `has_org_role`, `is_org_member`, `default_org_for_current_user`, `capture_db_health_snapshot`, `enqueue_scrape_task`, `replay_dead_letter`, `purge_dead_letter`, `dlq_health_metrics`, `api_latency_stats`, `api_latency_trend`, `capture_circuit_breaker_snapshots`, `evaluate_circuit_breaker_alerts` … +28 |
+| grant | authenticated, service_role | execute | `pg_columns_for_insert`, `decide_ab_winner`, `has_role`, `has_org_role`, `is_org_member`, `default_org_for_current_user`, `capture_db_health_snapshot`, `enqueue_scrape_task`, `replay_dead_letter`, `purge_dead_letter`, `dlq_health_metrics`, `api_latency_stats`, `api_latency_trend`, `capture_circuit_breaker_snapshots`, `evaluate_circuit_breaker_alerts` … +29 |
 | grant | authenticated, service_role | select | `oracle_v2_health`, `v_sec_definer_anon_grants`, `v_extensions_audit` |
 | grant | authenticated, service_role, anon | execute | `default_sla_seconds` |
-| grant | service_role | all | `email_suppressions`, `db_health_snapshots`, `scrape_queue`, `scrape_dead_letter`, `partition_policies`, `partition_advisories`, `automation_execution_logs`, `dlq_health_snapshots`, `dlq_alert_settings`, `dlq_alert_history`, `api_latency_snapshots`, `api_latency_alert_settings`, `api_latency_alert_history`, `lusha_dm_search_history`, `lusha_contacts` … +62 |
-| grant | service_role | execute | `pg_catalog_rls_tables`, `get_sector_summary`, `purge_soft_deleted`, `advance_recipient_step`, `advance_recipient_step`, `campaign_ab_stats`, `decide_ab_winner`, `enqueue_webhook_event`, `evaluate_org_violation_alerts`, `advance_recipient_step`, `count_recent_org_violations`, `create_default_deal_stages`, `pg_catalog_rls_tables`, `pg_columns_for_insert`, `prune_auth_rate_limits` … +119 |
+| grant | service_role | all | `email_suppressions`, `db_health_snapshots`, `scrape_queue`, `scrape_dead_letter`, `partition_policies`, `partition_advisories`, `automation_execution_logs`, `dlq_health_snapshots`, `dlq_alert_settings`, `dlq_alert_history`, `api_latency_snapshots`, `api_latency_alert_settings`, `api_latency_alert_history`, `lusha_dm_search_history`, `lusha_contacts` … +63 |
+| grant | service_role | execute | `pg_catalog_rls_tables`, `get_sector_summary`, `purge_soft_deleted`, `advance_recipient_step`, `advance_recipient_step`, `campaign_ab_stats`, `decide_ab_winner`, `enqueue_webhook_event`, `evaluate_org_violation_alerts`, `advance_recipient_step`, `count_recent_org_violations`, `create_default_deal_stages`, `pg_catalog_rls_tables`, `pg_columns_for_insert`, `prune_auth_rate_limits` … +121 |
 | grant | service_role | select | `oracle_v2_health`, `deal_lost_reason_stats`, `sales_goal_progress`, `sales_goals_detailed`, `org_leaderboard`, `satisfaction_stats`, `email_template_stats`, `cron_http_archive`, `cron_job_esperado` |
 | revoke | PUBLIC | all | `capture_db_health_snapshot`, `enqueue_scrape_task`, `claim_scrape_tasks`, `complete_scrape_task`, `fail_scrape_task`, `replay_dead_letter`, `evaluate_partition_policies`, `log_automation_event`, `reset_circuit_breaker`, `capture_circuit_breaker_snapshots`, `evaluate_circuit_breaker_alerts`, `record_vault_cookie_snapshots`, `evaluate_vault_cookie_alerts`, `claim_instagram_tasks`, `replay_instagram_dead_letter_batch` … +12 |
 | revoke | PUBLIC | execute | `get_sector_summary`, `get_dashboard_stats`, `enqueue_webhook_event`, `handle_new_organization`, `handle_new_user`, `log_audit_event`, `log_deal_stage_change`, `notify_on_enrichment`, `notify_on_workflow_complete`, `prevent_user_id_change`, `process_audit_log`, `sync_suppression_from_recipient`, `advance_recipient_step`, `count_recent_org_violations`, `create_default_deal_stages` … +22 |
-| revoke | PUBLIC, anon | all | `replay_dead_letter_batch`, `purge_dead_letter`, `dlq_health_metrics`, `api_latency_trend`, `capture_api_latency_snapshots`, `evaluate_api_latency_alerts`, `prune_api_latency_snapshots`, `worker_should_run`, `worker_report_batch`, `dlq_top_reasons`, `api_latency_percentiles`, `apply_retry_advisory`, `rollback_retry_advisory`, `enrichment_funnel_counts`, `sla_deadline` … +7 |
+| revoke | PUBLIC, anon | all | `replay_dead_letter_batch`, `purge_dead_letter`, `dlq_health_metrics`, `api_latency_trend`, `capture_api_latency_snapshots`, `evaluate_api_latency_alerts`, `prune_api_latency_snapshots`, `worker_should_run`, `worker_report_batch`, `dlq_top_reasons`, `api_latency_percentiles`, `apply_retry_advisory`, `rollback_retry_advisory`, `enrichment_funnel_counts`, `sla_deadline` … +8 |
 | revoke | PUBLIC, anon | execute | `get_sector_summary`, `campaign_ab_stats`, `record_org_violation` |
-| revoke | PUBLIC, anon, authenticated | all | `pg_catalog_rls_tables`, `defer_scrape_task`, `dlq_purge_stale_network_errors`, `record_places_api_call`, `claim_web_scrape_tasks`, `complete_web_scrape_task`, `fail_web_scrape_task`, `defer_web_scrape_task`, `prune_api_request_logs`, `prune_audit_logs`, `prune_automation_execution_logs`, `prune_campaign_events`, `prune_email_sync_log`, `worker_report_batch`, `worker_should_run` … +19 |
-| revoke | PUBLIC, anon, authenticated | execute | `purge_soft_deleted`, `advance_recipient_step`, `decide_ab_winner`, `replay_web_dead_letter_batch`, `web_dlq_health_metrics`, `api_latency_percentiles`, `dlq_top_reasons`, `prune_pg_net_health_snapshots`, `pg_net_watchdog_should_notify`, `pg_net_watchdog_try_lock`, `system_recovery_health`, `normal_two_sided_p`, `ab_two_proportion_test`, `decide_ab_winner` |
+| revoke | PUBLIC, anon, authenticated | all | `pg_catalog_rls_tables`, `defer_scrape_task`, `dlq_purge_stale_network_errors`, `record_places_api_call`, `claim_web_scrape_tasks`, `complete_web_scrape_task`, `fail_web_scrape_task`, `defer_web_scrape_task`, `prune_api_request_logs`, `prune_audit_logs`, `prune_automation_execution_logs`, `prune_campaign_events`, `prune_email_sync_log`, `worker_report_batch`, `worker_should_run` … +20 |
+| revoke | PUBLIC, anon, authenticated | execute | `purge_soft_deleted`, `advance_recipient_step`, `decide_ab_winner`, `replay_web_dead_letter_batch`, `web_dlq_health_metrics`, `api_latency_percentiles`, `dlq_top_reasons`, `prune_pg_net_health_snapshots`, `pg_net_watchdog_should_notify`, `pg_net_watchdog_try_lock`, `system_recovery_health`, `normal_two_sided_p`, `ab_two_proportion_test`, `decide_ab_winner`, `record_campaign_event` |
 | revoke | PUBLIC, authenticated, anon | execute | `check_oracle_rate_limit`, `check_api_key_rate_limit`, `authenticate_api_key`, `public_api_me`, `public_api_events`, `public_api_list`, `authenticate_api_key`, `public_api_list` |
 | revoke | anon | all | `v_sec_definer_anon_grants`, `v_extensions_audit`, `replay_instagram_dead_letter_batch`, `incidents`, `replay_web_dead_letter_batch`, `replay_instagram_dead_letter_batch`, `export_audit_logs`, `count_audit_logs`, `audit_log_facets`, `read_audit_logs_safe`, `get_hubspot_api_key` |
 | revoke | anon | execute | `get_dashboard_stats`, `accept_org_invite`, `get_dashboard_stats`, `get_sector_summary`, `campaign_ab_stats`, `decide_ab_winner`, `has_role`, `has_org_role`, `is_org_member`, `default_org_for_current_user`, `api_latency_stats`, `reset_circuit_breaker`, `evaluate_partition_policies`, `enqueue_scrape_task`, `replay_dead_letter` … +11 |
@@ -573,8 +579,8 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | all | `replay_instagram_dead_letter_batch`, `replay_web_dead_letter_batch`, `replay_instagram_dead_letter_batch` |
 | revoke | authenticated | execute | `pg_columns_for_insert`, `pg_catalog_rls_tables`, `evaluate_org_violation_alerts`, `assert_service_or_admin` |
 | revoke | authenticated | insert, update, delete | `campaign_warmup_state`, `workflow_run_events` |
-| revoke | public | all | `cnpj_reserve_rate_slot`, `cnpj_claim_enrich_jobs`, `apply_sla_recommendation`, `auto_tune_queue_slas`, `log_queue_sla_change`, `auto_tune_queue_slas`, `is_ip_allowed`, `get_my_ip_status`, `touch_last_known_ip`, `list_my_sessions`, `revoke_my_session`, `revoke_other_sessions`, `export_audit_logs`, `count_audit_logs`, `audit_log_facets` … +29 |
-| revoke | public | execute | `get_survey_by_token`, `submit_survey_response`, `get_public_status`, `get_public_uptime`, `prevent_workflow_run_events_update`, `claim_workflow_run`, `heartbeat_workflow_run`, `complete_workflow_step`, `fail_workflow_step`, `finish_workflow_run` |
+| revoke | public | all | `cnpj_reserve_rate_slot`, `cnpj_claim_enrich_jobs`, `apply_sla_recommendation`, `auto_tune_queue_slas`, `log_queue_sla_change`, `auto_tune_queue_slas`, `is_ip_allowed`, `get_my_ip_status`, `touch_last_known_ip`, `list_my_sessions`, `revoke_my_session`, `revoke_other_sessions`, `export_audit_logs`, `count_audit_logs`, `audit_log_facets` … +34 |
+| revoke | public | execute | `get_survey_by_token`, `submit_survey_response`, `get_public_status`, `get_public_uptime`, `prevent_workflow_run_events_update`, `claim_workflow_run`, `heartbeat_workflow_run`, `complete_workflow_step`, `fail_workflow_step`, `finish_workflow_run`, `get_survey_by_token`, `submit_survey_response` |
 | revoke | public, anon | all | `compute_lead_score`, `compute_deal_prediction`, `refresh_lead_score`, `refresh_deal_prediction`, `refresh_org_scores`, `can_access`, `company_analytics_summary`, `company_growth_trend`, `company_ipc_distribution`, `company_source_distribution`, `company_sector_distribution` |
 | revoke | public, anon, authenticated | all | `update_updated_at_column`, `handle_updated_at`, `update_automation_steps_updated_at`, `increment_version`, `validate_ipc_score`, `normalize_suppression_email`, `cleanup_old_idempotency_keys`, `handle_new_organization`, `handle_new_user`, `enqueue_webhook_event`, `log_audit_event`, `process_audit_log`, `notify_on_workflow_complete`, `notify_on_enrichment`, `prevent_user_id_change` … +15 |
 
@@ -586,6 +592,7 @@ Middleware matcher (Next.js): nenhum
 | `cnpj_enrich_rate_state` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `deal_lost_reason_stats` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useLostReasons.ts` |
 | `email_template_stats` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useEmailTemplates.ts` |
+| `oauth_state_nonces` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `org_leaderboard` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useLeaderboard.ts` |
 | `qa_ingest_tokens` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `sales_goals_detailed` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useSalesGoals.ts` |
@@ -593,7 +600,7 @@ Middleware matcher (Next.js): nenhum
 
 ## Multi-tenancy
 
-- Chave de tenant: **`organization_id`** presente em 93 tabela(s): `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages`, `organization_members`, `organization_invites`, `audit_logs`, `deal_stages`, `deals`, `deal_activities`, `deal_tasks`, `api_keys`, `webhooks`, `webhook_deliveries`, `campaign_recipients`, `campaign_events`, `email_accounts`, `campaign_messages`, `campaign_replies`, `api_request_logs`, `email_sync_log`, `oauth_sandbox_snapshots`, `org_violation_alert_settings`, `org_violation_alerts`, `idempotency_keys`, `feature_flags`, `automation_alerts`, `job_exports`, `automation_steps`, `email_suppressions`, `scrape_queue`, `scrape_dead_letter`, `automation_execution_logs`, `dlq_health_snapshots`, `dlq_alert_settings`, `dlq_alert_history`, `api_latency_snapshots`, `api_latency_alert_settings`, `api_latency_alert_history`, `lusha_dm_search_history`, `lusha_contacts`, `lusha_credit_usage_log`, `lusha_search_sessions`, `oracle_rate_limits`, `org_scrape_rate_limits`, `company_reviews`, `org_proxies`, `places_api_usage`, `retry_policy_advisories`, `org_retry_policies`, `web_scrape_queue`, `web_scrape_results`, `web_scrape_dead_letter`, `instagram_scrape_queue`, `instagram_scrape_results`, `instagram_scrape_dead_letter`, `lead_scores`, `dashboard_layouts`, `deal_predictions`, `scheduled_reports`, `bulk_imports`, `role_permissions`, `deal_lost_reasons`, `sales_goals`, `satisfaction_surveys`, `satisfaction_responses`, `email_templates`, `incidents`, `ip_allowlist`, `data_subject_requests`, `pii_redaction_rules`, `next_best_actions`, `warmup_profiles`, `campaign_warmup_state`, `workflow_run_events`, `org_integrations`, `api_org_rate_limits`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_lusha_cache_stats`, `v_lux_enrichment_health`
+- Chave de tenant: **`organization_id`** presente em 94 tabela(s): `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages`, `organization_members`, `organization_invites`, `audit_logs`, `deal_stages`, `deals`, `deal_activities`, `deal_tasks`, `api_keys`, `webhooks`, `webhook_deliveries`, `campaign_recipients`, `campaign_events`, `email_accounts`, `campaign_messages`, `campaign_replies`, `api_request_logs`, `email_sync_log`, `oauth_sandbox_snapshots`, `org_violation_alert_settings`, `org_violation_alerts`, `idempotency_keys`, `feature_flags`, `automation_alerts`, `job_exports`, `automation_steps`, `email_suppressions`, `scrape_queue`, `scrape_dead_letter`, `automation_execution_logs`, `dlq_health_snapshots`, `dlq_alert_settings`, `dlq_alert_history`, `api_latency_snapshots`, `api_latency_alert_settings`, `api_latency_alert_history`, `lusha_dm_search_history`, `lusha_contacts`, `lusha_credit_usage_log`, `lusha_search_sessions`, `oracle_rate_limits`, `org_scrape_rate_limits`, `company_reviews`, `org_proxies`, `places_api_usage`, `retry_policy_advisories`, `org_retry_policies`, `web_scrape_queue`, `web_scrape_results`, `web_scrape_dead_letter`, `instagram_scrape_queue`, `instagram_scrape_results`, `instagram_scrape_dead_letter`, `lead_scores`, `dashboard_layouts`, `deal_predictions`, `scheduled_reports`, `bulk_imports`, `role_permissions`, `deal_lost_reasons`, `sales_goals`, `satisfaction_surveys`, `satisfaction_responses`, `email_templates`, `incidents`, `ip_allowlist`, `data_subject_requests`, `pii_redaction_rules`, `next_best_actions`, `warmup_profiles`, `campaign_warmup_state`, `workflow_run_events`, `org_integrations`, `api_org_rate_limits`, `oauth_state_nonces`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_lusha_cache_stats`, `v_lux_enrichment_health`
 - Cobertura: 71% das tabelas. Tabelas SEM a chave (verificar isolamento): `health_checks`, `circuit_breakers`, `auth_rate_limits`, `db_health_snapshots`, `partition_policies`, `partition_advisories`, `circuit_breaker_snapshots`, `circuit_breaker_alert_history`, `vault_cookie_snapshots`, `vault_cookie_alert_history`, `scrape_worker_state`, `robots_cache`, `pg_net_health_snapshots`, `qa_test_runs`, `qa_reaper_runs`, `reaper_alert_history`, `sla_alert_history`, `sla_snapshots`, `cnpj_enrich_cache`, `cnpj_enrich_rate_state`, `cnpj_enrich_queue`, `queue_sla_defaults`, `queue_sla_history`, `sla_autotune_runs`, `apollo_search_cache`, `apollo_rate_state`, `api_rate_limits`, `scheduled_report_runs`, `qa_ingest_tokens`, `cron_http_archive`, `cron_job_esperado`
 
 ## Soft delete (registros 'apagados' continuam na tabela — filtre!)
@@ -603,6 +610,7 @@ Middleware matcher (Next.js): nenhum
 | `companies` | `deleted_at` |
 | `ipc_config` | `is_active` |
 | `workflows` | `deleted_at` |
+| `stakeholders` | `deleted_at` |
 | `campaigns` | `deleted_at` |
 | `deals` | `deleted_at` |
 | `api_keys` | `active` |
@@ -729,6 +737,7 @@ Middleware matcher (Next.js): nenhum
 | `qa_ingest_tokens` | `created_at`, `created_by` |
 | `api_org_rate_limits` | `created_at`, `updated_at` |
 | `cron_job_esperado` | `criado_em` |
+| `oauth_state_nonces` | `created_at` |
 | `sales_goals_detailed` | `created_at`, `updated_at` |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)

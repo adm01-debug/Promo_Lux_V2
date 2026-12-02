@@ -17,12 +17,12 @@
    "src/components (1)"
   ],
   "servicos_logica": [
-   "src/lib (45)",
+   "src/lib (46)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (142)",
+   "co-localizado (__tests__) (154)",
    "e2e/ (20)",
    "co-localizado (*.test) (17)"
   ],
@@ -30,8 +30,8 @@
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/sql (6)",
-   "scripts/ci (4)",
-   "scripts/maintenance (4)"
+   "scripts/ci (5)",
+   "scripts/inventario (4)"
   ],
   "docs": [
    "docs (21)",
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (77%)",
+  "servicos": "camelCase (78%)",
   "edge_functions": "kebab-case (95%)",
   "tabelas": "snake_case (91%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: onda de 42 etapas — integração verificada das PRs #376 a #384 (#385)",
    "infra(ci): incorpora o trabalho de CI preso em 4 PRs e liga o e2e em toda PR (#374)",
    "docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)",
    "fix(seguranca/banco): incorpora 35 commits pendentes de 18 branches (#373)",
-   "chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)",
-   "chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)"
+   "chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)"
   ]
  },
  "pr_template": null,

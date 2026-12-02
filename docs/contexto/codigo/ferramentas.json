@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (744)",
-   "SQL (312)",
+   "TypeScript (760)",
+   "SQL (341)",
    "Markdown (98)",
-   "JSON (38)",
-   "JavaScript (26)",
+   "JSON (40)",
+   "JavaScript (30)",
    "Shell (21)",
    "YAML (13)",
    "Python (7)"
@@ -75,6 +75,9 @@
    "generate-audit-pdf": "bun scripts/generate-audit-pdf.ts",
    "graph:setup": "bash scripts/graphify/setup.sh",
    "graph:update": "graphify update .",
+   "inventario:crons": "node scripts/inventario/gerar-crons.mjs",
+   "inventario:crons:check": "node scripts/inventario/gerar-crons.mjs --check",
+   "inventario:crons:test": "node --test scripts/inventario/crons.unit.mjs",
    "inventario:edges": "node scripts/inventario/gerar-repo.mjs",
    "inventario:edges:test": "node --test scripts/inventario/mudou-conteudo.unit.mjs",
    "lint": "eslint .",
@@ -611,7 +614,7 @@
   {
    "arquivo": "docs/edge-functions.md",
    "titulo": "Edge Functions — Documentação",
-   "linhas": 202
+   "linhas": 235
   },
   {
    "arquivo": "docs/erd.md",
@@ -807,22 +810,26 @@
    },
    {
     "host": "linkedin.com",
-    "arquivos": 8
+    "arquivos": 9
+   },
+   {
+    "host": "graph.microsoft.com",
+    "arquivos": 6
+   },
+   {
+    "host": "oauth2.googleapis.com",
+    "arquivos": 6
    },
    {
     "host": "ai.gateway.lovable.dev",
     "arquivos": 5
    },
    {
-    "host": "graph.microsoft.com",
+    "host": "instagram.com",
     "arquivos": 5
    },
    {
     "host": "login.microsoftonline.com",
-    "arquivos": 5
-   },
-   {
-    "host": "oauth2.googleapis.com",
     "arquivos": 5
    },
    {
@@ -838,6 +845,10 @@
     "arquivos": 4
    },
    {
+    "host": "gmail.googleapis.com",
+    "arquivos": 4
+   },
+   {
     "host": "gmaps.atomicabr.com.br",
     "arquivos": 4
    },
@@ -846,15 +857,15 @@
     "arquivos": 4
    },
    {
+    "host": "x.com",
+    "arquivos": 4
+   },
+   {
+    "host": "api.lusha.com",
+    "arquivos": 3
+   },
+   {
     "host": "connector-gateway.lovable.dev",
-    "arquivos": 3
-   },
-   {
-    "host": "gmail.googleapis.com",
-    "arquivos": 3
-   },
-   {
-    "host": "instagram.com",
     "arquivos": 3
    },
    {
@@ -862,15 +873,11 @@
     "arquivos": 3
    },
    {
-    "host": "x.com",
-    "arquivos": 3
-   },
-   {
-    "host": "api.cnpja.com",
+    "host": "a.com",
     "arquivos": 2
    },
    {
-    "host": "api.lusha.com",
+    "host": "api.cnpja.com",
     "arquivos": 2
    },
    {
@@ -914,8 +921,8 @@
     "arquivos": 2
    },
    {
-    "host": "a.com",
-    "arquivos": 1
+    "host": "x.supabase.co",
+    "arquivos": 2
    },
    {
     "host": "accounts.google.com",
@@ -962,6 +969,10 @@
     "arquivos": 1
    },
    {
+    "host": "b.com",
+    "arquivos": 1
+   },
+   {
     "host": "bella.example",
     "arquivos": 1
    },
@@ -983,6 +994,10 @@
    },
    {
     "host": "cdnjs.cloudflare.com",
+    "arquivos": 1
+   },
+   {
+    "host": "cliente.com",
     "arquivos": 1
    },
    {
@@ -1063,6 +1078,10 @@
    },
    {
     "host": "foodtech.delivery",
+    "arquivos": 1
+   },
+   {
+    "host": "fornecedor.example",
     "arquivos": 1
    },
    {
@@ -1196,10 +1215,6 @@
    {
     "host": "www.ambev.com.br",
     "arquivos": 1
-   },
-   {
-    "host": "x.supabase.co",
-    "arquivos": 1
    }
   ],
   "env_de_integracao": [
@@ -1265,7 +1280,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 16
+    "ocorrencias": 17
    },
    {
     "papel": "alert",

@@ -1223,7 +1223,7 @@
    "hooks_exportados": [
     "useICPConfig"
    ],
-   "linhas": 131,
+   "linhas": 135,
    "dominio": "hooks",
    "tabelas": [
     "ipc_config"
@@ -1274,7 +1274,7 @@
    "hooks_exportados": [
     "useIpAllowlist"
    ],
-   "linhas": 142,
+   "linhas": 143,
    "dominio": "hooks",
    "tabelas": [
     "ip_allowlist",
@@ -1837,10 +1837,11 @@
     "useRolePermissions"
    ],
    "canais_realtime": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_arquivos": [
     "src/components/lux/AutomationsList.tsx",
     "src/components/lux/CampaignsView.tsx",
+    "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
     "src/components/lux/LushaIntelligenceView.tsx",
     "src/components/lux/OrgViolationsView.tsx",
@@ -2266,14 +2267,16 @@
    "hooks_exportados": [
     "useScheduledReports"
    ],
-   "linhas": 130,
+   "linhas": 154,
    "dominio": "hooks",
    "tabelas": [
     "scheduled_report_runs",
     "scheduled_reports"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "send-scheduled-reports"
+   ],
    "hooks_internos": [
     "useActiveOrganization",
     "useAuth",
@@ -2286,7 +2289,7 @@
    "usado_por_arquivos": [
     "src/components/lux/analytics/ScheduledReportsTab.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useScrapeQueue.ts",
@@ -2297,7 +2300,7 @@
     "useReplayDeadLetterBatch",
     "useScrapeQueue"
    ],
-   "linhas": 140,
+   "linhas": 144,
    "dominio": "hooks",
    "tabelas": [
     "scrape_dead_letter",

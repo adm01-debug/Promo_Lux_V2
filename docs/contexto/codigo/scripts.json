@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 65,
+ "total": 68,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -235,6 +235,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/ci/check-org-wrapper.mjs",
+   "descricao": "* Etapa 300 do docs/qa/04-PLANO.md (achado G30-3).",
+   "linhas": 124,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/ci/gerar-org-scoped-fixture.mjs",
    "descricao": "* Gera/valida a \"verdade do banco\" de tabelas multi-tenant a partir das migrations.",
    "linhas": 139,
@@ -433,6 +442,30 @@
    "env": [],
    "npm_scripts": [
     "graph:setup"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/crons.mjs",
+   "descricao": "Leitura dos agendamentos `pg_cron` declarados nas migrations (etapas 147/148). Por que existe: os agendamentos vivem DENTRO do banco, e `cron.schedule` e",
+   "linhas": 170,
+   "env": [],
+   "npm_scripts": [
+    "inventario:crons",
+    "inventario:crons:check"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/gerar-crons.mjs",
+   "descricao": "Gera `inventario/estado/crons.json`: os agendamentos pg_cron que as migrations declaram, com o estado liquido depois de aplicar schedule/unschedule na ordem",
+   "linhas": 59,
+   "env": [],
+   "npm_scripts": [
+    "inventario:crons",
+    "inventario:crons:check"
    ],
    "workflows": [],
    "orfao": false

@@ -267,7 +267,7 @@
     "ScheduledReportsTab"
    ],
    "export_default": null,
-   "linhas": 353,
+   "linhas": 371,
    "dominio": "components/lux",
    "hooks_locais": [
     "useScheduledReports"
@@ -661,7 +661,7 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 479,
+   "linhas": 483,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -701,10 +701,11 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 220,
+   "linhas": 235,
    "dominio": "components/lux",
    "hooks_locais": [
-    "useActiveOrganization"
+    "useActiveOrganization",
+    "usePermissions"
    ],
    "tabelas": [
     "companies",
@@ -1167,7 +1168,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -1267,7 +1268,7 @@
     "ApiDocsCard"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 51,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1587,7 +1588,7 @@
     "Sidebar"
    ],
    "export_default": null,
-   "linhas": 357,
+   "linhas": 362,
    "dominio": "components/lux",
    "hooks_locais": [
     "usePermissions"
@@ -1881,7 +1882,7 @@
     "ChaosEngineeringPanel"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 171,
    "dominio": "components/lux",
    "hooks_locais": [
     "useToast"
@@ -2978,7 +2979,7 @@
     "RecycleBinView"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 159,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3083,7 +3084,7 @@
     "DsarPanel"
    ],
    "export_default": null,
-   "linhas": 189,
+   "linhas": 190,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDsar"

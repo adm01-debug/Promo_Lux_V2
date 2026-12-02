@@ -24,6 +24,9 @@
   "scripts/gen-web-scrape-reports.ts": [
    "src/lib/resilience/simulator.ts"
   ],
+  "scripts/inventario/gerar-crons.mjs": [
+   "scripts/inventario/crons.mjs"
+  ],
   "scripts/maintenance/run.mjs": [
    "scripts/maintenance/lib.mjs"
   ],
@@ -202,10 +205,12 @@
   ],
   "src/components/lux/CommandPalette.tsx": [
    "src/components/lux/command-palette/commandPaletteData.ts",
+   "src/components/lux/layout/nav-items.ts",
    "src/components/ui/command.tsx",
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useNavigationHistory.ts",
+   "src/hooks/usePermissions.ts",
    "src/hooks/useRecentViews.ts",
    "src/integrations/supabase/withOrg.ts"
   ],
@@ -1121,7 +1126,8 @@
    "src/lib/viewRegistry.ts"
   ],
   "src/components/lux/layout/nav-items.ts": [
-   "src/hooks/useNavigationHistory.ts"
+   "src/hooks/useNavigationHistory.ts",
+   "src/lib/permissions.ts"
   ],
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts": [
    "src/components/lux/lusha/DecisionMakersGrid.tsx",
@@ -1254,6 +1260,8 @@
   ],
   "src/components/lux/monitoring/ChaosEngineeringPanel.tsx": [
    "src/components/lux/DataError.tsx",
+   "src/components/lux/EmptyState.tsx",
+   "src/components/lux/permissions/PermissionGate.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/label.tsx",
@@ -1730,7 +1738,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
-   "src/hooks/useDsar.ts"
+   "src/hooks/useDsar.ts",
+   "src/lib/dsar.ts"
   ],
   "src/components/lux/settings/HubSpotPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -2112,7 +2121,8 @@
   "src/hooks/useIpAllowlist.ts": [
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts"
   ],
   "src/hooks/useKeyboardShortcuts.ts": [
    "src/hooks/useNavigationHistory.ts"
@@ -2270,11 +2280,13 @@
   "src/hooks/useScheduledReports.ts": [
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
+   "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts"
   ],
   "src/hooks/useScrapeQueue.ts": [
    "src/contexts/active-org-context.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts"
   ],
   "src/hooks/useSkin.ts": [
    "src/contexts/auth-context.ts",
@@ -2562,7 +2574,8 @@
    "src/lib/utils.ts"
   ],
   "supabase/functions/_shared/apify-gateway.ts": [
-   "supabase/functions/_shared/apify-fixtures.ts"
+   "supabase/functions/_shared/apify-fixtures.ts",
+   "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/_shared/apollo-departments.ts": [
    "supabase/functions/_shared/lusha-departments.ts"
@@ -2606,8 +2619,12 @@
   "supabase/functions/_shared/tracking-links.ts": [
    "supabase/functions/_shared/tracking-signature.ts"
   ],
+  "supabase/functions/ai-agent/index.ts": [
+   "supabase/functions/_shared/fetch-timeout.ts"
+  ],
   "supabase/functions/campaign-dispatch/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/tracking-links.ts"
   ],
   "supabase/functions/circuit-breaker-alerts/index.ts": [
@@ -2622,11 +2639,18 @@
   "supabase/functions/dlq-alerts/index.ts": [
    "supabase/functions/_shared/cron-auth.ts"
   ],
+  "supabase/functions/email-oauth-callback/index.ts": [
+   "supabase/functions/_shared/fetch-timeout.ts"
+  ],
   "supabase/functions/email-poll-replies/index.ts": [
-   "supabase/functions/_shared/cron-auth.ts"
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/email-verify/index.ts": [
    "supabase/functions/_shared/dns-guard.ts"
+  ],
+  "supabase/functions/gmaps-places-search/index.ts": [
+   "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/gmaps-proxy/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
@@ -2658,14 +2682,19 @@
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/hiker-client.ts"
   ],
+  "supabase/functions/lusha-decision-makers/index.ts": [
+   "supabase/functions/_shared/fetch-timeout.ts"
+  ],
   "supabase/functions/lusha-reveal/index.ts": [
+   "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/lusha-credit-log.ts"
   ],
   "supabase/functions/lusha-search/index.ts": [
    "supabase/functions/_shared/departmentMap.ts"
   ],
   "supabase/functions/mcp-query/index.ts": [
-   "supabase/functions/_shared/cron-auth.ts"
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/oracle-enrich-contact/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
@@ -2715,7 +2744,8 @@
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/qa-ingest-run/index.ts": [
-   "supabase/functions/_shared/cron-auth.ts"
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/qa-run-key.ts"
   ],
   "supabase/functions/reaper-alerts/index.ts": [
    "supabase/functions/_shared/cron-auth.ts"
@@ -2738,7 +2768,8 @@
    "supabase/functions/_shared/scrape-results-save.ts"
   ],
   "supabase/functions/send-scheduled-reports/index.ts": [
-   "supabase/functions/_shared/cron-auth.ts"
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/sla-alerts/index.ts": [
    "supabase/functions/_shared/cron-auth.ts"
@@ -2755,6 +2786,9 @@
   "supabase/functions/vault-cookie-health/index.ts": [
    "supabase/functions/_shared/cron-auth.ts"
   ],
+  "supabase/functions/web-scrape-extract/index.ts": [
+   "supabase/functions/_shared/fetch-timeout.ts"
+  ],
   "supabase/functions/web-scrape-worker/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
    "supabase/functions/_shared/cron-auth.ts",
@@ -2764,12 +2798,15 @@
    "supabase/functions/_shared/web-scrape/robots.ts"
   ],
   "supabase/functions/webhook-dispatcher/index.ts": [
+   "supabase/functions/_shared/circuit-breaker.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/retry-classification.ts",
-   "supabase/functions/_shared/ssrf-guard.ts"
+   "supabase/functions/_shared/ssrf-guard.ts",
+   "supabase/functions/_shared/webhook-backoff.ts"
   ],
   "supabase/functions/workflow-engine/index.ts": [
    "supabase/functions/_shared/companies-upsert.ts",
+   "supabase/functions/_shared/domain/ipc/scoring.ts",
    "supabase/functions/_shared/workflow-phases.ts"
   ]
  }

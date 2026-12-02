@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `48eb5270a2` · branch `main` · 2026-12-02 11:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f40fc31d5` · branch `main` · 2026-12-02 12:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -61,7 +61,7 @@
 | `email_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `feature_flags` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `health_checks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `idempotency_keys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `idempotency_keys` | Resposta guardada por (user_id, key) para reenvio de gravacao. Usada por public-api (etapa 165) e gmaps-proxy. Sem rotina de expurgo ativa: a funcao cleanup_old_idempotency_keys nao esta ligada a trigger nem a cron. | 7 colunas | migration |
 | `incidents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `instagram_scrape_dead_letter` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `instagram_scrape_queue` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
@@ -78,6 +78,7 @@
 | `next_best_actions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `oauth_sandbox_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `oauth_state_nonces` | Etapa 164: nonce de uso unico do fluxo OAuth de e-mail (10 min). Apagado no callback; so service_role acessa. | 7 colunas | migration |
 | `oracle_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `oracle_v2_health` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `org_integrations` | Integracoes externas por org (HubSpot, Salesforce, Slack, etc.) | 8 colunas | migration |
@@ -98,7 +99,7 @@
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `qa_ingest_tokens` | Tokens de ingestao do pipeline de QA (somente hash SHA-256). Sem policies de RLS: acesso exclusivo da edge function qa-ingest-run via service_role. | 7 colunas | migration |
 | `qa_reaper_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `qa_test_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `qa_test_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `queue_sla_defaults` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `queue_sla_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `reaper_alert_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -109,7 +110,7 @@
 | `sales_goal_progress` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `sales_goals` | Metas e cotas por membro (GAPS-ENTERPRISE:147). | 11 colunas | migration |
 | `sales_goals_detailed` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
-| `satisfaction_responses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `satisfaction_responses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `satisfaction_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | types.ts |
 | `satisfaction_surveys` | Pesquisas de NPS/CSAT por organizacao (GAPS-ENTERPRISE). | 10 colunas | migration |
 | `scheduled_report_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -123,7 +124,7 @@
 | `sla_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sla_autotune_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `sla_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `stakeholders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
+| `stakeholders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `v_lusha_cache_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `v_lux_enrichment_health` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | types.ts |
@@ -216,8 +217,11 @@
 | `OmkarReviewsSort` (TS) | newest \| most_relevant \| highest_rating \| lowest_rating |  | `supabase/functions/_shared/omkar-gmaps-config.ts` |
 | `LogLevel` (TS) | info \| warn \| error |  | `supabase/functions/_shared/oracle-logger.ts` |
 | `AppEnv` (TS) | dev \| staging \| prod |  | `supabase/functions/_shared/rlsTableRegistry.ts` |
+| `WEBHOOK_RETRY_DELAYS_MINUTES` (TS) | 1, 5, 15, 60, 360 |  | `supabase/functions/_shared/webhook-backoff.ts` |
 | `WORKFLOW_PHASES` (TS) | "scrape", "enrich", "ipc_score" |  | `supabase/functions/_shared/workflow-phases.ts` |
 | `ScrapeJobStatus` (TS) | pending \| running \| completed \| failed \| paused |  | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
+| `CriterioId` (TS) | sector \| location \| employees \| revenue \| online_presence |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
+| `NivelPresencaOnline` (TS) | strong \| medium \| any |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -232,6 +236,7 @@ _nenhum item encontrado_
 | status | valor `start` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFAEnroll.tsx` |
 | status | valor `scan` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFAEnroll.tsx` |
 | status | valor `verify` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFAEnroll.tsx` |
+| status | valor `object` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/campaigns.ts` |
 | status | valor `email_intro` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/lib/demoData.ts` |
 | status | valor `follow_up_1` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/lib/demoData.ts` |
 | status | valor `linkedin_connect` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/lib/demoData.ts` |
@@ -274,6 +279,7 @@ _nenhum item encontrado_
 | status | valor `error_other` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/oracle-enrich-contact/index.ts`<br>`escreve:supabase/functions/oracle-enrich-contact/index.ts` |
 | status | valor `error_bitrix` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/oracle-push-bitrix/index.ts`<br>`escreve:supabase/functions/oracle-push-bitrix/index.ts` |
 | status | valor `blocked` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook-dispatcher/index.ts` |
+| status | valor `circuit_open` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook-dispatcher/index.ts` |
 | status | valor `preflight` para `phase` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-cookies-preflight/index.ts` |
 | status | valor `error_bitrix` para `enrichment_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/OracleV2Panel.tsx`<br>`escreve:supabase/functions/oracle-push-bitrix/index.ts` |
 | status | valor `error_other` para `enrichment_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-enrich-contact/index.ts` |
@@ -302,13 +308,14 @@ _nenhum item encontrado_
 | tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `t` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `t1` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
-| tabela | tabela `tabela` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-repo.mjs` |
+| tabela | tabela `tabela` usada no código não existe nas migrations/types do repo | `scripts/ci/check-org-wrapper.mjs`<br>`scripts/inventario/gerar-repo.mjs` |
 | tabela | tabela `tools_runtime` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | rls | `cnpj_enrich_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `cnpj_enrich_rate_state`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `deal_lost_reason_stats`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useLostReasons.ts` |
 | rls | `email_template_stats`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useEmailTemplates.ts` |
+| rls | `oauth_state_nonces`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `org_leaderboard`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useLeaderboard.ts` |
 | rls | `qa_ingest_tokens`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `sales_goals_detailed`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useSalesGoals.ts` |
@@ -367,7 +374,7 @@ _nenhum item encontrado_
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `e2e/rls-guarantees.spec.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
-| dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/integrations/supabase/withOrg.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/integrations/supabase/withOrg.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/integrations/supabase/__tests__/withOrg.batch.test.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/test/mockSupabaseClient.ts` |
@@ -395,7 +402,7 @@ _nenhum item encontrado_
 - `robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_run_events.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 121/131 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
+- 120/132 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

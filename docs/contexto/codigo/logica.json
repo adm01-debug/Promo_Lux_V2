@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 57,
+ "total": 58,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 45,
+  "lib": 46,
   "python": 5
  },
  "arquivos": [
@@ -422,7 +422,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 119,
+   "usado_por": 120,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -450,7 +450,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 7664,
+   "linhas": 7688,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -481,6 +481,7 @@
     "OrgMismatchError",
     "SoftDeleteTable",
     "TRASH_LABEL_COLUMN",
+    "TrashRow",
     "clearActiveOrgId",
     "db",
     "ensureSameOrg",
@@ -490,16 +491,20 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 474,
+   "linhas": 499,
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 57,
+   "usado_por": 59,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -508,7 +513,7 @@
     "lib/api",
     "pages"
    ],
-   "coberto_por_testes": 21,
+   "coberto_por_testes": 22,
    "orfao": false
   },
   {
@@ -580,12 +585,14 @@
    "exports": [
     "CampaignStatus",
     "CampaignTransitionResult",
+    "campaignHasEmailStep",
     "campaignToggleAction",
+    "checkCampaignActivation",
     "checkCampaignTransition",
     "isCampaignStatus"
    ],
    "export_default": null,
-   "linhas": 73,
+   "linhas": 102,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -856,6 +863,29 @@
    "usado_por_modulos": [
     "components/lux",
     "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/dsar.ts",
+   "camada": "lib",
+   "exports": [
+    "diasDeAtraso"
+   ],
+   "export_default": null,
+   "linhas": 19,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lux"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1317,7 +1347,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/lux",
     "hooks"
@@ -1520,7 +1550,7 @@
     "RLS_REGISTRY_TABLES"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 100,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

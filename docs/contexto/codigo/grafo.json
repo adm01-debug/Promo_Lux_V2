@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 585,
- "arestas": 1938,
+ "nos": 592,
+ "arestas": 1963,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 120
+   "importado_por": 121
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 78
+   "importado_por": 81
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -77,15 +77,15 @@
    "importado_por": 24
   },
   {
+   "arquivo": "src/components/lux/EmptyState.tsx",
+   "importado_por": 23
+  },
+  {
    "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 23
   },
   {
    "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 22
-  },
-  {
-   "arquivo": "src/components/lux/EmptyState.tsx",
    "importado_por": 22
   },
   {
@@ -101,6 +101,10 @@
    "importado_por": 16
   },
   {
+   "arquivo": "src/hooks/usePermissions.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/lib/resilience/simulator.ts",
    "importado_por": 16
   },
@@ -113,10 +117,6 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/hooks/usePermissions.ts",
-   "importado_por": 15
-  },
-  {
    "arquivo": "src/components/ui/table.tsx",
    "importado_por": 14
   },
@@ -126,6 +126,10 @@
   },
   {
    "arquivo": "src/lib/resilience/scenarios.ts",
+   "importado_por": 12
+  },
+  {
+   "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
    "importado_por": 12
   },
   {
@@ -159,10 +163,6 @@
   {
    "arquivo": "src/lib/exportCSV.ts",
    "importado_por": 9
-  },
-  {
-   "arquivo": "playwright-fixture.ts",
-   "importado_por": 8
   }
  ],
  "ciclos": {

@@ -146,7 +146,7 @@
    "modulo": "components/lux",
    "arquivos": 226,
    "testes": 51,
-   "linhas": 45998,
+   "linhas": 46098,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -396,6 +396,7 @@
     "qa-ingest-run",
     "rls-tests",
     "scim",
+    "send-scheduled-reports",
     "system-recovery-status",
     "technographics-detect",
     "vault-cookie-health",
@@ -540,6 +541,9 @@
     "list_my_sessions",
     "list_next_best_actions",
     "list_pii_rules",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "mark_email_template_used",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
@@ -840,7 +844,11 @@
     "organizations",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -900,7 +908,7 @@
    "modulo": "hooks",
    "arquivos": 93,
    "testes": 0,
-   "linhas": 10393,
+   "linhas": 10426,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1266,6 +1274,7 @@
     "public-api",
     "rls-tests",
     "scim",
+    "send-scheduled-reports",
     "technographics-detect",
     "webhook-dispatcher",
     "workflow-engine"
@@ -1395,6 +1404,9 @@
     "list_my_sessions",
     "list_next_best_actions",
     "list_pii_rules",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "mark_email_template_used",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
@@ -1459,6 +1471,7 @@
      "oracle-enrich-contact",
      "oracle-push-bitrix",
      "oracle-search-decisors",
+     "send-scheduled-reports",
      "webhook-dispatcher"
     ],
     "tabelas": [
@@ -1605,7 +1618,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 26,
+   "testes": 27,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -1670,8 +1683,8 @@
   {
    "modulo": "integrations/supabase",
    "arquivos": 3,
-   "testes": 11,
-   "linhas": 8155,
+   "testes": 12,
+   "linhas": 8204,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1680,7 +1693,11 @@
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -1692,7 +1709,11 @@
    "diretos": {
     "edges": [],
     "tabelas": [],
-    "rpcs": []
+    "rpcs": [
+     "lixeira_excluir_definitivo",
+     "lixeira_listar",
+     "lixeira_restaurar"
+    ]
    },
    "importado_por_outros_modulos": [
     "components/lux",
@@ -1710,9 +1731,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 23,
+   "arquivos": 24,
    "testes": 1,
-   "linhas": 2647,
+   "linhas": 2698,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1851,6 +1872,7 @@
     "public-api",
     "rls-tests",
     "scim",
+    "send-scheduled-reports",
     "technographics-detect",
     "webhook-dispatcher",
     "workflow-engine"
@@ -1958,6 +1980,9 @@
     "list_my_sessions",
     "list_next_best_actions",
     "list_pii_rules",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "mark_email_template_used",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
@@ -2043,7 +2068,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 14,
+   "testes": 15,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -2084,7 +2109,11 @@
     "workflow-engine"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -2514,6 +2543,7 @@
     "qa-ingest-run",
     "rls-tests",
     "scim",
+    "send-scheduled-reports",
     "system-recovery-status",
     "technographics-detect",
     "vault-cookie-health",
@@ -2660,6 +2690,9 @@
     "list_my_sessions",
     "list_next_best_actions",
     "list_pii_rules",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "mark_email_template_used",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",

@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 191,
+ "total": 204,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 168
+  "unit": 181
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 142
+   "arquivos": 154
   },
   {
    "padrao": "e2e/",
@@ -26,7 +26,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 12
+   "arquivos": 13
   }
  ],
  "arquivos": [
@@ -217,6 +217,15 @@
    "casos": 24
   },
   {
+   "arquivo": "scripts/inventario/crons.unit.mjs",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "scripts/inventario/crons.mjs"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "scripts/inventario/mudou-conteudo.unit.mjs",
    "tipo": "unit",
    "linhas": 54,
@@ -348,7 +357,7 @@
   {
    "arquivo": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
    "tipo": "unit",
-   "linhas": 310,
+   "linhas": 321,
    "testa": [
     "src/components/lux/CompanyDetailModal.tsx",
     "src/integrations/supabase/withOrg.ts"
@@ -594,13 +603,13 @@
   {
    "arquivo": "src/components/lux/layout/__tests__/Sidebar.test.tsx",
    "tipo": "unit",
-   "linhas": 161,
+   "linhas": 185,
    "testa": [
     "src/components/lux/layout/Sidebar.tsx",
     "src/components/lux/layout/nav-items.ts",
     "src/components/ui/tooltip.tsx"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts",
@@ -714,7 +723,7 @@
   {
    "arquivo": "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
    "tipo": "unit",
-   "linhas": 168,
+   "linhas": 184,
    "testa": [
     "src/components/lux/EnrichmentFunnel.tsx",
     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
@@ -746,9 +755,10 @@
   {
    "arquivo": "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
    "tipo": "unit",
-   "linhas": 80,
+   "linhas": 83,
    "testa": [
     "src/components/lux/monitoring/AuditTrailPanel.tsx",
+    "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
     "src/components/lux/monitoring/VaultCookiesPanel.tsx",
     "src/components/lux/settings/RLSDiscoveryView.tsx"
    ],
@@ -1071,6 +1081,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/__tests__/useScheduledReports.test.ts",
+   "tipo": "unit",
+   "linhas": 145,
+   "testa": [
+    "src/hooks/useScheduledReports.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/__tests__/useSidebarState.test.ts",
    "tipo": "unit",
    "linhas": 44,
@@ -1179,6 +1198,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/integrations/supabase/__tests__/withOrg.trashRpc.test.ts",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/integrations/supabase/withOrg.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/integrations/supabase/withOrg.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -1190,11 +1218,11 @@
   {
    "arquivo": "src/lib/__tests__/campaigns.test.ts",
    "tipo": "unit",
-   "linhas": 44,
+   "linhas": 65,
    "testa": [
     "src/lib/campaigns.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "src/lib/__tests__/csv.test.ts",
@@ -1221,6 +1249,15 @@
    "testa": [
     "src/lib/demoViews.ts",
     "src/lib/viewRegistry.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/lib/__tests__/dsar.test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [
+    "src/lib/dsar.ts"
    ],
    "casos": 4
   },
@@ -1560,6 +1597,15 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/fetch-timeout.test.ts",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [
+    "supabase/functions/_shared/fetch-timeout.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts",
    "tipo": "unit",
    "linhas": 70,
@@ -1567,6 +1613,15 @@
     "supabase/functions/_shared/gmaps-mapper.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [
+    "supabase/functions/_shared/hiker-client.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/hiker-normalize-extra.test.ts",
@@ -1672,6 +1727,15 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/qa-run-key.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "supabase/functions/_shared/qa-run-key.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/scim-core.test.ts",
    "tipo": "unit",
    "linhas": 95,
@@ -1701,7 +1765,7 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/tracking-links.test.ts",
    "tipo": "unit",
-   "linhas": 57,
+   "linhas": 70,
    "testa": [
     "supabase/functions/_shared/tracking-links.ts"
    ],
@@ -1710,11 +1774,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/tracking-signature.test.ts",
    "tipo": "unit",
-   "linhas": 49,
+   "linhas": 100,
    "testa": [
     "supabase/functions/_shared/tracking-signature.ts"
    ],
-   "casos": 8
+   "casos": 15
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/web-scrape.test.ts",
@@ -1726,6 +1790,15 @@
     "supabase/functions/_shared/web-scrape/robots.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/webhook-backoff.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "supabase/functions/_shared/webhook-backoff.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
@@ -1748,12 +1821,21 @@
   {
    "arquivo": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
    "tipo": "unit",
-   "linhas": 93,
+   "linhas": 151,
    "testa": [
     "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts",
     "supabase/functions/_shared/domain/ipc/scoring.ts"
    ],
-   "casos": 12
+   "casos": 18
+  },
+  {
+   "arquivo": "supabase/functions/_shared/domain/ipc/__tests__/ponderacao.test.ts",
+   "tipo": "unit",
+   "linhas": 161,
+   "testa": [
+    "supabase/functions/_shared/domain/ipc/scoring.ts"
+   ],
+   "casos": 17
   },
   {
    "arquivo": "supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts",
@@ -1772,6 +1854,13 @@
     "supabase/functions/_shared/retry-classification.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/email-oauth-callback/__tests__/nonce.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [],
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts",
@@ -1804,6 +1893,20 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/public-api/__tests__/idempotencia.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [],
+   "casos": 9
+  },
+  {
+   "arquivo": "supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/rls-tests/index.test.ts",
    "tipo": "unit",
    "linhas": 208,
@@ -1811,6 +1914,13 @@
     "supabase/functions/rls-tests/_fixtures.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [],
+   "casos": 6
   }
  ],
  "sql": [],
@@ -1819,6 +1929,7 @@
   "scripts/automation.mjs": 1,
   "scripts/ci/lint-ratchet.mjs": 1,
   "scripts/graphify-local.mjs": 1,
+  "scripts/inventario/crons.mjs": 1,
   "scripts/inventario/mudou-conteudo.mjs": 1,
   "scripts/lib/seguranca-processo.mjs": 2,
   "scripts/maintenance/lib.mjs": 1,
@@ -1858,7 +1969,7 @@
   "src/components/lux/lusha/types.ts": 4,
   "src/components/lux/map/MapFilters.tsx": 1,
   "src/components/lux/monitoring/AuditTrailPanel.tsx": 1,
-  "src/components/lux/monitoring/ChaosEngineeringPanel.tsx": 2,
+  "src/components/lux/monitoring/ChaosEngineeringPanel.tsx": 3,
   "src/components/lux/monitoring/DlqAlertSettingsCard.tsx": 1,
   "src/components/lux/monitoring/DlqHealthCard.tsx": 1,
   "src/components/lux/monitoring/InstagramEnqueuePanel.tsx": 1,
@@ -1918,7 +2029,7 @@
   "src/hooks/useReaperAlertSettings.ts": 1,
   "src/hooks/useRecentViews.ts": 1,
   "src/hooks/useRolePermissions.ts": 1,
-  "src/hooks/useScheduledReports.ts": 1,
+  "src/hooks/useScheduledReports.ts": 2,
   "src/hooks/useScrapeQueue.ts": 1,
   "src/hooks/useSidebarState.ts": 1,
   "src/hooks/useStatusPage.ts": 2,
@@ -1928,7 +2039,7 @@
   "src/hooks/useWeeklyPerformance.ts": 2,
   "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json": 2,
   "src/integrations/supabase/client.ts": 1,
-  "src/integrations/supabase/withOrg.ts": 21,
+  "src/integrations/supabase/withOrg.ts": 22,
   "src/lib/api/workflows.ts": 1,
   "src/lib/campaigns.ts": 1,
   "src/lib/csv.ts": 1,
@@ -1936,6 +2047,7 @@
   "src/lib/demoViews.ts": 1,
   "src/lib/dlq/aggregations.ts": 1,
   "src/lib/dlq/classify.ts": 1,
+  "src/lib/dsar.ts": 1,
   "src/lib/exportCSV.ts": 1,
   "src/lib/lusha/departmentMap.data.ts": 1,
   "src/lib/money.ts": 1,
@@ -1969,9 +2081,10 @@
   "supabase/functions/_shared/cron-auth.ts": 1,
   "supabase/functions/_shared/dns-guard.ts": 1,
   "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": 1,
-  "supabase/functions/_shared/domain/ipc/scoring.ts": 2,
+  "supabase/functions/_shared/domain/ipc/scoring.ts": 3,
+  "supabase/functions/_shared/fetch-timeout.ts": 1,
   "supabase/functions/_shared/gmaps-mapper.ts": 2,
-  "supabase/functions/_shared/hiker-client.ts": 2,
+  "supabase/functions/_shared/hiker-client.ts": 3,
   "supabase/functions/_shared/instagram-config-hash.ts": 1,
   "supabase/functions/_shared/lead-identity.ts": 1,
   "supabase/functions/_shared/leadcontact-client.ts": 1,
@@ -1982,6 +2095,7 @@
   "supabase/functions/_shared/omkar-gmaps-config.ts": 1,
   "supabase/functions/_shared/phone-br.ts": 1,
   "supabase/functions/_shared/places-fallback.ts": 1,
+  "supabase/functions/_shared/qa-run-key.ts": 1,
   "supabase/functions/_shared/retry-classification.ts": 1,
   "supabase/functions/_shared/scim-core.ts": 1,
   "supabase/functions/_shared/scrape-results-save.ts": 1,
@@ -1992,6 +2106,7 @@
   "supabase/functions/_shared/web-scrape/heuristics.ts": 1,
   "supabase/functions/_shared/web-scrape/html-to-markdown.ts": 1,
   "supabase/functions/_shared/web-scrape/robots.ts": 1,
+  "supabase/functions/_shared/webhook-backoff.ts": 1,
   "supabase/functions/_shared/workflow-phases.ts": 1,
   "supabase/functions/prune-job-exports/regras.ts": 1,
   "supabase/functions/rls-tests/_fixtures.ts": 1
@@ -2077,7 +2192,6 @@
    "conversation-intel",
    "deliverability-check",
    "dlq-alerts",
-   "email-oauth-callback",
    "email-oauth-connect",
    "email-oauth-disconnect",
    "email-poll-replies",
@@ -2102,14 +2216,11 @@
    "oracle-search-decisors",
    "org-violation-alerts",
    "pg-net-watchdog",
-   "public-api",
    "purge-soft-deleted",
-   "qa-ingest-run",
    "reaper-alerts",
    "retry-policy-tuner",
    "scim",
    "scrape-queue-worker",
-   "send-scheduled-reports",
    "sla-alerts",
    "sla-auto-tune",
    "system-recovery-status",

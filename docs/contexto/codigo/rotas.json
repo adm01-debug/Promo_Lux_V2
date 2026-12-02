@@ -391,6 +391,9 @@
     "list_my_sessions",
     "list_next_best_actions",
     "list_pii_rules",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "mark_email_template_used",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
@@ -433,6 +436,7 @@
     "public-api",
     "rls-tests",
     "scim",
+    "send-scheduled-reports",
     "technographics-detect",
     "webhook-dispatcher",
     "workflow-engine"
@@ -472,7 +476,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 288
+   "arquivos_puxados": 289
   },
   {
    "protegida": true,
@@ -931,6 +935,9 @@
     "get_public_status",
     "get_public_uptime",
     "list_pii_rules",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "pii_redact_text",
     "pii_scan",
     "purge_dead_letter",
@@ -1151,6 +1158,9 @@
    ],
    "rpcs": [
     "get_survey_by_token",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "submit_survey_response"
    ],
    "edges": [],
@@ -1183,7 +1193,11 @@
    "tabelas": [
     "agent_chat_messages"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
+   ],
    "edges": [
     "ai-agent"
    ],
@@ -1294,9 +1308,14 @@
     "company_source_distribution",
     "get_dashboard_stats",
     "get_survey_by_token",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "submit_survey_response"
    ],
-   "edges": [],
+   "edges": [
+    "send-scheduled-reports"
+   ],
    "canais_realtime": [
     "private:${user.id}:${activeOrgId}:dashboard"
    ],
@@ -1361,7 +1380,11 @@
     "scrape_dead_letter",
     "scrape_queue"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
+   ],
    "edges": [],
    "canais_realtime": [
     "org:${activeOrgId}:automations"
@@ -1455,6 +1478,9 @@
     "default_role_permissions",
     "duplicate_email_template",
     "get_dashboard_stats",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "mark_email_template_used"
    ],
    "edges": [
@@ -1559,6 +1585,9 @@
    "rpcs": [
     "default_role_permissions",
     "get_dashboard_stats",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "record_org_violation"
    ],
    "edges": [
@@ -1927,6 +1956,9 @@
     "list_my_sessions",
     "list_next_best_actions",
     "list_pii_rules",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "mark_email_template_used",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
@@ -1969,6 +2001,7 @@
     "public-api",
     "rls-tests",
     "scim",
+    "send-scheduled-reports",
     "technographics-detect",
     "webhook-dispatcher",
     "workflow-engine"
@@ -1999,7 +2032,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 249
+   "arquivos_puxados": 250
   },
   {
    "id": "deals",
@@ -2087,6 +2120,9 @@
    "rpcs": [
     "create_default_deal_stages",
     "default_role_permissions",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "refresh_org_scores"
    ],
    "edges": [
@@ -2209,7 +2245,11 @@
     "organizations",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
+   ],
    "edges": [
     "workflow-engine"
    ],
@@ -2302,7 +2342,10 @@
     "webhooks"
    ],
    "rpcs": [
-    "default_role_permissions"
+    "default_role_permissions",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
    ],
    "edges": [
     "deliverability-check",
@@ -2378,7 +2421,10 @@
     "profiles"
    ],
    "rpcs": [
-    "get_dashboard_stats"
+    "get_dashboard_stats",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
    ],
    "edges": [
     "technographics-detect"
@@ -2469,7 +2515,10 @@
     "role_permissions"
    ],
    "rpcs": [
-    "default_role_permissions"
+    "default_role_permissions",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
    ],
    "edges": [
     "email-verify",
@@ -2519,7 +2568,11 @@
    "tabelas": [
     "companies"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -2599,6 +2652,9 @@
     "dlq_health_trend",
     "get_public_status",
     "get_public_uptime",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "read_audit_logs_safe"
    ],
    "edges": [],
@@ -2729,7 +2785,10 @@
     "role_permissions"
    ],
    "rpcs": [
-    "default_role_permissions"
+    "default_role_permissions",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -2755,7 +2814,11 @@
     "useToast"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -2884,7 +2947,10 @@
     "scrape_results"
    ],
    "rpcs": [
-    "default_role_permissions"
+    "default_role_permissions",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
    ],
    "edges": [
     "export-scrape-job"
@@ -2996,6 +3062,9 @@
     "list_my_sessions",
     "list_next_best_actions",
     "list_pii_rules",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "pg_catalog_rls_tables",
     "pii_redact_text",
     "pii_scan",
@@ -3018,7 +3087,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 51
   },
   {
    "id": "stakeholders",
@@ -3080,6 +3149,9 @@
    ],
    "rpcs": [
     "get_dashboard_stats",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "refresh_org_scores"
    ],
    "edges": [
@@ -3141,7 +3213,11 @@
     "organizations",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -3219,7 +3295,10 @@
    ],
    "rpcs": [
     "default_role_permissions",
-    "get_dashboard_stats"
+    "get_dashboard_stats",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar"
    ],
    "edges": [
     "workflow-engine"
