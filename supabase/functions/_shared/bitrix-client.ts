@@ -3,6 +3,8 @@
 // Wrapper Bitrix24 REST (webhook). Paridade 1:1 com o Workflow 2 do n8n.
 // ============================================================================
 
+import { exigirLista, RespostaInesperadaError } from "./forma-resposta.ts";
+
 export const BITRIX_ENTITY_TYPE_ID = 1328;
 export const BITRIX_CATEGORY_ID = 284;
 
@@ -65,10 +67,20 @@ const RETRY_DELAYS_MS = [800, 2400, 7200];
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const jittered = (b: number) => Math.max(100, Math.round(b + b * 0.3 * (Math.random() * 2 - 1)));
 
+/**
+ * Chama o Bitrix e devolve `result`.
+ *
+ * `validar` confere a FORMA do que veio antes de entregar ao chamador (etapa
+ * 176 de docs/qa/04-PLANO.md, achado G18-3). Sem ele a função termina em
+ * `json.result as T` — conversão de tipo que o TypeScript aceita e que, se o
+ * Bitrix mudar o envelope, entrega `undefined` onde o chamador espera dado.
+ * Falha de forma não é transitória: não faz sentido repetir a chamada.
+ */
 export async function callBitrix<T = unknown>(
   method: string,
   body: Record<string, unknown>,
   query?: Record<string, string | number>,
+  validar?: (bruto: unknown) => T,
 ): Promise<T> {
   const qs = query
     ? "?" + Object.entries(query).map(([k, v]) => `${k}=${encodeURIComponent(String(v))}`).join("&")
@@ -105,8 +117,15 @@ export async function callBitrix<T = unknown>(
         throw new BitrixError(`${method}: HTTP ${res.status} — ${text.slice(0, 180)}`, res.status, res.status >= 500 || res.status === 429);
       }
 
+      if (validar) return validar(json.result);
       return json.result as T;
     } catch (err) {
+      // Forma inesperada não é falha transitória: repetir devolve o mesmo
+      // envelope. Vira BitrixError não-transitória para parar o laço de
+      // tentativas e aparecer no log de quem chamou.
+      if (err instanceof RespostaInesperadaError) {
+        throw new BitrixError(`${method}: ${err.message}`.slice(0, 300), undefined, false);
+      }
       const be = err instanceof BitrixError
         ? err
         : new BitrixError(`${method}: ${(err as Error).message}`, undefined, true);
@@ -153,11 +172,16 @@ export async function findDuplicateContact(probe: DuplicateProbe): Promise<Dupli
   }
 
   for (const t of tentativas) {
-    const rows = await callBitrix<BitrixContactLite[]>("crm.contact.list", {
-      filter: t.filter,
-      select: ["ID", "NAME", "LAST_NAME"],
-    });
-    if (Array.isArray(rows) && rows.length > 0 && rows[0]?.ID) {
+    // Etapa 176: sem conferir a forma, qualquer resposta que não fosse lista
+    // caía no `return null` do fim — ou seja, "nenhum duplicado encontrado" —
+    // e o fluxo criava contato repetido no CRM em silêncio.
+    const rows = await callBitrix<BitrixContactLite[]>(
+      "crm.contact.list",
+      { filter: t.filter, select: ["ID", "NAME", "LAST_NAME"] },
+      undefined,
+      (bruto) => exigirLista(bruto, "bitrix", "crm.contact.list") as BitrixContactLite[],
+    );
+    if (rows.length > 0 && rows[0]?.ID) {
       return { contactId: String(rows[0].ID), matchedBy: t.by };
     }
   }
