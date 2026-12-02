@@ -6365,6 +6365,38 @@ export type Database = {
         }[]
       }
       dsar_token: { Args: { _value: string }; Returns: string }
+      admin_mfa_policy: { Args: never; Returns: Json }
+      cancel_account_deletion: { Args: never; Returns: Json }
+      my_account_deletion_request: { Args: never; Returns: Json }
+      org_credit_budget_status: {
+        Args: { _org_id: string; _provider?: string }
+        Returns: {
+          configured: boolean
+          exceeded: boolean
+          monthly_credit_limit: number
+          period_start: string
+          remaining_credits: number
+          updated_at: string
+          used_credits: number
+        }[]
+      }
+      request_account_deletion: {
+        Args: { _confirmation: string; _reason?: string }
+        Returns: Json
+      }
+      set_org_credit_budget: {
+        Args: { _monthly_credit_limit: number | null; _org_id: string; _provider?: string }
+        Returns: {
+          configured: boolean
+          exceeded: boolean
+          monthly_credit_limit: number
+          period_start: string
+          remaining_credits: number
+          updated_at: string
+          used_credits: number
+        }[]
+      }
+      set_require_admin_mfa_flag: { Args: { _enabled: boolean }; Returns: Json }
       erase_subject_data: {
         Args: { _org_id: string; _reason?: string; _subject_email: string; _subject_user_id?: string }
         Returns: Json
