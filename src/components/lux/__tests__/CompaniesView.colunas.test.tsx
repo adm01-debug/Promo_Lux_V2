@@ -66,12 +66,19 @@ describe("CompaniesView — volume da consulta da lista", () => {
       ).toBe(true);
     });
 
-    const colunas = String(
-      chamadas.find((c) => c.table === "companies" && c.method === "select")
-        ?.args[0],
-    );
-    expect(colunas).not.toBe("*");
-    expect(colunas).not.toContain("raw_data");
+    // A tela faz duas consultas em `companies`: a pagina da lista e a amostra
+    // curta que alimenta as contagens do painel de filtros. Nenhuma das duas
+    // pode pedir `*` nem o bloco de dados brutos.
+    const selects = chamadas
+      .filter((c) => c.table === "companies" && c.method === "select")
+      .map((c) => String(c.args[0]));
+    expect(selects.length).toBeGreaterThan(0);
+    for (const colunas of selects) {
+      expect(colunas).not.toBe("*");
+      expect(colunas).not.toContain("raw_data");
+    }
+
+    const colunasDaLista = selects.find((c) => c.includes("name")) ?? "";
     for (const obrigatoria of [
       "id",
       "name",
@@ -79,7 +86,43 @@ describe("CompaniesView — volume da consulta da lista", () => {
       "version",
       "organization_id",
     ]) {
-      expect(colunas).toContain(obrigatoria);
+      expect(colunasDaLista).toContain(obrigatoria);
     }
+  });
+
+  it("pagina no servidor: pede contagem exata e uma faixa de linhas", async () => {
+    const qc = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    render(
+      <QueryClientProvider client={qc}>
+        <TooltipProvider>
+          <ConfirmProvider>
+            <CompaniesView />
+          </ConfirmProvider>
+        </TooltipProvider>
+      </QueryClientProvider>,
+    );
+
+    await vi.waitFor(() => {
+      expect(
+        chamadas.some((c) => c.table === "companies" && c.method === "range"),
+      ).toBe(true);
+    });
+
+    // Contagem total vinda do servidor, nao do tamanho do array recebido.
+    const comContagem = chamadas.filter(
+      (c) =>
+        c.table === "companies" &&
+        c.method === "select" &&
+        (c.args[1] as { count?: string } | undefined)?.count === "exact",
+    );
+    expect(comContagem.length).toBeGreaterThan(0);
+
+    // A pagina da lista pede exatamente 20 linhas (0..19).
+    const faixas = chamadas
+      .filter((c) => c.table === "companies" && c.method === "range")
+      .map((c) => c.args);
+    expect(faixas).toContainEqual([0, 19]);
   });
 });
