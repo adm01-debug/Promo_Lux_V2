@@ -1,0 +1,150 @@
+// Formato único das respostas de erro das edge functions (etapas 179 e 180 de
+// docs/qa/04-PLANO.md, achados G22-7 e G22-6).
+//
+// Problema que este módulo resolve:
+//
+//   179 — três contratos de erro conviviam: `{error}` (24 funções), `{ok,error}`
+//         (15) e texto puro. Quem integra precisava tratar os três, e a tela nem
+//         sempre conseguia mostrar a mensagem.
+//   180 — a mensagem crua do banco, o host do fornecedor e o rastro de execução
+//         chegavam ao cliente, prontos para quem quisesse mapear o interior.
+//
+// O formato escolhido é o mais usado hoje — `{ error: <texto> }` — acrescido de
+// dois campos novos, ambos aditivos (nenhuma tela existente deixa de funcionar,
+// porque todas leem `data.error`):
+//
+//   {
+//     "error": "Falha ao consultar o banco.",   // texto genérico, seguro
+//     "code": "consulta_falhou",                 // código ESTÁVEL, para o front
+//     "correlation_id": "9f2c…"                  // mesma chave no log
+//   }
+//
+// `error` continua sendo o texto que a tela mostra; `code` é a parte estável
+// para o código do front decidir o que fazer; `correlation_id` é o que permite
+// o diagnóstico continuar possível sem expor estrutura interna: o detalhe real
+// vai para o log com a MESMA chave, nunca para o corpo da resposta.
+//
+// A separação é estrutural, não uma convenção: `detalheInterno` só existe no
+// caminho do log. Não há como vazá-lo pelo corpo usando este módulo.
+
+/** Cabeçalho em que a correlação também viaja, para rastrear sem ler o corpo. */
+export const CABECALHO_CORRELACAO = "x-correlation-id";
+
+/** Corpo único de erro. `error` é o texto exibível; `code`, a parte estável. */
+export interface CorpoErro {
+  error: string;
+  code: string;
+  correlation_id: string;
+}
+
+export interface OpcoesRespostaErro {
+  /** Código HTTP. Erro nunca sai com 2xx (etapas 191/192). */
+  status: number;
+  /** Código estável de erro, em minúsculas com `_` (ex.: `consulta_falhou`). */
+  codigo: string;
+  /** Texto genérico mostrado ao cliente. Sem nome de tabela, host ou token. */
+  mensagem: string;
+  /** Cabeçalhos da resposta (CORS, normalmente). */
+  headers?: Record<string, string>;
+  /** Reaproveita uma correlação já emitida pela função; senão, gera uma. */
+  correlacao?: string;
+  /**
+   * Detalhe real da falha (erro do Postgres, corpo do fornecedor, exceção).
+   * Vai **somente** para o log, junto da correlação. Nunca para o corpo.
+   */
+  detalheInterno?: unknown;
+  /** Nome da função, para achar a linha no log (ex.: `mcp-query`). */
+  escopo?: string;
+}
+
+/** Identificador de correlação novo. */
+export function novaCorrelacao(): string {
+  return crypto.randomUUID();
+}
+
+/**
+ * Resumo do detalhe para o log: mensagem de `Error`, texto truncado ou o tipo.
+ *
+ * Trunca em 500 caracteres porque corpo de resposta de fornecedor pode vir com
+ * megabytes e o log é cobrado por volume.
+ */
+export function detalheParaLog(detalhe: unknown): string {
+  if (detalhe === undefined || detalhe === null) return "";
+  if (detalhe instanceof Error) return `${detalhe.name}: ${detalhe.message}`;
+  if (typeof detalhe === "string") return detalhe.slice(0, 500);
+  try {
+    return JSON.stringify(detalhe).slice(0, 500);
+  } catch {
+    return String(detalhe).slice(0, 500);
+  }
+}
+
+/**
+ * Registra o detalhe interno no log com a correlação devolvida ao cliente.
+ *
+ * Sem isto a etapa 180 trocaria um problema por outro: mensagem genérica no
+ * cliente e nenhum rastro para o diagnóstico.
+ */
+export function registrarErroInterno(opcoes: {
+  escopo?: string;
+  correlacao: string;
+  codigo: string;
+  detalheInterno?: unknown;
+}): void {
+  const detalhe = detalheParaLog(opcoes.detalheInterno);
+  console.error(JSON.stringify({
+    level: "error",
+    scope: opcoes.escopo ?? "edge",
+    code: opcoes.codigo,
+    correlation_id: opcoes.correlacao,
+    detail: detalhe || undefined,
+  }));
+}
+
+/** Monta só o corpo, para quem já tem o `Response` pronto. */
+export function corpoDeErro(
+  codigo: string,
+  mensagem: string,
+  correlacao: string,
+): CorpoErro {
+  return { error: mensagem, code: codigo, correlation_id: correlacao };
+}
+
+/**
+ * Resposta de erro no formato único, com o detalhe interno indo para o log.
+ *
+ * ```ts
+ * return respostaDeErro({
+ *   status: 500, codigo: "consulta_falhou",
+ *   mensagem: "Falha ao executar a consulta.",
+ *   detalheInterno: erroDoPostgres, escopo: "mcp-query", headers: CORS,
+ * });
+ * ```
+ */
+export function respostaDeErro(opcoes: OpcoesRespostaErro): Response {
+  // Erro com código 2xx é exatamente o defeito das etapas 191/192: quem
+  // monitora lê o código HTTP e marca verde. Barrar aqui impede a reintrodução.
+  if (opcoes.status < 400) {
+    throw new RangeError(
+      `respostaDeErro exige status >= 400; recebeu ${opcoes.status}`,
+    );
+  }
+  const correlacao = opcoes.correlacao ?? novaCorrelacao();
+  registrarErroInterno({
+    escopo: opcoes.escopo,
+    correlacao,
+    codigo: opcoes.codigo,
+    detalheInterno: opcoes.detalheInterno,
+  });
+  return new Response(
+    JSON.stringify(corpoDeErro(opcoes.codigo, opcoes.mensagem, correlacao)),
+    {
+      status: opcoes.status,
+      headers: {
+        ...(opcoes.headers ?? {}),
+        "Content-Type": "application/json",
+        [CABECALHO_CORRELACAO]: correlacao,
+      },
+    },
+  );
+}

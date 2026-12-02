@@ -5,6 +5,7 @@ import { z } from "https://esm.sh/zod@3.23.8";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -711,7 +712,9 @@ serve(async (req) => {
           };
         } catch (err) {
           log.error("step_scrape_error", { error: (err as Error).message, workflow_id });
-          results.scrape = { error: (err as Error).message };
+          // Etapa 180: a mensagem da exceção fica no log acima, que já carrega
+          // `request_id`; o corpo leva só o código e a mesma correlação.
+          results.scrape = { error: "Falha na etapa de busca.", code: "step_scrape_error", correlation_id: requestId };
         }
       }
 
@@ -835,7 +838,7 @@ serve(async (req) => {
         } catch (err) {
           log.error("step_enrich_error", { error: (err as Error).message, workflow_id });
           if (stepEnrich.data) await updateStep(stepEnrich.data.id, "failed", "Falha durante enriquecimento", null, (err as Error).stack);
-          results.enrich = { error: (err as Error).message };
+          results.enrich = { error: "Falha na etapa de enriquecimento.", code: "step_enrich_error", correlation_id: requestId };
         }
       }
 
@@ -911,7 +914,7 @@ serve(async (req) => {
         } catch (err) {
           log.error("step_ipc_score_error", { error: (err as Error).message, workflow_id });
           if (stepIPC.data) await updateStep(stepIPC.data.id, "failed", "Falha durante pontuação IPC", null, (err as Error).stack);
-          results.ipc_score = { error: (err as Error).message };
+          results.ipc_score = { error: "Falha na etapa de pontuação IPC.", code: "step_ipc_score_error", correlation_id: requestId };
         }
       }
 
@@ -1115,9 +1118,17 @@ serve(async (req) => {
       }
     } catch (_) { /* best-effort: falha ao disparar alerta não deve mascarar o erro original */ }
 
-    return new Response(JSON.stringify({ error: (err as Error).message }), {
+    // Etapa 180: a mensagem da exceção (que pode trazer nome de tabela, host
+    // ou rastro do Postgres) vai para o log com a correlação `request_id`, que
+    // é a mesma devolvida ao cliente em `correlation_id`.
+    return respostaDeErro({
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      codigo: "internal_error",
+      mensagem: "Erro interno ao processar a requisição.",
+      correlacao: requestId,
+      detalheInterno: err,
+      escopo: "workflow-engine",
+      headers: corsHeaders,
     });
   }
 });

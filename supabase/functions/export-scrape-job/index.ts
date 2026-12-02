@@ -4,7 +4,7 @@
 // O CSV e gravado no bucket privado job-exports com a service role (o cliente nao
 // tem acesso ao bucket) e o caminho fica em job_exports.file_url, alem de voltar
 // direto na resposta do modo criar.
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { corsHeaders } from "../_shared/cors.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const MAX_ROWS = 20000;

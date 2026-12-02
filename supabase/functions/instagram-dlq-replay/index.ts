@@ -2,7 +2,7 @@
 // Autentica o usuário, valida membership na organização e invoca o RPC
 // public.replay_instagram_dead_letter_batch com service_role.
 
-import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { corsHeaders } from "../_shared/cors.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@3.23.8';
 
