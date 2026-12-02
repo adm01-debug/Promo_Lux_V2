@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0ed82204d191b5bf5cf51cdd08ce60021b191b2` (2026-12-02T12:21:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee6add27a0cb4c7bcfa534b00807d88f709699cc` (2026-12-02T13:10:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -265,13 +265,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 8988 nós · 19325 arestas · 820 comunidades · grafo do commit `d0ed8220`
+- 8988 nós · 19325 arestas · 820 comunidades · grafo do commit `ee6add27`
 - comunidades maiores: Monitoring.tsx (208), react (154), @tanstack/react-query (146), cn (104), lucide-react (93), gerar.mjs (83), withOrg.ts (79), isCronAuthorized (79), ref_node_fs (79), useActiveOrganization (72), generate.py (71), vitest (71)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (65)
+- docs/qa/05-PROGRESSO.md (66)
 - package.json (26)
 - package-lock.json (23)
 - scripts/automation.config.json (15)
@@ -280,10 +280,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/GAPS-ENTERPRISE.md (12)
 - supabase/functions/public-api/index.ts (12)
 - .github/workflows/ci.yml (11)
+- AGENTS.md (11)
 - src/pages/Monitoring.tsx (11)
 - supabase/functions/gmaps-proxy/index.ts (11)
 - .github/workflows/db-migrations.yml (10)
-- AGENTS.md (10)
 - src/integrations/supabase/withOrg.ts (10)
 - supabase/functions/campaign-dispatch/index.ts (9)
 
@@ -361,7 +361,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `automation:uninstall-hooks`: `node scripts/automation.mjs uninstall-hooks`
 
 ## Documentos (raiz e docs/)
-- `AGENTS.md` — AGENTS.md — Promo Lux V2 (LUX IA) (189 linhas)
+- `AGENTS.md` — AGENTS.md — Promo Lux V2 (LUX IA) (191 linhas)
 - `CHANGELOG.md` — Changelog (53 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — 📐 Guia de Contribuição — LUX IA (47 linhas)
@@ -391,6 +391,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-02 `ee6add2` docs: registra os 4 achados de hoje e corrige quem aplica migration em producao (#404)
 - 2026-12-02 `d0ed822` chore(automation): registra os 5 scripts que deixavam o doctor da automacao vermelho (#401)
 - 2026-12-02 `33dcff6` fix(seguranca): tira do papel anon a leitura de health_checks e a rpc dlq_health_metrics (#403)
 - 2026-12-02 `8f2268b` fix(ci): roda o job e2e no Node 22 para a suite de garantias de acesso funcionar (#400)
@@ -405,7 +406,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `453dedd` chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)
 - 2026-12-02 `2217b48` chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)
 - 2026-12-01 `4cb8c83` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#370)
-- 2026-11-30 `4232ba4` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#369)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

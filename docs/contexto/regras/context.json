@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d0ed82204d191b5bf5cf51cdd08ce60021b191b2",
+  "sha": "ee6add27a0cb4c7bcfa534b00807d88f709699cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 15:53 UTC",
+  "generated_at": "2026-12-02 16:31 UTC",
   "files_total": 1398,
   "code_files": 1183,
   "code_lines": 172171
@@ -116249,10 +116249,21 @@
   }
  },
  "git": {
-  "sha": "d0ed82204d191b5bf5cf51cdd08ce60021b191b2",
+  "sha": "ee6add27a0cb4c7bcfa534b00807d88f709699cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ee6add2",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs: registra os 4 achados de hoje e corrige quem aplica migration em producao (#404)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/banco.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "d0ed822",
     "date": "2026-12-02",
@@ -116844,15 +116855,6 @@
      "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
      "src/lib/orgErrorHandler.ts"
     ]
-   },
-   {
-    "sha": "ea152ce",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: fecha etapas 254 e 258 no progresso (#346)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -116867,6 +116869,14 @@
    [
     "package.json",
     4
+   ],
+   [
+    "AGENTS.md",
+    3
+   ],
+   [
+    "docs/agentes/banco.md",
+    3
    ],
    [
     "scripts/automation.config.json",
@@ -116926,14 +116936,6 @@
    ],
    [
     "supabase/functions/instagram-worker/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/lusha-decision-makers/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/public-api/__tests__/idempotencia.test.ts",
     2
    ]
   ]
