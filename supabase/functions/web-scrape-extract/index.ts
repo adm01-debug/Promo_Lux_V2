@@ -7,11 +7,19 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import {
+  checkFunctionRateLimit,
+  rateLimitResponseBody,
+} from "../_shared/org-function-rate-limit.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+
+// Etapa 232: teto por hora e por organizacao. Cada chamada paga uma extracao
+// no Gateway de IA. Comecar folgado e apertar com o consumo real.
+const LIMITE_POR_HORA = 120;
 
 const BodySchema = z.object({
   task_id: z.string().uuid(),
@@ -59,6 +67,19 @@ Deno.serve(async (req) => {
     .eq("id", task_id)
     .maybeSingle();
   if (!task?.result_id) return json(404, { error: "task_or_result_not_found" });
+
+  const recusa = await checkFunctionRateLimit(admin, {
+    functionName: "web-scrape-extract",
+    organizationId: task.organization_id,
+    userId: userData.user.id,
+    limitPerHour: LIMITE_POR_HORA,
+  });
+  if (recusa) {
+    return new Response(JSON.stringify(rateLimitResponseBody(recusa)), {
+      status: recusa.status,
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": recusa.retryAfter },
+    });
+  }
 
   const { data: result } = await supabase
     .from("web_scrape_results")
