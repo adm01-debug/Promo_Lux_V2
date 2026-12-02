@@ -1,5 +1,6 @@
 // Troca code -> tokens, busca email do usuário e persiste em email_accounts
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -62,34 +63,34 @@ Deno.serve(async (req) => {
       const clientId = Deno.env.get("GOOGLE_OAUTH_CLIENT_ID");
       const secret = Deno.env.get("GOOGLE_OAUTH_CLIENT_SECRET");
       if (!clientId || !secret) return json({ error: "Google OAuth not configured" }, 500);
-      const r = await fetch("https://oauth2.googleapis.com/token", {
+      const r = await fetchComPrazo("https://oauth2.googleapis.com/token", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({ code, client_id: clientId, client_secret: secret, redirect_uri, grant_type: "authorization_code" }),
-      });
+      }, { prazoMs: PRAZOS_MS.oauth });
       tokens = await r.json();
       if (!r.ok) return json({ error: "Token exchange failed", details: tokens }, 400);
 
-      const profileRes = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
+      const profileRes = await fetchComPrazo("https://www.googleapis.com/oauth2/v2/userinfo", {
         headers: { Authorization: `Bearer ${tokens.access_token}` },
-      });
+      }, { prazoMs: PRAZOS_MS.oauth });
       const profile = await profileRes.json();
       email = profile.email; displayName = profile.name ?? "";
     } else {
       const clientId = Deno.env.get("MS_OAUTH_CLIENT_ID");
       const secret = Deno.env.get("MS_OAUTH_CLIENT_SECRET");
       if (!clientId || !secret) return json({ error: "Microsoft OAuth not configured" }, 500);
-      const r = await fetch("https://login.microsoftonline.com/common/oauth2/v2.0/token", {
+      const r = await fetchComPrazo("https://login.microsoftonline.com/common/oauth2/v2.0/token", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({ code, client_id: clientId, client_secret: secret, redirect_uri, grant_type: "authorization_code" }),
-      });
+      }, { prazoMs: PRAZOS_MS.oauth });
       tokens = await r.json();
       if (!r.ok) return json({ error: "Token exchange failed", details: tokens }, 400);
 
-      const profileRes = await fetch("https://graph.microsoft.com/v1.0/me", {
+      const profileRes = await fetchComPrazo("https://graph.microsoft.com/v1.0/me", {
         headers: { Authorization: `Bearer ${tokens.access_token}` },
-      });
+      }, { prazoMs: PRAZOS_MS.oauth });
       const profile = await profileRes.json();
       email = profile.mail || profile.userPrincipalName;
       displayName = profile.displayName ?? "";

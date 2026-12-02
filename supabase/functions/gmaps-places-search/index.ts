@@ -9,6 +9,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "https://esm.sh/zod@3.23.8";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -85,7 +86,7 @@ Deno.serve(async (req) => {
       return json(400, { error: "invalid_body", details: parsed.error.flatten(), trace_id: traceId });
     }
 
-    const res = await fetch(`${GATEWAY}/places/v1/places:searchText`, {
+    const res = await fetchComPrazo(`${GATEWAY}/places/v1/places:searchText`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -98,7 +99,7 @@ Deno.serve(async (req) => {
         languageCode: parsed.data.language,
         maxResultCount: parsed.data.max_results ?? 10,
       }),
-    });
+    }, { prazoMs: PRAZOS_MS.buscaLugares });
 
     if (!res.ok) {
       const details = await res.text();

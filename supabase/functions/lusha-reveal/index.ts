@@ -4,6 +4,7 @@ import {
   buildLushaRevealUsageRow,
   logLushaCreditUsage,
 } from "../_shared/lusha-credit-log.ts";
+import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_REVEAL_URL = "https://api.lusha.com/v2/person";
@@ -238,20 +239,53 @@ serve(async (req) => {
       );
     }
 
-    const lushaResp = await fetch(LUSHA_REVEAL_URL, {
-      method: "POST",
-      headers: {
-        "x-api-key": LUSHA_API_KEY,
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-      },
-      body: JSON.stringify({
-        requestId,
-        contactIds,
-        revealEmails,
-        revealPhones,
-      }),
-    });
+    let lushaResp: Response;
+    try {
+      lushaResp = await fetchComPrazo(LUSHA_REVEAL_URL, {
+        method: "POST",
+        headers: {
+          "x-api-key": LUSHA_API_KEY,
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: JSON.stringify({
+          requestId,
+          contactIds,
+          revealEmails,
+          revealPhones,
+        }),
+      }, { prazoMs: PRAZOS_MS.enriquecimento, rotulo: "Lusha reveal" });
+    } catch (err) {
+      if (!(err instanceof TempoLimiteExcedidoError)) throw err;
+      console.error(JSON.stringify({
+        function: "lusha-reveal",
+        level: "error",
+        msg: "lusha_api_timeout",
+        prazo_ms: err.prazoMs,
+        user_id: userData.user.id,
+        ts: new Date().toISOString(),
+      }));
+      // Desistir por prazo não garante que a Lusha não cobrou: a tentativa é
+      // registrada para o painel de consumo (etapa 149) não perder o evento.
+      await logLushaCreditUsage(
+        admin,
+        buildLushaRevealUsageRow({
+          organizationId: orgId,
+          userId: userData.user.id,
+          requestId,
+          bitrixCardId: metadata?.bitrix_card_id ?? null,
+          creditsCharged: 0,
+          recordsReturned: 0,
+          success: false,
+          errorCode: "timeout",
+        }),
+        logCreditLogError,
+      );
+      return new Response(
+        JSON.stringify({ error: "Lusha API timeout", detail: err.message }),
+        { status: 504, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
 
     if (!lushaResp.ok) {
       const errText = await lushaResp.text();

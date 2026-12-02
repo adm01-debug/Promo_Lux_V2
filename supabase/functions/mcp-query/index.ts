@@ -20,6 +20,7 @@
  */
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized, timingSafeEqual } from "../_shared/cron-auth.ts";
+import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
 
 const SECRET = Deno.env.get("MCP_SECRET");
 
@@ -221,15 +222,21 @@ Deno.serve(async (req) => {
       );
     }
 
-    const res = await fetch(`${url}/${path}`, {
-      method: verb,
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${key}`,
-        "apikey": key,
-      },
-      body: adminBody === undefined ? undefined : JSON.stringify(adminBody),
-    });
+    let res: Response;
+    try {
+      res = await fetchComPrazo(`${url}/${path}`, {
+        method: verb,
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${key}`,
+          "apikey": key,
+        },
+        body: adminBody === undefined ? undefined : JSON.stringify(adminBody),
+      }, { prazoMs: PRAZOS_MS.consulta, rotulo: `admin ${path}` });
+    } catch (err) {
+      if (!(err instanceof TempoLimiteExcedidoError)) throw err;
+      return json({ error: "timeout", detail: err.message }, 504);
+    }
     let data: unknown;
     try { data = await res.json(); } catch { data = null; }
     return json({ status: res.status, ok: res.ok, data });
@@ -256,15 +263,24 @@ Deno.serve(async (req) => {
   const finalSql = IS_READ_ONLY.test(sql) && !/\blimit\b/i.test(sql) ? `${sql} LIMIT ${limit}` : sql;
 
   // Etapa 029: run_readonly_query substitui exec_sql, que foi removida do banco.
-  const res = await fetch(`${url}/rest/v1/rpc/run_readonly_query`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${key}`,
-      "apikey": key,
-    },
-    body: JSON.stringify({ query: finalSql, max_rows: limit }),
-  });
+  // O prazo abaixo corta a ESPERA desta funcao; o cancelamento do lado do banco
+  // vem do `statement_timeout` de 10s que a propria run_readonly_query aplica
+  // (supabase/migrations/20261202030000_run_readonly_query_endurecida.sql:64).
+  let res: Response;
+  try {
+    res = await fetchComPrazo(`${url}/rest/v1/rpc/run_readonly_query`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${key}`,
+        "apikey": key,
+      },
+      body: JSON.stringify({ query: finalSql, max_rows: limit }),
+    }, { prazoMs: PRAZOS_MS.consulta, rotulo: "consulta SQL" });
+  } catch (err) {
+    if (!(err instanceof TempoLimiteExcedidoError)) throw err;
+    return json({ error: "timeout", detail: err.message }, 504);
+  }
 
   const data = await res.json().catch(() => null);
   if (!res.ok) return json({ error: data ?? { http: res.status } }, res.status);
