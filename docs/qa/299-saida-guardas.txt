@@ -1,0 +1,345 @@
+########## scripts/check-anon-grants-view.sh ##########
+▶ Verificando v_sec_definer_anon_grants (funções SECURITY DEFINER com acesso anon)...
+✅ Zero funções SECURITY DEFINER com acesso anon. Total monitoradas: 28. Postura segura.
+### exit=0
+########## scripts/check-audit-triggers.sh ##########
+▶ Verificando integridade dos gatilhos de auditoria…
+psql:/home/joaquim_ataides/projetos/_worktrees/Promo_Lux_V2/copilot-etapas-261203-1345/scripts/sql/check-audit-triggers.sql:93: NOTICE:  OK: gatilhos de auditoria íntegros (1 log_audit_event por tabela, sem process_audit_log).
+DO
+✅ Gatilhos de auditoria conforme o esperado.
+### exit=0
+########## scripts/check-function-grants.sh ##########
+▶ Verificando grants de EXECUTE das funções public…
+psql:/home/joaquim_ataides/projetos/_worktrees/Promo_Lux_V2/copilot-etapas-261203-1345/scripts/sql/check-function-grants.sql:107: ERROR:  Verificação de grants de função FALHOU:
+  [service_role] "_dsar_pseudonymize" NÃO é executável (esperado: executável)
+  [service_role] "_pii_redact_jsonb" NÃO é executável (esperado: executável)
+  [authenticated] "_utc_month_start" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "admin_mfa_policy" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "api_latency_percentiles" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "apply_retry_advisory" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "apply_sla_recommendation" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "archive_cron_http_results" NÃO é executável (esperado: executável)
+  [authenticated] "audit_log_facets" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "audit_log_facets" NÃO é executável (esperado: executável)
+  [authenticated] "can_access" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "cancel_account_deletion" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "cancel_account_deletion" NÃO é executável (esperado: executável)
+  [authenticated] "capture_api_latency_snapshots" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "capture_circuit_breaker_snapshots" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "capture_db_health_snapshot" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "capture_dlq_health_snapshots" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "capture_sla_snapshot" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "capture_web_dlq_health_snapshots" tornou-se executável (não esperado — revise o hardening)
+  [anon] "circuit_breaker_settings_touch" NÃO deveria ser executável por anon
+  [authenticated] "circuit_breaker_settings_touch" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "cleanup_old_idempotency_keys" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "compute_deal_prediction" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "compute_lead_score" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "compute_sla_backoff" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "count_audit_logs" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "count_audit_logs" NÃO é executável (esperado: executável)
+  [authenticated] "count_recent_org_violations" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "create_dsar_request" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "create_dsar_request" NÃO é executável (esperado: executável)
+  [service_role] "default_role_permissions" NÃO é executável (esperado: executável)
+  [authenticated] "default_sla_seconds" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "dismiss_next_best_action" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "dismiss_next_best_action" NÃO é executável (esperado: executável)
+  [authenticated] "dismiss_retry_advisory" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "dismiss_retry_advisory" NÃO é executável (esperado: executável)
+  [authenticated] "dlq_top_reasons" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "dsar_sla_alerts" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "dsar_sla_alerts" NÃO é executável (esperado: executável)
+  [authenticated] "dsar_token" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "dsar_token" NÃO é executável (esperado: executável)
+  [authenticated] "duplicate_email_template" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "duplicate_email_template" NÃO é executável (esperado: executável)
+  [anon] "enforce_incident_public_admin" NÃO deveria ser executável por anon
+  [authenticated] "enforce_incident_public_admin" tornou-se executável (não esperado — revise o hardening)
+  [anon] "enforce_soft_delete_admin_only" NÃO deveria ser executável por anon
+  [authenticated] "enforce_soft_delete_admin_only" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "enqueue_scrape_task" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "enrichment_funnel_counts" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "erase_subject_data" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "erase_subject_data" NÃO é executável (esperado: executável)
+  [authenticated] "evaluate_api_latency_alerts" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "evaluate_circuit_breaker_alerts" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "evaluate_dlq_alerts" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "export_audit_logs" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "export_audit_logs" NÃO é executável (esperado: executável)
+  [authenticated] "export_subject_data" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "export_subject_data" NÃO é executável (esperado: executável)
+  [authenticated] "fn_lusha_contact_cache_lookup" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "fn_lux_cache_gate" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "fn_mark_contact_rechecked" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "fn_web_scrape_regression_check" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "fulfill_dsar_request" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "fulfill_dsar_request" NÃO é executável (esperado: executável)
+  [authenticated] "generate_scim_token" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "get_hubspot_api_key" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "get_my_ip_status" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "get_public_status" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "get_public_status" NÃO é executável (esperado: executável)
+  [authenticated] "get_public_uptime" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "get_public_uptime" NÃO é executável (esperado: executável)
+  [authenticated] "get_sector_summary" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "get_survey_by_token" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "get_survey_by_token" NÃO é executável (esperado: executável)
+  [anon] "handle_new_organization" NÃO deveria ser executável por anon
+  [authenticated] "handle_new_organization" tornou-se executável (não esperado — revise o hardening)
+  [anon] "handle_new_user" NÃO deveria ser executável por anon
+  [authenticated] "handle_new_user" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "handle_updated_at" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "has_permission" tornou-se executável (não esperado — revise o hardening)
+  [anon] "herda_soft_delete_da_empresa" NÃO deveria ser executável por anon
+  [authenticated] "herda_soft_delete_da_empresa" tornou-se executável (não esperado — revise o hardening)
+  [anon] "increment_version" NÃO deveria ser executável por anon
+  [authenticated] "increment_version" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "ip_in_cidr" tornou-se executável (não esperado — revise o hardening)
+  [anon] "ipc_config_unico_ativo" NÃO deveria ser executável por anon
+  [authenticated] "ipc_config_unico_ativo" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "ipc_qualified_threshold" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "is_ip_allowed" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "is_places_api_new_enabled" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "is_service_role" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "list_dsar_requests" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "list_dsar_requests" NÃO é executável (esperado: executável)
+  [authenticated] "list_my_sessions" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "list_my_sessions" NÃO é executável (esperado: executável)
+  [authenticated] "list_next_best_actions" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "list_next_best_actions" NÃO é executável (esperado: executável)
+  [authenticated] "list_pii_rules" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "list_pii_rules" NÃO é executável (esperado: executável)
+  [authenticated] "lixeira_excluir_definitivo" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "lixeira_excluir_definitivo" NÃO é executável (esperado: executável)
+  [service_role] "lixeira_exige_admin" NÃO é executável (esperado: executável)
+  [authenticated] "lixeira_listar" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "lixeira_listar" NÃO é executável (esperado: executável)
+  [authenticated] "lixeira_restaurar" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "lixeira_restaurar" NÃO é executável (esperado: executável)
+  [service_role] "lixeira_tabela_permitida" NÃO é executável (esperado: executável)
+  [anon] "log_audit_event" NÃO deveria ser executável por anon
+  [authenticated] "log_audit_event" tornou-se executável (não esperado — revise o hardening)
+  [anon] "log_audit_event_safe" NÃO deveria ser executável por anon
+  [authenticated] "log_audit_event_safe" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "log_automation_event" tornou-se executável (não esperado — revise o hardening)
+  [anon] "log_deal_stage_change" NÃO deveria ser executável por anon
+  [authenticated] "log_deal_stage_change" tornou-se executável (não esperado — revise o hardening)
+  [anon] "log_queue_sla_change" NÃO deveria ser executável por anon
+  [authenticated] "log_queue_sla_change" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "mark_email_template_used" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "mark_email_template_used" NÃO é executável (esperado: executável)
+  [authenticated] "my_account_deletion_request" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "my_account_deletion_request" NÃO é executável (esperado: executável)
+  [authenticated] "nba_recommend" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "nba_recommend" NÃO é executável (esperado: executável)
+  [anon] "normalize_suppression_email" NÃO deveria ser executável por anon
+  [authenticated] "normalize_suppression_email" tornou-se executável (não esperado — revise o hardening)
+  [anon] "notify_on_enrichment" NÃO deveria ser executável por anon
+  [authenticated] "notify_on_enrichment" tornou-se executável (não esperado — revise o hardening)
+  [anon] "notify_on_workflow_complete" NÃO deveria ser executável por anon
+  [authenticated] "notify_on_workflow_complete" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "org_credit_budget_status" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "pg_net_health" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "pg_net_watchdog_should_notify" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "pii_active_rules" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "pii_active_rules" NÃO é executável (esperado: executável)
+  [authenticated] "pii_apply_category" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "pii_apply_category" NÃO é executável (esperado: executável)
+  [authenticated] "pii_hash" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "pii_hash" NÃO é executável (esperado: executável)
+  [authenticated] "pii_redact_jsonb" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "pii_redact_jsonb" NÃO é executável (esperado: executável)
+  [authenticated] "pii_redact_text" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "pii_redact_text" NÃO é executável (esperado: executável)
+  [authenticated] "pii_regex" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "pii_regex" NÃO é executável (esperado: executável)
+  [authenticated] "pii_scan" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "pii_scan" NÃO é executável (esperado: executável)
+  [anon] "prevent_user_id_change" NÃO deveria ser executável por anon
+  [authenticated] "prevent_user_id_change" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "prevent_workflow_run_events_update" NÃO é executável (esperado: executável)
+  [anon] "propaga_soft_delete_stakeholders" NÃO deveria ser executável por anon
+  [authenticated] "propaga_soft_delete_stakeholders" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "read_audit_logs_safe" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "read_audit_logs_safe" NÃO é executável (esperado: executável)
+  [authenticated] "record_org_violation" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "refresh_deal_prediction" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "refresh_lead_score" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "refresh_next_best_actions" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "refresh_next_best_actions" NÃO é executável (esperado: executável)
+  [authenticated] "refresh_org_scores" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "replay_web_dead_letter_batch" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "request_account_deletion" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "request_account_deletion" NÃO é executável (esperado: executável)
+  [anon] "require_lost_reason_on_loss" NÃO deveria ser executável por anon
+  [authenticated] "require_lost_reason_on_loss" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "revoke_my_session" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "revoke_my_session" NÃO é executável (esperado: executável)
+  [authenticated] "revoke_other_sessions" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "revoke_other_sessions" NÃO é executável (esperado: executável)
+  [authenticated] "rollback_retry_advisory" tornou-se executável (não esperado — revise o hardening)
+  [anon] "scrape_jobs_set_config_hash" NÃO deveria ser executável por anon
+  [authenticated] "scrape_jobs_set_config_hash" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "seed_default_lost_reasons" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "seed_default_lost_reasons" NÃO é executável (esperado: executável)
+  [service_role] "seed_role_permissions" NÃO é executável (esperado: executável)
+  [anon] "set_deal_closed_at" NÃO deveria ser executável por anon
+  [authenticated] "set_deal_closed_at" tornou-se executável (não esperado — revise o hardening)
+  [anon] "set_deal_closed_at_insert" NÃO deveria ser executável por anon
+  [authenticated] "set_deal_closed_at_insert" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "set_org_credit_budget" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "set_org_credit_budget" NÃO é executável (esperado: executável)
+  [authenticated] "set_pii_rule" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "set_pii_rule" NÃO é executável (esperado: executável)
+  [authenticated] "set_places_api_new_flag" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "set_places_api_new_flag" NÃO é executável (esperado: executável)
+  [authenticated] "set_require_admin_mfa_flag" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "set_require_admin_mfa_flag" NÃO é executável (esperado: executável)
+  [authenticated] "sla_autotune_blocked_streaks" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "sla_compliance_stats" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "sla_deadline" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "sla_recommendations" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "source_quality_report" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "submit_survey_response" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "submit_survey_response" NÃO é executável (esperado: executável)
+  [anon] "sync_suppression_from_recipient" NÃO deveria ser executável por anon
+  [authenticated] "sync_suppression_from_recipient" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "system_recovery_health" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "touch_api_key" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "touch_last_known_ip" tornou-se executável (não esperado — revise o hardening)
+  [service_role] "touch_last_known_ip" NÃO é executável (esperado: executável)
+  [anon] "update_automation_steps_updated_at" NÃO deveria ser executável por anon
+  [authenticated] "update_automation_steps_updated_at" tornou-se executável (não esperado — revise o hardening)
+  [anon] "update_updated_at_column" NÃO deveria ser executável por anon
+  [authenticated] "update_updated_at_column" tornou-se executável (não esperado — revise o hardening)
+  [anon] "validate_api_latency_alert_settings" NÃO deveria ser executável por anon
+  [authenticated] "validate_api_latency_alert_settings" tornou-se executável (não esperado — revise o hardening)
+  [anon] "validate_company_rating" NÃO deveria ser executável por anon
+  [authenticated] "validate_company_rating" tornou-se executável (não esperado — revise o hardening)
+  [anon] "validate_deal_stage_transition" NÃO deveria ser executável por anon
+  [authenticated] "validate_deal_stage_transition" tornou-se executável (não esperado — revise o hardening)
+  [anon] "validate_dlq_alert_settings" NÃO deveria ser executável por anon
+  [authenticated] "validate_dlq_alert_settings" tornou-se executável (não esperado — revise o hardening)
+  [anon] "validate_ipc_score" NÃO deveria ser executável por anon
+  [authenticated] "validate_ipc_score" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "verify_api_key" tornou-se executável (não esperado — revise o hardening)
+  [authenticated] "web_dlq_health_metrics" tornou-se executável (não esperado — revise o hardening)
+CONTEXT:  PL/pgSQL function inline_code_block line 82 at RAISE
+### exit=3
+########## scripts/check-queue-kind-coverage.sh ##########
+▶ Verificando cobertura de queue_kind (últimas 24h)…
+psql:/home/joaquim_ataides/projetos/_worktrees/Promo_Lux_V2/copilot-etapas-261203-1345/scripts/sql/check-queue-kind-coverage.sql:57: NOTICE:  OK: 100% das novas linhas de DLQ/Advisories têm queue_kind populado.
+DO
+✅ Cobertura de queue_kind OK.
+### exit=0
+########## scripts/check-security-definer.sh ##########
+▶ Verificando SECURITY DEFINER expostas em public…
+::error::SECURITY DEFINER expostas fora da allowlist:
+  + admin_mfa_policy
+  + api_latency_percentiles
+  + apply_sla_recommendation
+  + audit_log_facets
+  + can_access
+  + cancel_account_deletion
+  + capture_api_latency_snapshots
+  + capture_circuit_breaker_snapshots
+  + capture_db_health_snapshot
+  + capture_dlq_health_snapshots
+  + capture_sla_snapshot
+  + capture_web_dlq_health_snapshots
+  + compute_deal_prediction
+  + compute_lead_score
+  + count_audit_logs
+  + count_recent_org_violations
+  + create_dsar_request
+  + default_sla_seconds
+  + dismiss_next_best_action
+  + dismiss_retry_advisory
+  + dlq_top_reasons
+  + dsar_sla_alerts
+  + duplicate_email_template
+  + enqueue_scrape_task
+  + erase_subject_data
+  + evaluate_api_latency_alerts
+  + evaluate_circuit_breaker_alerts
+  + evaluate_dlq_alerts
+  + evaluate_partition_policies
+  + export_audit_logs
+  + export_subject_data
+  + fn_web_scrape_regression_check
+  + fulfill_dsar_request
+  + generate_scim_token
+  + get_hubspot_api_key
+  + get_my_ip_status
+  + get_public_status
+  + get_public_uptime
+  + get_sector_summary
+  + get_survey_by_token
+  + handle_new_organization
+  + handle_new_user
+  + is_ip_allowed
+  + is_places_api_new_enabled
+  + is_service_role
+  + list_dsar_requests
+  + list_my_sessions
+  + list_next_best_actions
+  + list_pii_rules
+  + log_audit_event
+  + log_audit_event_safe
+  + log_automation_event
+  + log_deal_stage_change
+  + log_queue_sla_change
+  + mark_email_template_used
+  + my_account_deletion_request
+  + notify_on_enrichment
+  + notify_on_workflow_complete
+  + org_credit_budget_status
+  + pg_catalog_rls_tables
+  + pg_columns_for_insert
+  + pg_net_health
+  + pg_net_watchdog_should_notify
+  + pii_active_rules
+  + pii_redact_jsonb
+  + pii_redact_text
+  + pii_scan
+  + prevent_user_id_change
+  + purge_dead_letter
+  + read_audit_logs_safe
+  + record_org_violation
+  + refresh_deal_prediction
+  + refresh_lead_score
+  + refresh_next_best_actions
+  + refresh_org_scores
+  + replay_web_dead_letter_batch
+  + request_account_deletion
+  + require_lost_reason_on_loss
+  + revoke_my_session
+  + revoke_other_sessions
+  + seed_default_lost_reasons
+  + set_deal_closed_at
+  + set_deal_closed_at_insert
+  + set_org_credit_budget
+  + set_pii_rule
+  + set_places_api_new_flag
+  + set_require_admin_mfa_flag
+  + sla_autotune_blocked_streaks
+  + sla_compliance_stats
+  + sla_recommendations
+  + submit_survey_response
+  + sync_suppression_from_recipient
+  + system_recovery_health
+  + touch_api_key
+  + touch_last_known_ip
+  + validate_deal_stage_transition
+  + verify_api_key
+  + web_dlq_health_metrics
+  Ação: revogue EXECUTE ou adicione à allowlist com justificativa.
+::error::Entradas zumbis na allowlist (não mais expostas no banco):
+  - fn_lusha_contact_mark_cache_hit
+  - fn_lux_cache_stats
+  - fn_lux_enrichment_gate
+  - fn_lux_save_enriched_contact
+  - get_warmup_slot
+  Ação: remova de scripts/sql/security-definer-allowlist.txt.
+### exit=1
