@@ -246,28 +246,15 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "helper-consentimento-de-dominio",
+      "id": "helper-db-guard",
       "kind": "helper",
       "files": [
         "scripts/_db-guard.sh"
       ],
-      "manual": [
-        "bash",
-        "scripts/_db-guard.sh"
-      ],
-      "triggers": [
-        "manual",
-        "PR",
-        "pushmain"
-      ],
-      "callers": [
-        "scripts/check-anon-grants-view.sh",
-        "scripts/check-audit-triggers.sh",
-        "scripts/check-function-grants.sh",
-        "scripts/check-queue-kind-coverage.sh",
-        "scripts/check-security-definer.sh"
-      ],
-      "reason": "Etapa 001: helper carregado por source nos cinco guardas do job Database Guards. Falha o build quando SUPABASE_DB_URL nao existe com CI/GITHUB_ACTIONS definida e apenas avisa fora do CI. Chamado por .github/workflows/ci.yml (job db-guards)."
+      "manual": ["bash", "scripts/_db-guard.sh"],
+      "triggers": ["manual"],
+      "callers": ["scripts/check-anon-grants-view.sh"],
+      "reason": "Etapa 001: helper carregado por source nos cinco guardas do job db-guards (.github/workflows/ci.yml) para falhar o build quando SUPABASE_DB_URL nao existe com CI/GITHUB_ACTIONS definida. O caller listado e o guard que o carrega; os outros quatro (check-audit-triggers, check-function-grants, check-queue-kind-coverage, check-security-definer) usam o mesmo source."
     },
     {
       "id": "legacy-check-encoding-253",
