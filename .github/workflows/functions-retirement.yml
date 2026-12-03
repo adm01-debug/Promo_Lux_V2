@@ -43,7 +43,7 @@ jobs:
       SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
       EXPECTED_PROJECT_REF: ${{ vars.EXPECTED_PROJECT_REF }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Guarda de ambiente (o ref precisa bater com o esperado)
         run: bash scripts/check-edge-fn-target.sh
