@@ -1,0 +1,64 @@
+# Funcoes public que service_role NAO consegue executar -- divida declarada
+#
+# Medido em 2026-12-03 (has_function_privilege('service_role', oid, 'EXECUTE')).
+# service_role e o papel das edge functions e jobs; funcao aqui presente e uma
+# que o backend chamaria e receberia "permission denied". A lista existe para a
+# divida ser visivel e para o guard nao falhar em cima dela, mas tambem e
+# bidirecional: linha que deixou de ser divida (a funcao passou a ser
+# executavel) vira erro de baseline zumbi -- remova a linha no mesmo PR do GRANT.
+#
+# Para zerar: GRANT EXECUTE ON FUNCTION public.<nome>(<args>) TO service_role; em
+# migration, e remova a linha aqui.
+
+_dsar_pseudonymize
+_pii_redact_jsonb
+archive_cron_http_results
+audit_log_facets
+cancel_account_deletion
+count_audit_logs
+create_dsar_request
+dismiss_next_best_action
+dismiss_retry_advisory
+dsar_sla_alerts
+dsar_token
+duplicate_email_template
+erase_subject_data
+export_audit_logs
+export_subject_data
+fulfill_dsar_request
+get_public_status
+get_public_uptime
+get_survey_by_token
+list_dsar_requests
+list_my_sessions
+list_next_best_actions
+list_pii_rules
+lixeira_excluir_definitivo
+lixeira_exige_admin
+lixeira_listar
+lixeira_restaurar
+lixeira_tabela_permitida
+mark_email_template_used
+my_account_deletion_request
+nba_recommend
+pii_active_rules
+pii_apply_category
+pii_hash
+pii_redact_jsonb
+pii_redact_text
+pii_regex
+pii_scan
+prevent_workflow_run_events_update
+read_audit_logs_safe
+refresh_next_best_actions
+request_account_deletion
+revoke_my_session
+revoke_other_sessions
+seed_default_lost_reasons
+seed_role_permissions
+set_org_credit_budget
+set_pii_rule
+set_places_api_new_flag
+set_require_admin_mfa_flag
+submit_survey_response
+touch_last_known_ip
