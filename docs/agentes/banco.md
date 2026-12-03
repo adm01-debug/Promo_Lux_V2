@@ -130,9 +130,14 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
    Nenhum código vivo referencia esses objetos (`grep` em `src/`, `supabase/`, `scripts/` → zero), então
    não há incidente ativo: é entrega perdida, não quebra.
 8. **Guards de banco só valem com `SUPABASE_DB_URL` exportada.** Os cinco guards saíam com `exit 0` e um
-   aviso quando a variável estava vazia (verde sem ter consultado nada); desde 2026-11-25 (etapas 001/002 do
-   `docs/qa/04-PLANO.md`) eles saem com 1 no CI e listam o contrato de grants contra os baselines
-   versionados em `scripts/sql/*.txt`.
+   aviso quando a variável estava vazia (verde sem ter consultado nada). Desde 2026-12-03 (etapas 001/002 do
+   `docs/qa/04-PLANO.md`) eles carregam `scripts/_db-guard.sh`: com `CI`/`GITHUB_ACTIONS` definida e URL
+   vazia o build **falha**; fora do CI avisa e sai com 0. O segredo `SUPABASE_DB_URL` **existe** no
+   repositório desde 2026-12-03 (connection string do pooler de sessão, senha percent-encoded), então os
+   guards consultam o banco de verdade e comparam contra os baselines versionados em `scripts/sql/*.txt`.
+   A comparação é bidirecional: exposição nova falha o build, e linha de baseline que deixou de corresponder
+   ao banco também (baseline zumbi esconde regressão). Ao aplicar um `REVOKE`/`GRANT` em produção, ajuste o
+   `.txt` correspondente **na mesma migration**.
 9. Runbooks: `docs/runbooks/migrations.md`, `docs/runbooks/migration-template.md`,
    `docs/runbooks/disaster-recovery.md`. ERD e tabelas principais: `docs/erd.md`,
    `docs/schema-tabelas-principais.md`.
