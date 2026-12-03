@@ -4,6 +4,15 @@
  "total": 73,
  "scripts": [
   {
+   "arquivo": "scripts/_db-guard.sh",
+   "descricao": "============================================================================= Guard de banco — decisão única quando falta SUPABASE_DB_URL/DATABASE_URL.",
+   "linhas": 39,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/automation.mjs",
    "descricao": null,
    "linhas": 1170,
@@ -28,8 +37,8 @@
   },
   {
    "arquivo": "scripts/check-anon-grants-view.sh",
-   "descricao": "============================================================================== CI Guard — v_sec_definer_anon_grants view",
-   "linhas": 43,
+   "descricao": "============================================================================= CI Guard -- view v_sec_definer_anon_grants (SECURITY DEFINER com acesso anon)",
+   "linhas": 83,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -40,7 +49,7 @@
   {
    "arquivo": "scripts/check-audit-triggers.sh",
    "descricao": "============================================================================= CI Guard — Integridade dos gatilhos de auditoria",
-   "linhas": 26,
+   "linhas": 23,
    "env": [],
    "npm_scripts": [
     "test:audit-triggers"
@@ -75,8 +84,8 @@
   },
   {
    "arquivo": "scripts/check-function-grants.sh",
-   "descricao": "============================================================================= CI Guard — Grants/RLS de funções",
-   "linhas": 26,
+   "descricao": "============================================================================= CI Guard -- Grants de EXECUTE em funcoes do schema public",
+   "linhas": 133,
    "env": [],
    "npm_scripts": [
     "test:grants"
@@ -171,7 +180,7 @@
   {
    "arquivo": "scripts/check-queue-kind-coverage.sh",
    "descricao": "============================================================================= CI Guard — Cobertura de queue_kind em DLQ/Advisories (Rodada #18)",
-   "linhas": 19,
+   "linhas": 17,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -692,15 +701,6 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": true
-  },
-  {
-   "arquivo": "scripts/sql/check-function-grants.sql",
-   "descricao": null,
-   "linhas": 108,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
   },
   {
    "arquivo": "scripts/sql/check-queue-kind-coverage.sql",

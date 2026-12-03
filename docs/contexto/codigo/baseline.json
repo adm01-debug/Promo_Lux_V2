@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "811393820531ba72ac09e31730872de86cb719a4",
+  "commit": "ce69f24f4afd1022e708321aee2f8ba300601fe8",
   "branch": "main",
-  "data_commit": "2026-12-03T12:14:28-03:00",
+  "data_commit": "2026-12-03T15:03:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ce69f24",
+    "data": "2026-12-03",
+    "assunto": "fix(banco): guardas fail-closed, baselines medidos e grant de default_role_permissions (#414)"
+   },
    {
     "sha": "8113938",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "f6e5040",
     "data": "2026-11-29",
     "assunto": "fix: webhook para de tentar de novo quando o endereco de destino recusa (#333)"
-   },
-   {
-    "sha": "87001c2",
-    "data": "2026-11-29",
-    "assunto": "feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)"
    }
   ],
-  "arquivos_mudados_7d": 447,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/integrations/supabase",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "scripts/automation.config.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "arquivo": "package.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -274,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 7
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": ".github/workflows/edge-functions-deploy.yml",
     "mudancas": 6
-   },
-   {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 278
+    "commits": 279
    },
    {
     "autor": "dependabot[bot]",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1377,
+  "arquivos_total": 1381,
   "arquivos_codigo": 825,
   "linhas_codigo": 142205,
   "rotas": 12,
@@ -322,7 +322,7 @@
   "hooks": 100,
   "edge_functions": 63,
   "tabelas": 127,
-  "migrations": 342,
+  "migrations": 343,
   "cron_jobs": 48,
   "testes": 220,
   "workflows": 12,

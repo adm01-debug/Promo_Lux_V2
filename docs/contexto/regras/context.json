@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "811393820531ba72ac09e31730872de86cb719a4",
+  "sha": "ce69f24f4afd1022e708321aee2f8ba300601fe8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-03 15:15 UTC",
-  "files_total": 1399,
+  "generated_at": "2026-12-03 18:09 UTC",
+  "files_total": 1403,
   "code_files": 1183,
-  "code_lines": 172171
+  "code_lines": 172074
  },
  "version": "1.3.2",
- "facts_hash": "f101009d1c73bd7c",
+ "facts_hash": "b4462fe471ea47f2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -25285,6 +25285,7 @@
    "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
    "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
    "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql",
+   "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -32100,6 +32101,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "default_role_permissions",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "default_role_permissions",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql"
    }
   ],
   "raises": [
@@ -36410,8 +36427,8 @@
   },
   {
    "module": "scripts",
-   "files": 65,
-   "lines": 18902,
+   "files": 64,
+   "lines": 18794,
    "tables": [
     "a",
     "contacts",
@@ -36549,7 +36566,6 @@
     "scripts/sql/check-audit-triggers.sql",
     "scripts/sql/check-chave-hubspot.sql",
     "scripts/sql/check-dsar-erasure.sql",
-    "scripts/sql/check-function-grants.sql",
     "scripts/sql/check-queue-kind-coverage.sql",
     "scripts/sql/levantamento-055-jobs-importados.sql",
     "scripts/sql/levantamento-057-entregas-webhook.sql",
@@ -37628,8 +37644,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 342,
-   "lines": 27298,
+   "files": 343,
+   "lines": 27309,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -79550,7 +79566,6 @@
    "scripts/gen-round24-preflight.ts",
    "scripts/regras_negocio/generate.py",
    "scripts/sql/check-chave-hubspot.sql",
-   "scripts/sql/check-function-grants.sql",
    "scripts/supabase_snapshot/snapshot.py",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/api/workflows.ts",
@@ -79790,7 +79805,8 @@
    "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
    "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
    "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
-   "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+   "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql",
+   "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -86704,6 +86720,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "default_role_permissions",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "default_role_permissions",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql"
    }
   ],
   "guards": [
@@ -90581,11 +90613,6 @@
   "scripts/sql/check-dsar-erasure.sql": {
    "path": "scripts/sql/check-dsar-erasure.sql",
    "lines": 121
-  },
-  "scripts/sql/check-function-grants.sql": {
-   "path": "scripts/sql/check-function-grants.sql",
-   "lines": 108,
-   "uses_service_role": true
   },
   "scripts/sql/check-queue-kind-coverage.sql": {
    "path": "scripts/sql/check-queue-kind-coverage.sql",
@@ -116239,6 +116266,11 @@
    "lines": 44,
    "uses_service_role": true
   },
+  "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql": {
+   "path": "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql",
+   "lines": 11,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -116249,10 +116281,33 @@
   }
  },
  "git": {
-  "sha": "811393820531ba72ac09e31730872de86cb719a4",
+  "sha": "ce69f24f4afd1022e708321aee2f8ba300601fe8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ce69f24",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(banco): guardas fail-closed, baselines medidos e grant de default_role_permissions (#414)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/_db-guard.sh",
+     "scripts/automation.config.json",
+     "scripts/check-anon-grants-view.sh",
+     "scripts/check-audit-triggers.sh",
+     "scripts/check-function-grants.sh",
+     "scripts/check-queue-kind-coverage.sh",
+     "scripts/check-security-definer.sh",
+     "scripts/sql/anon-execute-baseline.txt",
+     "scripts/sql/authenticated-required.txt",
+     "scripts/sql/check-function-grants.sql",
+     "scripts/sql/security-definer-allowlist.txt",
+     "scripts/sql/service-role-missing-baseline.txt",
+     "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql"
+    ]
+   },
    {
     "sha": "8113938",
     "date": "2026-12-03",
@@ -116847,26 +116902,24 @@
      "src/components/lux/dashboard/PerformanceChart.tsx",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "d6e2f0f",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "perf(empresas): lista pede so as colunas que exibe, sem o bloco de dados brutos (#352)",
-    "files": [
-     "src/components/lux/CompaniesView.tsx",
-     "src/components/lux/__tests__/CompaniesView.colunas.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    14
+   ],
+   [
+    "docs/agentes/banco.md",
+    5
    ],
    [
     "package.json",
     5
+   ],
+   [
+    "scripts/automation.config.json",
+    4
    ],
    [
     "package-lock.json",
@@ -116877,16 +116930,8 @@
     4
    ],
    [
-    "docs/agentes/banco.md",
-    4
-   ],
-   [
     ".github/workflows/ci.yml",
     4
-   ],
-   [
-    "scripts/automation.config.json",
-    3
    ],
    [
     "supabase/functions/gmaps-places-search/index.ts",
@@ -116913,6 +116958,10 @@
     3
    ],
    [
+    "scripts/sql/security-definer-allowlist.txt",
+    2
+   ],
+   [
     ".github/workflows/edge-functions-deploy.yml",
     2
    ],
@@ -116934,10 +116983,6 @@
    ],
    [
     "supabase/functions/ai-agent/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/instagram-enqueue/index.ts",
     2
    ]
   ]
