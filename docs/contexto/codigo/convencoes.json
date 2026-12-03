@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): desbloqueia PRs incorporando etapas 147/148/243-245/250/299 e o ledger unificado (#415)",
    "fix(banco): guardas fail-closed, baselines medidos e grant de default_role_permissions (#414)",
    "chore(deps): bump do grupo producao-minor-patch (3 pacotes) (#410)",
    "fix(ci): plano contra staging não falha quando o Environment não dá credencial (#409)",
-   "docs(qa): auditoria byte a byte das 99 branches de agentes (#408)",
-   "fix(docs): reabre a etapa 040 — o token de painel admin que vazou ainda estava na Vercel (#406)"
+   "docs(qa): auditoria byte a byte das 99 branches de agentes (#408)"
   ]
  },
  "pr_template": null,

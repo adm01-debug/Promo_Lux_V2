@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ce69f24f4afd1022e708321aee2f8ba300601fe8",
+  "commit": "485c2fd013926faf06fb2f0905b7643872c0d01e",
   "branch": "main",
-  "data_commit": "2026-12-03T15:03:44-03:00",
+  "data_commit": "2026-12-03T15:33:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "485c2fd",
+    "data": "2026-12-03",
+    "assunto": "fix(banco): desbloqueia PRs incorporando etapas 147/148/243-245/250/299 e o ledger unificado (#415)"
+   },
    {
     "sha": "ce69f24",
     "data": "2026-12-03",
@@ -126,26 +131,21 @@
     "sha": "31c5acf",
     "data": "2026-11-29",
     "assunto": "feat: mostra quando o webhook parou de entregar e por que (etapa 267) (#334)"
-   },
-   {
-    "sha": "f6e5040",
-    "data": "2026-11-29",
-    "assunto": "fix: webhook para de tentar de novo quando o endereco de destino recusa (#333)"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 452,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
     "mudancas": 297
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 71
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 70
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 71
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 70
+    "mudancas": 71
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 279
+    "commits": 280
    },
    {
     "autor": "dependabot[bot]",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1381,
+  "arquivos_total": 1385,
   "arquivos_codigo": 825,
   "linhas_codigo": 142205,
   "rotas": 12,
@@ -322,12 +322,12 @@
   "hooks": 100,
   "edge_functions": 63,
   "tabelas": 127,
-  "migrations": 343,
-  "cron_jobs": 48,
+  "migrations": 345,
+  "cron_jobs": 50,
   "testes": 220,
   "workflows": 12,
   "scripts": 73,
-  "docs_md": 102
+  "docs_md": 103
  },
  "por_pasta": {
   "commitlint.config.cjs": {

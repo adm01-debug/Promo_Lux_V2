@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (790)",
-   "SQL (354)",
-   "Markdown (102)",
+   "SQL (356)",
+   "Markdown (103)",
    "JSON (40)",
    "JavaScript (29)",
    "Shell (23)",
@@ -686,7 +686,7 @@
   },
   {
    "pasta": "docs/qa",
-   "arquivos_md": 12
+   "arquivos_md": 13
   },
   {
    "pasta": "docs/auditoria-planejado",

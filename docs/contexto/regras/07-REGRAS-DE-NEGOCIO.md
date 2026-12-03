@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce69f24f4a` · branch `main` · 2026-12-03 18:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `485c2fd013` · branch `main` · 2026-12-03 18:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -982,6 +982,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `public_api_list` | recurso nao permitido na API publica: % | `supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql` |
 | `check_org_function_rate_limit` | check_org_function_rate_limit: argumentos obrigatorios ausentes | `supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql` |
 | `check_org_function_rate_limit` | check_org_function_rate_limit: scope_kind invalido: % | `supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql` |
+| `prune_db_health_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql` |
+| `prune_db_health_snapshots` | retencao invalida: % (minimo 1 dia) | `supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql` |
+| `prune_circuit_breaker_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql` |
+| `prune_circuit_breaker_snapshots` | retencao invalida: % (minimo 1 dia) | `supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2154,6 +2158,13 @@ _nenhum item encontrado_
 | `where status in ('failed','dead') and created_at >= now() - interval '24 hours'` | `supabase/migrations/20261202090000_status_page_incidente_publico.sql` |
 | `AND window_start < v_window - interval '7 days';` | `supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql` |
 | `RETURN QUERY SELECT (v_count <= _limit)::boolean, v_count, (v_window + interval '1 hour');` | `supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql` |
+| `and n.created_at > now() - interval '1 hour'` | `supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql` |
+| `max(created) + interval '2 seconds' as ate` | `supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql` |
+| `select min(created) - interval '10 seconds' as de,` | `supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql` |
+| `where a.response_created > now() - interval '15 minutes'` | `supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql` |
+| `where r.created > now() - interval '60 minutes'` | `supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql` |
+| `where response_created < now() - interval '7 days';` | `supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql` |
+| `where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'` | `supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql` |
 
 ### H.3 Limites de paginação
 

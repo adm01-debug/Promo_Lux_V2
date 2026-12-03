@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 343,
+ "migrations": 345,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -261,7 +261,9 @@
   "prune_auth_rate_limits",
   "prune_automation_execution_logs",
   "prune_campaign_events",
+  "prune_circuit_breaker_snapshots",
   "prune_cron_job_run_details",
+  "prune_db_health_snapshots",
   "prune_dlq_health_snapshots",
   "prune_email_sync_log",
   "prune_health_checks",
@@ -1508,9 +1510,19 @@
    "migration": "20261124010000_cron_snapshot_org_guard.sql"
   },
   {
+   "nome": "prune-circuit-breaker-snapshots-daily",
+   "agenda": "12 3 * * *",
+   "migration": "20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql"
+  },
+  {
    "nome": "prune-cron-job-run-details-daily",
    "agenda": "41 3 * * *",
    "migration": "20261121210000_retencao_cron_runs_e_qa_reaper.sql"
+  },
+  {
+   "nome": "prune-db-health-snapshots-daily",
+   "agenda": "10 3 * * *",
+   "migration": "20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql"
   },
   {
    "nome": "prune-dlq-health-snapshots-daily",
