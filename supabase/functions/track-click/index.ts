@@ -1,4 +1,12 @@
 // Redirect 302 com tracking de click — público, sem JWT
+//
+// Etapa 179: esta função fica FORA do formato único de erro de
+// `_shared/erro-resposta.ts`, de propósito. Quem a chama é o navegador do
+// destinatário do e-mail, clicando num link; o corpo da resposta é lido por uma
+// pessoa, não por um programa (`_shared/tracking-links.ts:42` monta a URL e
+// nenhum código em `src/` consome esta resposta). Trocar "Invalid URL" por
+// `{"error":…}` mostraria JSON cru na tela de quem clicou. Texto puro é o
+// contrato certo aqui.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { verifyTrackingParams } from "../_shared/tracking-signature.ts";
 

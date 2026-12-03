@@ -93,17 +93,38 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+      # Etapa 041: pull request de fork e pull request aberta por bot (dependabot)
+      # NAO recebem segredo nem variavel de Environment. O job existe, mas
+      # `secrets.SUPABASE_ACCESS_TOKEN` e `vars.SUPABASE_PROJECT_REF` vem
+      # vazios e o primeiro passo abaixo (`check-edge-fn-target.sh`, que recusa
+      # ref ausente) falhava — vermelho permanente em toda PR do dependabot,
+      # medido na PR #372. Sem credencial nao ha o que planejar contra staging:
+      # avisa e sai verde, em vez de fingir que achou um problema no codigo.
+      - name: Conferir se o Environment entregou credencial
+        id: cred
+        run: |
+          if [ -n "${SUPABASE_ACCESS_TOKEN:-}" ] && [ -n "${SUPABASE_PROJECT_REF:-}" ]; then
+            echo "tem=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "tem=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Plano contra staging pulado::sem SUPABASE_ACCESS_TOKEN/SUPABASE_PROJECT_REF do Environment staging (pull request de fork ou de bot nao recebe segredo de Environment). Nada foi planejado; isto nao avalia o codigo da PR."
+          fi
+
+      - if: steps.cred.outputs.tem == 'true'
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
         with:
           version: v3.1.0
 
       - name: Guarda de ambiente (o ref precisa bater com o esperado)
+        if: steps.cred.outputs.tem == 'true'
         run: bash scripts/check-edge-fn-target.sh
 
       - name: Link no projeto alvo
+        if: steps.cred.outputs.tem == 'true'
         run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
 
       - name: Estado atual published vs local (read-only)
+        if: steps.cred.outputs.tem == 'true'
         run: |
           echo "► Functions publicadas em $SUPABASE_PROJECT_REF:"
           supabase functions list
@@ -131,7 +152,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
         with:
           version: v3.1.0
 

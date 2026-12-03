@@ -4,10 +4,17 @@ name: Dependency Review
 # Só analisa o que o PR muda (não a árvore inteira) — dívida antiga não trava PR.
 # Licenças não bloqueiam aqui (evita barrar dependência legítima com licença fora de uma lista fixa).
 # Mesmo padrão do gate 0.6 do Promo_Gifts_V4 (ações fixadas por SHA).
-# A org não comprou Advanced Security: em repo privado o Dependency graph fica indisponível
-# e a action sempre falha (Dependency review is not supported). continue-on-error no step mantém o
-# log informativo (diff de deps) sem barrar PRs; quando a licença for ativada, remova o
-# continue-on-error para voltar a travar PR com CVE alta/crítica.
+#
+# Etapa 288 do docs/qa/04-PLANO.md (achado G10-1): o `continue-on-error: true` que ficava no step
+# era justificado por "repo privado sem Advanced Security não tem Dependency graph". A premissa é
+# FALSA — o repositório é público (`gh api repos/adm01-debug/Promo_Lux_V2 --jq .visibility` → `public`,
+# reconferido em 2026-12-02), e em repo público a API de revisão de dependências funciona sem licença
+# paga: as execuções recentes do job concluem com `success` de verdade, não por tolerância.
+# Com a tolerância removida, o passo volta a barrar PR que INTRODUZ dependência com CVE alta/crítica.
+# Dívida antiga não trava nada: a action só olha o diff do PR (o `npm audit` da árvore atual acusa 11
+# vulnerabilidades de severidade alta e nenhuma delas reprova PR que não as toque).
+# Se o repositório voltar a ser privado sem Advanced Security, a justificativa se restabelece e o
+# `continue-on-error: true` volta — junto com a correção deste comentário.
 
 on:
   pull_request:
@@ -32,7 +39,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Falha em dependência nova com CVE de severidade alta ou crítica
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
-        continue-on-error: true
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high

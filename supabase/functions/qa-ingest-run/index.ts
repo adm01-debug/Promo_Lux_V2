@@ -5,7 +5,7 @@
 // fica no banco, porque a Management API do Supabase não permite gravar segredos aqui.
 // Administração dos tokens: header x-qa-action (rotate|list|revoke) com JWT de admin.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { corsHeaders } from "../_shared/cors.ts";
 import { timingSafeEqual } from "../_shared/cron-auth.ts";
 import { qaRunKey } from "../_shared/qa-run-key.ts";
 

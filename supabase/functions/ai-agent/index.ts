@@ -2,6 +2,10 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import {
+  checkFunctionRateLimit,
+  rateLimitResponseBody,
+} from "../_shared/org-function-rate-limit.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -43,6 +47,12 @@ function createLogger(requestId: string) {
       console.error(JSON.stringify({ ...base, level: "error", msg, ...data, ts: new Date().toISOString() })),
   };
 }
+
+// Etapa 232: teto por hora. O `ai-agent` nao resolve organizacao em nenhum
+// ponto do fluxo (le tudo por `user_id`), entao o contador e por usuario --
+// ainda poe um teto no gasto do Gateway de IA, que e o que falta. Comecar
+// folgado e apertar com o consumo real, como a etapa manda.
+const LIMITE_POR_HORA = 120;
 
 const MessageSchema = z.object({
   message: z.string().min(1, "Message is required").max(2000, "Message too long"),
@@ -100,6 +110,23 @@ serve(async (req) => {
       });
     }
     const { message } = parsed.data;
+
+    const recusa = await checkFunctionRateLimit(supabase, {
+      functionName: "ai-agent",
+      userId,
+      limitPerHour: LIMITE_POR_HORA,
+    });
+    if (recusa) {
+      log.warn("rate_limited", { user_id: userId, used: recusa.currentCount, limit: recusa.limit });
+      return new Response(JSON.stringify(rateLimitResponseBody(recusa)), {
+        status: recusa.status,
+        headers: {
+          ...corsHeaders,
+          "Content-Type": "application/json",
+          "Retry-After": recusa.retryAfter,
+        },
+      });
+    }
 
     // Gather context from database.
     // NOTA: a distribuição por setor é obtida via RPC agregada (get_sector_summary),

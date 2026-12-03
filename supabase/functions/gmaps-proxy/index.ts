@@ -532,7 +532,7 @@ serve(async (req) => {
             userId,
             jobId: dbJob.id,
             rows: fallbackResults ?? [],
-            ipcCriteria: await loadIpcCriteria(supabase, userId),
+            ipcCriteria: await loadIpcCriteria(supabase, userId, userOrgId),
             onRowError: (error, name) =>
               log.warn("company_upsert_failed", { error: error.message, name }),
           });
@@ -710,7 +710,7 @@ serve(async (req) => {
         userId,
         jobId: job_id,
         rows: results,
-        ipcCriteria: await loadIpcCriteria(supabase, userId),
+        ipcCriteria: await loadIpcCriteria(supabase, userId, job.organization_id),
         onRowError: (error, name) =>
           log.warn("company_upsert_failed", { error: error.message, name }),
       });

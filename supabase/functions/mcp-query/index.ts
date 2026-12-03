@@ -21,8 +21,12 @@
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized, timingSafeEqual } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
+import { novaCorrelacao, registrarErroInterno, respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SECRET = Deno.env.get("MCP_SECRET");
+
+/** Nome desta função no log, para achar a linha da correlação. */
+const ESCOPO = "mcp-query";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -235,7 +239,16 @@ Deno.serve(async (req) => {
       }, { prazoMs: PRAZOS_MS.consulta, rotulo: `admin ${path}` });
     } catch (err) {
       if (!(err instanceof TempoLimiteExcedidoError)) throw err;
-      return json({ error: "timeout", detail: err.message }, 504);
+      // Etapa 180: a mensagem do tempo-limite carrega o host do destino; ela
+      // vai para o log com a correlação, não para o corpo da resposta.
+      return respostaDeErro({
+        status: 504,
+        codigo: "timeout",
+        mensagem: "O serviço não respondeu dentro do prazo.",
+        detalheInterno: err,
+        escopo: ESCOPO,
+        headers: CORS,
+      });
     }
     let data: unknown;
     try { data = await res.json(); } catch { data = null; }
@@ -279,11 +292,47 @@ Deno.serve(async (req) => {
     }, { prazoMs: PRAZOS_MS.consulta, rotulo: "consulta SQL" });
   } catch (err) {
     if (!(err instanceof TempoLimiteExcedidoError)) throw err;
-    return json({ error: "timeout", detail: err.message }, 504);
+    return respostaDeErro({
+      status: 504,
+      codigo: "timeout",
+      mensagem: "A consulta não respondeu dentro do prazo.",
+      detalheInterno: err,
+      escopo: ESCOPO,
+      headers: CORS,
+    });
   }
 
   const data = await res.json().catch(() => null);
-  if (!res.ok) return json({ error: data ?? { http: res.status } }, res.status);
+  if (!res.ok) {
+    // Etapa 180 (achado G22-6): o erro cru do Postgres saía inteiro no corpo —
+    // `message`, `details` e `hint` entregam nome de tabela, de coluna e de
+    // função para quem chama. Agora o detalhe vai só para o log, com a mesma
+    // correlação devolvida ao cliente.
+    //
+    // `sql_state` continua no corpo de propósito: é a classe padrão do
+    // Postgres (ex.: `42P01` = tabela inexistente), igual em qualquer
+    // instalação, e não diz nada sobre ESTE esquema. Sem ela um canal de
+    // consulta fica impossível de usar; com ela, o diagnóstico segue viável.
+    const correlacao = novaCorrelacao();
+    registrarErroInterno({
+      escopo: ESCOPO,
+      correlacao,
+      codigo: "consulta_falhou",
+      detalheInterno: data ?? { http: res.status },
+    });
+    const sqlState = typeof (data as { code?: unknown } | null)?.code === "string"
+      ? (data as { code: string }).code
+      : null;
+    return new Response(
+      JSON.stringify({
+        error: "Falha ao executar a consulta no banco.",
+        code: "consulta_falhou",
+        correlation_id: correlacao,
+        sql_state: sqlState,
+      }),
+      { status: res.status, headers: { ...CORS, "Content-Type": "application/json" } },
+    );
+  }
 
   const rows = Array.isArray(data) ? data : (Array.isArray(data?.rows) ? data.rows : [data]);
   return json({ rows, count: rows.length });

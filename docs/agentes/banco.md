@@ -87,10 +87,32 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
 3. **Proibido:** `ALTER DATABASE` e criar/alterar/derrubar objetos nos schemas gerenciados
    (`auth`, `storage`, `realtime`, `supabase_functions`, `vault`). Referenciar `auth.uid()` numa policy ou
    `REFERENCES auth.users` é legítimo.
-4. **Ordem obrigatória: arquivo → PR → dono aprova → merge em `main` → `db-migrations.yml` aplica.** O
-   workflow deriva o ambiente do gatilho (`pull_request` → `staging`, só valida; push em `main` →
-   `production`, aplica) e passa por `scripts/check-migration-target.sh`, que recusa ref ausente, mal
-   formado ou diferente de `EXPECTED_PROJECT_REF`. Nunca `supabase db push` à mão em produção.
+4. **Ordem obrigatória: arquivo → PR → dono aprova → merge em `main`. Trate o merge como aplicação em
+   produção — e saiba que não é o `db-migrations.yml` que aplica.** Dois fatos medidos em 2026-12-02 que
+   não batem com o que estava escrito aqui:
+   - o job `apply` do `db-migrations.yml` tem `if: github.event_name == 'workflow_dispatch'`
+     (`.github/workflows/db-migrations.yml:176`); no run 46910099581 (push em `main` com migration nova)
+     ele saiu **skipped** e o run terminou `success`. Push e PR só validam (lint + replay em banco
+     efêmero; o `plan` só roda em PR);
+   - mesmo assim a migration **chegou ao banco de produção** poucos minutos depois do merge, sem ninguém
+     disparar o workflow: a suíte da etapa 285, que falava com a Data API de produção e falhava em 2 casos
+     (`anon` lia `health_checks` e executava `dlq_health_metrics`), passou a 78/78 no run 46913530884
+     enquanto o `apply` ainda estava na fila. Mesmo padrão da etapa 029 (remoção de `exec_sql`).
+   **Quem aplica, identificado com evidência: o Supabase Branching ("Supabase for Git"), ligado neste
+   repositório para o projeto `pttzwlbidamibjssqiqb`.** Em cada pull request o bot `supabase[bot]` cria um
+   banco de prévia e aplica ali as migrations novas; no merge para a branch de produção (`main`) ele
+   promove para o banco de produção. Evidência na PR #403: comentário do `supabase[bot]` com
+   `[supa]:svnuzxnsrxokeyfvecxm` (banco de prévia da branch), `Migrations ✅ Wed, 02 Dec 2026 14:46:27 UTC`
+   e `Database/Services/APIs ✅`; o check `Supabase Preview` saiu `success` no head `9e46be0c`. O próprio
+   comentário avisa: "Tasks are run on every commit but only new migration files are pushed" — ou seja,
+   arquivo de migration novo é aplicado; mudar um arquivo já aplicado não refaz nada.
+   Consequência: `api.supabase.com` responde `401 Invalid access token` nesta sessão e não há MCP de SQL
+   para o projeto, então **a confirmação do estado do banco se faz pela suíte da etapa 285**, que fala com
+   a Data API de produção. Consequência prática: **nunca mergeie
+   migration contando que ela só vai para o banco depois de alguém aprovar.** O `apply` manual continua
+   servindo para reconciliar o histórico e passa por `scripts/check-migration-target.sh`, que recusa ref
+   ausente, mal formado ou diferente de `EXPECTED_PROJECT_REF`, com aprovação no Environment `Production`.
+   Nunca `supabase db push` à mão.
 5. **`REVOKE`, `DROP`, rename ou mudança de contrato de função usada pelo front/edges: nunca antes do deploy
    do código correspondente.** Com deploy automático pela Lovable no merge, o intervalo é curto, mas não é zero.
 6. **Não existe ledger.** `supabase_migrations.schema_migrations` não existe no projeto vivo — não há como
@@ -107,9 +129,15 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
    **Decodificar essas seis é ação de produção** (entram no `db push` no merge seguinte) — só com o dono.
    Nenhum código vivo referencia esses objetos (`grep` em `src/`, `supabase/`, `scripts/` → zero), então
    não há incidente ativo: é entrega perdida, não quebra.
-8. **Guards de banco só valem com `SUPABASE_DB_URL` exportada.** `scripts/check-function-grants.sh:14-19` e
-   `scripts/check-audit-triggers.sh:13` fazem `exit 0` com um aviso quando a variável está vazia — verde sem
-   ter consultado nada. `scripts/check-anon-grants-view.sh` está em base64 e é inexecutável.
+8. **Guards de banco só valem com `SUPABASE_DB_URL` exportada.** Os cinco guards saíam com `exit 0` e um
+   aviso quando a variável estava vazia (verde sem ter consultado nada). Desde 2026-12-03 (etapas 001/002 do
+   `docs/qa/04-PLANO.md`) eles carregam `scripts/_db-guard.sh`: com `CI`/`GITHUB_ACTIONS` definida e URL
+   vazia o build **falha**; fora do CI avisa e sai com 0. O segredo `SUPABASE_DB_URL` **existe** no
+   repositório desde 2026-12-03 (connection string do pooler de sessão, senha percent-encoded), então os
+   guards consultam o banco de verdade e comparam contra os baselines versionados em `scripts/sql/*.txt`.
+   A comparação é bidirecional: exposição nova falha o build, e linha de baseline que deixou de corresponder
+   ao banco também (baseline zumbi esconde regressão). Ao aplicar um `REVOKE`/`GRANT` em produção, ajuste o
+   `.txt` correspondente **na mesma migration**.
 9. Runbooks: `docs/runbooks/migrations.md`, `docs/runbooks/migration-template.md`,
    `docs/runbooks/disaster-recovery.md`. ERD e tabelas principais: `docs/erd.md`,
    `docs/schema-tabelas-principais.md`.

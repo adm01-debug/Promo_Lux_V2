@@ -1,0 +1,82 @@
+name: Avisar falha
+
+# ---------------------------------------------------------------------------
+# Etapa 286 do docs/qa/04-PLANO.md (achado G22-2).
+#
+# Problema que resolve: NENHUM workflow deste repositório avisava falha. O
+# único `if: failure()` existente escrevia no resumo da execução, que só é
+# visto por quem abre a página do Actions. Um deploy podia quebrar produção e
+# ninguém saber.
+#
+# Canal escolhido: issue do próprio repositório. Por quê:
+#   - não exige segredo novo (Slack/e-mail transacional exigiriam webhook ou
+#     credencial SMTP, que o dono teria de cadastrar antes de o aviso existir);
+#   - o GitHub já manda e-mail de issue nova para quem acompanha o repositório,
+#     então o aviso chega fora da página do Actions;
+#   - é o mesmo padrão já em produção em deploy-watchdog.yml, que abre/fecha
+#     issue com título fixo — e funciona.
+#
+# Idempotente: enquanto a issue de título fixo estiver aberta, novas falhas
+# viram comentário nela em vez de uma issue nova. Fechar é manual (de propósito:
+# fechar sozinho esconderia uma falha que voltou).
+#
+# Reutilizável (`workflow_call`) para que ci.yml e production-smoke.yml usem o
+# mesmo aviso sem copiar o script. O chamador precisa conceder `issues: write`.
+# ---------------------------------------------------------------------------
+
+on:
+  workflow_call:
+    inputs:
+      workflow:
+        description: Nome do workflow que falhou (aparece no corpo da issue).
+        required: true
+        type: string
+      titulo:
+        description: Título fixo da issue de aviso (a idempotência depende de ele ser estável).
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  avisar:
+    name: Abrir ou comentar issue de falha
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      TITULO: ${{ inputs.titulo }}
+      WORKFLOW: ${{ inputs.workflow }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      COMMIT: ${{ github.sha }}
+      REFERENCIA: ${{ github.ref_name }}
+      EVENTO: ${{ github.event_name }}
+    steps:
+      - name: Abrir ou comentar a issue de aviso
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          # Este job não faz checkout: sem --repo o gh não tem de onde inferir o
+          # repositório e falha com "not a git repository" (mesma armadilha já
+          # documentada em deploy-watchdog.yml).
+          EXISTENTE=$(gh issue list --repo "$REPO" --state open --limit 100 --json number,title \
+            | jq -r --arg t "$TITULO" '.[] | select(.title == $t) | .number' | head -1)
+
+          CORPO="O workflow \`${WORKFLOW}\` falhou."$'\n\n'
+          CORPO="${CORPO}- Execução: ${RUN_URL}"$'\n'
+          CORPO="${CORPO}- Commit: \`${COMMIT}\` (\`${REFERENCIA}\`, evento \`${EVENTO}\`)"$'\n\n'
+          CORPO="${CORPO}Abra a execução, veja o passo vermelho e corrija. Depois feche esta issue:"
+          CORPO="${CORPO} enquanto ela estiver aberta, as falhas seguintes entram como comentário aqui"
+          CORPO="${CORPO} em vez de abrir issue nova."$'\n\n'
+          CORPO="${CORPO}Aviso automático (\`.github/workflows/avisar-falha.yml\`, etapa 286 do \`docs/qa/04-PLANO.md\`)."
+
+          if [ -n "${EXISTENTE:-}" ]; then
+            gh issue comment "$EXISTENTE" --repo "$REPO" --body "$CORPO"
+            echo "Issue #${EXISTENTE} já estava aberta; falha registrada como comentário."
+          else
+            gh issue create --repo "$REPO" --title "$TITULO" --body "$CORPO"
+          fi
