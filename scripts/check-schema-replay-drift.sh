@@ -42,12 +42,18 @@ set -uo pipefail
 STRICT="${STRICT:-1}"
 LIMITE_LINHAS=25
 
-if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ] || [ -z "${SUPABASE_PROJECT_REF:-}" ]; then
+if [ -z "${SUPABASE_PROJECT_REF:-}" ]; then
   echo "::warning::check-schema-replay-drift: credenciais ausentes, guarda pulada."
   exit 0
 fi
 
-SAIDA="$(supabase db diff --from linked --to migrations --schema public 2>&1)"
+# Etapa 041: sem token, compara o banco direto (conexão somente leitura) com o
+# replay. `db diff` só escreve em banco sombra local, nunca no alvo.
+if [ -n "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+  SAIDA="$(supabase db diff --from linked --to migrations --schema public 2>&1)"
+else
+  SAIDA="$(supabase db diff --db-url "${SUPABASE_DB_URL:-}" --from migrations --schema public 2>&1)"
+fi
 RC=$?
 
 if [ "$RC" -ne 0 ]; then

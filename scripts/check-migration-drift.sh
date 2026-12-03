@@ -38,12 +38,17 @@ set -uo pipefail
 
 STRICT="${STRICT:-1}"
 
-if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ] || [ -z "${SUPABASE_PROJECT_REF:-}" ]; then
+if [ -z "${SUPABASE_PROJECT_REF:-}" ]; then
   echo "::warning::check-migration-drift: credenciais ausentes, guarda pulada."
   exit 0
 fi
 
-LIST="$(supabase migration list --linked 2>&1)" || {
+# Etapa 041: sem token, o job de PR conecta direto (conexão somente leitura).
+# `--db-url` lista o histórico sem precisar de `supabase link`.
+LINKED=()
+if [ -n "${SUPABASE_ACCESS_TOKEN:-}" ]; then LINKED=(--linked); else LINKED=(--db-url "${SUPABASE_DB_URL:-}"); fi
+
+LIST="$(supabase migration list "${LINKED[@]}" 2>&1)" || {
   echo "::error::check-migration-drift: falha ao ler o estado de migrations do banco alvo."
   echo "$LIST"
   exit 1

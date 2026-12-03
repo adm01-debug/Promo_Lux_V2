@@ -72,6 +72,15 @@ jobs:
   # -------------------------------------------------------------------------
   # 2. Plano (read-only) contra o projeto alvo. Em PR o alvo é SEMPRE staging.
   #    Lista o que está publicado e o que existe localmente, sem escrever nada.
+  #
+  #    Etapa 041: este job NÃO recebe mais `SUPABASE_ACCESS_TOKEN`. Ele rodava
+  #    em todo pull request com o token da conta Supabase no ambiente, e o
+  #    codigo do PR (scripts e steps) roda ali com esse token na mao — o
+  #    Environment `staging` nao tem protecao e a politica de branch quebrava o
+  #    job. Como nada aqui escreve, o ganho de tirar a credencial e maior que a
+  #    perda de detalhe: fica a comparacao local, que nao precisa de segredo.
+  #    O inventario remoto continua no job `apply`, atras do Environment
+  #    `Production` com revisor.
   # -------------------------------------------------------------------------
   plan:
     name: Plano contra staging
@@ -88,48 +97,15 @@ jobs:
     environment:
       name: staging
     env:
-      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Etapa 041: pull request de fork e pull request aberta por bot (dependabot)
-      # NAO recebem segredo nem variavel de Environment. O job existe, mas
-      # `secrets.SUPABASE_ACCESS_TOKEN` e `vars.SUPABASE_PROJECT_REF` vem
-      # vazios e o primeiro passo abaixo (`check-edge-fn-target.sh`, que recusa
-      # ref ausente) falhava — vermelho permanente em toda PR do dependabot,
-      # medido na PR #372. Sem credencial nao ha o que planejar contra staging:
-      # avisa e sai verde, em vez de fingir que achou um problema no codigo.
-      - name: Conferir se o Environment entregou credencial
-        id: cred
+      - name: Functions locais (o que esta PR publicaria)
         run: |
-          if [ -n "${SUPABASE_ACCESS_TOKEN:-}" ] && [ -n "${SUPABASE_PROJECT_REF:-}" ]; then
-            echo "tem=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "tem=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Plano contra staging pulado::sem SUPABASE_ACCESS_TOKEN/SUPABASE_PROJECT_REF do Environment staging (pull request de fork ou de bot nao recebe segredo de Environment). Nada foi planejado; isto nao avalia o codigo da PR."
-          fi
-
-      - if: steps.cred.outputs.tem == 'true'
-        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
-        with:
-          version: v3.1.0
-
-      - name: Guarda de ambiente (o ref precisa bater com o esperado)
-        if: steps.cred.outputs.tem == 'true'
-        run: bash scripts/check-edge-fn-target.sh
-
-      - name: Link no projeto alvo
-        if: steps.cred.outputs.tem == 'true'
-        run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
-
-      - name: Estado atual published vs local (read-only)
-        if: steps.cred.outputs.tem == 'true'
-        run: |
-          echo "► Functions publicadas em $SUPABASE_PROJECT_REF:"
-          supabase functions list
           echo "► Functions locais:"
           find supabase/functions -mindepth 1 -maxdepth 1 -type d ! -name _shared -printf '%f\n' | sort
+          echo "::notice title=Inventario remoto no apply::sem SUPABASE_ACCESS_TOKEN em pull request (etapa 041). A lista do que esta publicado em staging so e comparada no job apply, que roda em push na main com o Environment Production."
 
   # -------------------------------------------------------------------------
   # 3. Apply — só em push na main ou dispatch manual. Nunca em PR.

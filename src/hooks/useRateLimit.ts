@@ -96,6 +96,11 @@ export function useRateLimit(configOrKey: string | RateLimitConfig, maybeConfig?
    */
   const checkServerRateLimit = useCallback(async (identifier: string) => {
     try {
+      // Etapa 036: esta função NÃO exige credencial de serviço. O chamador é o
+      // próprio navegador, antes de existir sessão (login), então segredo aqui
+      // iria para o bundle público. O portão é o identificador composto
+      // (e-mail + IP do chamador) calculado no servidor e o teto de
+      // identificadores distintos por IP — ver `auth-rate-limit/index.ts`.
       const { data, error } = await supabase.functions.invoke("auth-rate-limit", {
         body: { identifier },
       });
