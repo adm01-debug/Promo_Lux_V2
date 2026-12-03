@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7923b0cac2a3edb5fb40506eb1c651be947317a6",
+  "sha": "811393820531ba72ac09e31730872de86cb719a4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-02 19:19 UTC",
+  "generated_at": "2026-12-03 15:15 UTC",
   "files_total": 1399,
   "code_files": 1183,
   "code_lines": 172171
  },
  "version": "1.3.2",
- "facts_hash": "3d59d9e0a89a0976",
+ "facts_hash": "f101009d1c73bd7c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -27,7 +27,7 @@
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "^5.108.2",
+    "version": "^5.108.4",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -42,7 +42,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.77.0",
+    "version": "^1.84.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -116249,10 +116249,20 @@
   }
  },
  "git": {
-  "sha": "7923b0cac2a3edb5fb40506eb1c651be947317a6",
+  "sha": "811393820531ba72ac09e31730872de86cb719a4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "8113938",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "chore(deps): bump do grupo producao-minor-patch (3 pacotes) (#410)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "7923b0c",
     "date": "2026-12-02",
@@ -116847,22 +116857,20 @@
      "src/components/lux/CompaniesView.tsx",
      "src/components/lux/__tests__/CompaniesView.colunas.test.tsx"
     ]
-   },
-   {
-    "sha": "b096fe4",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "perf(mapa): deixa de baixar raw_data e usa latitude/longitude da coleta (#350)",
-    "files": [
-     "src/components/lux/CompaniesMapView.tsx",
-     "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     13
+   ],
+   [
+    "package.json",
+    5
+   ],
+   [
+    "package-lock.json",
+    4
    ],
    [
     "AGENTS.md",
@@ -116874,10 +116882,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    4
-   ],
-   [
-    "package.json",
     4
    ],
    [
@@ -116906,10 +116910,6 @@
    ],
    [
     "src/integrations/supabase/withOrg.ts",
-    3
-   ],
-   [
-    "package-lock.json",
     3
    ],
    [

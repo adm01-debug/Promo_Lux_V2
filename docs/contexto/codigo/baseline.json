@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7923b0cac2a3edb5fb40506eb1c651be947317a6",
+  "commit": "811393820531ba72ac09e31730872de86cb719a4",
   "branch": "main",
-  "data_commit": "2026-12-02T16:13:44-03:00",
+  "data_commit": "2026-12-03T12:14:28-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "8113938",
+    "data": "2026-12-03",
+    "assunto": "chore(deps): bump do grupo producao-minor-patch (3 pacotes) (#410)"
+   },
    {
     "sha": "7923b0c",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "87001c2",
     "data": "2026-11-29",
     "assunto": "feat: valida empresa no servidor e normaliza CNPJ na API publica (etapas 118 e 119) (#312)"
-   },
-   {
-    "sha": "f9f6814",
-    "data": "2026-11-29",
-    "assunto": "fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)"
    }
   ],
-  "arquivos_mudados_7d": 534,
+  "arquivos_mudados_7d": 447,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "pasta": "scripts/automation.config.json",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 277
+    "commits": 278
    },
    {
     "autor": "dependabot[bot]",
