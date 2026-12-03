@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "485c2fd013926faf06fb2f0905b7643872c0d01e",
+  "sha": "e4bc1c1f4fb15483a729e6e108143b4ebbc23f7c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-03 18:38 UTC",
-  "files_total": 1407,
-  "code_files": 1185,
-  "code_lines": 172311
+  "generated_at": "2026-12-03 18:52 UTC",
+  "files_total": 1408,
+  "code_files": 1186,
+  "code_lines": 172364
  },
  "version": "1.3.2",
- "facts_hash": "4bae71416d2cac5e",
+ "facts_hash": "de09ea92014eb82c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 473,
-   ".sql": 356,
+   ".sql": 357,
    ".tsx": 317,
    ".mjs": 28,
    ".py": 7,
@@ -25324,6 +25324,7 @@
    "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
    "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
    "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql",
+   "supabase/migrations/20261202183000_remove_sql_arbitrario_restante.sql",
    "supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql",
    "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql",
    "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql",
@@ -37753,8 +37754,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 345,
-   "lines": 27546,
+   "files": 346,
+   "lines": 27599,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -80002,6 +80003,7 @@
    "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
    "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
    "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql",
+   "supabase/migrations/20261202183000_remove_sql_arbitrario_restante.sql",
    "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql",
    "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql"
   ],
@@ -116513,6 +116515,11 @@
    "lines": 44,
    "uses_service_role": true
   },
+  "supabase/migrations/20261202183000_remove_sql_arbitrario_restante.sql": {
+   "path": "supabase/migrations/20261202183000_remove_sql_arbitrario_restante.sql",
+   "lines": 53,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql": {
    "path": "supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql",
    "lines": 137,
@@ -116546,10 +116553,19 @@
   }
  },
  "git": {
-  "sha": "485c2fd013926faf06fb2f0905b7643872c0d01e",
+  "sha": "e4bc1c1f4fb15483a729e6e108143b4ebbc23f7c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e4bc1c1",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(banco): remove as funcoes de SQL arbitrario que sobraram apos exec_sql (#407)",
+    "files": [
+     "supabase/migrations/20261202183000_remove_sql_arbitrario_restante.sql"
+    ]
+   },
    {
     "sha": "485c2fd",
     "date": "2026-12-03",
@@ -117160,21 +117176,12 @@
      "e2e/mobile-screens.spec.ts",
      "src/pages/Index.tsx"
     ]
-   },
-   {
-    "sha": "5382c78",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: registra etapas 247 e 248 no progresso (#354)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    14
    ],
    [
     "docs/agentes/banco.md",

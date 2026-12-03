@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "485c2fd013926faf06fb2f0905b7643872c0d01e",
+  "commit": "e4bc1c1f4fb15483a729e6e108143b4ebbc23f7c",
   "branch": "main",
-  "data_commit": "2026-12-03T15:33:33-03:00",
+  "data_commit": "2026-12-03T15:50:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e4bc1c1",
+    "data": "2026-12-03",
+    "assunto": "fix(banco): remove as funcoes de SQL arbitrario que sobraram apos exec_sql (#407)"
+   },
    {
     "sha": "485c2fd",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "cd49d6f",
     "data": "2026-11-29",
     "assunto": "feat(lusha): grava e mostra o consumo de credito por organizacao (#276)"
-   },
-   {
-    "sha": "31c5acf",
-    "data": "2026-11-29",
-    "assunto": "feat: mostra quando o webhook parou de entregar e por que (etapa 267) (#334)"
    }
   ],
-  "arquivos_mudados_7d": 452,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 280
+    "commits": 281
    },
    {
     "autor": "dependabot[bot]",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1385,
+  "arquivos_total": 1386,
   "arquivos_codigo": 825,
   "linhas_codigo": 142205,
   "rotas": 12,
@@ -322,7 +322,7 @@
   "hooks": 100,
   "edge_functions": 63,
   "tabelas": 127,
-  "migrations": 345,
+  "migrations": 346,
   "cron_jobs": 50,
   "testes": 220,
   "workflows": 12,

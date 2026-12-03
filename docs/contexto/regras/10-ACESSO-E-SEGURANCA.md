@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `485c2fd013` · branch `main` · 2026-12-03 18:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e4bc1c1f4f` · branch `main` · 2026-12-03 18:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -154,7 +154,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 250 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 251 arquivo(s)
 
 - `e2e/dlq-web-smoke.spec.ts`
 - `e2e/instagram-dlq-replay.spec.ts`
@@ -306,7 +306,7 @@
 - `supabase/migrations/20260721160317_0ec1e345-b66a-44eb-aca3-e7a8fc7a931e.sql`
 - `supabase/migrations/20260721165045_6f6a09bf-e24c-45b7-934e-ea11eccdbb0a.sql`
 - `supabase/migrations/20260721173318_793c82ac-697e-441f-8ec6-774c564bcad5.sql`
-- … +100 (lista completa em `context.json`)
+- … +101 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
