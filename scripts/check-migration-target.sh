@@ -43,6 +43,14 @@ else
   MODO_DIRETO=0
 fi
 
+# PR sem segredo (fork, bot): nada foi entregue. O job `plan` de PR roda so em
+# modo informativo (STRICT=0) e nao escreve nada — ai a ausencia das variaveis
+# nao e erro, e sim "nada a validar". `apply`/`retire` nunca passam STRICT=0.
+if [ "${STRICT:-1}" = "0" ] && [ -z "$REF" ] && [ -z "${SUPABASE_DB_URL:-}" ]; then
+  echo "::notice title=Guarda de ambiente pulada::sem SUPABASE_PROJECT_REF nem SUPABASE_DB_URL (PR sem credencial). Nada foi tocado no banco."
+  exit 0
+fi
+
 if [ -z "$REF" ]; then
   fail "SUPABASE_PROJECT_REF não definido. Configure-o como variável do GitHub Environment alvo."
 fi

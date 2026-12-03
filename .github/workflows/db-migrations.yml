@@ -132,17 +132,13 @@ jobs:
     runs-on: ubuntu-latest
     needs: shadow
     if: github.event_name == 'pull_request'
-    # Environment `Production`, nao `staging`: e o unico que define
-    # SUPABASE_PROJECT_REF/EXPECTED_PROJECT_REF (o `staging` nunca teve a
-    # variavel e o job quebrava em "SUPABASE_PROJECT_REF nao definido" em todo
-    # PR). O `Production` exige reviewer, mas a regra so vale para o job
-    # `apply`, que recebe credencial de escrita; aqui nenhum segredo de escrita
-    # e entregue (etapa 041) e nada e gravado no banco.
-    environment:
-      name: Production
+    # Sem `environment:` de proposito. `staging` nao define
+    # SUPABASE_PROJECT_REF (o job quebrava em todo PR) e `Production` tem
+    # branch policy, que barra a branch do PR antes de qualquer step. Nenhuma
+    # credencial e usada aqui (etapa 041), entao o job so precisa que as
+    # guardas rodem em modo informativo.
     env:
-      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
-      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      STRICT: '0'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -153,16 +149,12 @@ jobs:
         # Informativo aqui: em PR o alvo e staging, que so recebe migration via
         # dispatch manual. Bloquear tornaria todo PR vermelho por um estado
         # legitimo. A assercao estrita roda no job `apply`, depois do push.
-        env:
-          STRICT: '0'
         run: bash scripts/check-migration-drift.sh
 
       - name: Guarda de schema (banco x replay das migrations)
         # Informativo em PR: o alvo deste job e o ambiente `staging`, que fica
         # atras da main de proposito (o diff lista o que ele ainda nao tem).
         # Aqui serve de smoke test do comando; a assercao estrita roda no `apply`.
-        env:
-          STRICT: '0'
         run: bash scripts/check-schema-replay-drift.sh
 
       - name: Dry-run (nada é aplicado aqui)

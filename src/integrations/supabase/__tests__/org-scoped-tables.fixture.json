@@ -19,6 +19,7 @@
     "campaign_replies",
     "campaign_warmup_state",
     "campaigns",
+    "client_error_reports",
     "companies",
     "company_reviews",
     "dashboard_layouts",
