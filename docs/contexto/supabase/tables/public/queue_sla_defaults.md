@@ -1,0 +1,98 @@
+# public.queue_sla_defaults
+
+| propriedade | valor |
+|---|---|
+| tipo | table |
+| owner | postgres |
+| RLS habilitado | sim |
+| RLS forçado (owner) | não |
+| policies | 4 |
+| realtime (publication) | não |
+| replica identity | default |
+| vem de extensão | não |
+
+
+## Colunas
+
+| # | coluna | tipo | nullable | default | identity/generated | comentário |
+|---|---|---|---|---|---|---|
+| 1 | `queue_kind` | `text` | não |  |  |  |
+| 2 | `sla_seconds` | `integer` | não |  |  |  |
+| 3 | `auto_tune` | `boolean` | não | `true` |  |  |
+| 4 | `source` | `text` | não | `'manual'::text` |  |  |
+| 5 | `last_applied_at` | `timestamp with time zone` | sim |  |  |  |
+| 6 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 7 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+
+
+## Constraints
+
+| nome | tipo | definição | on delete | on update | validada |
+|---|---|---|---|---|---|
+| queue_sla_defaults_pkey | PRIMARY KEY | `PRIMARY KEY (queue_kind)` |  |  | sim |
+| queue_sla_defaults_queue_kind_check | CHECK | `CHECK (queue_kind = ANY (ARRAY['scrape'::text, 'web'::text, 'instagram'::text]))` |  |  | sim |
+| queue_sla_defaults_sla_seconds_check | CHECK | `CHECK (sla_seconds >= 60 AND sla_seconds <= 3600)` |  |  | sim |
+| queue_sla_defaults_source_check | CHECK | `CHECK (source = ANY (ARRAY['manual'::text, 'recommendation'::text, 'seed'::text]))` |  |  | sim |
+
+
+## Índices
+
+| nome | método | colunas | único | válido | predicado | definição |
+|---|---|---|---|---|---|---|
+| queue_sla_defaults_pkey | btree | queue_kind | sim | sim |  | `CREATE UNIQUE INDEX queue_sla_defaults_pkey ON public.queue_sla_defaults USING btree (queue_kind)` |
+
+
+## Policies (RLS)
+
+### `queue_sla_defaults_admin_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_role(auth.uid(), 'admin'::app_role)` |
+| WITH CHECK |  |
+
+### `queue_sla_defaults_admin_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
+
+### `queue_sla_defaults_admin_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_role(auth.uid(), 'admin'::app_role)` |
+| WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
+
+### `queue_sla_defaults_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `true` |
+| WITH CHECK |  |
+
+
+## Triggers
+
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_log_queue_sla_change | AFTER | INSERT OR UPDATE | ROW | enabled | public.log_queue_sla_change |
+| update_queue_sla_defaults_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+
+
+## Grants
+
+_nenhum_

@@ -1,0 +1,135 @@
+# Tabelas
+
+Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, índices, RLS/policies, triggers, grants). Métricas de volume em `stats.md`.
+
+| tabela | tipo | RLS | policies | colunas | realtime | comentário |
+|---|---|---|---|---|---|---|
+| [_mcp_audit_test.t1](tables/mcp_audit_test/t1.md) | table | não | 0 | 4 | não |  |
+| [_v3_audit.main](tables/v3_audit/main.md) | table | não | 0 | 4 | não | It's the v3 audit table — safe to delete |
+| [public.account_deletion_requests](tables/public/account_deletion_requests.md) | table | sim | 2 | 12 | não | Etapa 152: pedido de eliminacao de conta aberto pelo proprio titular. Nao apaga dado nenhum; abre o prazo de 30 dias e espelha pedidos DSAR de erasure. |
+| [public.agent_chat_messages](tables/public/agent_chat_messages.md) | table | sim | 3 | 6 | não |  |
+| [public.api_keys](tables/public/api_keys.md) | table | sim | 5 | 12 | não |  |
+| [public.api_latency_alert_history](tables/public/api_latency_alert_history.md) | table | sim | 1 | 11 | não |  |
+| [public.api_latency_alert_settings](tables/public/api_latency_alert_settings.md) | table | sim | 4 | 7 | não |  |
+| [public.api_latency_snapshots](tables/public/api_latency_snapshots.md) | table | sim | 1 | 10 | não |  |
+| [public.api_org_rate_limits](tables/public/api_org_rate_limits.md) | table | sim | 1 | 6 | não |  |
+| [public.api_rate_limits](tables/public/api_rate_limits.md) | table | sim | 2 | 6 | não |  |
+| [public.api_request_logs](tables/public/api_request_logs.md) | table | sim | 2 | 15 | não |  |
+| [public.apollo_rate_state](tables/public/apollo_rate_state.md) | table | sim | 1 | 10 | não |  |
+| [public.apollo_search_cache](tables/public/apollo_search_cache.md) | table | sim | 1 | 8 | não |  |
+| [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 11 | não |  |
+| [public.auth_rate_limits](tables/public/auth_rate_limits.md) | table | sim | 2 | 7 | não |  |
+| [public.automation_alerts](tables/public/automation_alerts.md) | table | sim | 1 | 8 | não |  |
+| [public.automation_execution_logs](tables/public/automation_execution_logs.md) | table | sim | 3 | 25 | sim |  |
+| [public.automation_steps](tables/public/automation_steps.md) | table | sim | 4 | 13 | não |  |
+| [public.bulk_imports](tables/public/bulk_imports.md) | table | sim | 3 | 11 | não |  |
+| [public.campaign_events](tables/public/campaign_events.md) | table | sim | 1 | 10 | não |  |
+| [public.campaign_messages](tables/public/campaign_messages.md) | table | sim | 3 | 17 | não |  |
+| [public.campaign_recipients](tables/public/campaign_recipients.md) | table | sim | 4 | 26 | não |  |
+| [public.campaign_replies](tables/public/campaign_replies.md) | table | sim | 1 | 17 | não |  |
+| [public.campaign_warmup_state](tables/public/campaign_warmup_state.md) | table | sim | 2 | 8 | não |  |
+| [public.campaigns](tables/public/campaigns.md) | table | sim | 5 | 26 | não |  |
+| [public.changelog_entries](tables/public/changelog_entries.md) | table | sim | 2 | 8 | não |  |
+| [public.circuit_breaker_alert_history](tables/public/circuit_breaker_alert_history.md) | table | sim | 2 | 7 | não |  |
+| [public.circuit_breaker_alert_settings](tables/public/circuit_breaker_alert_settings.md) | table | sim | 2 | 7 | não |  |
+| [public.circuit_breaker_snapshots](tables/public/circuit_breaker_snapshots.md) | table | sim | 2 | 8 | não |  |
+| [public.circuit_breakers](tables/public/circuit_breakers.md) | table | sim | 1 | 8 | não |  |
+| [public.client_error_reports](tables/public/client_error_reports.md) | table | sim | 1 | 12 | não | Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role. |
+| [public.cnpj_enrich_cache](tables/public/cnpj_enrich_cache.md) | table | sim | 0 | 7 | não |  |
+| [public.cnpj_enrich_queue](tables/public/cnpj_enrich_queue.md) | table | sim | 2 | 12 | não |  |
+| [public.cnpj_enrich_rate_state](tables/public/cnpj_enrich_rate_state.md) | table | sim | 0 | 5 | não |  |
+| [public.companies](tables/public/companies.md) | table | sim | 5 | 48 | sim |  |
+| [public.company_reviews](tables/public/company_reviews.md) | table | sim | 4 | 12 | não |  |
+| [public.cron_http_archive](tables/public/cron_http_archive.md) | table | sim | 0 | 8 | não | Resposta HTTP das edge functions agendadas pelo cron, preservada por 7 dias. O pg_net mantem apenas ~6 h. |
+| [public.cron_job_esperado](tables/public/cron_job_esperado.md) | table | sim | 0 | 5 | não | Intervalo esperado de cada rotina agendada, para detectar job que parou de rodar (etapa 292). |
+| [public.dashboard_layouts](tables/public/dashboard_layouts.md) | table | sim | 5 | 7 | não |  |
+| [public.data_subject_requests](tables/public/data_subject_requests.md) | table | sim | 3 | 17 | não |  |
+| [public.db_health_snapshots](tables/public/db_health_snapshots.md) | table | sim | 1 | 13 | não |  |
+| [public.deal_activities](tables/public/deal_activities.md) | table | sim | 4 | 9 | não |  |
+| [public.deal_lost_reasons](tables/public/deal_lost_reasons.md) | table | sim | 4 | 9 | não | Catálogo de motivos de perda por organização (GAPS-ENTERPRISE:83). |
+| [public.deal_predictions](tables/public/deal_predictions.md) | table | sim | 5 | 12 | não |  |
+| [public.deal_stages](tables/public/deal_stages.md) | table | sim | 4 | 10 | não |  |
+| [public.deal_tasks](tables/public/deal_tasks.md) | table | sim | 4 | 14 | não |  |
+| [public.deals](tables/public/deals.md) | table | sim | 5 | 21 | não |  |
+| [public.dlq_alert_history](tables/public/dlq_alert_history.md) | table | sim | 1 | 8 | não |  |
+| [public.dlq_alert_settings](tables/public/dlq_alert_settings.md) | table | sim | 4 | 8 | não |  |
+| [public.dlq_health_snapshots](tables/public/dlq_health_snapshots.md) | table | sim | 1 | 8 | não |  |
+| [public.email_accounts](tables/public/email_accounts.md) | table | sim | 5 | 25 | não |  |
+| [public.email_suppressions](tables/public/email_suppressions.md) | table | sim | 4 | 10 | não |  |
+| [public.email_sync_log](tables/public/email_sync_log.md) | table | sim | 2 | 17 | não |  |
+| [public.email_templates](tables/public/email_templates.md) | table | sim | 5 | 17 | não |  |
+| [public.feature_flags](tables/public/feature_flags.md) | table | sim | 4 | 8 | não |  |
+| [public.health_checks](tables/public/health_checks.md) | table | sim | 0 | 6 | não | Historico de health check do sistema. Escrita: edge function health (service_role). Leitura: apenas usuario autenticado — o papel anon perdeu SELECT na etapa 285 (issue #402); a pagina publica /status usa get_public_status()/get_public_uptime(). |
+| [public.idempotency_keys](tables/public/idempotency_keys.md) | table | sim | 2 | 6 | não | Resposta guardada por (user_id, key) para reenvio de gravacao. Usada por public-api (etapa 165) e gmaps-proxy. Sem rotina de expurgo ativa: a funcao cleanup_old_idempotency_keys nao esta ligada a trigger nem a cron. |
+| [public.incidents](tables/public/incidents.md) | table | sim | 5 | 15 | não |  |
+| [public.instagram_scrape_dead_letter](tables/public/instagram_scrape_dead_letter.md) | table | sim | 1 | 12 | não |  |
+| [public.instagram_scrape_queue](tables/public/instagram_scrape_queue.md) | table | sim | 4 | 20 | não |  |
+| [public.instagram_scrape_results](tables/public/instagram_scrape_results.md) | table | sim | 1 | 10 | não |  |
+| [public.intent_signals](tables/public/intent_signals.md) | table | sim | 5 | 11 | não |  |
+| [public.ip_allowlist](tables/public/ip_allowlist.md) | table | sim | 1 | 7 | não |  |
+| [public.ipc_config](tables/public/ipc_config.md) | table | sim | 8 | 8 | não |  |
+| [public.job_exports](tables/public/job_exports.md) | table | sim | 1 | 8 | não |  |
+| [public.lead_scores](tables/public/lead_scores.md) | table | sim | 5 | 11 | não |  |
+| [public.lusha_contacts](tables/public/lusha_contacts.md) | table | sim | 5 | 55 | não |  |
+| [public.lusha_credit_usage_log](tables/public/lusha_credit_usage_log.md) | table | sim | 2 | 16 | não |  |
+| [public.lusha_dm_search_history](tables/public/lusha_dm_search_history.md) | table | sim | 1 | 12 | sim |  |
+| [public.lusha_search_sessions](tables/public/lusha_search_sessions.md) | table | sim | 5 | 29 | não |  |
+| [public.next_best_actions](tables/public/next_best_actions.md) | table | sim | 5 | 14 | não |  |
+| [public.notifications](tables/public/notifications.md) | table | sim | 5 | 9 | não |  |
+| [public.oauth_sandbox_snapshots](tables/public/oauth_sandbox_snapshots.md) | table | sim | 6 | 15 | não |  |
+| [public.oauth_state_nonces](tables/public/oauth_state_nonces.md) | table | sim | 0 | 7 | não | Etapa 164: nonce de uso unico do fluxo OAuth de e-mail (10 min). Apagado no callback; so service_role acessa. |
+| [public.oracle_rate_limits](tables/public/oracle_rate_limits.md) | table | sim | 2 | 7 | não |  |
+| [public.org_credit_budgets](tables/public/org_credit_budgets.md) | table | sim | 2 | 7 | não | Etapa 151: teto mensal de credito pago por organizacao e provedor. Sem linha = sem teto. |
+| [public.org_function_rate_limits](tables/public/org_function_rate_limits.md) | table | sim | 1 | 8 | não | Etapa 232: contador de requisicoes por (funcao, escopo, hora) das edge functions pagas. Escrito e lido so pela service_role. |
+| [public.org_integrations](tables/public/org_integrations.md) | table | sim | 1 | 8 | não | Integracoes externas por org (HubSpot, Salesforce, Slack, etc.) |
+| [public.org_proxies](tables/public/org_proxies.md) | table | sim | 4 | 10 | não |  |
+| [public.org_retry_policies](tables/public/org_retry_policies.md) | table | sim | 1 | 5 | não |  |
+| [public.org_scrape_rate_limits](tables/public/org_scrape_rate_limits.md) | table | sim | 2 | 6 | não |  |
+| [public.org_violation_alert_settings](tables/public/org_violation_alert_settings.md) | table | sim | 4 | 7 | não |  |
+| [public.org_violation_alerts](tables/public/org_violation_alerts.md) | table | sim | 1 | 11 | não |  |
+| [public.organization_invites](tables/public/organization_invites.md) | table | sim | 4 | 10 | não |  |
+| [public.organization_members](tables/public/organization_members.md) | table | sim | 4 | 8 | não |  |
+| [public.organizations](tables/public/organizations.md) | table | sim | 4 | 9 | não |  |
+| [public.partition_advisories](tables/public/partition_advisories.md) | table | sim | 2 | 13 | não |  |
+| [public.partition_policies](tables/public/partition_policies.md) | table | sim | 1 | 10 | não |  |
+| [public.pg_net_health_snapshots](tables/public/pg_net_health_snapshots.md) | table | sim | 1 | 9 | não |  |
+| [public.pii_redaction_rules](tables/public/pii_redaction_rules.md) | table | sim | 1 | 7 | não |  |
+| [public.places_api_usage](tables/public/places_api_usage.md) | table | sim | 1 | 10 | não |  |
+| [public.profiles](tables/public/profiles.md) | table | sim | 4 | 8 | não |  |
+| [public.qa_ingest_tokens](tables/public/qa_ingest_tokens.md) | table | sim | 0 | 7 | não | Tokens de ingestao do pipeline de QA (somente hash SHA-256). Sem policies de RLS: acesso exclusivo da edge function qa-ingest-run via service_role. |
+| [public.qa_reaper_runs](tables/public/qa_reaper_runs.md) | table | sim | 2 | 14 | não |  |
+| [public.qa_test_runs](tables/public/qa_test_runs.md) | table | sim | 2 | 15 | não |  |
+| [public.queue_sla_defaults](tables/public/queue_sla_defaults.md) | table | sim | 4 | 7 | não |  |
+| [public.queue_sla_history](tables/public/queue_sla_history.md) | table | sim | 1 | 7 | não |  |
+| [public.reaper_alert_history](tables/public/reaper_alert_history.md) | table | sim | 2 | 10 | não |  |
+| [public.reaper_alert_settings](tables/public/reaper_alert_settings.md) | table | sim | 3 | 9 | não |  |
+| [public.retry_policy_advisories](tables/public/retry_policy_advisories.md) | table | sim | 1 | 20 | não |  |
+| [public.robots_cache](tables/public/robots_cache.md) | table | sim | 1 | 5 | não |  |
+| [public.role_permissions](tables/public/role_permissions.md) | table | sim | 5 | 11 | não |  |
+| [public.sales_goals](tables/public/sales_goals.md) | table | sim | 4 | 11 | não | Metas e cotas por membro (GAPS-ENTERPRISE:147). |
+| [public.satisfaction_responses](tables/public/satisfaction_responses.md) | table | sim | 3 | 12 | não |  |
+| [public.satisfaction_surveys](tables/public/satisfaction_surveys.md) | table | sim | 4 | 10 | não | Pesquisas de NPS/CSAT por organizacao (GAPS-ENTERPRISE). |
+| [public.scheduled_report_runs](tables/public/scheduled_report_runs.md) | table | sim | 2 | 10 | não |  |
+| [public.scheduled_reports](tables/public/scheduled_reports.md) | table | sim | 4 | 16 | não |  |
+| [public.scrape_dead_letter](tables/public/scrape_dead_letter.md) | table | sim | 1 | 12 | sim |  |
+| [public.scrape_jobs](tables/public/scrape_jobs.md) | table | sim | 5 | 18 | sim |  |
+| [public.scrape_queue](tables/public/scrape_queue.md) | table | sim | 1 | 20 | sim |  |
+| [public.scrape_results](tables/public/scrape_results.md) | table | sim | 6 | 8 | não |  |
+| [public.scrape_worker_state](tables/public/scrape_worker_state.md) | table | sim | 1 | 6 | não |  |
+| [public.sla_alert_history](tables/public/sla_alert_history.md) | table | sim | 1 | 9 | não |  |
+| [public.sla_alert_settings](tables/public/sla_alert_settings.md) | table | sim | 4 | 8 | não |  |
+| [public.sla_autotune_runs](tables/public/sla_autotune_runs.md) | table | sim | 1 | 7 | não |  |
+| [public.sla_snapshots](tables/public/sla_snapshots.md) | table | sim | 1 | 13 | não |  |
+| [public.stakeholders](tables/public/stakeholders.md) | table | sim | 5 | 21 | não |  |
+| [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 3 | não |  |
+| [public.vault_cookie_alert_history](tables/public/vault_cookie_alert_history.md) | table | sim | 1 | 6 | não |  |
+| [public.vault_cookie_snapshots](tables/public/vault_cookie_snapshots.md) | table | sim | 1 | 9 | não |  |
+| [public.warmup_profiles](tables/public/warmup_profiles.md) | table | sim | 5 | 12 | não |  |
+| [public.web_scrape_dead_letter](tables/public/web_scrape_dead_letter.md) | table | sim | 1 | 13 | não |  |
+| [public.web_scrape_queue](tables/public/web_scrape_queue.md) | table | sim | 1 | 23 | não |  |
+| [public.web_scrape_results](tables/public/web_scrape_results.md) | table | sim | 1 | 20 | não |  |
+| [public.webhook_deliveries](tables/public/webhook_deliveries.md) | table | sim | 3 | 14 | não |  |
+| [public.webhooks](tables/public/webhooks.md) | table | sim | 5 | 14 | não |  |
+| [public.workflow_run_events](tables/public/workflow_run_events.md) | table | sim | 2 | 8 | não |  |
+| [public.workflow_runs](tables/public/workflow_runs.md) | table | sim | 6 | 15 | não |  |
+| [public.workflows](tables/public/workflows.md) | table | sim | 5 | 15 | não |  |

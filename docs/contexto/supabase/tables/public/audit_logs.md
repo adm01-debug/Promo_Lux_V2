@@ -1,0 +1,93 @@
+# public.audit_logs
+
+| propriedade | valor |
+|---|---|
+| tipo | table |
+| owner | postgres |
+| RLS habilitado | sim |
+| RLS forçado (owner) | não |
+| policies | 3 |
+| realtime (publication) | não |
+| replica identity | default |
+| vem de extensão | não |
+
+
+## Colunas
+
+| # | coluna | tipo | nullable | default | identity/generated | comentário |
+|---|---|---|---|---|---|---|
+| 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
+| 2 | `actor_id` | `uuid` | sim |  |  |  |
+| 3 | `table_name` | `text` | não |  |  |  |
+| 4 | `record_id` | `uuid` | não |  |  |  |
+| 5 | `action` | `audit_action` | não |  |  |  |
+| 6 | `old_data` | `jsonb` | sim |  |  |  |
+| 7 | `new_data` | `jsonb` | sim |  |  |  |
+| 8 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 9 | `organization_id` | `uuid` | sim |  |  |  |
+| 10 | `metadata` | `jsonb` | sim | `'{}'::jsonb` |  |  |
+| 11 | `trace_id` | `uuid` | sim |  |  |  |
+
+
+## Constraints
+
+| nome | tipo | definição | on delete | on update | validada |
+|---|---|---|---|---|---|
+| audit_logs_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT NOT VALID` | RESTRICT | NO ACTION | não |
+| audit_logs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+
+
+## Índices
+
+| nome | método | colunas | único | válido | predicado | definição |
+|---|---|---|---|---|---|---|
+| audit_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id)` |
+| idx_audit_actor | btree | actor_id, created_at | não | sim |  | `CREATE INDEX idx_audit_actor ON public.audit_logs USING btree (actor_id, created_at DESC)` |
+| idx_audit_created | btree | created_at | não | sim |  | `CREATE INDEX idx_audit_created ON public.audit_logs USING btree (created_at DESC)` |
+| idx_audit_logs_created_brin | brin | created_at | não | sim |  | `CREATE INDEX idx_audit_logs_created_brin ON public.audit_logs USING brin (created_at) WITH (pages_per_range='32')` |
+| idx_audit_logs_org_created | btree | organization_id, created_at | não | sim |  | `CREATE INDEX idx_audit_logs_org_created ON public.audit_logs USING btree (organization_id, created_at DESC)` |
+| idx_audit_org_violations | btree | organization_id, created_at | não | sim | `(table_name = '__org_violation'::text)` | `CREATE INDEX idx_audit_org_violations ON public.audit_logs USING btree (organization_id, created_at DESC) WHERE (table_name = '__org_violation'::text)` |
+| idx_audit_record | btree | table_name, record_id, created_at | não | sim |  | `CREATE INDEX idx_audit_record ON public.audit_logs USING btree (table_name, record_id, created_at DESC)` |
+
+
+## Policies (RLS)
+
+### `Actor view own orgless audit logs`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((organization_id IS NULL) AND (actor_id = auth.uid()))` |
+| WITH CHECK |  |
+
+### `Admins view org audit logs`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |
+| WITH CHECK |  |
+
+### `Service can manage audit logs`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | service_role |
+| USING | `true` |
+| WITH CHECK | `true` |
+
+
+## Triggers
+
+_nenhum_
+
+
+## Grants
+
+_nenhum_

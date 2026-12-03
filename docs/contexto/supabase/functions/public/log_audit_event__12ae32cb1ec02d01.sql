@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION public.log_audit_event()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$ DECLARE v_actor uuid := auth.uid(); v_record_id uuid; v_action public.audit_action; v_old jsonb; v_new jsonb; v_org uuid; BEGIN IF TG_OP = 'INSERT' THEN v_action := 'create'; v_record_id := NEW.id; v_old := NULL; v_new := to_jsonb(NEW); BEGIN v_org := (to_jsonb(NEW)->>'organization_id')::uuid; EXCEPTION WHEN OTHERS THEN v_org := NULL; END; ELSIF TG_OP = 'UPDATE' THEN v_action := 'update'; v_record_id := NEW.id; v_old := to_jsonb(OLD); v_new := to_jsonb(NEW); IF v_old = v_new THEN RETURN NEW; END IF; BEGIN v_org := (to_jsonb(NEW)->>'organization_id')::uuid; EXCEPTION WHEN OTHERS THEN v_org := NULL; END; ELSIF TG_OP = 'DELETE' THEN v_action := 'delete'; v_record_id := OLD.id; v_old := to_jsonb(OLD); v_new := NULL; BEGIN v_org := (to_jsonb(OLD)->>'organization_id')::uuid; EXCEPTION WHEN OTHERS THEN v_org := NULL; END; END IF; INSERT INTO public.audit_logs (actor_id, table_name, record_id, action, old_data, new_data, organization_id) VALUES (COALESCE(v_actor, CASE WHEN TG_OP='DELETE' THEN OLD.user_id ELSE NEW.user_id END), TG_TABLE_NAME, v_record_id, v_action, v_old, v_new, v_org); RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END; END $function$

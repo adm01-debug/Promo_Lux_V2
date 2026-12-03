@@ -1,0 +1,72 @@
+# public.client_error_reports
+
+> Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role.
+
+| propriedade | valor |
+|---|---|
+| tipo | table |
+| owner | postgres |
+| RLS habilitado | sim |
+| RLS forçado (owner) | não |
+| policies | 1 |
+| realtime (publication) | não |
+| replica identity | default |
+| vem de extensão | não |
+
+
+## Colunas
+
+| # | coluna | tipo | nullable | default | identity/generated | comentário |
+|---|---|---|---|---|---|---|
+| 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
+| 2 | `message` | `text` | não |  |  |  |
+| 3 | `stack` | `text` | sim |  |  |  |
+| 4 | `origem` | `text` | não |  |  |  |
+| 5 | `url` | `text` | sim |  |  |  |
+| 6 | `user_agent` | `text` | sim |  |  |  |
+| 7 | `organization_id` | `uuid` | sim |  |  |  |
+| 8 | `actor_id` | `uuid` | sim |  |  |  |
+| 9 | `ip` | `text` | sim |  |  |  |
+| 10 | `fingerprint` | `text` | sim |  |  |  |
+| 11 | `ocorrido_em` | `timestamp with time zone` | não | `now()` |  |  |
+| 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+
+
+## Constraints
+
+| nome | tipo | definição | on delete | on update | validada |
+|---|---|---|---|---|---|
+| client_error_reports_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['error'::text, 'unhandledrejection'::text, 'react'::text]))` |  |  | sim |
+| client_error_reports_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+
+
+## Índices
+
+| nome | método | colunas | único | válido | predicado | definição |
+|---|---|---|---|---|---|---|
+| client_error_reports_fingerprint_idx | btree | fingerprint, ocorrido_em | não | sim |  | `CREATE INDEX client_error_reports_fingerprint_idx ON public.client_error_reports USING btree (fingerprint, ocorrido_em DESC)` |
+| client_error_reports_ocorrido_em_idx | btree | ocorrido_em | não | sim |  | `CREATE INDEX client_error_reports_ocorrido_em_idx ON public.client_error_reports USING btree (ocorrido_em DESC)` |
+| client_error_reports_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX client_error_reports_pkey ON public.client_error_reports USING btree (id)` |
+
+
+## Policies (RLS)
+
+### `Servico interno apenas`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | service_role |
+| USING | `true` |
+| WITH CHECK | `true` |
+
+
+## Triggers
+
+_nenhum_
+
+
+## Grants
+
+_nenhum_
