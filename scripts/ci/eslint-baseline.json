@@ -9,28 +9,12 @@
       "sha256": "84c4001a3902db284ebf2aeee0f6be7c4bb0e2cbd02bfafe1acea4f3c3f62514"
     },
     {
-      "path": "src/App.tsx",
-      "sha256": "856c796edc47e374db6cca314e14c41299e083591f1af0ce373a867eb1d9fa80"
-    },
-    {
-      "path": "src/components/lux/monitoring/SourceComparisonReport.tsx",
-      "sha256": "ca7b349b56669c88cb17776bf07b7f083323aba8e3fed478860e0a23d4331af9"
-    },
-    {
       "path": "supabase/functions/_shared/hiker-client.ts",
-      "sha256": "1d3714c5617be31b8ce0789e387c2a506fadf3d7e81603754e65e76de0318bc8"
-    },
-    {
-      "path": "supabase/functions/instagram-enqueue/index.ts",
-      "sha256": "d119641c4eea1bc9ba6efa7a8a5dcf09050acce719b33da2aa947dd569228c9b"
+      "sha256": "c2b2649f4fc2f1a588e8592d4720577ba2bd4d395f1387b9492fee90cf1b38ff"
     },
     {
       "path": "supabase/functions/instagram-worker/index.ts",
-      "sha256": "3fc61efd8075a34042001d1d644c852279c787593a1d891b1f9a8ff0dc22855d"
-    },
-    {
-      "path": "supabase/functions/latency-alerts/index.ts",
-      "sha256": "5b616f1b679968f81484affd715ed0916479f6fb43597d8998e2611b4d7a8b9b"
+      "sha256": "6dd64f8ba7a0b6ec440ed720b3a4d77a4295466e70dcb37cc0467ef1ef17514f"
     }
   ],
   "issues": [
@@ -63,66 +47,10 @@
       "contextHash": "91a9d7b86b00224fc647f6fe984d5c828ae492b3d48389c80d32234bde4729f5"
     },
     {
-      "file": "src/App.tsx",
-      "line": 91,
-      "column": 17,
-      "endLine": 91,
-      "endColumn": 29,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "272ec0bcdcce6bc684d4df86bd9cb9c2248c8173c67b7b26ad7073dbacf59bf7",
-      "lineHash": "d8b81dcdeed842bb54092a8b2dea90d510f42316cd8fe2a97bcc10f3fc2636c8",
-      "contextHash": "fa54eeb86a6f467d9f89493e7547d6a2bb2f27f2256fac99832151df8b656e81"
-    },
-    {
-      "file": "src/components/lux/monitoring/SourceComparisonReport.tsx",
-      "line": 68,
-      "column": 9,
-      "endLine": 68,
-      "endColumn": 26,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'rows' logical expression could make the dependencies of useMemo Hook (at line 69) change on every render. To fix this, wrap the initialization of 'rows' in its own useMemo() Hook.",
-      "spanHash": "25a7616deca7e8f08d65b34e41a6737678d4676317dfee02360ba5d2d83b9519",
-      "lineHash": "884f6965055d48455b42d20a0c0d09507691120718ca5a0f4475b63f5fd25f68",
-      "contextHash": "53d713123d21e23a8a2720604390978ebacfb6c7225abc078b360f2f54ec37e1"
-    },
-    {
-      "file": "src/components/lux/monitoring/SourceComparisonReport.tsx",
-      "line": 68,
-      "column": 9,
-      "endLine": 68,
-      "endColumn": 26,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'rows' logical expression could make the dependencies of useMemo Hook (at line 70) change on every render. To fix this, wrap the initialization of 'rows' in its own useMemo() Hook.",
-      "spanHash": "25a7616deca7e8f08d65b34e41a6737678d4676317dfee02360ba5d2d83b9519",
-      "lineHash": "884f6965055d48455b42d20a0c0d09507691120718ca5a0f4475b63f5fd25f68",
-      "contextHash": "53d713123d21e23a8a2720604390978ebacfb6c7225abc078b360f2f54ec37e1"
-    },
-    {
-      "file": "src/components/lux/monitoring/SourceComparisonReport.tsx",
-      "line": 68,
-      "column": 9,
-      "endLine": 68,
-      "endColumn": 26,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'rows' logical expression could make the dependencies of useMemo Hook (at line 72) change on every render. To fix this, wrap the initialization of 'rows' in its own useMemo() Hook.",
-      "spanHash": "25a7616deca7e8f08d65b34e41a6737678d4676317dfee02360ba5d2d83b9519",
-      "lineHash": "884f6965055d48455b42d20a0c0d09507691120718ca5a0f4475b63f5fd25f68",
-      "contextHash": "53d713123d21e23a8a2720604390978ebacfb6c7225abc078b360f2f54ec37e1"
-    },
-    {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 251,
+      "line": 298,
       "column": 39,
-      "endLine": 251,
+      "endLine": 298,
       "endColumn": 42,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -134,9 +62,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 254,
+      "line": 301,
       "column": 49,
-      "endLine": 254,
+      "endLine": 301,
       "endColumn": 52,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -148,9 +76,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 255,
+      "line": 302,
       "column": 51,
-      "endLine": 255,
+      "endLine": 302,
       "endColumn": 54,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -162,9 +90,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 256,
+      "line": 303,
       "column": 55,
-      "endLine": 256,
+      "endLine": 303,
       "endColumn": 58,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -176,9 +104,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 257,
+      "line": 304,
       "column": 41,
-      "endLine": 257,
+      "endLine": 304,
       "endColumn": 44,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -190,9 +118,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 261,
+      "line": 308,
       "column": 41,
-      "endLine": 261,
+      "endLine": 308,
       "endColumn": 44,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -204,9 +132,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 264,
+      "line": 311,
       "column": 55,
-      "endLine": 264,
+      "endLine": 311,
       "endColumn": 58,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -218,9 +146,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 265,
+      "line": 312,
       "column": 49,
-      "endLine": 265,
+      "endLine": 312,
       "endColumn": 52,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -232,9 +160,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 266,
+      "line": 313,
       "column": 41,
-      "endLine": 266,
+      "endLine": 313,
       "endColumn": 44,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -246,9 +174,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 342,
+      "line": 389,
       "column": 43,
-      "endLine": 342,
+      "endLine": 389,
       "endColumn": 46,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -260,9 +188,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 343,
+      "line": 390,
       "column": 45,
-      "endLine": 343,
+      "endLine": 390,
       "endColumn": 48,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -274,9 +202,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 367,
+      "line": 414,
       "column": 27,
-      "endLine": 367,
+      "endLine": 414,
       "endColumn": 30,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -288,9 +216,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 383,
+      "line": 430,
       "column": 43,
-      "endLine": 383,
+      "endLine": 430,
       "endColumn": 46,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -302,9 +230,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 455,
+      "line": 502,
       "column": 43,
-      "endLine": 455,
+      "endLine": 502,
       "endColumn": 46,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -316,9 +244,9 @@
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",
-      "line": 466,
+      "line": 513,
       "column": 43,
-      "endLine": 466,
+      "endLine": 513,
       "endColumn": 46,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -329,38 +257,10 @@
       "contextHash": "3225bbf673804e3a262f9015a216296d6f8eedc93a35f0ac3505879001865001"
     },
     {
-      "file": "supabase/functions/instagram-enqueue/index.ts",
-      "line": 51,
-      "column": 13,
-      "endLine": 51,
-      "endColumn": 16,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "7b9c51c07899d7b1c323d34b26c5eb90a66dded4f1164a1adc6a2ff08878a7bd",
-      "contextHash": "e75e4c2eaf0678d7a52561f854a66086add916020014f0600abba4fcfca44cca"
-    },
-    {
-      "file": "supabase/functions/instagram-enqueue/index.ts",
-      "line": 60,
-      "column": 57,
-      "endLine": 60,
-      "endColumn": 60,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "9cbbc40d795e0d5ebd33d6f84bbc4e08bf59b8f1a4da1f1b06c4812a195b0a45",
-      "contextHash": "580fcdf55bc81ca391fb08e88419713f07ecb5c0dcc87530289ff95fb588e8e6"
-    },
-    {
       "file": "supabase/functions/instagram-worker/index.ts",
-      "line": 37,
+      "line": 38,
       "column": 11,
-      "endLine": 37,
+      "endLine": 38,
       "endColumn": 14,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -372,9 +272,9 @@
     },
     {
       "file": "supabase/functions/instagram-worker/index.ts",
-      "line": 74,
+      "line": 80,
       "column": 18,
-      "endLine": 74,
+      "endLine": 80,
       "endColumn": 21,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -383,20 +283,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "5e14114e5a5afaffb5ab958dbff2e8df266ad3fdaae78031836844c638c8af90",
       "contextHash": "bf747072fb6bae68e030c891649d377532504af3d88cba3211ca46c1e78b3944"
-    },
-    {
-      "file": "supabase/functions/latency-alerts/index.ts",
-      "line": 40,
-      "column": 44,
-      "endLine": 40,
-      "endColumn": 47,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "c3e361585e66bbb84970c09b9b2324ec33c2d0679995786dcb59a2ac5658cb9c",
-      "contextHash": "89a4ca435f47a654b04e0be66eefa0b38ca20f903b9cf9196992f5c508ff1efa"
     }
   ]
 }
