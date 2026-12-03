@@ -6,12 +6,10 @@ set -euo pipefail
 
 DB_URL="${SUPABASE_DB_URL:-${DATABASE_URL:-}}"
 
-if [[ -z "$DB_URL" ]]; then
-  echo "::warning::SUPABASE_DB_URL (ou DATABASE_URL) não configurada — guard de queue_kind ignorado."
-  exit 0
-fi
-
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/_db-guard.sh
+source "$SCRIPT_DIR/_db-guard.sh"
+require_db_url "$DB_URL" "guard de queue_kind"
 
 echo "▶ Verificando cobertura de queue_kind (últimas 24h)…"
 psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$SCRIPT_DIR/sql/check-queue-kind-coverage.sql"
