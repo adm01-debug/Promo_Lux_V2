@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d6e10e72d8149da9d0b3b82b1a6c2b4590193f6b` (2026-12-03T16:08:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `33af5ad2a2aa1c0e98da823b5b2375e36b92d1b4` (2026-12-03T16:18:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -267,7 +267,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9020 nós · 19365 arestas · 837 comunidades · grafo do commit `d6e10e72`
+- 9020 nós · 19365 arestas · 837 comunidades · grafo do commit `33af5ad2`
 - comunidades maiores: Monitoring.tsx (201), lucide-react (196), cn (170), react (113), snapshot.py (101), OrgViolationsView.tsx (88), gerar.mjs (79), generate.py (73), withOrg.ts (72), use-toast.ts (72), StakeholderFinderView.tsx (70), isCronAuthorized (67)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -283,9 +283,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/GAPS-ENTERPRISE.md (12)
 - supabase/functions/public-api/index.ts (12)
 - .github/workflows/ci.yml (11)
+- .github/workflows/db-migrations.yml (11)
 - src/pages/Monitoring.tsx (11)
 - supabase/functions/gmaps-proxy/index.ts (11)
-- .github/workflows/db-migrations.yml (10)
 - src/integrations/supabase/withOrg.ts (10)
 - supabase/functions/campaign-dispatch/index.ts (9)
 
@@ -393,6 +393,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-03 `33af5ad` chore(ci): bump the acoes group across 1 directory with 3 updates (#371)
 - 2026-12-03 `d6e10e7` chore(deps)(deps): bump the producao-minor-patch group across 1 directory with 5 updates (#412)
 - 2026-12-03 `e4bc1c1` fix(banco): remove as funcoes de SQL arbitrario que sobraram apos exec_sql (#407)
 - 2026-12-03 `485c2fd` fix(banco): desbloqueia PRs incorporando etapas 147/148/243-245/250/299 e o ledger unificado (#415)
@@ -407,7 +408,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `33dcff6` fix(seguranca): tira do papel anon a leitura de health_checks e a rpc dlq_health_metrics (#403)
 - 2026-12-02 `8f2268b` fix(ci): roda o job e2e no Node 22 para a suite de garantias de acesso funcionar (#400)
 - 2026-12-02 `e36d154` docs(qa): reabre a etapa 041 e registra o achado do guarda de staging (#399)
-- 2026-12-02 `9d4cc5b` docs(qa): consolida o ledger — 286 de 300 etapas, e cria a linha da etapa 110 (#397)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

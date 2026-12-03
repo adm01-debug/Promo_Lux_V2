@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d6e10e72d8149da9d0b3b82b1a6c2b4590193f6b",
+  "sha": "33af5ad2a2aa1c0e98da823b5b2375e36b92d1b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-03 19:08 UTC",
+  "generated_at": "2026-12-03 19:19 UTC",
   "files_total": 1408,
   "code_files": 1186,
   "code_lines": 172364
@@ -116553,10 +116553,24 @@
   }
  },
  "git": {
-  "sha": "d6e10e72d8149da9d0b3b82b1a6c2b4590193f6b",
+  "sha": "33af5ad2a2aa1c0e98da823b5b2375e36b92d1b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "33af5ad",
+    "date": "2026-12-03",
+    "author": "dependabot[bot]",
+    "subject": "chore(ci): bump the acoes group across 1 directory with 3 updates (#371)",
+    "files": [
+     ".github/workflows/db-migrations.yml",
+     ".github/workflows/dependency-review.yml",
+     ".github/workflows/edge-functions-deploy.yml",
+     ".github/workflows/edge-tests-daily.yml",
+     ".github/workflows/functions-retirement.yml",
+     ".github/workflows/production-smoke.yml"
+    ]
+   },
    {
     "sha": "d6e10e7",
     "date": "2026-12-03",
@@ -117164,23 +117178,12 @@
      "supabase/functions/_shared/company-validation.ts",
      "supabase/functions/public-api/index.ts"
     ]
-   },
-   {
-    "sha": "f9f6814",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: acoes da linha de empresa com o mesmo rotulo no celular e no computador (#355)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/__tests__/CompanyTableRow.test.tsx",
-     "src/components/lux/companies/CompanyTableRow.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    12
    ],
    [
     "package.json",
@@ -117207,6 +117210,14 @@
     4
    ],
    [
+    ".github/workflows/edge-functions-deploy.yml",
+    3
+   ],
+   [
+    ".github/workflows/production-smoke.yml",
+    3
+   ],
+   [
     "supabase/functions/gmaps-places-search/index.ts",
     3
    ],
@@ -117231,31 +117242,23 @@
     3
    ],
    [
+    ".github/workflows/db-migrations.yml",
+    2
+   ],
+   [
+    ".github/workflows/dependency-review.yml",
+    2
+   ],
+   [
+    ".github/workflows/edge-tests-daily.yml",
+    2
+   ],
+   [
     "inventario/estado/crons.json",
     2
    ],
    [
     "scripts/sql/security-definer-allowlist.txt",
-    2
-   ],
-   [
-    ".github/workflows/edge-functions-deploy.yml",
-    2
-   ],
-   [
-    ".github/workflows/production-smoke.yml",
-    2
-   ],
-   [
-    "bun.lock",
-    2
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    2
-   ],
-   [
-    "supabase/functions/_shared/apify-gateway.ts",
     2
    ]
   ]
