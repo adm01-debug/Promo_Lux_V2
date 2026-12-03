@@ -20,7 +20,12 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 20
+          # 22.19+: o jsdom 31 (bump de devDeps) instala undici 8, que declara
+          # engines.node >=22.19.0. Em Node 20 o worker do vitest nao sobe
+          # ("Cannot read properties of undefined (reading 'bind')" em
+          # undici/lib/interceptor/decompress.js) e o quality-gate reprova em
+          # Unit & Integration Tests. A suite completa passa em Node 24 local.
+          node-version: 22
           cache: 'npm'
 
       - name: Install dependencies
