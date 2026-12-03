@@ -24,6 +24,9 @@ function corsFor(req: Request) {
 
 const MAX_ATTEMPTS = 5;
 const WINDOW_MINUTES = 15;
+// Etapa 036: quantos e-mails distintos um mesmo IP pode sondar dentro da janela
+// antes de o próprio IP ser tratado como bloqueado.
+const MAX_DISTINCT_PER_IP = 10;
 const MAX_IDENTIFIER_LEN = 254; // limite de email por RFC 5321
 
 serve(async (req) => {
@@ -81,6 +84,30 @@ serve(async (req) => {
       alreadyLocked?: boolean;
       remainingSec?: number;
     };
+
+    // Etapa 036 — teto de identificadores distintos por IP.
+    //
+    // O chamador é o navegador (`src/hooks/useRateLimit.ts:99`), dentro do
+    // login, antes de existir sessão: exigir credencial de serviço quebraria o
+    // login, e embutir o segredo no bundle público é a armadilha que o plano
+    // manda evitar. O que dá para garantir é o custo do abuso: sem este teto,
+    // um único IP que troque de e-mail a cada requisição cria uma linha nova em
+    // `auth_rate_limits` por tentativa (inchaço da tabela e escrita paga sem
+    // limite). Com ele, um IP só alcança MAX_DISTINCT_PER_IP identificadores
+    // dentro da janela; o excedente recebe o MESMO bloqueio de conta que o teto
+    // por identificador já devolve — sem revelar se o e-mail existe.
+    if (!result.alreadyLocked) {
+      const { data: distinct, error: distinctError } = await supabaseAdmin.rpc(
+        "check_auth_rate_limit_distinct_ips",
+        { p_identifier: identifier, p_caller_ip: callerIp, p_max_identifiers: MAX_DISTINCT_PER_IP },
+      );
+      if (!distinctError && (distinct as { exceeded?: boolean } | null)?.exceeded) {
+        return new Response(
+          JSON.stringify({ locked: true, remainingSec: WINDOW_MINUTES * 60 }),
+          { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+    }
 
     // Bloqueio que ja valia antes desta chamada mantem o 429 historico. Quem
     // atinge o teto agora segue recebendo 200 com locked=true, que e o unico
