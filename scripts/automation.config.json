@@ -246,6 +246,15 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "helper-db-guard",
+      "kind": "helper",
+      "files": ["scripts/_db-guard.sh"],
+      "manual": ["bash", "scripts/_db-guard.sh"],
+      "triggers": ["manual"],
+      "callers": ["scripts/check-anon-grants-view.sh"],
+      "reason": "Etapa 001: helper carregado por source nos cinco guardas do job db-guards (.github/workflows/ci.yml) para falhar o build quando SUPABASE_DB_URL nao existe com CI/GITHUB_ACTIONS definida. O caller listado e o guard que o carrega; os outros quatro (check-audit-triggers, check-function-grants, check-queue-kind-coverage, check-security-definer) usam o mesmo source."
+    },
+    {
       "id": "legacy-check-encoding-253",
       "kind": "legacy",
       "files": ["scripts/check-encoding.sh"],

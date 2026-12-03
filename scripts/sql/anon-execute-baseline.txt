@@ -1,0 +1,55 @@
+# Baseline de EXECUTE do papel 'anon' em funcoes do schema public
+#
+# Medido no projeto de producao pttzwlbidamibjssqiqb em 2026-12-03 via
+#   SELECT proname FROM pg_proc ... WHERE has_function_privilege('anon', oid, 'EXECUTE')
+# 29 nomes. ATENCAO: numero anterior no cabecalho da PR 228 dizia 64 de 207 e o
+# de docs/agentes/github-ci.md dizia 43 SECURITY DEFINER (dos quais 14 e o numero
+# correto) -- os dois vinham de medicoes de 2026-11-25 sobre um banco que mudou;
+# esta lista e a medicao de 2026-12-03 e e a que vale.
+#
+# Por que existe: o PostgreSQL concede EXECUTE a PUBLIC em toda funcao nova, e
+# 'anon' herda esse grant. Parte desta lista e padrao de gatilho/funcao de
+# dominio que roda como dono da linha (nao e chamada sem login) e parte e
+# endpoint publico por desenho (API publica com anon key, pesquisa por token).
+# A exposicao a anon das SECURITY DEFINER tem guarda propria em
+# scripts/check-security-definer.sh + security-definer-allowlist.txt.
+#
+# Contrato do guard scripts/check-function-grants.sh:
+#   * funcao public executavel por anon FORA desta lista  -> FALHA (exposicao nova);
+#   * funcao desta lista que deixou de ser executavel     -> FALHA (linha zumbi:
+#     remova a linha junto com o REVOKE, para o baseline nao mentir);
+#   * funcao nova que nasce executavel por anon            -> FALHA (por design).
+#
+# Reduzir esta lista e endurecimento de grants em producao (DDL) e passa por
+# REVOKE EXECUTE + ajuste da linha aqui, com o chamador migrado antes. Nunca
+# edite esta lista a mao sem o REVOKE/GRANT correspondente na mesma migration.
+
+circuit_breaker_settings_touch
+enforce_incident_public_admin
+enforce_soft_delete_admin_only
+handle_new_organization
+handle_new_user
+herda_soft_delete_da_empresa
+increment_version
+ipc_config_unico_ativo
+log_audit_event
+log_audit_event_safe
+log_deal_stage_change
+log_queue_sla_change
+normalize_suppression_email
+notify_on_enrichment
+notify_on_workflow_complete
+prevent_user_id_change
+propaga_soft_delete_stakeholders
+require_lost_reason_on_loss
+scrape_jobs_set_config_hash
+set_deal_closed_at
+set_deal_closed_at_insert
+sync_suppression_from_recipient
+update_automation_steps_updated_at
+update_updated_at_column
+validate_api_latency_alert_settings
+validate_company_rating
+validate_deal_stage_transition
+validate_dlq_alert_settings
+validate_ipc_score

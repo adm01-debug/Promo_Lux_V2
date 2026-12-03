@@ -1,7 +1,7 @@
 {
   "gerado_por": "scripts/inventario/gerar-crons.mjs",
-  "migrations_lidas": 305,
-  "total_ativos": 46,
+  "migrations_lidas": 344,
+  "total_ativos": 48,
   "edges_alvo_sem_pasta_no_repo": [],
   "ativos": [
     {
@@ -251,6 +251,18 @@
       "migration": "20261124010000_cron_snapshot_org_guard.sql"
     },
     {
+      "nome": "prune-circuit-breaker-snapshots-daily",
+      "expressao": "12 3 * * *",
+      "alvo": {
+        "tipo": "funcao_sql",
+        "nome": "prune_circuit_breaker_snapshots",
+        "funcoes": [
+          "prune_circuit_breaker_snapshots"
+        ]
+      },
+      "migration": "20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql"
+    },
+    {
       "nome": "prune-cron-job-run-details-daily",
       "expressao": "41 3 * * *",
       "alvo": {
@@ -261,6 +273,18 @@
         ]
       },
       "migration": "20261121210000_retencao_cron_runs_e_qa_reaper.sql"
+    },
+    {
+      "nome": "prune-db-health-snapshots-daily",
+      "expressao": "10 3 * * *",
+      "alvo": {
+        "tipo": "funcao_sql",
+        "nome": "prune_db_health_snapshots",
+        "funcoes": [
+          "prune_db_health_snapshots"
+        ]
+      },
+      "migration": "20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql"
     },
     {
       "nome": "prune-dlq-health-snapshots-daily",

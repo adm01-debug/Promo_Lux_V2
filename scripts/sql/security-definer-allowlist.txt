@@ -1,52 +1,37 @@
-# Canonical allowlist of SECURITY DEFINER functions in public schema
-# with EXECUTE granted to anon/authenticated. See docs/adr/009-security-baseline.md
-# and docs/adr/017-round23-linter-diagnosis.md for the classification per group.
+# Allowlist das funcoes SECURITY DEFINER do schema public executaveis por 'anon'
+# (EXECUTE concedido a PUBLIC ou explicitamente a anon -- execucao SEM LOGIN).
 #
-# CI enforcement: scripts/check-security-definer.sh fails the build when the
-# live database exposes a function outside this list, OR when this list
-# contains an entry no longer exposed (drift in either direction).
+# Contrato: scripts/check-security-definer.sh (consulta direta em pg_proc) e
+# scripts/check-anon-grants-view.sh (a view public.v_sec_definer_anon_grants)
+# comparam a exposicao real com esta lista nos DOIS sentidos: exposicao nova
+# fora daqui falha o build, e nome aqui que nao esta mais exposto tambem
+# (allowlist zumbi esconderia regressao futura).
 #
-# Format: one function name per line, comments start with '#'.
+# MEDICAO: projeto de producao pttzwlbidamibjssqiqb em 2026-12-03 --
+# 207 SECURITY DEFINER em public, 14 executaveis por anon. Numeros antigos
+# (43 em 2026-11-25) estao defasados: endurecimentos posteriores revogaram
+# EXECUTE de anon das RPCs de painel. Esta lista e a medicao atual.
+#
+# Os nomes abaixo sao funcoes de GATILHO (chamadas pelo PostgreSQL como dono
+# da linha, nunca por chamada HTTP) ou de propagacao interna. Conferir um deles
+# sem saber que e gatilho gera alarme falso -- e a razao de este cabecalho
+# existir. As RLS de negocio continuam validando o chamador por dentro
+# (has_role/has_org_role).
 
-# --- Group A: RLS helpers (would cause recursive RLS if INVOKER) ------------
-has_role
-has_org_role
-has_permission
-is_org_member
-default_org_for_current_user
+# --- Grupo A: gatilhos de integridade/auditoria (executados como dono da linha) ---
+handle_new_organization
+handle_new_user
+log_audit_event
+log_audit_event_safe
+log_deal_stage_change
+log_queue_sla_change
+notify_on_enrichment
+notify_on_workflow_complete
+prevent_user_id_change
+require_lost_reason_on_loss
+set_deal_closed_at
+set_deal_closed_at_insert
+validate_deal_stage_transition
 
-# --- Group B: Frontend-invoked RPCs that must bypass RLS -------------------
-accept_org_invite
-api_latency_stats
-api_latency_trend
-apply_retry_advisory
-campaign_ab_stats
-company_analytics_summary
-company_growth_trend
-company_ipc_distribution
-company_sector_distribution
-company_source_distribution
-create_default_deal_stages
-dlq_health_metrics
-dlq_health_trend
-get_dashboard_stats
-get_warmup_slot
-replay_dead_letter
-replay_dead_letter_batch
-reset_circuit_breaker
-rollback_retry_advisory
-
-# --- Group C: Lusha enrichment gate (frontend-invoked, org-scoped inside) --
-fn_lusha_contact_mark_cache_hit
-fn_lux_cache_stats
-fn_lux_enrichment_gate
-fn_lux_save_enriched_contact
-
-# --- Group D: lixeira (etapa 130) -----------------------------------------
-# A politica de leitura das tabelas com `deleted_at` passou a exigir
-# `deleted_at IS NULL` (20261202061000..061800), entao a lixeira precisa de
-# uma via propria. As tres funcoes exigem `has_org_role(..., 'admin')` por
-# dentro e so aceitam as oito tabelas com tela de lixeira.
-lixeira_listar
-lixeira_restaurar
-lixeira_excluir_definitivo
+# --- Grupo B: gatilho de sincronizacao de supressao (campaign_recipients) ---
+sync_suppression_from_recipient
