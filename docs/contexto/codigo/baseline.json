@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33af5ad2a2aa1c0e98da823b5b2375e36b92d1b4",
+  "commit": "3047a48f85d61c2d269c90b5dee4c92783f45d3d",
   "branch": "main",
-  "data_commit": "2026-12-03T16:18:50-03:00",
+  "data_commit": "2026-12-03T20:01:32-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3047a48",
+    "data": "2026-12-03",
+    "assunto": "chore(deps-dev): bump do grupo desenvolvimento (26 pacotes) (#417)"
+   },
    {
     "sha": "33af5ad",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "2217b48",
     "data": "2026-12-02",
     "assunto": "chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)"
-   },
-   {
-    "sha": "4cb8c83",
-    "data": "2026-12-01",
-    "assunto": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#370)"
    }
   ],
-  "arquivos_mudados_7d": 454,
+  "arquivos_mudados_7d": 450,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "src/components/ui",
@@ -184,15 +184,15 @@
     "mudancas": 13
    },
    {
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 12
+   },
+   {
     "pasta": "AGENTS.md",
     "mudancas": 12
    },
    {
     "pasta": "docs/GAPS-ENTERPRISE.md",
-    "mudancas": 12
-   },
-   {
-    "pasta": "src/lib/__tests__",
     "mudancas": 12
    }
   ],
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -222,6 +222,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
+   },
+   {
     "arquivo": "AGENTS.md",
     "mudancas": 12
    },
@@ -232,10 +236,6 @@
    {
     "arquivo": "supabase/functions/public-api/index.ts",
     "mudancas": 12
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 281
+    "commits": 282
    },
    {
     "autor": "dependabot[bot]",
