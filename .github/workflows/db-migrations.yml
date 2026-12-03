@@ -132,9 +132,16 @@ jobs:
     runs-on: ubuntu-latest
     needs: shadow
     if: github.event_name == 'pull_request'
+    # Environment `Production`, nao `staging`: e o unico que define
+    # SUPABASE_PROJECT_REF/EXPECTED_PROJECT_REF (o `staging` nunca teve a
+    # variavel e o job quebrava em "SUPABASE_PROJECT_REF nao definido" em todo
+    # PR). O `Production` exige reviewer, mas a regra so vale para o job
+    # `apply`, que recebe credencial de escrita; aqui nenhum segredo de escrita
+    # e entregue (etapa 041) e nada e gravado no banco.
     environment:
-      name: staging
+      name: Production
     env:
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
