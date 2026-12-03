@@ -248,9 +248,7 @@
     {
       "id": "helper-db-guard",
       "kind": "helper",
-      "files": [
-        "scripts/_db-guard.sh"
-      ],
+      "files": ["scripts/_db-guard.sh"],
       "manual": ["bash", "scripts/_db-guard.sh"],
       "triggers": ["manual"],
       "callers": ["scripts/check-anon-grants-view.sh"],
