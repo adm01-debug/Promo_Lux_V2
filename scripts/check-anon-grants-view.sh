@@ -10,10 +10,11 @@
 #   3) portanto, qualquer exposicao nova a anon aparece aqui e em
 #      check-security-definer.sh, e uma entrada zumbi tambem.
 #
-# Por que nao "zero linhas = seguro": o projeto tem 43 funcoes SECURITY DEFINER
-# executaveis por anon -- parte por default herdado do PostgreSQL via PUBLIC
-# (ver cabecalho do allowlist). "Zero linhas" nunca foi a postura real; o
-# contrato passou a ser baseline + deteccao de desvio, igual ao guard irmao.
+# Por que nao "zero linhas = seguro": o banco tem 14 funcoes SECURITY DEFINER
+# executaveis por anon (medido em 2026-12-03; ver cabecalho do allowlist), todas
+# funcoes de gatilho -- o grant a PUBLIC e o default do PostgreSQL. "Zero linhas"
+# nunca foi a postura real; o contrato e baseline + deteccao de desvio nos dois
+# sentidos, igual ao guard irmao.
 #
 # Fail-closed: no CI a ausencia de SUPABASE_DB_URL FALHA o build.
 # =============================================================================
