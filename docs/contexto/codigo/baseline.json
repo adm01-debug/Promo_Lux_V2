@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e4bc1c1f4fb15483a729e6e108143b4ebbc23f7c",
+  "commit": "d6e10e72d8149da9d0b3b82b1a6c2b4590193f6b",
   "branch": "main",
-  "data_commit": "2026-12-03T15:50:41-03:00",
+  "data_commit": "2026-12-03T16:08:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d6e10e7",
+    "data": "2026-12-03",
+    "assunto": "chore(deps)(deps): bump the producao-minor-patch group across 1 directory with 5 updates (#412)"
+   },
    {
     "sha": "e4bc1c1",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "4232ba4",
     "data": "2026-11-30",
     "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#369)"
-   },
-   {
-    "sha": "cd49d6f",
-    "data": "2026-11-29",
-    "assunto": "feat(lusha): grava e mostra o consumo de credito por organizacao (#276)"
    }
   ],
   "arquivos_mudados_7d": 453,
@@ -152,20 +152,20 @@
     "mudancas": 43
    },
    {
+    "pasta": "package.json",
+    "mudancas": 28
+   },
+   {
     "pasta": "src/hooks/__tests__",
     "mudancas": 28
    },
    {
-    "pasta": "package.json",
-    "mudancas": 27
+    "pasta": "package-lock.json",
+    "mudancas": 25
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 25
-   },
-   {
-    "pasta": "package-lock.json",
-    "mudancas": 24
    },
    {
     "pasta": "scripts/automation.config.json",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -305,7 +305,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 13
+    "commits": 14
    }
   ]
  },
