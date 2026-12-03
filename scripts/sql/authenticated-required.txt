@@ -1,18 +1,18 @@
 # RPCs do frontend que DEVEM continuar executaveis pelo papel 'authenticated'
 #
-# Fonte: chamadas supabase.rpc('...') em src/** cruzadas com pg_proc do schema
-# public do projeto pttzwlbidamjssqiqb (medido em 2026-11-25: 58 de 58 nomes
-# existem como funcao).
+# Cada nome abaixo e chamado por supabase.rpc('...') em src/ (lista conferida em
+# 2026-12-03 contra pg_proc; os 58 nomes existem como funcao em public).
 #
 # Contrato do guard scripts/check-function-grants.sh: falha se alguma destas
 # deixar de ser executavel por 'authenticated' (quebraria a UI em producao).
 # O guard NAO exige exclusividade: o projeto herda o default do PostgreSQL e
-# quase todas as 207 funcoes public sao executaveis por authenticated; exigir a
+# quase todas as funcoes public sao executaveis por authenticated; exigir a
 # lista completa transformaria o guard em ruido. Exposicao indevida a
 # authenticated e tratada dentro de cada funcao (has_role/has_org_role) e pela
 # allowlist de SECURITY DEFINER exposta a anon.
 #
 # Ao adicionar um supabase.rpc novo no front, adicione o nome aqui.
+
 accept_org_invite
 api_latency_stats
 api_latency_trend

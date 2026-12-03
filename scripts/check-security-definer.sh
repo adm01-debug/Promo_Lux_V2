@@ -16,19 +16,10 @@
 set -euo pipefail
 
 DB_URL="${SUPABASE_DB_URL:-${DATABASE_URL:-}}"
-if [[ -z "$DB_URL" ]]; then
-  # Fail-closed apenas nos eventos que sempre recebem o secret; em pull_request ele
-  # nao existe, e falhar aqui deixaria todo PR vermelho sem validar o banco.
-  if [[ "${GITHUB_EVENT_NAME:-}" =~ ^(push|schedule|workflow_dispatch)$ ]]; then
-    echo "::error::SUPABASE_DB_URL não configurada — guard de SECURITY DEFINER NÃO pode ser validado no evento ${GITHUB_EVENT_NAME}."
-    echo "Cadastre a connection string em Settings → Secrets → Actions (secret SUPABASE_DB_URL)."
-    exit 1
-  fi
-  echo "::warning::SUPABASE_DB_URL não configurada — guard de SECURITY DEFINER ignorado (evento: ${GITHUB_EVENT_NAME:-local}); a validacao roda no push para main."
-  exit 0
-fi
-
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/_db-guard.sh
+source "$SCRIPT_DIR/_db-guard.sh"
+require_db_url "$DB_URL" "guard de SECURITY DEFINER"
 ALLOWLIST="$SCRIPT_DIR/sql/security-definer-allowlist.txt"
 
 if [[ ! -f "$ALLOWLIST" ]]; then

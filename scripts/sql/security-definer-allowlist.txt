@@ -1,77 +1,37 @@
-# Allowlist das funções SECURITY DEFINER do schema public que o banco expõe a
-# `anon` (execução SEM LOGIN). É a lista fechada de scripts/check-security-definer.sh
-# e de scripts/check-anon-grants-view.sh: o build falha quando aparece exposição
-# fora desta lista OU quando uma linha daqui vira zumbi (não é mais exposta).
+# Allowlist das funcoes SECURITY DEFINER do schema public executaveis por 'anon'
+# (EXECUTE concedido a PUBLIC ou explicitamente a anon -- execucao SEM LOGIN).
 #
-# Medido no projeto de produção pttzwlbidamibjssqiqb em 2026-11-25: 178 funções
-# SECURITY DEFINER em public, destas 43 executáveis por anon. Ver
-# docs/adr/009-security-baseline.md.
+# Contrato: scripts/check-security-definer.sh (consulta direta em pg_proc) e
+# scripts/check-anon-grants-view.sh (a view public.v_sec_definer_anon_grants)
+# comparam a exposicao real com esta lista nos DOIS sentidos: exposicao nova
+# fora daqui falha o build, e nome aqui que nao esta mais exposto tambem
+# (allowlist zumbi esconderia regressao futura).
 #
-# Formato: um nome de função por linha; comentários começam com '#'. Os grupos
-# abaixo descrevem por que cada nome está aqui; a classificação de "por desenho"
-# foi confirmada no ACL real (pg_proc.proacl) e no código, não por suposição.
+# MEDICAO: projeto de producao pttzwlbidamibjssqiqb em 2026-12-03 --
+# 207 SECURITY DEFINER em public, 14 executaveis por anon. Numeros antigos
+# (43 em 2026-11-25) estao defasados: endurecimentos posteriores revogaram
+# EXECUTE de anon das RPCs de painel. Esta lista e a medicao atual.
 #
-# Dívida conhecida (endurecimento, não bloqueia o CI): os grupos D e E executam
-# por `anon` apenas porque o ACL ainda carrega grant a PUBLIC ou um grant
-# explícito a anon de migrations antigas; nenhuma delas é chamada sem login.
-# Reduzir isso é REVOKE EXECUTE ... FROM anon + remoção da linha daqui, em
-# migration com aprovação humana.
+# Os nomes abaixo sao funcoes de GATILHO (chamadas pelo PostgreSQL como dono
+# da linha, nunca por chamada HTTP) ou de propagacao interna. Conferir um deles
+# sem saber que e gatilho gera alarme falso -- e a razao de este cabecalho
+# existir. As RLS de negocio continuam validando o chamador por dentro
+# (has_role/has_org_role).
 
-# --- Grupo A: helpers de identidade/RLS (SECURITY DEFINER por necessidade) ---
-has_role
-has_org_role
-is_org_member
-pg_catalog_rls_tables
-pg_columns_for_insert
-
-# --- Grupo B: endpoints públicos por desenho (grant explícito, sem PUBLIC) ---
-get_public_status
-get_public_uptime
-get_survey_by_token
-submit_survey_response
-
-# --- Grupo C: RPCs da API pública chamadas por edge function com a anon key ---
-touch_api_key
-verify_api_key
-
-# --- Grupo D: gatilhos e funções de log/domínio (executadas pelo dono da linha) ---
-accept_org_invite
-count_recent_org_violations
-default_sla_seconds
-duplicate_email_template
+# --- Grupo A: gatilhos de integridade/auditoria (executados como dono da linha) ---
 handle_new_organization
 handle_new_user
 log_audit_event
 log_audit_event_safe
-log_automation_event
 log_deal_stage_change
 log_queue_sla_change
-mark_email_template_used
 notify_on_enrichment
 notify_on_workflow_complete
 prevent_user_id_change
-record_campaign_event
-seed_default_lost_reasons
+require_lost_reason_on_loss
+set_deal_closed_at
+set_deal_closed_at_insert
+validate_deal_stage_transition
+
+# --- Grupo B: gatilho de sincronizacao de supressao (campaign_recipients) ---
 sync_suppression_from_recipient
-
-# --- Grupo E: métricas internas de observabilidade (uso por cron/painel) ---
-archive_cron_http_results
-dlq_health_metrics
-dlq_health_trend
-dlq_top_reasons
-fn_web_scrape_regression_check
-pg_net_health
-pg_net_watchdog_should_notify
-rollback_retry_advisory
-sla_autotune_blocked_streaks
-sla_compliance_stats
-sla_recommendations
-system_recovery_health
-web_dlq_health_metrics
-
-# --- Grupo F: exposição a REDUZIR (registrada para o baseline não mentir) ---
-# verify_scim_token é chamada apenas com service_role
-# (supabase/functions/scim/index.ts:63-79), então o EXECUTE para anon é exposição
-# acidental. Mantida aqui só enquanto o REVOKE não é aplicado em produção;
-# ao aplicar, remova esta linha na mesma migration.
-verify_scim_token

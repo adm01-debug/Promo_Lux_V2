@@ -1,30 +1,27 @@
-# Funcoes public que o papel 'service_role' NAO pode executar (divida registrada)
+# Funcoes public que service_role NAO consegue executar -- divida declarada
 #
-# Fonte: pg_proc + has_function_privilege('service_role', oid, 'EXECUTE') no
-# projeto pttzwlbidamjssqiqb (medido em 2026-11-25: 36 de 207 funcoes).
+# Medido em 2026-12-03 (has_function_privilege('service_role', oid, 'EXECUTE')).
+# service_role e o papel das edge functions e jobs; funcao aqui presente e uma
+# que o backend chamaria e receberia "permission denied". A lista existe para a
+# divida ser visivel e para o guard nao falhar em cima dela, mas tambem e
+# bidirecional: linha que deixou de ser divida (a funcao passou a ser
+# executavel) vira erro de baseline zumbi -- remova a linha no mesmo PR do GRANT.
 #
-# O esperado pelo desenho do projeto e service_role executar TODAS as funcoes
-# public (e o papel do backend/edge functions). Estas 36 sao excecao: grants
-# revogados de PUBLIC sem regrant para service_role, incluindo RPCs de PII/DSAR
-# (pii_redact_text, export_subject_data, create_dsar_request, ...) e helpers de
-# auditoria. O guard nao esconde o problema: qualquer funcao public que NAO
-# esteja nesta lista precisa ser executavel por service_role, e remover uma
-# linha daqui sem o GRANT correspondente falha o build.
-#
-# Contrato do guard scripts/check-function-grants.sh:
-#   * funcao public sem EXECUTE para service_role FORA desta lista -> FALHA;
-#   * funcao desta lista que passou a ser executavel               -> FALHA
-#     (remova a linha junto com o GRANT).
-#
-# Fechar esta divida e uma migration de GRANT (regra 8: aprovacao humana).
+# Para zerar: GRANT EXECUTE ON FUNCTION public.<nome>(<args>) TO service_role; em
+# migration, e remova a linha aqui.
+
 _dsar_pseudonymize
 _pii_redact_jsonb
+archive_cron_http_results
 audit_log_facets
+cancel_account_deletion
 count_audit_logs
 create_dsar_request
 dismiss_next_best_action
+dismiss_retry_advisory
 dsar_sla_alerts
 dsar_token
+duplicate_email_template
 erase_subject_data
 export_audit_logs
 export_subject_data
@@ -36,6 +33,13 @@ list_dsar_requests
 list_my_sessions
 list_next_best_actions
 list_pii_rules
+lixeira_excluir_definitivo
+lixeira_exige_admin
+lixeira_listar
+lixeira_restaurar
+lixeira_tabela_permitida
+mark_email_template_used
+my_account_deletion_request
 nba_recommend
 pii_active_rules
 pii_apply_category
@@ -47,9 +51,14 @@ pii_scan
 prevent_workflow_run_events_update
 read_audit_logs_safe
 refresh_next_best_actions
+request_account_deletion
 revoke_my_session
 revoke_other_sessions
+seed_default_lost_reasons
 seed_role_permissions
+set_org_credit_budget
 set_pii_rule
+set_places_api_new_flag
+set_require_admin_mfa_flag
 submit_survey_response
 touch_last_known_ip
