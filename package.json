@@ -180,5 +180,8 @@
     "esbuild@0.28.1": true,
     "esbuild@0.25.12": true,
     "@swc/core@1.13.2": true
+  },
+  "engines": {
+    "node": ">=22.19.0"
   }
 }
