@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "075cc9cf6344c4a93a332bfeedc0dbec1a6f940e",
+  "sha": "9c2d362bfb546fb4d40aef6ea4df8f60e8155bf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-04 00:51 UTC",
-  "files_total": 1413,
-  "code_files": 1191,
-  "code_lines": 172863
+  "generated_at": "2026-12-04 10:41 UTC",
+  "files_total": 1418,
+  "code_files": 1194,
+  "code_lines": 172957
  },
  "version": "1.3.2",
- "facts_hash": "cb6d147ac979c149",
+ "facts_hash": "305d7ff46940a930",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 476,
-   ".sql": 359,
+   ".sql": 362,
    ".tsx": 317,
    ".mjs": 28,
    ".py": 7,
@@ -14070,16 +14070,6 @@
     "src": "supabase/migrations/20260513165326_4ad435d8-1535-46a2-84a3-f3113621bbe1.sql"
    },
    {
-    "name": "System can manage auth rate limits",
-    "table": "auth_rate_limits",
-    "cmd": "ALL",
-    "roles": "service_role",
-    "mode": "permissive",
-    "using": "true",
-    "check": "true",
-    "src": "supabase/migrations/20260514211542_982362c3-0081-4604-a462-df6dc5649999.sql"
-   },
-   {
     "name": "Users can view their own roles",
     "table": "user_roles",
     "cmd": "SELECT",
@@ -15890,16 +15880,6 @@
     "src": "supabase/migrations/20261124040000_scim_provisioning.sql"
    },
    {
-    "name": "Serviço interno apenas",
-    "table": "auth_rate_limits",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "false",
-    "check": "",
-    "src": "supabase/migrations/20261124060000_baseline_drift_indexes_policies_triggers.sql"
-   },
-   {
     "name": "Users can delete automation steps for their organization",
     "table": "automation_steps",
     "cmd": "DELETE",
@@ -16268,6 +16248,16 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   },
+   {
+    "name": "Servico interno apenas",
+    "table": "auth_rate_limits",
+    "cmd": "ALL",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql"
    }
   ],
   "triggers": [
@@ -25475,6 +25465,7 @@
    "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql",
    "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql",
    "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
+   "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -32403,6 +32394,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "auth_rate_limits",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "auth_rate_limits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql"
    }
   ],
   "raises": [
@@ -36758,8 +36765,8 @@
   },
   {
    "module": "scripts",
-   "files": 64,
-   "lines": 18794,
+   "files": 66,
+   "lines": 18817,
    "tables": [
     "a",
     "contacts",
@@ -36893,6 +36900,8 @@
     "scripts/regras_negocio/generate.py",
     "scripts/regras_negocio/indice.py",
     "scripts/regras_negocio/test_generate.py",
+    "scripts/sql/check-anon-table-grants.sql",
+    "scripts/sql/check-anon-table-select.sql",
     "scripts/sql/check-audit-trail-readers.sql",
     "scripts/sql/check-audit-triggers.sql",
     "scripts/sql/check-chave-hubspot.sql",
@@ -37978,8 +37987,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 348,
-   "lines": 27724,
+   "files": 349,
+   "lines": 27795,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -67743,16 +67752,6 @@
     "src": "supabase/migrations/20260513165326_4ad435d8-1535-46a2-84a3-f3113621bbe1.sql"
    },
    {
-    "name": "System can manage auth rate limits",
-    "table": "auth_rate_limits",
-    "cmd": "ALL",
-    "roles": "service_role",
-    "mode": "permissive",
-    "using": "true",
-    "check": "true",
-    "src": "supabase/migrations/20260514211542_982362c3-0081-4604-a462-df6dc5649999.sql"
-   },
-   {
     "name": "Users can view their own roles",
     "table": "user_roles",
     "cmd": "SELECT",
@@ -69563,16 +69562,6 @@
     "src": "supabase/migrations/20261124040000_scim_provisioning.sql"
    },
    {
-    "name": "Serviço interno apenas",
-    "table": "auth_rate_limits",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "false",
-    "check": "",
-    "src": "supabase/migrations/20261124060000_baseline_drift_indexes_policies_triggers.sql"
-   },
-   {
     "name": "Users can delete automation steps for their organization",
     "table": "automation_steps",
     "cmd": "DELETE",
@@ -69941,6 +69930,16 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   },
+   {
+    "name": "Servico interno apenas",
+    "table": "auth_rate_limits",
+    "cmd": "ALL",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql"
    }
   ],
   "db_triggers": [
@@ -78407,19 +78406,15 @@
    "auth_rate_limits": {
     "rls": "enabled",
     "SELECT": [
-     "service_role: true",
      "public: false"
     ],
     "INSERT": [
-     "service_role: true",
      "public: false"
     ],
     "UPDATE": [
-     "service_role: true",
      "public: false"
     ],
     "DELETE": [
-     "service_role: true",
      "public: false"
     ]
    },
@@ -80421,7 +80416,8 @@
    "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql",
    "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql",
    "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql",
-   "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
+   "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -87451,6 +87447,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "auth_rate_limits",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "auth_rate_limits",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql"
    }
   ],
   "guards": [
@@ -91301,6 +91313,14 @@
     "self.write(archived, \"CREATE TABLE public.orders (id uuid, historical_status text);\\nSELECT now() - interval '365 days';\")",
     "self.write(current, \"CREATE TABLE public.orders (id uuid, created_at timestamptz);\\nSELECT now() - interval '7 days';\")"
    ]
+  },
+  "scripts/sql/check-anon-table-grants.sql": {
+   "path": "scripts/sql/check-anon-table-grants.sql",
+   "lines": 12
+  },
+  "scripts/sql/check-anon-table-select.sql": {
+   "path": "scripts/sql/check-anon-table-select.sql",
+   "lines": 11
   },
   "scripts/sql/check-audit-trail-readers.sql": {
    "path": "scripts/sql/check-audit-trail-readers.sql",
@@ -117134,6 +117154,11 @@
    "lines": 69,
    "uses_service_role": true
   },
+  "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql": {
+   "path": "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql",
+   "lines": 71,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -117144,10 +117169,55 @@
   }
  },
  "git": {
-  "sha": "075cc9cf6344c4a93a332bfeedc0dbec1a6f940e",
+  "sha": "9c2d362bfb546fb4d40aef6ea4df8f60e8155bf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "9c2d362",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(db): anon perde escrita nas 95 tabelas de public (#422)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/automation.config.json",
+     "scripts/check-anon-grants.sh",
+     "scripts/sql/anon-table-select-baseline.txt",
+     "scripts/sql/check-anon-table-grants.sql",
+     "scripts/sql/check-anon-table-select.sql",
+     "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql"
+    ]
+   },
+   {
+    "sha": "e7a2a6a",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(lgpd): encarregado de dados com papel e canal real, G14-3 e cron medidos no banco (etapa 154) (#426)",
+    "files": [
+     "docs/LGPD.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "e945e44",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(qa): 173 e 267 fechadas — PRs #333/#334 ja mergeadas em 2026-11-29 (#424)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "70a5c4f",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(ci): guard de drift de migrations falha no CI sem credencial (#421)",
+    "files": [
+     "scripts/check-migration-drift.sh"
+    ]
+   },
    {
     "sha": "075cc9c",
     "date": "2026-12-03",
@@ -117737,62 +117807,23 @@
      "supabase/migrations/20261130100000_alerta_cron_parado.sql",
      "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
     ]
-   },
-   {
-    "sha": "453dedd",
-    "date": "2026-12-02",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "2217b48",
-    "date": "2026-12-02",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "4cb8c83",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#370)",
-    "files": [
-     "bun.lock",
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "4232ba4",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#369)",
-    "files": [
-     "AGENTS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
-   ],
-   [
-    "package-lock.json",
-    7
-   ],
-   [
-    "package.json",
-    7
+    15
    ],
    [
     ".github/workflows/ci.yml",
+    6
+   ],
+   [
+    "scripts/automation.config.json",
+    5
+   ],
+   [
+    "package.json",
     5
    ],
    [
@@ -117812,15 +117843,11 @@
     4
    ],
    [
+    "package-lock.json",
+    4
+   ],
+   [
     "supabase/functions/mcp-query/index.ts",
-    4
-   ],
-   [
-    "scripts/automation.config.json",
-    4
-   ],
-   [
-    "AGENTS.md",
     4
    ],
    [
@@ -117836,6 +117863,10 @@
     3
    ],
    [
+    "AGENTS.md",
+    3
+   ],
+   [
     "supabase/functions/gmaps-places-search/index.ts",
     3
    ],
@@ -117844,19 +117875,19 @@
     3
    ],
    [
+    "docs/LGPD.md",
+    2
+   ],
+   [
+    "scripts/check-migration-drift.sh",
+    2
+   ],
+   [
     "supabase/functions/auth-rate-limit/index.ts",
     2
    ],
    [
     ".github/workflows/dependency-review.yml",
-    2
-   ],
-   [
-    ".github/workflows/edge-tests-daily.yml",
-    2
-   ],
-   [
-    "inventario/estado/crons.json",
     2
    ]
   ]

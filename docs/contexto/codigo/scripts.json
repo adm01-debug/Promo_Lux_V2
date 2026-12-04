@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 73,
+ "total": 76,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -39,6 +39,17 @@
    "arquivo": "scripts/check-anon-grants-view.sh",
    "descricao": "============================================================================= CI Guard -- view v_sec_definer_anon_grants (SECURITY DEFINER com acesso anon)",
    "linhas": 83,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-anon-grants.sh",
+   "descricao": "============================================================================= CI Guard -- escrita de `anon` em tabelas de `public` (etapa 023)",
+   "linhas": 84,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -131,7 +142,7 @@
   {
    "arquivo": "scripts/check-migration-drift.sh",
    "descricao": "--------------------------------------------------------------------------- check-migration-drift.sh",
-   "linhas": 153,
+   "linhas": 167,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -661,6 +672,24 @@
    "arquivo": "scripts/sim-scrape.ts",
    "descricao": null,
    "linhas": 25,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/check-anon-table-grants.sql",
+   "descricao": null,
+   "linhas": 12,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/check-anon-table-select.sql",
+   "descricao": null,
+   "linhas": 11,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

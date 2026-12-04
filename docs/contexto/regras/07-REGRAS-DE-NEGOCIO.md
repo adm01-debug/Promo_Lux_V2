@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `075cc9cf63` · branch `main` · 2026-12-04 00:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c2d362bfb` · branch `main` · 2026-12-04 10:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -145,7 +145,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `circuit_breakers` | Circuit breakers are viewable by authenticated users | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
 | `idempotency_keys` | Users can view their own idempotency keys | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `idempotency_keys` | Users can create their own idempotency keys | INSERT | public | permissive |  | `auth.uid() = user_id` |
-| `auth_rate_limits` | System can manage auth rate limits | ALL | service_role | permissive | `true` | `true` |
 | `user_roles` | Users can view their own roles | SELECT | authenticated | permissive | `auth.uid() = user_id` |  |
 | `user_roles` | Service role can manage user roles | ALL | service_role | permissive | `true` | `true` |
 | `ipc_config` | Users can view org ipc_config | SELECT | public | permissive | `organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() )` |  |
@@ -311,7 +310,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `data_subject_requests` | dsr_insert_admin | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `data_subject_requests` | dsr_update_admin | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `pii_redaction_rules` | pii_rules_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
-| … +54 linhas — lista completa em `context.json` | | | | | | |
+| `pii_redaction_rules` | pii_rules_write_admin | ALL | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
+| … +53 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 

@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 348,
+ "migrations": 349,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "31 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "32 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -3183,15 +3183,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Serviço interno apenas",
+     "nome": "Servico interno apenas",
      "comando": "all",
      "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "System can manage auth rate limits",
-     "comando": "all",
-     "para": "service_role",
      "tipo": "permissive"
     }
    ],

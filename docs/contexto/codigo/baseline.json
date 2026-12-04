@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "075cc9cf6344c4a93a332bfeedc0dbec1a6f940e",
+  "commit": "9c2d362bfb546fb4d40aef6ea4df8f60e8155bf8",
   "branch": "main",
-  "data_commit": "2026-12-03T21:44:59-03:00",
+  "data_commit": "2026-12-04T07:40:56-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "9c2d362",
+    "data": "2026-12-04",
+    "assunto": "fix(db): anon perde escrita nas 95 tabelas de public (#422)"
+   },
+   {
+    "sha": "e7a2a6a",
+    "data": "2026-12-04",
+    "assunto": "docs(lgpd): encarregado de dados com papel e canal real, G14-3 e cron medidos no banco (etapa 154) (#426)"
+   },
+   {
+    "sha": "e945e44",
+    "data": "2026-12-04",
+    "assunto": "docs(qa): 173 e 267 fechadas — PRs #333/#334 ja mergeadas em 2026-11-29 (#424)"
+   },
+   {
+    "sha": "70a5c4f",
+    "data": "2026-12-03",
+    "assunto": "fix(ci): guard de drift de migrations falha no CI sem credencial (#421)"
+   },
    {
     "sha": "075cc9c",
     "data": "2026-12-03",
@@ -111,29 +131,9 @@
     "sha": "ca52f27",
     "data": "2026-12-02",
     "assunto": "feat: onda 3 — 22 etapas (CI cobrando de verdade, contratos de erro das edges, API publica por organizacao) (#394)"
-   },
-   {
-    "sha": "f3688cc",
-    "data": "2026-12-02",
-    "assunto": "fix(seguranca/lgpd/perf): onda 2 — fecha vazamento da pagina publica e entrega 17 etapas (#390)"
-   },
-   {
-    "sha": "6f40fc3",
-    "data": "2026-12-02",
-    "assunto": "feat: onda de 42 etapas — integração verificada das PRs #376 a #384 (#385)"
-   },
-   {
-    "sha": "48eb527",
-    "data": "2026-12-02",
-    "assunto": "infra(ci): incorpora o trabalho de CI preso em 4 PRs e liga o e2e em toda PR (#374)"
-   },
-   {
-    "sha": "0fcbfdb",
-    "data": "2026-12-02",
-    "assunto": "docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)"
    }
   ],
-  "arquivos_mudados_7d": 444,
+  "arquivos_mudados_7d": 450,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
+    "mudancas": 75
    },
    {
     "pasta": "src/integrations/supabase",
@@ -160,11 +160,11 @@
     "mudancas": 40
    },
    {
-    "pasta": "package.json",
-    "mudancas": 29
+    "pasta": "package-lock.json",
+    "mudancas": 28
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": "package.json",
     "mudancas": 28
    },
    {
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "scripts/automation.config.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "pasta": "supabase/config.toml",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "pasta": ".github/workflows/db-migrations.yml",
@@ -199,31 +199,31 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 29
+    "mudancas": 75
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 28
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 28
+   },
+   {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 15
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
@@ -236,10 +236,6 @@
    {
     "arquivo": "supabase/functions/public-api/index.ts",
     "mudancas": 13
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -274,6 +270,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "AGENTS.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/ESTADO_ATUAL.md",
     "mudancas": 8
    },
@@ -290,11 +290,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/banco.md",
+    "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/lovable-deploy.md",
+    "arquivo": "src/App.tsx",
     "mudancas": 7
    }
   ],
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1391,
+  "arquivos_total": 1396,
   "arquivos_codigo": 828,
   "linhas_codigo": 142579,
   "rotas": 12,
@@ -322,11 +322,11 @@
   "hooks": 100,
   "edge_functions": 64,
   "tabelas": 128,
-  "migrations": 348,
+  "migrations": 349,
   "cron_jobs": 50,
   "testes": 221,
   "workflows": 12,
-  "scripts": 73,
+  "scripts": 76,
   "docs_md": 103
  },
  "por_pasta": {

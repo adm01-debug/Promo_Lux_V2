@@ -4,11 +4,11 @@
  "stack": {
   "linguagens": [
    "TypeScript (793)",
-   "SQL (359)",
+   "SQL (362)",
    "Markdown (103)",
    "JSON (40)",
    "JavaScript (29)",
-   "Shell (23)",
+   "Shell (24)",
    "YAML (14)",
    "Python (7)"
   ],
@@ -225,6 +225,7 @@
    "permissoes": [],
    "scripts_usados": [
     "scripts/check-anon-grants-view.sh",
+    "scripts/check-anon-grants.sh",
     "scripts/check-audit-triggers.sh",
     "scripts/check-encoding.sh",
     "scripts/check-function-grants.sh",
@@ -603,7 +604,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Lux_V2",
-   "linhas": 123
+   "linhas": 124
   },
   {
    "arquivo": "docs/ESTADO_ATUAL.md",
@@ -623,7 +624,7 @@
   {
    "arquivo": "docs/LGPD.md",
    "titulo": "🛡️ Relatório de Conformidade LGPD — LUX IA",
-   "linhas": 149
+   "linhas": 157
   },
   {
    "arquivo": "docs/LUSHA-INTEGRATION.md",
