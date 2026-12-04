@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3615cdca8d` · branch `main` · 2026-12-04 19:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `50be9184bc` · branch `main` · 2026-12-04 20:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3185,4 +3185,4 @@ _nenhum item encontrado_
 | Autentica a API key e devolve metadados + decisao de rate limit em UM | `supabase/functions/public-api/index.ts` |
 | historico logo abaixo - min(Number(limit ?? 50), 200) e max(Number(offset | `supabase/functions/public-api/index.ts` |
 | (?limit=abc, ?limit=0, ?limit=-5) cai no caminho antigo, para nao trocar o | `supabase/functions/public-api/index.ts` |
-| … +32 linhas — lista completa em `context.json` | |
+| … +33 linhas — lista completa em `context.json` | |

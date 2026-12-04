@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3615cdca8d8fe37a09b3cb936bc35589fd5a57ba",
+  "sha": "50be9184bce65a8e5616ff6d8977a9d46f66cf93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-04 19:23 UTC",
-  "files_total": 1429,
-  "code_files": 1205,
-  "code_lines": 173908
+  "generated_at": "2026-12-04 20:41 UTC",
+  "files_total": 1430,
+  "code_files": 1206,
+  "code_lines": 174059
  },
  "version": "1.3.2",
- "facts_hash": "25139f9555b2d2c4",
+ "facts_hash": "0153aceb1661f13b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 482,
-   ".sql": 364,
+   ".sql": 365,
    ".tsx": 320,
    ".mjs": 28,
    ".py": 7,
@@ -17659,13 +17659,13 @@
     ]
    },
    "has_org_role": {
-    "args": "_org_id uuid, _user_id uuid, _min_role public.app_role",
+    "args": "_org_id uuid, _user_id uuid, _min_role app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.organization_members WHERE organization_id = _org_id AND user_id = _user_id AND CASE _min_role WHEN 'viewer' THEN role IN ('viewer','sdr','admin') WHEN 'sdr' THEN role IN ('sdr','admin') WHEN 'admin' THEN role = 'admin' END );",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS( SELECT 1 FROM public.organization_members m WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ((_min_role = 'viewer'::app_role) OR (_min_role = 'sdr'::app_role AND m.role IN ('sdr','admin')) OR (_min_role = 'admin'::app_role AND m.role = 'admin')) );",
     "raises": [],
     "tables": [
      "organization_members"
@@ -17675,10 +17675,10 @@
     "args": "_org_id uuid, _user_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.organization_members WHERE organization_id = _org_id AND user_id = _user_id );",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS( SELECT 1 FROM public.organization_members WHERE organization_id = _org_id AND user_id = _user_id );",
     "raises": [],
     "tables": [
      "organization_members"
@@ -17951,13 +17951,13 @@
     "tables": []
    },
    "has_role": {
-    "args": "_user_id uuid, _role public.app_role",
+    "args": "_user_id uuid, _role app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20260513140617_b297b75c-dc97-41c5-a31f-6a57a39bd94e.sql",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role )",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS( SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role );",
     "raises": [],
     "tables": [
      "user_roles"
@@ -21433,6 +21433,31 @@
     "raises": [],
     "tables": [
      "client_error_reports"
+    ]
+   },
+   "current_request_ip": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE _raw text; BEGIN BEGIN _raw := COALESCE( current_setting('request.headers', true)::json ->> 'x-forwarded-for', current_setting('request.headers', true)::json ->> 'x-real-ip', '' ); EXCEPTION WHEN others THEN _raw := ''; END; _raw := trim(split_part(COALESCE(_raw, ''), ',', 1)); RETURN NULLIF(_raw, ''); END;",
+    "raises": [],
+    "tables": []
+   },
+   "ip_blocked_org": {
+    "args": "_user_id uuid",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT o.id FROM public.organization_members m JOIN public.organizations o ON o.id = m.organization_id WHERE m.user_id = _user_id AND COALESCE(o.ip_allowlist_enabled, false) AND NOT public.is_ip_allowed(o.id, public.current_request_ip()) LIMIT 1;",
+    "raises": [],
+    "tables": [
+     "organization_members",
+     "organizations"
     ]
    },
    "atuar_como": {
@@ -25485,6 +25510,7 @@
    "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql",
    "supabase/migrations/20261204150000_destinatarios_unicos_por_contato.sql",
    "supabase/migrations/20261204180000_revoke_anon_gatilhos.sql",
+   "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -32661,6 +32687,102 @@
     "objkind": "function",
     "roles": "PUBLIC, anon",
     "src": "supabase/migrations/20261204180000_revoke_anon_gatilhos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "current_request_ip",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "current_request_ip",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "current_request_ip",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ip_blocked_org",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ip_blocked_org",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ip_blocked_org",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "has_org_role",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "is_org_member",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "has_role",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_org_role",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_org_member",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_role",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
    }
   ],
   "raises": [
@@ -37278,7 +37400,7 @@
   {
    "module": "src/components",
    "files": 321,
-   "lines": 55800,
+   "lines": 55803,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -38298,8 +38420,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 351,
-   "lines": 27890,
+   "files": 352,
+   "lines": 28038,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -46041,6 +46163,10 @@
    {
     "file": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
     "text": "O pedido NAO apaga nada. Ele abre a janela de 30 dias (prazo legal da"
+   },
+   {
+    "file": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+    "text": "has_org_role(org, user, nivel)  -- vinculo + papel minimo"
    }
   ],
   "db_constraints": [
@@ -71791,13 +71917,13 @@
     ]
    },
    "has_org_role": {
-    "args": "_org_id uuid, _user_id uuid, _min_role public.app_role",
+    "args": "_org_id uuid, _user_id uuid, _min_role app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.organization_members WHERE organization_id = _org_id AND user_id = _user_id AND CASE _min_role WHEN 'viewer' THEN role IN ('viewer','sdr','admin') WHEN 'sdr' THEN role IN ('sdr','admin') WHEN 'admin' THEN role = 'admin' END );",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS( SELECT 1 FROM public.organization_members m WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ((_min_role = 'viewer'::app_role) OR (_min_role = 'sdr'::app_role AND m.role IN ('sdr','admin')) OR (_min_role = 'admin'::app_role AND m.role = 'admin')) );",
     "raises": [],
     "tables": [
      "organization_members"
@@ -71807,10 +71933,10 @@
     "args": "_org_id uuid, _user_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.organization_members WHERE organization_id = _org_id AND user_id = _user_id );",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS( SELECT 1 FROM public.organization_members WHERE organization_id = _org_id AND user_id = _user_id );",
     "raises": [],
     "tables": [
      "organization_members"
@@ -72083,13 +72209,13 @@
     "tables": []
    },
    "has_role": {
-    "args": "_user_id uuid, _role public.app_role",
+    "args": "_user_id uuid, _role app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20260513140617_b297b75c-dc97-41c5-a31f-6a57a39bd94e.sql",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role )",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS( SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role );",
     "raises": [],
     "tables": [
      "user_roles"
@@ -75565,6 +75691,31 @@
     "raises": [],
     "tables": [
      "client_error_reports"
+    ]
+   },
+   "current_request_ip": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE _raw text; BEGIN BEGIN _raw := COALESCE( current_setting('request.headers', true)::json ->> 'x-forwarded-for', current_setting('request.headers', true)::json ->> 'x-real-ip', '' ); EXCEPTION WHEN others THEN _raw := ''; END; _raw := trim(split_part(COALESCE(_raw, ''), ',', 1)); RETURN NULLIF(_raw, ''); END;",
+    "raises": [],
+    "tables": []
+   },
+   "ip_blocked_org": {
+    "args": "_user_id uuid",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT o.id FROM public.organization_members m JOIN public.organizations o ON o.id = m.organization_id WHERE m.user_id = _user_id AND COALESCE(o.ip_allowlist_enabled, false) AND NOT public.is_ip_allowed(o.id, public.current_request_ip()) LIMIT 1;",
+    "raises": [],
+    "tables": [
+     "organization_members",
+     "organizations"
     ]
    },
    "atuar_como": {
@@ -80880,7 +81031,8 @@
    "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql",
    "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
    "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql",
-   "supabase/migrations/20261204180000_revoke_anon_gatilhos.sql"
+   "supabase/migrations/20261204180000_revoke_anon_gatilhos.sql",
+   "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -80990,6 +81142,7 @@
    "has_permission",
    "has_role",
    "heartbeat_workflow_run",
+   "ip_blocked_org",
    "is_ip_allowed",
    "is_org_member",
    "is_places_api_new_enabled",
@@ -88159,6 +88312,102 @@
     "objkind": "function",
     "roles": "PUBLIC, anon",
     "src": "supabase/migrations/20261204180000_revoke_anon_gatilhos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "current_request_ip",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "current_request_ip",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "current_request_ip",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ip_blocked_org",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ip_blocked_org",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ip_blocked_org",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "has_org_role",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "is_org_member",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "has_role",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_org_role",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_org_member",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_role",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
    }
   ],
   "guards": [
@@ -98834,7 +99083,7 @@
   },
   "src/components/lux/settings/IpAllowlistPanel.tsx": {
    "path": "src/components/lux/settings/IpAllowlistPanel.tsx",
-   "lines": 136,
+   "lines": 139,
    "exports": [
     "function IpAllowlistPanel"
    ]
@@ -118122,6 +118371,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261204190000_enforce_ip_allowlist.sql": {
+   "path": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+   "lines": 148,
+   "rule_comments": [
+    "has_org_role(org, user, nivel)  -- vinculo + papel minimo"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -118132,10 +118389,31 @@
   }
  },
  "git": {
-  "sha": "3615cdca8d8fe37a09b3cb936bc35589fd5a57ba",
+  "sha": "50be9184bce65a8e5616ff6d8977a9d46f66cf93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "50be918",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): liga a restricao por IP, que existia e nao bloqueava nada (#436)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/lux/settings/IpAllowlistPanel.tsx",
+     "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+    ]
+   },
+   {
+    "sha": "51f678d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(ci): alinha a divida de service_role com o banco e tira o conselho errado (#435)",
+    "files": [
+     "scripts/check-function-grants.sh",
+     "scripts/sql/service-role-missing-baseline.txt"
+    ]
+   },
    {
     "sha": "3615cdc",
     "date": "2026-12-04",
@@ -118470,34 +118748,12 @@
     "files": [
      "scripts/automation.config.json"
     ]
-   },
-   {
-    "sha": "33dcff6",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): tira do papel anon a leitura de health_checks e a rpc dlq_health_metrics (#403)",
-    "files": [
-     "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql"
-    ]
-   },
-   {
-    "sha": "8f2268b",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(ci): roda o job e2e no Node 22 para a suite de garantias de acesso funcionar (#400)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    14
-   ],
-   [
-    ".github/workflows/ci.yml",
-    4
+    15
    ],
    [
     "docs/LGPD.md",
@@ -118506,6 +118762,14 @@
    [
     "package-lock.json",
     4
+   ],
+   [
+    "scripts/sql/service-role-missing-baseline.txt",
+    3
+   ],
+   [
+    ".github/workflows/ci.yml",
+    3
    ],
    [
     "scripts/automation.config.json",
@@ -118524,6 +118788,10 @@
     3
    ],
    [
+    "scripts/check-function-grants.sh",
+    2
+   ],
+   [
     "scripts/check-anon-grants-view.sh",
     2
    ],
@@ -118537,10 +118805,6 @@
    ],
    [
     "scripts/sql/security-definer-allowlist.txt",
-    2
-   ],
-   [
-    "scripts/sql/service-role-missing-baseline.txt",
     2
    ],
    [
@@ -118564,11 +118828,7 @@
     2
    ],
    [
-    "supabase/migrations/20261204180000_revoke_anon_gatilhos.sql",
-    1
-   ],
-   [
-    "src/components/lux/CampaignsView.tsx",
+    "src/components/lux/settings/IpAllowlistPanel.tsx",
     1
    ]
   ]

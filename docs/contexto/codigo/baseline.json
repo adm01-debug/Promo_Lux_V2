@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3615cdca8d8fe37a09b3cb936bc35589fd5a57ba",
+  "commit": "50be9184bce65a8e5616ff6d8977a9d46f66cf93",
   "branch": "main",
-  "data_commit": "2026-12-04T16:22:41-03:00",
+  "data_commit": "2026-12-04T17:37:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "50be918",
+    "data": "2026-12-04",
+    "assunto": "feat(seguranca): liga a restricao por IP, que existia e nao bloqueava nada (#436)"
+   },
+   {
+    "sha": "51f678d",
+    "data": "2026-12-04",
+    "assunto": "chore(ci): alinha a divida de service_role com o banco e tira o conselho errado (#435)"
+   },
    {
     "sha": "3615cdc",
     "data": "2026-12-04",
@@ -121,31 +131,21 @@
     "sha": "7923b0c",
     "data": "2026-12-02",
     "assunto": "fix(ci): plano contra staging não falha quando o Environment não dá credencial (#409)"
-   },
-   {
-    "sha": "e4d4e48",
-    "data": "2026-12-02",
-    "assunto": "docs(qa): auditoria byte a byte das 99 branches de agentes (#408)"
-   },
-   {
-    "sha": "f174b96",
-    "data": "2026-12-02",
-    "assunto": "fix(docs): reabre a etapa 040 — o token de painel admin que vazou ainda estava na Vercel (#406)"
    }
   ],
-  "arquivos_mudados_7d": 461,
+  "arquivos_mudados_7d": 463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 528
+    "mudancas": 529
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 129
+    "mudancas": 120
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 79
+    "mudancas": 80
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 79
+    "mudancas": 80
    },
    {
     "arquivo": "package-lock.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1407,
+  "arquivos_total": 1408,
   "arquivos_codigo": 837,
-  "linhas_codigo": 143435,
+  "linhas_codigo": 143438,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -322,7 +322,7 @@
   "hooks": 100,
   "edge_functions": 65,
   "tabelas": 128,
-  "migrations": 351,
+  "migrations": 352,
   "cron_jobs": 50,
   "testes": 224,
   "workflows": 12,
@@ -568,7 +568,7 @@
   },
   "src/components": {
    "arquivos": 321,
-   "linhas": 55800
+   "linhas": 55803
   },
   "src/contexts": {
    "arquivos": 10,

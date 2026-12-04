@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 351,
+ "migrations": 352,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -152,6 +152,7 @@
   "count_recent_org_violations",
   "create_default_deal_stages",
   "create_dsar_request",
+  "current_request_ip",
   "decide_ab_winner",
   "default_org_for_current_user",
   "default_role_permissions",
@@ -212,6 +213,7 @@
   "heartbeat_workflow_run",
   "herda_soft_delete_da_empresa",
   "increment_version",
+  "ip_blocked_org",
   "ip_in_cidr",
   "ipc_config_unico_ativo",
   "ipc_qualified_threshold",

@@ -3189,7 +3189,7 @@
     "IpAllowlistPanel"
    ],
    "export_default": null,
-   "linhas": 136,
+   "linhas": 139,
    "dominio": "components/lux",
    "hooks_locais": [
     "useIpAllowlist"

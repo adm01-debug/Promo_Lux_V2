@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(seguranca): liga a restricao por IP, que existia e nao bloqueava nada (#436)",
+   "chore(ci): alinha a divida de service_role com o banco e tira o conselho errado (#435)",
    "fix(banco): revoga EXECUTE de anon das funcoes de gatilho e fecha o default privilege (#434)",
    "fix(ci): Database Guards avisa uma vez quando SUPABASE_DB_URL falta (#431)",
-   "feat(campanhas): destinatarios montados a partir dos contatos (botao Enviar agora deixa de ser vazio) (#433)",
-   "fix(campanhas): substitui as variaveis de modelo na hora do envio (#432)",
-   "feat(lgpd): publica o encarregado na pagina /privacidade e fecha a etapa 154 (#430)"
+   "feat(campanhas): destinatarios montados a partir dos contatos (botao Enviar agora deixa de ser vazio) (#433)"
   ]
  },
  "pr_template": null,
