@@ -105,7 +105,7 @@ comm -13 "$WORK/base_svc_missing" "$WORK/db_svc_missing" > "$WORK/new_svc_missin
 if [[ -s "$WORK/new_svc_missing" ]]; then
   echo "::error::Funcoes public que service_role NAO pode executar e nao estao na divida registrada:"
   print_list "$WORK/new_svc_missing"
-  echo "  Acao: GRANT EXECUTE ON FUNCTION public.<nome>(...) TO service_role; ou registre a excecao em scripts/sql/service-role-missing-baseline.txt."
+  echo "  Acao: GRANT/REVOKE EXECUTE ON FUNCTION public.<nome>(...) -- decida qual papel chama esta funcao e registre em scripts/sql/service-role-missing-baseline.txt."
   STATUS=1
 fi
 
