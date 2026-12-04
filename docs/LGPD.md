@@ -115,8 +115,8 @@ A plataforma LUX IA atende os titulares assim:
 - **Logs de Auditoria**: retidos por **5 anos** (1.827 dias), prazo necessário para uso legal do registro
   de quem fez o quê. O expurgo é diário, pelo agendamento `daily-log-retention` chamando
   `prune_audit_logs(1827)` — `supabase/migrations/20261125150000_auditoria_retencao_5_anos.sql:57-59`.
-  **Ressalva:** os agendamentos vivem no banco; o estado efetivo do `cron.job` em produção é
-  **NÃO VERIFICADO** nesta revisão (sem acesso SQL ao projeto oficial).
+  O estado efetivo do `cron.job` em produção foi conferido em `pttzwlbidamibjssqiqb` em 2026-12-04
+  (ver tabela de vereditos abaixo).
 - **Dados de CRM**: mantidos enquanto a conta estiver ativa.
 - **Dados Pós-Exclusão**: backup mantido por até 90 dias para fins de recuperação de desastre, sem acesso
   operacional. **NÃO VERIFICADO neste repositório**: é política de backup do provedor.
