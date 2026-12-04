@@ -28,11 +28,35 @@ const SECRET = Deno.env.get("MCP_SECRET");
 /** Nome desta função no log, para achar a linha da correlação. */
 const ESCOPO = "mcp-query";
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, apikey, x-mcp-secret, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+/**
+ * Origem liberada no CORS. Esta funcao aceita credencial de servico (cron) e
+ * sessao admin -- um `Access-Control-Allow-Origin: *` deixaria qualquer site
+ * disparar requisicao em nome do usuario logado. Mesmo padrao das outras edges
+ * com allowlist (ver `health/index.ts`): origens conhecidas + `MCP_ALLOWED_ORIGINS`
+ * (lista separada por virgula) para acrescentar previews. Item herdado da
+ * branch `claude/fix-mcp-sql-read-only-261125-2345`.
+ */
+const ALLOWED_ORIGINS = [
+  "https://promo-lux-v2.vercel.app",
+  "http://localhost:8080",
+  "http://localhost:5173",
+  "http://127.0.0.1:8080",
+  "http://127.0.0.1:5173",
+  ...(Deno.env.get("MCP_ALLOWED_ORIGINS") ?? "")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean),
+];
+
+function corsDaRequisicao(req: Request): Record<string, string> {
+  const origin = req.headers.get("Origin") ?? "";
+  return {
+    "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+    "Access-Control-Allow-Headers": "authorization, apikey, x-mcp-secret, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    Vary: "Origin",
+  };
+}
 
 /**
  * Rotas do modo admin. Cada item exige metodo + caminho exatos.
@@ -58,10 +82,10 @@ function decodeB64(b64: string): string {
   return new TextDecoder().decode(bytes);
 }
 
-function json(body: unknown, status = 200): Response {
+function json(body: unknown, status = 200, cors: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...CORS, "Content-Type": "application/json" },
+    headers: { ...cors, "Content-Type": "application/json" },
   });
 }
 
@@ -188,16 +212,17 @@ async function recordDenial(
 }
 
 Deno.serve(async (req) => {
+  const CORS = corsDaRequisicao(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, CORS);
 
   if (!Deno.env.get("SUPABASE_URL") || !Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || !Deno.env.get("SUPABASE_ANON_KEY")) {
-    return json({ error: "server_misconfigured" }, 500);
+    return json({ error: "server_misconfigured" }, 500, CORS);
   }
 
   let body: { sql?: string; sql_b64?: string; limit?: number; allow_all_rows?: boolean; admin?: { path: string; method?: string; body?: unknown } };
   try { body = await req.json(); }
-  catch { return json({ error: "invalid json" }, 400); }
+  catch { return json({ error: "invalid json" }, 400, CORS); }
 
   const url = Deno.env.get("SUPABASE_URL")!;
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -205,7 +230,7 @@ Deno.serve(async (req) => {
 
   const caller = await authorize(req, url, anonKey, key);
   if (caller.kind === "denied") {
-    return json({ error: "Unauthorized", reason: caller.reason }, caller.status);
+    return json({ error: "Unauthorized", reason: caller.reason }, caller.status, CORS);
   }
 
   // ── Modo admin (proxy storage/auth) ─────────────────────────────────────────
@@ -216,7 +241,7 @@ Deno.serve(async (req) => {
   if (body.admin) {
     const { path, method = "GET", body: adminBody } = body.admin;
     const verb = method.toUpperCase();
-    if (!path) return json({ error: "admin.path obrigatorio" }, 400);
+    if (!path) return json({ error: "admin.path obrigatorio" }, 400, CORS);
 
     const permitida = ADMIN_ROUTES.find((r) => r.method === verb && r.re.test(path));
     if (!permitida) {
@@ -259,10 +284,10 @@ Deno.serve(async (req) => {
   let sql = body.sql ?? "";
   if (body.sql_b64) {
     try { sql = decodeB64(body.sql_b64); }
-    catch { return json({ error: "sql_b64 inválido" }, 400); }
+    catch { return json({ error: "sql_b64 inválido" }, 400, CORS); }
   }
   sql = sql.trim();
-  if (!sql) return json({ error: "empty sql" }, 400);
+  if (!sql) return json({ error: "empty sql" }, 400, CORS);
   if (!isReadOnly(sql)) {
     const adminClient = createClient(url, key);
     await recordDenial(adminClient, { reason: "escrita_bloqueada", caller: sql.slice(0, 200), req });
