@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 100,
+ "total": 101,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -99,7 +99,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -127,10 +127,10 @@
     "src/hooks/useDeals.ts",
     "src/hooks/useEmailSuppressions.ts",
     "src/hooks/useICPConfig.ts",
+    "src/hooks/useIpBlockedNotice.ts",
     "src/hooks/useLeadScores.ts",
     "src/hooks/useLostReasons.ts",
-    "src/hooks/useOnboardingState.ts",
-    "src/hooks/useOrganizations.ts"
+    "src/hooks/useOnboardingState.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -1347,6 +1347,30 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/lux/settings/IpAllowlistPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useIpBlockedNotice.ts",
+   "hooks_exportados": [
+    "useIpBlockedNotice"
+   ],
+   "linhas": 82,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_my_ip_access"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useEffect",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/App.tsx"
    ],
    "coberto_por_testes": 0
   },

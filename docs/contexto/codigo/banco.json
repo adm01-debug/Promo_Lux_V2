@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 352,
+ "migrations": 353,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -198,6 +198,7 @@
   "generate_scim_token",
   "get_dashboard_stats",
   "get_hubspot_api_key",
+  "get_my_ip_access",
   "get_my_ip_status",
   "get_public_status",
   "get_public_uptime",
@@ -21276,6 +21277,11 @@
    "nome": "get_dashboard_stats",
    "definida": true,
    "usada_em": 3
+  },
+  {
+   "nome": "get_my_ip_access",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "get_my_ip_status",

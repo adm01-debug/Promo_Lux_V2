@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `50be9184bc` · branch `main` · 2026-12-04 20:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36156a62e6` · branch `main` · 2026-12-04 23:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1949,6 +1949,7 @@ _nenhum item encontrado_
 | `MAX_ENTRIES` | `200` | `src/hooks/useDryRunLogs.ts` |
 | `TWENTY_FOUR_HOURS_MS` | `24` | `src/hooks/useInstagramResults.ts` |
 | `INSTAGRAM_RESULTS_LIMIT` | `500` | `src/hooks/useInstagramResults.ts` |
+| `RECHECK_MS` | `60` | `src/hooks/useIpBlockedNotice.ts` |
 | `MAX_UNREAD` | `99` | `src/hooks/useNotificationCount.ts` |
 | `GOOGLE_MONTHLY_CREDIT_USD` | `200` | `src/hooks/usePlacesApiUsage.ts` |
 | `MAX_RECENT` | `5` | `src/hooks/useRecentViews.ts` |
@@ -2515,6 +2516,7 @@ _nenhum item encontrado_
 | Falha ao alterar | `src/hooks/useIpAllowlist.ts` |
 | Falha ao remover | `src/hooks/useIpAllowlist.ts` |
 | Organização não selecionada | `src/hooks/useIpAllowlist.ts` |
+| Seu IP não está liberado | `src/hooks/useIpBlockedNotice.ts` |
 | Não foi possível recalcular os scores | `src/hooks/useLeadScores.ts` |
 | Organização ativa não definida | `src/hooks/useLeadScores.ts` |
 | Acesso bloqueado | `src/hooks/useLoginForm.ts` |
@@ -2576,8 +2578,7 @@ _nenhum item encontrado_
 | );     caixa.style.cssText =        | `src/lib/validarEnv.ts` |
 | Export failed: ${res.status} | `src/lib/api/gmaps.ts` |
 | Not authenticated | `src/lib/api/gmaps.ts` |
-| Nenhuma organizacao ativa | `src/lib/api/workflows.ts` |
-| … +87 linhas — lista completa em `context.json` | |
+| … +88 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

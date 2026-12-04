@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `50be9184bce65a8e5616ff6d8977a9d46f66cf93` (2026-12-04T17:37:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `36156a62e6c6e13a667eac19176603e43992c00d` (2026-12-04T20:29:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (802), SQL (365), Markdown (103), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (803), SQL (366), Markdown (103), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,19 +34,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1408 |
-| arquivos_codigo | 837 |
-| linhas_codigo | 143438 |
+| arquivos_total | 1410 |
+| arquivos_codigo | 838 |
+| linhas_codigo | 143532 |
 | rotas | 13 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
 | itens_menu | 28 |
 | modulos | 23 |
 | componentes | 262 |
-| hooks | 100 |
+| hooks | 101 |
 | edge_functions | 65 |
 | tabelas | 128 |
-| migrations | 352 |
+| migrations | 353 |
 | cron_jobs | 50 |
 | testes | 224 |
 | workflows | 12 |
@@ -56,7 +56,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/components (23), src/pages (12)
 - componentes: src/components (244), src/pages (12), src/contexts (3)
-- hooks: src/hooks (96), src/contexts (3), src/components (1)
+- hooks: src/hooks (97), src/contexts (3), src/components (1)
 - servicos_logica: src/lib (50), src/integrations (4), src/contexts (3)
 - testes: co-localizado (__tests__) (172), e2e/ (20), co-localizado (*.test) (18)
 - edge_functions: supabase/functions
@@ -72,7 +72,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/lux | 26 | 23 | 231 | 162 | 37 | 99 |
 | components/ui | 0 | 0 | 33 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 10 | 0 | 4 |
-| hooks | 0 | 0 | 97 | 167 | 31 | 89 |
+| hooks | 0 | 0 | 98 | 168 | 31 | 89 |
 | lib | 0 | 0 | 28 | 107 | 31 | 68 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
@@ -270,8 +270,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9093 nós · 19502 arestas · 838 comunidades · grafo do commit `50be9184`
-- comunidades maiores: lucide-react (198), react (161), Button (154), cn (107), button.tsx (93), framer-motion (90), badge.tsx (89), ref_node_fs (83), vitest (81), gerar.mjs (79), generate.py (71), isCronAuthorized (71)
+- 9100 nós · 19518 arestas · 832 comunidades · grafo do commit `36156a62`
+- comunidades maiores: lucide-react (209), @tanstack/react-query (175), button.tsx (148), cn (121), react (107), CompaniesView.tsx (86), CampaignsView.tsx (85), ref_node_fs (82), OrganizationsView.tsx (79), gerar.mjs (79), LushaIntelligenceView.tsx (77), vitest (74)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -281,7 +281,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (26)
 - scripts/automation.config.json (17)
 - supabase/config.toml (16)
-- src/integrations/supabase/types.ts (14)
+- src/integrations/supabase/types.ts (15)
 - .github/workflows/ci.yml (13)
 - .github/workflows/db-migrations.yml (13)
 - docs/GAPS-ENTERPRISE.md (13)
@@ -396,6 +396,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-04 `36156a6` feat(seguranca): avisa o usuario quando o IP nao esta liberado (#437)
 - 2026-12-04 `50be918` feat(seguranca): liga a restricao por IP, que existia e nao bloqueava nada (#436)
 - 2026-12-04 `51f678d` chore(ci): alinha a divida de service_role com o banco e tira o conselho errado (#435)
 - 2026-12-04 `3615cdc` fix(banco): revoga EXECUTE de anon das funcoes de gatilho e fecha o default privilege (#434)
@@ -410,7 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `e7a2a6a` docs(lgpd): encarregado de dados com papel e canal real, G14-3 e cron medidos no banco (etapa 154) (#426)
 - 2026-12-04 `e945e44` docs(qa): 173 e 267 fechadas — PRs #333/#334 ja mergeadas em 2026-11-29 (#424)
 - 2026-12-03 `70a5c4f` fix(ci): guard de drift de migrations falha no CI sem credencial (#421)
-- 2026-12-03 `075cc9c` feat(seguranca): fecha etapas 036, 040, 041, 145 e 291 do ledger de QA (#419)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

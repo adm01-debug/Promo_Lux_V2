@@ -16,11 +16,12 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 342,
+   "linhas": 353,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
-    "useDemo"
+    "useDemo",
+    "useIpBlockedNotice"
    ],
    "tabelas": [],
    "edges": [],

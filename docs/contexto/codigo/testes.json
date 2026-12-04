@@ -2350,6 +2350,7 @@
    "src/hooks/useEnvProfiles.ts",
    "src/hooks/useFocusMode.ts",
    "src/hooks/useIpAllowlist.ts",
+   "src/hooks/useIpBlockedNotice.ts",
    "src/hooks/useKeyboardShortcuts.ts",
    "src/hooks/useLeaderboard.ts",
    "src/hooks/useLeadScores.ts",

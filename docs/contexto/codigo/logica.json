@@ -335,7 +335,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -422,7 +422,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 124,
+   "usado_por": 125,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -450,7 +450,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 7723,
+   "linhas": 7724,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

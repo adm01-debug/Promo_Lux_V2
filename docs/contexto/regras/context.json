@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "50be9184bce65a8e5616ff6d8977a9d46f66cf93",
+  "sha": "36156a62e6c6e13a667eac19176603e43992c00d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-04 20:41 UTC",
-  "files_total": 1430,
-  "code_files": 1206,
-  "code_lines": 174059
+  "generated_at": "2026-12-04 23:29 UTC",
+  "files_total": 1432,
+  "code_files": 1208,
+  "code_lines": 174202
  },
  "version": "1.3.2",
- "facts_hash": "0153aceb1661f13b",
+ "facts_hash": "e1ab13f78011f1e8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,8 +263,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 482,
-   ".sql": 365,
+   ".ts": 483,
+   ".sql": 366,
    ".tsx": 320,
    ".mjs": 28,
    ".py": 7,
@@ -21460,6 +21460,19 @@
      "organizations"
     ]
    },
+   "get_my_ip_access": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204200000_ip_acesso_status.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _ip text; _org_id uuid; BEGIN IF _uid IS NULL THEN RETURN jsonb_build_object('blocked', false, 'ip', null, 'org_id', null, 'rules', 0); END IF; _ip := public.current_request_ip(); _org_id := public.ip_blocked_org(_uid); RETURN jsonb_build_object( 'blocked', _org_id IS NOT NULL, 'ip', _ip, 'org_id', _org_id, 'rules', CASE WHEN _org_id IS NULL THEN 0 ELSE (SELECT count(*) FROM public.ip_allowlist WHERE organization_id = _org_id) END ); END;",
+    "raises": [],
+    "tables": [
+     "ip_allowlist"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -25511,6 +25524,7 @@
    "supabase/migrations/20261204150000_destinatarios_unicos_por_contato.sql",
    "supabase/migrations/20261204180000_revoke_anon_gatilhos.sql",
    "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+   "supabase/migrations/20261204200000_ip_acesso_status.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -32783,6 +32797,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_my_ip_access",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204200000_ip_acesso_status.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_my_ip_access",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204200000_ip_acesso_status.sql"
    }
   ],
   "raises": [
@@ -36621,6 +36651,10 @@
     "file": "src/hooks/useIpAllowlist.ts"
    },
    {
+    "name": "useIpBlockedNotice",
+    "file": "src/hooks/useIpBlockedNotice.ts"
+   },
+   {
     "name": "useKeyboardShortcuts",
     "file": "src/hooks/useKeyboardShortcuts.ts"
    },
@@ -37347,7 +37381,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 397,
+   "lines": 408,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -37652,8 +37686,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 129,
-   "lines": 15397,
+   "files": 130,
+   "lines": 15479,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -37839,6 +37873,7 @@
     "src/hooks/useICPConfig.ts",
     "src/hooks/useInstagramResults.ts",
     "src/hooks/useIpAllowlist.ts",
+    "src/hooks/useIpBlockedNotice.ts",
     "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useLeadScores.ts",
     "src/hooks/useLeaderboard.ts",
@@ -37872,14 +37907,13 @@
     "src/hooks/useRecentViews.ts",
     "src/hooks/useResilienceComparison.ts",
     "src/hooks/useResilienceSimulator.ts",
-    "src/hooks/useRolePermissions.ts",
-    "src/hooks/useSalesGoals.ts"
+    "src/hooks/useRolePermissions.ts"
    ]
   },
   {
    "module": "src/integrations",
    "files": 17,
-   "lines": 9710,
+   "lines": 9711,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -38420,8 +38454,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 352,
-   "lines": 28038,
+   "files": 353,
+   "lines": 28087,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41698,6 +41732,9 @@
     "src/lib/mcp/tools/get-dashboard-stats.ts",
     "supabase/functions/mcp/index.ts"
    ],
+   "get_my_ip_access": [
+    "src/hooks/useIpBlockedNotice.ts"
+   ],
    "get_my_ip_status": [
     "src/hooks/useIpAllowlist.ts"
    ],
@@ -44147,6 +44184,10 @@
    {
     "file": "src/hooks/useIpAllowlist.ts",
     "msg": "Organização não selecionada"
+   },
+   {
+    "file": "src/hooks/useIpBlockedNotice.ts",
+    "msg": "Seu IP não está liberado"
    },
    {
     "file": "src/hooks/useLeadScores.ts",
@@ -52411,6 +52452,11 @@
     "file": "src/hooks/useInstagramResults.ts",
     "name": "INSTAGRAM_RESULTS_LIMIT",
     "value": "500"
+   },
+   {
+    "file": "src/hooks/useIpBlockedNotice.ts",
+    "name": "RECHECK_MS",
+    "value": "60"
    },
    {
     "file": "src/hooks/useNotificationCount.ts",
@@ -75718,6 +75764,19 @@
      "organizations"
     ]
    },
+   "get_my_ip_access": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204200000_ip_acesso_status.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); _ip text; _org_id uuid; BEGIN IF _uid IS NULL THEN RETURN jsonb_build_object('blocked', false, 'ip', null, 'org_id', null, 'rules', 0); END IF; _ip := public.current_request_ip(); _org_id := public.ip_blocked_org(_uid); RETURN jsonb_build_object( 'blocked', _org_id IS NOT NULL, 'ip', _ip, 'org_id', _org_id, 'rules', CASE WHEN _org_id IS NULL THEN 0 ELSE (SELECT count(*) FROM public.ip_allowlist WHERE organization_id = _org_id) END ); END;",
+    "raises": [],
+    "tables": [
+     "ip_allowlist"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -81032,7 +81091,8 @@
    "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
    "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql",
    "supabase/migrations/20261204180000_revoke_anon_gatilhos.sql",
-   "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+   "supabase/migrations/20261204200000_ip_acesso_status.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -81130,6 +81190,7 @@
    "generate_scim_token",
    "get_dashboard_stats",
    "get_hubspot_api_key",
+   "get_my_ip_access",
    "get_my_ip_status",
    "get_public_status",
    "get_public_uptime",
@@ -88408,6 +88469,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_my_ip_access",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261204200000_ip_acesso_status.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_my_ip_access",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204200000_ip_acesso_status.sql"
    }
   ],
   "guards": [
@@ -92516,7 +92593,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 342,
+   "lines": 353,
    "exports": [
     "default App"
    ],
@@ -101580,6 +101657,29 @@
     "useIpAllowlist"
    ]
   },
+  "src/hooks/useIpBlockedNotice.ts": {
+   "path": "src/hooks/useIpBlockedNotice.ts",
+   "lines": 82,
+   "exports": [
+    "interface IpAccess",
+    "function useIpBlockedNotice"
+   ],
+   "rpc": [
+    "get_my_ip_access"
+   ],
+   "errors": [
+    "Seu IP não está liberado"
+   ],
+   "params": [
+    {
+     "name": "RECHECK_MS",
+     "value": "60"
+    }
+   ],
+   "hooks": [
+    "useIpBlockedNotice"
+   ]
+  },
   "src/hooks/useKeyboardShortcuts.ts": {
    "path": "src/hooks/useKeyboardShortcuts.ts",
    "lines": 76,
@@ -104279,7 +104379,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 7723,
+   "lines": 7724,
    "exports": [
     "type Json",
     "type Database",
@@ -118379,6 +118479,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261204200000_ip_acesso_status.sql": {
+   "path": "supabase/migrations/20261204200000_ip_acesso_status.sql",
+   "lines": 49,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -118389,10 +118494,22 @@
   }
  },
  "git": {
-  "sha": "50be9184bce65a8e5616ff6d8977a9d46f66cf93",
+  "sha": "36156a62e6c6e13a667eac19176603e43992c00d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "36156a6",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): avisa o usuario quando o IP nao esta liberado (#437)",
+    "files": [
+     "src/App.tsx",
+     "src/hooks/useIpBlockedNotice.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261204200000_ip_acesso_status.sql"
+    ]
+   },
    {
     "sha": "50be918",
     "date": "2026-12-04",
@@ -118739,15 +118856,6 @@
      "docs/agentes/banco.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "d0ed822",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "chore(automation): registra os 5 scripts que deixavam o doctor da automacao vermelho (#401)",
-    "files": [
-     "scripts/automation.config.json"
-    ]
    }
   ],
   "hot_files": [
@@ -118772,10 +118880,6 @@
     3
    ],
    [
-    "scripts/automation.config.json",
-    3
-   ],
-   [
     ".github/workflows/edge-functions-deploy.yml",
     3
    ],
@@ -118786,6 +118890,10 @@
    [
     "docs/agentes/banco.md",
     3
+   ],
+   [
+    "src/App.tsx",
+    2
    ],
    [
     "scripts/check-function-grants.sh",
@@ -118816,6 +118924,10 @@
     2
    ],
    [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
     "scripts/check-migration-drift.sh",
     2
    ],
@@ -118826,10 +118938,6 @@
    [
     "AGENTS.md",
     2
-   ],
-   [
-    "src/components/lux/settings/IpAllowlistPanel.tsx",
-    1
    ]
   ]
  }

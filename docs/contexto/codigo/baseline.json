@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "50be9184bce65a8e5616ff6d8977a9d46f66cf93",
+  "commit": "36156a62e6c6e13a667eac19176603e43992c00d",
   "branch": "main",
-  "data_commit": "2026-12-04T17:37:33-03:00",
+  "data_commit": "2026-12-04T20:29:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "36156a6",
+    "data": "2026-12-04",
+    "assunto": "feat(seguranca): avisa o usuario quando o IP nao esta liberado (#437)"
+   },
    {
     "sha": "50be918",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "8113938",
     "data": "2026-12-03",
     "assunto": "chore(deps): bump do grupo producao-minor-patch (3 pacotes) (#410)"
-   },
-   {
-    "sha": "7923b0c",
-    "data": "2026-12-02",
-    "assunto": "fix(ci): plano contra staging não falha quando o Environment não dá credencial (#409)"
    }
   ],
-  "arquivos_mudados_7d": 463,
+  "arquivos_mudados_7d": 465,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -262,7 +262,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/edge-tests-daily.yml",
+    "arquivo": "src/App.tsx",
     "mudancas": 9
    },
    {
@@ -274,11 +274,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/ESTADO_ATUAL.md",
+    "arquivo": ".github/workflows/edge-tests-daily.yml",
     "mudancas": 8
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "docs/ESTADO_ATUAL.md",
     "mudancas": 8
    },
    {
@@ -310,19 +310,19 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1408,
-  "arquivos_codigo": 837,
-  "linhas_codigo": 143438,
+  "arquivos_total": 1410,
+  "arquivos_codigo": 838,
+  "linhas_codigo": 143532,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
   "itens_menu": 28,
   "modulos": 23,
   "componentes": 262,
-  "hooks": 100,
+  "hooks": 101,
   "edge_functions": 65,
   "tabelas": 128,
-  "migrations": 352,
+  "migrations": 353,
   "cron_jobs": 50,
   "testes": 224,
   "workflows": 12,
@@ -560,7 +560,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 342
+   "linhas": 353
   },
   "src/__tests__": {
    "arquivos": 1,
@@ -575,12 +575,12 @@
    "linhas": 679
   },
   "src/hooks": {
-   "arquivos": 129,
-   "linhas": 15397
+   "arquivos": 130,
+   "linhas": 15479
   },
   "src/integrations": {
    "arquivos": 17,
-   "linhas": 9710
+   "linhas": 9711
   },
   "src/lib": {
    "arquivos": 77,
@@ -622,7 +622,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 7723
+   "linhas": 7724
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
