@@ -97,6 +97,28 @@ jobs:
           supabase migration up --local
           echo "✅ Replay completo sem erros."
 
+      # Mede o replay com a mesma metrica do guard de producao
+      # (scripts/check-function-grants.sh): quantas funcoes de public o papel
+      # anon executa. O replay rodava sem esta checagem e por isso a regressao
+      # da #434 -- REVOKE EXECUTE de PUBLIC derruba anon e authenticated, ja que
+      # os dois herdam de PUBLIC -- passou pela CI e quebrou a rota publica
+      # /status e a pesquisa por link em producao. O numero esperado e o das
+      # 4 RPCs publicas por desenho; qualquer outro valor falha.
+      - name: Conferir grants publicos no replay
+        run: |
+          ANON=$(psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -At -c "
+            SELECT string_agg(proname, ' ' ORDER BY proname)
+            FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+            WHERE n.nspname = 'public'
+              AND has_function_privilege('anon', p.oid, 'EXECUTE')")
+          ESPERADO="get_public_status get_public_uptime get_survey_by_token submit_survey_response"
+          echo "anon executa: ${ANON:-<nenhuma>}"
+          if [ "$ANON" != "$ESPERADO" ]; then
+            echo "::error::Grants divergentes no replay. Esperado: $ESPERADO"
+            exit 1
+          fi
+          echo "OK: anon limitado as 4 RPCs publicas."
+
       - name: Verificar drift entre migrations e schema resultante
         run: |
           DIFF=$(supabase db diff --local --schema public || true)
