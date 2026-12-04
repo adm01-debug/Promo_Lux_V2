@@ -74,6 +74,7 @@
    "src/pages/Monitoring.tsx",
    "src/pages/NotFound.tsx",
    "src/pages/OAuthConsent.tsx",
+   "src/pages/PrivacyPolicy.tsx",
    "src/pages/ResetPassword.tsx",
    "src/pages/StatusPage.tsx",
    "src/pages/SurveyResponse.tsx"
@@ -2615,6 +2616,10 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/pages/PrivacyPolicy.tsx": [
+   "src/components/ui/button.tsx",
+   "src/lib/encarregado-dados.ts"
   ],
   "src/pages/ResetPassword.tsx": [
    "src/components/lux/auth/PasswordInput.tsx",

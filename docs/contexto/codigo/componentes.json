@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 260,
+ "total": 261,
  "orfaos": 2,
  "nomes_duplicados": {
   "Toaster": [
@@ -16,7 +16,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 333,
+   "linhas": 342,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -411,7 +411,7 @@
     "LoginCard"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 218,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth"
@@ -3680,7 +3680,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 146,
+   "usado_por": 147,
    "orfao": false
   },
   {
@@ -4311,6 +4311,20 @@
    ],
    "export_default": "OAuthConsent",
    "linhas": 187,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/PrivacyPolicy.tsx",
+   "exports": [
+    "PrivacyPolicy"
+   ],
+   "export_default": "PrivacyPolicy",
+   "linhas": 105,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

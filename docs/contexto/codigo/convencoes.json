@@ -4,11 +4,11 @@
  "onde_ficam": {
   "telas": [
    "src/components (23)",
-   "src/pages (11)"
+   "src/pages (12)"
   ],
   "componentes": [
    "src/components (243)",
-   "src/pages (11)",
+   "src/pages (12)",
    "src/contexts (3)"
   ],
   "hooks": [
@@ -17,14 +17,14 @@
    "src/components (1)"
   ],
   "servicos_logica": [
-   "src/lib (49)",
+   "src/lib (50)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
    "co-localizado (__tests__) (170)",
    "e2e/ (20)",
-   "co-localizado (*.test) (17)"
+   "co-localizado (*.test) (18)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (77%)",
+  "servicos": "camelCase (76%)",
   "edge_functions": "kebab-case (95%)",
   "tabelas": "snake_case (91%)"
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (260)"
+  ".tsx (261)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(lgpd): publica o encarregado na pagina /privacidade e fecha a etapa 154 (#430)",
+   "docs(qa): auditoria dos descartes de 2026-12-04 com prova por conteudo (#429)",
+   "docs(lgpd): retencao de auditoria confirmada em producao em vez de nao verificada (#428)",
    "docs(lgpd): segundo fator de administrador ligado em producao (#427)",
-   "fix(db): anon perde escrita nas 95 tabelas de public (#422)",
-   "docs(lgpd): encarregado de dados com papel e canal real, G14-3 e cron medidos no banco (etapa 154) (#426)",
-   "docs(qa): 173 e 267 fechadas — PRs #333/#334 ja mergeadas em 2026-11-29 (#424)",
-   "fix(ci): guard de drift de migrations falha no CI sem credencial (#421)"
+   "fix(db): anon perde escrita nas 95 tabelas de public (#422)"
   ]
  },
  "pr_template": null,

@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 221,
+ "total": 222,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 197
+  "unit": 198
  },
  "onde_ficam": [
   {
@@ -22,7 +22,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 17
+   "arquivos": 18
   },
   {
    "padrao": "outro",
@@ -1545,6 +1545,16 @@
    "casos": 9
   },
   {
+   "arquivo": "src/pages/PrivacyPolicy.test.tsx",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [
+    "src/lib/encarregado-dados.ts",
+    "src/pages/PrivacyPolicy.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/test/example.test.ts",
    "tipo": "unit",
    "linhas": 8,
@@ -2208,6 +2218,7 @@
   "src/lib/dlq/aggregations.ts": 1,
   "src/lib/dlq/classify.ts": 1,
   "src/lib/dsar.ts": 1,
+  "src/lib/encarregado-dados.ts": 1,
   "src/lib/enrichFailureMessages.ts": 1,
   "src/lib/exportCSV.ts": 1,
   "src/lib/lusha/departmentMap.data.ts": 1,
@@ -2231,6 +2242,7 @@
   "src/lib/validarEnv.ts": 1,
   "src/lib/viewRegistry.ts": 1,
   "src/pages/Monitoring.tsx": 1,
+  "src/pages/PrivacyPolicy.tsx": 1,
   "supabase/functions/_shared/api-rate-limit.ts": 2,
   "supabase/functions/_shared/apify-fixtures.ts": 2,
   "supabase/functions/_shared/apify-gateway.ts": 1,

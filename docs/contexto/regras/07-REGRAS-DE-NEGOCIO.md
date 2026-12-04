@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db547a8506` · branch `main` · 2026-12-04 11:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `21f2006430` · branch `main` · 2026-12-04 14:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2599,7 +2599,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 
-## K. Testes como especificação (1871 testes em 203 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1873 testes em 204 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2805,6 +2805,7 @@ _nenhum item encontrado_
 | `src/contexts/__tests__/AuthContext.test.tsx` | 2 | AuthProvider.signOut · clears the React Query cache and the active org before calling supabase.auth.signOut |
 | `src/integrations/supabase/__tests__/orgScopedCallSites.test.ts` | 2 | telas do painel consultam tabelas multi-tenant pelo wrapper · ${arquivo} ${op ===  |
 | `src/lib/__tests__/orgErrorHandler.mensagens.test.ts` | 2 | mensagens de aviso de organizacao · cobre as cinco operacoes nos dois cenarios |
+| `src/pages/PrivacyPolicy.test.tsx` | 2 | PrivacyPolicy · publica o encarregado com o mesmo nome e e-mail do módulo (art. 41, §1) |
 | `src/test/example.test.ts` | 2 | example · should pass |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

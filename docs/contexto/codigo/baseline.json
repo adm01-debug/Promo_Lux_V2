@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db547a850642a7aa4e264493e83b54fc40100d8b",
+  "commit": "21f20064306b5d18591b8db458020d315dfb2f1a",
   "branch": "main",
-  "data_commit": "2026-12-04T07:52:26-03:00",
+  "data_commit": "2026-12-04T11:23:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "21f2006",
+    "data": "2026-12-04",
+    "assunto": "feat(lgpd): publica o encarregado na pagina /privacidade e fecha a etapa 154 (#430)"
+   },
+   {
+    "sha": "cd003fc",
+    "data": "2026-12-04",
+    "assunto": "docs(qa): auditoria dos descartes de 2026-12-04 com prova por conteudo (#429)"
+   },
+   {
+    "sha": "1b8adb2",
+    "data": "2026-12-04",
+    "assunto": "docs(lgpd): retencao de auditoria confirmada em producao em vez de nao verificada (#428)"
+   },
    {
     "sha": "db547a8",
     "data": "2026-12-04",
@@ -116,28 +131,13 @@
     "sha": "33dcff6",
     "data": "2026-12-02",
     "assunto": "fix(seguranca): tira do papel anon a leitura de health_checks e a rpc dlq_health_metrics (#403)"
-   },
-   {
-    "sha": "8f2268b",
-    "data": "2026-12-02",
-    "assunto": "fix(ci): roda o job e2e no Node 22 para a suite de garantias de acesso funcionar (#400)"
-   },
-   {
-    "sha": "e36d154",
-    "data": "2026-12-02",
-    "assunto": "docs(qa): reabre a etapa 041 e registra o achado do guarda de staging (#399)"
-   },
-   {
-    "sha": "9d4cc5b",
-    "data": "2026-12-02",
-    "assunto": "docs(qa): consolida o ledger — 286 de 300 etapas, e cria a linha da etapa 110 (#397)"
    }
   ],
-  "arquivos_mudados_7d": 450,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 525
+    "mudancas": 526
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 76
+    "mudancas": 77
    },
    {
     "pasta": "src/integrations/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 76
+    "mudancas": 77
    },
    {
     "arquivo": "package-lock.json",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -270,11 +270,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": "docs/ESTADO_ATUAL.md",
     "mudancas": 8
    },
    {
-    "arquivo": "docs/ESTADO_ATUAL.md",
+    "arquivo": "src/App.tsx",
     "mudancas": 8
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/lovable-deploy.md",
+    "arquivo": "AGENTS.md",
     "mudancas": 7
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "docs/LGPD.md",
     "mudancas": 7
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1396,
-  "arquivos_codigo": 828,
-  "linhas_codigo": 142579,
-  "rotas": 12,
+  "arquivos_total": 1399,
+  "arquivos_codigo": 831,
+  "linhas_codigo": 142726,
+  "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
   "itens_menu": 28,
   "modulos": 23,
-  "componentes": 260,
+  "componentes": 261,
   "hooks": 100,
   "edge_functions": 64,
   "tabelas": 128,
   "migrations": 349,
   "cron_jobs": 50,
-  "testes": 221,
+  "testes": 222,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 103
@@ -560,7 +560,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 333
+   "linhas": 342
   },
   "src/__tests__": {
    "arquivos": 1,
@@ -568,7 +568,7 @@
   },
   "src/components": {
    "arquivos": 320,
-   "linhas": 55632
+   "linhas": 55633
   },
   "src/contexts": {
    "arquivos": 10,
@@ -583,16 +583,16 @@
    "linhas": 9710
   },
   "src/lib": {
-   "arquivos": 76,
-   "linhas": 7670
+   "arquivos": 77,
+   "linhas": 7680
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 43
   },
   "src/pages": {
-   "arquivos": 11,
-   "linhas": 2389
+   "arquivos": 13,
+   "linhas": 2516
   },
   "src/test": {
    "arquivos": 4,

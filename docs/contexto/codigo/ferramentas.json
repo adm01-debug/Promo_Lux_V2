@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (793)",
+   "TypeScript (796)",
    "SQL (362)",
    "Markdown (103)",
    "JSON (40)",
@@ -624,7 +624,7 @@
   {
    "arquivo": "docs/LGPD.md",
    "titulo": "🛡️ Relatório de Conformidade LGPD — LUX IA",
-   "linhas": 159
+   "linhas": 157
   },
   {
    "arquivo": "docs/LUSHA-INTEGRATION.md",
@@ -1466,6 +1466,7 @@
    "/*",
    "/invite/:token",
    "/login",
+   "/privacidade",
    "/reset-password",
    "/status",
    "/survey/:token"

@@ -146,7 +146,7 @@
    "modulo": "components/lux",
    "arquivos": 230,
    "testes": 53,
-   "linhas": 47215,
+   "linhas": 47216,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -1764,9 +1764,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 27,
+   "arquivos": 28,
    "testes": 1,
-   "linhas": 2999,
+   "linhas": 3009,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2363,9 +2363,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 11,
-   "testes": 0,
-   "linhas": 2389,
+   "arquivos": 12,
+   "testes": 1,
+   "linhas": 2494,
    "itens_menu": [
     "Empresas (Admin)",
     "Monitoramento"
@@ -2378,13 +2378,14 @@
     "/invite/:token",
     "/login",
     "/monitoring",
+    "/privacidade",
     "/reset-password",
     "/settings/cnpj",
     "/status",
     "/survey/:token"
    ],
    "rotas_http": [],
-   "componentes": 11,
+   "componentes": 12,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",

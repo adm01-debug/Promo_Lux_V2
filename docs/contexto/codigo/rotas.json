@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 12,
+  "urls": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
   "itens_menu": 28,
-  "lazy": 12
+  "lazy": 13
  },
  "urls": [
   {
@@ -987,6 +987,30 @@
     "viewer"
    ],
    "arquivos_puxados": 135
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "PageTransition"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/privacidade",
+   "componente": "PrivacyPolicy",
+   "arquivo": "src/pages/PrivacyPolicy.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 4
   },
   {
    "protegida": false,
@@ -3653,6 +3677,7 @@
   "NotFound": "src/pages/NotFound.tsx",
   "OAuthConsent": "src/pages/OAuthConsent.tsx",
   "PerformanceChart": "src/components/lux/dashboard/PerformanceChart.tsx",
+  "PrivacyPolicy": "src/pages/PrivacyPolicy.tsx",
   "ResetPassword": "src/pages/ResetPassword.tsx",
   "StatusPage": "src/pages/StatusPage.tsx",
   "SurveyResponse": "src/pages/SurveyResponse.tsx"
