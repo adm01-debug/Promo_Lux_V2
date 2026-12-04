@@ -755,6 +755,7 @@
    "LOVABLE_API_KEY",
    "LUSHA_API_KEY",
    "LUSHA_DAILY_QUOTA",
+   "MCP_ALLOWED_ORIGINS",
    "MCP_SECRET",
    "MS_OAUTH_CLIENT_ID",
    "MS_OAUTH_CLIENT_SECRET",
@@ -849,7 +850,7 @@
   "hosts_externos": [
    {
     "host": "promo-lux-v2.vercel.app",
-    "arquivos": 17
+    "arquivos": 18
    },
    {
     "host": "linkedin.com",

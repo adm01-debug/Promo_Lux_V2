@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3047a48f85d61c2d269c90b5dee4c92783f45d3d",
+  "sha": "a8c8d8ef76e3986c9893ca4d017695fffd077951",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-03 23:02 UTC",
+  "generated_at": "2026-12-04 00:06 UTC",
   "files_total": 1408,
   "code_files": 1186,
-  "code_lines": 172364
+  "code_lines": 172389
  },
  "version": "1.3.2",
- "facts_hash": "ea701e87038b1a56",
+ "facts_hash": "5050c6b1436afabd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -34404,6 +34404,7 @@
      "organization_members"
     ],
     "env": [
+     "MCP_ALLOWED_ORIGINS",
      "MCP_SECRET",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -37538,7 +37539,7 @@
   {
    "module": "supabase/functions",
    "files": 173,
-   "lines": 30762,
+   "lines": 30787,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -40428,6 +40429,9 @@
    ],
    "MAINTENANCE_TEST_SECRET": [
     "scripts/maintenance/maintenance.unit.mjs"
+   ],
+   "MCP_ALLOWED_ORIGINS": [
+    "supabase/functions/mcp-query/index.ts"
    ],
    "MCP_SECRET": [
     "supabase/functions/mcp-query/index.ts"
@@ -111238,7 +111242,7 @@
   },
   "supabase/functions/mcp-query/index.ts": {
    "path": "supabase/functions/mcp-query/index.ts",
-   "lines": 340,
+   "lines": 365,
    "tables": [
     {
      "table": "organization_members",
@@ -111257,6 +111261,7 @@
     ]
    },
    "env": [
+    "MCP_ALLOWED_ORIGINS",
     "MCP_SECRET",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -116553,10 +116558,19 @@
   }
  },
  "git": {
-  "sha": "3047a48f85d61c2d269c90b5dee4c92783f45d3d",
+  "sha": "a8c8d8ef76e3986c9893ca4d017695fffd077951",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a8c8d8e",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(mcp-query): allowlist de origem no CORS (#420)",
+    "files": [
+     "supabase/functions/mcp-query/index.ts"
+    ]
+   },
    {
     "sha": "3047a48",
     "date": "2026-12-03",
@@ -117168,18 +117182,6 @@
      "src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts",
      "src/hooks/useWebhooks.ts"
     ]
-   },
-   {
-    "sha": "f6e5040",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: webhook para de tentar de novo quando o endereco de destino recusa (#333)",
-    "files": [
-     "supabase/functions/_shared/retry-classification.ts",
-     "supabase/functions/_shared/tests/retry-classification.test.ts",
-     "supabase/functions/scrape-queue-worker/index.ts",
-     "supabase/functions/webhook-dispatcher/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -117204,6 +117206,10 @@
     5
    ],
    [
+    "supabase/functions/mcp-query/index.ts",
+    4
+   ],
+   [
     "scripts/automation.config.json",
     4
    ],
@@ -117221,10 +117227,6 @@
    ],
    [
     "supabase/functions/gmaps-places-search/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/mcp-query/index.ts",
     3
    ],
    [

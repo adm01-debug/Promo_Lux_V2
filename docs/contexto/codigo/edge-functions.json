@@ -1339,7 +1339,7 @@
    "nome": "mcp-query",
    "entrada": "supabase/functions/mcp-query/index.ts",
    "arquivos": 1,
-   "linhas": 340,
+   "linhas": 365,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1351,6 +1351,7 @@
    ],
    "rpcs": [],
    "env": [
+    "MCP_ALLOWED_ORIGINS",
     "MCP_SECRET",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -1358,7 +1359,9 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [],
+   "hosts_externos": [
+    "promo-lux-v2.vercel.app"
+   ],
    "usa_shared": [
     "cron-auth.ts",
     "erro-resposta.ts",

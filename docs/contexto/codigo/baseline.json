@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3047a48f85d61c2d269c90b5dee4c92783f45d3d",
+  "commit": "a8c8d8ef76e3986c9893ca4d017695fffd077951",
   "branch": "main",
-  "data_commit": "2026-12-03T20:01:32-03:00",
+  "data_commit": "2026-12-03T21:06:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a8c8d8e",
+    "data": "2026-12-03",
+    "assunto": "fix(mcp-query): allowlist de origem no CORS (#420)"
+   },
    {
     "sha": "3047a48",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "453dedd",
     "data": "2026-12-02",
     "assunto": "chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)"
-   },
-   {
-    "sha": "2217b48",
-    "data": "2026-12-02",
-    "assunto": "chore(deps)(deps): bump react-resizable-panels from 2.1.9 to 4.26.0 (#367)"
    }
   ],
   "arquivos_mudados_7d": 450,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 282
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1386,
   "arquivos_codigo": 825,
-  "linhas_codigo": 142205,
+  "linhas_codigo": 142230,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -604,7 +604,7 @@
   },
   "supabase/functions": {
    "arquivos": 173,
-   "linhas": 30762
+   "linhas": 30787
   },
   "tailwind.config.ts": {
    "arquivos": 1,
