@@ -115,51 +115,63 @@ jobs:
   # cada push exigia DUAS aprovacoes e a fila parava aqui (runs 45167250585,
   # 45160431382 ficaram `waiting` por horas). Em push, o dry-run virou step do
   # `apply` (ver job 4), entao o plano continua sendo impresso antes do push.
+  #
+  # Etapa 041: este job NAO recebe credencial de escrita nem senha do banco.
+  # Antes ele puxava `SUPABASE_ACCESS_TOKEN` e `SUPABASE_DB_PASSWORD` do
+  # Environment `staging` em QUALQUER pull request — inclusive de branch do
+  # mesmo repositorio, onde o codigo do PR roda com o token da conta Supabase
+  # na mao. O ambiente nao tinha protecao e a politica de branch quebrava o
+  # job (ver etapa 041 no ledger). Agora o plano roda em duas camadas:
+  #   * `shadow` acima prova que as migrations aplicam do zero, sem credencial;
+  #   * aqui, com `SUPABASE_DB_URL` (somente leitura, `read_only_connection`),
+  #     lista o que o banco alvo ainda nao tem. Sem essa constante, o passo
+  #     avisa e sai verde — o plano de escrita continua existindo, mas so no
+  #     job `apply`, atras da aprovacao do Environment `Production`.
   plan:
     name: Plano contra staging (PR)
     runs-on: ubuntu-latest
     needs: shadow
     if: github.event_name == 'pull_request'
-    environment:
-      name: staging
+    # Sem `environment:` de proposito. `staging` nao define
+    # SUPABASE_PROJECT_REF (o job quebrava em todo PR) e `Production` tem
+    # branch policy, que barra a branch do PR antes de qualquer step. Nenhuma
+    # credencial e usada aqui (etapa 041), entao o job so precisa que as
+    # guardas rodem em modo informativo.
     env:
-      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      STRICT: '0'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
-        with:
-          version: v3.1.0
-
       - name: Guarda de ambiente (o ref precisa bater com o esperado)
         run: bash scripts/check-migration-target.sh
-
-      - name: Link no projeto alvo
-        run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
 
       - name: Guarda de drift (migration no repo que nao chegou ao banco)
         # Informativo aqui: em PR o alvo e staging, que so recebe migration via
         # dispatch manual. Bloquear tornaria todo PR vermelho por um estado
         # legitimo. A assercao estrita roda no job `apply`, depois do push.
-        env:
-          STRICT: '0'
         run: bash scripts/check-migration-drift.sh
 
       - name: Guarda de schema (banco x replay das migrations)
         # Informativo em PR: o alvo deste job e o ambiente `staging`, que fica
         # atras da main de proposito (o diff lista o que ele ainda nao tem).
         # Aqui serve de smoke test do comando; a assercao estrita roda no `apply`.
-        env:
-          STRICT: '0'
         run: bash scripts/check-schema-replay-drift.sh
 
       - name: Dry-run (nada é aplicado aqui)
+        # Sem token e sem senha (etapa 041) não existe `db push --dry-run`: o
+        # push precisa de credencial de escrita, que é exatamente o que este job
+        # deixou de receber. O que dá para provar sem escrever é o histórico de
+        # migrations do alvo, lido pela conexão somente leitura — o mesmo dado
+        # que o `--dry-run` usaria para listar o pendente.
+        if: env.SUPABASE_DB_URL != ''
         run: |
           echo "▶ Migrations pendentes em $SUPABASE_PROJECT_REF:"
-          supabase migration list --linked
-          supabase db push --dry-run --linked
+          supabase migration list --db-url "$SUPABASE_DB_URL"
+
+      - name: Sem conexão somente leitura no Environment (plano de escrita pulado)
+        if: env.SUPABASE_DB_URL == ''
+        run: |
+          echo "::notice title=Plano de migrations pulado::o Environment staging nao entrega SUPABASE_DB_URL (pull request de fork ou de bot nao recebe segredo). Nada foi lido do banco alvo; o replay em banco efemero do job 'shadow' continua sendo a validacao desta PR."
 
   # -------------------------------------------------------------------------
   # 4. Apply — MANUAL (`workflow_dispatch`), nunca em PR nem em push. Em push
