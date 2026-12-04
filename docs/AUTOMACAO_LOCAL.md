@@ -52,6 +52,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/ai-context/gerar.mjs`               | `node scripts/ai-context/gerar.mjs`                      | package.json:scripts, .github/workflows/contexto.yml                                                  |
 | `scripts/ai-context/gerar.unit.mjs`          | `node --test scripts/ai-context/gerar.unit.mjs`          | package.json:scripts, .github/workflows/contexto.yml                                                  |
 | `scripts/check-anon-grants-view.sh`          | `sh scripts/check-anon-grants-view.sh`                   | .github/workflows/ci.yml                                                                              |
+| `scripts/check-anon-grants.sh`               | `sh scripts/check-anon-grants.sh`                        | .github/workflows/ci.yml                                                                              |
 | `scripts/check-audit-triggers.sh`            | `sh scripts/check-audit-triggers.sh`                     | package.json:scripts, .github/workflows/ci.yml                                                        |
 | `scripts/check-function-grants.sh`           | `sh scripts/check-function-grants.sh`                    | package.json:scripts, .github/workflows/ci.yml                                                        |
 | `scripts/check-migration-target.sh`          | `sh scripts/check-migration-target.sh`                   | .github/workflows/db-migrations.yml                                                                   |

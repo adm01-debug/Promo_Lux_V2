@@ -142,6 +142,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-2f0f01a6f142ddb1",
+      "kind": "legacy",
+      "files": ["scripts/check-anon-grants.sh"],
+      "manual": ["bash", "scripts/check-anon-grants.sh"],
+      "triggers": ["manual"],
+      "reason": "Etapa 023 (seguimento): guard de grants de tabela do anon. Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-3090e300ba85f482",
       "kind": "legacy",
       "files": ["scripts/check-audit-triggers.sh"],
@@ -251,8 +259,8 @@
       "files": ["scripts/_db-guard.sh"],
       "manual": ["bash", "scripts/_db-guard.sh"],
       "triggers": ["manual"],
-      "callers": ["scripts/check-anon-grants-view.sh"],
-      "reason": "Etapa 001: helper carregado por source nos cinco guardas do job db-guards (.github/workflows/ci.yml) para falhar o build quando SUPABASE_DB_URL nao existe com CI/GITHUB_ACTIONS definida. O caller listado e o guard que o carrega; os outros quatro (check-audit-triggers, check-function-grants, check-queue-kind-coverage, check-security-definer) usam o mesmo source."
+      "callers": ["scripts/check-anon-grants-view.sh", "scripts/check-anon-grants.sh"],
+      "reason": "Etapa 001: helper carregado por source nos seis guardas do job db-guards (.github/workflows/ci.yml) para falhar o build quando SUPABASE_DB_URL nao existe com CI/GITHUB_ACTIONS definida. O caller listado e o guard que o carrega; os outros quatro (check-audit-triggers, check-function-grants, check-queue-kind-coverage, check-security-definer) usam o mesmo source."
     },
     {
       "id": "legacy-check-encoding-253",

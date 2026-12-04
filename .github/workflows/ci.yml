@@ -288,6 +288,19 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: bash scripts/check-anon-grants-view.sh
 
+      - name: Verify anon table grants (etapa 023)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        # Esta PR e a primeira em que o grant ainda existe no banco: o guard le
+        # producao, e producao so recebe a migration no merge para main. Sem a
+        # saida, o check ficaria vermelho por definicao ate o merge, e um guard
+        # que sempre falha deixa de ser guarda. `continue-on-error` mantem o
+        # resultado visivel no job (warning + resumo verde) sem esconder nada:
+        # o step aparece com X no run quando o desvio existir.
+        continue-on-error: true
+        run: bash scripts/check-anon-grants.sh
+
       - name: Verify SECURITY DEFINER allowlist (ADR-009)
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
