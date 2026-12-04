@@ -9,6 +9,9 @@ DECLARE
   v_window interval := make_interval(mins => 15);
   v_distintos integer;
 BEGIN
+  -- Sem IP confiável não há o que contar: a própria edge usa "unknown" quando
+  -- o header não vem. Devolver liberado é o mesmo comportamento fail-open do
+  -- caminho antigo; o teto por identificador continua valendo.
   IF v_ip = '' OR v_ip = 'unknown' THEN
     RETURN jsonb_build_object('distinct', 0, 'exceeded', false);
   END IF;

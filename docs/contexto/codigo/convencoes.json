@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(lgpd): segundo fator de administrador ligado em producao (#427)",
    "fix(db): anon perde escrita nas 95 tabelas de public (#422)",
    "docs(lgpd): encarregado de dados com papel e canal real, G14-3 e cron medidos no banco (etapa 154) (#426)",
    "docs(qa): 173 e 267 fechadas — PRs #333/#334 ja mergeadas em 2026-11-29 (#424)",
-   "fix(ci): guard de drift de migrations falha no CI sem credencial (#421)",
-   "feat(seguranca): fecha etapas 036, 040, 041, 145 e 291 do ledger de QA (#419)"
+   "fix(ci): guard de drift de migrations falha no CI sem credencial (#421)"
   ]
  },
  "pr_template": null,

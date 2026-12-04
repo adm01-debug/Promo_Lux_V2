@@ -18,7 +18,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.apollo_rate_state](tables/public/apollo_rate_state.md) | table | sim | 1 | 10 | não |  |
 | [public.apollo_search_cache](tables/public/apollo_search_cache.md) | table | sim | 1 | 8 | não |  |
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 11 | não |  |
-| [public.auth_rate_limits](tables/public/auth_rate_limits.md) | table | sim | 2 | 7 | não |  |
+| [public.auth_rate_limits](tables/public/auth_rate_limits.md) | table | sim | 1 | 7 | não |  |
 | [public.automation_alerts](tables/public/automation_alerts.md) | table | sim | 1 | 8 | não |  |
 | [public.automation_execution_logs](tables/public/automation_execution_logs.md) | table | sim | 3 | 25 | sim |  |
 | [public.automation_steps](tables/public/automation_steps.md) | table | sim | 4 | 13 | não |  |

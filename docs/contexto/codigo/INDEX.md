@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9c2d362bfb546fb4d40aef6ea4df8f60e8155bf8` (2026-12-04T07:40:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `db547a850642a7aa4e264493e83b54fc40100d8b` (2026-12-04T07:52:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -268,13 +268,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9046 nós · 19400 arestas · 824 comunidades · grafo do commit `9c2d362b`
-- comunidades maiores: react (171), lucide-react (167), @tanstack/react-query (131), badge.tsx (106), CompanyDetailModal.tsx (103), cn (95), ref_node_fs (79), gerar.mjs (79), vitest (78), generate.py (71), useCnpjEnrichFailures.ts (69), isCronAuthorized (67)
+- 9046 nós · 19401 arestas · 832 comunidades · grafo do commit `db547a85`
+- comunidades maiores: lucide-react (183), react (160), db (113), badge.tsx (108), cn (95), @tanstack/react-query (91), withOrg.ts (88), @testing-library/react (85), framer-motion (83), ref_node_fs (80), gerar.mjs (79), Itens IMPLEMENTADO (prova de cobertura) (78)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (75)
+- docs/qa/05-PROGRESSO.md (76)
 - package-lock.json (28)
 - package.json (28)
 - scripts/automation.config.json (17)
@@ -378,7 +378,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — LUX IA (185 linhas)
 - `docs/FUNCIONALIDADES.md` — LUX IA — Análise Executiva de Funcionalidades (455 linhas)
 - `docs/GAPS-ENTERPRISE.md` — LUX IA — Gaps Enterprise (433 linhas)
-- `docs/LGPD.md` — 🛡️ Relatório de Conformidade LGPD — LUX IA (157 linhas)
+- `docs/LGPD.md` — 🛡️ Relatório de Conformidade LGPD — LUX IA (159 linhas)
 - `docs/LUSHA-INTEGRATION.md` — Lusha Intelligence — Integração LUX (181 linhas)
 - `docs/ORACLE_V2.md` — Oracle v2 — Runbook (123 linhas)
 - `docs/apify-mock-mode.md` — Apify Mock Mode (Dev / E2E) (51 linhas)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-04 `db547a8` docs(lgpd): segundo fator de administrador ligado em producao (#427)
 - 2026-12-04 `9c2d362` fix(db): anon perde escrita nas 95 tabelas de public (#422)
 - 2026-12-04 `e7a2a6a` docs(lgpd): encarregado de dados com papel e canal real, G14-3 e cron medidos no banco (etapa 154) (#426)
 - 2026-12-04 `e945e44` docs(qa): 173 e 267 fechadas — PRs #333/#334 ja mergeadas em 2026-11-29 (#424)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `485c2fd` fix(banco): desbloqueia PRs incorporando etapas 147/148/243-245/250/299 e o ledger unificado (#415)
 - 2026-12-03 `ce69f24` fix(banco): guardas fail-closed, baselines medidos e grant de default_role_permissions (#414)
 - 2026-12-03 `8113938` chore(deps): bump do grupo producao-minor-patch (3 pacotes) (#410)
-- 2026-12-02 `7923b0c` fix(ci): plano contra staging não falha quando o Environment não dá credencial (#409)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

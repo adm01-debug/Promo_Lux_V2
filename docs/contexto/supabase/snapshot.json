@@ -30806,9 +30806,13 @@
             {
               "file": "supabase/functions/auth-rate-limit/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/functions/error-report/index.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -30837,19 +30841,24 @@
       {
         "args": "p_identifier text, p_caller_ip text, p_max_identifiers integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/auth-rate-limit/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Etapa 036: conta identificadores distintos sondados por um IP na janela de 15min. Só service_role.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6f9417a45b9df71f",
+        "definition_sha": "b101b0277b57ed92",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -50820,6 +50829,24 @@
         "statements": 2,
         "statements_sha": "58ebe2fb65fc832d",
         "version": "20261203170000"
+      },
+      {
+        "name": "rate_limit_login_por_ip",
+        "statements": 4,
+        "statements_sha": "449f6b6096b4cb48",
+        "version": "20261203200000"
+      },
+      {
+        "name": "monitoramento_erro_navegador",
+        "statements": 12,
+        "statements_sha": "2034c9eb8972001d",
+        "version": "20261203200100"
+      },
+      {
+        "name": "anon_sem_escrita_em_public",
+        "statements": 8,
+        "statements_sha": "b434a0aa36d57625",
+        "version": "20261203210000"
       }
     ],
     "policies": [
@@ -51137,7 +51164,7 @@
       },
       {
         "cmd": "ALL",
-        "name": "Serviço interno apenas",
+        "name": "Servico interno apenas",
         "permissive": "PERMISSIVE",
         "roles": [
           "public"
@@ -51145,19 +51172,7 @@
         "schema": "public",
         "table": "auth_rate_limits",
         "using": "false",
-        "with_check": null
-      },
-      {
-        "cmd": "ALL",
-        "name": "System can manage auth rate limits",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "service_role"
-        ],
-        "schema": "public",
-        "table": "auth_rate_limits",
-        "using": "true",
-        "with_check": "true"
+        "with_check": "false"
       },
       {
         "cmd": "ALL",

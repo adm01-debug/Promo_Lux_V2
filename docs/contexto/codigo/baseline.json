@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9c2d362bfb546fb4d40aef6ea4df8f60e8155bf8",
+  "commit": "db547a850642a7aa4e264493e83b54fc40100d8b",
   "branch": "main",
-  "data_commit": "2026-12-04T07:40:56-03:00",
+  "data_commit": "2026-12-04T07:52:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "db547a8",
+    "data": "2026-12-04",
+    "assunto": "docs(lgpd): segundo fator de administrador ligado em producao (#427)"
+   },
    {
     "sha": "9c2d362",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "9d4cc5b",
     "data": "2026-12-02",
     "assunto": "docs(qa): consolida o ledger — 286 de 300 etapas, e cria a linha da etapa 110 (#397)"
-   },
-   {
-    "sha": "ca52f27",
-    "data": "2026-12-02",
-    "assunto": "feat: onda 3 — 22 etapas (CI cobrando de verdade, contratos de erro das edges, API publica por organizacao) (#394)"
    }
   ],
   "arquivos_mudados_7d": 450,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 75
+    "mudancas": 76
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 75
+    "mudancas": 76
    },
    {
     "arquivo": "package-lock.json",

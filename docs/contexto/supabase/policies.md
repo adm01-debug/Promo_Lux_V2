@@ -31,8 +31,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.audit_logs | Actor view own orgless audit logs | SELECT | PERMISSIVE | authenticated | `((organization_id IS NULL) AND (actor_id = auth.uid()))` |  |
 | public.audit_logs | Admins view org audit logs | SELECT | PERMISSIVE | authenticated | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |  |
 | public.audit_logs | Service can manage audit logs | ALL | PERMISSIVE | service_role | `true` | `true` |
-| public.auth_rate_limits | Serviço interno apenas | ALL | PERMISSIVE | public | `false` |  |
-| public.auth_rate_limits | System can manage auth rate limits | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.auth_rate_limits | Servico interno apenas | ALL | PERMISSIVE | public | `false` | `false` |
 | public.automation_alerts | Users can manage their own alerts | ALL | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.automation_execution_logs | Admins removem logs de automacao escopado por organizacao | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.automation_execution_logs | Membros registram logs na sua organização | INSERT | PERMISSIVE | authenticated |  | `is_org_member(organization_id, auth.uid())` |

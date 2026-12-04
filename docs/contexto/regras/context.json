@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9c2d362bfb546fb4d40aef6ea4df8f60e8155bf8",
+  "sha": "db547a850642a7aa4e264493e83b54fc40100d8b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-04 10:41 UTC",
+  "generated_at": "2026-12-04 11:02 UTC",
   "files_total": 1418,
   "code_files": 1194,
   "code_lines": 172957
@@ -117169,10 +117169,20 @@
   }
  },
  "git": {
-  "sha": "9c2d362bfb546fb4d40aef6ea4df8f60e8155bf8",
+  "sha": "db547a850642a7aa4e264493e83b54fc40100d8b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "db547a8",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(lgpd): segundo fator de administrador ligado em producao (#427)",
+    "files": [
+     "docs/LGPD.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "9c2d362",
     "date": "2026-12-04",
@@ -117747,66 +117757,6 @@
      "docs/auditoria-planejado/07-adrs-infra-pendencias.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "fabfd8b",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca/banco): incorpora 35 commits pendentes de 18 branches (#373)",
-    "files": [
-     ".github/workflows/contexto.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/VERIFICACAO-102-104.md",
-     "scripts/automation.config.json",
-     "scripts/check-migrations.sh",
-     "scripts/closed-at-levantamento.py",
-     "src/components/lux/PlacesApiNewToggle.tsx",
-     "src/components/lux/__tests__/PlacesApiNewToggle.test.tsx",
-     "src/components/lux/automations/CompanyAutomationTable.tsx",
-     "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
-     "src/components/lux/company-filters-utils.ts",
-     "src/components/lux/map/MarkerClusterLayer.tsx",
-     "src/components/lux/monitoring/ReaperHistoryPanel.tsx",
-     "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx",
-     "src/hooks/useReaperHistory.ts",
-     "src/hooks/useWeeklyPerformance.ts",
-     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-     "src/integrations/supabase/types.ts",
-     "src/integrations/supabase/withOrg.ts",
-     "src/lib/__tests__/orgErrorHandler.audit.test.ts",
-     "src/lib/orgErrorHandler.ts",
-     "supabase/config.toml",
-     "supabase/functions/auth-rate-limit/index.ts",
-     "supabase/functions/campaign-dispatch/index.ts",
-     "supabase/functions/gmaps-places-search/index.ts",
-     "supabase/functions/mcp-query/index.ts",
-     "supabase/functions/reaper-alerts/index.ts",
-     "supabase/migrations/20261124070000_baseline_drift_schema_logico.sql",
-     "supabase/migrations/20261125233000_prune_health_checks.sql",
-     "supabase/migrations/20261126010000_automation_logs_delete_escopo_organizacao.sql",
-     "supabase/migrations/20261126010100_corrige_ordem_args_has_org_role.sql",
-     "supabase/migrations/20261126020000_caches_apollo_cnpj_sem_leitura_authenticated.sql",
-     "supabase/migrations/20261126030000_policy_lc_insert_definicao_deterministica.sql",
-     "supabase/migrations/20261126050000_contagem_atomica_de_login.sql",
-     "supabase/migrations/20261126120000_quota_api_publica_por_organizacao.sql",
-     "supabase/migrations/20261126170000_cron_webhook_dispatcher.sql",
-     "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql",
-     "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql",
-     "supabase/migrations/20261128190000_ipc_qualified_threshold_unico.sql",
-     "supabase/migrations/20261128210000_deals_closed_at_automatico.sql",
-     "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql",
-     "supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql",
-     "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql",
-     "supabase/migrations/20261130003000_record_org_violation.sql",
-     "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
-     "supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql",
-     "supabase/migrations/20261130040000_places_api_new_flag_rpc.sql",
-     "supabase/migrations/20261130052000_deals_closed_at_backfill.sql",
-     "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql",
-     "supabase/migrations/20261130070000_automation_logs_delete_escopo_organizacao.sql",
-     "supabase/migrations/20261130100000_alerta_cron_parado.sql",
-     "supabase/migrations/20261202030000_run_readonly_query_endurecida.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -117819,10 +117769,6 @@
     6
    ],
    [
-    "scripts/automation.config.json",
-    5
-   ],
-   [
     "package.json",
     5
    ],
@@ -117831,15 +117777,11 @@
     5
    ],
    [
+    "scripts/automation.config.json",
+    4
+   ],
+   [
     ".github/workflows/edge-functions-deploy.yml",
-    4
-   ],
-   [
-    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    4
-   ],
-   [
-    "src/integrations/supabase/withOrg.ts",
     4
    ],
    [
@@ -117847,15 +117789,23 @@
     4
    ],
    [
-    "supabase/functions/mcp-query/index.ts",
-    4
+    "docs/LGPD.md",
+    3
    ],
    [
     ".github/workflows/db-migrations.yml",
     3
    ],
    [
-    "supabase/config.toml",
+    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    3
+   ],
+   [
+    "src/integrations/supabase/withOrg.ts",
+    3
+   ],
+   [
+    "supabase/functions/mcp-query/index.ts",
     3
    ],
    [
@@ -117867,27 +117817,27 @@
     3
    ],
    [
-    "supabase/functions/gmaps-places-search/index.ts",
-    3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "docs/LGPD.md",
-    2
-   ],
-   [
     "scripts/check-migration-drift.sh",
     2
    ],
    [
-    "supabase/functions/auth-rate-limit/index.ts",
+    "supabase/config.toml",
     2
    ],
    [
     ".github/workflows/dependency-review.yml",
+    2
+   ],
+   [
+    ".github/workflows/edge-tests-daily.yml",
+    2
+   ],
+   [
+    "inventario/estado/crons.json",
+    2
+   ],
+   [
+    "scripts/sql/security-definer-allowlist.txt",
     2
    ]
   ]

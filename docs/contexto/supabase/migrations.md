@@ -350,3 +350,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261203150000 | [archive_cron_http_correlacao_eficiente](migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql) | 1 |
 | 20261203150100 | [retencao_snapshots_saude_e_circuit_breaker](migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql) | 9 |
 | 20261203170000 | [grant_default_role_permissions_authenticated](migrations/20261203170000_grant_default_role_permissions_authenticated.sql) | 2 |
+| 20261203200000 | [rate_limit_login_por_ip](migrations/20261203200000_rate_limit_login_por_ip.sql) | 4 |
+| 20261203200100 | [monitoramento_erro_navegador](migrations/20261203200100_monitoramento_erro_navegador.sql) | 12 |
+| 20261203210000 | [anon_sem_escrita_em_public](migrations/20261203210000_anon_sem_escrita_em_public.sql) | 8 |
