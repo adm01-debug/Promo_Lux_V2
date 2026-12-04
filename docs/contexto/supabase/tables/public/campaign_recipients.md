@@ -71,12 +71,13 @@
 |---|---|---|---|---|---|---|
 | campaign_recipients_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX campaign_recipients_pkey ON public.campaign_recipients USING btree (id)` |
 | idx_campaign_recipients_campaign | btree | campaign_id | não | sim |  | `CREATE INDEX idx_campaign_recipients_campaign ON public.campaign_recipients USING btree (campaign_id)` |
+| idx_campaign_recipients_campaign_stakeholder | btree | campaign_id, stakeholder_id | sim | sim | `(stakeholder_id IS NOT NULL)` | `CREATE UNIQUE INDEX idx_campaign_recipients_campaign_stakeholder ON public.campaign_recipients USING btree (campaign_id, stakeholder_id) WHERE (stakeholder_id IS NOT NULL)` |
 | idx_campaign_recipients_campaign_status | btree | campaign_id, status | não | sim |  | `CREATE INDEX idx_campaign_recipients_campaign_status ON public.campaign_recipients USING btree (campaign_id, status)` |
 | idx_campaign_recipients_company | btree | company_id | não | sim |  | `CREATE INDEX idx_campaign_recipients_company ON public.campaign_recipients USING btree (company_id)` |
+| idx_campaign_recipients_email | btree | campaign_id, email | não | sim |  | `CREATE INDEX idx_campaign_recipients_email ON public.campaign_recipients USING btree (campaign_id, email)` |
 | idx_campaign_recipients_next_action | btree | campaign_id, next_action_at | não | sim | `(sequence_completed_at IS NULL)` | `CREATE INDEX idx_campaign_recipients_next_action ON public.campaign_recipients USING btree (campaign_id, next_action_at) WHERE (sequence_completed_at IS NULL)` |
 | idx_campaign_recipients_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_campaign_recipients_org ON public.campaign_recipients USING btree (organization_id)` |
 | idx_campaign_recipients_stakeholder | btree | stakeholder_id | não | sim |  | `CREATE INDEX idx_campaign_recipients_stakeholder ON public.campaign_recipients USING btree (stakeholder_id)` |
-| idx_campaign_recipients_unique | btree | campaign_id, email | sim | sim |  | `CREATE UNIQUE INDEX idx_campaign_recipients_unique ON public.campaign_recipients USING btree (campaign_id, email)` |
 | idx_campaign_recipients_variant | btree | campaign_id, variant | não | sim |  | `CREATE INDEX idx_campaign_recipients_variant ON public.campaign_recipients USING btree (campaign_id, variant)` |
 
 

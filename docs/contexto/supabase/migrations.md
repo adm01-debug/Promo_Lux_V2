@@ -353,3 +353,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261203200000 | [rate_limit_login_por_ip](migrations/20261203200000_rate_limit_login_por_ip.sql) | 4 |
 | 20261203200100 | [monitoramento_erro_navegador](migrations/20261203200100_monitoramento_erro_navegador.sql) | 12 |
 | 20261203210000 | [anon_sem_escrita_em_public](migrations/20261203210000_anon_sem_escrita_em_public.sql) | 8 |
+| 20261204150000 | [destinatarios_unicos_por_contato](migrations/20261204150000_destinatarios_unicos_por_contato.sql) | 3 |
+| 20261204180000 | [revoke_anon_gatilhos](migrations/20261204180000_revoke_anon_gatilhos.sql) | 32 |

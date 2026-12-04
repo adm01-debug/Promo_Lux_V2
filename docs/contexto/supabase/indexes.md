@@ -91,12 +91,13 @@ Uso e tamanho em `stats.md`.
 | public.campaign_messages | idx_campaign_messages_thread | btree | thread_id | não | sim |  |
 | public.campaign_recipients | campaign_recipients_pkey | btree | id | sim | sim |  |
 | public.campaign_recipients | idx_campaign_recipients_campaign | btree | campaign_id | não | sim |  |
+| public.campaign_recipients | idx_campaign_recipients_campaign_stakeholder | btree | campaign_id, stakeholder_id | sim | sim | `(stakeholder_id IS NOT NULL)` |
 | public.campaign_recipients | idx_campaign_recipients_campaign_status | btree | campaign_id, status | não | sim |  |
 | public.campaign_recipients | idx_campaign_recipients_company | btree | company_id | não | sim |  |
+| public.campaign_recipients | idx_campaign_recipients_email | btree | campaign_id, email | não | sim |  |
 | public.campaign_recipients | idx_campaign_recipients_next_action | btree | campaign_id, next_action_at | não | sim | `(sequence_completed_at IS NULL)` |
 | public.campaign_recipients | idx_campaign_recipients_org | btree | organization_id | não | sim |  |
 | public.campaign_recipients | idx_campaign_recipients_stakeholder | btree | stakeholder_id | não | sim |  |
-| public.campaign_recipients | idx_campaign_recipients_unique | btree | campaign_id, email | sim | sim |  |
 | public.campaign_recipients | idx_campaign_recipients_variant | btree | campaign_id, variant | não | sim |  |
 | public.campaign_replies | campaign_replies_pkey | btree | id | sim | sim |  |
 | public.campaign_replies | idx_campaign_replies_campaign | btree | campaign_id | não | sim |  |
