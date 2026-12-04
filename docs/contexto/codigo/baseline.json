@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "18eaddb4069ff3d59eb6d439de87c28735488014",
+  "commit": "89587697ab778876cd4350ee29c0098be254cc64",
   "branch": "main",
-  "data_commit": "2026-12-04T14:47:19-03:00",
+  "data_commit": "2026-12-04T15:47:19-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "8958769",
+    "data": "2026-12-04",
+    "assunto": "fix(ci): Database Guards avisa uma vez quando SUPABASE_DB_URL falta (#431)"
+   },
    {
     "sha": "18eaddb",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "343e886",
     "data": "2026-12-02",
     "assunto": "docs(agentes): identifica o Supabase Branching como quem aplica migration em produção (#405)"
-   },
-   {
-    "sha": "ee6add2",
-    "data": "2026-12-02",
-    "assunto": "docs: registra os 4 achados de hoje e corrige quem aplica migration em producao (#404)"
    }
   ],
   "arquivos_mudados_7d": 460,
@@ -189,7 +189,7 @@
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "pasta": ".github/workflows/db-migrations.yml",
@@ -218,12 +218,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",

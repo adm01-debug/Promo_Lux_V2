@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "18eaddb4069ff3d59eb6d439de87c28735488014",
+  "sha": "89587697ab778876cd4350ee29c0098be254cc64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-04 17:47 UTC",
+  "generated_at": "2026-12-04 18:52 UTC",
   "files_total": 1428,
   "code_files": 1204,
   "code_lines": 173837
@@ -117649,10 +117649,19 @@
   }
  },
  "git": {
-  "sha": "18eaddb4069ff3d59eb6d439de87c28735488014",
+  "sha": "89587697ab778876cd4350ee29c0098be254cc64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "8958769",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ci): Database Guards avisa uma vez quando SUPABASE_DB_URL falta (#431)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "18eaddb",
     "date": "2026-12-04",
@@ -117990,21 +117999,16 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "9d4cc5b",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "docs(qa): consolida o ledger — 286 de 300 etapas, e cria a linha da etapa 110 (#397)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    14
+   ],
+   [
+    ".github/workflows/ci.yml",
+    4
    ],
    [
     "docs/LGPD.md",
@@ -118013,10 +118017,6 @@
    [
     "package-lock.json",
     4
-   ],
-   [
-    ".github/workflows/ci.yml",
-    3
    ],
    [
     "scripts/automation.config.json",
