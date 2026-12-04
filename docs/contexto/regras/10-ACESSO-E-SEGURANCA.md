@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d4d2594c0` · branch `main` · 2026-12-04 17:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18eaddb406` · branch `main` · 2026-12-04 17:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -155,7 +155,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 256 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 257 arquivo(s)
 
 - `e2e/dlq-web-smoke.spec.ts`
 - `e2e/instagram-dlq-replay.spec.ts`
@@ -185,6 +185,7 @@
 - `supabase/functions/ai-agent/index.ts`
 - `supabase/functions/auth-rate-limit/index.ts`
 - `supabase/functions/campaign-dispatch/index.ts`
+- `supabase/functions/campaign-enqueue-recipients/index.ts`
 - `supabase/functions/circuit-breaker-alerts/index.ts`
 - `supabase/functions/cnpj-enrich-worker/index.ts`
 - `supabase/functions/cnpj-enrich/index.ts`
@@ -306,8 +307,7 @@
 - `supabase/migrations/20260721153915_e8a116a4-b2cd-4487-8ec1-a4c063177193.sql`
 - `supabase/migrations/20260721154002_b5764fd0-5b2a-4bc4-97d1-7cf2a35dd170.sql`
 - `supabase/migrations/20260721160013_fa8d923f-e212-499f-b404-5c6679ef0510.sql`
-- `supabase/migrations/20260721160317_0ec1e345-b66a-44eb-aca3-e7a8fc7a931e.sql`
-- … +106 (lista completa em `context.json`)
+- … +107 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -531,6 +531,7 @@
 - `scim`
 - `hubspot-sync`
 - `campaign-dispatch`
+- `campaign-enqueue-recipients`
 - `circuit-breaker-alerts`
 - `dlq-alerts`
 - `email-poll-replies`

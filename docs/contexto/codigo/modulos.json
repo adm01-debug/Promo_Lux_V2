@@ -144,9 +144,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 230,
+   "arquivos": 231,
    "testes": 53,
-   "linhas": 47216,
+   "linhas": 47383,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -201,7 +201,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 209,
+   "componentes": 210,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",
@@ -372,6 +372,7 @@
    "edges": [
     "ai-agent",
     "campaign-dispatch",
+    "campaign-enqueue-recipients",
     "cnpj-enrich",
     "conversation-intel",
     "deliverability-check",
@@ -624,6 +625,7 @@
     "edges": [
      "ai-agent",
      "campaign-dispatch",
+     "campaign-enqueue-recipients",
      "conversation-intel",
      "deliverability-check",
      "email-oauth-callback",
@@ -1273,6 +1275,7 @@
     "ai-agent",
     "auth-rate-limit",
     "campaign-dispatch",
+    "campaign-enqueue-recipients",
     "cnpj-enrich",
     "conversation-intel",
     "deliverability-check",
@@ -1884,6 +1887,7 @@
    "edges": [
     "ai-agent",
     "campaign-dispatch",
+    "campaign-enqueue-recipients",
     "cnpj-enrich",
     "conversation-intel",
     "deliverability-check",
@@ -2565,6 +2569,7 @@
     "ai-agent",
     "auth-rate-limit",
     "campaign-dispatch",
+    "campaign-enqueue-recipients",
     "cnpj-enrich",
     "cnpj-settings-status",
     "conversation-intel",

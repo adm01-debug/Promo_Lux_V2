@@ -257,7 +257,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 56,
+   "usado_por": 57,
    "usado_por_arquivos": [
     "src/components/auth/MFAEnroll.tsx",
     "src/components/lux/AIAgentView.tsx",
@@ -280,6 +280,7 @@
     "src/components/lux/SettingsView.tsx",
     "src/components/lux/StakeholderFinderView.tsx",
     "src/components/lux/WorkflowsView.tsx",
+    "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
     "src/components/lux/companies/ImportCompaniesDialog.tsx",
     "src/components/lux/integrations/AuthUrlConfirmDialog.tsx",
     "src/components/lux/integrations/DisconnectAccountDialog.tsx",
@@ -287,8 +288,7 @@
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/integrations/EnvProfilesPanel.tsx",
     "src/components/lux/integrations/OAuthSandboxPanel.tsx",
-    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
-    "src/components/lux/integrations/RedirectUriChecklist.tsx"
+    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx"
    ],
    "coberto_por_testes": 0
   },

@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (798)",
-   "SQL (362)",
+   "TypeScript (802)",
+   "SQL (363)",
    "Markdown (103)",
    "JSON (40)",
    "JavaScript (29)",
@@ -1293,6 +1293,7 @@
   "webhooks_recebidos": [
    "admin-list-companies",
    "campaign-dispatch",
+   "campaign-enqueue-recipients",
    "circuit-breaker-alerts",
    "dlq-alerts",
    "email-oauth-callback",

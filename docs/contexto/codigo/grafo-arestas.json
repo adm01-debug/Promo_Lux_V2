@@ -178,6 +178,7 @@
    "src/components/lux/DataError.tsx",
    "src/components/lux/EmptyState.tsx",
    "src/components/lux/campaigns/CampaignFormFields.tsx",
+   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
    "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
    "src/components/lux/campaigns/EmailTemplatesTab.tsx",
    "src/components/ui/badge.tsx",
@@ -857,6 +858,18 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx"
+  ],
+  "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": [
+   "src/components/lux/DataError.tsx",
+   "src/components/lux/EmptyState.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/sheet.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/use-toast.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/integrations/supabase/withOrg.ts"
   ],
   "src/components/lux/campaigns/CampaignTrackingDrawer.tsx": [
    "src/components/lux/DataError.tsx",
@@ -2701,6 +2714,9 @@
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/template-campanha.ts",
    "supabase/functions/_shared/tracking-links.ts"
+  ],
+  "supabase/functions/campaign-enqueue-recipients/index.ts": [
+   "supabase/functions/_shared/lista-destinatarios.ts"
   ],
   "supabase/functions/circuit-breaker-alerts/index.ts": [
    "supabase/functions/_shared/cron-auth.ts"

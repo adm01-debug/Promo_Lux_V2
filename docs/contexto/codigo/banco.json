@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 349,
+ "migrations": 350,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -4552,6 +4552,11 @@
      "unico": false
     },
     {
+     "nome": "idx_campaign_recipients_campaign_stakeholder",
+     "colunas": "campaign_id, stakeholder_id",
+     "unico": true
+    },
+    {
      "nome": "idx_campaign_recipients_campaign_status",
      "colunas": "campaign_id, status",
      "unico": false
@@ -4559,6 +4564,11 @@
     {
      "nome": "idx_campaign_recipients_company",
      "colunas": "company_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_campaign_recipients_email",
+     "colunas": "campaign_id, email",
      "unico": false
     },
     {
@@ -4575,11 +4585,6 @@
      "nome": "idx_campaign_recipients_stakeholder",
      "colunas": "stakeholder_id",
      "unico": false
-    },
-    {
-     "nome": "idx_campaign_recipients_unique",
-     "colunas": "campaign_id, email",
-     "unico": true
     },
     {
      "nome": "idx_campaign_recipients_variant",
@@ -4626,9 +4631,10 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
-    "campaign-dispatch"
+    "campaign-dispatch",
+    "campaign-enqueue-recipients"
    ],
    "triggers": [
     "sync_suppression_on_recipient_status",
@@ -5234,7 +5240,8 @@
    },
    "usada_no_front": 4,
    "usada_em_edges": [
-    "campaign-dispatch"
+    "campaign-dispatch",
+    "campaign-enqueue-recipients"
    ],
    "triggers": [
     "audit_campaigns",
@@ -6709,6 +6716,7 @@
     "admin-list-companies",
     "ai-agent",
     "campaign-dispatch",
+    "campaign-enqueue-recipients",
     "hubspot-sync",
     "mcp",
     "oracle-search-decisors",
@@ -9261,7 +9269,8 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
-    "campaign-dispatch"
+    "campaign-dispatch",
+    "campaign-enqueue-recipients"
    ],
    "triggers": [
     "normalize_email_suppressions",
@@ -18963,6 +18972,7 @@
    "usada_no_front": 3,
    "usada_em_edges": [
     "campaign-dispatch",
+    "campaign-enqueue-recipients",
     "lead-score-ai"
    ],
    "triggers": [
@@ -21298,7 +21308,7 @@
   {
    "nome": "has_org_role",
    "definida": true,
-   "usada_em": 7
+   "usada_em": 8
   },
   {
    "nome": "has_role",

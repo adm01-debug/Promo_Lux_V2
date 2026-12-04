@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6d4d2594c08e07faa702512e89c49d521faec349",
+  "commit": "18eaddb4069ff3d59eb6d439de87c28735488014",
   "branch": "main",
-  "data_commit": "2026-12-04T14:01:09-03:00",
+  "data_commit": "2026-12-04T14:47:19-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "18eaddb",
+    "data": "2026-12-04",
+    "assunto": "feat(campanhas): destinatarios montados a partir dos contatos (botao Enviar agora deixa de ser vazio) (#433)"
+   },
    {
     "sha": "6d4d259",
     "data": "2026-12-04",
@@ -126,22 +131,17 @@
     "sha": "ee6add2",
     "data": "2026-12-02",
     "assunto": "docs: registra os 4 achados de hoje e corrige quem aplica migration em producao (#404)"
-   },
-   {
-    "sha": "d0ed822",
-    "data": "2026-12-02",
-    "assunto": "chore(automation): registra os 5 scripts que deixavam o doctor da automacao vermelho (#401)"
    }
   ],
-  "arquivos_mudados_7d": 455,
+  "arquivos_mudados_7d": 460,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 526
+    "mudancas": 528
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 127
+    "mudancas": 129
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 77
+    "mudancas": 78
    },
    {
     "pasta": "src/integrations/supabase",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "supabase/config.toml",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 77
+    "mudancas": 78
    },
    {
     "arquivo": "package-lock.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -266,6 +266,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".github/workflows/edge-functions-deploy.yml",
     "mudancas": 8
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 8
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1401,
-  "arquivos_codigo": 833,
-  "linhas_codigo": 142916,
+  "arquivos_total": 1406,
+  "arquivos_codigo": 837,
+  "linhas_codigo": 143435,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
   "itens_menu": 28,
   "modulos": 23,
-  "componentes": 261,
+  "componentes": 262,
   "hooks": 100,
-  "edge_functions": 64,
+  "edge_functions": 65,
   "tabelas": 128,
-  "migrations": 349,
+  "migrations": 350,
   "cron_jobs": 50,
-  "testes": 223,
+  "testes": 224,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 103
@@ -567,8 +567,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 320,
-   "linhas": 55633
+   "arquivos": 321,
+   "linhas": 55800
   },
   "src/contexts": {
    "arquivos": 10,
@@ -603,8 +603,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 176,
-   "linhas": 31137
+   "arquivos": 179,
+   "linhas": 31489
   },
   "tailwind.config.ts": {
    "arquivos": 1,

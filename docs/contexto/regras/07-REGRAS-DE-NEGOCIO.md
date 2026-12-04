@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d4d2594c0` · branch `main` · 2026-12-04 17:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18eaddb406` · branch `main` · 2026-12-04 17:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1125,7 +1125,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `not_found` | compara, escreve | `src/hooks/useCnpjEnrich.ts`<br>`src/lib/enrichFailureMessages.ts`<br>`supabase/functions/cnpj-enrich-worker/index.ts`<br>`supabase/functions/cnpj-enrich/index.ts`<br>`supabase/functions/cnpj-settings-status/index.ts`<br>… +1 |
 | `status` | `ok` | compara, escreve | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/monitoring/ScrapeQueuePanel.tsx`<br>`src/components/lux/monitoring/SlaCompliancePanel.tsx`<br>`src/pages/AcceptInvite.tsx`<br>`supabase/functions/health/index.ts` |
 | `status` | `paused` | compara, escreve | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/monitoring/JobDetailsSheet.tsx`<br>`src/components/lux/settings/AccountDeletionPanel.tsx`<br>… +10 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/campaigns/CampaignRecipientsDrawer.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/monitoring/JobDetailsSheet.tsx`<br>… +12 |
 | `status` | `processed` | compara | `supabase/functions/export-scrape-job/index.ts` |
 | `status` | `processing` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts` |
 | `status` | `queued` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts`<br>`src/hooks/useScrapeQueue.ts`<br>… +6 |
@@ -1779,6 +1779,10 @@ _nenhum item encontrado_
   ```
   return (SOURCE_RANK[source] ?? 0) * 100 + (ident.publicId ? 10 : 0) + (ident.title ? 1 : 0);
   ```
+- **emailValido(email: string | null | undefined)** — `supabase/functions/_shared/lista-destinatarios.ts`
+  ```
+  if (!email) return false; return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  ```
 - **assertValidDepartments(en: readonly string[])** — `supabase/functions/_shared/lusha-departments.ts`
   ```
   const bad = en.filter((d) => !LUSHA_DEPARTMENTS.includes(d)); if (bad.length > 0) { throw new Error( `departamento inválido para a Lusha: ${bad.join(", ")}. ` + `Válidos: ${LUSHA_DEPARTMENTS.join(", ")}`, ); }
@@ -1983,6 +1987,7 @@ _nenhum item encontrado_
 | `MAX_DISTINCT_PER_IP` | `10` | `supabase/functions/auth-rate-limit/index.ts` |
 | `MAX_IDENTIFIER_LEN` | `254` | `supabase/functions/auth-rate-limit/index.ts` |
 | `BATCH_PER_CAMPAIGN` | `25` | `supabase/functions/campaign-dispatch/index.ts` |
+| `PAGINA` | `1000` | `supabase/functions/campaign-enqueue-recipients/index.ts` |
 | `TTL_SUCCESS_MS` | `30` | `supabase/functions/cnpj-enrich/index.ts` |
 | `TTL_NOT_FOUND_MS` | `24` | `supabase/functions/cnpj-enrich/index.ts` |
 | `TTL_SUCCESS_MS` | `30` | `supabase/functions/cnpj-enrich-worker/index.ts` |
@@ -2191,6 +2196,7 @@ _nenhum item encontrado_
 | 10 | `src/components/lux/ScrapeResultsView.tsx` |
 | 500 | `src/components/lux/ScrapeResultsView.tsx` |
 | 0 | `src/components/lux/StakeholderFinderView.tsx` |
+| 500 | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | 100 | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | 50 | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | 5 | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
@@ -2234,6 +2240,7 @@ _nenhum item encontrado_
 | 10 | `supabase/functions/ai-agent/index.ts` |
 | 5 | `supabase/functions/ai-agent/index.ts` |
 | 1 | `supabase/functions/campaign-dispatch/index.ts` |
+| 0 | `supabase/functions/campaign-enqueue-recipients/index.ts` |
 | 1000 | `supabase/functions/cnpj-settings-status/index.ts` |
 | 1 | `supabase/functions/conversation-intel/index.ts` |
 | 1 | `supabase/functions/dlq-alerts/index.ts` |
@@ -2397,6 +2404,8 @@ _nenhum item encontrado_
 | Erro ao remover o workflow | `src/components/lux/WorkflowsView.tsx` |
 | Organizacao ativa nao definida | `src/components/lux/analytics/useAnalyticsData.ts` |
 |        aria-live= | `src/components/lux/auth/RateLimitWarning.tsx` |
+| Campanha não selecionada | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
+| Erro ao montar a lista | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | CSV precisa de uma coluna de nome (ex:  | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | CSV vazio ou sem linhas de dados. | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | Erro na importação | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
@@ -2568,9 +2577,7 @@ _nenhum item encontrado_
 | Export failed: ${res.status} | `src/lib/api/gmaps.ts` |
 | Not authenticated | `src/lib/api/gmaps.ts` |
 | Nenhuma organizacao ativa | `src/lib/api/workflows.ts` |
-| Not authenticated | `src/lib/api/workflows.ts` |
-| Configuração do backend indisponível para esta ferramenta. | `src/lib/mcp/supabase.ts` |
-| … +85 linhas — lista completa em `context.json` | |
+| … +87 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2599,7 +2606,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 
-## K. Testes como especificação (1879 testes em 205 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1886 testes em 206 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2716,6 +2723,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/apify-gateway.test.ts` | 7 | fault: rate_limit_429 em startActorRun · fault: timeout em startActorRun respeita timeoutMs · fault: actor_run_failed marca run como FAILED e propaga no poll · fault: empty_dataset devolve [] em getDatasetItems … |
 | `supabase/functions/_shared/__tests__/chaos.stress.test.ts` | 7 | Chaos determinístico — stress · A1: Determinismo em 1.000 amostras · A2: Distribuição rate=0.01 em 20.000 tasks dentro de [0.005, 0.020] · A3: Bordas rate=0 e rate=1 em 500 tasks … |
 | `supabase/functions/_shared/__tests__/companies-upsert.test.ts` | 7 | upsertCompanies: usa place_id quando o banco aceita · upsertCompanies: cai para name_source quando place_id da 42P10 · upsertCompanies: sem constraint, insere quando a empresa ainda nao existe · upsertCompanies: sem constraint, atualiza quando a empresa ja existe … |
+| `supabase/functions/_shared/__tests__/lista-destinatarios.test.ts` | 7 | emailValido · recusa vazio, sem @ e sem dominio · montarDestinatarios · inclui contato ativo com email valido e empresa ativa … |
 | `supabase/functions/_shared/__tests__/places-fallback.test.ts` | 7 | placeToRow maps Places API place to gosom-compatible row · placeToRow tolerates places with only required fields · fetchPlacesResults returns null when API key is absent · fetchPlacesResults returns null when every keyword call fails … |
 | `e2e/mobile-screens.spec.ts` | 6 | Celular — telas principais · painel inicial mostra o bloco de visao geral no celular · lista de empresas cabe na largura do celular sem rolagem horizontal · lista de empresas troca os botoes por menu de acoes no celular … |
 | `src/components/lux/__tests__/CampaignsView.test.tsx` | 6 | CampaignsView · renders heading · renders create button · shows campaign card when data loads … |
@@ -2825,6 +2833,7 @@ _nenhum item encontrado_
 | `notifyOnCancel` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `notifyOnFailure` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `invoke(` | `src/components/lux/StakeholderFinderView.tsx` |
+| `invoke(` | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | `invoke(` | `src/components/lux/deals/DealDetailDrawer.tsx` |
 | `invoke(` | `src/components/lux/integrations/DeliverabilityCheckDialog.tsx` |
 | `invoke(` | `src/components/lux/integrations/DisconnectAccountDialog.tsx` |
@@ -3057,6 +3066,8 @@ _nenhum item encontrado_
 | - `limit` é coagido a inteiro (default 200, clamp 1..1000) e faz parte do payload. | `supabase/functions/_shared/instagram-config-hash.ts` |
 | * vazio = registro sem identidade utilizável (deve ser descartado) */ | `supabase/functions/_shared/lead-identity.ts` |
 | * A API do LeadContact devolve HTTP 200 mesmo em erro de negócio. | `supabase/functions/_shared/leadcontact-client.ts` |
+| sempre respondia "Sem destinatarios pendentes". Aqui fica a regra de quem | `supabase/functions/_shared/lista-destinatarios.ts` |
+| * Aceita apenas endereco com formato plausivel (mesma regra da tela de supressoes). */ | `supabase/functions/_shared/lista-destinatarios.ts` |
 | Erro de negócio com HTTP 200 — a armadilha-mãe deste projeto | `supabase/functions/_shared/lusha-client.ts` |
 | // Regra de ouro: a gravação acontece DEPOIS da resposta da API e nunca derruba | `supabase/functions/_shared/lusha-credit-log.ts` |
 | * Cliente mínimo necessário: só o insert é usado (feito com service_role). */ | `supabase/functions/_shared/lusha-credit-log.ts` |
@@ -3112,6 +3123,8 @@ _nenhum item encontrado_
 | Evento "sent" apenas na primeira mensagem da sequência (métrica de envio). | `supabase/functions/campaign-dispatch/index.ts` |
 | * Duração de uma etapa de espera em milissegundos (mínimo 1 minuto). */ | `supabase/functions/campaign-dispatch/index.ts` |
 | Fallback: continua enviando apenas texto simples (sem HTML/tracking). | `supabase/functions/campaign-dispatch/index.ts` |
+| // A regra de quem pode receber fica em _shared/lista-destinatarios.ts (testada). | `supabase/functions/campaign-enqueue-recipients/index.ts` |
+| * Pagina de 1000 em 1000 (limite padrao do PostgREST). */ | `supabase/functions/campaign-enqueue-recipients/index.ts` |
 | apenas orquestra e retorna contadores agregados (sem PII). | `supabase/functions/circuit-breaker-alerts/index.ts` |
 | 3. Reserva slot no rate-limit atômico (`cnpj_reserve_rate_slot`). | `supabase/functions/cnpj-enrich/index.ts` |
 | 2. Rate-limit reserve | `supabase/functions/cnpj-enrich/index.ts` |
@@ -3170,8 +3183,4 @@ _nenhum item encontrado_
 | Autentica a API key e devolve metadados + decisao de rate limit em UM | `supabase/functions/public-api/index.ts` |
 | historico logo abaixo - min(Number(limit ?? 50), 200) e max(Number(offset | `supabase/functions/public-api/index.ts` |
 | (?limit=abc, ?limit=0, ?limit=-5) cai no caminho antigo, para nao trocar o | `supabase/functions/public-api/index.ts` |
-| Rate limit server-side por API key (janela fixa de 1h, RPC atômica) | `supabase/functions/public-api/index.ts` |
-| pessoa. Filtrar por `user_id` mostrava ao integrador apenas o que o | `supabase/functions/public-api/index.ts` |
-| Devolvido em texto claro uma única vez; o banco guarda apenas o hash. | `supabase/functions/qa-ingest-run/index.ts` |
-| limitado: apenas leituras + inserts em history/notifications com cooldown. | `supabase/functions/reaper-alerts/index.ts` |
-| … +28 linhas — lista completa em `context.json` | |
+| … +32 linhas — lista completa em `context.json` | |

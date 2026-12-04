@@ -2,10 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 64,
+ "total": 65,
  "verify_jwt_false": [
   "admin-list-companies",
   "campaign-dispatch",
+  "campaign-enqueue-recipients",
   "circuit-breaker-alerts",
   "dlq-alerts",
   "email-oauth-callback",
@@ -54,6 +55,7 @@
   "supabase/functions/_shared/__tests__/lead-identity.test.ts",
   "supabase/functions/_shared/__tests__/leadcontact-client.test.ts",
   "supabase/functions/_shared/__tests__/linkedin-url.test.ts",
+  "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
   "supabase/functions/_shared/__tests__/lusha-client.test.ts",
   "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
   "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
@@ -103,6 +105,7 @@
   "supabase/functions/_shared/lead-identity.ts",
   "supabase/functions/_shared/leadcontact-client.ts",
   "supabase/functions/_shared/linkedin-url.ts",
+  "supabase/functions/_shared/lista-destinatarios.ts",
   "supabase/functions/_shared/lusha-client.ts",
   "supabase/functions/_shared/lusha-credit-log.ts",
   "supabase/functions/_shared/lusha-departments.ts",
@@ -299,6 +302,45 @@
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "campaign-enqueue-recipients",
+   "entrada": "supabase/functions/campaign-enqueue-recipients/index.ts",
+   "arquivos": 1,
+   "linhas": 160,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "campaign_recipients",
+    "campaigns",
+    "companies",
+    "email_suppressions",
+    "stakeholders"
+   ],
+   "rpcs": [
+    "has_org_role"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "lista-destinatarios.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
   },

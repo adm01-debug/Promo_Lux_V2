@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 223,
+ "total": 224,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 199
+  "unit": 200
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 171
+   "arquivos": 172
   },
   {
    "padrao": "e2e/",
@@ -1821,6 +1821,15 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "supabase/functions/_shared/lista-destinatarios.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/lusha-client.test.ts",
    "tipo": "unit",
    "linhas": 403,
@@ -2276,6 +2285,7 @@
   "supabase/functions/_shared/lead-identity.ts": 1,
   "supabase/functions/_shared/leadcontact-client.ts": 1,
   "supabase/functions/_shared/linkedin-url.ts": 2,
+  "supabase/functions/_shared/lista-destinatarios.ts": 1,
   "supabase/functions/_shared/lusha-client.ts": 1,
   "supabase/functions/_shared/lusha-credit-log.ts": 1,
   "supabase/functions/_shared/lusha-departments.ts": 1,
@@ -2373,6 +2383,7 @@
    "ai-agent",
    "auth-rate-limit",
    "campaign-dispatch",
+   "campaign-enqueue-recipients",
    "circuit-breaker-alerts",
    "cnpj-enrich",
    "cnpj-enrich-worker",
