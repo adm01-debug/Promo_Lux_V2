@@ -24,32 +24,9 @@
 # REVOKE EXECUTE + ajuste da linha aqui, com o chamador migrado antes. Nunca
 # edite esta lista a mao sem o REVOKE/GRANT correspondente na mesma migration.
 
-circuit_breaker_settings_touch
-enforce_incident_public_admin
-enforce_soft_delete_admin_only
-handle_new_organization
-handle_new_user
-herda_soft_delete_da_empresa
-increment_version
-ipc_config_unico_ativo
-log_audit_event
-log_audit_event_safe
-log_deal_stage_change
-log_queue_sla_change
-normalize_suppression_email
-notify_on_enrichment
-notify_on_workflow_complete
-prevent_user_id_change
-propaga_soft_delete_stakeholders
-require_lost_reason_on_loss
-scrape_jobs_set_config_hash
-set_deal_closed_at
-set_deal_closed_at_insert
-sync_suppression_from_recipient
-update_automation_steps_updated_at
-update_updated_at_column
-validate_api_latency_alert_settings
-validate_company_rating
-validate_deal_stage_transition
-validate_dlq_alert_settings
-validate_ipc_score
+# MEDICAO 2026-12-04: as 29 funcoes eram todas de GATILHO (pg_trigger.tgfoid) ou
+# interna, nenhuma chamada por RPC no front. A migration
+# 20261204180000_revoke_anon_gatilhos.sql revogou EXECUTE de PUBLIC e anon das 29,
+# e a lista ficou vazia: a postura esperada passou a ser "anon nao executa funcao
+# de gatilho em public". Nenhum gatilho usa has_function_privilege, entao nao ha
+# dependencia de permissao que possa quebrar.

@@ -18,20 +18,10 @@
 # existir. As RLS de negocio continuam validando o chamador por dentro
 # (has_role/has_org_role).
 
-# --- Grupo A: gatilhos de integridade/auditoria (executados como dono da linha) ---
-handle_new_organization
-handle_new_user
-log_audit_event
-log_audit_event_safe
-log_deal_stage_change
-log_queue_sla_change
-notify_on_enrichment
-notify_on_workflow_complete
-prevent_user_id_change
-require_lost_reason_on_loss
-set_deal_closed_at
-set_deal_closed_at_insert
-validate_deal_stage_transition
-
-# --- Grupo B: gatilho de sincronizacao de supressao (campaign_recipients) ---
-sync_suppression_from_recipient
+# --- MEDICAO 2026-12-04: lista VAZIA ---
+# A migration 20261204180000_revoke_anon_gatilhos.sql revogou EXECUTE de PUBLIC e
+# de anon das 14 SECURITY DEFINER de gatilho que estavam aqui (e das 15 INVOKER
+# equivalentes). Nenhum gatilho do banco depende de permissao EXECUTE para rodar,
+# e nenhuma delas e RPC no front (grep rpc("nome") = 0). A allowlist continua
+# existindo como contrato: qualquer SECURITY DEFINER executavel por anon no
+# futuro falha o guard ate ser analisada e listada aqui de proposito.
