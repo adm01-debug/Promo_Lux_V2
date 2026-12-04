@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "21f20064306b5d18591b8db458020d315dfb2f1a",
+  "sha": "6d4d2594c08e07faa702512e89c49d521faec349",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-04 14:27 UTC",
-  "files_total": 1421,
-  "code_files": 1197,
-  "code_lines": 173104
+  "generated_at": "2026-12-04 17:02 UTC",
+  "files_total": 1423,
+  "code_files": 1199,
+  "code_lines": 173294
  },
  "version": "1.3.2",
- "facts_hash": "f8a580a2acb0b2c6",
+ "facts_hash": "d2d0aa4ccbba1e1a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 477,
+   ".ts": 479,
    ".sql": 362,
    ".tsx": 319,
    ".mjs": 28,
@@ -33865,8 +33865,10 @@
      "campaign_messages",
      "campaign_recipients",
      "campaigns",
+     "companies",
      "email_accounts",
-     "email_suppressions"
+     "email_suppressions",
+     "stakeholders"
     ],
     "env": [
      "GOOGLE_OAUTH_CLIENT_ID",
@@ -37800,8 +37802,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 174,
-   "lines": 30947,
+   "files": 176,
+   "lines": 31137,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -37978,6 +37980,7 @@
     "supabase/functions/_shared/scim-core.ts",
     "supabase/functions/_shared/scrape-results-save.ts",
     "supabase/functions/_shared/ssrf-guard.ts",
+    "supabase/functions/_shared/template-campanha.ts",
     "supabase/functions/_shared/tracing.ts",
     "supabase/functions/_shared/tracking-links.ts",
     "supabase/functions/_shared/tracking-signature.ts",
@@ -38012,8 +38015,7 @@
     "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
     "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
     "supabase/functions/_shared/__tests__/phone-br.test.ts",
-    "supabase/functions/_shared/__tests__/places-fallback.test.ts",
-    "supabase/functions/_shared/__tests__/qa-run-key.test.ts"
+    "supabase/functions/_shared/__tests__/places-fallback.test.ts"
    ]
   },
   {
@@ -38395,6 +38397,7 @@
      "supabase/functions/_shared/companies-upsert.ts",
      "supabase/functions/admin-list-companies/index.ts",
      "supabase/functions/ai-agent/index.ts",
+     "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
      "supabase/functions/mcp/index.ts",
      "supabase/functions/oracle-search-decisors/index.ts",
@@ -39415,6 +39418,7 @@
      "src/components/lux/CommandPalette.tsx",
      "src/components/lux/StakeholderFinderView.tsx",
      "src/hooks/useCompanyDetails.ts",
+     "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/lead-score-ai/index.ts"
     ]
    },
@@ -39693,6 +39697,7 @@
    ],
    "campaign_recipients": [
     "campaign_id",
+    "company_id",
     "current_step",
     "email",
     "full_name",
@@ -39700,6 +39705,7 @@
     "next_action_at",
     "organization_id",
     "sequence_completed_at",
+    "stakeholder_id",
     "status",
     "variant"
    ],
@@ -65564,6 +65570,30 @@
    {
     "file": "supabase/functions/_shared/__tests__/ssrf-guard.test.ts",
     "name": "retorna null para hostname com path/query"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/template-campanha.test.ts",
+    "name": "personalizarModelo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/template-campanha.test.ts",
+    "name": "troca todas as variaveis oferecidas pela tela de modelos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/template-campanha.test.ts",
+    "name": "mantem {{nome}} como primeiro nome e aceita espacos e maiusculas"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/template-campanha.test.ts",
+    "name": "variavel sem dado vira vazio, nunca o texto cru"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/template-campanha.test.ts",
+    "name": "variavel desconhecida fica intacta"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/template-campanha.test.ts",
+    "name": "nao entra em laco quando o valor contem outra variavel"
    },
    {
     "file": "supabase/functions/_shared/__tests__/tracking-links.test.ts",
@@ -108000,6 +108030,15 @@
    ],
    "doc": "============================================================================ _shared/ssrf-guard.ts Toda função que faz fetch() para uma URL fornecida pelo usuário (webhooks de outbound, integrações, etc.) precisa validar o destino antes — senão um usuário pode apontar o webhook para http://169.254.1 …"
   },
+  "supabase/functions/_shared/template-campanha.ts": {
+   "path": "supabase/functions/_shared/template-campanha.ts",
+   "lines": 56,
+   "exports": [
+    "interface DadosModelo",
+    "function personalizarModelo"
+   ],
+   "doc": "Interpolacao das variaveis de modelo de e-mail (achado GAPS C9, auditoria de 2026-11-28). A tela de modelos (`src/hooks/useEmailTemplates.ts`, TEMPLATE_VARIABLES) oferece `{{empresa}}`, `{{contato}}`, `{{cargo}}`, `{{cidade}}`, `{{segmento}}` e `{{remetente}}`; o campaign-dispatch so trocava `{{nome …"
+  },
   "supabase/functions/_shared/tracing.ts": {
    "path": "supabase/functions/_shared/tracing.ts",
    "lines": 42,
@@ -108904,6 +108943,20 @@
     "retorna null para hostname com path/query"
    ]
   },
+  "supabase/functions/_shared/__tests__/template-campanha.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/template-campanha.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "doc": "Teste da interpolacao das variaveis de modelo de e-mail (GAPS C9).",
+   "tests": [
+    "personalizarModelo",
+    "troca todas as variaveis oferecidas pela tela de modelos",
+    "mantem {{nome}} como primeiro nome e aceita espacos e maiusculas",
+    "variavel sem dado vira vazio, nunca o texto cru",
+    "variavel desconhecida fica intacta",
+    "nao entra em laco quando o valor contem outra variavel"
+   ]
+  },
   "supabase/functions/_shared/__tests__/tracking-links.test.ts": {
    "path": "supabase/functions/_shared/__tests__/tracking-links.test.ts",
    "lines": 70,
@@ -109456,7 +109509,7 @@
   },
   "supabase/functions/campaign-dispatch/index.ts": {
    "path": "supabase/functions/campaign-dispatch/index.ts",
-   "lines": 866,
+   "lines": 946,
    "tables": [
     {
      "table": "campaigns",
@@ -109503,6 +109556,14 @@
      "op": "select"
     },
     {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "stakeholders",
+     "op": "select"
+    },
+    {
      "table": "email_accounts",
      "op": "update"
     }
@@ -109534,6 +109595,7 @@
     ],
     "campaign_recipients": [
      "campaign_id",
+     "company_id",
      "current_step",
      "email",
      "full_name",
@@ -109541,6 +109603,7 @@
      "next_action_at",
      "organization_id",
      "sequence_completed_at",
+     "stakeholder_id",
      "status",
      "variant"
     ],
@@ -109555,6 +109618,18 @@
      "recipient_id",
      "rfc822_message_id",
      "thread_id"
+    ],
+    "companies": [
+     "id",
+     "location",
+     "name",
+     "organization_id",
+     "sector"
+    ],
+    "stakeholders": [
+     "id",
+     "organization_id",
+     "role"
     ]
    },
    "rpc": [
@@ -117238,10 +117313,21 @@
   }
  },
  "git": {
-  "sha": "21f20064306b5d18591b8db458020d315dfb2f1a",
+  "sha": "6d4d2594c08e07faa702512e89c49d521faec349",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "6d4d259",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(campanhas): substitui as variaveis de modelo na hora do envio (#432)",
+    "files": [
+     "supabase/functions/_shared/__tests__/template-campanha.test.ts",
+     "supabase/functions/_shared/template-campanha.ts",
+     "supabase/functions/campaign-dispatch/index.ts"
+    ]
+   },
    {
     "sha": "21f2006",
     "date": "2026-12-04",
@@ -117626,78 +117712,6 @@
      "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql",
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "f3688cc",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca/lgpd/perf): onda 2 — fecha vazamento da pagina publica e entrega 17 etapas (#390)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/LGPD.md",
-     "docs/agentes/banco.md",
-     "package.json",
-     "scripts/ci/org-wrapper-baseline.json",
-     "scripts/medir-tamanho-relacoes.sh",
-     "scripts/sql/medir-limpeza-cron.sql",
-     "scripts/sql/medir-tamanho-relacoes.sql",
-     "src/App.tsx",
-     "src/components/lux/CompaniesView.tsx",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/SettingsView.tsx",
-     "src/components/lux/StakeholderFinderView.tsx",
-     "src/components/lux/__tests__/CompaniesView.colunas.test.tsx",
-     "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
-     "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx",
-     "src/components/lux/analytics/useAnalyticsData.ts",
-     "src/components/lux/auth/LoginCard.tsx",
-     "src/components/lux/auth/MfaEnrollmentGate.tsx",
-     "src/components/lux/companies/companyListFilters.ts",
-     "src/components/lux/integrations/EmailAccountsAuditPanel.tsx",
-     "src/components/lux/integrations/EmailSyncHistorySheet.tsx",
-     "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
-     "src/components/lux/monitoring/IncidentsPanel.tsx",
-     "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
-     "src/components/lux/organizations/MembershipAuditLog.tsx",
-     "src/components/lux/settings/AccountDeletionPanel.tsx",
-     "src/contexts/AuthContext.tsx",
-     "src/contexts/auth-context.ts",
-     "src/hooks/__tests__/contagemTotalListas.test.ts",
-     "src/hooks/__tests__/orgCacheKeys.test.ts",
-     "src/hooks/__tests__/useCnpjEnrichFailures.test.ts",
-     "src/hooks/__tests__/useOrgCreditBudget.test.ts",
-     "src/hooks/__tests__/useScrapeQueueJobs.test.ts",
-     "src/hooks/__tests__/useStatusPage.test.ts",
-     "src/hooks/useAccountDeletion.ts",
-     "src/hooks/useAutomationLogs.ts",
-     "src/hooks/useCnpjEnrichFailures.ts",
-     "src/hooks/useEmailAccountAuditLog.ts",
-     "src/hooks/useEmailSyncLog.ts",
-     "src/hooks/useMembershipAuditLog.ts",
-     "src/hooks/useOrgCreditBudget.ts",
-     "src/hooks/useScrapeQueueJobs.ts",
-     "src/hooks/useStatusPage.ts",
-     "src/hooks/useVirtualCompanies.ts",
-     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-     "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
-     "src/integrations/supabase/types.ts",
-     "src/integrations/supabase/withOrg.ts",
-     "src/lib/__tests__/enrichFailureMessages.test.ts",
-     "src/lib/__tests__/mfa-policy.test.ts",
-     "src/lib/enrichFailureMessages.ts",
-     "src/lib/mfa-policy.ts",
-     "src/pages/CnpjSettingsPage.tsx",
-     "src/pages/StatusPage.tsx",
-     "src/test/mockSupabaseClient.ts",
-     "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
-     "supabase/functions/_shared/org-credit-budget.ts",
-     "supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql",
-     "supabase/migrations/20261202082000_companies_indice_busca_texto.sql",
-     "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
-     "supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql",
-     "supabase/migrations/20261202090000_status_page_incidente_publico.sql",
-     "supabase/tests/status_page_incidente_publico.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -117707,22 +117721,14 @@
    ],
    [
     "docs/LGPD.md",
-    5
+    4
    ],
    [
     ".github/workflows/ci.yml",
-    5
+    4
    ],
    [
     "package-lock.json",
-    4
-   ],
-   [
-    "package.json",
-    4
-   ],
-   [
-    "docs/agentes/banco.md",
     4
    ],
    [
@@ -117734,12 +117740,12 @@
     3
    ],
    [
-    "src/App.tsx",
-    2
+    "package.json",
+    3
    ],
    [
-    "src/components/lux/auth/LoginCard.tsx",
-    2
+    "docs/agentes/banco.md",
+    3
    ],
    [
     "docs/qa/AUDITORIA-BRANCHES-261202.md",
@@ -117751,14 +117757,6 @@
    ],
    [
     ".github/workflows/db-migrations.yml",
-    2
-   ],
-   [
-    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    2
-   ],
-   [
-    "src/integrations/supabase/withOrg.ts",
     2
    ],
    [
@@ -117778,7 +117776,23 @@
     2
    ],
    [
-    "src/lib/encarregado-dados.ts",
+    "supabase/functions/_shared/__tests__/template-campanha.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/template-campanha.ts",
+    1
+   ],
+   [
+    "supabase/functions/campaign-dispatch/index.ts",
+    1
+   ],
+   [
+    "src/App.tsx",
+    1
+   ],
+   [
+    "src/components/lux/auth/LoginCard.tsx",
     1
    ]
   ]

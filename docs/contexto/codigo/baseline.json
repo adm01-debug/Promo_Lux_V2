@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "21f20064306b5d18591b8db458020d315dfb2f1a",
+  "commit": "6d4d2594c08e07faa702512e89c49d521faec349",
   "branch": "main",
-  "data_commit": "2026-12-04T11:23:35-03:00",
+  "data_commit": "2026-12-04T14:01:09-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6d4d259",
+    "data": "2026-12-04",
+    "assunto": "fix(campanhas): substitui as variaveis de modelo na hora do envio (#432)"
+   },
    {
     "sha": "21f2006",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "d0ed822",
     "data": "2026-12-02",
     "assunto": "chore(automation): registra os 5 scripts que deixavam o doctor da automacao vermelho (#401)"
-   },
-   {
-    "sha": "33dcff6",
-    "data": "2026-12-02",
-    "assunto": "fix(seguranca): tira do papel anon a leitura de health_checks e a rpc dlq_health_metrics (#403)"
    }
   ],
-  "arquivos_mudados_7d": 453,
+  "arquivos_mudados_7d": 455,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 126
+    "mudancas": 127
    },
    {
     "pasta": "src/components/ui",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "package.json",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "pasta": "src/lib/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "pasta": ".github/workflows/db-migrations.yml",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "package.json",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -218,12 +218,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
@@ -250,11 +250,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    "mudancas": 10
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 10
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1399,
-  "arquivos_codigo": 831,
-  "linhas_codigo": 142726,
+  "arquivos_total": 1401,
+  "arquivos_codigo": 833,
+  "linhas_codigo": 142916,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 128,
   "migrations": 349,
   "cron_jobs": 50,
-  "testes": 222,
+  "testes": 223,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 103
@@ -603,8 +603,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 174,
-   "linhas": 30947
+   "arquivos": 176,
+   "linhas": 31137
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -649,6 +649,10 @@
    "linhas": 1135
   },
   {
+   "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+   "linhas": 946
+  },
+  {
    "arquivo": "scripts/maintenance/lib.mjs",
    "linhas": 937
   },
@@ -659,10 +663,6 @@
   {
    "arquivo": "src/components/lux/lusha/OracleV2Panel.tsx",
    "linhas": 873
-  },
-  {
-   "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-   "linhas": 866
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",

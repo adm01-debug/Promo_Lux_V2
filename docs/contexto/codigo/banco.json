@@ -6708,6 +6708,7 @@
     "_shared",
     "admin-list-companies",
     "ai-agent",
+    "campaign-dispatch",
     "hubspot-sync",
     "mcp",
     "oracle-search-decisors",
@@ -18961,6 +18962,7 @@
    },
    "usada_no_front": 3,
    "usada_em_edges": [
+    "campaign-dispatch",
     "lead-score-ai"
    ],
    "triggers": [

@@ -2699,6 +2699,7 @@
   "supabase/functions/campaign-dispatch/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/template-campanha.ts",
    "supabase/functions/_shared/tracking-links.ts"
   ],
   "supabase/functions/circuit-breaker-alerts/index.ts": [

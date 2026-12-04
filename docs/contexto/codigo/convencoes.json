@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (170)",
+   "co-localizado (__tests__) (171)",
    "e2e/ (20)",
    "co-localizado (*.test) (18)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(campanhas): substitui as variaveis de modelo na hora do envio (#432)",
    "feat(lgpd): publica o encarregado na pagina /privacidade e fecha a etapa 154 (#430)",
    "docs(qa): auditoria dos descartes de 2026-12-04 com prova por conteudo (#429)",
    "docs(lgpd): retencao de auditoria confirmada em producao em vez de nao verificada (#428)",
-   "docs(lgpd): segundo fator de administrador ligado em producao (#427)",
-   "fix(db): anon perde escrita nas 95 tabelas de public (#422)"
+   "docs(lgpd): segundo fator de administrador ligado em producao (#427)"
   ]
  },
  "pr_template": null,

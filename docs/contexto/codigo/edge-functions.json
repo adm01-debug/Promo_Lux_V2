@@ -65,6 +65,7 @@
   "supabase/functions/_shared/__tests__/scim-core.test.ts",
   "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
   "supabase/functions/_shared/__tests__/ssrf-guard.test.ts",
+  "supabase/functions/_shared/__tests__/template-campanha.test.ts",
   "supabase/functions/_shared/__tests__/tracking-links.test.ts",
   "supabase/functions/_shared/__tests__/tracking-signature.test.ts",
   "supabase/functions/_shared/__tests__/web-scrape.test.ts",
@@ -120,6 +121,7 @@
   "supabase/functions/_shared/scim-core.ts",
   "supabase/functions/_shared/scrape-results-save.ts",
   "supabase/functions/_shared/ssrf-guard.ts",
+  "supabase/functions/_shared/template-campanha.ts",
   "supabase/functions/_shared/tests/retry-classification.test.ts",
   "supabase/functions/_shared/tracing.ts",
   "supabase/functions/_shared/tracking-links.ts",
@@ -243,7 +245,7 @@
    "nome": "campaign-dispatch",
    "entrada": "supabase/functions/campaign-dispatch/index.ts",
    "arquivos": 1,
-   "linhas": 866,
+   "linhas": 946,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -254,8 +256,10 @@
     "campaign_messages",
     "campaign_recipients",
     "campaigns",
+    "companies",
     "email_accounts",
-    "email_suppressions"
+    "email_suppressions",
+    "stakeholders"
    ],
    "rpcs": [
     "advance_recipient_step",
@@ -287,6 +291,7 @@
    "usa_shared": [
     "cron-auth.ts",
     "fetch-timeout.ts",
+    "template-campanha.ts",
     "tracking-links.ts"
    ],
    "chamada_pelo_front": [
