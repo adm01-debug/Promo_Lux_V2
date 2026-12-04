@@ -48,13 +48,11 @@ fi
 printf '%s\n' "$VIEW_NAMES" | sed '/^$/d' | tr -d '\r' | sort -u > "$WORK/view_names"
 grep -vE '^[[:space:]]*(#|$)' "$ALLOWLIST" | tr -d '\r' | sort -u > "$WORK/allowed" || true
 
-if [[ ! -s "$WORK/view_names" ]]; then
-  echo "::error::A view v_sec_definer_anon_grants nao devolveu nenhuma funcao -- definicao defasada ou quebrada."
-  exit 1
-fi
-
-if [[ ! -s "$WORK/allowed" ]]; then
-  echo "::error::Allowlist vazia ($ALLOWLIST) -- contrato invalido."
+# Zero linhas passou a ser postura legitima em 2026-12-04 (REVOKE das 14 de
+# gatilho); o que continua sendo erro e a lista VAZIA com a view ainda devolvendo
+# funcao, caso tratado pela comparacao bidirecional abaixo.
+if [[ -z "$(tr -d '[:space:]' < "$WORK/view_names")" && -s "$WORK/allowed" ]]; then
+  echo "::error::A view nao devolve nenhuma funcao mas o allowlist lista $(wc -l < "$WORK/allowed" | tr -d ' ') -- REVOKE sem ajuste no allowlist."
   exit 1
 fi
 
