@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89587697ab` · branch `main` · 2026-12-04 18:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3615cdca8d` · branch `main` · 2026-12-04 19:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2878,6 +2878,8 @@ _nenhum item encontrado_
 | `notify` | `supabase/migrations/20260715190111_34d421ca-d6a1-4754-ad88-4566225925c9.sql` |
 | `notify_on_workflow_complete` | `supabase/migrations/20260721230244_719383a4-5877-4561-a2f0-368eb1ce49be.sql` |
 | `notify` | `supabase/migrations/20261202030000_run_readonly_query_endurecida.sql` |
+| `notify_on_enrichment` | `supabase/migrations/20261204180000_revoke_anon_gatilhos.sql` |
+| `notify_on_workflow_complete` | `supabase/migrations/20261204180000_revoke_anon_gatilhos.sql` |
 
 ## N. Regras citadas em comentários do código
 

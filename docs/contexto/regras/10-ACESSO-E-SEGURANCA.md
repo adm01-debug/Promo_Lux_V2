@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89587697ab` · branch `main` · 2026-12-04 18:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3615cdca8d` · branch `main` · 2026-12-04 19:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -155,7 +155,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 257 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 258 arquivo(s)
 
 - `e2e/dlq-web-smoke.spec.ts`
 - `e2e/instagram-dlq-replay.spec.ts`
@@ -307,7 +307,7 @@
 - `supabase/migrations/20260721153915_e8a116a4-b2cd-4487-8ec1-a4c063177193.sql`
 - `supabase/migrations/20260721154002_b5764fd0-5b2a-4bc4-97d1-7cf2a35dd170.sql`
 - `supabase/migrations/20260721160013_fa8d923f-e212-499f-b404-5c6679ef0510.sql`
-- … +107 (lista completa em `context.json`)
+- … +108 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -587,7 +587,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC | all | `capture_db_health_snapshot`, `enqueue_scrape_task`, `claim_scrape_tasks`, `complete_scrape_task`, `fail_scrape_task`, `replay_dead_letter`, `evaluate_partition_policies`, `log_automation_event`, `reset_circuit_breaker`, `capture_circuit_breaker_snapshots`, `evaluate_circuit_breaker_alerts`, `record_vault_cookie_snapshots`, `evaluate_vault_cookie_alerts`, `claim_instagram_tasks`, `replay_instagram_dead_letter_batch` … +12 |
 | revoke | PUBLIC | execute | `get_sector_summary`, `get_dashboard_stats`, `enqueue_webhook_event`, `handle_new_organization`, `handle_new_user`, `log_audit_event`, `log_deal_stage_change`, `notify_on_enrichment`, `notify_on_workflow_complete`, `prevent_user_id_change`, `process_audit_log`, `sync_suppression_from_recipient`, `advance_recipient_step`, `count_recent_org_violations`, `create_default_deal_stages` … +23 |
 | revoke | PUBLIC, anon | all | `replay_dead_letter_batch`, `purge_dead_letter`, `dlq_health_metrics`, `api_latency_trend`, `capture_api_latency_snapshots`, `evaluate_api_latency_alerts`, `prune_api_latency_snapshots`, `worker_should_run`, `worker_report_batch`, `dlq_top_reasons`, `api_latency_percentiles`, `apply_retry_advisory`, `rollback_retry_advisory`, `enrichment_funnel_counts`, `sla_deadline` … +17 |
-| revoke | PUBLIC, anon | execute | `get_sector_summary`, `campaign_ab_stats`, `record_org_violation` |
+| revoke | PUBLIC, anon | execute | `get_sector_summary`, `campaign_ab_stats`, `record_org_violation`, `handle_new_user`, `handle_new_organization`, `log_audit_event`, `log_audit_event_safe`, `log_deal_stage_change`, `log_queue_sla_change`, `notify_on_enrichment`, `notify_on_workflow_complete`, `prevent_user_id_change`, `require_lost_reason_on_loss`, `set_deal_closed_at`, `set_deal_closed_at_insert` … +17 |
 | revoke | PUBLIC, anon, authenticated | all | `pg_catalog_rls_tables`, `defer_scrape_task`, `dlq_purge_stale_network_errors`, `record_places_api_call`, `claim_web_scrape_tasks`, `complete_web_scrape_task`, `fail_web_scrape_task`, `defer_web_scrape_task`, `prune_api_request_logs`, `prune_audit_logs`, `prune_automation_execution_logs`, `prune_campaign_events`, `prune_email_sync_log`, `worker_report_batch`, `worker_should_run` … +28 |
 | revoke | PUBLIC, anon, authenticated | execute | `purge_soft_deleted`, `advance_recipient_step`, `decide_ab_winner`, `replay_web_dead_letter_batch`, `web_dlq_health_metrics`, `api_latency_percentiles`, `dlq_top_reasons`, `prune_pg_net_health_snapshots`, `pg_net_watchdog_should_notify`, `pg_net_watchdog_try_lock`, `system_recovery_health`, `normal_two_sided_p`, `ab_two_proportion_test`, `decide_ab_winner`, `record_campaign_event` |
 | revoke | PUBLIC, authenticated, anon | execute | `check_oracle_rate_limit`, `check_api_key_rate_limit`, `authenticate_api_key`, `public_api_me`, `public_api_events`, `public_api_list`, `authenticate_api_key`, `public_api_list`, `public_api_list`, `check_org_function_rate_limit` |

@@ -38,7 +38,7 @@
   {
    "arquivo": "scripts/check-anon-grants-view.sh",
    "descricao": "============================================================================= CI Guard -- view v_sec_definer_anon_grants (SECURITY DEFINER com acesso anon)",
-   "linhas": 83,
+   "linhas": 81,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -224,7 +224,7 @@
   {
    "arquivo": "scripts/check-security-definer.sh",
    "descricao": "============================================================================= CI Guard — SECURITY DEFINER anti-regression (Rodada #24 hardening)",
-   "linhas": 69,
+   "linhas": 71,
    "env": [],
    "npm_scripts": [],
    "workflows": [

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `89587697ab778876cd4350ee29c0098be254cc64` (2026-12-04T15:47:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3615cdca8d8fe37a09b3cb936bc35589fd5a57ba` (2026-12-04T16:22:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (802), SQL (363), Markdown (103), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (802), SQL (364), Markdown (103), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1406 |
+| arquivos_total | 1407 |
 | arquivos_codigo | 837 |
 | linhas_codigo | 143435 |
 | rotas | 13 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 100 |
 | edge_functions | 65 |
 | tabelas | 128 |
-| migrations | 350 |
+| migrations | 351 |
 | cron_jobs | 50 |
 | testes | 224 |
 | workflows | 12 |
@@ -270,19 +270,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9083 nós · 19492 arestas · 829 comunidades · grafo do commit `89587697`
+- 9084 nós · 19492 arestas · 830 comunidades · grafo do commit `3615cdca`
 - comunidades maiores: lucide-react (198), button.tsx (143), react (141), cn (126), vitest (118), snapshot.py (107), utils.ts (101), LushaIntelligenceView.tsx (96), @tanstack/react-query (95), withOrg.ts (87), Itens IMPLEMENTADO (prova de cobertura) (80), gerar.mjs (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (78)
+- docs/qa/05-PROGRESSO.md (79)
 - package-lock.json (27)
 - package.json (26)
 - scripts/automation.config.json (17)
 - supabase/config.toml (16)
-- .github/workflows/ci.yml (14)
 - src/integrations/supabase/types.ts (14)
+- .github/workflows/ci.yml (13)
 - .github/workflows/db-migrations.yml (13)
 - docs/GAPS-ENTERPRISE.md (13)
 - supabase/functions/public-api/index.ts (13)
@@ -396,6 +396,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-04 `3615cdc` fix(banco): revoga EXECUTE de anon das funcoes de gatilho e fecha o default privilege (#434)
 - 2026-12-04 `8958769` fix(ci): Database Guards avisa uma vez quando SUPABASE_DB_URL falta (#431)
 - 2026-12-04 `18eaddb` feat(campanhas): destinatarios montados a partir dos contatos (botao Enviar agora deixa de ser vazio) (#433)
 - 2026-12-04 `6d4d259` fix(campanhas): substitui as variaveis de modelo na hora do envio (#432)
@@ -410,7 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `075cc9c` feat(seguranca): fecha etapas 036, 040, 041, 145 e 291 do ledger de QA (#419)
 - 2026-12-03 `b4ea52d` chore(deps)(deps): bump dompurify from 3.4.17 to 3.5.1 (#418)
 - 2026-12-03 `a8c8d8e` fix(mcp-query): allowlist de origem no CORS (#420)
-- 2026-12-03 `3047a48` chore(deps-dev): bump do grupo desenvolvimento (26 pacotes) (#417)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

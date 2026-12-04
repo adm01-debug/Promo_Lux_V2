@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "89587697ab778876cd4350ee29c0098be254cc64",
+  "commit": "3615cdca8d8fe37a09b3cb936bc35589fd5a57ba",
   "branch": "main",
-  "data_commit": "2026-12-04T15:47:19-03:00",
+  "data_commit": "2026-12-04T16:22:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3615cdc",
+    "data": "2026-12-04",
+    "assunto": "fix(banco): revoga EXECUTE de anon das funcoes de gatilho e fecha o default privilege (#434)"
+   },
    {
     "sha": "8958769",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "f174b96",
     "data": "2026-12-02",
     "assunto": "fix(docs): reabre a etapa 040 — o token de painel admin que vazou ainda estava na Vercel (#406)"
-   },
-   {
-    "sha": "343e886",
-    "data": "2026-12-02",
-    "assunto": "docs(agentes): identifica o Supabase Branching como quem aplica migration em produção (#405)"
    }
   ],
-  "arquivos_mudados_7d": 460,
+  "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -144,12 +144,12 @@
     "mudancas": 129
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 79
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 78
+    "pasta": "src/components/ui",
+    "mudancas": 79
    },
    {
     "pasta": "src/integrations/supabase",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "pasta": ".github/workflows/db-migrations.yml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 78
+    "mudancas": 79
    },
    {
     "arquivo": "package-lock.json",
@@ -218,12 +218,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1406,
+  "arquivos_total": 1407,
   "arquivos_codigo": 837,
   "linhas_codigo": 143435,
   "rotas": 13,
@@ -322,7 +322,7 @@
   "hooks": 100,
   "edge_functions": 65,
   "tabelas": 128,
-  "migrations": 350,
+  "migrations": 351,
   "cron_jobs": 50,
   "testes": 224,
   "workflows": 12,
