@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 220,
+ "total": 221,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 196
+  "unit": 197
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 169
+   "arquivos": 170
   },
   {
    "padrao": "e2e/",
@@ -1415,6 +1415,15 @@
    "casos": 13
   },
   {
+   "arquivo": "src/lib/__tests__/reportarErro.test.ts",
+   "tipo": "unit",
+   "linhas": 71,
+   "testa": [
+    "src/lib/reportarErro.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/__tests__/safe-next-path.test.ts",
    "tipo": "unit",
    "linhas": 23,
@@ -2205,6 +2214,7 @@
   "src/lib/mfa-policy.ts": 1,
   "src/lib/money.ts": 1,
   "src/lib/orgErrorHandler.ts": 4,
+  "src/lib/reportarErro.ts": 1,
   "src/lib/resilience/autotune.ts": 1,
   "src/lib/resilience/compareReport.ts": 1,
   "src/lib/resilience/report.ts": 1,
@@ -2352,6 +2362,7 @@
    "email-oauth-disconnect",
    "email-poll-replies",
    "email-verify",
+   "error-report",
    "export-scrape-job",
    "gmaps-places-search",
    "health",

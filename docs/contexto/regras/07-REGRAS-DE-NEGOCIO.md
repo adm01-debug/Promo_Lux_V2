@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8c8d8ef76` · branch `main` · 2026-12-04 00:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `075cc9cf63` · branch `main` · 2026-12-04 00:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `data_subject_requests` | dsr_insert_admin | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `data_subject_requests` | dsr_update_admin | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `pii_redaction_rules` | pii_rules_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
-| … +53 linhas — lista completa em `context.json` | | | | | | |
+| … +54 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `email_sync_log` | `created_at` | default now() |
 | `oauth_sandbox_snapshots` | `id` | PK; default gen_random_uuid() |
 | `oauth_sandbox_snapshots` | `organization_id` | default public.default_org_for_current_user() |
-| … +895 linhas — lista completa em `context.json` | | |
+| … +900 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1952,6 +1952,8 @@ _nenhum item encontrado_
 | `THROTTLE_MS` | `1500` | `src/lib/orgErrorHandler.ts` |
 | `CORRELATION_WINDOW_MS` | `5` | `src/lib/orgErrorHandler.ts` |
 | `AUDIT_THROTTLE_MS` | `1000` | `src/lib/orgErrorHandler.ts` |
+| `MAX_ENVIOS_POR_SESSAO` | `5` | `src/lib/reportarErro.ts` |
+| `INTERVALO_MINIMO_MS` | `1000` | `src/lib/reportarErro.ts` |
 | `IMPROVE_SUCCESS_DELTA` | `0.02` | `src/lib/resilience/compareReport.ts` |
 | `IMPROVE_P95_PCT` | `0.05` | `src/lib/resilience/compareReport.ts` |
 | `FAIL_OPEN_TOLERANCE_MS` | `60` | `supabase/functions/_shared/api-rate-limit.ts` |
@@ -1978,12 +1980,19 @@ _nenhum item encontrado_
 | `LIMITE_POR_HORA` | `120` | `supabase/functions/ai-agent/index.ts` |
 | `MAX_ATTEMPTS` | `5` | `supabase/functions/auth-rate-limit/index.ts` |
 | `WINDOW_MINUTES` | `15` | `supabase/functions/auth-rate-limit/index.ts` |
+| `MAX_DISTINCT_PER_IP` | `10` | `supabase/functions/auth-rate-limit/index.ts` |
 | `MAX_IDENTIFIER_LEN` | `254` | `supabase/functions/auth-rate-limit/index.ts` |
 | `BATCH_PER_CAMPAIGN` | `25` | `supabase/functions/campaign-dispatch/index.ts` |
 | `TTL_SUCCESS_MS` | `30` | `supabase/functions/cnpj-enrich/index.ts` |
 | `TTL_NOT_FOUND_MS` | `24` | `supabase/functions/cnpj-enrich/index.ts` |
 | `TTL_SUCCESS_MS` | `30` | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | `TTL_NOT_FOUND_MS` | `24` | `supabase/functions/cnpj-enrich-worker/index.ts` |
+| `MAX_BODY` | `8` | `supabase/functions/error-report/index.ts` |
+| `MAX_MESSAGE` | `1000` | `supabase/functions/error-report/index.ts` |
+| `MAX_STACK` | `4000` | `supabase/functions/error-report/index.ts` |
+| `MAX_UA` | `300` | `supabase/functions/error-report/index.ts` |
+| `WINDOW_MINUTES` | `15` | `supabase/functions/error-report/index.ts` |
+| `MAX_PER_IP` | `30` | `supabase/functions/error-report/index.ts` |
 | `MAX_ROWS` | `20000` | `supabase/functions/export-scrape-job/index.ts` |
 | `PAGE` | `1000` | `supabase/functions/export-scrape-job/index.ts` |
 | `BUCKET` | `"job-exports"` | `supabase/functions/export-scrape-job/index.ts` |
@@ -2228,6 +2237,7 @@ _nenhum item encontrado_
 | 1000 | `supabase/functions/cnpj-settings-status/index.ts` |
 | 1 | `supabase/functions/conversation-intel/index.ts` |
 | 1 | `supabase/functions/dlq-alerts/index.ts` |
+| 1 | `supabase/functions/error-report/index.ts` |
 | 1 | `supabase/functions/gmaps-proxy/index.ts` |
 | 10 | `supabase/functions/gmaps-proxy/index.ts` |
 | 1 | `supabase/functions/health/index.ts` |
@@ -2589,7 +2599,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 
-## K. Testes como especificação (1864 testes em 202 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1871 testes em 203 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2700,6 +2710,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/withOrg.readGuard.test.ts` | 7 | withOrg - leitura sem organizacao ativa · lanca MissingOrgContextError no select em tabela org-escopada · nao chega a montar a consulta no cliente · avisa o handler global antes de lancar … |
 | `src/lib/__tests__/money.test.ts` | 7 | money — totais por moeda (etapa 120) · agrupa os valores por moeda em vez de somar tudo num número só · trata moeda ausente ou em branco como BRL e valor inválido como zero · formata cada total com o símbolo da própria moeda … |
 | `src/lib/__tests__/orgErrorHandler.audit.test.ts` | 7 | recordOrgViolation — resiliência fire-and-forget · não quebra quando RLS rejeita o insert (retorno {error}) · não quebra quando o insert rejeita (rede/offline) · não quebra quando supabase.from(...).insert lança síncrono … |
+| `src/lib/__tests__/reportarErro.test.ts` | 7 | reportarErro (etapa 291) · extrai mensagem e stack de um Error · aceita string, objeto com message e valor primitivo · envia para a edge com a chave publica e o corpo esperado … |
 | `src/lib/__tests__/utils.test.ts` | 7 | cn (class merge utility) · merges class names · handles conditional classes · deduplicates conflicting tailwind classes … |
 | `src/tests/load-stress.test.ts` | 7 | load-stress: motor de resiliência · processa 500 cenários em menos de 5s (throughput >= 100 cenários/s) · mantém sucesso >= 70% no agregado com política default · cenários client_4xx com failureRate 0.95 vão majoritariamente para DLQ (comportamento correto) … |
 | `supabase/functions/_shared/apify-gateway.test.ts` | 7 | fault: rate_limit_429 em startActorRun · fault: timeout em startActorRun respeita timeoutMs · fault: actor_run_failed marca run como FAILED e propaga no poll · fault: empty_dataset devolve [] em getDatasetItems … |
@@ -2945,6 +2956,7 @@ _nenhum item encontrado_
 | GAP-5: validação de parâmetros em modo de desenvolvimento. | `src/hooks/useRateLimit.ts` |
 | Check original: apenas quando ambos são finitos (evita falso positivo com Infinity) | `src/hooks/useRateLimit.ts` |
 | * Verifica o rate limit no servidor via Edge Function. | `src/hooks/useRateLimit.ts` |
+| identificadores distintos por IP — ver `auth-rate-limit/index.ts`. | `src/hooks/useRateLimit.ts` |
 | FIX ADV-7: parseLockTs usa Number() + validação > 0 em vez de parseInt(). | `src/hooks/useRateLimit.ts` |
 | Cap mantém as entradas mais recentes (mais relevantes para o rate limit). | `src/hooks/useRateLimit.ts` |
 | - Semanticamente: "lock expira em 13/09/2285" (≈285 anos) — intent de "permanente" | `src/hooks/useRateLimit.ts` |
@@ -2975,6 +2987,7 @@ _nenhum item encontrado_
 | pistas concretas do que o usuário deve fazer. | `src/lib/orgErrorHandler.ts` |
 | `authenticated` — e não deve ter, porque auditoria escrita pelo | `src/lib/orgErrorHandler.ts` |
 | - sdr    : day-to-day operator — can create/edit business data, cannot delete or manage workspace | `src/lib/permissions.ts` |
+| - no maximo 5 envios por carregamento e 1 por segundo, para erro em laco; | `src/lib/reportarErro.ts` |
 | * Sanitize user input: trim, strip tags, limit length */ | `src/lib/sanitize.ts` |
 | Aqui ficam apenas transformações determinísticas — nada de I/O — para que | `src/lib/sourceQualityReport.ts` |
 | * Validacao das variaveis de ambiente exigidas na inicializacao do site. | `src/lib/validarEnv.ts` |
@@ -3084,6 +3097,7 @@ _nenhum item encontrado_
 | * Parse muito enxuto: usa apenas grupos User-agent: * e User-agent: lux-web-scraper. */ | `supabase/functions/_shared/web-scrape/robots.ts` |
 | Precedência: o rule com prefixo mais específico vence (comprimento). | `supabase/functions/_shared/web-scrape/robots.ts` |
 | limite de email por RFC 5321 | `supabase/functions/auth-rate-limit/index.ts` |
+| limite). Com ele, um IP só alcança MAX_DISTINCT_PER_IP identificadores | `supabase/functions/auth-rate-limit/index.ts` |
 | { campaign_id } processa apenas aquela campanha (trigger manual). | `supabase/functions/campaign-dispatch/index.ts` |
 | limite defensivo por ciclo para respeitar rate limits do provedor | `supabase/functions/campaign-dispatch/index.ts` |
 | Gate de auth (gap R27-CRIT-01): aceita apenas | `supabase/functions/campaign-dispatch/index.ts` |
@@ -3108,6 +3122,7 @@ _nenhum item encontrado_
 | prazo de 10 minutos; o callback exige que exista, seja do usuario | `supabase/functions/email-oauth-connect/index.ts` |
 | autenticado e esteja no prazo, e o apaga ao usar (uso unico). | `supabase/functions/email-oauth-connect/index.ts` |
 | Permissão: dono pode remover a sua própria; org accounts exigem admin | `supabase/functions/email-oauth-disconnect/index.ts` |
+| 1. teto por IP na janela (mesma tabela de rate limit do login, etapa 036); | `supabase/functions/error-report/index.ts` |
 | quebra: o CSV continua saindo na resposta, apenas sem arquivo guardado. | `supabase/functions/export-scrape-job/index.ts` |
 | Falha silenciosa: contabilidade não deve derrubar a resposta. | `supabase/functions/gmaps-places-search/index.ts` |
 | fluxo autenticado, porem sem usuario. Escopo estrito -- apenas atualiza o | `supabase/functions/gmaps-proxy/index.ts` |
@@ -3157,8 +3172,4 @@ _nenhum item encontrado_
 | pessoa. Filtrar por `user_id` mostrava ao integrador apenas o que o | `supabase/functions/public-api/index.ts` |
 | Devolvido em texto claro uma única vez; o banco guarda apenas o hash. | `supabase/functions/qa-ingest-run/index.ts` |
 | limitado: apenas leituras + inserts em history/notifications com cooldown. | `supabase/functions/reaper-alerts/index.ts` |
-| ignore — cleanup deve ser idempotente */ } | `supabase/functions/rls-tests/_fixtures.ts` |
-| * Classifica se um erro deve ser retentado (transitório) ou não (permanente). */ | `supabase/functions/scrape-queue-worker/index.ts` |
-| * Retorna `true` quando assumiu a tarefa (o chamador nao deve falhar). | `supabase/functions/scrape-queue-worker/index.ts` |
-| Fallback: provedor fora do ar (5xx/429) nao deve virar dead-letter enquanto | `supabase/functions/scrape-queue-worker/index.ts` |
-| … +24 linhas — lista completa em `context.json` | |
+| … +28 linhas — lista completa em `context.json` | |

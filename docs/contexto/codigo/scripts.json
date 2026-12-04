@@ -131,7 +131,7 @@
   {
    "arquivo": "scripts/check-migration-drift.sh",
    "descricao": "--------------------------------------------------------------------------- check-migration-drift.sh",
-   "linhas": 148,
+   "linhas": 153,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -142,7 +142,7 @@
   {
    "arquivo": "scripts/check-migration-target.sh",
    "descricao": "--------------------------------------------------------------------------- check-migration-target.sh",
-   "linhas": 60,
+   "linhas": 83,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -202,7 +202,7 @@
   {
    "arquivo": "scripts/check-schema-replay-drift.sh",
    "descricao": "--------------------------------------------------------------------------- check-schema-replay-drift.sh",
-   "linhas": 180,
+   "linhas": 186,
    "env": [],
    "npm_scripts": [],
    "workflows": [

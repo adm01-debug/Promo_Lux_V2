@@ -2020,7 +2020,7 @@
    "hooks_exportados": [
     "useRateLimit"
    ],
-   "linhas": 272,
+   "linhas": 277,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

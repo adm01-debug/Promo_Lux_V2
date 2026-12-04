@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a8c8d8ef76e3986c9893ca4d017695fffd077951",
+  "sha": "075cc9cf6344c4a93a332bfeedc0dbec1a6f940e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-04 00:06 UTC",
-  "files_total": 1408,
-  "code_files": 1186,
-  "code_lines": 172389
+  "generated_at": "2026-12-04 00:51 UTC",
+  "files_total": 1413,
+  "code_files": 1191,
+  "code_lines": 172863
  },
  "version": "1.3.2",
- "facts_hash": "5050c6b1436afabd",
+ "facts_hash": "cb6d147ac979c149",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,8 +263,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 473,
-   ".sql": 357,
+   ".ts": 476,
+   ".sql": 359,
    ".tsx": 317,
    ".mjs": 28,
    ".py": 7,
@@ -11891,6 +11891,98 @@
     "comment": "Etapa 232: contador de requisicoes por (funcao, escopo, hora) das edge functions pagas. Escrito e lido so pela service_role.",
     "origin": "migration"
    },
+   "client_error_reports": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "message",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "stack",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text NOT NULL CHECK (origem IN ('error', 'unhandledrejection', 'react'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "url",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "user_agent",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "actor_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "ip",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "fingerprint",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "ocorrido_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
+    "comment": "Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role.",
+    "origin": "migration"
+   },
    "deal_lost_reason_stats": {
     "columns": [
      {
@@ -16166,6 +16258,16 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "name": "Servico interno apenas",
+    "table": "client_error_reports",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
    }
   ],
   "triggers": [
@@ -21315,6 +21417,33 @@
      "v_count"
     ]
    },
+   "check_auth_rate_limit_distinct_ips": {
+    "args": "p_identifier text, p_caller_ip text, p_max_identifiers integer DEFAULT 10",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ip text := left(btrim(coalesce(p_caller_ip, '')), 64); v_window interval := make_interval(mins => 15); v_distintos integer; BEGIN IF v_ip = '' OR v_ip = 'unknown' THEN RETURN jsonb_build_object('distinct', 0, 'exceeded', false); END IF; SELECT count(*)::integer INTO v_distintos FROM public.auth_rate_limits WHERE identifier LIKE '%|' || v_ip AND last_attempt > now() - v_window; RETURN jsonb_build_object( 'distinct', v_distintos, 'exceeded', v_distintos >= greatest(coalesce(p_max_identifiers, 10), 1) ); END;",
+    "raises": [],
+    "tables": [
+     "auth_rate_limits",
+     "v_distintos"
+    ]
+   },
+   "prune_client_error_reports": {
+    "args": "p_dias integer DEFAULT 90",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_removidos integer; BEGIN DELETE FROM public.client_error_reports WHERE ocorrido_em < now() - make_interval(days => greatest(coalesce(p_dias, 90), 1)); GET DIAGNOSTICS v_removidos = ROW_COUNT; RETURN v_removidos; END;",
+    "raises": [],
+    "tables": [
+     "client_error_reports"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -24889,6 +25018,22 @@
     "unique": false,
     "where": "where is_public and deleted_at is null",
     "src": "supabase/migrations/20261202090000_status_page_incidente_publico.sql"
+   },
+   {
+    "name": "client_error_reports_ocorrido_em_idx",
+    "table": "client_error_reports",
+    "columns": "ocorrido_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   },
+   {
+    "name": "client_error_reports_fingerprint_idx",
+    "table": "client_error_reports",
+    "columns": "fingerprint, ocorrido_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
    }
   ],
   "cron_jobs": [
@@ -25328,6 +25473,8 @@
    "supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql",
    "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql",
    "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql",
+   "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql",
+   "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -25461,7 +25608,8 @@
    "oauth_state_nonces": "enabled",
    "org_credit_budgets": "enabled",
    "account_deletion_requests": "enabled",
-   "org_function_rate_limits": "enabled"
+   "org_function_rate_limits": "enabled",
+   "client_error_reports": "enabled"
   },
   "grants": [
    {
@@ -32207,6 +32355,54 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_auth_rate_limit_distinct_ips",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_auth_rate_limit_distinct_ips",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "client_error_reports",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "client_error_reports",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "prune_client_error_reports",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "prune_client_error_reports",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
    }
   ],
   "raises": [
@@ -33312,7 +33508,8 @@
    "table:account_deletion_requests": "Etapa 152: pedido de eliminacao de conta aberto pelo proprio titular. Nao apaga dado nenhum; abre o prazo de 30 dias e espelha pedidos DSAR de erasure.",
    "column:incidents.is_public": "Divulgar este incidente na pagina publica /status. Default false: incidente e ",
    "table:org_function_rate_limits": "Etapa 232: contador de requisicoes por (funcao, escopo, hora) das edge functions pagas. Escrito e lido so pela service_role.",
-   "table:health_checks": "Historico de health check do sistema. Escrita: edge function health (service_role). Leitura: apenas usuario autenticado — o papel anon perdeu SELECT na etapa 285 (issue #402); a pagina publica /status usa get_public_status()/get_public_uptime()."
+   "table:health_checks": "Historico de health check do sistema. Escrita: edge function health (service_role). Leitura: apenas usuario autenticado — o papel anon perdeu SELECT na etapa 285 (issue #402); a pagina publica /status usa get_public_status()/get_public_uptime().",
+   "table:client_error_reports": "Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -33981,6 +34178,29 @@
     "tables": [],
     "env": [
      "SUPABASE_ANON_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "error-report",
+    "file": "supabase/functions/error-report/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "client_error_reports",
+     "organization_members"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
@@ -36691,7 +36911,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 383,
+   "lines": 388,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -36744,7 +36964,7 @@
   {
    "module": "src/components",
    "files": 320,
-   "lines": 55628,
+   "lines": 55632,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -36997,7 +37217,7 @@
   {
    "module": "src/hooks",
    "files": 129,
-   "lines": 15392,
+   "lines": 15397,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -37223,7 +37443,7 @@
   {
    "module": "src/integrations",
    "files": 17,
-   "lines": 9709,
+   "lines": 9710,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -37280,8 +37500,8 @@
   },
   {
    "module": "src/lib",
-   "files": 74,
-   "lines": 7496,
+   "files": 76,
+   "lines": 7670,
    "tables": [
     "campaigns",
     "companies",
@@ -37309,6 +37529,7 @@
     "orgErrorHandler.ts: registerQueryClient, viewForTable, navigateAfterOrgMismatch, runWithOrgRetry, OrgErrorBannerState, subscribeOrgErrorBanner",
     "permissions.ts: AppRole, Action, Entity, PERMISSION_MATRIX, can, ROLE_LABEL",
     "redirectUriChecklist.ts: CheckSeverity, ChecklistItem, UriComparison, ChecklistReport, normalizeRedirectUri, buildRedirectUriChecklist",
+    "reportarErro.ts: descreverErro, ReportarErroOptions, reportarErro, resetarEnvioDeErros",
     "rlsRegistry.ts: RLS_REGISTRY_TABLES, RLS_REGISTRY_EXEMPT",
     "safe-next-path.ts: safeNextPath",
     "sanitize.ts: escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail",
@@ -37328,8 +37549,7 @@
     "list-companies.ts: defineTool",
     "list-decision-makers.ts: defineTool",
     "list-scrape-jobs.ts: defineTool",
-    "autotune.ts: SlaBand, DEFAULT_SLA_BANDS, TuningWeights, DEFAULT_WEIGHTS, PolicyGrid, DEFAULT_POLICY_GRID",
-    "compareReport.ts: SnapshotRow, SnapshotFile, Classification, ComparisonRow, ComparisonReport, IMPROVE_SUCCESS_DELTA"
+    "autotune.ts: SlaBand, DEFAULT_SLA_BANDS, TuningWeights, DEFAULT_WEIGHTS, PolicyGrid, DEFAULT_POLICY_GRID"
    ],
    "docs": [
     "campaigns.ts: Etapa 108 (achado G29-2): transicoes validas de campanha num unico lugar. O botao da tela era uma alternancia de dois estados (\"active\" <-> qualquer outra coisa) numa entidade que tem quatro. Consequencia: rascunho virava ativa por um clique e, pior, campanha CONCLUIDA voltava a ativa e recomecava a …",
@@ -37378,6 +37598,7 @@
     "src/lib/orgErrorHandler.ts",
     "src/lib/permissions.ts",
     "src/lib/redirectUriChecklist.ts",
+    "src/lib/reportarErro.ts",
     "src/lib/rlsRegistry.ts",
     "src/lib/safe-next-path.ts",
     "src/lib/sanitize.ts",
@@ -37399,6 +37620,7 @@
     "src/lib/__tests__/orgErrorHandler.e2e.test.ts",
     "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
     "src/lib/__tests__/orgErrorHandler.test.ts",
+    "src/lib/__tests__/reportarErro.test.ts",
     "src/lib/__tests__/safe-next-path.test.ts",
     "src/lib/__tests__/sanitize.test.ts",
     "src/lib/__tests__/utils.test.ts",
@@ -37538,8 +37760,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 173,
-   "lines": 30787,
+   "files": 174,
+   "lines": 30947,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -37552,6 +37774,7 @@
     "campaign_recipients",
     "campaigns",
     "circuit_breakers",
+    "client_error_reports",
     "cnpj_enrich_cache",
     "cnpj_enrich_queue",
     "cnpj_enrich_rate_state",
@@ -37755,8 +37978,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 346,
-   "lines": 27599,
+   "files": 348,
+   "lines": 27724,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38066,6 +38289,11 @@
     ],
     "update": [
      "supabase/functions/_shared/circuit-breaker.ts"
+    ]
+   },
+   "client_error_reports": {
+    "ref": [
+     "supabase/functions/error-report/index.ts"
     ]
    },
    "cnpj_enrich_cache": {
@@ -38774,6 +39002,7 @@
      "supabase/functions/admin-list-companies/index.ts",
      "supabase/functions/conversation-intel/index.ts",
      "supabase/functions/dlq-alerts/index.ts",
+     "supabase/functions/error-report/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
      "supabase/functions/instagram-dlq-replay/index.ts",
      "supabase/functions/instagram-enqueue/index.ts",
@@ -40473,6 +40702,7 @@
     "playwright.config.ts"
    ],
    "PROD": [
+    "src/lib/reportarErro.ts",
     "src/main.tsx"
    ],
    "PUBLIC_SUPABASE_URL": [
@@ -40609,6 +40839,7 @@
     "supabase/functions/email-oauth-connect/index.ts",
     "supabase/functions/email-oauth-disconnect/index.ts",
     "supabase/functions/email-poll-replies/index.ts",
+    "supabase/functions/error-report/index.ts",
     "supabase/functions/export-scrape-job/index.ts",
     "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/gmaps-proxy/index.ts",
@@ -40675,6 +40906,7 @@
     "supabase/functions/email-oauth-disconnect/index.ts",
     "supabase/functions/email-poll-replies/index.ts",
     "supabase/functions/email-verify/index.ts",
+    "supabase/functions/error-report/index.ts",
     "supabase/functions/export-scrape-job/index.ts",
     "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/gmaps-proxy/index.ts",
@@ -40754,6 +40986,7 @@
     "src/integrations/supabase/client.ts",
     "src/lib/api/gmaps.ts",
     "src/lib/api/workflows.ts",
+    "src/lib/reportarErro.ts",
     "supabase/functions/rls-tests/index.test.ts"
    ],
    "VITE_SUPABASE_URL": [
@@ -40772,6 +41005,7 @@
     "src/integrations/supabase/client.ts",
     "src/lib/api/gmaps.ts",
     "src/lib/api/workflows.ts",
+    "src/lib/reportarErro.ts",
     "supabase/functions/rls-tests/index.test.ts"
    ],
    "XDG_STATE_HOME": [
@@ -40838,6 +41072,10 @@
     "supabase/functions/public-api/index.ts"
    ],
    "check_auth_rate_limit": [
+    "supabase/functions/auth-rate-limit/index.ts",
+    "supabase/functions/error-report/index.ts"
+   ],
+   "check_auth_rate_limit_distinct_ips": [
     "supabase/functions/auth-rate-limit/index.ts"
    ],
    "check_oracle_rate_limit": [
@@ -44465,6 +44703,10 @@
    },
    {
     "file": "src/hooks/useRateLimit.ts",
+    "text": "identificadores distintos por IP — ver `auth-rate-limit/index.ts`."
+   },
+   {
+    "file": "src/hooks/useRateLimit.ts",
     "text": "FIX ADV-7: parseLockTs usa Number() + validação > 0 em vez de parseInt()."
    },
    {
@@ -44582,6 +44824,10 @@
    {
     "file": "src/lib/permissions.ts",
     "text": "- sdr    : day-to-day operator — can create/edit business data, cannot delete or manage workspace"
+   },
+   {
+    "file": "src/lib/reportarErro.ts",
+    "text": "- no maximo 5 envios por carregamento e 1 por segundo, para erro em laco;"
    },
    {
     "file": "src/lib/sanitize.ts",
@@ -45020,6 +45266,10 @@
     "text": "limite de email por RFC 5321"
    },
    {
+    "file": "supabase/functions/auth-rate-limit/index.ts",
+    "text": "limite). Com ele, um IP só alcança MAX_DISTINCT_PER_IP identificadores"
+   },
+   {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "text": "{ campaign_id } processa apenas aquela campanha (trigger manual)."
    },
@@ -45114,6 +45364,10 @@
    {
     "file": "supabase/functions/email-oauth-disconnect/index.ts",
     "text": "Permissão: dono pode remover a sua própria; org accounts exigem admin"
+   },
+   {
+    "file": "supabase/functions/error-report/index.ts",
+    "text": "1. teto por IP na janela (mesma tabela de rate limit do login, etapa 036);"
    },
    {
     "file": "supabase/functions/export-scrape-job/index.ts",
@@ -51216,6 +51470,31 @@
     "rule": "CONSTRAINT org_function_rate_limits_window_key UNIQUE (function_name, scope_kind, scope_id, window_start)"
    },
    {
+    "table": "client_error_reports",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "client_error_reports",
+    "column": "message",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "client_error_reports",
+    "column": "origem",
+    "rule": "obrigatório; CHECK origem IN ('error', 'unhandledrejection', 'react')"
+   },
+   {
+    "table": "client_error_reports",
+    "column": "ocorrido_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "client_error_reports",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
     "table": "org_leaderboard",
     "column": "activities",
     "rule": "obrigatório"
@@ -51678,6 +51957,16 @@
     "value": "1000"
    },
    {
+    "file": "src/lib/reportarErro.ts",
+    "name": "MAX_ENVIOS_POR_SESSAO",
+    "value": "5"
+   },
+   {
+    "file": "src/lib/reportarErro.ts",
+    "name": "INTERVALO_MINIMO_MS",
+    "value": "1000"
+   },
+   {
     "file": "src/lib/resilience/compareReport.ts",
     "name": "IMPROVE_SUCCESS_DELTA",
     "value": "0.02"
@@ -51809,6 +52098,11 @@
    },
    {
     "file": "supabase/functions/auth-rate-limit/index.ts",
+    "name": "MAX_DISTINCT_PER_IP",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/auth-rate-limit/index.ts",
     "name": "MAX_IDENTIFIER_LEN",
     "value": "254"
    },
@@ -51836,6 +52130,36 @@
     "file": "supabase/functions/cnpj-enrich-worker/index.ts",
     "name": "TTL_NOT_FOUND_MS",
     "value": "24"
+   },
+   {
+    "file": "supabase/functions/error-report/index.ts",
+    "name": "MAX_BODY",
+    "value": "8"
+   },
+   {
+    "file": "supabase/functions/error-report/index.ts",
+    "name": "MAX_MESSAGE",
+    "value": "1000"
+   },
+   {
+    "file": "supabase/functions/error-report/index.ts",
+    "name": "MAX_STACK",
+    "value": "4000"
+   },
+   {
+    "file": "supabase/functions/error-report/index.ts",
+    "name": "MAX_UA",
+    "value": "300"
+   },
+   {
+    "file": "supabase/functions/error-report/index.ts",
+    "name": "WINDOW_MINUTES",
+    "value": "15"
+   },
+   {
+    "file": "supabase/functions/error-report/index.ts",
+    "name": "MAX_PER_IP",
+    "value": "30"
    },
    {
     "file": "supabase/functions/export-scrape-job/index.ts",
@@ -62590,6 +62914,34 @@
     "name": "retorna false (não consome) para erro genérico"
    },
    {
+    "file": "src/lib/__tests__/reportarErro.test.ts",
+    "name": "reportarErro (etapa 291)"
+   },
+   {
+    "file": "src/lib/__tests__/reportarErro.test.ts",
+    "name": "extrai mensagem e stack de um Error"
+   },
+   {
+    "file": "src/lib/__tests__/reportarErro.test.ts",
+    "name": "aceita string, objeto com message e valor primitivo"
+   },
+   {
+    "file": "src/lib/__tests__/reportarErro.test.ts",
+    "name": "envia para a edge com a chave publica e o corpo esperado"
+   },
+   {
+    "file": "src/lib/__tests__/reportarErro.test.ts",
+    "name": "nao envia fora de producao (console basta em dev)"
+   },
+   {
+    "file": "src/lib/__tests__/reportarErro.test.ts",
+    "name": "respeita 1 envio por segundo e o teto de 5 por carregamento"
+   },
+   {
+    "file": "src/lib/__tests__/reportarErro.test.ts",
+    "name": "sem configuracao do Supabase nao tenta enviar"
+   },
+   {
     "file": "src/lib/__tests__/safe-next-path.test.ts",
     "name": "safeNextPath"
    },
@@ -69579,6 +69931,16 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "name": "Servico interno apenas",
+    "table": "client_error_reports",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
    }
   ],
   "db_triggers": [
@@ -74728,6 +75090,33 @@
      "v_count"
     ]
    },
+   "check_auth_rate_limit_distinct_ips": {
+    "args": "p_identifier text, p_caller_ip text, p_max_identifiers integer DEFAULT 10",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ip text := left(btrim(coalesce(p_caller_ip, '')), 64); v_window interval := make_interval(mins => 15); v_distintos integer; BEGIN IF v_ip = '' OR v_ip = 'unknown' THEN RETURN jsonb_build_object('distinct', 0, 'exceeded', false); END IF; SELECT count(*)::integer INTO v_distintos FROM public.auth_rate_limits WHERE identifier LIKE '%|' || v_ip AND last_attempt > now() - v_window; RETURN jsonb_build_object( 'distinct', v_distintos, 'exceeded', v_distintos >= greatest(coalesce(p_max_identifiers, 10), 1) ); END;",
+    "raises": [],
+    "tables": [
+     "auth_rate_limits",
+     "v_distintos"
+    ]
+   },
+   "prune_client_error_reports": {
+    "args": "p_dias integer DEFAULT 90",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_removidos integer; BEGIN DELETE FROM public.client_error_reports WHERE ocorrido_em < now() - make_interval(days => greatest(coalesce(p_dias, 90), 1)); GET DIAGNOSTICS v_removidos = ROW_COUNT; RETURN v_removidos; END;",
+    "raises": [],
+    "tables": [
+     "client_error_reports"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -76170,6 +76559,10 @@
    },
    {
     "file": "supabase/functions/dlq-alerts/index.ts",
+    "limit": "1"
+   },
+   {
+    "file": "supabase/functions/error-report/index.ts",
     "limit": "1"
    },
    {
@@ -78249,6 +78642,21 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "client_error_reports": {
+    "rls": "enabled",
+    "SELECT": [
+     "service_role: true"
+    ],
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
+    ]
+   },
    "cnpj_enrich_cache": {
     "rls": "enabled",
     "SELECT": [],
@@ -79771,6 +80179,7 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/api/workflows.ts",
    "src/lib/mcp/supabase.ts",
+   "src/lib/reportarErro.ts",
    "src/lib/rlsRegistry.ts",
    "supabase/functions/_shared/__tests__/cron-auth.test.ts",
    "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
@@ -79796,6 +80205,7 @@
    "supabase/functions/email-oauth-connect/index.ts",
    "supabase/functions/email-oauth-disconnect/index.ts",
    "supabase/functions/email-poll-replies/index.ts",
+   "supabase/functions/error-report/index.ts",
    "supabase/functions/export-scrape-job/index.ts",
    "supabase/functions/gmaps-places-search/index.ts",
    "supabase/functions/gmaps-proxy/index.ts",
@@ -80009,7 +80419,9 @@
    "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql",
    "supabase/migrations/20261202183000_remove_sql_arbitrario_restante.sql",
    "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql",
-   "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql"
+   "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql",
+   "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql",
+   "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -80044,6 +80456,7 @@
    "capture_web_dlq_health_snapshots",
    "check_api_key_rate_limit",
    "check_auth_rate_limit",
+   "check_auth_rate_limit_distinct_ips",
    "check_oracle_rate_limit",
    "check_org_credit_budget",
    "check_org_function_rate_limit",
@@ -80156,6 +80569,7 @@
    "prune_automation_execution_logs",
    "prune_campaign_events",
    "prune_circuit_breaker_snapshots",
+   "prune_client_error_reports",
    "prune_cron_job_run_details",
    "prune_db_health_snapshots",
    "prune_dlq_health_snapshots",
@@ -86989,6 +87403,54 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261203170000_grant_default_role_permissions_authenticated.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_auth_rate_limit_distinct_ips",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_auth_rate_limit_distinct_ips",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "client_error_reports",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "client_error_reports",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "prune_client_error_reports",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "prune_client_error_reports",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
    }
   ],
   "guards": [
@@ -87154,6 +87616,7 @@
    "api_org_rate_limits",
    "oauth_state_nonces",
    "org_credit_budgets",
+   "client_error_reports",
    "deal_lost_reason_stats",
    "org_leaderboard",
    "sales_goal_progress",
@@ -87199,7 +87662,7 @@
    "account_deletion_requests",
    "org_function_rate_limits"
   ],
-  "tenant_cov": 0.7,
+  "tenant_cov": 0.71,
   "soft_delete": [
    [
     "companies",
@@ -87701,6 +88164,9 @@
    "org_function_rate_limits": [
     "created_at",
     "updated_at"
+   ],
+   "client_error_reports": [
+    "created_at"
    ],
    "deal_lost_reason_stats": [],
    "org_leaderboard": [],
@@ -88896,7 +89362,7 @@
    "`robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_run_events.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "119/135 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
+   "119/136 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -91178,7 +91644,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 38,
+   "lines": 43,
    "env": [
     "PROD"
    ],
@@ -92128,7 +92594,7 @@
   },
   "src/components/lux/ErrorBoundary.tsx": {
    "path": "src/components/lux/ErrorBoundary.tsx",
-   "lines": 116,
+   "lines": 120,
    "exports": [
     "class ErrorBoundary"
    ],
@@ -101020,7 +101486,7 @@
   },
   "src/hooks/useRateLimit.ts": {
    "path": "src/hooks/useRateLimit.ts",
-   "lines": 272,
+   "lines": 277,
    "exports": [
     "function useRateLimit"
    ],
@@ -101035,6 +101501,7 @@
     "GAP-5: validação de parâmetros em modo de desenvolvimento.",
     "Check original: apenas quando ambos são finitos (evita falso positivo com Infinity)",
     "* Verifica o rate limit no servidor via Edge Function.",
+    "identificadores distintos por IP — ver `auth-rate-limit/index.ts`.",
     "FIX ADV-7: parseLockTs usa Number() + validação > 0 em vez de parseInt().",
     "Cap mantém as entradas mais recentes (mais relevantes para o rate limit).",
     "- Semanticamente: \"lock expira em 13/09/2285\" (≈285 anos) — intent de \"permanente\"",
@@ -102843,7 +103310,7 @@
   },
   "src/integrations/supabase/withOrg.ts": {
    "path": "src/integrations/supabase/withOrg.ts",
-   "lines": 500,
+   "lines": 501,
    "exports": [
     "const ACTIVE_ORG_STORAGE_KEY",
     "function setActiveOrgId",
@@ -104295,6 +104762,35 @@
    ],
    "doc": "Compara um redirect URI digitado (candidato) contra entradas autorizadas no provedor OAuth (Google Cloud Console / Azure App Registration), destacando divergências exatas — incluindo trailing slash, porta, query string e hash — já que provedores OAuth exigem match byte-a-byte."
   },
+  "src/lib/reportarErro.ts": {
+   "path": "src/lib/reportarErro.ts",
+   "lines": 103,
+   "exports": [
+    "function descreverErro",
+    "interface ReportarErroOptions",
+    "function reportarErro",
+    "function resetarEnvioDeErros"
+   ],
+   "env": [
+    "PROD",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "MAX_ENVIOS_POR_SESSAO",
+     "value": "5"
+    },
+    {
+     "name": "INTERVALO_MINIMO_MS",
+     "value": "1000"
+    }
+   ],
+   "rule_comments": [
+    "- no maximo 5 envios por carregamento e 1 por segundo, para erro em laco;"
+   ],
+   "uses_service_role": true
+  },
   "src/lib/rlsRegistry.ts": {
    "path": "src/lib/rlsRegistry.ts",
    "lines": 100,
@@ -104703,6 +105199,20 @@
     "navigateAfterOrgMismatch redireciona para a view correta e dispara popstate",
     "usa ação ",
     "retorna false (não consome) para erro genérico"
+   ]
+  },
+  "src/lib/__tests__/reportarErro.test.ts": {
+   "path": "src/lib/__tests__/reportarErro.test.ts",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "reportarErro (etapa 291)",
+    "extrai mensagem e stack de um Error",
+    "aceita string, objeto com message e valor primitivo",
+    "envia para a edge com a chave publica e o corpo esperado",
+    "nao envia fora de producao (console basta em dev)",
+    "respeita 1 envio por segundo e o teto de 5 por carregamento",
+    "sem configuracao do Supabase nao tenta enviar"
    ]
   },
   "src/lib/__tests__/safe-next-path.test.ts": {
@@ -108822,9 +109332,10 @@
   },
   "supabase/functions/auth-rate-limit/index.ts": {
    "path": "supabase/functions/auth-rate-limit/index.ts",
-   "lines": 109,
+   "lines": 136,
    "rpc": [
-    "check_auth_rate_limit"
+    "check_auth_rate_limit",
+    "check_auth_rate_limit_distinct_ips"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -108840,12 +109351,17 @@
      "value": "15"
     },
     {
+     "name": "MAX_DISTINCT_PER_IP",
+     "value": "10"
+    },
+    {
      "name": "MAX_IDENTIFIER_LEN",
      "value": "254"
     }
    ],
    "rule_comments": [
-    "limite de email por RFC 5321"
+    "limite de email por RFC 5321",
+    "limite). Com ele, um IP só alcança MAX_DISTINCT_PER_IP identificadores"
    ],
    "uses_service_role": true
   },
@@ -109862,6 +110378,66 @@
      "chain": []
     }
    ]
+  },
+  "supabase/functions/error-report/index.ts": {
+   "path": "supabase/functions/error-report/index.ts",
+   "lines": 133,
+   "tables": [
+    {
+     "table": "organization_members",
+     "op": "select"
+    },
+    {
+     "table": "client_error_reports",
+     "op": "ref"
+    }
+   ],
+   "table_cols": {
+    "organization_members": [
+     "organization_id",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "check_auth_rate_limit"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "MAX_BODY",
+     "value": "8"
+    },
+    {
+     "name": "MAX_MESSAGE",
+     "value": "1000"
+    },
+    {
+     "name": "MAX_STACK",
+     "value": "4000"
+    },
+    {
+     "name": "MAX_UA",
+     "value": "300"
+    },
+    {
+     "name": "WINDOW_MINUTES",
+     "value": "15"
+    },
+    {
+     "name": "MAX_PER_IP",
+     "value": "30"
+    }
+   ],
+   "rule_comments": [
+    "1. teto por IP na janela (mesma tabela de rate limit do login, etapa 036);"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/export-scrape-job/index.ts": {
    "path": "supabase/functions/export-scrape-job/index.ts",
@@ -116548,6 +117124,16 @@
    "lines": 11,
    "uses_service_role": true
   },
+  "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql": {
+   "path": "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql",
+   "lines": 56,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql": {
+   "path": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
+   "lines": 69,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -116558,10 +117144,45 @@
   }
  },
  "git": {
-  "sha": "a8c8d8ef76e3986c9893ca4d017695fffd077951",
+  "sha": "075cc9cf6344c4a93a332bfeedc0dbec1a6f940e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "075cc9c",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): fecha etapas 036, 040, 041, 145 e 291 do ledger de QA (#419)",
+    "files": [
+     ".github/workflows/db-migrations.yml",
+     ".github/workflows/edge-functions-deploy.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/check-migration-drift.sh",
+     "scripts/check-migration-target.sh",
+     "scripts/check-schema-replay-drift.sh",
+     "src/components/lux/ErrorBoundary.tsx",
+     "src/hooks/useRateLimit.ts",
+     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+     "src/integrations/supabase/withOrg.ts",
+     "src/lib/__tests__/reportarErro.test.ts",
+     "src/lib/reportarErro.ts",
+     "src/main.tsx",
+     "supabase/config.toml",
+     "supabase/functions/auth-rate-limit/index.ts",
+     "supabase/functions/error-report/index.ts",
+     "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql",
+     "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+    ]
+   },
+   {
+    "sha": "b4ea52d",
+    "date": "2026-12-03",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): bump dompurify from 3.4.17 to 3.5.1 (#418)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "a8c8d8e",
     "date": "2026-12-03",
@@ -117155,33 +117776,6 @@
     "files": [
      "AGENTS.md"
     ]
-   },
-   {
-    "sha": "cd49d6f",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat(lusha): grava e mostra o consumo de credito por organizacao (#276)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/lusha/LushaCreditUsagePanel.tsx",
-     "src/hooks/__tests__/useLushaCreditUsage.test.ts",
-     "src/hooks/useLushaCreditUsage.ts",
-     "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
-     "supabase/functions/_shared/lusha-credit-log.ts",
-     "supabase/functions/lusha-reveal/index.ts"
-    ]
-   },
-   {
-    "sha": "31c5acf",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: mostra quando o webhook parou de entregar e por que (etapa 267) (#334)",
-    "files": [
-     "src/components/lux/integrations/WebhooksPanel.tsx",
-     "src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts",
-     "src/hooks/useWebhooks.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -117190,12 +117784,12 @@
     12
    ],
    [
-    "package.json",
+    "package-lock.json",
     7
    ],
    [
-    "package-lock.json",
-    6
+    "package.json",
+    7
    ],
    [
     ".github/workflows/ci.yml",
@@ -117204,6 +117798,18 @@
    [
     "docs/agentes/banco.md",
     5
+   ],
+   [
+    ".github/workflows/edge-functions-deploy.yml",
+    4
+   ],
+   [
+    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    4
+   ],
+   [
+    "src/integrations/supabase/withOrg.ts",
+    4
    ],
    [
     "supabase/functions/mcp-query/index.ts",
@@ -117218,7 +117824,11 @@
     4
    ],
    [
-    ".github/workflows/edge-functions-deploy.yml",
+    ".github/workflows/db-migrations.yml",
+    3
+   ],
+   [
+    "supabase/config.toml",
     3
    ],
    [
@@ -117230,19 +117840,11 @@
     3
    ],
    [
-    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    3
-   ],
-   [
     "src/integrations/supabase/types.ts",
     3
    ],
    [
-    "src/integrations/supabase/withOrg.ts",
-    3
-   ],
-   [
-    ".github/workflows/db-migrations.yml",
+    "supabase/functions/auth-rate-limit/index.ts",
     2
    ],
    [
@@ -117255,14 +117857,6 @@
    ],
    [
     "inventario/estado/crons.json",
-    2
-   ],
-   [
-    "scripts/sql/security-definer-allowlist.txt",
-    2
-   ],
-   [
-    "bun.lock",
     2
    ]
   ]

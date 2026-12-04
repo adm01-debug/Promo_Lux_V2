@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 346,
+ "migrations": 348,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -123,6 +123,7 @@
   "capture_web_dlq_health_snapshots",
   "check_api_key_rate_limit",
   "check_auth_rate_limit",
+  "check_auth_rate_limit_distinct_ips",
   "check_oracle_rate_limit",
   "check_org_credit_budget",
   "check_org_function_rate_limit",
@@ -262,6 +263,7 @@
   "prune_automation_execution_logs",
   "prune_campaign_events",
   "prune_circuit_breaker_snapshots",
+  "prune_client_error_reports",
   "prune_cron_job_run_details",
   "prune_db_health_snapshots",
   "prune_dlq_health_snapshots",
@@ -5737,6 +5739,124 @@
    "usada_no_front": 1,
    "usada_em_edges": [
     "_shared"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "client_error_reports": {
+   "colunas": {
+    "actor_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "fingerprint": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "ip": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "message": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "stack": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "url": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_agent": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Servico interno apenas",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "client_error_reports_fingerprint_idx",
+     "colunas": "fingerprint, ocorrido_em DESC",
+     "unico": false
+    },
+    {
+     "nome": "client_error_reports_ocorrido_em_idx",
+     "colunas": "ocorrido_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261203200100_monitoramento_erro_navegador.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "error-report"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -14356,6 +14476,7 @@
     "admin-list-companies",
     "conversation-intel",
     "dlq-alerts",
+    "error-report",
     "hubspot-sync",
     "instagram-dlq-replay",
     "instagram-enqueue",
@@ -20910,6 +21031,11 @@
   },
   {
    "nome": "check_auth_rate_limit",
+   "definida": true,
+   "usada_em": 2
+  },
+  {
+   "nome": "check_auth_rate_limit_distinct_ips",
    "definida": true,
    "usada_em": 1
   },

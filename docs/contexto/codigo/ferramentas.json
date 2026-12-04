@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (790)",
-   "SQL (357)",
+   "TypeScript (793)",
+   "SQL (359)",
    "Markdown (103)",
    "JSON (40)",
    "JavaScript (29)",
@@ -1209,6 +1209,10 @@
     "arquivos": 1
    },
    {
+    "host": "projeto.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "promobrindes.bitrix24.com.br",
     "arquivos": 1
    },
@@ -1449,6 +1453,7 @@
    "admin_mfa_policy",
    "authenticate_api_key",
    "check_auth_rate_limit",
+   "check_auth_rate_limit_distinct_ips",
    "default_role_permissions",
    "has_org_role",
    "has_role",

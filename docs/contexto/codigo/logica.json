@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 60,
+ "total": 61,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 48,
+  "lib": 49,
   "python": 5
  },
  "arquivos": [
@@ -491,7 +491,7 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 500,
+   "linhas": 501,
    "tabelas": [],
    "rpcs": [
     "lixeira_excluir_definitivo",
@@ -1435,6 +1435,38 @@
     "components/lux"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/reportarErro.ts",
+   "camada": "lib",
+   "exports": [
+    "ReportarErroOptions",
+    "descreverErro",
+    "reportarErro",
+    "resetarEnvioDeErros"
+   ],
+   "export_default": null,
+   "linhas": 103,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "error-report"
+   ],
+   "env": [
+    "PROD",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

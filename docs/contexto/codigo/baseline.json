@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8c8d8ef76e3986c9893ca4d017695fffd077951",
+  "commit": "075cc9cf6344c4a93a332bfeedc0dbec1a6f940e",
   "branch": "main",
-  "data_commit": "2026-12-03T21:06:02-03:00",
+  "data_commit": "2026-12-03T21:44:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "075cc9c",
+    "data": "2026-12-03",
+    "assunto": "feat(seguranca): fecha etapas 036, 040, 041, 145 e 291 do ledger de QA (#419)"
+   },
+   {
+    "sha": "b4ea52d",
+    "data": "2026-12-03",
+    "assunto": "chore(deps)(deps): bump dompurify from 3.4.17 to 3.5.1 (#418)"
+   },
    {
     "sha": "a8c8d8e",
     "data": "2026-12-03",
@@ -121,85 +131,75 @@
     "sha": "0fcbfdb",
     "data": "2026-12-02",
     "assunto": "docs: incorpora a documentação presa em 4 PRs e reconsolida o ledger (#375)"
-   },
-   {
-    "sha": "fabfd8b",
-    "data": "2026-12-02",
-    "assunto": "fix(seguranca/banco): incorpora 35 commits pendentes de 18 branches (#373)"
-   },
-   {
-    "sha": "453dedd",
-    "data": "2026-12-02",
-    "assunto": "chore(deps)(deps): bump vaul from 0.9.9 to 1.1.2 (#366)"
    }
   ],
-  "arquivos_mudados_7d": 450,
+  "arquivos_mudados_7d": 444,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 297
-   },
-   {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 71
+    "mudancas": 525
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 71
+    "mudancas": 126
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 79
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 72
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 43
+    "mudancas": 55
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 40
    },
    {
     "pasta": "package.json",
     "mudancas": 29
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "package-lock.json",
     "mudancas": 28
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 26
-   },
-   {
-    "pasta": "src/components/ui",
-    "mudancas": 25
+    "pasta": "src/lib/__tests__",
+    "mudancas": 20
    },
    {
     "pasta": "scripts/automation.config.json",
     "mudancas": 16
    },
    {
+    "pasta": "supabase/config.toml",
+    "mudancas": 15
+   },
+   {
     "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "pasta": "supabase/functions/public-api",
-    "mudancas": 14
-   },
-   {
-    "pasta": "supabase/config.toml",
-    "mudancas": 13
+    "mudancas": 15
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
-    "pasta": "AGENTS.md",
-    "mudancas": 12
-   },
-   {
-    "pasta": "docs/GAPS-ENTERPRISE.md",
-    "mudancas": 12
+    "pasta": ".github/workflows/db-migrations.yml",
+    "mudancas": 13
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "arquivo": "package.json",
@@ -207,75 +207,87 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 26
+    "mudancas": 28
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "arquivo": "supabase/config.toml",
+    "mudancas": 15
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 13
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 13
+   },
+   {
+    "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/functions/public-api/index.ts",
+    "mudancas": 13
    },
    {
     "arquivo": "AGENTS.md",
     "mudancas": 12
    },
    {
-    "arquivo": "docs/GAPS-ENTERPRISE.md",
+    "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/functions/public-api/index.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 11
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/edge-tests-daily.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/edge-functions-deploy.yml",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "docs/ESTADO_ATUAL.md",
-    "mudancas": 7
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/lux/SettingsView.tsx",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -284,35 +296,23 @@
    {
     "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 15
+    "commits": 16
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 1386,
-  "arquivos_codigo": 825,
-  "linhas_codigo": 142230,
+  "arquivos_total": 1391,
+  "arquivos_codigo": 828,
+  "linhas_codigo": 142579,
   "rotas": 12,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -320,11 +320,11 @@
   "modulos": 23,
   "componentes": 260,
   "hooks": 100,
-  "edge_functions": 63,
-  "tabelas": 127,
-  "migrations": 346,
+  "edge_functions": 64,
+  "tabelas": 128,
+  "migrations": 348,
   "cron_jobs": 50,
-  "testes": 220,
+  "testes": 221,
   "workflows": 12,
   "scripts": 73,
   "docs_md": 103
@@ -568,7 +568,7 @@
   },
   "src/components": {
    "arquivos": 320,
-   "linhas": 55628
+   "linhas": 55632
   },
   "src/contexts": {
    "arquivos": 10,
@@ -576,19 +576,19 @@
   },
   "src/hooks": {
    "arquivos": 129,
-   "linhas": 15392
+   "linhas": 15397
   },
   "src/integrations": {
    "arquivos": 17,
-   "linhas": 9709
+   "linhas": 9710
   },
   "src/lib": {
-   "arquivos": 74,
-   "linhas": 7496
+   "arquivos": 76,
+   "linhas": 7670
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 38
+   "linhas": 43
   },
   "src/pages": {
    "arquivos": 11,
@@ -603,8 +603,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 173,
-   "linhas": 30787
+   "arquivos": 174,
+   "linhas": 30947
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -727,7 +727,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 7,
-  "arquivos_acima_500_linhas": 33
+  "arquivos_acima_500_linhas": 34
  },
  "todos": [
   {

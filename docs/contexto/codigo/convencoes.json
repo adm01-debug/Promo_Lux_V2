@@ -17,12 +17,12 @@
    "src/components (1)"
   ],
   "servicos_logica": [
-   "src/lib (48)",
+   "src/lib (49)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (169)",
+   "co-localizado (__tests__) (170)",
    "e2e/ (20)",
    "co-localizado (*.test) (17)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(seguranca): fecha etapas 036, 040, 041, 145 e 291 do ledger de QA (#419)",
+   "chore(deps)(deps): bump dompurify from 3.4.17 to 3.5.1 (#418)",
    "fix(mcp-query): allowlist de origem no CORS (#420)",
    "chore(deps-dev): bump do grupo desenvolvimento (26 pacotes) (#417)",
-   "chore(ci): bump the acoes group across 1 directory with 3 updates (#371)",
-   "chore(deps)(deps): bump the producao-minor-patch group across 1 directory with 5 updates (#412)",
-   "fix(banco): remove as funcoes de SQL arbitrario que sobraram apos exec_sql (#407)"
+   "chore(ci): bump the acoes group across 1 directory with 3 updates (#371)"
   ]
  },
  "pr_template": null,

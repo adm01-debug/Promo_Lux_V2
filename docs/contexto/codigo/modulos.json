@@ -146,7 +146,7 @@
    "modulo": "components/lux",
    "arquivos": 230,
    "testes": 53,
-   "linhas": 47211,
+   "linhas": 47215,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -380,6 +380,7 @@
     "email-oauth-disconnect",
     "email-poll-replies",
     "email-verify",
+    "error-report",
     "export-scrape-job",
     "gmaps-proxy",
     "hubspot-sync",
@@ -588,6 +589,7 @@
     "private:${user.id}:scrape-results"
    ],
    "env": [
+    "PROD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -920,7 +922,7 @@
    "modulo": "hooks",
    "arquivos": 97,
    "testes": 0,
-   "linhas": 10909,
+   "linhas": 10914,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1715,7 +1717,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 3,
    "testes": 13,
-   "linhas": 8240,
+   "linhas": 8241,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1762,9 +1764,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 26,
+   "arquivos": 27,
    "testes": 1,
-   "linhas": 2896,
+   "linhas": 2999,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1890,6 +1892,7 @@
     "email-oauth-disconnect",
     "email-poll-replies",
     "email-verify",
+    "error-report",
     "export-scrape-job",
     "gmaps-proxy",
     "hubspot-sync",
@@ -2047,6 +2050,7 @@
     "private:${user.id}:scrape-results"
    ],
    "env": [
+    "PROD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -2069,7 +2073,9 @@
     "viewer"
    ],
    "diretos": {
-    "edges": [],
+    "edges": [
+     "error-report"
+    ],
     "tabelas": [
      "campaigns",
      "companies",
@@ -2107,7 +2113,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 17,
+   "testes": 18,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -373,7 +373,8 @@
    "src/lib/demoData.ts"
   ],
   "src/components/lux/ErrorBoundary.tsx": [
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/lib/reportarErro.ts"
   ],
   "src/components/lux/GmapsScraperView.tsx": [
    "src/components/lux/DataError.tsx",
@@ -2486,6 +2487,7 @@
   "src/main.tsx": [
    "src/App.tsx",
    "src/index.css",
+   "src/lib/reportarErro.ts",
    "src/lib/validarEnv.ts"
   ],
   "src/pages/AcceptInvite.tsx": [

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 63,
+ "total": 64,
  "verify_jwt_false": [
   "admin-list-companies",
   "campaign-dispatch",
@@ -211,14 +211,15 @@
    "nome": "auth-rate-limit",
    "entrada": "supabase/functions/auth-rate-limit/index.ts",
    "arquivos": 1,
-   "linhas": 109,
+   "linhas": 136,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [],
    "rpcs": [
-    "check_auth_rate_limit"
+    "check_auth_rate_limit",
+    "check_auth_rate_limit_distinct_ips"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -735,6 +736,39 @@
    ],
    "chamada_pelo_front": [
     "src/components/lux/lusha/EmailVerifyBadge.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "error-report",
+   "entrada": "supabase/functions/error-report/index.ts",
+   "arquivos": 1,
+   "linhas": 133,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "client_error_reports",
+    "organization_members"
+   ],
+   "rpcs": [
+    "check_auth_rate_limit"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [],
+   "chamada_pelo_front": [
+    "src/lib/reportarErro.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
