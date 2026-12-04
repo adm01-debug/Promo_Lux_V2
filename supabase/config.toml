@@ -97,6 +97,9 @@ verify_jwt = false
 [functions.campaign-dispatch]
 verify_jwt = false
 
+[functions.campaign-enqueue-recipients]
+verify_jwt = false
+
 [functions.circuit-breaker-alerts]
 verify_jwt = false
 

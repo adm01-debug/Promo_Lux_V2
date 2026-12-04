@@ -5,6 +5,7 @@ import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { DEMO_CAMPAIGNS } from "@/lib/demoData";
 import { Mail, Plus, Play, Pause, BarChart3, Users, Clock, Trash2, Loader2, CheckCircle2, Pencil, Activity, FileText } from "lucide-react";
 import { CampaignTrackingDrawer } from "@/components/lux/campaigns/CampaignTrackingDrawer";
+import { CampaignRecipientsDrawer } from "@/components/lux/campaigns/CampaignRecipientsDrawer";
 import { EmailTemplatesTab } from "@/components/lux/campaigns/EmailTemplatesTab";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -56,6 +57,7 @@ export const CampaignsView = () => {
   const [editOpen, setEditOpen] = useState(false);
   const [editingCampaign, setEditingCampaign] = useState<Tables<"campaigns"> | null>(null);
   const [trackingCampaign, setTrackingCampaign] = useState<Tables<"campaigns"> | null>(null);
+  const [recipientsCampaign, setRecipientsCampaign] = useState<Tables<"campaigns"> | null>(null);
 
   const [formName, setFormName] = useState("");
   const [formProspects, setFormProspects] = useState("50");
@@ -402,6 +404,14 @@ export const CampaignsView = () => {
                       size="sm"
                       variant="outline"
                       className="gap-1 text-xs h-8"
+                      onClick={() => setRecipientsCampaign(campaign)}
+                    >
+                      <Users className="h-3 w-3" /> Destinatários
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="gap-1 text-xs h-8"
                       onClick={() => setTrackingCampaign(campaign)}
                     >
                       <Activity className="h-3 w-3" /> Tracking
@@ -477,6 +487,12 @@ export const CampaignsView = () => {
         campaignName={trackingCampaign?.name ?? ""}
         open={!!trackingCampaign}
         onOpenChange={(v) => { if (!v) setTrackingCampaign(null); }}
+      />
+
+      <CampaignRecipientsDrawer
+        campaign={recipientsCampaign}
+        canEdit={canEdit}
+        onClose={() => setRecipientsCampaign(null)}
       />
     </div>
   );
