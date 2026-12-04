@@ -1,6 +1,7 @@
 import { Activity, Mail, Sparkles } from "lucide-react";
 import { Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
@@ -194,9 +195,9 @@ export function LoginCard(props: LoginCardProps) {
           termos de uso
         </button>{" "}
         e{" "}
-        <button type="button" className="underline underline-offset-2 hover:text-primary transition-colors duration-200 cursor-pointer">
+        <Link to="/privacidade" className="underline underline-offset-2 hover:text-primary transition-colors duration-200 cursor-pointer">
           política de privacidade
-        </button>.
+        </Link>.
       </motion.p>
 
       <AnimatePresence>

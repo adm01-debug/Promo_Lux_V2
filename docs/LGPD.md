@@ -12,19 +12,16 @@ Este documento descreve as práticas de tratamento de dados pessoais na platafor
   (hospedagem do front em `https://promo-lux-v2.vercel.app`). A Lovable aparecia aqui como operadora e
   **não é mais**: o ambiente Lovable é legado e serve pacote de maio/2026 apontando para um projeto
   Supabase extinto (`docs/agentes/lovable-deploy.md`).
-- **DPO (Encarregado)**: a função é exercida pelo **responsável legal pelo negócio (sócio-controlador)**.
-  O **nome civil da pessoa designada não está publicado neste documento**: é dado pessoal de terceiro e a
-  política deste repositório é não versionar dado pessoal identificável de quem não é titular de conta. O
-  contato do encarregado é o **canal de suporte já publicado na aplicação**:
+- **DPO (Encarregado)**: **Abner** — `ti@promobrindes.com.br`. Nome e contato estão publicados na
+  página pública de privacidade, `https://promo-lux-v2.vercel.app/privacidade` (`src/pages/PrivacyPolicy.tsx`,
+  rota `/privacidade` em `src/App.tsx`, alcançável pelo aviso de aceite do login —
+  `src/components/lux/auth/LoginCard.tsx`). O canal geral de atendimento continua em
   `suporte@lux-ai.com.br` (`src/components/lux/ErrorBoundary.tsx:102`,
-  `src/components/lux/command-palette/commandPaletteData.ts:63`), com identificação no assunto como pedido
-  de LGPD.
-  **Limite honesto:** a LGPD (art. 41, §1) exige a **identidade e as informações de contato** do
-  encarregado divulgadas publicamente. O contato está divulgado; **o nome não**. Para fechar o art. 41 por
-  completo, o nome do encarregado precisa ser publicado em um local apropriado (página de privacidade do
-  site ou texto desta seção, a critério do controlador) — esta sessão técnica não tinha o nome e não o
-  inventou. O endereço `dpo@lux-ia.com.br` do rascunho original **continua fora do documento**: não há
-  evidência de que a caixa exista.
+  `src/components/lux/command-palette/commandPaletteData.ts:63`).
+  **Art. 41, §1 da LGPD:** com o nome do encarregado publicado, o requisito de identidade *e* contato está
+  cumprido. O endereço `dpo@lux-ia.com.br` do rascunho original **segue fora do documento**: não há
+  evidência de que a caixa exista; o contato divulgado é o que o controlador informou.
+  Ao mudar o encarregado, mude nos dois lugares (este arquivo e `src/pages/PrivacyPolicy.tsx`).
 
 ## 2. Tipos de Dados Coletados
 ### 2.1. Dados de Usuários (B2C)
@@ -133,7 +130,7 @@ Lusha › Consumo de créditos.
 | Afirmação | Veredito | Evidência / o que falta |
 | --- | --- | --- |
 | Operador: Lovable Cloud / Supabase | **falsa — documento corrigido** | Lovable é legado morto (pacote de maio/2026, projeto Supabase extinto); produção é Vercel + `pttzwlbidamibjssqiqb` (`docs/agentes/lovable-deploy.md`) |
-| DPO identificado | **parcial — contato publicado, nome não** | função no sócio-controlador; contato `suporte@lux-ai.com.br` (`ErrorBoundary.tsx:102`, `commandPaletteData.ts:63`); o nome do encarregado falta publicar (art. 41, §1 da LGPD) |
+| DPO identificado | **verdadeira** | **Abner**, `ti@promobrindes.com.br`, publicado em `/privacidade` (`src/pages/PrivacyPolicy.tsx`, rota em `src/App.tsx`) — identidade e contato exigidos pelo art. 41, §1 |
 | Dados de usuário: nome, e-mail, senha, IP, logs | **verdadeira** | `profiles`, Supabase Auth, `auth_rate_limits.ip_address`, `audit_logs` |
 | Dados de prospecção B2B | **verdadeira** | `companies`, `stakeholders`, `lusha_contacts` |
 | Bases legais (contrato, legítimo interesse, consentimento) | **não verificável em código** | decisão jurídica do controlador |
@@ -148,11 +145,12 @@ Lusha › Consumo de créditos.
 | Retenção de auditoria por 5 anos | **verdadeira no código e em produção** | `20261125150000_auditoria_retencao_5_anos.sql:57-59`; `cron.job` `daily-log-retention`, schedule `15 3 * * *`, `active = true` — lido em `pttzwlbidamibjssqiqb` em 2026-12-04 |
 | Backup pós-exclusão por 90 dias | **NÃO VERIFICADO** | política de backup do provedor |
 
-Pendência para o dono: publicar o **nome** do encarregado (a seção 1 já traz a função e o canal
-`suporte@lux-ai.com.br`) — exigência do art. 41, §1 da LGPD. Resolvida em 2026-12-04: a obrigatoriedade de
+Resolvido em 2026-12-04: o encarregado **Abner** (`ti@promobrindes.com.br`) foi publicado na página
+`/privacidade` e o link morto do aviso de aceite no login passou a apontar para ela — art. 41, §1 fechado.
+Também resolvido em 2026-12-04: a obrigatoriedade de
 segundo fator para administradores foi ligada em produção (etapa 153, `set_require_admin_mfa_flag(true)`).
 Resolvidas em 2026-12-04: o canal de suporte existe publicado na aplicação; o `cron.job`
 `daily-log-retention` está ativo e as políticas com guarda por nome são **zero** — medido no banco.
 
 ---
-*Última atualização: 2 de Dezembro de 2026 — revisão afirmação por afirmação (etapas 152 a 155 do `docs/qa/04-PLANO.md`).*
+*Última atualização: 4 de Dezembro de 2026 — revisão afirmação por afirmação (etapas 152 a 155 do `docs/qa/04-PLANO.md`).*
