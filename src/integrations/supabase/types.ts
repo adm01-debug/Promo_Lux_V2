@@ -3917,7 +3917,9 @@ export type Database = {
       organization_members: {
         Row: {
           created_at: string
+          deleted_at: string | null
           id: string
+          last_known_ip: string | null
           organization_id: string
           role: Database["public"]["Enums"]["app_role"]
           scim_active: boolean
@@ -3926,7 +3928,9 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          deleted_at?: string | null
           id?: string
+          last_known_ip?: string | null
           organization_id: string
           role?: Database["public"]["Enums"]["app_role"]
           scim_active?: boolean
@@ -3935,7 +3939,9 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          deleted_at?: string | null
           id?: string
+          last_known_ip?: string | null
           organization_id?: string
           role?: Database["public"]["Enums"]["app_role"]
           scim_active?: boolean
