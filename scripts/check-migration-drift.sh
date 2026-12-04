@@ -43,10 +43,24 @@ if [ -z "${SUPABASE_PROJECT_REF:-}" ]; then
   exit 0
 fi
 
-# Etapa 041: sem token, o job de PR conecta direto (conexão somente leitura).
-# `--db-url` lista o histórico sem precisar de `supabase link`.
+# Etapa 001 (recuperada da branch claude/fix-guards-banco-fail-closed-261125-1854):
+# este era o unico dos cinco guardas que saia verde sem consultar nada, e pior:
+# sem token caia no `--db-url ""` e falhava com erro de conexao confuso. Em CI,
+# sem um dos dois caminhos de conexao, FALHA. Local continua so avisando.
 LINKED=()
-if [ -n "${SUPABASE_ACCESS_TOKEN:-}" ]; then LINKED=(--linked); else LINKED=(--db-url "${SUPABASE_DB_URL:-}"); fi
+if [ -n "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+  LINKED=(--linked)
+elif [ -n "${SUPABASE_DB_URL:-}" ]; then
+  # Etapa 041: sem token, o job de PR conecta direto (conexão somente leitura).
+  # `--db-url` lista o histórico sem precisar de `supabase link`.
+  LINKED=(--db-url "$SUPABASE_DB_URL")
+elif [ -n "${CI:-}" ] || [ -n "${GITHUB_ACTIONS:-}" ]; then
+  echo "::error::check-migration-drift: sem SUPABASE_ACCESS_TOKEN nem SUPABASE_DB_URL no CI — a guarda nao consultou o banco."
+  exit 1
+else
+  echo "::warning::check-migration-drift: credenciais ausentes, guarda pulada (execucao local)."
+  exit 0
+fi
 
 LIST="$(supabase migration list "${LINKED[@]}" 2>&1)" || {
   echo "::error::check-migration-drift: falha ao ler o estado de migrations do banco alvo."
