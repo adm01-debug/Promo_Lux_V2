@@ -270,6 +270,30 @@ jobs:
           retry sudo apt-get update
           retry sudo apt-get install -y postgresql-client-16
 
+      - name: Conferir se SUPABASE_DB_URL esta configurado
+        # Os cinco guardas abaixo dependem de SUPABASE_DB_URL. Sem ele cada um
+        # degrada do seu jeito: uns avisam e saem 0 (verde sem consultar o banco),
+        # outros falham com erro de conexao. Os dois casos escondem trabalho: um
+        # PR que so mexe em .github/ ou em docs nao ve os jobs de app, entao o
+        # merge entra sem sinal nenhum sobre o banco, e um PR de codigo mostra
+        # "Database Guards" vermelho que nao diz o que falta.
+        # Aqui a falta fica explicita (::error:: + resumo do job) uma unica vez.
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "${SUPABASE_DB_URL:-}" ]; then
+            echo "::error title=Database Guards nao rodou::SUPABASE_DB_URL nao esta configurado nos secrets deste repositorio, entao nenhuma guarda do banco consultou producao neste run. Configure o secret para os guardas valerem."
+            {
+              echo "### Database Guards nao consultou o banco"
+              echo ""
+              echo 'O secret SUPABASE_DB_URL nao esta configurado. As cinco verificacoes deste job foram puladas; o resultado aqui nao diz nada sobre o banco.'
+              echo ""
+              echo "Configure em Settings > Secrets and variables > Actions > New repository secret."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "SUPABASE_DB_URL configurado: guardas do banco vao consultar producao."
+
       - name: Verify function EXECUTE grants (anon/authenticated/service_role)
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
