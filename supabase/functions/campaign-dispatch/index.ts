@@ -22,6 +22,7 @@ import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-
 import { applyEmailTracking } from "../_shared/tracking-links.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import { personalizarModelo } from "../_shared/template-campanha.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -45,10 +46,20 @@ interface EmailAccount {
   reconnect_required: boolean;
 }
 
+/** Dados de empresa/contato usados nas variaveis `{{empresa}}`, `{{cargo}}` etc. */
+interface DadosContato {
+  empresa: string | null;
+  segmento: string | null;
+  cidade: string | null;
+  cargo: string | null;
+}
+
 interface Recipient {
   id: string;
   organization_id: string;
   campaign_id: string;
+  company_id: string | null;
+  stakeholder_id: string | null;
   email: string;
   full_name: string | null;
   status: string;
@@ -263,7 +274,7 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
   const nowIso = new Date().toISOString();
   const { data: recipients, error: recErr } = await admin
     .from("campaign_recipients")
-    .select("id,organization_id,campaign_id,email,full_name,status,current_step,next_action_at,sequence_completed_at,variant")
+    .select("id,organization_id,campaign_id,company_id,stakeholder_id,email,full_name,status,current_step,next_action_at,sequence_completed_at,variant")
     .eq("campaign_id", campaign.id)
     .eq("organization_id", campaign.organization_id) // defesa extra de isolamento
     .is("sequence_completed_at", null)
@@ -273,9 +284,17 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
     .order("next_action_at", { ascending: true })
     .limit(BATCH_PER_CAMPAIGN);
 
-  if (recErr) throw new Error(`load recipients: ${recErr.message}`);  if (!recipients || recipients.length === 0) {
+  if (recErr) throw new Error(`load recipients: ${recErr.message}`);
+  if (!recipients || recipients.length === 0) {
     return { skipped: false, reason: "no recipients ready", sent: 0, failed: 0 };
   }
+
+  // Dados de empresa e cargo para as variaveis de modelo ({{empresa}},
+  // {{segmento}}, {{cidade}}, {{cargo}}). Uma consulta por lista, sempre com
+  // filtro de organizacao: mesmo que um id de outra org apareca, a RLS e o
+  // filtro devolvem nada. Falha aqui nao derruba o envio — o modelo so fica
+  // sem aquela variavel.
+  const dadosContato = await carregarDadosContato(admin, campaign.organization_id, recipients);
 
   // C13 — aquecimento (warm-up) de domínio. Sem perfil configurado a RPC libera
   // tudo (no_profile); com perfil aplica teto diário, dias e janela de envio.
@@ -420,8 +439,24 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
     }
 
 
-    const subject = personalize(chosen.subject?.trim() || cur.subject?.trim() || campaign.name, r);
-    const body = personalize(chosen.body?.trim() || cur.body?.trim() || defaultBody(campaign.name), r);
+    const dados = {
+      full_name: r.full_name,
+      email: r.email,
+      empresa: null,
+      segmento: null,
+      cidade: null,
+      cargo: null,
+      remetente: account.display_name || account.email,
+      ...(dadosContato.get(r.id) ?? {}),
+    };
+    const subject = personalizarModelo(
+      chosen.subject?.trim() || cur.subject?.trim() || campaign.name,
+      dados,
+    );
+    const body = personalizarModelo(
+      chosen.body?.trim() || cur.body?.trim() || defaultBody(campaign.name),
+      dados,
+    );
 
     // Tracking de open/click: monta o HTML (pixel + links assinados) quando o
     // segredo está configurado. Senão, envia apenas texto simples (sem
@@ -665,11 +700,56 @@ function defaultBody(campaignName: string): string {
   return `Olá {{nome}},\n\nEntramos em contato através da campanha "${campaignName}".\n\nAtenciosamente,\nEquipe LUX IA`;
 }
 
-function personalize(text: string, r: Recipient): string {
-  const first = (r.full_name || "").split(" ")[0] || "";
-  return text
-    .replace(/\{\{\s*nome\s*\}\}/gi, first || "")
-    .replace(/\{\{\s*email\s*\}\}/gi, r.email);
+/**
+ * Carrega empresa e cargo de cada destinatario do lote, para as variaveis de
+ * modelo. Duas consultas por lote (nao por destinatario), sempre filtrando por
+ * organizacao. Devolve um mapa `recipient_id -> DadosContato`, com `null` onde
+ * o cadastro nao tem o dado (a variavel vira string vazia, nunca o `{{...}}`).
+ */
+async function carregarDadosContato(
+  admin: SupabaseClient,
+  orgId: string,
+  recipients: Recipient[],
+): Promise<Map<string, DadosContato>> {
+  const mapa = new Map<string, DadosContato>();
+  const idsEmpresa = [...new Set(recipients.map((r) => r.company_id).filter((v): v is string => !!v))];
+  const idsContato = [...new Set(recipients.map((r) => r.stakeholder_id).filter((v): v is string => !!v))];
+
+  const empresas = new Map<string, { name: string | null; sector: string | null; location: string | null }>();
+  if (idsEmpresa.length > 0) {
+    const { data, error } = await admin
+      .from("companies")
+      .select("id,name,sector,location")
+      .eq("organization_id", orgId)
+      .in("id", idsEmpresa);
+    // Best-effort: o modelo perde a variavel, o envio continua.
+    if (!error) {
+      for (const c of data ?? []) empresas.set(c.id as string, c as never);
+    }
+  }
+
+  const cargos = new Map<string, string | null>();
+  if (idsContato.length > 0) {
+    const { data, error } = await admin
+      .from("stakeholders")
+      .select("id,role")
+      .eq("organization_id", orgId)
+      .in("id", idsContato);
+    if (!error) {
+      for (const s of data ?? []) cargos.set(s.id as string, (s.role as string | null) ?? null);
+    }
+  }
+
+  for (const r of recipients) {
+    const emp = r.company_id ? empresas.get(r.company_id) : undefined;
+    mapa.set(r.id, {
+      empresa: emp?.name ?? null,
+      segmento: emp?.sector ?? null,
+      cidade: emp?.location ?? null,
+      cargo: r.stakeholder_id ? cargos.get(r.stakeholder_id) ?? null : null,
+    });
+  }
+  return mapa;
 }
 
 async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promise<EmailAccount> {
