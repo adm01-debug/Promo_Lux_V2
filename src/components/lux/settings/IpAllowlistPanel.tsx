@@ -39,7 +39,8 @@ export function IpAllowlistPanel() {
             <Globe className="h-4 w-4" /> Restrição por IP
           </h3>
           <p className="text-sm text-muted-foreground">
-            Limite o acesso à organização a faixas de IP conhecidas (CIDR). Desligado por padrão.
+            Limite o acesso à organização a faixas de IP conhecidas (CIDR). Desligado por padrão. Com a
+            restrição ativa, quem estiver fora das faixas não lê nem grava dados desta organização.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -69,7 +70,9 @@ export function IpAllowlistPanel() {
           </p>
           {!status.allowed && (
             <p className="text-destructive mt-1">
-              Desligue o bloqueio ou adicione uma faixa que contenha seu IP antes de sair desta página.
+              {enabled && status.rules > 0
+                ? "O bloqueio está ativo: esta sessão não lê nem grava dados da organização. Adicione uma faixa que contenha seu IP — a liberação vale no próximo carregamento."
+                : "Desligue o bloqueio ou adicione uma faixa que contenha seu IP antes de sair desta página."}
             </p>
           )}
         </div>
