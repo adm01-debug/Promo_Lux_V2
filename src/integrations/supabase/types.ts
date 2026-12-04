@@ -6269,6 +6269,7 @@ export type Database = {
       }
       accept_org_invite: { Args: { _token: string }; Returns: string }
       get_my_ip_status: { Args: Record<string, never>; Returns: Json }
+      get_my_ip_access: { Args: Record<string, never>; Returns: Json }
       ip_in_cidr: { Args: { _cidr: string; _ip: string }; Returns: boolean }
       is_ip_allowed: { Args: { _ip: string; _org_id: string }; Returns: boolean }
       touch_last_known_ip: { Args: Record<string, never>; Returns: undefined }

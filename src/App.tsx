@@ -24,6 +24,7 @@ import { ConfirmProvider } from "@/hooks/useConfirm";
 import { ErrorBoundary } from "@/components/lux/ErrorBoundary";
 import { PageTransition } from "@/components/lux/PageTransition";
 import { OrgErrorBanner } from "@/components/lux/OrgErrorBanner";
+import { useIpBlockedNotice } from "@/hooks/useIpBlockedNotice";
 import { AutoTopProgressBar } from "@/components/lux/AutoTopProgressBar";
 import { UnsavedChangesDialog } from "@/components/lux/UnsavedChangesDialog";
 import { MfaEnrollmentGate } from "@/components/lux/auth/MfaEnrollmentGate";
@@ -309,6 +310,7 @@ const App = () => (
               <DemoProvider>
                 <ConfirmProvider>
                   <GlobalOrgErrorListener />
+                  <IpBlockedNotice />
                   <AutoTopProgressBar />
                   <UnsavedChangesDialog />
                   <OrgErrorBanner />
@@ -337,5 +339,14 @@ export default App;
 /** Instala o listener de unhandledrejection apenas no client. */
 function GlobalOrgErrorListener() {
   useEffect(() => installGlobalOrgErrorHandler(), []);
+  return null;
+}
+
+/**
+ * Avisa em qualquer tela quando o IP do usuário está fora da allowlist da
+ * organização. Sem isso o bloqueio aparecia como telas vazias, sem explicação.
+ */
+function IpBlockedNotice() {
+  useIpBlockedNotice();
   return null;
 }
