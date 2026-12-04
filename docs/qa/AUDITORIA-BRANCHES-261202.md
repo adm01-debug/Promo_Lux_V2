@@ -140,3 +140,56 @@ vereditos INCORPORADA e SUPERADA, ele já está na `main`.
 | `claude/infra-cron-webhook-dispatcher-261126-1910` | `4814fddc5e62` | INCORPORADA | so divergia em `docs/qa/05-PROGRESSO.md` (ledger, cuja versao da main e a mais nova) e/ou lockfile do bun (a CI usa npm); todo o resto reverte limpo contra a main |
 | `claude/infra-indices-banco-261202-0530` | `b6ee8adc3085` | INCORPORADA | todos os arquivos tocados sao byte a byte iguais a `origin/main` |
 | `claude/perf-paginacao-servidor-261202-0820` | `147987934ab3` | INCORPORADA | o diff da branch reverte limpo contra a `origin/main` (`git apply --check -R`) em todos os arquivos |
+
+## Auditoria dos descartes de 2026-12-04 (refs soltos, stashes, worktrees e branches locais)
+
+A auditoria anterior cobriu as 99 branches `claude/*` do remoto. Faltava medir o que foi descartado
+sem PR: as refs `arquivo/soltos-20261130/*`, os stashes, as worktrees apagadas e as branches locais.
+Medido em 2026-12-04, sempre com `git show origin/main:<arquivo> | md5sum` contra
+`git show <ref>:<arquivo> | md5sum` — o hash por arquivo é o que decide, não o patch-id (merges da
+main reescrevem o patch-id e dão falso negativo).
+
+| Grupo | Quantidade | Veredito | Prova |
+| ----- | ---------- | -------- | ----- |
+| Refs soltas `arquivo/soltos-20261130/*` | 188 (20 stashes + 168 commits) | **Nenhum trabalho perdido.** 45 são patch-id idênticos a commits da `main`; os 123 restantes foram agrupados em 81 assuntos e cada arquivo tocado foi comparado por conteúdo. Onde havia diferença, a `main` estava **à frente** do ref (o ref é uma versão anterior do mesmo arquivo), nunca atrás. | Ex.: `claude/dns-guard-261113`, `deliverability-check`, `email-verify` e `MCP sql read-only` já estão na `main` em versão posterior (`3e8633a79`, `b50e001b5`); `2063000` (109, CHECK de status) não tem o que implementar — `20261128233000_campaigns_status_enum_verificacao.sql` já fecha a lacuna por enum |
+| Banco × repo | 349 versões em cada ponta | Paridade total | `comm` vazio nos dois sentidos entre `supabase/migrations/` e `schema_migrations` |
+| `git show <ref>:<arquivo>` sem `origin/main:` | método | **Vicia a comparação** | Resolução de revisão pode devolver blob diferente; toda medição desta auditoria usa `origin/main:<arquivo>` como referência |
+| Stash mais recente (`d385022698`, WIP de 30/11) | 1 | Só formatação Prettier | Diff real zero depois de normalizar vírgula final e parêntese em arrow function |
+| Branches locais | 21 | 19 incorporadas/superadas, 1 duplicata e 1 com ledger próprio | Ver tabela abaixo |
+
+**Duas coisas que só a auditoria de descartes achou:**
+
+1. O ledger da branch `copilot/fix-auth-rate-limits-anon-260304-0200` guardava a única versão em que a
+   etapa 153 descrevia o *efeito* da flag ("Entra DESLIGADA: ligar é `set_require_admin_mfa_flag(true)`")
+   junto do motivo de não existir interruptor na interface. A `main` registra o fechamento, mas não essa
+   consequência operacional. A branch foi apagada depois de virar a tag
+   `arquivo/2026-12-04/branches-copilot-fix-auth-rate-limits-anon-260304-0200`.
+2. `docs/LGPD.md` §6 continuava dizendo que o estado do `cron.job` em produção era **NÃO VERIFICADO**,
+   contradizendo a tabela de vereditos do próprio arquivo. Corrigido na PR #428.
+
+**Preservação:** cada ref e cada branch local desta auditoria foi replicado como tag
+`arquivo/2026-12-04/…` no GitHub (214 tags), com o `sha` original no nome quando o ref era um commit.
+Nada do que foi apagado existe apenas no disco de uma máquina; recriar uma branch é
+`git push origin <tag>:refs/heads/<nome>`.
+
+| Branch local removida | Tag que a preserva | Veredito |
+| --------------------- | ------------------ | -------- |
+| `claude/dns-guard-261113` | `arquivo/2026-12-04/branches-claude-dns-guard-261113` | INCORPORADA (`_shared/dns-guard.ts` + teste na `main`) |
+| `claude/docs-regra-pastas-locais-261130-1000` | idem | SUPERADA — dizia que o repo era privado e sem CI; o `AGENTS.md` da `main` está mais novo e correto |
+| `claude/fix-autofix-hook-261110-0829`, `claude/recuperado-manutencao-local-*` (2) | idem | SUPERADA — `scripts/maintenance/` da `main` evoluiu depois |
+| `claude/fix-cross-spawn-critico-261201-0752` | idem | INCORPORADA — `cross-spawn` 7.1.2 nas duas pontas |
+| `claude/fix-rls-tests-cli-pin-20261114-0934` | idem | SUPERADA — o pin é `supabase/.temp/gotrue-version` (v2.194.0) e o teste aponta para o domínio de produção correto |
+| `claude/fix-vercel-npm-legacy-peer-deps-261111` | idem | INCORPORADA — `.npmrc` idêntico |
+| `claude/lint-zero-261113` | idem | INCORPORADA — `deliverability-check`/`email-verify` da `main` já têm o guard de DNS e o tratamento de MX nulo; a branch tem versão anterior |
+| `claude/seguranca-workflows-261112` | idem | INCORPORADA — `dependabot.yml` e `dependency-review.yml` na `main` |
+| `copilot/chore-deps-dev-tiposcript-261203-1940` | idem | NÃO INCORPORADA (bump de devDeps) — rejeitada de propósito: `@testing-library/jest-dom` 8, `@types/node` 26 e `@vitejs/plugin-react-swc` 4 são majors que não foram atualizados na `main`; a tag é o backup |
+| `copilot/chore-ledger-173-267-260304-0020` | idem | INCORPORADA — só ledger |
+| `copilot/docs-lgpd-encarregado-261204-0108`, `copilot/docs-mfa-ligada-261204-1105` | idem | INCORPORADA (PRs #427 e #428) |
+| `copilot/feat-etapas-040-041-036-261203-2035` | idem | INCORPORADA (PR #419) |
+| `copilot/feat-etapas-fechamento-261203-1345` | idem | INCORPORADA — migrations `20261203150000` e `20261203150100` na `main` |
+| `copilot/fix-auth-rate-limits-anon-260304-0200` | idem | INCORPORADA (PR #422), exceto o ledger citado acima |
+| `copilot/reconcilia-guard-drift-migrations-260304-0130` | idem | INCORPORADA (PR #421) |
+| `fix/hermes-h489700-next-themes-react19` | idem | SEM CONTEÚDO PRÓPRIO (`ahead=0`) |
+
+Nenhuma branch, tag, stash ou worktree foi apagada sem a tag `arquivo/…` correspondente no GitHub, e
+nenhuma comparação foi feita em clone raso (o clone tem histórico completo; `git merge-base` funciona).
