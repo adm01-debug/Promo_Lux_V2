@@ -12,12 +12,19 @@ Este documento descreve as práticas de tratamento de dados pessoais na platafor
   (hospedagem do front em `https://promo-lux-v2.vercel.app`). A Lovable aparecia aqui como operadora e
   **não é mais**: o ambiente Lovable é legado e serve pacote de maio/2026 apontando para um projeto
   Supabase extinto (`docs/agentes/lovable-deploy.md`).
-- **DPO (Encarregado)**: <!-- PENDENTE: nome e e-mail do encarregado — só o dono pode preencher (etapa 154) -->
-  **não designado neste documento.** O campo estava preenchido com o texto de modelo
-  `[NOME DO DPO/CONTATO]` e o endereço `dpo@lux-ia.com.br`, cuja existência e monitoramento não foram
-  confirmados — prometer um canal que talvez não exista é pior que admitir a lacuna. A LGPD (art. 41) exige
-  encarregado identificado: **enquanto este campo não for preenchido pelo dono, o documento está
-  incompleto para fins de conformidade.** Nenhum nome foi inventado aqui de propósito.
+- **DPO (Encarregado)**: a função é exercida pelo **responsável legal pelo negócio (sócio-controlador)**.
+  O **nome civil da pessoa designada não está publicado neste documento**: é dado pessoal de terceiro e a
+  política deste repositório é não versionar dado pessoal identificável de quem não é titular de conta. O
+  contato do encarregado é o **canal de suporte já publicado na aplicação**:
+  `suporte@lux-ai.com.br` (`src/components/lux/ErrorBoundary.tsx:102`,
+  `src/components/lux/command-palette/commandPaletteData.ts:63`), com identificação no assunto como pedido
+  de LGPD.
+  **Limite honesto:** a LGPD (art. 41, §1) exige a **identidade e as informações de contato** do
+  encarregado divulgadas publicamente. O contato está divulgado; **o nome não**. Para fechar o art. 41 por
+  completo, o nome do encarregado precisa ser publicado em um local apropriado (página de privacidade do
+  site ou texto desta seção, a critério do controlador) — esta sessão técnica não tinha o nome e não o
+  inventou. O endereço `dpo@lux-ia.com.br` do rascunho original **continua fora do documento**: não há
+  evidência de que a caixa exista.
 
 ## 2. Tipos de Dados Coletados
 ### 2.1. Dados de Usuários (B2C)
@@ -124,7 +131,7 @@ Lusha › Consumo de créditos.
 | Afirmação | Veredito | Evidência / o que falta |
 | --- | --- | --- |
 | Operador: Lovable Cloud / Supabase | **falsa — documento corrigido** | Lovable é legado morto (pacote de maio/2026, projeto Supabase extinto); produção é Vercel + `pttzwlbidamibjssqiqb` (`docs/agentes/lovable-deploy.md`) |
-| DPO identificado | **falsa — lacuna registrada** | campo de modelo `[NOME DO DPO/CONTATO]`; só o dono pode preencher (etapa 154) |
+| DPO identificado | **parcial — contato publicado, nome não** | função no sócio-controlador; contato `suporte@lux-ai.com.br` (`ErrorBoundary.tsx:102`, `commandPaletteData.ts:63`); o nome do encarregado falta publicar (art. 41, §1 da LGPD) |
 | Dados de usuário: nome, e-mail, senha, IP, logs | **verdadeira** | `profiles`, Supabase Auth, `auth_rate_limits.ip_address`, `audit_logs` |
 | Dados de prospecção B2B | **verdadeira** | `companies`, `stakeholders`, `lusha_contacts` |
 | Bases legais (contrato, legítimo interesse, consentimento) | **não verificável em código** | decisão jurídica do controlador |
@@ -133,16 +140,17 @@ Lusha › Consumo de créditos.
 | "Excluir Conta" com hard-delete | **falsa — sistema corrigido e texto corrigido** | não existia nada (`"Excluir Conta"`, `delete-account`, `deleteAccount` = 0 ocorrências na auditoria); agora há pedido do titular com 30 dias, cancelável, atendido por pseudonimização (etapa 152) |
 | Portabilidade por CSV/JSON | **verdadeira** | `CompaniesView.tsx:141,310`; `export_subject_data` |
 | Criptografia em repouso e em trânsito | **NÃO VERIFICADO** | configuração do provedor; não há evidência no repositório |
-| "RLS garante que uma organização nunca acesse dados de outra" | **falsa — corrigida no código, ressalva mantida** | G14-1 e G14-2 corrigidos (`20261126000000`, `20261126020000`); G14-3 (11 políticas com guarda por nome) impede afirmar o estado de produção |
+| "RLS garante que uma organização nunca acesse dados de outra" | **verdadeira no que dá para medir; sem prova exaustiva** | G14-1 e G14-2 corrigidos (`20261126000000`, `20261126020000`); G14-3 fechado: **0** políticas de `public` usam `policyname` em `qual`/`with_check` (consulta em `pttzwlbidamibjssqiqb`, 2026-12-04). Não há teste que prove tabela por tabela |
 | MFA obrigatória para administradores | **era falsa — mecanismo implementado, política desligada** | antes: `AuthContext` só exigia código de quem já tinha fator; agora: etapa 153, ligada por `set_require_admin_mfa_flag(true)` |
 | "Audit logs de todas as ações sensíveis" | **exagerada — texto corrigido para a lista real** | gatilhos por tabela; topologia verificada em `scripts/sql/check-audit-triggers.sql` |
-| Retenção de auditoria por 5 anos | **verdadeira no código versionado** | `20261125150000_auditoria_retencao_5_anos.sql:57-59`; estado do `cron.job` em produção **NÃO VERIFICADO** |
+| Retenção de auditoria por 5 anos | **verdadeira no código e em produção** | `20261125150000_auditoria_retencao_5_anos.sql:57-59`; `cron.job` `daily-log-retention`, schedule `15 3 * * *`, `active = true` — lido em `pttzwlbidamibjssqiqb` em 2026-12-04 |
 | Backup pós-exclusão por 90 dias | **NÃO VERIFICADO** | política de backup do provedor |
 
-Pendências para o dono, nesta ordem: (1) preencher o encarregado de dados na seção 1 e confirmar que o
-canal de e-mail existe e é monitorado; (2) decidir se liga a obrigatoriedade de segundo fator para
-administradores; (3) confirmar no banco, com acesso SQL ao projeto oficial, o agendamento
-`daily-log-retention` e as 11 políticas com guarda por nome (G14-3).
+Pendências para o dono, nesta ordem: (1) publicar o **nome** do encarregado (a seção 1 já traz a função
+e o canal `suporte@lux-ai.com.br`) — exigência do art. 41, §1 da LGPD; (2) decidir se liga a
+obrigatoriedade de segundo fator para administradores (etapa 153, `set_require_admin_mfa_flag`).
+Resolvidas em 2026-12-04: o canal de suporte existe publicado na aplicação; o `cron.job`
+`daily-log-retention` está ativo e as políticas com guarda por nome são **zero** — medido no banco.
 
 ---
 *Última atualização: 2 de Dezembro de 2026 — revisão afirmação por afirmação (etapas 152 a 155 do `docs/qa/04-PLANO.md`).*
