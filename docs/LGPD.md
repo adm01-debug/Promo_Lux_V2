@@ -96,11 +96,13 @@ A plataforma LUX IA atende os titulares assim:
   mecanismo desde a etapa 153 (`supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql`,
   `src/components/lux/auth/MfaEnrollmentGate.tsx`): com a política ligada, quem tem papel de
   administrador e não tem fator cadastrado é levado à tela de cadastro antes de usar o sistema.
-  **A política entra DESLIGADA** e é ligada pelo dono com `select public.set_require_admin_mfa_flag(true);`
-  — desligar é o caminho de recuperação para o administrador que perder o dispositivo. **Enquanto não for
-  ligada, não há obrigatoriedade**, e este documento não afirma que há. A versão anterior afirmava
-  "obrigatória para administradores" quando o sistema só exigia o código de quem já tinha cadastrado um
-  fator por conta própria.
+  **A política está LIGADA em produção desde 2026-12-04** (`feature_flags.require_admin_mfa = true`, lido
+  em `pttzwlbidamibjssqiqb`): o administrador sem fator verificado recebe `enrollment_required: true` da
+  própria RPC e a aplicação o leva ao cadastro antes de usar o sistema. Desligar é o caminho de recuperação
+  para o administrador que perder o dispositivo: `select public.set_require_admin_mfa_flag(false);` (a RPC
+  só aceita ser chamada por quem tem papel `admin` de plataforma). A versão anterior deste documento
+  afirmava "obrigatória para administradores" quando o sistema só exigia o código de quem já tinha
+  cadastrado um fator por conta própria.
 - **Trilha de auditoria**: registro automático de criação, alteração e exclusão nas tabelas de negócio e
   de permissão cobertas por gatilho (`campaigns`, `companies`, `deals`, `email_accounts`,
   `organization_members`, `scrape_jobs`, `workflows`, `workflow_runs`, `user_roles`, `ip_allowlist`,
@@ -141,14 +143,14 @@ Lusha › Consumo de créditos.
 | Portabilidade por CSV/JSON | **verdadeira** | `CompaniesView.tsx:141,310`; `export_subject_data` |
 | Criptografia em repouso e em trânsito | **NÃO VERIFICADO** | configuração do provedor; não há evidência no repositório |
 | "RLS garante que uma organização nunca acesse dados de outra" | **verdadeira no que dá para medir; sem prova exaustiva** | G14-1 e G14-2 corrigidos (`20261126000000`, `20261126020000`); G14-3 fechado: **0** políticas de `public` usam `policyname` em `qual`/`with_check` (consulta em `pttzwlbidamibjssqiqb`, 2026-12-04). Não há teste que prove tabela por tabela |
-| MFA obrigatória para administradores | **era falsa — mecanismo implementado, política desligada** | antes: `AuthContext` só exigia código de quem já tinha fator; agora: etapa 153, ligada por `set_require_admin_mfa_flag(true)` |
+| MFA obrigatória para administradores | **verdadeira desde 2026-12-04** | etapa 153 implementou o mecanismo (antes: `AuthContext` só exigia código de quem já tinha fator); a flag `require_admin_mfa` foi ligada em produção em 2026-12-04 e a RPC responde `enrollment_required: true` para o admin sem fator verificado |
 | "Audit logs de todas as ações sensíveis" | **exagerada — texto corrigido para a lista real** | gatilhos por tabela; topologia verificada em `scripts/sql/check-audit-triggers.sql` |
 | Retenção de auditoria por 5 anos | **verdadeira no código e em produção** | `20261125150000_auditoria_retencao_5_anos.sql:57-59`; `cron.job` `daily-log-retention`, schedule `15 3 * * *`, `active = true` — lido em `pttzwlbidamibjssqiqb` em 2026-12-04 |
 | Backup pós-exclusão por 90 dias | **NÃO VERIFICADO** | política de backup do provedor |
 
-Pendências para o dono, nesta ordem: (1) publicar o **nome** do encarregado (a seção 1 já traz a função
-e o canal `suporte@lux-ai.com.br`) — exigência do art. 41, §1 da LGPD; (2) decidir se liga a
-obrigatoriedade de segundo fator para administradores (etapa 153, `set_require_admin_mfa_flag`).
+Pendência para o dono: publicar o **nome** do encarregado (a seção 1 já traz a função e o canal
+`suporte@lux-ai.com.br`) — exigência do art. 41, §1 da LGPD. Resolvida em 2026-12-04: a obrigatoriedade de
+segundo fator para administradores foi ligada em produção (etapa 153, `set_require_admin_mfa_flag(true)`).
 Resolvidas em 2026-12-04: o canal de suporte existe publicado na aplicação; o `cron.job`
 `daily-log-retention` está ativo e as políticas com guarda por nome são **zero** — medido no banco.
 
