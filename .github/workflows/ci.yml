@@ -288,6 +288,12 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: bash scripts/check-anon-grants-view.sh
 
+      - name: Verify anon table grants (etapa 023)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: bash scripts/check-anon-grants.sh
+
       - name: Verify SECURITY DEFINER allowlist (ADR-009)
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
