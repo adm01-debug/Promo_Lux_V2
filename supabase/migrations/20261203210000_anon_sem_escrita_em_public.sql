@@ -33,12 +33,11 @@ CREATE POLICY "Servico interno apenas"
   USING (false)
   WITH CHECK (false);
 
--- `authenticated` perde INSERT/UPDATE/DELETE (so o service_role escreve), mas
--- mantem o SELECT que ja tinha: sem ele a role perde a tabela inteira, e o
--- `GRANT SELECT TO authenticated` da varredura abaixo nao a devolve (a tabela
--- deixa de aparecer no laco, que filtra por INSERT de `anon`).
-REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON TABLE public.auth_rate_limits FROM anon, authenticated;
-GRANT SELECT ON TABLE public.auth_rate_limits TO authenticated;
+-- `anon` perde a escrita de `auth_rate_limits`. `authenticated` fica intacta: a
+-- policy unica da tabela nega tudo para quem nao e service_role, entao o grant
+-- dela nao abre caminho nenhum e mexer nisso so criaria mudanca de privilegio
+-- sem efeito de seguranca (etapa 023: a trava e o grant de `anon`).
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON TABLE public.auth_rate_limits FROM anon;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.auth_rate_limits TO service_role;
 
 -- `auth_rate_limits` nasceu fora do versionamento (20260513164237) e recebeu,
@@ -48,21 +47,19 @@ DO $$
 DECLARE
   r record;
 BEGIN
+  -- So `anon` perde privilegio aqui. `authenticated` fica exatamente como esta:
+  -- o front escreve em 17 tabelas com sessao (`companies`, `campaigns`, `deals`,
+  -- `agent_chat_messages`, `api_keys`, ...) e revogar a escrita dela quebraria
+  -- o produto. A trava da escrita anonima e a ausencia do grant na role `anon`,
+  -- nao um REVOKE em bloco que arrasta as duas roles.
   FOR r IN
-    SELECT c.oid::regclass AS tabela,
-           has_table_privilege('authenticated', c.oid, 'SELECT') AS leitura_authenticated
+    SELECT c.oid::regclass AS tabela
     FROM pg_class c
     JOIN pg_namespace n ON n.oid = c.relnamespace
     WHERE n.nspname = 'public' AND c.relkind = 'r'
       AND has_table_privilege('anon', c.oid, 'INSERT')
   LOOP
-    EXECUTE format('REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON TABLE %s FROM anon, authenticated', r.tabela);
-    -- So devolve a leitura a `authenticated` onde ela ja existia: 8 tabelas de
-    -- infraestrutura (auth_rate_limits, cron_*, qa_ingest_tokens, ...) nunca
-    -- foram legiveis pela role e continuam assim; o RLS ja as negava.
-    IF r.leitura_authenticated THEN
-      EXECUTE format('GRANT SELECT ON TABLE %s TO authenticated', r.tabela);
-    END IF;
+    EXECUTE format('REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON TABLE %s FROM anon', r.tabela);
   END LOOP;
 END
 $$;
