@@ -46,6 +46,7 @@ const CnpjSettingsPage = lazy(() => import("./pages/CnpjSettingsPage"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 const AdminCompanies = lazy(() => import("./pages/AdminCompanies"));
 const StatusPage = lazy(() => import("./pages/StatusPage"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -255,6 +256,14 @@ function AnimatedRoutes() {
           element={
             <PageTransition>
               <StatusPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/privacidade"
+          element={
+            <PageTransition>
+              <PrivacyPolicy />
             </PageTransition>
           }
         />
