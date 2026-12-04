@@ -13,6 +13,16 @@
 _dsar_pseudonymize
 _pii_redact_jsonb
 archive_cron_http_results
+enforce_incident_public_admin
+enforce_soft_delete_admin_only
+herda_soft_delete_da_empresa
+ipc_config_unico_ativo
+log_audit_event_safe
+propaga_soft_delete_stakeholders
+require_lost_reason_on_loss
+set_deal_closed_at
+set_deal_closed_at_insert
+validate_deal_stage_transition
 audit_log_facets
 cancel_account_deletion
 count_audit_logs

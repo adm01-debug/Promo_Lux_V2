@@ -40,11 +40,13 @@ ORDER BY p.proname;
 SQL
 )
 
-ALLOWED=$(grep -vE '^\s*(#|$)' "$ALLOWLIST" | sort -u)
-EXPOSED_SORTED=$(echo "$EXPOSED" | sort -u)
+ALLOWED=$(grep -vE "^\s*(#|$)" "$ALLOWLIST" | sort -u || true)
+# Lista vazia = contrato "nenhuma exposta". `echo ""` gera uma linha em branco e
+# faria comm acusar exposição/zumbi inexistente.
+EXPOSED_SORTED=$(printf '%s\n' "$EXPOSED" | grep -vE '^\s*$' | sort -u || true)
 
-DRIFT_NEW=$(comm -23 <(echo "$EXPOSED_SORTED") <(echo "$ALLOWED"))
-DRIFT_STALE=$(comm -13 <(echo "$EXPOSED_SORTED") <(echo "$ALLOWED"))
+DRIFT_NEW=$(comm -23 <(printf '%s\n' "$EXPOSED_SORTED") <(printf '%s\n' "$ALLOWED"))
+DRIFT_STALE=$(comm -13 <(printf '%s\n' "$EXPOSED_SORTED") <(printf '%s\n' "$ALLOWED"))
 
 STATUS=0
 if [[ -n "$DRIFT_NEW" ]]; then
