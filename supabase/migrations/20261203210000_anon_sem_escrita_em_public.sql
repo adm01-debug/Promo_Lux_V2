@@ -33,7 +33,12 @@ CREATE POLICY "Servico interno apenas"
   USING (false)
   WITH CHECK (false);
 
-REVOKE ALL ON TABLE public.auth_rate_limits FROM anon, authenticated;
+-- `authenticated` perde INSERT/UPDATE/DELETE (so o service_role escreve), mas
+-- mantem o SELECT que ja tinha: sem ele a role perde a tabela inteira, e o
+-- `GRANT SELECT TO authenticated` da varredura abaixo nao a devolve (a tabela
+-- deixa de aparecer no laco, que filtra por INSERT de `anon`).
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON TABLE public.auth_rate_limits FROM anon, authenticated;
+GRANT SELECT ON TABLE public.auth_rate_limits TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.auth_rate_limits TO service_role;
 
 -- `auth_rate_limits` nasceu fora do versionamento (20260513164237) e recebeu,

@@ -1,5 +1,5 @@
 # Tabelas de public legiveis por anon — baseline medido em 2026-12-04 no projeto
-# pttzwlbidamibasqiqb, DEPOIS de 20261203210000_anon_sem_escrita_em_public.sql.
+# pttzwlbidamibjssqiqb, DEPOIS de 20261203210000_anon_sem_escrita_em_public.sql.
 # O guard scripts/check-anon-grants.sh compara nos dois sentidos: tabela nova
 # legivel sem login falha o build; entrada que deixou de ser legivel tambem
 # (senao o baseline mente). Para encolher, remova a linha com o motivo.
@@ -16,6 +16,7 @@ api_request_logs
 apollo_rate_state
 apollo_search_cache
 audit_logs
+auth_rate_limits
 automation_alerts
 automation_execution_logs
 automation_steps
