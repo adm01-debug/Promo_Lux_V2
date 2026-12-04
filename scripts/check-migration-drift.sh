@@ -98,7 +98,7 @@ for arq in $ARQUIVOS; do
   ts="${arq%%_*}"
   case "$ts" in
     ''|*[!0-9]*) echo "::error::Migration com nome fora do padrao <timestamp>_<slug>.sql: $arq"; FORA_PADRAO=1 ;;
-    *) printf '%s\n' "$LIST" | grep -q "$ts" || PENDENTES="$PENDENTES $ts" ;;
+    *) if printf '%s\n' "$LIST" | grep -q "$ts"; then :; else PENDENTES="$PENDENTES $ts"; fi ;;
   esac
 done
 
