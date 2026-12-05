@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 355,
+ "migrations": 362,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -108,9 +108,13 @@
   "apply_sla_recommendation",
   "archive_cron_http_results",
   "assert_service_or_admin",
+  "atualiza_taxa_da_sessao_do_contato",
+  "atualiza_taxa_da_sessao_lusha",
   "audit_log_facets",
+  "auditar_contato_lusha",
   "authenticate_api_key",
   "auto_tune_queue_slas",
+  "calcular_taxa_enriquecimento",
   "campaign_ab_stats",
   "can_access",
   "cancel_account_deletion",
@@ -168,6 +172,7 @@
   "dsar_sla_alerts",
   "dsar_token",
   "duplicate_email_template",
+  "enfileirar_evento_execucao",
   "enforce_incident_public_admin",
   "enforce_soft_delete_admin_only",
   "enqueue_scrape_task",
@@ -237,7 +242,9 @@
   "log_deal_stage_change",
   "log_queue_sla_change",
   "mark_email_template_used",
+  "mascarar_contato_lusha",
   "my_account_deletion_request",
+  "my_deletion_dsar_status",
   "nba_recommend",
   "normal_two_sided_p",
   "normalize_suppression_email",
@@ -281,6 +288,7 @@
   "purge_dead_letter",
   "purge_soft_deleted",
   "read_audit_logs_safe",
+  "read_client_error_summary",
   "reap_stuck_campaign_messages",
   "reap_stuck_queue_tasks",
   "record_campaign_event",
@@ -322,6 +330,8 @@
   "system_recovery_health",
   "touch_api_key",
   "touch_last_known_ip",
+  "trg_scrape_job_webhook",
+  "trg_workflow_run_webhook",
   "update_automation_steps_updated_at",
   "update_updated_at_column",
   "validate_api_latency_alert_settings",
@@ -870,6 +880,20 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_audit_lusha_contacts",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "lusha_contacts",
+   "funcao": "auditar_contato_lusha"
+  },
+  {
+   "nome": "trg_lc_calcula_taxa",
+   "quando": "after",
+   "evento": "insert or update of enrichment_status or delete",
+   "tabela": "lusha_contacts",
+   "funcao": "atualiza_taxa_da_sessao_do_contato"
+  },
+  {
    "nome": "trg_lc_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1171,6 +1195,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_wh_scrape_jobs",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "scrape_jobs",
+   "funcao": "trg_scrape_job_webhook"
+  },
+  {
    "nome": "update_scrape_jobs_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1323,6 +1354,13 @@
    "evento": "update",
    "tabela": "workflow_runs",
    "funcao": "prevent_user_id_change"
+  },
+  {
+   "nome": "trg_wh_workflow_runs",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "workflow_runs",
+   "funcao": "trg_workflow_run_webhook"
   },
   {
    "nome": "trg_workflow_runs_notify",
@@ -2671,7 +2709,7 @@
     {
      "nome": "Admins view org api_request_logs",
      "comando": "select",
-     "para": "authenticated",
+     "para": "public",
      "tipo": "permissive"
     },
     {
@@ -3051,9 +3089,15 @@
      "tipo": "permissive"
     },
     {
+     "nome": "Admins view audit logs",
+     "comando": "select",
+     "para": "public",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Admins view org audit logs",
      "comando": "select",
-     "para": "authenticated",
+     "para": "public",
      "tipo": "permissive"
     },
     {
@@ -12045,6 +12089,8 @@
     "oracle-search-decisors"
    ],
    "triggers": [
+    "trg_audit_lusha_contacts",
+    "trg_lc_calcula_taxa",
     "trg_lc_updated_at",
     "update_lusha_contacts_updated_at"
    ],
@@ -13055,7 +13101,8 @@
     "pg-net-watchdog",
     "reaper-alerts",
     "sla-alerts",
-    "sla-auto-tune"
+    "sla-auto-tune",
+    "workflow-engine"
    ],
    "triggers": [
     "prevent_user_id_change_notifications",
@@ -15336,6 +15383,7 @@
    },
    "usada_no_front": 8,
    "usada_em_edges": [
+    "_shared",
     "rls-tests"
    ],
    "triggers": [
@@ -17796,6 +17844,7 @@
     "trg_prevent_user_id_change_scrape_jobs",
     "trg_scrape_jobs_prevent_uid_change",
     "trg_scrape_jobs_updated_at",
+    "trg_wh_scrape_jobs",
     "update_scrape_jobs_updated_at"
    ],
    "sem_rls": false,
@@ -20731,6 +20780,7 @@
     "trg_audit_workflow_runs",
     "trg_notify_workflow_complete",
     "trg_prevent_user_id_change_workflow_runs",
+    "trg_wh_workflow_runs",
     "trg_workflow_runs_notify"
    ],
    "sem_rls": false,
@@ -21387,6 +21437,11 @@
    "usada_em": 1
   },
   {
+   "nome": "my_deletion_dsar_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "org_credit_budget_status",
    "definida": true,
    "usada_em": 1
@@ -21443,6 +21498,11 @@
   },
   {
    "nome": "read_audit_logs_safe",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "read_client_error_summary",
    "definida": true,
    "usada_em": 1
   },

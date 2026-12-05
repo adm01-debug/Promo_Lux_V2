@@ -66,6 +66,7 @@
     "useDeleteGoal",
     "useDeleteOAuthSnapshot",
     "useDeleteSurvey",
+    "useDeletionDsarStatus",
     "useDemo",
     "useDismissNextBestAction",
     "useDlqHealth",
@@ -207,6 +208,7 @@
     "useDeleteGoal",
     "useDeleteOAuthSnapshot",
     "useDeleteSurvey",
+    "useDeletionDsarStatus",
     "useDemo",
     "useDismissNextBestAction",
     "useDlqHealth",
@@ -401,6 +403,7 @@
     "lixeira_restaurar",
     "mark_email_template_used",
     "my_account_deletion_request",
+    "my_deletion_dsar_status",
     "org_credit_budget_status",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
@@ -486,7 +489,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 297
+   "arquivos_puxados": 298
   },
   {
    "protegida": true,
@@ -737,6 +740,7 @@
     "useDlqTrend",
     "useEffect",
     "useEnqueueWebScrape",
+    "useErrosCliente",
     "useEvaluatePartitions",
     "useEvents",
     "useIncidents",
@@ -832,6 +836,7 @@
     "useDlqReplayList",
     "useDlqTrend",
     "useEnqueueWebScrape",
+    "useErrosCliente",
     "useEvaluatePartitions",
     "useIncidents",
     "useInstagramQueue",
@@ -954,6 +959,7 @@
     "pii_scan",
     "purge_dead_letter",
     "read_audit_logs_safe",
+    "read_client_error_summary",
     "replay_dead_letter",
     "replay_dead_letter_batch",
     "reset_circuit_breaker",
@@ -987,7 +993,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 136
+   "arquivos_puxados": 138
   },
   {
    "protegida": false,
@@ -1283,7 +1289,7 @@
     "agent",
     "user"
    ],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   },
   {
    "id": "analytics",
@@ -1732,6 +1738,7 @@
     "useDeleteGoal",
     "useDeleteOAuthSnapshot",
     "useDeleteSurvey",
+    "useDeletionDsarStatus",
     "useDemo",
     "useDismissNextBestAction",
     "useDlqHealth",
@@ -1860,6 +1867,7 @@
     "useDeleteGoal",
     "useDeleteOAuthSnapshot",
     "useDeleteSurvey",
+    "useDeletionDsarStatus",
     "useDemo",
     "useDismissNextBestAction",
     "useDlqHealth",
@@ -2043,6 +2051,7 @@
     "lixeira_restaurar",
     "mark_email_template_used",
     "my_account_deletion_request",
+    "my_deletion_dsar_status",
     "org_credit_budget_status",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
@@ -2119,7 +2128,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 258
+   "arquivos_puxados": 259
   },
   {
    "id": "deals",
@@ -3073,6 +3082,7 @@
     "useContext",
     "useCreateInvite",
     "useCreateOrganization",
+    "useDeletionDsarStatus",
     "useDismissNextBestAction",
     "useDsar",
     "useEffect",
@@ -3108,6 +3118,7 @@
     "useCan",
     "useCreateInvite",
     "useCreateOrganization",
+    "useDeletionDsarStatus",
     "useDismissNextBestAction",
     "useDsar",
     "useIpAllowlist",
@@ -3160,6 +3171,7 @@
     "lixeira_listar",
     "lixeira_restaurar",
     "my_account_deletion_request",
+    "my_deletion_dsar_status",
     "pg_catalog_rls_tables",
     "pii_redact_text",
     "pii_scan",

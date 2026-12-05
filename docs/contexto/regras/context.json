@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fc862ec9a10e5a9caade5a408559f58c65975205",
+  "sha": "1419c60f1c0458142de3ce08c588e7424afa86a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-05 15:59 UTC",
-  "files_total": 1440,
-  "code_files": 1215,
-  "code_lines": 175210
+  "generated_at": "2026-12-05 19:41 UTC",
+  "files_total": 1453,
+  "code_files": 1228,
+  "code_lines": 176875
  },
  "version": "1.3.2",
- "facts_hash": "0ca8a75067e95d18",
+ "facts_hash": "1636a17beff701e6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 485,
-   ".sql": 368,
-   ".tsx": 323,
+   ".ts": 492,
+   ".sql": 375,
+   ".tsx": 322,
    ".mjs": 28,
    ".py": 7,
    ".js": 3,
@@ -11993,7 +11993,9 @@
       "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query'))"
+    ],
     "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
     "comment": "Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role.",
     "origin": "migration"
@@ -13753,16 +13755,6 @@
     "using": "public.is_org_member(organization_id, auth.uid())",
     "check": "",
     "src": "supabase/migrations/20260423104533_19b8cd82-90e8-416b-bb5e-9567539b58ef.sql"
-   },
-   {
-    "name": "Admins view org api_request_logs",
-    "table": "api_request_logs",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260423120419_d02ef035-594f-4c5b-91c8-a1d7606f1e38.sql"
    },
    {
     "name": "Service manage api_request_logs",
@@ -16015,16 +16007,6 @@
     "src": "supabase/migrations/20261125170000_feature_flags_escrita_admin.sql"
    },
    {
-    "name": "Admins view org audit logs",
-    "table": "audit_logs",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql"
-   },
-   {
     "name": "Actor view own orgless audit logs",
     "table": "audit_logs",
     "cmd": "SELECT",
@@ -16273,6 +16255,36 @@
     "using": "false",
     "check": "false",
     "src": "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql"
+   },
+   {
+    "name": "Admins view audit logs",
+    "table": "audit_logs",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.has_permission(organization_id, auth.uid(), 'audit_logs', 'view')",
+    "check": "",
+    "src": "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql"
+   },
+   {
+    "name": "Admins view org audit logs",
+    "table": "audit_logs",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.has_permission(organization_id, auth.uid(), 'audit_logs', 'view')",
+    "check": "",
+    "src": "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql"
+   },
+   {
+    "name": "Admins view org api_request_logs",
+    "table": "api_request_logs",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.has_permission(organization_id, auth.uid(), 'integrations', 'view')",
+    "check": "",
+    "src": "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql"
    }
   ],
   "triggers": [
@@ -17589,6 +17601,42 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "name": "trg_wh_scrape_jobs",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "scrape_jobs",
+    "function": "trg_scrape_job_webhook",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "name": "trg_wh_workflow_runs",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "workflow_runs",
+    "function": "trg_workflow_run_webhook",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "name": "trg_audit_lusha_contacts",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "lusha_contacts",
+    "function": "auditar_contato_lusha",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql"
+   },
+   {
+    "name": "trg_lc_calcula_taxa",
+    "when": "AFTER INSERT OR UPDATE OF ENRICHMENT_STATUS OR DELETE",
+    "table": "lusha_contacts",
+    "function": "atualiza_taxa_da_sessao_do_contato",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql"
    }
   ],
   "functions": {
@@ -21487,6 +21535,150 @@
     "raises": [],
     "tables": [
      "ip_allowlist"
+    ]
+   },
+   "read_client_error_summary": {
+    "args": "_org_id uuid, _horas integer DEFAULT 168, _limite integer DEFAULT 100",
+    "returns": "TABLE (\n  fingerprint text,\n  origem text,\n  message text,\n  ocorrencias bigint,\n  ultima_em timestamptz,\n  primeira_em timestamptz,\n  orgs_afetadas bigint,\n  usuarios_afetados bigint,\n  ultima_url text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'sem sessao' USING ERRCODE = '42501'; END IF; IF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas admin da organizacao pode ler os erros do cliente' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT COALESCE(r.fingerprint, md5(COALESCE(r.message, ''))) AS fingerprint, COALESCE(r.origem, 'desconhecida')::text AS origem, (array_agg(r.message ORDER BY r.ocorrido_em DESC))[1] AS message, count(*) AS ocorrencias, max(r.ocorrido_em) AS ultima_em, min(r.ocorrido_em) AS primeira_em, count(DISTINCT r.organization_id) AS orgs_afetadas, count(DISTINCT r.actor_id) AS usuarios_afetados, (array_agg(r.url …",
+    "raises": [
+     "sem sessao",
+     "apenas admin da organizacao pode ler os erros do cliente"
+    ],
+    "tables": [
+     "client_error_reports"
+    ]
+   },
+   "my_deletion_dsar_status": {
+    "args": "",
+    "returns": "TABLE (\n  request_id uuid,\n  organization_name text,\n  request_type text,\n  status text,\n  criado_em timestamptz,\n  prazo_em timestamptz,\n  atendido_em timestamptz,\n  dias_restantes integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'sem sessao' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT d.id, COALESCE(o.name, 'Organizacao')::text AS organization_name, d.request_type::text, d.status::text, d.created_at, COALESCE(d.due_at, d.created_at + interval '30 days'), d.completed_at, GREATEST( ceil(extract(epoch FROM (COALESCE(d.due_at, d.created_at + interval '30 days') - now())) / 86400)::integer, 0 ) FROM public.account_deletion_requests a CROSS JOIN LATERAL unnest(a.dsar_request_ids) AS pedido(dsar_id) JOIN public.data_subject_requests d ON d.id = pedido.dsar_id LEFT JOIN public.organizations o ON o.id = d.organization_id WHERE a.user_id = _u …",
+    "raises": [
+     "sem sessao"
+    ],
+    "tables": [
+     "LATERAL",
+     "account_deletion_requests",
+     "data_subject_requests",
+     "organizations"
+    ]
+   },
+   "enfileirar_evento_execucao": {
+    "args": "_organization_id uuid, _event text, _payload jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_count integer := 0; wh record; BEGIN IF _organization_id IS NULL OR _event IS NULL THEN RETURN 0; END IF; FOR wh IN SELECT id, user_id FROM public.webhooks WHERE organization_id = _organization_id AND active = true AND _event = ANY(events) LOOP INSERT INTO public.webhook_deliveries (user_id, organization_id, webhook_id, event, payload, status, next_retry_at) VALUES (wh.user_id, _organization_id, wh.id, _event, _payload, 'pending', now()); v_count := v_count + 1; END LOOP; RETURN v_count; END",
+    "raises": [],
+    "tables": [
+     "webhook_deliveries",
+     "webhooks"
+    ]
+   },
+   "trg_scrape_job_webhook": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.status IS NOT DISTINCT FROM OLD.status THEN RETURN NEW; END IF; IF NEW.status NOT IN ('completed', 'failed') THEN RETURN NEW; END IF; PERFORM public.enfileirar_evento_execucao( NEW.organization_id, 'scrape_jobs.' || NEW.status, jsonb_build_object( 'event', 'scrape_jobs.' || NEW.status, 'timestamp', now(), 'data', jsonb_build_object( 'id', NEW.id, 'name', NEW.name, 'status', NEW.status, 'source', NEW.source, 'results_count', NEW.results_count, 'error_message', NEW.error_message, 'started_at', NEW.started_at, 'completed_at', NEW.completed_at ) ) ); RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "trg_workflow_run_webhook": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.status IS NOT DISTINCT FROM OLD.status THEN RETURN NEW; END IF; IF NEW.status NOT IN ('completed', 'failed') THEN RETURN NEW; END IF; PERFORM public.enfileirar_evento_execucao( NEW.organization_id, 'workflows.' || NEW.status, jsonb_build_object( 'event', 'workflows.' || NEW.status, 'timestamp', now(), 'data', jsonb_build_object( 'id', NEW.id, 'workflow_id', NEW.workflow_id, 'status', NEW.status, 'error_message', NEW.error_message, 'started_at', NEW.started_at, 'completed_at', NEW.completed_at ) ) ); RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "mascarar_contato_lusha": {
+    "args": "_valor text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT CASE WHEN _valor IS NULL OR _valor = '' THEN NULL WHEN position('@' in _valor) > 1 THEN left(_valor, 1) || repeat('*', greatest(position('@' in _valor) - 2, 1)) || substring(_valor from position('@' in _valor)) ELSE repeat('*', greatest(length(_valor) - 4, 0)) || right(_valor, 4) END",
+    "raises": [],
+    "tables": [
+     "position"
+    ]
+   },
+   "auditar_contato_lusha": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_old jsonb; v_new jsonb; v_acao public.audit_action; v_campos jsonb; v_record_id uuid; v_org_id uuid; BEGIN IF TG_OP = 'DELETE' THEN v_old := to_jsonb(OLD) - 'raw_lusha_payload' - 'raw_leadcontact_email' - 'raw_leadcontact_phone'; v_acao := 'delete'; v_record_id := OLD.id; v_org_id := OLD.organization_id; ELSE v_record_id := NEW.id; v_org_id := NEW.organization_id; v_new := to_jsonb(NEW) - 'raw_lusha_payload' - 'raw_leadcontact_email' - 'raw_leadcontact_phone'; v_new := v_new || jsonb_build_object( 'email', public.mascarar_contato_lusha(NEW.email), 'phone_raw', public.mascarar_contato_lusha(NEW.phone_raw), 'phone_formatted', public.mascarar_contato_lusha(NEW.phone_formatted) ); v_ac …",
+    "raises": [],
+    "tables": [
+     "audit_logs",
+     "jsonb_object_keys",
+     "v_campos"
+    ]
+   },
+   "calcular_taxa_enriquecimento": {
+    "args": "p_sessao uuid",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT CASE WHEN coalesce(total_found, 0) <= 0 THEN NULL ELSE least(100, round( 100.0 * ( SELECT count(*) FROM public.lusha_contacts c WHERE c.session_id = s.id AND c.enrichment_status = 'enriched' ) / total_found, 2 )) END FROM public.lusha_search_sessions s WHERE s.id = p_sessao;",
+    "raises": [],
+    "tables": [
+     "lusha_contacts",
+     "lusha_search_sessions"
+    ]
+   },
+   "atualiza_taxa_da_sessao_lusha": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_sessao uuid := coalesce(NEW.id, OLD.id); v_taxa numeric; BEGIN v_taxa := public.calcular_taxa_enriquecimento(v_sessao); UPDATE public.lusha_search_sessions SET enrichment_rate = v_taxa WHERE id = v_sessao AND enrichment_rate IS DISTINCT FROM v_taxa; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "lusha_search_sessions",
+     "v_taxa"
+    ]
+   },
+   "atualiza_taxa_da_sessao_do_contato": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_sessao uuid := coalesce(NEW.session_id, OLD.session_id); v_taxa numeric; BEGIN IF v_sessao IS NULL THEN RETURN NULL; END IF; v_taxa := public.calcular_taxa_enriquecimento(v_sessao); UPDATE public.lusha_search_sessions SET enrichment_rate = v_taxa WHERE id = v_sessao AND enrichment_rate IS DISTINCT FROM v_taxa; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "lusha_search_sessions",
+     "v_taxa"
     ]
    },
    "atuar_como": {
@@ -25543,6 +25735,13 @@
    "supabase/migrations/20261204200000_ip_acesso_status.sql",
    "supabase/migrations/20261204203000_ip_por_usuario.sql",
    "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+   "supabase/migrations/20261205170000_leitor_erros_cliente.sql",
+   "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql",
+   "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+   "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql",
+   "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql",
+   "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+   "supabase/migrations/20261205210000_origem_query_no_coletor.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -34159,6 +34358,126 @@
     "objkind": "function",
     "roles": "anon, authenticated",
     "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "read_client_error_summary",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "read_client_error_summary",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "read_client_error_summary",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "my_deletion_dsar_status",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "my_deletion_dsar_status",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "my_deletion_dsar_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enfileirar_evento_execucao",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enfileirar_evento_execucao",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_scrape_job_webhook",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_workflow_run_webhook",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "auditar_contato_lusha",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_contato_lusha",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "calcular_taxa_enriquecimento",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "atualiza_taxa_da_sessao_lusha",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "atualiza_taxa_da_sessao_do_contato",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql"
    }
   ],
   "raises": [
@@ -35221,6 +35540,21 @@
     "function": "prune_circuit_breaker_snapshots",
     "msg": "retencao invalida: % (minimo 1 dia)",
     "src": "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql"
+   },
+   {
+    "function": "read_client_error_summary",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql"
+   },
+   {
+    "function": "read_client_error_summary",
+    "msg": "apenas admin da organizacao pode ler os erros do cliente",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql"
+   },
+   {
+    "function": "my_deletion_dsar_status",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql"
    }
   ],
   "seed": [],
@@ -35265,7 +35599,9 @@
    "column:incidents.is_public": "Divulgar este incidente na pagina publica /status. Default false: incidente e ",
    "table:org_function_rate_limits": "Etapa 232: contador de requisicoes por (funcao, escopo, hora) das edge functions pagas. Escrito e lido so pela service_role.",
    "table:health_checks": "Historico de health check do sistema. Escrita: edge function health (service_role). Leitura: apenas usuario autenticado — o papel anon perdeu SELECT na etapa 285 (issue #402); a pagina publica /status usa get_public_status()/get_public_uptime().",
-   "table:client_error_reports": "Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role."
+   "table:client_error_reports": "Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role.",
+   "column:lusha_search_sessions.enrichment_rate": "Percentual de contatos da sessao com enrichment_status = enriched. Mantido por trigger (trg_lss_calcula_taxa / trg_lc_calcula_taxa).",
+   "column:client_error_reports.origem": "error | unhandledrejection | react (tela) | query (leitura de dados via React Query)"
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -35415,6 +35751,7 @@
      "pii_scan",
      "purge_dead_letter",
      "read_audit_logs_safe",
+     "read_client_error_summary",
      "replay_dead_letter",
      "replay_dead_letter_batch",
      "reset_circuit_breaker",
@@ -35425,7 +35762,7 @@
      "sla_recommendations",
      "source_quality_report"
     ],
-    "deps_count": 136
+    "deps_count": 138
    },
    {
     "path": "",
@@ -35578,7 +35915,9 @@
     "errors": [
      "AI API error: ${aiResponse.status}"
     ],
-    "side_effects": [],
+    "side_effects": [
+     "enqueue("
+    ],
     "webhook_events": [],
     "idempotency": false
    },
@@ -36081,6 +36420,7 @@
      "notifications",
      "org_proxies",
      "organization_members",
+     "profiles",
      "scrape_jobs",
      "scrape_results"
     ],
@@ -36342,7 +36682,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "lusha_contacts",
      "organization_members"
@@ -36350,6 +36690,7 @@
     "env": [
      "LUSHA_API_KEY",
      "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
@@ -36395,7 +36736,8 @@
      "audit_logs",
      "lusha_contacts",
      "lusha_search_sessions",
-     "notifications"
+     "notifications",
+     "profiles"
     ],
     "env": [
      "EXTERNAL_VAULT_ANON_KEY",
@@ -37255,6 +37597,7 @@
      "automation_steps",
      "companies",
      "ipc_config",
+     "notifications",
      "organization_members",
      "scrape_jobs",
      "scrape_results",
@@ -37274,7 +37617,8 @@
      "Step sem organizacao"
     ],
     "side_effects": [
-     "notify"
+     "notify",
+     "notifyError"
     ],
     "webhook_events": [],
     "idempotency": true
@@ -37707,7 +38051,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 326,
+  "components_count": 328,
   "hooks": [
    {
     "name": "useContacts",
@@ -37743,6 +38087,10 @@
    },
    {
     "name": "useAccountDeletion",
+    "file": "src/hooks/useAccountDeletion.ts"
+   },
+   {
+    "name": "useDeletionDsarStatus",
     "file": "src/hooks/useAccountDeletion.ts"
    },
    {
@@ -37968,6 +38316,10 @@
    {
     "name": "useEnvProfiles",
     "file": "src/hooks/useEnvProfiles.ts"
+   },
+   {
+    "name": "useErrosCliente",
+    "file": "src/hooks/useErrosCliente.ts"
    },
    {
     "name": "useFeatureFlags",
@@ -38446,7 +38798,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 366,
+   "lines": 367,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -38506,7 +38858,7 @@
   {
    "module": "e2e",
    "files": 20,
-   "lines": 2385,
+   "lines": 2387,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -38728,7 +39080,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 408,
+   "lines": 416,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -38780,8 +39132,8 @@
   },
   {
    "module": "src/components",
-   "files": 326,
-   "lines": 56336,
+   "files": 328,
+   "lines": 56448,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -38825,7 +39177,6 @@
     "workflows"
    ],
    "exports": [
-    "MFAEnroll.tsx: MFAEnroll",
     "MFAVerify.tsx: MFAVerify",
     "WorkflowEditor.tsx: StepType, WorkflowStep, WorkflowEditorProps, WorkflowEditor",
     "AIAgentView.tsx: AIAgentView",
@@ -38864,15 +39215,16 @@
     "KeyboardShortcutsDialog.tsx: KeyboardShortcutsDialog",
     "LushaIntelligenceView.tsx: LushaIntelligenceView",
     "LuxImage.tsx: LuxImage",
-    "NotificationsPanel.tsx: NotificationsPanel"
+    "NotificationsPanel.tsx: NotificationsPanel",
+    "OnboardingTour.tsx: OnboardingTour"
    ],
    "docs": [
+    "ai-stream.ts: Separado do componente: exportar funcao em arquivo .tsx quebra o fast refresh.",
     "historyUtils.ts: Utilitários puros para o histórico do Oráculo. Extraídos do componente para viabilizar testes unitários determinísticos.",
     "types.ts: Tipos compartilhados do módulo Lusha Intelligence. Extraídos de LushaIntelligenceView.tsx na Rodada #30 (refactor safety).",
     "MultiQueueResilienceCard.tsx: MultiQueueResilienceCard — Panorama unificado das duas filas (scrape/web). Read-only: usa snapshots existentes + advisories + web_scrape_queue direta.",
     "cronFreshness.ts: Frescor dos agendamentos do pg_cron. O painel já mostra `last_status`, mas \"succeeded\" de cinco dias atrás é indistinguível de \"ok\": um job que parou de rodar (cron.deschedule acidental, worker morto, migração que não recriou o schedule) mantém `succeeded` na última linha para sempre. A morte só apa …",
-    "slaHistoryChartData.ts: Transformação pura dos registros de histórico de SLA em séries de gráfico. Extraída do componente para permitir teste unitário determinístico do carry-forward (manter o último valor conhecido de cada fila em cada ponto).",
-    "slaRiskAnalysis.ts: Análise pura de risco de SLA. Um SLA padrão configurado **abaixo** do p95 observado significa que, por definição, mais de 5% dos itens da fila estouram o prazo — é um alvo inatingível, não uma meta ambiciosa. Isolamos a regra aqui para permitir teste determinístico e reuso fora do componente."
+    "slaHistoryChartData.ts: Transformação pura dos registros de histórico de SLA em séries de gráfico. Extraída do componente para permitir teste unitário determinístico do carry-forward (manter o último valor conhecido de cada fila em cada ponto)."
    ],
    "deps": [
     "@dnd-kit/core",
@@ -38910,8 +39262,6 @@
     "src/test"
    ],
    "file_list": [
-    "src/components/NavLink.tsx",
-    "src/components/auth/MFAEnroll.tsx",
     "src/components/auth/MFAVerify.tsx",
     "src/components/automation/WorkflowEditor.tsx",
     "src/components/lux/AIAgentView.tsx",
@@ -38975,9 +39325,11 @@
     "src/components/lux/UnsavedChangesDialog.tsx",
     "src/components/lux/ViewSkeleton.tsx",
     "src/components/lux/WorkflowsView.tsx",
+    "src/components/lux/ai-stream.ts",
     "src/components/lux/company-filters-utils.ts",
     "src/components/lux/motion-variants.ts",
     "src/components/lux/view-skeleton-map.tsx",
+    "src/components/lux/__tests__/AIAgentView.stream.test.ts",
     "src/components/lux/__tests__/AutomationsList.test.tsx",
     "src/components/lux/__tests__/CampaignsView.test.tsx",
     "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
@@ -39033,8 +39385,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 130,
-   "lines": 15479,
+   "files": 132,
+   "lines": 15650,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -39113,7 +39465,7 @@
     "unsaved-changes-context.ts: UnsavedChangesContextType, UnsavedChangesContext, useUnsavedChanges",
     "use-mobile.tsx: useIsMobile",
     "use-toast.ts: reducer",
-    "useAccountDeletion.ts: DELETION_CONFIRMATION_PHRASE, AccountDeletionStatus, AccountDeletionRequest, parseAccountDeletionRequest, useAccountDeletion",
+    "useAccountDeletion.ts: DELETION_CONFIRMATION_PHRASE, AccountDeletionStatus, AccountDeletionRequest, parseAccountDeletionRequest, useAccountDeletion, DeletionDsarStatus",
     "useActiveSessions.ts: ActiveSession, useActiveSessions, describeUserAgent",
     "useApiKeys.ts: ApiKey, useApiKeys",
     "useApiLatency.ts: ApiLatencyStat, LatencySeverity, LATENCY_THRESHOLDS, latencySeverity, useApiLatency, ApiLatencyTrendPoint",
@@ -39215,6 +39567,7 @@
     "src/hooks/useEmailSyncLog.ts",
     "src/hooks/useEmailTemplates.ts",
     "src/hooks/useEnvProfiles.ts",
+    "src/hooks/useErrosCliente.ts",
     "src/hooks/useFeatureFlags.ts",
     "src/hooks/useFocusMode.ts",
     "src/hooks/useICPConfig.ts",
@@ -39253,14 +39606,13 @@
     "src/hooks/useReaperHistory.ts",
     "src/hooks/useRecentViews.ts",
     "src/hooks/useResilienceComparison.ts",
-    "src/hooks/useResilienceSimulator.ts",
-    "src/hooks/useRolePermissions.ts"
+    "src/hooks/useResilienceSimulator.ts"
    ]
   },
   {
    "module": "src/integrations",
    "files": 17,
-   "lines": 9717,
+   "lines": 9764,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -39318,7 +39670,7 @@
   {
    "module": "src/lib",
    "files": 77,
-   "lines": 7680,
+   "lines": 7692,
    "tables": [
     "campaigns",
     "companies",
@@ -39478,7 +39830,7 @@
   {
    "module": "src/pages",
    "files": 13,
-   "lines": 2516,
+   "lines": 2527,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -39583,8 +39935,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 179,
-   "lines": 31552,
+   "files": 181,
+   "lines": 32328,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -39685,6 +40037,7 @@
     "lusha-client.ts: LushaError, makeLushaError, normalizeLushaCookie, LushaTokenInfo, inspectLushaToken, assertLushaSessionToken",
     "lusha-credit-log.ts: LushaCreditUsageRow, LUSHA_REVEAL_ENDPOINT, LUSHA_REVEAL_OPERATION, LUSHA_REVEAL_API_VERSION, LushaRevealUsageInput, toCreditCount",
     "lusha-departments.ts: LUSHA_DEPARTMENTS, DEPARTMENT_MAP, normalizeDepartmentKey, mapDepartment, DepartmentResolution, resolveDepartments",
+    "notification-preferences.ts: NotificationPrefKey, NotificationPrefs, NOTIFICATION_PREFS_DEFAULT, notificacaoPermitida, filtrarPorPreferencia",
     "omkar-gmaps-config.ts: LuxScrapeConfig, OmkarReviewsSort, OmkarTaskInput, OmkarMapResult, normalizeLang, MapOptions",
     "oracle-logger.ts: OracleLoggerInit, LogLevel, LogEntry, OracleLogger",
     "org-credit-budget.ts: OrgCreditBudgetDecision, parseOrgCreditBudgetDecision, OrgCreditBudgetClient, OrgCreditBudgetCheck, checkOrgCreditBudget, budgetRefusalMessage",
@@ -39694,8 +40047,7 @@
     "places-fallback.ts: placeToRow, fetchPlacesResults, checkPlacesApi",
     "qa-run-key.ts: QaRunKeyInput, qaRunKey",
     "retry-classification.ts: isTransientFailure, isRateLimited",
-    "rlsTableRegistry.ts: AppEnv, RlsTableSpec, RLS_TABLES, RLS_TABLES_EXEMPT, ENV_EXEMPT_TABLES",
-    "safe-update.ts: updateContact"
+    "rlsTableRegistry.ts: AppEnv, RlsTableSpec, RLS_TABLES, RLS_TABLES_EXEMPT, ENV_EXEMPT_TABLES"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -39747,6 +40099,7 @@
     "supabase/functions/_shared/lusha-client.ts",
     "supabase/functions/_shared/lusha-credit-log.ts",
     "supabase/functions/_shared/lusha-departments.ts",
+    "supabase/functions/_shared/notification-preferences.ts",
     "supabase/functions/_shared/omkar-gmaps-config.ts",
     "supabase/functions/_shared/oracle-logger.ts",
     "supabase/functions/_shared/org-credit-budget.ts",
@@ -39794,15 +40147,14 @@
     "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
     "supabase/functions/_shared/__tests__/lusha-client.test.ts",
     "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
-    "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
-    "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
-    "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts"
+    "supabase/functions/_shared/__tests__/notification-preferences.test.ts",
+    "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 355,
-   "lines": 28482,
+   "files": 362,
+   "lines": 29007,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -40712,7 +41064,8 @@
      "supabase/functions/pg-net-watchdog/index.ts",
      "supabase/functions/reaper-alerts/index.ts",
      "supabase/functions/sla-alerts/index.ts",
-     "supabase/functions/sla-auto-tune/index.ts"
+     "supabase/functions/sla-auto-tune/index.ts",
+     "supabase/functions/workflow-engine/index.ts"
     ],
     "select": [
      "src/components/lux/NotificationsPanel.tsx",
@@ -40930,6 +41283,7 @@
      "src/hooks/useOrganizations.ts",
      "src/hooks/useSkin.ts",
      "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
+     "supabase/functions/_shared/notification-preferences.ts",
      "supabase/functions/rls-tests/index.ts"
     ],
     "update": [
@@ -41625,6 +41979,7 @@
     "thumbnail_url",
     "updated_at",
     "user_id",
+    "version",
     "website"
    ],
    "company_reviews": [
@@ -41714,6 +42069,7 @@
     "access_token",
     "active",
     "created_at",
+    "deleted_at",
     "display_name",
     "email",
     "expires_at",
@@ -42019,7 +42375,8 @@
     "id",
     "notification_prefs",
     "onboarding_completed",
-    "skin"
+    "skin",
+    "user_id"
    ],
    "qa_ingest_tokens": [
     "created_at",
@@ -42149,6 +42506,7 @@
    "scrape_jobs": [
     "auto_sync",
     "completed_at",
+    "config",
     "created_at",
     "error_message",
     "external_id",
@@ -42265,6 +42623,7 @@
    ],
    "webhooks": [
     "active",
+    "deleted_at",
     "events",
     "id",
     "organization_id",
@@ -42686,6 +43045,7 @@
     "supabase/functions/instagram-worker-health/index.ts",
     "supabase/functions/instagram-worker/index.ts",
     "supabase/functions/lead-score-ai/index.ts",
+    "supabase/functions/lusha-decision-makers/index.ts",
     "supabase/functions/lusha-reveal/index.ts",
     "supabase/functions/lusha-search/index.ts",
     "supabase/functions/mcp-query/index.ts",
@@ -43149,6 +43509,9 @@
    "my_account_deletion_request": [
     "src/hooks/useAccountDeletion.ts"
    ],
+   "my_deletion_dsar_status": [
+    "src/hooks/useAccountDeletion.ts"
+   ],
    "nome": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
@@ -43192,6 +43555,9 @@
    ],
    "read_audit_logs_safe": [
     "src/hooks/useAuditTrail.ts"
+   ],
+   "read_client_error_summary": [
+    "src/hooks/useErrosCliente.ts"
    ],
    "record_campaign_event": [
     "supabase/functions/campaign-dispatch/index.ts",
@@ -43698,7 +44064,12 @@
    "v_lux_enrichment_health",
    "workflow_run_events"
   ],
-  "columns_unknown": []
+  "columns_unknown": [
+   {
+    "table": "profiles",
+    "column": "user_id"
+   }
+  ]
  },
  "rules": {
   "validation_schemas": [
@@ -43866,7 +44237,7 @@
     "file": "supabase/functions/gmaps-proxy/index.ts",
     "name": "ActionSchema",
     "kind": "enum",
-    "body": "[\"list\", \"create\", \"delete\", \"sync-results\", \"export\"]",
+    "body": "[ \"list\", \"create\", \"delete\", \"sync-results\", \"export\", ]",
     "refines": [],
     "chain": []
    },
@@ -44515,6 +44886,11 @@
     "values": "profile | posts | hashtag | comments"
    },
    {
+    "file": "supabase/functions/_shared/notification-preferences.ts",
+    "name": "NotificationPrefKey",
+    "values": "email_notifs | signal_notifs | scrape_notifs | weekly_report"
+   },
+   {
     "file": "supabase/functions/_shared/omkar-gmaps-config.ts",
     "name": "OmkarReviewsSort",
     "values": "newest | most_relevant | highest_rating | lowest_rating"
@@ -44717,10 +45093,6 @@
     "msg": "view sem permissão na fixture"
    },
    {
-    "file": "src/components/auth/MFAEnroll.tsx",
-    "msg": ";\nimport {\n  Shield,\n  Copy,\n  CheckCircle2,\n  AlertCircle,\n  RefreshCw,\n} from "
-   },
-   {
     "file": "src/components/auth/MFAVerify.tsx",
     "msg": ";\nimport { ShieldCheck, AlertCircle, RefreshCw } from "
    },
@@ -44811,6 +45183,10 @@
    {
     "file": "src/components/lux/CompanyDetailModal.tsx",
     "msg": "Erro ao enviar ao CRM"
+   },
+   {
+    "file": "src/components/lux/CompanyDetailModal.tsx",
+    "msg": "Esta empresa foi alterada por outra pessoa enquanto você enriquecia. Reabra o cadastro e tente novamente."
    },
    {
     "file": "src/components/lux/CompanyDetailModal.tsx",
@@ -46305,6 +46681,10 @@
     "text": "* Limite conhecido: a busca livre não cobre mais um PEDAÇO de etiqueta —"
    },
    {
+    "file": "src/components/lux/ai-stream.ts",
+    "text": "deve ser persistido); se o servidor ainda responder JSON puro, cai no"
+   },
+   {
     "file": "src/components/lux/analytics/ScheduledReportsTab.tsx",
     "text": "`active` do registro em edicao: salvar nao pode reativar um relatorio"
    },
@@ -46323,6 +46703,10 @@
    {
     "file": "src/components/lux/companies/companyListFilters.ts",
     "text": "* Limite conhecido: o filtro de cidade compara o trecho antes da primeira"
+   },
+   {
+    "file": "src/components/lux/companies/companyListFilters.ts",
+    "text": "Item 52 (reverificacao 2026-12-05): somente favoritos. `starred` nulo"
    },
    {
     "file": "src/components/lux/deals/LostReasonPromptDialog.tsx",
@@ -47215,6 +47599,10 @@
    {
     "file": "supabase/functions/email-oauth-disconnect/index.ts",
     "text": "Permissão: dono pode remover a sua própria; org accounts exigem admin"
+   },
+   {
+    "file": "supabase/functions/email-poll-replies/index.ts",
+    "text": "Conta na lixeira (deleted_at) nao pode continuar sendo sincronizada."
    },
    {
     "file": "supabase/functions/error-report/index.ts",
@@ -53358,6 +53746,11 @@
     "rule": "default now()"
    },
    {
+    "table": "client_error_reports",
+    "column": "(tabela)",
+    "rule": "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query'))"
+   },
+   {
     "table": "org_leaderboard",
     "column": "activities",
     "rule": "obrigatório"
@@ -54278,24 +54671,6 @@
    }
   ],
   "status_values": [
-   {
-    "file": "src/components/auth/MFAEnroll.tsx",
-    "field": "step",
-    "value": "start",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/auth/MFAEnroll.tsx",
-    "field": "step",
-    "value": "scan",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/auth/MFAEnroll.tsx",
-    "field": "step",
-    "value": "verify",
-    "kind": "compara"
-   },
    {
     "file": "src/components/auth/MFAVerify.tsx",
     "field": "status",
@@ -56069,6 +56444,30 @@
    {
     "file": "src/components/lux/settings/AccountDeletionPanel.tsx",
     "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/settings/AccountDeletionPanel.tsx",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/settings/AccountDeletionPanel.tsx",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/settings/AccountDeletionPanel.tsx",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/settings/AccountDeletionPanel.tsx",
+    "field": "status",
     "value": "cancelled",
     "kind": "compara"
    },
@@ -57785,60 +58184,6 @@
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
     "field": "status",
-    "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/gmaps-proxy/index.ts",
-    "field": "status",
-    "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/gmaps-proxy/index.ts",
-    "field": "status",
-    "value": "running",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/gmaps-proxy/index.ts",
-    "field": "status",
-    "value": "running",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/gmaps-proxy/index.ts",
-    "field": "status",
-    "value": "failed",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/gmaps-proxy/index.ts",
-    "field": "status",
-    "value": "failed",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/gmaps-proxy/index.ts",
-    "field": "status",
-    "value": "completed",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/gmaps-proxy/index.ts",
-    "field": "status",
-    "value": "completed",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/gmaps-proxy/index.ts",
-    "field": "status",
-    "value": "completed",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/gmaps-proxy/index.ts",
-    "field": "status",
     "value": "completed",
     "kind": "escreve"
    },
@@ -57847,6 +58192,66 @@
     "field": "type",
     "value": "scrape",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "running",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "running",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
@@ -58079,7 +58484,7 @@
    {
     "file": "supabase/functions/lusha-search/index.ts",
     "field": "type",
-    "value": "system",
+    "value": "signal",
     "kind": "escreve"
    },
    {
@@ -59410,6 +59815,30 @@
    },
    {
     "file": "supabase/functions/workflow-engine/index.ts",
+    "field": "type",
+    "value": "automation",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
+    "field": "type",
+    "value": "job_completed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
+    "field": "type",
+    "value": "automation",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
+    "field": "type",
+    "value": "job_failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
     "field": "status",
     "value": "completed",
     "kind": "compara"
@@ -59801,6 +60230,12 @@
     "body": "if (!taskId || rate <= 0) return false; if (rate >= 1) return true; const seed = hashString(`chaos|${taskId}`); return mulberry32(seed)() < rate;"
    },
    {
+    "file": "supabase/functions/ai-agent/index.ts",
+    "name": "cancel",
+    "params": "motivo",
+    "body": "void leitor.cancel(motivo);"
+   },
+   {
     "file": "supabase/functions/cnpj-enrich/index.ts",
     "name": "calc",
     "params": "base: string, weights: number[]",
@@ -59829,14 +60264,6 @@
    {
     "file": "playwright.config.ts",
     "line": "timeout: 120_000,"
-   },
-   {
-    "file": "src/components/auth/MFAEnroll.tsx",
-    "line": "setTimeout(() => onSuccess?.(), 1500);"
-   },
-   {
-    "file": "src/components/auth/MFAEnroll.tsx",
-    "line": "setTimeout(() => setSecretCopied(false), 2000);"
    },
    {
     "file": "src/components/lux/CompaniesMapView.tsx",
@@ -60345,6 +60772,14 @@
    {
     "file": "supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql",
     "line": "where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql",
+    "line": "COALESCE(d.due_at, d.created_at + interval '30 days'),"
+   },
+   {
+    "file": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql",
+    "line": "ceil(extract(epoch FROM (COALESCE(d.due_at, d.created_at + interval '30 days') - now())) / 86400)::integer,"
    }
   ],
   "percents": [
@@ -61149,6 +61584,26 @@
    {
     "file": "src/components/lux/SafeHTML.test.tsx",
     "name": "should convert newlines to <br />"
+   },
+   {
+    "file": "src/components/lux/__tests__/AIAgentView.stream.test.ts",
+    "name": "lerRespostaEmStream"
+   },
+   {
+    "file": "src/components/lux/__tests__/AIAgentView.stream.test.ts",
+    "name": "usa o evento done como texto final"
+   },
+   {
+    "file": "src/components/lux/__tests__/AIAgentView.stream.test.ts",
+    "name": "monta o texto pelos deltas quando nao ha done"
+   },
+   {
+    "file": "src/components/lux/__tests__/AIAgentView.stream.test.ts",
+    "name": "aceita resposta JSON do formato antigo"
+   },
+   {
+    "file": "src/components/lux/__tests__/AIAgentView.stream.test.ts",
+    "name": "ignora evento malformado sem quebrar"
    },
    {
     "file": "src/components/lux/__tests__/AutomationsList.test.tsx",
@@ -62041,6 +62496,22 @@
    {
     "file": "src/components/lux/__tests__/company-filters-utils.test.ts",
     "name": "a cor do texto distingue os quatro niveis"
+   },
+   {
+    "file": "src/components/lux/__tests__/companyListFilters.favoritos.test.ts",
+    "name": "filtro de favoritos (item 52)"
+   },
+   {
+    "file": "src/components/lux/__tests__/companyListFilters.favoritos.test.ts",
+    "name": "sem a opcao marcada nao filtra por favorito"
+   },
+   {
+    "file": "src/components/lux/__tests__/companyListFilters.favoritos.test.ts",
+    "name": "marcada, exige starred = true"
+   },
+   {
+    "file": "src/components/lux/__tests__/companyListFilters.favoritos.test.ts",
+    "name": "estado antigo sem a chave continua valido (nao filtra)"
    },
    {
     "file": "src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts",
@@ -63141,6 +63612,34 @@
    {
     "file": "src/hooks/__tests__/useInstagramResults.test.ts",
     "name": "não consulta quando não há organização ativa"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "useKeyboardShortcuts — layout do teclado"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "Alt+1 navega no macOS, onde Option+1 chega como e.key "
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "Alt+9 chega em settings, a última view da lista"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "Alt+D navega no macOS, onde Option+D chega como e.key "
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "Cmd+B no macOS alterna a barra lateral"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "atalho é ignorado enquanto o usuário digita em um campo"
    },
    {
     "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
@@ -64881,6 +65380,10 @@
    {
     "file": "src/lib/__tests__/reportarErro.test.ts",
     "name": "reportarErro (etapa 291)"
+   },
+   {
+    "file": "src/lib/__tests__/reportarErro.test.ts",
+    "name": "origem de consulta do React Query e aceita e chega no corpo"
    },
    {
     "file": "src/lib/__tests__/reportarErro.test.ts",
@@ -67019,6 +67522,26 @@
     "name": "sem service_role não grava e reporta o motivo"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/notification-preferences.test.ts",
+    "name": "tipo sem preferencia nunca e silenciado (alerta operacional)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/notification-preferences.test.ts",
+    "name": "preferencia desligada bloqueia o tipo correspondente"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/notification-preferences.test.ts",
+    "name": "preferencia ausente herda o padrao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/notification-preferences.test.ts",
+    "name": "filtro mantem quem aceita e remove quem desligou"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/notification-preferences.test.ts",
+    "name": "erro de leitura nao silencia ninguem"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
     "name": "normalizeLang"
    },
@@ -68334,6 +68857,10 @@
     "call": "invoke("
    },
    {
+    "file": "supabase/functions/ai-agent/index.ts",
+    "call": "enqueue("
+   },
+   {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "call": "sendMail"
    },
@@ -68352,6 +68879,10 @@
    {
     "file": "supabase/functions/workflow-engine/index.ts",
     "call": "notify"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
+    "call": "notifyError"
    },
    {
     "file": "supabase/migrations/20260331104943_bad1a93f-0ffb-4464-9289-e3fc1ccfe273.sql",
@@ -69456,16 +69987,6 @@
     "using": "public.is_org_member(organization_id, auth.uid())",
     "check": "",
     "src": "supabase/migrations/20260423104533_19b8cd82-90e8-416b-bb5e-9567539b58ef.sql"
-   },
-   {
-    "name": "Admins view org api_request_logs",
-    "table": "api_request_logs",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260423120419_d02ef035-594f-4c5b-91c8-a1d7606f1e38.sql"
    },
    {
     "name": "Service manage api_request_logs",
@@ -71718,16 +72239,6 @@
     "src": "supabase/migrations/20261125170000_feature_flags_escrita_admin.sql"
    },
    {
-    "name": "Admins view org audit logs",
-    "table": "audit_logs",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql"
-   },
-   {
     "name": "Actor view own orgless audit logs",
     "table": "audit_logs",
     "cmd": "SELECT",
@@ -71976,6 +72487,36 @@
     "using": "false",
     "check": "false",
     "src": "supabase/migrations/20261203210000_anon_sem_escrita_em_public.sql"
+   },
+   {
+    "name": "Admins view audit logs",
+    "table": "audit_logs",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.has_permission(organization_id, auth.uid(), 'audit_logs', 'view')",
+    "check": "",
+    "src": "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql"
+   },
+   {
+    "name": "Admins view org audit logs",
+    "table": "audit_logs",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.has_permission(organization_id, auth.uid(), 'audit_logs', 'view')",
+    "check": "",
+    "src": "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql"
+   },
+   {
+    "name": "Admins view org api_request_logs",
+    "table": "api_request_logs",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.has_permission(organization_id, auth.uid(), 'integrations', 'view')",
+    "check": "",
+    "src": "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql"
    }
   ],
   "db_triggers": [
@@ -73292,6 +73833,42 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql"
+   },
+   {
+    "name": "trg_wh_scrape_jobs",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "scrape_jobs",
+    "function": "trg_scrape_job_webhook",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "name": "trg_wh_workflow_runs",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "workflow_runs",
+    "function": "trg_workflow_run_webhook",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "name": "trg_audit_lusha_contacts",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "lusha_contacts",
+    "function": "auditar_contato_lusha",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql"
+   },
+   {
+    "name": "trg_lc_calcula_taxa",
+    "when": "AFTER INSERT OR UPDATE OF ENRICHMENT_STATUS OR DELETE",
+    "table": "lusha_contacts",
+    "function": "atualiza_taxa_da_sessao_do_contato",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql"
    }
   ],
   "db_functions": {
@@ -77192,6 +77769,150 @@
      "ip_allowlist"
     ]
    },
+   "read_client_error_summary": {
+    "args": "_org_id uuid, _horas integer DEFAULT 168, _limite integer DEFAULT 100",
+    "returns": "TABLE (\n  fingerprint text,\n  origem text,\n  message text,\n  ocorrencias bigint,\n  ultima_em timestamptz,\n  primeira_em timestamptz,\n  orgs_afetadas bigint,\n  usuarios_afetados bigint,\n  ultima_url text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'sem sessao' USING ERRCODE = '42501'; END IF; IF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas admin da organizacao pode ler os erros do cliente' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT COALESCE(r.fingerprint, md5(COALESCE(r.message, ''))) AS fingerprint, COALESCE(r.origem, 'desconhecida')::text AS origem, (array_agg(r.message ORDER BY r.ocorrido_em DESC))[1] AS message, count(*) AS ocorrencias, max(r.ocorrido_em) AS ultima_em, min(r.ocorrido_em) AS primeira_em, count(DISTINCT r.organization_id) AS orgs_afetadas, count(DISTINCT r.actor_id) AS usuarios_afetados, (array_agg(r.url …",
+    "raises": [
+     "sem sessao",
+     "apenas admin da organizacao pode ler os erros do cliente"
+    ],
+    "tables": [
+     "client_error_reports"
+    ]
+   },
+   "my_deletion_dsar_status": {
+    "args": "",
+    "returns": "TABLE (\n  request_id uuid,\n  organization_name text,\n  request_type text,\n  status text,\n  criado_em timestamptz,\n  prazo_em timestamptz,\n  atendido_em timestamptz,\n  dias_restantes integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _uid uuid := auth.uid(); BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'sem sessao' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT d.id, COALESCE(o.name, 'Organizacao')::text AS organization_name, d.request_type::text, d.status::text, d.created_at, COALESCE(d.due_at, d.created_at + interval '30 days'), d.completed_at, GREATEST( ceil(extract(epoch FROM (COALESCE(d.due_at, d.created_at + interval '30 days') - now())) / 86400)::integer, 0 ) FROM public.account_deletion_requests a CROSS JOIN LATERAL unnest(a.dsar_request_ids) AS pedido(dsar_id) JOIN public.data_subject_requests d ON d.id = pedido.dsar_id LEFT JOIN public.organizations o ON o.id = d.organization_id WHERE a.user_id = _u …",
+    "raises": [
+     "sem sessao"
+    ],
+    "tables": [
+     "LATERAL",
+     "account_deletion_requests",
+     "data_subject_requests",
+     "organizations"
+    ]
+   },
+   "enfileirar_evento_execucao": {
+    "args": "_organization_id uuid, _event text, _payload jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_count integer := 0; wh record; BEGIN IF _organization_id IS NULL OR _event IS NULL THEN RETURN 0; END IF; FOR wh IN SELECT id, user_id FROM public.webhooks WHERE organization_id = _organization_id AND active = true AND _event = ANY(events) LOOP INSERT INTO public.webhook_deliveries (user_id, organization_id, webhook_id, event, payload, status, next_retry_at) VALUES (wh.user_id, _organization_id, wh.id, _event, _payload, 'pending', now()); v_count := v_count + 1; END LOOP; RETURN v_count; END",
+    "raises": [],
+    "tables": [
+     "webhook_deliveries",
+     "webhooks"
+    ]
+   },
+   "trg_scrape_job_webhook": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.status IS NOT DISTINCT FROM OLD.status THEN RETURN NEW; END IF; IF NEW.status NOT IN ('completed', 'failed') THEN RETURN NEW; END IF; PERFORM public.enfileirar_evento_execucao( NEW.organization_id, 'scrape_jobs.' || NEW.status, jsonb_build_object( 'event', 'scrape_jobs.' || NEW.status, 'timestamp', now(), 'data', jsonb_build_object( 'id', NEW.id, 'name', NEW.name, 'status', NEW.status, 'source', NEW.source, 'results_count', NEW.results_count, 'error_message', NEW.error_message, 'started_at', NEW.started_at, 'completed_at', NEW.completed_at ) ) ); RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "trg_workflow_run_webhook": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.status IS NOT DISTINCT FROM OLD.status THEN RETURN NEW; END IF; IF NEW.status NOT IN ('completed', 'failed') THEN RETURN NEW; END IF; PERFORM public.enfileirar_evento_execucao( NEW.organization_id, 'workflows.' || NEW.status, jsonb_build_object( 'event', 'workflows.' || NEW.status, 'timestamp', now(), 'data', jsonb_build_object( 'id', NEW.id, 'workflow_id', NEW.workflow_id, 'status', NEW.status, 'error_message', NEW.error_message, 'started_at', NEW.started_at, 'completed_at', NEW.completed_at ) ) ); RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "mascarar_contato_lusha": {
+    "args": "_valor text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT CASE WHEN _valor IS NULL OR _valor = '' THEN NULL WHEN position('@' in _valor) > 1 THEN left(_valor, 1) || repeat('*', greatest(position('@' in _valor) - 2, 1)) || substring(_valor from position('@' in _valor)) ELSE repeat('*', greatest(length(_valor) - 4, 0)) || right(_valor, 4) END",
+    "raises": [],
+    "tables": [
+     "position"
+    ]
+   },
+   "auditar_contato_lusha": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_old jsonb; v_new jsonb; v_acao public.audit_action; v_campos jsonb; v_record_id uuid; v_org_id uuid; BEGIN IF TG_OP = 'DELETE' THEN v_old := to_jsonb(OLD) - 'raw_lusha_payload' - 'raw_leadcontact_email' - 'raw_leadcontact_phone'; v_acao := 'delete'; v_record_id := OLD.id; v_org_id := OLD.organization_id; ELSE v_record_id := NEW.id; v_org_id := NEW.organization_id; v_new := to_jsonb(NEW) - 'raw_lusha_payload' - 'raw_leadcontact_email' - 'raw_leadcontact_phone'; v_new := v_new || jsonb_build_object( 'email', public.mascarar_contato_lusha(NEW.email), 'phone_raw', public.mascarar_contato_lusha(NEW.phone_raw), 'phone_formatted', public.mascarar_contato_lusha(NEW.phone_formatted) ); v_ac …",
+    "raises": [],
+    "tables": [
+     "audit_logs",
+     "jsonb_object_keys",
+     "v_campos"
+    ]
+   },
+   "calcular_taxa_enriquecimento": {
+    "args": "p_sessao uuid",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT CASE WHEN coalesce(total_found, 0) <= 0 THEN NULL ELSE least(100, round( 100.0 * ( SELECT count(*) FROM public.lusha_contacts c WHERE c.session_id = s.id AND c.enrichment_status = 'enriched' ) / total_found, 2 )) END FROM public.lusha_search_sessions s WHERE s.id = p_sessao;",
+    "raises": [],
+    "tables": [
+     "lusha_contacts",
+     "lusha_search_sessions"
+    ]
+   },
+   "atualiza_taxa_da_sessao_lusha": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_sessao uuid := coalesce(NEW.id, OLD.id); v_taxa numeric; BEGIN v_taxa := public.calcular_taxa_enriquecimento(v_sessao); UPDATE public.lusha_search_sessions SET enrichment_rate = v_taxa WHERE id = v_sessao AND enrichment_rate IS DISTINCT FROM v_taxa; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "lusha_search_sessions",
+     "v_taxa"
+    ]
+   },
+   "atualiza_taxa_da_sessao_do_contato": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_sessao uuid := coalesce(NEW.session_id, OLD.session_id); v_taxa numeric; BEGIN IF v_sessao IS NULL THEN RETURN NULL; END IF; v_taxa := public.calcular_taxa_enriquecimento(v_sessao); UPDATE public.lusha_search_sessions SET enrichment_rate = v_taxa WHERE id = v_sessao AND enrichment_rate IS DISTINCT FROM v_taxa; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "lusha_search_sessions",
+     "v_taxa"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -78354,6 +79075,21 @@
     "function": "prune_circuit_breaker_snapshots",
     "msg": "retencao invalida: % (minimo 1 dia)",
     "src": "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql"
+   },
+   {
+    "function": "read_client_error_summary",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql"
+   },
+   {
+    "function": "read_client_error_summary",
+    "msg": "apenas admin da organizacao pode ler os erros do cliente",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql"
+   },
+   {
+    "function": "my_deletion_dsar_status",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql"
    }
   ],
   "db_generated": [],
@@ -79252,120 +79988,6 @@
     }
    ],
    "usage": {
-    "step": {
-     "start": [
-      "compara:src/components/auth/MFAEnroll.tsx"
-     ],
-     "scan": [
-      "compara:src/components/auth/MFAEnroll.tsx"
-     ],
-     "verify": [
-      "compara:src/components/auth/MFAEnroll.tsx"
-     ],
-     "object": [
-      "compara:src/lib/campaigns.ts"
-     ],
-     "email_intro": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "follow_up_1": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "linkedin_connect": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "follow_up_2": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "call": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "email_reengagement": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "follow_up": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "number": [
-      "compara:supabase/functions/campaign-dispatch/index.ts"
-     ],
-     "enrich_email": [
-      "escreve:supabase/functions/oracle-enrich-contact/index.ts"
-     ],
-     "enrich_phone": [
-      "escreve:supabase/functions/oracle-enrich-contact/index.ts"
-     ],
-     "cb_check": [
-      "escreve:supabase/functions/oracle-enrich-contact/index.ts",
-      "escreve:supabase/functions/oracle-push-bitrix/index.ts",
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "cookie_preflight": [
-      "escreve:supabase/functions/oracle-enrich-contact/index.ts",
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "org_check": [
-      "escreve:supabase/functions/oracle-enrich-contact/index.ts",
-      "escreve:supabase/functions/oracle-push-bitrix/index.ts",
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "lock_contacts": [
-      "escreve:supabase/functions/oracle-enrich-contact/index.ts"
-     ],
-     "batch_done": [
-      "escreve:supabase/functions/oracle-enrich-contact/index.ts",
-      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
-     ],
-     "config": [
-      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
-     ],
-     "rate_limit": [
-      "escreve:supabase/functions/oracle-push-bitrix/index.ts",
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "lock": [
-      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
-     ],
-     "stage_verificando": [
-      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
-     ],
-     "dup_found": [
-      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
-     ],
-     "contact_created": [
-      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
-     ],
-     "push_failed": [
-      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
-     ],
-     "dept_resolve": [
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "idempotent_hit": [
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "session_create": [
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "company_search": [
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "dept_search": [
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "dept_fallback_apollo": [
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "dedup_leads": [
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "insert_contacts": [
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "search_done": [
-      "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ]
-    },
     "status": {
      "verified": [
       "compara:src/components/auth/MFAVerify.tsx",
@@ -79943,6 +80565,7 @@
      "signal": [
       "escreve:src/hooks/useCompanyDetails.ts",
       "escreve:src/lib/demoData.ts",
+      "escreve:supabase/functions/lusha-search/index.ts",
       "escreve:supabase/functions/org-violation-alerts/index.ts"
      ],
      "discovery": [
@@ -79964,7 +80587,6 @@
      "system": [
       "escreve:src/lib/demoData.ts",
       "escreve:supabase/functions/dlq-alerts/index.ts",
-      "escreve:supabase/functions/lusha-search/index.ts",
       "escreve:supabase/functions/pg-net-watchdog/index.ts",
       "escreve:supabase/functions/reaper-alerts/index.ts",
       "escreve:supabase/functions/sla-alerts/index.ts",
@@ -80005,7 +80627,8 @@
       "escreve:supabase/functions/workflow-engine/index.ts"
      ],
      "job_failed": [
-      "escreve:src/pages/Monitoring.tsx"
+      "escreve:src/pages/Monitoring.tsx",
+      "escreve:supabase/functions/workflow-engine/index.ts"
      ],
      "image": [
       "escreve:supabase/functions/_shared/apify-fixtures.ts"
@@ -80032,6 +80655,9 @@
      ],
      "json_object": [
       "escreve:supabase/functions/web-scrape-extract/index.ts"
+     ],
+     "automation": [
+      "escreve:supabase/functions/workflow-engine/index.ts"
      ]
     },
     "role": {
@@ -80206,6 +80832,111 @@
       "escreve:src/integrations/supabase/types.ts"
      ]
     },
+    "step": {
+     "object": [
+      "compara:src/lib/campaigns.ts"
+     ],
+     "email_intro": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "follow_up_1": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "linkedin_connect": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "follow_up_2": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "call": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "email_reengagement": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "follow_up": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "number": [
+      "compara:supabase/functions/campaign-dispatch/index.ts"
+     ],
+     "enrich_email": [
+      "escreve:supabase/functions/oracle-enrich-contact/index.ts"
+     ],
+     "enrich_phone": [
+      "escreve:supabase/functions/oracle-enrich-contact/index.ts"
+     ],
+     "cb_check": [
+      "escreve:supabase/functions/oracle-enrich-contact/index.ts",
+      "escreve:supabase/functions/oracle-push-bitrix/index.ts",
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "cookie_preflight": [
+      "escreve:supabase/functions/oracle-enrich-contact/index.ts",
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "org_check": [
+      "escreve:supabase/functions/oracle-enrich-contact/index.ts",
+      "escreve:supabase/functions/oracle-push-bitrix/index.ts",
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "lock_contacts": [
+      "escreve:supabase/functions/oracle-enrich-contact/index.ts"
+     ],
+     "batch_done": [
+      "escreve:supabase/functions/oracle-enrich-contact/index.ts",
+      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
+     ],
+     "config": [
+      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
+     ],
+     "rate_limit": [
+      "escreve:supabase/functions/oracle-push-bitrix/index.ts",
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "lock": [
+      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
+     ],
+     "stage_verificando": [
+      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
+     ],
+     "dup_found": [
+      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
+     ],
+     "contact_created": [
+      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
+     ],
+     "push_failed": [
+      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
+     ],
+     "dept_resolve": [
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "idempotent_hit": [
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "session_create": [
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "company_search": [
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "dept_search": [
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "dept_fallback_apollo": [
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "dedup_leads": [
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "insert_contacts": [
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ],
+     "search_done": [
+      "escreve:supabase/functions/oracle-search-decisors/index.ts"
+     ]
+    },
     "tipo": {
      "wait": [
       "compara:src/lib/campaigns.ts"
@@ -80310,6 +81041,7 @@
   "policy_fns": [
    "default_org_for_current_user",
    "has_org_role",
+   "has_permission",
    "has_role",
    "is_org_member"
   ],
@@ -80429,8 +81161,8 @@
    "api_request_logs": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
-     "service_role: true"
+     "service_role: true",
+     "public: organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.has_permission"
     ],
     "INSERT": [
      "service_role: true"
@@ -80476,8 +81208,9 @@
     "rls": "enabled",
     "SELECT": [
      "service_role: true",
-     "authenticated: organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
-     "authenticated: organization_id IS NULL AND actor_id = auth.uid()"
+     "authenticated: organization_id IS NULL AND actor_id = auth.uid()",
+     "public: organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.has_permission",
+     "public: organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.has_permission"
     ],
     "INSERT": [
      "service_role: true"
@@ -82299,6 +83032,7 @@
    "supabase/functions/instagram-worker-health/index.ts",
    "supabase/functions/instagram-worker/index.ts",
    "supabase/functions/lead-score-ai/index.ts",
+   "supabase/functions/lusha-decision-makers/index.ts",
    "supabase/functions/lusha-reveal/index.ts",
    "supabase/functions/lusha-search/index.ts",
    "supabase/functions/mcp-query/index.ts",
@@ -82509,7 +83243,10 @@
    "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
    "supabase/migrations/20261204200000_ip_acesso_status.sql",
    "supabase/migrations/20261204203000_ip_por_usuario.sql",
-   "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+   "supabase/migrations/20261205170000_leitor_erros_cliente.sql",
+   "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+   "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -82529,7 +83266,10 @@
    "apply_sla_recommendation",
    "archive_cron_http_results",
    "assert_service_or_admin",
+   "atualiza_taxa_da_sessao_do_contato",
+   "atualiza_taxa_da_sessao_lusha",
    "audit_log_facets",
+   "auditar_contato_lusha",
    "authenticate_api_key",
    "auto_tune_queue_slas",
    "campaign_ab_stats",
@@ -82583,6 +83323,7 @@
    "dlq_top_reasons",
    "dsar_sla_alerts",
    "duplicate_email_template",
+   "enfileirar_evento_execucao",
    "enqueue_scrape_task",
    "enqueue_webhook_event",
    "erase_subject_data",
@@ -82639,6 +83380,7 @@
    "log_queue_sla_change",
    "mark_email_template_used",
    "my_account_deletion_request",
+   "my_deletion_dsar_status",
    "notify_on_enrichment",
    "notify_on_workflow_complete",
    "org_credit_budget_status",
@@ -82674,6 +83416,7 @@
    "purge_dead_letter",
    "purge_soft_deleted",
    "read_audit_logs_safe",
+   "read_client_error_summary",
    "reap_stuck_campaign_messages",
    "reap_stuck_queue_tasks",
    "record_campaign_event",
@@ -82712,6 +83455,8 @@
    "system_recovery_health",
    "touch_api_key",
    "touch_last_known_ip",
+   "trg_scrape_job_webhook",
+   "trg_workflow_run_webhook",
    "validate_deal_stage_transition",
    "verificar_crons_parados",
    "verify_api_key",
@@ -91230,6 +91975,126 @@
     "objkind": "function",
     "roles": "anon, authenticated",
     "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "read_client_error_summary",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "read_client_error_summary",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "read_client_error_summary",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261205170000_leitor_erros_cliente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "my_deletion_dsar_status",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "my_deletion_dsar_status",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "my_deletion_dsar_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enfileirar_evento_execucao",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enfileirar_evento_execucao",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_scrape_job_webhook",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_workflow_run_webhook",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "auditar_contato_lusha",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_contato_lusha",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "calcular_taxa_enriquecimento",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "atualiza_taxa_da_sessao_lusha",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "atualiza_taxa_da_sessao_do_contato",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql"
    }
   ],
   "guards": [
@@ -92119,23 +92984,171 @@
   "issues": [
    {
     "kind": "status",
-    "msg": "valor `start` para `step` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/components/auth/MFAEnroll.tsx"
+     "compara:src/components/auth/MFAVerify.tsx",
+     "compara:src/components/lux/settings/MFASetup.tsx",
+     "compara:src/hooks/useMFA.ts",
+     "compara:src/lib/mfa-policy.ts"
     ]
    },
    {
     "kind": "status",
-    "msg": "valor `scan` para `step` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/components/auth/MFAEnroll.tsx"
+     "compara:src/components/lux/LushaIntelligenceView.tsx"
     ]
    },
    {
     "kind": "status",
-    "msg": "valor `verify` para `step` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/components/auth/MFAEnroll.tsx"
+     "compara:src/components/lux/LushaIntelligenceView.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/lux/StakeholderFinderView.tsx",
+     "compara:supabase/functions/oracle-enrich-contact/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `string` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `expiring_soon` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `crit` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/lux/monitoring/SlaCompliancePanel.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `already_completed` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useDsar.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `accepting` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/AcceptInvite.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `masked` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/_shared/lusha-client.ts",
+     "escreve:supabase/functions/_shared/lusha-client.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `processed` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/export-scrape-job/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `unprocessed` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/export-scrape-job/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `error_other` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/oracle-enrich-contact/index.ts",
+     "escreve:supabase/functions/oracle-enrich-contact/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `error_bitrix` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/oracle-push-bitrix/index.ts",
+     "escreve:supabase/functions/oracle-push-bitrix/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `blocked` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/webhook-dispatcher/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `circuit_open` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/webhook-dispatcher/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `preflight` para `phase` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/oracle-cookies-preflight/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `error_bitrix` para `enrichment_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/lux/lusha/OracleV2Panel.tsx",
+     "escreve:supabase/functions/oracle-push-bitrix/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `error_other` para `enrichment_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/oracle-enrich-contact/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `startActorRun` para `stage` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/_shared/apify-gateway.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `getDatasetItems` para `stage` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/_shared/apify-gateway.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `needs_review` para `delivery_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `string` para `state` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/email-oauth-callback/index.ts"
     ]
    },
    {
@@ -92349,175 +93362,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/auth/MFAVerify.tsx",
-     "compara:src/components/lux/settings/MFASetup.tsx",
-     "compara:src/hooks/useMFA.ts",
-     "compara:src/lib/mfa-policy.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/lux/LushaIntelligenceView.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/lux/LushaIntelligenceView.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/lux/StakeholderFinderView.tsx",
-     "compara:supabase/functions/oracle-enrich-contact/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `string` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `expiring_soon` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `crit` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/lux/monitoring/SlaCompliancePanel.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `already_completed` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useDsar.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `accepting` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/AcceptInvite.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `masked` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/_shared/lusha-client.ts",
-     "escreve:supabase/functions/_shared/lusha-client.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `processed` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/export-scrape-job/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `unprocessed` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/export-scrape-job/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `error_other` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/oracle-enrich-contact/index.ts",
-     "escreve:supabase/functions/oracle-enrich-contact/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `error_bitrix` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/oracle-push-bitrix/index.ts",
-     "escreve:supabase/functions/oracle-push-bitrix/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `blocked` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/webhook-dispatcher/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `circuit_open` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/webhook-dispatcher/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `preflight` para `phase` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/oracle-cookies-preflight/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `error_bitrix` para `enrichment_status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/lux/lusha/OracleV2Panel.tsx",
-     "escreve:supabase/functions/oracle-push-bitrix/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `error_other` para `enrichment_status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/oracle-enrich-contact/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `startActorRun` para `stage` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/_shared/apify-gateway.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `getDatasetItems` para `stage` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/_shared/apify-gateway.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `needs_review` para `delivery_status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `string` para `state` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/email-oauth-callback/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `expiring_soon` para `health_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:supabase/functions/lusha-cookie-health/index.ts"
@@ -92544,6 +93388,11 @@
     "where": [
      "escreve:supabase/functions/workflow-engine/index.ts"
     ]
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `user_id` usada no código não existe no schema de `profiles`",
+    "where": []
    },
    {
     "kind": "tabela",
@@ -93181,7 +94030,7 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 84,
+   "lines": 85,
    "exports": [
     "default defineConfig"
    ],
@@ -93264,7 +94113,7 @@
   },
   "e2e/dlq-web-smoke.spec.ts": {
    "path": "e2e/dlq-web-smoke.spec.ts",
-   "lines": 78,
+   "lines": 80,
    "is_test": true,
    "tables": [
     {
@@ -95317,7 +96166,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 353,
+   "lines": 361,
    "exports": [
     "default App"
    ],
@@ -95443,41 +96292,6 @@
     "varredura de botões sem manipulador (etapa 080)",
     "acusa botão oco e absolve botão com ação, gatilho asChild e link",
     "nenhum <Button> de src/ e um controle morto"
-   ]
-  },
-  "src/components/NavLink.tsx": {
-   "path": "src/components/NavLink.tsx",
-   "lines": 33
-  },
-  "src/components/auth/MFAEnroll.tsx": {
-   "path": "src/components/auth/MFAEnroll.tsx",
-   "lines": 208,
-   "exports": [
-    "function MFAEnroll"
-   ],
-   "errors": [
-    ";\nimport {\n  Shield,\n  Copy,\n  CheckCircle2,\n  AlertCircle,\n  RefreshCw,\n} from "
-   ],
-   "status_values": [
-    {
-     "field": "step",
-     "value": "start",
-     "kind": "compara"
-    },
-    {
-     "field": "step",
-     "value": "scan",
-     "kind": "compara"
-    },
-    {
-     "field": "step",
-     "value": "verify",
-     "kind": "compara"
-    }
-   ],
-   "temporal": [
-    "setTimeout(() => onSuccess?.(), 1500);",
-    "setTimeout(() => setSecretCopied(false), 2000);"
    ]
   },
   "src/components/auth/MFAVerify.tsx": {
@@ -96047,7 +96861,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 593,
+   "lines": 598,
    "exports": [
     "const CompaniesView"
    ],
@@ -96124,7 +96938,7 @@
   },
   "src/components/lux/CompanyDetailModal.tsx": {
    "path": "src/components/lux/CompanyDetailModal.tsx",
-   "lines": 556,
+   "lines": 585,
    "exports": [
     "const CompanyDetailModal"
    ],
@@ -96136,6 +96950,10 @@
     {
      "table": "companies",
      "op": "update"
+    },
+    {
+     "table": "companies",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -96143,7 +96961,8 @@
      "id",
      "open_hours",
      "rating",
-     "review_count"
+     "review_count",
+     "version"
     ]
    },
    "errors": [
@@ -96151,6 +96970,7 @@
     "Enriquecimento indisponível",
     "Erro ao enriquecer",
     "Erro ao enviar ao CRM",
+    "Esta empresa foi alterada por outra pessoa enquanto você enriquecia. Reabra o cadastro e tente novamente.",
     "O CRM recusou o envio. Confira a conexão do HubSpot nas integrações.",
     "Organização não selecionada",
     "Sem e-mail",
@@ -96169,7 +96989,7 @@
   },
   "src/components/lux/CompanyFilters.tsx": {
    "path": "src/components/lux/CompanyFilters.tsx",
-   "lines": 242,
+   "lines": 269,
    "exports": [
     "interface CompanyFiltersState",
     "const CompanyFilters"
@@ -97590,6 +98410,17 @@
     }
    ]
   },
+  "src/components/lux/ai-stream.ts": {
+   "path": "src/components/lux/ai-stream.ts",
+   "lines": 54,
+   "exports": [
+    "function lerRespostaEmStream"
+   ],
+   "rule_comments": [
+    "deve ser persistido); se o servidor ainda responder JSON puro, cai no"
+   ],
+   "doc": "Separado do componente: exportar funcao em arquivo .tsx quebra o fast refresh."
+  },
   "src/components/lux/company-filters-utils.ts": {
    "path": "src/components/lux/company-filters-utils.ts",
    "lines": 133,
@@ -97643,6 +98474,18 @@
    "lines": 47,
    "exports": [
     "function getViewSkeleton"
+   ]
+  },
+  "src/components/lux/__tests__/AIAgentView.stream.test.ts": {
+   "path": "src/components/lux/__tests__/AIAgentView.stream.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "lerRespostaEmStream",
+    "usa o evento done como texto final",
+    "monta o texto pelos deltas quando nao ha done",
+    "aceita resposta JSON do formato antigo",
+    "ignora evento malformado sem quebrar"
    ]
   },
   "src/components/lux/__tests__/AutomationsList.test.tsx": {
@@ -97774,7 +98617,7 @@
   },
   "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx": {
    "path": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
-   "lines": 321,
+   "lines": 322,
    "is_test": true,
    "params": [
     {
@@ -98195,6 +99038,17 @@
     "as variantes de fundo diferem so no contorno, nao no nivel",
     "o brilho so existe nos dois niveis de topo",
     "a cor do texto distingue os quatro niveis"
+   ]
+  },
+  "src/components/lux/__tests__/companyListFilters.favoritos.test.ts": {
+   "path": "src/components/lux/__tests__/companyListFilters.favoritos.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "filtro de favoritos (item 52)",
+    "sem a opcao marcada nao filtra por favorito",
+    "marcada, exige starred = true",
+    "estado antigo sem a chave continua valido (nao filtra)"
    ]
   },
   "src/components/lux/analytics/AnalyticsChartTooltip.tsx": {
@@ -98917,14 +99771,15 @@
   },
   "src/components/lux/companies/companyListFilters.ts": {
    "path": "src/components/lux/companies/companyListFilters.ts",
-   "lines": 113,
+   "lines": 119,
    "exports": [
     "const COLUNA_ORDENACAO",
     "function aplicaFiltrosServidor"
    ],
    "rule_comments": [
     "só no navegador, a página 2 passa a filtrar apenas o que veio na página 2.",
-    "* Limite conhecido: o filtro de cidade compara o trecho antes da primeira"
+    "* Limite conhecido: o filtro de cidade compara o trecho antes da primeira",
+    "Item 52 (reverificacao 2026-12-05): somente favoritos. `starred` nulo"
    ],
    "calc_fns": [
     {
@@ -99141,7 +99996,7 @@
   },
   "src/components/lux/integrations/EmailAccountsPanel.tsx": {
    "path": "src/components/lux/integrations/EmailAccountsPanel.tsx",
-   "lines": 602,
+   "lines": 604,
    "exports": [
     "function EmailAccountsPanel"
    ],
@@ -100418,6 +101273,13 @@
     "Falha ao reprocessar: ${err instanceof Error ? err.message : "
    ]
   },
+  "src/components/lux/monitoring/ErrosClientePanel.tsx": {
+   "path": "src/components/lux/monitoring/ErrosClientePanel.tsx",
+   "lines": 122,
+   "exports": [
+    "function ErrosClientePanel"
+   ]
+  },
   "src/components/lux/monitoring/IncidentsPanel.tsx": {
    "path": "src/components/lux/monitoring/IncidentsPanel.tsx",
    "lines": 248,
@@ -101547,7 +102409,7 @@
   },
   "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
-   "lines": 83,
+   "lines": 85,
    "is_test": true,
    "rule_comments": [
     "montar para viewer/sdr. O portao real e a regra do banco (migration da etapa"
@@ -101826,7 +102688,7 @@
   },
   "src/components/lux/settings/AccountDeletionPanel.tsx": {
    "path": "src/components/lux/settings/AccountDeletionPanel.tsx",
-   "lines": 216,
+   "lines": 246,
    "exports": [
     "function AccountDeletionPanel"
    ],
@@ -101834,6 +102696,26 @@
     {
      "field": "status",
      "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "completed",
      "kind": "compara"
     },
     {
@@ -102626,17 +103508,21 @@
   },
   "src/hooks/useAccountDeletion.ts": {
    "path": "src/hooks/useAccountDeletion.ts",
-   "lines": 153,
+   "lines": 199,
    "exports": [
     "const DELETION_CONFIRMATION_PHRASE",
     "type AccountDeletionStatus",
     "interface AccountDeletionRequest",
     "function parseAccountDeletionRequest",
-    "function useAccountDeletion"
+    "function useAccountDeletion",
+    "interface DeletionDsarStatus",
+    "const DSAR_STATUS_LABEL",
+    "function useDeletionDsarStatus"
    ],
    "rpc": [
     "cancel_account_deletion",
     "my_account_deletion_request",
+    "my_deletion_dsar_status",
     "request_account_deletion"
    ],
    "errors": [
@@ -102659,7 +103545,8 @@
     "apaga nada — inicia o prazo legal de 30 dias e espelha um pedido DSAR de"
    ],
    "hooks": [
-    "useAccountDeletion"
+    "useAccountDeletion",
+    "useDeletionDsarStatus"
    ],
    "calc_fns": [
     {
@@ -104206,6 +105093,23 @@
     "useEnvProfiles"
    ]
   },
+  "src/hooks/useErrosCliente.ts": {
+   "path": "src/hooks/useErrosCliente.ts",
+   "lines": 54,
+   "exports": [
+    "interface ErroClienteResumo",
+    "type PeriodoErros",
+    "function horasDoPeriodo",
+    "function carregarErrosCliente",
+    "function useErrosCliente"
+   ],
+   "rpc": [
+    "read_client_error_summary"
+   ],
+   "hooks": [
+    "useErrosCliente"
+   ]
+  },
   "src/hooks/useFeatureFlags.ts": {
    "path": "src/hooks/useFeatureFlags.ts",
    "lines": 41,
@@ -104472,7 +105376,7 @@
   },
   "src/hooks/useKeyboardShortcuts.ts": {
    "path": "src/hooks/useKeyboardShortcuts.ts",
-   "lines": 76,
+   "lines": 82,
    "exports": [
     "function useKeyboardShortcuts"
    ],
@@ -106310,7 +107214,7 @@
   },
   "src/hooks/useWebScrape.ts": {
    "path": "src/hooks/useWebScrape.ts",
-   "lines": 182,
+   "lines": 185,
    "exports": [
     "interface WebScrapeTask",
     "interface WebScrapeResult",
@@ -106697,6 +107601,20 @@
     "lê instagram_scrape_results da organização ativa e resume o conjunto",
     "expõe a falha em vez de mostrar lista vazia",
     "não consulta quando não há organização ativa"
+   ]
+  },
+  "src/hooks/__tests__/useKeyboardShortcuts.test.ts": {
+   "path": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "useKeyboardShortcuts — layout do teclado",
+    "Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito",
+    "Alt+1 navega no macOS, onde Option+1 chega como e.key ",
+    "Alt+9 chega em settings, a última view da lista",
+    "Alt+D navega no macOS, onde Option+D chega como e.key ",
+    "Cmd+B no macOS alterna a barra lateral",
+    "atalho é ignorado enquanto o usuário digita em um campo"
    ]
   },
   "src/hooks/__tests__/useLushaCreditUsage.test.ts": {
@@ -107169,7 +108087,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 7730,
+   "lines": 7761,
    "exports": [
     "type Json",
     "type Database",
@@ -107216,7 +108134,7 @@
   },
   "src/integrations/supabase/withOrg.ts": {
    "path": "src/integrations/supabase/withOrg.ts",
-   "lines": 501,
+   "lines": 517,
    "exports": [
     "const ACTIVE_ORG_STORAGE_KEY",
     "function setActiveOrgId",
@@ -109117,10 +110035,11 @@
   },
   "src/lib/__tests__/reportarErro.test.ts": {
    "path": "src/lib/__tests__/reportarErro.test.ts",
-   "lines": 71,
+   "lines": 83,
    "is_test": true,
    "tests": [
     "reportarErro (etapa 291)",
+    "origem de consulta do React Query e aceita e chega no corpo",
     "extrai mensagem e stack de um Error",
     "aceita string, objeto com message e valor primitivo",
     "envia para a edge com a chave publica e o corpo esperado",
@@ -110125,7 +111044,7 @@
   },
   "src/pages/Monitoring.tsx": {
    "path": "src/pages/Monitoring.tsx",
-   "lines": 751,
+   "lines": 762,
    "exports": [
     "default AutomationMonitoring"
    ],
@@ -111481,6 +112400,36 @@
     }
    ]
   },
+  "supabase/functions/_shared/notification-preferences.ts": {
+   "path": "supabase/functions/_shared/notification-preferences.ts",
+   "lines": 122,
+   "exports": [
+    "type NotificationPrefKey",
+    "interface NotificationPrefs",
+    "const NOTIFICATION_PREFS_DEFAULT",
+    "function notificacaoPermitida",
+    "function filtrarPorPreferencia"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "notification_prefs",
+     "user_id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "NotificationPrefKey",
+     "values": "email_notifs | signal_notifs | scrape_notifs | weekly_report"
+    }
+   ],
+   "doc": "Item 54 (reverificacao 2026-12-05): as preferencias de notificacao existiam (tela de Configuracoes -> `profiles.notification_prefs`), eram salvas e nada as lia. O usuario desligava \"Sinais de intencao\" e continuava recebendo; a tela prometia um controle que nao existia. Uma unica porta: todo produto …"
+  },
   "supabase/functions/_shared/omkar-gmaps-config.ts": {
    "path": "supabase/functions/_shared/omkar-gmaps-config.ts",
    "lines": 269,
@@ -112602,6 +113551,18 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/__tests__/notification-preferences.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/notification-preferences.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "tipo sem preferencia nunca e silenciado (alerta operacional)",
+    "preferencia desligada bloqueia o tipo correspondente",
+    "preferencia ausente herda o padrao",
+    "filtro mantem quem aceita e remove quem desligou",
+    "erro de leitura nao silencia ninguem"
+   ]
+  },
   "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts": {
    "path": "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
    "lines": 123,
@@ -113221,7 +114182,7 @@
   },
   "supabase/functions/ai-agent/index.ts": {
    "path": "supabase/functions/ai-agent/index.ts",
-   "lines": 228,
+   "lines": 283,
    "tables": [
     {
      "table": "companies",
@@ -113255,6 +114216,7 @@
    "table_cols": {
     "companies": [
      "created_at",
+     "deleted_at",
      "email",
      "enriched",
      "ipc_score",
@@ -113316,6 +114278,16 @@
      "value": "user",
      "kind": "escreve"
     }
+   ],
+   "calc_fns": [
+    {
+     "name": "cancel",
+     "params": "motivo",
+     "body": "void leitor.cancel(motivo);"
+    }
+   ],
+   "side_effects": [
+    "enqueue("
    ],
    "pagination": [
     "1",
@@ -114384,7 +115356,7 @@
   },
   "supabase/functions/email-poll-replies/index.ts": {
    "path": "supabase/functions/email-poll-replies/index.ts",
-   "lines": 377,
+   "lines": 378,
    "tables": [
     {
      "table": "email_accounts",
@@ -114414,6 +115386,7 @@
    "table_cols": {
     "email_accounts": [
      "active",
+     "deleted_at",
      "id",
      "scope_type"
     ]
@@ -114472,6 +115445,9 @@
      "value": "error",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "Conta na lixeira (deleted_at) nao pode continuar sendo sincronizada."
    ],
    "doc": "Polling de respostas Gmail/Outlook — chamado por cron a cada 5 min",
    "uses_service_role": true
@@ -114716,7 +115692,7 @@
   },
   "supabase/functions/gmaps-proxy/index.ts": {
    "path": "supabase/functions/gmaps-proxy/index.ts",
-   "lines": 824,
+   "lines": 1159,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -114725,6 +115701,22 @@
     {
      "table": "scrape_jobs",
      "op": "update"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "select"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "update"
+    },
+    {
+     "table": "notifications",
+     "op": "insert"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "select"
     },
     {
      "table": "scrape_jobs",
@@ -114792,14 +115784,6 @@
     },
     {
      "table": "scrape_jobs",
-     "op": "update"
-    },
-    {
-     "table": "notifications",
-     "op": "insert"
-    },
-    {
-     "table": "scrape_jobs",
      "op": "select"
     },
     {
@@ -114810,6 +115794,7 @@
    "table_cols": {
     "scrape_jobs": [
      "auto_sync",
+     "config",
      "external_id",
      "id",
      "name",
@@ -114866,7 +115851,7 @@
     {
      "name": "ActionSchema",
      "kind": "enum",
-     "body": "[\"list\", \"create\", \"delete\", \"sync-results\", \"export\"]",
+     "body": "[ \"list\", \"create\", \"delete\", \"sync-results\", \"export\", ]",
      "refines": [],
      "chain": []
     }
@@ -114888,51 +115873,6 @@
    "status_values": [
     {
      "field": "status",
-     "value": "pending",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "running",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "running",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
      "value": "completed",
      "kind": "escreve"
     },
@@ -114940,6 +115880,56 @@
      "field": "type",
      "value": "scrape",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -115006,7 +115996,7 @@
   },
   "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts": {
    "path": "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts",
-   "lines": 44,
+   "lines": 57,
    "is_test": true,
    "doc": "Teste estrutural da sincronizacao de resultados (etapa 053 / G16-1). O `sync-results` foi escrito como \"buscar de novo\": para um job cujo fallback ja pagou a Places API e gravou as empresas, o auto_sync chamava a MESMA busca paga outra vez para chegar ao mesmo resultado. O contrato agora e reconcili …",
    "tests": [
@@ -115310,7 +116300,7 @@
   },
   "supabase/functions/instagram-worker/index.ts": {
    "path": "supabase/functions/instagram-worker/index.ts",
-   "lines": 202,
+   "lines": 205,
    "tables": [
     {
      "table": "instagram_scrape_results",
@@ -115585,8 +116575,12 @@
   },
   "supabase/functions/lusha-decision-makers/index.ts": {
    "path": "supabase/functions/lusha-decision-makers/index.ts",
-   "lines": 774,
+   "lines": 828,
    "tables": [
+    {
+     "table": "organization_members",
+     "op": "select"
+    },
     {
      "table": "organization_members",
      "op": "select"
@@ -115628,6 +116622,7 @@
    "env": [
     "LUSHA_API_KEY",
     "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "status_values": [
@@ -115645,11 +116640,12 @@
    ],
    "pagination": [
     "1"
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/lusha-reveal/index.ts": {
    "path": "supabase/functions/lusha-reveal/index.ts",
-   "lines": 403,
+   "lines": 441,
    "rpc": [
     "check_oracle_rate_limit",
     "default_org_for_current_user"
@@ -115676,7 +116672,7 @@
   },
   "supabase/functions/lusha-search/index.ts": {
    "path": "supabase/functions/lusha-search/index.ts",
-   "lines": 604,
+   "lines": 612,
    "tables": [
     {
      "table": "lusha_search_sessions",
@@ -115782,7 +116778,7 @@
     },
     {
      "field": "type",
-     "value": "system",
+     "value": "signal",
      "kind": "escreve"
     },
     {
@@ -116851,7 +117847,7 @@
   },
   "supabase/functions/org-violation-alerts/index.ts": {
    "path": "supabase/functions/org-violation-alerts/index.ts",
-   "lines": 270,
+   "lines": 271,
    "tables": [
     {
      "table": "org_violation_alerts",
@@ -116884,6 +117880,7 @@
     ],
     "webhooks": [
      "active",
+     "deleted_at",
      "events",
      "id",
      "organization_id",
@@ -118345,8 +119342,16 @@
   },
   "supabase/functions/technographics-detect/index.ts": {
    "path": "supabase/functions/technographics-detect/index.ts",
-   "lines": 212,
+   "lines": 247,
    "tables": [
+    {
+     "table": "organization_members",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "select"
+    },
     {
      "table": "organization_members",
      "op": "select"
@@ -118376,6 +119381,7 @@
     "companies": [
      "id",
      "name",
+     "organization_id",
      "website"
     ],
     "intent_signals": [
@@ -118471,7 +119477,7 @@
   },
   "supabase/functions/vault-cookie-health/index.ts": {
    "path": "supabase/functions/vault-cookie-health/index.ts",
-   "lines": 214,
+   "lines": 215,
    "rpc": [
     "evaluate_vault_cookie_alerts",
     "record_vault_cookie_snapshots"
@@ -118973,7 +119979,7 @@
   },
   "supabase/functions/workflow-engine/index.ts": {
    "path": "supabase/functions/workflow-engine/index.ts",
-   "lines": 1135,
+   "lines": 1191,
    "tables": [
     {
      "table": "organization_members",
@@ -119140,6 +120146,10 @@
      "op": "select"
     },
     {
+     "table": "notifications",
+     "op": "insert"
+    },
+    {
      "table": "workflows",
      "op": "select"
     },
@@ -119158,6 +120168,10 @@
     {
      "table": "automation_alerts",
      "op": "select"
+    },
+    {
+     "table": "notifications",
+     "op": "insert"
     }
    ],
    "table_cols": {
@@ -119390,6 +120404,26 @@
      "kind": "escreve"
     },
     {
+     "field": "type",
+     "value": "automation",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "job_completed",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "automation",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "job_failed",
+     "kind": "escreve"
+    },
+    {
      "field": "status",
      "value": "completed",
      "kind": "compara"
@@ -119418,7 +120452,8 @@
     "best-effort: falha ao disparar alerta não deve mascarar o erro original */ }"
    ],
    "side_effects": [
-    "notify"
+    "notify",
+    "notifyError"
    ],
    "pagination": [
     "1",
@@ -121301,6 +122336,41 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261205170000_leitor_erros_cliente.sql": {
+   "path": "supabase/migrations/20261205170000_leitor_erros_cliente.sql",
+   "lines": 69,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql": {
+   "path": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql",
+   "lines": 64,
+   "temporal": [
+    "COALESCE(d.due_at, d.created_at + interval '30 days'),",
+    "ceil(extract(epoch FROM (COALESCE(d.due_at, d.created_at + interval '30 days') - now())) / 86400)::integer,"
+   ]
+  },
+  "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql": {
+   "path": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+   "lines": 131,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql": {
+   "path": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql",
+   "lines": 100,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql": {
+   "path": "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql",
+   "lines": 41
+  },
+  "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql": {
+   "path": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+   "lines": 101
+  },
+  "supabase/migrations/20261205210000_origem_query_no_coletor.sql": {
+   "path": "supabase/migrations/20261205210000_origem_query_no_coletor.sql",
+   "lines": 19
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -121311,10 +122381,79 @@
   }
  },
  "git": {
-  "sha": "fc862ec9a10e5a9caade5a408559f58c65975205",
+  "sha": "1419c60f1c0458142de3ce08c588e7424afa86a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "1419c60",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: lixeira vazando em leitores, atalhos no Mac e locking da empresa (#455)",
+    "files": [
+     ".gitignore",
+     "docs/AUDITORIA-FUNCIONALIDADES.md",
+     "docs/GAPS-ENTERPRISE.md",
+     "docs/LUSHA-INTEGRATION.md",
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "docs/auditoria-planejado/06-backend-banco.md",
+     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+     "docs/runbooks/disaster-recovery.md",
+     "docs/runbooks/migration-template.md",
+     "docs/runbooks/migrations.md",
+     "e2e/dlq-web-smoke.spec.ts",
+     "src/App.tsx",
+     "src/components/NavLink.tsx",
+     "src/components/auth/MFAEnroll.tsx",
+     "src/components/lux/AIAgentView.tsx",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/CompanyFilters.tsx",
+     "src/components/lux/__tests__/AIAgentView.stream.test.ts",
+     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
+     "src/components/lux/__tests__/companyListFilters.favoritos.test.ts",
+     "src/components/lux/ai-stream.ts",
+     "src/components/lux/companies/companyListFilters.ts",
+     "src/components/lux/integrations/EmailAccountsPanel.tsx",
+     "src/components/lux/monitoring/ErrosClientePanel.tsx",
+     "src/components/lux/monitoring/InstagramConnectionPanel.tsx",
+     "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
+     "src/components/lux/settings/AccountDeletionPanel.tsx",
+     "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+     "src/hooks/useAccountDeletion.ts",
+     "src/hooks/useErrosCliente.ts",
+     "src/hooks/useKeyboardShortcuts.ts",
+     "src/hooks/useWebScrape.ts",
+     "src/integrations/supabase/types.ts",
+     "src/integrations/supabase/withOrg.ts",
+     "src/lib/__tests__/reportarErro.test.ts",
+     "src/lib/reportarErro.ts",
+     "src/pages/Monitoring.tsx",
+     "supabase/functions/_shared/__tests__/notification-preferences.test.ts",
+     "supabase/functions/_shared/notification-preferences.ts",
+     "supabase/functions/ai-agent/index.ts",
+     "supabase/functions/email-poll-replies/index.ts",
+     "supabase/functions/error-report/index.ts",
+     "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/instagram-worker/index.ts",
+     "supabase/functions/lusha-decision-makers/index.ts",
+     "supabase/functions/lusha-reveal/index.ts",
+     "supabase/functions/lusha-search/index.ts",
+     "supabase/functions/org-violation-alerts/index.ts",
+     "supabase/functions/technographics-detect/index.ts",
+     "supabase/functions/vault-cookie-health/index.ts",
+     "supabase/functions/workflow-engine/index.ts",
+     "supabase/migrations/20261205170000_leitor_erros_cliente.sql",
+     "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql",
+     "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+     "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql",
+     "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql",
+     "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+     "supabase/migrations/20261205210000_origem_query_no_coletor.sql",
+     "vitest.config.ts"
+    ]
+   },
    {
     "sha": "fc862ec",
     "date": "2026-12-05",
@@ -121641,15 +122780,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "70a5c4f",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(ci): guard de drift de migrations falha no CI sem credencial (#421)",
-    "files": [
-     "scripts/check-migration-drift.sh"
-    ]
    }
   ],
   "hot_files": [
@@ -121662,12 +122792,32 @@
     4
    ],
    [
+    "src/App.tsx",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
     "docs/estado/04-integracoes.md",
     3
    ],
    [
     "scripts/sql/service-role-missing-baseline.txt",
     3
+   ],
+   [
+    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    2
+   ],
+   [
+    "src/components/lux/CompanyDetailModal.tsx",
+    2
+   ],
+   [
+    "supabase/functions/technographics-detect/index.ts",
+    2
    ],
    [
     "supabase/config.toml",
@@ -121686,51 +122836,31 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/App.tsx",
-    2
-   ],
-   [
     ".github/workflows/ci.yml",
     2
    ],
    [
-    "supabase/functions/technographics-detect/index.ts",
+    ".gitignore",
     1
    ],
    [
-    "src/components/lux/map/MarkerClusterLayer.tsx",
+    "docs/AUDITORIA-FUNCIONALIDADES.md",
     1
    ],
    [
-    "src/components/lux/map/__tests__/popupEscape.test.ts",
+    "docs/GAPS-ENTERPRISE.md",
     1
    ],
    [
-    "src/components/lux/map/popupEmpresa.ts",
+    "docs/LUSHA-INTEGRATION.md",
     1
    ],
    [
-    "src/pages/AdminCompanies.tsx",
+    "docs/auditoria-planejado/02-gaps-enterprise.md",
     1
    ],
    [
-    "supabase/functions/admin-list-companies/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/conversation-intel/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/instagram-worker-health/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/lead-score-ai/index.ts",
+    "docs/auditoria-planejado/06-backend-banco.md",
     1
    ]
   ]

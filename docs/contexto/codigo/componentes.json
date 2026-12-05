@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 263,
- "orfaos": 2,
+ "total": 262,
+ "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
    "src/components/ui/sonner.tsx",
@@ -16,7 +16,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 353,
+   "linhas": 361,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -27,23 +27,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/auth/MFAEnroll.tsx",
-   "exports": [
-    "MFAEnroll"
-   ],
-   "export_default": null,
-   "linhas": 208,
-   "dominio": "components/auth",
-   "hooks_locais": [
-    "useMFA",
-    "useToast"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/auth/MFAVerify.tsx",
@@ -809,7 +792,7 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 593,
+   "linhas": 598,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -831,7 +814,7 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 556,
+   "linhas": 585,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -854,7 +837,7 @@
     "CompanyFiltersState"
    ],
    "export_default": null,
-   "linhas": 242,
+   "linhas": 269,
    "dominio": "components/lux",
    "hooks_locais": [
     "useIsMobile"
@@ -985,7 +968,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -1203,7 +1186,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -1415,7 +1398,7 @@
     "EmailAccountsPanel"
    ],
    "export_default": null,
-   "linhas": 602,
+   "linhas": 604,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -2083,6 +2066,22 @@
    "hooks_locais": [
     "useDlqItems",
     "useReplayDlqBatch"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/monitoring/ErrosClientePanel.tsx",
+   "exports": [
+    "ErrosClientePanel"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useErrosCliente"
    ],
    "tabelas": [],
    "edges": [],
@@ -3119,10 +3118,11 @@
     "AccountDeletionPanel"
    ],
    "export_default": null,
-   "linhas": 216,
+   "linhas": 246,
    "dominio": "components/lux",
    "hooks_locais": [
-    "useAccountDeletion"
+    "useAccountDeletion",
+    "useDeletionDsarStatus"
    ],
    "tabelas": [],
    "edges": [],
@@ -3597,20 +3597,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/NavLink.tsx",
-   "exports": [
-    "NavLink"
-   ],
-   "export_default": null,
-   "linhas": 33,
-   "dominio": "components",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/ui/alert-dialog.tsx",
    "exports": [
     "AlertDialog",
@@ -3647,7 +3633,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 7,
    "orfao": false
   },
   {
@@ -3678,7 +3664,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 120,
+   "usado_por": 121,
    "orfao": false
   },
   {
@@ -3836,7 +3822,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -3932,7 +3918,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "orfao": false
   },
   {
@@ -4306,7 +4292,7 @@
     "AutomationMonitoring"
    ],
    "export_default": "AutomationMonitoring",
-   "linhas": 751,
+   "linhas": 762,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",

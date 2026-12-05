@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 101,
+ "total": 102,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -257,9 +257,8 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 57,
+   "usado_por": 56,
    "usado_por_arquivos": [
-    "src/components/auth/MFAEnroll.tsx",
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
     "src/components/lux/AnalyticsView.tsx",
@@ -288,21 +287,24 @@
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/integrations/EnvProfilesPanel.tsx",
     "src/components/lux/integrations/OAuthSandboxPanel.tsx",
-    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx"
+    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
+    "src/components/lux/integrations/RedirectUriChecklist.tsx"
    ],
    "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useAccountDeletion.ts",
    "hooks_exportados": [
-    "useAccountDeletion"
+    "useAccountDeletion",
+    "useDeletionDsarStatus"
    ],
-   "linhas": 153,
+   "linhas": 199,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
     "cancel_account_deletion",
     "my_account_deletion_request",
+    "my_deletion_dsar_status",
     "request_account_deletion"
    ],
    "edges": [],
@@ -1224,6 +1226,28 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useErrosCliente.ts",
+   "hooks_exportados": [
+    "useErrosCliente"
+   ],
+   "linhas": 54,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "read_client_error_summary"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/monitoring/ErrosClientePanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useFeatureFlags.ts",
    "hooks_exportados": [
     "useFeatureFlag",
@@ -1379,7 +1403,7 @@
    "hooks_exportados": [
     "useKeyboardShortcuts"
    ],
-   "linhas": 76,
+   "linhas": 82,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1393,7 +1417,7 @@
    "usado_por_arquivos": [
     "src/pages/Index.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useLeaderboard.ts",
@@ -1565,9 +1589,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/auth/MFAEnroll.tsx",
     "src/components/auth/MFAVerify.tsx"
    ],
    "coberto_por_testes": 0
@@ -1608,7 +1631,7 @@
     "src/lib/viewRegistry.ts",
     "src/pages/Index.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useNextBestActions.ts",
@@ -2728,7 +2751,7 @@
     "useWebScrapeStatus",
     "useWebScrapeTasks"
    ],
-   "linhas": 182,
+   "linhas": 185,
    "dominio": "hooks",
    "tabelas": [
     "web_scrape_queue"

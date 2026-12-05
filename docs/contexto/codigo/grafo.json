@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 617,
- "arestas": 2063,
+ "nos": 619,
+ "arestas": 2073,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,19 +10,19 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 126
+   "importado_por": 127
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 120
+   "importado_por": 121
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 94
+   "importado_por": 93
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 85
+   "importado_por": 86
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 57
+   "importado_por": 56
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -69,20 +69,20 @@
    "importado_por": 27
   },
   {
+   "arquivo": "src/components/lux/EmptyState.tsx",
+   "importado_por": 25
+  },
+  {
    "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 25
   },
   {
-   "arquivo": "src/components/lux/EmptyState.tsx",
+   "arquivo": "src/components/lux/DataError.tsx",
    "importado_por": 24
   },
   {
    "arquivo": "src/hooks/useOrganizations.ts",
    "importado_por": 24
-  },
-  {
-   "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 23
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -105,6 +105,10 @@
    "importado_por": 17
   },
   {
+   "arquivo": "src/hooks/useNavigationHistory.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/lib/resilience/simulator.ts",
    "importado_por": 16
   },
@@ -114,10 +118,6 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/hooks/useNavigationHistory.ts",
    "importado_por": 15
   },
   {
@@ -161,7 +161,7 @@
    "importado_por": 9
   },
   {
-   "arquivo": "src/components/ui/progress.tsx",
+   "arquivo": "src/components/lux/permissions/PermissionGate.tsx",
    "importado_por": 9
   }
  ],
@@ -226,8 +226,6 @@
   "docs/openapi.ts",
   "playwright-fixture.ts",
   "public/sw.js",
-  "src/components/NavLink.tsx",
-  "src/components/auth/MFAEnroll.tsx",
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
   "src/components/ui/toggle-variants.ts",
   "src/lib/constants.ts",
@@ -248,7 +246,7 @@
   {
    "modulo": "lib",
    "depende_de": 3,
-   "importado_por": 8
+   "importado_por": 7
   },
   {
    "modulo": "components/ui",
@@ -306,11 +304,6 @@
    "importado_por": 2
   },
   {
-   "modulo": "components",
-   "depende_de": 1,
-   "importado_por": 0
-  },
-  {
    "modulo": "lib/lusha",
    "depende_de": 0,
    "importado_por": 1
@@ -332,6 +325,11 @@
   },
   {
    "modulo": "lib/__tests__",
+   "depende_de": 0,
+   "importado_por": 0
+  },
+  {
+   "modulo": "lib/mcp",
    "depende_de": 0,
    "importado_por": 0
   }

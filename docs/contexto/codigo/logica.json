@@ -422,7 +422,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 125,
+   "usado_por": 126,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -450,7 +450,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 7730,
+   "linhas": 7761,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -491,7 +491,7 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 501,
+   "linhas": 517,
    "tabelas": [],
    "rpcs": [
     "lixeira_excluir_definitivo",
@@ -504,7 +504,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -1485,7 +1485,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/lux"
    ],
@@ -1891,9 +1891,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 93,
+   "usado_por": 92,
    "usado_por_modulos": [
-    "components",
     "components/automation",
     "components/lux",
     "components/ui",
