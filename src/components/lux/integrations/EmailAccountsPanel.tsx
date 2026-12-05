@@ -66,6 +66,8 @@ export function EmailAccountsPanel() {
       const { data, error } = await db
         .from("email_accounts")
         .select("id,provider,email,display_name,active,last_polled_at,last_error,created_at,scope_type,user_id,reconnect_attempts,reconnect_next_at,reconnect_max_attempts,reconnect_required,reconnect_last_error")
+        // Contas excluidas ficam na lixeira (deleted_at); o painel lista so as ativas.
+        .is("deleted_at", null)
         .order("created_at", { ascending: false });
       if (error) throw error;
       return data as Account[];

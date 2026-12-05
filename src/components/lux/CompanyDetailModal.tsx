@@ -42,6 +42,8 @@ interface Company {
   description?: string;
   enriched: boolean;
   starred: boolean;
+  /** Coluna `companies.version`, usada pelo optimistic locking do withOrg. */
+  version?: number;
 }
 
 interface CompanyDetailModalProps {
@@ -181,8 +183,35 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
       if (!company.phone && result.phone) patch.phone = result.phone;
       if (!company.employees && result.size) patch.employees = result.size;
       const filled = Object.keys(patch).length;
-      const { error } = await db.from("companies").update({ ...patch, enriched: true }).eq("id", company.id);
+      // Envia `version` para o optimistic locking do withOrg (`.eq("version", ...)`):
+      // se outro usuario salvou a empresa enquanto este modal estava aberto, o
+      // UPDATE acerta 0 linhas em vez de sobrescrever o trabalho dele.
+      // Sem `version` conhecida o withOrg nao aplica o `.eq("version", ...)`,
+      // entao ela so vai quando ha valor.
+      const { error } = await db
+        .from("companies")
+        .update({
+          ...patch,
+          enriched: true,
+          ...(typeof company.version === "number" ? { version: company.version } : {}),
+        })
+        .eq("id", company.id);
       if (error) throw error;
+
+      // Confere se o UPDATE realmente pegou: com version divergente ele acerta 0
+      // linhas em silencio, e sem esta checagem a tela diria "enriquecida"
+      // enquanto o banco segue com os dados do outro usuario.
+      if (typeof company.version === "number") {
+        const { data: atual, error: erroLeitura } = await db
+          .from("companies")
+          .select("version")
+          .eq("id", company.id)
+          .maybeSingle();
+        if (erroLeitura) throw erroLeitura;
+        if (atual && typeof atual.version === "number" && atual.version === company.version) {
+          throw new Error("Esta empresa foi alterada por outra pessoa enquanto você enriquecia. Reabra o cadastro e tente novamente.");
+        }
+      }
       queryClient.invalidateQueries({ queryKey: ["companies-list"] });
       queryClient.invalidateQueries({ queryKey: ["company-details", company.id] });
       toast({
