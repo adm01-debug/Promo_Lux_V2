@@ -1248,8 +1248,13 @@
    "src/components/ui/slider.tsx"
   ],
   "src/components/lux/map/MarkerClusterLayer.tsx": [
+   "src/components/lux/map/MapMarkerIcons.tsx",
+   "src/components/lux/map/popupEmpresa.ts"
+  ],
+  "src/components/lux/map/popupEmpresa.ts": [
    "src/components/lux/company-filters-utils.ts",
-   "src/components/lux/map/MapMarkerIcons.tsx"
+   "src/components/lux/map/MapMarkerIcons.tsx",
+   "src/lib/sanitize.ts"
   ],
   "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx": [
    "src/components/lux/monitoring/PainelComEstado.tsx",

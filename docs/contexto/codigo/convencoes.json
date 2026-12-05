@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (174)",
+   "co-localizado (__tests__) (175)",
    "e2e/ (20)",
    "co-localizado (*.test) (18)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(mapa): escapa popup contra XSS e bloqueia javascript: em website (#451)",
    "fix(admin): fecha vazamento entre organizacoes e le colunas inexistentes (#450)",
    "fix(contexto): seção grants deixa de estourar statement_timeout no gerador (#449)",
    "chore(ui): traz para a main o trabalho preservado do editor de workflow (#448)",
-   "docs(estado): RBAC em duas tabelas e papel admin da conta principal (#447)",
-   "docs(integracoes): comprova o estado de Bitrix24, Apify e BrightData (#446)"
+   "docs(estado): RBAC em duas tabelas e papel admin da conta principal (#447)"
   ]
  },
  "pr_template": null,

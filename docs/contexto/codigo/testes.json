@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 226,
+ "total": 227,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 202
+  "unit": 203
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 174
+   "arquivos": 175
   },
   {
    "padrao": "e2e/",
@@ -716,6 +716,15 @@
     "src/components/lux/lusha/types.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/lux/map/__tests__/popupEscape.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [
+    "src/components/lux/map/popupEmpresa.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/lux/monitoring/__tests__/cronFreshness.test.ts",
@@ -2170,6 +2179,7 @@
   "src/components/lux/lusha/historyUtils.ts": 2,
   "src/components/lux/lusha/types.ts": 4,
   "src/components/lux/map/MapFilters.tsx": 1,
+  "src/components/lux/map/popupEmpresa.ts": 1,
   "src/components/lux/monitoring/AuditTrailPanel.tsx": 1,
   "src/components/lux/monitoring/ChaosEngineeringPanel.tsx": 3,
   "src/components/lux/monitoring/DlqAlertSettingsCard.tsx": 1,

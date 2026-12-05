@@ -486,7 +486,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 296
+   "arquivos_puxados": 297
   },
   {
    "protegida": true,
@@ -2119,7 +2119,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 257
+   "arquivos_puxados": 258
   },
   {
    "id": "deals",
@@ -2668,7 +2668,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 20
   },
   {
    "id": "monitoring",

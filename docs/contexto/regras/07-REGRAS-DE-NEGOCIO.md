@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a725494c83` · branch `main` · 2026-12-05 15:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `46d29a1018` · branch `main` · 2026-12-05 15:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2607,7 +2607,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 
-## K. Testes como especificação (1896 testes em 208 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1900 testes em 209 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2773,6 +2773,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ICPConfigView.test.tsx` | 4 | useICPConfig (mocked) · returns activeConfig with criteria · returns isLoading false · returns save function |
 | `src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx` | 4 | LostReasonsDialog — valor perdido por moeda (etapa 120) · nao soma moedas diferentes no valor perdido · mostra o valor do motivo por moeda ao lado da contagem · sem negocios perdidos, nao afirma valor nenhum |
 | `src/components/lux/__tests__/WorkflowsView.test.tsx` | 4 | WorkflowsView · renders heading · renders create button · shows workflow cards when data loads |
+| `src/components/lux/map/__tests__/popupEscape.test.ts` | 4 | popup do mapa · escapa nome setor e local · descarta href javascript: · mantem link https valido |
 | `src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx` | 4 | ActiveOrgProvider - aviso de organizacao carregando (etapa 258) · sinaliza enquanto a lista de vinculos ainda esta carregando · nao sinaliza quando a organizacao ja esta ativa · nao sinaliza carregamento para quem nao esta logado |
 | `src/contexts/__tests__/ActiveOrgContext.test.tsx` | 4 | ActiveOrgProvider · invalida o cache uma única vez por troca de organização · continua aplicando a troca vinda de outra aba · ignora eventos de outras chaves |
 | `src/hooks/__tests__/contagemTotalListas.test.ts` | 4 | contagem total das listas paginadas (etapa 268) · $nome pede a contagem exata ao servidor · $nome devolve o total vindo do servidor · $nome cai para o que foi carregado quando o servidor nao manda contagem |

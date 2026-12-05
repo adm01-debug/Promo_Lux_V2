@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a725494c8343139aa9a27a515001588add999d2e",
+  "commit": "46d29a1018a0f9ad3c5126d03eeeb74b9087be98",
   "branch": "main",
-  "data_commit": "2026-12-05T12:18:39-03:00",
+  "data_commit": "2026-12-05T12:30:06-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "46d29a1",
+    "data": "2026-12-05",
+    "assunto": "fix(mapa): escapa popup contra XSS e bloqueia javascript: em website (#451)"
+   },
    {
     "sha": "a725494",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "db547a8",
     "data": "2026-12-04",
     "assunto": "docs(lgpd): segundo fator de administrador ligado em producao (#427)"
-   },
-   {
-    "sha": "9c2d362",
-    "data": "2026-12-04",
-    "assunto": "fix(db): anon perde escrita nas 95 tabelas de public (#422)"
    }
   ],
-  "arquivos_mudados_7d": 481,
+  "arquivos_mudados_7d": 483,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 535
+    "mudancas": 538
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1416,
-  "arquivos_codigo": 841,
-  "linhas_codigo": 144057,
+  "arquivos_total": 1418,
+  "arquivos_codigo": 843,
+  "linhas_codigo": 144115,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -324,7 +324,7 @@
   "tabelas": 128,
   "migrations": 355,
   "cron_jobs": 50,
-  "testes": 226,
+  "testes": 227,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 104
@@ -567,8 +567,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 324,
-   "linhas": 56278
+   "arquivos": 326,
+   "linhas": 56336
   },
   "src/contexts": {
    "arquivos": 10,

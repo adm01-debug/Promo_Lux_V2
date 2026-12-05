@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a725494c8343139aa9a27a515001588add999d2e",
+  "sha": "46d29a1018a0f9ad3c5126d03eeeb74b9087be98",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-05 15:19 UTC",
-  "files_total": 1438,
-  "code_files": 1213,
-  "code_lines": 175122
+  "generated_at": "2026-12-05 15:39 UTC",
+  "files_total": 1440,
+  "code_files": 1215,
+  "code_lines": 175180
  },
  "version": "1.3.2",
- "facts_hash": "b6e21cb2bbc015b0",
+ "facts_hash": "53a7c72487abbff6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 483,
+   ".ts": 485,
    ".sql": 368,
    ".tsx": 323,
    ".mjs": 28,
@@ -37707,7 +37707,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 324,
+  "components_count": 326,
   "hooks": [
    {
     "name": "useContacts",
@@ -38780,8 +38780,8 @@
   },
   {
    "module": "src/components",
-   "files": 324,
-   "lines": 56278,
+   "files": 326,
+   "lines": 56336,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -62441,6 +62441,22 @@
    {
     "file": "src/components/lux/lusha/__tests__/historyUtils.test.ts",
     "name": "normaliza campos ausentes"
+   },
+   {
+    "file": "src/components/lux/map/__tests__/popupEscape.test.ts",
+    "name": "popup do mapa"
+   },
+   {
+    "file": "src/components/lux/map/__tests__/popupEscape.test.ts",
+    "name": "escapa nome setor e local"
+   },
+   {
+    "file": "src/components/lux/map/__tests__/popupEscape.test.ts",
+    "name": "descarta href javascript:"
+   },
+   {
+    "file": "src/components/lux/map/__tests__/popupEscape.test.ts",
+    "name": "mantem link https valido"
    },
    {
     "file": "src/components/lux/monitoring/__tests__/DlqAlertSettingsCard.test.tsx",
@@ -100055,12 +100071,30 @@
   },
   "src/components/lux/map/MarkerClusterLayer.tsx": {
    "path": "src/components/lux/map/MarkerClusterLayer.tsx",
-   "lines": 84,
+   "lines": 70,
    "exports": [
     "const MarkerClusterLayer"
    ],
    "percents": [
     "border-radius: 50%;"
+   ]
+  },
+  "src/components/lux/map/popupEmpresa.ts": {
+   "path": "src/components/lux/map/popupEmpresa.ts",
+   "lines": 40,
+   "exports": [
+    "function popupDaEmpresa"
+   ]
+  },
+  "src/components/lux/map/__tests__/popupEscape.test.ts": {
+   "path": "src/components/lux/map/__tests__/popupEscape.test.ts",
+   "lines": 32,
+   "is_test": true,
+   "tests": [
+    "popup do mapa",
+    "escapa nome setor e local",
+    "descarta href javascript:",
+    "mantem link https valido"
    ]
   },
   "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx": {
@@ -121277,10 +121311,21 @@
   }
  },
  "git": {
-  "sha": "a725494c8343139aa9a27a515001588add999d2e",
+  "sha": "46d29a1018a0f9ad3c5126d03eeeb74b9087be98",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "46d29a1",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(mapa): escapa popup contra XSS e bloqueia javascript: em website (#451)",
+    "files": [
+     "src/components/lux/map/MarkerClusterLayer.tsx",
+     "src/components/lux/map/__tests__/popupEscape.test.ts",
+     "src/components/lux/map/popupEmpresa.ts"
+    ]
+   },
    {
     "sha": "a725494",
     "date": "2026-12-05",
@@ -121622,15 +121667,6 @@
      "supabase/migrations/20261203200000_rate_limit_login_por_ip.sql",
      "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
     ]
-   },
-   {
-    "sha": "b4ea52d",
-    "date": "2026-12-03",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps): bump dompurify from 3.4.17 to 3.5.1 (#418)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
@@ -121653,10 +121689,6 @@
    [
     "scripts/sql/service-role-missing-baseline.txt",
     3
-   ],
-   [
-    "package-lock.json",
-    2
    ],
    [
     "docs/estado/01-frontend.md",
@@ -121691,6 +121723,18 @@
     2
    ],
    [
+    "src/components/lux/map/MarkerClusterLayer.tsx",
+    1
+   ],
+   [
+    "src/components/lux/map/__tests__/popupEscape.test.ts",
+    1
+   ],
+   [
+    "src/components/lux/map/popupEmpresa.ts",
+    1
+   ],
+   [
     "src/pages/AdminCompanies.tsx",
     1
    ],
@@ -121704,14 +121748,6 @@
    ],
    [
     "supabase/functions/instagram-worker-health/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/lead-score-ai/index.ts",
-    1
-   ],
-   [
-    "package.json",
     1
    ]
   ]
