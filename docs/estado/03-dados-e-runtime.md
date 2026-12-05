@@ -1,6 +1,15 @@
 # Dimensão 3 — Dados e Runtime
 
 > Anexo de [`../ESTADO_ATUAL.md`](../ESTADO_ATUAL.md) · Commit `890c18d` · 2026-08-16
+>
+> ## ⚠️ DOCUMENTO HISTÓRICO — SUPERADO EM 2026-12-05
+>
+> O texto abaixo é a fotografia de **2026-08-16**. A afirmação de que
+> `supabase_migrations.schema_migrations` **não existe** está **errada hoje**: a tabela existe com
+> **355 linhas**, e produção e repositório estão em paridade (**355 = 355, 0 faltando**). Ver §4, item 6.
+> As demais linhas corrigidas foram riscadas com a correção ao lado. Para o estado atual do sistema,
+> use [`../ESTADO_ATUAL.md`](../ESTADO_ATUAL.md).
+
 > **Todo este documento é `VERIFICADO` em runtime**, por leitura direta do projeto `pttzwlbidamibjssqiqb`.
 > Nenhuma escrita foi feita: apenas `SELECT` e catálogo do PostgreSQL.
 
@@ -36,7 +45,7 @@
 | 3 | **Circuit breakers** | `circuit_breakers` 8, `circuit_breaker_snapshots` 40, `..._alert_history` 1, `..._alert_settings` 1 | ✅ |
 | 4 | **Auditoria via trigger** | Apenas **8 de 95** tabelas têm trigger `log_audit_event` (**8,4%**). `audit_logs` = 325 linhas | 🟨 A auditoria anterior afirma *"100% de INSERT/UPDATE auditados"* — **falso** |
 | 5 | **Idempotência** | `idempotency_keys` = 3 linhas. Mecanismo existe, uso marginal | 🟨 |
-| 6 | **Reprodutibilidade do ambiente** | `supabase_migrations.schema_migrations` **não existe**. 212 migrations no repo, 4 inexecutáveis | 🟦 Ver §5 |
+| 6 | **Reprodutibilidade do ambiente** | ~~`supabase_migrations.schema_migrations` **não existe**. 212 migrations no repo, 4 inexecutáveis~~ **CORRIGIDO em 2026-12-05:** a tabela `supabase_migrations.schema_migrations` **existe e tem 355 linhas** — produção e repositório estão em paridade: **355 migrations em produção = 355 no repo, 0 faltando**. Ver tabela de correções no topo do documento | ✅ |
 
 ---
 

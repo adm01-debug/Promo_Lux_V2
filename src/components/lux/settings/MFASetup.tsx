@@ -3,6 +3,7 @@ import { Shield, ShieldAlert, ShieldCheck, Loader2, Key, Copy, Check } from "luc
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { LuxImage } from "@/components/lux/LuxImage";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
@@ -133,7 +134,19 @@ export const MFASetup = () => {
           </p>
           
           <div className="flex justify-center p-2 bg-white rounded-lg inline-block mx-auto">
-            {qrCode && <img src={qrCode} alt="MFA QR Code" className="w-40 h-40" />}
+            {qrCode && (
+              <LuxImage
+                src={qrCode}
+                alt="QR Code para configurar o autenticador"
+                fill={false}
+                className="h-40 w-40 object-contain"
+                fallbackIcon={
+                  <span className="px-2 text-center text-[11px] leading-tight text-muted-foreground">
+                    QR Code não carregou. Use o código secreto abaixo.
+                  </span>
+                }
+              />
+            )}
           </div>
 
           <div className="space-y-2">

@@ -182,3 +182,21 @@ Comparação item a item com o documento anterior (`890c18d`). Nenhum destes é 
 | Zero function órfã em produção | ✅ (fecha com a PR #97) |
 | Sem dado crescendo sem limite | ⏳ PR #98 |
 | Todas as features planejadas construídas | ❌ 7 enterprise — decisão sua |
+
+---
+
+## 10. Anexos — atenção ao ano de cada um
+
+Os cinco anexos de `docs/estado/` **não foram atualizados junto com esta revisão**. São retratos de
+**2026-08-16** (commit `890c18d`), anteriores à medição de 2026-11-21 que sustenta este documento.
+
+| Anexo | Data | Estado |
+|---|---|---|
+| [`estado/01-frontend.md`](estado/01-frontend.md) | 2026-08-16 | ⚠️ histórico — 1 conclusão corrigida em 2026-12-05 (`PermissionGate` está em uso, 33 pontos) |
+| [`estado/02-backend-edge-functions.md`](estado/02-backend-edge-functions.md) | 2026-08-16 | ⚠️ histórico — corrigido em 2026-12-04 (`system-recovery-status` está em uso) |
+| [`estado/03-dados-e-runtime.md`](estado/03-dados-e-runtime.md) | 2026-08-16 | ⚠️ histórico — corrigido em 2026-12-05 (`schema_migrations` existe, 355 linhas) |
+| [`estado/04-integracoes.md`](estado/04-integracoes.md) | 2026-08-16 | ⚠️ histórico — corrigido em 2026-12-05 (Instagram tem cron ativo; tracking de e-mail está ligado) |
+| [`estado/05-infra-ci-testes.md`](estado/05-infra-ci-testes.md) | 2026-08-16 | ⚠️ histórico — corrigido em 2026-12-04 |
+
+**Regra:** para saber o estado atual, leia **este documento**. Os anexos servem para rastrear o que já
+foi corrigido desde agosto — cada afirmação vencida está riscada, com a correção e a data ao lado.
