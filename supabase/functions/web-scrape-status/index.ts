@@ -3,6 +3,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -33,7 +34,16 @@ Deno.serve(async (req) => {
     .eq("id", taskId)
     .maybeSingle();
 
-  if (error) return json(500, { error: error.message });
+  if (error) {
+    return respostaDeErro({
+      status: 500,
+      codigo: "consulta_falhou",
+      mensagem: "Falha ao consultar o status da tarefa.",
+      headers: corsHeaders,
+      detalheInterno: error,
+      escopo: "web-scrape-status",
+    });
+  }
   if (!task) return json(404, { error: "not_found" });
 
   let result = null;

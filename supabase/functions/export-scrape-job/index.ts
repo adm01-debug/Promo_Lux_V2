@@ -5,6 +5,7 @@
 // tem acesso ao bucket) e o caminho fica em job_exports.file_url, alem de voltar
 // direto na resposta do modo criar.
 import { corsHeaders } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const MAX_ROWS = 20000;
@@ -121,7 +122,17 @@ Deno.serve(async (req) => {
     if (filter === "processed") q = q.eq("processed", true);
     if (filter === "unprocessed") q = q.or("processed.is.null,processed.eq.false");
     const { data, error } = await q;
-    if (error) return json(500, { error: error.message, trace_id });
+    if (error) {
+      return respostaDeErro({
+        status: 500,
+        codigo: "exportacao_falhou",
+        mensagem: "Falha ao gerar o arquivo de exportacao.",
+        headers: corsHeaders,
+        detalheInterno: error,
+        correlacao: trace_id,
+        escopo: "export-scrape-job",
+      });
+    }
     const batch = (data ?? []) as Record<string, unknown>[];
     rows.push(...batch);
     if (batch.length < PAGE) break;

@@ -20,6 +20,7 @@
 
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import {
   checkCircuitBreaker,
   reportFailure,
@@ -392,9 +393,13 @@ Deno.serve(async (req) => {
 
   if (error) {
     log("error", "claim_failed", { error: error.message });
-    return new Response(JSON.stringify({ error: error.message }), {
+    return respostaDeErro({
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      codigo: "claim_failed",
+      mensagem: "Falha ao reservar tarefas de coleta.",
+      headers: corsHeaders,
+      detalheInterno: error,
+      escopo: "web-scrape-worker",
     });
   }
 

@@ -12,6 +12,7 @@
 // duplica e nao recoloca no fluxo quem ja recebeu.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { montarDestinatarios, type ContatoElegivel, type EmpresaElegivel } from "../_shared/lista-destinatarios.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -86,7 +87,16 @@ Deno.serve(async (req) => {
       .is("deleted_at", null)
       .order("id", { ascending: true })
       .range(inicio, inicio + PAGINA - 1);
-    if (error) return json({ ok: false, error: `stakeholders: ${error.message}` }, 500);
+    if (error) {
+      return respostaDeErro({
+        status: 500,
+        codigo: "contatos_falhou",
+        mensagem: "Falha ao carregar os contatos da campanha.",
+        headers: corsHeaders,
+        detalheInterno: error,
+        escopo: "campaign-enqueue-recipients",
+      });
+    }
     contatos.push(...((data ?? []) as ContatoElegivel[]));
     if (!data || data.length < PAGINA) break;
   }
@@ -139,7 +149,16 @@ Deno.serve(async (req) => {
       .from("campaign_recipients")
       .upsert(lote, { onConflict: "campaign_id,stakeholder_id", ignoreDuplicates: true })
       .select("id");
-    if (error) return json({ ok: false, error: `recipients: ${error.message}` }, 500);
+    if (error) {
+      return respostaDeErro({
+        status: 500,
+        codigo: "destinatarios_falhou",
+        mensagem: "Falha ao montar a lista de envio.",
+        headers: corsHeaders,
+        detalheInterno: error,
+        escopo: "campaign-enqueue-recipients",
+      });
+    }
     added += data?.length ?? 0;
   }
 

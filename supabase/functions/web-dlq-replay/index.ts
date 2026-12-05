@@ -3,6 +3,7 @@
 // public.replay_web_dead_letter_batch com service_role.
 
 import { corsHeaders } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@3.23.8';
 
@@ -87,8 +88,14 @@ Deno.serve(async (req) => {
   });
 
   if (error) {
-    console.error('rpc_failed', error);
-    return json({ error: 'rpc_failed', details: error.message }, 500);
+    return respostaDeErro({
+      status: 500,
+      codigo: 'rpc_failed',
+      mensagem: 'Nao foi possivel reprocessar a fila agora.',
+      headers: corsHeaders,
+      detalheInterno: error,
+      escopo: 'web-dlq-replay',
+    });
   }
 
   return json({ ok: true, result: data }, 200);

@@ -2,6 +2,7 @@
 // Retorna panorama consolidado de crons, filas e snapshots para diagnóstico de DR.
 // Admin-only (valida has_role via JWT do usuário).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -49,9 +50,13 @@ Deno.serve(async (req) => {
   );
   const { data, error } = await admin.rpc("system_recovery_health");
   if (error) {
-    return new Response(JSON.stringify({ error: error.message }), {
+    return respostaDeErro({
       status: 500,
-      headers: { ...CORS, "Content-Type": "application/json" },
+      codigo: "consulta_falhou",
+      mensagem: "Falha ao consultar a saude do sistema.",
+      headers: CORS,
+      detalheInterno: error,
+      escopo: "system-recovery-status",
     });
   }
 
