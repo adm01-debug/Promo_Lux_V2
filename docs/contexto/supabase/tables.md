@@ -88,7 +88,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.org_violation_alert_settings](tables/public/org_violation_alert_settings.md) | table | sim | 4 | 7 | não |  |
 | [public.org_violation_alerts](tables/public/org_violation_alerts.md) | table | sim | 1 | 11 | não |  |
 | [public.organization_invites](tables/public/organization_invites.md) | table | sim | 4 | 10 | não |  |
-| [public.organization_members](tables/public/organization_members.md) | table | sim | 4 | 8 | não |  |
+| [public.organization_members](tables/public/organization_members.md) | table | sim | 4 | 9 | não |  |
 | [public.organizations](tables/public/organizations.md) | table | sim | 4 | 9 | não |  |
 | [public.partition_advisories](tables/public/partition_advisories.md) | table | sim | 2 | 13 | não |  |
 | [public.partition_policies](tables/public/partition_policies.md) | table | sim | 1 | 10 | não |  |

@@ -13475,6 +13475,19 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_known_ip",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "organization_members",
+        "type": "text"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -29605,7 +29618,7 @@
         ],
         "definition": null,
         "definition_sha": "8e574987b93f604c",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -29680,7 +29693,7 @@
         ],
         "definition": null,
         "definition_sha": "b42930a1841a6e7f",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -30221,7 +30234,7 @@
         ],
         "definition": null,
         "definition_sha": "45a03ba91c95b7b9",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -30295,7 +30308,7 @@
         ],
         "definition": null,
         "definition_sha": "bd02d59cbab0b911",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -30489,7 +30502,7 @@
         ],
         "definition": null,
         "definition_sha": "f3487f2ae923a530",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -31797,7 +31810,7 @@
         ],
         "definition": null,
         "definition_sha": "4bc7cb9049227068",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -31916,7 +31929,7 @@
         ],
         "definition": null,
         "definition_sha": "cf4f4000bc488f3d",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -31929,6 +31942,48 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204200000_ip_acesso_status.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.get_my_ip_access",
+            "public.ip_blocked_org"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "3993553e5392f814",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "current_request_ip",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "_campaign_id uuid",
@@ -32266,7 +32321,7 @@
         ],
         "definition": null,
         "definition_sha": "b5ef99d53fc50db0",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -32301,7 +32356,7 @@
         ],
         "definition": null,
         "definition_sha": "d58ef8b5a5947121",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -32470,7 +32525,7 @@
         ],
         "definition": null,
         "definition_sha": "42bdd285e1d5ba8a",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -32511,7 +32566,7 @@
         ],
         "definition": null,
         "definition_sha": "aebbab1951305d6e",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -32546,7 +32601,7 @@
         ],
         "definition": null,
         "definition_sha": "876c211341abe887",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -32583,7 +32638,7 @@
         ],
         "definition": null,
         "definition_sha": "24e2a28f5904d96b",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -32623,7 +32678,7 @@
         ],
         "definition": null,
         "definition_sha": "6695475d918808a6",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -32776,7 +32831,7 @@
         ],
         "definition": null,
         "definition_sha": "d3d515c3b7e7d984",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -33072,7 +33127,7 @@
         ],
         "definition": null,
         "definition_sha": "86f41f2606ec4b0f",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -33113,7 +33168,7 @@
         ],
         "definition": null,
         "definition_sha": "e70f2f0811c40523",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -33636,7 +33691,7 @@
         ],
         "definition": null,
         "definition_sha": "4e88339d3d224bf9",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -33772,11 +33827,50 @@
         "callers": {
           "code": [
             {
-              "file": "src/hooks/useIpAllowlist.ts",
+              "file": "src/hooks/useIpBlockedNotice.ts",
               "hits": 1
             }
           ],
           "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Diz ao front se o usuario esta bloqueado pela allowlist de IP agora. Alimenta o aviso global; nao consulta policy, funciona mesmo bloqueado.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "692d3b1fb8ba7f69",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_my_ip_access",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useIpAllowlist.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -33787,7 +33881,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "fbccd096dd62342c",
+        "definition_sha": "d10f0d8546254cfc",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -33821,21 +33915,25 @@
             {
               "file": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "Snapshot da pagina publica /status (EXECUTE para anon). Incidentes: somente is_public = true. Componentes/contagens: agregado de plataforma a partir de automation_execution_logs, sem dimensao de organizacao ou dado de cliente.",
+        "comment": "Status page publica. Executavel por anon por desenho: rota /status sem login.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
         "definition_sha": "0c5f25c9f1fc4757",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -33864,9 +33962,13 @@
             {
               "file": "supabase/migrations/20261202140000_anon_sem_health_checks_e_dlq.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -33878,7 +33980,7 @@
         ],
         "definition": null,
         "definition_sha": "dd7409a93903a63c",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -33917,7 +34019,7 @@
         ],
         "definition": null,
         "definition_sha": "a457f29a6a5540e8",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -33938,21 +34040,25 @@
             {
               "file": "src/hooks/useSatisfaction.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "Leitura publica de uma pesquisa pelo token do convite. Recusa token vencido (expires_at) ou esgotado (attempts >= 30).",
+        "comment": "Pesquisa de satisfacao por link. Executavel por anon por desenho: token e a credencial.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
         "definition_sha": "c3f81dac38462ef0",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -34267,7 +34373,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 57,
+          "code_total_files": 58,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -34306,7 +34412,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4847f22662023089",
+        "definition_sha": "0ccbc270b48318a2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -34476,7 +34582,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 45,
+          "code_total_files": 46,
           "cron": [],
           "db": [
             "public.admin_mfa_policy",
@@ -34518,7 +34624,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "70f3375f5f3ab869",
+        "definition_sha": "8feb42c08a070893",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -34591,7 +34697,7 @@
         ],
         "definition": null,
         "definition_sha": "8b43368428351a15",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -34658,6 +34764,50 @@
         "volatility": "volatile"
       },
       {
+        "args": "_user_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261204200000_ip_acesso_status.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.get_my_ip_access",
+            "public.has_org_role",
+            "public.has_role",
+            "public.is_org_member"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "36d756d9e33bfb02",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ip_blocked_org",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "_ip text, _cidr text",
         "callers": {
           "code": [
@@ -34717,7 +34867,7 @@
         ],
         "definition": null,
         "definition_sha": "372e3c33404595ab",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -34773,12 +34923,21 @@
             {
               "file": "supabase/migrations/20261122220000_ip_allowlist.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261204203000_ip_por_usuario.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
-            "public.get_my_ip_status"
+            "public.get_my_ip_status",
+            "public.ip_blocked_org"
           ],
           "triggers": [],
           "views": []
@@ -34928,7 +35087,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 51,
+          "code_total_files": 52,
           "cron": [],
           "db": [
             "public.api_latency_stats",
@@ -34963,7 +35122,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ba771df834f059b2",
+        "definition_sha": "d3ed65974c095506",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -35064,7 +35223,7 @@
         ],
         "definition": null,
         "definition_sha": "b2e80143a08b7ea7",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -35099,7 +35258,7 @@
         ],
         "definition": null,
         "definition_sha": "4d8f5a6f561e5a3c",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -35134,7 +35293,7 @@
         ],
         "definition": null,
         "definition_sha": "31b0f6e039841f93",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -35169,7 +35328,7 @@
         ],
         "definition": null,
         "definition_sha": "4e965375afb26683",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -35204,7 +35363,7 @@
         ],
         "definition": null,
         "definition_sha": "981fb134b9bc7c3d",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -35243,7 +35402,7 @@
         ],
         "definition": null,
         "definition_sha": "4d31f2959b322fd3",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -35278,7 +35437,7 @@
         ],
         "definition": null,
         "definition_sha": "1bd2bdfdd6a72636",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -35313,7 +35472,7 @@
         ],
         "definition": null,
         "definition_sha": "a2c7c9b960a507ea",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -35348,7 +35507,7 @@
         "config": null,
         "definition": null,
         "definition_sha": "fdc696d30eedb923",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -35482,7 +35641,7 @@
         ],
         "definition": null,
         "definition_sha": "abfe94844c0cab14",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -35638,7 +35797,7 @@
         ],
         "definition": null,
         "definition_sha": "08e6ba7d639fe952",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -35673,7 +35832,7 @@
         ],
         "definition": null,
         "definition_sha": "00ff40108ed3674c",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -35710,7 +35869,7 @@
         ],
         "definition": null,
         "definition_sha": "87efab977f91437d",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -36161,7 +36320,7 @@
         ],
         "definition": null,
         "definition_sha": "d084fbc2fb0353b5",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -36199,7 +36358,7 @@
         ],
         "definition": null,
         "definition_sha": "6531c70a0a6c2542",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -36236,7 +36395,7 @@
         ],
         "definition": null,
         "definition_sha": "1b233d9e75f41869",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -36282,7 +36441,7 @@
         ],
         "definition": null,
         "definition_sha": "9923153e444ef465",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -36323,7 +36482,7 @@
         ],
         "definition": null,
         "definition_sha": "afa98f8b8baa56cc",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -36361,7 +36520,7 @@
         ],
         "definition": null,
         "definition_sha": "9db928ae0b981066",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -36396,7 +36555,7 @@
         ],
         "definition": null,
         "definition_sha": "f1eef2a29c40edb4",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -36512,7 +36671,7 @@
         ],
         "definition": null,
         "definition_sha": "abc14d74ccfefd48",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -36549,7 +36708,7 @@
         ],
         "definition": null,
         "definition_sha": "7d3f9e7430ab774a",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -37382,7 +37541,7 @@
         ],
         "definition": null,
         "definition_sha": "d5113fb1109a729e",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -37770,7 +37929,7 @@
         ],
         "definition": null,
         "definition_sha": "8b1d2228763cd5be",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38033,7 +38192,7 @@
         ],
         "definition": null,
         "definition_sha": "f137dec23d9fe427",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38071,7 +38230,7 @@
         ],
         "definition": null,
         "definition_sha": "e5a502f1cc26794b",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -38141,7 +38300,7 @@
         ],
         "definition": null,
         "definition_sha": "bc6e29adad187e82",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38176,7 +38335,7 @@
         ],
         "definition": null,
         "definition_sha": "d24d4853bc978474",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38317,7 +38476,7 @@
         ],
         "definition": null,
         "definition_sha": "1fac04a306c5eb83",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38354,7 +38513,7 @@
         ],
         "definition": null,
         "definition_sha": "d33c5483458f768c",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -38391,7 +38550,7 @@
         ],
         "definition": null,
         "definition_sha": "d4579e2dae144c47",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -38428,7 +38587,7 @@
         ],
         "definition": null,
         "definition_sha": "4d30955418e08359",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -38463,7 +38622,7 @@
         ],
         "definition": null,
         "definition_sha": "2731dd95a2b6625b",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38498,7 +38657,7 @@
         ],
         "definition": null,
         "definition_sha": "88cf6b2911ab3c77",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38533,7 +38692,7 @@
         ],
         "definition": null,
         "definition_sha": "f933247eb31fde24",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38563,7 +38722,7 @@
         ],
         "definition": null,
         "definition_sha": "8b75407331ff8ea0",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38802,9 +38961,13 @@
             {
               "file": "src/hooks/useSatisfaction.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38816,7 +38979,7 @@
         ],
         "definition": null,
         "definition_sha": "b5226e5d216bdcb2",
-        "execute_api_roles": "authenticated",
+        "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38969,8 +39132,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4632719faa8442c8",
-        "execute_api_roles": "authenticated",
+        "definition_sha": "d0281cf8d3876811",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -39343,7 +39506,7 @@
         ],
         "definition": null,
         "definition_sha": "5d4bd07333807ac2",
-        "execute_api_roles": null,
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -48985,6 +49148,30 @@
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
         "object": "public.scrape_queue",
         "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.get_public_status()",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.get_public_uptime(_days integer)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.get_survey_by_token(_token text)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.submit_survey_response(_token text, _score integer, _comment text)",
+        "severity": "INFO"
       }
     ],
     "migrations": [
@@ -50874,6 +51061,29 @@
         "statements": 32,
         "statements_sha": "b80b20cbed8d93e6",
         "version": "20261204180000"
+      },
+      {
+        "name": "enforce_ip_allowlist",
+        "statements": 17,
+        "statements_sha": "27a6690030e58e9b",
+        "version": "20261204190000"
+      },
+      {
+        "name": "ip_acesso_status",
+        "statements": 4,
+        "statements_sha": "49ee6e568aafc60a",
+        "version": "20261204200000"
+      },
+      {
+        "name": "ip_por_usuario",
+        "statements": 7,
+        "statements_sha": "4d65150e16be222e",
+        "version": "20261204203000"
+      },
+      {
+        "name": "anon_apenas_rpcs_publicas",
+        "statements": null,
+        "version": "20261204220000"
       }
     ],
     "policies": [

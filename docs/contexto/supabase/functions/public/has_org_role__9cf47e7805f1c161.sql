@@ -4,11 +4,13 @@ CREATE OR REPLACE FUNCTION public.has_org_role(_org_id uuid, _user_id uuid, _min
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  SELECT EXISTS(
-    SELECT 1 FROM public.organization_members m
-    WHERE m.organization_id = _org_id AND m.user_id = _user_id
-      AND ((_min_role = 'viewer'::app_role) OR
-           (_min_role = 'sdr'::app_role AND m.role IN ('sdr','admin')) OR
-           (_min_role = 'admin'::app_role AND m.role = 'admin'))
-  );
+  SELECT
+    public.ip_blocked_org(_user_id) IS NULL
+    AND EXISTS(
+      SELECT 1 FROM public.organization_members m
+      WHERE m.organization_id = _org_id AND m.user_id = _user_id
+        AND ((_min_role = 'viewer'::app_role) OR
+             (_min_role = 'sdr'::app_role AND m.role IN ('sdr','admin')) OR
+             (_min_role = 'admin'::app_role AND m.role = 'admin'))
+    );
 $function$

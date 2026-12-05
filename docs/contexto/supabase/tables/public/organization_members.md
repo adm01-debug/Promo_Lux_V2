@@ -25,6 +25,7 @@
 | 6 | `deleted_at` | `timestamp with time zone` | sim |  |  | Soft delete: preenchido ao remover membro. NULL = ativo. |
 | 7 | `scim_external_id` | `text` | sim |  |  | ID externo do usuario no IdP (Okta, Azure AD, etc.) — preenchido pelo SCIM endpoint |
 | 8 | `scim_active` | `boolean` | não | `true` |  | Status de provisionamento SCIM; false = usuario desprovisionado pelo IdP |
+| 9 | `last_known_ip` | `text` | sim |  |  |  |
 
 
 ## Constraints

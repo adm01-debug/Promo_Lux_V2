@@ -355,3 +355,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261203210000 | [anon_sem_escrita_em_public](migrations/20261203210000_anon_sem_escrita_em_public.sql) | 8 |
 | 20261204150000 | [destinatarios_unicos_por_contato](migrations/20261204150000_destinatarios_unicos_por_contato.sql) | 3 |
 | 20261204180000 | [revoke_anon_gatilhos](migrations/20261204180000_revoke_anon_gatilhos.sql) | 32 |
+| 20261204190000 | [enforce_ip_allowlist](migrations/20261204190000_enforce_ip_allowlist.sql) | 17 |
+| 20261204200000 | [ip_acesso_status](migrations/20261204200000_ip_acesso_status.sql) | 4 |
+| 20261204203000 | [ip_por_usuario](migrations/20261204203000_ip_por_usuario.sql) | 7 |
+| 20261204220000 | [anon_apenas_rpcs_publicas](migrations/20261204220000_anon_apenas_rpcs_publicas.sql) | 0 |

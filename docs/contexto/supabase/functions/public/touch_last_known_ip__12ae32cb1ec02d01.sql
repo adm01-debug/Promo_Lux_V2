@@ -6,8 +6,11 @@ CREATE OR REPLACE FUNCTION public.touch_last_known_ip()
 AS $function$
 DECLARE
   _ip text;
+  _uid uuid := auth.uid();
   _org_id uuid;
 BEGIN
+  IF _uid IS NULL THEN RETURN; END IF;
+
   BEGIN
     _ip := split_part(
       COALESCE(
@@ -18,12 +21,19 @@ BEGIN
   EXCEPTION WHEN others THEN
     _ip := NULL;
   END;
-  IF _ip IS NULL OR _ip = '' THEN RETURN; END IF;
+  _ip := NULLIF(trim(COALESCE(_ip, '')), '');
+  IF _ip IS NULL THEN RETURN; END IF;
 
+  -- Por vinculo: cada usuario guarda o proprio IP.
+  UPDATE public.organization_members
+     SET last_known_ip = _ip
+   WHERE user_id = _uid AND last_known_ip IS DISTINCT FROM _ip;
+
+  -- Ultimo acesso da organizacao (compatibilidade com telas existentes).
   SELECT organization_id INTO _org_id
-  FROM public.organization_members WHERE user_id = auth.uid() LIMIT 1;
+  FROM public.organization_members WHERE user_id = _uid LIMIT 1;
   IF _org_id IS NULL THEN RETURN; END IF;
 
-  UPDATE public.organizations SET last_known_ip = trim(_ip) WHERE id = _org_id;
+  UPDATE public.organizations SET last_known_ip = _ip WHERE id = _org_id;
 END;
 $function$
