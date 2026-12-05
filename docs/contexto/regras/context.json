@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e16c28aaca0ffaf47baebc4a00c601d01ed3587f",
+  "sha": "5870869290711f05b583cb4d76ef3c252c6a8b15",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-05 01:59 UTC",
-  "files_total": 1436,
-  "code_files": 1212,
-  "code_lines": 174775
+  "generated_at": "2026-12-05 02:23 UTC",
+  "files_total": 1437,
+  "code_files": 1213,
+  "code_lines": 174814
  },
  "version": "1.3.2",
- "facts_hash": "73a28e25e94cceaa",
+ "facts_hash": "e2706fc41ffe2304",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -265,7 +265,7 @@
   "languages": {
    ".ts": 483,
    ".sql": 368,
-   ".tsx": 322,
+   ".tsx": 323,
    ".mjs": 28,
    ".py": 7,
    ".js": 3,
@@ -35425,7 +35425,7 @@
      "sla_recommendations",
      "source_quality_report"
     ],
-    "deps_count": 135
+    "deps_count": 136
    },
    {
     "path": "",
@@ -37706,7 +37706,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 323,
+  "components_count": 324,
   "hooks": [
    {
     "name": "useContacts",
@@ -38779,8 +38779,8 @@
   },
   {
    "module": "src/components",
-   "files": 323,
-   "lines": 55975,
+   "files": 324,
+   "lines": 56014,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -61704,6 +61704,22 @@
    {
     "file": "src/components/lux/__tests__/ErrorBoundary.test.tsx",
     "name": "has accessible alert role"
+   },
+   {
+    "file": "src/components/lux/__tests__/GradientAvatar.test.tsx",
+    "name": "GradientAvatar"
+   },
+   {
+    "file": "src/components/lux/__tests__/GradientAvatar.test.tsx",
+    "name": "usa as iniciais quando não há src"
+   },
+   {
+    "file": "src/components/lux/__tests__/GradientAvatar.test.tsx",
+    "name": "troca para as iniciais quando a imagem falha (antes ficava ícone quebrado)"
+   },
+   {
+    "file": "src/components/lux/__tests__/GradientAvatar.test.tsx",
+    "name": "renderiza a imagem quando há src válido"
    },
    {
     "file": "src/components/lux/__tests__/ICPConfigView.test.tsx",
@@ -96483,7 +96499,7 @@
   },
   "src/components/lux/GradientAvatar.tsx": {
    "path": "src/components/lux/GradientAvatar.tsx",
-   "lines": 91,
+   "lines": 94,
    "exports": [
     "const GradientAvatar"
    ]
@@ -97995,6 +98011,17 @@
     "renders custom fallback when provided",
     "calls onError callback when error occurs",
     "has accessible alert role"
+   ]
+  },
+  "src/components/lux/__tests__/GradientAvatar.test.tsx": {
+   "path": "src/components/lux/__tests__/GradientAvatar.test.tsx",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "GradientAvatar",
+    "usa as iniciais quando não há src",
+    "troca para as iniciais quando a imagem falha (antes ficava ícone quebrado)",
+    "renderiza a imagem quando há src válido"
    ]
   },
   "src/components/lux/__tests__/ICPConfigView.test.tsx": {
@@ -100132,7 +100159,7 @@
   },
   "src/components/lux/monitoring/AuditTrailPanel.tsx": {
    "path": "src/components/lux/monitoring/AuditTrailPanel.tsx",
-   "lines": 291,
+   "lines": 297,
    "exports": [
     "function AuditTrailPanel"
    ]
@@ -121293,10 +121320,21 @@
   }
  },
  "git": {
-  "sha": "e16c28aaca0ffaf47baebc4a00c601d01ed3587f",
+  "sha": "5870869290711f05b583cb4d76ef3c252c6a8b15",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "5870869",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(avatares): fallback quando a foto do usuario nao carrega (#442)",
+    "files": [
+     "src/components/lux/GradientAvatar.tsx",
+     "src/components/lux/__tests__/GradientAvatar.test.tsx",
+     "src/components/lux/monitoring/AuditTrailPanel.tsx"
+    ]
+   },
    {
     "sha": "e16c28a",
     "date": "2026-12-04",
@@ -121651,22 +121689,12 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "7923b0c",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(ci): plano contra staging não falha quando o Environment não dá credencial (#409)",
-    "files": [
-     ".github/workflows/edge-functions-deploy.yml",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
+    11
    ],
    [
     "scripts/sql/service-role-missing-baseline.txt",
@@ -121694,10 +121722,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    3
-   ],
-   [
-    ".github/workflows/edge-functions-deploy.yml",
     3
    ],
    [
@@ -121737,11 +121761,15 @@
     2
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
+    ".github/workflows/edge-functions-deploy.yml",
+    2
+   ],
+   [
+    "src/components/lux/GradientAvatar.tsx",
     1
    ],
    [
-    "src/components/lux/CompanyTable.tsx",
+    "src/components/lux/__tests__/GradientAvatar.test.tsx",
     1
    ]
   ]

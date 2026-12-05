@@ -1258,7 +1258,7 @@
     "GradientAvatar"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 94,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1825,7 +1825,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -1898,7 +1898,7 @@
     "AuditTrailPanel"
    ],
    "export_default": null,
-   "linhas": 291,
+   "linhas": 297,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuditTables",

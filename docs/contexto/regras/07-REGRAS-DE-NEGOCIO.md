@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e16c28aaca` · branch `main` · 2026-12-05 01:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5870869290` · branch `main` · 2026-12-05 02:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2608,7 +2608,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 
-## K. Testes como especificação (1892 testes em 207 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1896 testes em 208 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2770,6 +2770,7 @@ _nenhum item encontrado_
 | `src/components/lux/SafeHTML.test.tsx` | 4 | SafeHTML XSS Protection · should escape script tags · should escape event handlers · should convert newlines to <br /> |
 | `src/components/lux/__tests__/CompaniesViewDelete.test.tsx` | 4 | CompaniesView — falha ao excluir empresa (etapas 204/205) · mostra um resumo e registra o detalhe quando a exclusão individual falha por permissão · não promete motivo técnico: falha genérica vira resumo neutro · invalida os indicadores do painel depois da exclusão em lote |
 | `src/components/lux/__tests__/DealsView.currency.test.tsx` | 4 | DealsView — total por moeda (etapa 120) · mostra um total rotulado por moeda, nunca a soma das duas · mostra o total ponderado tambem por moeda · mantem um total unico quando todos os negocios estao na mesma moeda |
+| `src/components/lux/__tests__/GradientAvatar.test.tsx` | 4 | GradientAvatar · usa as iniciais quando não há src · troca para as iniciais quando a imagem falha (antes ficava ícone quebrado) · renderiza a imagem quando há src válido |
 | `src/components/lux/__tests__/ICPConfigView.test.tsx` | 4 | useICPConfig (mocked) · returns activeConfig with criteria · returns isLoading false · returns save function |
 | `src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx` | 4 | LostReasonsDialog — valor perdido por moeda (etapa 120) · nao soma moedas diferentes no valor perdido · mostra o valor do motivo por moeda ao lado da contagem · sem negocios perdidos, nao afirma valor nenhum |
 | `src/components/lux/__tests__/WorkflowsView.test.tsx` | 4 | WorkflowsView · renders heading · renders create button · shows workflow cards when data loads |

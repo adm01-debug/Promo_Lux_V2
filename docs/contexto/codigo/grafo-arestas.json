@@ -1272,6 +1272,7 @@
   ],
   "src/components/lux/monitoring/AuditTrailPanel.tsx": [
    "src/components/lux/EmptyState.tsx",
+   "src/components/lux/LuxImage.tsx",
    "src/components/lux/monitoring/PainelComEstado.tsx",
    "src/components/lux/permissions/PermissionGate.tsx",
    "src/components/ui/badge.tsx",

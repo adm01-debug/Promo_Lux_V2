@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (173)",
+   "co-localizado (__tests__) (174)",
    "e2e/ (20)",
    "co-localizado (*.test) (18)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(avatares): fallback quando a foto do usuario nao carrega (#442)",
    "feat(catalogo): recupera LuxImage e elimina imagem quebrada sem fallback (#441)",
    "docs: marca os retratos de ago/nov como historicos com a medicao de hoje (#440)",
    "fix: devolve EXECUTE as RPCs publicas e alinha replay com producao (#439)",
-   "fix(seguranca): guarda o IP por usuario, nao um so por organizacao (#438)",
-   "feat(seguranca): avisa o usuario quando o IP nao esta liberado (#437)"
+   "fix(seguranca): guarda o IP por usuario, nao um so por organizacao (#438)"
   ]
  },
  "pr_template": null,
