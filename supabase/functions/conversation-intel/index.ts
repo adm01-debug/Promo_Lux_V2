@@ -13,6 +13,7 @@
 // O resultado é salvo como deal_activity type="conversation_intel".
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -102,7 +103,7 @@ Deno.serve(async (req) => {
   // Chama LLM
   let analysis: Record<string, unknown>;
   try {
-    const llmResp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const llmResp = await fetchComPrazo("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

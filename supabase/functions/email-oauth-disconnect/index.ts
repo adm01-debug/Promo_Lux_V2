@@ -1,6 +1,7 @@
 // Desconecta uma caixa de email: revoga tokens no provedor (best-effort),
 // remove a linha em email_accounts e registra auditoria detalhada.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -70,9 +71,10 @@ Deno.serve(async (req) => {
         if (account.provider === "gmail") {
           // Google: POST https://oauth2.googleapis.com/revoke?token=<token>
           const token = account.refresh_token || account.access_token!;
-          const r = await fetch(
+          const r = await fetchComPrazo(
             `https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(token)}`,
             { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" } },
+            { prazoMs: PRAZOS_MS.oauth, rotulo: "oauth2.googleapis.com/revoke" },
           );
           revocation.success = r.ok;
           if (!r.ok) revocation.error = `HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`;

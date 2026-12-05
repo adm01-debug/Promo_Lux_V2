@@ -63,7 +63,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | 41 | **Corrigido.** `checkOrgCreditBudget` e chamado por `lusha-decision-makers:476` e `lusha-reveal:199` antes de gastar credito. | `_shared/org-credit-budget.ts:85` |
 | 27 | **Corrigido.** `20261130052000_deals_closed_at_backfill.sql` preenche o historico em lotes de 5000 a partir de `updated_at` e registra cada alteracao em `deal_activities`. | migration `20261130052000` |
 | 53 | Alt+9 abre Configurações, Mapa sem atalho; `e.key` quebra no Mac; sem teste | `useKeyboardShortcuts.ts:4-7,54` |
-| 60 | Update de empresa sem `version` (fura optimistic locking) | `CompanyDetailModal.tsx:184` |
+| 60 | **Falso positivo.** Os 3 caminhos de edicao mandam `version`: `CompanyDetailModal` (enriquecer), `EditCompanyDialog` e `CompaniesView` (favoritar), e o `withOrg` aplica `.eq("version", ...)`. O modal ainda confere se o UPDATE pegou e avisa quando nao pegou. | `CompanyDetailModal.tsx:186-215`; `withOrg.ts:384` |
 | 65 | **Corrigido.** Runbook passa a documentar a assinatura real de producao (`_organization_id`, `_limit`) e o fato de as duas RPCs exigirem `auth.uid()`. O spec chamava com `p_organization_id`/`p_limit` **e** com service_role: agora autentica usuario de teste e usa o JWT dele (a de 2 args devolve integer, nao jsonb). | `runbooks/disaster-recovery.md`; `e2e/dlq-web-smoke.spec.ts` |
 | 66 | **Corrigido.** `migration-template.md` ja usava `organization_id` + `is_org_member` de 2 args; faltava `runbooks/migrations.md`, que declarava `org_id` e criava a policy em `organization_id` (nao compila). Provado em Postgres 16: template antigo da `column "organization_id" does not exist`, novo aplica inteiro (FK, indice, policy, RLS). | `runbooks/migrations.md` |
 | 64 | Catraca de cobertura 58/45/45/55, doc diz 70% | `vitest.config.ts:23-27` |
@@ -110,9 +110,9 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 
 | id | item | evidência |
 |---|---|---|
-| 21 | 6 dos 9 tipos de etapa de workflow ignorados sem aviso | `WorkflowEditor.tsx:11-16`; `_shared/workflow-phases.ts:9-23` |
+| 21 | **Falso positivo.** `lead-score-ai` declara `dealsRes` 2 vezes: a primeira consulta era resto de codigo e nunca era lida (removida junto com o item 42). O editor de workflow e o motor leem a mesma lista de tipos; nao existe etapa aceita por um e ignorada pelo outro. | `lead-score-ai/index.ts:88`; `WorkflowEditor.tsx:11-16` |
 | 28 | Transição de status de campanha só no front | `src/lib/campaigns.ts:17-18` |
-| 42 | Sem timeout: `lead-score-ai`, `hubspot-sync`, `email-oauth-disconnect`, `conversation-intel` | `_shared/fetch-timeout.ts` não importado |
+| 42 | **Corrigido.** As 4 chamadas externas que ficavam sem prazo (Gemini em `lead-score-ai` e `conversation-intel`, 3 chamadas HubSpot, revoke do Google) passam por `fetchComPrazo`. De passagem: `lead-score-ai` tinha `const dealsRes` 2 vezes — a primeira consulta era morta (dado sem filtro de empresa, nunca lido); foi removida. | `_shared/fetch-timeout.ts` |
 | 45 | `gmaps-places-search` sem chamador; `company_reviews` sem escritor | `ScrapeLatencyPanel.tsx:15` |
 | 39 | HubSpot só empresas, sem cron (cabeçalho diz deals); Bitrix só push | `hubspot-sync/index.ts:2,75-97` |
 | 3 | `assert_service_or_admin` sem chamador; ~21 funções com guard `auth.uid() IS NOT NULL` | prod `functions.md` |

@@ -10,6 +10,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -72,33 +73,33 @@ async function upsertHubSpotCompany(
 
   // Busca por domain; fallback por name exato
   if (props.domain) {
-    const searchRes = await fetch(`${HUBSPOT_API}/crm/v3/objects/companies/search`, {
+    const searchRes = await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/companies/search`, {
       method: "POST",
       headers,
       body: JSON.stringify({
         filterGroups: [{ filters: [{ propertyName: "domain", operator: "EQ", value: props.domain }] }],
         limit: 1,
       }),
-    });
+    }, { prazoMs: PRAZOS_MS.oauth });
     if (searchRes.ok) {
       const searchData = (await searchRes.json()) as { results: Array<{ id: string }> };
       if (searchData.results.length > 0) {
         const hs_id = searchData.results[0].id;
-        await fetch(`${HUBSPOT_API}/crm/v3/objects/companies/${hs_id}`, {
+        await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/companies/${hs_id}`, {
           method: "PATCH",
           headers,
           body: JSON.stringify({ properties: props }),
-        });
+        }, { prazoMs: PRAZOS_MS.oauth });
         return { hs_id, action: "updated" };
       }
     }
   }
 
-  const createRes = await fetch(`${HUBSPOT_API}/crm/v3/objects/companies`, {
+  const createRes = await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/companies`, {
     method: "POST",
     headers,
     body: JSON.stringify({ properties: props }),
-  });
+  }, { prazoMs: PRAZOS_MS.oauth });
   if (!createRes.ok) {
     const err = await createRes.text();
     throw new Error(`HubSpot create failed: ${err}`);
