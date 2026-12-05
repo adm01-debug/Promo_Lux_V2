@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { RLS_TABLES, RLS_TABLES_EXEMPT, ENV_EXEMPT_TABLES, type AppEnv } from "../_shared/rlsTableRegistry.ts";
+import { getClientIp } from "../_shared/request-ip.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -88,7 +89,7 @@ Deno.serve(async (req) => {
         new_data: {
           reason,
           request_id: requestId,
-          ip: req.headers.get("x-forwarded-for") ?? null,
+          ip: getClientIp(req),
           user_agent: req.headers.get("user-agent") ?? null,
           executed_at: new Date().toISOString(),
           ...extra,

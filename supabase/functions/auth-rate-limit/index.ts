@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { getClientIp } from "../_shared/request-ip.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -57,7 +58,7 @@ serve(async (req) => {
     // (email_da_vítima, IP_do_atacante) — que não afeta o login real dela.
     // Mantém a proteção real: um brute-forcer iterando senhas para o mesmo
     // email a partir do mesmo IP ainda é bloqueado normalmente.
-    const callerIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const callerIp = getClientIp(req) ?? "unknown";
     const rateLimitKey = `${identifier}|${callerIp}`;
 
     const supabaseAdmin = createClient(

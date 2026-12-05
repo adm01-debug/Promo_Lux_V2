@@ -24,6 +24,7 @@ import {
   withinFailOpenTolerance,
 } from "../_shared/api-rate-limit.ts";
 import { normalizeCnpj, validateCompanyPayload } from "../_shared/company-validation.ts";
+import { getClientIp } from "../_shared/request-ip.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -219,7 +220,7 @@ Deno.serve(async (req) => {
 
   const startedAt = Date.now();
   const url = new URL(req.url);
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+  const ip = getClientIp(req);
   const userAgent = req.headers.get("user-agent") ?? null;
   const logCtx: {
     api_key_id: string | null;
