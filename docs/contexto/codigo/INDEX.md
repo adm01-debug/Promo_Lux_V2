@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c8e806523585f8128866ba6090944bb0633aed52` (2026-12-05T10:20:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e954be85d14e16d1668692985935df9de66960b1` (2026-12-05T11:22:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1416 |
 | arquivos_codigo | 841 |
-| linhas_codigo | 144013 |
+| linhas_codigo | 144024 |
 | rotas | 13 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -270,15 +270,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9125 nós · 19573 arestas · 845 comunidades · grafo do commit `c8e80652`
+- 9125 nós · 19573 arestas · 845 comunidades · grafo do commit `e954be85`
 - comunidades maiores: Monitoring.tsx (160), Button (159), lucide-react (116), snapshot.py (101), db (93), button.tsx (91), react (88), LushaIntelligenceView.tsx (87), cn (85), isCronAuthorized (80), gerar.mjs (79), ref_node_fs (74)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (80)
-- package-lock.json (27)
-- package.json (25)
+- package-lock.json (28)
+- package.json (26)
 - scripts/automation.config.json (17)
 - src/integrations/supabase/types.ts (16)
 - supabase/config.toml (16)
@@ -396,6 +396,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-05 `e954be8` fix(contexto): seção grants deixa de estourar statement_timeout no gerador (#449)
 - 2026-12-05 `c8e8065` chore(ui): traz para a main o trabalho preservado do editor de workflow (#448)
 - 2026-12-05 `9fe0e97` docs(estado): RBAC em duas tabelas e papel admin da conta principal (#447)
 - 2026-12-05 `64d414f` docs(integracoes): comprova o estado de Bitrix24, Apify e BrightData (#446)
@@ -410,7 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `36156a6` feat(seguranca): avisa o usuario quando o IP nao esta liberado (#437)
 - 2026-12-04 `50be918` feat(seguranca): liga a restricao por IP, que existia e nao bloqueava nada (#436)
 - 2026-12-04 `51f678d` chore(ci): alinha a divida de service_role com o banco e tira o conselho errado (#435)
-- 2026-12-04 `3615cdc` fix(banco): revoga EXECUTE de anon das funcoes de gatilho e fecha o default privilege (#434)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c8e806523585f8128866ba6090944bb0633aed52",
+  "commit": "e954be85d14e16d1668692985935df9de66960b1",
   "branch": "main",
-  "data_commit": "2026-12-05T10:20:26-03:00",
+  "data_commit": "2026-12-05T11:22:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e954be8",
+    "data": "2026-12-05",
+    "assunto": "fix(contexto): seção grants deixa de estourar statement_timeout no gerador (#449)"
+   },
    {
     "sha": "c8e8065",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "e7a2a6a",
     "data": "2026-12-04",
     "assunto": "docs(lgpd): encarregado de dados com papel e canal real, G14-3 e cron medidos no banco (etapa 154) (#426)"
-   },
-   {
-    "sha": "e945e44",
-    "data": "2026-12-04",
-    "assunto": "docs(qa): 173 e 267 fechadas — PRs #333/#334 ja mergeadas em 2026-11-29 (#424)"
    }
   ],
-  "arquivos_mudados_7d": 478,
+  "arquivos_mudados_7d": 479,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "package.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "package.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1416,
   "arquivos_codigo": 841,
-  "linhas_codigo": 144013,
+  "linhas_codigo": 144024,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -556,7 +556,7 @@
   },
   "scripts/supabase_snapshot": {
    "arquivos": 2,
-   "linhas": 2675
+   "linhas": 2686
   },
   "src/App.tsx": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-   "linhas": 1797
+   "linhas": 1808
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

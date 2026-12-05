@@ -799,7 +799,7 @@
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
    "descricao": "Somente leitura no banco (sessão read-only, statement_timeout, lock_timeout). Nunca grava linhas de tabelas, valores de segredos, chaves, senhas ou DSN.",
-   "linhas": 1797,
+   "linhas": 1808,
    "env": [],
    "npm_scripts": [
     "contexto:supabase"
