@@ -12,6 +12,7 @@ import {
   type LuxScrapeConfig,
 } from "../_shared/omkar-gmaps-config.ts";
 import { fetchPlacesResults } from "../_shared/places-fallback.ts";
+import { podeGravar, type ScrapeJobStatus } from "../_shared/domain/scrape-job-machine.ts";
 import {
   loadIpcCriteria,
   saveScrapeResults,
@@ -147,7 +148,7 @@ async function completeWithPlacesFallback(
   }
 
   const externalId = `places:${task.scrape_job_id ?? task.id}`;
-  if (task.scrape_job_id) {
+  if (task.scrape_job_id && await transicaoDoJobPermitida(supabase, task.scrape_job_id, "COMPLETE")) {
     await supabase.from("scrape_jobs")
       .update({
         external_id: externalId,
@@ -171,6 +172,24 @@ async function completeWithPlacesFallback(
   });
   log("warn", "task_completed_via_places_fallback", { task_id: task.id, reason, results: saved });
   return true;
+}
+
+/**
+ * Item 57: a maquina de estados de `scrape_jobs` existia e ninguem usava, entao
+ * o worker gravava qualquer status. Aqui o job so sai do estado se a transicao
+ * for legal; estado ilegivel (job apagado) deixa seguir como antes.
+ */
+async function transicaoDoJobPermitida(
+  supabase: ReturnType<typeof createClient>,
+  jobId: string,
+  evento: "START" | "COMPLETE",
+): Promise<boolean> {
+  const { data } = await supabase.from("scrape_jobs").select("status").eq("id", jobId).maybeSingle();
+  const atual = (data as { status?: string } | null)?.status as ScrapeJobStatus | undefined;
+  if (!atual) return true;
+  const ok = podeGravar(atual, evento);
+  if (!ok) log("warn", "job_transicao_recusada", { job_id: jobId, de: atual, evento });
+  return ok;
 }
 
 interface QueueTask {
@@ -226,7 +245,7 @@ async function processTask(supabase: ReturnType<typeof createClient>, task: Queu
     _metadata: { keywords: cfg.keywords ?? null, name: cfg.name ?? null },
   });
 
-  if (task.scrape_job_id) {
+  if (task.scrape_job_id && await transicaoDoJobPermitida(supabase, task.scrape_job_id, "START")) {
     await supabase.from("scrape_jobs")
       .update({ status: "running", started_at: new Date().toISOString(), updated_at: new Date().toISOString() })
       .eq("id", task.scrape_job_id);
