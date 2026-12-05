@@ -135,6 +135,13 @@ Código real existe. Nada chega até ele.
 > é conta real, ativa, confirmada e **sem papel**. `dntengcivil@gmail.com` (criada em 2026-12-04) está
 > **não confirmada** e nunca fez login. Excluir ou atribuir papel é escrita de dado pessoal em produção —
 > decisão do dono, não desta auditoria.
+>
+> **Resolvido em 2026-12-05** (decisão do dono, autorizada): os **7** resíduos de teste acima foram
+> excluídos de produção — 7 contas e 6 organizações (`rls-org-a/b-*`, `e2e-test-org`), com os 21
+> `audit_logs` delas (os 7.501 da Promo Brindes intactos), depois de provar que nenhuma tinha dado de
+> negócio (`companies`, `campaigns`, `stakeholders`, `deals` = 0). `adm01@promobrindes.com.br` recebeu
+> `admin` em `organization_members` **e** em `user_roles`. Sobram **3** contas e **1** organização
+> (`Promo Brindes`). Detalhe e medição em `01-frontend.md`, nota do item 27.
 
 Zero código. Aparecem em documentos de gap/roadmap e podem ter sido lidas como compromissos.
 

@@ -80,7 +80,7 @@ Coluna "dado em produção" = leitura direta de `pg_stat_user_tables` no projeto
 | 24 | Autenticação + MFA | `src/contexts/AuthContext.tsx`, `src/hooks/useMFA.ts`, `auth.users` = 8 | ✅ | — |
 | 25 | Realtime (canais privados) | `useRealtimeCompanies.ts`, `useRealtimeScrapeJobs.ts`, `useRealtimeJobDetails.ts`; schema `realtime` com 7 tabelas | ✅ | — |
 | 26 | Command Palette + atalhos | `lux/command-palette/`, `useKeyboardShortcuts.ts`, `Index.tsx:128` | ✅ | — |
-| 27 | RBAC / permissões | `src/hooks/usePermissions.ts`, tabela `user_roles` = **1 linha** | 🟨 | Um único papel atribuído em 8 usuários; enforcement declarativo ausente (item 29) |
+| 27 | RBAC / permissões | `src/hooks/usePermissions.ts`, tabela `user_roles` = **1 linha** | 🟨 | Um único papel atribuído em 8 usuários; enforcement declarativo ausente (item 29) — ~~`user_roles` 1 linha, 1 usuário com papel~~ **corrigido em 2026-12-05: 2 de 2 contas reais com papel `admin`** (ver nota abaixo) |
 | 28 | PWA / offline / service worker | `public/` (26 arquivos, 15.261 linhas) | 🟨 | **`NAO_VERIFICADO`** — exigiria execução em navegador |
 | 29 | `PermissionGate` | `src/components/lux/permissions/PermissionGate.tsx:17` | ⬛ | **Exportado, usado por ninguém** — ver §4 |
 
@@ -110,6 +110,26 @@ Sobrou **1 candidato real**, confirmado por verificação independente:
 - ~~**Classificação: ⬛ MORTO_OU_ABANDONADO.**~~ **CORRIGIDO em 2026-12-05: `PermissionGate` está EM USO — 33 ocorrências fora do próprio arquivo.** Importado em `IntegrationsView.tsx:9` e `ScrapeResultsView.tsx:16`, com botões de criar/editar/apagar envolvidos pelo gate (`ScrapeResultsView.tsx:489,502,515`). O componente passou a ser adotado depois desta auditoria. Ver tabela de correções no topo do documento.
 
 **Leitura de negócio:** ~~o gate declarativo de permissões foi projetado e nunca adotado~~ **falso — o gate de permissões É aplicado na UI, em 33 pontos**. A conclusão de que "o RBAC existe no modelo de dados mas não é aplicado na UI" **não se sustenta**. O que permanece verdadeiro é que `user_roles` tem só 1 linha em produção — ou seja, o mecanismo está instalado e ativo, mas a base tem um único usuário com papel atribuído.
+
+> **Correção de 2026-12-05 (RBAC em duas tabelas e papel atribuído à conta principal).**
+>
+> Duas coisas mudaram em relação ao texto acima:
+>
+> 1. **A UI não lê `user_roles`.** `usePermissions.ts:60-62` resolve o papel efetivo em
+>    `organization_members.role` (`useOrgMembers`). `user_roles` é lido **apenas pelas edge
+>    functions** (`qa-ingest-run:119`, `pg-net-watchdog:67`, `sla-auto-tune:102`, `reaper-alerts:135`,
+>    `sla-alerts:110`). São duas fontes: quem tem papel numa e não na outra fica meio-bloqueado —
+>    vê o menu mas a automação o recusa, ou o contrário.
+> 2. **`adm01@promobrindes.com.br` estava sem papel nas duas.** Login Google Workspace
+>    `@promobrindes.com.br` (e-mail verificado, `"Joaquim Promo Brindes"`, criado em 2026-05-12 — antes
+>    da conta `ti`), mas `permissions.ts:52` (`if (!role) return false`) fazia a conta **não poder nada**.
+>    Recebeu `admin` em `organization_members` **e** em `user_roles`, coerente com `ti`.
+>
+> **Medição de aceitação** (sessão simulada sob RLS, com `auth.uid()` = id da `adm01`): antes via
+> **0** em `organizations`, `companies`, `campaigns` e `organization_members`; depois vê **1 organização,
+> 5 empresas, 3 campanhas e 2 membros**. Estado final: 2 contas reais com papel (`adm01`, `ti`), ambas
+> `admin`; `dntengcivil@gmail.com` (auto-cadastro de 2026-12-04, e-mail **não** confirmado, nunca logou,
+> 0 notificações e 0 jobs) segue **sem papel e sem organização** — inofensiva, nenhum dado visível.
 
 ---
 
