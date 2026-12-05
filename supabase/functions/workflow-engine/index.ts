@@ -1013,17 +1013,21 @@ serve(async (req) => {
         // alerta nunca chegava a ninguem. `in_app` grava em `notifications`,
         // que e a caixa que o usuario ve; `email` fica pendente de provedor.
         if (alertConfig.delivery_method === "in_app") {
+          // organization_id explicito: este cliente roda com service_role (sem
+          // JWT), entao o DEFAULT default_org_for_current_user() devolveria NULL
+          // e o NOT NULL da coluna derrubaria o insert.
           const { error: notifyError } = await supabase.from("notifications").insert({
             user_id: userId,
+            organization_id: workflow.organization_id,
             type: "automation",
             title: "Automacao concluida",
-            message: `A automacao "${workflow.name ?? workflow_id}" terminou: ${totalQualified} lead(s) qualificado(s) de ${results.length} processado(s).`,
+            message: `A automacao "${workflow.name ?? workflow_id}" terminou: ${totalQualified} lead(s) qualificado(s) de ${totalProcessed} processado(s).`,
             metadata: {
               workflow_id,
               run_id: run.id,
               organization_id: workflow.organization_id,
               qualified: totalQualified,
-              total: results.length,
+              total: totalProcessed,
             },
           });
           if (notifyError) log.warn("job_completed_notify_failed", { error: notifyError.message });
