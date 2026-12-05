@@ -1,4 +1,4 @@
-import { Mail, Check } from "lucide-react";
+import { Mail, Check, Pencil } from "lucide-react";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
@@ -21,9 +21,11 @@ interface StakeholderListRowProps {
   index: number;
   copiedEmail: string | null;
   onCopyEmail: (email: string) => void;
+  /** Abre a edição do contato. Sem ele o botão não aparece. */
+  onEdit?: (stakeholder: Stakeholder) => void;
 }
 
-export const StakeholderListRow = ({ stakeholder: s, index, copiedEmail, onCopyEmail }: StakeholderListRowProps) => {
+export const StakeholderListRow = ({ stakeholder: s, index, copiedEmail, onCopyEmail, onEdit }: StakeholderListRowProps) => {
   const sen = getSeniority(s.seniority);
   const score = s.confidence_score || 0;
 
@@ -82,8 +84,18 @@ export const StakeholderListRow = ({ stakeholder: s, index, copiedEmail, onCopyE
               <Linkedin className="h-3 w-3 text-blue-400" />
             </a>
           )}
-          {!s.email && !s.linkedin_url && (
+          {!s.email && !s.linkedin_url && !onEdit && (
             <span className="text-[9px] text-muted-foreground/40">—</span>
+          )}
+          {onEdit && (
+            <button
+              onClick={() => onEdit(s)}
+              className="h-6 w-6 rounded bg-secondary/50 flex items-center justify-center hover:bg-primary/20 transition-colors"
+              aria-label={`Editar ${s.full_name}`}
+              title="Editar contato"
+            >
+              <Pencil className="h-3 w-3 text-muted-foreground" />
+            </button>
           )}
         </div>
       </td>

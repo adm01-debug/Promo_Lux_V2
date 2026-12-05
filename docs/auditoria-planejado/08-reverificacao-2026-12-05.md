@@ -141,7 +141,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | 40 | Salesforce, Pipedrive, RD Station | — |
 | 48 | DPA, ROPA, DPIA | 0 em `docs/` |
 | 49 | `LGPD.md` sem dados de pessoa física; DSAR sem `campaign_recipients`, `instagram_scrape_results`, `web_scrape_results` | `erase_subject_data` (prod) |
-| 51 | Criar/editar stakeholders, tags e notas | 0 `insert/update` em `src/` |
+| 51 | **Edicao fechada 2026-12-06.** `StakeholderEditDialog.tsx` grava nome, cargo, departamento, e-mail, telefone, LinkedIn, tags e anotacoes via `db.from("stakeholders").update` (com escopo de organizacao do `withOrg`), ligado no card e na linha da lista de `StakeholderFinderView`. A **criacao** segue sem tela: os stakeholderes chegam pela raspagem e pelo enriquecimento Lusha; um cadastro manual exige decidir quais campos sao obrigatorios — registrado como pendencia, nao como bug. | `StakeholderEditDialog.tsx`; `StakeholderFinderView.tsx` |
 | 56 | Cobrança/planos/assentos; transferência de dono | — |
 | 74 | ADR-010 inexistente, dois ADR-007, classes do ADR-001 inexistentes | `docs/adr/` |
 | C8 | Filtro por raio no mapa | `MapFilters.tsx:7-15` × `FUNCIONALIDADES.md:154` |
