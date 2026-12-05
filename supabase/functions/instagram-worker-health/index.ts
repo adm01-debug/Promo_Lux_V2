@@ -64,7 +64,7 @@ Deno.serve(async (req) => {
 
   const { data: dlq } = await admin
     .from("instagram_scrape_dead_letter")
-    .select("id, target_type, target_value, error_reason, created_at")
+    .select("id, target_type, target_value, last_error, created_at")
     .order("created_at", { ascending: false })
     .limit(10);
 

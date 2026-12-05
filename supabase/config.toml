@@ -32,6 +32,8 @@ verify_jwt = false
 
 # verify_jwt = false: o gate esta no codigo, nao no gateway. A funcao exige sessao
 # valida e papel de administrador (index.ts); sem isso responde 403.
+# Autentica por conta propria: exige JWT + papel `admin` em
+# organization_members e so devolve companies das orgs em que o usuario e admin.
 [functions.admin-list-companies]
 verify_jwt = false
 

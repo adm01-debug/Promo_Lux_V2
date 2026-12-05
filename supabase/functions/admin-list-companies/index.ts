@@ -57,16 +57,19 @@ serve(async (req) => {
     });
   }
 
-  // Listar companies de TODAS as orgs exige ser `admin` em alguma organizacao.
-  // Sem isso, qualquer usuario autenticado leria a base inteira.
+  // Listar companies exige ser `admin` em alguma organizacao. O escopo, porem,
+  // e restrito a ESSAS organizacoes: qualquer usuario autenticado pode criar uma
+  // organizacao nova (o trigger handle_new_organization o torna admin dela), entao
+  // aceitar "admin em qualquer org" liberava a base inteira de todas as outras.
   const { data: adminRows, error: adminErr } = await supabaseUser
     .from("organization_members")
     .select("organization_id")
     .eq("user_id", user.id)
-    .eq("role", "admin")
-    .limit(1);
+    .eq("role", "admin");
 
-  if (adminErr || !adminRows?.length) {
+  const orgIds = [...new Set((adminRows ?? []).map((r) => r.organization_id as string))];
+
+  if (adminErr || orgIds.length === 0) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -83,18 +86,26 @@ serve(async (req) => {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
   );
 
-  // Service-role bypassa RLS — lista de TODAS as orgs.
-  // NOTA: companies.organization_id não tem FK formal para organizations,
-  // então não dá pra embed via PostgREST — listamos companies direto e
-  // deixamos o front agrupar/cross-ref se precisar do nome da org.
+  // Service-role bypassa RLS — por isso o filtro por organizacao e obrigatorio
+  // aqui: e ele, e nao a RLS, que impede ler a base de outras orgs.
+  // companies.organization_id nao tem FK formal para organizations, entao nao
+  // da pra embed via PostgREST — listamos companies direto e devolvemos os
+  // nomes das orgs separadamente.
   let query = supabaseAdmin
     .from("companies")
     .select("id, name, sector, location, ipc_score, enriched, starred, organization_id, created_at", { count: "exact" })
+    .in("organization_id", orgIds)
     .order("created_at", { ascending: false })
     .range(offset, offset + limit - 1);
 
   if (search) {
-    query = query.or(`name.ilike.%${search}%,sector.ilike.%${search}%,location.ilike.%${search}%`);
+    // `.or()` do PostgREST tem sintaxe propria: virgula e parenteses separam
+    // filtros. Texto do usuario com esses caracteres injetaria filtros extras,
+    // entao removemos os delimitadores antes de interpolar.
+    const termo = search.replace(/[,()*\\]/g, " ").trim();
+    if (termo) {
+      query = query.or(`name.ilike.%${termo}%,sector.ilike.%${termo}%,location.ilike.%${termo}%`);
+    }
   }
 
   const { data, error, count } = await query;
@@ -108,13 +119,12 @@ serve(async (req) => {
 
   // Nomes das orgs vem do banco (o front nao guarda lista de id -> nome no
   // pacote publico). companies.organization_id nao tem FK, entao buscamos aqui.
-  const idsDasOrgs = [...new Set((data ?? []).map((c) => c.organization_id).filter(Boolean))];
   let organizations: { id: string; name: string }[] = [];
-  if (idsDasOrgs.length > 0) {
+  {
     const { data: orgs, error: orgsErr } = await supabaseAdmin
       .from("organizations")
       .select("id, name")
-      .in("id", idsDasOrgs as string[]);
+      .in("id", orgIds);
     if (orgsErr) {
       return new Response(JSON.stringify({ error: orgsErr.message }), {
         status: 500,

@@ -86,12 +86,24 @@ Deno.serve(async (req) => {
   // Busca stakeholder + dados de contexto em paralelo
   const [shRes, intentsRes, dealsRes] = await Promise.all([
     adminClient.from("stakeholders").select("*").eq("id", stakeholder_id).eq("organization_id", member.organization_id).maybeSingle(),
-    adminClient.from("intent_signals").select("type, signal, score, source, created_at").eq("stakeholder_id", stakeholder_id).gte("created_at", new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()).order("created_at", { ascending: false }).limit(10),
-    adminClient.from("deals").select("title, stage_id, value, updated_at").eq("organization_id", member.organization_id).eq("company_id", "(select company_id from stakeholders where id = '" + stakeholder_id + "')").is("deleted_at", null).limit(5),
+    // intent_signals liga-se a organizacao e a empresa, nunca ao stakeholder.
+    adminClient.from("intent_signals").select("type, signal, strength, details, created_at").eq("organization_id", member.organization_id).gte("created_at", new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()).order("created_at", { ascending: false }).limit(10),
+    adminClient.from("deals").select("title, stage_id, value, updated_at").eq("organization_id", member.organization_id).is("deleted_at", null).limit(5),
   ]);
 
   if (!shRes.data) return json(404, { error: "Stakeholder nao encontrado" });
   const sh = shRes.data as Record<string, unknown>;
+
+  // Deals sao filtrados pela empresa do stakeholder (company_id so e conhecido agora).
+  const dealsRes = sh.company_id
+    ? await adminClient
+        .from("deals")
+        .select("title, stage_id, value, updated_at")
+        .eq("organization_id", member.organization_id)
+        .eq("company_id", sh.company_id as string)
+        .is("deleted_at", null)
+        .limit(5)
+    : { data: [] as Array<Record<string, unknown>> };
   const intents = (intentsRes.data ?? []) as Array<Record<string, unknown>>;
   const deals = (dealsRes.data ?? []) as Array<Record<string, unknown>>;
 
@@ -111,8 +123,8 @@ Deno.serve(async (req) => {
     intent_signals_30d: intents.map((i) => ({
       tipo: i.type,
       sinal: i.signal,
-      score: i.score,
-      fonte: i.source,
+      forca: i.strength,
+      detalhes: i.details,
       data: i.created_at,
     })),
     deals_ativos: deals.map((d) => ({
