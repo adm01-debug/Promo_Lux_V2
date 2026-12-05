@@ -1,0 +1,172 @@
+# Reverificação — o que dos docs ainda não está implementado (2026-12-05)
+
+> **Base:** `main` `e16c28a` (PR #441), conferida de novo contra `bea4cfc` (PR #444) — os commits #442–#444
+> não mexem em nenhum item abaixo. **Banco:** snapshot de produção `pttzwlbidamibjssqiqb` gerado em
+> 2026-12-05T02:07Z (`origin/contexto:docs/contexto/supabase/`).
+> **Escopo:** os 76 itens de [`00-RESUMO.md`](00-RESUMO.md) reconferidos um a um + varredura dos demais docs
+> (`qa/05-PROGRESSO`, `qa/03-ACHADOS`, `ESTADO_ATUAL`, `estado/*`, `LGPD`, `GAPS-ENTERPRISE`,
+> `FUNCIONALIDADES`, ADRs, runbooks, pesquisas) + confronto com o banco real.
+> **Método:** leitura de `arquivo:linha` no código atual e no snapshot. Os 16 achados de maior impacto passaram
+> por verificação adversarial (agentes instruídos a refutar); 1 foi refutado e está fora deste documento.
+> **Limites:** não foram rodados lint, tsc nem testes. A versão publicada das edge functions é
+> **NÃO VERIFICADA** (o coletor não tem Management API) e o `Edge Functions Deploy` está pendente de aprovação
+> desde 2026-12-04 — edges novas podem não estar no ar.
+
+## 1. Placar
+
+| | Qtd |
+|---|---:|
+| Itens dos 76 resolvidos desde 28/11 | **17** (1, 2, 9, 10, 12, 13, 25, 26, 30, 31, 32, 36, 38, 50, 61, 70, 76) |
+| Itens dos 76 ainda abertos | **59** (29 pendentes · 27 parciais · 1 errado · 2 não verificáveis) |
+| Itens novos (fora dos 76) | **30** |
+| **Total em aberto** | **89** |
+
+Por origem: implementado errado **26** · marcado feito sem estar **5** · iniciado e abandonado **16** ·
+paralisado **18** · planejado e nunca feito **17** · doc contradiz o código **7**.
+
+`#` = número do item em `00-RESUMO.md`; `N`/`C` = item novo desta reverificação.
+
+## 2. Mais graves (confirmados na verificação adversarial)
+
+1. **N1 — Vazamento entre organizações:** `admin-list-companies` exige só `role='admin'` em *qualquer*
+   organização (`supabase/functions/admin-list-companies/index.ts:60-74`) e lista `companies` de todas com
+   service_role (`:81-94`). Qualquer autenticado cria organização (policy INSERT `owner_id = auth.uid()`) e vira
+   admin pelo gatilho `handle_new_organization`. `verify_jwt=false` (`config.toml:35-36`).
+2. **Views SECURITY DEFINER** `v_lusha_cache_stats` e `v_lux_enrichment_health` agregam `lusha_contacts` de
+   todas as organizações (lint ALTA). O `security_invoker=true` de `20260722100434` foi desfeito por
+   `20261124070000_baseline_drift_schema_logico.sql:287,303` (CREATE OR REPLACE sem a opção).
+3. **Edges lendo colunas inexistentes:** `conversation-intel/index.ts:85` (`deals.company_name` → sempre 404);
+   `lead-score-ai/index.ts:89-90` (`intent_signals.score/source/stakeholder_id` e uuid literal → sinais e deals
+   sempre vazios); `instagram-worker-health/index.ts:67` (`error_reason`; a coluna é `last_error`).
+4. **#7 / #8 / #15 — Lixeira não desliga:** `authenticate_api_key` não filtra `deleted_at`; `withOrg.ts:385-389`
+   faz soft delete sem `active=false`. `enqueue_webhook_event` ignora `deleted_at` e filtra
+   `user_id = NEW.user_id`; `webhook-dispatcher/index.ts:176-177` olha só `active`.
+5. **#4 XSS no mapa** (`MarkerClusterLayer.tsx:51-65`, `href` aceita `javascript:`) e **#5 SSRF** em
+   `technographics-detect/index.ts:134-137`, que também lê `companies` de qualquer organização (`:118-122`).
+
+## 3. Implementado errado (26)
+
+| id | item | evidência |
+|---|---|---|
+| N1 | Listagem de empresas de todas as organizações | ver §2 |
+| N2 | `.or()` do PostgREST montado com texto do usuário sem escape | `admin-list-companies/index.ts:96-97` |
+| N-A | `conversation-intel` sempre 404 | `conversation-intel/index.ts:85` |
+| N-B | `lead-score-ai` ignora sinais de intenção e deals | `lead-score-ai/index.ts:89-90,95-96` |
+| N-C | Painel de DLQ do Instagram sempre vazio | `instagram-worker-health/index.ts:67` |
+| 7 | Chave de API excluída autentica | `authenticate_api_key` (prod) + `useApiKeys.ts:82` |
+| 8/15 | Webhook na lixeira recebe; mudança de outro membro não dispara | `enqueue_webhook_event` (prod) + `webhook-dispatcher:176-177` |
+| N-V1 | 2 views SECURITY DEFINER expõem agregados entre organizações | `20261124070000:287,303`; `lints.md` |
+| N-V2 | `v_sec_definer_anon_grants` e `v_extensions_audit` SECURITY DEFINER; a 1ª com SELECT para `authenticated` | `20260721083823:157`; `lints.md` |
+| 4 | XSS no popup do mapa | `MarkerClusterLayer.tsx:51-65` |
+| 5 | SSRF + leitura sem escopo de org | `technographics-detect/index.ts:118-137` |
+| 44 | Índice único total `(organization_id, linkedin_public_id)` só existe em prod; replay das migrations quebra o `onConflict` | prod `indexes.md` × `20260715164721_*.sql:21-23`; `lusha-search:509` |
+| 41 | Teto de crédito Lusha exibido, nunca conferido (`checkOrgCreditBudget` sem chamador em edge) | `_shared/org-credit-budget.ts:85` |
+| 27 | Gatilho de `closed_at` existe, sem backfill dos negócios já fechados | migration `20261128210000` |
+| 53 | Alt+9 abre Configurações, Mapa sem atalho; `e.key` quebra no Mac; sem teste | `useKeyboardShortcuts.ts:4-7,54` |
+| 60 | Update de empresa sem `version` (fura optimistic locking) | `CompanyDetailModal.tsx:184` |
+| 65 | Runbook de DR e spec de DLQ chamam `replay_*_dead_letter_batch` com assinatura errada | `runbooks/disaster-recovery.md:43,46`; `e2e/dlq-web-smoke.spec.ts:64` |
+| 66 | Templates de migration geram SQL inválido (`org_id`, `is_org_member` com 1 arg, `current_org_id()`) | `runbooks/migration-template.md:27,44-49`; `migrations.md:157-158` |
+| 64 | Catraca de cobertura 58/45/45/55, doc diz 70% | `vitest.config.ts:23-27` |
+| N-T | Gatilhos duplicados: `notify_on_enrichment` 2×, `validate_ipc_score` 2×, `prevent_user_id_change` 3× | prod `triggers.md` |
+| N-K | Crons duplicados (109 e 110 → `capture_dlq_health_snapshots`) e mortos (31, 32) | prod `cron.md` |
+| C3 | `lusha_search_sessions.enrichment_rate` documentada como GENERATED, nunca preenchida | `LUSHA-INTEGRATION.md:108` × `20260715164000:36` |
+| C6 | CHECK de `intent_signals.type` proíbe `download`/`email_open` prometidos | `FUNCIONALIDADES.md:112` × `20260711194630:17-19` |
+| 59 | Coletor de erros próprio: 0 linhas, sem tela nem alerta | `reportarErro.ts` → `error-report` → `client_error_reports` |
+| N-R | 8 tabelas de telemetria/QA com `USING (true)` para `authenticated` (cross-org) | `sla_snapshots`, `circuit_breaker_snapshots`, `qa_test_runs`… (prod `policies.md`) |
+| 6 | Bloqueio por IP usa o 1º valor de `x-forwarded-for` (forjável); estado em prod NÃO VERIFICADO | `20261204190000_enforce_ip_allowlist.sql:49-57` |
+
+## 4. Marcado como feito em `qa/05-PROGRESSO.md` sem estar (5)
+
+| etapa | evidência |
+|---|---|
+| 099 — limiar único de lead qualificado | `workflow-engine/index.ts:941` usa 70; `company-filters-utils.ts:10` e `ipc_qualified_threshold()` usam 60; `map/MapMarkerIcons.tsx:28` 70 |
+| 098 — histórico de notas | a própria linha diz "PARCIAL… não existe tabela"; `rg score_history` → 0 |
+| 180 (G22-6) — não devolver erro interno | `public-api/index.ts:607,616,642,659,680` devolvem `error.message`; 25 ocorrências em edges |
+| 176 (G18-3) — validar resposta do provedor | `scrape-queue-worker/index.ts:359-366` aceita id nulo |
+| 058–062 | código existe em prod, mas o texto credita as PRs #282/#283, fechadas sem merge |
+
+## 5. Iniciado e abandonado (16)
+
+| id | item | evidência |
+|---|---|---|
+| 23 | Alerta `job_completed` é stub ("In a real scenario…") | `workflow-engine/index.ts:996-999` |
+| 24 | Sync automático do GMaps só grava log | `gmaps-proxy/index.ts:305-313` |
+| 37 | Eventos de webhook de scrape/workflow sem emissor | `useWebhooks.ts:40-41` |
+| 43 | Mock Apify sobrevive; `raw: null` | `instagram-worker:95`; `_shared/apify-gateway.ts` |
+| 47 | Excluir conta só abre DSAR para admin; usuário não vê a própria trilha | `useAccountDeletion.ts`; `SettingsView.tsx:58,321` |
+| 52 | Filtro de favoritos não existe | `CompaniesView.tsx` |
+| 54 | Preferências de notificação gravadas, nunca lidas; `ConnectionStatus` só `navigator.onLine` | `SettingsView.tsx:82,136`; `ConnectionStatus.tsx:6` |
+| 57 | Código morto: `auth/MFAEnroll.tsx`, `NavLink.tsx`, `_shared/domain/scrape-job-machine.ts`, view `v_extensions_audit` | `rg` sem importadores |
+| 11 | Agente IA lê por `user_id`, sem `deleted_at`, sem streaming (prometido em `FUNCIONALIDADES.md:172`) | `ai-agent/index.ts:144-151,211-216` |
+| 14 | `has_permission` com 0 chamadores; ~8 `supabase.from` crus fora do `withOrg` | prod `functions.md`; `useOrgProxies.ts:81` |
+| 16 | Sem auditoria em `lusha_contacts` nem de tentativa de login (`auth.md:55` promete) | prod `triggers.md` |
+| N4 | BrightData anunciado como fallback, só confere o token | `instagram-connection-status/index.ts:51-56` |
+| N9 | `workflow_run_events` sem escritor | `withOrg.ts:133` |
+| N10 | RPCs `assign_ab_variant`/`record_ab_event` sem uso | `rg` → 0 |
+| N16 | Bump major de devDeps rejeitado, backup em tag | tag `arquivo/2026-12-04/…chore-deps-dev-tiposcript-261203-1940` |
+| 13 | `instagram-enqueue`/`web-scrape-enqueue`/`technographics-detect` caem na 1ª organização sem `organization_id` | `technographics-detect:105-110`; `InstagramEnqueuePanel.tsx:64` |
+
+## 6. Paralisado — parcial, aguardando continuação, decisão ou credencial (18)
+
+| id | item | evidência |
+|---|---|---|
+| 21 | 6 dos 9 tipos de etapa de workflow ignorados sem aviso | `WorkflowEditor.tsx:11-16`; `_shared/workflow-phases.ts:9-23` |
+| 28 | Transição de status de campanha só no front | `src/lib/campaigns.ts:17-18` |
+| 42 | Sem timeout: `lead-score-ai`, `hubspot-sync`, `email-oauth-disconnect`, `conversation-intel` | `_shared/fetch-timeout.ts` não importado |
+| 45 | `gmaps-places-search` sem chamador; `company_reviews` sem escritor | `ScrapeLatencyPanel.tsx:15` |
+| 39 | HubSpot só empresas, sem cron (cabeçalho diz deals); Bitrix só push | `hubspot-sync/index.ts:2,75-97` |
+| 3 | `assert_service_or_admin` sem chamador; ~21 funções com guard `auth.uid() IS NOT NULL` | prod `functions.md` |
+| 19 | MFA de admin só no front, flag `require_admin_mfa` desligada, nenhuma policy com `aal`; SSO e SCIM Groups ausentes | `AuthContext.tsx:24,38` |
+| 20 | Repo público; secret scanning/push protection e proteção do Environment `staging` NÃO VERIFICADOS | `gh api` → `public` |
+| 55 | 11 botões-ícone sem `aria-label` | `JobDetailsSheet`, `WebhooksPanel`, `CompanyDetailModal` |
+| 58 | Front não envia `traceparent`; logger estruturado em 5 de 65 edges | `src/lib/utils.ts:29` |
+| 62 | E2E na CI: 4 de 16 specs; sem `npm audit`; casos cross-org pulados sem `E2E_USER_A/B` | `ci.yml:123-129`; `rls-guarantees.spec.ts:95` |
+| 63 | `rls-tests` só manual; 6 tabelas só na lista do front | `edge-tests-daily.yml:111` |
+| 17 | CORS `*` em ~30 edges e `_shared/cors.ts:59-60`; Zod em 17/64; `getClaims` em 0 | `rg` |
+| 18 | Realtime sem `private: true` (contraria ADR-004) | 9 `.channel(` em `src/` |
+| N12 | Escolha Firecrawl × solução nativa | `AUDITORIA_FIRECRAWL.md:198` |
+| 46 | Login Google pelo broker OAuth da Lovable — NÃO VERIFICADO em prod | `useLoginForm.ts:70` |
+| N-S | Snapshot não lê `grants` (timeout) nem edges/auth (sem Management API) | `errors.md`; `scripts/supabase_snapshot/snapshot.py` |
+| N-D | `Edge Functions Deploy` pendente desde 2026-12-04 17:47 (run 47390768130); deploy do `workflow-engine` com 500 (`ESTADO_ATUAL.md:87`) | Actions |
+
+## 7. Planejado e nunca feito (17)
+
+| id | item | evidência |
+|---|---|---|
+| 22 | Nada executa automaticamente os workflows `active` (sem cron, sem campo de agenda) | prod `cron.md` |
+| 29 | Ciclo de vida MQL → SQL → Cliente | `rg lifecycle` → 0 |
+| 33 | Descadastro: sem `List-Unsubscribe`, sem rota pública, sem registro de consentimento | `campaign-dispatch/index.ts:832-846` |
+| 34 | `email-verify` sem SMTP ping e catch-all | `email-verify/index.ts` |
+| 35 | Métricas de campanha: `meetings`, `start_date`, funil por etapa | só `demoData.ts` |
+| 40 | Salesforce, Pipedrive, RD Station | — |
+| 48 | DPA, ROPA, DPIA | 0 em `docs/` |
+| 49 | `LGPD.md` sem dados de pessoa física; DSAR sem `campaign_recipients`, `instagram_scrape_results`, `web_scrape_results` | `erase_subject_data` (prod) |
+| 51 | Criar/editar stakeholders, tags e notas | 0 `insert/update` em `src/` |
+| 56 | Cobrança/planos/assentos; transferência de dono | — |
+| 74 | ADR-010 inexistente, dois ADR-007, classes do ADR-001 inexistentes | `docs/adr/` |
+| C8 | Filtro por raio no mapa | `MapFilters.tsx:7-15` × `FUNCIONALIDADES.md:154` |
+| N11 | PoCs People Data Labs e permutação de e-mail | `pesquisa-oss-linkedin-enrichment.md:154-179` |
+| N13 | Motor de workflow por registro de handlers | `pendencias/_backlog-verificado.md:118-121` |
+| N15 | Quebrar `LushaIntelligenceView`, `OracleV2Panel`, `CompanyDetailModal` | `adr/021-…:108-113` |
+| N14 | Split do módulo Lusha (R32) — NÃO VERIFICADO | `adr/025-…:47-49` |
+| N-M | Regras de negócio humanas nunca escritas (`regras/manual/` vazio); status sem CHECK | `origin/contexto:docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md` |
+
+## 8. Doc que contradiz o código (7)
+
+| id | item |
+|---|---|
+| 71 | `AGENTS.md`: "9 workflows" (são 12), `ci.yml` "162 linhas" (359), `bun.lock` (removido); "Vite 5" em `lovable-deploy.md:11`; base64 em `regras-dominio.md:98`, `banco.md:122`, `mapa-repo.md:32` |
+| 67 | Bullet "Banco" do `AGENTS.md` descreve merge → `workflow_dispatch`; quem aplica é o Supabase Branching |
+| 72 | `GAPS-ENTERPRISE.md:297` "(4)" × `:300` "(5)"; SCIM ✅ em `:244` e ausente em `:177,300` |
+| 73 | `erd.md:20,27,34` (`organizations.plan`, `profiles.organization_id`, `CAMPAIGNS→WORKFLOW_RUNS`); `prod-readiness.md:102` chama a Lovable de produção |
+| 75 | `inventario/estado/edges.json` sem `error-report` e `campaign-enqueue-recipients` |
+| 57/N21 | `ESTADO_ATUAL.md:98` "sem código morto"; comentário de FK inexistente em `admin-list-companies/index.ts:86-88` |
+| 68 | `qa/02-CENARIOS.md` desatualizado (117 RASTREADO / 21 EXECUTADO de 138) — NÃO VERIFICADO cenário a cenário |
+
+## 9. Fora da conta — funcionalidade pronta sem uso em produção
+
+Contagens aproximadas de `stats.md`: `email_accounts` vazia (nenhuma campanha jamais enviou e-mail; os crons
+`campaign-dispatch` e `email-poll-replies` rodam sem destino); `campaign_messages`, `campaign_recipients`,
+`email_templates`, `deal_stages`, `ipc_config`, `workflow_runs`, `webhooks`, `sales_goals`, `deal_tasks`,
+`satisfaction_surveys` e `organization_invites` vazias. Ranking, metas e previsão aparecem zerados por falta de
+dado, não de código.

@@ -1,5 +1,7 @@
 # Auditoria — planejado nos docs × implementado no código
 
+> **Reverificada em 2026-12-05:** 17 dos 76 itens abaixo foram resolvidos; 59 seguem abertos e há 30 novos (89 no total). Estado atual em [`08-reverificacao-2026-12-05.md`](08-reverificacao-2026-12-05.md).
+
 > **Data:** 2026-11-28 · **Base auditada:** `main` `e6143c2` (a `main` avançou para `0312acb` durante a auditoria, só com docs — PR #285 — sem efeito no código).
 > **Escopo:** os 77 arquivos de `docs/` + `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `AGENTS.md`.
 > **Método:** cada funcionalidade, módulo, função, tela, edge, tabela, cron, integração, teste, item de roadmap, quick win, etapa de plano e achado de QA citado nos docs foi conferido no código (`arquivo:linha`, `rg`, grafo `graphify`, contexto gerado da branch `contexto`, API do GitHub só leitura).
