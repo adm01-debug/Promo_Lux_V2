@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36156a62e6` · branch `main` · 2026-12-04 23:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6953bd4dee` · branch `main` · 2026-12-05 00:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -93,7 +93,7 @@
 | `org_violation_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `org_violation_alerts` | Histórico de alertas de taxa de OrgMismatchError. Evento webhook: security.org_violation_threshold | 11 colunas | migration |
 | `organization_invites` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `organization_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `organization_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `organizations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `partition_advisories` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `partition_policies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |

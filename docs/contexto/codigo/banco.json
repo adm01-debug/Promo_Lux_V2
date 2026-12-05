@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 353,
+ "migrations": 354,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -14373,6 +14373,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "last_known_ip": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "organization_id": {
      "tipo": "uuid",
      "nn": true,
@@ -14464,7 +14471,9 @@
    "criada_em": "20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
    "colunas_types": {
     "created_at": "string",
+    "deleted_at": "string | null",
     "id": "string",
+    "last_known_ip": "string | null",
     "organization_id": "string",
     "role": "Database[\"public\"][\"Enums\"][\"app_role\"]",
     "scim_active": "boolean",
@@ -14472,9 +14481,7 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "deleted_at"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,

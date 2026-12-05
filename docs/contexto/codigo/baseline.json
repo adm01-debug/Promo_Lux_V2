@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "36156a62e6c6e13a667eac19176603e43992c00d",
+  "commit": "6953bd4deea534fe2c917617085b1caea05ce54c",
   "branch": "main",
-  "data_commit": "2026-12-04T20:29:22-03:00",
+  "data_commit": "2026-12-04T21:05:14-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6953bd4",
+    "data": "2026-12-04",
+    "assunto": "fix(seguranca): guarda o IP por usuario, nao um so por organizacao (#438)"
+   },
    {
     "sha": "36156a6",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "ce69f24",
     "data": "2026-12-03",
     "assunto": "fix(banco): guardas fail-closed, baselines medidos e grant de default_role_permissions (#414)"
-   },
-   {
-    "sha": "8113938",
-    "data": "2026-12-03",
-    "assunto": "chore(deps): bump do grupo producao-minor-patch (3 pacotes) (#410)"
    }
   ],
-  "arquivos_mudados_7d": 465,
+  "arquivos_mudados_7d": 466,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "pasta": "src/lib/__tests__",
@@ -207,19 +207,19 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 17
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 16
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "arquivo": "supabase/config.toml",
+    "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1410,
+  "arquivos_total": 1411,
   "arquivos_codigo": 838,
-  "linhas_codigo": 143532,
+  "linhas_codigo": 143538,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -322,7 +322,7 @@
   "hooks": 101,
   "edge_functions": 65,
   "tabelas": 128,
-  "migrations": 353,
+  "migrations": 354,
   "cron_jobs": 50,
   "testes": 224,
   "workflows": 12,
@@ -580,7 +580,7 @@
   },
   "src/integrations": {
    "arquivos": 17,
-   "linhas": 9711
+   "linhas": 9717
   },
   "src/lib": {
    "arquivos": 77,
@@ -622,7 +622,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 7724
+   "linhas": 7730
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -798,7 +798,6 @@
    "email_accounts",
    "feature_flags",
    "idempotency_keys",
-   "organization_members",
    "qa_test_runs",
    "reaper_alert_history",
    "sales_goals",
