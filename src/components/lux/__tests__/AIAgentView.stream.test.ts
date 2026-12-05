@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { lerRespostaEmStream } from "../AIAgentView";
+import { lerRespostaEmStream } from "../ai-stream";
 
 const sse = (corpo: string, tipo = "text/event-stream") =>
   new Response(corpo, { headers: { "content-type": tipo } });
