@@ -92,7 +92,10 @@ Deno.serve(async (req) => {
           target_value: job.target_value,
           item_type: n.source_type,
           normalized: n,
-          raw: null,
+          // Item 43: a coluna existia e ficava sempre nula, o que impedia
+          // reprocessar a normalizacao sem pagar a API de novo. O que a Hiker
+          // devolve e exatamente o item normalizado, entao ele vai inteiro.
+          raw: n,
         }));
         const { error: insErr } = await service.from("instagram_scrape_results").insert(rows);
         if (insErr) throw new Error(`results_insert_failed: ${insErr.message}`);

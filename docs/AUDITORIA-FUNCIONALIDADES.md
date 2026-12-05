@@ -24,7 +24,7 @@ O que realmente falta nao e funcionalidade de negocio — sao 3 itens de infraes
 | 2.5 | Workflows & Automacao | **ENTREGUE** | `workflows`, `workflow_runs`; `AutomationsRealtimeView` na UI |
 | 2.6 | Analytics & Reporting | **PARCIAL** | `AnalyticsView` + `ConversionTab` + `DataEnrichmentTab` (recharts) existem e calculam por query. **Falta** relatorio agendado/exportado por email |
 | 2.7 | Integracoes & API | **ENTREGUE** | `api_keys` (hash, scopes, expiry, `last_used_at`, soft delete), `webhooks` + `webhook_deliveries`, `oauth_sandbox_snapshots` |
-| 2.8 | Seguranca & Compliance | **PARCIAL** | 2FA/TOTP entregue e **integrado no login** (`App.tsx:146-157`, `LoginCard.tsx:71`, `MFAVerify`, `MFAEnroll`, `MFASetup`). **Falta** SSO/SAML, SCIM, IP allowlist |
+| 2.8 | Seguranca & Compliance | **PARCIAL** | 2FA/TOTP entregue e **integrado no login** (`App.tsx:146-157`, `LoginCard.tsx:71`, `MFAVerify`, `MFASetup`). **Falta** SSO/SAML, SCIM, IP allowlist |
 | 2.9 | IA & Machine Learning | **PARCIAL** | `ipc_score` em `companies` (5/5 preenchidas, faixa 55-87), `ipc_config`, `oracle_v2_health`. **Falta** score por lead/stakeholder e predicao de deal |
 | 2.10 | Operacoes & DevEx | **ENTREGUE** | 22 tabelas: `feature_flags`, `health_checks`, `circuit_breakers` (+ snapshots/historico/alertas), `sla_*` (7), `reaper_*` (3), `dlq_*` (3), `qa_reaper_runs`, `db_health_snapshots` |
 
@@ -42,7 +42,7 @@ O que realmente falta nao e funcionalidade de negocio — sao 3 itens de infraes
 | 4 | Bulk import CSV com dedup | **ENTREGUE** | `ImportCompaniesDialog.tsx:62-137` — le CSV, deduplica por nome/cnpj contra `companies`, insere em lote com `source='import'`; integrado em `CompaniesView.tsx:282` |
 | 5 | API key pessoal + REST minimo | **ENTREGUE** | `api_keys` + `useApiKeys.ts` na UI + `webhooks` para saida |
 | 6 | Webhooks de saida | **ENTREGUE** | `webhooks` + `webhook_deliveries` |
-| 7 | 2FA via TOTP | **ENTREGUE** | `MFAEnroll`/`MFAVerify`/`MFASetup` + gate AAL2 em `App.tsx` e desafio no `LoginCard` |
+| 7 | 2FA via TOTP | **ENTREGUE** | `MFASetup`/`MFAVerify` + gate AAL2 em `App.tsx` e desafio no `LoginCard` |
 | 8 | Status page externo | **NAO ENTREGUE** | Exige Better Stack/Instatus (servico externo pago). Sem equivalente no codigo |
 | 9 | In-app changelog | **NAO ENTREGUE** | Zero referencias a `changelog` em `src/` |
 | 10 | Rate limit server-side | **ENTREGUE** | `supabase/functions/_shared/api-rate-limit.ts` + tabelas `auth_rate_limits`, `oracle_rate_limits` |

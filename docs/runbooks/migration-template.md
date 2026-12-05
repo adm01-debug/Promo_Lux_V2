@@ -24,14 +24,14 @@ Ordem não-negociável: CREATE → GRANT → RLS → POLICY.
 ```sql
 CREATE TABLE public.<tabela> (
   id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  org_id        uuid NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE,
+  organization_id uuid NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE,
   -- ... colunas de domínio ...
   deleted_at    timestamptz,
   created_at    timestamptz NOT NULL DEFAULT now(),
   updated_at    timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_<tabela>_org_id ON public.<tabela>(org_id);
+CREATE INDEX idx_<tabela>_organization_id ON public.<tabela>(organization_id);
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.<tabela> TO authenticated;
 GRANT ALL ON public.<tabela> TO service_role;
@@ -39,14 +39,15 @@ GRANT ALL ON public.<tabela> TO service_role;
 
 ALTER TABLE public.<tabela> ENABLE ROW LEVEL SECURITY;
 
+-- is_org_member é bipartida: (organization_id, auth.uid()).
 CREATE POLICY "<tabela>_select_org" ON public.<tabela>
   FOR SELECT TO authenticated
-  USING (public.is_org_member(org_id));
+  USING (public.is_org_member(organization_id, auth.uid()));
 
 CREATE POLICY "<tabela>_write_org" ON public.<tabela>
   FOR ALL TO authenticated
-  USING (public.is_org_member(org_id))
-  WITH CHECK (public.is_org_member(org_id));
+  USING (public.is_org_member(organization_id, auth.uid()))
+  WITH CHECK (public.is_org_member(organization_id, auth.uid()));
 
 CREATE TRIGGER trg_<tabela>_updated_at
   BEFORE UPDATE ON public.<tabela>

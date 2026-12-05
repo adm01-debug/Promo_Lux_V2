@@ -1,5 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  createClient,
+  type SupabaseClient,
+} from "https://esm.sh/@supabase/supabase-js@2";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 
 /**
@@ -38,11 +41,20 @@ function recordFailure() {
 
 import { z } from "https://esm.sh/zod@3.23.8";
 import { CreateScrapeJobSchema } from "../_shared/schemas.ts";
-import { checkCircuitBreaker, reportSuccess, reportFailure } from "../_shared/circuit-breaker.ts";
-import { getTraceparent, createTraceparent, parseTraceparent } from "../_shared/tracing.ts";
+import {
+  checkCircuitBreaker,
+  reportFailure,
+  reportSuccess,
+} from "../_shared/circuit-breaker.ts";
+import {
+  createTraceparent,
+  getTraceparent,
+  parseTraceparent,
+} from "../_shared/tracing.ts";
 import { parseCsv, type RawGmapsRow } from "../_shared/gmaps-mapper.ts";
 import { fetchPlacesResults } from "../_shared/places-fallback.ts";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
+import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 import {
   loadIpcCriteria,
   saveScrapeResults,
@@ -64,10 +76,13 @@ const ALLOWED_ORIGINS = [
 
 function getCorsHeaders(req: Request) {
   const origin = req.headers.get("Origin") ?? "";
-  const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+  const allowedOrigin = ALLOWED_ORIGINS.includes(origin)
+    ? origin
+    : ALLOWED_ORIGINS[0];
   return {
     "Access-Control-Allow-Origin": allowedOrigin,
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, idempotency-key",
+    "Access-Control-Allow-Headers":
+      "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, idempotency-key",
     "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
     "Vary": "Origin",
   };
@@ -75,14 +90,42 @@ function getCorsHeaders(req: Request) {
 
 // ── Structured Logger ──
 function createLogger(requestId: string, traceId?: string) {
-  const base = { function: "gmaps-proxy", request_id: requestId, trace_id: traceId };
+  const base = {
+    function: "gmaps-proxy",
+    request_id: requestId,
+    trace_id: traceId,
+  };
   return {
     info: (msg: string, data?: Record<string, unknown>) =>
-      console.log(JSON.stringify({ ...base, level: "info", msg, ...data, ts: new Date().toISOString() })),
+      console.info(
+        JSON.stringify({
+          ...base,
+          level: "info",
+          msg,
+          ...data,
+          ts: new Date().toISOString(),
+        }),
+      ),
     warn: (msg: string, data?: Record<string, unknown>) =>
-      console.warn(JSON.stringify({ ...base, level: "warn", msg, ...data, ts: new Date().toISOString() })),
+      console.warn(
+        JSON.stringify({
+          ...base,
+          level: "warn",
+          msg,
+          ...data,
+          ts: new Date().toISOString(),
+        }),
+      ),
     error: (msg: string, data?: Record<string, unknown>) =>
-      console.error(JSON.stringify({ ...base, level: "error", msg, ...data, ts: new Date().toISOString() })),
+      console.error(
+        JSON.stringify({
+          ...base,
+          level: "error",
+          msg,
+          ...data,
+          ts: new Date().toISOString(),
+        }),
+      ),
   };
 }
 
@@ -114,7 +157,13 @@ const SyncResultsSchema = z.object({
   job_id: z.string().uuid("Invalid job_id"),
 });
 
-const ActionSchema = z.enum(["list", "create", "delete", "sync-results", "export"]);
+const ActionSchema = z.enum([
+  "list",
+  "create",
+  "delete",
+  "sync-results",
+  "export",
+]);
 
 /**
  * Sincronizacao agendada (cron 28 `sync-gmaps-jobs`): mesma acao `list` do
@@ -122,7 +171,9 @@ const ActionSchema = z.enum(["list", "create", "delete", "sync-results", "export
  * status de jobs que JA existem no banco (casados por external_id). Nunca
  * insere linha orfa sem user_id e nunca apaga nada.
  */
-async function runAutoSync(corsHeaders: Record<string, string>): Promise<Response> {
+async function runAutoSync(
+  corsHeaders: Record<string, string>,
+): Promise<Response> {
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
@@ -132,7 +183,9 @@ async function runAutoSync(corsHeaders: Record<string, string>): Promise<Respons
   let apiOnline = false;
 
   try {
-    const res = await fetch(`${GMAPS_API_BASE}/jobs`, { signal: AbortSignal.timeout(8000) });
+    const res = await fetch(`${GMAPS_API_BASE}/jobs`, {
+      signal: AbortSignal.timeout(8000),
+    });
     if (res.ok) {
       externalJobs = await res.json();
       apiOnline = true;
@@ -142,11 +195,20 @@ async function runAutoSync(corsHeaders: Record<string, string>): Promise<Respons
     await reportFailure(admin, "gmaps-api");
   }
 
-  const VALID = ["pending", "running", "working", "completed", "failed", "cancelled"];
+  const VALID = [
+    "pending",
+    "running",
+    "working",
+    "completed",
+    "failed",
+    "cancelled",
+  ];
   let updated = 0;
 
   for (const job of externalJobs) {
-    const status = (job.Status as string) === "ok" ? "completed" : (job.Status as string);
+    const status = (job.Status as string) === "ok"
+      ? "completed"
+      : (job.Status as string);
     if (!VALID.includes(status)) continue;
 
     const { data: rows } = await admin
@@ -162,19 +224,207 @@ async function runAutoSync(corsHeaders: Record<string, string>): Promise<Respons
         .update({ status, updated_at: new Date().toISOString() })
         .eq("id", row.id);
       updated++;
+
+      // Item 24: a busca terminou no fornecedor e ninguem trazia as empresas.
+      const { data: dono } = await admin
+        .from("scrape_jobs")
+        .select(
+          "id, external_id, name, config, organization_id, user_id, auto_sync",
+        )
+        .eq("id", row.id)
+        .single();
+      if (status === "completed" && dono?.auto_sync && dono.external_id) {
+        try {
+          const r = await sincronizaResultadosDoJob(admin, {
+            job: {
+              id: dono.id,
+              external_id: dono.external_id,
+              name: dono.name,
+              config: dono.config,
+              organization_id: dono.organization_id,
+            },
+            userId: dono.user_id,
+          });
+          console.info(
+            JSON.stringify({
+              msg: "auto_sync_done",
+              job_id: dono.id,
+              companies: r.companies_created,
+            }),
+          );
+        } catch (syncErr) {
+          console.error(
+            JSON.stringify({
+              msg: "auto_sync_failed",
+              job_id: dono.id,
+              error: (syncErr as Error).message,
+            }),
+          );
+        }
+      }
     }
   }
 
   return new Response(
-    JSON.stringify({ ok: true, api_online: apiOnline, external: externalJobs.length, updated }),
+    JSON.stringify({
+      ok: true,
+      api_online: apiOnline,
+      external: externalJobs.length,
+      updated,
+    }),
     { headers: { ...corsHeaders, "Content-Type": "application/json" } },
   );
+}
+
+/**
+ * Item 24 (reverificacao 2026-12-05): baixa/grava os resultados de uma busca do
+ * Google Maps e avisa o dono. Saiu de dentro de `sync-results` porque o "sync
+ * automatico" da tela (`scrape_jobs.auto_sync`) nunca existiu: era um
+ * comentario e um `log.info`. A busca terminava no fornecedor e as empresas
+ * nao chegavam; agora a mesma rotina atende o botao e a automacao.
+ */
+async function sincronizaResultadosDoJob(
+  supabase: SupabaseClient,
+  params: {
+    job: {
+      id: string;
+      external_id: string | null;
+      name: string | null;
+      config: unknown;
+      organization_id: string;
+    };
+    userId: string;
+  },
+): Promise<{ companies_created: number; total_results: number }> {
+  const { job } = params;
+  let results: RawGmapsRow[] = [];
+  const jobConfig = (job.config ?? {}) as {
+    keywords?: string[];
+    lang?: string;
+    max_results?: number;
+  };
+  const isPlacesJob = String(job.external_id).startsWith("places:");
+  try {
+    if (isPlacesJob) {
+      // Job criado pelo fallback: o scraper externo nunca viu este job,
+      // entao os resultados tem que vir da Places API.
+      results = (await fetchPlacesResults(
+        jobConfig.keywords ?? [],
+        jobConfig.max_results ?? 20,
+        jobConfig.lang ?? "pt-BR",
+      )) ?? [];
+      if (!results.length) throw new Error("Places API returned no results");
+    } else {
+      // Tenta JSON primeiro (endpoint mais rico), fallback para CSV.
+      let res = await fetch(
+        `${GMAPS_API_BASE}/jobs/${job.external_id}/download?format=json`,
+        {
+          signal: AbortSignal.timeout(30000),
+        },
+      );
+      let isJson = res.ok &&
+        (res.headers.get("content-type") || "").includes("json");
+      if (!res.ok) {
+        res = await fetch(
+          `${GMAPS_API_BASE}/jobs/${job.external_id}/download`,
+          {
+            signal: AbortSignal.timeout(30000),
+          },
+        );
+        isJson = (res.headers.get("content-type") || "").includes("json");
+      }
+      if (res.ok) {
+        const text = await res.text();
+        if (isJson) {
+          try {
+            const parsed = JSON.parse(text);
+            results = Array.isArray(parsed) ? parsed as RawGmapsRow[] : [];
+          } catch {
+            results = parseCsv(text);
+          }
+        } else {
+          results = parseCsv(text);
+        }
+      }
+    }
+  } catch (err) {
+    console.error("gmaps_api_download_error", {
+      error: (err as Error).message,
+      job_id: job.id,
+    });
+    throw new Error("Failed to download results from external API");
+  }
+
+  // Gravacao unica (G16-1): vive em _shared/scrape-results-save.ts.
+  const { saved: companiesCreated } = await saveScrapeResults(supabase, {
+    organizationId: job.organization_id,
+    userId: params.userId,
+    jobId: job.id,
+    rows: results,
+    ipcCriteria: await loadIpcCriteria(
+      supabase,
+      params.userId,
+      job.organization_id,
+    ),
+    onRowError: (error, name) =>
+      console.warn("company_upsert_failed", { error: error.message, name }),
+  });
+
+  await supabase
+    .from("scrape_jobs")
+    .update({
+      results_count: companiesCreated,
+      status: "completed",
+      completed_at: new Date().toISOString(),
+    })
+    .eq("id", job.id)
+    .eq("user_id", params.userId);
+
+  // Item 54: quem desligou "Raspagens concluidas" (`scrape_notifs`) nao
+  // recebe mais este aviso.
+  const destinoRaspagem: string | undefined = companiesCreated > 0
+    ? (
+      await filtrarPorPreferencia(
+        supabase as never,
+        [params.userId],
+        "scrape",
+        (erro) =>
+          console.warn("notification_pref_lookup_failed", {
+            error: erro.message,
+          }),
+      ) as string[]
+    )[0]
+    : undefined;
+
+  if (destinoRaspagem) {
+    await supabase.from("notifications").insert({
+      user_id: params.userId,
+      organization_id: job.organization_id,
+      type: "scrape",
+      title: companiesCreated === 1
+        ? "Nova empresa importada"
+        : `${companiesCreated} novas empresas importadas`,
+      message: companiesCreated === 1
+        ? `1 empresa foi importada via Google Maps.`
+        : `${companiesCreated} empresas foram importadas via Google Maps.`,
+      metadata: {
+        job_id: job.id,
+        job_name: job.name,
+        companies_created: companiesCreated,
+        total_results: results.length,
+      },
+    });
+  }
+
+  return { companies_created: companiesCreated, total_results: results.length };
 }
 
 serve(async (req) => {
   const requestId = crypto.randomUUID();
   const traceparent = getTraceparent(req.headers);
-  const traceId = traceparent ? parseTraceparent(traceparent)?.traceId : crypto.randomUUID().replace(/-/g, '');
+  const traceId = traceparent
+    ? parseTraceparent(traceparent)?.traceId
+    : crypto.randomUUID().replace(/-/g, "");
   const log = createLogger(requestId, traceId);
   const corsHeaders = getCorsHeaders(req);
 
@@ -189,11 +439,12 @@ serve(async (req) => {
   // ("/", "/gmaps-proxy", "/health"), o que cobre tanto invocações via
   // supabase.functions.invoke quanto probes diretos ao domínio da função.
   const url = new URL(req.url);
-  const isNeutralPath =
-    url.pathname === "/" ||
+  const isNeutralPath = url.pathname === "/" ||
     url.pathname.endsWith("/gmaps-proxy") ||
     url.pathname.endsWith("/health");
-  if (req.method === "GET" && isNeutralPath && !req.headers.get("Authorization")) {
+  if (
+    req.method === "GET" && isNeutralPath && !req.headers.get("Authorization")
+  ) {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
 
@@ -246,7 +497,9 @@ serve(async (req) => {
   // Validate action param
   const actionParsed = ActionSchema.safeParse(actionRaw);
   if (!actionParsed.success) {
-    return badRequest(corsHeaders, { action: "Must be one of: list, create, delete, sync-results" });
+    return badRequest(corsHeaders, {
+      action: "Must be one of: list, create, delete, sync-results",
+    });
   }
   const action = actionParsed.data;
 
@@ -267,7 +520,10 @@ serve(async (req) => {
         if (!isHealthy) {
           // Circuito aberto so afeta a sincronizacao com o scraper externo.
           // Retornar `jobs: []` aqui escondia os jobs do proprio usuario.
-          log.warn("circuit_breaker_open", { service: "gmaps-api", fallback: placesAvailable });
+          log.warn("circuit_breaker_open", {
+            service: "gmaps-api",
+            fallback: placesAvailable,
+          });
           apiOnline = placesAvailable;
           throw CIRCUIT_OPEN;
         }
@@ -281,8 +537,10 @@ serve(async (req) => {
           await reportSuccess(supabase, "gmaps-api");
 
           for (const job of externalJobs) {
-            const status = (job.Status as string) === "ok" ? "completed" : job.Status as string;
-            
+            const status = (job.Status as string) === "ok"
+              ? "completed"
+              : job.Status as string;
+
             // G16-3 / etapa 054: a listagem do fornecedor e COMPARTILHADA entre
             // clientes (o endpoint nao aceita credencial), entao ela so serve
             // para ATUALIZAR o estado dos jobs que a organizacao ja tem. Antes,
@@ -302,15 +560,44 @@ serve(async (req) => {
                 external_id: job.ID as string,
               });
             } else {
-              // If status changed to completed and auto_sync is true, we could trigger sync
-              // But list is a GET, maybe avoid side effects? 
-              // The requirement says "Sync automático", so let's do it if it just completed.
-              if (status === "completed" && existing.status !== "completed" && existing.auto_sync) {
+              if (
+                status === "completed" && existing.status !== "completed" &&
+                existing.auto_sync
+              ) {
+                // Item 24: "sync automatico" era so log. Agora grava de fato,
+                // com a mesma rotina do botao e sem refazer a consulta paga.
                 log.info("triggering_auto_sync", { job_id: existing.id });
-                // We'll call the sync logic here or via another internal call
-                // For simplicity, we update first then the UI or another process handles it?
-                // Actually, let's just update the status and let a trigger/background process do it,
-                // or we can do it right here since we have the data.
+                try {
+                  const { data: completo } = await supabase
+                    .from("scrape_jobs")
+                    .select(
+                      "id, external_id, name, config, organization_id, user_id",
+                    )
+                    .eq("id", existing.id)
+                    .eq("organization_id", userOrgId)
+                    .single();
+                  if (completo) {
+                    const r = await sincronizaResultadosDoJob(supabase, {
+                      job: {
+                        id: completo.id,
+                        external_id: completo.external_id,
+                        name: completo.name,
+                        config: completo.config,
+                        organization_id: completo.organization_id,
+                      },
+                      userId: completo.user_id,
+                    });
+                    log.info("auto_sync_done", {
+                      job_id: existing.id,
+                      companies: r.companies_created,
+                    });
+                  }
+                } catch (syncErr) {
+                  log.error("auto_sync_failed", {
+                    job_id: existing.id,
+                    error: (syncErr as Error).message,
+                  });
+                }
               }
 
               // Atualiza o job LOCAL (por id): o `external_id` sozinho nao
@@ -343,17 +630,24 @@ serve(async (req) => {
       if (error) throw error;
 
       const duration = Math.round(performance.now() - start);
-      log.info("request_complete", { action, duration_ms: duration, jobs_count: dbJobs?.length ?? 0 });
-
-      return new Response(JSON.stringify({ jobs: dbJobs, api_online: apiOnline }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      log.info("request_complete", {
+        action,
+        duration_ms: duration,
+        jobs_count: dbJobs?.length ?? 0,
       });
+
+      return new Response(
+        JSON.stringify({ jobs: dbJobs, api_online: apiOnline }),
+        {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
+      );
     }
 
     // CREATE JOB
     if (action === "create" && req.method === "POST") {
       const idempotencyKey = req.headers.get("idempotency-key");
-      
+
       if (idempotencyKey) {
         const { data: existingKey } = await supabase
           .from("idempotency_keys")
@@ -361,12 +655,16 @@ serve(async (req) => {
           .eq("key", idempotencyKey)
           .eq("user_id", userId)
           .maybeSingle();
-          
+
         if (existingKey) {
           log.info("idempotency_hit", { key: idempotencyKey });
           return new Response(JSON.stringify(existingKey.response_body), {
             status: existingKey.status_code,
-            headers: { ...corsHeaders, "Content-Type": "application/json", "x-idempotency-hit": "true" },
+            headers: {
+              ...corsHeaders,
+              "Content-Type": "application/json",
+              "x-idempotency-hit": "true",
+            },
           });
         }
       }
@@ -378,7 +676,10 @@ serve(async (req) => {
       if (!userOrgId) {
         return new Response(
           JSON.stringify({ error: "User is not a member of any organization" }),
-          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+          {
+            status: 403,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          },
         );
       }
       const body = { name: parsed.data.name, ...parsed.data.config };
@@ -442,7 +743,8 @@ serve(async (req) => {
       // details do 23505 ou por dedup textual do payload como fallback.
       if (dbError && (dbError as { code?: string }).code === "23505") {
         const details = (dbError as { details?: string }).details ?? "";
-        const orgIdFromErr = details.match(/organization_id[^,]*, ([^)]+)/)?.[1] ?? userId;
+        const orgIdFromErr =
+          details.match(/organization_id[^,]*, ([^)]+)/)?.[1] ?? userId;
         const hashFromErr = details.match(/config_hash[^,]*, ([^)]+)/)?.[1];
         const q = supabase
           .from("scrape_jobs")
@@ -456,18 +758,33 @@ serve(async (req) => {
           : await q.maybeSingle();
         const existing = existingRes.data;
         if (existing) {
-          log.info("gmaps_create_dedup_hit", { existing_id: existing.id, trace_id: existing.trace_id });
+          log.info("gmaps_create_dedup_hit", {
+            existing_id: existing.id,
+            trace_id: existing.trace_id,
+          });
           return new Response(
-            JSON.stringify({ id: existing.id, external_id: existing.external_id, status: existing.status, deduplicated: true }),
-            { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 },
+            JSON.stringify({
+              id: existing.id,
+              external_id: existing.external_id,
+              status: existing.status,
+              deduplicated: true,
+            }),
+            {
+              headers: { ...corsHeaders, "Content-Type": "application/json" },
+              status: 200,
+            },
           );
         }
       }
       if (dbError) throw dbError;
 
       let externalId: string | null = null;
-      let responseBody: Record<string, unknown> = { id: dbJob.id, status: "pending", trace_id: traceId };
-      
+      let responseBody: Record<string, unknown> = {
+        id: dbJob.id,
+        status: "pending",
+        trace_id: traceId,
+      };
+
       try {
         const isHealthy = await checkCircuitBreaker(supabase, "gmaps-api");
         if (!isHealthy) throw new Error("Circuit breaker is open");
@@ -495,7 +812,11 @@ serve(async (req) => {
         if (res.ok) {
           const result = await res.json();
           externalId = result.id || result.ID;
-          responseBody = { id: dbJob.id, external_id: externalId, status: "running" };
+          responseBody = {
+            id: dbJob.id,
+            external_id: externalId,
+            status: "running",
+          };
           await reportSuccess(supabase, "gmaps-api");
 
           await supabase
@@ -534,7 +855,10 @@ serve(async (req) => {
             rows: fallbackResults ?? [],
             ipcCriteria: await loadIpcCriteria(supabase, userId, userOrgId),
             onRowError: (error, name) =>
-              log.warn("company_upsert_failed", { error: error.message, name }),
+              console.warn("company_upsert_failed", {
+                error: error.message,
+                name,
+              }),
           });
 
           if (saved === 0) {
@@ -548,15 +872,36 @@ serve(async (req) => {
                 completed_at: new Date().toISOString(),
               })
               .eq("id", dbJob.id);
-            responseBody = { id: dbJob.id, external_id: externalId, status: "failed", fallback: "places_api", results_count: 0 };
+            responseBody = {
+              id: dbJob.id,
+              external_id: externalId,
+              status: "failed",
+              fallback: "places_api",
+              results_count: 0,
+            };
             log.warn("places_fallback_empty", { job_id: dbJob.id, keywords });
           } else {
             await supabase
               .from("scrape_jobs")
-              .update({ external_id: externalId, status: "completed", results_count: saved, completed_at: new Date().toISOString() })
+              .update({
+                external_id: externalId,
+                status: "completed",
+                results_count: saved,
+                completed_at: new Date().toISOString(),
+              })
               .eq("id", dbJob.id);
-            responseBody = { id: dbJob.id, external_id: externalId, status: "completed", fallback: "places_api", results_count: saved };
-            log.info("places_fallback_create", { job_id: dbJob.id, keywords, results: saved });
+            responseBody = {
+              id: dbJob.id,
+              external_id: externalId,
+              status: "completed",
+              fallback: "places_api",
+              results_count: saved,
+            };
+            log.info("places_fallback_create", {
+              job_id: dbJob.id,
+              keywords,
+              results: saved,
+            });
           }
         }
       }
@@ -571,10 +916,15 @@ serve(async (req) => {
       }
 
       const duration = Math.round(performance.now() - start);
-      log.info("request_complete", { action, duration_ms: duration, job_id: dbJob.id, external_id: externalId });
+      log.info("request_complete", {
+        action,
+        duration_ms: duration,
+        job_id: dbJob.id,
+        external_id: externalId,
+      });
 
       return new Response(JSON.stringify(responseBody), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
@@ -599,15 +949,25 @@ serve(async (req) => {
             signal: AbortSignal.timeout(5000),
           });
         } catch (err) {
-          log.error("gmaps_api_delete_error", { error: (err as Error).message, job_id: jobId });
+          log.error("gmaps_api_delete_error", {
+            error: (err as Error).message,
+            job_id: jobId,
+          });
         }
       }
 
-      const { error } = await supabase.from("scrape_jobs").delete().eq("id", jobId).eq("user_id", userId);
+      const { error } = await supabase.from("scrape_jobs").delete().eq(
+        "id",
+        jobId,
+      ).eq("user_id", userId);
       if (error) throw error;
 
       const duration = Math.round(performance.now() - start);
-      log.info("request_complete", { action, duration_ms: duration, job_id: jobId });
+      log.info("request_complete", {
+        action,
+        duration_ms: duration,
+        job_id: jobId,
+      });
 
       return new Response(JSON.stringify({ success: true }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -629,7 +989,9 @@ serve(async (req) => {
         .eq("user_id", userId)
         .single();
 
-      if (!job?.external_id) throw new Error("Job not found or has no external ID");
+      if (!job?.external_id) {
+        throw new Error("Job not found or has no external ID");
+      }
 
       // G16-1 / etapa 053: se este job JA tem resultados gravados, a
       // sincronizacao so reconcilia — nao refaz a consulta paga (Places API no
@@ -655,93 +1017,44 @@ serve(async (req) => {
 
         log.info("sync_results_reconciled", { job_id, results: jaGravados });
         return new Response(
-          JSON.stringify({ companies_created: 0, total_results: jaGravados, reconciled: true }),
+          JSON.stringify({
+            companies_created: 0,
+            total_results: jaGravados,
+            reconciled: true,
+          }),
           { headers: { ...corsHeaders, "Content-Type": "application/json" } },
         );
       }
 
-      let results: RawGmapsRow[] = [];
-      const jobConfig = (job.config ?? {}) as { keywords?: string[]; lang?: string; max_results?: number };
-      const isPlacesJob = String(job.external_id).startsWith("places:");
-      try {
-        if (isPlacesJob) {
-          // Job criado pelo fallback: o scraper externo nunca viu este job,
-          // entao os resultados tem que vir da Places API.
-          results = (await fetchPlacesResults(
-            jobConfig.keywords ?? [],
-            jobConfig.max_results ?? 20,
-            jobConfig.lang ?? "pt-BR",
-          )) ?? [];
-          if (!results.length) throw new Error("Places API returned no results");
-        } else {
-          // Tenta JSON primeiro (endpoint mais rico), fallback para CSV.
-          let res = await fetch(`${GMAPS_API_BASE}/jobs/${job.external_id}/download?format=json`, {
-            signal: AbortSignal.timeout(30000),
-          });
-          let isJson = res.ok && (res.headers.get("content-type") || "").includes("json");
-          if (!res.ok) {
-            res = await fetch(`${GMAPS_API_BASE}/jobs/${job.external_id}/download`, {
-              signal: AbortSignal.timeout(30000),
-            });
-            isJson = (res.headers.get("content-type") || "").includes("json");
-          }
-          if (res.ok) {
-            const text = await res.text();
-            if (isJson) {
-              try {
-                const parsed = JSON.parse(text);
-                results = Array.isArray(parsed) ? parsed as RawGmapsRow[] : [];
-              } catch {
-                results = parseCsv(text);
-              }
-            } else {
-              results = parseCsv(text);
-            }
-          }
-        }
-      } catch (err) {
-        log.error("gmaps_api_download_error", { error: (err as Error).message, job_id });
-        throw new Error("Failed to download results from external API");
-      }
-
-      // Gravacao unica (G16-1): vive em _shared/scrape-results-save.ts.
-      const { saved: companiesCreated } = await saveScrapeResults(supabase, {
-        organizationId: job.organization_id,
+      // Item 24: a gravacao vive no helper para servir tambem a automacao.
+      const {
+        companies_created: companiesCreated,
+        total_results: totalResults,
+      } = await sincronizaResultadosDoJob(supabase, {
+        job: {
+          id: job.id,
+          external_id: job.external_id,
+          name: job.name,
+          config: job.config,
+          organization_id: job.organization_id,
+        },
         userId,
-        jobId: job_id,
-        rows: results,
-        ipcCriteria: await loadIpcCriteria(supabase, userId, job.organization_id),
-        onRowError: (error, name) =>
-          log.warn("company_upsert_failed", { error: error.message, name }),
       });
 
-      await supabase
-        .from("scrape_jobs")
-        .update({ results_count: companiesCreated, status: "completed", completed_at: new Date().toISOString() })
-        .eq("id", job_id)
-        .eq("user_id", userId);
-
-      if (companiesCreated > 0) {
-        await supabase.from("notifications").insert({
-          user_id: userId,
-          organization_id: job.organization_id,
-          type: "scrape",
-          title: companiesCreated === 1
-            ? "Nova empresa importada"
-            : `${companiesCreated} novas empresas importadas`,
-          message: companiesCreated === 1
-            ? `1 empresa foi importada via Google Maps.`
-            : `${companiesCreated} empresas foram importadas via Google Maps.`,
-          metadata: { job_id, job_name: job.name, companies_created: companiesCreated, total_results: results.length },
-        });
-      }
-
       const duration = Math.round(performance.now() - start);
-      log.info("request_complete", { action, duration_ms: duration, companies_created: companiesCreated, total_results: results.length });
+      log.info("request_complete", {
+        action,
+        duration_ms: duration,
+        companies_created: companiesCreated,
+        total_results: totalResults,
+      });
 
       return new Response(
-        JSON.stringify({ companies_created: companiesCreated, total_results: results.length }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        JSON.stringify({
+          companies_created: companiesCreated,
+          total_results: totalResults,
+        }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }
 
@@ -767,7 +1080,9 @@ serve(async (req) => {
 
       const { data: rows } = await supabase
         .from("scrape_results")
-        .select("company_id, companies(name, sector, location, website, phone, email, latitude, longitude, place_id, cid, rating, review_count, price_range, business_status, thumbnail_url, google_maps_url, ipc_score)")
+        .select(
+          "company_id, companies(name, sector, location, website, phone, email, latitude, longitude, place_id, cid, rating, review_count, price_range, business_status, thumbnail_url, google_maps_url, ipc_score)",
+        )
         .eq("job_id", jobId);
 
       const companies = (rows ?? [])
@@ -787,16 +1102,33 @@ serve(async (req) => {
       }
 
       const cols = [
-        "name", "sector", "location", "website", "phone", "email",
-        "latitude", "longitude", "place_id", "cid", "rating", "review_count",
-        "price_range", "business_status", "thumbnail_url", "google_maps_url", "ipc_score",
+        "name",
+        "sector",
+        "location",
+        "website",
+        "phone",
+        "email",
+        "latitude",
+        "longitude",
+        "place_id",
+        "cid",
+        "rating",
+        "review_count",
+        "price_range",
+        "business_status",
+        "thumbnail_url",
+        "google_maps_url",
+        "ipc_score",
       ];
       const escape = (v: unknown) => {
         if (v === null || v === undefined) return "";
         const s = String(v).replace(/"/g, '""');
         return /[",\n\r]/.test(s) ? `"${s}"` : s;
       };
-      const csv = [cols.join(","), ...companies.map((c) => cols.map((k) => escape(c[k])).join(","))].join("\n");
+      const csv = [
+        cols.join(","),
+        ...companies.map((c) => cols.map((k) => escape(c[k])).join(",")),
+      ].join("\n");
 
       return new Response(csv, {
         headers: {
@@ -807,14 +1139,17 @@ serve(async (req) => {
       });
     }
 
-
     return new Response(JSON.stringify({ error: "Unknown action" }), {
       status: 400,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
     const duration = Math.round(performance.now() - start);
-    log.error("request_failed", { error: (err as Error).message, action, duration_ms: duration });
+    log.error("request_failed", {
+      error: (err as Error).message,
+      action,
+      duration_ms: duration,
+    });
     return new Response(JSON.stringify({ error: (err as Error).message }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },

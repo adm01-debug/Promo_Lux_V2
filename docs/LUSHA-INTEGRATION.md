@@ -105,7 +105,7 @@ WHERE servico = 'lusha';
 | `departments_mapped` | TEXT[] | Departamentos mapeados (EN) |
 | `departments_not_found` | TEXT[] | Departamentos sem mapeamento |
 | `total_found` | INT | Total de contatos encontrados |
-| `enrichment_rate` | FLOAT | % enriquecidos (GENERATED) |
+| `enrichment_rate` | FLOAT | % de contatos com `enrichment_status = 'enriched'` (mantido por trigger) |
 | `status` | TEXT | running/completed/error |
 
 ### `lusha_contacts` (Supabase LUX)

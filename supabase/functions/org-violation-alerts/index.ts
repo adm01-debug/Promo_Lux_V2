@@ -154,7 +154,8 @@ Deno.serve(async (req) => {
         .from("webhooks")
         .select("id, user_id, events, active")
         .eq("organization_id", row.organization_id)
-        .eq("active", true);
+        .eq("active", true)
+        .is("deleted_at", null);
 
       let enqueued = 0;
       const subscribers = (webhooks ?? []).filter((w) =>
