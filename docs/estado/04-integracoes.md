@@ -1,6 +1,14 @@
 # Dimensão 4 — Integrações
 
 > Anexo de [`../ESTADO_ATUAL.md`](../ESTADO_ATUAL.md) · Commit `890c18d` · 2026-08-16
+>
+> ## ⚠️ DOCUMENTO HISTÓRICO — SUPERADO EM 2026-12-05
+>
+> O texto abaixo é a fotografia de **2026-08-16**. **2 dos 7 itens** da seção "construídas e desligadas"
+> já não se sustentam (item 14 — Instagram agora tem cron ativo; item 16 — o tracking de e-mail foi ligado
+> ao `campaign-dispatch`). O restante foi remedido contra produção em 2026-12-05 — ver a tabela de
+> correções no início da §4. Para o estado atual do sistema, use [`../ESTADO_ATUAL.md`](../ESTADO_ATUAL.md).
+
 > Cobre **integrações implementadas, parciais, construídas-e-desligadas e apenas sugeridas em documentação**.
 
 **Método:** três varreduras cruzadas — (1) inventário de 100% dos `Deno.env.get("...")` em `supabase/functions/` (37 variáveis distintas), (2) rastreio de cada cliente em `_shared/` até seu consumidor, (3) tabela de evidência de tráfego real no banco.
@@ -59,6 +67,22 @@ Base factual de tudo o que segue. Ocorrências de `Deno.env.get`:
 
 ## 4. 🟦 SUGERIDO_OU_INICIADO — construídas e desligadas (7)
 
+> ## ⚠️ DOCUMENTO HISTÓRICO — SUPERADO EM 2026-12-05
+>
+> Este anexo é um **retrato de 2026-08-16** (commit `890c18d`). As afirmações abaixo foram **remedidas contra a produção real em 2026-12-05** e **3 dos 7 itens desta seção mudaram**. As linhas originais foram mantidas riscadas, com a correção ao lado. Não apague o histórico.
+>
+> | Item | O documento dizia | Medição de 2026-12-05 | Veredito |
+> |---:|---|---|---|
+> | 10 · Google Places | flag `use_places_api_new` = `false` | flag continua **`false`** (`feature_flags.flag_key`), `places_api_usage` = **0 linhas** | ✅ **continua válido** |
+> | 11 · Apollo.io | `apollo_search_cache` = 0 | continua **0 linhas** | ✅ **continua válido** |
+> | 12 · Bitrix24 | sem evidência de push | sem tabela de sucesso; não reverificado ponta a ponta | 🟨 **não reverificado** |
+> | 13 · Apify | só consumido por functions sem chamador | **não reverificado** | 🟨 **não reverificado** |
+> | 14 · HikerAPI (Instagram) | "nenhum cron, nenhum chamador" | **FALSO hoje:** existe o cron **`instagram-worker-1min`** (`* * * * *`) e está **ativo** (`cron.job.active = t`). As 3 tabelas `instagram_scrape_*` continuam com **0 linhas** — o worker roda, mas a fila está vazia | ⬛ **linha riscada — ver item 14** |
+> | 15 · BrightData | só o nome da variável | **não reverificado** | 🟨 **não reverificado** |
+> | 16 · Tracking de e-mail | "o fio está partido no meio", dispatch com zero ocorrências de track | **FALSO hoje:** `campaign-dispatch/index.ts:22` importa `applyEmailTracking`, a linha `:469` aplica as URLs assinadas, e `:841` envia **`multipart/alternative`** com HTML rastreado + `text/plain` puro de fallback. `campaign_events` = **0 linhas** (nada foi exercitado ainda, mas o código está completo) | ⬛ **linha riscada — ver item 16** |
+>
+> **Total:** 2 itens efetivamente corrigidos (14 e 16), 2 confirmados (10, 11), 3 não reverificados (12, 13, 15).
+
 Código real existe. Nada chega até ele.
 
 | # | Integração | Código presente | Por que não funciona |
@@ -67,9 +91,9 @@ Código real existe. Nada chega até ele.
 | 11 | **Apollo.io** | `_shared/apollo-client.ts`, `_shared/apollo-cache.ts`, `_shared/apollo-departments.ts`, `APOLLO_API_KEY`, 2 suítes de teste | Consumido **só** por `oracle-search-decisors`. `apollo_search_cache` = **0**; `apollo_rate_state` = 1 (linha de inicialização). Sem evidência de uma única busca |
 | 12 | **Bitrix24 (CRM)** | `oracle-push-bitrix/index.ts` (404 L), `_shared/bitrix-client.ts`, `BITRIX_WEBHOOK_BASE`, guard SSRF | Nenhuma tabela registra push bem-sucedido. **Sem evidência de que um lead tenha chegado ao Bitrix** |
 | 13 | **Apify** | `_shared/apify-gateway.ts` + fixtures + testes, `docs/apify-mock-mode.md` | `APIFY_MOCK_MODE` e `APIFY_MOCK_FAULTS` presentes. Consumido por `instagram-connection-status` e `instagram-worker-health`, ambos **sem chamador** |
-| 14 | **HikerAPI (Instagram)** | `instagram-worker` (197 L), `instagram-enqueue` (145 L), `instagram-worker-health` (87 L), `instagram-dlq-replay` (89 L), `_shared/hiker-client.ts`, `InstagramConnectionPanel.tsx` | `HIKER_MOCK_MODE` presente. **Nenhum cron, nenhum chamador** — as menções em `InstagramConnectionPanel.tsx:226-227` são texto dentro de `<code>`, não invocação. As 3 tabelas `instagram_scrape_*` têm **0 linhas** |
+| 14 | **HikerAPI (Instagram)** | `instagram-worker` (197 L), `instagram-enqueue` (145 L), `instagram-worker-health` (87 L), `instagram-dlq-replay` (89 L), `_shared/hiker-client.ts`, `InstagramConnectionPanel.tsx` | ~~`HIKER_MOCK_MODE` presente. **Nenhum cron, nenhum chamador** — as menções em `InstagramConnectionPanel.tsx:226-227` são texto dentro de `<code>`, não invocação. As 3 tabelas `instagram_scrape_*` têm **0 linhas**~~ **CORRIGIDO em 2026-12-05: existe cron `instagram-worker-1min` (`* * * * *`), ativo.** As 3 tabelas `instagram_scrape_*` continuam com **0 linhas** — o worker roda a cada minuto, mas nunca houve job enfileirado |
 | 15 | **BrightData** | `BRIGHTDATA_API_TOKEN` em `instagram-connection-status/index.ts` (única ocorrência) | Só o nome da variável. Sem cliente, sem chamada, sem tabela |
-| 16 | **Tracking de e-mail (open/click)** | `track-open` (68 L), `track-click` (70 L), `_shared/tracking-signature.ts` (HMAC), `campaign_events`, `CampaignTrackingDrawer.tsx` | **O fio está partido no meio.** `campaign-dispatch` (655 L) tem **zero** ocorrências de `track`/`pixel`/`open`/`click` e envia `text/plain` (`index.ts:592`). Ninguém gera as URLs. `campaign_events` = **0** |
+| 16 | **Tracking de e-mail (open/click)** | `track-open` (68 L), `track-click` (70 L), `_shared/tracking-signature.ts` (HMAC), `campaign_events`, `CampaignTrackingDrawer.tsx` | ~~**O fio está partido no meio.** `campaign-dispatch` (655 L) tem **zero** ocorrências de `track`/`pixel`/`open`/`click` e envia `text/plain` (`index.ts:592`). Ninguém gera as URLs. `campaign_events` = **0**~~ **CORRIGIDO em 2026-12-05: o fio está ligado.** `campaign-dispatch/index.ts:22` importa `applyEmailTracking`, `:469` aplica as URLs assinadas no HTML, `:841` envia `multipart/alternative` com o HTML rastreado e fallback `text/plain`. `campaign_events` = **0 linhas** — código completo, mas nenhum e-mail foi disparado depois da correção |
 
 ---
 

@@ -1,6 +1,17 @@
 # Dimensão 1 — Frontend / Apresentação
 
 > Anexo de [`../ESTADO_ATUAL.md`](../ESTADO_ATUAL.md) · Commit `890c18d` · 2026-08-16
+>
+> ## ⚠️ DOCUMENTO HISTÓRICO — SUPERADO EM 2026-12-05
+>
+> O texto abaixo é a fotografia de **2026-08-16**. Pelo menos uma de suas conclusões centrais
+> **já não se sustenta**: `PermissionGate` foi classificado como `MORTO_OU_ABANDONADO`, mas hoje está
+> **em uso em 33 pontos** do código (ver §4). O que continua verdadeiro foi remedido contra produção em
+> 2026-12-05: as tabelas declaradas vazias (`scrape_results`, `organization_invites`, `deal_activities`,
+> `deal_tasks`, `email_suppressions`, `lusha_credit_usage_log`, `lusha_dm_search_history`) continuam com
+> **0 linhas** e `user_roles` continua com **1 linha**. As linhas corrigidas estão riscadas, com a correção
+> ao lado. Para o estado atual do sistema, use [`../ESTADO_ATUAL.md`](../ESTADO_ATUAL.md).
+
 > **Método:** enumeração de 100% das rotas e views a partir de `src/lib/viewRegistry.ts` e `src/App.tsx`.
 > Classificação por evidência de dado real em produção (leitura de banco `VERIFICADO`).
 
@@ -96,9 +107,9 @@ Sobrou **1 candidato real**, confirmado por verificação independente:
 **`src/components/lux/permissions/PermissionGate.tsx:17`** — `export const PermissionGate = ({ entity, action, children, fallback = null })`.
 - `grep -rn "PermissionGate" src/ --include="*.tsx" --include="*.ts"` excluindo o próprio arquivo → **zero ocorrências**.
 - Não há barril: `ls src/components/lux/permissions/` retorna apenas `PermissionGate.tsx` e `PermissionsMatrix.tsx`.
-- **Classificação: ⬛ MORTO_OU_ABANDONADO.**
+- ~~**Classificação: ⬛ MORTO_OU_ABANDONADO.**~~ **CORRIGIDO em 2026-12-05: `PermissionGate` está EM USO — 33 ocorrências fora do próprio arquivo.** Importado em `IntegrationsView.tsx:9` e `ScrapeResultsView.tsx:16`, com botões de criar/editar/apagar envolvidos pelo gate (`ScrapeResultsView.tsx:489,502,515`). O componente passou a ser adotado depois desta auditoria. Ver tabela de correções no topo do documento.
 
-**Leitura de negócio:** o gate declarativo de permissões foi projetado e nunca adotado. Combinado com `user_roles` = 1 linha, sugere que o RBAC existe no modelo de dados mas não é aplicado na UI.
+**Leitura de negócio:** ~~o gate declarativo de permissões foi projetado e nunca adotado~~ **falso — o gate de permissões É aplicado na UI, em 33 pontos**. A conclusão de que "o RBAC existe no modelo de dados mas não é aplicado na UI" **não se sustenta**. O que permanece verdadeiro é que `user_roles` tem só 1 linha em produção — ou seja, o mecanismo está instalado e ativo, mas a base tem um único usuário com papel atribuído.
 
 ---
 
