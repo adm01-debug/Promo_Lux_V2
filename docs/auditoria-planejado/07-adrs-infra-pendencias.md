@@ -177,13 +177,13 @@ Obs.: "PARCIAL (doc defasado)" = o doc afirma algo que o código já mudou/corri
 | 59 | `push` em main → job `apply` pendente de aprovação no Environment `production` | mig:27,116-120 | PARCIAL (doc defasado) | `db-migrations.yml:170-177` `apply` só roda em `workflow_dispatch`; o cabeçalho (`:19-26`) diz que em produção **quem aplica é a integração Supabase do GitHub no merge** | Reescrever §1/§3.4 |
 | 60 | "Não permite aplicar em produção sem revisão humana, por construção" | mig:205-206 | NÃO VERIFICÁVEL (provável falso) | Se a integração Supabase aplica no merge (`db-migrations.yml:19-21`), o `required_reviewers` do Environment não participa; não há branch protection (github-ci.md:28) | Confirmar a integração no painel Supabase |
 | 61 | "Nenhuma edge function expõe SQL arbitrário por HTTP/MCP" | mig:4-7,199-201 | PARCIAL — **falso no código** | `supabase/functions/mcp-query/index.ts:1-5,16,76-90`: aceita `sql`/`sql_b64`, bloqueia só `DROP/TRUNCATE/ALTER SYSTEM/RESET ALL` (INSERT/UPDATE/DELETE/CREATE/ALTER TABLE/GRANT passam), executa via `rpc/exec_sql` com **service_role**; modo `admin` faz proxy de `storage/v1` e `auth/v1` com service_role (:49-65); gate `x-mcp-secret` comparado com `!==` (:38, não timing-safe); CORS `*`; `verify_jwt = false` (`config.toml:45-46`) | Decisão do dono: remover ou restringir a SELECT read-only (há branch `claude/fix-mcp-sql-read-only-261125-2345` com run de 28/11) |
-| 62 | Template SQL usa `org_id` e `public.current_org_id()` | mig:143-158 | AUSENTE | `rg -i "function public.current_org_id" supabase/migrations` → 0; o padrão real é `organization_id` + `is_org_member(_org_id,_user_id)` | Corrigir template |
+| 62 | Template SQL usava `org_id` e `public.current_org_id()` | mig:143-158 | **RESOLVIDO 2026-12-05** | `runbooks/migrations.md` agora declara `organization_id UUID NOT NULL REFERENCES public.organizations(id)` e a policy usa `is_org_member(organization_id, auth.uid())`. Validado em Postgres 16. | — |
 
 ### Runbook `migration-template.md`
 | # | Item | Fonte | Status | Evidência | O que falta |
 |---|---|---|---|---|---|
 | 63 | Policies `public.is_org_member(org_id)` (1 argumento) | tmpl:44,48-49 | PARCIAL — **SQL quebra** | Só existe `is_org_member(_org_id uuid, _user_id uuid)` sem default (`20260422201601:67`, `20260713105447:33`) → `function does not exist` | `is_org_member(organization_id, auth.uid())` |
-| 64 | Coluna `org_id` | tmpl:27 | PARCIAL | `withOrg` injeta/filtra `organization_id`; tabela com `org_id` não seria escopada | Renomear no template |
+| 64 | Coluna `org_id` no template | tmpl:27 | **RESOLVIDO 2026-12-05** | Renomeada para `organization_id` em `migration-template.md` e `runbooks/migrations.md`. | — |
 | 65 | RPC `SECURITY DEFINER` com `GRANT … TO authenticated` | tmpl:76-89 | PARCIAL | Não menciona a allowlist obrigatória do ADR-009 (`security-definer-allowlist.txt`) | Acrescentar passo |
 | 66 | "migration aplicada pelo canal interno do Lovable Cloud" | tmpl:3-6 | PARCIAL (doc defasado) | Lovable declarado morto (`lovable-deploy.md:105`); prod via integração Supabase/`db-migrations.yml` dispatch | Atualizar |
 

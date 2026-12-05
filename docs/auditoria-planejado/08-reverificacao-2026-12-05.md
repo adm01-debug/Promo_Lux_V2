@@ -65,7 +65,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | 53 | Alt+9 abre Configurações, Mapa sem atalho; `e.key` quebra no Mac; sem teste | `useKeyboardShortcuts.ts:4-7,54` |
 | 60 | Update de empresa sem `version` (fura optimistic locking) | `CompanyDetailModal.tsx:184` |
 | 65 | **Corrigido.** Runbook passa a documentar a assinatura real de producao (`_organization_id`, `_limit`) e o fato de as duas RPCs exigirem `auth.uid()`. O spec chamava com `p_organization_id`/`p_limit` **e** com service_role: agora autentica usuario de teste e usa o JWT dele (a de 2 args devolve integer, nao jsonb). | `runbooks/disaster-recovery.md`; `e2e/dlq-web-smoke.spec.ts` |
-| 66 | Templates de migration geram SQL inválido (`org_id`, `is_org_member` com 1 arg, `current_org_id()`) | `runbooks/migration-template.md:27,44-49`; `migrations.md:157-158` |
+| 66 | **Corrigido.** `migration-template.md` ja usava `organization_id` + `is_org_member` de 2 args; faltava `runbooks/migrations.md`, que declarava `org_id` e criava a policy em `organization_id` (nao compila). Provado em Postgres 16: template antigo da `column "organization_id" does not exist`, novo aplica inteiro (FK, indice, policy, RLS). | `runbooks/migrations.md` |
 | 64 | Catraca de cobertura 58/45/45/55, doc diz 70% | `vitest.config.ts:23-27` |
 | N-T | Gatilhos duplicados: `notify_on_enrichment` 2×, `validate_ipc_score` 2×, `prevent_user_id_change` 3× | prod `triggers.md` |
 | N-K | Crons duplicados (109 e 110 → `capture_dlq_health_snapshots`) e mortos (31, 32) | prod `cron.md` |
