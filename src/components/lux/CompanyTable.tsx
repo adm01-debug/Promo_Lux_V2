@@ -5,6 +5,7 @@ import { useVirtualCompanies } from "@/hooks/useVirtualCompanies";
 import { useVirtualization } from "@/hooks/useVirtualization";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/lux/EmptyState";
+import { LuxImage } from "@/components/lux/LuxImage";
 import { motion, useMotionValue, animate, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { getScoreTextClass, getScoreBgClass, getScoreGlowClass } from "@/components/lux/company-filters-utils";
@@ -145,12 +146,11 @@ export const CompanyTable = () => {
                         <div className="flex items-center gap-2.5 truncate">
                           <div className="h-9 w-9 rounded-lg bg-secondary/80 flex items-center justify-center shrink-0 ring-1 ring-border/30 group-hover:ring-primary/30 transition-all overflow-hidden">
                             {(company as { thumbnail_url?: string }).thumbnail_url ? (
-                              <img
+                              <LuxImage
                                 src={(company as { thumbnail_url: string }).thumbnail_url}
-                                alt=""
-                                loading="lazy"
+                                alt={company.name ? `Logo de ${company.name}` : ""}
                                 className="h-full w-full object-cover"
-                                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                                fallbackIcon={<Building2 className="h-4 w-4 text-primary" />}
                               />
                             ) : (
                               <Building2 className="h-4 w-4 text-primary" />
