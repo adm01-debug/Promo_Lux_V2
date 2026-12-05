@@ -610,14 +610,25 @@ def get_grants(conn):
         FROM information_schema.role_table_grants
         WHERE grantee NOT IN ({sys_roles}) AND ({excluded_sql('table_schema')} OR table_schema IN ('storage'))
         GROUP BY 1, 2, 3 ORDER BY 1, 2, 3""")
+    # MATERIALIZED evita que o planner desanexe o NOT EXISTS e reavalie as views
+    # de information_schema (que expandem pg_class/pg_attribute + aclexplode) por
+    # linha: sem isso a consulta roda ~106s e estoura o statement_timeout de 90s.
     columns = q(conn, f"""
+        WITH cp AS MATERIALIZED (
+            SELECT table_schema, table_name, column_name, grantee, privilege_type
+            FROM information_schema.column_privileges
+            WHERE grantee NOT IN ({sys_roles}) AND {excluded_sql('table_schema')}
+        ), tg AS MATERIALIZED (
+            SELECT table_schema, table_name, grantee, privilege_type
+            FROM information_schema.role_table_grants
+            WHERE grantee NOT IN ({sys_roles})
+        )
         SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee,
                string_agg(privilege_type, ', ' ORDER BY privilege_type) AS privileges
-        FROM information_schema.column_privileges cp
-        WHERE grantee NOT IN ({sys_roles}) AND {excluded_sql('table_schema')}
-          AND NOT EXISTS (SELECT 1 FROM information_schema.role_table_grants g
-                          WHERE g.table_schema = cp.table_schema AND g.table_name = cp.table_name
-                            AND g.grantee = cp.grantee AND g.privilege_type = cp.privilege_type)
+        FROM cp
+        WHERE NOT EXISTS (SELECT 1 FROM tg
+                          WHERE tg.table_schema = cp.table_schema AND tg.table_name = cp.table_name
+                            AND tg.grantee = cp.grantee AND tg.privilege_type = cp.privilege_type)
         GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4""")
     sequences = q(conn, f"""
         SELECT n.nspname AS schema, c.relname AS sequence, r.rolname AS grantee,
