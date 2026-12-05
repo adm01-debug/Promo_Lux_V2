@@ -121,3 +121,10 @@ DROP TRIGGER IF EXISTS trg_wh_workflow_runs ON public.workflow_runs;
 CREATE TRIGGER trg_wh_workflow_runs
   AFTER UPDATE OF status ON public.workflow_runs
   FOR EACH ROW EXECUTE FUNCTION public.trg_workflow_run_webhook();
+
+-- Funcoes de trigger nascem com EXECUTE para PUBLIC. Diferente das anteriores,
+-- estas sao novas e nao passaram pelo guarda de 20261204220000, entao fecham
+-- aqui: so o dono do trigger (Postgres nao checa EXECUTE em trigger AFTER)
+-- precisa delas.
+REVOKE ALL ON FUNCTION public.trg_scrape_job_webhook() FROM public, anon, authenticated;
+REVOKE ALL ON FUNCTION public.trg_workflow_run_webhook() FROM public, anon, authenticated;
