@@ -10,11 +10,7 @@
 // demais são capturadas aqui, antes da avaliação, pelas RPC de SNAPSHOT_RPC.
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
-
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { corsPara } from "../_shared/cors.ts";
 
 type QueueKind = string;
 
@@ -121,7 +117,7 @@ async function processKind(supa: SupabaseClient, kind: QueueKind): Promise<numbe
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   // Rodada #27: gate cron-only — sem isso, qualquer portador da anon
   // key pública podia invocar a cron sob demanda (spam de notificações,
@@ -130,7 +126,7 @@ Deno.serve(async (req) => {
   if (!isCronAuthorized(req)) {
     return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), {
       status: 401,
-      headers: { ...CORS, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
     });
   }
 
@@ -159,12 +155,12 @@ Deno.serve(async (req) => {
 
     return new Response(
       JSON.stringify({ ok: true, triggered: total, by_kind: byKind }),
-      { headers: { ...CORS, "Content-Type": "application/json" } },
+      { headers: { "Content-Type": "application/json" } },
     );
   } catch (e) {
     return new Response(
       JSON.stringify({ ok: false, error: (e as Error).message ?? "internal_error" }),
-      { status: 500, headers: { ...CORS, "Content-Type": "application/json" } },
+      { status: 500, headers: { "Content-Type": "application/json" } },
     );
   }
 });

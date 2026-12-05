@@ -3,11 +3,7 @@ import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "*",
-};
+import { corsPara } from "../_shared/cors.ts";
 
 interface EmailAccount {
   id: string; user_id: string; provider: "gmail" | "outlook"; email: string;
@@ -46,10 +42,10 @@ class RefreshError extends Error {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   if (!isCronAuthorized(req)) {
-    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: { ...corsPara(req), "Content-Type": "application/json" } });
   }
 
 
@@ -82,7 +78,7 @@ Deno.serve(async (req) => {
       status: 500,
       codigo: "consulta_falhou",
       mensagem: "Falha ao carregar as contas de e-mail.",
-      headers: corsHeaders,
+      headers: corsPara(req),
       detalheInterno: error,
       escopo: "email-poll-replies",
     });
@@ -239,7 +235,7 @@ Deno.serve(async (req) => {
     }
   }
 
-  return json({ processed: results.length, results });
+  return json(req, { processed: results.length, results });
 });
 
 async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promise<EmailAccount> {
@@ -380,9 +376,9 @@ function parseFromHeader(s: string): { email: string | null; name: string | null
   return { name: null, email: s.trim() || null };
 }
 
-function json(body: unknown, status = 200) {
+function json(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }

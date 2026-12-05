@@ -16,7 +16,7 @@
  * com o mesmo hash, devolve a existente (deduplicated=true).
  */
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { z } from "npm:zod@3.23.8";
 import {
   clampLimit,
@@ -52,32 +52,32 @@ const BodySchema = z.object({
   params: ParamsSchema,
 });
 
-function json(status: number, body: unknown) {
+function json(status: number, body: unknown, req?: Request) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...(req ? corsPara(req) : corsPara(new Request("https://local"))), "Content-Type": "application/json" },
   });
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
+  if (req.method !== "POST") return json(405, { error: "method_not_allowed" }, req);
 
   const authHeader = req.headers.get("Authorization");
-  if (!authHeader?.startsWith("Bearer ")) return json(401, { error: "unauthorized" });
+  if (!authHeader?.startsWith("Bearer ")) return json(401, { error: "unauthorized" }, req);
 
   const authed = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     global: { headers: { Authorization: authHeader } },
   });
   const { data: claims, error: claimsErr } = await authed.auth.getUser();
-  if (claimsErr || !claims?.user) return json(401, { error: "unauthorized" });
+  if (claimsErr || !claims?.user) return json(401, { error: "unauthorized" }, req);
   const userId = claims.user.id;
 
   let body: z.infer<typeof BodySchema>;
   try {
     body = BodySchema.parse(await req.json());
   } catch (e) {
-    return json(400, { error: "invalid_body", details: (e as Error).message });
+    return json(400, { error: "invalid_body", details: (e as Error).message }, req);
   }
 
   const target_type = body.target_type;
@@ -120,8 +120,8 @@ Deno.serve(async (req) => {
       .eq("user_id", userId)
       .eq("organization_id", requestedOrgId)
       .maybeSingle();
-    if (memErr) return json(500, { error: "membership_check_failed", details: memErr.message });
-    if (!membership) return json(403, { error: "not_a_member" });
+    if (memErr) return json(500, { error: "membership_check_failed", details: memErr.message }, req);
+    if (!membership) return json(403, { error: "not_a_member" }, req);
     organization_id = membership.organization_id as string;
   } else {
     const { data: membership, error: memErr } = await service
@@ -130,7 +130,7 @@ Deno.serve(async (req) => {
       .eq("user_id", userId)
       .limit(1)
       .maybeSingle();
-    if (memErr || !membership) return json(403, { error: "no_organization" });
+    if (memErr || !membership) return json(403, { error: "no_organization" }, req);
     organization_id = membership.organization_id as string;
   }
   const normalizedTarget = normalizeTarget(target_value);
@@ -176,12 +176,12 @@ Deno.serve(async (req) => {
         .in("status", ["queued", "running"])
         .maybeSingle();
       if (existing) {
-        return json(200, { queue_id: existing.id, trace_id: existing.trace_id, deduplicated: true });
+        return json(200, { queue_id: existing.id, trace_id: existing.trace_id, deduplicated: true }, req);
       }
     }
     console.error("[instagram-enqueue] insert failed", insErr);
-    return json(500, { error: "insert_failed", details: insErr.message });
+    return json(500, { error: "insert_failed", details: insErr.message }, req);
   }
 
-  return json(200, { queue_id: inserted.id, trace_id: inserted.trace_id, deduplicated: false });
+  return json(200, { queue_id: inserted.id, trace_id: inserted.trace_id, deduplicated: false }, req);
 });

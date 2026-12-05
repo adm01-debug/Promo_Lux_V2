@@ -3,7 +3,7 @@
 // limite/minuto vigente e métricas resumidas de cache/fila.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -12,25 +12,25 @@ const CNPJA_API_KEY = Deno.env.get("CNPJA_API_KEY");
 const LIMIT_AUTH_RPM = Number(Deno.env.get("CNPJA_LIMIT_RPM") ?? 60);
 const LIMIT_OPEN_RPM = Number(Deno.env.get("CNPJA_OPEN_LIMIT_RPM") ?? 5);
 
-function json(status: number, body: unknown) {
+function json(status: number, body: unknown, req?: Request) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...(req ? corsPara(req) : corsPara(new Request("https://local"))), "Content-Type": "application/json" },
   });
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
   const traceId = crypto.randomUUID();
   try {
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader) return json(401, { error: "missing_auth", trace_id: traceId });
+    if (!authHeader) return json(401, { error: "missing_auth", trace_id: traceId }, req);
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: { user }, error: userErr } = await supabase.auth.getUser();
-    if (userErr || !user) return json(401, { error: "invalid_auth", trace_id: traceId });
+    if (userErr || !user) return json(401, { error: "invalid_auth", trace_id: traceId }, req);
 
     const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const hasKey = !!CNPJA_API_KEY;
@@ -69,6 +69,6 @@ Deno.serve(async (req) => {
       trace_id: traceId,
     });
   } catch (err) {
-    return json(500, { error: (err as Error).message, trace_id: traceId });
+    return json(500, { error: (err as Error).message, trace_id: traceId }, req);
   }
 });

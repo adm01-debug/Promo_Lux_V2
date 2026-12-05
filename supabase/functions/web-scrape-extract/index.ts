@@ -4,7 +4,7 @@
 // web_scrape_results. Só executa se `web_scrape_extract_enabled=true`.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import {
@@ -27,21 +27,21 @@ const BodySchema = z.object({
   instruction: z.string().min(1).max(1000).default("Extraia os campos do schema a partir do markdown."),
 });
 
-function json(status: number, body: unknown) {
+function json(status: number, body: unknown, req?: Request) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...(req ? corsPara(req) : corsPara(new Request("https://local"))), "Content-Type": "application/json" },
   });
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
+  if (req.method !== "POST") return json(405, { error: "method_not_allowed" }, req);
 
   const authHeader = req.headers.get("authorization");
-  if (!authHeader) return json(401, { error: "missing_authorization" });
+  if (!authHeader) return json(401, { error: "missing_authorization" }, req);
 
-  if (!LOVABLE_API_KEY) return json(503, { error: "ai_gateway_unavailable" });
+  if (!LOVABLE_API_KEY) return json(503, { error: "ai_gateway_unavailable" }, req);
 
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
   const { data: flag } = await admin
@@ -49,16 +49,16 @@ Deno.serve(async (req) => {
     .select("is_enabled")
     .eq("flag_key", "web_scrape_extract_enabled")
     .maybeSingle();
-  if (!flag?.is_enabled) return json(403, { error: "extract_disabled" });
+  if (!flag?.is_enabled) return json(403, { error: "extract_disabled" }, req);
 
   const supabase = createClient(SUPABASE_URL, ANON_KEY, {
     global: { headers: { Authorization: authHeader } },
   });
   const { data: userData, error: authErr } = await supabase.auth.getUser();
-  if (authErr || !userData.user) return json(401, { error: "invalid_token" });
+  if (authErr || !userData.user) return json(401, { error: "invalid_token" }, req);
 
   const parsed = BodySchema.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return json(400, { error: "invalid_body", details: parsed.error.flatten() });
+  if (!parsed.success) return json(400, { error: "invalid_body", details: parsed.error.flatten() }, req);
   const { task_id, schema, instruction } = parsed.data;
 
   const { data: task } = await supabase
@@ -66,7 +66,7 @@ Deno.serve(async (req) => {
     .select("id, result_id, organization_id")
     .eq("id", task_id)
     .maybeSingle();
-  if (!task?.result_id) return json(404, { error: "task_or_result_not_found" });
+  if (!task?.result_id) return json(404, { error: "task_or_result_not_found" }, req);
 
   const recusa = await checkFunctionRateLimit(admin, {
     functionName: "web-scrape-extract",
@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
   if (recusa) {
     return new Response(JSON.stringify(rateLimitResponseBody(recusa)), {
       status: recusa.status,
-      headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": recusa.retryAfter },
+      headers: { ...corsPara(req), "Content-Type": "application/json", "Retry-After": recusa.retryAfter },
     });
   }
 
@@ -86,7 +86,7 @@ Deno.serve(async (req) => {
     .select("id, markdown, url")
     .eq("id", task.result_id)
     .maybeSingle();
-  if (!result?.markdown) return json(400, { error: "no_markdown_to_extract" });
+  if (!result?.markdown) return json(400, { error: "no_markdown_to_extract" }, req);
 
   const started = Date.now();
   const aiRes = await fetchComPrazo("https://ai.gateway.lovable.dev/v1/chat/completions", {
@@ -109,7 +109,7 @@ Deno.serve(async (req) => {
 
   if (!aiRes.ok) {
     const errTxt = await aiRes.text();
-    return json(502, { error: "ai_gateway_failed", status: aiRes.status, detail: errTxt.slice(0, 500) });
+    return json(502, { error: "ai_gateway_failed", status: aiRes.status, detail: errTxt.slice(0, 500) }, req);
   }
 
   const aiJson = await aiRes.json();
@@ -118,7 +118,7 @@ Deno.serve(async (req) => {
   try {
     extracted = typeof content === "string" ? JSON.parse(content) : content;
   } catch {
-    return json(502, { error: "ai_returned_invalid_json" });
+    return json(502, { error: "ai_returned_invalid_json" }, req);
   }
 
   await admin

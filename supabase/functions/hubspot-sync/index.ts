@@ -12,17 +12,12 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import { corsPara } from "../_shared/cors.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
-const json = (body: unknown, status = 200) =>
+const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 
 const HUBSPOT_API = "https://api.hubapi.com";
@@ -110,7 +105,7 @@ async function upsertHubSpotCompany(
 }
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
@@ -125,12 +120,12 @@ Deno.serve(async (req: Request) => {
     const authHeader = req.headers.get("authorization") ?? "";
     const token = authHeader.replace("Bearer ", "");
     const { data: { user }, error } = await supabase.auth.getUser(token);
-    if (error || !user) return json({ error: "unauthorized" }, 401);
+    if (error || !user) return json(req, { error: "unauthorized" }, 401);
 
     const body = (await req.json().catch(() => ({}))) as { org_id?: string; company_id?: string };
     orgId = body.org_id;
     companyId = body.company_id;
-    if (!orgId) return json({ error: "org_id obrigatorio" }, 400);
+    if (!orgId) return json(req, { error: "org_id obrigatorio" }, 400);
 
     const { data: member } = await supabase
       .from("organization_members")
@@ -139,12 +134,12 @@ Deno.serve(async (req: Request) => {
       .eq("user_id", user.id)
       .single();
     if (!member || member.role !== "admin") {
-      return json({ error: "apenas administradores podem sincronizar" }, 403);
+      return json(req, { error: "apenas administradores podem sincronizar" }, 403);
     }
   } else {
     const body = (await req.json().catch(() => ({}))) as { org_id?: string };
     orgId = body.org_id;
-    if (!orgId) return json({ error: "org_id obrigatorio em modo cron" }, 400);
+    if (!orgId) return json(req, { error: "org_id obrigatorio em modo cron" }, 400);
   }
 
   const { data: orgData } = await supabase
@@ -156,7 +151,7 @@ Deno.serve(async (req: Request) => {
     .single();
 
   const apiKey = (orgData?.config as { api_key?: string } | null)?.api_key;
-  if (!apiKey) return json({ error: "HubSpot nao configurado para esta org" }, 400);
+  if (!apiKey) return json(req, { error: "HubSpot nao configurado para esta org" }, 400);
 
   let companiesQuery = supabase
     .from("companies")
@@ -175,7 +170,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const { data: companies, error: compErr } = await companiesQuery;
-  if (compErr) return json({ error: compErr.message }, 500);
+  if (compErr) return json(req, { error: compErr.message }, 500);
 
   const results = { created: 0, updated: 0, failed: 0, errors: [] as string[] };
 
@@ -196,7 +191,7 @@ Deno.serve(async (req: Request) => {
     .eq("organization_id", orgId)
     .eq("provider", "hubspot");
 
-  return json({
+  return json(req, {
     org_id: orgId,
     companies_synced: (companies ?? []).length,
     ...results,

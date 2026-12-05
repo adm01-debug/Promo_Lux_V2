@@ -24,12 +24,7 @@ import { comRodapeDeDescadastro, listUnsubscribeHeaders, unsubscribeUrl } from "
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { personalizarModelo } from "../_shared/template-campanha.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+import { corsPara } from "../_shared/cors.ts";
 
 const BATCH_PER_CAMPAIGN = 25; // limite defensivo por ciclo para respeitar rate limits do provedor
 
@@ -128,9 +123,9 @@ class RefreshError extends Error {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
   if (req.method !== "POST" && req.method !== "GET") {
-    return json({ error: "Method not allowed" }, 405);
+    return json(req, { error: "Method not allowed" }, 405);
   }
 
   // Gate de auth (gap R27-CRIT-01): aceita apenas
@@ -151,7 +146,7 @@ Deno.serve(async (req) => {
     if (!userErr && userData?.user) authedUserId = userData.user.id;
   }
   if (!isServiceRole && !authedUserId) {
-    return json({ ok: false, error: "unauthorized" }, 401);
+    return json(req, { ok: false, error: "unauthorized" }, 401);
   }
 
   const admin = createClient(
@@ -181,21 +176,21 @@ Deno.serve(async (req) => {
   // agora" de src/components/lux/CampaignsView.tsx, que sempre envia
   // campaign_id.
   if (!isServiceRole) {
-    if (!campaignFilter) return json({ ok: false, error: "forbidden_bulk_dispatch" }, 403);
+    if (!campaignFilter) return json(req, { ok: false, error: "forbidden_bulk_dispatch" }, 403);
     const { data: alvo, error: alvoErr } = await admin
       .from("campaigns")
       .select("organization_id")
       .eq("id", campaignFilter)
       .maybeSingle();
-    if (alvoErr) return json({ error: alvoErr.message }, 500);
-    if (!alvo) return json({ ok: false, error: "campaign_not_found" }, 404);
+    if (alvoErr) return json(req, { error: alvoErr.message }, 500);
+    if (!alvo) return json(req, { ok: false, error: "campaign_not_found" }, 404);
     const { data: autorizado, error: permErr } = await admin.rpc("has_org_role", {
       _org_id: (alvo as { organization_id: string }).organization_id,
       _user_id: authedUserId!,
       _min_role: "sdr",
     });
-    if (permErr) return json({ error: permErr.message }, 500);
-    if (!autorizado) return json({ ok: false, error: "forbidden_organization" }, 403);
+    if (permErr) return json(req, { error: permErr.message }, 500);
+    if (!autorizado) return json(req, { ok: false, error: "forbidden_organization" }, 403);
   }
 
   let cq = admin
@@ -206,7 +201,7 @@ Deno.serve(async (req) => {
   if (campaignFilter) cq = cq.eq("id", campaignFilter);
 
   const { data: campaigns, error: campErr } = await cq;
-  if (campErr) return json({ error: campErr.message }, 500);
+  if (campErr) return json(req, { error: campErr.message }, 500);
 
   const results: Record<string, unknown>[] = [];
 
@@ -230,7 +225,7 @@ Deno.serve(async (req) => {
     }
   }
 
-  return json({ processed_campaigns: results.length, results });
+  return json(req, { processed_campaigns: results.length, results });
 });
 
 function checkCampaignCanRun(campaign: Campaign): { ok: true } | { ok: false; reason: string } {
@@ -960,9 +955,9 @@ function encodeMimeSubject(subject: string): string {
   return `=?UTF-8?B?${btoa(unescape(encodeURIComponent(subject)))}?=`;
 }
 
-function json(payload: unknown, status = 200): Response {
+function json(req: Request, payload: unknown, status = 200): Response {
   return new Response(JSON.stringify(payload), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }

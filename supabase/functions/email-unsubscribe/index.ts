@@ -12,13 +12,14 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { verifyUnsubscribe } from "../_shared/descadastro.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
+import { corsPara } from "../_shared/cors.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "*",
-};
-
-function pagina(titulo: string, mensagem: string, status: number): Response {
+function pagina(
+  req: Request,
+  titulo: string,
+  mensagem: string,
+  status: number,
+): Response {
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${titulo}</title></head>
@@ -29,13 +30,13 @@ function pagina(titulo: string, mensagem: string, status: number): Response {
 </div></body></html>`;
   return new Response(html, {
     status,
-    headers: { ...corsHeaders, "Content-Type": "text/html; charset=utf-8" },
+    headers: { ...corsPara(req), "Content-Type": "text/html; charset=utf-8" },
   });
 }
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS")
-    return new Response("ok", { headers: corsHeaders });
+    return new Response("ok", { headers: corsPara(req) });
 
   const url = new URL(req.url);
   const recipientId = url.searchParams.get("r");
@@ -46,6 +47,7 @@ Deno.serve(async (req) => {
   if (!secret) {
     console.error("email-unsubscribe: TRACKING_SIGNING_SECRET nao configurado");
     return pagina(
+      req,
       "Indisponivel",
       "O descadastro esta temporariamente indisponivel. Tente novamente mais tarde.",
       503,
@@ -54,6 +56,7 @@ Deno.serve(async (req) => {
 
   if (!recipientId || !/^[0-9a-f-]{36}$/i.test(recipientId)) {
     return pagina(
+      req,
       "Link invalido",
       "Este link de descadastro nao e valido.",
       400,
@@ -61,6 +64,7 @@ Deno.serve(async (req) => {
   }
   if (!(await verifyUnsubscribe(recipientId, signature, secret, issuedAt))) {
     return pagina(
+      req,
       "Link invalido",
       "Este link de descadastro expirou ou nao e valido.",
       403,
@@ -82,13 +86,19 @@ Deno.serve(async (req) => {
       error: erroDestinatario.message,
     });
     return pagina(
+      req,
       "Erro",
       "Nao foi possivel processar o descadastro agora. Tente novamente mais tarde.",
       500,
     );
   }
   if (!destinatario?.email || !destinatario.organization_id) {
-    return pagina("Link invalido", "Nao encontramos este destinatario.", 404);
+    return pagina(
+      req,
+      "Link invalido",
+      "Nao encontramos este destinatario.",
+      404,
+    );
   }
 
   // Upsert pelo par (organizacao, e-mail): o indice unico
@@ -113,6 +123,7 @@ Deno.serve(async (req) => {
       error: erroSupressao.message,
     });
     return pagina(
+      req,
       "Erro",
       "Nao foi possivel processar o descadastro agora. Tente novamente mais tarde.",
       500,
@@ -144,6 +155,7 @@ Deno.serve(async (req) => {
   });
 
   return pagina(
+    req,
     "Descadastro concluido",
     "Pronto: este endereco nao recebera mais nossos e-mails.",
     200,

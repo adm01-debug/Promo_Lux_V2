@@ -50,14 +50,67 @@ export type CorsHeaders = Record<string, string>;
  * Mesmos valores que `npm:@supabase/supabase-js@2/cors` devolvia, sem a
  * dependência de versão flutuante.
  *
- * Origem `*` é o que estava em uso nestas funções e continua valendo aqui:
- * nenhuma delas usa cookie nem `Access-Control-Allow-Credentials`, então o
- * curinga não autoriza requisição com credencial de navegador (achado G23-1,
- * "Nota de precisão"). Endurecer a origem é assunto da etapa 177, que trata as
- * funções com lista de origens permitidas.
+ * ATENÇÃO (item 17 do mapa, 2026-12-06): este objeto devolve origem `*` e
+ * nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e
+ * `corsPara(req)`, que devolve a origem exata. O objeto fica apenas como valor
+ * base de `corsPara` e como referencia historica; `cors-origem-guarda.test.ts`
+ * impede que uma funcao nova volte a mandar curinga.
  */
 export const corsHeaders: CorsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": CABECALHOS_SDK,
   "Access-Control-Allow-Methods": METODOS_SDK,
 };
+
+// --- Origem por requisicao (achado G23-1 / item 17 do mapa) ------------------
+//
+// O objeto `corsHeaders` acima devolve origem `*`. Funciona, mas qualquer site da
+// internet pode chamar a funcao com o token do proprio usuario. `corsPara(req)`
+// responde com a origem exata quando ela esta na lista e cai para a origem
+// canonica quando nao esta — mesmo criterio ja usado por `health`, `lusha-*` e
+// `oracle-*` antes de existir este modulo.
+//
+// Curinga continua sendo o comportamento de quem usa `corsHeaders` direto:
+// migrar uma funcao e trocar a constante por `corsPara(req)`.
+
+/** Origens legitimas do produto. Extra: `CORS_EXTRA_ORIGINS` (virgula). */
+export const ORIGENS_PERMITIDAS: readonly string[] = [
+  "https://promo-lux-v2.vercel.app",
+  "http://localhost:8080",
+  "http://localhost:8081",
+  "http://localhost:8082",
+  "http://localhost:5173",
+  "http://127.0.0.1:8080",
+  "http://127.0.0.1:8081",
+  "http://127.0.0.1:8082",
+  "http://127.0.0.1:5173",
+];
+
+function extras(): string[] {
+  try {
+    return (Deno.env.get("CORS_EXTRA_ORIGINS") ?? "")
+      .split(",")
+      .map((o) => o.trim())
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+/** Origem da requisição, se estiver na lista; senão a origem canônica. */
+export function origemPermitida(origin: string | null): string {
+  const lista = [...ORIGENS_PERMITIDAS, ...extras()];
+  return origin && lista.includes(origin) ? origin : ORIGENS_PERMITIDAS[0];
+}
+
+/**
+ * Cabeçalho CORS para esta requisição. `Vary: Origin` é obrigatório: sem ele um
+ * cache intermediário devolve para o site B a resposta autorizada para o site A.
+ */
+export function corsPara(req: Request): CorsHeaders {
+  return {
+    ...corsHeaders,
+    "Access-Control-Allow-Origin": origemPermitida(req.headers.get("Origin")),
+    Vary: "Origin",
+  };
+}

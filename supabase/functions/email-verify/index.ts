@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { isBlockedLookupDomain, usableMx } from "../_shared/dns-guard.ts";
+import { corsPara } from "../_shared/cors.ts";
 
 // ── Domínios descartáveis mais usados (lista curada) ──────────────────────────
 const DISPOSABLE_DOMAINS = new Set([
@@ -129,17 +130,10 @@ const EmailVerifySchema = z.object({
   organization_id: z.string().uuid().optional(),
 });
 
-const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
   });
 }
 
@@ -250,7 +244,7 @@ async function verifyEmail(
 
 serve(async (req) => {
   if (req.method === "OPTIONS")
-    return new Response(null, { headers: CORS_HEADERS });
+    return new Response(null, { headers: corsPara(req) });
   if (req.method !== "POST") return jsonResponse({ error: "Use POST." }, 405);
 
   const authHeader = req.headers.get("Authorization");
