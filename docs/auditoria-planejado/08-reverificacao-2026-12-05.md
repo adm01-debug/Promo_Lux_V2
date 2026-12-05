@@ -64,7 +64,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | 27 | **Corrigido.** `20261130052000_deals_closed_at_backfill.sql` preenche o historico em lotes de 5000 a partir de `updated_at` e registra cada alteracao em `deal_activities`. | migration `20261130052000` |
 | 53 | Alt+9 abre Configurações, Mapa sem atalho; `e.key` quebra no Mac; sem teste | `useKeyboardShortcuts.ts:4-7,54` |
 | 60 | Update de empresa sem `version` (fura optimistic locking) | `CompanyDetailModal.tsx:184` |
-| 65 | Runbook de DR e spec de DLQ chamam `replay_*_dead_letter_batch` com assinatura errada | `runbooks/disaster-recovery.md:43,46`; `e2e/dlq-web-smoke.spec.ts:64` |
+| 65 | **Corrigido.** Runbook passa a documentar a assinatura real de producao (`_organization_id`, `_limit`) e o fato de as duas RPCs exigirem `auth.uid()`. O spec chamava com `p_organization_id`/`p_limit` **e** com service_role: agora autentica usuario de teste e usa o JWT dele (a de 2 args devolve integer, nao jsonb). | `runbooks/disaster-recovery.md`; `e2e/dlq-web-smoke.spec.ts` |
 | 66 | Templates de migration geram SQL inválido (`org_id`, `is_org_member` com 1 arg, `current_org_id()`) | `runbooks/migration-template.md:27,44-49`; `migrations.md:157-158` |
 | 64 | Catraca de cobertura 58/45/45/55, doc diz 70% | `vitest.config.ts:23-27` |
 | N-T | Gatilhos duplicados: `notify_on_enrichment` 2×, `validate_ipc_score` 2×, `prevent_user_id_change` 3× | prod `triggers.md` |
