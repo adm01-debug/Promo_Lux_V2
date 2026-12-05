@@ -6,6 +6,7 @@
 // → { detected: TechSignal[], already_known: number }
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -127,6 +128,14 @@ Deno.serve(async (req) => {
   if (!siteUrl) return json(400, { error: "URL do site nao encontrada. Informe website_url." });
   siteUrl = normalizeUrl(siteUrl);
 
+  // O site vem do cadastro da empresa ou do proprio corpo da requisicao: sem
+  // esta checagem, o fetch alcancaria IP privado/loopback (metadata do provedor,
+  // servicos internos) em nome do usuario (SSRF).
+  const urlCheck = await assertSafeOutboundUrl(siteUrl);
+  if (!urlCheck.safe) {
+    return json(400, { error: `Site bloqueado (${urlCheck.reason})` });
+  }
+
   let html = "";
   try {
     const ctrl = new AbortController();
@@ -134,10 +143,31 @@ Deno.serve(async (req) => {
     const resp = await fetch(siteUrl, {
       signal: ctrl.signal,
       headers: { "User-Agent": "Mozilla/5.0 (compatible; LUX-Technographics/1.0)", "Accept": "text/html" },
-      redirect: "follow",
+      // Seguir redirect automaticamente abriria de novo a porta fechada acima:
+      // um host publico pode redirecionar para 169.254.169.254. Por isso o
+      // redirect e manual e o destino passa por nova checagem (um salto so).
+      redirect: "manual",
     });
     clearTimeout(timer);
-    html = await resp.text();
+    if (resp.status >= 300 && resp.status < 400) {
+      const destino = resp.headers.get("location");
+      if (destino) {
+        const abs = new URL(destino, siteUrl).href;
+        const check2 = await assertSafeOutboundUrl(abs);
+        if (!check2.safe) return json(400, { error: `Site bloqueado no redirecionamento (${check2.reason})` });
+        const ctrl2 = new AbortController();
+        const t2 = setTimeout(() => ctrl2.abort(), 10_000);
+        const resp2 = await fetch(abs, {
+          signal: ctrl2.signal,
+          headers: { "User-Agent": "Mozilla/5.0 (compatible; LUX-Technographics/1.0)", "Accept": "text/html" },
+          redirect: "manual",
+        });
+        clearTimeout(t2);
+        html = await resp2.text();
+      }
+    } else {
+      html = await resp.text();
+    }
   } catch (err) {
     return json(502, { error: `Falha ao acessar ${siteUrl}: ${(err as Error).message}` });
   }
