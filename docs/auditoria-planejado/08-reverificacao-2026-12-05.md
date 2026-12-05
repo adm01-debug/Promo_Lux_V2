@@ -89,8 +89,8 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 
 | id | item | evidência |
 |---|---|---|
-| 23 | Alerta `job_completed` é stub ("In a real scenario…") | `workflow-engine/index.ts:996-999` |
-| 24 | Sync automático do GMaps só grava log | `gmaps-proxy/index.ts:305-313` |
+| 23 | **Corrigido.** O alerta gerava só `log.info`. Agora grava em `notifications` quando `delivery_method = in_app`, com `organization_id` explícito (o cliente é `service_role`, sem JWT: o `DEFAULT default_org_for_current_user()` devolveria NULL e o NOT NULL derrubava o insert) e a contagem real de processados no texto. | `workflow-engine/index.ts`; `20261205` (#455) |
+| 24 | **Corrigido.** `sincronizaResultadosDoJob` busca os resultados (Places API ou download do job), grava as empresas e notifica; é chamada pelo gatilho automático, pelo botão e pelo fluxo do scheduler. | `gmaps-proxy/index.ts:238,580,1033` |
 | 37 | Eventos de webhook de scrape/workflow sem emissor | `useWebhooks.ts:40-41` |
 | 43 | Mock Apify sobrevive; `raw: null` | `instagram-worker:95`; `_shared/apify-gateway.ts` |
 | 47 | Excluir conta só abre DSAR para admin; usuário não vê a própria trilha | `useAccountDeletion.ts`; `SettingsView.tsx:58,321` |
