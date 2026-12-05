@@ -1,10 +1,7 @@
 import { useEffect, useCallback } from "react";
 import { View } from "@/hooks/useNavigationHistory";
+import { SHORTCUT_VIEWS } from "@/components/lux/layout/nav-items";
 
-const SHORTCUT_VIEWS: View[] = [
-  "dashboard", "analytics", "icp", "companies", "intent",
-  "stakeholders", "workflows", "gmaps", "settings",
-];
 
 interface UseKeyboardShortcutsOptions {
   onNavigate: (view: View) => void;
