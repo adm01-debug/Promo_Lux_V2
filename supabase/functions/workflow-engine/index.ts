@@ -4,6 +4,8 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
+import { executarPassosDeAcao, type EmpresaDoPasso, type ExecutorDePassos } from "../_shared/workflow-steps.ts";
+import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
@@ -203,6 +205,9 @@ serve(async (req) => {
     });
   }
   const userId = user.id;
+  // Guardado para os passos que chamam outra edge com a identidade do dono
+  // do fluxo (o retry logo abaixo ja fazia isso lendo o header).
+  const jwtDoUsuario = authHeader;
 
   const supabase = createClient(supabaseUrl, supabaseKey);
 
@@ -929,6 +934,179 @@ serve(async (req) => {
           log.error("step_ipc_score_error", { error: (err as Error).message, workflow_id });
           if (stepIPC.data) await updateStep(stepIPC.data.id, "failed", "Falha durante pontuação IPC", null, (err as Error).stack);
           results.ipc_score = { error: "Falha na etapa de pontuação IPC.", code: "step_ipc_score_error", correlation_id: requestId };
+        }
+      }
+
+      // ===== STEP 3.5: PASSOS DE ACAO DO WORKFLOW =====
+      // E-mail, espera, condição, notificação, webhook, tag e filtro configurados
+      // no editor. Antes eram salvos e ignorados: o run "concluía com sucesso"
+      // sem executar nada (item 21 da reverificacao de 2026-12-05).
+      const passosDoFluxo = Array.isArray(workflow.steps) ? workflow.steps as Array<Record<string, unknown>> : [];
+      const temAcao = passosDoFluxo.some((s) => {
+        const t = s?.type;
+        return typeof t === "string" && !["scrape", "enrich", "ipc_score"].includes(t);
+      });
+
+      if (temAcao) {
+        const stepAcoes = await insertStep("Ações do workflow", "Executando os passos configurados no editor");
+        try {
+          const idsDasAcoes = Array.from(touchedCompanyIds);
+          let empresasDoRun: EmpresaDoPasso[] = [];
+          if (idsDasAcoes.length > 0) {
+            const { data: empresasData } = await supabase
+              .from("companies")
+              .select("*")
+              .eq("organization_id", workflowOrgId)
+              .is("deleted_at", null)
+              .in("id", idsDasAcoes);
+            empresasDoRun = (empresasData ?? []) as EmpresaDoPasso[];
+          }
+
+          const { data: contaEmail } = await supabase
+            .from("email_accounts")
+            .select("id, email")
+            .eq("user_id", userId)
+            .eq("active", true)
+            .is("reconnect_required", false)
+            .limit(1)
+            .maybeSingle();
+          const emailPadrao = (contaEmail?.email as string | undefined) ?? null;
+
+          const executor: ExecutorDePassos = {
+            enviarEmail: async (acao, empresaAlvo) => {
+              // Sem provedor conectado o e-mail não sai: registrar como falha
+              // honesta é melhor do que o usuário achar que foi enviado.
+              if (!contaEmail?.id) throw new Error("Nenhuma conta de e-mail conectada para enviar");
+              // Campanha de um destinatário só, já ativa: o `campaign-dispatch`
+              // é quem fala com Gmail/Graph (token, aquecimento, supressão,
+              // rastreio de abertura/clique). Semear um segundo caminho de
+              // envio aqui criaria um e-mail que não aparece no relatório.
+              const nomeCampanha = `Automacao ${workflow.name ?? workflow_id} #${run.id.slice(0, 8)}`;
+              const { data: campanha, error: campErro } = await supabase
+                .from("campaigns")
+                .insert({
+                  organization_id: workflowOrgId,
+                  user_id: userId,
+                  name: nomeCampanha,
+                  status: "active",
+                  start_date: new Date().toISOString(),
+                  sequence: [{
+                    step: 1,
+                    type: "email",
+                    subject: acao.assunto,
+                    body: acao.corpo,
+                    delay_days: 0,
+                  }],
+                })
+                .select("id")
+                .single();
+              if (campErro || !campanha) throw campErro ?? new Error("Falha ao criar o envio");
+
+              const { error: destErro } = await supabase.from("campaign_recipients").insert({
+                organization_id: workflowOrgId,
+                user_id: userId,
+                campaign_id: campanha.id,
+                company_id: typeof empresaAlvo?.id === "string" ? empresaAlvo.id : null,
+                email: acao.para,
+                full_name: typeof empresaAlvo?.name === "string" ? empresaAlvo.name : null,
+                status: "pending",
+                current_step: 0,
+                next_action_at: new Date().toISOString(),
+              });
+              if (destErro) throw destErro;
+
+              await fetch(`${supabaseUrl}/functions/v1/campaign-dispatch`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: jwtDoUsuario },
+                body: JSON.stringify({ campaign_id: campanha.id }),
+              }).catch((err) => log.warn("campaign_dispatch_kick_failed", { error: (err as Error).message }));
+
+              return `campanha ${nomeCampanha}, conta ${contaEmail.email}`;
+            },
+            notificar: async (acao) => {
+              const { error } = await supabase.from("notifications").insert({
+                user_id: userId,
+                organization_id: workflow.organization_id,
+                type: "automation",
+                title: `Automação: ${workflow.name ?? workflow_id}`,
+                message: acao.mensagem || "Passo de notificação executado",
+                metadata: { workflow_id, run_id: run.id },
+              });
+              if (error) throw error;
+            },
+            entregarWebhook: async (acao) => {
+              const destino = await assertSafeOutboundUrl(acao.url);
+              const { data: alvo } = await supabase
+                .from("webhooks")
+                .select("id")
+                .eq("organization_id", workflowOrgId)
+                .eq("url", destino.toString())
+                .is("deleted_at", null)
+                .eq("active", true)
+                .limit(1)
+                .maybeSingle();
+              if (!alvo?.id) throw new Error("URL não cadastrada em Webhooks desta organização");
+              const { error } = await supabase.from("webhook_deliveries").insert({
+                organization_id: workflowOrgId,
+                user_id: userId,
+                webhook_id: alvo.id,
+                event: "workflow.step",
+                payload: { workflow_id, run_id: run.id, body: acao.corpo },
+                status: "pending",
+                attempts: 0,
+              });
+              if (error) throw error;
+              // Quem entrega e conta tentativas e o webhook-dispatcher (cron), com
+              // o mesmo caminho das entregas por evento.
+              await fetch(`${supabaseUrl}/functions/v1/webhook-dispatcher`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: jwtDoUsuario },
+                body: JSON.stringify({}),
+              }).catch((err) => log.warn("webhook_dispatch_kick_failed", { error: (err as Error).message }));
+            },
+            marcarTag: async (acao, alvoEmpresas) => {
+              const ids = alvoEmpresas.map((e) => e.id).filter((id): id is string => typeof id === "string");
+              if (ids.length === 0) return 0;
+              const { data: atuais } = await supabase
+                .from("companies")
+                .select("id, raw_data")
+                .eq("organization_id", workflowOrgId)
+                .in("id", ids);
+              let marcadas = 0;
+              for (const empresa of atuais ?? []) {
+                const meta = ((empresa.raw_data ?? {}) as Record<string, unknown>);
+                const tags = Array.isArray(meta.tags) ? (meta.tags as string[]) : [];
+                if (tags.includes(acao.tag)) continue;
+                const { error } = await supabase
+                  .from("companies")
+                  .update({ raw_data: { ...meta, tags: [...tags, acao.tag] } })
+                  .eq("id", empresa.id)
+                  .eq("organization_id", workflowOrgId);
+                if (!error) marcadas++;
+              }
+              return marcadas;
+            },
+            esperar: async (ms) => {
+              const horas = Math.round((ms / 3_600_000) * 10) / 10;
+              return `Espera de ${horas}h registrada no run; o passo seguinte roda agora`;
+            },
+          };
+
+          const resultadosDosPassos = await executarPassosDeAcao(
+            workflow.steps,
+            { empresas: empresasDoRun, variaveis: {}, emailPadrao, condicaoFalsa: false },
+            executor,
+          );
+          const falhos = resultadosDosPassos.filter((r) => r.status === "failed");
+          results.steps = resultadosDosPassos;
+          const msg = `${resultadosDosPassos.length - falhos.length} passo(s) ok, ${falhos.length} com falha`;
+          if (stepAcoes.data) {
+            await updateStep(stepAcoes.data.id, falhos.length > 0 ? "failed" : "completed", msg, resultadosDosPassos, falhos[0]?.message);
+          }
+        } catch (err) {
+          log.error("step_acoes_error", { error: (err as Error).message, workflow_id });
+          if (stepAcoes.data) await updateStep(stepAcoes.data.id, "failed", "Falha nos passos do workflow", null, (err as Error).stack);
+          results.steps = { error: "Falha nos passos do workflow.", code: "step_acoes_error", correlation_id: requestId };
         }
       }
 

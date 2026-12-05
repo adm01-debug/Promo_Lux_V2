@@ -1,0 +1,388 @@
+// Passos de acao de um workflow (`workflows.steps[].type`).
+//
+// O editor (`WorkflowEditor.tsx`) oferece 9 tipos de passo, mas `steps[]` só era
+// usado para as 3 fases do pipeline (`phase`: scrape/enrich/ipc_score). Passo de
+// email, espera, condição, notificação, webhook e tag era exibido, salvo e
+// ignorado em silêncio na execução: o usuário montava a automação, ela "rodava
+// com sucesso" e nada acontecia.
+//
+// Este módulo interpreta `steps[]` na ORDEM do editor. As fases continuam no
+// motor (precisam do pipeline inteiro); aqui ficam as ações e o controle:
+//
+//   condition — condição falsa interrompe os passos seguintes (o pipeline segue);
+//   wait      — duração é registrada no run e o passo seguinte roda na hora; a
+//               espera real entre execuções é do campo `schedule` do workflow,
+//               porque a edge function não sobrevive a uma pausa longa;
+//   tag       — grava a tag em `metadata.tags` da empresa (não existe tabela de
+//               tags no schema);
+//   webhook   — entrega pela `webhook-delivery` no padrão de `webhook_deliveries`
+//               (status pendente, tentativa contada, circuito aberto respeitado);
+//   notify    — grava na caixa de notificações do dono do fluxo;
+//   filter    — limita os passos seguintes às empresas que passam no teste;
+//   scrape/enrich — fase do pipeline, executada pelo motor.
+
+export const TIPOS_DE_PASSO_DE_ACAO = [
+  "email",
+  "wait",
+  "condition",
+  "notify",
+  "webhook",
+  "tag",
+  "filter",
+] as const;
+
+export const TIPOS_DE_FASE = ["scrape", "enrich"] as const;
+
+/** Teto do laço: workflow com centenas de passos é erro de configuração. */
+export const MAX_PASSOS = 50;
+
+export interface PassoWorkflow {
+  id?: string;
+  type: string;
+  label?: string;
+  config?: Record<string, unknown>;
+  phase?: string;
+}
+
+export type EmpresaDoPasso = Record<string, unknown> & { id?: string };
+
+export interface ResultadoPasso {
+  stepId: string | null;
+  type: string;
+  label: string;
+  status: "completed" | "failed" | "skipped";
+  message: string;
+  detail?: Record<string, unknown>;
+}
+
+export interface ContextoExecucao {
+  /** Empresas que o run produziu; `filter`/`condition` reduzem a lista. */
+  empresas: EmpresaDoPasso[];
+  /** Variáveis já resolvidas pelos passos anteriores (ex.: `wait`). */
+  variaveis: Record<string, string>;
+  /** Destino padrão do `email` quando o passo não traz `to`. */
+  emailPadrao?: string | null;
+  /** `stop`: condição falsa encerra os passos seguintes. */
+  condicaoFalsa: boolean;
+}
+
+export function passosDeAcao(steps: unknown): PassoWorkflow[] {
+  if (!Array.isArray(steps)) return [];
+  return steps
+    .filter(
+      (s): s is PassoWorkflow =>
+        !!s &&
+        typeof s === "object" &&
+        typeof (s as PassoWorkflow).type === "string",
+    )
+    .slice(0, MAX_PASSOS);
+}
+
+/**
+ * Nomes em português que o editor sugere (`{{nome}}`, `{{empresa}}`) para as
+ * colunas em inglês de `companies`.
+ */
+const ALIAS_DE_EMPRESA: Record<string, string> = {
+  nome: "name",
+  empresa: "name",
+  segmento: "sector",
+  setor: "sector",
+  cidade: "location",
+  local: "location",
+  email_empresa: "email",
+  telefone: "phone",
+  funcionarios: "employees",
+  site: "website",
+};
+
+/** Substitui `{{nome}}`, `{{empresa}}` e variáveis salvas por passos anteriores. */
+export function resolverTemplate(
+  texto: string,
+  empresa: EmpresaDoPasso | null,
+  variaveis: Record<string, string>,
+): string {
+  return texto.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_todo, chave: string) => {
+    if (chave in variaveis) return variaveis[chave];
+    const coluna = ALIAS_DE_EMPRESA[chave] ?? chave;
+    const valor = empresa ? empresa[coluna] : undefined;
+    if (valor === null || valor === undefined || valor === "") return "";
+    if (typeof valor === "object") return JSON.stringify(valor);
+    return String(valor);
+  });
+}
+
+function numero(v: unknown): number {
+  const n = typeof v === "number" ? v : Number(v);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+/**
+ * Avalia a condição do passo. Sem `field` ou com `value` vazio, a condição é
+ * verdadeira: passo mal preenchido não pode derrubar a automação inteira.
+ */
+export function avaliarCondicao(
+  config: Record<string, unknown>,
+  empresa: EmpresaDoPasso | null,
+): boolean {
+  const campo = typeof config.field === "string" ? config.field : "";
+  if (!campo) return true;
+  const bruto = config.value;
+  if (bruto === undefined || bruto === null || String(bruto).trim() === "")
+    return true;
+
+  const atual = empresa ? empresa[campo] : undefined;
+  const operador =
+    typeof config.operator === "string" ? config.operator : "gte";
+  const alvoNumerico = numero(bruto);
+
+  if (operador === "contains") {
+    return String(atual ?? "")
+      .toLowerCase()
+      .includes(String(bruto).toLowerCase());
+  }
+  if (operador === "eq") {
+    if (Number.isFinite(alvoNumerico) && typeof atual === "number")
+      return atual === alvoNumerico;
+    return String(atual ?? "").toLowerCase() === String(bruto).toLowerCase();
+  }
+  if (!Number.isFinite(alvoNumerico)) return true;
+  const atualNumerico = numero(atual ?? 0);
+  if (!Number.isFinite(atualNumerico)) return false;
+  if (operador === "lte") return atualNumerico <= alvoNumerico;
+  return atualNumerico >= alvoNumerico;
+}
+
+export function duracaoEmMs(amount: unknown, unit: unknown): number {
+  const n = numero(amount);
+  const qtd = Number.isFinite(n) && n > 0 ? n : 1;
+  const unidade = typeof unit === "string" ? unit : "days";
+  const fator =
+    unidade === "hours"
+      ? 3_600_000
+      : unidade === "weeks"
+        ? 7 * 86_400_000
+        : 86_400_000;
+  return qtd * fator;
+}
+
+export type AcaoDePasso =
+  | { tipo: "email"; para: string; assunto: string; corpo: string }
+  | { tipo: "notify"; mensagem: string }
+  | { tipo: "webhook"; url: string; metodo: string; corpo: unknown }
+  | { tipo: "tag"; tag: string };
+
+export interface ExecutorDePassos {
+  enviarEmail(
+    acao: Extract<AcaoDePasso, { tipo: "email" }>,
+    empresa: EmpresaDoPasso | null,
+  ): Promise<string>;
+  notificar(acao: Extract<AcaoDePasso, { tipo: "notify" }>): Promise<void>;
+  entregarWebhook(
+    acao: Extract<AcaoDePasso, { tipo: "webhook" }>,
+    empresa: EmpresaDoPasso | null,
+  ): Promise<void>;
+  marcarTag(
+    acao: Extract<AcaoDePasso, { tipo: "tag" }>,
+    empresas: EmpresaDoPasso[],
+  ): Promise<number>;
+  esperar(ms: number, empresa: EmpresaDoPasso | null): Promise<string>;
+}
+
+/**
+ * Executa os passos de ação na ordem do editor. Devolve um resultado por passo;
+ * passo que falha é registrado e a automação CONTINUA (um webhook fora do ar não
+ * pode cancelar o resto), exceto `condition`, que interrompe por regra.
+ */
+export async function executarPassosDeAcao(
+  steps: unknown,
+  ctx: ContextoExecucao,
+  exec: ExecutorDePassos,
+): Promise<ResultadoPasso[]> {
+  const passos = passosDeAcao(steps);
+  const resultados: ResultadoPasso[] = [];
+  let empresas = ctx.empresas;
+  let primeira: EmpresaDoPasso | null = empresas[0] ?? null;
+
+  for (const passo of passos) {
+    const config = passo.config ?? {};
+    const base = {
+      stepId: passo.id ?? null,
+      type: passo.type,
+      label: passo.label ?? passo.type,
+    };
+
+    if (passo.type === "scrape" || passo.type === "enrich") {
+      resultados.push({
+        ...base,
+        status: "skipped",
+        message: "Etapa do pipeline, executada pelo motor",
+      });
+      continue;
+    }
+
+    if (ctx.condicaoFalsa) {
+      resultados.push({
+        ...base,
+        status: "skipped",
+        message: "Condição anterior não atendida",
+      });
+      continue;
+    }
+
+    try {
+      if (passo.type === "condition") {
+        const ok = avaliarCondicao(config, primeira);
+        if (!ok) ctx.condicaoFalsa = true;
+        resultados.push({
+          ...base,
+          status: "completed",
+          message: ok
+            ? "Condição atendida"
+            : "Condição não atendida — passos seguintes ignorados",
+          detail: {
+            field: config.field ?? null,
+            operator: config.operator ?? null,
+            value: config.value ?? null,
+          },
+        });
+        continue;
+      }
+
+      if (passo.type === "filter") {
+        const antes = empresas.length;
+        empresas = empresas.filter((e) => avaliarCondicao(config, e));
+        primeira = empresas[0] ?? null;
+        resultados.push({
+          ...base,
+          status: "completed",
+          message: `Filtro deixou ${empresas.length} de ${antes} empresa(s)`,
+          detail: {
+            mantidas: empresas.length,
+            descartadas: antes - empresas.length,
+          },
+        });
+        continue;
+      }
+
+      if (passo.type === "wait") {
+        const ms = duracaoEmMs(config.amount, config.unit);
+        const rotulo = await exec.esperar(ms, primeira);
+        ctx.variaveis[passo.id ?? "wait"] = rotulo;
+        resultados.push({
+          ...base,
+          status: "completed",
+          message: rotulo,
+          detail: { aguardar_ms: ms },
+        });
+        continue;
+      }
+
+      if (passo.type === "notify") {
+        const mensagem = resolverTemplate(
+          String(config.message ?? ""),
+          primeira,
+          ctx.variaveis,
+        );
+        await exec.notificar({ tipo: "notify", mensagem });
+        resultados.push({
+          ...base,
+          status: "completed",
+          message: mensagem.slice(0, 200),
+        });
+        continue;
+      }
+
+      if (passo.type === "webhook") {
+        const url = resolverTemplate(
+          String(config.url ?? ""),
+          primeira,
+          ctx.variaveis,
+        ).trim();
+        if (!url) throw new Error("URL do webhook não preenchida");
+        const metodo =
+          typeof config.method === "string"
+            ? config.method.toUpperCase()
+            : "POST";
+        await exec.entregarWebhook(
+          { tipo: "webhook", url, metodo, corpo: config.body ?? null },
+          primeira,
+        );
+        resultados.push({
+          ...base,
+          status: "completed",
+          message: `${metodo} enfileirado`,
+        });
+        continue;
+      }
+
+      if (passo.type === "tag") {
+        const tag = resolverTemplate(
+          String(config.tag ?? ""),
+          primeira,
+          ctx.variaveis,
+        ).trim();
+        if (!tag) throw new Error("Nome da tag não preenchido");
+        const marcadas = await exec.marcarTag({ tipo: "tag", tag }, empresas);
+        resultados.push({
+          ...base,
+          status: "completed",
+          message: `Tag "${tag}" aplicada a ${marcadas} empresa(s)`,
+          detail: { marcadas },
+        });
+        continue;
+      }
+
+      if (passo.type === "email") {
+        // O editor não pede destinatário: o e-mail vai para a empresa do run.
+        // `to` continua aceito para quem monta o step por API.
+        const para =
+          resolverTemplate(
+            String(config.to ?? ""),
+            primeira,
+            ctx.variaveis,
+          ).trim() ||
+          (typeof primeira?.email === "string" ? primeira.email.trim() : "") ||
+          (ctx.emailPadrao ?? "");
+        const assunto = resolverTemplate(
+          String(config.subject ?? ""),
+          primeira,
+          ctx.variaveis,
+        );
+        const corpo = resolverTemplate(
+          String(config.body ?? ""),
+          primeira,
+          ctx.variaveis,
+        );
+        if (!para)
+          throw new Error(
+            "Passo de e-mail sem destinatário e a empresa não tem e-mail",
+          );
+        const via = await exec.enviarEmail(
+          { tipo: "email", para, assunto: assunto || "(sem assunto)", corpo },
+          primeira,
+        );
+        resultados.push({
+          ...base,
+          status: "completed",
+          message: `E-mail para ${para} (${via})`,
+          detail: { via },
+        });
+        continue;
+      }
+
+      resultados.push({
+        ...base,
+        status: "skipped",
+        message: `Tipo de passo desconhecido: ${passo.type}`,
+      });
+    } catch (err) {
+      resultados.push({
+        ...base,
+        status: "failed",
+        message: (err as Error).message || "Falha no passo",
+      });
+    }
+  }
+
+  return resultados;
+}
