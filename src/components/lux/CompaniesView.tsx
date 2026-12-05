@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CompanyDetailModal } from "@/components/lux/CompanyDetailModal";
 import { CompanyFilters, CompanyFiltersState } from "@/components/lux/CompanyFilters";
-import { getScoreRange, getCity, type ScoreRange } from "@/components/lux/company-filters-utils";
+import { getScoreRange, getCity, lifecycleLabel, type LifecycleStage, type ScoreRange } from "@/components/lux/company-filters-utils";
 import { CompanyPagination } from "@/components/lux/CompanyPagination";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { ViewSkeleton } from "@/components/lux/ViewSkeleton";
@@ -47,14 +47,15 @@ interface Company {
   starred: boolean;
   version: number;
   organization_id?: string | null;
-}
+  /** Item 29: estagio derivado pelo banco; nulo so para empresa antiga. */
+  lifecycleStage?: LifecycleStage;}
 
 /** Colunas que a tabela realmente exibe (etapa 248) — sem `raw_data`. */
 const COLUNAS_LISTA =
-  "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id" as const;
+  "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id, lifecycle_stage" as const;
 
 /** Colunas mínimas que alimentam as contagens do painel de filtros. */
-const COLUNAS_FACETAS = "sector, location, source, enriched, ipc_score" as const;
+const COLUNAS_FACETAS = "sector, location, source, enriched, ipc_score, lifecycle_stage" as const;
 
 const ITENS_POR_PAGINA = 20;
 
@@ -86,6 +87,7 @@ interface EmpresaDb {
   starred: boolean | null;
   version: number;
   organization_id: string;
+  lifecycle_stage: string | null;
 }
 
 const mapeiaEmpresa = (c: EmpresaDb): Company => ({
@@ -94,6 +96,7 @@ const mapeiaEmpresa = (c: EmpresaDb): Company => ({
   employees: c.employees ?? "—", revenue: c.revenue?.toString() ?? "—", email: c.email ?? undefined,
   phone: c.phone ?? undefined, enriched: c.enriched ?? false, starred: c.starred ?? false,
   version: c.version, organization_id: c.organization_id ?? null,
+  lifecycleStage: (c.lifecycle_stage ?? "lead") as LifecycleStage,
 });
 
 /** Linha mínima usada só para contar as facetas. */
@@ -103,6 +106,7 @@ interface LinhaFaceta {
   source: string;
   enriched: boolean;
   ipcScore: number;
+  lifecycleStage: string;
 }
 
 interface PaginaEmpresas {
@@ -129,8 +133,10 @@ function filtraEmMemoria(
     const matchSource = filtros.selectedSources.size === 0 || filtros.selectedSources.has(c.source);
     const matchStatus = filtros.selectedStatus.size === 0 || (filtros.selectedStatus.has("enriched") && c.enriched) || (filtros.selectedStatus.has("pending") && !c.enriched);
     const matchScore = filtros.selectedScores.size === 0 || filtros.selectedScores.has(getScoreRange(c.ipcScore));
+    const etapas = filtros.selectedStages;
+    const matchStage = !etapas || etapas.size === 0 || etapas.has(c.lifecycleStage ?? "lead");
     const matchFavorito = !filtros.onlyFavorites || c.starred;
-    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchFavorito;
+    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchStage && matchFavorito;
   });
   resultado.sort((a, b) => {
     let cmp = 0;
@@ -150,6 +156,7 @@ const assinaturaFiltros = (filtros: CompanyFiltersState, busca: string) => ({
   fontes: Array.from(filtros.selectedSources).sort(),
   situacao: Array.from(filtros.selectedStatus).sort(),
   notas: Array.from(filtros.selectedScores).sort(),
+  etapas: Array.from(filtros.selectedStages ?? []).sort(),
   somenteFavoritos: filtros.onlyFavorites === true,
 });
 
@@ -161,7 +168,7 @@ export const CompaniesView = () => {
   const canCreate = useCan("companies", "create");
   const [filters, setFilters, resetFilters] = usePersistedFilters<CompanyFiltersState>("companies", {
     search: "", selectedSectors: new Set(), selectedLocations: new Set(),
-    selectedSources: new Set(), selectedStatus: new Set(), selectedScores: new Set(),
+    selectedSources: new Set(),     selectedStatus: new Set(), selectedScores: new Set(), selectedStages: new Set(),
     onlyFavorites: false,
   });
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
@@ -193,7 +200,7 @@ export const CompaniesView = () => {
       ? () => {
           const todas = DEMO_COMPANIES_FULL as unknown as Company[];
           return {
-            linhas: todas.map((c) => ({ sector: c.sector, location: c.location, source: c.source, enriched: c.enriched, ipcScore: c.ipcScore })),
+            linhas: todas.map((c) => ({ sector: c.sector, location: c.location, source: c.source, enriched: c.enriched, ipcScore: c.ipcScore, lifecycleStage: c.lifecycleStage ?? "lead" })),
             total: todas.length,
             truncado: false,
           };
@@ -210,6 +217,7 @@ export const CompaniesView = () => {
             source: c.source,
             enriched: c.enriched ?? false,
             ipcScore: c.ipc_score ?? 0,
+            lifecycleStage: c.lifecycle_stage ?? "lead",
           }));
           const total = count ?? linhas.length;
           return { linhas, total, truncado: total > TETO_AMOSTRA_FACETAS };
@@ -262,14 +270,14 @@ export const CompaniesView = () => {
   // Filtro novo (ou ordenação nova) sempre volta para a primeira página.
   useEffect(() => {
     setCurrentPage(1);
-  }, [buscaServidor, filters.selectedSectors, filters.selectedLocations, filters.selectedSources, filters.selectedStatus, filters.selectedScores, filters.onlyFavorites, sortBy, sortDir]);
+  }, [buscaServidor, filters.selectedSectors, filters.selectedLocations, filters.selectedSources, filters.selectedStatus, filters.selectedScores, filters.selectedStages, filters.onlyFavorites, sortBy, sortDir]);
 
   // Depois de filtrar, a página atual pode não existir mais.
   useEffect(() => {
     if (currentPage > totalPages) setCurrentPage(totalPages);
   }, [currentPage, totalPages]);
 
-  const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size + (filters.onlyFavorites ? 1 : 0);
+  const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size + (filters.selectedStages?.size ?? 0) + (filters.onlyFavorites ? 1 : 0);
 
   const handleExport = useCallback(async () => {
     setIsExporting(true);
@@ -438,6 +446,7 @@ export const CompaniesView = () => {
   filters.selectedStatus.forEach((v) => activeFilterChips.push({ label: v === "enriched" ? "Enriquecido" : "Pendente", onRemove: () => setFilters((f) => ({ ...f, selectedStatus: toggleSet(f.selectedStatus, v) })) }));
   if (filters.onlyFavorites) activeFilterChips.push({ label: "Somente favoritos", onRemove: () => setFilters((f) => ({ ...f, onlyFavorites: false })) });
   filters.selectedScores.forEach((v) => activeFilterChips.push({ label: `Score ${v}`, onRemove: () => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v) })) }));
+  filters.selectedStages?.forEach((v) => activeFilterChips.push({ label: `Estágio: ${lifecycleLabel(v)}`, onRemove: () => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) })) }));
 
   if (isLoading) return <ViewSkeleton />;
   if (companiesError) return <DataError message={companiesError.message} onRetry={() => refetch()} />;
@@ -490,6 +499,7 @@ export const CompaniesView = () => {
           onToggleSource={(v) => setFilters((f) => ({ ...f, selectedSources: toggleSet(f.selectedSources, v) }))}
           onToggleStatus={(v) => setFilters((f) => ({ ...f, selectedStatus: toggleSet(f.selectedStatus, v) }))}
           onToggleScore={(v) => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v as ScoreRange) }))}
+          onToggleStage={(v) => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) }))}
           onToggleFavorites={() => setFilters((f) => ({ ...f, onlyFavorites: !f.onlyFavorites }))}
           onClearAll={resetFilters}
           companies={facetCompanies}
@@ -535,6 +545,11 @@ export const CompaniesView = () => {
                     <th className="text-left p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium hidden md:table-cell">Setor</th>
                     <th className="text-left p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium hidden lg:table-cell">Localização</th>
                     <th className="text-left p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium hidden xl:table-cell">Fonte</th>
+                    <th className="text-center p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium hidden md:table-cell">
+                      <Tooltip><TooltipTrigger asChild><span className="inline-flex items-center gap-1 cursor-help">Estágio <HelpCircle className="h-3 w-3 text-muted-foreground/50" /></span></TooltipTrigger>
+                        <TooltipContent side="top" className="max-w-[220px] text-xs"><p className="font-semibold mb-1">Ciclo de vida</p><p className="text-muted-foreground">Derivado automaticamente da nota IPC, da resposta de campanha e dos negócios fechados.</p></TooltipContent>
+                      </Tooltip>
+                    </th>
                     <th className="text-center p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium">
                       <Tooltip><TooltipTrigger asChild><span className="inline-flex items-center gap-1 cursor-help">Score <HelpCircle className="h-3 w-3 text-muted-foreground/50" /></span></TooltipTrigger>
                         <TooltipContent side="top" className="max-w-[220px] text-xs"><p className="font-semibold mb-1">Score IPC</p><p className="text-muted-foreground">90+ Excelente · 75-89 Bom · 60-74 Médio · &lt;60 Baixo.</p></TooltipContent>
