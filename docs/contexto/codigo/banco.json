@@ -6720,6 +6720,7 @@
     "ai-agent",
     "campaign-dispatch",
     "campaign-enqueue-recipients",
+    "conversation-intel",
     "hubspot-sync",
     "mcp",
     "oracle-search-decisors",

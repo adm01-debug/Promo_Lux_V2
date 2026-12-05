@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e954be85d14e16d1668692985935df9de66960b1",
+  "commit": "a725494c8343139aa9a27a515001588add999d2e",
   "branch": "main",
-  "data_commit": "2026-12-05T11:22:20-03:00",
+  "data_commit": "2026-12-05T12:18:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a725494",
+    "data": "2026-12-05",
+    "assunto": "fix(admin): fecha vazamento entre organizacoes e le colunas inexistentes (#450)"
+   },
    {
     "sha": "e954be8",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "9c2d362",
     "data": "2026-12-04",
     "assunto": "fix(db): anon perde escrita nas 95 tabelas de public (#422)"
-   },
-   {
-    "sha": "e7a2a6a",
-    "data": "2026-12-04",
-    "assunto": "docs(lgpd): encarregado de dados com papel e canal real, G14-3 e cron medidos no banco (etapa 154) (#426)"
    }
   ],
-  "arquivos_mudados_7d": 479,
+  "arquivos_mudados_7d": 481,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "supabase/config.toml",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -214,11 +214,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "arquivo": "supabase/config.toml",
+    "mudancas": 17
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 16
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1416,
   "arquivos_codigo": 841,
-  "linhas_codigo": 144024,
+  "linhas_codigo": 144057,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -604,7 +604,7 @@
   },
   "supabase/functions": {
    "arquivos": 179,
-   "linhas": 31489
+   "linhas": 31522
   },
   "tailwind.config.ts": {
    "arquivos": 1,

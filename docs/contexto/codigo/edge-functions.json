@@ -141,7 +141,7 @@
    "nome": "admin-list-companies",
    "entrada": "supabase/functions/admin-list-companies/index.ts",
    "arquivos": 1,
-   "linhas": 131,
+   "linhas": 141,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -497,12 +497,13 @@
    "nome": "conversation-intel",
    "entrada": "supabase/functions/conversation-intel/index.ts",
    "arquivos": 1,
-   "linhas": 150,
+   "linhas": 161,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "companies",
     "deal_activities",
     "deals",
     "organization_members"
@@ -1200,7 +1201,7 @@
    "nome": "lead-score-ai",
    "entrada": "supabase/functions/lead-score-ai/index.ts",
    "arquivos": 1,
-   "linhas": 173,
+   "linhas": 185,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

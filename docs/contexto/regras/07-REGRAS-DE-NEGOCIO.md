@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e954be85d1` · branch `main` · 2026-12-05 14:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a725494c83` · branch `main` · 2026-12-05 15:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2095,7 +2095,7 @@ _nenhum item encontrado_
 | `const TTL_SUCCESS_MS = 30 * 24 * 60 * 60 * 1000;` | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | `const CB_RESET_TIMEOUT = 60000; // 1 minuto` | `supabase/functions/gmaps-proxy/index.ts` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/instagram-worker-health/index.ts` |
-| `adminClient.from("intent_signals").select("type, signal, score, source, created_at").eq("stakeholder_id", stakeholder_id).gte("created_at", new Date(Date.now() …` | `supabase/functions/lead-score-ai/index.ts` |
+| `adminClient.from("intent_signals").select("type, signal, strength, details, created_at").eq("organization_id", member.organization_id).gte("created_at", new Dat …` | `supabase/functions/lead-score-ai/index.ts` |
 | `await new Promise(r => setTimeout(r, 1500));` | `supabase/functions/lusha-search/index.ts` |
 | `const timeout = setTimeout(() => ctrl.abort(), 10000);` | `supabase/functions/webhook-dispatcher/index.ts` |
 | `expires_at timestamptz NOT NULL DEFAULT (now() + interval '7 days'),` | `supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql` |
@@ -2237,7 +2237,6 @@ _nenhum item encontrado_
 | 500 | `src/hooks/useWebhooks.ts` |
 | 1 | `supabase/functions/_shared/companies-upsert.ts` |
 | 1 | `supabase/functions/_shared/scrape-results-save.ts` |
-| 1 | `supabase/functions/admin-list-companies/index.ts` |
 | 1 | `supabase/functions/ai-agent/index.ts` |
 | 10 | `supabase/functions/ai-agent/index.ts` |
 | 5 | `supabase/functions/ai-agent/index.ts` |

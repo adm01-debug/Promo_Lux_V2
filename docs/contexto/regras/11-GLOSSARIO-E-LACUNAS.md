@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e954be85d1` · branch `main` · 2026-12-05 14:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a725494c83` · branch `main` · 2026-12-05 15:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -298,11 +298,6 @@ _nenhum item encontrado_
 | status | valor `job_exports` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts` |
 | status | valor `storage` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts`<br>`escreve:supabase/functions/prune-job-exports/index.ts` |
 | status | valor `save` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/workflow-engine/index.ts` |
-| coluna | coluna `error_reason` usada no código não existe no schema de `instagram_scrape_dead_letter` |  |
-| coluna | coluna `score` usada no código não existe no schema de `intent_signals` |  |
-| coluna | coluna `source` usada no código não existe no schema de `intent_signals` |  |
-| coluna | coluna `stakeholder_id` usada no código não existe no schema de `intent_signals` |  |
-| coluna | coluna `company_name` usada no código não existe no schema de `deals` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `dashboard_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
