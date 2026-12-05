@@ -1,10 +1,6 @@
 // Inicia OAuth flow Gmail/Outlook — retorna URL de autorização
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { corsPara } from "../_shared/cors.ts";
 
 const GMAIL_SCOPES = [
   "https://www.googleapis.com/auth/gmail.send",
@@ -21,12 +17,12 @@ const OUTLOOK_SCOPES = [
 ];
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   try {
     const auth = req.headers.get("Authorization");
     if (!auth?.startsWith("Bearer ")) {
-      return json({ error: "Unauthorized" }, 401);
+      return json(req, { error: "Unauthorized" }, 401);
     }
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -34,24 +30,24 @@ Deno.serve(async (req) => {
       { global: { headers: { Authorization: auth } } },
     );
     const { data: userRes, error: cErr } = await supabase.auth.getUser();
-    if (cErr || !userRes?.user) return json({ error: "Unauthorized" }, 401);
+    if (cErr || !userRes?.user) return json(req, { error: "Unauthorized" }, 401);
     const userId = userRes.user.id;
 
     const { provider, redirect_uri, scope_type, organization_id, dry_run } = await req.json();
     if (provider !== "gmail" && provider !== "outlook") {
-      return json({ error: "Invalid provider" }, 400);
+      return json(req, { error: "Invalid provider" }, 400);
     }
     if (!redirect_uri || typeof redirect_uri !== "string") {
-      return json({ error: "redirect_uri required" }, 400);
+      return json(req, { error: "redirect_uri required" }, 400);
     }
     // Validação básica de redirect_uri
     let redirectParsed: URL | null = null;
-    try { redirectParsed = new URL(redirect_uri); } catch { return json({ error: "redirect_uri inválido (URL malformada)" }, 400); }
+    try { redirectParsed = new URL(redirect_uri); } catch { return json(req, { error: "redirect_uri inválido (URL malformada)" }, 400); }
     if (!["https:", "http:"].includes(redirectParsed.protocol)) {
-      return json({ error: "redirect_uri precisa usar http(s)" }, 400);
+      return json(req, { error: "redirect_uri precisa usar http(s)" }, 400);
     }
     if (redirectParsed.protocol === "http:" && !["localhost", "127.0.0.1"].includes(redirectParsed.hostname)) {
-      return json({ error: "http só permitido em localhost; use https em produção" }, 400);
+      return json(req, { error: "http só permitido em localhost; use https em produção" }, 400);
     }
     const scopeType: "user" | "organization" = scope_type === "organization" ? "organization" : "user";
 
@@ -61,7 +57,7 @@ Deno.serve(async (req) => {
       const { data: defaultOrg } = await supabase.rpc("default_org_for_current_user");
       orgId = (defaultOrg as string | null) ?? null;
     }
-    if (!orgId) return json({ error: "No organization context" }, 400);
+    if (!orgId) return json(req, { error: "No organization context" }, 400);
 
     // If shared mailbox: enforce admin role
     if (scopeType === "organization") {
@@ -71,7 +67,7 @@ Deno.serve(async (req) => {
         _min_role: "admin",
       });
       if (roleErr || !isAdmin) {
-        return json({ error: "Apenas admins podem conectar caixas compartilhadas" }, 403);
+        return json(req, { error: "Apenas admins podem conectar caixas compartilhadas" }, 403);
       }
     }
 
@@ -83,7 +79,7 @@ Deno.serve(async (req) => {
     let authUrl: string;
     if (provider === "gmail") {
       const clientId = Deno.env.get("GOOGLE_OAUTH_CLIENT_ID");
-      if (!clientId) return json({ error: "GOOGLE_OAUTH_CLIENT_ID not configured" }, 500);
+      if (!clientId) return json(req, { error: "GOOGLE_OAUTH_CLIENT_ID not configured" }, 500);
       const u = new URL("https://accounts.google.com/o/oauth2/v2/auth");
       u.searchParams.set("client_id", clientId);
       u.searchParams.set("redirect_uri", redirect_uri);
@@ -95,7 +91,7 @@ Deno.serve(async (req) => {
       authUrl = u.toString();
     } else {
       const clientId = Deno.env.get("MS_OAUTH_CLIENT_ID");
-      if (!clientId) return json({ error: "MS_OAUTH_CLIENT_ID not configured" }, 500);
+      if (!clientId) return json(req, { error: "MS_OAUTH_CLIENT_ID not configured" }, 500);
       const u = new URL("https://login.microsoftonline.com/common/oauth2/v2.0/authorize");
       u.searchParams.set("client_id", clientId);
       u.searchParams.set("redirect_uri", redirect_uri);
@@ -108,7 +104,7 @@ Deno.serve(async (req) => {
 
     if (dry_run) {
       // Modo sandbox: não inicia OAuth real — devolve diagnóstico completo
-      return json({
+      return json(req, {
         dry_run: true,
         provider,
         scope_type: scopeType,
@@ -155,20 +151,20 @@ Deno.serve(async (req) => {
     });
     if (nonceErr) {
       console.error("email-oauth-connect: falha ao guardar nonce", nonceErr);
-      return json({ error: "Não foi possível iniciar a conexão. Tente novamente." }, 500);
+      return json(req, { error: "Não foi possível iniciar a conexão. Tente novamente." }, 500);
     }
 
-    return json({ url: authUrl, state });
+    return json(req, { url: authUrl, state });
   } catch (e) {
     console.error(e);
-    return json({ error: e instanceof Error ? e.message : "Unknown error" }, 500);
+    return json(req, { error: e instanceof Error ? e.message : "Unknown error" }, 500);
   }
 });
 
-function json(body: unknown, status = 200) {
+function json(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }
 

@@ -4,11 +4,7 @@
 // independente em `retry_policy_advisories.queue_kind`.
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
-
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { corsPara } from "../_shared/cors.ts";
 
 type Policy = { maxAttempts: number; baseDelaySecs: number; maxDelaySecs: number; jitterPct: number };
 
@@ -134,14 +130,14 @@ async function tuneKind(supa: SupabaseClient, kind: "scrape" | "web") {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   // Rodada #27: gate de service_role para cron-only.
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   if (!isCronAuthorized(req)) {
     return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), {
       status: 401,
-      headers: { ...CORS, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
     });
   }
 
@@ -151,12 +147,12 @@ Deno.serve(async (req) => {
 
     const results = await Promise.all([tuneKind(supa, "scrape"), tuneKind(supa, "web")]);
     return new Response(JSON.stringify({ ok: true, results }), {
-      headers: { ...CORS, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
     });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e) }), {
       status: 500,
-      headers: { ...CORS, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
     });
   }
 });

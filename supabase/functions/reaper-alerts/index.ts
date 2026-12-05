@@ -6,11 +6,7 @@
 // Autorizada por CRON_SERVICE_KEY/CRON_ANON_KEY (ver _shared/cron-auth.ts).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
-
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { corsPara } from "../_shared/cors.ts";
 
 type ReaperRun = {
   ran_at: string;
@@ -31,12 +27,12 @@ type Settings = {
 function json(status: number, body: unknown) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...CORS, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
   });
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   // Aceita invocação por service_role (chamadas internas) ou pela anon key do
   // cron (padrão de agendamento pg_cron neste projeto). Efeito colateral é

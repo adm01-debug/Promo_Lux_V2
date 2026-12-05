@@ -13,6 +13,7 @@ import {
 } from "../_shared/omkar-gmaps-config.ts";
 import { fetchPlacesResults } from "../_shared/places-fallback.ts";
 import { podeGravar, type ScrapeJobStatus } from "../_shared/domain/scrape-job-machine.ts";
+import { corsPara } from "../_shared/cors.ts";
 import {
   loadIpcCriteria,
   saveScrapeResults,
@@ -48,12 +49,6 @@ const OMKAR_API_KEY = Deno.env.get("GMAPS_OMKAR_API_KEY") ?? "";
 const BATCH_SIZE = 10;
 const PARALLEL_CHUNK = 3;
 const WORKER_ID = `worker-${crypto.randomUUID().slice(0, 8)}`;
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
 
 function log(level: "info" | "warn" | "error", msg: string, data?: Record<string, unknown>) {
   console[level === "info" ? "log" : level](
@@ -418,12 +413,12 @@ async function processTask(supabase: ReturnType<typeof createClient>, task: Queu
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   if (!isCronAuthorized(req)) {
     return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), {
       status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 
@@ -440,7 +435,7 @@ Deno.serve(async (req) => {
     if (shouldRun === false) {
       return new Response(
         JSON.stringify({ skipped: true, reason: "adaptive_backoff", duration_ms: Math.round(performance.now() - start) }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        { headers: { ...corsPara(req), "Content-Type": "application/json" } },
       );
     }
 
@@ -485,7 +480,7 @@ Deno.serve(async (req) => {
       log("warn", "circuit_open_deferred", { count: claimed.length, delay_secs: DEFER_DELAY_SECS });
       return new Response(
         JSON.stringify({ deferred: claimed.length, reason: "circuit_open", duration_ms: Math.round(performance.now() - start) }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        { headers: { ...corsPara(req), "Content-Type": "application/json" } },
       );
     }
 
@@ -537,13 +532,13 @@ Deno.serve(async (req) => {
         failed_unexpectedly: failed,
         duration_ms: Math.round(performance.now() - start),
       }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      { headers: { ...corsPara(req), "Content-Type": "application/json" } },
     );
   } catch (err) {
     log("error", "worker_error", { error: (err as Error).message });
     return new Response(JSON.stringify({ error: (err as Error).message }), {
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 });

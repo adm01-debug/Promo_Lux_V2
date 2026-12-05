@@ -14,12 +14,7 @@
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-};
+import { corsPara } from "../_shared/cors.ts";
 
 interface LogFields {
   [k: string]: unknown;
@@ -39,7 +34,7 @@ function log(level: "info" | "warn" | "error", msg: string, fields: LogFields = 
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+    return new Response("ok", { headers: corsPara(req) });
   }
 
   const requestId = crypto.randomUUID();
@@ -51,7 +46,7 @@ Deno.serve(async (req) => {
     log("error", "missing_env", { request_id: requestId });
     return new Response(JSON.stringify({ error: "server_misconfigured" }), {
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 
@@ -59,7 +54,7 @@ Deno.serve(async (req) => {
   if (!isCronAuthorized(req)) {
     return new Response(JSON.stringify({ error: "unauthorized" }), {
       status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 
@@ -75,7 +70,7 @@ Deno.serve(async (req) => {
       log("error", "capture_failed", { request_id: requestId, error: capErr.message });
       return new Response(JSON.stringify({ error: capErr.message }), {
         status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
 
@@ -86,7 +81,7 @@ Deno.serve(async (req) => {
       log("error", "evaluate_failed", { request_id: requestId, error: evalErr.message });
       return new Response(JSON.stringify({ error: evalErr.message }), {
         status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
 
@@ -106,7 +101,7 @@ Deno.serve(async (req) => {
       }),
       {
         status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       },
     );
   } catch (err) {
@@ -114,7 +109,7 @@ Deno.serve(async (req) => {
     log("error", "unhandled", { request_id: requestId, error: msg });
     return new Response(JSON.stringify({ error: msg }), {
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 });

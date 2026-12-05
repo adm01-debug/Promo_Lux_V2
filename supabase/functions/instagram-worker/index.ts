@@ -14,7 +14,7 @@
  * Não expõe payload sensível — retorna somente resumo.
  */
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { HikerClient, HikerError, computeBackoff } from "../_shared/hiker-client.ts";
 import type { NormalizedInstagramItem } from "../_shared/apify-fixtures.ts";
@@ -23,10 +23,10 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const BATCH_SIZE = Number(Deno.env.get("INSTAGRAM_WORKER_BATCH") ?? 3);
 
-function json(status: number, body: unknown) {
+function json(status: number, body: unknown, req?: Request) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...(req ? corsPara(req) : corsPara(new Request("https://local"))), "Content-Type": "application/json" },
   });
 }
 
@@ -52,12 +52,12 @@ async function runJob(client: HikerClient, job: Job): Promise<NormalizedInstagra
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   // Etapa 034: o worker consome credito pago (HikerAPI/Apify) e usava o client de
   // service_role sem nenhum portao. `verify_jwt = true` nao serve: a chave publica
   // do site e um JWT valido. Sem credencial de servico -> 401.
-  if (!isCronAuthorized(req)) return json(401, { error: "unauthorized" });
+  if (!isCronAuthorized(req)) return json(401, { error: "unauthorized" }, req);
 
   const workerId = req.headers.get("x-worker-id") ?? `edge-${crypto.randomUUID().slice(0, 8)}`;
   const service = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE, {
@@ -71,10 +71,10 @@ Deno.serve(async (req) => {
   });
   if (claimErr) {
     console.error("[instagram-worker] claim failed", claimErr);
-    return json(500, { error: "claim_failed", details: claimErr.message });
+    return json(500, { error: "claim_failed", details: claimErr.message }, req);
   }
   const claimed = (jobs ?? []) as Job[];
-  if (!claimed.length) return json(200, { worker_id: workerId, processed: 0 });
+  if (!claimed.length) return json(200, { worker_id: workerId, processed: 0 }, req);
 
   const client = new HikerClient();
   const summary: any[] = [];

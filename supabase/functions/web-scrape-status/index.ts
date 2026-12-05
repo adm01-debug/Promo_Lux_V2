@@ -2,27 +2,27 @@
 // Consulta status + resultado de uma task de web scrape por task_id.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 
-function json(status: number, body: unknown) {
+function json(status: number, body: unknown, req?: Request) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...(req ? corsPara(req) : corsPara(new Request("https://local"))), "Content-Type": "application/json" },
   });
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
   const authHeader = req.headers.get("authorization");
-  if (!authHeader) return json(401, { error: "missing_authorization" });
+  if (!authHeader) return json(401, { error: "missing_authorization" }, req);
 
   const url = new URL(req.url);
   const taskId = url.searchParams.get("task_id");
-  if (!taskId) return json(400, { error: "missing_task_id" });
+  if (!taskId) return json(400, { error: "missing_task_id" }, req);
 
   const supabase = createClient(SUPABASE_URL, ANON_KEY, {
     global: { headers: { Authorization: authHeader } },
@@ -39,12 +39,12 @@ Deno.serve(async (req) => {
       status: 500,
       codigo: "consulta_falhou",
       mensagem: "Falha ao consultar o status da tarefa.",
-      headers: corsHeaders,
+      headers: corsPara(req),
       detalheInterno: error,
       escopo: "web-scrape-status",
     });
   }
-  if (!task) return json(404, { error: "not_found" });
+  if (!task) return json(404, { error: "not_found" }, req);
 
   let result = null;
   if (task.result_id) {
@@ -56,5 +56,5 @@ Deno.serve(async (req) => {
     result = r;
   }
 
-  return json(200, { task, result });
+  return json(200, { task, result }, req);
 });

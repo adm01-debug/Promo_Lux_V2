@@ -5,7 +5,7 @@
 // fica no banco, porque a Management API do Supabase não permite gravar segredos aqui.
 // Administração dos tokens: header x-qa-action (rotate|list|revoke) com JWT de admin.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { timingSafeEqual } from "../_shared/cron-auth.ts";
 import { qaRunKey } from "../_shared/qa-run-key.ts";
 
@@ -26,17 +26,17 @@ interface RunPayload {
   run_key?: string | null;
 }
 
-function badRequest(msg: string, extra?: unknown) {
+function badRequest(req: Request, msg: string, extra?: unknown) {
   return new Response(JSON.stringify({ error: msg, details: extra ?? null }), {
     status: 400,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }
 
-function unauthorized() {
+function unauthorized(req: Request) {
   return new Response(JSON.stringify({ error: "unauthorized" }), {
     status: 401,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }
 
@@ -64,10 +64,10 @@ type SbClient = SupabaseClient;
 
 const QA_ACTIONS = ["rotate", "list", "revoke"] as const;
 
-function jsonResponse(payload: unknown, status = 200) {
+function jsonResponse(req: Request, payload: unknown, status = 200) {
   return new Response(JSON.stringify(payload), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }
 
@@ -107,13 +107,13 @@ async function acceptDbToken(supabase: SbClient, provided: string): Promise<bool
  */
 async function handleTokenAdmin(action: string, req: Request, supabase: SbClient): Promise<Response> {
   if (!(QA_ACTIONS as readonly string[]).includes(action)) {
-    return badRequest(`invalid x-qa-action (use: ${QA_ACTIONS.join(", ")})`);
+    return badRequest(req, `invalid x-qa-action (use: ${QA_ACTIONS.join(", ")})`);
   }
   const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
-  if (!jwt) return unauthorized();
+  if (!jwt) return unauthorized(req);
 
   const { data: auth, error: authError } = await supabase.auth.getUser(jwt);
-  if (authError || !auth?.user?.id) return unauthorized();
+  if (authError || !auth?.user?.id) return unauthorized(req);
 
   const { data: roleRow, error: roleError } = await supabase
     .from("user_roles")
@@ -121,7 +121,7 @@ async function handleTokenAdmin(action: string, req: Request, supabase: SbClient
     .eq("user_id", auth.user.id)
     .eq("role", "admin")
     .maybeSingle();
-  if (roleError || !roleRow) return unauthorized();
+  if (roleError || !roleRow) return unauthorized(req);
 
   if (action === "list") {
     const { data, error } = await supabase
@@ -129,8 +129,8 @@ async function handleTokenAdmin(action: string, req: Request, supabase: SbClient
       .select("id, label, created_at, last_used_at, revoked_at")
       .order("created_at", { ascending: false })
       .limit(50);
-    if (error) return jsonResponse({ error: "list_failed", details: error.message }, 500);
-    return jsonResponse({ ok: true, tokens: data ?? [] });
+    if (error) return jsonResponse(req, { error: "list_failed", details: error.message }, 500);
+    return jsonResponse(req, { ok: true, tokens: data ?? [] });
   }
 
   if (action === "rotate") {
@@ -142,9 +142,9 @@ async function handleTokenAdmin(action: string, req: Request, supabase: SbClient
       token_hash: await sha256Hex(token),
       created_by: auth.user.id,
     });
-    if (error) return jsonResponse({ error: "insert_failed", details: error.message }, 500);
+    if (error) return jsonResponse(req, { error: "insert_failed", details: error.message }, 500);
     // Devolvido em texto claro uma única vez; o banco guarda apenas o hash.
-    return jsonResponse({ ok: true, token });
+    return jsonResponse(req, { ok: true, token });
   }
 
   const payload = (await req.json().catch(() => ({}))) as { id?: string };
@@ -154,22 +154,22 @@ async function handleTokenAdmin(action: string, req: Request, supabase: SbClient
     .is("revoked_at", null);
   if (typeof payload.id === "string" && payload.id) query = query.eq("id", payload.id);
   const { data, error } = await query.select("id");
-  if (error) return jsonResponse({ error: "revoke_failed", details: error.message }, 500);
-  return jsonResponse({ ok: true, revoked: data?.length ?? 0 });
+  if (error) return jsonResponse(req, { error: "revoke_failed", details: error.message }, 500);
+  return jsonResponse(req, { ok: true, revoked: data?.length ?? 0 });
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "method_not_allowed" }), {
       status: 405,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 
   const url = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!url || !serviceKey) return badRequest("supabase env missing");
+  if (!url || !serviceKey) return badRequest(req, "supabase env missing");
 
   const supabase = createClient(url, serviceKey, {
     auth: { persistSession: false },
@@ -179,21 +179,21 @@ Deno.serve(async (req) => {
   if (action) return await handleTokenAdmin(action, req, supabase);
 
   const provided = req.headers.get("x-qa-token");
-  if (!provided) return unauthorized();
+  if (!provided) return unauthorized(req);
 
   const expected = Deno.env.get("QA_INGEST_TOKEN");
   const authorized = !!expected && timingSafeEqual(provided, expected)
     ? true
     : await acceptDbToken(supabase, provided);
-  if (!authorized) return unauthorized();
+  if (!authorized) return unauthorized(req);
 
   let body: unknown;
-  try { body = await req.json(); } catch { return badRequest("invalid json"); }
+  try { body = await req.json(); } catch { return badRequest(req, "invalid json"); }
 
   const runs: unknown[] = Array.isArray(body) ? body : [body];
   const invalid: number[] = [];
   runs.forEach((r, i) => { if (!validate(r)) invalid.push(i); });
-  if (invalid.length > 0) return badRequest("invalid payload", { invalidIndexes: invalid });
+  if (invalid.length > 0) return badRequest(req, "invalid payload", { invalidIndexes: invalid });
 
   const rows = (runs as RunPayload[]).map((r) => ({
     round: r.round ?? null,
@@ -235,12 +235,12 @@ Deno.serve(async (req) => {
     console.error("qa-ingest-run insert failed:", error);
     return new Response(JSON.stringify({ error: "insert_failed" }), {
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 
   return new Response(JSON.stringify({ ok: true, inserted: data?.length ?? 0 }), {
     status: 200,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 });

@@ -3,20 +3,16 @@
 // Admin-only (valida has_role via JWT do usuário).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
-
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { corsPara } from "../_shared/cors.ts";
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
-      headers: { ...CORS, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
     });
   }
 
@@ -31,7 +27,7 @@ Deno.serve(async (req) => {
   if (authErr || !claims?.user) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
-      headers: { ...CORS, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
     });
   }
 
@@ -40,7 +36,7 @@ Deno.serve(async (req) => {
   if (isAdmin !== true) {
     return new Response(JSON.stringify({ error: "Forbidden — admin only" }), {
       status: 403,
-      headers: { ...CORS, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
     });
   }
 
@@ -54,13 +50,13 @@ Deno.serve(async (req) => {
       status: 500,
       codigo: "consulta_falhou",
       mensagem: "Falha ao consultar a saude do sistema.",
-      headers: CORS,
+      headers: corsPara(req),
       detalheInterno: error,
       escopo: "system-recovery-status",
     });
   }
 
   return new Response(JSON.stringify({ ok: true, health: data }), {
-    headers: { ...CORS, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
   });
 });

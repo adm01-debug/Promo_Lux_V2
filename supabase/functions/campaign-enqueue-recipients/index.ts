@@ -13,17 +13,12 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { montarDestinatarios, type ContatoElegivel, type EmpresaElegivel } from "../_shared/lista-destinatarios.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { corsPara } from "../_shared/cors.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
-const json = (body: unknown, status = 200) =>
+const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -32,20 +27,20 @@ const UUID = /^[0-9a-f-]{36}$/i;
 const PAGINA = 1000;
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
+  if (req.method !== "POST") return json(req, { ok: false, error: "method_not_allowed" }, 405);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
   const authHeader = req.headers.get("Authorization");
-  if (!authHeader) return json({ ok: false, error: "unauthorized" }, 401);
+  if (!authHeader) return json(req, { ok: false, error: "unauthorized" }, 401);
   const userClient = createClient(supabaseUrl, anonKey, {
     global: { headers: { Authorization: authHeader } },
   });
   const { data: userData, error: userErr } = await userClient.auth.getUser();
-  if (userErr || !userData?.user) return json({ ok: false, error: "unauthorized" }, 401);
+  if (userErr || !userData?.user) return json(req, { ok: false, error: "unauthorized" }, 401);
 
   const admin = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -56,7 +51,7 @@ Deno.serve(async (req) => {
     const body = await req.json();
     if (typeof body?.campaign_id === "string" && UUID.test(body.campaign_id)) campaignId = body.campaign_id;
   } catch { /* corpo invalido cai no 400 abaixo */ }
-  if (!campaignId) return json({ ok: false, error: "campaign_id_required" }, 400);
+  if (!campaignId) return json(req, { ok: false, error: "campaign_id_required" }, 400);
 
   const { data: campaign, error: campErr } = await admin
     .from("campaigns")
@@ -64,8 +59,8 @@ Deno.serve(async (req) => {
     .eq("id", campaignId)
     .is("deleted_at", null)
     .maybeSingle();
-  if (campErr) return json({ ok: false, error: campErr.message }, 500);
-  if (!campaign) return json({ ok: false, error: "campaign_not_found" }, 404);
+  if (campErr) return json(req, { ok: false, error: campErr.message }, 500);
+  if (!campaign) return json(req, { ok: false, error: "campaign_not_found" }, 404);
 
   // Mesmo papel da policy "SDR+ insert recipients" e do botao "Enviar agora".
   const { data: autorizado, error: permErr } = await admin.rpc("has_org_role", {
@@ -73,8 +68,8 @@ Deno.serve(async (req) => {
     _user_id: userData.user.id,
     _min_role: "sdr",
   });
-  if (permErr) return json({ ok: false, error: permErr.message }, 500);
-  if (!autorizado) return json({ ok: false, error: "forbidden_organization" }, 403);
+  if (permErr) return json(req, { ok: false, error: permErr.message }, 500);
+  if (!autorizado) return json(req, { ok: false, error: "forbidden_organization" }, 403);
 
   // Paginacao: sem `.range` o PostgREST corta em 1000 e a agenda ficaria
   // silenciosamente pela metade.
@@ -92,7 +87,7 @@ Deno.serve(async (req) => {
         status: 500,
         codigo: "contatos_falhou",
         mensagem: "Falha ao carregar os contatos da campanha.",
-        headers: corsHeaders,
+        headers: corsPara(req),
         detalheInterno: error,
         escopo: "campaign-enqueue-recipients",
       });
@@ -107,7 +102,7 @@ Deno.serve(async (req) => {
     .select("id, name, deleted_at")
     .eq("organization_id", campaign.organization_id)
     .range(0, 4999);
-  if (empErr) return json({ ok: false, error: `companies: ${empErr.message}` }, 500);
+  if (empErr) return json(req, { ok: false, error: `companies: ${empErr.message}` }, 500);
   empresas.push(...((empresasData ?? []) as EmpresaElegivel[]));
 
   const { data: supressoes, error: supErr } = await admin
@@ -115,7 +110,7 @@ Deno.serve(async (req) => {
     .select("email")
     .eq("organization_id", campaign.organization_id)
     .range(0, 4999);
-  if (supErr) return json({ ok: false, error: `email_suppressions: ${supErr.message}` }, 500);
+  if (supErr) return json(req, { ok: false, error: `email_suppressions: ${supErr.message}` }, 500);
 
   const montagem = montarDestinatarios(
     contatos,
@@ -124,7 +119,7 @@ Deno.serve(async (req) => {
   );
 
   if (montagem.destinatarios.length === 0) {
-    return json({
+    return json(req, {
       ok: true,
       added: 0,
       total: 0,
@@ -154,7 +149,7 @@ Deno.serve(async (req) => {
         status: 500,
         codigo: "destinatarios_falhou",
         mensagem: "Falha ao montar a lista de envio.",
-        headers: corsHeaders,
+        headers: corsPara(req),
         detalheInterno: error,
         escopo: "campaign-enqueue-recipients",
       });
@@ -168,7 +163,7 @@ Deno.serve(async (req) => {
     .eq("campaign_id", campaign.id)
     .eq("organization_id", campaign.organization_id);
 
-  return json({
+  return json(req, {
     ok: true,
     added,
     total: count ?? null,

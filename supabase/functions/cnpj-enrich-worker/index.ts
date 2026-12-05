@@ -3,7 +3,7 @@
 // rate-limit compartilhado e aplica backoff exponencial em falhas transitórias.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -91,7 +91,7 @@ function backoffSeconds(attempts: number): number {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   // Gate por bearer do service role (mesmo padrao de dlq-alerts/purge-soft-deleted).
   // verify_jwt no config.toml NAO protege esta funcao: a publishable key do
@@ -100,7 +100,7 @@ Deno.serve(async (req) => {
   if (!isCronAuthorized(req)) {
     return new Response(
       JSON.stringify({ ok: false, error: "unauthorized" }),
-      { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      { status: 401, headers: { ...corsPara(req), "Content-Type": "application/json" } },
     );
   }
 
@@ -211,12 +211,12 @@ Deno.serve(async (req) => {
     }
 
     return new Response(JSON.stringify({ ok: true, trace_id: traceId, summary }), {
-      status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 200, headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   } catch (err) {
     console.error(JSON.stringify({ level: "error", trace_id: traceId, err: (err as Error).message }));
     return new Response(JSON.stringify({ ok: false, error: (err as Error).message, trace_id: traceId }), {
-      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 500, headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 });

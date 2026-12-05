@@ -26,6 +26,8 @@ import {
 import { normalizeCnpj, validateCompanyPayload } from "../_shared/company-validation.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 
+// Origem `*` e intencional: API publica autenticada por X-API-Key, sem cookie e sem
+// sessao de navegador. Endurecer aqui quebraria integracao servidor-a-servidor.
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-api-key, x-client-info, apikey, content-type, idempotency-key",

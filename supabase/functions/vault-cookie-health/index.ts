@@ -11,12 +11,7 @@
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-};
+import { corsPara } from "../_shared/cors.ts";
 
 type Servico = "lusha" | "leadcontact" | "linkedin";
 const SERVICES: Servico[] = ["lusha", "leadcontact", "linkedin"];
@@ -90,11 +85,11 @@ async function fetchVault(requestId: string): Promise<
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+    return new Response("ok", { headers: corsPara(req) });
   }
 
   if (!isCronAuthorized(req)) {
-    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: { ...corsPara(req), "Content-Type": "application/json" } });
   }
 
 
@@ -107,7 +102,7 @@ Deno.serve(async (req) => {
     log("error", "missing_env", { request_id: requestId });
     return new Response(JSON.stringify({ error: "server_misconfigured" }), {
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 
@@ -175,7 +170,7 @@ Deno.serve(async (req) => {
     log("error", "record_failed", { request_id: requestId, error: recErr.message });
     return new Response(
       JSON.stringify({ error: "record_snapshots_failed", details: recErr.message }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      { status: 500, headers: { ...corsPara(req), "Content-Type": "application/json" } },
     );
   }
 
@@ -187,7 +182,7 @@ Deno.serve(async (req) => {
     log("error", "evaluate_failed", { request_id: requestId, error: evalErr.message });
     return new Response(
       JSON.stringify({ error: "evaluate_alerts_failed", details: evalErr.message }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      { status: 500, headers: { ...corsPara(req), "Content-Type": "application/json" } },
     );
   }
 
@@ -209,6 +204,6 @@ Deno.serve(async (req) => {
       alerts_triggered: triggered ?? 0,
       duration_ms: durationMs,
     }),
-    { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+    { status: 200, headers: { ...corsPara(req), "Content-Type": "application/json" } },
   );
 });

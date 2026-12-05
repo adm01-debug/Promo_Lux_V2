@@ -6,6 +6,7 @@ import {
   isRevokedDkim,
   usableMx,
 } from "../_shared/dns-guard.ts";
+import { corsPara } from "../_shared/cors.ts";
 
 // Verifica a entregabilidade de email para um domínio remetente.
 // Checa SPF, DKIM (seletor padrão), DMARC via DNS TXT records - Deno nativo.
@@ -24,17 +25,10 @@ const DeliverabilitySchema = z.object({
     .default("default"),
 });
 
-const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
   });
 }
 
@@ -260,7 +254,7 @@ async function checkDeliverability(
 
 serve(async (req) => {
   if (req.method === "OPTIONS")
-    return new Response(null, { headers: CORS_HEADERS });
+    return new Response(null, { headers: corsPara(req) });
   if (req.method !== "POST") return json({ error: "Use POST." }, 405);
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer "))

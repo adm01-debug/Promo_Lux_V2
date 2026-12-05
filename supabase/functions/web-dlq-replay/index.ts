@@ -2,7 +2,7 @@
 // Autentica o usuário, valida membership na organização e invoca o RPC
 // public.replay_web_dead_letter_batch com service_role.
 
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@3.23.8';
@@ -16,7 +16,7 @@ const BodySchema = z.object({
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders });
+    return new Response('ok', { headers: corsPara(req) });
   }
   if (req.method !== 'POST') {
     return json({ error: 'method_not_allowed' }, 405);
@@ -92,7 +92,7 @@ Deno.serve(async (req) => {
       status: 500,
       codigo: 'rpc_failed',
       mensagem: 'Nao foi possivel reprocessar a fila agora.',
-      headers: corsHeaders,
+      headers: corsPara(req),
       detalheInterno: error,
       escopo: 'web-dlq-replay',
     });
@@ -104,6 +104,6 @@ Deno.serve(async (req) => {
 function json(payload: unknown, status: number) {
   return new Response(JSON.stringify(payload), {
     status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    headers: { ...corsPara(req), 'Content-Type': 'application/json' },
   });
 }

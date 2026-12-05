@@ -10,11 +10,7 @@ import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { isTransientFailure, isRateLimited } from "../_shared/retry-classification.ts";
 import { webhookCircuitService, webhookRetryDelayMs } from "../_shared/webhook-backoff.ts";
 import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/circuit-breaker.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, content-type",
-};
+import { corsPara } from "../_shared/cors.ts";
 
 const MAX_ATTEMPTS = 5;
 const BATCH = 25;
@@ -36,7 +32,7 @@ function nextRetry(attempts: number): Date {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   // Duas portas: cron (service_role/CRON_SERVICE_KEY) e usuario autenticado com
   // JWT real. A anon key nao serve — ela vai no bundle do front e autorizava
@@ -50,7 +46,7 @@ Deno.serve(async (req) => {
     if (!authHeader?.startsWith("Bearer ")) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
         status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
     const anonClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
@@ -60,7 +56,7 @@ Deno.serve(async (req) => {
     if (!user) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
         status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
     authedUserId = user.id;
@@ -91,7 +87,7 @@ Deno.serve(async (req) => {
     if (!deliveryIds) {
       return new Response(JSON.stringify({ error: "forbidden_bulk_dispatch" }), {
         status: 403,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
     const { data: alvo, error: alvoErr } = await supabase
@@ -102,13 +98,13 @@ Deno.serve(async (req) => {
     if (alvoErr) {
       return new Response(JSON.stringify({ error: alvoErr.message }), {
         status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
     if (!alvo) {
       return new Response(JSON.stringify({ error: "delivery_not_found" }), {
         status: 404,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
     const { data: podeReenviar, error: permErr } = await supabase.rpc("has_org_role", {
@@ -119,13 +115,13 @@ Deno.serve(async (req) => {
     if (permErr) {
       return new Response(JSON.stringify({ error: permErr.message }), {
         status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
     if (!podeReenviar) {
       return new Response(JSON.stringify({ error: "forbidden_organization" }), {
         status: 403,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
   }
@@ -143,7 +139,7 @@ Deno.serve(async (req) => {
   if (candErr) {
     return new Response(JSON.stringify({ error: candErr.message }), {
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
   const candidateIds = (candidates ?? []).map((c) => c.id as string);
@@ -164,7 +160,7 @@ Deno.serve(async (req) => {
     if (claimErr) {
       return new Response(JSON.stringify({ error: claimErr.message }), {
         status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
     deliveries = claimed ?? [];
@@ -296,6 +292,6 @@ Deno.serve(async (req) => {
   }
 
   return new Response(JSON.stringify({ processed: results.length, results }), {
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 });
