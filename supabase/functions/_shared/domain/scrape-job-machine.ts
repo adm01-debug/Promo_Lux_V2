@@ -46,3 +46,23 @@ export function getNextScrapeJobStatus(current: ScrapeJobStatus, event: string):
   if (!state) return null;
   return state.on[event] || null;
 }
+
+/** Estados a partir dos quais o evento e legal. */
+export function estadosDeOrigem(evento: string): ScrapeJobStatus[] {
+  return (Object.keys(ScrapeJobStateMachine.states) as ScrapeJobStatus[]).filter((estado) =>
+    !!ScrapeJobStateMachine.states[estado].on[evento],
+  );
+}
+
+/**
+ * `pending -> completed` esconde a execucao e `completed -> running` ressuscita
+ * um job ja entregue. O worker pergunta antes de gravar: se o estado atual nao
+ * esta entre as origens do evento, o job fica onde esta.
+ */
+export function podeGravar(
+  atual: ScrapeJobStatus | null | undefined,
+  evento: string,
+): boolean {
+  if (!atual) return true;
+  return canTransitionScrapeJob(atual, evento);
+}
