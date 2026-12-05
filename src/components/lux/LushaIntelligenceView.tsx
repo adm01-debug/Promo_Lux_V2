@@ -133,7 +133,11 @@ export const LushaIntelligenceView = () => {
   // evitar N refetches quando o backend emite dezenas de eventos em rajada
   // (auto-retry queue, importações em massa, etc.).
   useEffect(() => {
+    // ADR-004: canal sem escopo recebe evento de todas as organizacoes. O nome leva o
+    // user_id e o filtro repete o escopo, mesmo com a RLS ja restringindo por user_id.
+    let cancelado = false;
     let debounceId: ReturnType<typeof setTimeout> | null = null;
+    let canalAtual: ReturnType<typeof supabase.channel> | null = null;
     const scheduleInvalidate = () => {
       if (debounceId) clearTimeout(debounceId);
       debounceId = setTimeout(() => {
@@ -141,22 +145,33 @@ export const LushaIntelligenceView = () => {
       }, 500);
     };
 
-    const channel = supabase
-      .channel("lusha-dm-history-sync")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "lusha_dm_search_history" },
-        scheduleInvalidate,
-      )
-      .subscribe((status) => {
-        if (status !== "SUBSCRIBED" && status !== "CLOSED") {
-          console.warn("[oraculo] realtime channel status:", status);
-        }
-      });
+    void supabase.auth.getUser().then(({ data }) => {
+      const uid = data?.user?.id;
+      if (cancelado || !uid) return;
+      const channel = supabase
+        .channel(`private:${uid}:lusha-dm-history`)
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "lusha_dm_search_history",
+            filter: `user_id=eq.${uid}`,
+          },
+          scheduleInvalidate,
+        )
+        .subscribe((status) => {
+          if (status !== "SUBSCRIBED" && status !== "CLOSED") {
+            console.warn("[oraculo] realtime channel status:", status);
+          }
+        });
+      canalAtual = channel;
+    });
 
     return () => {
+      cancelado = true;
       if (debounceId) clearTimeout(debounceId);
-      supabase.removeChannel(channel);
+      if (canalAtual) supabase.removeChannel(canalAtual);
     };
   }, [queryClient]);
 
