@@ -2,6 +2,27 @@
 
 > Anexo de [`../ESTADO_ATUAL.md`](../ESTADO_ATUAL.md) · Commit `890c18d` · 2026-08-16
 > **A dimensão mais grave da auditoria: zero itens ✅.**
+>
+> ## ⚠️ DOCUMENTO HISTÓRICO — SUPERADO EM 2026-12-04
+>
+> O texto abaixo é a fotografia de **2026-08-16**. Vários dos defeitos que ele
+> descreve **já foram corrigidos** e reafirmá-los aqui faria o próximo agente
+> refazer trabalho pronto. Medição de 2026-12-04 contra `main` = `d5af6d417`:
+>
+> | Item deste documento | Estado em 2026-08-16 | Estado medido em 2026-12-04 |
+> |---|---|---|
+> | `ci.yml` em base64 | 🟨 pipeline morto | ✅ YAML legível (359 linhas); run `47454542502` na `main`: **todos os jobs verdes** |
+> | `edge-tests-daily.yml` falha todo dia | 🟨 24 de 24 falhas | ✅ **9 execuções consecutivas com sucesso** (última `47387119644`) |
+> | `check-anon-grants-view.sh` com 0 linhas | 🟨 inexecutável | ✅ 3.697 bytes legíveis, roda e passa contra produção |
+> | E2E Playwright sem runner | 🟦 20 arquivos órfãos | ✅ job **E2E (Playwright)** existe no `ci.yml` e passa |
+> | Testes unitários sem runner | 🟨 69 arquivos | ✅ `vitest`: **1.595 testes em 178 arquivos**, 0 falha |
+>
+> Prova da suíte local: `npx tsc --noEmit` → 0 erros; `npx vitest run` →
+> `178 passed · 1595 passed` (rodado no worktree de verificação em 2026-12-04).
+>
+> O que continua valendo deste documento: os 3 itens ⬛ (sem evidência) e a
+> lista de achados de 2026-08-16 como registro histórico. Antes de agir sobre
+> qualquer item abaixo, **remeça** — a fotografia mudou.
 
 **Total: 12 itens** — ✅ **0** · 🟨 7 · 🟦 2 · ⬛ 3
 

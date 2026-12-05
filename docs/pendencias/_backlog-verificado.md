@@ -1,5 +1,19 @@
 # Backlog verificado — Promo_Lux_V2
 
+> ## ⚠️ DOCUMENTO HISTÓRICO — 2026-11-20
+>
+> Levantamento de novembro. Antes de implementar qualquer item abaixo, confira se
+> ele ainda existe: a maior parte foi executada em novembro/dezembro. Estado real
+> em 2026-12-04: `docs/qa/05-PROGRESSO.md` — **300 de 300 etapas com evidência**;
+> 355 migrations no repositório = 355 em produção; 0 PRs abertas.
+>
+> Exemplo concreto: o "Gap REAL: soft delete fora das 8 tabelas" já foi
+> implementado (`20261121083400_soft_delete_tabelas_negocio.sql` + abas novas em
+> `src/components/lux/RecycleBinView.tsx`).
+>
+> O que continua valendo: a lista **"Não executar ainda"** (SSO/SAML, BYOK/KMS,
+> SOC2/ISO27001, mobile nativo) — são decisões de negócio e custo, não código.
+
 Data: 2026-11-20 16:30
 Base: origin/main @ 8e0be69 (merge PR #79 = fix CORS)
 Metodo: cada gap do docs/GAPS-ENTERPRISE.md conferido contra banco real (dotenv via query) e codigo do repo. Nada foi herdado do doc sem evidencia.
