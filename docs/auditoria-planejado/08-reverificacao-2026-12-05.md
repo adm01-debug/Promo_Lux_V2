@@ -170,3 +170,23 @@ Contagens aproximadas de `stats.md`: `email_accounts` vazia (nenhuma campanha ja
 `email_templates`, `deal_stages`, `ipc_config`, `workflow_runs`, `webhooks`, `sales_goals`, `deal_tasks`,
 `satisfaction_surveys` e `organization_invites` vazias. Ranking, metas e previsão aparecem zerados por falta de
 dado, não de código.
+
+
+## 10. Fechamento da reverifica??o (2026-12-05, tarde)
+
+Itens de ?2 e ?3 tratados depois da primeira rodada, com o que foi verificado na fonte (n?o no documento).
+
+| item | veredito | evid?ncia |
+|---|---|---|
+| 41 | **Corrigido.** O teto existia no banco e nunca era lido. Agora `lusha-reveal` e `lusha-decision-makers` conferem `check_org_credit_budget` antes do `fetch` pago, com recusa fail-closed (503 quando a verifica??o falha). De quebra, `lusha-decision-makers` aceitava `organization_id` do corpo sem validar v?nculo e disparava chamada paga na conta de outra organiza??o. | `lusha-reveal/index.ts`; `lusha-decision-makers/index.ts` |
+| 65/66 | **Corrigido.** Assinatura ?nica de `replay_web_dead_letter_batch` (a permissiva, que exigia s? membership, foi removida), runbook e template de migration com SQL v?lido. | migrations `20261205160000`; `runbooks/disaster-recovery.md`; `runbooks/migration-template.md` |
+| N-T | **Corrigido.** 30 gatilhos duplicados removidos, mantendo `trg_*`. | `20261205152000_gatilhos_duplicados.sql` |
+| N-R | **Corrigido.** 9 tabelas de telemetria passaram de `SELECT USING (true)` para `has_role(auth.uid(),'admin')`; `changelog_entries` e `queue_sla_defaults` seguem abertas de prop?sito (conte?do de produto). Vetor associado fechado: `vault-cookie-health` gravava o corpo cru da resposta do cofre em `error_message`. | `20261205162000`; `vault-cookie-health/index.ts` |
+| N-K | **Corrigido com ressalva.** `campaign-dispatch` e `dlq-alerts` tinham um job inativo cada (sem disparo duplo) ? o relat?rio estava errado nesses dois. O duplicado real era `capture_dlq_health_snapshots` (jobs 109 e 110 no mesmo segundo); 109 foi removido. | `20261205164000` |
+| 59 | **Corrigido.** O coletor gravava com `service_role` e s? `service_role` lia: erro do navegador era invis?vel. Nova RPC `read_client_error_summary` (admin da organiza??o) + aba "Erros do Cliente" em Monitoramento. As 0 linhas atuais significam nenhum erro desde a etapa 291, n?o coletor quebrado. | `20261205170000_leitor_erros_cliente.sql`; `ErrosClientePanel.tsx` |
+| 44 | **Falso positivo.** O ?ndice ? `lusha_contacts_org_linkedin_uk`, parcial (`WHERE linkedin_public_id IS NOT NULL`). ?ndice ?nico parcial atende `ON CONFLICT (organization_id, linkedin_public_id)`, e a migration original j? usa `CREATE UNIQUE INDEX IF NOT EXISTS`. Replay n?o quebra. | prod `pg_indexes`; `20260715164721:21-23`; `lusha-search:509` |
+| 27 | **Falso positivo.** Os 6 neg?cios com `closed_at IS NULL` est?o em etapa `open` (`Prospec??o`/`Qualifica??o`). N?o h? neg?cio fechado sem data: n?o existe o que preencher. | prod `deals ? deal_stages` |
+| 6 | **J? aplicado.** O gate de IP n?o est? em policy, est? dentro de `has_org_role`/`is_org_member`/`has_role` (`ip_blocked_org(_user_id) IS NULL`), em produ??o. A allowlist est? desligada (`ip_allowlist_enabled = false`, 0 regras), ent?o nada bloqueia hoje ? por escolha, n?o por falha. O uso do 1? valor de `x-forwarded-for` continua valendo para quem ligar a allowlist atr?s de proxy que n?o reescreve o header. | prod `pg_proc`; `20261204190000:98,117,133` |
+| C6 | **Falso positivo.** Nada grava `download` nem `email_open` em `intent_signals.type`; o `download` citado em `FUNCIONALIDADES.md` ? atributo HTML de bot?o de CSV. | `grep` em `src/` |
+| C3 | **Aberto.** `enrichment_rate` continua `is_generated = 'NEVER'` e sem express?o. Decis?o pendente: virar coluna gerada ou ser preenchida pela busca. | prod `information_schema.columns` |
+| 64 | **Aberto ? decis?o do dono.** A catraca em `vitest.config.ts` (58/45/45/55) est? abaixo dos 70% prometidos. Subir agora exigiria escrever teste de cobertura, n?o corrigir c?digo; fica como meta, n?o como erro. | `vitest.config.ts:23-27` |
