@@ -73,10 +73,11 @@ async function fetchVault(requestId: string): Promise<
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) {
-      const body = await res.text();
-      const err = `vault HTTP ${res.status}: ${body.slice(0, 200)}`;
+      // Nao gravar o corpo cru: qualquer credencial ou dado sensivel que o
+      // servico devolva iria para vault_cookie_snapshots.error_message, que
+      // e lido por qualquer usuario autenticado.
       log("error", "vault_http_error", { request_id: requestId, status: res.status });
-      return { available: false, error: err };
+      return { available: false, error: `vault HTTP ${res.status}` };
     }
     const rows = (await res.json()) as VaultRow[];
     return { available: true, rows };
