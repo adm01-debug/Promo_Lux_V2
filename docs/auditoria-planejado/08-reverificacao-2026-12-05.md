@@ -59,9 +59,9 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | N-V2 | `v_sec_definer_anon_grants` e `v_extensions_audit` SECURITY DEFINER; a 1ª com SELECT para `authenticated` | `20260721083823:157`; `lints.md` |
 | 4 | XSS no popup do mapa | `MarkerClusterLayer.tsx:51-65` |
 | 5 | SSRF + leitura sem escopo de org | `technographics-detect/index.ts:118-137` |
-| 44 | Índice único total `(organization_id, linkedin_public_id)` só existe em prod; replay das migrations quebra o `onConflict` | prod `indexes.md` × `20260715164721_*.sql:21-23`; `lusha-search:509` |
-| 41 | Teto de crédito Lusha exibido, nunca conferido (`checkOrgCreditBudget` sem chamador em edge) | `_shared/org-credit-budget.ts:85` |
-| 27 | Gatilho de `closed_at` existe, sem backfill dos negócios já fechados | migration `20261128210000` |
+| 44 | **Corrigido.** `20261205220000_indice_unico_linkedin_public_id.sql` cria `lusha_contacts_org_linkedin_uk` (nome e forma iguais aos de producao) com guarda contra duplicatas. Sem ele o replay quebrava o `onConflict` com 42P10 — provado em Postgres 16 antes/depois. | `20261205220000` |
+| 41 | **Corrigido.** `checkOrgCreditBudget` e chamado por `lusha-decision-makers:476` e `lusha-reveal:199` antes de gastar credito. | `_shared/org-credit-budget.ts:85` |
+| 27 | **Corrigido.** `20261130052000_deals_closed_at_backfill.sql` preenche o historico em lotes de 5000 a partir de `updated_at` e registra cada alteracao em `deal_activities`. | migration `20261130052000` |
 | 53 | Alt+9 abre Configurações, Mapa sem atalho; `e.key` quebra no Mac; sem teste | `useKeyboardShortcuts.ts:4-7,54` |
 | 60 | Update de empresa sem `version` (fura optimistic locking) | `CompanyDetailModal.tsx:184` |
 | 65 | Runbook de DR e spec de DLQ chamam `replay_*_dead_letter_batch` com assinatura errada | `runbooks/disaster-recovery.md:43,46`; `e2e/dlq-web-smoke.spec.ts:64` |
@@ -91,7 +91,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 |---|---|---|
 | 23 | **Corrigido.** O alerta gerava só `log.info`. Agora grava em `notifications` quando `delivery_method = in_app`, com `organization_id` explícito (o cliente é `service_role`, sem JWT: o `DEFAULT default_org_for_current_user()` devolveria NULL e o NOT NULL derrubava o insert) e a contagem real de processados no texto. | `workflow-engine/index.ts`; `20261205` (#455) |
 | 24 | **Corrigido.** `sincronizaResultadosDoJob` busca os resultados (Places API ou download do job), grava as empresas e notifica; é chamada pelo gatilho automático, pelo botão e pelo fluxo do scheduler. | `gmaps-proxy/index.ts:238,580,1033` |
-| 37 | Eventos de webhook de scrape/workflow sem emissor | `useWebhooks.ts:40-41` |
+| 37 | **Corrigido.** Gatilhos `trg_wh_scrape_jobs` e `trg_wh_workflow_runs` enfileiram `scrape_jobs.completed/failed` e `workflows.completed/failed` na transicao de status, com payload resumido. O `useWebhooks.ts:198` e o reenvio manual, nao o emissor. | `20261205180000_webhook_eventos_de_scrape_e_workflow.sql` |
 | 43 | Mock Apify sobrevive; `raw: null` | `instagram-worker:95`; `_shared/apify-gateway.ts` |
 | 47 | Excluir conta só abre DSAR para admin; usuário não vê a própria trilha | `useAccountDeletion.ts`; `SettingsView.tsx:58,321` |
 | 52 | Filtro de favoritos não existe | `CompaniesView.tsx` |
