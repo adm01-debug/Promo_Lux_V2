@@ -354,10 +354,32 @@ async function processTask(supabase: ReturnType<typeof createClient>, task: Queu
   // Provedor respondeu com sucesso → fecha o circuito.
   await reportSuccess(supabase, CIRCUIT_SERVICE).catch(() => {});
 
-
-  // Sucesso: registra external_id no job vinculado.
+  // Etapa 176 (G18-3): HTTP 200 sem id nao e' sucesso. Antes a tarefa era dada
+  // como concluida com external_id nulo e o job ficava "running" para sempre,
+  // sem nada no provedor para rastrear.
   const data = await res.json().catch(() => ({}));
   const externalId = (data?.id ?? data?.ID ?? null) as string | null;
+  if (!externalId) {
+    if (!useOmkar && await completeWithPlacesFallback(supabase, task, cfg, attempt, startedAt, "resposta_sem_id")) return;
+    const message = `provider_sem_id: ${JSON.stringify(data).slice(0, 500)}`;
+    const result = await supabase.rpc("fail_scrape_task", { _id: task.id, _error: message, _transient: true });
+    const dead = result.data === "dead";
+    await audit(supabase, task, {
+      _phase: dead ? "dead_letter" : "retry",
+      _status: dead ? "dead" : "retrying",
+      _level: "error",
+      _message: "Provedor respondeu sucesso sem id do job",
+      _failure_reason: "provider_sem_id",
+      _error_detail: JSON.stringify(data).slice(0, 1000),
+      _transient: true,
+      _attempt: attempt,
+      _duration_ms: Math.round(performance.now() - startedAt),
+    });
+    log("warn", "task_provider_no_id", { task_id: task.id, attempts: attempt, next: result.data });
+    return;
+  }
+
+  // Sucesso: registra external_id no job vinculado.
   if (task.scrape_job_id) {
     await supabase.from("scrape_jobs")
       .update({ external_id: externalId, status: "running", updated_at: new Date().toISOString() })
