@@ -99,7 +99,7 @@ Deno.serve(async (req) => {
 
   const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-  let body: { company_id?: string; website_url?: string };
+  let body: { company_id?: string; website_url?: string; organization_id?: string };
   try { body = await req.json(); } catch { return json(400, { error: "JSON invalido" }); }
 
   const { company_id, website_url } = body;
@@ -113,7 +113,7 @@ Deno.serve(async (req) => {
     .single();
 
   if (!member) return json(403, { error: "Sem org ativa" });
-  const org_id = member.organization_id;
+  let org_id: string = member.organization_id;
 
   let siteUrl = website_url;
   if (!siteUrl) {
@@ -127,6 +127,33 @@ Deno.serve(async (req) => {
       .single();
     siteUrl = company?.website ?? null;
   }
+
+  // Sem organization_id no corpo, a function assumeva a primeira organizacao
+  // do usuario. Com mais de uma, a empresa consultada podia ser de outra: o
+  // filtro por organizacao acima so vale para a que foi escolhida. Quando o
+  // corpo pede uma organizacao, ela tem que ser dele.
+  if (body.organization_id && body.organization_id !== org_id) {
+    const { data: vinculo } = await adminClient
+      .from("organization_members")
+      .select("organization_id")
+      .eq("user_id", user.id)
+      .eq("organization_id", body.organization_id)
+      .maybeSingle();
+    if (!vinculo) return json(403, { error: "organization_forbidden" });
+    org_id = vinculo.organization_id;
+  }
+
+  // A empresa gravada tem que ser da organizacao escolhida. Com website_url
+  // no corpo, siteUrl nao passa pela leitura escopada acima, entao o
+  // company_id vinha cru do pedido e os sinais eram gravados na empresa
+  // indicada -- inclusive de outra organizacao.
+  const { data: empresaDaOrg } = await adminClient
+    .from("companies")
+    .select("id")
+    .eq("id", company_id)
+    .eq("organization_id", org_id)
+    .maybeSingle();
+  if (!empresaDaOrg) return json(404, { error: "company_not_found" });
 
   if (!siteUrl) return json(400, { error: "URL do site nao encontrada. Informe website_url." });
   siteUrl = normalizeUrl(siteUrl);
