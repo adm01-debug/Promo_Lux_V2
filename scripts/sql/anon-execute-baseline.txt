@@ -30,3 +30,15 @@
 # e a lista ficou vazia: a postura esperada passou a ser "anon nao executa funcao
 # de gatilho em public". Nenhum gatilho usa has_function_privilege, entao nao ha
 # dependencia de permissao que possa quebrar.
+
+
+# MEDICAO 2026-12-04 (correcao da #434): revogar EXECUTE de PUBLIC tambem tira de
+# 'anon' E de 'authenticated', porque os dois herdam de PUBLIC. A #434 fez isso e
+# deixou a rota publica /status e a pesquisa por link respondendo
+# "permission denied" em producao (comprovado com SET ROLE anon). A migration
+# 20261204220000_anon_apenas_rpcs_publicas.sql devolve EXECUTE as 4 RPCs publicas
+# abaixo -- e so elas. Qualquer outro nome aqui e regressao de exposicao.
+get_public_status
+get_public_uptime
+get_survey_by_token
+submit_survey_response

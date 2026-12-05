@@ -10,74 +10,8 @@
 # O guard compara NOME, nao assinatura: funcao com sobrecarga entra aqui se
 # qualquer sobrecarga estiver bloqueada, e e a sobrecarga que importa.
 #
-# Para zerar: GRANT EXECUTE ON FUNCTION public.<nome>(<args>) TO service_role; em
-# migration, e remova a linha aqui.
-#
-# Nota da medicao de 2026-12-04: 49 destas 62 tem EXECUTE para authenticated e
-# sao RPCs legitimas do frontend (o front executa com o login do usuario, nao com
-# a service role) -- o bloqueio de service_role nelas e o desenho esperado, nao
-# um defeito. As outras 13 sao gatilhos/helpers internos, tambem por desenho.
-# O nome "divida" abaixo e historico: nao ha nada a liberar sem decisao de
-# negocio sobre qual papel deve chamar cada uma.
-_dsar_pseudonymize
-_pii_redact_jsonb
-archive_cron_http_results
-audit_log_facets
-cancel_account_deletion
-count_audit_logs
-create_dsar_request
-dismiss_next_best_action
-dismiss_retry_advisory
-dsar_sla_alerts
-dsar_token
-duplicate_email_template
-enforce_incident_public_admin
-enforce_soft_delete_admin_only
-erase_subject_data
-export_audit_logs
-export_subject_data
-fulfill_dsar_request
-get_public_status
-get_public_uptime
-get_survey_by_token
-herda_soft_delete_da_empresa
-ipc_config_unico_ativo
-list_dsar_requests
-list_my_sessions
-list_next_best_actions
-list_pii_rules
-lixeira_excluir_definitivo
-lixeira_exige_admin
-lixeira_listar
-lixeira_restaurar
-lixeira_tabela_permitida
-log_audit_event_safe
-mark_email_template_used
-my_account_deletion_request
-nba_recommend
-pii_active_rules
-pii_apply_category
-pii_hash
-pii_redact_jsonb
-pii_redact_text
-pii_regex
-pii_scan
-prevent_workflow_run_events_update
-propaga_soft_delete_stakeholders
-read_audit_logs_safe
-refresh_next_best_actions
-request_account_deletion
-require_lost_reason_on_loss
-revoke_my_session
-revoke_other_sessions
-seed_default_lost_reasons
-seed_role_permissions
-set_deal_closed_at
-set_deal_closed_at_insert
-set_org_credit_budget
-set_pii_rule
-set_places_api_new_flag
-set_require_admin_mfa_flag
-submit_survey_response
-touch_last_known_ip
-validate_deal_stage_transition
+# Estado em 2026-12-04: lista VAZIA. A migration 20261204220000_anon_apenas_rpcs_publicas
+# devolveu EXECUTE a service_role em toda funcao public, entao nao ha mais divida
+# (medido: 0 funcoes public sem has_function_privilege('service_role', oid, 'EXECUTE')).
+# A baseline continua existindo para que uma divida nova apareca como erro e possa
+# ser declarada aqui com consciencia.
