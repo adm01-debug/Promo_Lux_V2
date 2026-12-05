@@ -59,4 +59,7 @@ _nenhum_
 
 ## Grants
 
-_nenhum_
+| role | privilégios |
+|---|---|
+| ci_guards_ro | SELECT |
+| service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -1,13 +1,8 @@
 {
   "carried": [],
   "entrada": "README.md",
-  "erros": [
-    {
-      "error": "canceling statement due to statement timeout",
-      "section": "grants"
-    }
-  ],
-  "gerado_em": "2026-12-05T10:41:23Z",
+  "erros": [],
+  "gerado_em": "2026-12-05T14:29:50Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }

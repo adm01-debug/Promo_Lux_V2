@@ -95,4 +95,7 @@ _nenhum_
 
 ## Grants
 
-_nenhum_
+| role | privilégios |
+|---|---|
+| authenticated | INSERT, SELECT, UPDATE |
+| ci_guards_ro | SELECT |

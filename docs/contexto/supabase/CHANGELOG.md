@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 14:29 UTC
+
+- Snapshot inicial.
+
+
 ## 2026-12-05 02:07 UTC
 
 - **colunas** adicionado (1): `public.organization_members.last_known_ip`

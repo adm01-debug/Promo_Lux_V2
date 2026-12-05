@@ -53,4 +53,7 @@ _nenhum_
 
 ## Grants
 
-_nenhum_
+| role | privilégios |
+|---|---|
+| ci_guards_ro | SELECT |
+| service_role | SELECT |
