@@ -21,6 +21,7 @@
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -383,6 +384,16 @@ async function processReport(
   const recipients = (r.recipients ?? []).filter((e) => typeof e === "string" && e.includes("@")).slice(0, MAX_RECIPIENTS);
   if (!recipients.length) {
     return { id: r.id, status: "skipped", detail: "Nenhum destinatario valido" };
+  }
+
+  // Item 54: o dono do relatorio pode ter desligado o aviso em Configuracoes.
+  // Sem esta checagem a tela prometia um controle que o envio ignorava.
+  const tipoDoRelatorio = r.frequency === "weekly" ? "weekly_report" : "email";
+  const autorizados = await filtrarPorPreferencia(admin, [r.user_id], tipoDoRelatorio, (erro) =>
+    console.warn("preferencia_do_relatorio_indisponivel", erro.message),
+  );
+  if (autorizados.length === 0) {
+    return { id: r.id, status: "skipped", detail: "Preferencia de notificacao desligada pelo dono" };
   }
 
   // Reserva o periodo antes de enviar: o unique index impede dupla reserva.
