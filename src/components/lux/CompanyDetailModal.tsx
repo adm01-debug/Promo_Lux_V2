@@ -7,6 +7,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
 import { getScoreTextClass, getScoreBgClass } from "@/components/lux/company-filters-utils";
+import { LuxImage } from "@/components/lux/LuxImage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -224,6 +225,15 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
     }
   };
 
+  // `new URL()` lança com string vazia e derrubava o modal inteiro.
+  const logoHost = (() => {
+    try {
+      return new URL(company.website || "").hostname || null;
+    } catch {
+      return null;
+    }
+  })();
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl bg-card border-border/50 p-0 gap-0 max-h-[90vh] flex flex-col">
@@ -233,15 +243,16 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
           <DialogHeader>
             <div className="flex items-start gap-4">
               <div className="h-14 w-14 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0 overflow-hidden">
-                {company.linkedin_url && (
-                  <img 
-                    src={`https://logo.clearbit.com/${new URL(company.website || "").hostname}`} 
-                    onError={(e) => { (e.target as HTMLImageElement).src = ""; }}
+                {logoHost ? (
+                  <LuxImage
+                    src={`https://logo.clearbit.com/${logoHost}`}
+                    alt={company.name ? `Logo de ${company.name}` : ""}
                     className="h-full w-full object-cover"
-                    alt=""
+                    fallbackIcon={<Building2 className="h-7 w-7 text-primary" />}
                   />
+                ) : (
+                  <Building2 className="h-7 w-7 text-primary" />
                 )}
-                <Building2 className="h-7 w-7 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
                 <DialogTitle className="text-xl font-bold text-foreground">{company.name}</DialogTitle>
