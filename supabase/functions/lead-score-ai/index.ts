@@ -11,6 +11,7 @@
 // Atualiza lead_scores com o resultado (upsert).
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -84,11 +85,10 @@ Deno.serve(async (req) => {
   if (!stakeholder_id) return json(400, { error: "stakeholder_id obrigatorio" });
 
   // Busca stakeholder + dados de contexto em paralelo
-  const [shRes, intentsRes, dealsRes] = await Promise.all([
+  const [shRes, intentsRes] = await Promise.all([
     adminClient.from("stakeholders").select("*").eq("id", stakeholder_id).eq("organization_id", member.organization_id).maybeSingle(),
     // intent_signals liga-se a organizacao e a empresa, nunca ao stakeholder.
     adminClient.from("intent_signals").select("type, signal, strength, details, created_at").eq("organization_id", member.organization_id).gte("created_at", new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()).order("created_at", { ascending: false }).limit(10),
-    adminClient.from("deals").select("title, stage_id, value, updated_at").eq("organization_id", member.organization_id).is("deleted_at", null).limit(5),
   ]);
 
   if (!shRes.data) return json(404, { error: "Stakeholder nao encontrado" });
@@ -137,7 +137,7 @@ Deno.serve(async (req) => {
   // Chama LLM
   let result: { score: number; tier: string; reasoning: string; signals: Record<string, number> };
   try {
-    const llmResp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const llmResp = await fetchComPrazo("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
