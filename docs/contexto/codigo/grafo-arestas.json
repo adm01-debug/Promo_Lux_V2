@@ -2908,6 +2908,9 @@
   "supabase/functions/sla-auto-tune/index.ts": [
    "supabase/functions/_shared/cron-auth.ts"
   ],
+  "supabase/functions/technographics-detect/index.ts": [
+   "supabase/functions/_shared/ssrf-guard.ts"
+  ],
   "supabase/functions/track-click/index.ts": [
    "supabase/functions/_shared/tracking-signature.ts"
   ],

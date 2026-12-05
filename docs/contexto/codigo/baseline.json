@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "46d29a1018a0f9ad3c5126d03eeeb74b9087be98",
+  "commit": "fc862ec9a10e5a9caade5a408559f58c65975205",
   "branch": "main",
-  "data_commit": "2026-12-05T12:30:06-03:00",
+  "data_commit": "2026-12-05T12:52:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "fc862ec",
+    "data": "2026-12-05",
+    "assunto": "fix(technographics): impede SSRF ao buscar o site da empresa (#452)"
+   },
    {
     "sha": "46d29a1",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "1b8adb2",
     "data": "2026-12-04",
     "assunto": "docs(lgpd): retencao de auditoria confirmada em producao em vez de nao verificada (#428)"
-   },
-   {
-    "sha": "db547a8",
-    "data": "2026-12-04",
-    "assunto": "docs(lgpd): segundo fator de administrador ligado em producao (#427)"
    }
   ],
-  "arquivos_mudados_7d": 483,
+  "arquivos_mudados_7d": 484,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -188,11 +188,11 @@
     "mudancas": 15
    },
    {
-    "pasta": ".github/workflows/ci.yml",
+    "pasta": ".github/workflows/db-migrations.yml",
     "mudancas": 13
    },
    {
-    "pasta": ".github/workflows/db-migrations.yml",
+    "pasta": "docs/GAPS-ENTERPRISE.md",
     "mudancas": 13
    }
   ],
@@ -222,10 +222,6 @@
     "mudancas": 16
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
     "arquivo": ".github/workflows/db-migrations.yml",
     "mudancas": 13
    },
@@ -236,6 +232,10 @@
    {
     "arquivo": "supabase/functions/public-api/index.ts",
     "mudancas": 13
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1418,
   "arquivos_codigo": 843,
-  "linhas_codigo": 144115,
+  "linhas_codigo": 144145,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -604,7 +604,7 @@
   },
   "supabase/functions": {
    "arquivos": 179,
-   "linhas": 31522
+   "linhas": 31552
   },
   "tailwind.config.ts": {
    "arquivos": 1,

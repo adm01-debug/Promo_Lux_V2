@@ -4,19 +4,19 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "46d29a1018a0f9ad3c5126d03eeeb74b9087be98",
+ "commit_do_grafo": "fc862ec9a10e5a9caade5a408559f58c65975205",
  "grafo_atual": true,
  "nos": 9129,
- "arestas": 19588,
- "comunidades_total": 837,
+ "arestas": 19590,
+ "comunidades_total": 836,
  "relacoes": {
   "calls": 2508,
   "cites": 15,
   "contains": 6825,
   "defines": 19,
   "dynamic_import": 69,
-  "imports": 4202,
-  "imports_from": 3836,
+  "imports": 4203,
+  "imports_from": 3837,
   "indexes": 399,
   "indirect_call": 154,
   "inherits": 11,
@@ -28,7 +28,7 @@
   "triggers": 126
  },
  "origem": {
-  "EXTRACTED": 18646,
+  "EXTRACTED": 18648,
   "INFERRED": 942
  },
  "comunidades": [
@@ -250,7 +250,7 @@
     "docs/qa/05-PROGRESSO.md",
     "supabase/functions/_shared/__tests__/cron-auth.test.ts",
     "supabase/functions/_shared/cron-auth.ts",
-    "supabase/functions/auth-rate-limit/index.ts",
+    "supabase/functions/admin-list-companies/index.ts",
     "supabase/functions/circuit-breaker-alerts/index.ts",
     "supabase/functions/dlq-alerts/index.ts",
     "supabase/functions/health/index.ts"
@@ -557,6 +557,23 @@
   },
   {
    "id": 35,
+   "nome": "gmaps-proxy/index.ts",
+   "nos": 46,
+   "callables": 25,
+   "arquivos": 10,
+   "exemplos_arquivos": [
+    "docs/qa/04-PLANO.md",
+    "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts",
+    "supabase/functions/_shared/__tests__/places-fallback.test.ts",
+    "supabase/functions/_shared/gmaps-mapper.ts",
+    "supabase/functions/_shared/org-membership.ts",
+    "supabase/functions/_shared/places-fallback.ts",
+    "supabase/functions/_shared/schemas.ts",
+    "supabase/functions/_shared/scrape-results-save.ts"
+   ]
+  },
+  {
+   "id": 36,
    "nome": "oracle-enrich-contact/index.ts",
    "nos": 46,
    "callables": 34,
@@ -573,7 +590,7 @@
    ]
   },
   {
-   "id": 36,
+   "id": 37,
    "nome": "automation.mjs",
    "nos": 46,
    "callables": 35,
@@ -582,23 +599,6 @@
     "scripts/automation.mjs",
     "scripts/automation.unit.mjs",
     "scripts/maintenance/README.md"
-   ]
-  },
-  {
-   "id": 37,
-   "nome": "scrape-queue-worker/index.ts",
-   "nos": 44,
-   "callables": 29,
-   "arquivos": 10,
-   "exemplos_arquivos": [
-    "docs/qa/03-ACHADOS.md",
-    "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts",
-    "supabase/functions/_shared/__tests__/places-fallback.test.ts",
-    "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
-    "supabase/functions/_shared/companies-upsert.ts",
-    "supabase/functions/_shared/gmaps-mapper.ts",
-    "supabase/functions/_shared/omkar-gmaps-config.ts",
-    "supabase/functions/_shared/places-fallback.ts"
    ]
   },
   {
@@ -651,6 +651,23 @@
   },
   {
    "id": 41,
+   "nome": "web-scrape-worker/index.ts",
+   "nos": 42,
+   "callables": 30,
+   "arquivos": 12,
+   "exemplos_arquivos": [
+    "docs/qa/03-ACHADOS.md",
+    "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
+    "supabase/functions/_shared/__tests__/chaos.stress.test.ts",
+    "supabase/functions/_shared/__tests__/chaos.test.ts",
+    "supabase/functions/_shared/__tests__/web-scrape.test.ts",
+    "supabase/functions/_shared/circuit-breaker.ts",
+    "supabase/functions/_shared/web-scrape/chaos.ts",
+    "supabase/functions/_shared/web-scrape/heuristics.ts"
+   ]
+  },
+  {
+   "id": 42,
    "nome": "useOracleV2.ts",
    "nos": 41,
    "callables": 23,
@@ -666,7 +683,7 @@
    ]
   },
   {
-   "id": 42,
+   "id": 43,
    "nome": "ONDA 2 — Fluxos principais quebrados (047–092)",
    "nos": 41,
    "callables": 0,
@@ -676,7 +693,7 @@
    ]
   },
   {
-   "id": 43,
+   "id": 44,
    "nome": "cors.ts",
    "nos": 41,
    "callables": 17,
@@ -693,35 +710,19 @@
    ]
   },
   {
-   "id": 44,
-   "nome": "web-scrape-worker/index.ts",
-   "nos": 41,
-   "callables": 30,
-   "arquivos": 11,
-   "exemplos_arquivos": [
-    "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
-    "supabase/functions/_shared/__tests__/chaos.stress.test.ts",
-    "supabase/functions/_shared/__tests__/chaos.test.ts",
-    "supabase/functions/_shared/__tests__/web-scrape.test.ts",
-    "supabase/functions/_shared/circuit-breaker.ts",
-    "supabase/functions/_shared/web-scrape/chaos.ts",
-    "supabase/functions/_shared/web-scrape/heuristics.ts",
-    "supabase/functions/_shared/web-scrape/html-to-markdown.ts"
-   ]
-  },
-  {
    "id": 45,
-   "nome": "workflow-engine/index.ts",
+   "nome": "deliverability-check/index.ts",
    "nos": 41,
-   "callables": 24,
-   "arquivos": 6,
+   "callables": 20,
+   "arquivos": 7,
    "exemplos_arquivos": [
-    "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
-    "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
-    "supabase/functions/_shared/companies-upsert.ts",
-    "supabase/functions/_shared/erro-resposta.ts",
-    "supabase/functions/purge-soft-deleted/index.ts",
-    "supabase/functions/workflow-engine/index.ts"
+    "supabase/functions/_shared/__tests__/dns-guard.test.ts",
+    "supabase/functions/_shared/__tests__/ssrf-guard.test.ts",
+    "supabase/functions/_shared/dns-guard.ts",
+    "supabase/functions/_shared/ssrf-guard.ts",
+    "supabase/functions/deliverability-check/index.ts",
+    "supabase/functions/email-verify/index.ts",
+    "supabase/functions/technographics-detect/index.ts"
    ]
   },
   {
@@ -767,6 +768,38 @@
   },
   {
    "id": 49,
+   "nome": "ref_https",
+   "nos": 38,
+   "callables": 15,
+   "arquivos": 9,
+   "exemplos_arquivos": [
+    "supabase/functions/auth-rate-limit/index.ts",
+    "supabase/functions/conversation-intel/index.ts",
+    "supabase/functions/email-oauth-connect/index.ts",
+    "supabase/functions/email-oauth-disconnect/index.ts",
+    "supabase/functions/error-report/index.ts",
+    "supabase/functions/lead-score-ai/index.ts",
+    "supabase/functions/lusha-cookie-health/index.ts",
+    "supabase/functions/oracle-cookies-preflight/index.ts"
+   ]
+  },
+  {
+   "id": 50,
+   "nome": "scrape-queue-worker/index.ts",
+   "nos": 38,
+   "callables": 26,
+   "arquivos": 6,
+   "exemplos_arquivos": [
+    "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
+    "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
+    "supabase/functions/_shared/companies-upsert.ts",
+    "supabase/functions/_shared/omkar-gmaps-config.ts",
+    "supabase/functions/_shared/scrape-results-save.ts",
+    "supabase/functions/scrape-queue-worker/index.ts"
+   ]
+  },
+  {
+   "id": 51,
    "nome": "ONDA 4 — Funcionalidades incompletas (143–180)",
    "nos": 36,
    "callables": 0,
@@ -776,7 +809,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 52,
    "nome": "oracle-push-bitrix/index.ts",
    "nos": 36,
    "callables": 23,
@@ -789,7 +822,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 53,
    "nome": ".metadata",
    "nos": 36,
    "callables": 35,
@@ -799,7 +832,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 54,
    "nome": "Login.tsx",
    "nos": 35,
    "callables": 17,
@@ -816,7 +849,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 55,
    "nome": "Prospecção / CRM",
    "nos": 35,
    "callables": 0,
@@ -826,24 +859,7 @@
    ]
   },
   {
-   "id": 54,
-   "nome": "ref_https",
-   "nos": 35,
-   "callables": 13,
-   "arquivos": 9,
-   "exemplos_arquivos": [
-    "supabase/functions/admin-list-companies/index.ts",
-    "supabase/functions/conversation-intel/index.ts",
-    "supabase/functions/email-oauth-connect/index.ts",
-    "supabase/functions/email-oauth-disconnect/index.ts",
-    "supabase/functions/error-report/index.ts",
-    "supabase/functions/lead-score-ai/index.ts",
-    "supabase/functions/lusha-cookie-health/index.ts",
-    "supabase/functions/system-recovery-status/index.ts"
-   ]
-  },
-  {
-   "id": 55,
+   "id": 56,
    "nome": "org-function-rate-limit.ts",
    "nos": 35,
    "callables": 22,
@@ -856,21 +872,6 @@
     "supabase/functions/ai-agent/index.ts",
     "supabase/functions/web-scrape-enqueue/index.ts",
     "supabase/functions/web-scrape-extract/index.ts"
-   ]
-  },
-  {
-   "id": 56,
-   "nome": "deliverability-check/index.ts",
-   "nos": 34,
-   "callables": 16,
-   "arquivos": 6,
-   "exemplos_arquivos": [
-    "supabase/functions/_shared/__tests__/dns-guard.test.ts",
-    "supabase/functions/_shared/__tests__/ssrf-guard.test.ts",
-    "supabase/functions/_shared/dns-guard.ts",
-    "supabase/functions/_shared/ssrf-guard.ts",
-    "supabase/functions/deliverability-check/index.ts",
-    "supabase/functions/email-verify/index.ts"
    ]
   },
   {
@@ -1071,6 +1072,18 @@
   },
   {
    "id": 71,
+   "nome": "workflow-engine/index.ts",
+   "nos": 29,
+   "callables": 17,
+   "arquivos": 3,
+   "exemplos_arquivos": [
+    "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
+    "supabase/functions/_shared/companies-upsert.ts",
+    "supabase/functions/workflow-engine/index.ts"
+   ]
+  },
+  {
+   "id": 72,
    "nome": "20260404121540_8d61fd97-fcb0-424b-852c-ddb647e09dc2.sql",
    "nos": 29,
    "callables": 0,
@@ -1080,7 +1093,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 73,
    "nome": "useOrganizations.ts",
    "nos": 28,
    "callables": 21,
@@ -1096,7 +1109,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 74,
    "nome": "Fase 1 — 22 Dimensões (nota + evidências + gaps + ações)",
    "nos": 28,
    "callables": 0,
@@ -1106,7 +1119,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 75,
    "nome": "tracking-signature.ts",
    "nos": 28,
    "callables": 13,
@@ -1122,7 +1135,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 76,
    "nome": "aggregations.ts",
    "nos": 28,
    "callables": 25,
@@ -1134,7 +1147,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 77,
    "nome": "setActiveOrgId",
    "nos": 28,
    "callables": 12,
@@ -1150,7 +1163,7 @@
    ]
   },
   {
-   "id": 77,
+   "id": 78,
    "nome": "20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql",
    "nos": 28,
    "callables": 0,
@@ -1160,7 +1173,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 79,
    "nome": "NextBestActionPanel.tsx",
    "nos": 27,
    "callables": 10,
@@ -1169,18 +1182,6 @@
     "docs/GAPS-ENTERPRISE.md",
     "src/components/lux/settings/NextBestActionPanel.tsx",
     "src/hooks/useNextBestActions.ts"
-   ]
-  },
-  {
-   "id": 79,
-   "nome": "auth",
-   "nos": 27,
-   "callables": 0,
-   "arquivos": 3,
-   "exemplos_arquivos": [
-    ".lovable/mcp/manifest.json",
-    "supabase/migrations/20260513140150_d44106d4-96e5-428a-912a-640f138f2e57.sql",
-    "supabase/migrations/20260513165326_4ad435d8-1535-46a2-84a3-f3113621bbe1.sql"
    ]
   }
  ],
@@ -2850,10 +2851,10 @@
   "supabase/functions/_shared/__tests__/cors.test.ts": "cors.ts",
   "supabase/functions/_shared/__tests__/cron-auth.test.ts": "isCronAuthorized",
   "supabase/functions/_shared/__tests__/dns-guard.test.ts": "deliverability-check/index.ts",
-  "supabase/functions/_shared/__tests__/erro-resposta.test.ts": "workflow-engine/index.ts",
+  "supabase/functions/_shared/__tests__/erro-resposta.test.ts": "erro-resposta.ts",
   "supabase/functions/_shared/__tests__/fetch-timeout.test.ts": "fetchComPrazo",
   "supabase/functions/_shared/__tests__/forma-resposta.test.ts": "apify-gateway.ts",
-  "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts": "scrape-queue-worker/index.ts",
+  "supabase/functions/_shared/__tests__/gmaps-mapper.test.ts": "gmaps-proxy/index.ts",
   "supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts": "hiker-client.ts",
   "supabase/functions/_shared/__tests__/hiker-normalize-extra.test.ts": "hiker-client.ts",
   "supabase/functions/_shared/__tests__/hiker-normalize.test.ts": "hiker-client.ts",
@@ -2864,11 +2865,11 @@
   "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts": "lista-destinatarios.ts",
   "supabase/functions/_shared/__tests__/lusha-client.test.ts": "lusha-client.ts",
   "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts": "lusha-reveal/index.ts",
-  "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts": "omkar-gmaps-config.ts",
+  "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts": "scrape-queue-worker/index.ts",
   "supabase/functions/_shared/__tests__/org-credit-budget.test.ts": "org-credit-budget.ts",
   "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts": "org-function-rate-limit.ts",
   "supabase/functions/_shared/__tests__/phone-br.test.ts": "oracle-enrich-contact/index.ts",
-  "supabase/functions/_shared/__tests__/places-fallback.test.ts": "scrape-queue-worker/index.ts",
+  "supabase/functions/_shared/__tests__/places-fallback.test.ts": "gmaps-proxy/index.ts",
   "supabase/functions/_shared/__tests__/qa-run-key.test.ts": "qa-ingest-run/index.ts",
   "supabase/functions/_shared/__tests__/scim-core.test.ts": "scim/index.ts",
   "supabase/functions/_shared/__tests__/scrape-results-save.test.ts": "scrape-queue-worker/index.ts",
@@ -2902,10 +2903,10 @@
   "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": "normalizarCriterios.ts",
   "supabase/functions/_shared/domain/ipc/scoring.ts": "normalizarCriterios.ts",
   "supabase/functions/_shared/domain/scrape-job-machine.ts": "scrape-job-machine.ts",
-  "supabase/functions/_shared/erro-resposta.ts": "workflow-engine/index.ts",
+  "supabase/functions/_shared/erro-resposta.ts": "erro-resposta.ts",
   "supabase/functions/_shared/fetch-timeout.ts": "fetchComPrazo",
   "supabase/functions/_shared/forma-resposta.ts": "apify-gateway.ts",
-  "supabase/functions/_shared/gmaps-mapper.ts": "scrape-queue-worker/index.ts",
+  "supabase/functions/_shared/gmaps-mapper.ts": "gmaps-proxy/index.ts",
   "supabase/functions/_shared/hiker-client.ts": "hiker-client.ts",
   "supabase/functions/_shared/instagram-config-hash.ts": "instagram-enqueue/index.ts",
   "supabase/functions/_shared/lead-identity.ts": "lead-identity.ts",
@@ -2915,13 +2916,13 @@
   "supabase/functions/_shared/lusha-client.ts": "lusha-client.ts",
   "supabase/functions/_shared/lusha-credit-log.ts": "lusha-reveal/index.ts",
   "supabase/functions/_shared/lusha-departments.ts": "lusha-departments.ts",
-  "supabase/functions/_shared/omkar-gmaps-config.ts": "omkar-gmaps-config.ts",
+  "supabase/functions/_shared/omkar-gmaps-config.ts": "scrape-queue-worker/index.ts",
   "supabase/functions/_shared/oracle-logger.ts": "oracle-logger.ts",
   "supabase/functions/_shared/org-credit-budget.ts": "org-credit-budget.ts",
   "supabase/functions/_shared/org-function-rate-limit.ts": "org-function-rate-limit.ts",
   "supabase/functions/_shared/org-membership.ts": "Regras de domínio que o código não deixa óbvio — referência para agentes",
   "supabase/functions/_shared/phone-br.ts": "oracle-enrich-contact/index.ts",
-  "supabase/functions/_shared/places-fallback.ts": "scrape-queue-worker/index.ts",
+  "supabase/functions/_shared/places-fallback.ts": "gmaps-proxy/index.ts",
   "supabase/functions/_shared/qa-run-key.ts": "qa-ingest-run/index.ts",
   "supabase/functions/_shared/retry-classification.ts": "webhook-dispatcher/index.ts",
   "supabase/functions/_shared/rlsTableRegistry.ts": "rls-tests/index.ts",
@@ -2941,9 +2942,9 @@
   "supabase/functions/_shared/web-scrape/robots.ts": "web-scrape-worker/index.ts",
   "supabase/functions/_shared/webhook-backoff.ts": "webhook-dispatcher/index.ts",
   "supabase/functions/_shared/workflow-phases.ts": "Backlog verificado — Promo_Lux_V2",
-  "supabase/functions/admin-list-companies/index.ts": "ref_https",
+  "supabase/functions/admin-list-companies/index.ts": "isCronAuthorized",
   "supabase/functions/ai-agent/index.ts": "org-function-rate-limit.ts",
-  "supabase/functions/auth-rate-limit/index.ts": "isCronAuthorized",
+  "supabase/functions/auth-rate-limit/index.ts": "ref_https",
   "supabase/functions/campaign-dispatch/index.ts": "campaign-dispatch/index.ts",
   "supabase/functions/campaign-enqueue-recipients/index.ts": "lista-destinatarios.ts",
   "supabase/functions/circuit-breaker-alerts/index.ts": "isCronAuthorized",
@@ -2965,7 +2966,7 @@
   "supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts": "vitest",
   "supabase/functions/gmaps-proxy/__tests__/nao-importa-jobs-alheios.test.ts": "vitest",
   "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts": "vitest",
-  "supabase/functions/gmaps-proxy/index.ts": "web-scrape-worker/index.ts",
+  "supabase/functions/gmaps-proxy/index.ts": "gmaps-proxy/index.ts",
   "supabase/functions/health/index.ts": "isCronAuthorized",
   "supabase/functions/hubspot-sync/index.ts": "isCronAuthorized",
   "supabase/functions/instagram-connection-status/index.ts": "cors.ts",
@@ -2980,7 +2981,7 @@
   "supabase/functions/lusha-search/index.ts": "lusha-search/index.ts",
   "supabase/functions/mcp-query/index.ts": "isCronAuthorized",
   "supabase/functions/mcp/index.ts": "cors.ts",
-  "supabase/functions/oracle-cookies-preflight/index.ts": "oracle-cookies-preflight/index.ts",
+  "supabase/functions/oracle-cookies-preflight/index.ts": "ref_https",
   "supabase/functions/oracle-enrich-contact/index.ts": "oracle-enrich-contact/index.ts",
   "supabase/functions/oracle-push-bitrix/index.ts": "oracle-push-bitrix/index.ts",
   "supabase/functions/oracle-search-decisors/index.ts": "oracle-search-decisors/index.ts",
@@ -2991,7 +2992,7 @@
   "supabase/functions/prune-job-exports/regras.ts": "prune-job-exports/index.ts",
   "supabase/functions/public-api/__tests__/idempotencia.test.ts": "vitest",
   "supabase/functions/public-api/index.ts": "public-api/index.ts",
-  "supabase/functions/purge-soft-deleted/index.ts": "workflow-engine/index.ts",
+  "supabase/functions/purge-soft-deleted/index.ts": "erro-resposta.ts",
   "supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts": "vitest",
   "supabase/functions/qa-ingest-run/index.ts": "qa-ingest-run/index.ts",
   "supabase/functions/reaper-alerts/index.ts": "isCronAuthorized",
@@ -3006,7 +3007,7 @@
   "supabase/functions/sla-alerts/index.ts": "isCronAuthorized",
   "supabase/functions/sla-auto-tune/index.ts": "isCronAuthorized",
   "supabase/functions/system-recovery-status/index.ts": "ref_https",
-  "supabase/functions/technographics-detect/index.ts": "ref_https",
+  "supabase/functions/technographics-detect/index.ts": "deliverability-check/index.ts",
   "supabase/functions/track-click/index.ts": "tracking-signature.ts",
   "supabase/functions/track-open/index.ts": "tracking-signature.ts",
   "supabase/functions/vault-cookie-health/index.ts": "vault-cookie-health/index.ts",

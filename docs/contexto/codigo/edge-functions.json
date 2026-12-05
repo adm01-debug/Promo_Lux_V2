@@ -2182,7 +2182,7 @@
    "nome": "technographics-detect",
    "entrada": "supabase/functions/technographics-detect/index.ts",
    "arquivos": 1,
-   "linhas": 182,
+   "linhas": 212,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2201,7 +2201,9 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
-   "usa_shared": [],
+   "usa_shared": [
+    "ssrf-guard.ts"
+   ],
    "chamada_pelo_front": [
     "src/components/lux/IntentSignalsView.tsx"
    ],
