@@ -43,6 +43,7 @@ import { getTraceparent, createTraceparent, parseTraceparent } from "../_shared/
 import { parseCsv, type RawGmapsRow } from "../_shared/gmaps-mapper.ts";
 import { fetchPlacesResults } from "../_shared/places-fallback.ts";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
+import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 import {
   loadIpcCriteria,
   saveScrapeResults,
@@ -721,7 +722,18 @@ serve(async (req) => {
         .eq("id", job_id)
         .eq("user_id", userId);
 
-      if (companiesCreated > 0) {
+      // Item 54: quem desligou "Raspagens concluidas" (`scrape_notifs`) nao
+      // recebe mais este aviso.
+      const [destinoRaspagem] = companiesCreated > 0
+        ? await filtrarPorPreferencia(
+          supabase,
+          [userId],
+          "scrape",
+          (erro) => log.warn("notification_pref_lookup_failed", { error: erro.message }),
+        )
+        : [];
+
+      if (destinoRaspagem) {
         await supabase.from("notifications").insert({
           user_id: userId,
           organization_id: job.organization_id,
