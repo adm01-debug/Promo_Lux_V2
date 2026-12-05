@@ -1,6 +1,8 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
+import type { Mock } from "vitest";
 import { renderHook } from "@testing-library/react";
 import { useKeyboardShortcuts } from "../useKeyboardShortcuts";
+import type { View } from "@/hooks/useNavigationHistory";
 
 function dispara(init: KeyboardEventInit) {
   const ev = new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init });
@@ -9,8 +11,8 @@ function dispara(init: KeyboardEventInit) {
 }
 
 describe("useKeyboardShortcuts — layout do teclado", () => {
-  let onNavigate: ReturnType<typeof vi.fn>;
-  let onToggleSidebar: ReturnType<typeof vi.fn>;
+  let onNavigate: Mock<(view: View) => void>;
+  let onToggleSidebar: Mock<() => void>;
 
   beforeEach(() => {
     onNavigate = vi.fn();
