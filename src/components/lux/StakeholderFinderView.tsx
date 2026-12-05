@@ -16,6 +16,7 @@ import { AnimatePresence } from "framer-motion";
 import { StakeholderCard } from "./stakeholders/StakeholderCard";
 import { StakeholderListRow } from "./stakeholders/StakeholderListRow";
 import { useLeadScores } from "@/hooks/useLeadScores";
+import { StakeholderEditDialog, type StakeholderEditavel } from "./stakeholders/StakeholderEditDialog";
 
 /**
  * Só os campos que esta tela exibe. `raw_data` (bloco JSON do provedor),
@@ -188,6 +189,8 @@ export const StakeholderFinderView = () => {
   const [search, setSearch] = useState("");
   const [selectedDepts, setSelectedDepts] = useState<Set<string>>(new Set());
   const [selectedSeniority, setSelectedSeniority] = useState<Set<string>>(new Set());
+  const [emEdicao, setEmEdicao] = useState<StakeholderEditavel | null>(null);
+  const [edicaoAberta, setEdicaoAberta] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -224,6 +227,25 @@ export const StakeholderFinderView = () => {
     },
     onError: (err: Error) => toast({ title: "Erro no score IA", description: err.message, variant: "destructive" }),
   });
+
+  const abrirEdicao = async (s: Stakeholder) => {
+    if (isDemoMode) {
+      setEmEdicao({ ...s, phone: null, notes: null });
+      setEdicaoAberta(true);
+      return;
+    }
+    const { data, error } = await db
+      .from("stakeholders")
+      .select("id, full_name, role, department, email, phone, linkedin_url, tags, notes")
+      .eq("id", s.id)
+      .maybeSingle();
+    if (error) {
+      toast({ title: "Erro ao abrir stakeholder", description: error.message, variant: "destructive" });
+      return;
+    }
+    setEmEdicao((data as StakeholderEditavel | null) ?? { ...s, phone: null, notes: null });
+    setEdicaoAberta(true);
+  };
 
   const inicio = (currentPage - 1) * ITENS_POR_PAGINA;
 
@@ -431,6 +453,7 @@ export const StakeholderFinderView = () => {
                     onToggleExpand={() => setExpandedId(expandedId === s.id ? null : s.id)}
                     onCopyEmail={copyEmail}
                     leadScore={leadScoreById.get(s.id)}
+                    onEdit={abrirEdicao}
                   />
                 ))}
               </AnimatePresence>
@@ -450,7 +473,7 @@ export const StakeholderFinderView = () => {
                 </thead>
                 <tbody className="divide-y divide-border/20">
                   {filtered.map((s, i) => (
-                    <StakeholderListRow key={s.id} stakeholder={s} index={i} copiedEmail={copiedEmail} onCopyEmail={copyEmail} />
+                    <StakeholderListRow key={s.id} stakeholder={s} index={i} copiedEmail={copiedEmail} onCopyEmail={copyEmail} onEdit={abrirEdicao} />
                   ))}
                 </tbody>
               </table>
@@ -487,6 +510,12 @@ export const StakeholderFinderView = () => {
           )}
         </div>
       </div>
+
+      <StakeholderEditDialog
+        stakeholder={emEdicao}
+        open={edicaoAberta}
+        onOpenChange={(aberto) => { setEdicaoAberta(aberto); if (!aberto) setEmEdicao(null); }}
+      />
     </div>
   );
 };

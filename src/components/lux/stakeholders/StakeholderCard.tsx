@@ -1,4 +1,4 @@
-import { Mail, ExternalLink, Star, Check } from "lucide-react";
+import { Mail, ExternalLink, Star, Check, Pencil } from "lucide-react";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
@@ -32,6 +32,8 @@ interface StakeholderCardProps {
   onCopyEmail: (email: string) => void;
   /** Score calculado (cargo + canais + engajamento) — distinto do confidence_score de origem. */
   leadScore?: LeadScore;
+  /** Abre a edição de contato/tags/anotações. Sem ele o botão não aparece. */
+  onEdit?: (stakeholder: Stakeholder) => void;
 }
 
 const TIER_BADGE: Record<LeadScore["tier"], { icon: React.ElementType; label: string; className: string }> = {
@@ -40,7 +42,7 @@ const TIER_BADGE: Record<LeadScore["tier"], { icon: React.ElementType; label: st
   cold: { icon: Snowflake, label: "Frio", className: "bg-secondary/60 text-muted-foreground border-border/50" },
 };
 
-export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail, onToggleExpand, onCopyEmail, leadScore }: StakeholderCardProps) => {
+export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail, onToggleExpand, onCopyEmail, leadScore, onEdit }: StakeholderCardProps) => {
   const sen = getSeniority(s.seniority);
   const score = s.confidence_score || 0;
   const tier = leadScore ? TIER_BADGE[leadScore.tier] : null;
@@ -96,7 +98,18 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
           </div>
         </div>
 
-        <div className="flex-shrink-0 text-center">
+        <div className="flex-shrink-0 flex flex-col items-center gap-1">
+          {onEdit && (
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); onEdit(s); }}
+              className="h-6 w-6 rounded-md flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+              aria-label={`Editar ${s.full_name}`}
+              title="Editar contato"
+            >
+              <Pencil className="h-3 w-3" />
+            </button>
+          )}
           <div className={`h-10 w-10 rounded-full border-2 flex items-center justify-center font-mono text-xs font-bold ${
             score >= 85 ? "border-emerald-500/50 text-emerald-400" :
             score >= 70 ? "border-primary/50 text-primary" :
