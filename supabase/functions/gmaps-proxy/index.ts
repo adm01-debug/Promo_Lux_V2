@@ -97,7 +97,7 @@ function createLogger(requestId: string, traceId?: string) {
   };
   return {
     info: (msg: string, data?: Record<string, unknown>) =>
-      console.log(
+      console.info(
         JSON.stringify({
           ...base,
           level: "info",
@@ -245,7 +245,7 @@ async function runAutoSync(
             },
             userId: dono.user_id,
           });
-          console.log(
+          console.info(
             JSON.stringify({
               msg: "auto_sync_done",
               job_id: dono.id,
