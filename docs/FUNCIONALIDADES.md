@@ -109,7 +109,7 @@ Cada módulo é uma "view" carregada via lazy loading e registrada em `src/lib/v
 ### 2.5 Sinais de Intenção (`IntentSignalsView`)
 **Rota:** `intent` · **Atalho:** `Alt+5`
 
-- Tracking de sinais por empresa: `website_visit`, `download`, `email_open`, etc.
+- Tracking de sinais por empresa. Tipos aceitos pelo banco (`intent_signals_type_check`): `website_visit`, `hiring`, `funding`, `tech_adoption`, `content_engagement`.
 - Força do sinal (low/medium/high) com badges coloridos
 - Detalhes contextuais (página visitada, asset baixado)
 - Agrupamento por empresa

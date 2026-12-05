@@ -1,6 +1,7 @@
 // Pixel 1x1 tracking de aberturas — público, sem JWT
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { verifyTrackingParams } from "../_shared/tracking-signature.ts";
+import { getClientIp } from "../_shared/request-ip.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -53,7 +54,7 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
-    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+    const ip = getClientIp(req);
     const ua = req.headers.get("user-agent") ?? null;
 
     // Registra todo open: a diferenca entre abertura unica e total fica no

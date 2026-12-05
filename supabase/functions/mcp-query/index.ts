@@ -22,6 +22,7 @@ import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supa
 import { isCronAuthorized, timingSafeEqual } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
 import { novaCorrelacao, registrarErroInterno, respostaDeErro } from "../_shared/erro-resposta.ts";
+import { getClientIp } from "../_shared/request-ip.ts";
 
 const SECRET = Deno.env.get("MCP_SECRET");
 
@@ -201,7 +202,7 @@ async function recordDenial(
       new_data: {
         reason: ctx.reason,
         caller: ctx.caller ?? null,
-        ip: ctx.req.headers.get("x-forwarded-for") ?? null,
+        ip: getClientIp(ctx.req),
         user_agent: ctx.req.headers.get("user-agent") ?? null,
         executed_at: new Date().toISOString(),
       },
