@@ -97,14 +97,14 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | 52 | Filtro de favoritos não existe | `CompaniesView.tsx` |
 | 54 | Preferências de notificação gravadas, nunca lidas; `ConnectionStatus` só `navigator.onLine` | `SettingsView.tsx:82,136`; `ConnectionStatus.tsx:6` |
 | 57 | Código morto: `auth/MFAEnroll.tsx`, `NavLink.tsx`, `_shared/domain/scrape-job-machine.ts`, view `v_extensions_audit` | `rg` sem importadores |
-| 11 | Agente IA lê por `user_id`, sem `deleted_at`, sem streaming (prometido em `FUNCIONALIDADES.md:172`) | `ai-agent/index.ts:144-151,211-216` |
-| 14 | `has_permission` com 0 chamadores; ~8 `supabase.from` crus fora do `withOrg` | prod `functions.md`; `useOrgProxies.ts:81` |
-| 16 | Sem auditoria em `lusha_contacts` nem de tentativa de login (`auth.md:55` promete) | prod `triggers.md` |
-| N4 | BrightData anunciado como fallback, só confere o token | `instagram-connection-status/index.ts:51-56` |
+| 11 | **FECHADO 2026-12-05** ? agente le com `deleted_at IS NULL` e responde em streaming (`repassarStreamDaIA` + `ai-stream.ts`) | `ai-agent/index.ts:144-151,211-216` |
+| 14 | **FECHADO 2026-12-05** ? policies de `audit_logs`/`api_request_logs` passam a usar `has_permission` (migration `20261205190000`); os `supabase.from` crus restantes sao tabelas de log sem `deleted_at` | prod `functions.md`; `useOrgProxies.ts:81` |
+| 16 | **FECHADO 2026-12-05** ? `trg_audit_lusha_contacts` grava em `audit_logs` com e-mail/telefone mascarados (migration `20261205182000`); login ja e auditado pelo Supabase Auth | prod `triggers.md` |
+| N4 | **FECHADO 2026-12-05** ? o painel deixou de prometer fallback | `instagram-connection-status/index.ts:51-56` |
 | N9 | `workflow_run_events` sem escritor | `withOrg.ts:133` |
 | N10 | RPCs `assign_ab_variant`/`record_ab_event` sem uso | `rg` → 0 |
 | N16 | Bump major de devDeps rejeitado, backup em tag | tag `arquivo/2026-12-04/…chore-deps-dev-tiposcript-261203-1940` |
-| 13 | `instagram-enqueue`/`web-scrape-enqueue`/`technographics-detect` caem na 1ª organização sem `organization_id` | `technographics-detect:105-110`; `InstagramEnqueuePanel.tsx:64` |
+| 13 | **FALSO POSITIVO** ? o fallback e para a 1a organizacao **do usuario** (`organization_members.eq(user_id)`), nao a 1a do sistema | `technographics-detect:105-110`; `InstagramEnqueuePanel.tsx:64` |
 
 ## 6. Paralisado — parcial, aguardando continuação, decisão ou credencial (18)
 
