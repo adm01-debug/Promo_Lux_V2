@@ -133,7 +133,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 
 | id | item | evidência |
 |---|---|---|
-| 22 | Nada executa automaticamente os workflows `active` (sem cron, sem campo de agenda) | prod `cron.md` |
+| 22 | **Corrigido.** Dois workflows `active` em producao com `last_run_at` de julho/agosto: a unica porta era o botao Executar (action `run`, que exige JWT de usuario). O motor ganhou a action `run-scheduled`, que reusa a MESMA funcao do run manual (extraida para `workflow-engine/execucao.ts`; nenhuma segunda implementacao) e e chamada por cron a cada 30 min com `isCronAuthorized`. Candidatos: `status='active'`, sem run vivo e fora da janela `config.schedule_minutes` (padrao 360 min); org suspensa fica de fora; 5 por ciclo. Migration provada em Postgres 16 com pg_cron: sem secret nao agenda, com secret agenda 1 job em `13,43 * * * *` e reaplicar nao duplica. | `supabase/migrations/20261206010000_cron_workflow_agendado.sql`; `workflow-engine/execucao.ts`; `workflow-engine/index.ts` |
 | 29 | Ciclo de vida MQL → SQL → Cliente | `rg lifecycle` → 0 |
 | 33 | Descadastro: sem `List-Unsubscribe`, sem rota pública, sem registro de consentimento | `campaign-dispatch/index.ts:832-846` |
 | 34 | `email-verify` sem SMTP ping e catch-all | `email-verify/index.ts` |
