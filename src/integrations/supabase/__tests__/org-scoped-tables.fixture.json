@@ -22,6 +22,7 @@
     "client_error_reports",
     "companies",
     "company_reviews",
+    "company_score_history",
     "dashboard_layouts",
     "data_subject_requests",
     "deal_activities",
