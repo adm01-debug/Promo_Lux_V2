@@ -82,7 +82,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | 099 — limiar único de lead qualificado | **Fechado.** Motor le `ipc_qualified_threshold()` do banco (`limiarQualificadoDoBanco`, reserva 60) e o mapa usa `isQualifiedScore` — nao sobrou nenhum 70 solto. |
 | 098 — histórico de notas | **Fechado.** Nova tabela `company_score_history` (RLS: membro le, service_role grava, anon sem grant), o motor grava uma linha por nota trocada e a tela de ICP lista as 10 ultimas. Migration testada em Postgres 16 descartavel (roda 2x, insert 42→71). |
 | 180 (G22-6) — não devolver erro interno | **Fechado.** As 11 edges que ainda devolviam `error.message` passam por `respostaDeErro` (`{ error, code, correlation_id }`); o detalhe vai so para o log. 564 testes de `_shared`. |
-| 176 (G18-3) — validar resposta do provedor | `scrape-queue-worker/index.ts:359-366` aceita id nulo |
+| 176 (G18-3) — validar resposta do provedor | **Fechado.** HTTP 200 sem id nao e' mais sucesso: cai no fallback da Places API ou falha como transitoria (`provider_sem_id`), em vez de deixar o job em `running` para sempre. |
 | 058–062 | código existe em prod, mas o texto credita as PRs #282/#283, fechadas sem merge |
 
 ## 5. Iniciado e abandonado (16)
@@ -116,7 +116,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | 45 | `gmaps-places-search` sem chamador; `company_reviews` sem escritor | `ScrapeLatencyPanel.tsx:15` |
 | 39 | HubSpot só empresas, sem cron (cabeçalho diz deals); Bitrix só push | `hubspot-sync/index.ts:2,75-97` |
 | 3 | `assert_service_or_admin` sem chamador; ~21 funções com guard `auth.uid() IS NOT NULL` | prod `functions.md` |
-| 19 | MFA de admin só no front, flag `require_admin_mfa` desligada, nenhuma policy com `aal`; SSO e SCIM Groups ausentes | `AuthContext.tsx:24,38` |
+| 19 | **Parcial — parte do MFA fechada.** Flag ligada em producao e a tela ja exige o segundo fator (`MfaEnrollmentGate` em `App.tsx:154`). Faltava o banco: `20261205210000` exige sessao `aal2` para escrever em `feature_flags` — antes um admin em `aal1` desligava a propria exigencia. Provado em Postgres 16, 6 cenarios. **Continua aberto:** SSO e SCIM Groups. | `20261205210000_mfa_obrigatorio_nas_escritas_de_admin.sql` |
 | 20 | Repo público; secret scanning/push protection e proteção do Environment `staging` NÃO VERIFICADOS | `gh api` → `public` |
 | 55 | 11 botões-ícone sem `aria-label` | `JobDetailsSheet`, `WebhooksPanel`, `CompanyDetailModal` |
 | 58 | Front não envia `traceparent`; logger estruturado em 5 de 65 edges | `src/lib/utils.ts:29` |
