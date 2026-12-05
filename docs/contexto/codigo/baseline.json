@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5870869290711f05b583cb4d76ef3c252c6a8b15",
+  "commit": "bea4cfc2e5ca1eb30c0a5cd878787a4ef84d4471",
   "branch": "main",
-  "data_commit": "2026-12-04T23:22:32-03:00",
+  "data_commit": "2026-12-05T00:13:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "bea4cfc",
+    "data": "2026-12-05",
+    "assunto": "docs(estado): corrige anexos 01, 03 e 04 e fecha fallback do QR do 2FA (#444)"
+   },
+   {
+    "sha": "7b7d2bb",
+    "data": "2026-12-04",
+    "assunto": "docs(estado): corrige retrato de edge functions de ago/2026 (#443)"
+   },
    {
     "sha": "5870869",
     "data": "2026-12-04",
@@ -121,23 +131,13 @@
     "sha": "a8c8d8e",
     "data": "2026-12-03",
     "assunto": "fix(mcp-query): allowlist de origem no CORS (#420)"
-   },
-   {
-    "sha": "3047a48",
-    "data": "2026-12-03",
-    "assunto": "chore(deps-dev): bump do grupo desenvolvimento (26 pacotes) (#417)"
-   },
-   {
-    "sha": "33af5ad",
-    "data": "2026-12-03",
-    "assunto": "chore(ci): bump the acoes group across 1 directory with 3 updates (#371)"
    }
   ],
-  "arquivos_mudados_7d": 472,
+  "arquivos_mudados_7d": 476,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 532
+    "mudancas": 533
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -188,11 +188,11 @@
     "mudancas": 15
    },
    {
-    "pasta": ".github/workflows/db-migrations.yml",
-    "mudancas": 14
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
-    "pasta": ".github/workflows/ci.yml",
+    "pasta": ".github/workflows/db-migrations.yml",
     "mudancas": 13
    }
   ],
@@ -222,11 +222,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 14
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": ".github/workflows/db-migrations.yml",
     "mudancas": 13
    },
    {
@@ -262,6 +262,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/ESTADO_ATUAL.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 9
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": ".github/workflows/edge-tests-daily.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/ESTADO_ATUAL.md",
     "mudancas": 8
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1415,
   "arquivos_codigo": 841,
-  "linhas_codigo": 143749,
+  "linhas_codigo": 143762,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -568,7 +568,7 @@
   },
   "src/components": {
    "arquivos": 324,
-   "linhas": 56014
+   "linhas": 56027
   },
   "src/contexts": {
    "arquivos": 10,

@@ -1815,6 +1815,7 @@
    "src/hooks/useIpAllowlist.ts"
   ],
   "src/components/lux/settings/MFASetup.tsx": [
+   "src/components/lux/LuxImage.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",

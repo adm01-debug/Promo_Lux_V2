@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(estado): corrige anexos 01, 03 e 04 e fecha fallback do QR do 2FA (#444)",
+   "docs(estado): corrige retrato de edge functions de ago/2026 (#443)",
    "fix(avatares): fallback quando a foto do usuario nao carrega (#442)",
    "feat(catalogo): recupera LuxImage e elimina imagem quebrada sem fallback (#441)",
-   "docs: marca os retratos de ago/nov como historicos com a medicao de hoje (#440)",
-   "fix: devolve EXECUTE as RPCs publicas e alinha replay com producao (#439)",
-   "fix(seguranca): guarda o IP por usuario, nao um so por organizacao (#438)"
+   "docs: marca os retratos de ago/nov como historicos com a medicao de hoje (#440)"
   ]
  },
  "pr_template": null,

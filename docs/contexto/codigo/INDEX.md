@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5870869290711f05b583cb4d76ef3c252c6a8b15` (2026-12-04T23:22:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bea4cfc2e5ca1eb30c0a5cd878787a4ef84d4471` (2026-12-05T00:13:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1415 |
 | arquivos_codigo | 841 |
-| linhas_codigo | 143749 |
+| linhas_codigo | 143762 |
 | rotas | 13 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -270,8 +270,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9111 nós · 19542 arestas · 867 comunidades · grafo do commit `58708692`
-- comunidades maiores: react (188), cn (147), Monitoring.tsx (145), use-toast.ts (122), useAuth (89), framer-motion (87), LushaIntelligenceView.tsx (83), @tanstack/react-query (81), ref_node_fs (80), vitest (80), CompaniesView.tsx (80), withOrg.ts (79)
+- 9113 nós · 19550 arestas · 849 comunidades · grafo do commit `bea4cfc2`
+- comunidades maiores: button.tsx (210), Monitoring.tsx (184), lucide-react (113), react (109), cn (106), withOrg.ts (88), LushaIntelligenceView.tsx (87), isCronAuthorized (82), ref_node_fs (82), gerar.mjs (79), generate.py (71), oracle-search-decisors/index.ts (70)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -282,8 +282,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (17)
 - src/integrations/supabase/types.ts (16)
 - supabase/config.toml (16)
-- .github/workflows/db-migrations.yml (14)
 - .github/workflows/ci.yml (13)
+- .github/workflows/db-migrations.yml (13)
 - docs/GAPS-ENTERPRISE.md (13)
 - supabase/functions/public-api/index.ts (13)
 - src/integrations/supabase/withOrg.ts (12)
@@ -377,7 +377,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_FIRECRAWL.md` — Auditoria de Paridade — LUX IA vs Firecrawl (199 linhas)
 - `docs/AUDITORIA_TECNICA_SCORECARD.md` (223 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Lux_V2 (124 linhas)
-- `docs/ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — LUX IA (185 linhas)
+- `docs/ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — LUX IA (203 linhas)
 - `docs/FUNCIONALIDADES.md` — LUX IA — Análise Executiva de Funcionalidades (455 linhas)
 - `docs/GAPS-ENTERPRISE.md` — LUX IA — Gaps Enterprise (433 linhas)
 - `docs/LGPD.md` — 🛡️ Relatório de Conformidade LGPD — LUX IA (157 linhas)
@@ -396,6 +396,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-05 `bea4cfc` docs(estado): corrige anexos 01, 03 e 04 e fecha fallback do QR do 2FA (#444)
+- 2026-12-04 `7b7d2bb` docs(estado): corrige retrato de edge functions de ago/2026 (#443)
 - 2026-12-04 `5870869` fix(avatares): fallback quando a foto do usuario nao carrega (#442)
 - 2026-12-04 `e16c28a` feat(catalogo): recupera LuxImage e elimina imagem quebrada sem fallback (#441)
 - 2026-12-04 `c452013` docs: marca os retratos de ago/nov como historicos com a medicao de hoje (#440)
@@ -409,8 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `18eaddb` feat(campanhas): destinatarios montados a partir dos contatos (botao Enviar agora deixa de ser vazio) (#433)
 - 2026-12-04 `6d4d259` fix(campanhas): substitui as variaveis de modelo na hora do envio (#432)
 - 2026-12-04 `21f2006` feat(lgpd): publica o encarregado na pagina /privacidade e fecha a etapa 154 (#430)
-- 2026-12-04 `cd003fc` docs(qa): auditoria dos descartes de 2026-12-04 com prova por conteudo (#429)
-- 2026-12-04 `1b8adb2` docs(lgpd): retencao de auditoria confirmada em producao em vez de nao verificada (#428)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

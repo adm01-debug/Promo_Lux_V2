@@ -1825,7 +1825,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -3220,7 +3220,7 @@
     "MFASetup"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 213,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
