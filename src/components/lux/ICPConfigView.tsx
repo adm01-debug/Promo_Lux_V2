@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { Target, Plus, Trash2, Save, Sliders, Building2, MapPin, Users, DollarSign, Globe, Loader2, CheckCircle2, ChevronDown, Settings2, Sparkles, X, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { db } from "@/integrations/supabase/withOrg";
+import { useActiveOrganization } from "@/contexts/active-org-context";
 import { workflowApi } from "@/lib/api/workflows";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -41,6 +43,30 @@ export const ICPConfigView = () => {
   const [recalcResult, setRecalcResult] = useState<{ reprocessed: number; changed: number; unchanged: number } | null>(null);
   const [recalcError, setRecalcError] = useState<string | null>(null);
 
+  // Etapa 098 -- as ultimas notas trocadas, para provar o que o recalculo fez.
+  const { activeOrgId } = useActiveOrganization();
+  const { data: historico } = useQuery({
+    queryKey: ["company_score_history", activeOrgId],
+    enabled: !!activeOrgId,
+    queryFn: async () => {
+      const { data, error } = await db
+        .from("company_score_history")
+        .select("id, score_anterior, score_novo, origem, created_at, companies(name)")
+        .eq("organization_id", activeOrgId!)
+        .order("created_at", { ascending: false })
+        .limit(10);
+      if (error) throw error;
+      return (data ?? []) as {
+        id: string;
+        score_anterior: number | null;
+        score_novo: number;
+        origem: string;
+        created_at: string;
+        companies: { name: string | null } | null;
+      }[];
+    },
+  });
+
   const handleRecalculate = async () => {
     setRecalcLoading(true);
     setRecalcError(null);
@@ -50,6 +76,7 @@ export const ICPConfigView = () => {
       setRecalcConfirmOpen(false);
       toast.success(`${result.changed} empresa(s) com nota atualizada de ${result.reprocessed}`);
       queryClient.invalidateQueries({ queryKey: ["companies"] });
+      queryClient.invalidateQueries({ queryKey: ["company_score_history"] });
     } catch (err) {
       const message = err instanceof Error ? err.message : "Falha ao recalcular";
       setRecalcError(message);
@@ -301,6 +328,28 @@ export const ICPConfigView = () => {
              {recalcLoading ? "Recalculando..." : "Recalcular notas"}
            </Button>
          </div>
+
+         {/* Etapa 098: prova do recalculo -- quem mudou, de quanto para quanto. */}
+         {historico && historico.length > 0 && (
+           <div className="mt-4 border-t border-border/40 pt-3">
+             <p className="text-xs font-medium text-muted-foreground mb-2">Ultimas notas alteradas</p>
+             <ul className="space-y-1">
+               {historico.map((h) => (
+                 <li key={h.id} className="flex items-center justify-between gap-3 text-xs">
+                   <span className="truncate text-foreground">
+                     {h.companies?.name || "Empresa"}
+                     <span className="text-muted-foreground"> · {h.origem}</span>
+                   </span>
+                   <span className="shrink-0 tabular-nums">
+                     <span className="text-muted-foreground">{h.score_anterior ?? "—"}</span>
+                     <span className="text-muted-foreground"> → </span>
+                     <span className="text-foreground font-medium">{h.score_novo}</span>
+                   </span>
+                 </li>
+               ))}
+             </ul>
+           </div>
+         )}
        </motion.div>
 
        <Dialog open={recalcConfirmOpen} onOpenChange={(o) => { if (!recalcLoading) setRecalcConfirmOpen(o); }}>
@@ -314,8 +363,8 @@ export const ICPConfigView = () => {
                serao recalculadas com os criterios de <strong className="text-foreground">{activeConfig?.name || "—"}</strong>.
              </p>
              <p className="text-xs">
-               A nota anterior nao fica guardada: nao existe historico de pontuacao. Desfazer significa
-               reapontar com os criterios antigos.
+               E cada nota trocada fica registrada no historico, com a anterior e a nova, para conferir depois o que o recalculo fez.
+                Nao ha desfazer automatico.
              </p>
            </div>
            <DialogFooter>
