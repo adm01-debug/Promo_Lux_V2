@@ -1,5 +1,6 @@
-﻿// HubSpot sync edge function
-// Sincroniza empresas e deals da org para o HubSpot CRM via Private App API.
+// HubSpot sync edge function
+// Sincroniza EMPRESAS da org para o HubSpot CRM via Private App API. Deals nao sao
+// sincronizados: nao ha codigo de deals aqui (deficit registrado no mapa, item 39).
 // Modo cron (org-wide) ou single-company (admin JWT).
 //
 // Auth:
