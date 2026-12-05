@@ -8,6 +8,12 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+
+# O deno.lock e gerado pela versao local do Deno. Com o Deno novo ele sai como
+# versao 5, que o Deno v1.x do CI nao le ("Unsupported lockfile version"), e o
+# job de testes das edge functions quebra sem rodar nenhum teste. As versoes ja
+# estao fixadas nas URLs de import; o lock nao entra no repo.
+deno.lock
 dist
 dist-ssr
 *.local
