@@ -39,13 +39,23 @@ SELECT cron.unschedule('<jobname>');
 ## 2. Drenagem de DLQ
 
 ```sql
+-- ATENCAO: as duas funcoes usam auth.uid() para checar participacao na
+-- organizacao e lancam "Nao autenticado" quando chamadas pelo painel SQL do
+-- Supabase (que nao tem JWT). Rode-as pela aplicacao, com sessao de usuario,
+-- ou por uma Edge Function autenticada.
+
 -- DLQ legada (scrape). Devolve integer com a quantidade reenfileirada.
+-- Assinatura conferida em producao:
+--   replay_dead_letter_batch(_organization_id uuid DEFAULT NULL, _limit integer DEFAULT 500)
 SELECT public.replay_dead_letter_batch(NULL, 500);
 
--- DLQ web. Devolve jsonb { replayed_count, dlq_ids } e exige admin da
--- organização (a assinatura antiga, que aceitava qualquer membro, foi
--- removida na migration 20261205160000).
-SELECT public.replay_web_dead_letter_batch(NULL, NULL, 500);
+-- DLQ web. Devolve integer com a quantidade reenfileirada. Assinatura
+-- conferida em producao:
+--   replay_web_dead_letter_batch(_organization_id uuid DEFAULT NULL, _limit integer DEFAULT 200)
+-- A variante de 5 argumentos (p_organization_id, p_dlq_ids, p_limit,
+-- p_actor, p_reason) tambem existe, mas serve para reenviar ids
+-- especificos; para drenar o lote inteiro use a de 2.
+SELECT public.replay_web_dead_letter_batch(NULL, 500);
 ```
 
 Repetir em batches de 500 até `dlq_*_pending = 0`. Throughput observado: ~2.500 tasks/min por worker × 5 workers.
