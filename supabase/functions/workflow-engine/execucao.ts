@@ -18,6 +18,9 @@ import { upsertCompanies } from "../_shared/companies-upsert.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
+/** Reserva do limiar de lead qualificado quando a leitura do banco falha. */
+const LIMIAR_QUALIFICADO_PADRAO = 60;
+
 export type ResultadoDaExecucao = {
   run_id: string;
   results: Record<string, unknown>;
@@ -47,7 +50,23 @@ export type DependenciasDoMotor = {
   IPC_SCORE_COLUMNS: string;
   IPC_SCORE_BATCH: number;
   supabaseUrl: string;
+  /** Nota minima de lead qualificado, lida de `ipc_qualified_threshold()`. */
+  ipcQualifiedThreshold: (supabase: SupabaseClient) => Promise<number>;
 };
+
+/**
+ * Le `public.ipc_qualified_threshold()` uma vez por run. Falha na leitura cai no
+ * 60 do front em vez de derrubar a execucao: a contagem pode ficar desatualizada,
+ * perder o run inteiro nao pode.
+ */
+export async function limiarQualificadoDoBanco(
+  supabase: SupabaseClient,
+): Promise<number> {
+  const { data, error } = await supabase.rpc("ipc_qualified_threshold");
+  const n = Number(data);
+  if (error || !Number.isFinite(n) || n < 0) return LIMIAR_QUALIFICADO_PADRAO;
+  return n;
+}
 
 export type ContextoDeExecucao = DependenciasDoMotor & {
   supabase: SupabaseClient;
@@ -94,6 +113,7 @@ export async function executarWorkflow(
     IPC_SCORE_COLUMNS,
     IPC_SCORE_BATCH,
     supabaseUrl,
+    ipcQualifiedThreshold,
   } = exec;
 
   // Beat do lease + registro do passo concluido na trilha de auditoria.
@@ -995,7 +1015,12 @@ export async function executarWorkflow(
     return count || 0;
   };
 
-  const totalQualified = await countInRun(70);
+  // Etapa 099: o limiar de "lead qualificado" tem fonte unica no banco
+  // (`ipc_qualified_threshold()` = 60, igual ao front). Antes o motor usava 70
+  // escrito aqui, entao o mesmo run aparecia com outra contagem na tela.
+  const totalQualified = await countInRun(
+    await ipcQualifiedThreshold(supabase),
+  );
   const totalProcessed = await countInRun();
   const successRate =
     totalProcessed > 0
