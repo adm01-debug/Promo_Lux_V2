@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface GradientAvatarProps {
@@ -59,11 +59,14 @@ export const GradientAvatar = ({
     return seed.charAt(0).toUpperCase();
   }, [name, seed]);
 
-  if (src) {
+  const [failed, setFailed] = useState(false);
+
+  if (src && !failed) {
     return (
       <img
         src={src}
         alt={name || email || "Avatar"}
+        onError={() => setFailed(true)}
         className={cn(
           "rounded-full object-cover ring-2 ring-primary/20 ring-offset-1 ring-offset-background",
           SIZE_MAP[size],

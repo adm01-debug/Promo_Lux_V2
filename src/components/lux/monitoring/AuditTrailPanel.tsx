@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
 import { EmptyState } from "@/components/lux/EmptyState";
+import { LuxImage } from "@/components/lux/LuxImage";
 import { ShieldAlert } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -211,7 +212,12 @@ export function AuditTrailPanel() {
                 >
                   <div className="h-10 w-10 rounded-full bg-secondary flex items-center justify-center shrink-0 border border-border/30 overflow-hidden">
                     {log.actor?.avatar_url ? (
-                      <img src={log.actor.avatar_url} alt="" className="h-full w-full object-cover" />
+                      <LuxImage
+                        src={log.actor.avatar_url}
+                        alt={`Avatar de ${log.actor.full_name || "usuário"}`}
+                        className="h-full w-full object-cover"
+                        fallbackIcon={<User className="h-5 w-5 text-muted-foreground" />}
+                      />
                     ) : (
                       <User className="h-5 w-5 text-muted-foreground" />
                     )}
