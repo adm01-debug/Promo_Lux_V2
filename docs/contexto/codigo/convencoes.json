@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: devolve EXECUTE as RPCs publicas e alinha replay com producao (#439)",
    "fix(seguranca): guarda o IP por usuario, nao um so por organizacao (#438)",
    "feat(seguranca): avisa o usuario quando o IP nao esta liberado (#437)",
    "feat(seguranca): liga a restricao por IP, que existia e nao bloqueava nada (#436)",
-   "chore(ci): alinha a divida de service_role com o banco e tira o conselho errado (#435)",
-   "fix(banco): revoga EXECUTE de anon das funcoes de gatilho e fecha o default privilege (#434)"
+   "chore(ci): alinha a divida de service_role com o banco e tira o conselho errado (#435)"
   ]
  },
  "pr_template": null,

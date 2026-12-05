@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6953bd4deea534fe2c917617085b1caea05ce54c` (2026-12-04T21:05:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d5af6d417e3fc330f74b9c704351c77dfaf887e0` (2026-12-04T21:27:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (803), SQL (367), Markdown (103), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (803), SQL (368), Markdown (103), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1411 |
+| arquivos_total | 1412 |
 | arquivos_codigo | 838 |
 | linhas_codigo | 143538 |
 | rotas | 13 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 101 |
 | edge_functions | 65 |
 | tabelas | 128 |
-| migrations | 354 |
+| migrations | 355 |
 | cron_jobs | 50 |
 | testes | 224 |
 | workflows | 12 |
@@ -270,7 +270,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9105 nós · 19521 arestas · 832 comunidades · grafo do commit `6953bd4d`
+- 9106 nós · 19521 arestas · 833 comunidades · grafo do commit `d5af6d41`
 - comunidades maiores: Monitoring.tsx (194), OrganizationsView.tsx (147), lucide-react (132), cn (111), react (103), @tanstack/react-query (101), snapshot.py (99), Index.tsx (89), CompanyDetailModal.tsx (89), useAuth (84), gerar.mjs (83), ref_node_fs (82)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -282,8 +282,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (17)
 - src/integrations/supabase/types.ts (16)
 - supabase/config.toml (16)
+- .github/workflows/db-migrations.yml (14)
 - .github/workflows/ci.yml (13)
-- .github/workflows/db-migrations.yml (13)
 - docs/GAPS-ENTERPRISE.md (13)
 - supabase/functions/public-api/index.ts (13)
 - src/integrations/supabase/withOrg.ts (12)
@@ -396,6 +396,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-04 `d5af6d4` fix: devolve EXECUTE as RPCs publicas e alinha replay com producao (#439)
 - 2026-12-04 `6953bd4` fix(seguranca): guarda o IP por usuario, nao um so por organizacao (#438)
 - 2026-12-04 `36156a6` feat(seguranca): avisa o usuario quando o IP nao esta liberado (#437)
 - 2026-12-04 `50be918` feat(seguranca): liga a restricao por IP, que existia e nao bloqueava nada (#436)
@@ -410,7 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `db547a8` docs(lgpd): segundo fator de administrador ligado em producao (#427)
 - 2026-12-04 `9c2d362` fix(db): anon perde escrita nas 95 tabelas de public (#422)
 - 2026-12-04 `e7a2a6a` docs(lgpd): encarregado de dados com papel e canal real, G14-3 e cron medidos no banco (etapa 154) (#426)
-- 2026-12-04 `e945e44` docs(qa): 173 e 267 fechadas — PRs #333/#334 ja mergeadas em 2026-11-29 (#424)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

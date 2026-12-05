@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6953bd4deea534fe2c917617085b1caea05ce54c",
+  "commit": "d5af6d417e3fc330f74b9c704351c77dfaf887e0",
   "branch": "main",
-  "data_commit": "2026-12-04T21:05:14-03:00",
+  "data_commit": "2026-12-04T21:27:46-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d5af6d4",
+    "data": "2026-12-04",
+    "assunto": "fix: devolve EXECUTE as RPCs publicas e alinha replay com producao (#439)"
+   },
    {
     "sha": "6953bd4",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "485c2fd",
     "data": "2026-12-03",
     "assunto": "fix(banco): desbloqueia PRs incorporando etapas 147/148/243-245/250/299 e o ledger unificado (#415)"
-   },
-   {
-    "sha": "ce69f24",
-    "data": "2026-12-03",
-    "assunto": "fix(banco): guardas fail-closed, baselines medidos e grant de default_role_permissions (#414)"
    }
   ],
-  "arquivos_mudados_7d": 466,
+  "arquivos_mudados_7d": 467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 529
+    "mudancas": 525
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -188,11 +188,11 @@
     "mudancas": 15
    },
    {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "pasta": ".github/workflows/db-migrations.yml",
+    "mudancas": 14
    },
    {
-    "pasta": ".github/workflows/db-migrations.yml",
+    "pasta": ".github/workflows/ci.yml",
     "mudancas": 13
    }
   ],
@@ -222,11 +222,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/db-migrations.yml",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 13
    },
    {
@@ -262,10 +262,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 9
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "docs/ESTADO_ATUAL.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 8
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1411,
+  "arquivos_total": 1412,
   "arquivos_codigo": 838,
   "linhas_codigo": 143538,
   "rotas": 13,
@@ -322,7 +322,7 @@
   "hooks": 101,
   "edge_functions": 65,
   "tabelas": 128,
-  "migrations": 354,
+  "migrations": 355,
   "cron_jobs": 50,
   "testes": 224,
   "workflows": 12,

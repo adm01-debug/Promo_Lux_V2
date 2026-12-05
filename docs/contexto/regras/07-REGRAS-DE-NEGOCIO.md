@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6953bd4dee` · branch `main` · 2026-12-05 00:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5af6d417e` · branch `main` · 2026-12-05 00:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2881,6 +2881,8 @@ _nenhum item encontrado_
 | `notify` | `supabase/migrations/20261202030000_run_readonly_query_endurecida.sql` |
 | `notify_on_enrichment` | `supabase/migrations/20261204180000_revoke_anon_gatilhos.sql` |
 | `notify_on_workflow_complete` | `supabase/migrations/20261204180000_revoke_anon_gatilhos.sql` |
+| `notify_on_enrichment` | `supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql` |
+| `notify_on_workflow_complete` | `supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql` |
 
 ## N. Regras citadas em comentários do código
 
@@ -3186,4 +3188,4 @@ _nenhum item encontrado_
 | Autentica a API key e devolve metadados + decisao de rate limit em UM | `supabase/functions/public-api/index.ts` |
 | historico logo abaixo - min(Number(limit ?? 50), 200) e max(Number(offset | `supabase/functions/public-api/index.ts` |
 | (?limit=abc, ?limit=0, ?limit=-5) cai no caminho antigo, para nao trocar o | `supabase/functions/public-api/index.ts` |
-| … +33 linhas — lista completa em `context.json` | |
+| … +35 linhas — lista completa em `context.json` | |

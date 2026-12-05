@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6953bd4deea534fe2c917617085b1caea05ce54c",
+  "sha": "d5af6d417e3fc330f74b9c704351c77dfaf887e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-05 00:05 UTC",
-  "files_total": 1433,
-  "code_files": 1209,
-  "code_lines": 174318
+  "generated_at": "2026-12-05 00:28 UTC",
+  "files_total": 1434,
+  "code_files": 1210,
+  "code_lines": 174603
  },
  "version": "1.3.2",
- "facts_hash": "2891f4bed1f400f7",
+ "facts_hash": "997d08b4dfb54026",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 483,
-   ".sql": 367,
+   ".sql": 368,
    ".tsx": 320,
    ".mjs": 28,
    ".py": 7,
@@ -25542,6 +25542,7 @@
    "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
    "supabase/migrations/20261204200000_ip_acesso_status.sql",
    "supabase/migrations/20261204203000_ip_por_usuario.sql",
+   "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -32862,6 +32863,1302 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261204203000_ip_por_usuario.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public",
+    "objkind": "functions",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public",
+    "objkind": "functions",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_utc_month_start",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "accept_org_invite",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_mfa_policy",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_latency_percentiles",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_latency_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_latency_trend",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_sla_recommendation",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_log_facets",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "campaign_ab_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "can_access",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cancel_account_deletion",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_api_latency_snapshots",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_circuit_breaker_snapshots",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_db_health_snapshot",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_dlq_health_snapshots",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_sla_snapshot",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_web_dlq_health_snapshots",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "circuit_breaker_settings_touch",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_old_idempotency_keys",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_analytics_summary",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_growth_trend",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_ipc_distribution",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_sector_distribution",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_source_distribution",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "compute_deal_prediction",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "compute_lead_score",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "compute_sla_backoff",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "count_audit_logs",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "count_recent_org_violations",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_default_deal_stages",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_dsar_request",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "current_request_ip",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "default_org_for_current_user",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "default_role_permissions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "default_sla_seconds",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dismiss_next_best_action",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dismiss_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dlq_health_metrics",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dlq_health_trend",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dlq_top_reasons",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dsar_sla_alerts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dsar_token",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "duplicate_email_template",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enqueue_scrape_task",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enrichment_funnel_counts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "erase_subject_data",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evaluate_api_latency_alerts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evaluate_circuit_breaker_alerts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evaluate_dlq_alerts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evaluate_partition_policies",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "export_audit_logs",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "export_subject_data",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_lusha_contact_cache_lookup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_lux_cache_gate",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_mark_contact_rechecked",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_web_scrape_regression_check",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fulfill_dsar_request",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "generate_scim_token",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_hubspot_api_key",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_my_ip_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "handle_new_organization",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "handle_new_user",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "handle_updated_at",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_org_role",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_permission",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_role",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "increment_version",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ip_blocked_org",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ip_in_cidr",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ipc_qualified_threshold",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_ip_allowed",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_org_member",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_places_api_new_enabled",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_service_role",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "list_dsar_requests",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "list_my_sessions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "list_next_best_actions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "list_pii_rules",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lixeira_excluir_definitivo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lixeira_listar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lixeira_restaurar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_audit_event",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_automation_event",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_deal_stage_change",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_queue_sla_change",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_email_template_used",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "my_account_deletion_request",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "nba_recommend",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "normalize_suppression_email",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notify_on_enrichment",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notify_on_workflow_complete",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "org_credit_budget_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_catalog_rls_tables",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_columns_for_insert",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_net_health",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_net_watchdog_should_notify",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_active_rules",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_apply_category",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_hash",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_redact_jsonb",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_redact_text",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_regex",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_scan",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "prevent_user_id_change",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purge_dead_letter",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "read_audit_logs_safe",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_org_violation",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_deal_prediction",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_lead_score",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_next_best_actions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_org_scores",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "replay_dead_letter",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "replay_dead_letter_batch",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "replay_web_dead_letter_batch",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "request_account_deletion",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reset_circuit_breaker",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "revoke_my_session",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "revoke_other_sessions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rollback_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scrape_jobs_set_config_hash",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "seed_default_lost_reasons",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_org_credit_budget",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_pii_rule",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_places_api_new_flag",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_require_admin_mfa_flag",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_autotune_blocked_streaks",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_compliance_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_deadline",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_recommendations",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "source_quality_report",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sync_suppression_from_recipient",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "system_recovery_health",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "touch_api_key",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "touch_last_known_ip",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "update_automation_steps_updated_at",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "update_updated_at_column",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validate_api_latency_alert_settings",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validate_company_rating",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validate_dlq_alert_settings",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validate_ipc_score",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verify_api_key",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "web_dlq_health_metrics",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
    }
   ],
   "raises": [
@@ -38503,8 +39800,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 354,
-   "lines": 28197,
+   "files": 355,
+   "lines": 28482,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -46257,6 +47554,14 @@
    {
     "file": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
     "text": "has_org_role(org, user, nivel)  -- vinculo + papel minimo"
+   },
+   {
+    "file": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+    "text": "get_public_status() / get_public_uptime(int)  -> permission denied"
+   },
+   {
+    "file": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+    "text": "17 funcoes ficaram executaveis APENAS pelo dono: service_role perdeu"
    }
   ],
   "db_constraints": [
@@ -67080,6 +68385,14 @@
    {
     "file": "supabase/migrations/20261204180000_revoke_anon_gatilhos.sql",
     "call": "notify_on_workflow_complete"
+   },
+   {
+    "file": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+    "call": "notify_on_enrichment"
+   },
+   {
+    "file": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+    "call": "notify_on_workflow_complete"
    }
   ],
   "db_policies": [
@@ -81144,7 +82457,8 @@
    "supabase/migrations/20261204180000_revoke_anon_gatilhos.sql",
    "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
    "supabase/migrations/20261204200000_ip_acesso_status.sql",
-   "supabase/migrations/20261204203000_ip_por_usuario.sql"
+   "supabase/migrations/20261204203000_ip_por_usuario.sql",
+   "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -88569,6 +89883,1302 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261204203000_ip_por_usuario.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public",
+    "objkind": "functions",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public",
+    "objkind": "functions",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_utc_month_start",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "accept_org_invite",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_mfa_policy",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_latency_percentiles",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_latency_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_latency_trend",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_sla_recommendation",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_log_facets",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "campaign_ab_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "can_access",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cancel_account_deletion",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_api_latency_snapshots",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_circuit_breaker_snapshots",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_db_health_snapshot",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_dlq_health_snapshots",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_sla_snapshot",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "capture_web_dlq_health_snapshots",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "circuit_breaker_settings_touch",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_old_idempotency_keys",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_analytics_summary",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_growth_trend",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_ipc_distribution",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_sector_distribution",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_source_distribution",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "compute_deal_prediction",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "compute_lead_score",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "compute_sla_backoff",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "count_audit_logs",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "count_recent_org_violations",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_default_deal_stages",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_dsar_request",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "current_request_ip",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "default_org_for_current_user",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "default_role_permissions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "default_sla_seconds",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dismiss_next_best_action",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dismiss_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dlq_health_metrics",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dlq_health_trend",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dlq_top_reasons",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dsar_sla_alerts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dsar_token",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "duplicate_email_template",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enqueue_scrape_task",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enrichment_funnel_counts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "erase_subject_data",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evaluate_api_latency_alerts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evaluate_circuit_breaker_alerts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evaluate_dlq_alerts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evaluate_partition_policies",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "export_audit_logs",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "export_subject_data",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_lusha_contact_cache_lookup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_lux_cache_gate",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_mark_contact_rechecked",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_web_scrape_regression_check",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fulfill_dsar_request",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "generate_scim_token",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_dashboard_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_hubspot_api_key",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_my_ip_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "handle_new_organization",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "handle_new_user",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "handle_updated_at",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_org_role",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_permission",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_role",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "increment_version",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ip_blocked_org",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ip_in_cidr",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ipc_qualified_threshold",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_ip_allowed",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_org_member",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_places_api_new_enabled",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_service_role",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "list_dsar_requests",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "list_my_sessions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "list_next_best_actions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "list_pii_rules",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lixeira_excluir_definitivo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lixeira_listar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lixeira_restaurar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_audit_event",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_automation_event",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_deal_stage_change",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_queue_sla_change",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_email_template_used",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "my_account_deletion_request",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "nba_recommend",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "normalize_suppression_email",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notify_on_enrichment",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notify_on_workflow_complete",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "org_credit_budget_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_catalog_rls_tables",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_columns_for_insert",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_net_health",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_net_watchdog_should_notify",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_active_rules",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_apply_category",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_hash",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_redact_jsonb",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_redact_text",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_regex",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pii_scan",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "prevent_user_id_change",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purge_dead_letter",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "read_audit_logs_safe",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_org_violation",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_deal_prediction",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_lead_score",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_next_best_actions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_org_scores",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "replay_dead_letter",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "replay_dead_letter_batch",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "replay_web_dead_letter_batch",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "request_account_deletion",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reset_circuit_breaker",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "revoke_my_session",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "revoke_other_sessions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rollback_retry_advisory",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scrape_jobs_set_config_hash",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "seed_default_lost_reasons",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_org_credit_budget",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_pii_rule",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_places_api_new_flag",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_require_admin_mfa_flag",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_autotune_blocked_streaks",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_compliance_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_deadline",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_recommendations",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "source_quality_report",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sync_suppression_from_recipient",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "system_recovery_health",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "touch_api_key",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "touch_last_known_ip",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "update_automation_steps_updated_at",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "update_updated_at_column",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validate_api_latency_alert_settings",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validate_company_rating",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validate_dlq_alert_settings",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validate_ipc_score",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verify_api_key",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "web_dlq_health_metrics",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
    }
   ],
   "guards": [
@@ -118577,6 +121187,19 @@
    "lines": 110,
    "uses_service_role": true
   },
+  "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql": {
+   "path": "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+   "lines": 285,
+   "rule_comments": [
+    "get_public_status() / get_public_uptime(int)  -> permission denied",
+    "17 funcoes ficaram executaveis APENAS pelo dono: service_role perdeu"
+   ],
+   "side_effects": [
+    "notify_on_enrichment",
+    "notify_on_workflow_complete"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -118587,10 +121210,23 @@
   }
  },
  "git": {
-  "sha": "6953bd4deea534fe2c917617085b1caea05ce54c",
+  "sha": "d5af6d417e3fc330f74b9c704351c77dfaf887e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "d5af6d4",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: devolve EXECUTE as RPCs publicas e alinha replay com producao (#439)",
+    "files": [
+     ".github/workflows/db-migrations.yml",
+     "scripts/sql/anon-execute-baseline.txt",
+     "scripts/sql/security-definer-allowlist.txt",
+     "scripts/sql/service-role-missing-baseline.txt",
+     "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
+    ]
+   },
    {
     "sha": "6953bd4",
     "date": "2026-12-04",
@@ -118938,22 +121574,16 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "343e886",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): identifica o Supabase Branching como quem aplica migration em produção (#405)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/banco.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     14
+   ],
+   [
+    "scripts/sql/service-role-missing-baseline.txt",
+    4
    ],
    [
     "docs/LGPD.md",
@@ -118964,7 +121594,15 @@
     4
    ],
    [
-    "scripts/sql/service-role-missing-baseline.txt",
+    ".github/workflows/db-migrations.yml",
+    3
+   ],
+   [
+    "scripts/sql/anon-execute-baseline.txt",
+    3
+   ],
+   [
+    "scripts/sql/security-definer-allowlist.txt",
     3
    ],
    [
@@ -119000,14 +121638,6 @@
     2
    ],
    [
-    "scripts/sql/anon-execute-baseline.txt",
-    2
-   ],
-   [
-    "scripts/sql/security-definer-allowlist.txt",
-    2
-   ],
-   [
     "supabase/config.toml",
     2
    ],
@@ -119024,12 +121654,8 @@
     2
    ],
    [
-    ".github/workflows/db-migrations.yml",
-    2
-   ],
-   [
-    "docs/agentes/banco.md",
-    2
+    "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+    1
    ]
   ]
  }
