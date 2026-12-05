@@ -216,7 +216,7 @@ Obs.: "PARCIAL (doc defasado)" = o doc afirma algo que o código já mudou/corri
 | 82 | Guards de banco verdes com variável vazia | 05:66-76 | PARCIAL (persiste) | Mesmo padrão nos 5 scripts; e o secret não existe (fatos transversais) | Falhar sem DB_URL em push; criar secret |
 | 83 | `check-anon-grants-view.sh` "em push sem DB_URL: FALHA" (comentário do próprio script) | script:9 | PARCIAL | Comentário diz FALHA, código faz `exit 0` (`:17-20`) e também `exit 0` se a view não existir (`:29-31`) | Alinhar código ao contrato |
 | 84 | Suíte E2E sem runner (20 specs) | 05:117-119 | AUSENTE (persiste) | Nenhum workflow chama `playwright`/`test:e2e` | Job Playwright (secrets E2E_TEST_* já existem no repo) |
-| 85 | Gate de cobertura em CI | 05:138 | AUSENTE | Limiar 70% só em `vitest.config.ts:14-18`; nenhum workflow roda `test:coverage` | Step no quality-gate |
+| 85 | Gate de cobertura em CI | 05:138 | **FECHADO** | `quality-gate` roda `npm run test:coverage` com catraca em `vitest.config.ts` | — |
 | 86 | `build` engole falha do PDF (`\|\| echo`) | 05:137 | PARCIAL (persiste) | `package.json` build: `vite build && (npm run generate-audit-pdf \|\| echo …)` | Decidir se o PDF importa |
 | 87 | Husky + commitlint duplicado, sem `commit-msg` | 05:136 | PARCIAL (persiste) | `commitlint.config.cjs` e `.js`; `.husky/` só `pre-commit` (lint-staged) | Remover duplicata / hook commit-msg |
 | 88 | Copilot PR Reviewer | 05:142 | NÃO VERIFICÁVEL | Plataforma | — |
@@ -333,7 +333,7 @@ Obs.: "PARCIAL (doc defasado)" = o doc afirma algo que o código já mudou/corri
 | 05: `edge-tests-daily` com runner certo | `edge-tests-daily.yml:49-57`; 340 runs, últimas `success` |
 | 05: Required reviewers em produção | API (ver acima) |
 | agentes: MCP do produto 5 tools = manifesto | `.lovable/mcp/manifest.json` × `mcp/index.ts` (mesmos 5 nomes) |
-| agentes: `vercel.json`, porta 8080, cobertura 70% | `vercel.json`; `playwright.config.ts:20,38`; `vitest.config.ts:14-18` |
+| agentes: `vercel.json`, porta 8080, cobertura (catraca, não 70%) | `vercel.json`; `playwright.config.ts:20,38`; `vitest.config.ts:14-18` |
 | agentes: `withOrg` deny-by-default (linhas citadas :151/:292 hoje são :177/:332) | `withOrg.ts:331-334` |
 | agentes: `rls_coverage_complete` | `rls-tests/index.ts:395-403` |
 | agentes: `updateContact` em safe-update | `_shared/safe-update.ts:13` |
