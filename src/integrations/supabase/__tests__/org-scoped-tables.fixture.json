@@ -21,6 +21,7 @@
     "campaigns",
     "client_error_reports",
     "companies",
+    "company_lifecycle_history",
     "company_reviews",
     "company_score_history",
     "dashboard_layouts",

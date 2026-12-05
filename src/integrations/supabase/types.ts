@@ -1404,6 +1404,8 @@ export type Database = {
           ipc_score: number | null
           lat: number | null
           latitude: number | null
+          lifecycle_stage: string | null
+          lifecycle_changed_at: string | null
           linkedin_url: string | null
           lng: number | null
           location: string | null
@@ -1454,6 +1456,8 @@ export type Database = {
           ipc_score?: number | null
           lat?: number | null
           latitude?: number | null
+          lifecycle_stage?: string | null
+          lifecycle_changed_at?: string | null
           linkedin_url?: string | null
           lng?: number | null
           location?: string | null
@@ -1504,6 +1508,8 @@ export type Database = {
           ipc_score?: number | null
           lat?: number | null
           latitude?: number | null
+          lifecycle_stage?: string | null
+          lifecycle_changed_at?: string | null
           linkedin_url?: string | null
           lng?: number | null
           location?: string | null

@@ -5,7 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { motion } from "framer-motion";
 import { SafeHTML } from "@/components/lux/SafeHTML";
-import { getScoreTextClass, getScoreBgClass } from "@/components/lux/company-filters-utils";
+import { getScoreTextClass, getScoreBgClass, lifecycleLabel, lifecycleBadgeClass, type LifecycleStage } from "@/components/lux/company-filters-utils";
 
 interface Company {
   id: string;
@@ -22,6 +22,8 @@ interface Company {
   enriched: boolean;
   starred: boolean;
   version: number;
+  /** Item 29: estagio do ciclo de vida, derivado pelo banco. */
+  lifecycleStage?: LifecycleStage;
 }
 
 const getScoreColor = (score: number) => getScoreTextClass(score);
@@ -115,6 +117,11 @@ export const CompanyTableRow = ({ company, index, isSelected, searchQuery, onSel
       </span>
     </td>
     <td className="p-3 text-xs text-muted-foreground hidden xl:table-cell">{company.source}</td>
+    <td className="p-3 text-center hidden md:table-cell">
+      <Badge variant="outline" className={`text-[10px] ${lifecycleBadgeClass(company.lifecycleStage)}`}>
+        {lifecycleLabel(company.lifecycleStage)}
+      </Badge>
+    </td>
     <td className="p-3 text-center">
       <span className={`inline-flex items-center justify-center h-8 w-8 rounded-lg font-mono font-bold text-sm ${getScoreColor(company.ipcScore)} ${getScoreBg(company.ipcScore)}`}>
         {company.ipcScore}

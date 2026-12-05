@@ -113,6 +113,19 @@ export function aplicaFiltrosServidor<Q>(
     q = q.or(alternativas.join(","));
   }
 
+  // Item 29 (reverificacao 2026-12-05): estagio do ciclo de vida. Empresa
+  // anterior a migration 20261206180000 pode estar com nulo; o trigger
+  // BEFORE INSERT so cobre insercao nova, entao "lead" inclui o nulo — que e
+  // o padrao que a tela exibe para nulo.
+  const etapas = Array.from(filtros.selectedStages ?? []).filter((e) => typeof e === "string" && e !== "");
+  if (etapas.length > 0) {
+    const temLead = etapas.includes("lead");
+    const reais = etapas.filter((e) => e !== "lead");
+    const alternativas = reais.map((e) => `lifecycle_stage.eq.${valorOr(e)}`);
+    if (temLead) alternativas.push("lifecycle_stage.is.null");
+    q = q.or(alternativas.join(","));
+  }
+
   return q as unknown as Q;
 }
 
