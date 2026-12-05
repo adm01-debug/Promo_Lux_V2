@@ -3,7 +3,7 @@ import { useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet.markercluster";
 import { CompanyWithCoords, getMarkerIcon } from "./MapMarkerIcons";
-import { isQualifiedScore, formatScore } from "@/components/lux/company-filters-utils";
+import { popupDaEmpresa } from "./popupEmpresa";
 
 export const MarkerClusterLayer = ({ companies }: { companies: CompanyWithCoords[] }) => {
   const map = useMap();
@@ -48,21 +48,7 @@ export const MarkerClusterLayer = ({ companies }: { companies: CompanyWithCoords
       const marker = L.marker([company.lat, company.lng], {
         icon: getMarkerIcon(company.ipc_score ?? 0),
       });
-      const popupContent = `
-        <div style="min-width:200px;font-size:12px;font-family:system-ui;">
-          <p style="font-weight:700;font-size:14px;margin:0 0 4px">${company.name}</p>
-          ${company.sector ? `<p style="color:#888;margin:2px 0">${company.sector}</p>` : ""}
-          ${company.location ? `<p style="margin:2px 0">📍 ${company.location}</p>` : ""}
-          ${company.email ? `<p style="margin:2px 0">✉️ ${company.email}</p>` : ""}
-          ${company.phone ? `<p style="margin:2px 0">📞 ${company.phone}</p>` : ""}
-          ${company.website ? `<p style="margin:2px 0">🌐 <a href="${company.website}" target="_blank" rel="noopener">${company.website.replace(/https?:\/\//, "").slice(0, 30)}</a></p>` : ""}
-          <div style="border-top:1px solid #333;margin-top:6px;padding-top:4px;display:flex;justify-content:space-between">
-            <span style="font-weight:600">IPC Score</span>
-            <span style="font-family:monospace;font-weight:700;color:${isQualifiedScore(company.ipc_score) ? "#22c55e" : "#d4a520"}">${formatScore(company.ipc_score)}</span>
-          </div>
-        </div>
-      `;
-      marker.bindPopup(popupContent);
+      marker.bindPopup(popupDaEmpresa(company));
       cluster.addLayer(marker);
     });
 
