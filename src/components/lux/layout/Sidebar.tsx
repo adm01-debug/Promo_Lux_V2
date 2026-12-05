@@ -7,14 +7,9 @@ import { Sparkles, X, PanelLeftClose, PanelLeft } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { View } from "@/hooks/useNavigationHistory";
-import { NAV_ITEMS, isNavLink, navRequirement, type NavItem } from "./nav-items";
+import { NAV_ITEMS, SHORTCUT_VIEWS, isNavLink, navRequirement, type NavItem } from "./nav-items";
 import { usePermissions } from "@/hooks/usePermissions";
 import { navigateToPath } from "@/lib/deepLink";
-
-const SHORTCUT_VIEWS: View[] = [
-  "dashboard", "analytics", "icp", "companies", "intent",
-  "stakeholders", "workflows", "gmaps", "settings",
-];
 
 const getShortcut = (id: View | null): string | null => {
   if (!id) return null;
