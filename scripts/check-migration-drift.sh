@@ -62,21 +62,27 @@ else
   exit 0
 fi
 
-LIST="$(supabase migration list "${LINKED[@]}" 2>&1)" || {
+# A lista vai para arquivo: um `printf "$LIST" | grep` roda uma vez por arquivo
+# de migration (348 chamadas); lendo o mesmo arquivo a checagem custa um grep.
+LISTA="$(mktemp)"
+trap 'rm -f "$LISTA"' EXIT
+LIST="$(supabase migration list "${LINKED[@]}" 2>/dev/null)" || {
   echo "::error::check-migration-drift: falha ao ler o estado de migrations do banco alvo."
   echo "$LIST"
   exit 1
 }
+printf '%s\n' "$LIST" > "$LISTA"
 
 # Formato: "  LOCAL       REMOTE      TIME (UTC)" seguido de linhas
 # "<timestamp>  <timestamp>  <data>". Uma migration ainda nao aplicada tem a
 # coluna REMOTE vazia — detectada pela ausencia do timestamp repetido.
 # Comparacao por token, nao por coluna: o awk colapsa espacos multiplos, entao
-# $2 seria o TIME quando REMOTE estiver vazio.
+# $2 seria o TIME quando REMOTE estiver vazio. O CLI v3 formata os timestamps
+# entre crases — a comparacao descarta a crase de $1 e casa por regex.
 PENDENTES="$(printf '%s\n' "$LIST" | awk '
-  /^[[:space:]]*[0-9]{14}[[:space:]]/ {
-    ts = $1; n = 0;
-    for (i = 1; i <= NF; i++) if ($i == ts) n++;
+  /^[[:space:]]*`?[0-9]{14}`?[[:space:]]/ {
+    ts = $1; gsub(/`/, "", ts); n = 0;
+    for (i = 1; i <= NF; i++) if ($i == ts || $i == "`" ts "`") n++;
     if (n < 2) print ts;
   }
 ')"
@@ -98,7 +104,7 @@ for arq in $ARQUIVOS; do
   ts="${arq%%_*}"
   case "$ts" in
     ''|*[!0-9]*) echo "::error::Migration com nome fora do padrao <timestamp>_<slug>.sql: $arq"; FORA_PADRAO=1 ;;
-    *) printf '%s\n' "$LIST" | grep -q "$ts" || PENDENTES="$PENDENTES $ts" ;;
+    *) grep -qF "$ts" "$LISTA" || PENDENTES="$PENDENTES $ts" ;;
   esac
 done
 
@@ -123,7 +129,7 @@ done
 # digitos que nao sejam arquivos locais e a coluna REMOTE.
 # ---------------------------------------------------------------------------
 LOCAIS="$(printf '%s\n' $ARQUIVOS | sed 's/_.*//' | grep -E '^[0-9]{14}$' | sort -u)"
-REMOTAS="$(printf '%s\n' "$LIST" | grep -oE '[0-9]{14}' | sort -u)"
+REMOTAS="$(printf '%s\n' "$LIST" | tr -d '`' | grep -oE '[0-9]{14}' | sort -u)"
 ORFAS=""
 for ts in $REMOTAS; do
   printf '%s\n' "$LOCAIS" | grep -qx "$ts" || ORFAS="$ORFAS $ts"
