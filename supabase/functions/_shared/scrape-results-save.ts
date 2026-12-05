@@ -93,6 +93,122 @@ export async function loadIpcCriteria(
  * Grava `rows` e devolve a contagem. Nao lanca por linha recusada: o chamador
  * decide o que fazer quando `saved` fica em 0 (job sem resultado de verdade).
  */
+/**
+ * Item 45 do mapa de reverificacao: `company_reviews` nao tinha escritor.
+ *
+ * A tela `CompanyReviewsList` (dentro de `CompanyDetailModal`) sempre mostrou
+ * "Nenhuma avaliacao individual coletada", porque nenhum caminho do sistema
+ * gravava a tabela. A linha crua do Google Maps -- que ja vai inteira para
+ * `scrape_results.raw_data` -- traz as avaliacoes quando a raspagem foi pedida
+ * com reviews extras; as duas grafias usadas pelos provedores sao `reviews` e
+ * `user_reviews`.
+ *
+ * Aqui so normalizamos o que existe; nada e inventado. Avaliacao sem nota e
+ * sem texto e descartada, e a chave externa (`review_id`/`reviewId`/`id`) e o
+ * que garante idempotencia no upsert.
+ */
+export interface ReviewRow {
+  organization_id: string;
+  company_id: string;
+  external_id: string;
+  author_name: string | null;
+  author_avatar: string | null;
+  rating: number | null;
+  comment: string | null;
+  owner_response: string | null;
+  reviewed_at: string | null;
+  raw_data: unknown;
+}
+
+const texto = (v: unknown): string | null => {
+  if (v === undefined || v === null) return null;
+  const s = String(v).trim();
+  return s === "" ? null : s;
+};
+
+const numero = (v: unknown): number | null => {
+  // Nota ausente nao pode virar 0: `Number("")` e `Number(null)` dao 0 e a
+  // avaliacao seria gravada com uma estrela falsa.
+  if (v === undefined || v === null) return null;
+  const s = String(v).trim().replace(",", ".");
+  if (s === "") return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+};
+
+const dataIso = (v: unknown): string | null => {
+  if (v === undefined || v === null || v === "") return null;
+  if (typeof v === "number") {
+    // Provedores mandam tanto segundos quanto milissegundos.
+    const ms = v < 1e12 ? v * 1000 : v;
+    const d = new Date(ms);
+    return Number.isNaN(d.getTime()) ? null : d.toISOString();
+  }
+  const d = new Date(String(v));
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+};
+
+export function extrairReviews(
+  rawRow: RawGmapsRow,
+  companyId: string,
+  organizationId: string,
+): ReviewRow[] {
+  const lista = rawRow.reviews ?? rawRow.user_reviews;
+  if (!Array.isArray(lista)) return [];
+
+  const saida: ReviewRow[] = [];
+  for (const item of lista as unknown[]) {
+    if (!item || typeof item !== "object") continue;
+    const r = item as Record<string, unknown>;
+    const nota = numero(r.rating ?? r.stars ?? r.rating_score);
+    const comentario = texto(r.text ?? r.review_text ?? r.comment ?? r.snippet);
+    if (nota === null && comentario === null) continue;
+
+    const externalId = texto(r.review_id) ?? texto(r.reviewId) ?? texto(r.id);
+    // Sem chave externa nao ha como atualizar a mesma avaliacao depois: o
+    // indice unico parcial `(company_id, external_id)` nao cobriria a linha e
+    // cada sincronizacao duplicaria a lista.
+    if (!externalId) continue;
+
+    const autor = (r.author ?? r.user ?? r.reviewer) as
+      Record<string, unknown> | string | undefined;
+    const autorObj = autor && typeof autor === "object" ? autor : null;
+    const resposta = (r.response ?? r.owner_response ?? r.ownerResponse) as
+      Record<string, unknown> | string | undefined;
+
+    saida.push({
+      organization_id: organizationId,
+      company_id: companyId,
+      external_id: externalId,
+      author_name: autorObj
+        ? (texto(autorObj.name) ??
+          texto(autorObj.title) ??
+          texto(autorObj.username))
+        : texto(autor),
+      author_avatar: autorObj
+        ? (texto(autorObj.thumbnail) ??
+          texto(autorObj.avatar) ??
+          texto(autorObj.image))
+        : null,
+      rating: nota,
+      comment: comentario,
+      owner_response:
+        typeof resposta === "string"
+          ? texto(resposta)
+          : (texto(resposta?.text) ?? texto(resposta?.snippet)),
+      reviewed_at: dataIso(
+        r.review_date ??
+          r.review_datetime_utc ??
+          r.published_at ??
+          r.date ??
+          r.time,
+      ),
+      raw_data: item,
+    });
+  }
+  return saida;
+}
+
 export async function saveScrapeResults(
   supabase: SupabaseClient,
   options: SaveScrapeResultsOptions,
@@ -189,6 +305,19 @@ export async function saveScrapeResults(
         raw_data: rawRow,
         processed: true,
       });
+    }
+
+    // Item 45: as reviews da mesma linha crua vao para `company_reviews`, com
+    // upsert pela chave externa (indice `company_reviews_ext_uk`).
+    const reviews = extrairReviews(rawRow, company.id, organizationId);
+    if (reviews.length) {
+      const { error: reviewError } = await supabase
+        .from("company_reviews")
+        .upsert(reviews, { onConflict: "company_id,external_id" });
+      if (reviewError) {
+        // Falha de review nunca derruba a gravacao da empresa.
+        options.onRowError?.(reviewError, mapped.name);
+      }
     }
   }
 
