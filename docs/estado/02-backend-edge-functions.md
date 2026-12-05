@@ -1,6 +1,29 @@
 # Dimensão 2 — Backend / Edge Functions
 
 > Anexo de [`../ESTADO_ATUAL.md`](../ESTADO_ATUAL.md) · Commit `890c18d` · 2026-08-16
+
+---
+
+## ⚠️ DOCUMENTO HISTÓRICO — SUPERADO EM 2026-12-04
+
+O retrato abaixo é de **2026-08-16**. A seção 3 (as 3 functions "mortas") **já está resolvida** e não deve
+orientar nenhuma decisão. Medição de hoje (commit `e16c28aac`):
+
+| Alegação em 2026-08-16 | Estado em 2026-12-04 | Evidência |
+| --- | --- | --- |
+| 57 functions em `supabase/functions/` | **65** | `ls -d supabase/functions/*/` (sem `_shared`) |
+| `api-latency-alerts` — morta | **removida** | diretório não existe; aposentada em `.github/workflows/functions-retirement.yml:56` |
+| `audit-logs-prune` — morta | **removida** | substituída pela migration `20261125233000_prune_health_checks.sql` |
+| `system-recovery-status` — morta (`grep` → 0) | **EM USO, admin-only** | `SystemRecoveryPanel.tsx:190` invoca; montado em `Monitoring.tsx:662`; produção responde `401` sem token (deployada + `verify_jwt = true`) |
+
+Também aposentadas desde então: `migrate-helper` e `latency-alerts` (ambas removidas, substituídas por
+cron SQL — ver `functions-retirement.yml`).
+
+**O que continua valendo neste documento:** a seção 1 (método de determinação de chamador) e a lista de
+`MORTO_OU_ABANDONADO` como *critério*, não como estado. Para o inventário atual, a fonte de verdade é
+`supabase/functions/` no commit da `main`.
+
+---
 > **Método:** enumeração de 100% das 57 Edge Functions em `supabase/functions/`, cruzadas com (a) chamadores no frontend, (b) `cron.job.command` lido do banco, (c) tabela de evidência de execução real.
 
 **Escopo medido:** 335 arquivos / 31.758 linhas em `supabase/`. Maior function: `lusha-decision-makers` (761 L). Menor: `mcp` (8 L).
@@ -105,9 +128,13 @@ Cada linha abaixo foi verificada individualmente contra falso-negativo, porque o
 
 | # | Function | Linhas | Prova de ausência de chamador |
 |---:|---|---:|---|
-| 55 | `api-latency-alerts` | 124 | `grep` em `src/`, `supabase/`, `scripts/` → **0 ocorrências** fora da própria pasta. Não há cron com esse nome — o job 20 aponta para `latency-alerts`, function **distinta**. Provável refactor abandonado |
-| 56 | `audit-logs-prune` | 77 | `grep` → **0**. O expurgo de logs é feito pelo job SQL 12 `daily-log-retention`, que **não** chama esta function |
-| 57 | `system-recovery-status` | 61 | `grep` → **0** em todo o repositório |
+| 55 | `api-latency-alerts` | 124 | ~~`grep` em `src/`, `supabase/`, `scripts/` → **0 ocorrências**~~ **REMOVIDA desde então** — ver aviso no topo |
+| 56 | `audit-logs-prune` | 77 | ~~`grep` → **0**~~ **REMOVIDA desde então**, substituída por `20261125233000_prune_health_checks.sql` |
+| 57 | `system-recovery-status` | 61 | ~~`grep` → **0** em todo o repositório~~ **JÁ LIGADA** — chamada por `SystemRecoveryPanel.tsx:190`, montada em `Monitoring.tsx:662`; produção responde `401` sem token. **Não é morta.** |
+
+> **Correção de 2026-12-04:** a classificação de 2026-08-16 para estas três linhas foi superada pelo próprio
+> desenvolvimento do produto. Mantida riscada para preservar o histórico, não como estado atual.
+
 
 **Confiança:** alta para as três. Critério é `grep` do nome literal em todo o repositório, insensível à forma de chamada — não depende de casar assinatura de função, que é onde regex de detecção de código morto costuma produzir falso-positivo.
 
