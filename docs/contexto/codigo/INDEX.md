@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bea4cfc2e5ca1eb30c0a5cd878787a4ef84d4471` (2026-12-05T00:13:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c8e806523585f8128866ba6090944bb0633aed52` (2026-12-05T10:20:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (806), SQL (368), Markdown (103), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (806), SQL (368), Markdown (104), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1415 |
+| arquivos_total | 1416 |
 | arquivos_codigo | 841 |
-| linhas_codigo | 143762 |
+| linhas_codigo | 144013 |
 | rotas | 13 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 226 |
 | workflows | 12 |
 | scripts | 76 |
-| docs_md | 103 |
+| docs_md | 104 |
 
 ## Onde ficam as coisas
 - telas: src/components (23), src/pages (12)
@@ -270,8 +270,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9113 nós · 19550 arestas · 849 comunidades · grafo do commit `bea4cfc2`
-- comunidades maiores: button.tsx (210), Monitoring.tsx (184), lucide-react (113), react (109), cn (106), withOrg.ts (88), LushaIntelligenceView.tsx (87), isCronAuthorized (82), ref_node_fs (82), gerar.mjs (79), generate.py (71), oracle-search-decisors/index.ts (70)
+- 9125 nós · 19573 arestas · 845 comunidades · grafo do commit `c8e80652`
+- comunidades maiores: Monitoring.tsx (160), Button (159), lucide-react (116), snapshot.py (101), db (93), button.tsx (91), react (88), LushaIntelligenceView.tsx (87), cn (85), isCronAuthorized (80), gerar.mjs (79), ref_node_fs (74)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -392,10 +392,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/prod-readiness.md` — Prod-Readiness — LUX IA (`adm01-debug/Promo_Lux_V2`) (137 linhas)
 - `docs/schema-tabelas-principais.md` — Schema das Tabelas Principais — LUX IA (1189 linhas)
 - `docs/webhooks.md` — Webhooks — Guia de Integração (115 linhas)
-- subpastas de docs/: docs/adr (29), docs/qa (13), docs/auditoria-planejado (8), docs/agentes (7), docs/estado (5), docs/runbooks (4), docs/pendencias (3), docs/contexto (1)
+- subpastas de docs/: docs/adr (29), docs/qa (13), docs/auditoria-planejado (9), docs/agentes (7), docs/estado (5), docs/runbooks (4), docs/pendencias (3), docs/contexto (1)
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-05 `c8e8065` chore(ui): traz para a main o trabalho preservado do editor de workflow (#448)
+- 2026-12-05 `9fe0e97` docs(estado): RBAC em duas tabelas e papel admin da conta principal (#447)
+- 2026-12-05 `64d414f` docs(integracoes): comprova o estado de Bitrix24, Apify e BrightData (#446)
+- 2026-12-05 `440590b` docs(auditoria): reverificacao de 2026-12-05 — 89 pendencias abertas entre docs e codigo (#445)
 - 2026-12-05 `bea4cfc` docs(estado): corrige anexos 01, 03 e 04 e fecha fallback do QR do 2FA (#444)
 - 2026-12-04 `7b7d2bb` docs(estado): corrige retrato de edge functions de ago/2026 (#443)
 - 2026-12-04 `5870869` fix(avatares): fallback quando a foto do usuario nao carrega (#442)
@@ -407,10 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `50be918` feat(seguranca): liga a restricao por IP, que existia e nao bloqueava nada (#436)
 - 2026-12-04 `51f678d` chore(ci): alinha a divida de service_role com o banco e tira o conselho errado (#435)
 - 2026-12-04 `3615cdc` fix(banco): revoga EXECUTE de anon das funcoes de gatilho e fecha o default privilege (#434)
-- 2026-12-04 `8958769` fix(ci): Database Guards avisa uma vez quando SUPABASE_DB_URL falta (#431)
-- 2026-12-04 `18eaddb` feat(campanhas): destinatarios montados a partir dos contatos (botao Enviar agora deixa de ser vazio) (#433)
-- 2026-12-04 `6d4d259` fix(campanhas): substitui as variaveis de modelo na hora do envio (#432)
-- 2026-12-04 `21f2006` feat(lgpd): publica o encarregado na pagina /privacidade e fecha a etapa 154 (#430)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

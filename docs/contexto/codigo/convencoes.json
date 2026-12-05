@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "docs(estado): corrige anexos 01, 03 e 04 e fecha fallback do QR do 2FA (#444)",
-   "docs(estado): corrige retrato de edge functions de ago/2026 (#443)",
-   "fix(avatares): fallback quando a foto do usuario nao carrega (#442)",
-   "feat(catalogo): recupera LuxImage e elimina imagem quebrada sem fallback (#441)",
-   "docs: marca os retratos de ago/nov como historicos com a medicao de hoje (#440)"
+   "chore(ui): traz para a main o trabalho preservado do editor de workflow (#448)",
+   "docs(estado): RBAC em duas tabelas e papel admin da conta principal (#447)",
+   "docs(integracoes): comprova o estado de Bitrix24, Apify e BrightData (#446)",
+   "docs(auditoria): reverificacao de 2026-12-05 — 89 pendencias abertas entre docs e codigo (#445)",
+   "docs(estado): corrige anexos 01, 03 e 04 e fecha fallback do QR do 2FA (#444)"
   ]
  },
  "pr_template": null,

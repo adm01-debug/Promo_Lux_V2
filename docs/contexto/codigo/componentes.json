@@ -70,7 +70,7 @@
     "WorkflowStep"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 527,
    "dominio": "components/automation",
    "hooks_locais": [],
    "tabelas": [],
@@ -884,7 +884,7 @@
     "CompanyPagination"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 87,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1149,7 +1149,7 @@
     "DemoNotice"
    ],
    "export_default": null,
-   "linhas": 61,
+   "linhas": 65,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],

@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bea4cfc2e5ca1eb30c0a5cd878787a4ef84d4471",
+  "commit": "c8e806523585f8128866ba6090944bb0633aed52",
   "branch": "main",
-  "data_commit": "2026-12-05T00:13:13-03:00",
+  "data_commit": "2026-12-05T10:20:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "c8e8065",
+    "data": "2026-12-05",
+    "assunto": "chore(ui): traz para a main o trabalho preservado do editor de workflow (#448)"
+   },
+   {
+    "sha": "9fe0e97",
+    "data": "2026-12-05",
+    "assunto": "docs(estado): RBAC em duas tabelas e papel admin da conta principal (#447)"
+   },
+   {
+    "sha": "64d414f",
+    "data": "2026-12-05",
+    "assunto": "docs(integracoes): comprova o estado de Bitrix24, Apify e BrightData (#446)"
+   },
+   {
+    "sha": "440590b",
+    "data": "2026-12-05",
+    "assunto": "docs(auditoria): reverificacao de 2026-12-05 — 89 pendencias abertas entre docs e codigo (#445)"
+   },
    {
     "sha": "bea4cfc",
     "data": "2026-12-05",
@@ -111,33 +131,13 @@
     "sha": "e945e44",
     "data": "2026-12-04",
     "assunto": "docs(qa): 173 e 267 fechadas — PRs #333/#334 ja mergeadas em 2026-11-29 (#424)"
-   },
-   {
-    "sha": "70a5c4f",
-    "data": "2026-12-03",
-    "assunto": "fix(ci): guard de drift de migrations falha no CI sem credencial (#421)"
-   },
-   {
-    "sha": "075cc9c",
-    "data": "2026-12-03",
-    "assunto": "feat(seguranca): fecha etapas 036, 040, 041, 145 e 291 do ledger de QA (#419)"
-   },
-   {
-    "sha": "b4ea52d",
-    "data": "2026-12-03",
-    "assunto": "chore(deps)(deps): bump dompurify from 3.4.17 to 3.5.1 (#418)"
-   },
-   {
-    "sha": "a8c8d8e",
-    "data": "2026-12-03",
-    "assunto": "fix(mcp-query): allowlist de origem no CORS (#420)"
    }
   ],
-  "arquivos_mudados_7d": 476,
+  "arquivos_mudados_7d": 478,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 533
+    "mudancas": 535
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -274,10 +274,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/edge-tests-daily.yml",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 8
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "docs/LGPD.md",
     "mudancas": 7
+   },
+   {
+    "arquivo": "docs/agentes/lovable-deploy.md",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1415,
+  "arquivos_total": 1416,
   "arquivos_codigo": 841,
-  "linhas_codigo": 143762,
+  "linhas_codigo": 144013,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
@@ -327,7 +327,7 @@
   "testes": 226,
   "workflows": 12,
   "scripts": 76,
-  "docs_md": 103
+  "docs_md": 104
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -568,7 +568,7 @@
   },
   "src/components": {
    "arquivos": 324,
-   "linhas": 56027
+   "linhas": 56278
   },
   "src/contexts": {
    "arquivos": 10,
@@ -727,7 +727,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 7,
-  "arquivos_acima_500_linhas": 34
+  "arquivos_acima_500_linhas": 35
  },
  "todos": [
   {

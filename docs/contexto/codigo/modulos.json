@@ -111,7 +111,7 @@
    "modulo": "components/automation",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 298,
+   "linhas": 527,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -146,7 +146,7 @@
    "modulo": "components/lux",
    "arquivos": 232,
    "testes": 55,
-   "linhas": 47515,
+   "linhas": 47537,
    "itens_menu": [
     "Agente IA",
     "Analytics",
