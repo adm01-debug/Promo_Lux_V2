@@ -8,6 +8,18 @@ describe("reportarErro (etapa 291)", () => {
     vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", "chave-publica");
   });
 
+  it("origem de consulta do React Query e aceita e chega no corpo", () => {
+    const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 204 })));
+    reportarErro("query", new Error("leitura falhou"), {
+      forcar: true,
+      fetchImpl: fetchMock as unknown as typeof fetch,
+      agora: () => 10_000,
+    });
+    const corpo = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(corpo.origem).toBe("query");
+    expect(corpo.message).toBe("leitura falhou");
+  });
+
   it("extrai mensagem e stack de um Error", () => {
     const erro = new Error("quebrou");
     expect(descreverErro(erro)).toEqual({ message: "quebrou", stack: erro.stack });
