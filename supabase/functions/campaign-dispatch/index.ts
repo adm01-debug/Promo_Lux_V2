@@ -20,6 +20,7 @@
 // { campaign_id } processa apenas aquela campanha (trigger manual).
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { applyEmailTracking } from "../_shared/tracking-links.ts";
+import { comRodapeDeDescadastro, listUnsubscribeHeaders, unsubscribeUrl } from "../_shared/descadastro.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { personalizarModelo } from "../_shared/template-campanha.ts";
@@ -453,10 +454,20 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
       chosen.subject?.trim() || cur.subject?.trim() || campaign.name,
       dados,
     );
-    const body = personalizarModelo(
+    let body = personalizarModelo(
       chosen.body?.trim() || cur.body?.trim() || defaultBody(campaign.name),
       dados,
     );
+
+    // Item 33: sem link de descadastro o contato nao tem como pedir para parar
+    // (LGPD art. 18, §2) e os provedores penalizam o remetente. Assinado com o
+    // mesmo segredo do tracking; sem segredo nao ha link (o envio segue).
+    const segredoDescadastro = Deno.env.get("TRACKING_SIGNING_SECRET");
+    const basePublica = Deno.env.get("PUBLIC_SUPABASE_URL") || Deno.env.get("SUPABASE_URL") || "";
+    const linkDescadastro = segredoDescadastro && basePublica
+      ? await unsubscribeUrl(basePublica, r.id, segredoDescadastro)
+      : null;
+    if (linkDescadastro) body = comRodapeDeDescadastro(body, linkDescadastro);
 
     // Tracking de open/click: monta o HTML (pixel + links assinados) quando o
     // segredo está configurado. Senão, envia apenas texto simples (sem
@@ -509,8 +520,8 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
 
     try {
       const meta = fresh.provider === "gmail"
-        ? await sendGmail(fresh, r.email, subject, body, thread, htmlBody)
-        : await sendOutlook(fresh, r.email, subject, body, htmlBody);
+        ? await sendGmail(fresh, r.email, subject, body, thread, htmlBody, linkDescadastro, fresh.email)
+        : await sendOutlook(fresh, r.email, subject, body, htmlBody, linkDescadastro);
 
       // Confirma a reserva com os identificadores do provedor (threading para
       // reply-detection).
@@ -825,6 +836,8 @@ async function sendGmail(
   body: string,
   thread?: { threadId: string | null; rfc822: string | null } | null,
   htmlBody?: string | null,
+  linkDescadastro?: string | null,
+  mailtoDescadastro?: string | null,
 ): Promise<SendMeta> {
   const fromDomain = acc.email.split("@")[1] || "lux.ai";
   const rfc822Id = buildRfc822Id(fromDomain);
@@ -835,6 +848,7 @@ async function sendGmail(
     `Subject: ${encodeMimeSubject(subject)}`,
     `Message-ID: ${rfc822Id}`,
     `MIME-Version: 1.0`,
+    ...(linkDescadastro ? listUnsubscribeHeaders(linkDescadastro, mailtoDescadastro ?? undefined) : []),
   ];
   if (htmlBody) {
     // Multipart alternativo: HTML com tracking + fallback text/plain puro.
@@ -904,7 +918,7 @@ async function sendGmail(
 }
 
 
-async function sendOutlook(acc: EmailAccount, to: string, subject: string, body: string, htmlBody?: string | null): Promise<SendMeta> {
+async function sendOutlook(acc: EmailAccount, to: string, subject: string, body: string, htmlBody?: string | null, linkDescadastro?: string | null): Promise<SendMeta> {
   const res = await fetchComPrazo("https://graph.microsoft.com/v1.0/me/sendMail", {
     method: "POST",
     headers: {
@@ -918,6 +932,15 @@ async function sendOutlook(acc: EmailAccount, to: string, subject: string, body:
           ? { contentType: "HTML", content: htmlBody }
           : { contentType: "Text", content: body },
         toRecipients: [{ emailAddress: { address: to } }],
+        // RFC 2369/8058: e o botao "Cancelar inscricao" nativo do Gmail/Outlook.
+        ...(linkDescadastro
+          ? {
+            internetMessageHeaders: [
+              { name: "List-Unsubscribe", value: `<${linkDescadastro}>` },
+              { name: "List-Unsubscribe-Post", value: "List-Unsubscribe=One-Click" },
+            ],
+          }
+          : {}),
       },
       saveToSentItems: true,
     }),
