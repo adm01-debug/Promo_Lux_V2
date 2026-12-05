@@ -501,6 +501,7 @@ serve(async (req) => {
         if (!rows || rows.length === 0) break;
 
         let touched = 0;
+        const historicoDoLote: Record<string, unknown>[] = [];
         for (const company of rows) {
           const score = calculateIPCScore(company, criter);
           if (company.ipc_score !== score) {
@@ -509,8 +510,30 @@ serve(async (req) => {
               log.warn("recalculate_update_failed", { company_id: company.id, error: error.message });
               continue;
             }
+            // Etapa 098: guarda a nota trocada para auditar/dese fazer o recalculo.
+            historicoDoLote.push({
+              organization_id: orgId,
+              company_id: company.id,
+              score_anterior: company.ipc_score ?? null,
+              score_novo: score,
+              origem: "recalculo",
+              actor_id: userId,
+            });
             if (sample.length < 10) sample.push({ id: company.id, from: company.ipc_score ?? null, to: score });
             touched++;
+          }
+        }
+        if (historicoDoLote.length > 0) {
+          const { error: historicoError } = await supabase
+            .from("company_score_history")
+            .insert(historicoDoLote);
+          // Historico e' trilha, nao o resultado: falha aqui nao desfaz a nota.
+          if (historicoError) {
+            log.warn("score_history_insert_failed", {
+              organization_id: orgId,
+              rows: historicoDoLote.length,
+              error: historicoError.message,
+            });
           }
         }
         reprocessed += rows.length;

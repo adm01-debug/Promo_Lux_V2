@@ -1538,6 +1538,54 @@ export type Database = {
         }
         Relationships: []
       }
+      company_score_history: {
+        Row: {
+          actor_id: string | null
+          company_id: string
+          created_at: string
+          id: string
+          organization_id: string
+          origem: string
+          score_anterior: number | null
+          score_novo: number
+        }
+        Insert: {
+          actor_id?: string | null
+          company_id: string
+          created_at?: string
+          id?: string
+          organization_id: string
+          origem?: string
+          score_anterior?: number | null
+          score_novo: number
+        }
+        Update: {
+          actor_id?: string | null
+          company_id?: string
+          created_at?: string
+          id?: string
+          organization_id?: string
+          origem?: string
+          score_anterior?: number | null
+          score_novo?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_score_history_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "company_score_history_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       company_reviews: {
         Row: {
           author_avatar: string | null
