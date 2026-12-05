@@ -25,3 +25,18 @@
 # e nenhuma delas e RPC no front (grep rpc("nome") = 0). A allowlist continua
 # existindo como contrato: qualquer SECURITY DEFINER executavel por anon no
 # futuro falha o guard ate ser analisada e listada aqui de proposito.
+
+# --- EXCECAO DE PROJETO: RPCs publicas por desenho (2026-12-04) ---
+# A migration 20261204220000_anon_apenas_rpcs_publicas.sql fechou EXECUTE de
+# anon em toda funcao public e reabriu SOMENTE estas quatro, que sao o motivo de
+# existirem sem login:
+#   get_public_status / get_public_uptime -> pagina /status (src/hooks/useStatusPage.ts)
+#   get_survey_by_token / submit_survey_response -> pesquisa de satisfacao por link
+#                                               (src/hooks/useSatisfaction.ts)
+# Sao SECURITY DEFINER justamente porque o visitante nao tem login e nao deve ler
+# as tabelas por baixo: cada uma devolve um recorte fechado (status agregado,
+# pesquisa identificada por token).
+get_public_status
+get_public_uptime
+get_survey_by_token
+submit_survey_response
