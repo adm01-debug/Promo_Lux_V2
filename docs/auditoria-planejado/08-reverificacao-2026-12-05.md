@@ -62,7 +62,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | 44 | **Corrigido.** `20261205220000_indice_unico_linkedin_public_id.sql` cria `lusha_contacts_org_linkedin_uk` (nome e forma iguais aos de producao) com guarda contra duplicatas. Sem ele o replay quebrava o `onConflict` com 42P10 — provado em Postgres 16 antes/depois. | `20261205220000` |
 | 41 | **Corrigido.** `checkOrgCreditBudget` e chamado por `lusha-decision-makers:476` e `lusha-reveal:199` antes de gastar credito. | `_shared/org-credit-budget.ts:85` |
 | 27 | **Corrigido.** `20261130052000_deals_closed_at_backfill.sql` preenche o historico em lotes de 5000 a partir de `updated_at` e registra cada alteracao em `deal_activities`. | migration `20261130052000` |
-| 53 | Alt+9 abre Configurações, Mapa sem atalho; `e.key` quebra no Mac; sem teste | `useKeyboardShortcuts.ts:4-7,54` |
+| 53 | **Corrigido.** Atalhos usam `e.code` (funciona no Mac) e a lista `SHORTCUT_VIEWS` passou a ter fonte unica em `nav-items.ts` — antes estava duplicada no hook e na Sidebar, e a legenda `Alt+N` podia divergir da tecla real. 19 testes. | `useKeyboardShortcuts.ts`; `Sidebar.tsx`; `nav-items.ts` |
 | 60 | **Falso positivo.** Os 3 caminhos de edicao mandam `version`: `CompanyDetailModal` (enriquecer), `EditCompanyDialog` e `CompaniesView` (favoritar), e o `withOrg` aplica `.eq("version", ...)`. O modal ainda confere se o UPDATE pegou e avisa quando nao pegou. | `CompanyDetailModal.tsx:186-215`; `withOrg.ts:384` |
 | 65 | **Corrigido.** Runbook passa a documentar a assinatura real de producao (`_organization_id`, `_limit`) e o fato de as duas RPCs exigirem `auth.uid()`. O spec chamava com `p_organization_id`/`p_limit` **e** com service_role: agora autentica usuario de teste e usa o JWT dele (a de 2 args devolve integer, nao jsonb). | `runbooks/disaster-recovery.md`; `e2e/dlq-web-smoke.spec.ts` |
 | 66 | **Corrigido.** `migration-template.md` ja usava `organization_id` + `is_org_member` de 2 args; faltava `runbooks/migrations.md`, que declarava `org_id` e criava a policy em `organization_id` (nao compila). Provado em Postgres 16: template antigo da `column "organization_id" does not exist`, novo aplica inteiro (FK, indice, policy, RLS). | `runbooks/migrations.md` |
@@ -79,9 +79,9 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 
 | etapa | evidência |
 |---|---|
-| 099 — limiar único de lead qualificado | `workflow-engine/index.ts:941` usa 70; `company-filters-utils.ts:10` e `ipc_qualified_threshold()` usam 60; `map/MapMarkerIcons.tsx:28` 70 |
-| 098 — histórico de notas | a própria linha diz "PARCIAL… não existe tabela"; `rg score_history` → 0 |
-| 180 (G22-6) — não devolver erro interno | `public-api/index.ts:607,616,642,659,680` devolvem `error.message`; 25 ocorrências em edges |
+| 099 — limiar único de lead qualificado | **Fechado.** Motor le `ipc_qualified_threshold()` do banco (`limiarQualificadoDoBanco`, reserva 60) e o mapa usa `isQualifiedScore` — nao sobrou nenhum 70 solto. |
+| 098 — histórico de notas | **Fechado.** Nova tabela `company_score_history` (RLS: membro le, service_role grava, anon sem grant), o motor grava uma linha por nota trocada e a tela de ICP lista as 10 ultimas. Migration testada em Postgres 16 descartavel (roda 2x, insert 42→71). |
+| 180 (G22-6) — não devolver erro interno | **Fechado.** As 11 edges que ainda devolviam `error.message` passam por `respostaDeErro` (`{ error, code, correlation_id }`); o detalhe vai so para o log. 564 testes de `_shared`. |
 | 176 (G18-3) — validar resposta do provedor | `scrape-queue-worker/index.ts:359-366` aceita id nulo |
 | 058–062 | código existe em prod, mas o texto credita as PRs #282/#283, fechadas sem merge |
 
@@ -111,7 +111,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | id | item | evidência |
 |---|---|---|
 | 21 | **Corrigido.** O editor oferece 9 tipos de passo, mas `steps[]` só era lido para as 3 fases do pipeline: e-mail, espera, condição, notificação, webhook e tag eram salvos e ignorados — a automação concluía sem fazer nada. Agora `_shared/workflow-steps.ts` interpreta os passos na ordem do editor (condição falsa interrompe, filtro reduz a lista, falha de um passo não derruba os demais) e o motor roda o bloco antes de finalizar, registrando em `automation_steps` e em `results.steps`. E-mail usa o caminho real de envio (campanha + destinatário + `campaign-dispatch`); webhook entra em `webhook_deliveries`; tag grava `raw_data.tags`; espera é registrada no run (a edge não sobrevive a pausa longa). Dois defeitos achados pelos testes e corrigidos: o passo de e-mail não tinha destinatário (o editor não pede) e `{{nome}}` não casava com a coluna `name`. 15 testes. | `_shared/workflow-steps.ts`; `workflow-engine/index.ts`; `__tests__/workflow-steps.test.ts` |
-| 28 | Transição de status de campanha só no front | `src/lib/campaigns.ts:17-18` |
+| 28 | **Corrigido.** A regra de `src/lib/campaigns.ts` virou trigger no banco (`trg_campaigns_status_transicao`): escrita direta nao volta campanha `completed` para `active`. Provado em Postgres 16 com todas as transições; o front traduz o erro. | `20261205180000_campaigns_transicao_status.sql` |
 | 42 | **Corrigido.** As 4 chamadas externas que ficavam sem prazo (Gemini em `lead-score-ai` e `conversation-intel`, 3 chamadas HubSpot, revoke do Google) passam por `fetchComPrazo`. De passagem: `lead-score-ai` tinha `const dealsRes` 2 vezes — a primeira consulta era morta (dado sem filtro de empresa, nunca lido); foi removida. | `_shared/fetch-timeout.ts` |
 | 45 | `gmaps-places-search` sem chamador; `company_reviews` sem escritor | `ScrapeLatencyPanel.tsx:15` |
 | 39 | HubSpot só empresas, sem cron (cabeçalho diz deals); Bitrix só push | `hubspot-sync/index.ts:2,75-97` |
