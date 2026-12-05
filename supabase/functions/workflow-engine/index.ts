@@ -8,7 +8,7 @@ import { executarPassosDeAcao, type EmpresaDoPasso, type ExecutorDePassos } from
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
-import { executarWorkflow, type DependenciasDoMotor } from "./execucao.ts";
+import { executarWorkflow, limiarQualificadoDoBanco, type DependenciasDoMotor } from "./execucao.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
@@ -242,6 +242,7 @@ serve(async (req) => {
   const helpersDoMotor = (): DependenciasDoMotor => ({
     badRequest, forbidden, notFound, callerRoleIn, hasMinRole,
     ipcCriteriaDe, IPC_SCORE_COLUMNS, IPC_SCORE_BATCH, supabaseUrl,
+    ipcQualifiedThreshold: limiarQualificadoDoBanco,
   });
 
   /**
