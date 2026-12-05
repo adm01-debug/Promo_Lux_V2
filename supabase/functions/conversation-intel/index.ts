@@ -82,11 +82,22 @@ Deno.serve(async (req) => {
   // Verifica deal existe e pertence ao user
   const { data: deal } = await adminClient
     .from("deals")
-    .select("id, title, company_name")
+    .select("id, title, company_id")
     .eq("id", deal_id)
     .eq("user_id", user.id)
     .maybeSingle();
   if (!deal) return json(404, { error: "Deal nao encontrado" });
+
+  // deals nao tem coluna company_name: o nome vem de companies via company_id.
+  let companyName = "";
+  if (deal.company_id) {
+    const { data: company } = await adminClient
+      .from("companies")
+      .select("name")
+      .eq("id", deal.company_id)
+      .maybeSingle();
+    companyName = (company as { name?: string } | null)?.name ?? "";
+  }
 
   // Chama LLM
   let analysis: Record<string, unknown>;
@@ -103,7 +114,7 @@ Deno.serve(async (req) => {
           { role: "system", content: SYSTEM_PROMPT },
           {
             role: "user",
-            content: `Tipo: ${text_type}\nDeal: ${deal.title ?? ""} (${deal.company_name ?? ""})\n\n---\n${text.trim().substring(0, 4000)}`,
+            content: `Tipo: ${text_type}\nDeal: ${deal.title ?? ""} (${companyName})\n\n---\n${text.trim().substring(0, 4000)}`,
           },
         ],
         max_tokens: 800,
