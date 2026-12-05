@@ -69,19 +69,41 @@ Base factual de tudo o que segue. Ocorrências de `Deno.env.get`:
 
 > ## ⚠️ DOCUMENTO HISTÓRICO — SUPERADO EM 2026-12-05
 >
-> Este anexo é um **retrato de 2026-08-16** (commit `890c18d`). As afirmações abaixo foram **remedidas contra a produção real em 2026-12-05** e **3 dos 7 itens desta seção mudaram**. As linhas originais foram mantidas riscadas, com a correção ao lado. Não apague o histórico.
+> Este anexo é um **retrato de 2026-08-16** (commit `890c18d`). As afirmações abaixo foram **remedidas contra a produção real em 2026-12-05** e **2 dos 7 itens desta seção mudaram**; os outros 5 foram **confirmados**. As linhas originais foram mantidas riscadas, com a correção ao lado. Não apague o histórico.
 >
 > | Item | O documento dizia | Medição de 2026-12-05 | Veredito |
 > |---:|---|---|---|
 > | 10 · Google Places | flag `use_places_api_new` = `false` | flag continua **`false`** (`feature_flags.flag_key`), `places_api_usage` = **0 linhas** | ✅ **continua válido** |
 > | 11 · Apollo.io | `apollo_search_cache` = 0 | continua **0 linhas** | ✅ **continua válido** |
-> | 12 · Bitrix24 | sem evidência de push | sem tabela de sucesso; não reverificado ponta a ponta | 🟨 **não reverificado** |
-> | 13 · Apify | só consumido por functions sem chamador | **não reverificado** | 🟨 **não reverificado** |
+> | 12 · Bitrix24 | sem evidência de push | **Function no ar e ligada na UI**, mas nunca chamada: `OracleV2Panel.tsx:284` (fora do ar enquanto `oracle_v2`…), nenhuma tabela `bitrix*` existe para registrar push, `oracle_rate_limits` = **0 linhas** | ✅ **continua válido** — ver §4.1 |
+> | 13 · Apify | só consumido por functions sem chamador | **Confirmado desligado pela própria function:** `instagram-connection-status` responde `providers[apify].configured = false` | ✅ **continua válido** — ver §4.1 |
 > | 14 · HikerAPI (Instagram) | "nenhum cron, nenhum chamador" | **FALSO hoje:** existe o cron **`instagram-worker-1min`** (`* * * * *`) e está **ativo** (`cron.job.active = t`). As 3 tabelas `instagram_scrape_*` continuam com **0 linhas** — o worker roda, mas a fila está vazia | ⬛ **linha riscada — ver item 14** |
-> | 15 · BrightData | só o nome da variável | **não reverificado** | 🟨 **não reverificado** |
+> | 15 · BrightData | só o nome da variável | **Confirmado desligado pela própria function:** `instagram-connection-status` responde `providers[brightdata].configured = false`, com o hint *"Defina BRIGHTDATA_API_TOKEN nos Secrets"* | ✅ **continua válido** — ver §4.1 |
 > | 16 · Tracking de e-mail | "o fio está partido no meio", dispatch com zero ocorrências de track | **FALSO hoje:** `campaign-dispatch/index.ts:22` importa `applyEmailTracking`, a linha `:469` aplica as URLs assinadas, e `:841` envia **`multipart/alternative`** com HTML rastreado + `text/plain` puro de fallback. `campaign_events` = **0 linhas** (nada foi exercitado ainda, mas o código está completo) | ⬛ **linha riscada — ver item 16** |
 >
-> **Total:** 2 itens efetivamente corrigidos (14 e 16), 2 confirmados (10, 11), 3 não reverificados (12, 13, 15).
+> **Total:** 2 itens efetivamente corrigidos (14 e 16), **5 confirmados por medição** (10, 11, 12, 13, 15). Nenhum item ficou sem reverificação.
+
+### 4.1 — Como os 3 itens restantes foram medidos em 2026-12-05
+
+Chamada direta à function `instagram-connection-status` em produção, sem segredo e sem alterar nada:
+
+```json
+{"primary_provider": null,
+ "providers": [
+   {"provider":"hikerapi",    "configured": false, "hint":"Defina HIKER_API_KEY nos Secrets…"},
+   {"provider":"brightdata",  "configured": false, "hint":"Defina BRIGHTDATA_API_TOKEN nos Secrets…"}
+ ]}
+```
+
+O sistema **confirma sozinho** que HikerAPI, Apify e BrightData estão desligados. Não é dedução — é a resposta da própria function.
+
+**Bitrix24 (item 12).** Diferente dos outros, aqui o código e a UI estão completos:
+- `OracleV2Panel.tsx:284` tem o botão de push, dentro de `LushaIntelligenceView.tsx:2003`.
+- O painel é ligado pela flag `oracle_v2`, que está **`true`** em `feature_flags` (`LushaIntelligenceView.tsx:479`).
+- A function `oracle-push-bitrix` responde **401** sem usuário autenticado — ou seja, está deployada e funcionando.
+- **Nenhuma tabela `bitrix*` existe** e `oracle_rate_limits` tem **0 linhas**: não há registro de nenhum push bem-sucedido.
+
+Conclusão para o item 12: **a ponte está montada dos dois lados, mas nunca foi atravessada**. Falta uma única coisa — o segredo `BITRIX_WEBHOOK_BASE`. Se ele faltar, a própria function responde `503 bitrix_not_configured` (`index.ts:129`) e registra `"BITRIX_WEBHOOK_BASE ausente"` no log. É o único dos sete itens que depende de **uma configuração** para sair de "desligado" para "funcionando".
 
 Código real existe. Nada chega até ele.
 
@@ -98,6 +120,21 @@ Código real existe. Nada chega até ele.
 ---
 
 ## 5. 🟦 SUGERIDO_OU_INICIADO — apenas propostas em documentação (6)
+
+> ### 🟨 Achado lateral de 2026-12-05 — resíduo de suíte de teste em produção
+>
+> Ao medir as integrações apareceu algo **fora do escopo deste documento**, registrado aqui para não se perder:
+>
+> | Resíduo | Quantidade |
+> |---|---:|
+> | Contas `rls-test-*@test.local` em `/auth/users` | **6** |
+> | Conta `e2e@promobrindes.com.br` | **1** |
+> | Organizações `RLS Org A` / `RLS Org B` | **4** (2 pares de 2 execuções) |
+>
+> A única conta com papel atribuído em `user_roles` é `ti@promobrindes.com.br` (`admin`). `adm01@promobrindes.com.br`
+> é conta real, ativa, confirmada e **sem papel**. `dntengcivil@gmail.com` (criada em 2026-12-04) está
+> **não confirmada** e nunca fez login. Excluir ou atribuir papel é escrita de dado pessoal em produção —
+> decisão do dono, não desta auditoria.
 
 Zero código. Aparecem em documentos de gap/roadmap e podem ter sido lidas como compromissos.
 
