@@ -2,6 +2,7 @@
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -76,7 +77,16 @@ Deno.serve(async (req) => {
   if (accountFilter) query = query.eq("id", accountFilter);
   if (scopeFilter) query = query.eq("scope_type", scopeFilter);
   const { data: accounts, error } = await query;
-  if (error) return json({ error: error.message }, 500);
+  if (error) {
+    return respostaDeErro({
+      status: 500,
+      codigo: "consulta_falhou",
+      mensagem: "Falha ao carregar as contas de e-mail.",
+      headers: corsHeaders,
+      detalheInterno: error,
+      escopo: "email-poll-replies",
+    });
+  }
 
   const results: Record<string, unknown>[] = [];
   for (const acc of (accounts ?? []) as EmailAccount[]) {

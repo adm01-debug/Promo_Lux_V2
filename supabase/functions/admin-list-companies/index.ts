@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -111,9 +112,13 @@ serve(async (req) => {
   const { data, error, count } = await query;
 
   if (error) {
-    return new Response(JSON.stringify({ error: error.message }), {
+    return respostaDeErro({
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      codigo: "consulta_falhou",
+      mensagem: "Falha ao listar as empresas.",
+      headers: corsHeaders,
+      detalheInterno: error,
+      escopo: "admin-list-companies",
     });
   }
 

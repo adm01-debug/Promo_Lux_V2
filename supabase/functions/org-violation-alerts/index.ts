@@ -17,6 +17,7 @@
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -104,9 +105,14 @@ Deno.serve(async (req) => {
     const { data: rows, error } = await admin.rpc("evaluate_org_violation_alerts");
     if (error) {
       log("error", "rpc_failed", { request_id: requestId, error: error.message });
-      return new Response(JSON.stringify({ error: error.message }), {
+      return respostaDeErro({
         status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        codigo: "rpc_failed",
+        mensagem: "Falha ao avaliar os alertas da organizacao.",
+        headers: corsHeaders,
+        correlacao: requestId,
+        detalheInterno: error,
+        escopo: "org-violation-alerts",
       });
     }
 

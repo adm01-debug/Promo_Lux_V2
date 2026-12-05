@@ -3,6 +3,7 @@
 // - Dedup por cooldown (60 min) evita tempestade de notificações.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -36,9 +37,13 @@ Deno.serve(async (req) => {
 
   const { data, error } = await supa.rpc("pg_net_health", { _window_hours: 24 });
   if (error) {
-    return new Response(JSON.stringify({ ok: false, error: error.message }), {
+    return respostaDeErro({
       status: 500,
-      headers: { ...CORS, "Content-Type": "application/json" },
+      codigo: "consulta_falhou",
+      mensagem: "Falha ao consultar a saude da rede.",
+      headers: CORS,
+      detalheInterno: error,
+      escopo: "pg-net-watchdog",
     });
   }
 
