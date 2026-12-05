@@ -117,10 +117,13 @@ Deno.serve(async (req) => {
 
   let siteUrl = website_url;
   if (!siteUrl) {
+    // Escopado pela organizacao do usuario: sem o filtro, mandar o id de uma
+    // empresa de outra organizacao devolvia o site dela.
     const { data: company } = await adminClient
       .from("companies")
       .select("website")
       .eq("id", company_id)
+      .eq("organization_id", org_id)
       .single();
     siteUrl = company?.website ?? null;
   }
@@ -175,7 +178,12 @@ Deno.serve(async (req) => {
   const detected = detectTechnologies(html);
   if (detected.length === 0) return json(200, { detected: [], already_known: 0 });
 
-  const { data: company } = await adminClient.from("companies").select("name").eq("id", company_id).single();
+  const { data: company } = await adminClient
+    .from("companies")
+    .select("name")
+    .eq("id", company_id)
+    .eq("organization_id", org_id)
+    .single();
   const company_name = company?.name ?? "Empresa";
 
   const { data: existing } = await adminClient

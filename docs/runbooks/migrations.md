@@ -154,8 +154,8 @@ ALTER TABLE public.exemplo ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "exemplo_org_isolation" ON public.exemplo
   FOR ALL TO authenticated
-  USING (org_id = public.current_org_id())
-  WITH CHECK (org_id = public.current_org_id());
+  USING (public.is_org_member(organization_id, auth.uid()))
+  WITH CHECK (public.is_org_member(organization_id, auth.uid()));
 ```
 
 ---
