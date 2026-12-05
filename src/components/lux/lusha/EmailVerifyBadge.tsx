@@ -16,7 +16,9 @@ interface VerifyResult {
     has_mx: boolean;
     not_disposable: boolean;
     not_role_account: boolean;
+    not_catch_all?: boolean;
   };
+  smtp?: "entregavel" | "inexistente" | "catch_all" | "indefinido";
   domain_info?: {
     mx_records: string[];
     has_a_record: boolean;
@@ -29,7 +31,16 @@ const CHECK_LABELS: { key: keyof VerifyResult["checks"]; label: string }[] = [
   { key: "has_mx", label: "Aceita e-mail (MX)" },
   { key: "not_disposable", label: "Não é descartável" },
   { key: "not_role_account", label: "Não é conta de função" },
+  { key: "not_catch_all", label: "Não é catch-all" },
 ];
+
+/**
+ * Checks que só existem depois da sondagem SMTP. Ficam fora da lista fixa para
+ * que o tooltip não mostre "✕ catch-all" antes de a sondagem ter rodado.
+ */
+function checksVisiveis(result: VerifyResult) {
+  return CHECK_LABELS.filter(({ key }) => key !== "not_catch_all" || result.smtp !== undefined);
+}
 
 function tone(r: VerifyResult) {
   if (r.valid && r.score >= 85) return { cls: "text-success border-success/40", Icon: ShieldCheck, label: "Verificado" };
@@ -47,7 +58,10 @@ export function EmailVerifyBadge({ email, className }: { email: string; classNam
   const verify = useMutation({
     mutationFn: async (target: string) => {
       const { data, error } = await supabase.functions.invoke("email-verify", {
-        body: { email: target, check_mx: true },
+        // check_smtp sonda a caixa no servidor de destino (pega catch-all e caixa
+        // inexistente). Se a porta 25/587 estiver bloqueada na saida, a funcao
+        // devolve `smtp: "indefinido"` e nao muda o veredicto.
+        body: { email: target, check_mx: true, check_smtp: true },
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
@@ -90,9 +104,19 @@ export function EmailVerifyBadge({ email, className }: { email: string; classNam
               {visual!.label} · {result.score}/100
             </p>
             <ul className="space-y-0.5">
-              {CHECK_LABELS.map(({ key, label }) => (
-                <li key={key} className={cn("text-[11px]", result.checks[key] ? "text-success" : "text-destructive")}>
-                  {result.checks[key] ? "✓" : "✕"} {label}
+              {checksVisiveis(result).map(({ key, label }) => (
+                <li
+                  key={key}
+                  className={cn(
+                    "text-[11px]",
+                    result.checks[key] === undefined
+                      ? "text-muted-foreground"
+                      : result.checks[key]
+                        ? "text-success"
+                        : "text-destructive",
+                  )}
+                >
+                  {result.checks[key] === undefined ? "–" : result.checks[key] ? "✓" : "✕"} {label}
                 </li>
               ))}
             </ul>

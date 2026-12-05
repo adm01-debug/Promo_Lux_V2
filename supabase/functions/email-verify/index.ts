@@ -3,6 +3,17 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { isBlockedLookupDomain, usableMx } from "../_shared/dns-guard.ts";
 import { corsPara } from "../_shared/cors.ts";
+import {
+  codigoSmtp,
+  comandoRcpt,
+  decidirComSondagens,
+  ehContinuacao,
+  interpretarRcpt,
+  localPartAleatorio,
+  PORTAS_SMTP,
+  REMETENTE_SONDAGEM,
+  type ResultadoSmtp,
+} from "../_shared/smtp-check.ts";
 
 // ── Domínios descartáveis mais usados (lista curada) ──────────────────────────
 const DISPOSABLE_DOMAINS = new Set([
@@ -127,13 +138,16 @@ const ROLE_ACCOUNTS = new Set([
 const EmailVerifySchema = z.object({
   email: z.string().email("Endereço de email inválido"),
   check_mx: z.boolean().optional().default(true),
+  // Sondagem SMTP e opt-in: depende de a porta 25/587 estar liberada na saida
+  // da funcao e custa ~1-3s por endereco.
+  check_smtp: z.boolean().optional().default(false),
   organization_id: z.string().uuid().optional(),
 });
 
-function jsonResponse(body: unknown, status = 200) {
+function jsonResponse(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }
 
@@ -148,7 +162,10 @@ interface VerifyResult {
     has_mx: boolean;
     not_disposable: boolean;
     not_role_account: boolean;
+    // So existe quando a sondagem SMTP rodou; undefined = nao sondado.
+    not_catch_all?: boolean;
   };
+  smtp?: ResultadoSmtp;
   domain_info?: {
     mx_records: string[];
     has_a_record: boolean;
@@ -158,9 +175,10 @@ interface VerifyResult {
 async function verifyEmail(
   email: string,
   checkMx: boolean,
+  checkSmtp = false,
 ): Promise<VerifyResult> {
   const issues: string[] = [];
-  const checks = {
+  const checks: VerifyResult["checks"] = {
     format: true,
     domain_exists: false,
     has_mx: false,
@@ -224,6 +242,28 @@ async function verifyEmail(
     checks.has_mx = true;
   }
 
+  // Sondagem SMTP: so quando pedida, o DNS ja provou MX e o dominio passa os filtros.
+  // Qualquer falha vira `indefinido` e nao mexe no resultado — servidor sem saida
+  // SMTP nao pode reprovar um e-mail bom.
+  let smtp: ResultadoSmtp | undefined;
+  if (checkSmtp && checks.has_mx && checks.not_disposable) {
+    try {
+      const real = await sondarCaixa(domain, email);
+      const aleatorio = await sondarCaixa(
+        domain,
+        `${localPartAleatorio()}@${domain}`,
+      );
+      smtp = decidirComSondagens(real, aleatorio);
+      if (smtp === "inexistente")
+        issues.push("Servidor recusou o destinatario (caixa inexistente)");
+      if (smtp === "catch_all")
+        issues.push(`Dominio aceita qualquer endereco (catch-all): ${domain}`);
+      checks.not_catch_all = smtp !== "catch_all";
+    } catch {
+      smtp = "indefinido";
+    }
+  }
+
   let score = 0;
   if (checks.format) score += 20;
   if (checks.domain_exists) score += 20;
@@ -234,22 +274,124 @@ async function verifyEmail(
   return {
     email,
     // Sem destino de entrega (MX nulo, ou nem MX nem A) o e-mail não é válido.
-    valid: score >= 60 && checks.format && checks.has_mx,
+    // Caixa recusada pelo proprio servidor derruba o resultado; catch-all nao,
+    // porque a prova de entregabilidade simplesmente nao existe nesse caso.
+    valid:
+      score >= 60 && checks.format && checks.has_mx && smtp !== "inexistente",
     score,
     issues,
     checks,
     ...(checkMx ? { domain_info: domainInfo } : {}),
+    ...(smtp ? { smtp } : {}),
   };
+}
+
+/**
+ * Sondagem SMTP real: conecta no servidor de destino e pergunta se a caixa existe.
+ * Tenta as portas de `PORTAS_SMTP` em ordem e devolve o primeiro resultado conclusivo.
+ * Nao envia mensagem: para no RCPT TO e encerra com RSET/QUIT.
+ */
+async function sondarCaixa(
+  domain: string,
+  endereco: string,
+): Promise<ResultadoSmtp> {
+  const mx = await Deno.resolveDns(domain, "MX").catch(
+    () => [] as Deno.MxRecord[],
+  );
+  const servidores = usableMx(mx).map((exchange) =>
+    exchange.replace(/\.$/, ""),
+  );
+  if (servidores.length === 0) return "indefinido";
+
+  for (const servidor of servidores) {
+    for (const porta of PORTAS_SMTP) {
+      let conn: Deno.Conn | undefined;
+      try {
+        conn = await Deno.connect({ hostname: servidor, port: porta });
+        // A conexao inteira tem prazo; servidor lento nunca segura a resposta.
+        const r = await converseSmtp(conn, endereco);
+        if (r !== "indefinido") return r;
+      } catch {
+        // porta bloqueada ou servidor fora: tenta a proxima
+      } finally {
+        try {
+          conn?.close();
+        } catch {
+          // ja fechado
+        }
+      }
+    }
+  }
+  return "indefinido";
+}
+
+const PRAZO_SMTP_MS = 5_000;
+
+/** Executa o minimo do protocolo ate o RCPT TO e devolve a interpretacao. */
+async function converseSmtp(
+  conn: Deno.Conn,
+  endereco: string,
+): Promise<ResultadoSmtp> {
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+  const buffer = new Uint8Array(4_096);
+
+  const ler = async (): Promise<string> => {
+    let texto = "";
+    // Resposta multipart termina na linha "NNN " (sem hifen).
+    while (true) {
+      const n = await conn.read(buffer);
+      if (n === null) break;
+      texto += decoder.decode(buffer.subarray(0, n));
+      const linhas = texto.split("\r\n").filter(Boolean);
+      if (
+        linhas.length > 0 &&
+        !ehContinuacao(linhas[linhas.length - 1]) &&
+        texto.endsWith("\r\n")
+      ) {
+        break;
+      }
+    }
+    return texto;
+  };
+
+  const enviar = async (cmd: string) => {
+    await conn.write(encoder.encode(cmd));
+  };
+
+  return await Promise.race([
+    (async (): Promise<ResultadoSmtp> => {
+      if (codigoSmtp(await ler()) !== 220) return "indefinido";
+      await enviar(`EHLO ${REMETENTE_SONDAGEM.split("@")[1]}\r\n`);
+      let resposta = await ler();
+      if (codigoSmtp(resposta) !== 250) {
+        await enviar(`HELO ${REMETENTE_SONDAGEM.split("@")[1]}\r\n`);
+        resposta = await ler();
+        if (codigoSmtp(resposta) !== 250) return "indefinido";
+      }
+      await enviar(`MAIL FROM:<${REMETENTE_SONDAGEM}>\r\n`);
+      if (codigoSmtp(await ler()) !== 250) return "indefinido";
+      await enviar(comandoRcpt(endereco));
+      const rcpt = interpretarRcpt(codigoSmtp(await ler()));
+      await enviar("RSET\r\n").catch(() => {});
+      await enviar("QUIT\r\n").catch(() => {});
+      return rcpt;
+    })(),
+    new Promise<ResultadoSmtp>((resolve) =>
+      setTimeout(() => resolve("indefinido"), PRAZO_SMTP_MS),
+    ),
+  ]);
 }
 
 serve(async (req) => {
   if (req.method === "OPTIONS")
     return new Response(null, { headers: corsPara(req) });
-  if (req.method !== "POST") return jsonResponse({ error: "Use POST." }, 405);
+  if (req.method !== "POST")
+    return jsonResponse(req, { error: "Use POST." }, 405);
 
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer "))
-    return jsonResponse({ error: "Unauthorized" }, 401);
+    return jsonResponse(req, { error: "Unauthorized" }, 401);
 
   const anonClient = createClient(
     Deno.env.get("SUPABASE_URL")!,
@@ -260,26 +402,30 @@ serve(async (req) => {
     data: { user },
     error: err,
   } = await anonClient.auth.getUser();
-  if (err || !user) return jsonResponse({ error: "Unauthorized" }, 401);
+  if (err || !user) return jsonResponse(req, { error: "Unauthorized" }, 401);
 
   let body: unknown;
   try {
     body = await req.json();
   } catch {
-    return jsonResponse({ error: "Body JSON inválido" }, 400);
+    return jsonResponse(req, { error: "Body JSON inválido" }, 400);
   }
 
   const p = EmailVerifySchema.safeParse(body);
   if (!p.success)
     return jsonResponse(
+      req,
       { error: "Input inválido", details: p.error.flatten().fieldErrors },
       400,
     );
 
   try {
-    return jsonResponse(await verifyEmail(p.data.email, p.data.check_mx));
+    return jsonResponse(
+      req,
+      await verifyEmail(p.data.email, p.data.check_mx, p.data.check_smtp),
+    );
   } catch (err) {
     console.error("email-verify", err);
-    return jsonResponse({ error: "Erro interno" }, 500);
+    return jsonResponse(req, { error: "Erro interno" }, 500);
   }
 });
