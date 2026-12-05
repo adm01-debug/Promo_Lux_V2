@@ -5,6 +5,11 @@ import {
   logLushaCreditUsage,
 } from "../_shared/lusha-credit-log.ts";
 import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
+import {
+  budgetRefusalMessage,
+  budgetRefusalStatus,
+  checkOrgCreditBudget,
+} from "../_shared/org-credit-budget.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_REVEAL_URL = "https://api.lusha.com/v2/person";
@@ -184,6 +189,39 @@ serve(async (req) => {
         { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": "3600" } }
       );
     }
+  }
+
+  // ── 1c) Teto de credito da organizacao. A Lusha cobra por contato
+  // revelado; sem esta checagem o teto configurado em "Lusha › Consumo de
+  // creditos" nunca era conferido e a organizacao podia estourar o
+  // orcamento. Recusa ANTES da chamada paga: falha de verificacao tambem
+  // recusa (fail-closed), porque o custo e real.
+  const orcamento = await checkOrgCreditBudget(
+    admin,
+    { organizationId: orgId, provider: "lusha", units: contactIds.length },
+    (code, detail) =>
+      console.error(JSON.stringify({
+        function: "lusha-reveal",
+        level: "warn",
+        msg: "credit_budget_check_failed",
+        code,
+        detail,
+        ts: new Date().toISOString(),
+      })),
+  );
+  if (!orcamento.allowed) {
+    return new Response(
+      JSON.stringify({
+        error: "credit_budget_exceeded",
+        detail: budgetRefusalMessage(orcamento),
+        used: orcamento.usedCredits ?? null,
+        limit: orcamento.monthlyLimit ?? null,
+      }),
+      {
+        status: budgetRefusalStatus(orcamento),
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }
+    );
   }
 
   // ── 2) Chave Lusha configurada? ─────────────────────────────────────────
