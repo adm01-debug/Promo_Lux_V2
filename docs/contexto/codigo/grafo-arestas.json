@@ -258,6 +258,7 @@
   "src/components/lux/CompanyDetailModal.tsx": [
    "src/components/lux/CompanyOpenHours.tsx",
    "src/components/lux/CompanyReviewsList.tsx",
+   "src/components/lux/LuxImage.tsx",
    "src/components/lux/company-filters-utils.ts",
    "src/components/lux/icons/LinkedinIcon.tsx",
    "src/components/ui/badge.tsx",
@@ -293,6 +294,7 @@
   ],
   "src/components/lux/CompanyTable.tsx": [
    "src/components/lux/EmptyState.tsx",
+   "src/components/lux/LuxImage.tsx",
    "src/components/lux/company-filters-utils.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/skeleton.tsx",
@@ -480,6 +482,9 @@
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/exportCSV.ts"
+  ],
+  "src/components/lux/LuxImage.tsx": [
+   "src/lib/utils.ts"
   ],
   "src/components/lux/NotificationsPanel.tsx": [
    "src/components/ui/badge.tsx",

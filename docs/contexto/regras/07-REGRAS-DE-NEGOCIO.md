@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5af6d417e` · branch `main` · 2026-12-05 00:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e16c28aaca` · branch `main` · 2026-12-05 01:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1109,7 +1109,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `empty` | compara | `supabase/functions/_shared/apollo-cache.ts` |
 | `status` | `enriched` | compara, escreve | `src/hooks/useOracleV2.ts`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
 | `status` | `enriching` | compara | `src/components/lux/lusha/OracleV2Panel.tsx` |
-| `status` | `error` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`src/pages/AcceptInvite.tsx`<br>`supabase/functions/_shared/oracle-logger.ts`<br>`supabase/functions/_shared/safe-update.ts`<br>`supabase/functions/email-poll-replies/index.ts`<br>… +7 |
+| `status` | `error` | compara, escreve | `src/components/lux/LuxImage.tsx`<br>`src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`src/pages/AcceptInvite.tsx`<br>`supabase/functions/_shared/oracle-logger.ts`<br>`supabase/functions/_shared/safe-update.ts`<br>… +8 |
 | `status` | `error_auth` | compara | `supabase/functions/oracle-enrich-contact/index.ts` |
 | `status` | `error_bitrix` | compara, escreve | `supabase/functions/oracle-push-bitrix/index.ts` |
 | `status` | `error_other` | compara, escreve | `supabase/functions/oracle-enrich-contact/index.ts` |
@@ -1121,6 +1121,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `healthy` | compara, escreve | `src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/_shared/places-fallback.ts`<br>`supabase/functions/health/index.ts`<br>`supabase/functions/lusha-cookie-health/index.ts` |
 | `status` | `hit` | compara, escreve | `supabase/functions/_shared/apollo-cache.ts` |
 | `status` | `investigating` | escreve | `src/components/lux/monitoring/IncidentsPanel.tsx`<br>`src/hooks/useStatusPage.ts` |
+| `status` | `loading` | compara | `src/components/lux/LuxImage.tsx` |
 | `status` | `masked` | compara, escreve | `supabase/functions/_shared/lusha-client.ts` |
 | `status` | `not_found` | compara, escreve | `src/hooks/useCnpjEnrich.ts`<br>`src/lib/enrichFailureMessages.ts`<br>`supabase/functions/cnpj-enrich-worker/index.ts`<br>`supabase/functions/cnpj-enrich/index.ts`<br>`supabase/functions/cnpj-settings-status/index.ts`<br>… +1 |
 | `status` | `ok` | compara, escreve | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/monitoring/ScrapeQueuePanel.tsx`<br>`src/components/lux/monitoring/SlaCompliancePanel.tsx`<br>`src/pages/AcceptInvite.tsx`<br>`supabase/functions/health/index.ts` |
@@ -2607,7 +2608,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 
-## K. Testes como especificação (1886 testes em 206 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1892 testes em 207 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2729,6 +2730,7 @@ _nenhum item encontrado_
 | `e2e/mobile-screens.spec.ts` | 6 | Celular — telas principais · painel inicial mostra o bloco de visao geral no celular · lista de empresas cabe na largura do celular sem rolagem horizontal · lista de empresas troca os botoes por menu de acoes no celular … |
 | `src/components/lux/__tests__/CampaignsView.test.tsx` | 6 | CampaignsView · renders heading · renders create button · shows campaign card when data loads … |
 | `src/components/lux/__tests__/EmptyState.test.tsx` | 6 | EmptyState · renders title and description · renders action button when actionLabel and onAction provided · renders multiple action buttons … |
+| `src/components/lux/__tests__/LuxImage.test.tsx` | 6 | LuxImage · mostra fallback quando não há src · mostra o ícone de fallback (não o texto N/A) quando o consumidor passa fallbackIcon · troca para o fallback quando a imagem falha (antes ficava um buraco vazio) … |
 | `src/components/lux/__tests__/WorkflowCard.test.tsx` | 6 | WorkflowCard · renders workflow name and description · renders status badge · calls onToggleExpand when clicked … |
 | `src/components/lux/layout/__tests__/Header.test.tsx` | 6 | Header · renders user initial when no avatar · renders avatar component when url provided · calls onOpenMobileSidebar on menu click … |
 | `src/components/lux/monitoring/__tests__/MonitoringView.test.tsx` | 6 | MonitoringView com fontes reais · sem nenhuma fonte: selo fica em  · fila morta em nível crítico derruba o selo · saturação de conexões do banco derruba o selo mesmo com demais fontes saudáveis … |

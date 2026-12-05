@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d5af6d417e3fc330f74b9c704351c77dfaf887e0` (2026-12-04T21:27:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e16c28aaca0ffaf47baebc4a00c601d01ed3587f` (2026-12-04T22:58:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (803), SQL (368), Markdown (103), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (805), SQL (368), Markdown (103), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1412 |
-| arquivos_codigo | 838 |
-| linhas_codigo | 143538 |
+| arquivos_total | 1414 |
+| arquivos_codigo | 840 |
+| linhas_codigo | 143710 |
 | rotas | 13 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 23 |
 | itens_menu | 28 |
 | modulos | 23 |
-| componentes | 262 |
+| componentes | 263 |
 | hooks | 101 |
 | edge_functions | 65 |
 | tabelas | 128 |
 | migrations | 355 |
 | cron_jobs | 50 |
-| testes | 224 |
+| testes | 225 |
 | workflows | 12 |
 | scripts | 76 |
 | docs_md | 103 |
 
 ## Onde ficam as coisas
 - telas: src/components (23), src/pages (12)
-- componentes: src/components (244), src/pages (12), src/contexts (3)
+- componentes: src/components (245), src/pages (12), src/contexts (3)
 - hooks: src/hooks (97), src/contexts (3), src/components (1)
 - servicos_logica: src/lib (50), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (172), e2e/ (20), co-localizado (*.test) (18)
+- testes: co-localizado (__tests__) (173), e2e/ (20), co-localizado (*.test) (18)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (11), scripts/ci (5), scripts/inventario (4)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/lux | 26 | 23 | 231 | 162 | 37 | 99 |
+| components/lux | 26 | 23 | 232 | 162 | 37 | 99 |
 | components/ui | 0 | 0 | 33 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 10 | 0 | 4 |
 | hooks | 0 | 0 | 98 | 168 | 31 | 89 |
@@ -270,8 +270,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9106 nós · 19521 arestas · 833 comunidades · grafo do commit `d5af6d41`
-- comunidades maiores: Monitoring.tsx (194), OrganizationsView.tsx (147), lucide-react (132), cn (111), react (103), @tanstack/react-query (101), snapshot.py (99), Index.tsx (89), CompanyDetailModal.tsx (89), useAuth (84), gerar.mjs (83), ref_node_fs (82)
+- 9110 nós · 19536 arestas · 838 comunidades · grafo do commit `e16c28aa`
+- comunidades maiores: Monitoring.tsx (216), Button (202), react (163), cn (137), button.tsx (103), vitest (96), OrganizationsView.tsx (90), gerar.mjs (79), ref_node_fs (77), package.json (71), isCronAuthorized (67), dependencies (65)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useToast() (src/hooks/use-toast.ts), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -396,6 +396,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-04 `e16c28a` feat(catalogo): recupera LuxImage e elimina imagem quebrada sem fallback (#441)
+- 2026-12-04 `c452013` docs: marca os retratos de ago/nov como historicos com a medicao de hoje (#440)
 - 2026-12-04 `d5af6d4` fix: devolve EXECUTE as RPCs publicas e alinha replay com producao (#439)
 - 2026-12-04 `6953bd4` fix(seguranca): guarda o IP por usuario, nao um so por organizacao (#438)
 - 2026-12-04 `36156a6` feat(seguranca): avisa o usuario quando o IP nao esta liberado (#437)
@@ -409,8 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `cd003fc` docs(qa): auditoria dos descartes de 2026-12-04 com prova por conteudo (#429)
 - 2026-12-04 `1b8adb2` docs(lgpd): retencao de auditoria confirmada em producao em vez de nao verificada (#428)
 - 2026-12-04 `db547a8` docs(lgpd): segundo fator de administrador ligado em producao (#427)
-- 2026-12-04 `9c2d362` fix(db): anon perde escrita nas 95 tabelas de public (#422)
-- 2026-12-04 `e7a2a6a` docs(lgpd): encarregado de dados com papel e canal real, G14-3 e cron medidos no banco (etapa 154) (#426)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

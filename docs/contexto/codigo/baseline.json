@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d5af6d417e3fc330f74b9c704351c77dfaf887e0",
+  "commit": "e16c28aaca0ffaf47baebc4a00c601d01ed3587f",
   "branch": "main",
-  "data_commit": "2026-12-04T21:27:46-03:00",
+  "data_commit": "2026-12-04T22:58:47-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e16c28a",
+    "data": "2026-12-04",
+    "assunto": "feat(catalogo): recupera LuxImage e elimina imagem quebrada sem fallback (#441)"
+   },
+   {
+    "sha": "c452013",
+    "data": "2026-12-04",
+    "assunto": "docs: marca os retratos de ago/nov como historicos com a medicao de hoje (#440)"
+   },
    {
     "sha": "d5af6d4",
     "data": "2026-12-04",
@@ -121,23 +131,13 @@
     "sha": "d6e10e7",
     "data": "2026-12-03",
     "assunto": "chore(deps)(deps): bump the producao-minor-patch group across 1 directory with 5 updates (#412)"
-   },
-   {
-    "sha": "e4bc1c1",
-    "data": "2026-12-03",
-    "assunto": "fix(banco): remove as funcoes de SQL arbitrario que sobraram apos exec_sql (#407)"
-   },
-   {
-    "sha": "485c2fd",
-    "data": "2026-12-03",
-    "assunto": "fix(banco): desbloqueia PRs incorporando etapas 147/148/243-245/250/299 e o ledger unificado (#415)"
    }
   ],
-  "arquivos_mudados_7d": 467,
+  "arquivos_mudados_7d": 470,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 525
+    "mudancas": 529
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1412,
-  "arquivos_codigo": 838,
-  "linhas_codigo": 143538,
+  "arquivos_total": 1414,
+  "arquivos_codigo": 840,
+  "linhas_codigo": 143710,
   "rotas": 13,
   "rotas_http_backend": 0,
   "vistas_por_id": 23,
   "itens_menu": 28,
   "modulos": 23,
-  "componentes": 262,
+  "componentes": 263,
   "hooks": 101,
   "edge_functions": 65,
   "tabelas": 128,
   "migrations": 355,
   "cron_jobs": 50,
-  "testes": 224,
+  "testes": 225,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 103
@@ -567,8 +567,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 321,
-   "linhas": 55803
+   "arquivos": 323,
+   "linhas": 55975
   },
   "src/contexts": {
    "arquivos": 10,
@@ -713,12 +713,12 @@
    "linhas": 570
   },
   {
-   "arquivo": "src/components/lux/ScrapeResultsView.tsx",
-   "linhas": 547
+   "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+   "linhas": 556
   },
   {
-   "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-   "linhas": 545
+   "arquivo": "src/components/lux/ScrapeResultsView.tsx",
+   "linhas": 547
   }
  ],
  "qualidade": {

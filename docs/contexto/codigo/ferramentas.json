@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (803)",
+   "TypeScript (805)",
    "SQL (368)",
    "Markdown (103)",
    "JSON (40)",
@@ -918,6 +918,10 @@
     "arquivos": 3
    },
    {
+    "host": "exemplo.com",
+    "arquivos": 3
+   },
+   {
     "host": "nominatim.openstreetmap.org",
     "arquivos": 3
    },
@@ -931,10 +935,6 @@
    },
    {
     "host": "evil.example",
-    "arquivos": 2
-   },
-   {
-    "host": "exemplo.com",
     "arquivos": 2
    },
    {
@@ -1103,6 +1103,10 @@
    },
    {
     "host": "example.test",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.invalido",
     "arquivos": 1
    },
    {

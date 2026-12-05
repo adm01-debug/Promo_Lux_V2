@@ -486,7 +486,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 295
+   "arquivos_puxados": 296
   },
   {
    "protegida": true,
@@ -1685,7 +1685,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 63
   },
   {
    "id": "dashboard",
@@ -2119,7 +2119,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 256
+   "arquivos_puxados": 257
   },
   {
    "id": "deals",
