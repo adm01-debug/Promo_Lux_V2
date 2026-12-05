@@ -92,12 +92,6 @@ export interface CompanyFiltersState {
    * desta mudanca continue valendo.
    */
   onlyFavorites?: boolean;
-  /**
-   * Item 52 (reverificacao 2026-12-05): a lista deixa favoritar (estrela), mas
-   * nao havia como ver so os favoritos. Opcional para que um filtro salvo antes
-   * desta mudanca continue valendo.
-   */
-  onlyFavorites?: boolean;
   selectedSectors: Set<string>;
   selectedLocations: Set<string>;
   selectedSources: Set<string>;
