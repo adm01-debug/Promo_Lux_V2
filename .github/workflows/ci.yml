@@ -60,6 +60,14 @@ jobs:
         # a maior parte disso) — não vale um job separado.
         run: npm run test:coverage
 
+      - name: Vulnerabilidades conhecidas nas dependencias
+        # Item 62 da reverificacao de 2026-12-05: o `npm audit` nunca rodou em
+        # workflow nenhum. Medido na branch em 2026-12-06: 0 vulnerabilidades
+        # de qualquer severidade, entao o portao nasce verde. `--audit-level=high`
+        # deixa passar ruido de severidade baixa/moderada (que costuma exigir
+        # bump major) e barra o que realmente importa.
+        run: npm audit --audit-level=high
+
       - name: Build
         run: npm run build
 
