@@ -175,7 +175,7 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 |---|---|---|
 | SSO/SAML | Inexistente | Okta, Azure AD, Google Workspace, OneLogin |
 | SCIM | Inexistente | Provisionamento automático de usuários |
-| MFA/2FA | ✅ `MFAVerify`/`MFAEnroll`/`useMFA`/`MFASetup.tsx` (TOTP) | TOTP obrigatório por org |
+| MFA/2FA | ✅ `MFAVerify`/`MFASetup.tsx`/`useMFA` (TOTP) | TOTP obrigatório por org |
 | IP allowlist | ✅ `ip_allowlist` (`20261122220000`) | Por organização com CIDR |
 | Session management | Sessão única implícita | Listar/revogar sessões ativas, dispositivos |
 | SOC 2 Type II | Não certificado | Auditoria anual + relatório |
@@ -242,7 +242,7 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 | 3 | Audit log | ✅ | `audit_logs`, `useAuditTrail`, `AuditTrailPanel` em `Monitoring.tsx` |
 | 4 | SSO/SAML | ❌ | 0 tabela, 0 código. Custo/decisão de produto |
 | 5 | SCIM | ✅ | `scim` function (SCIM 2.0 Users CRUD + ServiceProviderConfig), `generate_scim_token`/`verify_scim_token`, `ScimPanel` |
-| 6 | MFA/2FA | ✅ | `useMFA`, `MFAEnroll.tsx`, `MFAVerify.tsx` (TOTP nativo do Supabase Auth) |
+| 6 | MFA/2FA | ✅ | `MFASetup.tsx`, `MFAVerify.tsx`, `useMFA` (TOTP nativo do Supabase Auth) |
 | 7 | SOC 2 Type II | 🟡 | controles técnicos prontos (auditoria, RLS, DLP); certificação é processo pago |
 | 8 | GDPR/LGPD docs | ✅ | `data_subject_requests`, `DsarPanel`, `pii_redaction_rules`, `PiiMaskingPanel` |
 | 9 | Deals/Pipeline (Kanban) | ✅ | `deals`, `DealsView.tsx`, `deal_lost_reasons` |
