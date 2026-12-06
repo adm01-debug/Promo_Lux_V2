@@ -7604,6 +7604,15 @@ export type Database = {
         }[]
       }
       system_recovery_health: { Args: never; Returns: Json }
+      sistema_saude_atual: {
+        Args: never
+        Returns: {
+          status: string
+          last_check: string
+          idade_minutos: number
+          checks_atrasados: string[]
+        }[]
+      }
       touch_api_key: { Args: { _key_id: string }; Returns: undefined }
       verify_api_key: {
         Args: { _key_hash: string }
