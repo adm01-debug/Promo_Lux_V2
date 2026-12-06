@@ -267,3 +267,100 @@ export function useOraclePushBitrix() {
     },
   });
 }
+
+// ============================================================================
+// Pull do Bitrix — o sentido inverso do push acima.
+// Traz de volta o que a equipe mudou no CRM (estagio do card, nome do
+// contato). Pareia por `bitrix_contact_id`/`bitrix_card_id`: sem id gravado
+// pelo push nao ha pull, entao nunca cria nem duplica registro.
+// ============================================================================
+
+export interface PullBitrixInput {
+  contact_ids?: string[];
+  /** Quantos contatos conferir, do mais antigo conferido para o mais novo. */
+  limite?: number;
+}
+
+export interface PullBitrixResponse {
+  ok: boolean;
+  correlation_id: string;
+  conferidos: number;
+  mudancas: number;
+  estagio?: number;
+  nome?: number;
+  missing: number;
+  errors: string[];
+}
+
+export function formatPullResumo(data: PullBitrixResponse): {
+  tone: "success" | "warning" | "error";
+  mensagem: string;
+} {
+  const falhas = data.errors?.length ?? 0;
+  const sumidos = data.missing ?? 0;
+  const mudancas = data.mudancas ?? 0;
+
+  if (data.conferidos === 0) {
+    return {
+      tone: "warning",
+      mensagem: "Nenhum contato enviado ao Bitrix para conferir ainda.",
+    };
+  }
+  if (falhas > 0) {
+    return {
+      tone: "error",
+      mensagem: `${data.conferidos} conferido(s), ${falhas} com erro: ${data.errors[0]}`,
+    };
+  }
+  if (sumidos > 0) {
+    return {
+      tone: "warning",
+      mensagem: `${mudancas} mudança(s) aplicada(s); ${sumidos} card(s) sumiram do CRM — nada foi apagado, precisa de decisão.`,
+    };
+  }
+  return {
+    tone: "success",
+    mensagem:
+      mudancas === 0
+        ? `${data.conferidos} contato(s) conferido(s): nada mudou no CRM.`
+        : `${mudancas} mudança(s) trazida(s) do CRM em ${data.conferidos} contato(s).`,
+  };
+}
+
+export function useBitrixPull() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: PullBitrixInput = {}): Promise<PullBitrixResponse> => {
+      const { data, error } = await supabase.functions.invoke<PullBitrixResponse>(
+        "bitrix-pull",
+        { body: input },
+      );
+      if (error) throw error;
+      return data!;
+    },
+    onSuccess: (data) => {
+      qc.invalidateQueries({ queryKey: ["oracle", "contacts"] });
+      qc.invalidateQueries({ queryKey: ["lusha", "contacts"] });
+      const { tone, mensagem } = formatPullResumo(data);
+      if (tone === "error") toast.error(mensagem);
+      else if (tone === "warning") toast.warning(mensagem);
+      else toast.success(mensagem);
+    },
+    onError: (err: Error) => {
+      const msg = err.message ?? "";
+      if (/bitrix_not_configured/i.test(msg)) {
+        toast.error("Bitrix não configurado (secret BITRIX_WEBHOOK_BASE ausente).");
+        return;
+      }
+      if (/bitrix_open/i.test(msg)) {
+        toast.error("Bitrix indisponível — circuit breaker aberto. Tente em 1 min.");
+        return;
+      }
+      if (msg.includes("429") || /rate.?limit/i.test(msg)) {
+        toast.error("Limite de conferências no Bitrix atingido. Tente mais tarde.");
+        return;
+      }
+      toast.error(`Conferência no Bitrix falhou: ${msg}`);
+    },
+  });
+}
