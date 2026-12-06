@@ -11,6 +11,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { verifyTrackingParams } from "../_shared/tracking-signature.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 // Etapa 163: limite de frequencia por assinatura. O mesmo link clicado varias
 // vezes em seguida (duplo clique, prefetch do cliente de email, reenvio do
@@ -53,7 +54,7 @@ Deno.serve(async (req) => {
   // conhece o segredo do servidor (ver _shared/tracking-signature.ts).
   const secret = Deno.env.get("TRACKING_SIGNING_SECRET");
   if (!secret) {
-    console.error("track-click: TRACKING_SIGNING_SECRET não configurado");
+    logErro("track-click", "TRACKING_SIGNING_SECRET nao configurado", {}, req);
     return new Response("Not configured", { status: 500, headers: corsPara(req) });
   }
   if (!(await verifyTrackingParams(recipientId, target, signature, secret, issuedAt))) {
@@ -88,7 +89,7 @@ Deno.serve(async (req) => {
       });
     }
   } catch (e) {
-    console.error("track-click error", e);
+    logErro("track-click", "falha ao registrar clique", { error: e instanceof Error ? e.message : String(e) }, req);
   }
 
   return new Response(null, {
