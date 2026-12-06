@@ -217,7 +217,7 @@ var list_decision_makers_default = defineTool5({
 });
 
 // src/lib/mcp/index.ts
-var projectRef = "placeholder-project";
+var projectRef = "pttzwlbidamibjssqiqb";
 var mcp_default = defineMcp({
   name: "lux-ia-mcp",
   title: "LUX IA",
