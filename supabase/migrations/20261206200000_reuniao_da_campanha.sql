@@ -45,7 +45,7 @@ ALTER TABLE public.campaign_meetings ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Membros leem reunioes de campanha" ON public.campaign_meetings;
 CREATE POLICY "Membros leem reunioes de campanha"
   ON public.campaign_meetings FOR SELECT TO authenticated
-  USING (public.is_org_member(organization_id));
+  USING (public.is_org_member(organization_id, auth.uid()));
 
 -- Escrita so pelo service_role (trigger nao exposto e recontagem).
 GRANT SELECT ON public.campaign_meetings TO authenticated;
