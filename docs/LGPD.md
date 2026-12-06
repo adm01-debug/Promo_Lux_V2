@@ -23,6 +23,16 @@ Este documento descreve as práticas de tratamento de dados pessoais na platafor
   evidência de que a caixa exista; o contato divulgado é o que o controlador informou.
   Ao mudar o encarregado, mude nos dois lugares (este arquivo e `src/pages/PrivacyPolicy.tsx`).
 
+## 1.1. Documentos que completam este relatório
+
+| Documento | Para que serve |
+|---|---|
+| `docs/LGPD-ROPA.md` | **Registro das operações** (art. 37): 11 operações com titulares, dados, finalidade, base legal, tabela, retenção e operador — inventário medido no banco em 2026-12-07 |
+| `docs/LGPD-DPA.md` | **Operadores** (art. 39): o que o sistema envia de fato a cada um dos 10 destinos externos, com `arquivo:linha`, e as 8 cláusulas que o contrato assinado precisa ter |
+| `docs/LGPD-DPIA.md` | **Avaliação de impacto** (art. 38): 10 riscos com probabilidade, impacto e o controle real; o que ainda está aberto |
+
+O documento abaixo continua sendo a **página do titular**: o que a plataforma faz e o que ela não faz.
+
 ## 2. Tipos de Dados Coletados
 ### 2.1. Dados de Usuários (B2C)
 - Nome, E-mail, Senha (armazenada e verificada pelo Supabase Auth, nunca pela aplicação).
@@ -153,4 +163,4 @@ Resolvidas em 2026-12-04: o canal de suporte existe publicado na aplicação; o 
 `daily-log-retention` está ativo e as políticas com guarda por nome são **zero** — medido no banco.
 
 ---
-*Última atualização: 4 de Dezembro de 2026 — revisão afirmação por afirmação (etapas 152 a 155 do `docs/qa/04-PLANO.md`).*
+*Última atualização: 7 de Dezembro de 2026 — ROPA, DPA e DPIA publicados (`docs/LGPD-ROPA.md`, `docs/LGPD-DPA.md`, `docs/LGPD-DPIA.md`) e este relatório ligado a eles.*
