@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1419c60f1c` · branch `main` · 2026-12-05 19:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `58281c1b05` · branch `main` · 2026-12-06 20:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -175,11 +175,12 @@
 | `EmailSyncStatus` (TS) | success \| error \| skipped \| refresh_failed |  | `src/hooks/useEmailSyncLog.ts` |
 | `TEMPLATE_CATEGORIES` (TS) | "prospeccao", "follow-up", "reuniao", "proposta", "reativacao", "geral", |  | `src/hooks/useEmailTemplates.ts` |
 | `TEMPLATE_VARIABLES` (TS) | "{{empresa}}", "{{contato}}", "{{cargo}}", "{{cidade}}", "{{segmento}}", "{{remetente}}", |  | `src/hooks/useEmailTemplates.ts` |
+| `EspelhoEntidade` (TS) | fornecedor \| transportadora |  | `src/hooks/useEspelhoEntidades.ts` |
 | `InstagramTargetType` (TS) | profile \| posts \| hashtag \| comments |  | `src/hooks/useInstagramResults.ts` |
 | `LeaderboardMetric` (TS) | won_value \| won_deals \| activities \| new_companies |  | `src/hooks/useLeaderboard.ts` |
 | `LostReasonCategory` (TS) | price \| competitor \| timing \| no_budget \| no_fit \| no_response \| internal \| other |  | `src/hooks/useLostReasons.ts` |
 | `MembershipAuditAction` (TS) | added \| removed \| role_changed \| left \| other |  | `src/hooks/useMembershipAuditLog.ts` |
-| `View` (TS) | dashboard \| icp \| workflows \| companies \| intent \| campaigns \| ai-agent \| analytics \| settings \| gmaps \| map \| stakeholders \| scrape-results \| organizations \| deals \| integrations \| org-violations \| rls-discovery \| monitoring \| automations \| recycle-bin \| suppressions \| lusha |  | `src/hooks/useNavigationHistory.ts` |
+| `View` (TS) | dashboard \| icp \| workflows \| companies \| intent \| campaigns \| ai-agent \| analytics \| settings \| gmaps \| map \| stakeholders \| scrape-results \| organizations \| deals \| integrations \| org-violations \| rls-discovery \| monitoring \| automations \| recycle-bin \| suppressions \| lusha \| espelho |  | `src/hooks/useNavigationHistory.ts` |
 | `NavigationDirection` (TS) | forward \| back |  | `src/hooks/useNavigationHistory.ts` |
 | `NbaActionType` (TS) | follow_up \| call \| email \| linkedin \| meeting \| proposal \| reengage \| close |  | `src/hooks/useNextBestActions.ts` |
 | `NbaChannel` (TS) | email \| phone \| linkedin \| in_person |  | `src/hooks/useNextBestActions.ts` |
@@ -304,6 +305,10 @@ _nenhum item encontrado_
 | tabela | tabela `fantasma` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `fixture_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `ghost_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
+| tabela | tabela `mirror_carriers` usada no código não existe nas migrations/types do repo | `src/hooks/useEspelhoEntidades.ts` |
+| tabela | tabela `mirror_contacts` usada no código não existe nas migrations/types do repo | `src/hooks/useEspelhoEntidades.ts` |
+| tabela | tabela `mirror_origins` usada no código não existe nas migrations/types do repo | `src/hooks/useEspelhoEntidades.ts` |
+| tabela | tabela `mirror_suppliers` usada no código não existe nas migrations/types do repo | `src/hooks/useEspelhoEntidades.ts` |
 | tabela | tabela `payments` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `runtime_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |

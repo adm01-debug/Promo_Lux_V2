@@ -1,24 +1,24 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 619,
- "arestas": 2073,
+ "nos": 621,
+ "arestas": 2083,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 148
+   "importado_por": 149
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 127
+   "importado_por": 128
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 121
+   "importado_por": 122
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 93
+   "importado_por": 94
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 67
+   "importado_por": 68
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
-   "importado_por": 43
+   "importado_por": 44
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/components/lux/EmptyState.tsx",
-   "importado_por": 25
+   "importado_por": 26
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -89,6 +89,10 @@
    "importado_por": 23
   },
   {
+   "arquivo": "src/hooks/usePermissions.ts",
+   "importado_por": 19
+  },
+  {
    "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 19
   },
@@ -97,16 +101,12 @@
    "importado_por": 18
   },
   {
-   "arquivo": "src/hooks/usePermissions.ts",
-   "importado_por": 18
-  },
-  {
    "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
    "importado_por": 17
   },
   {
    "arquivo": "src/hooks/useNavigationHistory.ts",
-   "importado_por": 16
+   "importado_por": 17
   },
   {
    "arquivo": "src/lib/resilience/simulator.ts",

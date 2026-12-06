@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 231,
+ "total": 232,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 207
+  "unit": 208
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 179
+   "arquivos": 180
   },
   {
    "padrao": "e2e/",
@@ -1044,6 +1044,18 @@
     "src/hooks/useEmailSuppressions.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useEspelhoEntidades.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/hooks/useEspelhoEntidades.ts",
+    "src/hooks/useNavigationHistory.ts",
+    "src/lib/demoViews.ts",
+    "src/lib/viewRegistry.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useInstagramResults.test.ts",
@@ -2268,13 +2280,14 @@
   "src/hooks/useEmailSuppressions.ts": 2,
   "src/hooks/useEmailSyncLog.ts": 1,
   "src/hooks/useEmailTemplates.ts": 1,
+  "src/hooks/useEspelhoEntidades.ts": 1,
   "src/hooks/useFeatureFlags.ts": 1,
   "src/hooks/useICPConfig.ts": 3,
   "src/hooks/useInstagramResults.ts": 1,
   "src/hooks/useKeyboardShortcuts.ts": 1,
   "src/hooks/useLushaCreditUsage.ts": 1,
   "src/hooks/useMembershipAuditLog.ts": 1,
-  "src/hooks/useNavigationHistory.ts": 1,
+  "src/hooks/useNavigationHistory.ts": 2,
   "src/hooks/useNotificationCount.ts": 2,
   "src/hooks/useOAuthSandboxSnapshots.ts": 1,
   "src/hooks/useOnboardingState.ts": 1,
@@ -2305,7 +2318,7 @@
   "src/lib/campaigns.ts": 1,
   "src/lib/csv.ts": 1,
   "src/lib/deal-stages.ts": 1,
-  "src/lib/demoViews.ts": 1,
+  "src/lib/demoViews.ts": 2,
   "src/lib/dlq/aggregations.ts": 1,
   "src/lib/dlq/classify.ts": 1,
   "src/lib/dsar.ts": 1,
@@ -2331,7 +2344,7 @@
   "src/lib/sourceQualityReport.ts": 1,
   "src/lib/utils.ts": 1,
   "src/lib/validarEnv.ts": 1,
-  "src/lib/viewRegistry.ts": 1,
+  "src/lib/viewRegistry.ts": 2,
   "src/pages/Monitoring.tsx": 1,
   "src/pages/PrivacyPolicy.tsx": 1,
   "supabase/functions/_shared/api-rate-limit.ts": 2,

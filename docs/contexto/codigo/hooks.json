@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 102,
+ "total": 103,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -99,7 +99,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -126,11 +126,11 @@
     "src/hooks/useDealPredictions.ts",
     "src/hooks/useDeals.ts",
     "src/hooks/useEmailSuppressions.ts",
+    "src/hooks/useEspelhoEntidades.ts",
     "src/hooks/useICPConfig.ts",
     "src/hooks/useIpBlockedNotice.ts",
     "src/hooks/useLeadScores.ts",
-    "src/hooks/useLostReasons.ts",
-    "src/hooks/useOnboardingState.ts"
+    "src/hooks/useLostReasons.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -1248,6 +1248,33 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useEspelhoEntidades.ts",
+   "hooks_exportados": [
+    "useEspelhoEntidades"
+   ],
+   "linhas": 156,
+   "dominio": "hooks",
+   "tabelas": [
+    "mirror_carriers",
+    "mirror_contacts",
+    "mirror_origins",
+    "mirror_suppliers"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "usePermissions",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/EspelhoView.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useFeatureFlags.ts",
    "hooks_exportados": [
     "useFeatureFlag",
@@ -1600,7 +1627,7 @@
    "hooks_exportados": [
     "useNavigationHistory"
    ],
-   "linhas": 175,
+   "linhas": 177,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1631,7 +1658,7 @@
     "src/lib/viewRegistry.ts",
     "src/pages/Index.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useNextBestActions.ts",
@@ -1961,7 +1988,7 @@
     "useRolePermissions"
    ],
    "canais_realtime": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_arquivos": [
     "src/components/lux/AutomationsList.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -1979,6 +2006,7 @@
     "src/components/lux/monitoring/IncidentsPanel.tsx",
     "src/components/lux/monitoring/ReaperHistoryPanel.tsx",
     "src/components/lux/permissions/PermissionGate.tsx",
+    "src/hooks/useEspelhoEntidades.ts",
     "src/pages/Monitoring.tsx"
    ],
    "coberto_por_testes": 1

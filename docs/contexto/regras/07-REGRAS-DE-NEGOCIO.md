@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1419c60f1c` · branch `main` · 2026-12-05 19:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `58281c1b05` · branch `main` · 2026-12-06 20:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1195,6 +1195,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `system` | escreve | `supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/lead-score-ai/index.ts`<br>`supabase/functions/web-scrape-extract/index.ts` |
 | `role` | `user` | compara, escreve | `src/components/lux/AIAgentView.tsx`<br>`supabase/functions/_shared/rlsTableRegistry.ts`<br>`supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/lead-score-ai/index.ts`<br>… +1 |
 | `role` | `viewer` | compara, escreve | `src/hooks/usePermissions.ts`<br>`supabase/functions/scim/index.ts` |
+| `last_status` | `failed` | compara | `src/components/lux/monitoring/SystemRecoveryPanel.tsx` |
+| `last_status` | `ok` | compara, escreve | `src/components/lux/EspelhoView.tsx`<br>`src/hooks/useEspelhoEntidades.ts` |
 | `enrichment_status` | `bitrix_duplicate` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-bitrix/index.ts` |
 | `enrichment_status` | `enriched` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-bitrix/index.ts`<br>`supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql` |
 | `enrichment_status` | `enriching` | compara, escreve, filtra | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
@@ -1219,7 +1221,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `operational` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
 | `state` | `outage` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
 | `state` | `string` | compara | `supabase/functions/email-oauth-callback/index.ts` |
-| `last_status` | `failed` | compara | `src/components/lux/monitoring/SystemRecoveryPanel.tsx` |
 | `campaign_status` | `draft` | escreve | `src/integrations/supabase/types.ts` |
 | `scrape_queue_status` | `queued` | escreve | `src/integrations/supabase/types.ts` |
 | `step` | `batch_done` | escreve | `supabase/functions/oracle-enrich-contact/index.ts`<br>`supabase/functions/oracle-push-bitrix/index.ts` |
@@ -1303,11 +1304,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EmailSyncStatus | success \| error \| skipped \| refresh_failed | `src/hooks/useEmailSyncLog.ts` |
 | TEMPLATE_CATEGORIES | "prospeccao", "follow-up", "reuniao", "proposta", "reativacao", "geral", | `src/hooks/useEmailTemplates.ts` |
 | TEMPLATE_VARIABLES | "{{empresa}}", "{{contato}}", "{{cargo}}", "{{cidade}}", "{{segmento}}", "{{remetente}}", | `src/hooks/useEmailTemplates.ts` |
+| EspelhoEntidade | fornecedor \| transportadora | `src/hooks/useEspelhoEntidades.ts` |
 | InstagramTargetType | profile \| posts \| hashtag \| comments | `src/hooks/useInstagramResults.ts` |
 | LeaderboardMetric | won_value \| won_deals \| activities \| new_companies | `src/hooks/useLeaderboard.ts` |
 | LostReasonCategory | price \| competitor \| timing \| no_budget \| no_fit \| no_response \| internal \| other | `src/hooks/useLostReasons.ts` |
 | MembershipAuditAction | added \| removed \| role_changed \| left \| other | `src/hooks/useMembershipAuditLog.ts` |
-| View | dashboard \| icp \| workflows \| companies \| intent \| campaigns \| ai-agent \| analytics \| settings \| gmaps \| map \| stakeholders \| scrape-results \| organizations \| deals \| integrations \| org-violations \| rls-discovery \| monitoring \| automations \| recycle-bin \| suppressions \| lusha | `src/hooks/useNavigationHistory.ts` |
+| View | dashboard \| icp \| workflows \| companies \| intent \| campaigns \| ai-agent \| analytics \| settings \| gmaps \| map \| stakeholders \| scrape-results \| organizations \| deals \| integrations \| org-violations \| rls-discovery \| monitoring \| automations \| recycle-bin \| suppressions \| lusha \| espelho | `src/hooks/useNavigationHistory.ts` |
 | NavigationDirection | forward \| back | `src/hooks/useNavigationHistory.ts` |
 | NbaActionType | follow_up \| call \| email \| linkedin \| meeting \| proposal \| reengage \| close | `src/hooks/useNextBestActions.ts` |
 | NbaChannel | email \| phone \| linkedin \| in_person | `src/hooks/useNextBestActions.ts` |
@@ -1858,6 +1860,7 @@ _nenhum item encontrado_
 | `transition={{ duration: 3, repeat: Infinity, delay: j * 0.8, ease: "easeInOut" }}` | `src/components/lux/EmptyState.tsx` |
 | `transition={{ delay: 0.3 + i * 0.15 }}` | `src/components/lux/EnrichmentFunnel.tsx` |
 | `transition={{ duration: 0.8, delay: 0.2 + i * 0.15, ease: "easeOut" }}` | `src/components/lux/EnrichmentFunnel.tsx` |
+| `transition={{ delay: Math.min(i * 0.015, 0.3) }}` | `src/components/lux/EspelhoView.tsx` |
 | `transition={{ delay: i * 0.03 }}` | `src/components/lux/GmapsScraperView.tsx` |
 | `transition={{ delay: idx * 0.05 }}` | `src/components/lux/ICPConfigView.tsx` |
 | `transition={{ delay: i * 0.03 }}` | `src/components/lux/IntentSignalsView.tsx` |
@@ -1958,6 +1961,8 @@ _nenhum item encontrado_
 | `LIMIT` | `20` | `src/hooks/useCnpjEnrichFailures.ts` |
 | `HISTORY_LIMIT` | `288` | `src/hooks/useDbHealth.ts` |
 | `MAX_ENTRIES` | `200` | `src/hooks/useDryRunLogs.ts` |
+| `ESPELHO_NAO_CRIADO` | `"42P01"` | `src/hooks/useEspelhoEntidades.ts` |
+| `ESPELHO_NAO_CRIADO_POSTGREST` | `"PGRST205"` | `src/hooks/useEspelhoEntidades.ts` |
 | `TWENTY_FOUR_HOURS_MS` | `24` | `src/hooks/useInstagramResults.ts` |
 | `INSTAGRAM_RESULTS_LIMIT` | `500` | `src/hooks/useInstagramResults.ts` |
 | `RECHECK_MS` | `60` | `src/hooks/useIpBlockedNotice.ts` |
@@ -2617,7 +2622,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 
-## K. Testes como especificação (1922 testes em 213 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1929 testes em 214 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2723,6 +2728,7 @@ _nenhum item encontrado_
 | `src/components/lux/monitoring/__tests__/slaRiskAnalysis.test.ts` | 7 | detectSlaRisk · sinaliza fila cujo p95 excede o SLA configurado · não sinaliza quando o p95 está dentro do SLA · respeita a tolerância percentual … |
 | `src/hooks/__tests__/useCnpjEnrichFailures.test.ts` | 7 | useCnpjEnrichFailures · lista apenas o que terminou sem dados, nao o que ainda esta na fila · nao consulta empresas quando a fila nao tem falha · procura o CNPJ com e sem mascara, porque companies.cnpj e texto livre … |
 | `src/hooks/__tests__/useDealsSeed.test.ts` | 7 | useDealStages - auto-preenchimento (etapas 195/196) · cria as etapas padrao uma unica vez mesmo com lista vazia nova a cada render · avisa o usuario e nao repete a tentativa quando a funcao do banco falha · nao semeia quando o funil ja tem etapas … |
+| `src/hooks/__tests__/useEspelhoEntidades.test.ts` | 7 | view espelho registrada em todos os pontos de navegação · está no registry de views · é reconhecida como view válida · mostra o aviso da demonstração em vez de tela vazia … |
 | `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 7 | useKeyboardShortcuts — layout do teclado · Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito · Alt+1 navega no macOS, onde Option+1 chega como e.key  · Alt+9 chega em settings, a última view da lista … |
 | `src/hooks/__tests__/useRecentViews.test.ts` | 7 | useRecentViews · starts with empty recent views · tracks a viewed page · deduplicates on revisit and moves to front … |
 | `src/hooks/__tests__/useStatusPage.test.ts` | 7 | useSaveIncident / divulgacao na pagina publica · nao manda is_public quando o chamador nao decidiu (incidente nasce interno) · manda is_public = true quando o admin decide divulgar · permite tirar da pagina publica (is_public = false) num incidente existente … |
@@ -2975,6 +2981,7 @@ _nenhum item encontrado_
 | Auto-seed default stages. Roda no máximo uma vez por montagem e por | `src/hooks/useDeals.ts` |
 | negocio na errada. | `src/hooks/useDeals.ts` |
 | * Incrementa usage_count. Best-effort: falhar aqui nao deve travar o envio. */ | `src/hooks/useEmailTemplates.ts` |
+| apenas copia. Por isso a tela é somente leitura — nada aqui escreve no | `src/hooks/useEspelhoEntidades.ts` |
 | Only if not in a modal or menu (those handle Esc themselves) | `src/hooks/useKeyboardShortcuts.ts` |
 | * Marcador de que o negócio foi perdido — usado no formulário de fechamento. */ | `src/hooks/useLostReasons.ts` |
 | - SQL action must be `delete` | `src/hooks/useMembershipAuditLog.ts` |
@@ -3206,5 +3213,4 @@ _nenhum item encontrado_
 | GET    /events?limit=&after=&table=&action=  (Zapier polling trigger) | `supabase/functions/public-api/index.ts` |
 | Limite de requisições por API key por hora (janela fixa, server-side) | `supabase/functions/public-api/index.ts` |
 | Só os campos de negócio legítimos abaixo passam; tudo mais é descartado | `supabase/functions/public-api/index.ts` |
-| Etapas 118 e 119: validacao no servidor. O formulario ja validava, mas a API | `supabase/functions/public-api/index.ts` |
-| … +38 linhas — lista completa em `context.json` | |
+| … +39 linhas — lista completa em `context.json` | |

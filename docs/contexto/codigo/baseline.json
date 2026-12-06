@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1419c60f1c0458142de3ce08c588e7424afa86a8",
+  "commit": "58281c1b05cb490856ab2cd1ee2ffc5ffa29ebdd",
   "branch": "main",
-  "data_commit": "2026-12-05T16:33:18-03:00",
+  "data_commit": "2026-12-06T17:49:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "58281c1",
+    "data": "2026-12-06",
+    "assunto": "feat(ui): tela de fornecedores e transportadoras lê o espelho do Singu (#459)"
+   },
+   {
+    "sha": "8713c4d",
+    "data": "2026-12-06",
+    "assunto": "fix(ci): guard de drift entende o formato com crase do CLI v3 (#457)"
+   },
    {
     "sha": "1419c60",
     "data": "2026-12-05",
@@ -121,23 +131,13 @@
     "sha": "6d4d259",
     "data": "2026-12-04",
     "assunto": "fix(campanhas): substitui as variaveis de modelo na hora do envio (#432)"
-   },
-   {
-    "sha": "21f2006",
-    "data": "2026-12-04",
-    "assunto": "feat(lgpd): publica o encarregado na pagina /privacidade e fecha a etapa 154 (#430)"
-   },
-   {
-    "sha": "cd003fc",
-    "data": "2026-12-04",
-    "assunto": "docs(qa): auditoria dos descartes de 2026-12-04 com prova por conteudo (#429)"
    }
   ],
-  "arquivos_mudados_7d": 513,
+  "arquivos_mudados_7d": 401,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 552
+    "mudancas": 556
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "package-lock.json",
@@ -192,7 +192,7 @@
     "mudancas": 14
    },
    {
-    "pasta": ".github/workflows/db-migrations.yml",
+    "pasta": "src/pages/Monitoring.tsx",
     "mudancas": 13
    }
   ],
@@ -226,10 +226,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 13
    },
@@ -250,6 +246,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 12
+   },
+   {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 11
    },
@@ -258,15 +258,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 10
    },
    {
     "arquivo": "docs/ESTADO_ATUAL.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 9
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1431,
-  "arquivos_codigo": 849,
-  "linhas_codigo": 145285,
-  "rotas": 13,
+  "arquivos_total": 1434,
+  "arquivos_codigo": 852,
+  "linhas_codigo": 145896,
+  "rotas": 14,
   "rotas_http_backend": 0,
-  "vistas_por_id": 23,
-  "itens_menu": 28,
+  "vistas_por_id": 24,
+  "itens_menu": 29,
   "modulos": 22,
-  "componentes": 262,
-  "hooks": 102,
+  "componentes": 263,
+  "hooks": 103,
   "edge_functions": 65,
   "tabelas": 128,
   "migrations": 362,
   "cron_jobs": 50,
-  "testes": 231,
+  "testes": 232,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 104
@@ -560,23 +560,23 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 361
+   "linhas": 362
   },
   "src/__tests__": {
    "arquivos": 1,
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 328,
-   "linhas": 56448
+   "arquivos": 329,
+   "linhas": 56855
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 679
   },
   "src/hooks": {
-   "arquivos": 132,
-   "linhas": 15650
+   "arquivos": 134,
+   "linhas": 15850
   },
   "src/integrations": {
    "arquivos": 17,
@@ -584,7 +584,7 @@
   },
   "src/lib": {
    "arquivos": 77,
-   "linhas": 7692
+   "linhas": 7695
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -790,7 +790,12 @@
   ],
   "edges_chamadas_sem_pasta": [],
   "tabelas_sem_rls": [],
-  "tabelas_usadas_sem_definicao": [],
+  "tabelas_usadas_sem_definicao": [
+   "mirror_carriers",
+   "mirror_contacts",
+   "mirror_origins",
+   "mirror_suppliers"
+  ],
   "tabelas_com_drift_migration_vs_types": [
    "api_keys",
    "audit_logs",

@@ -3,16 +3,16 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/components (23)",
+   "src/components (24)",
    "src/pages (12)"
   ],
   "componentes": [
-   "src/components (244)",
+   "src/components (245)",
    "src/pages (12)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (98)",
+   "src/hooks (99)",
    "src/contexts (3)",
    "src/components (1)"
   ],
@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (179)",
+   "co-localizado (__tests__) (180)",
    "e2e/ (20)",
    "co-localizado (*.test) (18)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (262)"
+  ".tsx (263)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ui): tela de fornecedores e transportadoras lê o espelho do Singu (#459)",
+   "fix(ci): guard de drift entende o formato com crase do CLI v3 (#457)",
    "fix: lixeira vazando em leitores, atalhos no Mac e locking da empresa (#455)",
    "fix(technographics): impede SSRF ao buscar o site da empresa (#452)",
-   "fix(mapa): escapa popup contra XSS e bloqueia javascript: em website (#451)",
-   "fix(admin): fecha vazamento entre organizacoes e le colunas inexistentes (#450)",
-   "fix(contexto): seção grants deixa de estourar statement_timeout no gerador (#449)"
+   "fix(mapa): escapa popup contra XSS e bloqueia javascript: em website (#451)"
   ]
  },
  "pr_template": null,

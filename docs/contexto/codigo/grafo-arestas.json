@@ -372,6 +372,14 @@
    "src/components/ui/button.tsx",
    "src/lib/reportarErro.ts"
   ],
+  "src/components/lux/EspelhoView.tsx": [
+   "src/components/lux/EmptyState.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/useEspelhoEntidades.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/lux/GmapsScraperView.tsx": [
    "src/components/lux/DataError.tsx",
    "src/components/lux/PlacesApiNewToggle.tsx",
@@ -2182,6 +2190,11 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts"
   ],
+  "src/hooks/useEspelhoEntidades.ts": [
+   "src/contexts/auth-context.ts",
+   "src/hooks/usePermissions.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useFeatureFlags.ts": [
    "src/contexts/active-org-context.ts",
    "src/integrations/supabase/client.ts",
@@ -2503,6 +2516,7 @@
    "src/components/lux/DashboardView.tsx",
    "src/components/lux/DealsView.tsx",
    "src/components/lux/EmailSuppressionsView.tsx",
+   "src/components/lux/EspelhoView.tsx",
    "src/components/lux/GmapsScraperView.tsx",
    "src/components/lux/ICPConfigView.tsx",
    "src/components/lux/IntegrationsView.tsx",

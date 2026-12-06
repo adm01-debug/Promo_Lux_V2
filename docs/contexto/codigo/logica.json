@@ -335,7 +335,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -422,7 +422,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 126,
+   "usado_por": 127,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -777,7 +777,7 @@
     "shouldShowDemoNotice"
    ],
    "export_default": null,
-   "linhas": 40,
+   "linhas": 41,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -790,7 +790,7 @@
    "usado_por_modulos": [
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -1891,7 +1891,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 92,
+   "usado_por": 93,
    "usado_por_modulos": [
     "components/automation",
     "components/lux",
@@ -1936,7 +1936,7 @@
     "prefetchView"
    ],
    "export_default": null,
-   "linhas": 71,
+   "linhas": 73,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1953,7 +1953,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   }
  ]

@@ -2,10 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 13,
+  "urls": 14,
   "rotas_http_backend": 0,
-  "vistas_por_id": 23,
-  "itens_menu": 28,
+  "vistas_por_id": 24,
+  "itens_menu": 29,
   "lazy": 13
  },
  "urls": [
@@ -82,6 +82,7 @@
     "useEmailTemplateStats",
     "useEmailTemplates",
     "useEnvProfiles",
+    "useEspelhoEntidades",
     "useEvents",
     "useFeatureFlag",
     "useFeatureFlags",
@@ -222,6 +223,7 @@
     "useEmailTemplateStats",
     "useEmailTemplates",
     "useEnvProfiles",
+    "useEspelhoEntidades",
     "useFeatureFlag",
     "useFeatureFlags",
     "useFocusMode",
@@ -334,6 +336,10 @@
     "lusha_credit_usage_log",
     "lusha_dm_search_history",
     "lusha_search_sessions",
+    "mirror_carriers",
+    "mirror_contacts",
+    "mirror_origins",
+    "mirror_suppliers",
     "notifications",
     "oauth_sandbox_snapshots",
     "org_integrations",
@@ -489,7 +495,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 298
+   "arquivos_puxados": 300
   },
   {
    "protegida": true,
@@ -574,6 +580,30 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 8
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Navigate"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "redirect",
+   "caminho": "/espelho",
+   "componente": null,
+   "arquivo": null,
+   "definida_em": "src/App.tsx",
+   "redireciona": "/?view=espelho",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 0
   },
   {
    "protegida": false,
@@ -1754,6 +1784,7 @@
     "useEmailTemplateStats",
     "useEmailTemplates",
     "useEnvProfiles",
+    "useEspelhoEntidades",
     "useEvents",
     "useFeatureFlag",
     "useFeatureFlags",
@@ -1881,6 +1912,7 @@
     "useEmailTemplateStats",
     "useEmailTemplates",
     "useEnvProfiles",
+    "useEspelhoEntidades",
     "useFeatureFlag",
     "useFeatureFlags",
     "useICPConfig",
@@ -1982,6 +2014,10 @@
     "lusha_credit_usage_log",
     "lusha_dm_search_history",
     "lusha_search_sessions",
+    "mirror_carriers",
+    "mirror_contacts",
+    "mirror_origins",
+    "mirror_suppliers",
     "notifications",
     "oauth_sandbox_snapshots",
     "org_integrations",
@@ -2128,7 +2164,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 259
+   "arquivos_puxados": 261
   },
   {
    "id": "deals",
@@ -2232,6 +2268,73 @@
     "viewer"
    ],
    "arquivos_puxados": 39
+  },
+  {
+   "id": "espelho",
+   "componente": "EspelhoView",
+   "arquivo": "src/components/lux/EspelhoView.tsx",
+   "registrada_em": "src/lib/viewRegistry.ts",
+   "hooks": [
+    "useActiveOrganization",
+    "useAuth",
+    "useCan",
+    "useContext",
+    "useCreateInvite",
+    "useCreateOrganization",
+    "useEspelhoEntidades",
+    "useMemo",
+    "useMutation",
+    "useMyOrganizations",
+    "useOrgInvites",
+    "useOrgMembers",
+    "usePermissions",
+    "useQuery",
+    "useQueryClient",
+    "useRemoveMember",
+    "useRevokeInvite",
+    "useRolePermissions",
+    "useState",
+    "useUpdateMemberRole"
+   ],
+   "hooks_locais": [
+    "useActiveOrganization",
+    "useAuth",
+    "useCan",
+    "useCreateInvite",
+    "useCreateOrganization",
+    "useEspelhoEntidades",
+    "useMyOrganizations",
+    "useOrgInvites",
+    "useOrgMembers",
+    "usePermissions",
+    "useRemoveMember",
+    "useRevokeInvite",
+    "useRolePermissions",
+    "useUpdateMemberRole"
+   ],
+   "tabelas": [
+    "mirror_carriers",
+    "mirror_contacts",
+    "mirror_origins",
+    "mirror_suppliers",
+    "organization_invites",
+    "organization_members",
+    "organizations",
+    "profiles",
+    "role_permissions"
+   ],
+   "rpcs": [
+    "default_role_permissions"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "sdr",
+    "viewer"
+   ],
+   "arquivos_puxados": 16
   },
   {
    "id": "gmaps",
@@ -3518,6 +3621,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/lux/layout/nav-items.ts",
    "resolve_para": "src/pages/AdminCompanies.tsx"
+  },
+  {
+   "rotulo": "Fornecedores e Transportadoras",
+   "destino": "espelho",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/lux/layout/nav-items.ts",
+   "resolve_para": "src/components/lux/EspelhoView.tsx"
   },
   {
    "rotulo": "Google Maps",

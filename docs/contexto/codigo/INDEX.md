@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1419c60f1c0458142de3ce08c588e7424afa86a8` (2026-12-05T16:33:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `58281c1b05cb490856ab2cd1ee2ffc5ffa29ebdd` (2026-12-06T17:49:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (814), SQL (375), Markdown (104), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (817), SQL (375), Markdown (104), JSON (40), JavaScript (29), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1431 |
-| arquivos_codigo | 849 |
-| linhas_codigo | 145285 |
-| rotas | 13 |
+| arquivos_total | 1434 |
+| arquivos_codigo | 852 |
+| linhas_codigo | 145896 |
+| rotas | 14 |
 | rotas_http_backend | 0 |
-| vistas_por_id | 23 |
-| itens_menu | 28 |
+| vistas_por_id | 24 |
+| itens_menu | 29 |
 | modulos | 22 |
-| componentes | 262 |
-| hooks | 102 |
+| componentes | 263 |
+| hooks | 103 |
 | edge_functions | 65 |
 | tabelas | 128 |
 | migrations | 362 |
 | cron_jobs | 50 |
-| testes | 231 |
+| testes | 232 |
 | workflows | 12 |
 | scripts | 76 |
 | docs_md | 104 |
 
 ## Onde ficam as coisas
-- telas: src/components (23), src/pages (12)
-- componentes: src/components (244), src/pages (12), src/contexts (3)
-- hooks: src/hooks (98), src/contexts (3), src/components (1)
+- telas: src/components (24), src/pages (12)
+- componentes: src/components (245), src/pages (12), src/contexts (3)
+- hooks: src/hooks (99), src/contexts (3), src/components (1)
 - servicos_logica: src/lib (50), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (179), e2e/ (20), co-localizado (*.test) (18)
+- testes: co-localizado (__tests__) (180), e2e/ (20), co-localizado (*.test) (18)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (11), scripts/ci (5), scripts/inventario (4)
@@ -69,20 +69,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/lux | 26 | 23 | 235 | 164 | 37 | 99 |
+| components/lux | 27 | 24 | 236 | 165 | 37 | 103 |
 | components/ui | 0 | 0 | 33 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 10 | 0 | 4 |
-| hooks | 0 | 0 | 99 | 170 | 31 | 89 |
-| lib | 0 | 0 | 28 | 108 | 31 | 68 |
+| hooks | 0 | 0 | 100 | 171 | 31 | 93 |
+| lib | 0 | 0 | 28 | 109 | 31 | 72 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 2 | 12 | 12 | 174 | 38 | 100 |
+| pages | 2 | 12 | 12 | 175 | 38 | 104 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
 - `/.lovable/oauth/consent` [tela] → src/pages/OAuthConsent.tsx (protegida)
 - `/*` [tela] → src/pages/NotFound.tsx
 - `/admin/companies` [tela] → src/pages/AdminCompanies.tsx (protegida)
+- `/espelho` [redirect] → **ARQUIVO NÃO RESOLVIDO**
 - `/invite/:token` [tela] → src/pages/AcceptInvite.tsx
 - `/login` [tela] → src/pages/Login.tsx
 - `/lusha` [redirect] → **ARQUIVO NÃO RESOLVIDO**
@@ -104,6 +105,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `companies` → src/components/lux/CompaniesView.tsx
 - `dashboard` → src/components/lux/DashboardView.tsx
 - `deals` → src/components/lux/DealsView.tsx
+- `espelho` → src/components/lux/EspelhoView.tsx
 - `gmaps` → src/components/lux/GmapsScraperView.tsx
 - `icp` → src/components/lux/ICPConfigView.tsx
 - `integrations` → src/components/lux/IntegrationsView.tsx
@@ -259,7 +261,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_orfas: 9 — ex.: gmaps-places-search, health, instagram-dlq-replay
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 0
-- tabelas_usadas_sem_definicao: 0
+- tabelas_usadas_sem_definicao: 4 — ex.: mirror_carriers, mirror_contacts, mirror_origins
 - tabelas_com_drift_migration_vs_types: 11 — ex.: api_keys, audit_logs, circuit_breakers
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 0
@@ -270,8 +272,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9191 nós · 19695 arestas · 841 comunidades · grafo do commit `1419c60f`
-- comunidades maiores: Monitoring.tsx (191), react (143), button.tsx (140), cn (104), utils.ts (95), lucide-react (95), OAuthSandboxPanel.tsx (80), LushaIntelligenceView.tsx (80), ref_node_fs (80), gerar.mjs (79), withOrg.ts (73), useDemo (72)
+- 9212 nós · 19757 arestas · 835 comunidades · grafo do commit `58281c1b`
+- comunidades maiores: Button (136), use-toast.ts (121), Monitoring.tsx (110), tooltip.tsx (110), react (97), MonitoringView.tsx (94), useActiveOrganization (93), withOrg.ts (90), lucide-react (89), cn (87), @tanstack/react-query (85), ref_node_fs (80)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts), useToast() (src/hooks/use-toast.ts), fail() (scripts/graphify-local.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -283,12 +285,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (17)
 - supabase/config.toml (17)
 - docs/GAPS-ENTERPRISE.md (14)
-- .github/workflows/db-migrations.yml (13)
 - src/integrations/supabase/withOrg.ts (13)
 - src/pages/Monitoring.tsx (13)
 - supabase/functions/gmaps-proxy/index.ts (13)
 - supabase/functions/public-api/index.ts (13)
 - .github/workflows/ci.yml (12)
+- .github/workflows/db-migrations.yml (12)
 - supabase/functions/campaign-dispatch/index.ts (11)
 - supabase/functions/workflow-engine/index.ts (11)
 
@@ -396,6 +398,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-06 `58281c1` feat(ui): tela de fornecedores e transportadoras lê o espelho do Singu (#459)
+- 2026-12-06 `8713c4d` fix(ci): guard de drift entende o formato com crase do CLI v3 (#457)
 - 2026-12-05 `1419c60` fix: lixeira vazando em leitores, atalhos no Mac e locking da empresa (#455)
 - 2026-12-05 `fc862ec` fix(technographics): impede SSRF ao buscar o site da empresa (#452)
 - 2026-12-05 `46d29a1` fix(mapa): escapa popup contra XSS e bloqueia javascript: em website (#451)
@@ -409,8 +413,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `7b7d2bb` docs(estado): corrige retrato de edge functions de ago/2026 (#443)
 - 2026-12-04 `5870869` fix(avatares): fallback quando a foto do usuario nao carrega (#442)
 - 2026-12-04 `e16c28a` feat(catalogo): recupera LuxImage e elimina imagem quebrada sem fallback (#441)
-- 2026-12-04 `c452013` docs: marca os retratos de ago/nov como historicos com a medicao de hoje (#440)
-- 2026-12-04 `d5af6d4` fix: devolve EXECUTE as RPCs publicas e alinha replay com producao (#439)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

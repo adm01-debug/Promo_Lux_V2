@@ -21004,7 +21004,12 @@
    "nao_usada": false
   }
  },
- "tabelas_usadas_no_codigo_sem_definicao": [],
+ "tabelas_usadas_no_codigo_sem_definicao": [
+  "mirror_carriers",
+  "mirror_contacts",
+  "mirror_origins",
+  "mirror_suppliers"
+ ],
  "rpcs_usadas_no_codigo": [
   {
    "nome": "accept_org_invite",

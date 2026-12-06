@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 262,
+ "total": 263,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -16,7 +16,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 361,
+   "linhas": 362,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -1186,7 +1186,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -1214,6 +1214,22 @@
    "linhas": 120,
    "dominio": "components/lux",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/EspelhoView.tsx",
+   "exports": [
+    "EspelhoView"
+   ],
+   "export_default": null,
+   "linhas": 401,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useEspelhoEntidades"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -3664,7 +3680,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 121,
+   "usado_por": 122,
    "orfao": false
   },
   {
@@ -3699,7 +3715,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 148,
+   "usado_por": 149,
    "orfao": false
   },
   {
@@ -3836,7 +3852,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 67,
+   "usado_por": 68,
    "orfao": false
   },
   {

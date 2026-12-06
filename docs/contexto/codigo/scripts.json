@@ -142,7 +142,7 @@
   {
    "arquivo": "scripts/check-migration-drift.sh",
    "descricao": "--------------------------------------------------------------------------- check-migration-drift.sh",
-   "linhas": 167,
+   "linhas": 173,
    "env": [],
    "npm_scripts": [],
    "workflows": [
