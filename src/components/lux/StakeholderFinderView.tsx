@@ -5,7 +5,7 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DEMO_STAKEHOLDERS } from "@/lib/demoData";
 import { DataError } from "@/components/lux/DataError";
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
-import { Users, Search, Filter, Crown, Briefcase, Building2, Mail, X, Zap, UserCheck, UserX, Shield, Target, TrendingUp, Eye, Brain, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Users, Search, Filter, Crown, Briefcase, Building2, Mail, X, Zap, UserCheck, UserX, Shield, Target, TrendingUp, Eye, Brain, Loader2, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
 import { supabase } from "@/integrations/supabase/client";
@@ -191,6 +191,8 @@ export const StakeholderFinderView = () => {
   const [selectedSeniority, setSelectedSeniority] = useState<Set<string>>(new Set());
   const [emEdicao, setEmEdicao] = useState<StakeholderEditavel | null>(null);
   const [edicaoAberta, setEdicaoAberta] = useState(false);
+  // `null` em `emEdicao` com o diálogo aberto = criação.
+  const [criacaoAberta, setCriacaoAberta] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -349,6 +351,20 @@ export const StakeholderFinderView = () => {
           )}
         </div>
         <div className="flex gap-2 flex-wrap">
+          <Button
+            size="sm"
+            disabled={isDemoMode}
+            title={
+              isDemoMode
+                ? "A criação de contato fica desligada no modo demonstração"
+                : "Cadastrar um contato manualmente e vinculá-lo a uma empresa"
+            }
+            onClick={() => setCriacaoAberta(true)}
+            className="gap-1.5 text-xs"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Novo stakeholder
+          </Button>
           <Button
             size="sm" variant="outline"
             disabled={aiScoreAllMutation.isPending || filtered.length === 0}
@@ -515,6 +531,12 @@ export const StakeholderFinderView = () => {
         stakeholder={emEdicao}
         open={edicaoAberta}
         onOpenChange={(aberto) => { setEdicaoAberta(aberto); if (!aberto) setEmEdicao(null); }}
+      />
+      <StakeholderEditDialog
+        stakeholder={null}
+        open={criacaoAberta}
+        onOpenChange={setCriacaoAberta}
+        onSalvo={() => { setCurrentPage(1); }}
       />
     </div>
   );
