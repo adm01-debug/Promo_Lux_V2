@@ -693,15 +693,42 @@ export async function executarWorkflow(
         const { data: unscoredCompanies } = await scoreQuery;
 
         if (unscoredCompanies) {
+          const historicoDoLote: Record<string, unknown>[] = [];
           for (const company of unscoredCompanies) {
             const score = calculateIPCScore(company, criter);
 
-            await supabase
+            const { error: notaError } = await supabase
               .from("companies")
               .update({ ipc_score: score })
               .eq("id", company.id)
               .eq("organization_id", workflowOrgId);
+            if (notaError) {
+              // Mesma postura do recalculate-scores: falha ao gravar a nota de
+              // uma empresa nao derruba o run inteiro nem gera historico falso.
+              continue;
+            }
+            // Etapa 098: o mesmo rastro do recalculo manual, com origem
+            // "workflow", para a tela de historico nao pular as notas do motor.
+            if (company.ipc_score !== score) {
+              historicoDoLote.push({
+                organization_id: workflowOrgId,
+                company_id: company.id,
+                score_anterior: company.ipc_score ?? null,
+                score_novo: score,
+                origem: "workflow",
+                actor_id: userId,
+              });
+            }
             scoredCount++;
+          }
+          if (historicoDoLote.length > 0) {
+            const { error: historicoError } = await supabase
+              .from("company_score_history")
+              .insert(historicoDoLote);
+            // Historico e' trilha, nao o resultado: falha aqui nao desfaz a nota.
+            if (historicoError) {
+              console.error("score_history_insert_failed", historicoError.message);
+            }
           }
         }
       }
