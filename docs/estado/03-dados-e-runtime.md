@@ -235,6 +235,21 @@ grep -rl "assert_service_or_admin\|workflow_run_events\|ab_assignments\|assign_a
 
 **Os 24 restantes não são versionados** — incluindo **todos os 17 que invocam Edge Functions** por `net.http_post` (`grep -rl "net.http_post" supabase/migrations/` → **0 arquivos**).
 
+> **🔧 FECHADO também os 24 restantes — medido em 2026-12-07.** A frase acima descreve o estado
+> de agosto. Recontagem cruzando `cron.job` de produção com `cron.schedule(...)` de
+> `supabase/migrations/*.sql`: **49 jobs em produção, 0 fora do repositório**
+> (`comm -23 prod repo` → vazio; 53 nomes no repo, porque sobram os 2 desativados e os jobs
+> que já estavam versionados). O ambiente voltou a ser reconstruível por agendamento.
+>
+> Acrescentado desde então: `sync-espelho-6h` em
+> `20261207270000_cron_sync_espelho.sql` (a cópia de fornecedor/transportadora/contato não
+> tinha invocador recorrente nenhum). Diferente dos outros, ele **condiciona o agendamento**:
+> só cria o job quando `pg_cron`, o schema `vault`, as tabelas `mirror_*` e o secret
+> `CRON_SERVICE_KEY` existem — senão apenas emite `NOTICE`. Motivo: tabelas `mirror_*` só
+> existem depois da migration do espelho, e um job cego tomaria `401`/`404` a cada 6 horas no
+> ambiente limpo. Provado em `supabase/postgres:15.8.1.085`: sem as peças → 0 jobs; com as
+> quatro → 1 job; segunda rodada → continua 1; a chave não aparece em texto claro no comando.
+
 **O veredito muda de grau, não de direção:** se o banco for recriado a partir do repositório, **6 jobs são agendados e 24 não** — entre os ausentes, todo o processamento de filas (`process-scrape-queue`, `web-scrape-worker-30s`, `sync-gmaps-jobs`, `cnpj-enrich-worker`) e toda a camada de alertas. O ambiente continua não reconstruível; a lacuna é de 80%, não de 100%.
 
 ---
