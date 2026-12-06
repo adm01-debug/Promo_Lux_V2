@@ -48,17 +48,17 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 
 | id | item | evidência |
 |---|---|---|
-| N1 | Listagem de empresas de todas as organizações | ver §2 |
-| N2 | `.or()` do PostgREST montado com texto do usuário sem escape | `admin-list-companies/index.ts:96-97` |
-| N-A | `conversation-intel` sempre 404 | `conversation-intel/index.ts:85` |
-| N-B | `lead-score-ai` ignora sinais de intenção e deals | `lead-score-ai/index.ts:89-90,95-96` |
-| N-C | Painel de DLQ do Instagram sempre vazio | `instagram-worker-health/index.ts:67` |
-| 7 | Chave de API excluída autentica | `authenticate_api_key` (prod) + `useApiKeys.ts:82` |
-| 8/15 | Webhook na lixeira recebe; mudança de outro membro não dispara | `enqueue_webhook_event` (prod) + `webhook-dispatcher:176-177` |
-| N-V1 | 2 views SECURITY DEFINER expõem agregados entre organizações | `20261124070000:287,303`; `lints.md` |
-| N-V2 | `v_sec_definer_anon_grants` e `v_extensions_audit` SECURITY DEFINER; a 1ª com SELECT para `authenticated` | `20260721083823:157`; `lints.md` |
-| 4 | XSS no popup do mapa | `MarkerClusterLayer.tsx:51-65` |
-| 5 | SSRF + leitura sem escopo de org | `technographics-detect/index.ts:118-137` |
+| N1 | ~~Listagem de empresas de todas as organizações~~ **Fechado** — `admin-list-companies` filtra `.in("organization_id", orgIds)` | `admin-list-companies/index.ts` |
+| N2 | ~~`.or()` do PostgREST montado com texto do usuário sem escape~~ **Fechado** — termo passa por escape antes de entrar no `.or()` | `admin-list-companies/index.ts` |
+| N-A | ~~`conversation-intel` sempre 404~~ **Fechado** — nome da empresa vem de `companies` via `company_id` (deals não tem `company_name`) | `conversation-intel/index.ts:88-95` |
+| N-B | ~~`lead-score-ai` ignora sinais de intenção e deals~~ **Fechado** — sinais e deals entram no cálculo, ambos escopados pela organização | `lead-score-ai/index.ts:85-100` |
+| N-C | ~~Painel de DLQ do Instagram sempre vazio~~ **Fechado** — lê `last_error`, coluna real | `instagram-worker-health/index.ts:66-68` |
+| 7 | ~~Chave de API excluída autentica~~ **Fechado 2026-12-07** — `authenticate_api_key` passa a exigir `deleted_at IS NULL` (migration `20261207160000`). Provado em transação revertida: chave na lixeira 1 → 0, chave viva segue 1 | `20261207160000_chave_excluida_nao_autentica.sql` |
+| 8/15 | ~~Webhook na lixeira recebe~~ **Fechado 2026-12-07** — trigger e entregador passam a exigir `deleted_at IS NULL` (migration `20261207170000` + dispatcher). Provado em transação revertida (filtro novo 0, filtro antigo 1) | `20261207170000_webhook_na_lixeira_nao_dispara.sql` |
+| N-V1 | ~~2 views SECURITY DEFINER expõem agregados entre organizações~~ **Fechado** — medidas em produção: `reloptions` vazio (não são SECURITY DEFINER) e **nenhum** grant a `anon`/`authenticated` | `pg_class`, `information_schema.role_table_grants` |
+| N-V2 | ~~`v_sec_definer_anon_grants` e `v_extensions_audit` SECURITY DEFINER; a 1ª com SELECT para `authenticated`~~ **Fechado** — medidas em produção: `reloptions` vazio e zero grant a `anon`/`authenticated` | `pg_class`, `information_schema.role_table_grants` |
+| 4 | ~~XSS no popup do mapa~~ **Fechado** — popup extraído para `popupEmpresa.ts`; todo campo passa por `escapeHtml` e o site por `sanitizeUrl` | `src/components/lux/map/popupEmpresa.ts` |
+| 5 | ~~SSRF + leitura sem escopo de org~~ **Fechado** — `assertSafeOutboundUrl` na URL inicial e no destino do redirecionamento (manual); `companies` lida sempre com `.eq("organization_id", org_id)` e `organization_id` do corpo validado contra o vínculo | `technographics-detect/index.ts:113-190` |
 | 44 | **Corrigido.** `20261205220000_indice_unico_linkedin_public_id.sql` cria `lusha_contacts_org_linkedin_uk` (nome e forma iguais aos de producao) com guarda contra duplicatas. Sem ele o replay quebrava o `onConflict` com 42P10 — provado em Postgres 16 antes/depois. | `20261205220000` |
 | 41 | **Corrigido.** `checkOrgCreditBudget` e chamado por `lusha-decision-makers:476` e `lusha-reveal:199` antes de gastar credito. | `_shared/org-credit-budget.ts:85` |
 | 27 | **Corrigido.** `20261130052000_deals_closed_at_backfill.sql` preenche o historico em lotes de 5000 a partir de `updated_at` e registra cada alteracao em `deal_activities`. | migration `20261130052000` |
@@ -92,7 +92,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | 23 | **Corrigido.** O alerta gerava só `log.info`. Agora grava em `notifications` quando `delivery_method = in_app`, com `organization_id` explícito (o cliente é `service_role`, sem JWT: o `DEFAULT default_org_for_current_user()` devolveria NULL e o NOT NULL derrubava o insert) e a contagem real de processados no texto. | `workflow-engine/index.ts`; `20261205` (#455) |
 | 24 | **Corrigido.** `sincronizaResultadosDoJob` busca os resultados (Places API ou download do job), grava as empresas e notifica; é chamada pelo gatilho automático, pelo botão e pelo fluxo do scheduler. | `gmaps-proxy/index.ts:238,580,1033` |
 | 37 | **Corrigido.** Gatilhos `trg_wh_scrape_jobs` e `trg_wh_workflow_runs` enfileiram `scrape_jobs.completed/failed` e `workflows.completed/failed` na transicao de status, com payload resumido. O `useWebhooks.ts:198` e o reenvio manual, nao o emissor. | `20261205180000_webhook_eventos_de_scrape_e_workflow.sql` |
-| 43 | Mock Apify sobrevive; `raw: null` | `instagram-worker:95`; `_shared/apify-gateway.ts` |
+| 43 | ~~Mock Apify sobrevive; `raw: null`~~ **Fechado** — `raw: n` grava o item devolvido (não mais `null`); o mock é opt-in por secret `APIFY_MOCK_MODE=true` (default `false`) e a ausência dela exige as chaves reais. Ligada ou não, NÃO VERIFICADO: o health exige JWT de usuário | `instagram-worker/index.ts:95`; `_shared/apify-gateway.ts:243` |
 | 47 | ~~Excluir conta só abre DSAR para admin~~ **Fechado** — `my_deletion_dsar_status` (migration `20261205171000_titular_ve_andamento_dsar.sql`) + `useDeletionDsarStatus` consumido por `AccountDeletionPanel.tsx:50`, que mostra status e prazo por organização ao próprio titular | `AccountDeletionPanel.tsx`; migration |
 | 52 | ~~Filtro de favoritos não existe~~ **Fechado** — `onlyFavorites` no estado, chip removível, toggle e `.eq("starred", true)` no servidor | `CompaniesView.tsx:493`; `companyListFilters.ts:92` |
 | 54 | ~~Preferências de notificação gravadas, nunca lidas~~ **Fechado** — `_shared/notification-preferences.ts` já era usado por `lusha-search` e `gmaps-proxy`; o relatório agendado agora consulta antes de enviar (`weekly_report` para semanal, `email_notifs` para diário/mensal) em `send-scheduled-reports/index.ts`. 3 testes em `__tests__/relatorio-semanal-respeita-preferencia.test.ts`. `ConnectionStatus`: NÃO VERIFICADO (fora do escopo do envio) | `send-scheduled-reports/index.ts` |
