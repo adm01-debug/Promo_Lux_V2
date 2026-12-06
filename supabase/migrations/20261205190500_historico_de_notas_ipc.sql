@@ -41,7 +41,10 @@ CREATE POLICY "Membros veem historico de nota da propria org" ON public.company_
   FOR SELECT TO authenticated
   USING (
     organization_id IS NOT NULL
-    AND public.has_org_role(organization_id, auth.uid(), 'member')
+    -- `viewer` e o papel minimo do enum app_role (admin, sdr, viewer).
+    -- `member` nao existe no tipo: passava no teste estatico e quebrava o
+    -- CREATE POLICY com SQLSTATE 22P02, derrubando a migration inteira.
+    AND public.has_org_role(organization_id, auth.uid(), 'viewer')
   );
 
 DROP POLICY IF EXISTS "Service role grava historico de nota" ON public.company_score_history;
