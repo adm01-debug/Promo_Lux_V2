@@ -217,6 +217,22 @@ grep -rl "assert_service_or_admin\|workflow_run_events\|ab_assignments\|assign_a
 | `pg-net-snapshots-prune-weekly` | `20260722123959_*.sql` |
 | `reap-stuck-queue-tasks` | `20260723134028_*.sql:218-222` |
 
+
+> **🔧 FECHADO em 2026-12-07 — `20261207213000_agenda_das_automacoes.sql`.**
+> Medição nova em produção: **49 jobs, 21 com `net.http_post`, 19 ativos**. Os 2 restantes
+> (`campaign-dispatch-every-10min`, `round18-dlq-alerts-15m`) estão **desativados**: são restos
+> de rename, substituídos por `campaign-dispatch-10min` e `dlq-alerts-15min`. Sem duplicidade
+> de automação ativa.
+>
+> Os 19 ativos foram gerados **direto de `cron.job`** (não transcritos à mão) e versionados com
+> o comando idêntico ao que estava rodando, cada um precedido de `cron.unschedule` para o arquivo
+> ser reexecutável. A chave é lida do Vault em tempo de execução, então **nenhum segredo entra no
+> repositório** (`grep` por `eyJ…`/`sb_secret_` no arquivo: 0).
+>
+> **Prova:** replay completo do arquivo em produção dentro de `begin; … rollback;` — 19 jobs
+> recriados, `cron.job` com 49 linhas e 21 `http_post` antes e depois, zero job duplicado.
+> `scripts/check-migrations.sh`: válida.
+
 **Os 24 restantes não são versionados** — incluindo **todos os 17 que invocam Edge Functions** por `net.http_post` (`grep -rl "net.http_post" supabase/migrations/` → **0 arquivos**).
 
 **O veredito muda de grau, não de direção:** se o banco for recriado a partir do repositório, **6 jobs são agendados e 24 não** — entre os ausentes, todo o processamento de filas (`process-scrape-queue`, `web-scrape-worker-30s`, `sync-gmaps-jobs`, `cnpj-enrich-worker`) e toda a camada de alertas. O ambiente continua não reconstruível; a lacuna é de 80%, não de 100%.
