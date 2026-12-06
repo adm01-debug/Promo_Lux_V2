@@ -189,3 +189,28 @@ Itens de ?2 e ?3 tratados depois da primeira rodada, com o que foi verificado na
 | 6 | **Corrigido 2026-12-05 (espera a #456 subir).** `current_request_ip()` e `touch_last_known_ip()` passam a usar `x-real-ip` (do proxy) e, na falta dele, o ULTIMO item de `x-forwarded-for` — o primeiro e escrito pelo proprio cliente. As 7 edges que liam o IP tambem passam por `_shared/request-ip.ts`. Prova em Postgres 16: `"1.1.1.1, 203.0.113.7"` devolve `203.0.113.7`. | `20261205230000_ip_confiavel_ultimo_do_forwarded.sql`; `supabase/functions/_shared/request-ip.ts` |
 | C6 | **Falso positivo.** Nada grava `download` nem `email_open` em `intent_signals.type`; o `download` citado em `FUNCIONALIDADES.md` ? atributo HTML de bot?o de CSV. | `grep` em `src/` |
 | C3 | **Fechado 2026-12-07 (completado).** A taxa ja era calculada pelo gatilho, mas a unica sessao existente (12 contatos, criada 30/07) aponta para a organizacao `...0099`, que nao existe: os gatilhos de auditoria e de taxa gravavam com FK obrigatoria, entao toda escrita nesses contatos abortava a transacao -- `UPDATE` de contadores, `DELETE`, tudo. `20261207190000` torna os tres gatilhos best-effort (WARNING no log). Prova em transacao revertida: `UPDATE` da sessao, `UPDATE` dos 12 contatos, `DELETE` dos 12 e `DELETE` da sessao todos passam; rollback confirmado, producao intacta. | `20261207190000_auditoria_nao_derruba_a_escrita.sql` |
+
+## 11. O que a CI pegou nas migrations (2026-12-08)
+
+O `Supabase Preview` aplica as migrations da branch num banco vazio e e o unico
+lugar onde erro de migration aparece antes da producao. Nesta rodada ele
+reprovou **tres vezes**, e as tres eram erro de verdade -- nenhuma era
+instabilidade da CI. Ficam registradas como classe de erro a conferir antes de
+abrir PR com migration.
+
+| erro | causa | onde |
+|---|---|---|
+| `invalid input value for enum app_role: "member"` | `app_role` so tem `admin`, `sdr`, `viewer`. O papel `member` foi inventado na policy. | `20261205190500_historico_de_notas_ipc.sql:44` |
+| `function public.is_org_member(uuid) does not exist` (42883) | A assinatura real e `is_org_member(_org_id uuid, _user_id uuid)`. Duas policies chamavam com um argumento so; a CI mostra apenas a primeira e falha. | `20261206180000_ciclo_de_vida_do_lead.sql:76`; `20261206200000_reuniao_da_campanha.sql:48` |
+| `secret SUPABASE_SERVICE_ROLE_KEY ausente` (P0001) | A migration do cron tratava `pg_cron`, `vault`, o secret e `net.http_post` como pre-condicao de sucesso e abortava quando faltavam. Nenhum dos quatro existe em banco de preview, entao a CI parava ali e nunca validava o resto do schema. | `20261206220000_cron_workflow_agendado_reaplicado.sql` |
+
+**Como conferir antes do push.** Contra producao, que e a fonte da verdade das
+assinaturas: `select proname, pg_get_function_identity_arguments(oid) from
+pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public';`
+para aridade de funcao, e `select enumlabel from pg_enum` para literal de enum.
+**Regra de pre-condicao**: depende de extensao, secret ou funcao de extensao
+que so existe em producao -> avisa e pula; e resultado que o proprio bloco
+produziu (o job ficou ativo?) -> aborta, porque ai o erro e real.
+
+Depois das tres correcoes o `Supabase Preview` passou, o que prova que as
+migrations da #456 aplicam do zero num banco limpo.
