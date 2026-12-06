@@ -25,6 +25,7 @@ import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { personalizarModelo } from "../_shared/template-campanha.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const BATCH_PER_CAMPAIGN = 25; // limite defensivo por ciclo para respeitar rate limits do provedor
 
@@ -216,11 +217,11 @@ Deno.serve(async (req) => {
         continue;
       }
 
-      const res = await processCampaign(admin, campaign);
+      const res = await processCampaign(admin, campaign, req);
       results.push({ campaign_id: campaign.id, ...res });
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      console.error(`campaign ${campaign.id} failed:`, msg);
+      logErro("campaign-dispatch", "falha ao processar campanha", { campaign_id: campaign.id, error: msg }, req);
       results.push({ campaign_id: campaign.id, error: msg });
     }
   }
@@ -240,7 +241,7 @@ function checkCampaignCanRun(campaign: Campaign): { ok: true } | { ok: false; re
   return { ok: true };
 }
 
-async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
+async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: Request) {
   // Conta de e-mail ativa da MESMA organização (isolamento multi-tenant).
   const { data: accounts, error: accErr } = await admin
     .from("email_accounts")
@@ -532,7 +533,7 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
           .eq("id", reservedId);
         // Mensagem já saiu: falha ao confirmar não desfaz o envio nem duplica.
         if (confirmErr) {
-          console.error(`confirm ${reservedId} failed:`, confirmErr.message);
+          logErro("campaign-dispatch", "falha ao confirmar envio ja realizado", { message_id: reservedId, error: confirmErr.message }, req);
         }
       }
 
@@ -556,7 +557,8 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
       if (isLast) completed++;
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      console.error(`send to ${r.email} failed:`, msg);
+      // O destinatario nao entra na linha: e-mail e dado pessoal e nao pode ir para o log.
+      logErro("campaign-dispatch", "falha ao enviar", { recipient_id: r.id, step: stepIdx, error: msg }, req);
       // Libera a reserva: o provedor recusou com certeza, então a etapa pode
       // ser retentada sem risco de duplicar. Se a reserva já não estiver em
       // 'sending', nada é sobrescrito.
@@ -591,7 +593,7 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
       _campaign_id: campaign.id,
       _count: sent,
     });
-    if (consumeErr) console.error("consume_warmup_slot:", consumeErr.message);
+    if (consumeErr) logErro("campaign-dispatch", "falha ao consumir aquecimento", { campaign_id: campaign.id, error: consumeErr.message }, req);
   }
 
   if (campaign.ab_test_enabled) {

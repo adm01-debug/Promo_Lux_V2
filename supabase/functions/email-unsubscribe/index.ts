@@ -13,6 +13,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { verifyUnsubscribe } from "../_shared/descadastro.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 function pagina(
   req: Request,
@@ -45,7 +46,12 @@ Deno.serve(async (req) => {
 
   const secret = Deno.env.get("TRACKING_SIGNING_SECRET");
   if (!secret) {
-    console.error("email-unsubscribe: TRACKING_SIGNING_SECRET nao configurado");
+    logErro(
+      "email-unsubscribe",
+      "segredo de assinatura ausente",
+      { motivo: "TRACKING_SIGNING_SECRET" },
+      req,
+    );
     return pagina(
       req,
       "Indisponivel",
@@ -82,9 +88,12 @@ Deno.serve(async (req) => {
     .eq("id", recipientId)
     .maybeSingle();
   if (erroDestinatario) {
-    console.error("email-unsubscribe: falha ao ler destinatario", {
-      error: erroDestinatario.message,
-    });
+    logErro(
+      "email-unsubscribe",
+      "falha ao ler destinatario",
+      { error: erroDestinatario.message },
+      req,
+    );
     return pagina(
       req,
       "Erro",
@@ -119,9 +128,12 @@ Deno.serve(async (req) => {
       { onConflict: "organization_id,email" },
     );
   if (erroSupressao) {
-    console.error("email-unsubscribe: falha ao gravar supressao", {
-      error: erroSupressao.message,
-    });
+    logErro(
+      "email-unsubscribe",
+      "falha ao gravar supressao",
+      { error: erroSupressao.message },
+      req,
+    );
     return pagina(
       req,
       "Erro",
@@ -139,9 +151,12 @@ Deno.serve(async (req) => {
     .eq("id", recipientId)
     .in("status", ["pending", "queued"]);
   if (erroDestino) {
-    console.error("email-unsubscribe: falha ao pausar destinatario", {
-      error: erroDestino.message,
-    });
+    logErro(
+      "email-unsubscribe",
+      "falha ao pausar destinatario",
+      { error: erroDestino.message },
+      req,
+    );
   }
 
   // Registro de consentimento: mesma trilha de eventos usada por open/click,
