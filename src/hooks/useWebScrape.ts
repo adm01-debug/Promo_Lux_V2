@@ -87,6 +87,46 @@ export function useEnqueueWebScrape() {
   });
 }
 
+export interface WebScrapePaginaDescoberta {
+  url: string;
+  grupo: string;
+}
+
+export interface WebScrapeDescoberta {
+  ok: boolean;
+  trace_id: string;
+  home: string;
+  encontradas: number;
+  enfileiradas: Array<{ url: string; grupo: string; task_id: string | null; deduplicated?: boolean }>;
+  falhas: Array<{ url: string; motivo: string }>;
+}
+
+/**
+ * Descobre as páginas de contato/equipe/carreiras/produtos a partir da home e
+ * enfileira só elas, em vez de raspar o site inteiro.
+ */
+export function useDescobrirPaginasWebScrape() {
+  const qc = useQueryClient();
+  const { activeOrgId } = useActiveOrganization();
+  return useMutation({
+    mutationFn: (opts: { url: string; max_paginas?: number }) =>
+      invoke<WebScrapeDescoberta>("web-scrape-discover", {
+        ...opts,
+        ...(activeOrgId ? { organization_id: activeOrgId } : {}),
+      }),
+    onSuccess: (data) => {
+      qc.invalidateQueries({ queryKey: ["web-scrape-tasks"] });
+      if (data.encontradas === 0) {
+        toast.info("Nenhuma página de contato, equipe, carreiras ou produtos encontrada nessa home.");
+        return;
+      }
+      const falhas = data.falhas.length ? ` (${data.falhas.length} falharam)` : "";
+      toast.success(`${data.enfileiradas.length} página(s) enfileirada(s)${falhas}.`);
+    },
+    onError: (e: Error) => toast.error(`Falha ao descobrir páginas: ${e.message}`),
+  });
+}
+
 /** Lista as tasks recentes da organização ativa. */
 export function useWebScrapeTasks(limit = 50) {
   const { activeOrgId } = useActiveOrganization();

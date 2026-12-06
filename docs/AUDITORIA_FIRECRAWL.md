@@ -195,4 +195,21 @@ rg -n 'claim_scrape_tasks\|fail_scrape_task\|circuit-breaker\|chaos_scrape_enabl
 
 **Arquivos modificados:** 1 (novo)
 
-**Próximos passos sugeridos:** decidir Opção A (Firecrawl connector) vs Opção C (nativo Deno) para G1-G3.
+**Próximos passos sugeridos:** ~~decidir Opção A (Firecrawl connector) vs Opção C (nativo Deno) para G1-G3.~~
+
+> **Atualização (2026-12-07): decisão tomada — Opção C (nativo Deno), G1–G3 entregues.**
+>
+> A decisão A vs C acima caducou: quando fui verificar, **G1 e G2 já estavam implementados
+> nativamente** e **`firecrawl` tem 0 ocorrências no código** (`enable_web_scrape` e
+> `deno-dom` também 0). Estado real:
+>
+> | Gap | Situação | Onde |
+> |---|---|---|
+> | G1 | ✅ Pronto | `web-scrape-enqueue` + `web-scrape-worker` + `web-scrape-status`; UI em `src/hooks/useWebScrape.ts` + `src/components/lux/monitoring/WebScrapeView.tsx` |
+> | G2 | ✅ Pronto | `web-scrape-extract` (markdown → AI Gateway, structured output) |
+> | G3 | ✅ Pronto (nova) | `_shared/web-scrape/discover.ts` (regra testável) + `web-scrape-discover` (edge que enfileira) + botão "Descobrir páginas" na tela de raspagem |
+>
+> G3 não usou BFS: baixa a home **uma vez**, lê os links já extraídos pelo worker, filtra
+> por grupo (contato/equipe/carreiras/produtos), mesmo host, respeitando robots.txt, e
+> enfileira no máximo `max_paginas` — evita varrer o site inteiro e multiplicar custo.
+> Não há dependência de Firecrawl a instalar; G4/G5 continuam fora do escopo.

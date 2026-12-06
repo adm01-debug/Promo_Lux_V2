@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   useEnqueueWebScrape,
+  useDescobrirPaginasWebScrape,
   useWebScrapeTasks,
   useWebScrapeStatus,
   useReplayWebDlq,
@@ -43,6 +44,7 @@ export function WebScrapeView() {
   const { selectedTaskId, select } = useWebScrapeState();
 
   const enqueue = useEnqueueWebScrape();
+  const descobrir = useDescobrirPaginasWebScrape();
   const replay = useReplayWebDlq();
   const {
     data: tasks = [],
@@ -121,6 +123,22 @@ export function WebScrapeView() {
                   <PlayCircle className="h-4 w-4 mr-2" />
                 )}
                 {enqueue.isPending ? "Enfileirando…" : "Enfileirar"}
+              </Button>
+            </div>
+            <div className="flex items-end">
+              <Button
+                variant="outline"
+                onClick={() => descobrir.mutate({ url: url.trim(), max_paginas: 4 })}
+                disabled={!url.trim() || descobrir.isPending}
+                className="w-full"
+                title="Busca contato, equipe, carreiras e produtos dentro do site e enfileira só essas páginas"
+              >
+                {descobrir.isPending ? (
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                ) : (
+                  <PlayCircle className="h-4 w-4 mr-2" />
+                )}
+                {descobrir.isPending ? "Descobrindo…" : "Descobrir páginas"}
               </Button>
             </div>
           </div>

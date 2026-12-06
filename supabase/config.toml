@@ -266,6 +266,12 @@ verify_jwt = true
 [functions.web-scrape-enqueue]
 verify_jwt = true
 
+# Duas origens: usuario (JWT validado dentro da funcao) e cron da raspagem
+# agendada (chave de servico, sem usuario). verify_jwt = false so porque o
+# cron nao tem JWT de usuario; a funcao mesma exige um dos dois.
+[functions.web-scrape-discover]
+verify_jwt = false
+
 [functions.web-scrape-extract]
 verify_jwt = true
 
