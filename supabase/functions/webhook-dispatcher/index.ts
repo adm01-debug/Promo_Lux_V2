@@ -6,6 +6,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
+import { adaptarPayload, type PayloadDoEvento } from "./payload-do-destino.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { isTransientFailure, isRateLimited } from "../_shared/retry-classification.ts";
 import { webhookCircuitService, webhookRetryDelayMs } from "../_shared/webhook-backoff.ts";
@@ -179,7 +180,10 @@ Deno.serve(async (req) => {
       continue;
     }
 
-    const payloadStr = JSON.stringify(d.payload);
+    // Destino de chat recebe o corpo no formato dele (G7); qualquer outro
+    // continua recebendo o JSON cru. A assinatura cobre o corpo ENVIADO: quem
+    // verifica o HMAC precisa hashear exatamente o que chegou.
+    const payloadStr = JSON.stringify(adaptarPayload(wh.url, d.payload as PayloadDoEvento));
     const signature = await hmacHex(wh.secret, payloadStr);
     const attempts = d.attempts + 1;
 
