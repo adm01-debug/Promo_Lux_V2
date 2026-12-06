@@ -76,9 +76,9 @@ Base factual de tudo o que segue. Ocorrências de `Deno.env.get`:
 > | 10 · Google Places | flag `use_places_api_new` = `false` | flag continua **`false`** (`feature_flags.flag_key`), `places_api_usage` = **0 linhas** | ✅ **continua válido** |
 > | 11 · Apollo.io | `apollo_search_cache` = 0 | continua **0 linhas** | ✅ **continua válido** |
 > | 12 · Bitrix24 | sem evidência de push | **Function no ar e ligada na UI**, mas nunca chamada: `OracleV2Panel.tsx:284` (fora do ar enquanto `oracle_v2`…), nenhuma tabela `bitrix*` existe para registrar push, `oracle_rate_limits` = **0 linhas** | ✅ **continua válido** — ver §4.1 |
-> | 13 · Apify | só consumido por functions sem chamador | **Confirmado desligado pela própria function:** `instagram-connection-status` responde `providers[apify].configured = false` | ✅ **continua válido** — ver §4.1 |
-> | 14 · HikerAPI (Instagram) | "nenhum cron, nenhum chamador" | **FALSO hoje:** existe o cron **`instagram-worker-1min`** (`* * * * *`) e está **ativo** (`cron.job.active = t`). As 3 tabelas `instagram_scrape_*` continuam com **0 linhas** — o worker roda, mas a fila está vazia | ⬛ **linha riscada — ver item 14** |
-> | 15 · BrightData | só o nome da variável | **Confirmado desligado pela própria function:** `instagram-connection-status` responde `providers[brightdata].configured = false`, com o hint *"Defina BRIGHTDATA_API_TOKEN nos Secrets"* | ✅ **continua válido** — ver §4.1 |
+> | 13 · Apify | só consumido por functions sem chamador | **FALSO hoje (parcial):** `instagram-connection-status` **tem chamador** — `InstagramConnectionPanel.tsx:87`, montado em `Monitoring.tsx:745` —, e `instagram-worker-health` também (`InstagramEnqueuePanel.tsx:50`). O que continua valendo: `apify-gateway` só expõe `getMockStats` a quem importa, então as chamadas reais (`startActorRun`/`getRunStatus`/`getDatasetItems`) **não têm quem as chame**. Prova ao vivo: `providers[apify].configured = false` | ⬛ **linha riscada — ver §4.2** |
+> | 14 · HikerAPI (Instagram) | "nenhum cron, nenhum chamador" | **FALSO hoje:** existe o cron **`instagram-worker-1min`** (`* * * * *`) e está **ativo** (`cron.job.active = t`). As 3 tabelas `instagram_scrape_*` (`queue`, `results`, `dead_letter` — **não existe** `instagram_scrape_runs`) continuam com **0 linhas** — o worker roda, mas a fila está vazia | ⬛ **linha riscada — ver item 14** |
+> | 15 · BrightData | só o nome da variável | **Confirmado ao vivo em produção:** `instagram-connection-status` responde `providers[brightdata].configured = false`, `primary_provider = null`, com o hint *"Defina BRIGHTDATA_API_TOKEN nos Secrets"*. A única ocorrência de `BRIGHTDATA` no código é o `Deno.env.get` em `instagram-connection-status/index.ts:51` — nenhum cliente, nenhuma chamada | ✅ **continua válido** — ver §4.2 |
 > | 16 · Tracking de e-mail | "o fio está partido no meio", dispatch com zero ocorrências de track | **FALSO hoje:** `campaign-dispatch/index.ts:22` importa `applyEmailTracking`, a linha `:469` aplica as URLs assinadas, e `:841` envia **`multipart/alternative`** com HTML rastreado + `text/plain` puro de fallback. `campaign_events` = **0 linhas** (nada foi exercitado ainda, mas o código está completo) | ⬛ **linha riscada — ver item 16** |
 >
 > **Total:** 2 itens efetivamente corrigidos (14 e 16), **5 confirmados por medição** (10, 11, 12, 13, 15). Nenhum item ficou sem reverificação.
@@ -96,6 +96,44 @@ Chamada direta à function `instagram-connection-status` em produção, sem segr
 ```
 
 O sistema **confirma sozinho** que HikerAPI, Apify e BrightData estão desligados. Não é dedução — é a resposta da própria function.
+
+### 4.2 Prova ao vivo (2026-12-06, produção `pttzwlbidamibjssqiqb`)
+
+Esta seção substitui a lacuna registrada em §8 ("não sei quais secrets estão de fato
+configurados"). A management API do Supabase recusou (`403: Your account does not have
+the necessary privileges`), então a prova veio do lado de dentro: chamada HTTP real na
+edge, que lê `Deno.env` e devolve **só booleanos** — nenhum valor de secret sai.
+
+```json
+POST /functions/v1/instagram-connection-status   → 200
+{"checked_at":"2026-12-06T16:37:43.985Z","primary_provider":null,
+ "providers":[
+  {"provider":"hikerapi","configured":false,"mock_mode":false},
+  {"provider":"brightdata","configured":false},
+  {"provider":"apify","configured":false}]}
+```
+
+`configured` é `!!Deno.env.get(...)` (`instagram-connection-status/index.ts:25,55,83`),
+logo o resultado é a leitura direta dos secrets: **as três credenciais não existem**.
+
+**Bitrix24 — achado novo.** `bitrix-pull` está no código e em `config.toml:30`, mas
+**nunca foi deployada**. A prova é por discriminação: uma function inexistente responde
+`404 {"code":"NOT_FOUND"}`; `health` responde `200`. `bitrix-pull` responde **igual à
+inexistente**:
+
+| function | http | corpo |
+|---|---|---|
+| `health` | 200 | `{"status":"healthy",...}` |
+| `bitrix-pull` | 404 | `{"code":"NOT_FOUND","message":"Requested function was not found"}` |
+| `funcao-que-nao-existe-xyz` | 404 | idêntico |
+
+`oracle-push-bitrix` está deployada (responde `401`, e `verify_jwt = true` em
+`config.toml:22`), mas não dá para saber se `BITRIX_WEBHOOK_BASE` existe por fora: a
+guarda de JWT (`index.ts:100-105`) vem **antes** da de configuração (`index.ts:129`).
+
+Estado medido do Bitrix: `oracle_rate_limits` = **0 linhas**, nenhuma tabela `bitrix*`
+existe, `feature_flags.oracle_v2` = **`true`**. A ponte segue montada dos dois lados e
+nunca atravessada.
 
 **Bitrix24 (item 12).** Diferente dos outros, aqui o código e a UI estão completos:
 - `OracleV2Panel.tsx:284` tem o botão de push, dentro de `LushaIntelligenceView.tsx:2003`.
@@ -189,5 +227,9 @@ src/components/lux/organizations/InviteSection.tsx:39    handleResendInvite: (in
 ## 8. Lacunas desta dimensão
 
 - **Nenhuma chamada real a API externa foi feita.** Não sei se as credenciais são válidas, nem se os endpoints respondem.
-- **Não sei quais secrets estão de fato configurados** no ambiente Supabase — apenas quais o código espera. `supabase_functions_list` via MCP requer `SUPABASE_ACCESS_TOKEN`, não disponível.
+- ~~Não sei quais secrets estão de fato configurados~~ — **RESOLVIDO 06/12.** A management API
+  continua barrada (`403`, token do CLI sem privilégio), mas a edge
+  `instagram-connection-status` devolve `configured` por provider: HikerAPI, BrightData e
+  Apify = **`false`**, `primary_provider` = `null` (§4.2). `BITRIX_WEBHOOK_BASE` segue
+  **NÃO VERIFICADO**: a guarda de JWT de `oracle-push-bitrix` responde antes da de configuração.
 - Bitrix e Apollo poderiam ter tráfego real sem tabela de evidência local (push direto sem persistir). Classifiquei como 🟦 por **ausência de prova**, conforme a regra de que célula sem evidência cai para 🟦 e nunca sobe. Se houver log externo no Bitrix mostrando leads recebidos, esta linha deve ser corrigida.
