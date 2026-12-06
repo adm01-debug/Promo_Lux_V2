@@ -71,6 +71,7 @@ export const RLS_REGISTRY_EXEMPT: string[] = [
   "campaign_events",
   "campaign_messages",
   "campaign_recipients",
+  "campaign_meetings",
   "campaign_replies",
   "scrape_results",
   "email_accounts",
