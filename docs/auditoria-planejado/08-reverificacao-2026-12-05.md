@@ -159,7 +159,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | 67 | Bullet "Banco" do `AGENTS.md` descreve merge → `workflow_dispatch`; quem aplica é o Supabase Branching |
 | 72 | `GAPS-ENTERPRISE.md:297` "(4)" × `:300` "(5)"; SCIM ✅ em `:244` e ausente em `:177,300` |
 | 73 | `erd.md:20,27,34` (`organizations.plan`, `profiles.organization_id`, `CAMPAIGNS→WORKFLOW_RUNS`); `prod-readiness.md:102` chama a Lovable de produção |
-| 75 | `inventario/estado/edges.json` sem `error-report` e `campaign-enqueue-recipients` |
+| 75 | **Fechado 2026-12-07.** O arquivo e **gerado** (`npm run inventario:edges`, rodado pelo workflow semanal) e estava parado em 30/11 com 63 edges. Regerado: **66 edges**, `sem_chamador_no_repo = 0`, entrando `error-report`, `campaign-enqueue-recipients` e `email-unsubscribe` (a edge publica de descadastro); nada sumiu. Teste do gerador `inventario:edges:test` 7/7 | `inventario/estado/edges.json` |
 | 57/N21 | `ESTADO_ATUAL.md:98` "sem código morto"; comentário de FK inexistente em `admin-list-companies/index.ts:86-88` |
 | 68 | `qa/02-CENARIOS.md` desatualizado (117 RASTREADO / 21 EXECUTADO de 138) — NÃO VERIFICADO cenário a cenário |
 
