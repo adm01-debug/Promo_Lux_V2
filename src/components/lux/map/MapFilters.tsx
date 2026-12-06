@@ -4,6 +4,9 @@ import { Label } from "@/components/ui/label";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
+/** Raio em km. `0` significa "sem limite" (filtro desligado). */
+const RAIOS_KM = [0, 50, 100, 250, 500, 1000];
+
 interface MapFiltersProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
@@ -13,11 +16,16 @@ interface MapFiltersProps {
   onSectorChange: (s: string) => void;
   sectors: string[];
   filteredCount: number;
+  radiusKm: number;
+  onRadiusChange: (km: number) => void;
+  /** Centro do raio; `null` quando nenhuma empresa está desenhada no mapa. */
+  center: { lat: number; lng: number } | null;
 }
 
 export const MapFilters = ({
   searchQuery, onSearchChange, minScore, onMinScoreChange,
   selectedSector, onSectorChange, sectors, filteredCount,
+  radiusKm, onRadiusChange, center,
 }: MapFiltersProps) => (
   <div className="glass rounded-lg p-4 space-y-4">
     <div className="relative">
@@ -53,6 +61,33 @@ export const MapFilters = ({
           </SelectContent>
         </Select>
       </div>
+    </div>
+    <div className="space-y-2">
+      <Label className="text-xs text-muted-foreground">
+        Raio a partir do centro do mapa
+        {radiusKm > 0 && <span className="text-primary font-mono font-bold"> · {radiusKm} km</span>}
+      </Label>
+      <Select
+        value={String(radiusKm)}
+        onValueChange={(v) => onRadiusChange(Number(v))}
+        disabled={!center}
+      >
+        <SelectTrigger className="h-9 text-sm">
+          <SelectValue placeholder="Sem limite de distância" />
+        </SelectTrigger>
+        <SelectContent>
+          {RAIOS_KM.map((km) => (
+            <SelectItem key={km} value={String(km)}>
+              {km === 0 ? "Sem limite de distância" : `${km} km`}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <p className="text-[10px] text-muted-foreground">
+        {center
+          ? "A distância é medida do centro do mapa até cada empresa."
+          : "Sem empresa com coordenada no mapa: o raio fica indisponível."}
+      </p>
     </div>
     <div className="flex items-center gap-4 text-[10px] text-muted-foreground pt-1 border-t border-border/30">
       <span className="flex items-center gap-1">
