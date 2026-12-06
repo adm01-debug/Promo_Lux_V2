@@ -170,7 +170,8 @@ Deno.serve(async (req) => {
 
   for (const d of deliveries ?? []) {
     const { data: wh } = await supabase.from("webhooks").select("*").eq("id", d.webhook_id).maybeSingle();
-    if (!wh || !wh.active) {
+    // Webhook na lixeira (deleted_at) nao pode mais entregar evento da organizacao.
+    if (!wh || !wh.active || wh.deleted_at) {
       await supabase.from("webhook_deliveries").update({
         status: "failed", error_message: "Webhook disabled or missing", attempts: d.attempts + 1,
       }).eq("id", d.id);
