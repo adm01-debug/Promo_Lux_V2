@@ -42,6 +42,7 @@ verify_jwt = false
 # Sem esta secao, o deploy aplica o default verify_jwt = true e o gateway
 # responde 401 antes do codigo rodar.
 #   track-open / track-click - pixel e redirect de email (verifyTrackingParams)
+#   email-unsubscribe        - descadastro clicado de dentro do e-mail
 #   public-api               - API de clientes, header X-API-Key
 #   email-oauth-callback     - retorno do provedor OAuth
 #   mcp                      - OAuth proprio do @lovable.dev/mcp-js
@@ -49,6 +50,12 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.track-click]
+verify_jwt = false
+
+# Descadastro (item 33): o destinatario clica no e-mail, sem sessao nenhuma.
+# Autentica pela assinatura HMAC do link (`verifyUnsubscribe`); o gateway nao
+# pode exigir JWT antes disso.
+[functions.email-unsubscribe]
 verify_jwt = false
 
 [functions.public-api]
