@@ -3,7 +3,7 @@ import { prefetchView } from "@/lib/viewRegistry";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 
-export type View = "dashboard" | "icp" | "workflows" | "companies" | "intent" | "campaigns" | "ai-agent" | "analytics" | "settings" | "gmaps" | "map" | "stakeholders" | "scrape-results" | "organizations" | "deals" | "integrations" | "org-violations" | "rls-discovery" | "monitoring" | "automations" | "recycle-bin" | "suppressions" | "lusha";
+export type View = "dashboard" | "icp" | "workflows" | "companies" | "intent" | "campaigns" | "ai-agent" | "analytics" | "settings" | "gmaps" | "map" | "stakeholders" | "scrape-results" | "organizations" | "deals" | "integrations" | "org-violations" | "rls-discovery" | "monitoring" | "automations" | "recycle-bin" | "suppressions" | "lusha" | "espelho";
 
 export type NavigationDirection = "forward" | "back";
 
@@ -31,6 +31,7 @@ const VIEW_LABELS: Record<View, string> = {
   "recycle-bin": "Lixeira",
   suppressions: "Lista de Supressão",
   lusha: "Oráculo",
+  espelho: "Fornecedores e Transportadoras",
 };
 
 const VIEW_SECTIONS: Record<View, string> = {
@@ -57,9 +58,10 @@ const VIEW_SECTIONS: Record<View, string> = {
   "recycle-bin": "Sistema",
   suppressions: "Automação",
   lusha: "Prospecção",
+  espelho: "Cadastros",
 };
 
-const ALL_VIEWS: View[] = ["dashboard", "icp", "workflows", "companies", "intent", "campaigns", "ai-agent", "analytics", "settings", "gmaps", "map", "stakeholders", "scrape-results", "organizations", "deals", "integrations", "org-violations", "rls-discovery", "monitoring", "automations", "recycle-bin", "suppressions", "lusha"];
+export const ALL_VIEWS: View[] = ["dashboard", "icp", "workflows", "companies", "intent", "campaigns", "ai-agent", "analytics", "settings", "gmaps", "map", "stakeholders", "scrape-results", "organizations", "deals", "integrations", "org-violations", "rls-discovery", "monitoring", "automations", "recycle-bin", "suppressions", "lusha", "espelho"];
 
 function isValidView(v: string | null): v is View {
   return !!v && ALL_VIEWS.includes(v as View);

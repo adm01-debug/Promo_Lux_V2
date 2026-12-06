@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, Target, Workflow, Building2, BarChart3, Radar,
   Mail, Bot, MapPin, Globe, Users, Search, Settings, Database, Users2, Kanban, Webhook, ShieldAlert, ShieldCheck, Activity, Trash2, ShieldOff,
-  HelpCircle, Keyboard, LifeBuoy, FileText, Radio,
+  HelpCircle, Keyboard, LifeBuoy, FileText, Radio, Truck,
 } from "lucide-react";
 import type { View } from "@/hooks/useNavigationHistory";
 
@@ -29,6 +29,7 @@ export const VIEW_ICONS: Record<View, React.ElementType> = {
   "recycle-bin": Trash2,
   suppressions: ShieldOff,
   lusha: Search,
+  espelho: Truck,
 };
 
 export const VIEW_LABELS: Record<View, string> = {
@@ -55,6 +56,7 @@ export const VIEW_LABELS: Record<View, string> = {
   "recycle-bin": "Lixeira",
   suppressions: "Lista de Supressão",
   lusha: "Oráculo",
+  espelho: "Fornecedores e Transportadoras",
 };
 
 export const helpItems = [
@@ -80,6 +82,7 @@ export const sections = [
       { id: "intent" as View, label: "Sinais de Intenção", icon: Radar },
       { id: "stakeholders" as View, label: "Stakeholders", icon: Users },
       { id: "lusha" as View, label: "Oráculo", icon: Search },
+      { id: "espelho" as View, label: "Fornecedores e Transportadoras", icon: Truck },
     ],
   },
   {

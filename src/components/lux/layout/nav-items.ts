@@ -23,6 +23,7 @@ import {
   Trash2,
   Gauge,
   Building,
+  Truck,
 } from "lucide-react";
 import { View } from "@/hooks/useNavigationHistory";
 import type { Action, Entity } from "@/lib/permissions";
@@ -82,6 +83,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "intent", label: "Sinais de Intenção", icon: Radar },
   { id: "stakeholders", label: "Stakeholders", icon: Users },
   { id: "lusha", label: "Oráculo", icon: Search },
+  { id: "espelho", label: "Fornecedores e Transportadoras", icon: Truck, section: "Cadastros" },
   { id: "deals", label: "Pipeline (Deals)", icon: Kanban, section: "Vendas" },
   { id: "workflows", label: "Workflows", icon: Workflow, section: "Automação" },
   { id: "gmaps", label: "Google Maps", icon: MapPin },
