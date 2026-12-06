@@ -148,7 +148,7 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | N11 | PoCs People Data Labs e permutação de e-mail — **PoC A e C feitos (07/12)**; **PoC B (PDL) bloqueado**: exige `PDL_API_KEY` e contrato, só o dono decide | `pesquisa-oss-linkedin-enrichment.md:154-179` |
 | N13 | Motor de workflow por registro de handlers | `pendencias/_backlog-verificado.md:118-121` |
 | N15 | Quebrar `LushaIntelligenceView`, `OracleV2Panel`, `CompanyDetailModal` | `adr/021-…:108-113` |
-| N14 | Split do módulo Lusha (R32) — NÃO VERIFICADO | `adr/025-…:47-49` |
+| N14 | Split do módulo Lusha (R32) — RESOLVIDO 07/12: `SessionsPanel` já existia; `DetailsModal` extraído (view 2342→2274 linhas) com 6 testes | `adr/025-…:47-49` |
 | N-M | Regras de negócio humanas nunca escritas (`regras/manual/` vazio); status sem CHECK | `origin/contexto:docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md` |
 
 ## 8. Doc que contradiz o código (7)
