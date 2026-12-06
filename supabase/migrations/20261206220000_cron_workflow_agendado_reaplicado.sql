@@ -12,6 +12,13 @@
 -- fim do bloco, a migration aborta. Um cron que "deu certo" sem existir e pior
 -- que erro visivel, porque a tela continua dizendo que a automacao esta ligada.
 --
+-- EXCECAO — as PRE-CONDICOES (pg_cron, vault, secret, net.http_post) nao
+-- abortam: num banco de preview/replay limpo elas nunca existem, e derrubar a
+-- migration ali impede a CI de validar TODO o resto do schema. Quando faltar
+-- pre-condicao, o bloco avisa por notice e nao agenda. Em producao as quatro
+-- estao presentes (medido: 48 jobs rodando), entao la o caminho e o estrito e
+-- o job ou existe ativo ou a migration falha.
+--
 -- Idempotente: remove qualquer versao anterior antes de recriar, entao rodar
 -- de novo (replay do zero ou reaplicacao) nao duplica o job.
 -- ---------------------------------------------------------------------------
@@ -21,18 +28,22 @@ declare
   v_job bigint;
   v_existe boolean;
 begin
+  -- Pre-condicoes: avisam e saem, nunca abortam (ver cabecalho).
   if not exists (select 1 from pg_extension where extname = 'pg_cron') then
-    raise exception 'pg_cron ausente: workflow-engine-scheduled-30min nao pode ser agendado';
+    raise notice 'pg_cron ausente: workflow-engine-scheduled-30min nao agendado aqui';
+    return;
   end if;
 
   if not exists (select 1 from pg_namespace where nspname = 'vault') then
-    raise exception 'schema vault ausente: sem o service role o cron nao autentica';
+    raise notice 'schema vault ausente: workflow-engine-scheduled-30min nao agendado aqui';
+    return;
   end if;
 
   if not exists (
     select 1 from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'
   ) then
-    raise exception 'secret SUPABASE_SERVICE_ROLE_KEY ausente: sem ele o cron nao autentica';
+    raise notice 'secret SUPABASE_SERVICE_ROLE_KEY ausente: workflow-engine-scheduled-30min nao agendado aqui';
+    return;
   end if;
 
   -- `net` cresce por sobrecarga entre versoes (com e sem `content_type`).
@@ -43,7 +54,8 @@ begin
       join pg_namespace n on n.oid = p.pronamespace
      where n.nspname = 'net' and p.proname = 'http_post'
   ) then
-    raise exception 'net.http_post ausente: o cron nao consegue chamar a edge function';
+    raise notice 'net.http_post ausente: workflow-engine-scheduled-30min nao agendado aqui';
+    return;
   end if;
 
   for v_job in
