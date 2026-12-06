@@ -6440,7 +6440,9 @@ export type Database = {
           _org_id: string
           _request_type: string
           _subject_email: string
+          _subject_handles?: string[]
           _subject_name?: string
+          _subject_urls?: string[]
           _subject_user_id?: string
         }
         Returns: string
@@ -6490,11 +6492,24 @@ export type Database = {
       }
       set_require_admin_mfa_flag: { Args: { _enabled: boolean }; Returns: Json }
       erase_subject_data: {
-        Args: { _org_id: string; _reason?: string; _subject_email: string; _subject_user_id?: string }
+        Args: {
+          _org_id: string
+          _reason?: string
+          _subject_email: string
+          _subject_user_id?: string
+          _subject_handles?: string[]
+          _subject_urls?: string[]
+        }
         Returns: Json
       }
       export_subject_data: {
-        Args: { _org_id: string; _subject_email: string; _subject_user_id?: string }
+        Args: {
+          _org_id: string
+          _subject_email: string
+          _subject_user_id?: string
+          _subject_handles?: string[]
+          _subject_urls?: string[]
+        }
         Returns: Json
       }
       fulfill_dsar_request: {
