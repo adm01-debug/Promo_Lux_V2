@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -62,14 +62,24 @@
 | USING | `((organization_id IS NULL) AND (actor_id = auth.uid()))` |
 | WITH CHECK |  |
 
+### `Admins view audit logs`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | public |
+| USING | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))` |
+| WITH CHECK |  |
+
 ### `Admins view org audit logs`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |
+| roles | public |
+| USING | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))` |
 | WITH CHECK |  |
 
 ### `Service can manage audit logs`

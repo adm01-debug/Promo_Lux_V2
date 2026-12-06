@@ -21,7 +21,7 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `message` | `text` | não |  |  |  |
 | 3 | `stack` | `text` | sim |  |  |  |
-| 4 | `origem` | `text` | não |  |  |  |
+| 4 | `origem` | `text` | não |  |  | error \| unhandledrejection \| react (tela) \| query (leitura de dados via React Query) |
 | 5 | `url` | `text` | sim |  |  |  |
 | 6 | `user_agent` | `text` | sim |  |  |  |
 | 7 | `organization_id` | `uuid` | sim |  |  |  |
@@ -36,7 +36,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| client_error_reports_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['error'::text, 'unhandledrejection'::text, 'react'::text]))` |  |  | sim |
+| client_error_reports_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['error'::text, 'unhandledrejection'::text, 'react'::text, 'query'::text]))` |  |  | sim |
 | client_error_reports_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 

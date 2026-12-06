@@ -136,6 +136,7 @@
 | trg_prevent_user_id_change_scrape_jobs | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_scrape_jobs_prevent_uid_change | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_scrape_jobs_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_wh_scrape_jobs | AFTER | UPDATE | ROW | enabled | public.trg_scrape_job_webhook |
 | update_scrape_jobs_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

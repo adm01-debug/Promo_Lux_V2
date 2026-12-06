@@ -29,7 +29,7 @@
 | 11 | `total_duplicates` | `integer` | não | `0` |  |  |
 | 12 | `total_empty` | `integer` | não | `0` |  |  |
 | 13 | `total_errors` | `integer` | não | `0` |  |  |
-| 14 | `enrichment_rate` | `numeric(5,2)` | sim |  |  |  |
+| 14 | `enrichment_rate` | `numeric(5,2)` | sim |  |  | Percentual de contatos da sessao com enrichment_status = enriched. Mantido por trigger (trg_lss_calcula_taxa / trg_lc_calcula_taxa). |
 | 15 | `status` | `text` | não | `'running'::text` |  |  |
 | 16 | `error_message` | `text` | sim |  |  |  |
 | 17 | `bitrix_card_id` | `text` | sim |  |  |  |
@@ -137,6 +137,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_lss_calcula_taxa | AFTER | INSERT OR UPDATE | ROW | enabled | public.atualiza_taxa_da_sessao_lusha |
 | trg_lss_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | update_lusha_search_sessions_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

@@ -187,6 +187,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_lusha_contacts | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.auditar_contato_lusha |
+| trg_lc_calcula_taxa | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.atualiza_taxa_da_sessao_do_contato |
 | trg_lc_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | update_lusha_contacts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

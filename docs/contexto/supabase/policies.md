@@ -24,12 +24,13 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.api_org_rate_limits | service_role_full_api_org_rate_limits | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.api_rate_limits | service_role_full_api_rate_limits | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.api_rate_limits | users_view_own_api_rate_limits | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM api_keys k   WHERE ((k.id = api_rate_limits.api_key_id) AND (k.user_id = auth.uid()))))` |  |
-| public.api_request_logs | Admins view org api_request_logs | SELECT | PERMISSIVE | authenticated | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |  |
+| public.api_request_logs | Admins view org api_request_logs | SELECT | PERMISSIVE | public | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'integrations'::text, 'view'::text))` |  |
 | public.api_request_logs | Service manage api_request_logs | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.apollo_rate_state | apollo_rate_service_all | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.apollo_search_cache | apollo_cache_service_all | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.audit_logs | Actor view own orgless audit logs | SELECT | PERMISSIVE | authenticated | `((organization_id IS NULL) AND (actor_id = auth.uid()))` |  |
-| public.audit_logs | Admins view org audit logs | SELECT | PERMISSIVE | authenticated | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |  |
+| public.audit_logs | Admins view audit logs | SELECT | PERMISSIVE | public | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))` |  |
+| public.audit_logs | Admins view org audit logs | SELECT | PERMISSIVE | public | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))` |  |
 | public.audit_logs | Service can manage audit logs | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.auth_rate_limits | Servico interno apenas | ALL | PERMISSIVE | public | `false` | `false` |
 | public.automation_alerts | Users can manage their own alerts | ALL | PERMISSIVE | public | `(auth.uid() = user_id)` |  |

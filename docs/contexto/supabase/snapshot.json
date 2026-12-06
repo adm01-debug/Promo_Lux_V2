@@ -4309,7 +4309,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "error | unhandledrejection | react (tela) | query (leitura de dados via React Query)",
         "default": null,
         "generated": null,
         "identity": null,
@@ -11342,7 +11342,7 @@
         "type": "integer"
       },
       {
-        "comment": null,
+        "comment": "Percentual de contatos da sessao com enrichment_status = enriched. Mantido por trigger (trg_lss_calcula_taxa / trg_lc_calcula_taxa).",
         "default": null,
         "generated": null,
         "identity": null,
@@ -22723,7 +22723,7 @@
           "origem"
         ],
         "deferrable": false,
-        "definition": "CHECK (origem = ANY (ARRAY['error'::text, 'unhandledrejection'::text, 'react'::text]))",
+        "definition": "CHECK (origem = ANY (ARRAY['error'::text, 'unhandledrejection'::text, 'react'::text, 'query'::text]))",
         "name": "client_error_reports_origem_check",
         "on_delete": null,
         "on_update": null,
@@ -30284,6 +30284,80 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.lusha_contacts.trg_lc_calcula_taxa"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "5514cd7f626c877a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "atualiza_taxa_da_sessao_do_contato",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.lusha_search_sessions.trg_lss_calcula_taxa"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1a4863a9fadaaac3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "atualiza_taxa_da_sessao_lusha",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_org_id uuid",
         "callers": {
           "code": [
@@ -30321,6 +30395,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.lusha_contacts.trg_audit_lusha_contacts"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "183155de64297b55",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "auditar_contato_lusha",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "_key_hash text, _limit integer",
@@ -30411,6 +30522,44 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_sessao uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.atualiza_taxa_da_sessao_do_contato",
+            "public.atualiza_taxa_da_sessao_lusha"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "41a39a0310097b24",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "calcular_taxa_enriquecimento",
+        "owner": "postgres",
+        "returns": "numeric",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "_campaign_id uuid",
@@ -32616,6 +32765,44 @@
         "volatility": "volatile"
       },
       {
+        "args": "_organization_id uuid, _event text, _payload jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.trg_scrape_job_webhook",
+            "public.trg_workflow_run_webhook"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "c5138e57519bb642",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "enfileirar_evento_execucao",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -32737,9 +32924,13 @@
             {
               "file": "supabase/migrations/20260721230244_719383a4-5877-4561-a2f0-368eb1ce49be.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -34373,7 +34564,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 58,
+          "code_total_files": 60,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -34397,6 +34588,7 @@
             "public.org_credit_budget_status",
             "public.pii_scan",
             "public.read_audit_logs_safe",
+            "public.read_client_error_summary",
             "public.refresh_org_scores",
             "public.replay_instagram_dead_letter_batch",
             "public.replay_web_dead_letter_batch",
@@ -34430,8 +34622,13 @@
       {
         "args": "_org_id uuid, _user_id uuid, _resource text, _action text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35812,6 +36009,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "_valor text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.auditar_contato_lusha"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": null,
+        "definition": null,
+        "definition_sha": "16d53fcd0898a489",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "mascarar_contato_lusha",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -35845,6 +36077,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useAccountDeletion.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Item 47 (reverificacao 2026-12-05): o titular acompanha os pedidos DSAR gerados pela propria exclusao de conta.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "5b7c6ae3682eeb77",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "my_deletion_dsar_status",
+        "owner": "postgres",
+        "returns": "TABLE(request_id uuid, organization_name text, request_type text, status text, criado_em timestamp with time zone, prazo_em timestamp with time zone, atendido_em timestamp with time zone, dias_restantes integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "_days_since integer, _win_prob integer, _has_email boolean, _has_phone boolean, _has_linkedin boolean",
@@ -37556,6 +37823,41 @@
         "volatility": "stable"
       },
       {
+        "args": "_org_id uuid, _horas integer, _limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useErrosCliente.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Item 59 (reverificacao 2026-12-05): leitor admin do coletor client_error_reports, agregado por fingerprint.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "0b17343ede3db14f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "read_client_error_summary",
+        "owner": "postgres",
+        "returns": "TABLE(fingerprint text, origem text, message text, ocorrencias bigint, ultima_em timestamp with time zone, primeira_em timestamp with time zone, orgs_afetadas bigint, usuarios_afetados bigint, ultima_url text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_stale_after_seconds integer",
         "callers": {
           "code": [
@@ -39142,6 +39444,80 @@
         "name": "touch_last_known_ip",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.scrape_jobs.trg_wh_scrape_jobs"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "92403f1e6f313c11",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "trg_scrape_job_webhook",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.workflow_runs.trg_wh_workflow_runs"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e1b323621e0f8a7c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "trg_workflow_run_webhook",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -50918,6 +51294,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.audit_logs.Admins view audit logs",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.audit_logs.Admins view org audit logs",
         "severity": "BAIXA"
       },
@@ -54404,6 +54786,48 @@
         "name": "anon_apenas_rpcs_publicas",
         "statements": null,
         "version": "20261204220000"
+      },
+      {
+        "name": "leitor_erros_cliente",
+        "statements": 5,
+        "statements_sha": "02472970a24fca4b",
+        "version": "20261205170000"
+      },
+      {
+        "name": "titular_ve_andamento_dsar",
+        "statements": 5,
+        "statements_sha": "302dcd816655560b",
+        "version": "20261205171000"
+      },
+      {
+        "name": "webhook_eventos_de_scrape_e_workflow",
+        "statements": 11,
+        "statements_sha": "f67f24430a261ea3",
+        "version": "20261205180000"
+      },
+      {
+        "name": "auditoria_de_contatos_lusha",
+        "statements": 6,
+        "statements_sha": "cdd46f98c91cd7de",
+        "version": "20261205182000"
+      },
+      {
+        "name": "policies_usam_a_matriz_de_permissoes",
+        "statements": 6,
+        "statements_sha": "894925cc6d071871",
+        "version": "20261205190000"
+      },
+      {
+        "name": "taxa_de_enriquecimento_preenchida",
+        "statements": 12,
+        "statements_sha": "5a91f5c23acfc8cf",
+        "version": "20261205200000"
+      },
+      {
+        "name": "origem_query_no_coletor",
+        "statements": 3,
+        "statements_sha": "d1fe982d733f2e4d",
+        "version": "20261205210000"
       }
     ],
     "policies": [
@@ -54640,11 +55064,11 @@
         "name": "Admins view org api_request_logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated"
+          "public"
         ],
         "schema": "public",
         "table": "api_request_logs",
-        "using": "((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))",
+        "using": "((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'integrations'::text, 'view'::text))",
         "with_check": null
       },
       {
@@ -54697,14 +55121,26 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Admins view org audit logs",
+        "name": "Admins view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated"
+          "public"
         ],
         "schema": "public",
         "table": "audit_logs",
-        "using": "((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))",
+        "using": "((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Admins view org audit logs",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "audit_logs",
+        "using": "((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))",
         "with_check": null
       },
       {
@@ -61629,6 +62065,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_audit_lusha_contacts AFTER INSERT OR DELETE OR UPDATE ON lusha_contacts FOR EACH ROW EXECUTE FUNCTION auditar_contato_lusha()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.auditar_contato_lusha",
+        "level": "ROW",
+        "name": "trg_audit_lusha_contacts",
+        "schema": "public",
+        "status": "enabled",
+        "table": "lusha_contacts",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_lc_calcula_taxa AFTER INSERT OR DELETE OR UPDATE OF enrichment_status ON lusha_contacts FOR EACH ROW EXECUTE FUNCTION atualiza_taxa_da_sessao_do_contato()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.atualiza_taxa_da_sessao_do_contato",
+        "level": "ROW",
+        "name": "trg_lc_calcula_taxa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "lusha_contacts",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_lc_updated_at BEFORE UPDATE ON lusha_contacts FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -61660,6 +62118,17 @@
         "status": "enabled",
         "table": "lusha_dm_search_history",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_lss_calcula_taxa AFTER INSERT OR UPDATE OF total_found, total_enriched ON lusha_search_sessions FOR EACH ROW EXECUTE FUNCTION atualiza_taxa_da_sessao_lusha()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.atualiza_taxa_da_sessao_lusha",
+        "level": "ROW",
+        "name": "trg_lss_calcula_taxa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "lusha_search_sessions",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_lss_updated_at BEFORE UPDATE ON lusha_search_sessions FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
@@ -62069,6 +62538,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_wh_scrape_jobs AFTER UPDATE OF status ON scrape_jobs FOR EACH ROW EXECUTE FUNCTION trg_scrape_job_webhook()",
+        "events": "UPDATE",
+        "function": "public.trg_scrape_job_webhook",
+        "level": "ROW",
+        "name": "trg_wh_scrape_jobs",
+        "schema": "public",
+        "status": "enabled",
+        "table": "scrape_jobs",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER update_scrape_jobs_updated_at BEFORE UPDATE ON scrape_jobs FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -62309,6 +62789,17 @@
         "status": "enabled",
         "table": "workflow_runs",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_wh_workflow_runs AFTER UPDATE OF status ON workflow_runs FOR EACH ROW EXECUTE FUNCTION trg_workflow_run_webhook()",
+        "events": "UPDATE",
+        "function": "public.trg_workflow_run_webhook",
+        "level": "ROW",
+        "name": "trg_wh_workflow_runs",
+        "schema": "public",
+        "status": "enabled",
+        "table": "workflow_runs",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_workflow_runs_notify AFTER UPDATE ON workflow_runs FOR EACH ROW EXECUTE FUNCTION notify_on_workflow_complete()",

@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 00:53 UTC
+
+- **colunas** alterado (2): `public.client_error_reports.origem`, `public.lusha_search_sessions.enrichment_rate`
+- **constraints** alterado (1): `public.client_error_reports.client_error_reports_origem_check`
+- **functions** adicionado (10): `public.atualiza_taxa_da_sessao_do_contato()`, `public.atualiza_taxa_da_sessao_lusha()`, `public.auditar_contato_lusha()`, `public.calcular_taxa_enriquecimento(p_sessao uuid)`, `public.enfileirar_evento_execucao(_organization_id uuid, _event text, _payload jsonb)`, `public.mascarar_contato_lusha(_valor text)`, `public.my_deletion_dsar_status()`, `public.read_client_error_summary(_org_id uuid, _horas integer, _limite integer)`, `public.trg_scrape_job_webhook()`, `public.trg_workflow_run_webhook()`
+- **functions** alterado (3): `public.enqueue_webhook_event()`, `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`, `public.has_permission(_org_id uuid, _user_id uuid, _resource text, _action text)`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.audit_logs.Admins view audit logs`
+- **migrations** adicionado (7): `20261205170000_leitor_erros_cliente`, `20261205171000_titular_ve_andamento_dsar`, `20261205180000_webhook_eventos_de_scrape_e_workflow`, `20261205182000_auditoria_de_contatos_lusha`, `20261205190000_policies_usam_a_matriz_de_permissoes`, `20261205200000_taxa_de_enriquecimento_preenchida`, `20261205210000_origem_query_no_coletor`
+- **policies (RLS)** adicionado (1): `public.audit_logs.Admins view audit logs`
+- **policies (RLS)** alterado (2): `public.api_request_logs.Admins view org api_request_logs`, `public.audit_logs.Admins view org audit logs`
+- **triggers** adicionado (5): `public.lusha_contacts.trg_audit_lusha_contacts`, `public.lusha_contacts.trg_lc_calcula_taxa`, `public.lusha_search_sessions.trg_lss_calcula_taxa`, `public.scrape_jobs.trg_wh_scrape_jobs`, `public.workflow_runs.trg_wh_workflow_runs`
+
 ## 2026-12-05 14:29 UTC
 
 - Snapshot inicial.

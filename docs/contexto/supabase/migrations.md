@@ -359,3 +359,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261204200000 | [ip_acesso_status](migrations/20261204200000_ip_acesso_status.sql) | 4 |
 | 20261204203000 | [ip_por_usuario](migrations/20261204203000_ip_por_usuario.sql) | 7 |
 | 20261204220000 | [anon_apenas_rpcs_publicas](migrations/20261204220000_anon_apenas_rpcs_publicas.sql) | 0 |
+| 20261205170000 | [leitor_erros_cliente](migrations/20261205170000_leitor_erros_cliente.sql) | 5 |
+| 20261205171000 | [titular_ve_andamento_dsar](migrations/20261205171000_titular_ve_andamento_dsar.sql) | 5 |
+| 20261205180000 | [webhook_eventos_de_scrape_e_workflow](migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql) | 11 |
+| 20261205182000 | [auditoria_de_contatos_lusha](migrations/20261205182000_auditoria_de_contatos_lusha.sql) | 6 |
+| 20261205190000 | [policies_usam_a_matriz_de_permissoes](migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql) | 6 |
+| 20261205200000 | [taxa_de_enriquecimento_preenchida](migrations/20261205200000_taxa_de_enriquecimento_preenchida.sql) | 12 |
+| 20261205210000 | [origem_query_no_coletor](migrations/20261205210000_origem_query_no_coletor.sql) | 3 |
