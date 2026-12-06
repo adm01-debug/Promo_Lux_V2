@@ -233,3 +233,10 @@ src/components/lux/organizations/InviteSection.tsx:39    handleResendInvite: (in
   Apify = **`false`**, `primary_provider` = `null` (§4.2). `BITRIX_WEBHOOK_BASE` segue
   **NÃO VERIFICADO**: a guarda de JWT de `oracle-push-bitrix` responde antes da de configuração.
 - Bitrix e Apollo poderiam ter tráfego real sem tabela de evidência local (push direto sem persistir). Classifiquei como 🟦 por **ausência de prova**, conforme a regra de que célula sem evidência cai para 🟦 e nunca sobe. Se houver log externo no Bitrix mostrando leads recebidos, esta linha deve ser corrigida.
+- **Clientes, fornecedores, transportadoras e colaboradores não nascem no LUX.** O dono
+  definiu em 2026-12-07 que essas entidades vêm de outros dois sistemas — Singu_V2
+  (`pgxfvjmuubtbowutlide`) e Departamento Pessoal V3 (`frjbfeamybqsejlvmqbl`). Nenhum dos
+  dois está ligado ao LUX: `grep -rniE "\bsingu_v?[0-9]*\b|pgxfvjmuubtbowutlide|frjbfeamybqsejlvmqbl"`
+  em `src/` e `supabase/` devolve **zero** linhas reais (o `grep -i singu` cru casa com
+  "singular" — precisa do limite de palavra). Modelo de tabelas, armadilhas de join e o
+  que falta para ligar estão em `06-fontes-de-entidades.md`.
