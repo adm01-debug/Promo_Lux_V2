@@ -17,6 +17,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { useAuth } from "@/contexts/auth-context";
+import { usePermissions } from "@/hooks/usePermissions";
 import { ActiveOrgProvider } from "@/contexts/ActiveOrgContext";
 import { DemoProvider } from "@/contexts/DemoContext";
 import { useDemo } from "@/contexts/demo-context";
@@ -155,6 +156,19 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+/**
+ * Telemetria de plataforma (snapshots de circuit breaker, SLA, historico de QA)
+ * e dado da instalacao, nao do cliente: as policies dessas tabelas exigem o
+ * papel admin. Sem esta guarda a tela abria vazia para quem nao e admin, o que
+ * parece falha do sistema em vez de falta de permissao.
+ */
+function AdminRoute({ children }: { children: React.ReactNode }) {
+  const { papelConhecido, isAdmin } = usePermissions();
+  if (!papelConhecido) return <PageLoader />;
+  if (!isAdmin) return <Navigate to="/" replace />;
+  return <>{children}</>;
+}
+
 function PublicRoute({ children }: { children: React.ReactNode }) {
   const { user, loading, mfaRequired } = useAuth();
   const { isDemoMode } = useDemo();
@@ -226,9 +240,11 @@ function AnimatedRoutes() {
           path="/monitoring"
           element={
             <ProtectedRoute>
-              <PageTransition>
-                <Monitoring />
-              </PageTransition>
+              <AdminRoute>
+                <PageTransition>
+                  <Monitoring />
+                </PageTransition>
+              </AdminRoute>
             </ProtectedRoute>
           }
         />
