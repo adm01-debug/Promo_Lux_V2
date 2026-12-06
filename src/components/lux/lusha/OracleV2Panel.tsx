@@ -560,7 +560,7 @@ function ContactRow({
           {contact.email && (
             <span className="flex items-center gap-1 text-foreground">
               <Mail className="h-3 w-3" /> {contact.email}
-              <EmailVerifyBadge email={contact.email} className="ml-1" />
+              <EmailVerifyBadge email={contact.email} contactId={contact.id} className="ml-1" />
             </span>
           )}
           {contact.phone_formatted && (

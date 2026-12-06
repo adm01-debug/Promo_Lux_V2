@@ -54,14 +54,30 @@ function tone(r: VerifyResult) {
  * (formato, domínio, MX, descartável, conta de função) e mostra score.
  * Clicar no badge executa a checagem.
  */
-export function EmailVerifyBadge({ email, className }: { email: string; className?: string }) {
+export function EmailVerifyBadge({
+  email,
+  contactId,
+  className,
+}: {
+  email: string;
+  /** Quando informado, o veredito é gravado no contato e o badge já abre com ele. */
+  contactId?: string;
+  className?: string;
+}) {
   const verify = useMutation({
     mutationFn: async (target: string) => {
       const { data, error } = await supabase.functions.invoke("email-verify", {
         // check_smtp sonda a caixa no servidor de destino (pega catch-all e caixa
         // inexistente). Se a porta 25/587 estiver bloqueada na saida, a funcao
         // devolve `smtp: "indefinido"` e nao muda o veredicto.
-        body: { email: target, check_mx: true, check_smtp: true },
+        // contact_id faz a funcao gravar em lusha_contacts: sem isso o resultado
+        // some ao fechar a tela e a campanha volta a mandar para caixa recusada.
+        body: {
+          email: target,
+          check_mx: true,
+          check_smtp: true,
+          ...(contactId ? { contact_id: contactId } : {}),
+        },
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
