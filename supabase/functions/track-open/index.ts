@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { verifyTrackingParams } from "../_shared/tracking-signature.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 // GIF 1x1 transparente
 const PIXEL = Uint8Array.from([
@@ -66,7 +67,7 @@ Deno.serve(async (req) => {
       _ua: ua,
     });
   } catch (e) {
-    console.error("track-open error", e);
+    logErro("track-open", "falha ao registrar abertura", { error: e instanceof Error ? e.message : String(e) }, req);
   }
 
   return new Response(PIXEL, { headers: pixelHeaders(req) });
