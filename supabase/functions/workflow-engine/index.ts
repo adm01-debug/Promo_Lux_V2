@@ -4,7 +4,6 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
-import { executarPassosDeAcao, type EmpresaDoPasso, type ExecutorDePassos } from "../_shared/workflow-steps.ts";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
