@@ -218,6 +218,7 @@ jobs:
             | grep -v "demoData" \
             | grep -v "resilience/simulator" \
             | grep -v "vite-env.d.ts" \
+            | grep -v "_shared/log-estruturado.ts" \
             | grep -vE 'console\.log\(JSON\.stringify\(' \
             | grep -vE 'console\.log\(line\);?$' \
             || true)
