@@ -40,9 +40,9 @@ begin
   end if;
 
   if not exists (
-    select 1 from vault.decrypted_secrets where name = 'CRON_SERVICE_KEY'
+    select 1 from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'
   ) then
-    raise notice 'secret CRON_SERVICE_KEY ausente: sync-espelho-6h nao agendado';
+    raise notice 'secret SUPABASE_SERVICE_ROLE_KEY ausente: sync-espelho-6h nao agendado';
     return;
   end if;
 
@@ -61,7 +61,10 @@ begin
       url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/sync-espelho',
       headers := jsonb_build_object(
         'Content-Type', 'application/json',
-        'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'CRON_SERVICE_KEY')
+        -- `apikey` e `Authorization` juntos: e o padrao dos outros 47 crons do
+        -- repo. Só o Bearer faz o gateway recusar antes de chegar na function.
+        'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),
+        'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')
       ),
       body := '{}'::jsonb,
       timeout_milliseconds := 120000
