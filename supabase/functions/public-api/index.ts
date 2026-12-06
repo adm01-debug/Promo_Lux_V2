@@ -26,6 +26,8 @@ import {
 import { normalizeCnpj, validateCompanyPayload } from "../_shared/company-validation.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { ALLOWED_TABLES, type AllowedTable } from "./index-constants.ts";
+import { PUBLIC_API_SPEC } from "./openapi.ts";
 
 // Origem `*` e intencional: API publica autenticada por X-API-Key, sem cookie e sem
 // sessao de navegador. Endurecer aqui quebraria integracao servidor-a-servidor.
@@ -49,8 +51,6 @@ async function sha256Hex(input: string): Promise<string> {
 // Limite de requisições por API key por hora (janela fixa, server-side)
 const API_RATE_LIMIT_PER_HOUR = 600;
 
-const ALLOWED_TABLES = ["companies", "deals", "stakeholders"] as const;
-type AllowedTable = (typeof ALLOWED_TABLES)[number];
 
 // Lixeira (ADR-008): `companies` e `deals` tem `deleted_at`; `stakeholders`
 // nao tem a coluna. A API publica so exclui o que da para mandar para a
@@ -220,6 +220,21 @@ async function authenticateApiKey(supabase: SupabaseApiClient, keyHash: string):
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  // A especificacao e publica de proposito: descreve rotas e formatos, nao
+  // dados. Escrever o cliente a partir dela e o primeiro passo de qualquer
+  // integracao, e exigi-la autenticada obrigaria a ter chave antes de saber
+  // como usar a chave. Nao entra em `respond`: nao ha chave para registrar em
+  // `api_request_logs`.
+  {
+    const segsSpec = new URL(req.url).pathname.split("/").filter(Boolean);
+    const alvo = segsSpec[segsSpec.length - 1];
+    if (req.method === "GET" && (alvo === "openapi.json" || alvo === "public-api.json")) {
+      return new Response(JSON.stringify(PUBLIC_API_SPEC), {
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "public, max-age=300" },
+      });
+    }
+  }
 
   const startedAt = Date.now();
   const url = new URL(req.url);
