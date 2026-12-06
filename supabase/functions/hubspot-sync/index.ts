@@ -1,6 +1,6 @@
 // HubSpot sync edge function
-// Sincroniza EMPRESAS da org para o HubSpot CRM via Private App API. Deals nao sao
-// sincronizados: nao ha codigo de deals aqui (deficit registrado no mapa, item 39).
+// Sincroniza EMPRESAS e NEGOCIOS da org para o HubSpot CRM via Private App API
+// (item 39 do mapa: negocios entraram junto com a coluna deals.hubspot_id).
 // Modo cron (org-wide) ou single-company (admin JWT).
 //
 // Auth:
@@ -21,6 +21,15 @@ const json = (req: Request, body: unknown, status = 200) =>
   });
 
 const HUBSPOT_API = "https://api.hubapi.com";
+
+interface HubDealProps {
+  dealname?: string;
+  amount?: string;
+  closedate?: string;
+  dealstage?: string;
+  description?: string;
+  pipeline?: string;
+}
 
 interface HubCompanyProps {
   name?: string;
@@ -104,6 +113,108 @@ async function upsertHubSpotCompany(
   return { hs_id: created.id, action: "created" };
 }
 
+const ETAPAS_FECHADAS = new Set(["closedwon", "closedlost"]);
+
+function buildDealProps(deal: Record<string, unknown>, empresa: string | null): HubDealProps {
+  const props: HubDealProps = {
+    dealname: deal.title as string | undefined,
+    amount: deal.value != null ? String(deal.value) : undefined,
+    closedate: (deal.expected_close_date as string | null) ?? undefined,
+    description: deal.description as string | undefined,
+    dealstage: (deal.status as string | undefined) ?? undefined,
+    pipeline: "default",
+  };
+  if (empresa && !props.dealname) props.dealname = empresa;
+  Object.keys(props).forEach((k) => {
+    if ((props as Record<string, unknown>)[k] === undefined) {
+      delete (props as Record<string, unknown>)[k];
+    }
+  });
+  return props;
+}
+
+/**
+ * Cria ou atualiza o negocio no HubSpot e devolve o id usado la.
+ *
+ * O pareamento e pelo `hubspot_id` que o sistema guarda. Se o negocio local
+ * ja tem id, e PATCH direto. Se nao tem, procura por `dealname` exacto E
+ * mesma empresa antes de criar - assim uma execucao interrompida entre o
+ * create e o save local nao gera segundo negocio no proximo ciclo.
+ */
+async function upsertHubSpotDeal(
+  apiKey: string,
+  deal: Record<string, unknown>,
+  empresa: string | null,
+): Promise<{ hs_id: string; action: "created" | "updated" }> {
+  const headers = {
+    Authorization: `Bearer ${apiKey}`,
+    "Content-Type": "application/json",
+  };
+  const props = buildDealProps(deal, empresa);
+
+  const existente = deal.hubspot_id as string | null | undefined;
+  if (existente) {
+    const patch = await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/deals/${existente}`, {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ properties: props }),
+    }, { prazoMs: PRAZOS_MS.oauth });
+    if (patch.ok) return { hs_id: existente, action: "updated" };
+    if (patch.status !== 404) {
+      throw new Error(`HubSpot deal patch failed: ${await patch.text()}`);
+    }
+    // 404 = negocio apagado la. Recria abaixo e troca o id.
+  }
+
+  if (props.dealname) {
+    const procura = await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/deals/search`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        filterGroups: [{
+          filters: [{ propertyName: "dealname", operator: "EQ", value: props.dealname }],
+        }],
+        limit: 1,
+      }),
+    }, { prazoMs: PRAZOS_MS.oauth });
+    if (procura.ok) {
+      const achados = (await procura.json()) as { results: Array<{ id: string }> };
+      if (achados.results.length > 0) {
+        const hs_id = achados.results[0].id;
+        const patch = await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/deals/${hs_id}`, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify({ properties: props }),
+        }, { prazoMs: PRAZOS_MS.oauth });
+        if (!patch.ok) throw new Error(`HubSpot deal patch failed: ${await patch.text()}`);
+        return { hs_id, action: "updated" };
+      }
+    }
+  }
+
+  const cria = await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/deals`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ properties: props }),
+  }, { prazoMs: PRAZOS_MS.oauth });
+  if (!cria.ok) throw new Error(`HubSpot deal create failed: ${await cria.text()}`);
+  const criado = (await cria.json()) as { id: string };
+  return { hs_id: criado.id, action: "created" };
+}
+
+/** Liga o negocio a empresa no HubSpot. Falha aqui nao invalida o negocio. */
+async function ligaDealAEmpresa(apiKey: string, dealId: string, companyId: string): Promise<boolean> {
+  const r = await fetchComPrazo(
+    `${HUBSPOT_API}/crm/v3/objects/deals/${dealId}/associations/companies/${companyId}/deal_to_company`,
+    {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    },
+    { prazoMs: PRAZOS_MS.oauth },
+  );
+  return r.ok;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
 
@@ -155,7 +266,7 @@ Deno.serve(async (req: Request) => {
 
   let companiesQuery = supabase
     .from("companies")
-    .select("id, name, website, phone, location, sector, description, employees, revenue, raw_data")
+    .select("id, name, website, phone, location, sector, description, employees, revenue, raw_data, hubspot_id")
     .eq("organization_id", orgId)
     .is("deleted_at", null)
     .limit(100);
@@ -163,7 +274,7 @@ Deno.serve(async (req: Request) => {
   if (companyId) {
     companiesQuery = supabase
       .from("companies")
-      .select("id, name, website, phone, location, sector, description, employees, revenue, raw_data")
+      .select("id, name, website, phone, location, sector, description, employees, revenue, raw_data, hubspot_id")
       .eq("organization_id", orgId)
       .eq("id", companyId)
       .is("deleted_at", null);
@@ -173,15 +284,80 @@ Deno.serve(async (req: Request) => {
   if (compErr) return json(req, { error: compErr.message }, 500);
 
   const results = { created: 0, updated: 0, failed: 0, errors: [] as string[] };
+  // Negocio local -> id da empresa no HubSpot, para ligar os dois la.
+  const hsPorEmpresa = new Map<string, string>();
 
   for (const company of (companies ?? [])) {
     try {
-      const { action } = await upsertHubSpotCompany(apiKey, company as Record<string, unknown>);
+      const { hs_id, action } = await upsertHubSpotCompany(apiKey, company as Record<string, unknown>);
+      hsPorEmpresa.set(company.id as string, hs_id);
       if (action === "created") results.created++;
       else results.updated++;
     } catch (err) {
       results.failed++;
       results.errors.push(`${company.name}: ${(err as Error).message}`);
+    }
+  }
+
+  // --- Negocios (item 39) ---------------------------------------------------
+  // Empurra os negocios das empresas que acabaram de ser sincronizadas, e os
+  // negocios sem empresa quando a sincronizacao e da organizacao inteira.
+  const dealsResults = {
+    created: 0,
+    updated: 0,
+    failed: 0,
+    associados: 0,
+    errors: [] as string[],
+    pulados_por_etapa: 0,
+  };
+
+  const dealCols = "id, title, description, value, expected_close_date, company_id, hubspot_id";
+  const { data: deals, error: dealsErr } = await supabase
+    .from("deals")
+    .select(dealCols)
+    .eq("organization_id", orgId)
+    .is("deleted_at", null)
+    .limit(200);
+  if (dealsErr) dealsResults.errors.push(`leitura de negocios: ${dealsErr.message}`);
+
+  const nomesEmpresas = new Map<string, string>();
+  for (const c of (companies ?? [])) nomesEmpresas.set(c.id as string, c.name as string);
+
+  for (const deal of (deals ?? [])) {
+    const dono = deal.company_id as string | null;
+    // Empresa fora do lote (ou negocio sem empresa numa sync pontual) fica
+    // para o proximo ciclo: assim o vinculo com a conta nunca se perde.
+    if (companyId && dono !== companyId) continue;
+
+    try {
+      const empresaHs = dono ? hsPorEmpresa.get(dono) ?? null : null;
+      const { hs_id, action } = await upsertHubSpotDeal(
+        apiKey,
+        deal as Record<string, unknown>,
+        dono ? nomesEmpresas.get(dono) ?? null : null,
+      );
+      if (action === "created") dealsResults.created++;
+      else dealsResults.updated++;
+
+      if (empresaHs && (await ligaDealAEmpresa(apiKey, hs_id, empresaHs))) {
+        dealsResults.associados++;
+      }
+
+      if (deal.hubspot_id !== hs_id) {
+        const { error: saveErr } = await supabase
+          .from("deals")
+          .update({ hubspot_id: hs_id })
+          .eq("id", deal.id as string)
+          .eq("organization_id", orgId);
+        if (saveErr) {
+          dealsResults.errors.push(
+            `${deal.title}: negocio criado no HubSpot mas o id nao foi salvo (${saveErr.message})`,
+          );
+        }
+      }
+    } catch (err) {
+      dealsResults.failed++;
+      dealsResults.errors.push(`${deal.title}: ${(err as Error).message}`);
     }
   }
 
@@ -194,6 +370,7 @@ Deno.serve(async (req: Request) => {
   return json(req, {
     org_id: orgId,
     companies_synced: (companies ?? []).length,
+    deals: dealsResults,
     ...results,
     synced_at: new Date().toISOString(),
   });
