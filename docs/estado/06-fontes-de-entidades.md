@@ -162,22 +162,52 @@ Regras que o espelho obedece:
 - **Sync não apaga o que a origem não devolveu por falha.** Se a rotina falhar
   no meio, a última sincronização válida permanece; nunca "zerar e repovoar".
 
-## O que falta para virar integração de verdade
+## Como o espelho está implementado (2026-12-07)
 
-Nada disso está implementado hoje. Em ordem de valor:
+O desenho acima saiu do papel. O que existe hoje, medido:
 
-1. **Credencial de leitura.** O LUX precisa de um usuário de leitura nos dois
-   projetos. É decisão do dono (quem, com qual escopo, e se é service key ou
-   conexão direta).
-2. **Contrato entre os bancos — parcialmente resolvido.** Existe `cnpj` em
-   `public.companies` do LUX (medido: coluna presente, índice ausente) e existe
-   `cnpj`/`cnpj_base` em `public.companies` do Singu. A chave comum existe; o
-   que falta é o **índice único** no LUX — sem ele, o sync não consegue
-   reconciliar (dois cadastros com o mesmo CNPJ passam a disputar a mesma linha
-   espelhada). Medição de 2026-12-07: 5 empresas no LUX, todas com CNPJ, **0**
-   índices sobre a coluna. Corrigir antes de ligar o sync, não depois.
-3. **Superfície de leitura no LUX.** A rotina grava na cópia local e as telas
-   leem só a cópia — nunca um proxy genérico que expõe a tabela inteira.
+| Peça                 | Onde                                                                | Estado                                                                                           |
+| -------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Tabelas do espelho   | `supabase/migrations/20261207260000_espelho_contatos_da_origem.sql` | Escrita e validada em produção com rollback; **não aplicada** (DDL depende da aprovação do dono) |
+| Rotina de cópia      | `supabase/functions/sync-espelho/index.ts`                          | Escrita, `deno check` e `eslint` limpos, lint do repo OK, 6 testes verdes                        |
+| Registro da function | `supabase/config.toml` (`[functions.sync-espelho]`)                 | `verify_jwt = false`, com o gate no código (cron key ou admin)                                   |
+
+Tabelas: `mirror_origins` (estado do sync), `mirror_suppliers`,
+`mirror_carriers`, `mirror_contacts` e `mirror_employees`. Cada linha guarda
+`origin_key`, `external_id`, `origin_updated_at` e `synced_at`: é o que
+permite a tela dizer "sincronizado às X" e a reconciliação detectar cópia
+velha. `removed_at` reflete a exclusão na origem sem apagar nada.
+
+### Qual dado entra (e qual fica fora)
+
+Medição do Singu em 2026-12-07, que é o que define o recorte:
+
+| Entidade           | Linhas na origem | Entra no LUX?                        |
+| ------------------ | ---------------- | ------------------------------------ |
+| clientes ativos    | 54.546           | **Não**                              |
+| fornecedores       | 754              | Sim                                  |
+| transportadoras    | 114              | Sim                                  |
+| contatos (total)   | 4.755            | Só os de fornecedor e transportadora |
+| colaboradores (DP) | 16               | Sim, sem CPF e sem salário           |
+
+Cliente **não** entra porque o LUX é prospecção: copiar quem já compra
+transformaria a base de prospecção em segundo CRM e encheria a tela de
+empresas que já são clientes. Contato de cliente também não: dado pessoal só
+é copiado com finalidade. Produto e personalização ficam no Promo_Gifts_V4,
+e **nenhum preço é copiado** para o LUX.
+
+### O que ainda falta
+
+1. **Aplicar a migration em produção** — é DDL, decisão do dono (regra 8). Até
+   lá as tabelas `mirror_*` não existem e a function falha ao gravar.
+2. **Cadastrar os secrets** `SINGU_SECRET_KEY` e `DP_SECRET_KEY` no projeto do
+   LUX. Sem eles a rotina se recusa a rodar (falha alto, em vez de copiar zero
+   linha e fingir que a origem está vazia).
+3. **Agendar a chamada** — a function existe e funciona sob demanda; falta o
+   `pg_cron`/agendador apontar para ela. Não foi feito para não criar um cron
+   que falharia toda hora antes da migration estar aplicada.
+4. **Tela** — a superfície de leitura de fornecedor e transportadora ainda não
+   consome `mirror_*`; hoje o LUX só tem `CompaniesView` de prospecção.
 
 ## Como acessar cada origem hoje (medido em 2026-12-07)
 
