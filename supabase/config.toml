@@ -22,6 +22,14 @@ max_rows = 5000
 [functions.oracle-push-bitrix]
 verify_jwt = true
 
+# verify_jwt = false: a funcao aceita duas origens e o gateway nao sabe qual
+# delas esta chamando. Com usuario, o proprio codigo exige Bearer e limita a
+# query as organizacoes dele. Com cron, exige credencial de servico
+# (`isCronAuthorized`, o mesmo gate do `purge-soft-deleted`). Sem nenhum dos
+# dois: 401.
+[functions.bitrix-pull]
+verify_jwt = false
+
 [functions.cnpj-enrich-worker]
 verify_jwt = true
 
