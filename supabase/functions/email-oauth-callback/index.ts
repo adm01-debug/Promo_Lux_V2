@@ -1,37 +1,34 @@
 // Troca code -> tokens, busca email do usuário e persiste em email_accounts
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   try {
     const auth = req.headers.get("Authorization");
-    if (!auth?.startsWith("Bearer ")) return json({ error: "Unauthorized" }, 401);
+    if (!auth?.startsWith("Bearer ")) return json(req, { error: "Unauthorized" }, 401);
     const userClient = createClient(
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_ANON_KEY")!,
       { global: { headers: { Authorization: auth } } },
     );
     const { data: userRes, error: cErr } = await userClient.auth.getUser();
-    if (cErr || !userRes?.user) return json({ error: "Unauthorized" }, 401);
+    if (cErr || !userRes?.user) return json(req, { error: "Unauthorized" }, 401);
     const userId = userRes.user.id;
 
     const { provider, code, redirect_uri, state } = await req.json();
-    if (!code || !redirect_uri) return json({ error: "code and redirect_uri required" }, 400);
-    if (provider !== "gmail" && provider !== "outlook") return json({ error: "Invalid provider" }, 400);
+    if (!code || !redirect_uri) return json(req, { error: "code and redirect_uri required" }, 400);
+    if (provider !== "gmail" && provider !== "outlook") return json(req, { error: "Invalid provider" }, 400);
 
     // Parse state: userId.scopeType.orgId.nonce
     const stateParts = typeof state === "string" ? state.split(".") : [];
     const stateUserId = stateParts[0];
     const nonce = stateParts[3] ?? "";
     if (!stateUserId || stateUserId !== userId || !nonce) {
-      return json({ error: "State mismatch" }, 400);
+      return json(req, { error: "State mismatch" }, 400);
     }
 
     // Persiste com service role para garantir gravação dos tokens
@@ -52,14 +49,14 @@ Deno.serve(async (req) => {
       .select("provider, scope_type, organization_id")
       .maybeSingle();
     if (nonceErr) {
-      console.error("email-oauth-callback: falha ao validar nonce", nonceErr);
-      return json({ error: "Não foi possível concluir a conexão. Tente novamente." }, 500);
+      logErro("email-oauth-callback", "nonce_invalido", { motivo: nonceErr instanceof Error ? nonceErr.message : String(nonceErr) });
+      return json(req, { error: "Não foi possível concluir a conexão. Tente novamente." }, 500);
     }
     if (!consumido) {
-      return json({ error: "State inválido, expirado ou já utilizado" }, 400);
+      return json(req, { error: "State inválido, expirado ou já utilizado" }, 400);
     }
     if (consumido.provider !== provider) {
-      return json({ error: "State mismatch" }, 400);
+      return json(req, { error: "State mismatch" }, 400);
     }
 
     // Escopo e organização vêm da linha guardada no início do fluxo, não do
@@ -73,7 +70,7 @@ Deno.serve(async (req) => {
       const { data: defaultOrg } = await userClient.rpc("default_org_for_current_user");
       orgId = (defaultOrg as string | null) ?? null;
     }
-    if (!orgId) return json({ error: "No organization context" }, 400);
+    if (!orgId) return json(req, { error: "No organization context" }, 400);
 
     // Re-check admin if shared
     if (scopeType === "organization") {
@@ -82,7 +79,7 @@ Deno.serve(async (req) => {
         _user_id: userId,
         _min_role: "admin",
       });
-      if (!isAdmin) return json({ error: "Apenas admins podem conectar caixas compartilhadas" }, 403);
+      if (!isAdmin) return json(req, { error: "Apenas admins podem conectar caixas compartilhadas" }, 403);
     }
 
     // Troca code por tokens
@@ -93,14 +90,14 @@ Deno.serve(async (req) => {
     if (provider === "gmail") {
       const clientId = Deno.env.get("GOOGLE_OAUTH_CLIENT_ID");
       const secret = Deno.env.get("GOOGLE_OAUTH_CLIENT_SECRET");
-      if (!clientId || !secret) return json({ error: "Google OAuth not configured" }, 500);
+      if (!clientId || !secret) return json(req, { error: "Google OAuth not configured" }, 500);
       const r = await fetchComPrazo("https://oauth2.googleapis.com/token", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({ code, client_id: clientId, client_secret: secret, redirect_uri, grant_type: "authorization_code" }),
       }, { prazoMs: PRAZOS_MS.oauth });
       tokens = await r.json();
-      if (!r.ok) return json({ error: "Token exchange failed", details: tokens }, 400);
+      if (!r.ok) return json(req, { error: "Token exchange failed", details: tokens }, 400);
 
       const profileRes = await fetchComPrazo("https://www.googleapis.com/oauth2/v2/userinfo", {
         headers: { Authorization: `Bearer ${tokens.access_token}` },
@@ -110,14 +107,14 @@ Deno.serve(async (req) => {
     } else {
       const clientId = Deno.env.get("MS_OAUTH_CLIENT_ID");
       const secret = Deno.env.get("MS_OAUTH_CLIENT_SECRET");
-      if (!clientId || !secret) return json({ error: "Microsoft OAuth not configured" }, 500);
+      if (!clientId || !secret) return json(req, { error: "Microsoft OAuth not configured" }, 500);
       const r = await fetchComPrazo("https://login.microsoftonline.com/common/oauth2/v2.0/token", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({ code, client_id: clientId, client_secret: secret, redirect_uri, grant_type: "authorization_code" }),
       }, { prazoMs: PRAZOS_MS.oauth });
       tokens = await r.json();
-      if (!r.ok) return json({ error: "Token exchange failed", details: tokens }, 400);
+      if (!r.ok) return json(req, { error: "Token exchange failed", details: tokens }, 400);
 
       const profileRes = await fetchComPrazo("https://graph.microsoft.com/v1.0/me", {
         headers: { Authorization: `Bearer ${tokens.access_token}` },
@@ -127,7 +124,7 @@ Deno.serve(async (req) => {
       displayName = profile.displayName ?? "";
     }
 
-    if (!email) return json({ error: "Could not retrieve email" }, 400);
+    if (!email) return json(req, { error: "Could not retrieve email" }, 400);
 
     const expiresAt = new Date(Date.now() + (tokens.expires_in - 60) * 1000).toISOString();
 
@@ -160,17 +157,17 @@ Deno.serve(async (req) => {
       ? await admin.from("email_accounts").update(payload).eq("id", existing.id).select().single()
       : await admin.from("email_accounts").insert(payload).select().single();
 
-    if (error) return json({ error: error.message }, 500);
-    return json({ account: { id: data.id, email: data.email, provider: data.provider, scope_type: data.scope_type } });
+    if (error) return json(req, { error: error.message }, 500);
+    return json(req, { account: { id: data.id, email: data.email, provider: data.provider, scope_type: data.scope_type } });
   } catch (e) {
-    console.error(e);
-    return json({ error: e instanceof Error ? e.message : "Unknown error" }, 500);
+    logErro("email-oauth-callback", "callback_falhou", { motivo: e instanceof Error ? e.message : String(e) });
+    return json(req, { error: e instanceof Error ? e.message : "Unknown error" }, 500);
   }
 });
 
-function json(body: unknown, status = 200) {
+function json(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }

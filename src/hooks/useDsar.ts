@@ -84,6 +84,8 @@ export function useDsar() {
       subjectName?: string;
       legalBasis?: string;
       notes?: string;
+      subjectHandles?: string[];
+      subjectUrls?: string[];
     }) => {
       if (!activeOrgId) throw new Error("Organização não selecionada");
       const { data, error } = await supabase.rpc("create_dsar_request", {
@@ -93,6 +95,8 @@ export function useDsar() {
         _subject_name: input.subjectName ?? undefined,
         _legal_basis: input.legalBasis ?? undefined,
         _notes: input.notes ?? undefined,
+        _subject_handles: input.subjectHandles ?? undefined,
+        _subject_urls: input.subjectUrls ?? undefined,
       });
       if (error) throw error;
       return data as string;
@@ -142,12 +146,14 @@ export function useDsar() {
 
   /** Pré-visualiza a portabilidade sem registrar um pedido. */
   const previewSubject = useCallback(
-    async (email: string) => {
+    async (email: string, subjectHandles?: string[], subjectUrls?: string[]) => {
       if (!activeOrgId) return;
       try {
         const { data, error } = await supabase.rpc("export_subject_data", {
           _org_id: activeOrgId,
           _subject_email: email,
+          _subject_handles: subjectHandles ?? undefined,
+          _subject_urls: subjectUrls ?? undefined,
         });
         if (error) throw error;
         downloadJson(data, `titular-${new Date().toISOString().slice(0, 10)}.json`);

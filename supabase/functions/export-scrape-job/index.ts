@@ -4,7 +4,8 @@
 // O CSV e gravado no bucket privado job-exports com a service role (o cliente nao
 // tem acesso ao bucket) e o caminho fica em job_exports.file_url, alem de voltar
 // direto na resposta do modo criar.
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const MAX_ROWS = 20000;
@@ -14,10 +15,10 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 // Colunas conhecidas do lead primeiro; o resto de raw_data entra depois, na ordem em que aparece.
 const KNOWN = ["name", "address", "phone", "website", "email", "rating"];
 
-const json = (status: number, body: unknown) =>
+const json = (status: number, body: unknown, req: Request) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 
 const esc = (v: unknown): string => {
@@ -31,11 +32,11 @@ const slug = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "job";
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json(405, { error: "Use POST" });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
+  if (req.method !== "POST") return json(405, { error: "Use POST" }, req);
 
   const authHeader = req.headers.get("Authorization") ?? "";
-  if (!authHeader.startsWith("Bearer ")) return json(401, { error: "Authorization ausente" });
+  if (!authHeader.startsWith("Bearer ")) return json(401, { error: "Authorization ausente" }, req);
 
   const trace_id = crypto.randomUUID();
   const supabase = createClient(
@@ -45,7 +46,7 @@ Deno.serve(async (req) => {
   );
 
   const { data: userData, error: userErr } = await supabase.auth.getUser();
-  if (userErr || !userData?.user) return json(401, { error: "Sessao invalida", trace_id });
+  if (userErr || !userData?.user) return json(401, { error: "Sessao invalida", trace_id }, req);
   const userId = userData.user.id;
 
   // A service role e usada so para o bucket privado. Se ela faltar, o export nao
@@ -59,33 +60,33 @@ Deno.serve(async (req) => {
   try {
     body = await req.json();
   } catch {
-    return json(400, { error: "JSON invalido", trace_id });
+    return json(400, { error: "JSON invalido", trace_id }, req);
   }
 
   // Modo rebaixar: devolve o CSV ja guardado. A RLS de job_exports garante que a
   // linha so aparece para o dono; o objeto em si e lido com a service role.
   const exportId = String(body.export_id ?? "").trim();
   if (exportId) {
-    if (!UUID_RE.test(exportId)) return json(400, { error: "export_id invalido", trace_id });
+    if (!UUID_RE.test(exportId)) return json(400, { error: "export_id invalido", trace_id }, req);
     const { data: exp, error: expErr } = await supabase
       .from("job_exports")
       .select("id, job_id, file_url")
       .eq("id", exportId)
       .maybeSingle();
-    if (expErr) return json(500, { error: expErr.message, trace_id });
-    if (!exp) return json(404, { error: "Exportacao nao encontrada", trace_id });
+    if (expErr) return json(500, { error: expErr.message, trace_id }, req);
+    if (!exp) return json(404, { error: "Exportacao nao encontrada", trace_id }, req);
     const path = typeof exp.file_url === "string" ? exp.file_url : "";
-    if (!path) return json(409, { error: "Exportacao sem arquivo guardado - gere o CSV de novo", trace_id });
+    if (!path) return json(409, { error: "Exportacao sem arquivo guardado - gere o CSV de novo", trace_id }, req);
     const { data: file, error: dlErr } = service
       ? await service.storage.from(BUCKET).download(path)
       : { data: null, error: { message: "SUPABASE_SERVICE_ROLE_KEY ausente no ambiente" } };
-    if (dlErr || !file) return json(500, { error: dlErr?.message ?? "Falha ao ler o arquivo", trace_id });
+    if (dlErr || !file) return json(500, { error: dlErr?.message ?? "Falha ao ler o arquivo", trace_id }, req);
     const { data: jobRow } = await supabase.from("scrape_jobs").select("name").eq("id", exp.job_id).maybeSingle();
     const name = `leads-${slug(String(jobRow?.name ?? "job"))}-${new Date().toISOString().slice(0, 10)}.csv`;
     return new Response(file, {
       status: 200,
       headers: {
-        ...corsHeaders,
+        ...corsPara(req),
         "Content-Type": "text/csv; charset=utf-8",
         "Content-Disposition": `attachment; filename="${name}"`,
         "Access-Control-Expose-Headers": "Content-Disposition, X-Export-Id, X-Trace-Id",
@@ -97,7 +98,7 @@ Deno.serve(async (req) => {
 
   const jobId = String(body.job_id ?? "").trim();
   if (!UUID_RE.test(jobId)) {
-    return json(400, { error: "job_id invalido", trace_id });
+    return json(400, { error: "job_id invalido", trace_id }, req);
   }
   const filter = body.status === "processed" || body.status === "unprocessed" ? body.status : "all";
 
@@ -106,8 +107,8 @@ Deno.serve(async (req) => {
     .select("id, name, organization_id")
     .eq("id", jobId)
     .maybeSingle();
-  if (jobErr) return json(500, { error: jobErr.message, trace_id });
-  if (!job) return json(404, { error: "Job nao encontrado", trace_id });
+  if (jobErr) return json(500, { error: jobErr.message, trace_id }, req);
+  if (!job) return json(404, { error: "Job nao encontrado", trace_id }, req);
 
   const rows: Record<string, unknown>[] = [];
   let truncated = false;
@@ -121,7 +122,17 @@ Deno.serve(async (req) => {
     if (filter === "processed") q = q.eq("processed", true);
     if (filter === "unprocessed") q = q.or("processed.is.null,processed.eq.false");
     const { data, error } = await q;
-    if (error) return json(500, { error: error.message, trace_id });
+    if (error) {
+      return respostaDeErro({
+        status: 500,
+        codigo: "exportacao_falhou",
+        mensagem: "Falha ao gerar o arquivo de exportacao.",
+        headers: corsPara(req),
+        detalheInterno: error,
+        correlacao: trace_id,
+        escopo: "export-scrape-job",
+      });
+    }
     const batch = (data ?? []) as Record<string, unknown>[];
     rows.push(...batch);
     if (batch.length < PAGE) break;
@@ -195,7 +206,7 @@ Deno.serve(async (req) => {
   return new Response(csv, {
     status: 200,
     headers: {
-      ...corsHeaders,
+      ...corsPara(req),
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="${filename}"`,
       "Access-Control-Expose-Headers":

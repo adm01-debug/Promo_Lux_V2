@@ -201,6 +201,9 @@ export const ORG_UNSCOPED_TABLES = new Set<string>([
   "automation_steps",          // leitura via supabase.from + RLS (JobDetailsSheet)
   "client_error_reports",      // etapa 291: coletor de erro do navegador — escrita SO pela edge error-report (service_role); o front nunca le de volta
   "company_reviews",           // Rodada #27: leitura via supabase.from + RLS (useCompanyReviews)
+  "company_score_history",     // lida por ICPConfigView via db.from e gravada pelo workflow-engine
+  "company_lifecycle_history", // item 29: historico de estagio, gravado so pelo trigger da migration 20261206180000
+  "campaign_meetings", // item 35: uma linha por empresa x campanha; gravado so pela RPC registrar_reuniao_campanha
   "dashboard_layouts",         // layout de widgets por usuario: leitura/escrita via supabase.from + RLS (useDashboardLayout)
   "deal_predictions",          // previsao de fechamento: leitura via supabase.from + RLS (useDealPredictions); escrita via RPC SECURITY DEFINER
   "dlq_alert_history",         // leitura via supabase.from + RLS (useDlqAlertSettings)

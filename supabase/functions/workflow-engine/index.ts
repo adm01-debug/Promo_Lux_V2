@@ -4,8 +4,11 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
+import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { executarWorkflow, limiarQualificadoDoBanco, type DependenciasDoMotor } from "./execucao.ts";
+import { isCronAuthorized } from "../_shared/cron-auth.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -165,7 +168,7 @@ const RecalculateSchema = z.object({
   organization_id: z.string().uuid("Invalid organization_id"),
 });
 
-const ActionSchema = z.enum(["list", "create", "run", "retry-step", "toggle-status", "delete", "recalculate-scores"]);
+const ActionSchema = z.enum(["list", "create", "run", "run-scheduled", "retry-step", "toggle-status", "delete", "recalculate-scores"]);
 
 serve(async (req) => {
   const requestId = crypto.randomUUID();
@@ -182,6 +185,18 @@ serve(async (req) => {
   const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
 
+  // A action agendada roda pelo cron (pg_cron + net.http_post), que nao tem
+  // JWT de usuario: o gate e a credencial de servico. Ler em qualquer ordem.
+  const urlDaExecucao = new URL(req.url);
+  const ehAgendada = urlDaExecucao.searchParams.get("action") === "run-scheduled";
+  if (ehAgendada && !isCronAuthorized(req)) {
+    log.warn("cron_auth_invalid");
+    return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
   // Validate JWT
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
@@ -194,42 +209,64 @@ serve(async (req) => {
   const anonClient = createClient(supabaseUrl, anonKey, {
     global: { headers: { Authorization: authHeader } },
   });
-  const { data: { user }, error: userError } = await anonClient.auth.getUser();
-  if (userError || !user) {
+  const { data: { user }, error: userError } = ehAgendada ? { data: { user: null }, error: null } : await anonClient.auth.getUser();
+  if (!ehAgendada && (userError || !user)) {
     log.warn("auth_invalid", { error: userError?.message });
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-  const userId = user.id;
+  // Na execucao agendada o dono do run e o `user_id` do workflow e cada
+  // workflow e executado com o seu proprio dono.
+  let userId = user?.id ?? "";
+  // Guardado para os passos que chamam outra edge com a identidade do dono
+  // do fluxo (o retry logo abaixo ja fazia isso lendo o header).
+  const jwtDoUsuario = authHeader;
 
   const supabase = createClient(supabaseUrl, supabaseKey);
 
   // D18: lease da execucao corrente. Setado quando o run e reivindicado; usado
   // para batimento de lease por passo e para marcar complete/fail exatamente
   // uma vez, mesmo que uma excecao atravesse o handler.
-  let runLease: { runId: string; workerId: string; step: string | null } | null = null;
+  type Lease = { runId: string; workerId: string; step: string | null };
+  let runLease = null as Lease | null;
 
   // Item 23: o alerta de falha mora no `catch` do handler, fora do bloco do
   // run — precisa saber de quem era a execucao para notificar a pessoa certa.
-  let runContext: {
-    workflowId: string;
-    workflowName: string | null;
-    organizationId: string | null;
-  } | null = null;
+  type ContextoDoRun = { workflowId: string; workflowName: string | null; organizationId: string | null };
+  let runContext = null as ContextoDoRun | null;
 
-  // Beat do lease + registro do passo concluido na trilha de auditoria.
-  const markStep = async (stepName: string) => {
-    if (!runLease) return;
-    runLease.step = stepName;
-    const { error } = await supabase.rpc("complete_workflow_step", {
-      _run_id: runLease.runId,
-      _worker_id: runLease.workerId,
-      _step_name: stepName,
-      _payload: {},
+  // Helpers que a execucao (execucao.ts) reusa em vez de ter copia propria.
+  const helpersDoMotor = (): DependenciasDoMotor => ({
+    badRequest, forbidden, notFound, callerRoleIn, hasMinRole,
+    ipcCriteriaDe, IPC_SCORE_COLUMNS, IPC_SCORE_BATCH, supabaseUrl,
+    ipcQualifiedThreshold: limiarQualificadoDoBanco,
+  });
+
+  /**
+   * Workflows `active` que o cron deve executar: sem run vivo (o indice
+   * `uq_workflow_runs_one_active` recusaria) e fora da janela de espera.
+   * `config.schedule_minutes` (padrao 360) evita que todo workflow ativo rode
+   * de hora em hora so porque alguem trocou `status` para `active`.
+   */
+  const workflowsProntosParaAgenda = async (limite: number) => {
+    const { data, error } = await supabase
+      .from("workflows")
+      .select("id, name, organization_id, user_id, config, last_run_at, organization:organizations(suspended_at)")
+      .eq("status", "active")
+      .is("deleted_at", null)
+      .order("last_run_at", { ascending: true, nullsFirst: true })
+      .limit(limite);
+    if (error) throw error;
+    const agora = Date.now();
+    return (data ?? []).filter((w) => {
+      const cfg = (w.config ?? {}) as { schedule_minutes?: unknown };
+      const minutos = Number(cfg.schedule_minutes);
+      const janela = (Number.isFinite(minutos) && minutos >= 15 ? minutos : 360) * 60_000;
+      if (!w.last_run_at) return true;
+      return agora - new Date(w.last_run_at as string).getTime() >= janela;
     });
-    if (error) log.warn("workflow_step_mark_failed", { step: stepName, error: error.message });
   };
 
   const url = new URL(req.url);
@@ -463,6 +500,7 @@ serve(async (req) => {
         if (!rows || rows.length === 0) break;
 
         let touched = 0;
+        const historicoDoLote: Record<string, unknown>[] = [];
         for (const company of rows) {
           const score = calculateIPCScore(company, criter);
           if (company.ipc_score !== score) {
@@ -471,8 +509,30 @@ serve(async (req) => {
               log.warn("recalculate_update_failed", { company_id: company.id, error: error.message });
               continue;
             }
+            // Etapa 098: guarda a nota trocada para auditar/dese fazer o recalculo.
+            historicoDoLote.push({
+              organization_id: orgId,
+              company_id: company.id,
+              score_anterior: company.ipc_score ?? null,
+              score_novo: score,
+              origem: "recalculo",
+              actor_id: userId,
+            });
             if (sample.length < 10) sample.push({ id: company.id, from: company.ipc_score ?? null, to: score });
             touched++;
+          }
+        }
+        if (historicoDoLote.length > 0) {
+          const { error: historicoError } = await supabase
+            .from("company_score_history")
+            .insert(historicoDoLote);
+          // Historico e' trilha, nao o resultado: falha aqui nao desfaz a nota.
+          if (historicoError) {
+            log.warn("score_history_insert_failed", {
+              organization_id: orgId,
+              rows: historicoDoLote.length,
+              error: historicoError.message,
+            });
           }
         }
         reprocessed += rows.length;
@@ -498,6 +558,53 @@ serve(async (req) => {
       });
     }
 
+    // RUN agendado (pg_cron). Diferente da action "run": nao tem JWT de usuario,
+    // itera over os workflows `active` e executa cada um com o proprio dono.
+    if (action === "run-scheduled" && req.method === "POST") {
+      const limite = Math.min(Math.max(Number(urlDaExecucao.searchParams.get("limit")) || 5, 1), 20);
+      const prontos = await workflowsProntosParaAgenda(limite);
+      const executados: Array<{ workflow_id: string; run_id?: string; erro?: string }> = [];
+
+      for (const wf of prontos) {
+        try {
+          const orgSuspensa = (wf.organization as unknown as { suspended_at?: string | null } | null)?.suspended_at;
+          if (orgSuspensa) {
+            executados.push({ workflow_id: wf.id, erro: "organizacao_suspensa" });
+            continue;
+          }
+          userId = wf.user_id as string;
+          runLease = null;
+          runContext = null;
+          const resultado = await executarWorkflow({
+            ...helpersDoMotor(),
+            supabase, corsHeaders, requestId, log,
+            userId: wf.user_id as string,
+            jwtDoUsuario: null,
+            setRunLease: (l) => { runLease = l as Lease | null; },
+            obterRunLease: () => runLease,
+            setRunContexto: (c) => { runContext = c; },
+            workflow_id: wf.id,
+            recalculate: false,
+            start: performance.now(),
+          });
+          if (resultado instanceof Response) {
+            const corpo = await resultado.clone().json().catch(() => ({}));
+            executados.push({ workflow_id: wf.id, erro: (corpo as { error?: string }).error ?? `http_${resultado.status}` });
+          } else {
+            executados.push({ workflow_id: wf.id, run_id: resultado.run_id });
+          }
+        } catch (err) {
+          log.error("run_scheduled_workflow_failed", { workflow_id: wf.id, error: (err as Error).message });
+          executados.push({ workflow_id: wf.id, erro: (err as Error).message });
+        }
+      }
+
+      log.info("run_scheduled_done", { candidatos: prontos.length, executados: executados.length });
+      return new Response(JSON.stringify({ candidatos: prontos.length, executados }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // RUN workflow
     if (action === "run" && req.method === "POST") {
       const parsed = RunWorkflowSchema.safeParse(await req.json());
@@ -505,536 +612,18 @@ serve(async (req) => {
         return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
       }
       const { workflow_id, recalculate } = parsed.data;
-      runContext = { workflowId: workflow_id, workflowName: null, organizationId: null };
-
-      const { data: workflow, error: wfError } = await supabase
-        .from("workflows")
-        .select("*")
-        .eq("id", workflow_id)
-        .is("deleted_at", null)
-        .maybeSingle();
-      if (wfError) throw wfError;
-      if (!workflow) return notFound(corsHeaders);
-
-      // service_role ignora RLS: a autorização é revalidada aqui.
-      const role = await callerRoleIn(supabase, userId, workflow.organization_id);
-      if (!hasMinRole(role, "sdr")) {
-        return forbidden(corsHeaders, "Requires sdr or admin role in the workflow organization");
-      }
-
-      // D18: um clique duplo (ou o retry do usuario junto com o run em curso)
-      // nao pode executar scrape/enrich/score duas vezes. O run e criado em
-      // 'pending' e o claim o toma atomicamente com lease: se este worker
-      // morrer, outro (ou o proximo clique apos a expiracao) reassume em vez de
-      // deixar o run travado em "running".
-      const workerId = `${userId}:${crypto.randomUUID()}`;
-
-      const { data: run, error: runError } = await supabase
-        .from("workflow_runs")
-        .insert({ 
-          workflow_id, 
-          user_id: userId, 
-          organization_id: workflow.organization_id,
-          status: "pending", 
-          current_step: "scrape" 
-        })
-        .select()
-        .single();
-      if (runError) {
-        // 23505 = violacao do indice unico parcial uq_workflow_runs_one_active:
-        // já existe uma execução viva deste workflow.
-        if ((runError as { code?: string }).code === "23505") {
-          log.info("workflow_run_contended", { workflow_id });
-          return new Response(
-            JSON.stringify({
-              error: "Já existe uma execução em andamento para este workflow",
-              code: "run_in_progress",
-            }),
-            { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-          );
-        }
-        throw runError;
-      }
-
-      const { data: claimed, error: claimError } = await supabase.rpc("claim_workflow_run", {
-        _worker_id: workerId,
-        _lease_seconds: 600,
-        _run_id: run.id,
+      const resultado = await executarWorkflow({
+        ...helpersDoMotor(),
+        supabase, corsHeaders, requestId, log, userId, jwtDoUsuario,
+        setRunLease: (l) => { runLease = l as Lease | null; },
+        obterRunLease: () => runLease,
+        setRunContexto: (c) => { runContext = c; },
+        workflow_id,
+        recalculate,
+        start,
       });
-      if (claimError) throw claimError;
-      const claimRow = Array.isArray(claimed) ? claimed[0] : claimed;
-      if (!claimRow) {
-        log.info("workflow_run_claim_skipped", { workflow_id, run_id: run.id });
-        return new Response(
-          JSON.stringify({ error: "Execução não pôde ser reivindicada", code: "run_not_claimable" }),
-          { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-        );
-      }
-      runLease = { runId: run.id, workerId, step: null };
-
-      await supabase
-        .from("workflow_runs")
-        .update({ status: "running" })
-        .eq("id", run.id);
-
-      runContext = {
-        workflowId: workflow_id,
-        workflowName: workflow.name ?? null,
-        organizationId: workflow.organization_id ?? null,
-      };
-      log.info("workflow_run_start", { workflow_id, workflow_name: workflow.name, run_id: run.id, attempt: claimRow.attempt });
-
-      // Audit Log: Execution started
-      await supabase.from("audit_logs").insert({
-        action: "workflow_execution_started",
-        table_name: "workflows",
-        record_id: workflow_id,
-        actor_id: userId,
-        organization_id: workflow.organization_id,
-        metadata: { workflow_name: workflow.name }
-      });
-
-      // Create run record — feito antes do claim (ver bloco D18 acima).
-
-      await supabase
-        .from("workflows")
-        .update({ status: "active", last_run_at: new Date().toISOString() })
-        .eq("id", workflow_id);
-
-      const config = workflow.config as Record<string, unknown>;
-      const results: Record<string, unknown> = { summary: {} };
-
-      // A organizacao do fluxo, nao a do usuario que clicou: e o escopo real do
-      // dado (etapa 112). Um fluxo da org A jamais pode ler nem pontuar empresas
-      // da org B por causa de quem disparou.
-      const workflowOrgId = workflow.organization_id as string;
-
-      // Empresas tocadas por ESTA execucao (scrape) e por esta organizacao.
-      // Antes o passo IPC varria `ipc_score = 0` da org inteira: pontuava, num
-      // fluxo de "restaurantes em Curitiba", empresa de "oficinas em Recife" que
-      // outro fluxo acabou de importar e ainda esta sendo enriquecida. O total
-      // do run tambem somava a base toda em vez do que ele trouxe.
-      const touchedCompanyIds = new Set<string>();
-
-      // ===== STEP 1: SCRAPE =====
-      await supabase.from("workflow_runs").update({ current_step: "scrape" }).eq("id", run.id);
-
-      let scrapeJobId: string | null = null;
-      
-      const insertStep = async (name: string, message: string, payload?: unknown) => {
-        return await supabase.from("automation_steps").insert({
-          job_id: scrapeJobId,
-          run_id: run.id,
-          organization_id: workflow.organization_id,
-          name,
-          message,
-          payload,
-          status: "running"
-        }).select().single();
-      };
-
-      const updateStep = async (stepId: string, status: string, message?: string, payload?: unknown, errorStack?: string) => {
-        return await supabase.from("automation_steps").update({
-          status,
-          message,
-          payload,
-          error_stack: errorStack,
-          completed_at: status === 'completed' || status === 'failed' ? new Date().toISOString() : null
-        }).eq("id", stepId);
-      };
-
-      if (!phaseEnabled(workflow.steps, "scrape")) {
-        results.scrape = { status: "skipped" };
-      } else {
-        try {
-          const keywords = (config.keywords as string[]) || ["empresas"];
-          const lang = (config.lang as string) || "pt";
-          const radius = (config.radius as number) || 10000;
-          const depth = (config.depth as number) || 1;
-          const emailFlag = config.email !== undefined ? Boolean(config.email) : true;
-          const fastMode = Boolean(config.fast_mode);
-
-          const { data: scrapeJob } = await supabase
-            .from("scrape_jobs")
-            .insert({
-              user_id: userId,
-              organization_id: workflow.organization_id,
-              name: `WF: ${workflow.name}`,
-              status: "pending",
-              source: "gmaps",
-              config: {
-                keywords, lang, radius, depth,
-                email: emailFlag, fast_mode: fastMode,
-                zoom: 15, lat: "0", lon: "0",
-                max_time: 480000000000, proxies: [],
-              },
-            })
-            .select()
-            .single();
-
-          scrapeJobId = scrapeJob?.id ?? null;
-
-          const stepInit = await insertStep("Inicialização", "Preparando ambiente e parâmetros de busca", { keywords, radius, depth });
-        
-          let externalId: string | null = null;
-          try {
-            const res = await fetch(`${GMAPS_API_BASE}/jobs`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                name: `WF: ${workflow.name}`,
-                keywords, lang, radius, depth,
-                email: emailFlag, fast_mode: fastMode,
-                zoom: 15, lat: "0", lon: "0",
-                max_time: 480000000000, proxies: [],
-              }),
-              signal: AbortSignal.timeout(10000),
-            });
-            if (res.ok) {
-              const result = await res.json();
-              externalId = result.id || result.ID;
-              if (stepInit.data) await updateStep(stepInit.data.id, "completed", "Ambiente preparado com sucesso", { external_id: externalId });
-            } else {
-              const errText = await res.text();
-              if (stepInit.data) await updateStep(stepInit.data.id, "failed", "Falha ao iniciar job externo", { status: res.status, error: errText });
-            }
-          } catch (err) {
-            log.error("step_scrape_api_error", { error: (err as Error).message, workflow_id });
-            if (stepInit.data) await updateStep(stepInit.data.id, "failed", "Erro de conexão com API externa", null, (err as Error).stack);
-          }
-
-          const stepSearch = await insertStep("Busca de Leads", "Iniciando busca no Google Maps", { external_id: externalId });
-
-          if (scrapeJobId) {
-            await supabase
-              .from("scrape_jobs")
-              .update({ external_id: externalId, status: externalId ? "running" : "failed" })
-              .eq("id", scrapeJobId);
-          }
-
-          if (externalId && stepSearch.data) {
-            await updateStep(stepSearch.data.id, "completed", "Busca iniciada remotamente", { external_id: externalId });
-          } else if (stepSearch.data) {
-            await updateStep(stepSearch.data.id, "failed", "Não foi possível obter ID externo para busca");
-          }
-
-          results.scrape = {
-            job_id: scrapeJobId,
-            external_id: externalId,
-            status: externalId ? "submitted" : "failed",
-            keywords,
-          };
-        } catch (err) {
-          log.error("step_scrape_error", { error: (err as Error).message, workflow_id });
-          // Etapa 180: a mensagem da exceção fica no log acima, que já carrega
-          // `request_id`; o corpo leva só o código e a mesma correlação.
-          results.scrape = { error: "Falha na etapa de busca.", code: "step_scrape_error", correlation_id: requestId };
-        }
-      }
-
-      // ===== STEP 2: ENRICH =====
-      await supabase.from("workflow_runs").update({ current_step: "enrich" }).eq("id", run.id);
-      await markStep("scrape");
-
-      let enrichedCount = 0;
-      if (!phaseEnabled(workflow.steps, "enrich")) {
-        results.enrich = { status: "skipped" };
-      } else {
-
-        const stepEnrich = await insertStep("Enriquecimento", "Iniciando processamento e extração de dados");
-        try {
-          const { data: completedJobs } = await supabase
-            .from("scrape_jobs")
-            .select("id, external_id")
-            .eq("status", "completed")
-            .eq("source", "gmaps")
-            .eq("organization_id", workflowOrgId)
-            .order("created_at", { ascending: false })
-            .limit(5);
-
-          if (completedJobs) {
-            for (const job of completedJobs) {
-              if (!job.external_id) continue;
-
-              const { count } = await supabase
-                .from("scrape_results")
-                .select("id", { count: "exact", head: true })
-                .eq("job_id", job.id);
-
-              if ((count || 0) > 0) continue;
-
-              try {
-                const res = await fetch(`${GMAPS_API_BASE}/jobs/${job.external_id}/download`, {
-                  signal: AbortSignal.timeout(15000),
-                });
-                if (!res.ok) continue;
-
-                const text = await res.text();
-                const lines = text.split("\n").filter(Boolean);
-                if (lines.length <= 1) continue;
-
-                const headers = lines[0].split(",").map((h: string) => h.trim().replace(/"/g, ""));
-
-                const batchCompanies: Record<string, unknown>[] = [];
-                const batchRawData: Record<string, string>[] = [];
-
-                for (let li = 1; li < lines.length; li++) {
-                  const values = lines[li].split(",").map((v: string) => v.trim().replace(/"/g, ""));
-                  const obj: Record<string, string> = {};
-                  headers.forEach((h: string, i: number) => { obj[h] = values[i] || ""; });
-
-                  batchCompanies.push({
-                    user_id: userId,
-                    organization_id: workflowOrgId,
-                    name: obj.name || obj.title || "Unknown",
-                    sector: obj.category || obj.type || "Não classificado",
-                    location: obj.address || obj.city || "",
-                    website: obj.website || obj.web_site || "",
-                    phone: obj.phone || "",
-                    email: obj.email || "",
-                    source: "gmaps",
-                    enriched: !!(obj.email || obj.phone),
-                    raw_data: obj,
-                  });
-                  batchRawData.push(obj);
-                }
-
-                if (batchCompanies.length > 0) {
-                  // upsert (não insert): um único name+source repetido no lote —
-                  // ou já existente na org — antes abortava o INSERT inteiro por
-                  // violar a constraint única, descartando silenciosamente todo o
-                  // resto do lote (0 empresas importadas, só logado). Upsert com
-                  // onConflict mescla a duplicata em vez de derrubar o lote.
-                  // upsertCompanies resolve o indice unico que o banco alvo
-                  // realmente tem. Fixar onConflict aqui quebrava em 42P10 quando
-                  // o schema estava com indice parcial e o lote inteiro era
-                  // descartado (0 empresas importadas, so logado).
-                  const { data: insertedCompanies, error: insError } = await upsertCompanies(
-                    supabase,
-                    batchCompanies,
-                    { hasPlaceId: false },
-                  );
-
-                  if (insError) {
-                    log.error("bulk_company_insert_failed", { error: insError.message });
-                    continue;
-                  }
-
-                  if (insertedCompanies) {
-                    const resultsToInsert = insertedCompanies.map((c, idx) => ({
-                      user_id: userId,
-                      organization_id: workflowOrgId,
-                      job_id: job.id,
-                      company_id: c.id,
-                      raw_data: batchRawData[idx],
-                      processed: false,
-                    }));
-
-                    const { error: resError } = await supabase.from("scrape_results").insert(resultsToInsert);
-                    if (resError) log.error("bulk_results_insert_failed", { error: resError.message });
-                    enrichedCount += insertedCompanies.length;
-                    for (const c of insertedCompanies) touchedCompanyIds.add(c.id as string);
-                  }
-                }
-
-                await supabase
-                  .from("scrape_jobs")
-                  .update({ results_count: enrichedCount })
-                  .eq("id", job.id);
-              } catch (err) {
-                log.error("step_enrich_download_error", { error: (err as Error).message, job_id: job.id });
-              }
-            }
-          }
-
-          if (stepEnrich.data) await updateStep(stepEnrich.data.id, "completed", `Enriquecimento concluído: ${enrichedCount} empresas processadas`, { count: enrichedCount });
-          results.enrich = { companies_imported: enrichedCount, status: "completed" };
-        } catch (err) {
-          log.error("step_enrich_error", { error: (err as Error).message, workflow_id });
-          if (stepEnrich.data) await updateStep(stepEnrich.data.id, "failed", "Falha durante enriquecimento", null, (err as Error).stack);
-          results.enrich = { error: "Falha na etapa de enriquecimento.", code: "step_enrich_error", correlation_id: requestId };
-        }
-      }
-
-      // ===== STEP 3: IPC SCORING =====
-      await supabase.from("workflow_runs").update({ current_step: "ipc_score" }).eq("id", run.id);
-      await markStep("enrich");
-
-      let scoredCount = 0;
-      if (!phaseEnabled(workflow.steps, "ipc_score")) {
-        results.ipc_score = { status: "skipped" };
-      } else {
-
-        const stepIPC = await insertStep("Qualificação IPC", "Calculando pontuação de leads qualificados");
-        try {
-          const { data: ipcConfig } = await supabase
-            .from("ipc_config")
-            .select("*")
-            .eq("is_active", true)
-            .eq("organization_id", workflow.organization_id)
-            .limit(1)
-            .maybeSingle();
-
-          const criter = ipcCriteriaDe(ipcConfig);
-
-          const idsThisRun = Array.from(touchedCompanyIds);
-
-          if (!recalculate && idsThisRun.length === 0) {
-            // Nada foi importado nesta execucao: nao ha o que pontuar. Antes o
-            // motor varria a org inteira e "pontuava" trabalho de outro fluxo.
-            results.ipc_score = { companies_scored: 0, status: "completed", scope: "no_companies_this_run" };
-          } else {
-            let scoreQuery = supabase
-              .from("companies")
-              .select("*")
-              .eq("organization_id", workflowOrgId)
-              .is("deleted_at", null)
-              .limit(IPC_SCORE_BATCH);
-            // `recalculate` (etapa 098) continua valendo a organizacao inteira: e
-            // o pedido explicito de reavaliar tudo. Sem ele, so as empresas deste
-            // run, e nunca as de outra organizacao.
-            if (!recalculate) scoreQuery = scoreQuery.in("id", idsThisRun);
-
-            const { data: unscoredCompanies } = await scoreQuery;
-
-            if (unscoredCompanies) {
-              for (const company of unscoredCompanies) {
-                const score = calculateIPCScore(company, criter);
-
-                await supabase
-                  .from("companies")
-                  .update({ ipc_score: score })
-                  .eq("id", company.id)
-                  .eq("organization_id", workflowOrgId);
-                scoredCount++;
-              }
-            }
-          }
-
-          const { data: unprocessedResults } = await supabase
-            .from("scrape_results")
-            .select("id")
-            .eq("processed", false)
-            .eq("organization_id", workflowOrgId)
-            .limit(500);
-
-          if (unprocessedResults && unprocessedResults.length > 0) {
-            const ids = unprocessedResults.map(r => r.id);
-            await supabase.from("scrape_results").update({ processed: true }).in("id", ids);
-          }
-
-          if (stepIPC.data) await updateStep(stepIPC.data.id, "completed", `Qualificação concluída: ${scoredCount} empresas pontuadas`, { count: scoredCount });
-          results.ipc_score = { companies_scored: scoredCount, status: "completed" };
-        } catch (err) {
-          log.error("step_ipc_score_error", { error: (err as Error).message, workflow_id });
-          if (stepIPC.data) await updateStep(stepIPC.data.id, "failed", "Falha durante pontuação IPC", null, (err as Error).stack);
-          results.ipc_score = { error: "Falha na etapa de pontuação IPC.", code: "step_ipc_score_error", correlation_id: requestId };
-        }
-      }
-
-      // ===== STEP 4: FINALIZE =====
-      const stepFinal = await insertStep("Finalização", "Sincronizando resultados finais");
-      await supabase.from("workflow_runs").update({ current_step: "save" }).eq("id", run.id);
-
-      // O total do run e o que ELE processou, nao a base inteira da organizacao
-      // (etapa 112: `success_rate` mostrava a saude do acervo, nao a do fluxo).
-      const runCompanyIds = Array.from(touchedCompanyIds);
-      const countInRun = async (minScore?: number) => {
-        if (runCompanyIds.length === 0) return 0;
-        let q = supabase
-          .from("companies")
-          .select("id", { count: "exact", head: true })
-          .eq("organization_id", workflowOrgId)
-          .is("deleted_at", null)
-          .in("id", runCompanyIds);
-        if (minScore !== undefined) q = q.gte("ipc_score", minScore);
-        const { count } = await q;
-        return count || 0;
-      };
-
-      const totalQualified = await countInRun(70);
-      const totalProcessed = await countInRun();
-      const successRate = totalProcessed > 0
-        ? Math.round((totalQualified / totalProcessed) * 100)
-        : 0;
-
-      await supabase
-        .from("workflows")
-        .update({ leads_processed: totalProcessed, leads_qualified: totalQualified, success_rate: successRate })
-        .eq("id", workflow_id);
-
-      const summary = { total_companies: totalProcessed, qualified: totalQualified, success_rate: successRate };
-      results.summary = summary;
-
-      if (stepFinal.data) await updateStep(stepFinal.data.id, "completed", "Execução finalizada com sucesso", { total: totalProcessed, qualified: totalQualified });
-
-      await supabase
-        .from("workflow_runs")
-        .update({ status: "completed", current_step: null, results, completed_at: new Date().toISOString() })
-        .eq("id", run.id);
-
-      await markStep("ipc_score");
-      if (runLease) {
-        const { error: finishError } = await supabase.rpc("finish_workflow_run", {
-          _run_id: runLease.runId,
-          _worker_id: runLease.workerId,
-        });
-        if (finishError) log.warn("workflow_run_finish_failed", { error: finishError.message });
-      }
-
-      const duration = Math.round(performance.now() - start);
-      log.info("workflow_run_complete", {
-        workflow_id, run_id: run.id, duration_ms: duration,
-        enriched: enrichedCount, scored: scoredCount, qualified: totalQualified,
-      });
-
-      // Audit Log: Execution completed
-      await supabase.from("audit_logs").insert({
-        action: "workflow_execution_completed",
-        table_name: "workflows",
-        record_id: workflow_id,
-        actor_id: userId,
-        organization_id: workflow.organization_id,
-        metadata: { ...summary, enriched: enrichedCount }
-      });
-
-      // Notification/Alert check
-      const { data: alertConfig } = await supabase
-        .from("automation_alerts")
-        .select("*")
-        .eq("user_id", userId)
-        .eq("event_type", "job_completed")
-        .eq("is_active", true)
-        .maybeSingle();
-
-      if (alertConfig) {
-        log.info("trigger_alert", { type: "job_completed", user_id: userId });
-        // Item 23 (reverificacao 2026-12-05): antes so registrava o log, o
-        // alerta nunca chegava a ninguem. `in_app` grava em `notifications`,
-        // que e a caixa que o usuario ve; `email` fica pendente de provedor.
-        if (alertConfig.delivery_method === "in_app") {
-          const { error: notifyError } = await supabase.from("notifications").insert({
-            user_id: userId,
-            type: "automation",
-            title: "Automacao concluida",
-            message: `A automacao "${workflow.name ?? workflow_id}" terminou: ${totalQualified} lead(s) qualificado(s) de ${results.length} processado(s).`,
-            metadata: {
-              workflow_id,
-              run_id: run.id,
-              organization_id: workflow.organization_id,
-              qualified: totalQualified,
-              total: results.length,
-            },
-          });
-          if (notifyError) log.warn("job_completed_notify_failed", { error: notifyError.message });
-        } else {
-          log.info("alert_channel_sem_transporte", {
-            type: "job_completed", delivery_method: alertConfig.delivery_method,
-          });
-        }
-      }
-
-      return new Response(JSON.stringify({ run_id: run.id, results }), {
+      if (resultado instanceof Response) return resultado;
+      return new Response(JSON.stringify(resultado), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

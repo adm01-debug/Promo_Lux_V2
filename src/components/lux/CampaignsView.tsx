@@ -44,6 +44,16 @@ const defaultSequence: SequenceStep[] = [
 
 const defaultAb: AbConfig = { enabled: false, minSample: 20, metric: "reply" };
 
+/**
+ * O trigger `trg_campaigns_status_transicao` recusa no banco a transicao que
+ * reiniciaria o disparo (etapa 108). A mensagem dele e' tecnica; aqui vira o
+ * texto que o operador entende. Qualquer outro erro passa igual.
+ */
+function mensagemDeTransicao(mensagem: string): string {
+  if (!mensagem.includes("transicao_invalida")) return mensagem;
+  return "Campanha concluida nao volta a ativa. Para disparar de novo, duplique a campanha.";
+}
+
 
 export const CampaignsView = () => {
   const { isDemoMode } = useDemo();
@@ -183,7 +193,7 @@ export const CampaignsView = () => {
         if (!ativacao.allowed) throw new Error(ativacao.reason);
       }
       const { error } = await db.from("campaigns").update({ status: action.next }).eq("id", id);
-      if (error) throw error;
+      if (error) throw new Error(mensagemDeTransicao(error.message));
     },
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });

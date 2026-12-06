@@ -60,6 +60,14 @@ jobs:
         # a maior parte disso) — não vale um job separado.
         run: npm run test:coverage
 
+      - name: Vulnerabilidades conhecidas nas dependencias
+        # Item 62 da reverificacao de 2026-12-05: o `npm audit` nunca rodou em
+        # workflow nenhum. Medido na branch em 2026-12-06: 0 vulnerabilidades
+        # de qualquer severidade, entao o portao nasce verde. `--audit-level=high`
+        # deixa passar ruido de severidade baixa/moderada (que costuma exigir
+        # bump major) e barra o que realmente importa.
+        run: npm audit --audit-level=high
+
       - name: Build
         run: npm run build
 
@@ -120,12 +128,21 @@ jobs:
         # demonstracao. As demais exigem Supabase real (servico, org,
         # credencial de usuario) e um backend vivo; rodar sem isso produz
         # 92 falhas de ambiente que nao dizem nada sobre o codigo.
+        #
+        # Lista medida em 2026-12-06: os 9 specs abaixo rodam so com a URL e a
+        # chave placeholder e passam 30/30 com 4 pulos (os 4 pulos sao os casos
+        # de "requires real credentials"). Os 7 restantes nao entram.
         run: >-
           npx playwright test
           e2e/navigation.spec.ts
           e2e/accessibility.spec.ts
           e2e/monitoring-navigation.spec.ts
           e2e/lusha-smoke.spec.ts
+          e2e/protected-navigation.spec.ts
+          e2e/auth.spec.ts
+          e2e/mobile-screens.spec.ts
+          e2e/companies-crud.spec.ts
+          e2e/invite-accept.spec.ts
           --trace off
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
@@ -201,6 +218,7 @@ jobs:
             | grep -v "demoData" \
             | grep -v "resilience/simulator" \
             | grep -v "vite-env.d.ts" \
+            | grep -v "_shared/log-estruturado.ts" \
             | grep -vE 'console\.log\(JSON\.stringify\(' \
             | grep -vE 'console\.log\(line\);?$' \
             || true)

@@ -78,7 +78,11 @@ export function ChaosEngineeringPanel() {
     },
     onError: (err: Error) => toast({
       title: "Erro ao ligar ou desligar o chaos",
-      description: err.message,
+      // Etapa 019: sem segundo fator na sessao o banco recusa (policy aal2) e a
+      // mensagem crua nao diz ao admin o que fazer.
+      description: /row-level security|violates row-level/i.test(err.message)
+        ? "Sua sessao precisa ter passado pelo segundo fator para alterar esta flag."
+        : err.message,
       variant: "destructive",
     }),
   });

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Loader2, Search, Sparkles, ShieldAlert, CheckCircle2, Mail, Phone, Inbox, Building2, ExternalLink, Copy, Check } from "lucide-react";
+import { Loader2, Search, Sparkles, ShieldAlert, CheckCircle2, Mail, Phone, Inbox, Building2, ExternalLink, Copy, Check, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
@@ -29,6 +29,7 @@ import {
   useOracleSearchDecisors,
   useOracleEnrichContact,
   useOraclePushBitrix,
+  useBitrixPull,
   type PushBitrixResultItem,
 } from "@/hooks/useOracleV2";
 import { computeBitrixReadiness } from "@/hooks/oracleV2Helpers";
@@ -61,6 +62,7 @@ export function OracleV2Panel() {
   const search = useOracleSearchDecisors();
   const enrich = useOracleEnrichContact();
   const pushBitrix = useOraclePushBitrix();
+  const pullBitrix = useBitrixPull();
 
 
   const [companyName, setCompanyName] = useState("");
@@ -164,6 +166,12 @@ export function OracleV2Panel() {
       bitrix_assigned_by_id: Number(bitrixUserId.trim()),
     });
     setPushConfirm(null);
+  };
+
+  // Traz de volta o que a equipe mudou no CRM nos contatos desta busca.
+  const handlePull = () => {
+    if (!bitrixPronto || contacts.length === 0) return;
+    pullBitrix.mutate({ contact_ids: contacts.map((c) => c.id), limite: 50 });
   };
 
 
@@ -297,6 +305,32 @@ export function OracleV2Panel() {
                   {bitrixPronto
                     ? "Envia todos os contatos enriquecidos desta busca ao Bitrix (limite de 50 por lote)."
                     : `Envio bloqueado. ${bitrixMotivoBloqueio ?? ""}`}
+                </TooltipContent>
+              </Tooltip>
+            )}
+            {contacts.length > 0 && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <span tabIndex={bitrixPronto ? -1 : 0}>
+                    <Button
+                      variant="outline"
+                      onClick={handlePull}
+                      disabled={pullBitrix.isPending || !bitrixPronto}
+                      aria-busy={pullBitrix.isPending}
+                    >
+                      {pullBitrix.isPending ? (
+                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      ) : (
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                      )}
+                      Conferir no Bitrix
+                    </Button>
+                  </span>
+                </TooltipTrigger>
+                <TooltipContent side="top" className="max-w-xs text-xs">
+                  {bitrixPronto
+                    ? "Traz do CRM o que a equipe mudou (estágio do card e nome). Não altera e-mail, telefone, cargo nem departamento — esses vêm do enriquecimento."
+                    : `Conferência bloqueada. ${bitrixMotivoBloqueio ?? ""}`}
                 </TooltipContent>
               </Tooltip>
             )}
@@ -557,10 +591,13 @@ function ContactRow({
           </p>
         </div>
         <div className="flex items-center gap-3 text-xs">
+          {!contact.email && (
+            <EmailVerifyBadge email="" contactId={contact.id} podePermutar className="ml-1" />
+          )}
           {contact.email && (
             <span className="flex items-center gap-1 text-foreground">
               <Mail className="h-3 w-3" /> {contact.email}
-              <EmailVerifyBadge email={contact.email} className="ml-1" />
+              <EmailVerifyBadge email={contact.email} contactId={contact.id} className="ml-1" />
             </span>
           )}
           {contact.phone_formatted && (

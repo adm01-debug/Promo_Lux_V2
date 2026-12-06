@@ -646,7 +646,22 @@ def get_grants(conn):
                     WHEN 'T' THEN 'types' WHEN 'n' THEN 'schemas' END AS object_type,
                d.defaclacl::text[] AS acl
         FROM pg_default_acl d LEFT JOIN pg_namespace n ON n.oid = d.defaclnamespace ORDER BY 1, 2, 3""")
-    return {"tables": tables, "columns": columns, "sequences": sequences, "default_privileges": defaults}
+    # Funcoes: a ACL mora em pg_proc.proacl, que nenhuma das consultas acima le.
+    # Sem isso um EXECUTE para `anon` (visitante sem login) fica invisivel no
+    # retrato, e foi assim que 4 funcoes abertas passaram despercebidas.
+    functions = q(conn, f"""
+        SELECT n.nspname AS schema, p.proname AS function_name,
+               pg_get_function_identity_arguments(p.oid) AS arguments,
+               a.grantee::regrole::text AS grantee,
+               string_agg(a.privilege_type, ', ' ORDER BY a.privilege_type) AS privileges
+        FROM pg_proc p
+        JOIN pg_namespace n ON n.oid = p.pronamespace
+        CROSS JOIN LATERAL aclexplode(p.proacl) a
+        WHERE {excluded_sql('n.nspname')} AND a.grantee <> 0
+          AND a.grantee::regrole::text NOT IN ({sys_roles})
+        GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4""")
+    return {"tables": tables, "columns": columns, "sequences": sequences,
+            "functions": functions, "default_privileges": defaults}
 
 
 @section("roles")
@@ -1211,6 +1226,8 @@ def fingerprints(snap: dict[str, Any]) -> dict[str, dict[str, str]]:
     add("extensions", db.get("extensions"), lambda r: r["name"])
     g = db.get("grants") or {}
     add("grants", g.get("tables"), lambda r: f"{r['schema']}.{r['table']}:{r['grantee']}")
+    add("grants de funcoes", g.get("functions"),
+        lambda r: f"{r['schema']}.{r['function_name']}({r['arguments']}):{r['grantee']}")
     add("roles", db.get("roles"), lambda r: r["name"])
     add("cron jobs", (db.get("cron") or {}).get("jobs"), lambda r: f"{r['jobid']}:{r.get('jobname') or ''}")
     add("queues (pgmq)", (db.get("queues") or {}).get("queues"), lambda r: r["queue_name"])
@@ -1473,6 +1490,10 @@ def render_simple(db: dict, api_: dict, caller_sources: dict[str, str] | None = 
           md_table(["coluna", "role", "privilégios"], [[f"{x['schema']}.{x['table']}.{x['column']}", x["grantee"], x["privileges"]] for x in g.get("columns") or []]),
           "\n## Sequences (roles da API)\n",
           md_table(["sequence", "role", "privilégios"], [[f"{x['schema']}.{x['sequence']}", x["grantee"], x["privileges"]] for x in g.get("sequences") or []]),
+          "\n## Funcoes (EXECUTE)\n",
+          md_table(["funcao", "role", "privilegios"],
+                   [[f"{x['schema']}.{x['function_name']}({x['arguments']})", x["grantee"], x["privileges"]]
+                    for x in g.get("functions") or []]),
           "\n## Default privileges (aplicam-se a objetos NOVOS)\n",
           md_table(["schema", "owner", "tipo", "ACL"], [[x["schema"], x["owner_role"], x["object_type"], x["acl"]] for x in g.get("default_privileges") or []])]
     write(OUT / "grants.md", "\n".join(md))

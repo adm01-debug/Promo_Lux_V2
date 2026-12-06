@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diasDeAtraso } from "../dsar";
+import { diasDeAtraso, listaDeTexto } from "../dsar";
 
 /**
  * Etapa 142 (achado G33-2): `list_dsar_requests` corta `days_remaining` em
@@ -25,5 +25,28 @@ describe("diasDeAtraso (etapa 142)", () => {
 
   it("data invalida nao derruba a tela", () => {
     expect(diasDeAtraso("nao e data", AGORA)).toBe(0);
+  });
+});
+
+/**
+ * Item 49: o painel deixou de mandar só e-mail. Instagram e raspagem web só
+ * entram no relatório pelo vínculo informado aqui, e um campo em branco precisa
+ * virar `undefined` (não filtrar) -- nunca `[]` (filtrar por nada).
+ */
+describe("listaDeTexto", () => {
+  it("devolve undefined para campo em branco", () => {
+    expect(listaDeTexto("")).toBeUndefined();
+    expect(listaDeTexto("   ")).toBeUndefined();
+    expect(listaDeTexto(", ; \n")).toBeUndefined();
+  });
+
+  it("quebra por vírgula, ponto e vírgula e linha", () => {
+    expect(listaDeTexto("@a, @b;@c\n@d")).toEqual(["@a", "@b", "@c", "@d"]);
+  });
+
+  it("mantém a URL inteira sem cortar o ponto e a barra", () => {
+    expect(listaDeTexto("https://exemplo.com.br/perfil")).toEqual([
+      "https://exemplo.com.br/perfil",
+    ]);
   });
 });

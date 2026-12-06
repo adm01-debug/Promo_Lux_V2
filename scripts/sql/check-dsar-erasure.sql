@@ -94,7 +94,7 @@ SELECT set_config('request.jwt.claims', '{"sub":"a0000000-0000-4000-8000-0000000
 DO $$
 BEGIN
   PERFORM public.erase_subject_data(
-    'b0000000-0000-4000-8000-000000000001', 'qa-dsar-titular@exemplo.com', NULL, 'viewer tentando'
+    'b0000000-0000-4000-8000-000000000001', 'qa-dsar-titular@exemplo.com', NULL::uuid, 'viewer tentando'
   );
   RAISE EXCEPTION 'viewer conseguiu apagar dados de titular';
 EXCEPTION WHEN insufficient_privilege THEN
@@ -108,7 +108,7 @@ SELECT set_config('request.jwt.claims', '', true);
 DO $$
 BEGIN
   PERFORM public.erase_subject_data(
-    'b0000000-0000-4000-8000-000000000001', 'qa-dsar-titular@exemplo.com', NULL, 'anonimo tentando'
+    'b0000000-0000-4000-8000-000000000001', 'qa-dsar-titular@exemplo.com', NULL::uuid, 'anonimo tentando'
   );
   RAISE EXCEPTION 'anonimo conseguiu apagar dados de titular';
 EXCEPTION WHEN invalid_authorization_specification THEN

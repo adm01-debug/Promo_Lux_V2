@@ -2,6 +2,13 @@
 
 Este diagrama representa a arquitetura de dados multi-tenant do LUX IA.
 
+> **Corrigido em 2026-12-07 contra produção.** O diagrama citava colunas que não existem:
+> `profiles.organization_id`, `profiles.email`, `organizations.plan`, `organizations.settings` e
+> `deals.stage`. Medido no banco: o vínculo do usuário com a organização é
+> `organization_members` (não `profiles`), `deals` aponta para o estágio por `stage_id`, e
+> `organizations` guarda `slug`/`owner_id`/`ip_allowlist_enabled`. O diagrama mostra um recorte
+> didático — o schema real tem 127 tabelas em `public`.
+
 ```mermaid
 erDiagram
     ORGANIZATIONS ||--o{ PROFILES : "possui"
@@ -24,16 +31,18 @@ erDiagram
     ORGANIZATIONS {
         uuid id PK
         string name
-        string plan
-        jsonb settings
+        string slug
+        uuid owner_id FK
+        boolean ip_allowlist_enabled
         timestamp created_at
     }
     
     PROFILES {
         uuid id PK
-        uuid organization_id FK
         string full_name
-        string email
+        string avatar_url
+        boolean onboarding_completed
+        timestamp created_at
     }
     
     COMPANIES {
@@ -58,7 +67,7 @@ erDiagram
         uuid id PK
         uuid organization_id FK
         uuid company_id FK
-        string stage
+        uuid stage_id FK
         numeric value
         int version
     }

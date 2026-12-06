@@ -22,6 +22,14 @@ max_rows = 5000
 [functions.oracle-push-bitrix]
 verify_jwt = true
 
+# verify_jwt = false: a funcao aceita duas origens e o gateway nao sabe qual
+# delas esta chamando. Com usuario, o proprio codigo exige Bearer e limita a
+# query as organizacoes dele. Com cron, exige credencial de servico
+# (`isCronAuthorized`, o mesmo gate do `purge-soft-deleted`). Sem nenhum dos
+# dois: 401.
+[functions.bitrix-pull]
+verify_jwt = false
+
 [functions.cnpj-enrich-worker]
 verify_jwt = true
 
@@ -42,6 +50,7 @@ verify_jwt = false
 # Sem esta secao, o deploy aplica o default verify_jwt = true e o gateway
 # responde 401 antes do codigo rodar.
 #   track-open / track-click - pixel e redirect de email (verifyTrackingParams)
+#   email-unsubscribe        - descadastro clicado de dentro do e-mail
 #   public-api               - API de clientes, header X-API-Key
 #   email-oauth-callback     - retorno do provedor OAuth
 #   mcp                      - OAuth proprio do @lovable.dev/mcp-js
@@ -49,6 +58,12 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.track-click]
+verify_jwt = false
+
+# Descadastro (item 33): o destinatario clica no e-mail, sem sessao nenhuma.
+# Autentica pela assinatura HMAC do link (`verifyUnsubscribe`); o gateway nao
+# pode exigir JWT antes disso.
+[functions.email-unsubscribe]
 verify_jwt = false
 
 [functions.public-api]
@@ -83,6 +98,20 @@ verify_jwt = false
 # hubspot-sync - invocado por cron (CRON_SERVICE_KEY) ou por admin logado.
 # O gate esta no codigo (isCronAuthorized + checagem de role admin).
 [functions.hubspot-sync]
+verify_jwt = false
+
+# salesforce-sync e pipedrive-sync - mesmo modelo do hubspot-sync: cron
+# (CRON_SERVICE_KEY) ou admin logado, com o gate no codigo.
+[functions.salesforce-sync]
+verify_jwt = false
+
+[functions.pipedrive-sync]
+verify_jwt = false
+
+# sync-espelho - mesma familia: cron (CRON_SERVICE_KEY) ou admin logado. Copia
+# Singu_V2 (fornecedor, transportadora, contato) e DP_V3 (colaborador) para as
+# tabelas mirror_*. A origem e a fonte unica; ver docs/estado/06-fontes-de-entidades.md.
+[functions.sync-espelho]
 verify_jwt = false
 
 # ---------------------------------------------------------------------------
@@ -242,6 +271,12 @@ verify_jwt = true
 
 [functions.web-scrape-enqueue]
 verify_jwt = true
+
+# Duas origens: usuario (JWT validado dentro da funcao) e cron da raspagem
+# agendada (chave de servico, sem usuario). verify_jwt = false so porque o
+# cron nao tem JWT de usuario; a funcao mesma exige um dos dois.
+[functions.web-scrape-discover]
+verify_jwt = false
 
 [functions.web-scrape-extract]
 verify_jwt = true

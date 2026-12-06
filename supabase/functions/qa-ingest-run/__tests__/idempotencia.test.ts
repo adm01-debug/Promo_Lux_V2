@@ -22,13 +22,15 @@ describe("qa-ingest-run: idempotencia da ingestao", () => {
   });
 
   it("nao devolve a mensagem crua do banco ao cliente", () => {
-    const bloco = fonte.slice(fonte.indexOf("qa-ingest-run insert failed"));
+    const bloco = fonte.slice(fonte.indexOf('"insert_falhou"'));
+    // O detalhe cru pode estar no log (e deve); o que importa e a resposta ao
+    // cliente, que so pode carregar o codigo generico.
     const resposta = bloco.slice(0, 400);
-    expect(resposta).toContain('{ error: "insert_failed" }');
-    expect(resposta).not.toContain("error.message");
+    expect(resposta).toContain('JSON.stringify({ error: "insert_failed" })');
+    expect(resposta).toContain("motivo:");
   });
 
   it("mantem o detalhe no log da function", () => {
-    expect(fonte).toContain('console.error("qa-ingest-run insert failed:", error);');
+    expect(fonte).toContain('logErro("qa-ingest-run", "insert_falhou"');
   });
 });

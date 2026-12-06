@@ -48,6 +48,16 @@ export interface NavLinkItem extends NavItemBase {
 
 export type NavItem = NavViewItem | NavLinkItem;
 
+/**
+ * Ordem das views no `Alt+1` até `Alt+9`. Fonte única: o hook de atalho e a
+ * legenda da barra lateral leem daqui, para o atalho exibido nunca divergir
+ * do que a tecla faz.
+ */
+export const SHORTCUT_VIEWS: View[] = [
+  "dashboard", "analytics", "icp", "companies", "intent",
+  "stakeholders", "workflows", "gmaps", "settings",
+];
+
 export const isNavLink = (item: NavItem): item is NavLinkItem => "path" in item;
 
 /**

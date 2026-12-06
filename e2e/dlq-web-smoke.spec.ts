@@ -60,14 +60,26 @@ test.describe("DLQ web — smoke", () => {
       .maybeSingle();
     expect(snap, "snapshot da DLQ web não capturado").not.toBeNull();
 
-    // 4) Replay — reenfileira e marca replayed_at. A função devolve
-    // jsonb { replayed_count, dlq_ids }; a assinatura antiga (que aceitava
-    // qualquer membro) foi removida na migration 20261205160000.
-    const { data: replayed } = await supa.rpc("replay_web_dead_letter_batch", {
-      p_organization_id: ORG,
-      p_limit: 10,
+    // 4) Replay — reenfileira e marca replayed_at. A função devolve integer.
+    //    Assinatura conferida em producao:
+    //      replay_web_dead_letter_batch(_organization_id uuid, _limit integer)
+    //    Ela exige auth.uid() (participação na organização), então o cliente
+    //    service_role acima não serve: autentica um usuário de teste e usa o
+    //    JWT dele. Sem E2E_TEST_EMAIL/E2E_TEST_PASSWORD o passo é pulado.
+    const email = process.env.E2E_TEST_EMAIL ?? "";
+    const password = process.env.E2E_TEST_PASSWORD ?? "";
+    test.skip(!email || !password, "replay exige E2E_TEST_EMAIL/E2E_TEST_PASSWORD (auth.uid)");
+    const userClient = createClient(URL, process.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? process.env.VITE_SUPABASE_ANON_KEY ?? "", {
+      auth: { persistSession: false },
     });
-    expect(Number((replayed as { replayed_count?: number } | null)?.replayed_count ?? 0)).toBeGreaterThanOrEqual(1);
+    const { error: signErr } = await userClient.auth.signInWithPassword({ email, password });
+    expect(signErr, signErr?.message).toBeNull();
+    const { data: replayed, error: replayErr } = await userClient.rpc("replay_web_dead_letter_batch", {
+      _organization_id: ORG,
+      _limit: 10,
+    });
+    expect(replayErr, replayErr?.message).toBeNull();
+    expect(Number(replayed ?? 0)).toBeGreaterThanOrEqual(1);
 
     const { data: dlqAfter } = await supa
       .from("web_scrape_dead_letter")

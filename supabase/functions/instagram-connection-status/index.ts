@@ -1,7 +1,7 @@
 // Diagnóstico das credenciais dos motores de Instagram (HikerAPI / Bright Data / Apify).
 // Retorna presença de secrets e testa conectividade real quando possível.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 
 interface ProviderStatus {
@@ -104,7 +104,7 @@ async function checkApify(): Promise<ProviderStatus> {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   // Expõe quais providers têm credencial configurada, latência e códigos HTTP
   // dos testes de conectividade. Isso é estado de infra, não dado público:
@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
     if (!authHeader?.startsWith("Bearer ")) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
         status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
     const anonClient = createClient(
@@ -126,7 +126,7 @@ Deno.serve(async (req) => {
     if (!user) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
         status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsPara(req), "Content-Type": "application/json" },
       });
     }
   }
@@ -145,12 +145,12 @@ Deno.serve(async (req) => {
         primary_provider: primary,
         providers,
       }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      { headers: { ...corsPara(req), "Content-Type": "application/json" } },
     );
   } catch (e) {
     return new Response(
       JSON.stringify({ error: (e as Error).message }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      { status: 500, headers: { ...corsPara(req), "Content-Type": "application/json" } },
     );
   }
 });

@@ -56,7 +56,8 @@ hook, bun.
 - typecheck: `npx tsc --noEmit -p tsconfig.app.json`; lint dos arquivos tocados: `npx eslint <arquivos>`;
 - E2E: `npm run test:e2e` (Playwright; o `webServer` sobe `npm run dev` na **porta 8080** — `baseURL` e
   `vite.config.ts` precisam continuar batendo, senão todo `page.goto` falha);
-- cobertura: `npm run test:coverage` (limiar 70% em linhas/funções/branches/statements);
+- cobertura: `npm run test:coverage`. O limiar **não é 70%**: é uma catraca no piso medido —
+  `lines 58, statements 55, functions 45, branches 45` em `vitest.config.ts`. Sobe só de propósito
 - banco local: `npm run db:start`, `npm run db:reset`, `npm run db:lint`, `npm run db:plan` (dry-run),
   `npm run db:status`;
 - guards de banco: `npm run test:grants`, `npm run test:audit-triggers`,

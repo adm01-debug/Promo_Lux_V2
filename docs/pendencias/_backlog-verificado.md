@@ -120,3 +120,10 @@ pela metade. Duas opcoes, ambas exigem decisao:
 
 Melhoria opcional que continua aberta (nao e gap): o engine respeita **quais** fases rodam,
 nao a ordem livre dos steps nem `config` por step — a opcao 2 completa (registry de handlers).
+
+Atualizacao (2026-12-07): o registry de handlers **ja existe** —
+`_shared/workflow-steps.ts` cobre os 7 tipos (`email`, `wait`, `condition`, `notify`,
+`webhook`, `tag`, `filter`), `executarPassosDeAcao` roda os passos **na ordem do editor**
+(`passosDeAcao` nao reordena, so descarta o que nao tem `type` e corta em `MAX_PASSOS`=50)
+e e chamado em `execucao.ts:976` com executor real (`execucao.ts:825`).
+O item fica fechado; o que resta e apenas o import orfao em `index.ts:7`, removido.

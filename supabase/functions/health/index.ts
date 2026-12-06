@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -136,7 +137,7 @@ serve(async (req) => {
       metadata: results.checks
     });
   } catch (err) {
-    console.error("Failed to log health check:", err);
+    logErro("health", "falha ao registrar health check", { error: err instanceof Error ? err.message : String(err) }, req);
   }
 
   return new Response(JSON.stringify(results), {

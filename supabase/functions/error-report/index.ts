@@ -1,5 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { getClientIp } from "../_shared/request-ip.ts";
+import { corsPara } from "../_shared/cors.ts";
 
 /**
  * error-report — coletor de erro do navegador (etapa 291).
@@ -17,12 +19,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
  *   3. `fingerprint` calculada aqui, para agrupar o mesmo erro repetido.
  */
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
 const MAX_BODY = 8 * 1024;
 const MAX_MESSAGE = 1000;
 const MAX_STACK = 4000;
@@ -34,7 +30,7 @@ const MAX_PER_IP = 30;
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...CORS, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
   });
 }
 
@@ -53,7 +49,7 @@ async function fingerprintar(origem: string, message: string): Promise<string> {
 }
 
 serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   try {
@@ -75,7 +71,7 @@ serve(async (req) => {
       ? origemBruta
       : "error";
 
-    const callerIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const callerIp = getClientIp(req) ?? "unknown";
     const supabaseAdmin = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
@@ -126,7 +122,7 @@ serve(async (req) => {
     if (error) throw error;
 
     // 204: nada para o cliente fazer com a resposta.
-    return new Response(null, { status: 204, headers: CORS });
+    return new Response(null, { status: 204, headers: corsPara(req) });
   } catch (err) {
     return json({ error: (err as Error).message }, 500);
   }

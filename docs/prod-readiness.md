@@ -99,7 +99,7 @@ Sondagem em produção (project `pttzwlbidamibjssqiqb`):
 
 ### 3.4 Integrações
 
-- **Lovable** deploy em produção (HTTP 200) ✅ · **Vercel** não é produção (diagnóstico fechado na sessão anterior: ruído de token 403, sem impacto) ✅
+- **Produção = Vercel** (`promo-lux-v2.vercel.app`, HTTP 200) ✅ · **Lovable abandonado**: `lux-ai-company-finder.lovable.app` ainda responde 200, mas serve bundle de 01-ago (não é a versão do sistema) — ver `docs/agentes/lovable-deploy.md`
 - **Supabase** auth + REST + edge functions (probes acima) ✅
 - **Google Maps / gmaps** via proxy edge (`gmaps.atomicabr.com.br`) — dependência externa, health reporta unhealthy (não é erro do código LUX) ⚠️
 - **Lusha / Apify / Oracle / Instagram / Web scrape / email (oauth)** — status health em `supabase/functions/*-health` e alerts; cada worker tem fila + DLQ + alertas de anomaly (circuit-breaker, dlq-alerts, reaper, sla)

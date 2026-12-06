@@ -257,7 +257,7 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 | 18 | API REST pública | ✅ | `public-api` function + `api_keys` |
 | 19 | Webhooks de saída | ✅ | `webhooks`, `webhook_deliveries`, `webhook-dispatcher`, `WebhooksPanel` |
 | 20 | Zapier/Make app | ✅ | `GET /events` em `public-api` (polling trigger) + endpoints de CRUD existentes (action) |
-| 21 | HubSpot/Salesforce sync | 🟡 | `hubspot-sync` (empresas one-way, cron+manual) + `org_integrations` + `HubSpotPanel`; Salesforce bidirecional pendente |
+| 21 | HubSpot/Salesforce sync | 🟡 | `hubspot-sync`, `salesforce-sync` e `pipedrive-sync` (empresas one-way) + `org_integrations` + `CrmPanel`; falta o caminho de volta (CRM → LUX) |
 | 22 | Slack notifications | ✅ | `webhook-dispatcher` + `WebhooksPanel` — URL do Slack configurável como webhook genérico || 23 | Chrome Extension | ❌ | ausente |
 | 24 | Mobile native app | ✅ | PWA completo: `manifest.json` (standalone, shortcuts, maskable icon), `sw.js` (cache-first + network-first + offline fallback), `offline.html` |
 | 25 | Email enrichment | ✅ | `cnpj-enrich*`, `lusha-reveal`, `oracle-enrich-contact` |
@@ -294,13 +294,15 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 > #28 (lead-score-ai com Gemini), #29 (conversation-intel), #43 (a11y WCAG AA), #5 (SCIM 2.0)
 > e #21 (HubSpot sync one-way de empresas).
 
-Ausentes de verdade (4): `saml_sso` (4), `cold_call_dialer` (17), `chrome_extension` (23) e
-`salesforce_bidirecional` (parte de #21). Os três primeiros dependem de decisão de custo/produto
-e **não** de engenharia.
-Ausentes de verdade (5): `saml_sso` (4), `scim` (5), `cold_call_dialer` (17),
-`hubspot_salesforce` (21) e `chrome_extension` (23). Os que dependem de decisão de
-custo/produto e **não** de engenharia: SAML/SCIM, dialer, Chrome Extension (app separado).
-`hubspot_salesforce` é implementável — CRM sync é tratado na entrega de SCIM/HubSpot.
+Ausentes de verdade (3): `saml_sso` (4), `cold_call_dialer` (17) e `chrome_extension` (23).
+Os três dependem de decisão de custo/produto e **não** de engenharia.
+
+Medido em 2026-12-07 (antes este bloco dizia "5" em contagem que contradizia o "4" acima):
+`scim` (5) **existe** — edge `scim` com 7 rotas (ServiceProviderConfig + Users CRUD),
+`generate_scim_token`/`verify_scim_token` em produção e `ScimPanel` montado em
+`SettingsView.tsx:403`. `hubspot_sync` (21) existe como `hubspot-sync` (empresas, one-way),
+deliberadamente sem deals. O que falta de #21 é só `salesforce_bidirecional`, que segue
+**implementável** (código), não bloqueado por produto.
 
 Parciais restantes (1): #43 a11y — 44 de 50 critérios WCAG AA cobertos.
 ---
@@ -424,7 +426,7 @@ Parciais restantes (1): #43 a11y — 44 de 50 critérios WCAG AA cobertos.
 | Engagement | ✅ `campaign-dispatch` envia via Gmail/Outlook + `email-poll-replies` rastreia respostas via `record_campaign_reply` RPC | ✅ Email/LinkedIn real |
 | CRM | ✅ `deals` + `deal_tasks` + Kanban + timeline activities + conversation intel | ✅ Kanban + activities |
 | CRM | ✅ `deals` + `deal_stages` + Kanban + activities timeline | ✅ Kanban + activities |
-| Integrações | ❌ Nenhuma | ✅ API + webhooks + nativas |
+| Integrações | 🟡 `public-api` (REST com API key), webhooks de saída, `hubspot-sync`, `salesforce-sync`, `pipedrive-sync` e `oracle-push-bitrix` | ✅ API + webhooks + nativas e bidirecional |
 | Compliance | ❌ Nenhuma cert | ✅ SOC 2 + LGPD + GDPR |
 | IA | ✅ ML scoring (Gemini) + writer + conversation intel + technographics | ✅ ML scoring + writer + intel |
 | **Cobertura enterprise** | **~40%** | **~90%** |

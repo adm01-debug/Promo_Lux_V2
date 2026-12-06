@@ -21,12 +21,8 @@
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
+import { corsPara } from "../_shared/cors.ts";
 
 interface EmailAccount {
   id: string;
@@ -58,10 +54,10 @@ interface ScheduledReport {
 
 const MAX_RECIPIENTS = 20;
 
-function json(body: unknown, status = 200): Response {
+function json(req: Request, body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }
 
@@ -385,6 +381,16 @@ async function processReport(
     return { id: r.id, status: "skipped", detail: "Nenhum destinatario valido" };
   }
 
+  // Item 54: o dono do relatorio pode ter desligado o aviso em Configuracoes.
+  // Sem esta checagem a tela prometia um controle que o envio ignorava.
+  const tipoDoRelatorio = r.frequency === "weekly" ? "weekly_report" : "email";
+  const autorizados = await filtrarPorPreferencia(admin, [r.user_id], tipoDoRelatorio, (erro) =>
+    console.warn("preferencia_do_relatorio_indisponivel", erro.message),
+  );
+  if (autorizados.length === 0) {
+    return { id: r.id, status: "skipped", detail: "Preferencia de notificacao desligada pelo dono" };
+  }
+
   // Reserva o periodo antes de enviar: o unique index impede dupla reserva.
   const { error: reserveErr } = await admin.from("scheduled_report_runs").insert({
     report_id: r.id,
@@ -443,7 +449,7 @@ const SELECT_REPORT =
   "id,user_id,organization_id,name,metric,frequency,day_of_week,day_of_month,hour_utc,recipients,filters,last_sent_at";
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
 
@@ -454,12 +460,12 @@ Deno.serve(async (req) => {
   let authedUserId: string | null = null;
   if (!isCron) {
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader?.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401);
+    if (!authHeader?.startsWith("Bearer ")) return json(req, { error: "unauthorized" }, 401);
     const anonClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: { user } } = await anonClient.auth.getUser();
-    if (!user) return json({ error: "unauthorized" }, 401);
+    if (!user) return json(req, { error: "unauthorized" }, 401);
     authedUserId = user.id;
   }
 
@@ -482,7 +488,7 @@ Deno.serve(async (req) => {
     // agendamento e conferido aqui. Sem `report_id` o usuario nao dispara nada
     // em lote — isso e trabalho do cron.
     if (authedUserId) {
-      if (!reportId) return json({ error: "report_id_obrigatorio" }, 400);
+      if (!reportId) return json(req, { error: "report_id_obrigatorio" }, 400);
       const { data: alvo, error: alvoErr } = await admin
         .from("scheduled_reports")
         .select(SELECT_REPORT)
@@ -490,14 +496,14 @@ Deno.serve(async (req) => {
         .is("deleted_at", null)
         .maybeSingle();
       if (alvoErr) throw new Error(`leitura do agendamento: ${alvoErr.message}`);
-      if (!alvo) return json({ error: "report_not_found" }, 404);
-      if ((alvo as ScheduledReport).user_id !== authedUserId) return json({ error: "forbidden" }, 403);
+      if (!alvo) return json(req, { error: "report_not_found" }, 404);
+      if ((alvo as ScheduledReport).user_id !== authedUserId) return json(req, { error: "forbidden" }, 403);
 
       // Manual ignora `isDue` de proposito (o dono pediu agora), mas a reserva
       // por periodo continua valendo: o segundo clique no mesmo periodo volta
       // como `skipped`, sem segundo e-mail.
       const resultado = await processReport(admin, alvo as ScheduledReport, now);
-      return json({ ok: true, manual: true, report_id: resultado.id, status: resultado.status, detail: resultado.detail ?? null });
+      return json(req, { ok: true, manual: true, report_id: resultado.id, status: resultado.status, detail: resultado.detail ?? null });
     }
 
     const { data: reports, error } = await admin
@@ -519,7 +525,7 @@ Deno.serve(async (req) => {
       }
     }
 
-    return json({
+    return json(req, {
       ok: true,
       checked: (reports ?? []).length,
       due: due.length,
@@ -529,6 +535,6 @@ Deno.serve(async (req) => {
       results,
     });
   } catch (e) {
-    return json({ error: e instanceof Error ? e.message : String(e) }, 500);
+    return json(req, { error: e instanceof Error ? e.message : String(e) }, 500);
   }
 });
