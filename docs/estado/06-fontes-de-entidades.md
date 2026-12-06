@@ -4,12 +4,17 @@ O LUX não é dono de nenhuma destas entidades. Cada uma mora em **um** sistema 
 o LUX lê de lá. Não criar tabela equivalente aqui, não duplicar cadastro e não
 escrever no banco de origem sem decisão explícita do dono.
 
+**Modelo:** sincronização entre sistemas — a origem manda, o LUX espelha por
+rotina (detalhe na seção "Modelo de sincronização", abaixo). Evita duas verdades
+sobre o mesmo fornecedor.
+
 | Entidade                                     | Sistema dono            | Projeto Supabase       | Repositório                           |
 | -------------------------------------------- | ----------------------- | ---------------------- | ------------------------------------- |
 | Clientes — empresas e contatos               | Singu_V2                | `pgxfvjmuubtbowutlide` | `adm01-debug/Singu_V2`                |
 | Fornecedores — empresas e contatos           | Singu_V2                | `pgxfvjmuubtbowutlide` | `adm01-debug/Singu_V2`                |
 | Transportadoras — empresas e contatos        | Singu_V2                | `pgxfvjmuubtbowutlide` | `adm01-debug/Singu_V2`                |
 | Colaboradores da Promo Brindes e seus cargos | Departamento Pessoal V3 | `frjbfeamybqsejlvmqbl` | `adm01-debug/Departamento_Pessoal_V3` |
+| Produtos e como podem ser personalizados     | Promo_Gifts_V4          | `doufsxqlfjyuvxuezpln` | `adm01-debug/Promo_Gifts_V4`          |
 
 Estado medido: `grep -rniE "\bsingu_v?[0-9]*\b|pgxfvjmuubtbowutlide|frjbfeamybqsejlvmqbl" src/ supabase/`
 → **zero** referências no código. Hoje os dois sistemas e o LUX são ilhas: o LUX
@@ -81,6 +86,82 @@ Pontos de atenção:
 
 ---
 
+## Promo_Gifts_V4 — produtos e personalização
+
+O LUX **não tem nenhuma tabela de produto**: medido em produção, não existe
+`products`, `produtos`, `catalogo*` nem `brinde*` no schema. E o `docs/` nunca
+tratou catálogo — toda ocorrência de "produto" ali é "produto de software"
+(decisão de produto, produto quebrado). Ou seja: o catálogo não é trabalho
+perdido de outro agente, é uma entidade que simplesmente não mora no LUX.
+
+Onde mora (medido por REST em 2026-12-07):
+
+```
+public.products                      -- o item
+public.product_variants              -- variações (cor, tamanho)
+public.product_groups / _members     -- agrupamento de itens equivalentes
+public.product_components / _locations  -- composição e local de gravação
+public.product_group_location_techniques, product_component_location_techniques
+                                     -- qual técnica cabe em qual local
+public.techniques                    -- a técnica de personalização
+public.personalization_simulations   -- simulação de personalização
+public.collections, collection_products, product_seo, product_images, …
+```
+
+Pontos de atenção:
+
+1. **"Técnica" é o conceito central da personalização.** Um produto não "tem
+   estampa": ele tem componentes, cada componente tem locais, e cada local
+   aceita certas técnicas. Modelar isso como um campo de texto no LUX perde
+   toda a lógica de preço e viabilidade.
+2. **`products` não está aberto para leitura anônima** (a REST responde
+   `42501 permission denied` para a chave publicável). Não é falha: catálogo com
+   preço de fornecedor não é dado público. A leitura exige papel autorizado ou
+   chave secreta no servidor — nunca no front.
+3. **Não copiar preço para dentro do LUX.** Preço tem tabela de histórico e de
+   frescor no Gifts; uma cópia no LUX envelhece em silêncio e cria a segunda
+   verdade que o sync existe para evitar. Espelhar identidade e atributos;
+   preço continua consultado na origem.
+
+## Modelo de sincronização — decisão do dono em 2026-12-07
+
+A origem é **a fonte única**; o LUX é **espelho**. Não é leitura sob demanda
+(o LUX chamando o Singu a cada tela): é uma rotina que copia a origem para o
+LUX e depois o LUX lê só a própria cópia.
+
+```
+Singu_V2 / DP_V3  ──(rotina de sync)──▶  LUX (cópia local)  ──▶  telas e edges
+     ▲ fonte única                            espelho                consumidor
+     │
+     └── nunca recebe escrita do LUX
+```
+
+Por que espelho e não leitura direta:
+
+1. **Duas verdades sobre o mesmo fornecedor é o defeito a evitar.** Se o LUX
+   editasse o cadastro local e o Singu o seu, o mesmo fornecedor teria dois
+   preços, dois telefones, dois homologadores. Com espelho, só a origem decide —
+   o LUX nunca escreve na origem nem aceita edição de cadastro na cópia.
+2. **A tela não depende de dois bancos no ar.** Uma queda do Singu não derruba
+   a lista de fornecedores no LUX; ela fica congelada no último sync.
+3. **Toda sincronização é auditável.** Cada execução deixa marca de "quando
+   sincronizou", e um atraso é visível — sem isso, a resposta errada de hoje é
+   indistinguível da correta de ontem.
+
+Regras que o espelho obedece:
+
+- **A cópia é somente-leitura para o usuário.** Nenhum formulário do LUX edita
+  empresa, contato ou colaborador espelhado; a tela mostra a origem e o horário
+  do último sync. Editar cadastro continua sendo tarefa do sistema dono.
+- **A cópia carrega a origem e a versão.** Toda linha espelhada guarda o id na
+  origem, o `updated_at` de origem e o horário em que foi copiada. Sem isso não
+  há como saber se a cópia está velha nem reconciliar exclusão.
+- **Exclusão na origem não é exclusão cega no espelho.** Marca-se como removido
+  na origem e o espelho reflete o estado — em vez de apagar a linha e derrubar
+  o histórico de negócio que apontava para ela.
+- **Sync não apaga o que a origem não devolveu por falha.** Se a rotina falhar
+  no meio, a última sincronização válida permanece; nunca "zerar e repovoar".
+
 ## O que falta para virar integração de verdade
 
 Nada disso está implementado hoje. Em ordem de valor:
@@ -88,8 +169,26 @@ Nada disso está implementado hoje. Em ordem de valor:
 1. **Credencial de leitura.** O LUX precisa de um usuário de leitura nos dois
    projetos. É decisão do dono (quem, com qual escopo, e se é service key ou
    conexão direta).
-2. **Contrato entre os bancos.** Não há chave comum entre `companies` do Singu e
-   `companies` do LUX. Sem CNPJ como chave (ou coluna de referência), o vínculo
-   não fecha.
-3. **Superfície de leitura no LUX.** Uma edge que lê da origem e devolve um DTO
-   enxuto — nunca um proxy genérico que expõe a tabela inteira.
+2. **Contrato entre os bancos — parcialmente resolvido.** Existe `cnpj` em
+   `public.companies` do LUX (medido: coluna presente, índice ausente) e existe
+   `cnpj`/`cnpj_base` em `public.companies` do Singu. A chave comum existe; o
+   que falta é o **índice único** no LUX — sem ele, o sync não consegue
+   reconciliar (dois cadastros com o mesmo CNPJ passam a disputar a mesma linha
+   espelhada). Medição de 2026-12-07: 5 empresas no LUX, todas com CNPJ, **0**
+   índices sobre a coluna. Corrigir antes de ligar o sync, não depois.
+3. **Superfície de leitura no LUX.** A rotina grava na cópia local e as telas
+   leem só a cópia — nunca um proxy genérico que expõe a tabela inteira.
+
+## Como acessar cada origem hoje (medido em 2026-12-07)
+
+Não é irrelevante: o caminho de conexão muda a arquitetura do sync.
+
+| Origem                  | Caminho que funciona                                                                              | Observação                                                                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Singu_V2                | **REST** `https://pgxfvjmuubtbowutlide.supabase.co` com a chave secreta do arquivo de credenciais | `db.*.supabase.co` resolve **só IPv6** e o ambiente não tem rota IPv6; o pooler responde `tenant/user not found`. REST/HTTPS funciona.            |
+| Promo_Gifts_V4          | **REST** `https://doufsxqlfjyuvxuezpln.supabase.co`                                               | Chave publicável do arquivo **não** serve para `products` (responde `42501`). Precisa da chave secreta, e a leitura tem de acontecer no servidor. |
+| Departamento Pessoal V3 | a confirmar                                                                                       | Ainda não testado por este caminho.                                                                                                               |
+
+Consequência prática: o sync é uma **edge/serviço no servidor chamando REST**
+com a chave secreta, não uma conexão `psql` nem uma chamada do navegador. A
+chave secreta nunca vai para o front nem para o repositório.
