@@ -1,5 +1,4 @@
 import { useState, useCallback } from "react";
-import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
 import { useRateLimit } from "@/hooks/useRateLimit";
 import { toast } from "@/hooks/use-toast";
@@ -64,15 +63,31 @@ export function useLoginForm() {
     return false;
   };
 
+  /**
+   * O botão ia para `/~oauth/initiate` DESTA origem — o broker OAuth do ambiente
+   * Lovable, que em produção devolve o HTML da SPA (medido em 2026-12-07) e por
+   * isso nunca completava o login. O Google é provider do próprio projeto
+   * Supabase (`auth.identities` com `provider = 'google'`), então o caminho
+   * direto dispensa o broker morto. A mensagem é trocada por uma legível:
+   * provider desligado no painel do Supabase não é erro do usuário.
+   */
   const handleGoogleLogin = async () => {
     if (await guardRate()) return;
     setGoogleLoading(true);
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: postAuthRedirect(),
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: postAuthRedirect() },
     });
-    if (result.error) {
+    if (error) {
       setGoogleLoading(false);
-      toast({ title: "Erro no login", description: String(result.error), variant: "destructive" });
+      const desligado = /not enabled|unsupported provider/i.test(error.message);
+      toast({
+        title: "Erro no login",
+        description: desligado
+          ? "Login com Google não está habilitado neste ambiente. Entre com e-mail e senha."
+          : error.message,
+        variant: "destructive",
+      });
     }
   };
 
