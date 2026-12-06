@@ -455,3 +455,12 @@ BEGIN
   RETURN _id;
 END;
 $function$;
+-- Esta assinatura tem NOVE parametros (os sete da 20261122250000 mais handles e
+-- urls de scraping). O CREATE OR REPLACE nao substitui a versao antiga, porque a
+-- lista de entradas mudou: as duas passam a existir. E o REVOKE da
+-- 20261204220000 cita a assinatura de sete, que nao alcanca esta. Sem as duas
+-- linhas abaixo a funcao nova nasce executavel por PUBLIC e por anon -- medido
+-- no replay, anon executava create_dsar_request. Abrir pedido de titular de
+-- dado (LGPD) nao pode ficar ao alcance do visitante sem login.
+REVOKE ALL ON FUNCTION public.create_dsar_request(uuid, text, text, text, uuid, text, text, text[], text[]) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.create_dsar_request(uuid, text, text, text, uuid, text, text, text[], text[]) TO authenticated;

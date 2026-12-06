@@ -259,6 +259,13 @@ grant select on public.mirror_carriers  to authenticated;
 grant select on public.mirror_contacts  to authenticated;
 grant select on public.mirror_employees to authenticated;
 
+-- A funcao de trigger nasce em public como toda funcao, e por isso executavel
+-- por PUBLIC (e por anon) ate que se revogue. Trigger nao precisa de EXECUTE de
+-- ninguem: o PostgreSQL roda o gatilho com as privilegios de quem definiu.
+-- Fechado aqui porque esta migration e anterior ao ALTER DEFAULT PRIVILEGES da
+-- 20261204220000, que nao alcanca em replay as funcoes criadas antes dela.
+revoke all on function public.tg_mirror_set_updated_at() from public, anon, authenticated;
+
 -- service_role precisa escrever no sync
 grant all on public.mirror_origins   to service_role;
 grant all on public.mirror_suppliers to service_role;

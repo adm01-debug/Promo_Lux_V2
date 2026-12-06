@@ -139,7 +139,7 @@ GRANT EXECUTE ON FUNCTION public.compute_sla_backoff(p_sla_seconds integer, p_at
 GRANT EXECUTE ON FUNCTION public.count_audit_logs(_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.count_recent_org_violations(_window_minutes integer) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.create_default_deal_stages(_user_id uuid) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.create_dsar_request(_org_id uuid, _request_type text, _subject_email text, _subject_name text, _subject_user_id uuid, _legal_basis text, _notes text) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.create_dsar_request(_org_id uuid, _request_type text, _subject_email text, _subject_name text, _subject_user_id uuid, _legal_basis text, _notes text, _subject_handles text[], _subject_urls text[]) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.current_request_ip() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.default_org_for_current_user() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.default_role_permissions() TO authenticated;

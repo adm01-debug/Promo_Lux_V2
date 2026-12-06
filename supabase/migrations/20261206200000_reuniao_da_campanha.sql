@@ -129,6 +129,10 @@ BEGIN
 END;
 $trg$;
 
+-- Funcao de gatilho nao precisa de EXECUTE de ninguem e nasce executavel por
+-- PUBLIC; fechada no mesmo padrao das outras funcoes de trigger do repo.
+REVOKE ALL ON FUNCTION public.trg_reuniao_campanha() FROM PUBLIC, anon, authenticated;
+
 DROP TRIGGER IF EXISTS trg_companies_reuniao_campanha ON public.companies;
 CREATE TRIGGER trg_companies_reuniao_campanha
   AFTER UPDATE OF lifecycle_stage ON public.companies

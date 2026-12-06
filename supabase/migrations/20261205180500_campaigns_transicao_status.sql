@@ -59,6 +59,10 @@ $$;
 COMMENT ON FUNCTION public.campaigns_status_transicao_valida() IS
   'Etapa 108 (G29-2): impede transicao de campanha que reiniciaria disparo. Espelha src/lib/campaigns.ts.';
 
+-- Funcao de gatilho nao precisa de EXECUTE de ninguem e nasce executavel por
+-- PUBLIC; fechada no mesmo padrao das outras funcoes de trigger do repo.
+REVOKE ALL ON FUNCTION public.campaigns_status_transicao_valida() FROM PUBLIC, anon, authenticated;
+
 DROP TRIGGER IF EXISTS trg_campaigns_status_transicao ON public.campaigns;
 CREATE TRIGGER trg_campaigns_status_transicao
   BEFORE UPDATE OF status ON public.campaigns
