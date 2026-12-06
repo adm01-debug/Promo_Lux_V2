@@ -56,7 +56,12 @@ BEGIN
 END;
 $function$;
 
-REVOKE EXECUTE ON FUNCTION public.authenticate_api_key(text, integer) FROM anon, authenticated;
+-- PUBLIC precisa estar na lista: toda funcao nasce com EXECUTE para PUBLIC, que
+-- e' o que `anon` e `authenticated` herdam. Revogar so dos dois papeis deixa o
+-- grant padrao valendo — 20261124180000 e 20261126120000 ja revogam de PUBLIC,
+-- e um REVOKE sem PUBLIC aqui reabriria o que aquelas fecharam.
+REVOKE EXECUTE ON FUNCTION public.authenticate_api_key(text, integer) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.authenticate_api_key(text, integer) TO service_role;
 
 -- 2) Views sem `security_invoker` rodavam como o dono (postgres) e devolviam
 -- agregados de lusha_contacts de TODAS as organizacoes, ignorando a RLS da tabela
