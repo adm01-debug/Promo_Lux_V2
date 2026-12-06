@@ -203,11 +203,23 @@ e **nenhum preço é copiado** para o LUX.
 2. **Cadastrar os secrets** `SINGU_SECRET_KEY` e `DP_SECRET_KEY` no projeto do
    LUX. Sem eles a rotina se recusa a rodar (falha alto, em vez de copiar zero
    linha e fingir que a origem está vazia).
-3. **Agendar a chamada** — a function existe e funciona sob demanda; falta o
-   `pg_cron`/agendador apontar para ela. Não foi feito para não criar um cron
-   que falharia toda hora antes da migration estar aplicada.
-4. **Tela** — a superfície de leitura de fornecedor e transportadora ainda não
-   consome `mirror_*`; hoje o LUX só tem `CompaniesView` de prospecção.
+3. **Agendar a chamada** — **escrito** em
+   `supabase/migrations/20261207270000_cron_sync_espelho.sql`: job
+   `sync-espelho-6h`, `17 */6 * * *`. Ele **só se agenda quando as quatro peças
+   existem** (`pg_cron`, schema `vault`, tabelas `mirror_*`, secret
+   `CRON_SERVICE_KEY`) — no replay do zero falta tudo, e sem os guards o job
+   nasceria chamando uma function inexistente e tomando `401` a cada 6 horas.
+   A chave é resolvida em tempo de execução em `vault.decrypted_secrets`, nunca
+   gravada no comando. Provado em Postgres limpo
+   (`supabase/postgres:15.8.1.085`): sem as peças → apenas `NOTICE`, sem job;
+   com as quatro → job agendado; segunda rodada **não duplica** (1 job);
+   `position('abc' in command) = 0`, isto é, a chave não vaza em claro.
+4. **Tela** — **em produção**. View `espelho` (merge #459, `main` `58281c1b0`):
+   abas de fornecedor, transportadora e contato, busca e o horário da última
+   sincronização por origem. Somente leitura e restrita a administrador, como a
+   RLS. Enquanto a migration não for aplicada, a tela mostra "espelho ainda não
+   criado" em vez de lista vazia — comportamento coberto por
+   `src/hooks/__tests__/useEspelhoEntidades.test.ts`.
 
 ## Como acessar cada origem hoje (medido em 2026-12-07)
 
