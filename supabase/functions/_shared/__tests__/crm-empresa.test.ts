@@ -1,4 +1,4 @@
-import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { describe, expect, it } from "vitest";
 import {
   dominioDaEmpresa,
   inteiroOuVazio,
@@ -6,45 +6,39 @@ import {
   textoOuVazio,
 } from "../crm-empresa.ts";
 
-Deno.test("dominio: tira protocolo, www e caminho", () => {
-  assertEquals(
-    dominioDaEmpresa({ website: "https://www.Acme.com.br/sobre" }),
-    "acme.com.br",
-  );
+it("dominio: tira protocolo, www e caminho", () => {
+  expect("acme.com.br").toEqual(dominioDaEmpresa({ website: "https://www.Acme.com.br/sobre" }));
 });
 
-Deno.test("dominio: aceita site sem protocolo", () => {
-  assertEquals(dominioDaEmpresa({ website: "acme.com.br" }), "acme.com.br");
+it("dominio: aceita site sem protocolo", () => {
+  expect("acme.com.br").toEqual(dominioDaEmpresa({ website: "acme.com.br" }));
 });
 
-Deno.test("dominio: sem site ou sem ponto devolve null", () => {
-  assertEquals(dominioDaEmpresa({ website: null }), null);
-  assertEquals(dominioDaEmpresa({ website: "   " }), null);
-  assertEquals(dominioDaEmpresa({ website: "localhost" }), null);
+it("dominio: sem site ou sem ponto devolve null", () => {
+  expect(null).toEqual(dominioDaEmpresa({ website: null }));
+  expect(null).toEqual(dominioDaEmpresa({ website: "   " }));
+  expect(null).toEqual(dominioDaEmpresa({ website: "localhost" }));
 });
 
-Deno.test(
+it(
   "texto vazio vira undefined para nao sobrescrever campo no CRM",
   () => {
-    assertEquals(textoOuVazio("  "), undefined);
-    assertEquals(textoOuVazio(null), undefined);
-    assertEquals(textoOuVazio("  Varejo "), "Varejo");
+    expect(undefined).toEqual(textoOuVazio("  "));
+    expect(undefined).toEqual(textoOuVazio(null));
+    expect("Varejo").toEqual(textoOuVazio("  Varejo "));
   },
 );
 
-Deno.test("inteiro arredonda e descarta lixo", () => {
-  assertEquals(inteiroOuVazio("120.6"), 121);
-  assertEquals(inteiroOuVazio(0), 0);
-  assertEquals(inteiroOuVazio("muitos"), undefined);
-  assertEquals(inteiroOuVazio(null), undefined);
+it("inteiro arredonda e descarta lixo", () => {
+  expect(121).toEqual(inteiroOuVazio("120.6"));
+  expect(0).toEqual(inteiroOuVazio(0));
+  expect(undefined).toEqual(inteiroOuVazio("muitos"));
+  expect(undefined).toEqual(inteiroOuVazio(null));
 });
 
-Deno.test("semIndefinidos remove so as chaves indefinidas", () => {
-  assertEquals(
-    semIndefinidos({ a: 1, b: undefined, c: false, d: "" } as Record<
+it("semIndefinidos remove so as chaves indefinidas", () => {
+  expect({ a: 1, c: false, d: "" }).toEqual(semIndefinidos({ a: 1, b: undefined, c: false, d: "" } as Record<
       string,
       unknown
-    >),
-    { a: 1, c: false, d: "" },
-  );
+    >));
 });
