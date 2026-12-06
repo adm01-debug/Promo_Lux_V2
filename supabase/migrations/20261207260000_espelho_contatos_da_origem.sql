@@ -222,37 +222,29 @@ alter table public.mirror_carriers  enable row level security;
 alter table public.mirror_contacts  enable row level security;
 alter table public.mirror_employees enable row level security;
 
+drop policy if exists mirror_origins_read   on public.mirror_origins;
+drop policy if exists mirror_suppliers_read on public.mirror_suppliers;
+drop policy if exists mirror_carriers_read  on public.mirror_carriers;
+drop policy if exists mirror_contacts_read  on public.mirror_contacts;
+drop policy if exists mirror_employees_read on public.mirror_employees;
+
 -- O espelho nao tem organization_id: a origem tambem nao separa por
--- organizacao, e uma copia por organizacao multiplicaria 54 mil fornecedores.
--- A leitura fica restrita a usuario autenticado com papel valido.
-do $$
-begin
-  if not exists (select 1 from pg_policies where schemaname='public' and tablename='mirror_origins' and policyname='mirror_origins_read') then
-    create policy mirror_origins_read on public.mirror_origins
-      for select to authenticated using (public.has_role(auth.uid(), 'admin'::public.app_role));
-  end if;
+-- organizacao, e uma copia por organizacao multiplicaria os 754 fornecedores.
+-- A leitura fica restrita a usuario autenticado; o estado do sync e so admin.
+create policy mirror_origins_read on public.mirror_origins
+  for select to authenticated using (public.has_role(auth.uid(), 'admin'::public.app_role));
 
-  if not exists (select 1 from pg_policies where schemaname='public' and tablename='mirror_suppliers' and policyname='mirror_suppliers_read') then
-    create policy mirror_suppliers_read on public.mirror_suppliers
-      for select to authenticated using (true);
-  end if;
+create policy mirror_suppliers_read on public.mirror_suppliers
+  for select to authenticated using (true);
 
-  if not exists (select 1 from pg_policies where schemaname='public' and tablename='mirror_carriers' and policyname='mirror_carriers_read') then
-    create policy mirror_carriers_read on public.mirror_carriers
-      for select to authenticated using (true);
-  end if;
+create policy mirror_carriers_read on public.mirror_carriers
+  for select to authenticated using (true);
 
-  if not exists (select 1 from pg_policies where schemaname='public' and tablename='mirror_contacts' and policyname='mirror_contacts_read') then
-    create policy mirror_contacts_read on public.mirror_contacts
-      for select to authenticated using (true);
-  end if;
+create policy mirror_contacts_read on public.mirror_contacts
+  for select to authenticated using (true);
 
-  if not exists (select 1 from pg_policies where schemaname='public' and tablename='mirror_employees' and policyname='mirror_employees_read') then
-    create policy mirror_employees_read on public.mirror_employees
-      for select to authenticated using (true);
-  end if;
-end
-$$;
+create policy mirror_employees_read on public.mirror_employees
+  for select to authenticated using (true);
 
 -- Sem grant de escrita para anon/authenticated: a copia e somente-leitura.
 revoke all on public.mirror_origins   from anon;
