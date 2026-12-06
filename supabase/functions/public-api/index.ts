@@ -26,6 +26,7 @@ import {
 import { normalizeCnpj, validateCompanyPayload } from "../_shared/company-validation.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { corpoDeErro, novaCorrelacao } from "../_shared/erro-resposta.ts";
 import { ALLOWED_TABLES, type AllowedTable } from "./index-constants.ts";
 import { PUBLIC_API_SPEC } from "./openapi.ts";
 
@@ -252,6 +253,25 @@ Deno.serve(async (req) => {
   // aqui fora para que uma excecao inesperada tambem a libere — senao a chave
   // ficaria travada em "em andamento" para sempre.
   let liberarReservaPendente: (() => Promise<void>) | null = null;
+
+  // Etapa 180 (G22-6): a mensagem crua do Postgres (nome de coluna, nome de
+  // constraint, as vezes o proprio SQL) nao pode ir para quem chama a API. O
+  // detalhe real continua disponivel: vai para `error_message` no
+  // api_request_logs (via `errorMessage`) e para o log do servidor, ambos
+  // amarrados pela mesma correlacao devolvida ao cliente.
+  const corpoDeErroDeBanco = (
+    detalhe: { message?: string } | null | undefined,
+    mensagem: string,
+    codigo: string,
+    correlacao: string,
+  ) => {
+    logErro("public-api", "falha no banco", {
+      code: codigo,
+      correlation_id: correlacao,
+      detalhe: detalhe?.message?.slice(0, 500),
+    }, req);
+    return corpoDeErro(codigo, mensagem, correlacao);
+  };
 
   const respond = async (body: unknown, status = 200, errorMessage?: string, extraHeaders: Record<string, string> = {}) => {
     const res = new Response(JSON.stringify(body), {
@@ -539,7 +559,12 @@ Deno.serve(async (req) => {
 
     // Fecha uma gravacao: guarda a resposta na reserva (sucesso) ou libera a
     // reserva (falha), e responde.
-    const respondGravacao = async (body: unknown, status: number, errorMessage?: string) => {
+    const respondGravacao = async (
+      body: unknown,
+      status = 200,
+      errorMessage?: string,
+      extraHeaders: Record<string, string> = {},
+    ) => {
       if (idempotencyKey) {
         if (status >= 400) {
           await liberarReserva();
@@ -552,7 +577,7 @@ Deno.serve(async (req) => {
             .eq("key", idempotencyKey);
         }
       }
-      return await respond(body, status, errorMessage);
+      return await respond(body, status, errorMessage, extraHeaders);
     };
 
     if (idempotencyKey) {
@@ -623,7 +648,13 @@ Deno.serve(async (req) => {
       const { data, error, count } = await query
         .range(offset, offset + limit - 1)
         .order("created_at", { ascending: false });
-      if (error) return await respond({ error: error.message }, 500);
+      if (error) {
+        const corr = novaCorrelacao();
+        return await respond(
+          corpoDeErroDeBanco(error, "Falha ao consultar os registros.", "consulta_falhou", corr),
+          500, error.message, { "x-correlation-id": corr },
+        );
+      }
       return await respond({ data, total: count, limit, offset });
     }
 
@@ -632,7 +663,13 @@ Deno.serve(async (req) => {
       let single = supabase.from(table).select("*").eq(escopoColuna, escopoValor).eq("id", id);
       if (SOFT_DELETE_TABLES.includes(table)) single = single.is("deleted_at", null);
       const { data, error } = await single.maybeSingle();
-      if (error) return await respond({ error: error.message }, 500);
+      if (error) {
+        const corr = novaCorrelacao();
+        return await respond(
+          corpoDeErroDeBanco(error, "Falha ao consultar o registro.", "consulta_falhou", corr),
+          500, error.message, { "x-correlation-id": corr },
+        );
+      }
       if (!data) return await respond({ error: "Not found" }, 404);
       return await respond({ data });
     }
@@ -658,7 +695,13 @@ Deno.serve(async (req) => {
         ...(auth.organization_id ? { organization_id: auth.organization_id } : {}),
       };
       const { data, error } = await supabase.from(table).insert(insert).select().single();
-      if (error) return await respondGravacao({ error: error.message }, 400);
+      if (error) {
+        const corr = novaCorrelacao();
+        return await respondGravacao(
+          corpoDeErroDeBanco(error, "Nao foi possivel criar o registro.", "gravacao_falhou", corr),
+          400, error.message, { "x-correlation-id": corr },
+        );
+      }
       return await respondGravacao({ data }, 201);
     }
 
@@ -675,7 +718,13 @@ Deno.serve(async (req) => {
       let updateQ = supabase.from(table).update(patch).eq(escopoColuna, escopoValor).eq("id", id);
       if (SOFT_DELETE_TABLES.includes(table)) updateQ = updateQ.is("deleted_at", null);
       const { data, error } = await updateQ.select().single();
-      if (error) return await respondGravacao({ error: error.message }, 400);
+      if (error) {
+        const corr = novaCorrelacao();
+        return await respondGravacao(
+          corpoDeErroDeBanco(error, "Nao foi possivel atualizar o registro.", "gravacao_falhou", corr),
+          400, error.message, { "x-correlation-id": corr },
+        );
+      }
       return await respondGravacao({ data });
     }
 
@@ -696,7 +745,13 @@ Deno.serve(async (req) => {
         .is("deleted_at", null)
         .select("id")
         .maybeSingle();
-      if (error) return await respondGravacao({ error: error.message }, 400);
+      if (error) {
+        const corr = novaCorrelacao();
+        return await respondGravacao(
+          corpoDeErroDeBanco(error, "Nao foi possivel excluir o registro.", "gravacao_falhou", corr),
+          400, error.message, { "x-correlation-id": corr },
+        );
+      }
       if (!data) return await respondGravacao({ error: "Not found" }, 404);
       return await respondGravacao({ success: true });
     }

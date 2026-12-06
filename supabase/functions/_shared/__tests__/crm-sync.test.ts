@@ -1,4 +1,4 @@
-import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { describe, expect, it } from "vitest";
 import {
   acharConta,
   corpoDaConta,
@@ -57,78 +57,78 @@ const empresa: EmpresaParaCrm = {
   raw_data: null,
 };
 
-Deno.test(
+it(
   "salesforce: corpoDaConta manda o site como veio e os números arredondados",
   () => {
     const corpo = corpoDaConta(empresa);
-    assertEquals(corpo.Name, "Acme Brindes");
+    expect("Acme Brindes").toEqual(corpo.Name);
     // Salesforce aceita URL completa no campo Website; só o que vai para a busca
     // (acharConta) usa o domínio limpo.
-    assertEquals(corpo.Website, "https://www.acme.com.br/contato");
-    assertEquals(corpo.NumberOfEmployees, 50);
-    assertEquals(corpo.AnnualRevenue, 1000000);
+    expect("https://www.acme.com.br/contato").toEqual(corpo.Website);
+    expect(50).toEqual(corpo.NumberOfEmployees);
+    expect(1000000).toEqual(corpo.AnnualRevenue);
   },
 );
 
-Deno.test("salesforce: campo opcional vazio não vira null no corpo", () => {
+it("salesforce: campo opcional vazio não vira null no corpo", () => {
   const corpo = corpoDaConta({ ...empresa, employees: null, revenue: null });
-  assertEquals("NumberOfEmployees" in corpo, false);
-  assertEquals("AnnualRevenue" in corpo, false);
+  expect(false).toEqual("NumberOfEmployees" in corpo);
+  expect(false).toEqual("AnnualRevenue" in corpo);
 });
 
-Deno.test("salesforce: acha por site OU nome e manda o Bearer", async () => {
+it("salesforce: acha por site OU nome e manda o Bearer", async () => {
   mockar([{ records: [{ Id: "001X" }] }]);
   try {
     const id = await acharConta(tokens, empresa.name, "acme.com.br");
-    assertEquals(id, "001X");
+    expect("001X").toEqual(id);
     const url = decodeURIComponent(chamadas[0].url);
-    assertEquals(url.includes("Website LIKE '%acme.com.br%'"), true);
-    assertEquals(url.includes("Name = 'Acme Brindes'"), true);
+    expect(true).toEqual(url.includes("Website LIKE '%acme.com.br%'"));
+    expect(true).toEqual(url.includes("Name = 'Acme Brindes'"));
     const cab = new Headers(chamadas[0].init?.headers as HeadersInit);
-    assertEquals(cab.get("Authorization"), "Bearer tok-sf");
+    expect("Bearer tok-sf").toEqual(cab.get("Authorization"));
   } finally {
     restaurar();
   }
 });
 
-Deno.test(
+it(
   "salesforce: apóstrofo no nome não quebra o SOQL (injeção)",
   async () => {
     mockar([{ records: [] }]);
     try {
       await acharConta(tokens, "D'Avila Brindes", null);
       const url = decodeURIComponent(chamadas[0].url);
-      assertEquals(url.includes("Name = 'D\\'Avila Brindes'"), true);
+      expect(true).toEqual(url.includes("Name = 'D\\'Avila Brindes'"));
     } finally {
       restaurar();
     }
   },
 );
 
-Deno.test("salesforce: conta existente recebe PATCH", async () => {
+it("salesforce: conta existente recebe PATCH", async () => {
   mockar([{ records: [{ Id: "001X" }] }, {}]);
   try {
     const r = await gravarConta(tokens, empresa);
-    assertEquals(r, { id_externo: "001X", acao: "atualizada" });
-    assertEquals(chamadas[1].init?.method, "PATCH");
-    assertEquals(chamadas[1].url.endsWith("/sobjects/Account/001X"), true);
+    expect({ id_externo: "001X", acao: "atualizada" }).toEqual(r);
+    expect("PATCH").toEqual(chamadas[1].init?.method);
+    expect(true).toEqual(chamadas[1].url.endsWith("/sobjects/Account/001X"));
   } finally {
     restaurar();
   }
 });
 
-Deno.test("salesforce: conta inexistente é criada com POST", async () => {
+it("salesforce: conta inexistente é criada com POST", async () => {
   mockar([{ records: [] }, { id: "001NEW", success: true }]);
   try {
     const r = await gravarConta(tokens, empresa);
-    assertEquals(r, { id_externo: "001NEW", acao: "criada" });
-    assertEquals(chamadas[1].init?.method, "POST");
+    expect({ id_externo: "001NEW", acao: "criada" }).toEqual(r);
+    expect("POST").toEqual(chamadas[1].init?.method);
   } finally {
     restaurar();
   }
 });
 
-Deno.test("salesforce: empresa sem nome não chega na API", async () => {
+it("salesforce: empresa sem nome não chega na API", async () => {
   mockar([]);
   try {
     let falhou = false;
@@ -137,50 +137,50 @@ Deno.test("salesforce: empresa sem nome não chega na API", async () => {
     } catch {
       falhou = true;
     }
-    assertEquals(falhou, true);
-    assertEquals(chamadas.length, 0);
+    expect(true).toEqual(falhou);
+    expect(0).toEqual(chamadas.length);
   } finally {
     restaurar();
   }
 });
 
-Deno.test(
+it(
   "pipedrive: token vai na query e a busca é exact_match por nome",
   async () => {
     mockar([{ data: { items: [{ item: { id: 7, name: "Acme Brindes" } }] } }]);
     try {
       const id = await acharOrganizacao("tok-pd", empresa.name, "acme.com.br");
-      assertEquals(id, 7);
+      expect(7).toEqual(id);
       const url = chamadas[0].url;
-      assertEquals(url.includes("api_token=tok-pd"), true);
-      assertEquals(url.includes("exact_match=true"), true);
+      expect(true).toEqual(url.includes("api_token=tok-pd"));
+      expect(true).toEqual(url.includes("exact_match=true"));
       // URLSearchParams codifica espaço como "+", que é o aceito em query string.
-      assertEquals(new URL(url).searchParams.get("term"), "Acme Brindes");
+      expect("Acme Brindes").toEqual(new URL(url).searchParams.get("term"));
     } finally {
       restaurar();
     }
   },
 );
 
-Deno.test("pipedrive: nome diferente do pesquisado é descartado", async () => {
+it("pipedrive: nome diferente do pesquisado é descartado", async () => {
   mockar([
     { data: { items: [{ item: { id: 7, name: "Acme Brindes Filial" } }] } },
   ]);
   try {
-    assertEquals(await acharOrganizacao("tok", empresa.name, null), null);
+    expect(null).toEqual(await acharOrganizacao("tok", empresa.name, null));
   } finally {
     restaurar();
   }
 });
 
-Deno.test(
+it(
   "pipedrive: cria quando não existe e atualiza (PUT) quando existe",
   async () => {
     mockar([{ data: { items: [] } }, { data: { id: 9 } }]);
     try {
       const novo = await gravarOrganizacao("tok", empresa);
-      assertEquals(novo, { id_externo: "9", acao: "criada" });
-      assertEquals(chamadas[1].init?.method, "POST");
+      expect({ id_externo: "9", acao: "criada" }).toEqual(novo);
+      expect("POST").toEqual(chamadas[1].init?.method);
     } finally {
       restaurar();
     }
@@ -191,16 +191,16 @@ Deno.test(
     ]);
     try {
       const existente = await gravarOrganizacao("tok", empresa);
-      assertEquals(existente, { id_externo: "9", acao: "atualizada" });
-      assertEquals(chamadas[1].url.includes("/organizations/9"), true);
-      assertEquals(chamadas[1].init?.method, "PUT");
+      expect({ id_externo: "9", acao: "atualizada" }).toEqual(existente);
+      expect(true).toEqual(chamadas[1].url.includes("/organizations/9"));
+      expect("PUT").toEqual(chamadas[1].init?.method);
     } finally {
       restaurar();
     }
   },
 );
 
-Deno.test("pipedrive: empresa sem nome não chega na API", async () => {
+it("pipedrive: empresa sem nome não chega na API", async () => {
   mockar([]);
   try {
     let falhou = false;
@@ -209,8 +209,8 @@ Deno.test("pipedrive: empresa sem nome não chega na API", async () => {
     } catch {
       falhou = true;
     }
-    assertEquals(falhou, true);
-    assertEquals(chamadas.length, 0);
+    expect(true).toEqual(falhou);
+    expect(0).toEqual(chamadas.length);
   } finally {
     restaurar();
   }
