@@ -101,7 +101,10 @@ jobs:
     # environment so servia para falhar. A trava de projeto continua em
     # SUPABASE_PROJECT_REF, que e variavel de repositorio, nao de environment.
     env:
-      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF || 'vanyduvihgbbghrzjvss' }}
+      # O fallback e o projeto oficial (supabase/config.toml). Ficou com um ref
+      # de outro projeto ate a etapa 043: sem a variavel, o plano apontaria o
+      # inventario para o banco errado.
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF || 'pttzwlbidamibjssqiqb' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
