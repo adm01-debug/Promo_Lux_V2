@@ -91,11 +91,13 @@ INSERT/UPDATE são auditados" é **falsa** — não construa feature assumindo t
 
 ## `SECURITY DEFINER` e allowlist
 
-Há **107** funções `SECURITY DEFINER` em `public`. Função nova com `SECURITY DEFINER` precisa de
+Há **216** funções `SECURITY DEFINER` em `public` (medido em produção em 2026-12-07). Função nova com
+`SECURITY DEFINER` precisa de
 `SET search_path`, `EXECUTE` revogado de `anon`/`public` e entrada em
 `scripts/sql/security-definer-allowlist.txt` (ADR-009, cobrado por `scripts/check-security-definer.sh`). A
-view `v_sec_definer_anon_grants` deveria vigiar grants indevidos a `anon` — **o guard dela
-(`scripts/check-anon-grants-view.sh`) está corrompido em base64** e não roda.
+view `v_sec_definer_anon_grants` vigia grants indevidos a `anon`, cobrada por
+`scripts/check-anon-grants-view.sh` — o script está **legível e íntegro** (`bash -n` OK, roda e avisa quando
+falta `SUPABASE_DB_URL`); a informação anterior de que estaria corrompido em base64 estava errada.
 
 ## Logging
 

@@ -119,7 +119,11 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
    saber pelo banco o que já foi aplicado. Em consequência: o ambiente **não é reconstruível a partir do
    repositório**, e `db push` pode tentar reaplicar tudo. Trate qualquer migration como alto risco e confirme
    o estado real por catálogo (`pg_get_functiondef`, `pg_policies`, `pg_indexes`, `information_schema`).
-7. **6 migrations estão corrompidas em base64** e nenhum dos objetos que declaram existe em produção:
+7. **6 migrations chegaram corrompidas em base64 e foram reconstruídas.** Os arquivos no repositório hoje
+   estão em SQL legível (`C13 (reconstrucao)`, `D18 (reconstrucao)`) e **5 dos 6 objetos existem em produção**
+   (medido em 2026-12-07): `assert_service_or_admin()`, `v_extensions_audit`, `warmup_profiles`,
+   `workflow_run_events` e `company_analytics_summary()` **existem**; só `ab_assignments` **não existe** —
+   a `C14` continua sem objeto em produção. Contexto histórico dos 6 arquivos:
    `20260721083823_A1-assert-service-or-admin-guard.sql` (`assert_service_or_admin()`),
    `20260721084800_A3A4-extensions-audit-partial-indexes.sql` (view `v_extensions_audit`),
    `20260721235001_C13-campaign-warmup-throttling.sql` (tabelas `warmup_profiles`, `campaign_warmup_state` e RPC `get_warmup_slot()`),
