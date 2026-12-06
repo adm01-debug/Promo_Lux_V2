@@ -21,6 +21,14 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { sanitizeUrl } from "@/lib/sanitize";
 import { CompanyOpenHours } from "@/components/lux/CompanyOpenHours";
 import { CompanyReviewsList } from "@/components/lux/CompanyReviewsList";
+import { CopyButton } from "@/components/lux/company-detail/CopyButton";
+import { timelineColors, timelineIcons } from "@/components/lux/company-detail/timeline";
+import { normalizeStrength, strengthColors, strengthLabel } from "@/components/lux/company-detail/strength";
+
+const getScoreColor = (score: number) => getScoreTextClass(score);
+
+const getScoreBg = (score: number) => getScoreBgClass(score, "padrao");
+
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 
@@ -52,69 +60,12 @@ interface CompanyDetailModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-const timelineIcons: Record<string, React.ReactNode> = {
-  outreach: <Send className="h-3 w-3" />,
-  engagement: <Eye className="h-3 w-3" />,
-  enrichment: <Database className="h-3 w-3" />,
-  qualification: <Star className="h-3 w-3" />,
-  workflow: <Zap className="h-3 w-3" />,
-  discovery: <Radar className="h-3 w-3" />,
-  signal: <Radar className="h-3 w-3" />,
-};
-
-const timelineColors: Record<string, string> = {
-  outreach: "bg-blue-500/20 text-blue-400 border-blue-500/30",
-  engagement: "bg-green-500/20 text-green-400 border-green-500/30",
-  enrichment: "bg-purple-500/20 text-purple-400 border-purple-500/30",
-  qualification: "bg-primary/20 text-primary border-primary/30",
-  workflow: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-  discovery: "bg-pink-500/20 text-pink-400 border-pink-500/30",
-};
-
-const getScoreColor = (score: number) => getScoreTextClass(score);
-
-const getScoreBg = (score: number) => getScoreBgClass(score, "padrao");
-
-const strengthColors: Record<string, string> = {
-  high: "bg-success/20 text-success border-success/30",
-  medium: "bg-primary/20 text-primary border-primary/30",
-  low: "bg-muted text-muted-foreground",
-};
-
-const normalizeStrength = (s: string | null | undefined): "high" | "medium" | "low" => {
-  const v = (s ?? "").toLowerCase();
-  if (["high", "alta", "forte", "hot"].includes(v)) return "high";
-  if (["low", "baixa", "fraca", "cold"].includes(v)) return "low";
-  return "medium";
-};
-
-const strengthLabel = (s: "high" | "medium" | "low") =>
-  s === "high" ? "🔥 Alta" : s === "medium" ? "Média" : "Baixa";
-
 const EmptyTab = ({ text }: { text: string }) => (
   <div className="flex items-center justify-center py-12 text-center">
     <p className="text-xs text-muted-foreground">{text}</p>
   </div>
 );
 
-
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = useState(false);
-  const handleCopy = () => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
-  return (
-    <button
-      onClick={handleCopy}
-      aria-label={copied ? "Copiado" : `Copiar ${text}`}
-      className="text-muted-foreground/50 hover:text-foreground transition-colors"
-    >
-      {copied ? <Check className="h-3 w-3 text-success" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
-    </button>
-  );
-};
 
 export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetailModalProps) => {
   const { data, isLoading } = useCompanyDetails(company?.id, open && !!company);
