@@ -257,7 +257,7 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 | 18 | API REST pública | ✅ | `public-api` function + `api_keys` |
 | 19 | Webhooks de saída | ✅ | `webhooks`, `webhook_deliveries`, `webhook-dispatcher`, `WebhooksPanel` |
 | 20 | Zapier/Make app | ✅ | `GET /events` em `public-api` (polling trigger) + endpoints de CRUD existentes (action) |
-| 21 | HubSpot/Salesforce sync | 🟡 | `hubspot-sync` (empresas one-way, cron+manual) + `org_integrations` + `HubSpotPanel`; Salesforce bidirecional pendente |
+| 21 | HubSpot/Salesforce sync | 🟡 | `hubspot-sync`, `salesforce-sync` e `pipedrive-sync` (empresas one-way) + `org_integrations` + `CrmPanel`; falta o caminho de volta (CRM → LUX) |
 | 22 | Slack notifications | ✅ | `webhook-dispatcher` + `WebhooksPanel` — URL do Slack configurável como webhook genérico || 23 | Chrome Extension | ❌ | ausente |
 | 24 | Mobile native app | ✅ | PWA completo: `manifest.json` (standalone, shortcuts, maskable icon), `sw.js` (cache-first + network-first + offline fallback), `offline.html` |
 | 25 | Email enrichment | ✅ | `cnpj-enrich*`, `lusha-reveal`, `oracle-enrich-contact` |
@@ -426,7 +426,7 @@ Parciais restantes (1): #43 a11y — 44 de 50 critérios WCAG AA cobertos.
 | Engagement | ✅ `campaign-dispatch` envia via Gmail/Outlook + `email-poll-replies` rastreia respostas via `record_campaign_reply` RPC | ✅ Email/LinkedIn real |
 | CRM | ✅ `deals` + `deal_tasks` + Kanban + timeline activities + conversation intel | ✅ Kanban + activities |
 | CRM | ✅ `deals` + `deal_stages` + Kanban + activities timeline | ✅ Kanban + activities |
-| Integrações | ❌ Nenhuma | ✅ API + webhooks + nativas |
+| Integrações | 🟡 `public-api` (REST com API key), webhooks de saída, `hubspot-sync`, `salesforce-sync`, `pipedrive-sync` e `oracle-push-bitrix` | ✅ API + webhooks + nativas e bidirecional |
 | Compliance | ❌ Nenhuma cert | ✅ SOC 2 + LGPD + GDPR |
 | IA | ✅ ML scoring (Gemini) + writer + conversation intel + technographics | ✅ ML scoring + writer + intel |
 | **Cobertura enterprise** | **~40%** | **~90%** |
