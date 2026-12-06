@@ -1,8 +1,9 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Loader2, ShieldCheck, ShieldX, ShieldAlert } from "lucide-react";
+import { Loader2, ShieldCheck, ShieldX, ShieldAlert, Wand2 } from "lucide-react";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 interface VerifyResult {
@@ -57,11 +58,14 @@ function tone(r: VerifyResult) {
 export function EmailVerifyBadge({
   email,
   contactId,
+  podePermutar,
   className,
 }: {
   email: string;
   /** Quando informado, o veredito é gravado no contato e o badge já abre com ele. */
   contactId?: string;
+  /** Contato sem e-mail: oferece gerar candidatos por nome + domínio. */
+  podePermutar?: boolean;
   className?: string;
 }) {
   const verify = useMutation({
@@ -84,6 +88,89 @@ export function EmailVerifyBadge({
       return data as VerifyResult;
     },
   });
+
+  // PoC C: so oferece quando falta e-mail e temos com o que gerar candidatos.
+  // Roda a sondagem SMTP real em varios enderecos, entao fica atras de um menu
+  // explicito e nunca dispara sozinha.
+  const qc = useQueryClient();
+  const permutar = useMutation({
+    mutationFn: async () => {
+      const { data, error } = await supabase.functions.invoke("email-verify", {
+        body: { permutar: true, contact_id: contactId, check_mx: true, check_smtp: true },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      return data as {
+        candidatos: { email: string; valid: boolean; smtp?: string }[];
+        achado: string | null;
+        motivo?: string;
+      };
+    },
+    onSuccess: (d) => {
+      if (d.achado) {
+        toast.success(`E-mail encontrado: ${d.achado}`);
+        qc.invalidateQueries({ queryKey: ["lusha-contacts"] });
+      } else {
+        toast.info(
+          d.motivo === "sem_nome_sobrenome_ou_dominio"
+            ? "Falta nome completo ou domínio da empresa para gerar candidatos."
+            : `Nenhum dos ${d.candidatos.length} candidatos foi confirmado.`,
+        );
+      }
+    },
+    onError: (e: Error) => toast.error(`Falha na permutação: ${e.message}`),
+  });
+
+  if (podePermutar && contactId) {
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button
+            type="button"
+            onClick={() => !permutar.isPending && permutar.mutate()}
+            className={cn("inline-flex items-center", className)}
+            aria-label="Gerar e confirmar e-mail a partir do nome e do domínio"
+          >
+            <Badge
+              variant="outline"
+              className="text-[10px] gap-1 cursor-pointer text-muted-foreground"
+            >
+              {permutar.isPending ? (
+                <Loader2 className="h-2.5 w-2.5 animate-spin" />
+              ) : (
+                <Wand2 className="h-2.5 w-2.5" />
+              )}
+              {permutar.isPending ? "Tentando..." : "Descobrir e-mail"}
+            </Badge>
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side="bottom" className="max-w-xs">
+          {permutar.isError ? (
+            <p className="text-xs">Falha: {(permutar.error as Error).message}</p>
+          ) : permutar.data ? (
+            <div className="space-y-0.5">
+              <p className="text-xs font-medium">
+                {permutar.data.achado ? "Confirmado" : "Nenhum confirmado"}
+              </p>
+              <ul>
+                {permutar.data.candidatos.map((c) => (
+                  <li key={c.email} className="text-[11px]">
+                    {c.valid && c.smtp === "entregavel" ? "✓" : "✕"} {c.email}
+                    {c.smtp ? ` · ${c.smtp}` : ""}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <p className="text-xs">
+              Gera endereços a partir do nome e do domínio da empresa e sonda cada um no
+              servidor de destino. Só grava o que o servidor confirmar.
+            </p>
+          )}
+        </TooltipContent>
+      </Tooltip>
+    );
+  }
 
   const result = verify.data;
   const visual = result ? tone(result) : null;
