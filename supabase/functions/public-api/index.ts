@@ -25,6 +25,7 @@ import {
 } from "../_shared/api-rate-limit.ts";
 import { normalizeCnpj, validateCompanyPayload } from "../_shared/company-validation.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 // Origem `*` e intencional: API publica autenticada por X-API-Key, sem cookie e sem
 // sessao de navegador. Endurecer aqui quebraria integracao servidor-a-servidor.
@@ -550,7 +551,7 @@ Deno.serve(async (req) => {
       if (reservaErr && reservaErr.code !== "23505") {
         // Sem a reserva nao ha garantia nenhuma: gravar seria quebrar o
         // contrato que o cliente pediu ao mandar a chave.
-        console.error("public-api: falha ao reservar Idempotency-Key", reservaErr);
+        logErro("public-api", "idempotencia_reserva_falhou", { motivo: reservaErr instanceof Error ? reservaErr.message : String(reservaErr) });
         return await respond(
           { error: "Idempotency service unavailable. Retry shortly." },
           503,

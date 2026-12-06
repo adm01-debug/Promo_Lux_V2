@@ -4,6 +4,7 @@ import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 interface EmailAccount {
   id: string; user_id: string; provider: "gmail" | "outlook"; email: string;
@@ -100,7 +101,7 @@ Deno.serve(async (req) => {
           ...entry,
         });
       } catch (logErr) {
-        console.error("Failed to write email_sync_log:", logErr);
+        logErro("email-poll-replies", "log_sync_falhou", { motivo: logErr instanceof Error ? logErr.message : String(logErr) });
       }
     };
 
@@ -174,7 +175,7 @@ Deno.serve(async (req) => {
       });
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      console.error(`Account ${acc.email} failed:`, msg);
+      logErro("email-poll-replies", "conta_falhou", { motivo: msg instanceof Error ? msg.message : String(msg), conta: acc.email });
 
       if (e instanceof RefreshError) {
         const nextAttempts = acc.reconnect_attempts + 1;

@@ -18,6 +18,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { HikerClient, HikerError, computeBackoff } from "../_shared/hiker-client.ts";
 import type { NormalizedInstagramItem } from "../_shared/apify-fixtures.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -70,7 +71,7 @@ Deno.serve(async (req) => {
     p_batch_size: BATCH_SIZE,
   });
   if (claimErr) {
-    console.error("[instagram-worker] claim failed", claimErr);
+    logErro("instagram-worker", "claim_falhou", { motivo: claimErr instanceof Error ? claimErr.message : String(claimErr) });
     return json(500, { error: "claim_failed", details: claimErr.message }, req);
   }
   const claimed = (jobs ?? []) as Job[];

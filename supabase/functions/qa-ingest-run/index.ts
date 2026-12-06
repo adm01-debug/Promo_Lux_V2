@@ -8,6 +8,7 @@ import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
 import { timingSafeEqual } from "../_shared/cron-auth.ts";
 import { qaRunKey } from "../_shared/qa-run-key.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 interface RunPayload {
   round?: number | null;
@@ -89,7 +90,7 @@ async function acceptDbToken(supabase: SbClient, provided: string): Promise<bool
     .is("revoked_at", null)
     .maybeSingle();
   if (error) {
-    console.error("qa-ingest-run token lookup failed:", error);
+    logErro("qa-ingest-run", "token_lookup_falhou", { motivo: error instanceof Error ? error.message : String(error) });
     return false;
   }
   if (!data) return false;
@@ -232,7 +233,7 @@ Deno.serve(async (req) => {
   if (error) {
     // Mensagem crua do Postgres (nome de tabela, coluna, restricao) nao vai
     // para quem chama: fica so no log da function.
-    console.error("qa-ingest-run insert failed:", error);
+    logErro("qa-ingest-run", "insert_falhou", { motivo: error instanceof Error ? error.message : String(error) });
     return new Response(JSON.stringify({ error: "insert_failed" }), {
       status: 500,
       headers: { ...corsPara(req), "Content-Type": "application/json" },

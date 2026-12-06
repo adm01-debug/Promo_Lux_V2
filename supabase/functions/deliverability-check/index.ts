@@ -7,6 +7,7 @@ import {
   usableMx,
 } from "../_shared/dns-guard.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 // Verifica a entregabilidade de email para um domínio remetente.
 // Checa SPF, DKIM (seletor padrão), DMARC via DNS TXT records - Deno nativo.
@@ -286,7 +287,9 @@ serve(async (req) => {
   try {
     return json(await checkDeliverability(p.data.domain, p.data.dkim_selector));
   } catch (err) {
-    console.error("deliverability-check", err);
+    logErro("deliverability-check", "erro_interno", {
+      motivo: err instanceof Error ? err.message : String(err),
+    });
     return json({ error: "Erro interno" }, 500);
   }
 });

@@ -24,6 +24,7 @@ import {
   normalizeTarget,
   type InstagramTargetType,
 } from "../_shared/instagram-config-hash.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -179,7 +180,7 @@ Deno.serve(async (req) => {
         return json(200, { queue_id: existing.id, trace_id: existing.trace_id, deduplicated: true }, req);
       }
     }
-    console.error("[instagram-enqueue] insert failed", insErr);
+    logErro("instagram-enqueue", "insert_falhou", { motivo: insErr instanceof Error ? insErr.message : String(insErr) });
     return json(500, { error: "insert_failed", details: insErr.message }, req);
   }
 
