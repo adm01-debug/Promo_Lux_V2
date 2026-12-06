@@ -14,6 +14,7 @@ import {
   REMETENTE_SONDAGEM,
   type ResultadoSmtp,
 } from "../_shared/smtp-check.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 // ── Domínios descartáveis mais usados (lista curada) ──────────────────────────
 const DISPOSABLE_DOMAINS = new Set([
@@ -425,7 +426,9 @@ serve(async (req) => {
       await verifyEmail(p.data.email, p.data.check_mx, p.data.check_smtp),
     );
   } catch (err) {
-    console.error("email-verify", err);
+    logErro("email-verify", "erro_interno", {
+      motivo: err instanceof Error ? err.message : String(err),
+    });
     return jsonResponse(req, { error: "Erro interno" }, 500);
   }
 });

@@ -2,6 +2,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
@@ -48,7 +49,7 @@ Deno.serve(async (req) => {
       .select("provider, scope_type, organization_id")
       .maybeSingle();
     if (nonceErr) {
-      console.error("email-oauth-callback: falha ao validar nonce", nonceErr);
+      logErro("email-oauth-callback", "nonce_invalido", { motivo: nonceErr instanceof Error ? nonceErr.message : String(nonceErr) });
       return json(req, { error: "Não foi possível concluir a conexão. Tente novamente." }, 500);
     }
     if (!consumido) {
@@ -159,7 +160,7 @@ Deno.serve(async (req) => {
     if (error) return json(req, { error: error.message }, 500);
     return json(req, { account: { id: data.id, email: data.email, provider: data.provider, scope_type: data.scope_type } });
   } catch (e) {
-    console.error(e);
+    logErro("email-oauth-callback", "callback_falhou", { motivo: e instanceof Error ? e.message : String(e) });
     return json(req, { error: e instanceof Error ? e.message : "Unknown error" }, 500);
   }
 });

@@ -6,6 +6,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@3.23.8';
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const BodySchema = z.object({
   organization_id: z.string().uuid(),
@@ -59,7 +60,7 @@ Deno.serve(async (req) => {
     .eq('user_id', userId)
     .maybeSingle();
   if (memberErr) {
-    console.error('membership_check_failed', memberErr);
+    logErro("instagram-dlq-replay", "membership_check_failed", { motivo: memberErr instanceof Error ? memberErr.message : String(memberErr) });
     return json({ error: 'membership_check_failed' }, 500);
   }
   if (!member) {
@@ -73,7 +74,7 @@ Deno.serve(async (req) => {
     _min_role: 'admin',
   });
   if (roleErr) {
-    console.error('role_check_failed', roleErr);
+    logErro("instagram-dlq-replay", "role_check_failed", { motivo: roleErr instanceof Error ? roleErr.message : String(roleErr) });
     return json({ error: 'role_check_failed' }, 500);
   }
   if (!isOrgAdmin) {
