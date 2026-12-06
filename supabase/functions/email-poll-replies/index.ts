@@ -71,7 +71,8 @@ Deno.serve(async (req) => {
     }
   } catch { /* ignore */ }
 
-  let query = admin.from("email_accounts").select("*").eq("active", true);
+  // Conta na lixeira (deleted_at) nao pode continuar sendo sincronizada.
+  let query = admin.from("email_accounts").select("*").eq("active", true).is("deleted_at", null);
   if (accountFilter) query = query.eq("id", accountFilter);
   if (scopeFilter) query = query.eq("scope_type", scopeFilter);
   const { data: accounts, error } = await query;

@@ -68,7 +68,7 @@ export default function AdminCompaniesView() {
             </CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground space-y-2">
-            <p>Esta visão lista empresas de todas as organizações e exige papel <code className="px-1 py-0.5 rounded bg-muted">admin</code> em alguma organização.</p>
+            <p>Esta visão lista as empresas das organizações em que você é <code className="px-1 py-0.5 rounded bg-muted">admin</code>.</p>
             <p>Peça a um administrador para conceder o papel ao seu usuário.</p>
           </CardContent>
         </Card>
@@ -90,7 +90,7 @@ export default function AdminCompaniesView() {
         <div className="flex items-center gap-2">
           <Building2 className="h-6 w-6 text-primary" />
           <h1 className="text-2xl font-semibold">Companies — Visão Admin</h1>
-          <Badge variant="outline" className="ml-2">bypass RLS</Badge>
+          <Badge variant="outline" className="ml-2">escopo das suas organizações</Badge>
         </div>
         <button
           onClick={() => refetch()}

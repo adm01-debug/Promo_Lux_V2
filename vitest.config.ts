@@ -75,6 +75,7 @@ export default defineConfig({
             "**/scim-core.test.ts",
             "**/scrape-results-save.test.ts",
             "**/selecao-de-orfaos.test.ts",
+            "**/notification-preferences.test.ts",
           ],
         },
       },

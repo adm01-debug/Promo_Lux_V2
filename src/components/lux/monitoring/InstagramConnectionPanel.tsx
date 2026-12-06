@@ -229,7 +229,7 @@ export function InstagramConnectionPanel() {
           <ul className="list-disc pl-5 space-y-1 font-mono">
             <li>HIKER_API_KEY — chave da HikerAPI (recomendado)</li>
             <li>HIKER_MOCK_MODE — defina como &quot;true&quot; para simular respostas em desenvolvimento</li>
-            <li>BRIGHTDATA_API_TOKEN — token do Bright Data (fallback premium)</li>
+            <li>BRIGHTDATA_API_TOKEN — token do Bright Data (hoje só diagnostico de conexao; nao entra na coleta)</li>
             <li>APIFY_API_KEY — token do Apify (opcional)</li>
           </ul>
           <p>Após salvar, clique em <strong>Testar credenciais</strong> para revalidar a conexão.</p>

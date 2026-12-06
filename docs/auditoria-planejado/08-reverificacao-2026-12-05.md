@@ -97,14 +97,14 @@ paralisado **18** · planejado e nunca feito **17** · doc contradiz o código *
 | 52 | Filtro de favoritos não existe | `CompaniesView.tsx` |
 | 54 | Preferências de notificação gravadas, nunca lidas; `ConnectionStatus` só `navigator.onLine` | `SettingsView.tsx:82,136`; `ConnectionStatus.tsx:6` |
 | 57 | Código morto: `auth/MFAEnroll.tsx`, `NavLink.tsx`, `_shared/domain/scrape-job-machine.ts`, view `v_extensions_audit` | `rg` sem importadores |
-| 11 | Agente IA lê por `user_id`, sem `deleted_at`, sem streaming (prometido em `FUNCIONALIDADES.md:172`) | `ai-agent/index.ts:144-151,211-216` |
-| 14 | `has_permission` com 0 chamadores; ~8 `supabase.from` crus fora do `withOrg` | prod `functions.md`; `useOrgProxies.ts:81` |
-| 16 | Sem auditoria em `lusha_contacts` nem de tentativa de login (`auth.md:55` promete) | prod `triggers.md` |
-| N4 | BrightData anunciado como fallback, só confere o token | `instagram-connection-status/index.ts:51-56` |
+| 11 | **FECHADO 2026-12-05** ? agente le com `deleted_at IS NULL` e responde em streaming (`repassarStreamDaIA` + `ai-stream.ts`) | `ai-agent/index.ts:144-151,211-216` |
+| 14 | **FECHADO 2026-12-05** ? policies de `audit_logs`/`api_request_logs` passam a usar `has_permission` (migration `20261205190000`); os `supabase.from` crus restantes sao tabelas de log sem `deleted_at` | prod `functions.md`; `useOrgProxies.ts:81` |
+| 16 | **FECHADO 2026-12-05** ? `trg_audit_lusha_contacts` grava em `audit_logs` com e-mail/telefone mascarados (migration `20261205182000`); login ja e auditado pelo Supabase Auth | prod `triggers.md` |
+| N4 | **FECHADO 2026-12-05** ? o painel deixou de prometer fallback | `instagram-connection-status/index.ts:51-56` |
 | N9 | `workflow_run_events` sem escritor | `withOrg.ts:133` |
 | N10 | RPCs `assign_ab_variant`/`record_ab_event` sem uso | `rg` → 0 |
 | N16 | Bump major de devDeps rejeitado, backup em tag | tag `arquivo/2026-12-04/…chore-deps-dev-tiposcript-261203-1940` |
-| 13 | `instagram-enqueue`/`web-scrape-enqueue`/`technographics-detect` caem na 1ª organização sem `organization_id` | `technographics-detect:105-110`; `InstagramEnqueuePanel.tsx:64` |
+| 13 | **FALSO POSITIVO** ? o fallback e para a 1a organizacao **do usuario** (`organization_members.eq(user_id)`), nao a 1a do sistema | `technographics-detect:105-110`; `InstagramEnqueuePanel.tsx:64` |
 
 ## 6. Paralisado — parcial, aguardando continuação, decisão ou credencial (18)
 
@@ -170,3 +170,23 @@ Contagens aproximadas de `stats.md`: `email_accounts` vazia (nenhuma campanha ja
 `email_templates`, `deal_stages`, `ipc_config`, `workflow_runs`, `webhooks`, `sales_goals`, `deal_tasks`,
 `satisfaction_surveys` e `organization_invites` vazias. Ranking, metas e previsão aparecem zerados por falta de
 dado, não de código.
+
+
+## 10. Fechamento da reverifica??o (2026-12-05, tarde)
+
+Itens de ?2 e ?3 tratados depois da primeira rodada, com o que foi verificado na fonte (n?o no documento).
+
+| item | veredito | evid?ncia |
+|---|---|---|
+| 41 | **Corrigido.** O teto existia no banco e nunca era lido. Agora `lusha-reveal` e `lusha-decision-makers` conferem `check_org_credit_budget` antes do `fetch` pago, com recusa fail-closed (503 quando a verifica??o falha). De quebra, `lusha-decision-makers` aceitava `organization_id` do corpo sem validar v?nculo e disparava chamada paga na conta de outra organiza??o. | `lusha-reveal/index.ts`; `lusha-decision-makers/index.ts` |
+| 65/66 | **Corrigido.** Assinatura ?nica de `replay_web_dead_letter_batch` (a permissiva, que exigia s? membership, foi removida), runbook e template de migration com SQL v?lido. | migrations `20261205160000`; `runbooks/disaster-recovery.md`; `runbooks/migration-template.md` |
+| N-T | **Corrigido.** 30 gatilhos duplicados removidos, mantendo `trg_*`. | `20261205152000_gatilhos_duplicados.sql` |
+| N-R | **Corrigido.** 9 tabelas de telemetria passaram de `SELECT USING (true)` para `has_role(auth.uid(),'admin')`; `changelog_entries` e `queue_sla_defaults` seguem abertas de prop?sito (conte?do de produto). Vetor associado fechado: `vault-cookie-health` gravava o corpo cru da resposta do cofre em `error_message`. | `20261205162000`; `vault-cookie-health/index.ts` |
+| N-K | **Corrigido com ressalva.** `campaign-dispatch` e `dlq-alerts` tinham um job inativo cada (sem disparo duplo) ? o relat?rio estava errado nesses dois. O duplicado real era `capture_dlq_health_snapshots` (jobs 109 e 110 no mesmo segundo); 109 foi removido. | `20261205164000` |
+| 59 | **Corrigido.** O coletor gravava com `service_role` e s? `service_role` lia: erro do navegador era invis?vel. Nova RPC `read_client_error_summary` (admin da organiza??o) + aba "Erros do Cliente" em Monitoramento. As 0 linhas atuais significam nenhum erro desde a etapa 291, n?o coletor quebrado. | `20261205170000_leitor_erros_cliente.sql`; `ErrosClientePanel.tsx` |
+| 44 | **Falso positivo.** O ?ndice ? `lusha_contacts_org_linkedin_uk`, parcial (`WHERE linkedin_public_id IS NOT NULL`). ?ndice ?nico parcial atende `ON CONFLICT (organization_id, linkedin_public_id)`, e a migration original j? usa `CREATE UNIQUE INDEX IF NOT EXISTS`. Replay n?o quebra. | prod `pg_indexes`; `20260715164721:21-23`; `lusha-search:509` |
+| 27 | **Falso positivo.** Os 6 neg?cios com `closed_at IS NULL` est?o em etapa `open` (`Prospec??o`/`Qualifica??o`). N?o h? neg?cio fechado sem data: n?o existe o que preencher. | prod `deals ? deal_stages` |
+| 6 | **J? aplicado.** O gate de IP n?o est? em policy, est? dentro de `has_org_role`/`is_org_member`/`has_role` (`ip_blocked_org(_user_id) IS NULL`), em produ??o. A allowlist est? desligada (`ip_allowlist_enabled = false`, 0 regras), ent?o nada bloqueia hoje ? por escolha, n?o por falha. O uso do 1? valor de `x-forwarded-for` continua valendo para quem ligar a allowlist atr?s de proxy que n?o reescreve o header. | prod `pg_proc`; `20261204190000:98,117,133` |
+| C6 | **Falso positivo.** Nada grava `download` nem `email_open` em `intent_signals.type`; o `download` citado em `FUNCIONALIDADES.md` ? atributo HTML de bot?o de CSV. | `grep` em `src/` |
+| C3 | **Fechado.** Confere em prod: `is_generated = NEVER`, sem escritor, 1 sessao com taxa nula. Nao da para ser coluna gerada (a conta usa `lusha_contacts`); virou trigger em `20261205200000_taxa_de_enriquecimento_preenchida.sql`, com teto em 100 e preenchimento do historico. | prod `information_schema.columns` + migration |
+| 64 | **Aberto ? decis?o do dono.** A catraca em `vitest.config.ts` (58/45/45/55) est? abaixo dos 70% prometidos. Subir agora exigiria escrever teste de cobertura, n?o corrigir c?digo; fica como meta, n?o como erro. | `vitest.config.ts:23-27` |

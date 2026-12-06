@@ -211,6 +211,14 @@ serve(async (req) => {
   // uma vez, mesmo que uma excecao atravesse o handler.
   let runLease: { runId: string; workerId: string; step: string | null } | null = null;
 
+  // Item 23: o alerta de falha mora no `catch` do handler, fora do bloco do
+  // run — precisa saber de quem era a execucao para notificar a pessoa certa.
+  let runContext: {
+    workflowId: string;
+    workflowName: string | null;
+    organizationId: string | null;
+  } | null = null;
+
   // Beat do lease + registro do passo concluido na trilha de auditoria.
   const markStep = async (stepName: string) => {
     if (!runLease) return;
@@ -497,6 +505,7 @@ serve(async (req) => {
         return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
       }
       const { workflow_id, recalculate } = parsed.data;
+      runContext = { workflowId: workflow_id, workflowName: null, organizationId: null };
 
       const { data: workflow, error: wfError } = await supabase
         .from("workflows")
@@ -568,6 +577,11 @@ serve(async (req) => {
         .update({ status: "running" })
         .eq("id", run.id);
 
+      runContext = {
+        workflowId: workflow_id,
+        workflowName: workflow.name ?? null,
+        organizationId: workflow.organization_id ?? null,
+      };
       log.info("workflow_run_start", { workflow_id, workflow_name: workflow.name, run_id: run.id, attempt: claimRow.attempt });
 
       // Audit Log: Execution started
@@ -995,7 +1009,29 @@ serve(async (req) => {
 
       if (alertConfig) {
         log.info("trigger_alert", { type: "job_completed", user_id: userId });
-        // In a real scenario, we'd trigger an email function or push notification here
+        // Item 23 (reverificacao 2026-12-05): antes so registrava o log, o
+        // alerta nunca chegava a ninguem. `in_app` grava em `notifications`,
+        // que e a caixa que o usuario ve; `email` fica pendente de provedor.
+        if (alertConfig.delivery_method === "in_app") {
+          const { error: notifyError } = await supabase.from("notifications").insert({
+            user_id: userId,
+            type: "automation",
+            title: "Automacao concluida",
+            message: `A automacao "${workflow.name ?? workflow_id}" terminou: ${totalQualified} lead(s) qualificado(s) de ${results.length} processado(s).`,
+            metadata: {
+              workflow_id,
+              run_id: run.id,
+              organization_id: workflow.organization_id,
+              qualified: totalQualified,
+              total: results.length,
+            },
+          });
+          if (notifyError) log.warn("job_completed_notify_failed", { error: notifyError.message });
+        } else {
+          log.info("alert_channel_sem_transporte", {
+            type: "job_completed", delivery_method: alertConfig.delivery_method,
+          });
+        }
       }
 
       return new Response(JSON.stringify({ run_id: run.id, results }), {
@@ -1114,7 +1150,27 @@ serve(async (req) => {
         .maybeSingle();
       
       if (alertConfig) {
-        log.info("trigger_failure_alert", { user_id: userId });
+        // Item 23: mesma lacuna do sucesso — o alerta de falha tambem virou
+        // notificacao de verdade. O erro nao e detalhado para nao vazar host
+        // ou nome de tabela; a correlacao aponta o log certo.
+        if (alertConfig.delivery_method === "in_app") {
+          const { error: notifyError } = await supabase.from("notifications").insert({
+            user_id: userId,
+            type: "automation",
+            title: "Automacao falhou",
+            message: `A automacao "${runContext?.workflowName ?? runContext?.workflowId ?? "desconhecida"}" falhou. Codigo de correlacao: ${requestId}.`,
+            metadata: {
+              workflow_id: runContext?.workflowId ?? null,
+              organization_id: runContext?.organizationId ?? null,
+              correlation_id: requestId,
+            },
+          });
+          if (notifyError) log.warn("job_failed_notify_failed", { error: notifyError.message });
+        } else {
+          log.info("alert_channel_sem_transporte", {
+            type: "job_failed", delivery_method: alertConfig.delivery_method,
+          });
+        }
       }
     } catch (_) { /* best-effort: falha ao disparar alerta não deve mascarar o erro original */ }
 

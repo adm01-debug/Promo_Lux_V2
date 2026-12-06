@@ -6167,6 +6167,37 @@ export type Database = {
         Returns: boolean
       }
       is_places_api_new_enabled: { Args: never; Returns: boolean }
+      my_deletion_dsar_status: {
+        Args: never
+        Returns: {
+          atendido_em: string | null
+          criado_em: string | null
+          dias_restantes: number | null
+          organization_name: string
+          prazo_em: string | null
+          request_id: string
+          request_type: string
+          status: string
+        }[]
+      }
+      read_client_error_summary: {
+        Args: {
+          _org_id: string
+          _horas?: number
+          _limite?: number
+        }
+        Returns: {
+          fingerprint: string
+          message: string
+          ocorrencias: number
+          orgs_afetadas: number
+          origem: string
+          primeira_em: string
+          ultima_em: string
+          ultima_url: string | null
+          usuarios_afetados: number
+        }[]
+      }
       lixeira_listar: {
         Args: {
           _coluna_rotulo: string

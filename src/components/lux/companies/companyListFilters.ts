@@ -87,6 +87,12 @@ export function aplicaFiltrosServidor<Q>(
     if (cidades.temVazio) alternativas.push("location.is.null");
     q = q.or(alternativas.join(","));
   }
+  // Item 52 (reverificacao 2026-12-05): somente favoritos. `starred` nulo
+  // (empresa antiga) nunca conta como favorito.
+  if (filtros.onlyFavorites) {
+    q = q.eq("starred", true);
+  }
+
 
   // Situação: as duas marcadas (ou nenhuma) equivalem a não filtrar.
   if (filtros.selectedStatus.size === 1) {
