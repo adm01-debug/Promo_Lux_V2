@@ -30,6 +30,7 @@ const viewImports: Record<View, () => Promise<unknown>> = {
   "recycle-bin": () => import("@/components/lux/RecycleBinView"),
   suppressions: () => import("@/components/lux/EmailSuppressionsView"),
   lusha: () => import("@/components/lux/LushaIntelligenceView"),
+  espelho: () => import("@/components/lux/EspelhoView"),
 };
 
 // Cache to avoid double-prefetch
@@ -67,4 +68,5 @@ export const VIEW_MAP: Record<View, React.LazyExoticComponent<React.ComponentTyp
   "recycle-bin": lazy(() => import("@/components/lux/RecycleBinView").then(m => ({ default: m.RecycleBinView }))),
   suppressions: lazy(() => import("@/components/lux/EmailSuppressionsView").then(m => ({ default: m.EmailSuppressionsView }))),
   lusha: lazy(() => import("@/components/lux/LushaIntelligenceView").then(m => ({ default: m.LushaIntelligenceView }))),
+  espelho: lazy(() => import("@/components/lux/EspelhoView").then(m => ({ default: m.EspelhoView }))),
 };

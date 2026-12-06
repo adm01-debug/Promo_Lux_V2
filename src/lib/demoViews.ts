@@ -33,6 +33,7 @@ export const DEMO_UNSUPPORTED_VIEWS: readonly View[] = [
   "recycle-bin",
   "suppressions",
   "lusha",
+  "espelho",
 ];
 
 /** A view deve trocar o conteúdo pelo aviso de demonstração? */

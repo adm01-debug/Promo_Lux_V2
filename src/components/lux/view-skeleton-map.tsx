@@ -31,6 +31,7 @@ const SKELETON_MAP: Record<View, React.FC> = {
   "recycle-bin": SettingsSkeleton,
   suppressions: SettingsSkeleton,
   lusha: StakeholdersSkeleton,
+  espelho: StakeholdersSkeleton,
 };
 
 /** Render a view-specific skeleton with accessibility. Falls back to DashboardSkeleton. */
