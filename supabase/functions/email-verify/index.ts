@@ -143,6 +143,9 @@ const EmailVerifySchema = z.object({
   // da funcao e custa ~1-3s por endereco.
   check_smtp: z.boolean().optional().default(false),
   organization_id: z.string().uuid().optional(),
+  // Quando informado, o resultado e gravado no contato. Sem isso a verificacao
+  // so aparece na tela e o bounce continua acontecendo no proximo disparo.
+  contact_id: z.string().uuid().optional(),
 });
 
 function jsonResponse(req: Request, body: unknown, status = 200) {
@@ -384,6 +387,43 @@ async function converseSmtp(
   ]);
 }
 
+/**
+ * Grava o veredito em lusha_contacts. Usa o cliente do proprio usuario para a
+ * RLS decidir se ele pode escrever naquele contato: um membro de outra
+ * organizacao recebe nao_visivel em vez de sobrescrever o contato alheio.
+ */
+async function gravarNoContato(
+  // Tabela sem tipo de proposito: as colunas email_validation_status/_at entram
+  // pelo deploy da migration e o Database type gerado ainda nao as conhece.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  client: { from: (table: string) => any },
+  contactId: string,
+  r: VerifyResult,
+): Promise<{ ok: boolean; motivo?: string }> {
+  const status =
+    r.smtp === "inexistente" ? "inexistente" : r.valid ? "valido" : "invalido";
+  const { data, error } = await client
+    .from("lusha_contacts")
+    .update({
+      email_validation_status: status,
+      email_validated_at: new Date().toISOString(),
+    })
+    .eq("id", contactId)
+    .select("id");
+  if (error) {
+    logErro("email-verify", "gravacao_falhou", {
+      contact_id: contactId,
+      motivo: error.message,
+    });
+    return { ok: false, motivo: error.message };
+  }
+  if (!data || data.length === 0) {
+    // RLS barrou: nao e erro do chamador, mas ele precisa saber que nada gravou.
+    return { ok: false, motivo: "nao_visivel" };
+  }
+  return { ok: true };
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS")
     return new Response(null, { headers: corsPara(req) });
@@ -421,10 +461,24 @@ serve(async (req) => {
     );
 
   try {
-    return jsonResponse(
-      req,
-      await verifyEmail(p.data.email, p.data.check_mx, p.data.check_smtp),
+    const resultado = await verifyEmail(
+      p.data.email,
+      p.data.check_mx,
+      p.data.check_smtp,
     );
+
+    // Persistencia do PoC A (docs/pesquisa-oss-linkedin-enrichment.md par. 9):
+    // o veredito precisa sobreviver a sessao, senao a proxima campanha manda
+    // de novo para o endereco que o servidor ja recusou.
+    if (p.data.contact_id) {
+      const gravacao = await gravarNoContato(
+        anonClient,
+        p.data.contact_id,
+        resultado,
+      );
+      return jsonResponse(req, { ...resultado, gravacao }, 200);
+    }
+    return jsonResponse(req, resultado, 200);
   } catch (err) {
     logErro("email-verify", "erro_interno", {
       motivo: err instanceof Error ? err.message : String(err),
