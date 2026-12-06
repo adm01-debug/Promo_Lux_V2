@@ -144,11 +144,14 @@ export function useReplayWebDlq() {
   const qc = useQueryClient();
   return useMutation<number, Error, number | undefined>({
     mutationFn: async (limit) => {
-      const _limit = limit ?? 100;
+      const p_limit = limit ?? 100;
+      // Usa a assinatura nova (p_limit), que exige admin da organizacao e grava
+      // auditoria. A assinatura antiga (_limit) aceitava qualquer membro e foi
+      // removida na migration 20261205160000.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const { data, error } = await (supabase.rpc as any)("replay_web_dead_letter_batch", { _limit });
+      const { data, error } = await (supabase.rpc as any)("replay_web_dead_letter_batch", { p_limit });
       if (error) throw error;
-      return (data as number) ?? 0;
+      return Number((data as { replayed_count?: number } | null)?.replayed_count ?? 0);
     },
     onSuccess: (count) => {
       qc.invalidateQueries({ queryKey: ["web-scrape-tasks"] });

@@ -16,7 +16,7 @@
 const MAX_ENVIOS_POR_SESSAO = 5;
 const INTERVALO_MINIMO_MS = 1000;
 
-type Origem = "error" | "unhandledrejection" | "react";
+type Origem = "error" | "unhandledrejection" | "react" | "query";
 
 let enviados = 0;
 let ultimoEnvio = 0;

@@ -22,9 +22,15 @@ export function useKeyboardShortcuts({
       // Don't trigger shortcuts if user is typing in an input
       const target = e.target as HTMLElement;
       const isInput = target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable;
-      
+
+      // `e.key` com Alt pressionado depende do layout: no macOS, Option+D vira
+      // "∂" e Option+1 vira "¡", entao `e.key` nunca bate com a letra/digito.
+      // `e.code` (KeyD, Digit1) e independente de layout e de AltGr.
+      const letra = e.code.startsWith("Key") ? e.code.slice(3).toLowerCase() : "";
+      const digito = e.code.startsWith("Digit") ? e.code.slice(5) : e.key;
+
       // Ctrl/Cmd + B → toggle sidebar (always allow)
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
+      if ((e.ctrlKey || e.metaKey) && letra === "b") {
         e.preventDefault();
         onToggleSidebar();
         return;
@@ -45,15 +51,15 @@ export function useKeyboardShortcuts({
       }
 
       // Alt + D → dashboard
-      if (e.altKey && e.key.toLowerCase() === "d") {
+      if (e.altKey && letra === "d") {
         e.preventDefault();
         onNavigate("dashboard");
         return;
       }
 
       // Alt + 1-9 → navigate to view
-      if (e.altKey && e.key >= "1" && e.key <= "9") {
-        const idx = parseInt(e.key) - 1;
+      if (e.altKey && digito >= "1" && digito <= "9") {
+        const idx = parseInt(digito, 10) - 1;
         if (idx < SHORTCUT_VIEWS.length) {
           e.preventDefault();
           onNavigate(SHORTCUT_VIEWS[idx]);

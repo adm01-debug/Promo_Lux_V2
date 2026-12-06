@@ -160,6 +160,17 @@ const SOFT_DELETE_TABLES: ReadonlySet<string> = new Set(
   SOFT_DELETE_TABLE_LIST,
 );
 
+/**
+ * Subconjunto de `SOFT_DELETE_TABLES` que tambem tem a coluna `active`.
+ * `email_suppressions`, `companies`, `deals`, `campaigns` e `workflows` nao tem
+ * a coluna, entao mandar `active: false` nelas estouraria a escrita.
+ */
+const SOFT_DELETE_WITH_ACTIVE_FLAG: ReadonlySet<string> = new Set([
+  "email_accounts",
+  "api_keys",
+  "webhooks",
+]);
+
 /** Tabelas globais ou que gerenciam o próprio escopo via RLS específica. */
 export const EXEMPT_TABLES = new Set<string>([
   "profiles",
@@ -382,9 +393,14 @@ export function fromOrg<T extends TableName>(table: T) {
         return (options?: unknown) => {
           if (!orgId) raise(new MissingOrgContextError(tableName, "delete"));
           // Soft delete: converte DELETE em UPDATE deleted_at = now().
+          // Nas duas tabelas com coluna `active` tambem desliga a flag, para que
+          // qualquer leitor que so conheca `active` (cron, dispatcher, paineis)
+          // pare de tratar o registro como vivo.
           if (SOFT_DELETE_TABLES.has(tableName)) {
+            const patch: Record<string, unknown> = { deleted_at: new Date().toISOString() };
+            if (SOFT_DELETE_WITH_ACTIVE_FLAG.has(tableName)) patch.active = false;
             return dispatch
-              .update({ deleted_at: new Date().toISOString() })
+              .update(patch)
               .eq("organization_id", orgId)
               .is("deleted_at", null);
           }

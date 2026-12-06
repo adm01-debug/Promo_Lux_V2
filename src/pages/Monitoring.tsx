@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { History, Terminal, CheckCircle2, XCircle, Clock, Search, Filter, ExternalLink, ShieldCheck, Calendar, Building2, RefreshCw, MoreVertical, Download, Bell, Mail, Settings2, Database } from "lucide-react";
+import { History, Terminal, CheckCircle2, XCircle, Clock, Search, Filter, ExternalLink, ShieldCheck, Calendar, Building2, RefreshCw, MoreVertical, Download, Bell, Mail, Settings2, Database, AlertTriangle } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -23,6 +23,7 @@ import { CircuitBreakerPanel } from "@/components/lux/monitoring/CircuitBreakerP
 import { AutomationLogsPanel } from "@/components/lux/monitoring/AutomationLogsPanel";
 import { AutomationStatusPanel } from "@/components/lux/monitoring/AutomationStatusPanel";
 import { AuditTrailPanel } from "@/components/lux/monitoring/AuditTrailPanel";
+import { ErrosClientePanel } from "@/components/lux/monitoring/ErrosClientePanel";
 import { ApiLatencyPanel } from "@/components/lux/monitoring/ApiLatencyPanel";
 import { ApiLatencyAlertSettingsCard } from "@/components/lux/monitoring/ApiLatencyAlertSettingsCard";
 import { CircuitBreakerAlertSettingsCard } from "@/components/lux/monitoring/CircuitBreakerAlertSettingsCard";
@@ -388,6 +389,12 @@ const AutomationMonitoring = () => {
               Trilha de Auditoria
             </TabsTrigger>
           )}
+          {podeVerAuditoria && (
+            <TabsTrigger value="client-errors" className="gap-2">
+              <AlertTriangle className="h-4 w-4" />
+              Erros do Cliente
+            </TabsTrigger>
+          )}
           <TabsTrigger value="database" className="gap-2">
             <Database className="h-4 w-4" />
             Saúde do Banco
@@ -652,6 +659,10 @@ const AutomationMonitoring = () => {
 
         <TabsContent value="audit">
           <AuditTrailPanel />
+        </TabsContent>
+
+        <TabsContent value="client-errors">
+          <ErrosClientePanel />
         </TabsContent>
 
         <TabsContent value="database" className="space-y-4">

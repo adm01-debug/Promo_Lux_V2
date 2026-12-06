@@ -6,6 +6,7 @@
 // → { detected: TechSignal[], already_known: number }
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -98,7 +99,7 @@ Deno.serve(async (req) => {
 
   const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-  let body: { company_id?: string; website_url?: string };
+  let body: { company_id?: string; website_url?: string; organization_id?: string };
   try { body = await req.json(); } catch { return json(400, { error: "JSON invalido" }); }
 
   const { company_id, website_url } = body;
@@ -112,20 +113,58 @@ Deno.serve(async (req) => {
     .single();
 
   if (!member) return json(403, { error: "Sem org ativa" });
-  const org_id = member.organization_id;
+  let org_id: string = member.organization_id;
 
   let siteUrl = website_url;
   if (!siteUrl) {
+    // Escopado pela organizacao do usuario: sem o filtro, mandar o id de uma
+    // empresa de outra organizacao devolvia o site dela.
     const { data: company } = await adminClient
       .from("companies")
       .select("website")
       .eq("id", company_id)
+      .eq("organization_id", org_id)
       .single();
     siteUrl = company?.website ?? null;
   }
 
+  // Sem organization_id no corpo, a function assumeva a primeira organizacao
+  // do usuario. Com mais de uma, a empresa consultada podia ser de outra: o
+  // filtro por organizacao acima so vale para a que foi escolhida. Quando o
+  // corpo pede uma organizacao, ela tem que ser dele.
+  if (body.organization_id && body.organization_id !== org_id) {
+    const { data: vinculo } = await adminClient
+      .from("organization_members")
+      .select("organization_id")
+      .eq("user_id", user.id)
+      .eq("organization_id", body.organization_id)
+      .maybeSingle();
+    if (!vinculo) return json(403, { error: "organization_forbidden" });
+    org_id = vinculo.organization_id;
+  }
+
+  // A empresa gravada tem que ser da organizacao escolhida. Com website_url
+  // no corpo, siteUrl nao passa pela leitura escopada acima, entao o
+  // company_id vinha cru do pedido e os sinais eram gravados na empresa
+  // indicada -- inclusive de outra organizacao.
+  const { data: empresaDaOrg } = await adminClient
+    .from("companies")
+    .select("id")
+    .eq("id", company_id)
+    .eq("organization_id", org_id)
+    .maybeSingle();
+  if (!empresaDaOrg) return json(404, { error: "company_not_found" });
+
   if (!siteUrl) return json(400, { error: "URL do site nao encontrada. Informe website_url." });
   siteUrl = normalizeUrl(siteUrl);
+
+  // O site vem do cadastro da empresa ou do proprio corpo da requisicao: sem
+  // esta checagem, o fetch alcancaria IP privado/loopback (metadata do provedor,
+  // servicos internos) em nome do usuario (SSRF).
+  const urlCheck = await assertSafeOutboundUrl(siteUrl);
+  if (!urlCheck.safe) {
+    return json(400, { error: `Site bloqueado (${urlCheck.reason})` });
+  }
 
   let html = "";
   try {
@@ -134,10 +173,31 @@ Deno.serve(async (req) => {
     const resp = await fetch(siteUrl, {
       signal: ctrl.signal,
       headers: { "User-Agent": "Mozilla/5.0 (compatible; LUX-Technographics/1.0)", "Accept": "text/html" },
-      redirect: "follow",
+      // Seguir redirect automaticamente abriria de novo a porta fechada acima:
+      // um host publico pode redirecionar para 169.254.169.254. Por isso o
+      // redirect e manual e o destino passa por nova checagem (um salto so).
+      redirect: "manual",
     });
     clearTimeout(timer);
-    html = await resp.text();
+    if (resp.status >= 300 && resp.status < 400) {
+      const destino = resp.headers.get("location");
+      if (destino) {
+        const abs = new URL(destino, siteUrl).href;
+        const check2 = await assertSafeOutboundUrl(abs);
+        if (!check2.safe) return json(400, { error: `Site bloqueado no redirecionamento (${check2.reason})` });
+        const ctrl2 = new AbortController();
+        const t2 = setTimeout(() => ctrl2.abort(), 10_000);
+        const resp2 = await fetch(abs, {
+          signal: ctrl2.signal,
+          headers: { "User-Agent": "Mozilla/5.0 (compatible; LUX-Technographics/1.0)", "Accept": "text/html" },
+          redirect: "manual",
+        });
+        clearTimeout(t2);
+        html = await resp2.text();
+      }
+    } else {
+      html = await resp.text();
+    }
   } catch (err) {
     return json(502, { error: `Falha ao acessar ${siteUrl}: ${(err as Error).message}` });
   }
@@ -145,7 +205,12 @@ Deno.serve(async (req) => {
   const detected = detectTechnologies(html);
   if (detected.length === 0) return json(200, { detected: [], already_known: 0 });
 
-  const { data: company } = await adminClient.from("companies").select("name").eq("id", company_id).single();
+  const { data: company } = await adminClient
+    .from("companies")
+    .select("name")
+    .eq("id", company_id)
+    .eq("organization_id", org_id)
+    .single();
   const company_name = company?.name ?? "Empresa";
 
   const { data: existing } = await adminClient

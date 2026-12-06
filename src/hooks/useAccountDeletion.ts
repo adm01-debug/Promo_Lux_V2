@@ -150,3 +150,49 @@ export function useAccountDeletion() {
     cancelDeletion,
   };
 }
+
+/** Item 47 (reverificacao 2026-12-05): uma linha por organizacao do pedido. */
+export interface DeletionDsarStatus {
+  requestId: string;
+  organizationName: string;
+  requestType: string;
+  status: string;
+  createdAt: string | null;
+  dueAt: string | null;
+  completedAt: string | null;
+  daysRemaining: number;
+}
+
+export const DSAR_STATUS_LABEL: Record<string, string> = {
+  pending: "Aguardando atendimento",
+  processing: "Em atendimento",
+  completed: "Atendido",
+  rejected: "Recusado",
+};
+
+/**
+ * Andamento do pedido em cada organizacao. `list_dsar_requests` e do
+ * administrador; sem esta leitura o titular via "aguardando" sem saber onde.
+ */
+export function useDeletionDsarStatus(enabled: boolean) {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ["account-deletion-dsar-status", user?.id],
+    enabled: enabled && !!user?.id,
+    queryFn: async (): Promise<DeletionDsarStatus[]> => {
+      const { data, error } = await supabase.rpc("my_deletion_dsar_status");
+      if (error) throw error;
+      return ((data ?? []) as Array<Record<string, unknown>>).map((r) => ({
+        requestId: String(r.request_id ?? ""),
+        organizationName: String(r.organization_name ?? "Organizacao"),
+        requestType: String(r.request_type ?? "erasure"),
+        status: String(r.status ?? "pending"),
+        createdAt: (r.criado_em as string | null) ?? null,
+        dueAt: (r.prazo_em as string | null) ?? null,
+        completedAt: (r.atendido_em as string | null) ?? null,
+        daysRemaining: Number(r.dias_restantes ?? 0),
+      }));
+    },
+    staleTime: 60_000,
+  });
+}

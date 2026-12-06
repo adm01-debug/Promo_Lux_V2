@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import type { MockInstance } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { SupabaseCall } from "@/test/mockSupabaseClient";
@@ -119,7 +120,7 @@ const enrichPayload = {
   fetched_at: "2026-11-25T00:00:00Z",
 };
 
-let openSpy: ReturnType<typeof vi.spyOn>;
+let openSpy: MockInstance<(url?: string | URL, target?: string, features?: string) => Window | null>;
 
 function renderModal(overrides: Record<string, unknown> = {}) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });

@@ -39,11 +39,13 @@ SELECT cron.unschedule('<jobname>');
 ## 2. Drenagem de DLQ
 
 ```sql
--- DLQ legada (scrape)
+-- DLQ legada (scrape). Devolve integer com a quantidade reenfileirada.
 SELECT public.replay_dead_letter_batch(NULL, 500);
 
--- DLQ web
-SELECT public.replay_web_dead_letter_batch(NULL, 500);
+-- DLQ web. Devolve jsonb { replayed_count, dlq_ids } e exige admin da
+-- organização (a assinatura antiga, que aceitava qualquer membro, foi
+-- removida na migration 20261205160000).
+SELECT public.replay_web_dead_letter_batch(NULL, NULL, 500);
 ```
 
 Repetir em batches de 500 até `dlq_*_pending = 0`. Throughput observado: ~2.500 tasks/min por worker × 5 workers.

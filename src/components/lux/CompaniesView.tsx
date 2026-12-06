@@ -129,7 +129,8 @@ function filtraEmMemoria(
     const matchSource = filtros.selectedSources.size === 0 || filtros.selectedSources.has(c.source);
     const matchStatus = filtros.selectedStatus.size === 0 || (filtros.selectedStatus.has("enriched") && c.enriched) || (filtros.selectedStatus.has("pending") && !c.enriched);
     const matchScore = filtros.selectedScores.size === 0 || filtros.selectedScores.has(getScoreRange(c.ipcScore));
-    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore;
+    const matchFavorito = !filtros.onlyFavorites || c.starred;
+    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchFavorito;
   });
   resultado.sort((a, b) => {
     let cmp = 0;
@@ -149,6 +150,7 @@ const assinaturaFiltros = (filtros: CompanyFiltersState, busca: string) => ({
   fontes: Array.from(filtros.selectedSources).sort(),
   situacao: Array.from(filtros.selectedStatus).sort(),
   notas: Array.from(filtros.selectedScores).sort(),
+  somenteFavoritos: filtros.onlyFavorites === true,
 });
 
 export const CompaniesView = () => {
@@ -160,6 +162,7 @@ export const CompaniesView = () => {
   const [filters, setFilters, resetFilters] = usePersistedFilters<CompanyFiltersState>("companies", {
     search: "", selectedSectors: new Set(), selectedLocations: new Set(),
     selectedSources: new Set(), selectedStatus: new Set(), selectedScores: new Set(),
+    onlyFavorites: false,
   });
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -259,14 +262,14 @@ export const CompaniesView = () => {
   // Filtro novo (ou ordenação nova) sempre volta para a primeira página.
   useEffect(() => {
     setCurrentPage(1);
-  }, [buscaServidor, filters.selectedSectors, filters.selectedLocations, filters.selectedSources, filters.selectedStatus, filters.selectedScores, sortBy, sortDir]);
+  }, [buscaServidor, filters.selectedSectors, filters.selectedLocations, filters.selectedSources, filters.selectedStatus, filters.selectedScores, filters.onlyFavorites, sortBy, sortDir]);
 
   // Depois de filtrar, a página atual pode não existir mais.
   useEffect(() => {
     if (currentPage > totalPages) setCurrentPage(totalPages);
   }, [currentPage, totalPages]);
 
-  const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size;
+  const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size + (filters.onlyFavorites ? 1 : 0);
 
   const handleExport = useCallback(async () => {
     setIsExporting(true);
@@ -433,6 +436,7 @@ export const CompaniesView = () => {
   filters.selectedLocations.forEach((v) => activeFilterChips.push({ label: v, onRemove: () => setFilters((f) => ({ ...f, selectedLocations: toggleSet(f.selectedLocations, v) })) }));
   filters.selectedSources.forEach((v) => activeFilterChips.push({ label: `Fonte: ${v}`, onRemove: () => setFilters((f) => ({ ...f, selectedSources: toggleSet(f.selectedSources, v) })) }));
   filters.selectedStatus.forEach((v) => activeFilterChips.push({ label: v === "enriched" ? "Enriquecido" : "Pendente", onRemove: () => setFilters((f) => ({ ...f, selectedStatus: toggleSet(f.selectedStatus, v) })) }));
+  if (filters.onlyFavorites) activeFilterChips.push({ label: "Somente favoritos", onRemove: () => setFilters((f) => ({ ...f, onlyFavorites: false })) });
   filters.selectedScores.forEach((v) => activeFilterChips.push({ label: `Score ${v}`, onRemove: () => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v) })) }));
 
   if (isLoading) return <ViewSkeleton />;
@@ -486,6 +490,7 @@ export const CompaniesView = () => {
           onToggleSource={(v) => setFilters((f) => ({ ...f, selectedSources: toggleSet(f.selectedSources, v) }))}
           onToggleStatus={(v) => setFilters((f) => ({ ...f, selectedStatus: toggleSet(f.selectedStatus, v) }))}
           onToggleScore={(v) => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v as ScoreRange) }))}
+          onToggleFavorites={() => setFilters((f) => ({ ...f, onlyFavorites: !f.onlyFavorites }))}
           onClearAll={resetFilters}
           companies={facetCompanies}
         />

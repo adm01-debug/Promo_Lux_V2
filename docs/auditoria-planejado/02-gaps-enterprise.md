@@ -254,7 +254,7 @@
 | J11 Field-level history | `audit_logs.old_data/new_data` + `AuditTrailPanel` |
 | Matriz #1, 2, 3, 9, 12, 13, 14, 15, 18, 25, 26, 27, 34, 35, 36, 37, 38, 39, 40, 42, 44, 45, 47, 50 | Mesmas evidências acima. #2 sem Manager; #18 sem OpenAPI; #42 PWA manual (sem `vite-plugin-pwa`); #44 `rls-tests` excluída do `edge-tests-daily.yml:57` |
 | R1.1 Tabelas org/members/user_roles/audit | migrations `20260422201601`, `20260513140617`, `20260422202021` |
-| R1.4 MFA TOTP | `useMFA`, `MFAEnroll`, `MFAVerify` |
+| R1.4 MFA TOTP | `useMFA`, `MFASetup`, `MFAVerify` |
 | R1.7 UI Members/Roles/Audit | `OrganizationsView` (membros, papéis, convites), `AuditLogExportPanel` (Settings), `AuditTrailPanel` (/monitoring) |
 | R2.1 OAuth Google/M365 | ver C2 |
 | R2.2 `email_messages` + worker (equivalente) | `campaign_recipients`/`campaign_events` + `campaign-dispatch` (a tabela `email_messages` não existe; o desenho é outro) |

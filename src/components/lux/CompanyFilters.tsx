@@ -1,6 +1,6 @@
 import { useState, useMemo, forwardRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp } from "lucide-react";
+import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
 import { getScoreRange, getCity, type ScoreRange, type FacetItem } from "./company-filters-utils";
@@ -86,6 +86,12 @@ FacetGroup.displayName = "FacetGroup";
 
 export interface CompanyFiltersState {
   search: string;
+  /**
+   * Item 52 (reverificacao 2026-12-05): a lista deixa favoritar (estrela), mas
+   * nao havia como ver so os favoritos. Opcional para que um filtro salvo antes
+   * desta mudanca continue valendo.
+   */
+  onlyFavorites?: boolean;
   selectedSectors: Set<string>;
   selectedLocations: Set<string>;
   selectedSources: Set<string>;
@@ -103,6 +109,8 @@ interface CompanyFiltersProps {
   onToggleScore: (val: string) => void;
   onClearAll: () => void;
   companies: { sector: string; location: string; source: string; enriched: boolean; ipcScore: number }[];
+  /** Item 52: ver so os favoritos. */
+  onToggleFavorites?: () => void;
 }
 
 export const CompanyFilters = ({
@@ -115,6 +123,7 @@ export const CompanyFilters = ({
   onToggleScore,
   onClearAll,
   companies,
+  onToggleFavorites,
 }: CompanyFiltersProps) => {
   const isMobile = useIsMobile();
   const [mobileExpanded, setMobileExpanded] = useState(false);
@@ -189,6 +198,24 @@ export const CompanyFilters = ({
         <FacetGroup title="Score IPC" items={scoreFacets} selected={filters.selectedScores as Set<string>} onToggle={onToggleScore} />
         <FacetGroup title="Localização" icon={<MapPin className="h-3 w-3" />} items={locationFacets} selected={filters.selectedLocations} onToggle={onToggleLocation} />
         <FacetGroup title="Status" items={statusFacets} selected={filters.selectedStatus} onToggle={onToggleStatus} />
+        {onToggleFavorites && (
+          <button
+            type="button"
+            onClick={onToggleFavorites}
+            aria-pressed={filters.onlyFavorites === true}
+            className={`w-full flex items-center justify-between py-2 text-xs transition-colors ${
+              filters.onlyFavorites ? "text-primary" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <span className="flex items-center gap-1.5">
+              <Star className={`h-3 w-3 ${filters.onlyFavorites ? "fill-current" : ""}`} />
+              Somente favoritos
+            </span>
+            {filters.onlyFavorites && (
+              <span className="text-[9px] bg-primary/20 text-primary rounded-full px-1.5 py-0.5 font-bold">1</span>
+            )}
+          </button>
+        )}
         <FacetGroup title="Fonte" items={sourceFacets} selected={filters.selectedSources} onToggle={onToggleSource} />
       </div>
     </>
