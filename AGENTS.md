@@ -110,9 +110,10 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   diagnóstico por edge function de leitura, `supabase` CLI linkado ou painel; qualquer afirmação sobre o
   banco sem isso é "NÃO VERIFICADO".
 - Diagnóstico = produção só leitura; teste = Postgres descartável (`supabase db start` + `supabase migration
-  up --local`). DDL só pelo fluxo de `banco.md` (arquivo → PR → **chame o dono** → merge →
-  `workflow_dispatch` manual do `db-migrations.yml` com `environment: Production`, que pede aprovação no
-  Environment `Production`; push em `main` só valida — lint e replay em banco efêmero). Destrutivo, segredos e rotação: só com o dono.
+  up --local`). DDL só pelo fluxo de `banco.md` (arquivo → PR → **chame o dono** → merge). Push em `main` só
+  valida (lint + replay em banco efêmero; o job `apply` do `db-migrations.yml` é `workflow_dispatch` manual e
+  sai `skipped`); **quem aplica é o Supabase Branching**, que promove a migration no merge — medida em
+  2026-12-02, `banco.md` §4). Destrutivo, segredos e rotação: só com o dono.
 - **Ledger reconciliado** (2026-11-22): 241 migrations no repo, 0 em base64, ledger e banco alinhados e
   `20260718140000` (registrada sem efeito) corrigida pela PR #108. Migration nova ainda é DDL: regra 8.
 
@@ -168,7 +169,7 @@ segundo plano (`.claude/hooks/session-start.sh`) — siga sem ele até terminar.
 Três produtores independentes mantêm o retrato do projeto sem ninguém escrever documentação à mão
 (`.github/workflows/contexto.yml`, a cada 10 min e a cada push em `main` que toque `src/`, `supabase/`,
 os scripts das automações ou `docs/contexto/regras/manual/` — push só em docs **não** regera; publica na branch gerada
-`contexto`, nunca em `main` — merge em `main` é deploy pela Lovable):
+`contexto`, nunca em `main` — merge em `main` é deploy pela Vercel):
 - `docs/contexto/codigo/` ← `scripts/ai-context/gerar.mjs` (`npm run contexto:ia`): rotas, menu, módulos,
   hooks, edges, tabelas citadas, testes, convenções, baseline. Não precisa de secret.
 - `docs/contexto/supabase/` ← `scripts/supabase_snapshot/snapshot.py` (`npm run contexto:supabase`): banco
