@@ -1,9 +1,9 @@
 import { useState, useMemo, forwardRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star } from "lucide-react";
+import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
-import { getScoreRange, getCity, type ScoreRange, type FacetItem } from "./company-filters-utils";
+import { getScoreRange, getCity, LIFECYCLE_STAGES, type ScoreRange, type FacetItem } from "./company-filters-utils";
 
 const FacetGroup = forwardRef<HTMLDivElement, {
   title: string;
@@ -97,6 +97,8 @@ export interface CompanyFiltersState {
   selectedSources: Set<string>;
   selectedStatus: Set<string>;
   selectedScores: Set<ScoreRange>;
+  /** Item 29: estagio do ciclo de vida (lead, mql, sql…). */
+  selectedStages?: Set<string>;
 }
 
 interface CompanyFiltersProps {
@@ -108,7 +110,9 @@ interface CompanyFiltersProps {
   onToggleStatus: (val: string) => void;
   onToggleScore: (val: string) => void;
   onClearAll: () => void;
-  companies: { sector: string; location: string; source: string; enriched: boolean; ipcScore: number }[];
+  companies: { sector: string; location: string; source: string; enriched: boolean; ipcScore: number; lifecycleStage?: string | null }[];
+  /** Item 29: ver so um estagio do ciclo de vida. */
+  onToggleStage?: (val: string) => void;
   /** Item 52: ver so os favoritos. */
   onToggleFavorites?: () => void;
 }
@@ -123,6 +127,7 @@ export const CompanyFilters = ({
   onToggleScore,
   onClearAll,
   companies,
+  onToggleStage,
   onToggleFavorites,
 }: CompanyFiltersProps) => {
   const isMobile = useIsMobile();
@@ -132,7 +137,8 @@ export const CompanyFilters = ({
     filters.selectedLocations.size +
     filters.selectedSources.size +
     filters.selectedStatus.size +
-    filters.selectedScores.size;
+    filters.selectedScores.size +
+    (filters.selectedStages?.size ?? 0);
 
   const sectorFacets: FacetItem[] = useMemo(() => {
     const map = new Map<string, number>();
@@ -173,6 +179,19 @@ export const CompanyFilters = ({
     }));
   }, [companies]);
 
+  const stageFacets: FacetItem[] = useMemo(() => {
+    const map = new Map<string, number>();
+    companies.forEach((c) => {
+      const chave = c.lifecycleStage ?? "lead";
+      map.set(chave, (map.get(chave) || 0) + 1);
+    });
+    return LIFECYCLE_STAGES.filter((s) => map.has(s.value)).map((s) => ({
+      value: s.value,
+      label: s.label,
+      count: map.get(s.value) ?? 0,
+    }));
+  }, [companies]);
+
   const filterContent = (
     <>
       <div className="relative mb-3 group">
@@ -195,6 +214,15 @@ export const CompanyFilters = ({
 
       <div className="divide-y divide-border/20">
         <FacetGroup title="Setor" icon={<Tag className="h-3 w-3" />} items={sectorFacets} selected={filters.selectedSectors} onToggle={onToggleSector} />
+        {onToggleStage && stageFacets.length > 0 && (
+          <FacetGroup
+            title="Ciclo de vida"
+            icon={<GitBranch className="h-3 w-3" />}
+            items={stageFacets}
+            selected={filters.selectedStages ?? new Set<string>()}
+            onToggle={onToggleStage}
+          />
+        )}
         <FacetGroup title="Score IPC" items={scoreFacets} selected={filters.selectedScores as Set<string>} onToggle={onToggleScore} />
         <FacetGroup title="Localização" icon={<MapPin className="h-3 w-3" />} items={locationFacets} selected={filters.selectedLocations} onToggle={onToggleLocation} />
         <FacetGroup title="Status" items={statusFacets} selected={filters.selectedStatus} onToggle={onToggleStatus} />

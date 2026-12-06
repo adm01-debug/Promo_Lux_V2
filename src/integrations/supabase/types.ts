@@ -1404,6 +1404,8 @@ export type Database = {
           ipc_score: number | null
           lat: number | null
           latitude: number | null
+          lifecycle_stage: string | null
+          lifecycle_changed_at: string | null
           linkedin_url: string | null
           lng: number | null
           location: string | null
@@ -1454,6 +1456,8 @@ export type Database = {
           ipc_score?: number | null
           lat?: number | null
           latitude?: number | null
+          lifecycle_stage?: string | null
+          lifecycle_changed_at?: string | null
           linkedin_url?: string | null
           lng?: number | null
           location?: string | null
@@ -1504,6 +1508,8 @@ export type Database = {
           ipc_score?: number | null
           lat?: number | null
           latitude?: number | null
+          lifecycle_stage?: string | null
+          lifecycle_changed_at?: string | null
           linkedin_url?: string | null
           lng?: number | null
           location?: string | null
@@ -1537,6 +1543,54 @@ export type Database = {
           website?: string | null
         }
         Relationships: []
+      }
+      company_score_history: {
+        Row: {
+          actor_id: string | null
+          company_id: string
+          created_at: string
+          id: string
+          organization_id: string
+          origem: string
+          score_anterior: number | null
+          score_novo: number
+        }
+        Insert: {
+          actor_id?: string | null
+          company_id: string
+          created_at?: string
+          id?: string
+          organization_id: string
+          origem?: string
+          score_anterior?: number | null
+          score_novo: number
+        }
+        Update: {
+          actor_id?: string | null
+          company_id?: string
+          created_at?: string
+          id?: string
+          organization_id?: string
+          origem?: string
+          score_anterior?: number | null
+          score_novo?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_score_history_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "company_score_history_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       company_reviews: {
         Row: {
@@ -6386,7 +6440,9 @@ export type Database = {
           _org_id: string
           _request_type: string
           _subject_email: string
+          _subject_handles?: string[]
           _subject_name?: string
+          _subject_urls?: string[]
           _subject_user_id?: string
         }
         Returns: string
@@ -6436,11 +6492,24 @@ export type Database = {
       }
       set_require_admin_mfa_flag: { Args: { _enabled: boolean }; Returns: Json }
       erase_subject_data: {
-        Args: { _org_id: string; _reason?: string; _subject_email: string; _subject_user_id?: string }
+        Args: {
+          _org_id: string
+          _reason?: string
+          _subject_email: string
+          _subject_user_id?: string
+          _subject_handles?: string[]
+          _subject_urls?: string[]
+        }
         Returns: Json
       }
       export_subject_data: {
-        Args: { _org_id: string; _subject_email: string; _subject_user_id?: string }
+        Args: {
+          _org_id: string
+          _subject_email: string
+          _subject_user_id?: string
+          _subject_handles?: string[]
+          _subject_urls?: string[]
+        }
         Returns: Json
       }
       fulfill_dsar_request: {
@@ -7535,6 +7604,15 @@ export type Database = {
         }[]
       }
       system_recovery_health: { Args: never; Returns: Json }
+      sistema_saude_atual: {
+        Args: never
+        Returns: {
+          status: string
+          last_check: string
+          idade_minutos: number
+          checks_atrasados: string[]
+        }[]
+      }
       touch_api_key: { Args: { _key_id: string }; Returns: undefined }
       verify_api_key: {
         Args: { _key_hash: string }

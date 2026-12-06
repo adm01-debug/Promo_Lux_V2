@@ -1,4 +1,4 @@
-﻿// SCIM 2.0 provisioning endpoint.
+// SCIM 2.0 provisioning endpoint.
 //
 // Base URL: {SUPABASE_URL}/functions/v1/scim/v2
 // Auth:     Authorization: Bearer <scim_token>  +  X-Org-Id: <org_uuid>
@@ -17,6 +17,7 @@
 // pois `auth.users` não é exposto pelo PostgREST.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { corsPara } from "../_shared/cors.ts";
 import {
   type AuthUserInfo,
   type MemberRow,
@@ -29,22 +30,18 @@ import {
 
 const SCIM_ERROR_SCHEMA = "urn:ietf:params:scim:api:messages:2.0:Error";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-org-id, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
-};
 const SCIM_CONTENT_TYPE = "application/scim+json";
 
-function scimJson(body: unknown, status = 200) {
+function scimJson(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": SCIM_CONTENT_TYPE },
+    headers: { ...corsPara(req), "Content-Type": SCIM_CONTENT_TYPE },
   });
 }
 
-function scimError(detail: string, status: number, scimType?: string) {
+function scimError(req: Request, detail: string, status: number, scimType?: string) {
   return scimJson(
+    req,
     {
       schemas: [SCIM_ERROR_SCHEMA],
       detail,
@@ -58,7 +55,7 @@ function scimError(detail: string, status: number, scimType?: string) {
 const MEMBER_COLS = "id, organization_id, user_id, role, scim_active, scim_external_id, created_at";
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
 
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,
@@ -70,23 +67,23 @@ Deno.serve(async (req: Request) => {
   const path = normalizeScimPath(url.pathname);
 
   const orgId = req.headers.get("x-org-id")?.trim();
-  if (!orgId) return scimError("Header X-Org-Id obrigatorio", 400, "invalidValue");
+  if (!orgId) return scimError(req, "Header X-Org-Id obrigatorio", 400, "invalidValue");
 
   const authHeader = req.headers.get("authorization") ?? "";
   const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : null;
-  if (!token) return scimError("Authorization Bearer token obrigatorio", 401, "invalidValue");
+  if (!token) return scimError(req, "Authorization Bearer token obrigatorio", 401, "invalidValue");
 
   const { data: tokenValid, error: tokenErr } = await admin.rpc("verify_scim_token", {
     p_org_id: orgId,
     p_token: token,
   });
   if (tokenErr || !tokenValid) {
-    return scimError("Token invalido ou nao configurado", 401, "invalidValue");
+    return scimError(req, "Token invalido ou nao configurado", 401, "invalidValue");
   }
 
   // ── ServiceProviderConfig ────────────────────────────────────────────────
   if (path === "/v2/ServiceProviderConfig" && req.method === "GET") {
-    return scimJson({
+    return scimJson(req, {
       schemas: ["urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig"],
       documentationUri: "https://datatracker.ietf.org/doc/html/rfc7644",
       patch: { supported: true },
@@ -130,7 +127,7 @@ Deno.serve(async (req: Request) => {
       .eq("organization_id", orgId)
       .order("created_at", { ascending: true });
 
-    if (error) return scimError(error.message, 500);
+    if (error) return scimError(req, error.message, 500);
 
     const userNameFilter = parseUserNameFilter(filter);
     const resources: Record<string, unknown>[] = [];
@@ -146,7 +143,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const page = resources.slice(startIndex - 1, startIndex - 1 + count);
-    return scimJson({
+    return scimJson(req, {
       schemas: [SCIM_LIST_SCHEMA],
       totalResults: resources.length,
       startIndex,
@@ -167,9 +164,9 @@ Deno.serve(async (req: Request) => {
       .eq("user_id", userId)
       .single();
 
-    if (error || !member) return scimError("User not found", 404);
+    if (error || !member) return scimError(req, "User not found", 404);
     const info = await userInfo(userId);
-    return scimJson(toScimUser(member as MemberRow, info, baseUrl));
+    return scimJson(req, toScimUser(member as MemberRow, info, baseUrl));
   }
 
   // ── Create User ──────────────────────────────────────────────────────────
@@ -178,7 +175,7 @@ Deno.serve(async (req: Request) => {
     try {
       body = await req.json();
     } catch {
-      return scimError("JSON invalido", 400, "invalidSyntax");
+      return scimError(req, "JSON invalido", 400, "invalidSyntax");
     }
 
     const emails = body.emails as Array<{ value?: string }> | undefined;
@@ -188,7 +185,7 @@ Deno.serve(async (req: Request) => {
     const externalId = body.externalId as string | undefined;
     const active = body.active === undefined ? true : !!body.active;
 
-    if (!email) return scimError("emails[0].value ou userName obrigatorio", 400, "invalidValue");
+    if (!email) return scimError(req, "emails[0].value ou userName obrigatorio", 400, "invalidValue");
 
     const { data: created, error: createErr } = await admin.auth.admin.createUser({
       email,
@@ -197,7 +194,7 @@ Deno.serve(async (req: Request) => {
     });
 
     if (createErr || !created.user) {
-      return scimError(createErr?.message ?? "Falha ao criar usuario", 409, "uniqueness");
+      return scimError(req, createErr?.message ?? "Falha ao criar usuario", 409, "uniqueness");
     }
     const newUserId = created.user.id;
 
@@ -216,11 +213,11 @@ Deno.serve(async (req: Request) => {
     if (memErr) {
       // Rollback: remove o usuario criado para nao deixar orfao no GoTrue
       await admin.auth.admin.deleteUser(newUserId).catch(() => {});
-      return scimError(memErr.message, 409, "uniqueness");
+      return scimError(req, memErr.message, 409, "uniqueness");
     }
 
     const info = await userInfo(newUserId);
-    return scimJson(toScimUser(member as MemberRow, info, baseUrl), 201);
+    return scimJson(req, toScimUser(member as MemberRow, info, baseUrl), 201);
   }
 
   // ── Update (PUT) / Patch (PATCH) ─────────────────────────────────────────
@@ -230,7 +227,7 @@ Deno.serve(async (req: Request) => {
     try {
       body = await req.json();
     } catch {
-      return scimError("JSON invalido", 400, "invalidSyntax");
+      return scimError(req, "JSON invalido", 400, "invalidSyntax");
     }
 
     let active: boolean | undefined;
@@ -250,7 +247,7 @@ Deno.serve(async (req: Request) => {
     if (externalId !== undefined) updateData.scim_external_id = externalId;
 
     if (Object.keys(updateData).length === 0) {
-      return scimError("Nenhum campo suportado para atualizar", 400, "invalidValue");
+      return scimError(req, "Nenhum campo suportado para atualizar", 400, "invalidValue");
     }
 
     const { data: member, error } = await admin
@@ -261,9 +258,9 @@ Deno.serve(async (req: Request) => {
       .select(MEMBER_COLS)
       .single();
 
-    if (error || !member) return scimError("User not found", 404);
+    if (error || !member) return scimError(req, "User not found", 404);
     const info = await userInfo(userId);
-    return scimJson(toScimUser(member as MemberRow, info, baseUrl));
+    return scimJson(req, toScimUser(member as MemberRow, info, baseUrl));
   }
 
   // ── Delete (Deprovision) ─────────────────────────────────────────────────
@@ -276,9 +273,9 @@ Deno.serve(async (req: Request) => {
       .eq("organization_id", orgId)
       .eq("user_id", userId);
 
-    if (error) return scimError(error.message, 404);
-    return new Response(null, { status: 204, headers: corsHeaders });
+    if (error) return scimError(req, error.message, 404);
+    return new Response(null, { status: 204, headers: corsPara(req) });
   }
 
-  return scimError("Endpoint nao encontrado", 404);
+  return scimError(req, "Endpoint nao encontrado", 404);
 });

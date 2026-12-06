@@ -19,7 +19,8 @@
 // Todos os logs são JSON estruturado com trace_id + correlation_id.
 
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import {
   checkCircuitBreaker,
   reportFailure,
@@ -361,10 +362,10 @@ async function processTask(supabase: SupabaseClient, task: QueueTask, chaosEnabl
 // ---------- loop ----------
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   if (!isCronAuthorized(req)) {
-    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: { ...corsPara(req), "Content-Type": "application/json" } });
   }
 
 
@@ -379,7 +380,7 @@ Deno.serve(async (req) => {
   if (!flagMap.get("web_scrape_enabled")) {
     log("info", "worker_disabled_by_flag");
     return new Response(JSON.stringify({ processed: 0, disabled: true }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
   const chaosEnabled = flagMap.get("chaos_web_enabled") ?? false;
@@ -392,9 +393,13 @@ Deno.serve(async (req) => {
 
   if (error) {
     log("error", "claim_failed", { error: error.message });
-    return new Response(JSON.stringify({ error: error.message }), {
+    return respostaDeErro({
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      codigo: "claim_failed",
+      mensagem: "Falha ao reservar tarefas de coleta.",
+      headers: corsPara(req),
+      detalheInterno: error,
+      escopo: "web-scrape-worker",
     });
   }
 
@@ -403,7 +408,7 @@ Deno.serve(async (req) => {
 
   if (tasks.length === 0) {
     return new Response(JSON.stringify({ processed: 0 }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 
@@ -414,6 +419,6 @@ Deno.serve(async (req) => {
   }
 
   return new Response(JSON.stringify({ processed: tasks.length }), {
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 });

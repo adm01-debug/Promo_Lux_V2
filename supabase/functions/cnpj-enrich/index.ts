@@ -9,7 +9,7 @@
 //  6. Em 429/5xx/timeout → enfileira e retorna 202.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { z } from "https://esm.sh/zod@3.23.8";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -24,10 +24,10 @@ const LIMIT_OPEN_RPM = Number(Deno.env.get("CNPJA_OPEN_LIMIT_RPM") ?? 5);
 
 const BodySchema = z.object({ cnpj: z.string().min(11).max(20) });
 
-function json(status: number, body: unknown) {
+function json(status: number, body: unknown, req?: Request) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...(req ? corsPara(req) : corsPara(new Request("https://local"))), "Content-Type": "application/json" },
   });
 }
 
@@ -134,26 +134,26 @@ export async function fetchCnpjaProvider(cnpjClean: string, useAuth: boolean, ti
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
   const traceId = crypto.randomUUID();
 
   try {
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader) return json(401, { error: "missing_auth", trace_id: traceId });
+    if (!authHeader) return json(401, { error: "missing_auth", trace_id: traceId }, req);
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: { user }, error: userErr } = await supabase.auth.getUser();
-    if (userErr || !user) return json(401, { error: "invalid_auth", trace_id: traceId });
+    if (userErr || !user) return json(401, { error: "invalid_auth", trace_id: traceId }, req);
 
     const parsed = BodySchema.safeParse(await req.json());
     if (!parsed.success) {
-      return json(400, { error: "invalid_body", details: parsed.error.flatten(), trace_id: traceId });
+      return json(400, { error: "invalid_body", details: parsed.error.flatten(), trace_id: traceId }, req);
     }
 
     const cnpjClean = onlyDigits(parsed.data.cnpj);
-    if (!isValidCnpj(cnpjClean)) return json(400, { error: "invalid_cnpj", trace_id: traceId });
+    if (!isValidCnpj(cnpjClean)) return json(400, { error: "invalid_cnpj", trace_id: traceId }, req);
 
     const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
@@ -166,9 +166,9 @@ Deno.serve(async (req) => {
 
     if (cached && new Date(cached.expires_at).getTime() > Date.now()) {
       if (cached.status === "not_found") {
-        return json(404, { error: "cnpj_not_found", cached: true, trace_id: traceId });
+        return json(404, { error: "cnpj_not_found", cached: true, trace_id: traceId }, req);
       }
-      return json(200, { source: cached.source, data: cached.payload, cached: true, trace_id: traceId });
+      return json(200, { source: cached.source, data: cached.payload, cached: true, trace_id: traceId }, req);
     }
 
     // 2. Rate-limit reserve
@@ -186,7 +186,7 @@ Deno.serve(async (req) => {
       const { data: job } = await admin.from("cnpj_enrich_queue")
         .insert({ cnpj: cnpjClean, requested_by: user.id, source })
         .select("id").single();
-      return json(202, { queued: true, job_id: job?.id ?? null, reason: "rate_limited", trace_id: traceId });
+      return json(202, { queued: true, job_id: job?.id ?? null, reason: "rate_limited", trace_id: traceId }, req);
     }
 
     // 3. Provider call
@@ -197,7 +197,7 @@ Deno.serve(async (req) => {
       const { data: job } = await admin.from("cnpj_enrich_queue")
         .insert({ cnpj: cnpjClean, requested_by: user.id, source, last_error: (err as Error).message })
         .select("id").single();
-      return json(202, { queued: true, job_id: job?.id ?? null, reason: "network_error", trace_id: traceId });
+      return json(202, { queued: true, job_id: job?.id ?? null, reason: "network_error", trace_id: traceId }, req);
     }
 
     if (res.status === 404) {
@@ -205,7 +205,7 @@ Deno.serve(async (req) => {
         cnpj: cnpjClean, source, status: "not_found", payload: null,
         expires_at: new Date(Date.now() + TTL_NOT_FOUND_MS).toISOString(),
       });
-      return json(404, { error: "cnpj_not_found", trace_id: traceId });
+      return json(404, { error: "cnpj_not_found", trace_id: traceId }, req);
     }
     if (res.status === 429 || res.status >= 500) {
       const details = await res.text().catch(() => "");
@@ -235,9 +235,9 @@ Deno.serve(async (req) => {
       expires_at: new Date(Date.now() + TTL_SUCCESS_MS).toISOString(),
     });
 
-    return json(200, { source, data, cached: false, trace_id: traceId });
+    return json(200, { source, data, cached: false, trace_id: traceId }, req);
   } catch (err) {
     console.error(JSON.stringify({ level: "error", trace_id: traceId, err: (err as Error).message }));
-    return json(500, { error: "internal_error", trace_id: traceId });
+    return json(500, { error: "internal_error", trace_id: traceId }, req);
   }
 });

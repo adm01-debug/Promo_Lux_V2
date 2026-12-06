@@ -72,7 +72,7 @@ Obs.: "PARCIAL (doc defasado)" = o doc afirma algo que o código já mudou/corri
 ### ADR-007 (dois arquivos) withOrg
 | # | Item | Fonte | Status | Evidência | O que falta |
 |---|---|---|---|---|---|
-| 13 | Numeração de ADR íntegra | `docs/adr/` | PARCIAL | `007-multi-tenant-defense-in-depth.md` e `007-org-isolation-proxy.md` tratam do mesmo tema; `010` não existe mas é citado (`011:7,51`) | Fundir os 007; criar/remover referência ao 010 |
+| 13 | Numeração de ADR íntegra | `docs/adr/` | PARCIAL | `007-multi-tenant-defense-in-depth.md` e `007-org-isolation-proxy.md` tratam do mesmo tema; `010` não existe mas é citado (`011:7,51`) | **FEITO 2026-12-07**: 007 fundido em `007-multi-tenant-defense-in-depth.md` (conteúdo dos dois preservado), `010-motor-de-scrape-web-nativo.md` escrito, e ADR-002 marcado como substituído pelo 007 |
 | 14 | Regra: preferir `db.from()` a `supabase.from()` em tabela escopada | 007-org:22 | PARCIAL | Varredura: 27 `supabase.from("<tabela ORG_SCOPED>")` em 14 arquivos — `ScrapeResultsView.tsx:69,81,134,177,184`, `useStatusPage.ts:102-157` (incidents), `CampaignTrackingDrawer.tsx:82,101,116`, `useIpAllowlist.ts:38,88,105`, `CompanyDetailModal.tsx:188` (update de `companies` sem org e sem `version`) | Migrar para `db` ou listar como exceção consciente |
 
 ### ADR-008 Soft delete e retenção
@@ -177,13 +177,13 @@ Obs.: "PARCIAL (doc defasado)" = o doc afirma algo que o código já mudou/corri
 | 59 | `push` em main → job `apply` pendente de aprovação no Environment `production` | mig:27,116-120 | PARCIAL (doc defasado) | `db-migrations.yml:170-177` `apply` só roda em `workflow_dispatch`; o cabeçalho (`:19-26`) diz que em produção **quem aplica é a integração Supabase do GitHub no merge** | Reescrever §1/§3.4 |
 | 60 | "Não permite aplicar em produção sem revisão humana, por construção" | mig:205-206 | NÃO VERIFICÁVEL (provável falso) | Se a integração Supabase aplica no merge (`db-migrations.yml:19-21`), o `required_reviewers` do Environment não participa; não há branch protection (github-ci.md:28) | Confirmar a integração no painel Supabase |
 | 61 | "Nenhuma edge function expõe SQL arbitrário por HTTP/MCP" | mig:4-7,199-201 | PARCIAL — **falso no código** | `supabase/functions/mcp-query/index.ts:1-5,16,76-90`: aceita `sql`/`sql_b64`, bloqueia só `DROP/TRUNCATE/ALTER SYSTEM/RESET ALL` (INSERT/UPDATE/DELETE/CREATE/ALTER TABLE/GRANT passam), executa via `rpc/exec_sql` com **service_role**; modo `admin` faz proxy de `storage/v1` e `auth/v1` com service_role (:49-65); gate `x-mcp-secret` comparado com `!==` (:38, não timing-safe); CORS `*`; `verify_jwt = false` (`config.toml:45-46`) | Decisão do dono: remover ou restringir a SELECT read-only (há branch `claude/fix-mcp-sql-read-only-261125-2345` com run de 28/11) |
-| 62 | Template SQL usa `org_id` e `public.current_org_id()` | mig:143-158 | AUSENTE | `rg -i "function public.current_org_id" supabase/migrations` → 0; o padrão real é `organization_id` + `is_org_member(_org_id,_user_id)` | Corrigir template |
+| 62 | Template SQL usava `org_id` e `public.current_org_id()` | mig:143-158 | **RESOLVIDO 2026-12-05** | `runbooks/migrations.md` agora declara `organization_id UUID NOT NULL REFERENCES public.organizations(id)` e a policy usa `is_org_member(organization_id, auth.uid())`. Validado em Postgres 16. | — |
 
 ### Runbook `migration-template.md`
 | # | Item | Fonte | Status | Evidência | O que falta |
 |---|---|---|---|---|---|
 | 63 | Policies `public.is_org_member(org_id)` (1 argumento) | tmpl:44,48-49 | PARCIAL — **SQL quebra** | Só existe `is_org_member(_org_id uuid, _user_id uuid)` sem default (`20260422201601:67`, `20260713105447:33`) → `function does not exist` | `is_org_member(organization_id, auth.uid())` |
-| 64 | Coluna `org_id` | tmpl:27 | PARCIAL | `withOrg` injeta/filtra `organization_id`; tabela com `org_id` não seria escopada | Renomear no template |
+| 64 | Coluna `org_id` no template | tmpl:27 | **RESOLVIDO 2026-12-05** | Renomeada para `organization_id` em `migration-template.md` e `runbooks/migrations.md`. | — |
 | 65 | RPC `SECURITY DEFINER` com `GRANT … TO authenticated` | tmpl:76-89 | PARCIAL | Não menciona a allowlist obrigatória do ADR-009 (`security-definer-allowlist.txt`) | Acrescentar passo |
 | 66 | "migration aplicada pelo canal interno do Lovable Cloud" | tmpl:3-6 | PARCIAL (doc defasado) | Lovable declarado morto (`lovable-deploy.md:105`); prod via integração Supabase/`db-migrations.yml` dispatch | Atualizar |
 
@@ -216,7 +216,7 @@ Obs.: "PARCIAL (doc defasado)" = o doc afirma algo que o código já mudou/corri
 | 82 | Guards de banco verdes com variável vazia | 05:66-76 | PARCIAL (persiste) | Mesmo padrão nos 5 scripts; e o secret não existe (fatos transversais) | Falhar sem DB_URL em push; criar secret |
 | 83 | `check-anon-grants-view.sh` "em push sem DB_URL: FALHA" (comentário do próprio script) | script:9 | PARCIAL | Comentário diz FALHA, código faz `exit 0` (`:17-20`) e também `exit 0` se a view não existir (`:29-31`) | Alinhar código ao contrato |
 | 84 | Suíte E2E sem runner (20 specs) | 05:117-119 | AUSENTE (persiste) | Nenhum workflow chama `playwright`/`test:e2e` | Job Playwright (secrets E2E_TEST_* já existem no repo) |
-| 85 | Gate de cobertura em CI | 05:138 | AUSENTE | Limiar 70% só em `vitest.config.ts:14-18`; nenhum workflow roda `test:coverage` | Step no quality-gate |
+| 85 | Gate de cobertura em CI | 05:138 | **FECHADO** | `quality-gate` roda `npm run test:coverage` com catraca em `vitest.config.ts` | — |
 | 86 | `build` engole falha do PDF (`\|\| echo`) | 05:137 | PARCIAL (persiste) | `package.json` build: `vite build && (npm run generate-audit-pdf \|\| echo …)` | Decidir se o PDF importa |
 | 87 | Husky + commitlint duplicado, sem `commit-msg` | 05:136 | PARCIAL (persiste) | `commitlint.config.cjs` e `.js`; `.husky/` só `pre-commit` (lint-staged) | Remover duplicata / hook commit-msg |
 | 88 | Copilot PR Reviewer | 05:142 | NÃO VERIFICÁVEL | Plataforma | — |
@@ -333,7 +333,7 @@ Obs.: "PARCIAL (doc defasado)" = o doc afirma algo que o código já mudou/corri
 | 05: `edge-tests-daily` com runner certo | `edge-tests-daily.yml:49-57`; 340 runs, últimas `success` |
 | 05: Required reviewers em produção | API (ver acima) |
 | agentes: MCP do produto 5 tools = manifesto | `.lovable/mcp/manifest.json` × `mcp/index.ts` (mesmos 5 nomes) |
-| agentes: `vercel.json`, porta 8080, cobertura 70% | `vercel.json`; `playwright.config.ts:20,38`; `vitest.config.ts:14-18` |
+| agentes: `vercel.json`, porta 8080, cobertura (catraca, não 70%) | `vercel.json`; `playwright.config.ts:20,38`; `vitest.config.ts:14-18` |
 | agentes: `withOrg` deny-by-default (linhas citadas :151/:292 hoje são :177/:332) | `withOrg.ts:331-334` |
 | agentes: `rls_coverage_complete` | `rls-tests/index.ts:395-403` |
 | agentes: `updateContact` em safe-update | `_shared/safe-update.ts:13` |

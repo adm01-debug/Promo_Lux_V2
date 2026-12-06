@@ -30,6 +30,48 @@ export const getScoreRange = (score: number): ScoreRange => {
   return "<60";
 };
 
+/**
+ * Item 29: estagio do ciclo de vida do lead. Espelha o CHECK de
+ * `companies.lifecycle_stage` (migration 20261206180000). O estagio e derivado
+ * pelo banco a partir dos fatos ja gravados — score, resposta de campanha e
+ * negocio fechado —, entao a tela so le e filtra; nunca escreve o estagio.
+ */
+export type LifecycleStage =
+  "lead" | "mql" | "sql" | "oportunidade" | "cliente" | "churn";
+
+export const LIFECYCLE_STAGES: { value: LifecycleStage; label: string }[] = [
+  { value: "lead", label: "Lead" },
+  { value: "mql", label: "MQL" },
+  { value: "sql", label: "SQL" },
+  { value: "oportunidade", label: "Oportunidade" },
+  { value: "cliente", label: "Cliente" },
+  { value: "churn", label: "Churn" },
+];
+
+/** Rotulo de exibicao; valor desconhecido/ausente cai em "Lead". */
+export const lifecycleLabel = (value: string | null | undefined): string =>
+  LIFECYCLE_STAGES.find((s) => s.value === value)?.label ?? "Lead";
+
+/** Classes Tailwind do selo de estagio (mesma paleta em lista e detalhe). */
+export const lifecycleBadgeClass = (
+  value: string | null | undefined,
+): string => {
+  switch (value) {
+    case "mql":
+      return "bg-info/10 text-info border-info/30";
+    case "sql":
+      return "bg-primary/10 text-primary border-primary/30";
+    case "oportunidade":
+      return "bg-warning/10 text-warning border-warning/30";
+    case "cliente":
+      return "bg-success/10 text-success border-success/30";
+    case "churn":
+      return "bg-destructive/10 text-destructive border-destructive/30";
+    default:
+      return "bg-muted text-muted-foreground";
+  }
+};
+
 export const getCity = (location: string) => location.split(",")[0].trim();
 
 /**

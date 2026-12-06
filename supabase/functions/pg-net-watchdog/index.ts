@@ -3,24 +3,21 @@
 // - Dedup por cooldown (60 min) evita tempestade de notificações.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
-
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { corsPara } from "../_shared/cors.ts";
 
 const ERROR_RATE_THRESHOLD = 5.0;
 const BACKLOG_THRESHOLD = 100;
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   // Rodada #27: gate de service_role — evita invocação por anon.
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   if (!isCronAuthorized(req)) {
     return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), {
       status: 401,
-      headers: { ...CORS, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
     });
   }
 
@@ -30,15 +27,19 @@ Deno.serve(async (req) => {
   const { data: lockData } = await supa.rpc("pg_net_watchdog_try_lock");
   if (lockData === false) {
     return new Response(JSON.stringify({ ok: true, skipped: "another_run_in_progress" }), {
-      headers: { ...CORS, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
     });
   }
 
   const { data, error } = await supa.rpc("pg_net_health", { _window_hours: 24 });
   if (error) {
-    return new Response(JSON.stringify({ ok: false, error: error.message }), {
+    return respostaDeErro({
       status: 500,
-      headers: { ...CORS, "Content-Type": "application/json" },
+      codigo: "consulta_falhou",
+      mensagem: "Falha ao consultar a saude da rede.",
+      headers: corsPara(req),
+      detalheInterno: error,
+      escopo: "pg-net-watchdog",
     });
   }
 
@@ -89,6 +90,6 @@ Deno.serve(async (req) => {
 
   return new Response(
     JSON.stringify({ ok: true, metrics: { total, errors, errorRate, backlog, p95 }, breach, notified, suppressed }),
-    { headers: { ...CORS, "Content-Type": "application/json" } },
+    { headers: { "Content-Type": "application/json" } },
   );
 });

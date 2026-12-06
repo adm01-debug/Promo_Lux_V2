@@ -59,15 +59,15 @@ describe("send-scheduled-reports: disparo manual", () => {
   it("exige JWT de usuario quando nao e cron e recusa sem Authorization", () => {
     const porta = bloco("const isCron = isCronAuthorized(req);", "let reportId");
     expect(porta).toContain("anonClient.auth.getUser()");
-    expect(porta).toContain('json({ error: "unauthorized" }, 401)');
+    expect(porta).toContain('json(req, { error: "unauthorized" }, 401)');
   });
 
   it("recusa disparo em lote por usuario e confere o dono do agendamento", () => {
     const corpo = manual();
-    expect(corpo).toContain('json({ error: "report_id_obrigatorio" }, 400)');
+    expect(corpo).toContain('json(req, { error: "report_id_obrigatorio" }, 400)');
     expect(corpo).toContain("user_id !== authedUserId");
-    expect(corpo).toContain('json({ error: "forbidden" }, 403)');
-    expect(corpo).toContain('json({ error: "report_not_found" }, 404)');
+    expect(corpo).toContain('json(req, { error: "forbidden" }, 403)');
+    expect(corpo).toContain('json(req, { error: "report_not_found" }, 404)');
   });
 
   it("nao usa a anon key como credencial de disparo", () => {

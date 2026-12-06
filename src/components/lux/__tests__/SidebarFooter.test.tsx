@@ -4,6 +4,15 @@ import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
+const saudeMock = vi.hoisted(() => ({
+  atual: null as null | {
+    status: string;
+    last_check: string;
+    idade_minutos: number;
+    checks_atrasados: string[];
+  },
+}));
+
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: () => ({
@@ -11,6 +20,11 @@ vi.mock("@/integrations/supabase/client", () => ({
         eq: () => Promise.resolve({ count: 2, error: null }),
       }),
     }),
+    rpc: () =>
+      Promise.resolve({
+        data: saudeMock.atual ? [saudeMock.atual] : [],
+        error: null,
+      }),
   },
 }));
 
@@ -35,7 +49,10 @@ vi.mock("@/hooks/usePermissions", () => ({
 import { Sidebar } from "../layout/Sidebar";
 import { NAV_ITEMS } from "../layout/nav-items";
 
-const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+// QueryClient novo por render: o cache compartilhado fazia o segundo teste ler o
+// resultado do primeiro e nunca ver o estado novo.
+const novoQc = () =>
+  new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
 const defaultProps = {
   activeView: "dashboard" as const,
@@ -47,7 +64,7 @@ const defaultProps = {
 };
 
 const wrapper = ({ children }: { children: ReactNode }) => (
-  <QueryClientProvider client={qc}>
+  <QueryClientProvider client={novoQc()}>
     <TooltipProvider>{children}</TooltipProvider>
   </QueryClientProvider>
 );
@@ -115,5 +132,59 @@ describe("Sidebar — P1 Dynamic Footer", () => {
     const { container } = render(<Sidebar {...defaultProps} />, { wrapper });
     const sparkles = container.querySelector(".lucide-sparkles");
     expect(sparkles).toBeInTheDocument();
+  });
+});
+
+// O rodapé dizia "Online" só por existir workflow ativo. Estes casos garantem que ele
+// passa a refletir o retrato real da edge `health`.
+describe("Sidebar — status reflete a sonda de saude", () => {
+  const base = {
+    last_check: new Date().toISOString(),
+    idade_minutos: 3,
+    checks_atrasados: [] as string[],
+  };
+
+  it("mostra online quando o retrato e recente e tudo saudavel", async () => {
+    saudeMock.atual = { ...base, status: "healthy" };
+    render(<Sidebar {...defaultProps} />, { wrapper });
+    // O texto e montado por template literal, entao o matcher por string falha.
+    // A contagem vem do mock de `workflows`; aqui interessa que a sonda recente e saudavel
+    // deixe o rodape dizer Online.
+    expect(
+      await screen.findByText(
+        (_, el) =>
+          el?.tagName === "SPAN" && !!el?.textContent?.startsWith("Online —"),
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("denuncia a checagem degradada em vez de dizer online", async () => {
+    saudeMock.atual = {
+      ...base,
+      status: "degraded",
+      checks_atrasados: ["gmaps_api"],
+    };
+    render(<Sidebar {...defaultProps} />, { wrapper });
+    expect(
+      await screen.findByText(/Degradado — gmaps_api/),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText((_, el) => !!el?.textContent?.startsWith("Online —")),
+    ).not.toBeInTheDocument();
+  });
+
+  it("avisa quando a sonda parou de rodar", async () => {
+    saudeMock.atual = { ...base, status: "healthy", idade_minutos: 20_129 };
+    render(<Sidebar {...defaultProps} />, { wrapper });
+    expect(await screen.findByText(/Sonda parada ha 335h/)).toBeInTheDocument();
+  });
+
+  it("nao finge saude quando nunca houve retrato", async () => {
+    saudeMock.atual = null;
+    render(<Sidebar {...defaultProps} />, { wrapper });
+    expect(await screen.findByText("Sem retrato de saude")).toBeInTheDocument();
+    expect(
+      screen.queryByText((_, el) => !!el?.textContent?.startsWith("Online —")),
+    ).not.toBeInTheDocument();
   });
 });

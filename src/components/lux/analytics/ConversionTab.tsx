@@ -110,7 +110,10 @@ export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspect
             <TrendingUp className="h-4 w-4 text-primary" />
             Comparativo de Campanhas
           </h3>
-          <p className="text-xs text-muted-foreground mt-0.5">Performance detalhada por campanha</p>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Performance detalhada por campanha. Reuniões entram automaticamente quando uma empresa
+            contatada vira cliente — uma por empresa e campanha.
+          </p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">

@@ -20,15 +20,12 @@
 // { campaign_id } processa apenas aquela campanha (trigger manual).
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { applyEmailTracking } from "../_shared/tracking-links.ts";
+import { comRodapeDeDescadastro, listUnsubscribeHeaders, unsubscribeUrl } from "../_shared/descadastro.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { personalizarModelo } from "../_shared/template-campanha.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const BATCH_PER_CAMPAIGN = 25; // limite defensivo por ciclo para respeitar rate limits do provedor
 
@@ -127,9 +124,9 @@ class RefreshError extends Error {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
   if (req.method !== "POST" && req.method !== "GET") {
-    return json({ error: "Method not allowed" }, 405);
+    return json(req, { error: "Method not allowed" }, 405);
   }
 
   // Gate de auth (gap R27-CRIT-01): aceita apenas
@@ -150,7 +147,7 @@ Deno.serve(async (req) => {
     if (!userErr && userData?.user) authedUserId = userData.user.id;
   }
   if (!isServiceRole && !authedUserId) {
-    return json({ ok: false, error: "unauthorized" }, 401);
+    return json(req, { ok: false, error: "unauthorized" }, 401);
   }
 
   const admin = createClient(
@@ -180,21 +177,21 @@ Deno.serve(async (req) => {
   // agora" de src/components/lux/CampaignsView.tsx, que sempre envia
   // campaign_id.
   if (!isServiceRole) {
-    if (!campaignFilter) return json({ ok: false, error: "forbidden_bulk_dispatch" }, 403);
+    if (!campaignFilter) return json(req, { ok: false, error: "forbidden_bulk_dispatch" }, 403);
     const { data: alvo, error: alvoErr } = await admin
       .from("campaigns")
       .select("organization_id")
       .eq("id", campaignFilter)
       .maybeSingle();
-    if (alvoErr) return json({ error: alvoErr.message }, 500);
-    if (!alvo) return json({ ok: false, error: "campaign_not_found" }, 404);
+    if (alvoErr) return json(req, { error: alvoErr.message }, 500);
+    if (!alvo) return json(req, { ok: false, error: "campaign_not_found" }, 404);
     const { data: autorizado, error: permErr } = await admin.rpc("has_org_role", {
       _org_id: (alvo as { organization_id: string }).organization_id,
       _user_id: authedUserId!,
       _min_role: "sdr",
     });
-    if (permErr) return json({ error: permErr.message }, 500);
-    if (!autorizado) return json({ ok: false, error: "forbidden_organization" }, 403);
+    if (permErr) return json(req, { error: permErr.message }, 500);
+    if (!autorizado) return json(req, { ok: false, error: "forbidden_organization" }, 403);
   }
 
   let cq = admin
@@ -205,7 +202,7 @@ Deno.serve(async (req) => {
   if (campaignFilter) cq = cq.eq("id", campaignFilter);
 
   const { data: campaigns, error: campErr } = await cq;
-  if (campErr) return json({ error: campErr.message }, 500);
+  if (campErr) return json(req, { error: campErr.message }, 500);
 
   const results: Record<string, unknown>[] = [];
 
@@ -220,16 +217,16 @@ Deno.serve(async (req) => {
         continue;
       }
 
-      const res = await processCampaign(admin, campaign);
+      const res = await processCampaign(admin, campaign, req);
       results.push({ campaign_id: campaign.id, ...res });
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      console.error(`campaign ${campaign.id} failed:`, msg);
+      logErro("campaign-dispatch", "falha ao processar campanha", { campaign_id: campaign.id, error: msg }, req);
       results.push({ campaign_id: campaign.id, error: msg });
     }
   }
 
-  return json({ processed_campaigns: results.length, results });
+  return json(req, { processed_campaigns: results.length, results });
 });
 
 function checkCampaignCanRun(campaign: Campaign): { ok: true } | { ok: false; reason: string } {
@@ -244,7 +241,7 @@ function checkCampaignCanRun(campaign: Campaign): { ok: true } | { ok: false; re
   return { ok: true };
 }
 
-async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
+async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: Request) {
   // Conta de e-mail ativa da MESMA organização (isolamento multi-tenant).
   const { data: accounts, error: accErr } = await admin
     .from("email_accounts")
@@ -453,10 +450,20 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
       chosen.subject?.trim() || cur.subject?.trim() || campaign.name,
       dados,
     );
-    const body = personalizarModelo(
+    let body = personalizarModelo(
       chosen.body?.trim() || cur.body?.trim() || defaultBody(campaign.name),
       dados,
     );
+
+    // Item 33: sem link de descadastro o contato nao tem como pedir para parar
+    // (LGPD art. 18, §2) e os provedores penalizam o remetente. Assinado com o
+    // mesmo segredo do tracking; sem segredo nao ha link (o envio segue).
+    const segredoDescadastro = Deno.env.get("TRACKING_SIGNING_SECRET");
+    const basePublica = Deno.env.get("PUBLIC_SUPABASE_URL") || Deno.env.get("SUPABASE_URL") || "";
+    const linkDescadastro = segredoDescadastro && basePublica
+      ? await unsubscribeUrl(basePublica, r.id, segredoDescadastro)
+      : null;
+    if (linkDescadastro) body = comRodapeDeDescadastro(body, linkDescadastro);
 
     // Tracking de open/click: monta o HTML (pixel + links assinados) quando o
     // segredo está configurado. Senão, envia apenas texto simples (sem
@@ -509,8 +516,8 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
 
     try {
       const meta = fresh.provider === "gmail"
-        ? await sendGmail(fresh, r.email, subject, body, thread, htmlBody)
-        : await sendOutlook(fresh, r.email, subject, body, htmlBody);
+        ? await sendGmail(fresh, r.email, subject, body, thread, htmlBody, linkDescadastro, fresh.email)
+        : await sendOutlook(fresh, r.email, subject, body, htmlBody, linkDescadastro);
 
       // Confirma a reserva com os identificadores do provedor (threading para
       // reply-detection).
@@ -526,7 +533,7 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
           .eq("id", reservedId);
         // Mensagem já saiu: falha ao confirmar não desfaz o envio nem duplica.
         if (confirmErr) {
-          console.error(`confirm ${reservedId} failed:`, confirmErr.message);
+          logErro("campaign-dispatch", "falha ao confirmar envio ja realizado", { message_id: reservedId, error: confirmErr.message }, req);
         }
       }
 
@@ -550,7 +557,8 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
       if (isLast) completed++;
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      console.error(`send to ${r.email} failed:`, msg);
+      // O destinatario nao entra na linha: e-mail e dado pessoal e nao pode ir para o log.
+      logErro("campaign-dispatch", "falha ao enviar", { recipient_id: r.id, step: stepIdx, error: msg }, req);
       // Libera a reserva: o provedor recusou com certeza, então a etapa pode
       // ser retentada sem risco de duplicar. Se a reserva já não estiver em
       // 'sending', nada é sobrescrito.
@@ -585,7 +593,7 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign) {
       _campaign_id: campaign.id,
       _count: sent,
     });
-    if (consumeErr) console.error("consume_warmup_slot:", consumeErr.message);
+    if (consumeErr) logErro("campaign-dispatch", "falha ao consumir aquecimento", { campaign_id: campaign.id, error: consumeErr.message }, req);
   }
 
   if (campaign.ab_test_enabled) {
@@ -825,6 +833,8 @@ async function sendGmail(
   body: string,
   thread?: { threadId: string | null; rfc822: string | null } | null,
   htmlBody?: string | null,
+  linkDescadastro?: string | null,
+  mailtoDescadastro?: string | null,
 ): Promise<SendMeta> {
   const fromDomain = acc.email.split("@")[1] || "lux.ai";
   const rfc822Id = buildRfc822Id(fromDomain);
@@ -835,6 +845,7 @@ async function sendGmail(
     `Subject: ${encodeMimeSubject(subject)}`,
     `Message-ID: ${rfc822Id}`,
     `MIME-Version: 1.0`,
+    ...(linkDescadastro ? listUnsubscribeHeaders(linkDescadastro, mailtoDescadastro ?? undefined) : []),
   ];
   if (htmlBody) {
     // Multipart alternativo: HTML com tracking + fallback text/plain puro.
@@ -904,7 +915,7 @@ async function sendGmail(
 }
 
 
-async function sendOutlook(acc: EmailAccount, to: string, subject: string, body: string, htmlBody?: string | null): Promise<SendMeta> {
+async function sendOutlook(acc: EmailAccount, to: string, subject: string, body: string, htmlBody?: string | null, linkDescadastro?: string | null): Promise<SendMeta> {
   const res = await fetchComPrazo("https://graph.microsoft.com/v1.0/me/sendMail", {
     method: "POST",
     headers: {
@@ -918,6 +929,15 @@ async function sendOutlook(acc: EmailAccount, to: string, subject: string, body:
           ? { contentType: "HTML", content: htmlBody }
           : { contentType: "Text", content: body },
         toRecipients: [{ emailAddress: { address: to } }],
+        // RFC 2369/8058: e o botao "Cancelar inscricao" nativo do Gmail/Outlook.
+        ...(linkDescadastro
+          ? {
+            internetMessageHeaders: [
+              { name: "List-Unsubscribe", value: `<${linkDescadastro}>` },
+              { name: "List-Unsubscribe-Post", value: "List-Unsubscribe=One-Click" },
+            ],
+          }
+          : {}),
       },
       saveToSentItems: true,
     }),
@@ -937,9 +957,9 @@ function encodeMimeSubject(subject: string): string {
   return `=?UTF-8?B?${btoa(unescape(encodeURIComponent(subject)))}?=`;
 }
 
-function json(payload: unknown, status = 200): Response {
+function json(req: Request, payload: unknown, status = 200): Response {
   return new Response(JSON.stringify(payload), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }

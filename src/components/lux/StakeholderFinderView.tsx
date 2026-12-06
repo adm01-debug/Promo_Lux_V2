@@ -5,7 +5,7 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DEMO_STAKEHOLDERS } from "@/lib/demoData";
 import { DataError } from "@/components/lux/DataError";
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
-import { Users, Search, Filter, Crown, Briefcase, Building2, Mail, X, Zap, UserCheck, UserX, Shield, Target, TrendingUp, Eye, Brain, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Users, Search, Filter, Crown, Briefcase, Building2, Mail, X, Zap, UserCheck, UserX, Shield, Target, TrendingUp, Eye, Brain, Loader2, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,6 +16,7 @@ import { AnimatePresence } from "framer-motion";
 import { StakeholderCard } from "./stakeholders/StakeholderCard";
 import { StakeholderListRow } from "./stakeholders/StakeholderListRow";
 import { useLeadScores } from "@/hooks/useLeadScores";
+import { StakeholderEditDialog, type StakeholderEditavel } from "./stakeholders/StakeholderEditDialog";
 
 /**
  * Só os campos que esta tela exibe. `raw_data` (bloco JSON do provedor),
@@ -188,6 +189,10 @@ export const StakeholderFinderView = () => {
   const [search, setSearch] = useState("");
   const [selectedDepts, setSelectedDepts] = useState<Set<string>>(new Set());
   const [selectedSeniority, setSelectedSeniority] = useState<Set<string>>(new Set());
+  const [emEdicao, setEmEdicao] = useState<StakeholderEditavel | null>(null);
+  const [edicaoAberta, setEdicaoAberta] = useState(false);
+  // `null` em `emEdicao` com o diálogo aberto = criação.
+  const [criacaoAberta, setCriacaoAberta] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -224,6 +229,25 @@ export const StakeholderFinderView = () => {
     },
     onError: (err: Error) => toast({ title: "Erro no score IA", description: err.message, variant: "destructive" }),
   });
+
+  const abrirEdicao = async (s: Stakeholder) => {
+    if (isDemoMode) {
+      setEmEdicao({ ...s, phone: null, notes: null });
+      setEdicaoAberta(true);
+      return;
+    }
+    const { data, error } = await db
+      .from("stakeholders")
+      .select("id, full_name, role, department, email, phone, linkedin_url, tags, notes")
+      .eq("id", s.id)
+      .maybeSingle();
+    if (error) {
+      toast({ title: "Erro ao abrir stakeholder", description: error.message, variant: "destructive" });
+      return;
+    }
+    setEmEdicao((data as StakeholderEditavel | null) ?? { ...s, phone: null, notes: null });
+    setEdicaoAberta(true);
+  };
 
   const inicio = (currentPage - 1) * ITENS_POR_PAGINA;
 
@@ -328,6 +352,20 @@ export const StakeholderFinderView = () => {
         </div>
         <div className="flex gap-2 flex-wrap">
           <Button
+            size="sm"
+            disabled={isDemoMode}
+            title={
+              isDemoMode
+                ? "A criação de contato fica desligada no modo demonstração"
+                : "Cadastrar um contato manualmente e vinculá-lo a uma empresa"
+            }
+            onClick={() => setCriacaoAberta(true)}
+            className="gap-1.5 text-xs"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Novo stakeholder
+          </Button>
+          <Button
             size="sm" variant="outline"
             disabled={aiScoreAllMutation.isPending || filtered.length === 0}
             onClick={() => aiScoreAllMutation.mutate(filtered.slice(0, 20).map((s) => s.id))}
@@ -431,6 +469,7 @@ export const StakeholderFinderView = () => {
                     onToggleExpand={() => setExpandedId(expandedId === s.id ? null : s.id)}
                     onCopyEmail={copyEmail}
                     leadScore={leadScoreById.get(s.id)}
+                    onEdit={abrirEdicao}
                   />
                 ))}
               </AnimatePresence>
@@ -450,7 +489,7 @@ export const StakeholderFinderView = () => {
                 </thead>
                 <tbody className="divide-y divide-border/20">
                   {filtered.map((s, i) => (
-                    <StakeholderListRow key={s.id} stakeholder={s} index={i} copiedEmail={copiedEmail} onCopyEmail={copyEmail} />
+                    <StakeholderListRow key={s.id} stakeholder={s} index={i} copiedEmail={copiedEmail} onCopyEmail={copyEmail} onEdit={abrirEdicao} />
                   ))}
                 </tbody>
               </table>
@@ -487,6 +526,18 @@ export const StakeholderFinderView = () => {
           )}
         </div>
       </div>
+
+      <StakeholderEditDialog
+        stakeholder={emEdicao}
+        open={edicaoAberta}
+        onOpenChange={(aberto) => { setEdicaoAberta(aberto); if (!aberto) setEmEdicao(null); }}
+      />
+      <StakeholderEditDialog
+        stakeholder={null}
+        open={criacaoAberta}
+        onOpenChange={setCriacaoAberta}
+        onSalvo={() => { setCurrentPage(1); }}
+      />
     </div>
   );
 };

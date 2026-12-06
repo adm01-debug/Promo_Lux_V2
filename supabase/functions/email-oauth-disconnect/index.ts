@@ -1,18 +1,15 @@
 // Desconecta uma caixa de email: revoga tokens no provedor (best-effort),
 // remove a linha em email_accounts e registra auditoria detalhada.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import { corsPara } from "../_shared/cors.ts";
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   try {
     const auth = req.headers.get("Authorization");
-    if (!auth?.startsWith("Bearer ")) return json({ error: "Unauthorized" }, 401);
+    if (!auth?.startsWith("Bearer ")) return json(req, { error: "Unauthorized" }, 401);
 
     const userClient = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -20,12 +17,12 @@ Deno.serve(async (req) => {
       { global: { headers: { Authorization: auth } } },
     );
     const { data: userRes, error: cErr } = await userClient.auth.getUser();
-    if (cErr || !userRes?.user) return json({ error: "Unauthorized" }, 401);
+    if (cErr || !userRes?.user) return json(req, { error: "Unauthorized" }, 401);
     const userId = userRes.user.id;
 
     const { account_id, revoke = true } = await req.json();
     if (!account_id || typeof account_id !== "string") {
-      return json({ error: "account_id required" }, 400);
+      return json(req, { error: "account_id required" }, 400);
     }
 
     // Service role para garantir leitura mesmo se RLS de UPDATE for restritiva
@@ -40,7 +37,7 @@ Deno.serve(async (req) => {
       .eq("id", account_id)
       .maybeSingle();
 
-    if (fetchErr || !account) return json({ error: "Account not found" }, 404);
+    if (fetchErr || !account) return json(req, { error: "Account not found" }, 404);
 
     // Permissão: dono pode remover a sua própria; org accounts exigem admin
     if (account.scope_type === "organization") {
@@ -49,7 +46,7 @@ Deno.serve(async (req) => {
         _user_id: userId,
         _min_role: "admin",
       });
-      if (!isAdmin) return json({ error: "Apenas admins podem remover caixas compartilhadas" }, 403);
+      if (!isAdmin) return json(req, { error: "Apenas admins podem remover caixas compartilhadas" }, 403);
     } else if (account.user_id !== userId) {
       // pessoal: só o dono
       const { data: isAdmin } = await userClient.rpc("has_org_role", {
@@ -57,7 +54,7 @@ Deno.serve(async (req) => {
         _user_id: userId,
         _min_role: "admin",
       });
-      if (!isAdmin) return json({ error: "Sem permissão" }, 403);
+      if (!isAdmin) return json(req, { error: "Sem permissão" }, 403);
     }
 
     // Best-effort: revoga tokens no provedor
@@ -70,9 +67,10 @@ Deno.serve(async (req) => {
         if (account.provider === "gmail") {
           // Google: POST https://oauth2.googleapis.com/revoke?token=<token>
           const token = account.refresh_token || account.access_token!;
-          const r = await fetch(
+          const r = await fetchComPrazo(
             `https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(token)}`,
             { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" } },
+            { prazoMs: PRAZOS_MS.oauth, rotulo: "oauth2.googleapis.com/revoke" },
           );
           revocation.success = r.ok;
           if (!r.ok) revocation.error = `HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`;
@@ -96,7 +94,7 @@ Deno.serve(async (req) => {
 
     // Delete (trigger de audit_logs já registra a remoção via log_audit_event)
     const { error: delErr } = await admin.from("email_accounts").delete().eq("id", account_id);
-    if (delErr) return json({ error: delErr.message }, 500);
+    if (delErr) return json(req, { error: delErr.message }, 500);
 
     // Auditoria adicional com contexto de revogação (além do trigger genérico)
     await admin.from("audit_logs").insert({
@@ -115,16 +113,16 @@ Deno.serve(async (req) => {
       },
     });
 
-    return json({ ok: true, revocation });
+    return json(req, { ok: true, revocation });
   } catch (e) {
     console.error(e);
-    return json({ error: e instanceof Error ? e.message : "Unknown" }, 500);
+    return json(req, { error: e instanceof Error ? e.message : "Unknown" }, 500);
   }
 });
 
-function json(body: unknown, status = 200) {
+function json(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }

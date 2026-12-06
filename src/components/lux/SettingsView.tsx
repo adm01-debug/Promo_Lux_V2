@@ -19,7 +19,8 @@ import { MFASetup } from "@/components/lux/settings/MFASetup";
 import { AccountDeletionPanel } from "@/components/lux/settings/AccountDeletionPanel";
 import { IpAllowlistPanel } from "@/components/lux/settings/IpAllowlistPanel";
 import { ScimPanel } from "@/components/lux/settings/ScimPanel";
-import { HubSpotPanel } from "@/components/lux/settings/HubSpotPanel";
+import { CrmPanel } from "@/components/lux/settings/CrmPanel";
+import { CONECTORES_CRM } from "@/components/lux/settings/crm-conectores";
 import { AuditLogExportPanel } from "@/components/lux/settings/AuditLogExportPanel";
 import { PiiMaskingPanel } from "@/components/lux/settings/PiiMaskingPanel";
 import { NextBestActionPanel } from "@/components/lux/settings/NextBestActionPanel";
@@ -367,8 +368,12 @@ export const SettingsView = () => {
                   </div>
                 ))}
               </div>
-              <div className="border-t border-border/20 pt-6">
-                <HubSpotPanel />
+              <div className="border-t border-border/20 pt-6 space-y-8">
+                {CONECTORES_CRM.map((conector) => (
+                  <div key={conector.provider}>
+                    <CrmPanel conector={conector} />
+                  </div>
+                ))}
               </div>
 
               {isAdmin && (

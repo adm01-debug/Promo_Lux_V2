@@ -2,11 +2,9 @@
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "*",
-};
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 interface EmailAccount {
   id: string; user_id: string; provider: "gmail" | "outlook"; email: string;
@@ -45,10 +43,10 @@ class RefreshError extends Error {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   if (!isCronAuthorized(req)) {
-    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: { ...corsPara(req), "Content-Type": "application/json" } });
   }
 
 
@@ -76,7 +74,16 @@ Deno.serve(async (req) => {
   if (accountFilter) query = query.eq("id", accountFilter);
   if (scopeFilter) query = query.eq("scope_type", scopeFilter);
   const { data: accounts, error } = await query;
-  if (error) return json({ error: error.message }, 500);
+  if (error) {
+    return respostaDeErro({
+      status: 500,
+      codigo: "consulta_falhou",
+      mensagem: "Falha ao carregar as contas de e-mail.",
+      headers: corsPara(req),
+      detalheInterno: error,
+      escopo: "email-poll-replies",
+    });
+  }
 
   const results: Record<string, unknown>[] = [];
   for (const acc of (accounts ?? []) as EmailAccount[]) {
@@ -94,7 +101,7 @@ Deno.serve(async (req) => {
           ...entry,
         });
       } catch (logErr) {
-        console.error("Failed to write email_sync_log:", logErr);
+        logErro("email-poll-replies", "log_sync_falhou", { motivo: logErr instanceof Error ? logErr.message : String(logErr) });
       }
     };
 
@@ -168,7 +175,7 @@ Deno.serve(async (req) => {
       });
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      console.error(`Account ${acc.email} failed:`, msg);
+      logErro("email-poll-replies", "conta_falhou", { motivo: msg instanceof Error ? msg.message : String(msg), conta: acc.email });
 
       if (e instanceof RefreshError) {
         const nextAttempts = acc.reconnect_attempts + 1;
@@ -229,7 +236,7 @@ Deno.serve(async (req) => {
     }
   }
 
-  return json({ processed: results.length, results });
+  return json(req, { processed: results.length, results });
 });
 
 async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promise<EmailAccount> {
@@ -370,9 +377,9 @@ function parseFromHeader(s: string): { email: string | null; name: string | null
   return { name: null, email: s.trim() || null };
 }
 
-function json(body: unknown, status = 200) {
+function json(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }

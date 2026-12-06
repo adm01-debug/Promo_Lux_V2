@@ -5,7 +5,7 @@
 // insere em `web_scrape_queue`. Devolve { task_id, trace_id }.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { z } from "https://esm.sh/zod@3.23.8";
 import {
   checkFunctionRateLimit,
@@ -46,10 +46,10 @@ function deriveWebSla(wait_for_ms: number, max_bytes: number): number {
   return Math.max(30, Math.min(1200, base));
 }
 
-function json(status: number, body: unknown) {
+function json(status: number, body: unknown, req?: Request) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...(req ? corsPara(req) : corsPara(new Request("https://local"))), "Content-Type": "application/json" },
   });
 }
 
@@ -59,27 +59,27 @@ async function sha256(s: string): Promise<string> {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
+  if (req.method !== "POST") return json(405, { error: "method_not_allowed" }, req);
 
   const authHeader = req.headers.get("authorization");
-  if (!authHeader) return json(401, { error: "missing_authorization" });
+  if (!authHeader) return json(401, { error: "missing_authorization" }, req);
 
   const supabase = createClient(SUPABASE_URL, ANON_KEY, {
     global: { headers: { Authorization: authHeader } },
   });
   const { data: userData, error: authErr } = await supabase.auth.getUser();
-  if (authErr || !userData.user) return json(401, { error: "invalid_token" });
+  if (authErr || !userData.user) return json(401, { error: "invalid_token" }, req);
   const user = userData.user;
 
   let raw: unknown;
   try {
     raw = await req.json();
   } catch {
-    return json(400, { error: "invalid_json" });
+    return json(400, { error: "invalid_json" }, req);
   }
   const parsed = BodySchema.safeParse(raw);
-  if (!parsed.success) return json(400, { error: "invalid_body", details: parsed.error.flatten() });
+  if (!parsed.success) return json(400, { error: "invalid_body", details: parsed.error.flatten() }, req);
   const body = parsed.data;
 
   // A organizacao ativa da tela vem no corpo: resolver pela primeira associacao
@@ -95,7 +95,7 @@ Deno.serve(async (req) => {
       .eq("user_id", user.id)
       .eq("organization_id", organizationId)
       .maybeSingle();
-    if (!membership) return json(403, { error: "not_a_member" });
+    if (!membership) return json(403, { error: "not_a_member" }, req);
   } else {
     const { data: org } = await admin.rpc("default_org_for_current_user").single();
     const { data: memberRow } = await admin
@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
       .maybeSingle();
     organizationId = (org as string | null) ?? (memberRow as { organization_id: string } | null)?.organization_id;
   }
-  if (!organizationId) return json(403, { error: "no_organization" });
+  if (!organizationId) return json(403, { error: "no_organization" }, req);
 
   const recusa = await checkFunctionRateLimit(admin, {
     functionName: "web-scrape-enqueue",
@@ -118,7 +118,7 @@ Deno.serve(async (req) => {
   if (recusa) {
     return new Response(JSON.stringify(rateLimitResponseBody(recusa)), {
       status: recusa.status,
-      headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": recusa.retryAfter },
+      headers: { ...corsPara(req), "Content-Type": "application/json", "Retry-After": recusa.retryAfter },
     });
   }
 
@@ -159,10 +159,10 @@ Deno.serve(async (req) => {
         .eq("config_hash", configHash)
         .in("status", ["queued", "processing"])
         .maybeSingle();
-      if (existing) return json(200, { ...existing, deduplicated: true });
+      if (existing) return json(200, { ...existing, deduplicated: true }, req);
     }
-    return json(500, { error: "insert_failed", message: insErr.message });
+    return json(500, { error: "insert_failed", message: insErr.message }, req);
   }
 
-  return json(202, { task_id: inserted.id, trace_id: inserted.trace_id });
+  return json(202, { task_id: inserted.id, trace_id: inserted.trace_id }, req);
 });

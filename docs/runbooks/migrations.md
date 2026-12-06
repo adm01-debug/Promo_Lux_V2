@@ -141,11 +141,13 @@ Template mínimo para uma tabela nova, na ordem correta:
 
 ```sql
 CREATE TABLE public.exemplo (
-  id          UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
-  org_id      UUID NOT NULL,
-  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+  id              UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  organization_id UUID NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+CREATE INDEX idx_exemplo_organization_id ON public.exemplo(organization_id);
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.exemplo TO authenticated;
 GRANT ALL ON public.exemplo TO service_role;

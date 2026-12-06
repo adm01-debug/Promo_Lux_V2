@@ -94,10 +94,14 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     needs: lint
-    environment:
-      name: staging
+    # Etapa 042: sem `environment` aqui. O Environment `staging` tem politica
+    # de branch (so `main`), entao todo PR era recusado antes de rodar o
+    # primeiro step e o job aparecia como falha sem log ("BlobNotFound").
+    # Este job nao usa secret nenhum (o token saiu na etapa 041), entao o
+    # environment so servia para falhar. A trava de projeto continua em
+    # SUPABASE_PROJECT_REF, que e variavel de repositorio, nao de environment.
     env:
-      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF || 'vanyduvihgbbghrzjvss' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -123,6 +127,11 @@ jobs:
       name: ${{ inputs.environment || 'Production' }}
       url: https://supabase.com/dashboard/project/${{ vars.SUPABASE_PROJECT_REF }}/functions
     env:
+      # O token vem do Environment escolhido. `Production` tem o secret; o
+      # `staging` nunca teve -- por isso o disparo manual 47557380307 morreu
+      # em "SUPABASE_ACCESS_TOKEN ausente". Enquanto o secret nao existir em
+      # `staging`, o dispatcher manual para staging continua barrado de
+      # proposito pela guarda de ambiente, em vez de fingir sucesso.
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
     steps:

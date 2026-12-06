@@ -2,9 +2,11 @@
 // Autentica o usuário, valida membership na organização e invoca o RPC
 // public.replay_web_dead_letter_batch com service_role.
 
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@3.23.8';
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const BodySchema = z.object({
   organization_id: z.string().uuid(),
@@ -15,7 +17,7 @@ const BodySchema = z.object({
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders });
+    return new Response('ok', { headers: corsPara(req) });
   }
   if (req.method !== 'POST') {
     return json({ error: 'method_not_allowed' }, 405);
@@ -57,7 +59,7 @@ Deno.serve(async (req) => {
     .eq('user_id', userId)
     .maybeSingle();
   if (memberErr) {
-    console.error('membership_check_failed', memberErr);
+    logErro("web-dlq-replay", "membership_check_failed", { motivo: memberErr instanceof Error ? memberErr.message : String(memberErr) });
     return json({ error: 'membership_check_failed' }, 500);
   }
   if (!member) {
@@ -71,7 +73,7 @@ Deno.serve(async (req) => {
     _min_role: 'admin',
   });
   if (roleErr) {
-    console.error('role_check_failed', roleErr);
+    logErro("web-dlq-replay", "role_check_failed", { motivo: roleErr instanceof Error ? roleErr.message : String(roleErr) });
     return json({ error: 'role_check_failed' }, 500);
   }
   if (!isOrgAdmin) {
@@ -87,8 +89,14 @@ Deno.serve(async (req) => {
   });
 
   if (error) {
-    console.error('rpc_failed', error);
-    return json({ error: 'rpc_failed', details: error.message }, 500);
+    return respostaDeErro({
+      status: 500,
+      codigo: 'rpc_failed',
+      mensagem: 'Nao foi possivel reprocessar a fila agora.',
+      headers: corsPara(req),
+      detalheInterno: error,
+      escopo: 'web-dlq-replay',
+    });
   }
 
   return json({ ok: true, result: data }, 200);
@@ -97,6 +105,6 @@ Deno.serve(async (req) => {
 function json(payload: unknown, status: number) {
   return new Response(JSON.stringify(payload), {
     status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    headers: { ...corsPara(req), 'Content-Type': 'application/json' },
   });
 }

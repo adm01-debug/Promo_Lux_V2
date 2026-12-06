@@ -12,6 +12,8 @@ import {
   type LuxScrapeConfig,
 } from "../_shared/omkar-gmaps-config.ts";
 import { fetchPlacesResults } from "../_shared/places-fallback.ts";
+import { podeGravar, type ScrapeJobStatus } from "../_shared/domain/scrape-job-machine.ts";
+import { corsPara } from "../_shared/cors.ts";
 import {
   loadIpcCriteria,
   saveScrapeResults,
@@ -47,12 +49,6 @@ const OMKAR_API_KEY = Deno.env.get("GMAPS_OMKAR_API_KEY") ?? "";
 const BATCH_SIZE = 10;
 const PARALLEL_CHUNK = 3;
 const WORKER_ID = `worker-${crypto.randomUUID().slice(0, 8)}`;
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
 
 function log(level: "info" | "warn" | "error", msg: string, data?: Record<string, unknown>) {
   console[level === "info" ? "log" : level](
@@ -147,7 +143,7 @@ async function completeWithPlacesFallback(
   }
 
   const externalId = `places:${task.scrape_job_id ?? task.id}`;
-  if (task.scrape_job_id) {
+  if (task.scrape_job_id && await transicaoDoJobPermitida(supabase, task.scrape_job_id, "COMPLETE")) {
     await supabase.from("scrape_jobs")
       .update({
         external_id: externalId,
@@ -171,6 +167,24 @@ async function completeWithPlacesFallback(
   });
   log("warn", "task_completed_via_places_fallback", { task_id: task.id, reason, results: saved });
   return true;
+}
+
+/**
+ * Item 57: a maquina de estados de `scrape_jobs` existia e ninguem usava, entao
+ * o worker gravava qualquer status. Aqui o job so sai do estado se a transicao
+ * for legal; estado ilegivel (job apagado) deixa seguir como antes.
+ */
+async function transicaoDoJobPermitida(
+  supabase: ReturnType<typeof createClient>,
+  jobId: string,
+  evento: "START" | "COMPLETE",
+): Promise<boolean> {
+  const { data } = await supabase.from("scrape_jobs").select("status").eq("id", jobId).maybeSingle();
+  const atual = (data as { status?: string } | null)?.status as ScrapeJobStatus | undefined;
+  if (!atual) return true;
+  const ok = podeGravar(atual, evento);
+  if (!ok) log("warn", "job_transicao_recusada", { job_id: jobId, de: atual, evento });
+  return ok;
 }
 
 interface QueueTask {
@@ -226,7 +240,7 @@ async function processTask(supabase: ReturnType<typeof createClient>, task: Queu
     _metadata: { keywords: cfg.keywords ?? null, name: cfg.name ?? null },
   });
 
-  if (task.scrape_job_id) {
+  if (task.scrape_job_id && await transicaoDoJobPermitida(supabase, task.scrape_job_id, "START")) {
     await supabase.from("scrape_jobs")
       .update({ status: "running", started_at: new Date().toISOString(), updated_at: new Date().toISOString() })
       .eq("id", task.scrape_job_id);
@@ -354,10 +368,32 @@ async function processTask(supabase: ReturnType<typeof createClient>, task: Queu
   // Provedor respondeu com sucesso → fecha o circuito.
   await reportSuccess(supabase, CIRCUIT_SERVICE).catch(() => {});
 
-
-  // Sucesso: registra external_id no job vinculado.
+  // Etapa 176 (G18-3): HTTP 200 sem id nao e' sucesso. Antes a tarefa era dada
+  // como concluida com external_id nulo e o job ficava "running" para sempre,
+  // sem nada no provedor para rastrear.
   const data = await res.json().catch(() => ({}));
   const externalId = (data?.id ?? data?.ID ?? null) as string | null;
+  if (!externalId) {
+    if (!useOmkar && await completeWithPlacesFallback(supabase, task, cfg, attempt, startedAt, "resposta_sem_id")) return;
+    const message = `provider_sem_id: ${JSON.stringify(data).slice(0, 500)}`;
+    const result = await supabase.rpc("fail_scrape_task", { _id: task.id, _error: message, _transient: true });
+    const dead = result.data === "dead";
+    await audit(supabase, task, {
+      _phase: dead ? "dead_letter" : "retry",
+      _status: dead ? "dead" : "retrying",
+      _level: "error",
+      _message: "Provedor respondeu sucesso sem id do job",
+      _failure_reason: "provider_sem_id",
+      _error_detail: JSON.stringify(data).slice(0, 1000),
+      _transient: true,
+      _attempt: attempt,
+      _duration_ms: Math.round(performance.now() - startedAt),
+    });
+    log("warn", "task_provider_no_id", { task_id: task.id, attempts: attempt, next: result.data });
+    return;
+  }
+
+  // Sucesso: registra external_id no job vinculado.
   if (task.scrape_job_id) {
     await supabase.from("scrape_jobs")
       .update({ external_id: externalId, status: "running", updated_at: new Date().toISOString() })
@@ -377,12 +413,12 @@ async function processTask(supabase: ReturnType<typeof createClient>, task: Queu
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
   if (!isCronAuthorized(req)) {
     return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), {
       status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 
@@ -399,7 +435,7 @@ Deno.serve(async (req) => {
     if (shouldRun === false) {
       return new Response(
         JSON.stringify({ skipped: true, reason: "adaptive_backoff", duration_ms: Math.round(performance.now() - start) }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        { headers: { ...corsPara(req), "Content-Type": "application/json" } },
       );
     }
 
@@ -444,7 +480,7 @@ Deno.serve(async (req) => {
       log("warn", "circuit_open_deferred", { count: claimed.length, delay_secs: DEFER_DELAY_SECS });
       return new Response(
         JSON.stringify({ deferred: claimed.length, reason: "circuit_open", duration_ms: Math.round(performance.now() - start) }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        { headers: { ...corsPara(req), "Content-Type": "application/json" } },
       );
     }
 
@@ -496,13 +532,13 @@ Deno.serve(async (req) => {
         failed_unexpectedly: failed,
         duration_ms: Math.round(performance.now() - start),
       }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      { headers: { ...corsPara(req), "Content-Type": "application/json" } },
     );
   } catch (err) {
     log("error", "worker_error", { error: (err as Error).message });
     return new Response(JSON.stringify({ error: (err as Error).message }), {
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   }
 });

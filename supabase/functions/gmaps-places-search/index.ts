@@ -7,7 +7,7 @@
 // Resposta: { source: "places_api_new" | "unavailable"; places: any[]; trace_id }
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import {
@@ -47,25 +47,25 @@ const BodySchema = z.object({
   language: z.string().min(2).max(5).default("pt-BR"),
 });
 
-function json(status: number, body: unknown, extra: Record<string, string> = {}) {
+function json(status: number, body: unknown, extra: Record<string, string>, req: Request) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json", ...extra },
+    headers: { ...corsPara(req), "Content-Type": "application/json", ...extra },
   });
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
   const traceId = crypto.randomUUID();
 
   try {
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader) return json(401, { error: "missing_auth", trace_id: traceId });
+    if (!authHeader) return json(401, { error: "missing_auth", trace_id: traceId }, {}, req);
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: { user }, error: userErr } = await supabase.auth.getUser();
-    if (userErr || !user) return json(401, { error: "invalid_auth", trace_id: traceId });
+    if (userErr || !user) return json(401, { error: "invalid_auth", trace_id: traceId }, {}, req);
 
     if (!LOVABLE_API_KEY || !GOOGLE_MAPS_API_KEY) {
       return json(200, {
@@ -73,13 +73,13 @@ Deno.serve(async (req) => {
         reason: "google_maps_connector_not_linked",
         places: [],
         trace_id: traceId,
-      });
+      }, {}, req);
     }
 
     const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY ?? SUPABASE_ANON_KEY);
     const { data: flagOn, error: flagErr } = await admin.rpc("is_places_api_new_enabled");
     if (flagErr) {
-      return json(500, { error: "feature_flag_unavailable", details: flagErr.message, trace_id: traceId });
+      return json(500, { error: "feature_flag_unavailable", details: flagErr.message, trace_id: traceId }, {}, req);
     }
     if (!flagOn) {
       return json(200, {
@@ -87,12 +87,12 @@ Deno.serve(async (req) => {
         reason: "feature_flag_disabled",
         places: [],
         trace_id: traceId,
-      });
+      }, {}, req);
     }
 
     const parsed = BodySchema.safeParse(await req.json());
     if (!parsed.success) {
-      return json(400, { error: "invalid_body", details: parsed.error.flatten(), trace_id: traceId });
+      return json(400, { error: "invalid_body", details: parsed.error.flatten(), trace_id: traceId }, {}, req);
     }
 
     // A organizacao sai daqui porque e ela que paga: antes so era resolvida
@@ -109,7 +109,7 @@ Deno.serve(async (req) => {
     if (recusa) {
       return json(recusa.status, { ...rateLimitResponseBody(recusa), trace_id: traceId }, {
         "Retry-After": recusa.retryAfter,
-      });
+      }, req);
     }
 
     const res = await fetchComPrazo(`${GATEWAY}/places/v1/places:searchText`, {
@@ -130,7 +130,7 @@ Deno.serve(async (req) => {
     if (!res.ok) {
       const details = await res.text();
       console.error(JSON.stringify({ level: "error", trace_id: traceId, status: res.status, details }));
-      return json(res.status, { error: "provider_error", status: res.status, details, trace_id: traceId });
+      return json(res.status, { error: "provider_error", status: res.status, details, trace_id: traceId }, {}, req);
     }
 
     const data = await res.json() as { places?: unknown[] };
@@ -152,9 +152,9 @@ Deno.serve(async (req) => {
       console.warn(JSON.stringify({ level: "warn", trace_id: traceId, msg: "usage_record_failed", err: (accErr as Error).message }));
     }
 
-    return json(200, { source: "places_api_new", places, trace_id: traceId });
+    return json(200, { source: "places_api_new", places, trace_id: traceId }, {}, req);
   } catch (err) {
     console.error(JSON.stringify({ level: "error", trace_id: traceId, err: (err as Error).message }));
-    return json(500, { error: "internal_error", details: (err as Error).message, trace_id: traceId });
+    return json(500, { error: "internal_error", details: (err as Error).message, trace_id: traceId }, {}, req);
   }
 });

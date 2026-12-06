@@ -3,9 +3,15 @@ import App from "./App.tsx";
 import "./index.css";
 import { validarEnvNaInicializacao } from "./lib/validarEnv";
 import { reportarErro } from "./lib/reportarErro";
+import { instrumentarFetchComTraceparent } from "./lib/tracingBrowser";
 
 // Antes de tudo: configuracao incompleta deve virar mensagem legivel, nao tela branca.
 validarEnvNaInicializacao(import.meta.env);
+
+// Item 58: toda chamada de edge function passa a carregar `traceparent`, ligando
+// o log do navegador ao da edge. Precisa vir antes do primeiro invoke — o
+// client do Supabase usa o `fetch` no momento da chamada, nao na criacao.
+instrumentarFetchComTraceparent({ origem: import.meta.env.VITE_SUPABASE_URL ?? "" });
 
 // Global unhandled error handlers. Além do console, o erro vai para a edge
 // `error-report` (etapa 291) — sem isso um usuário com tela branca não deixava

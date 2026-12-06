@@ -1,4 +1,5 @@
 import L from "leaflet";
+import { isQualifiedScore } from "@/components/lux/company-filters-utils";
 
 // Fix default marker icon issue with bundlers
 delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;
@@ -25,7 +26,10 @@ export const redIcon = new L.Icon({
 });
 
 export function getMarkerIcon(score: number) {
-  if (score >= 70) return greenIcon;
+  // Verde = lead qualificado. O limite vem da fonte unica do front (etapa 099),
+  // em vez de um 70 solto que pintava de dourado lead que a tabela contava como
+  // qualificado.
+  if (isQualifiedScore(score)) return greenIcon;
   if (score >= 40) return goldIcon;
   return redIcon;
 }

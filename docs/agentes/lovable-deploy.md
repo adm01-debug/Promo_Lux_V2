@@ -8,7 +8,7 @@ Ler quando for confirmar um deploy, mexer em env var, domínio ou deploy de edge
 | Produção (front) | `https://promo-lux-v2.vercel.app` |
 | Backend | Supabase `pttzwlbidamibjssqiqb` (ver `docs/agentes/banco.md`) |
 | Lovable (legado, **morto**) | `https://lux-ai-company-finder.lovable.app` responde 200 mas serve bundle congelado de ~mai/2026 que aponta para `cjxkodfpohnugpionkam.supabase.co` — **projeto extinto (NXDOMAIN, verificado em 2026-11-22 via DNS do Windows, Google DoH e Cloudflare DoH)**. Reconferido em **2026-11-29**: o Lovable serve `index-DmP-k5SW.js` (273 KB) sem nenhuma das rotas atuais — `/status`, `/survey`, `/monitoring`, `/admin` e `/scrape` estão ausentes no bundle dele e presentes no do Vercel (`index-DlN5tBUv.js`). **200 não significa produção atualizada.** O bundle tem só `/`, `/login`, `/reset-password`, `*` — sem `/status`, `/survey/:token`, `/monitoring`, `/admin`. Não use como referência do que está em produção; validar lá produz falso negativo |
-| Framework / build / output | Vite 5 + React 19 · `npm run build` · `dist/` · Node 20 no CI · `outputDirectory: dist` no Vercel |
+| Framework / build / output | Vite 8.4 + React 19 · `npm run build` · `dist/` · Node 20 no CI · `outputDirectory: dist` no Vercel |
 | Artefatos da plataforma | `.lovable/plan.md`, `.lovable/memory/design/tokens.md`, `.lovable/mcp/manifest.json` |
 | Plugin de build | `lovable-tagger` (só em `mode === "development"`) e `@lovable.dev/mcp-js/stacks/supabase/vite` (`mcpPlugin()`), ambos em `vite.config.ts` |
 | Dev server | porta **8080** (`vite.config.ts`, `host: true`) — o `playwright.config.ts` depende dessa porta |

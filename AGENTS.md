@@ -80,7 +80,8 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
 - **Há branch protection e há CI**: o ruleset `main - pull request e checks obrigatorios` (`id` 27261319,
   `enforcement: active`) exige PR, histórico linear, não-fast-forward, proibição de deletar a branch e **3
   checks obrigatórios** — `quality-gate`, `Security Scan (console.log + hardcoded secrets)` e
-  `Database Guards (Grants/RLS + Audit Triggers)`. `ci.yml` é YAML legível (162 linhas, zero base64).
+  `Database Guards (Grants/RLS + Audit Triggers)`. `ci.yml` é YAML legível (376 linhas, zero base64;
+  medido em 2026-12-07).
   Evidência: `gh api repos/:owner/:repo/rulesets/27261319`. Ainda assim, valide antes do push com os gates
   locais do que você tocou — a CI confirma, não descobre. Mergeie sem aprovação (squash, apague a branch)
   PR sua pronta: gates locais verdes, sem conflito, escopo
@@ -109,9 +110,10 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   diagnóstico por edge function de leitura, `supabase` CLI linkado ou painel; qualquer afirmação sobre o
   banco sem isso é "NÃO VERIFICADO".
 - Diagnóstico = produção só leitura; teste = Postgres descartável (`supabase db start` + `supabase migration
-  up --local`). DDL só pelo fluxo de `banco.md` (arquivo → PR → **chame o dono** → merge →
-  `workflow_dispatch` manual do `db-migrations.yml` com `environment: Production`, que pede aprovação no
-  Environment `Production`; push em `main` só valida — lint e replay em banco efêmero). Destrutivo, segredos e rotação: só com o dono.
+  up --local`). DDL só pelo fluxo de `banco.md` (arquivo → PR → **chame o dono** → merge). Push em `main` só
+  valida (lint + replay em banco efêmero; o job `apply` do `db-migrations.yml` é `workflow_dispatch` manual e
+  sai `skipped`); **quem aplica é o Supabase Branching**, que promove a migration no merge — medida em
+  2026-12-02, `banco.md` §4). Destrutivo, segredos e rotação: só com o dono.
 - **Ledger reconciliado** (2026-11-22): 241 migrations no repo, 0 em base64, ledger e banco alinhados e
   `20260718140000` (registrada sem efeito) corrigida pela PR #108. Migration nova ainda é DDL: regra 8.
 
@@ -127,7 +129,8 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   push de lead: GMaps Scraper (`gmaps.atomicabr.com.br`), Lusha, Apify/Hiker (Instagram), Bitrix (Oracle),
   Lovable AI Gateway. Chave de provedor só em secret da edge function, nunca no front.
 - **GitHub/CI** — ler `docs/agentes/github-ci.md` antes de tocar em `.github/workflows/`, settings ou
-  Environments. São **9** workflows e `ci.yml` executa e conclui com sucesso. `Supabase Preview` falha em
+  Environments. São **12** workflows (medido em 2026-12-07) e `ci.yml` executa e conclui com sucesso.
+  `Supabase Preview` falha em
   toda PR (413 da conta) e **não** é required. Edge functions sobem por `edge-functions-deploy.yml`, com
   aprovação manual no Environment `Production`.
 - **Regras de domínio** — ler `docs/agentes/regras-dominio.md` ao mexer em IPC/scoring, multi-tenant
@@ -137,12 +140,14 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
 - Vite **8.3.8** + React 19 + TS 5 (`src/`), Tailwind 3 + shadcn/ui, TanStack Query, React Router 6; Supabase
   (`supabase/functions/` Deno, `supabase/migrations/`), Playwright (`e2e/`), Vitest (projetos `app` e `edge`).
   Evidência da versão: `node -p "require('./node_modules/vite/package.json').version"`.
-- **Dois gerenciadores convivendo**: há `package-lock.json`, `bun.lock` e `bun.lockb`. O CI usa
+- **Um gerenciador só**: há apenas `package-lock.json` (`bun.lock`/`bun.lockb` foram removidos; medido em
+  2026-12-07). O CI usa
   `npm install --legacy-peer-deps` (a árvore tem peer ranges de React 17/18 e date-fns 2/3) e o `pre-commit`
   usa `node` (`.husky/pre-commit:1` → `node node_modules/lint-staged/bin/lint-staged.js`). Use
   `npm install --legacy-peer-deps` para reproduzir o CI.
 - `npx vitest run <caminho>`; `npx tsc --noEmit -p tsconfig.app.json`; `npx eslint <arquivos>`; `npm run test:e2e` (Playwright,
-  porta 8080); cobertura `npm run test:coverage` (limiar 70% em `vitest.config.ts`).
+  porta 8080); cobertura `npm run test:coverage` (limiar **catraca** em `vitest.config.ts:23-28`:
+  lines 58, functions 45, branches 45, statements 55 — não é 70%; subir é decisão do dono).
 - Banco: `npm run db:lint`, `npm run db:start`, `npm run db:reset`, `npm run db:plan` (dry-run), `npm run db:status`.
 - Guardas de banco (exigem `SUPABASE_DB_URL`; **sem a variável saem verdes sem consultar nada** —
   `docs/agentes/github-ci.md`): `npm run test:grants`, `npm run test:audit-triggers`,
@@ -164,7 +169,7 @@ segundo plano (`.claude/hooks/session-start.sh`) — siga sem ele até terminar.
 Três produtores independentes mantêm o retrato do projeto sem ninguém escrever documentação à mão
 (`.github/workflows/contexto.yml`, a cada 10 min e a cada push em `main` que toque `src/`, `supabase/`,
 os scripts das automações ou `docs/contexto/regras/manual/` — push só em docs **não** regera; publica na branch gerada
-`contexto`, nunca em `main` — merge em `main` é deploy pela Lovable):
+`contexto`, nunca em `main` — merge em `main` é deploy pela Vercel):
 - `docs/contexto/codigo/` ← `scripts/ai-context/gerar.mjs` (`npm run contexto:ia`): rotas, menu, módulos,
   hooks, edges, tabelas citadas, testes, convenções, baseline. Não precisa de secret.
 - `docs/contexto/supabase/` ← `scripts/supabase_snapshot/snapshot.py` (`npm run contexto:supabase`): banco

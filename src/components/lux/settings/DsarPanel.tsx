@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { useDsar, type DsarRequestType } from "@/hooks/useDsar";
-import { diasDeAtraso } from "@/lib/dsar";
+import { diasDeAtraso, listaDeTexto } from "@/lib/dsar";
 
 const TYPE_LABEL: Record<DsarRequestType, string> = {
   access: "Acesso",
@@ -28,11 +28,12 @@ const TYPE_HINT: Record<DsarRequestType, string> = {
   rectification: "Exporta o estado atual para conferência antes da correção.",
 };
 
-export function DsarPanel() {
-  const { requests, isLoading, slaAlerts, createRequest, fulfill, previewSubject, busyId } = useDsar();
+export function DsarPanel() {  const { requests, isLoading, slaAlerts, createRequest, fulfill, previewSubject, busyId } = useDsar();
   const [requestType, setRequestType] = useState<DsarRequestType>("access");
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+  const [handles, setHandles] = useState("");
+  const [urls, setUrls] = useState("");
 
   const overdue = slaAlerts.filter((a) => a.is_overdue).length;
 
@@ -40,8 +41,21 @@ export function DsarPanel() {
     e.preventDefault();
     if (!email.includes("@")) return;
     createRequest.mutate(
-      { requestType, subjectEmail: email, subjectName: name || undefined },
-      { onSuccess: () => { setEmail(""); setName(""); } },
+      {
+        requestType,
+        subjectEmail: email,
+        subjectName: name || undefined,
+        subjectHandles: listaDeTexto(handles),
+        subjectUrls: listaDeTexto(urls),
+      },
+      {
+        onSuccess: () => {
+          setEmail("");
+          setName("");
+          setHandles("");
+          setUrls("");
+        },
+      },
     );
   };
 
@@ -67,7 +81,7 @@ export function DsarPanel() {
 
       <form onSubmit={submit} className="rounded-lg border border-border/40 p-4 space-y-3">
         <p className="text-xs font-medium text-foreground">Registrar novo pedido</p>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="dsar-type" className="text-xs">Tipo</Label>
             <Select value={requestType} onValueChange={(v) => setRequestType(v as DsarRequestType)}>
@@ -95,6 +109,28 @@ export function DsarPanel() {
             <Label htmlFor="dsar-name" className="text-xs">Nome (opcional)</Label>
             <Input id="dsar-name" value={name} onChange={(e) => setName(e.target.value)} />
           </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="dsar-handles" className="text-xs">Instagram (opcional)</Label>
+            <Input
+              id="dsar-handles"
+              placeholder="@perfil, @outro"
+              value={handles}
+              onChange={(e) => setHandles(e.target.value)}
+            />
+            <p className="text-[11px] text-muted-foreground">Separe por vírgula.</p>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="dsar-urls" className="text-xs">Páginas raspadas (opcional)</Label>
+            <Input
+              id="dsar-urls"
+              placeholder="https://exemplo.com/perfil"
+              value={urls}
+              onChange={(e) => setUrls(e.target.value)}
+            />
+            <p className="text-[11px] text-muted-foreground">
+              URL exata. Dados de Instagram e raspagem só entram no pedido com estas informações.
+            </p>
+          </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs text-muted-foreground">{TYPE_HINT[requestType]}</p>
@@ -104,7 +140,7 @@ export function DsarPanel() {
               variant="ghost"
               size="sm"
               disabled={!email.includes("@")}
-              onClick={() => previewSubject(email)}
+              onClick={() => previewSubject(email, listaDeTexto(handles), listaDeTexto(urls))}
             >
               <UserSearch className="h-3.5 w-3.5 mr-1.5" /> Pré-visualizar
             </Button>
