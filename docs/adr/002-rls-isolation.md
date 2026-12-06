@@ -1,7 +1,11 @@
 # ADR-002: RLS por user_id em Todas as Tabelas
 
 ## Status
-Aceito
+**Substituído pelo ADR-007.** O modelo descrito aqui (`user_id = auth.uid()`) era o da fase inicial, com uma
+conta por usuário. Hoje o isolamento é por **organização**: `organization_id` + `is_org_member(_org_id, _user_id)`
+(migration `20260422201601:67`), com o `withOrg` no frontend como camada extra. As "12 tabelas" citadas na
+decisão são hoje **127** tabelas em `public`, e a medição de 2026-12-07 em produção mostra **0 tabelas sem
+RLS**. O texto abaixo fica como registro histórico.
 
 ## Contexto
 Sistema multi-tenant onde cada usuário tem dados isolados. Necessário garantir que nenhum usuário acesse dados de outro.

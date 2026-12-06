@@ -72,7 +72,7 @@ Obs.: "PARCIAL (doc defasado)" = o doc afirma algo que o código já mudou/corri
 ### ADR-007 (dois arquivos) withOrg
 | # | Item | Fonte | Status | Evidência | O que falta |
 |---|---|---|---|---|---|
-| 13 | Numeração de ADR íntegra | `docs/adr/` | PARCIAL | `007-multi-tenant-defense-in-depth.md` e `007-org-isolation-proxy.md` tratam do mesmo tema; `010` não existe mas é citado (`011:7,51`) | Fundir os 007; criar/remover referência ao 010 |
+| 13 | Numeração de ADR íntegra | `docs/adr/` | PARCIAL | `007-multi-tenant-defense-in-depth.md` e `007-org-isolation-proxy.md` tratam do mesmo tema; `010` não existe mas é citado (`011:7,51`) | **FEITO 2026-12-07**: 007 fundido em `007-multi-tenant-defense-in-depth.md` (conteúdo dos dois preservado), `010-motor-de-scrape-web-nativo.md` escrito, e ADR-002 marcado como substituído pelo 007 |
 | 14 | Regra: preferir `db.from()` a `supabase.from()` em tabela escopada | 007-org:22 | PARCIAL | Varredura: 27 `supabase.from("<tabela ORG_SCOPED>")` em 14 arquivos — `ScrapeResultsView.tsx:69,81,134,177,184`, `useStatusPage.ts:102-157` (incidents), `CampaignTrackingDrawer.tsx:82,101,116`, `useIpAllowlist.ts:38,88,105`, `CompanyDetailModal.tsx:188` (update de `companies` sem org e sem `version`) | Migrar para `db` ou listar como exceção consciente |
 
 ### ADR-008 Soft delete e retenção
