@@ -173,10 +173,18 @@ Deno.serve(async (req) => {
   const results: Array<Record<string, unknown>> = [];
 
   for (const d of deliveries ?? []) {
-    const { data: wh } = await supabase.from("webhooks").select("*").eq("id", d.webhook_id).maybeSingle();
+    // Webhook na lixeira (`deleted_at`) nao entrega: o soft delete so marca a
+    // linha, entao `active` sozinho deixava webhook "apagado" continuando a
+    // disparar eventos para a URL externa.
+    const { data: wh } = await supabase
+      .from("webhooks")
+      .select("*")
+      .eq("id", d.webhook_id)
+      .is("deleted_at", null)
+      .maybeSingle();
     if (!wh || !wh.active) {
       await supabase.from("webhook_deliveries").update({
-        status: "failed", error_message: "Webhook disabled or missing", attempts: d.attempts + 1,
+        status: "failed", error_message: "Webhook disabled, deleted or missing", attempts: d.attempts + 1,
       }).eq("id", d.id);
       results.push({ id: d.id, status: "skipped" });
       continue;
