@@ -108,6 +108,12 @@ verify_jwt = false
 [functions.pipedrive-sync]
 verify_jwt = false
 
+# sync-espelho - mesma familia: cron (CRON_SERVICE_KEY) ou admin logado. Copia
+# Singu_V2 (fornecedor, transportadora, contato) e DP_V3 (colaborador) para as
+# tabelas mirror_*. A origem e a fonte unica; ver docs/estado/06-fontes-de-entidades.md.
+[functions.sync-espelho]
+verify_jwt = false
+
 # ---------------------------------------------------------------------------
 # Restante das functions publicadas no projeto. O valor de verify_jwt abaixo e o
 # que esta de fato em producao (conferido via API de management do Supabase).
