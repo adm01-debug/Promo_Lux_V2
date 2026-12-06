@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Plus, X } from "lucide-react";
 import {
   Dialog,
@@ -14,6 +14,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { db } from "@/integrations/supabase/withOrg";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
 import { comoOpcional, normalizarTags } from "./stakeholder-form-utils";
 
@@ -33,6 +40,15 @@ interface Props {
   stakeholder: StakeholderEditavel | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /**
+   * Empresa a que o contato passa a pertencer. Sem ela o registro nasce sem
+   * vínculo e não aparece em nenhuma empresa; obrigatória na criação.
+   */
+  companyId?: string | null;
+  /** Nome da empresa, só para o texto do cabeçalho. */
+  companyNome?: string | null;
+  /** Chamado depois de gravar, com o id do registro criado ou editado. */
+  onSalvo?: (id: string) => void;
 }
 
 interface Formulario {
@@ -61,13 +77,44 @@ export function StakeholderEditDialog({
   stakeholder,
   open,
   onOpenChange,
+  companyId = null,
+  companyNome = null,
+  onSalvo,
 }: Props) {
   const queryClient = useQueryClient();
   const [form, setForm] = useState<Formulario>(vazio);
   const [novaTag, setNovaTag] = useState("");
+  const [empresaEscolhida, setEmpresaEscolhida] = useState<string>("");
+  const criando = stakeholder === null;
+
+  // Só na criação sem empresa em contexto: a tela de Stakeholder é global, não
+  // vem de dentro de uma empresa, então é aqui que o contato ganha vínculo.
+  const precisaEscolherEmpresa = criando && !companyId;
+
+  const { data: empresas, isLoading: carregandoEmpresas } = useQuery({
+    queryKey: ["empresas-para-stakeholder", precisaEscolherEmpresa],
+    enabled: precisaEscolherEmpresa && open,
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await db
+        .from("companies")
+        .select("id, name")
+        .is("deleted_at", null)
+        .order("name")
+        .limit(500);
+      if (error) throw error;
+      return (data ?? []) as { id: string; name: string }[];
+    },
+  });
 
   useEffect(() => {
-    if (!stakeholder) return;
+    if (!open) return;
+    if (!stakeholder) {
+      setForm({ ...vazio, tags: [] });
+      setNovaTag("");
+      setEmpresaEscolhida("");
+      return;
+    }
     setForm({
       full_name: stakeholder.full_name ?? "",
       role: stakeholder.role ?? "",
@@ -79,36 +126,56 @@ export function StakeholderEditDialog({
       tags: stakeholder.tags ?? [],
     });
     setNovaTag("");
-  }, [stakeholder]);
+  }, [stakeholder, open]);
 
   const salvar = useMutation({
     mutationFn: async (dados: Formulario) => {
-      if (!stakeholder) throw new Error("Stakeholder não selecionado");
       const nome = dados.full_name.trim();
       if (!nome) throw new Error("O nome é obrigatório");
-      const { error } = await db
+      const campos = {
+        full_name: nome,
+        role: comoOpcional(dados.role),
+        department: comoOpcional(dados.department),
+        email: comoOpcional(dados.email),
+        phone: comoOpcional(dados.phone),
+        linkedin_url: comoOpcional(dados.linkedin_url),
+        notes: comoOpcional(dados.notes),
+        tags: normalizarTags(dados.tags),
+      };
+      if (stakeholder) {
+        const { error } = await db
+          .from("stakeholders")
+          .update(campos)
+          .eq("id", stakeholder.id);
+        if (error) throw error;
+        return stakeholder.id;
+      }
+      const destino = companyId ?? (empresaEscolhida || null);
+      if (!destino) {
+        throw new Error("Escolha a empresa do contato");
+      }
+      // `organization_id` e `user_id` têm default no banco (organização ativa
+      // e auth.uid()); a policy de INSERT exige papel sdr+ na organização.
+      const { data, error } = await db
         .from("stakeholders")
-        .update({
-          full_name: nome,
-          role: comoOpcional(dados.role),
-          department: comoOpcional(dados.department),
-          email: comoOpcional(dados.email),
-          phone: comoOpcional(dados.phone),
-          linkedin_url: comoOpcional(dados.linkedin_url),
-          notes: comoOpcional(dados.notes),
-          tags: normalizarTags(dados.tags),
-        })
-        .eq("id", stakeholder.id);
+        .insert({ ...campos, company_id: destino })
+        .select("id")
+        .single();
       if (error) throw error;
+      return (data as { id: string }).id;
     },
-    onSuccess: () => {
+    onSuccess: (id) => {
       toast({
-        title: "Stakeholder atualizado",
-        description: stakeholder?.full_name,
+        title: criando ? "Stakeholder criado" : "Stakeholder atualizado",
+        description: form.full_name.trim(),
       });
       void queryClient.invalidateQueries({ queryKey: ["stakeholders"] });
       void queryClient.invalidateQueries({ queryKey: ["stakeholders-resumo"] });
       void queryClient.invalidateQueries({ queryKey: ["company-details"] });
+      void queryClient.invalidateQueries({
+        queryKey: ["company-stakeholders"],
+      });
+      onSalvo?.(id);
       onOpenChange(false);
     },
     onError: (err: Error) =>
@@ -142,13 +209,51 @@ export function StakeholderEditDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Editar stakeholder</DialogTitle>
+          <DialogTitle>
+            {criando ? "Novo stakeholder" : "Editar stakeholder"}
+          </DialogTitle>
           <DialogDescription>
-            Contato, cargo, tags e anotações deste contato na empresa.
+            {criando
+              ? `Contato${companyNome ? ` da empresa ${companyNome}` : ""}: nome, cargo, tags e anotações.`
+              : "Contato, cargo, tags e anotações deste contato na empresa."}
           </DialogDescription>
         </DialogHeader>
 
         <div className="grid gap-3 py-2">
+          {precisaEscolherEmpresa && (
+            <div className="grid gap-1.5">
+              <Label htmlFor="stk-empresa">Empresa *</Label>
+              <Select
+                value={empresaEscolhida}
+                onValueChange={setEmpresaEscolhida}
+                disabled={carregandoEmpresas}
+              >
+                <SelectTrigger id="stk-empresa">
+                  <SelectValue
+                    placeholder={
+                      carregandoEmpresas
+                        ? "Carregando empresas..."
+                        : "Escolha a empresa"
+                    }
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  {(empresas ?? []).map((e) => (
+                    <SelectItem key={e.id} value={e.id}>
+                      {e.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {!carregandoEmpresas && (empresas ?? []).length === 0 && (
+                <p className="text-[11px] text-muted-foreground">
+                  Nenhuma empresa cadastrada ainda — cadastre uma em Empresas
+                  para vincular contatos.
+                </p>
+              )}
+            </div>
+          )}
+
           <div className="grid gap-1.5">
             <Label htmlFor="stk-nome">Nome *</Label>
             <Input id="stk-nome" {...campo("full_name")} />
@@ -243,12 +348,14 @@ export function StakeholderEditDialog({
           </Button>
           <Button
             onClick={() => salvar.mutate(form)}
-            disabled={salvar.isPending}
+            disabled={
+              salvar.isPending || (precisaEscolherEmpresa && !empresaEscolhida)
+            }
           >
             {salvar.isPending && (
               <Loader2 className="h-4 w-4 mr-2 animate-spin" />
             )}
-            Salvar
+            {criando ? "Criar" : "Salvar"}
           </Button>
         </DialogFooter>
       </DialogContent>
