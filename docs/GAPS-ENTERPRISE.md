@@ -294,13 +294,15 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 > #28 (lead-score-ai com Gemini), #29 (conversation-intel), #43 (a11y WCAG AA), #5 (SCIM 2.0)
 > e #21 (HubSpot sync one-way de empresas).
 
-Ausentes de verdade (4): `saml_sso` (4), `cold_call_dialer` (17), `chrome_extension` (23) e
-`salesforce_bidirecional` (parte de #21). Os três primeiros dependem de decisão de custo/produto
-e **não** de engenharia.
-Ausentes de verdade (5): `saml_sso` (4), `scim` (5), `cold_call_dialer` (17),
-`hubspot_salesforce` (21) e `chrome_extension` (23). Os que dependem de decisão de
-custo/produto e **não** de engenharia: SAML/SCIM, dialer, Chrome Extension (app separado).
-`hubspot_salesforce` é implementável — CRM sync é tratado na entrega de SCIM/HubSpot.
+Ausentes de verdade (3): `saml_sso` (4), `cold_call_dialer` (17) e `chrome_extension` (23).
+Os três dependem de decisão de custo/produto e **não** de engenharia.
+
+Medido em 2026-12-07 (antes este bloco dizia "5" em contagem que contradizia o "4" acima):
+`scim` (5) **existe** — edge `scim` com 7 rotas (ServiceProviderConfig + Users CRUD),
+`generate_scim_token`/`verify_scim_token` em produção e `ScimPanel` montado em
+`SettingsView.tsx:403`. `hubspot_sync` (21) existe como `hubspot-sync` (empresas, one-way),
+deliberadamente sem deals. O que falta de #21 é só `salesforce_bidirecional`, que segue
+**implementável** (código), não bloqueado por produto.
 
 Parciais restantes (1): #43 a11y — 44 de 50 critérios WCAG AA cobertos.
 ---
