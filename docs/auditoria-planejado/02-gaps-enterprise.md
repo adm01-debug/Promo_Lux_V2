@@ -99,7 +99,7 @@
 | G3 | Webhooks de saída (matriz #19 ✅) | GAPS:158, GAPS:258 | PARCIAL | O enfileiramento por trigger em companies/deals/stakeholders existe (`20260422203255_*.sql:92-125`), com dispatcher HMAC e retry (`webhook-dispatcher/index.ts:132-224`). **Não há `cron.schedule` para `webhook-dispatcher` no repo** (`rg webhook-dispatcher supabase/migrations` → só comentários). Usuário só pode reenviar uma entrega específica (`index.ts:86-92`, `useWebhooks.ts:127`) | Cron versionado que drene `webhook_deliveries` pendentes. Sem ele, a entrega automática depende de cron fora do repo (NÃO VERIFICADO) | **Fechado 2026-12-07:** o cron versionado existe em `20261126170000_cron_webhook_dispatcher.sql` e o job `webhook-dispatcher-1min` esta **ativo** em producao (`cron.job` id 140, `* * * * *`). A busca anterior falhava porque o nome ja existia no arquivo e o grep antigo nao chegou nele.
 | G4 | Rate limiting "Server-side por org/key com quotas" | GAPS:159 | PARCIAL | O doc está defasado ("Apenas client-side"). Server-side existe: `check_api_key_rate_limit` (`public-api/index.ts:172`), edge `auth-rate-limit` (`useRateLimit.ts:99`), `org_scrape_rate_limits` | Quotas por plano (depende de billing, A5) |
 | G5 | Zapier/Make/n8n "App publicado em marketplaces" (matriz #20 ✅) | GAPS:160, GAPS:259 | PARCIAL | Só `GET /events` (polling) em `public-api/index.ts:12` | App publicado no Zapier/Make e n8n node | **OpenAPI fechado 2026-12-07:** a unica spec existente (`docs/openapi.ts`) descrevia `/gmaps-proxy` e `/ai-agent`, nao a API publica. `public-api/openapi.ts` gera a spec a partir de `index-constants.ts` e a serve em `/public-api/openapi.json`; `publicApiSpec.test.ts` impede divergencia. **OpenAPI fechado 2026-12-07:** a unica spec existente (`docs/openapi.ts`) descrevia `/gmaps-proxy` e `/ai-agent`, nao a API publica. `public-api/openapi.ts` gera a spec do mesmo roteador e a serve em `/public-api/openapi.json`; `publicApiSpec.test.ts` impede divergencia.
-| G6 | CRM nativo "HubSpot, Salesforce, Pipedrive bidirecional" | GAPS:161 | PARCIAL | HubSpot: `hubspot-sync` empurra só companies, one-way (`hubspot-sync/index.ts:75-97`), disparado manualmente por `HubSpotPanel`. O comentário da linha 2 fala em "e deals", mas o código não envia deals. **Sem cron no repo**, embora a matriz diga "cron+manual". Bitrix: push one-way por `oracle-push-bitrix` (`useOracleV2.ts`). Salesforce/Pipedrive/RD: `rg -il "salesforce\|pipedrive\|rdstation"` → 0 | Salesforce e Pipedrive; sync bidirecional; deals/contatos no HubSpot; cron |
+| G6 | CRM nativo "HubSpot, Salesforce, Pipedrive bidirecional" | GAPS:161 | PARCIAL | HubSpot: `hubspot-sync` empurra só companies, one-way (`hubspot-sync/index.ts:75-97`), disparado manualmente por `HubSpotPanel`. O comentário da linha 2 fala em "e deals", mas o código não envia deals. **Sem cron no repo**, embora a matriz diga "cron+manual". Bitrix: push one-way por `oracle-push-bitrix` (`useOracleV2.ts`). **Salesforce e Pipedrive entregues** por `salesforce-sync` e `pipedrive-sync`, no mesmo modelo one-way de empresas, com o painel unico `CrmPanel` (17 testes). RD Station fica de fora: a conversao da Lead Lovers exige token de integracao por conta, que so existe depois do contrato — nao da para implementar e provar agora | sync bidirecional; deals/contatos no HubSpot; cron automatico |
 | G7 | Comunicação: Slack, Teams, Discord (matriz #22 ✅ "webhook genérico") | GAPS:162, GAPS:261 | PARCIAL | O dispatcher manda o JSON cru `{event,data,timestamp}` (`20260422203255_*.sql:103-106`; `webhook-dispatcher/index.ts:206-212`). `rg -i "slack\|teams\|discord" webhook-dispatcher` → 0 | Adaptador de payload para Slack (`text`/`blocks`), Teams e Discord. O Incoming Webhook do Slack exige `text`; a rejeição do payload cru não foi testada em runtime (NÃO VERIFICADO) | **Adaptador entregue 2026-12-07:** `payload-do-destino.ts` traduz o evento para Slack (`text`+`blocks`), Teams (`MessageCard`), Discord (`content`+`embeds`) e Google Chat, detectando o destino pelo host da URL — vale para webhooks ja cadastrados. Destino desconhecido recebe o JSON cru. A assinatura HMAC passou a cobrir o corpo enviado. 7/7.
 | G8 | Calendário (Google Calendar, Outlook, Calendly) | GAPS:163 | AUSENTE | `rg -il "google calendar\|calendar.google\|calendly"` → só falso positivo em technographics | Tudo |
 | G9 | Mensageria (WhatsApp Business, Twilio SMS) | GAPS:164 | AUSENTE | `rg -il "twilio\|whatsapp" src/components supabase/functions` → 0 | Tudo |
@@ -155,7 +155,7 @@
 | 16 | LinkedIn touches | ✅ | AUSENTE | `lusha-*`/`StakeholderFinderView` fazem **enriquecimento**; não há toque/outreach no LinkedIn (C8) |
 | 19 | Webhooks de saída | ✅ | PARCIAL | Sem cron versionado do dispatcher (G3) |
 | 20 | Zapier/Make app | ✅ | PARCIAL | Só polling `/events` (G5) |
-| 21 | HubSpot/Salesforce | 🟡 | PARCIAL | HubSpot one-way companies, sem cron no repo; Salesforce ausente (G6) |
+| 21 | HubSpot/Salesforce | 🟡 | PARCIAL | HubSpot e Salesforce one-way companies; falta cron no repo (G6) |
 | 22 | Slack | ✅ | PARCIAL | Payload genérico sem adaptador (G7) |
 | 24 | Mobile native | ✅ | PARCIAL | Só PWA, sem push (G11) |
 | 28 | Lead scoring ML | ✅ | PARCIAL | Heurística + LLM, sem modelo treinado (I2) |
@@ -184,7 +184,7 @@
 | R3.3 | Tabela `tasks` com assignee e recurrence | GAPS:348 | PARCIAL | Ver B4 | Assignee, recorrência |
 | R3.4 | API REST "com OpenAPI spec + rate limiting server-side por API key" | GAPS:349 | PARCIAL | Rate limit OK (`public-api:172`); OpenAPI ausente (G1) | Spec da `public-api` | **OpenAPI fechado 2026-12-07:** a spec 3.1 e servida por `GET /public-api/openapi.json`, gerada do mesmo roteador (ver G5). **OpenAPI fechado 2026-12-07:** servida em `GET /public-api/openapi.json`.
 | R3.5 | Tabela `webhooks` + worker | GAPS:350 | PARCIAL | Ver G3 | Cron do worker |
-| R3.6 | Conectores HubSpot, Salesforce (bi), Slack, Google Calendar | GAPS:351 | PARCIAL | Só HubSpot one-way (G6) | Salesforce, Slack nativo, Calendar |
+| R3.6 | Conectores HubSpot, Salesforce (bi), Slack, Google Calendar | GAPS:351 | PARCIAL | HubSpot, Salesforce e Pipedrive one-way (G6); Slack e Calendar ausentes | Salesforce bidirecional, Slack nativo, Calendar |
 | R3.7 | Chrome Extension | GAPS:352 | AUSENTE | Ver G10 | Tudo |
 | R4.1 | SSO/SAML via `configure_saml_sso` | GAPS:362 | AUSENTE | Ver H1 | Tudo |
 | R4.2 | SCIM 2.0 | GAPS:363 | PARCIAL | Ver H2 | `/Groups` |
@@ -206,7 +206,7 @@
 | # | Item | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
 | P1 | "Foco em LGPD" | GAPS:411 | PARCIAL | DSAR e PII existem; consentimento e opt-out em e-mail não (C10, H16) | Base legal/consentimento + descadastro |
-| P3 | "Integrações locais (RD Station, Pipedrive BR)" | GAPS:411 | AUSENTE | `rg -il "rdstation\|rd station\|pipedrive"` → 0 | Os dois conectores |
+| P3 | "Integrações locais (RD Station, Pipedrive BR)" | GAPS:411 | PARCIAL | Pipedrive entregue (`pipedrive-sync`); RD Station ausente por depender de token por conta (G6) | RD Station |
 
 ### GAPS-ENTERPRISE.md (Resumo Final)
 | # | Item | Fonte | Status | Evidência | O que falta |
