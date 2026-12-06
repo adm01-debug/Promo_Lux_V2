@@ -73,7 +73,7 @@ ALTER TABLE public.company_lifecycle_history ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Membros leem historico de ciclo de vida" ON public.company_lifecycle_history;
 CREATE POLICY "Membros leem historico de ciclo de vida"
   ON public.company_lifecycle_history FOR SELECT TO authenticated
-  USING (public.is_org_member(organization_id));
+  USING (public.is_org_member(organization_id, auth.uid()));
 
 -- Escrita so pelo trigger (SECURITY DEFINER) e pelo service_role: nao ha policy
 -- de INSERT para `authenticated`, entao um usuario nao forja historico.
