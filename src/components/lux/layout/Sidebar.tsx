@@ -2,6 +2,7 @@ import { useMemo, memo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { db } from "@/integrations/supabase/withOrg";
+import { supabase } from "@/integrations/supabase/client";
 import { prefetchView } from "@/lib/viewRegistry";
 import { Sparkles, X, PanelLeftClose, PanelLeft } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -197,15 +198,42 @@ function SidebarFooter({ collapsed, onToggleCollapse, ref }: { collapsed: boolea
     refetchInterval: 60_000,
   });
 
+  // Saude real do sistema: ultimo retrato gravado pela edge `health`. Antes o rodape
+  // dizia "Online" so por existir workflow ativo, sem checar banco nem integracoes.
+  const { data: saude } = useQuery({
+    queryKey: ["sistema-saude-atual"],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("sistema_saude_atual");
+      if (error) throw error;
+      return (data?.[0] ?? null) as
+        | { status: string; last_check: string; idade_minutos: number; checks_atrasados: string[] }
+        | null;
+    },
+    staleTime: 60_000,
+    refetchInterval: 120_000,
+  });
+
+  // Sem retrato recente (edge parada) ou com checagem degradada, o sistema NAO esta ok.
+  const saudeOk = saude !== null && saude !== undefined && saude.idade_minutos <= 30 && saude.checks_atrasados.length === 0;
+  const saudeAviso = saude !== null && saude !== undefined && saude.status !== "healthy";
+
   return (
     <div ref={ref} className={cn("border-t border-border", collapsed ? "p-2" : "p-4")}>
       {!collapsed && (
         <div className="glass rounded-lg p-3 mb-3">
           <p className="text-xs text-muted-foreground">Status do Sistema</p>
           <div className="flex items-center gap-2 mt-1">
-            <div className={cn("h-2 w-2 rounded-full animate-pulse", activeCount > 0 ? "bg-success" : "bg-muted-foreground")} />
-            <span className={cn("text-xs font-medium", activeCount > 0 ? "text-success" : "text-muted-foreground")}>
-              {activeCount > 0 ? `Online — ${activeCount} workflow${activeCount !== 1 ? "s" : ""} ativo${activeCount !== 1 ? "s" : ""}` : "Nenhum workflow ativo"}
+            <div className={cn("h-2 w-2 rounded-full animate-pulse", saudeOk ? "bg-success" : saudeAviso ? "bg-destructive" : "bg-muted-foreground")} />
+            <span className={cn("text-xs font-medium", saudeOk ? "text-success" : saudeAviso ? "text-destructive" : "text-muted-foreground")}>
+              {saude === null
+                ? "Sem retrato de saude"
+                : saude === undefined
+                  ? "Verificando..."
+                  : !saudeOk && saude.idade_minutos > 30
+                    ? `Sonda parada ha ${Math.floor(saude.idade_minutos / 60)}h`
+                    : saudeAviso
+                      ? `Degradado — ${saude.checks_atrasados.join(", ")}`
+                      : `Online — ${activeCount} workflow${activeCount !== 1 ? "s" : ""} ativo${activeCount !== 1 ? "s" : ""}`}
             </span>
           </div>
         </div>
