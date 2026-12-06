@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { extractCoords, geocodeLocation, CompanyWithCoords } from "./map/MapMarkerIcons";
 import { MarkerClusterLayer } from "./map/MarkerClusterLayer";
 import { MapFilters } from "./map/MapFilters";
+import { dentroDoRaio } from "@/lib/geo";
 
 /**
  * Teto de empresas desenhadas no mapa. Sem ele a consulta trazia a base
@@ -39,6 +40,7 @@ export const CompaniesMapView = () => {
   const [minScore, setMinScore] = useState(0);
   const [selectedSector, setSelectedSector] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [radiusKm, setRadiusKm] = useState(0);
   const [showFilters, setShowFilters] = useState(true);
   const [geocodingCount, setGeocodingCount] = useState(0);
   const [isGeocoding, setIsGeocoding] = useState(false);
@@ -114,21 +116,38 @@ export const CompaniesMapView = () => {
     return Array.from(s).sort();
   }, [allMappable]);
 
+  /**
+   * Centro do raio: a primeira empresa com coordenada. É a mesma referência que
+   * o `MapContainer` usa em `center`, então o recorte corresponde ao que a tela
+   * mostra — sem um pino extra que o usuário teria de arrastar.
+   */
+  const center = useMemo(
+    () => (allMappable.length > 0 ? { lat: allMappable[0].lat, lng: allMappable[0].lng } : null),
+    [allMappable],
+  );
+
   const filtered = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
     return allMappable.filter((c) => {
       if ((c.ipc_score ?? 0) < minScore) return false;
       if (selectedSector !== "all" && c.sector !== selectedSector) return false;
+      if (!dentroDoRaio(center, c, radiusKm)) return false;
       if (q && !c.name.toLowerCase().includes(q) && !(c.location ?? "").toLowerCase().includes(q) && !(c.sector ?? "").toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [allMappable, minScore, selectedSector, searchQuery]);
+  }, [allMappable, minScore, selectedSector, searchQuery, center, radiusKm]);
 
   const totalCompanies = companies?.length ?? 0;
   const unmappable = totalCompanies - allMappable.length;
-  const hasActiveFilters = minScore > 0 || selectedSector !== "all" || searchQuery.trim() !== "";
+  const hasActiveFilters =
+    minScore > 0 || selectedSector !== "all" || searchQuery.trim() !== "" || radiusKm > 0;
 
-  const clearFilters = () => { setMinScore(0); setSelectedSector("all"); setSearchQuery(""); };
+  const clearFilters = () => {
+    setMinScore(0);
+    setSelectedSector("all");
+    setSearchQuery("");
+    setRadiusKm(0);
+  };
 
   return (
     <div className="space-y-4">
@@ -167,6 +186,7 @@ export const CompaniesMapView = () => {
           minScore={minScore} onMinScoreChange={setMinScore}
           selectedSector={selectedSector} onSectorChange={setSelectedSector}
           sectors={sectors} filteredCount={filtered.length}
+          radiusKm={radiusKm} onRadiusChange={setRadiusKm} center={center}
         />
       )}
 

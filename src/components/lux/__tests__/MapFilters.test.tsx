@@ -20,6 +20,9 @@ describe("MapFilters", () => {
     onSectorChange: vi.fn(),
     sectors: ["Fintech", "AgTech", "HealthTech"],
     filteredCount: 42,
+    radiusKm: 0,
+    onRadiusChange: vi.fn(),
+    center: { lat: -23.55, lng: -46.63 } as { lat: number; lng: number } | null,
   };
 
   it("renders search input and filter count", () => {
@@ -39,6 +42,28 @@ describe("MapFilters", () => {
     render(<MapFilters {...defaultProps} onSearchChange={onSearchChange} />);
     fireEvent.change(screen.getByPlaceholderText(/Buscar empresa/i), { target: { value: "test" } });
     expect(onSearchChange).toHaveBeenCalledWith("test");
+  });
+
+  it("oferece o filtro de raio com o valor atual", () => {
+    render(<MapFilters {...defaultProps} radiusKm={250} />);
+    expect(screen.getByText(/Raio a partir do centro do mapa/)).toBeInTheDocument();
+    // O valor aparece no rótulo e na opção selecionada do select.
+    expect(screen.getAllByText(/250 km/).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("explica quando o raio não pode ser usado", () => {
+    render(<MapFilters {...defaultProps} center={null} />);
+    expect(screen.getByText(/o raio fica indisponível/i)).toBeInTheDocument();
+  });
+
+  it("explica a referência quando há centro no mapa", () => {
+    render(<MapFilters {...defaultProps} />);
+    expect(screen.getByText(/do centro do mapa até cada empresa/i)).toBeInTheDocument();
+  });
+
+  it("renderiza a legenda e conta", () => {
+    render(<MapFilters {...defaultProps} />);
+    expect(screen.getByText("42 resultados")).toBeInTheDocument();
   });
 
   it("renders legend items", () => {
