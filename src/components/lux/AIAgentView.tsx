@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/hooks/use-toast";
+import { lerRespostaEmStream } from "./ai-stream";
 
 interface AgentMessage {
   id: string;
@@ -166,8 +167,7 @@ export const AIAgentView = () => {
         throw new Error(err.error || `Erro ${res.status}`);
       }
 
-      const { reply } = await res.json();
-      await persistMsg("agent", reply);
+      await persistMsg("agent", await lerRespostaEmStream(res));
     } catch (err: unknown) {
       const errorMsg = `❌ Erro ao processar: ${err instanceof Error ? err.message : "Erro desconhecido"}\n\nTente novamente em alguns segundos.`;
       await persistMsg("agent", errorMsg);

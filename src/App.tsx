@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   BrowserRouter,
   Route,
@@ -10,6 +10,7 @@ import {
 } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { safeNextPath } from "@/lib/safe-next-path";
+import { reportarErro } from "@/lib/reportarErro";
 import { AnimatePresence, motion } from "framer-motion";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
@@ -50,6 +51,13 @@ const StatusPage = lazy(() => import("./pages/StatusPage"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 
 const queryClient = new QueryClient({
+  // Erro de consulta nao passa pelo listener global de `main.tsx` nem pelo
+  // ErrorBoundary: o React Query captura e entrega aqui. Sem isto o coletor da
+  // etapa 291 so via tela quebrada, nunca a falha de leitura de dados -- que e
+  // a maior parte dos incidentes reais.
+  queryCache: new QueryCache({
+    onError: (erro) => reportarErro("query", erro),
+  }),
   defaultOptions: {
     queries: {
       staleTime: 1000 * 60 * 2, // 2 min

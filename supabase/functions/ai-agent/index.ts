@@ -58,6 +58,57 @@ const MessageSchema = z.object({
   message: z.string().min(1, "Message is required").max(2000, "Message too long"),
 });
 
+/**
+ * Repassa o SSE do gateway de IA e, ao final, acrescenta um evento `done`
+ * com o texto completo. O front usa esse evento para persistir a resposta.
+ */
+function repassarStreamDaIA(corpo: ReadableStream<Uint8Array> | null): ReadableStream<Uint8Array> {
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  let acumulado = "";
+  let resto = "";
+
+  if (!corpo) {
+    return new ReadableStream({
+      start(c) {
+        c.enqueue(enc.encode(`event: done\ndata: ${JSON.stringify({ reply: "" })}\n\n`));
+        c.close();
+      },
+    });
+  }
+
+  const leitor = corpo.getReader();
+
+  return new ReadableStream({
+    async pull(c) {
+      const { done, value } = await leitor.read();
+      if (done) {
+        c.enqueue(enc.encode(`event: done\ndata: ${JSON.stringify({ reply: acumulado })}\n\n`));
+        c.close();
+        return;
+      }
+      // Uma linha SSE pode ser cortada entre chunks: o resto fica em `resto`.
+      const linhas = (resto + dec.decode(value, { stream: true })).split("\n");
+      resto = linhas.pop() ?? "";
+      for (const linha of linhas) {
+        if (!linha.startsWith("data:")) continue;
+        const dados = linha.slice(5).trim();
+        if (!dados || dados === "[DONE]") continue;
+        try {
+          const delta = JSON.parse(dados)?.choices?.[0]?.delta?.content;
+          if (typeof delta === "string") acumulado += delta;
+        } catch {
+          // linha de comentario ou formato inesperado: ignora
+        }
+      }
+      c.enqueue(value);
+    },
+    cancel(motivo) {
+      void leitor.cancel(motivo);
+    },
+  });
+}
+
 serve(async (req) => {
   const requestId = crypto.randomUUID();
   const log = createLogger(requestId);
@@ -141,10 +192,10 @@ serve(async (req) => {
       { data: ipcConfig },
       { data: sectorCounts },
     ] = await Promise.all([
-      supabase.from("companies").select("*", { count: "exact", head: true }).eq("user_id", userId),
-      supabase.from("companies").select("*", { count: "exact", head: true }).eq("enriched", true).eq("user_id", userId),
-      supabase.from("companies").select("name, sector, location, ipc_score, email, phone, website, enriched").eq("user_id", userId).order("ipc_score", { ascending: false }).limit(10),
-      supabase.from("companies").select("name, sector, location, ipc_score, source, created_at").eq("user_id", userId).order("created_at", { ascending: false }).limit(5),
+      supabase.from("companies").select("*", { count: "exact", head: true }).eq("user_id", userId).is("deleted_at", null),
+      supabase.from("companies").select("*", { count: "exact", head: true }).eq("enriched", true).eq("user_id", userId).is("deleted_at", null),
+      supabase.from("companies").select("name, sector, location, ipc_score, email, phone, website, enriched").eq("user_id", userId).is("deleted_at", null).order("ipc_score", { ascending: false }).limit(10),
+      supabase.from("companies").select("name, sector, location, ipc_score, source, created_at").eq("user_id", userId).is("deleted_at", null).order("created_at", { ascending: false }).limit(5),
       supabase.from("workflows").select("*", { count: "exact", head: true }).eq("user_id", userId),
       supabase.from("scrape_jobs").select("*", { count: "exact", head: true }).eq("user_id", userId),
       supabase.from("ipc_config").select("criteria").eq("is_active", true).eq("user_id", userId).limit(1).maybeSingle(),
@@ -198,6 +249,7 @@ Se o usuário pedir algo que requer ação (criar workflow, raspar, etc.), descr
         ],
         max_tokens: 1500,
         temperature: 0.7,
+        stream: true,
       }),
     }, { prazoMs: PRAZOS_MS.ia });
 
@@ -207,14 +259,17 @@ Se o usuário pedir algo que requer ação (criar workflow, raspar, etc.), descr
       throw new Error(`AI API error: ${aiResponse.status}`);
     }
 
-    const aiResult = await aiResponse.json();
-    const reply = aiResult.choices?.[0]?.message?.content ?? "Desculpe, não consegui processar sua mensagem.";
-
+    const stream = repassarStreamDaIA(aiResponse.body);
     const duration = Math.round(performance.now() - start);
-    log.info("request_complete", { duration_ms: duration, user_id: userId });
+    log.info("request_stream_start", { duration_ms: duration, user_id: userId });
 
-    return new Response(JSON.stringify({ reply }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    return new Response(stream, {
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        "X-Accel-Buffering": "no",
+      },
     });
   } catch (err) {
     const duration = Math.round(performance.now() - start);

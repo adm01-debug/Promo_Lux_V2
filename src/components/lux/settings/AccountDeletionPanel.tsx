@@ -19,6 +19,8 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   DELETION_CONFIRMATION_PHRASE,
   useAccountDeletion,
+  useDeletionDsarStatus,
+  DSAR_STATUS_LABEL,
 } from "@/hooks/useAccountDeletion";
 
 const dateFormat = new Intl.DateTimeFormat("pt-BR", {
@@ -45,6 +47,9 @@ function formatDate(value: string | null): string {
 export function AccountDeletionPanel() {
   const { request, isLoading, isError, refetch, requestDeletion, cancelDeletion } =
     useAccountDeletion();
+  const { data: andamentoPorOrg } = useDeletionDsarStatus(
+    request?.status === "pending" || request?.status === "completed",
+  );
   const [confirmation, setConfirmation] = useState("");
   const [reason, setReason] = useState("");
   const [open, setOpen] = useState(false);
@@ -106,6 +111,31 @@ export function AccountDeletionPanel() {
             ? `${request.organizationsPending} de ${request.organizationsNotified} organização(ões) ainda não atenderam o pedido. Seus identificadores diretos (nome, e-mail, telefone) serão substituídos por tokens irreversíveis; o histórico de negócio e a trilha de auditoria exigida por lei permanecem.`
             : "Seu pedido está registrado. Como sua conta não pertence a nenhuma organização, o encarregado de dados executa a eliminação no prazo legal."}
         </p>
+        {andamentoPorOrg && andamentoPorOrg.length > 0 && (
+          <div className="space-y-1">
+            <p className="text-xs font-medium">Andamento por organiza??o</p>
+            <ul className="space-y-1">
+              {andamentoPorOrg.map((linha) => (
+                <li
+                  key={linha.requestId}
+                  className="flex flex-wrap items-center justify-between gap-2 text-xs"
+                >
+                  <span className="text-muted-foreground">{linha.organizationName}</span>
+                  <span className="flex items-center gap-2">
+                    <Badge variant={linha.status === "completed" ? "secondary" : "outline"}>
+                      {DSAR_STATUS_LABEL[linha.status] ?? linha.status}
+                    </Badge>
+                    {linha.status !== "completed" ? (
+                      <span className="text-muted-foreground">
+                        {linha.daysRemaining} dia(s)
+                      </span>
+                    ) : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <Button
           variant="outline"
           size="sm"

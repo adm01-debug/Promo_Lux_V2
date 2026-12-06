@@ -1,6 +1,11 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
+import {
+  budgetRefusalMessage,
+  budgetRefusalStatus,
+  checkOrgCreditBudget,
+} from "../_shared/org-credit-budget.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_API_URL = "https://api.lusha.com/v3/contacts/decision-makers";
@@ -217,16 +222,47 @@ serve(async (req) => {
   }
   const userId = userData.user.id;
 
+  // Cliente service_role: a RPC de teto de credito e as tabelas de consumo so
+  // respondem a service_role.
+  const SUPABASE_SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const admin = SUPABASE_SERVICE_ROLE
+    ? createClient(SUPABASE_URL_ENV, SUPABASE_SERVICE_ROLE, {
+        auth: { persistSession: false },
+      })
+    : null;
+
   // ── Resolver a organização do usuário ──
   // Aceita organization_id opcional no body (para suporte futuro a multi-org),
-  // senão busca a primeira org ativa do usuário.
+  // Aceita organization_id opcional no body (para multi-org), mas SO se o
+  // usuario for membro dela. Antes o valor era aceito direto: um usuario
+  // autenticado de qualquer organizacao disparava chamada paga da Lusha na
+  // conta de outra organizacao passando o organization_id dela no corpo.
   let organizationId: string | null = null;
+  let organizationIdPedida: string | null = null;
   try {
     const rawBody = await req.clone().json();
     if (rawBody?.organization_id && typeof rawBody.organization_id === 'string') {
-      organizationId = rawBody.organization_id;
+      organizationIdPedida = rawBody.organization_id;
     }
-  } catch { /* body já foi lido ou inválido — ignora */ }
+  } catch { /* body ja foi lido ou invalido: ignora */ }
+
+  if (organizationIdPedida) {
+    const { data: vinculo, error: vincErr } = await authClient
+      .from("organization_members")
+      .select("organization_id")
+      .eq("user_id", userId)
+      .eq("organization_id", organizationIdPedida)
+      .maybeSingle();
+    if (vincErr) {
+      log("error", correlationId, "membership_check_failed", { detail: vincErr.message });
+      return errorResponse(correlationId, 500, "membership_check_failed", "Falha ao validar organizacao");
+    }
+    if (!vinculo) {
+      log("warn", correlationId, "organization_forbidden", { organization_id: organizationIdPedida });
+      return errorResponse(correlationId, 403, "organization_forbidden", "Usuario nao pertence a organizacao informada");
+    }
+    organizationId = vinculo.organization_id;
+  }
 
   if (!organizationId) {
     const { data: membership, error: memErr } = await authClient
@@ -433,6 +469,24 @@ serve(async (req) => {
     // Se tudo veio do cache, pula Lusha por completo
     let data: LushaApiResponse = { requestId: null, results: [] };
     if (pendingDomains.length > 0) {
+      // Teto de credito da organizacao. A Lusha cobra por dominio consultado;
+      // sem esta checagem o teto configurado em "Lusha > Consumo de creditos"
+      // nunca era conferido. Fail-closed: falha de verificacao tambem recusa,
+      // porque o custo e real.
+      const orcamento = await checkOrgCreditBudget(
+        admin,
+        { organizationId, provider: "lusha", units: pendingDomains.length },
+        (code, detail) =>
+          log("warn", correlationId, "credit_budget_check_failed", { code, detail }),
+      );
+      if (!orcamento.allowed) {
+        return errorResponse(
+          correlationId,
+          budgetRefusalStatus(orcamento),
+          "credit_budget_exceeded",
+          budgetRefusalMessage(orcamento),
+        );
+      }
       const companies = pendingDomains.map((domain, idx) => ({
         domain,
         clientReferenceId: bitrixCardId ? `${bitrixCardId}-${idx}` : `req-${idx}`,

@@ -48,6 +48,7 @@ vi.mock("@/hooks/usePermissions", () => ({
 }));
 
 import { AuditTrailPanel } from "../AuditTrailPanel";
+import { ErrosClientePanel } from "../ErrosClientePanel";
 import { VaultCookiesPanel } from "../VaultCookiesPanel";
 import { ChaosEngineeringPanel } from "../ChaosEngineeringPanel";
 import { RLSDiscoveryView } from "../../settings/RLSDiscoveryView";
@@ -62,6 +63,7 @@ function montar(ui: ReactNode) {
 const RESTRITO = /Acesso restrito a administradores/i;
 const paineis = [
   ["AuditTrailPanel", () => <AuditTrailPanel />],
+  ["ErrosClientePanel", () => <ErrosClientePanel />],
   ["VaultCookiesPanel", () => <VaultCookiesPanel />],
   ["ChaosEngineeringPanel", () => <ChaosEngineeringPanel />],
   ["RLSDiscoveryView", () => <RLSDiscoveryView />],

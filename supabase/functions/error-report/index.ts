@@ -71,7 +71,7 @@ serve(async (req) => {
     if (!message) return json({ error: "message obrigatoria" }, 400);
 
     const origemBruta = typeof body.origem === "string" ? body.origem : "error";
-    const origem = ["error", "unhandledrejection", "react"].includes(origemBruta)
+    const origem = ["error", "unhandledrejection", "react", "query"].includes(origemBruta)
       ? origemBruta
       : "error";
 

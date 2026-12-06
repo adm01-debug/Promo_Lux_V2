@@ -1,0 +1,62 @@
+import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
+import type { Mock } from "vitest";
+import { renderHook } from "@testing-library/react";
+import { useKeyboardShortcuts } from "../useKeyboardShortcuts";
+import type { View } from "@/hooks/useNavigationHistory";
+
+function dispara(init: KeyboardEventInit) {
+  const ev = new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init });
+  window.dispatchEvent(ev);
+  return ev;
+}
+
+describe("useKeyboardShortcuts — layout do teclado", () => {
+  let onNavigate: Mock<(view: View) => void>;
+  let onToggleSidebar: Mock<() => void>;
+
+  beforeEach(() => {
+    onNavigate = vi.fn();
+    onToggleSidebar = vi.fn();
+    renderHook(() => useKeyboardShortcuts({ onNavigate, onToggleSidebar }));
+  });
+
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito", () => {
+    dispara({ key: "1", code: "Digit1", altKey: true });
+    expect(onNavigate).toHaveBeenCalledWith("dashboard");
+  });
+
+  it("Alt+1 navega no macOS, onde Option+1 chega como e.key '¡'", () => {
+    dispara({ key: "¡", code: "Digit1", altKey: true });
+    expect(onNavigate).toHaveBeenCalledWith("dashboard");
+  });
+
+  it("Alt+9 chega em settings, a última view da lista", () => {
+    dispara({ key: "9", code: "Digit9", altKey: true });
+    expect(onNavigate).toHaveBeenCalledWith("settings");
+  });
+
+  it("Alt+D navega no macOS, onde Option+D chega como e.key '∂'", () => {
+    dispara({ key: "∂", code: "KeyD", altKey: true });
+    expect(onNavigate).toHaveBeenCalledWith("dashboard");
+  });
+
+  it("Cmd+B no macOS alterna a barra lateral", () => {
+    dispara({ key: "b", code: "KeyB", metaKey: true });
+    expect(onToggleSidebar).toHaveBeenCalled();
+  });
+
+  it("atalho é ignorado enquanto o usuário digita em um campo", () => {
+    const input = document.createElement("input");
+    document.body.appendChild(input);
+    input.focus();
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "1", code: "Digit1", altKey: true, bubbles: true, cancelable: true }),
+    );
+    expect(onNavigate).not.toHaveBeenCalled();
+    input.remove();
+  });
+});

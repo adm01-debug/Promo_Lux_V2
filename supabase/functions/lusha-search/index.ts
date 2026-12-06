@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { resolveDepartments, findPtLabelForEn } from "../_shared/departmentMap.ts";
 import { noteRateLimitSuccess, withinFailOpenTolerance } from "../_shared/api-rate-limit.ts";
+import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 
 // ── Quota diária por usuário (server-side) ──
 const DAILY_SEARCH_QUOTA = Number(Deno.env.get("LUSHA_DAILY_QUOTA") ?? "50");
@@ -534,10 +535,17 @@ serve(async (req) => {
     }).eq("id", sessionId);
 
     if (totalFound > 0) {
-      await supabase.from("notifications").insert({
+      // Item 54: aviso de sinais so vai para quem aceita `signal_notifs`.
+      const [destino] = await filtrarPorPreferencia(
+        supabase,
+        [user.id],
+        "signal",
+        (erro) => log.warn("notification_pref_lookup_failed", { error: erro.message }),
+      );
+      if (destino) await supabase.from("notifications").insert({
         user_id: user.id,
-        type:    "system",
-        title:   `${totalFound} decisores encontrados — ${input.company_name}`,
+        type:    "signal",
+        title:   `${totalFound} decisores encontrados para ${input.company_name}`,
         message: `Lusha encontrou ${totalFound} contatos em ${deptsMapped.length} departamento(s). Prontos para enriquecimento via LeadContact.`,
         metadata: {
           session_id:  sessionId,

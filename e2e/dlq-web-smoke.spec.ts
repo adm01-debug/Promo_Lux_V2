@@ -60,12 +60,14 @@ test.describe("DLQ web — smoke", () => {
       .maybeSingle();
     expect(snap, "snapshot da DLQ web não capturado").not.toBeNull();
 
-    // 4) Replay — reenfileira e marca replayed_at
+    // 4) Replay — reenfileira e marca replayed_at. A função devolve
+    // jsonb { replayed_count, dlq_ids }; a assinatura antiga (que aceitava
+    // qualquer membro) foi removida na migration 20261205160000.
     const { data: replayed } = await supa.rpc("replay_web_dead_letter_batch", {
-      _organization_id: ORG,
-      _limit: 10,
+      p_organization_id: ORG,
+      p_limit: 10,
     });
-    expect(Number(replayed ?? 0)).toBeGreaterThanOrEqual(1);
+    expect(Number((replayed as { replayed_count?: number } | null)?.replayed_count ?? 0)).toBeGreaterThanOrEqual(1);
 
     const { data: dlqAfter } = await supa
       .from("web_scrape_dead_letter")
