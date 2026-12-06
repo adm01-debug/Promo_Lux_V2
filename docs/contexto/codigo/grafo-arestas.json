@@ -63,6 +63,7 @@
    "src/contexts/demo-context.ts",
    "src/hooks/useConfirm.tsx",
    "src/hooks/useIpBlockedNotice.ts",
+   "src/hooks/usePermissions.ts",
    "src/hooks/useUnsavedChanges.tsx",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/orgErrorHandler.ts",
@@ -216,7 +217,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/use-toast.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/geo.ts"
   ],
   "src/components/lux/CompaniesView.tsx": [
    "src/components/lux/AddCompanyDialog.tsx",
@@ -250,6 +252,9 @@
    "src/components/lux/CompanyOpenHours.tsx",
    "src/components/lux/CompanyReviewsList.tsx",
    "src/components/lux/LuxImage.tsx",
+   "src/components/lux/company-detail/CopyButton.tsx",
+   "src/components/lux/company-detail/strength.ts",
+   "src/components/lux/company-detail/timeline.tsx",
    "src/components/lux/company-filters-utils.ts",
    "src/components/lux/icons/LinkedinIcon.tsx",
    "src/components/ui/badge.tsx",
@@ -412,8 +417,10 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/slider.tsx",
+   "src/contexts/active-org-context.ts",
    "src/hooks/unsaved-changes-context.ts",
    "src/hooks/useICPConfig.ts",
+   "src/integrations/supabase/withOrg.ts",
    "src/lib/api/workflows.ts"
   ],
   "src/components/lux/IntegrationsView.tsx": [
@@ -449,6 +456,7 @@
   ],
   "src/components/lux/LushaIntelligenceView.tsx": [
    "src/components/lux/lusha/DecisionMakersGrid.tsx",
+   "src/components/lux/lusha/DetailsModal.tsx",
    "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
    "src/components/lux/lusha/LushaCreditUsagePanel.tsx",
    "src/components/lux/lusha/OracleV2ErrorBoundary.tsx",
@@ -623,8 +631,8 @@
    "src/components/lux/settings/AccountDeletionPanel.tsx",
    "src/components/lux/settings/ActiveSessionsPanel.tsx",
    "src/components/lux/settings/AuditLogExportPanel.tsx",
+   "src/components/lux/settings/CrmPanel.tsx",
    "src/components/lux/settings/DsarPanel.tsx",
-   "src/components/lux/settings/HubSpotPanel.tsx",
    "src/components/lux/settings/IpAllowlistPanel.tsx",
    "src/components/lux/settings/MFASetup.tsx",
    "src/components/lux/settings/NextBestActionPanel.tsx",
@@ -633,6 +641,7 @@
    "src/components/lux/settings/RLSVerificationPanel.tsx",
    "src/components/lux/settings/ScimPanel.tsx",
    "src/components/lux/settings/WarmupPanel.tsx",
+   "src/components/lux/settings/crm-conectores.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
@@ -651,6 +660,7 @@
    "src/components/lux/ViewSkeleton.tsx",
    "src/components/lux/icons/LinkedinIcon.tsx",
    "src/components/lux/stakeholders/StakeholderCard.tsx",
+   "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
    "src/components/lux/stakeholders/StakeholderListRow.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
@@ -1152,6 +1162,7 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/useNavigationHistory.ts",
    "src/hooks/usePermissions.ts",
+   "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/deepLink.ts",
    "src/lib/utils.ts",
@@ -1171,6 +1182,12 @@
    "src/components/ui/button.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tooltip.tsx"
+  ],
+  "src/components/lux/lusha/DetailsModal.tsx": [
+   "src/components/lux/lusha/types.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/scroll-area.tsx"
   ],
   "src/components/lux/lusha/EmailVerifyBadge.tsx": [
    "src/components/ui/badge.tsx",
@@ -1245,6 +1262,9 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/slider.tsx"
+  ],
+  "src/components/lux/map/MapMarkerIcons.tsx": [
+   "src/components/lux/company-filters-utils.ts"
   ],
   "src/components/lux/map/MarkerClusterLayer.tsx": [
    "src/components/lux/map/MapMarkerIcons.tsx",
@@ -1803,6 +1823,15 @@
    "src/hooks/useAuditLogExport.ts",
    "src/hooks/usePiiRules.ts"
   ],
+  "src/components/lux/settings/CrmPanel.tsx": [
+   "src/components/lux/settings/crm-conectores.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/contexts/active-org-context.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/lux/settings/DsarPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -1811,14 +1840,6 @@
    "src/components/ui/select.tsx",
    "src/hooks/useDsar.ts",
    "src/lib/dsar.ts"
-  ],
-  "src/components/lux/settings/HubSpotPanel.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx",
-   "src/contexts/active-org-context.ts",
-   "src/integrations/supabase/client.ts",
-   "src/lib/utils.ts"
   ],
   "src/components/lux/settings/IpAllowlistPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -1909,6 +1930,17 @@
    "src/components/lux/icons/LinkedinIcon.tsx",
    "src/components/lux/stakeholders/stakeholder-utils.ts",
    "src/components/ui/badge.tsx"
+  ],
+  "src/components/lux/stakeholders/StakeholderEditDialog.tsx": [
+   "src/components/lux/stakeholders/stakeholder-form-utils.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/use-toast.ts",
+   "src/integrations/supabase/withOrg.ts"
   ],
   "src/components/lux/stakeholders/StakeholderListRow.tsx": [
    "src/components/lux/icons/LinkedinIcon.tsx",
@@ -2222,6 +2254,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useKeyboardShortcuts.ts": [
+   "src/components/lux/layout/nav-items.ts",
    "src/hooks/useNavigationHistory.ts"
   ],
   "src/hooks/useLeadScores.ts": [
@@ -2236,7 +2269,6 @@
   "src/hooks/useLoginForm.ts": [
    "src/hooks/use-toast.ts",
    "src/hooks/useRateLimit.ts",
-   "src/integrations/lovable/index.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/schemas/auth.ts"
   ],
@@ -2507,6 +2539,9 @@
   "src/lib/schemas/company.ts": [
    "src/lib/cnpj.ts"
   ],
+  "src/lib/tracingBrowser.ts": [
+   "src/lib/utils.ts"
+  ],
   "src/lib/viewRegistry.ts": [
    "src/components/lux/AIAgentView.tsx",
    "src/components/lux/AnalyticsView.tsx",
@@ -2538,6 +2573,7 @@
    "src/App.tsx",
    "src/index.css",
    "src/lib/reportarErro.ts",
+   "src/lib/tracingBrowser.ts",
    "src/lib/validarEnv.ts"
   ],
   "src/pages/AcceptInvite.tsx": [
@@ -2700,6 +2736,12 @@
   "supabase/functions/_shared/bitrix-client.ts": [
    "supabase/functions/_shared/forma-resposta.ts"
   ],
+  "supabase/functions/_shared/bitrix-pull.ts": [
+   "supabase/functions/_shared/bitrix-client.ts"
+  ],
+  "supabase/functions/_shared/descadastro.ts": [
+   "supabase/functions/_shared/tracking-signature.ts"
+  ],
   "supabase/functions/_shared/dns-guard.ts": [
    "supabase/functions/_shared/ssrf-guard.ts"
   ],
@@ -2720,6 +2762,9 @@
    "supabase/functions/_shared/cookies.ts",
    "supabase/functions/_shared/linkedin-url.ts",
    "supabase/functions/_shared/phone-br.ts"
+  ],
+  "supabase/functions/_shared/log-estruturado.ts": [
+   "supabase/functions/_shared/tracing.ts"
   ],
   "supabase/functions/_shared/lusha-client.ts": [
    "supabase/functions/_shared/cookies.ts",
@@ -2742,20 +2787,43 @@
   "supabase/functions/_shared/tracking-links.ts": [
    "supabase/functions/_shared/tracking-signature.ts"
   ],
+  "supabase/functions/_shared/web-scrape/discover.ts": [
+   "supabase/functions/_shared/web-scrape/html-to-markdown.ts",
+   "supabase/functions/_shared/web-scrape/robots.ts"
+  ],
+  "supabase/functions/admin-list-companies/index.ts": [
+   "supabase/functions/_shared/erro-resposta.ts"
+  ],
   "supabase/functions/ai-agent/index.ts": [
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts"
   ],
-  "supabase/functions/campaign-dispatch/index.ts": [
+  "supabase/functions/auth-rate-limit/index.ts": [
+   "supabase/functions/_shared/request-ip.ts"
+  ],
+  "supabase/functions/bitrix-pull/index.ts": [
+   "supabase/functions/_shared/bitrix-pull.ts",
+   "supabase/functions/_shared/circuit-breaker.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/org-membership.ts"
+  ],
+  "supabase/functions/campaign-dispatch/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/descadastro.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/template-campanha.ts",
    "supabase/functions/_shared/tracking-links.ts"
   ],
   "supabase/functions/campaign-enqueue-recipients/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/lista-destinatarios.ts"
   ],
   "supabase/functions/circuit-breaker-alerts/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/cnpj-enrich-worker/index.ts": [
@@ -2768,24 +2836,58 @@
   "supabase/functions/cnpj-settings-status/index.ts": [
    "supabase/functions/_shared/cors.ts"
   ],
+  "supabase/functions/conversation-intel/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/fetch-timeout.ts"
+  ],
   "supabase/functions/deliverability-check/index.ts": [
-   "supabase/functions/_shared/dns-guard.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/dns-guard.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/dlq-alerts/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/email-oauth-callback/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
+  ],
+  "supabase/functions/email-oauth-connect/index.ts": [
+   "supabase/functions/_shared/cors.ts"
+  ],
+  "supabase/functions/email-oauth-disconnect/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/email-poll-replies/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/fetch-timeout.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
+  ],
+  "supabase/functions/email-unsubscribe/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/descadastro.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/request-ip.ts"
   ],
   "supabase/functions/email-verify/index.ts": [
-   "supabase/functions/_shared/dns-guard.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/dns-guard.ts",
+   "supabase/functions/_shared/email-permutator.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/smtp-check.ts"
+  ],
+  "supabase/functions/error-report/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/request-ip.ts"
   ],
   "supabase/functions/export-scrape-job/index.ts": [
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts"
   ],
   "supabase/functions/gmaps-places-search/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -2804,21 +2906,27 @@
    "supabase/functions/_shared/tracing.ts"
   ],
   "supabase/functions/health/index.ts": [
-   "supabase/functions/_shared/cron-auth.ts"
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/hubspot-sync/index.ts": [
-   "supabase/functions/_shared/cron-auth.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/instagram-connection-status/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/instagram-dlq-replay/index.ts": [
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/instagram-enqueue/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/instagram-config-hash.ts"
+   "supabase/functions/_shared/instagram-config-hash.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/instagram-worker-health/index.ts": [
    "supabase/functions/_shared/apify-gateway.ts",
@@ -2828,7 +2936,12 @@
    "supabase/functions/_shared/apify-fixtures.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/hiker-client.ts"
+   "supabase/functions/_shared/hiker-client.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
+  ],
+  "supabase/functions/lead-score-ai/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/lusha-decision-makers/index.ts": [
    "supabase/functions/_shared/fetch-timeout.ts",
@@ -2847,7 +2960,8 @@
   "supabase/functions/mcp-query/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
-   "supabase/functions/_shared/fetch-timeout.ts"
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/request-ip.ts"
   ],
   "supabase/functions/oracle-enrich-contact/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
@@ -2880,10 +2994,24 @@
    "supabase/functions/_shared/org-membership.ts"
   ],
   "supabase/functions/org-violation-alerts/index.ts": [
-   "supabase/functions/_shared/cron-auth.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts"
   ],
   "supabase/functions/pg-net-watchdog/index.ts": [
-   "supabase/functions/_shared/cron-auth.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts"
+  ],
+  "supabase/functions/pipedrive-sync/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/crm-empresa.ts",
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/pipedrive-sync/pipedrive.ts"
+  ],
+  "supabase/functions/pipedrive-sync/pipedrive.ts": [
+   "supabase/functions/_shared/crm-empresa.ts",
+   "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/prune-job-exports/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
@@ -2891,7 +3019,15 @@
   ],
   "supabase/functions/public-api/index.ts": [
    "supabase/functions/_shared/api-rate-limit.ts",
-   "supabase/functions/_shared/company-validation.ts"
+   "supabase/functions/_shared/company-validation.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/request-ip.ts",
+   "supabase/functions/public-api/index-constants.ts",
+   "supabase/functions/public-api/openapi.ts"
+  ],
+  "supabase/functions/public-api/openapi.ts": [
+   "supabase/functions/public-api/index-constants.ts"
   ],
   "supabase/functions/purge-soft-deleted/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
@@ -2900,52 +3036,99 @@
   "supabase/functions/qa-ingest-run/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/qa-run-key.ts"
   ],
   "supabase/functions/reaper-alerts/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/retry-policy-tuner/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/rls-tests/index.ts": [
+   "supabase/functions/_shared/request-ip.ts",
    "supabase/functions/_shared/rlsTableRegistry.ts"
   ],
+  "supabase/functions/salesforce-sync/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/crm-empresa.ts",
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/salesforce-sync/salesforce.ts"
+  ],
+  "supabase/functions/salesforce-sync/salesforce.ts": [
+   "supabase/functions/_shared/crm-empresa.ts",
+   "supabase/functions/_shared/fetch-timeout.ts"
+  ],
   "supabase/functions/scim/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/scim-core.ts"
   ],
   "supabase/functions/scrape-queue-worker/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/domain/scrape-job-machine.ts",
    "supabase/functions/_shared/omkar-gmaps-config.ts",
    "supabase/functions/_shared/places-fallback.ts",
    "supabase/functions/_shared/retry-classification.ts",
    "supabase/functions/_shared/scrape-results-save.ts"
   ],
   "supabase/functions/send-scheduled-reports/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/fetch-timeout.ts"
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/notification-preferences.ts"
   ],
   "supabase/functions/sla-alerts/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/sla-auto-tune/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
+  "supabase/functions/sync-espelho/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/fetch-timeout.ts"
+  ],
+  "supabase/functions/system-recovery-status/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts"
+  ],
   "supabase/functions/technographics-detect/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/ssrf-guard.ts"
   ],
   "supabase/functions/track-click/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/request-ip.ts",
    "supabase/functions/_shared/tracking-signature.ts"
   ],
   "supabase/functions/track-open/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/request-ip.ts",
    "supabase/functions/_shared/tracking-signature.ts"
   ],
   "supabase/functions/vault-cookie-health/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/web-dlq-replay/index.ts": [
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
+  ],
+  "supabase/functions/web-scrape-discover/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/org-function-rate-limit.ts",
+   "supabase/functions/_shared/ssrf-guard.ts",
+   "supabase/functions/_shared/web-scrape/discover.ts"
   ],
   "supabase/functions/web-scrape-enqueue/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -2957,12 +3140,14 @@
    "supabase/functions/_shared/org-function-rate-limit.ts"
   ],
   "supabase/functions/web-scrape-status/index.ts": [
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts"
   ],
   "supabase/functions/web-scrape-worker/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/web-scrape/chaos.ts",
    "supabase/functions/_shared/web-scrape/heuristics.ts",
    "supabase/functions/_shared/web-scrape/html-to-markdown.ts",
@@ -2970,16 +3155,28 @@
   ],
   "supabase/functions/webhook-dispatcher/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/retry-classification.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
-   "supabase/functions/_shared/webhook-backoff.ts"
+   "supabase/functions/_shared/webhook-backoff.ts",
+   "supabase/functions/webhook-dispatcher/payload-do-destino.ts"
+  ],
+  "supabase/functions/workflow-engine/execucao.ts": [
+   "supabase/functions/_shared/companies-upsert.ts",
+   "supabase/functions/_shared/domain/ipc/scoring.ts",
+   "supabase/functions/_shared/ssrf-guard.ts",
+   "supabase/functions/_shared/workflow-phases.ts",
+   "supabase/functions/_shared/workflow-steps.ts"
   ],
   "supabase/functions/workflow-engine/index.ts": [
    "supabase/functions/_shared/companies-upsert.ts",
+   "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/domain/ipc/scoring.ts",
    "supabase/functions/_shared/erro-resposta.ts",
-   "supabase/functions/_shared/workflow-phases.ts"
+   "supabase/functions/_shared/ssrf-guard.ts",
+   "supabase/functions/_shared/workflow-phases.ts",
+   "supabase/functions/workflow-engine/execucao.ts"
   ]
  }
 }

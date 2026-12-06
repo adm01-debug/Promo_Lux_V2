@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `58281c1b05` · branch `main` · 2026-12-06 20:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f15ccc01a9` · branch `main` · 2026-12-06 23:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -25,6 +25,7 @@
 | `automation_steps` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `bulk_imports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `campaign_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `campaign_meetings` | Uma linha por empresa que virou cliente por campanha. Fonte de campaigns.meetings: garante que o ganho conta uma vez so. | 6 colunas | migration |
 | `campaign_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `campaign_recipients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
 | `campaign_replies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
@@ -39,12 +40,14 @@
 | `cnpj_enrich_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `cnpj_enrich_queue` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `cnpj_enrich_rate_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 48 colunas | migration |
+| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 50 colunas | migration |
+| `company_lifecycle_history` | Uma linha por mudanca de estagio de ciclo de vida da empresa. Serve de funil e de trilha de auditoria. | 7 colunas | migration |
 | `company_reviews` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `company_score_history` | Etapa 098: uma linha por mudanca de ipc_score, para auditar e desfazer recalculo. | 8 colunas | migration |
 | `cron_http_archive` | Resposta HTTP das edge functions agendadas pelo cron, preservada por 7 dias. O pg_net mantem apenas ~6 h. | 8 colunas | migration |
 | `cron_job_esperado` | Intervalo esperado de cada rotina agendada, para detectar job que parou de rodar (etapa 292). | 5 colunas | migration |
 | `dashboard_layouts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `data_subject_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `data_subject_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `db_health_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `deal_activities` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `deal_lost_reason_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | types.ts |
@@ -52,7 +55,7 @@
 | `deal_predictions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `deal_stages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `deal_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `deals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
+| `deals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `dlq_alert_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `dlq_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `dlq_health_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -73,10 +76,15 @@
 | `ipc_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `job_exports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `lead_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `lusha_contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 55 colunas | migration |
+| `lusha_contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 58 colunas | migration |
 | `lusha_credit_usage_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `lusha_dm_search_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `lusha_search_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
+| `mirror_carriers` | Copia somente-leitura de Singu_V2.public.carriers + companies. A edicao continua no Singu. | 27 colunas | migration |
+| `mirror_contacts` | Copia somente-leitura de Singu_V2.public.contacts (so os ligados a fornecedor ou transportadora). | 17 colunas | migration |
+| `mirror_employees` | Copia somente-leitura de Departamento_Pessoal_V3.public.colaboradores. Sem CPF e sem salario: dado pessoal sensivel nao sai da origem. | 16 colunas | migration |
+| `mirror_origins` | Origens espelhadas no LUX (Singu_V2, Departamento Pessoal V3) e o horario do ultimo sync. last_synced_at so avanca quando o sync termina inteiro: falha no meio nao rebaixa a copia valida. | 9 colunas | migration |
+| `mirror_suppliers` | Copia somente-leitura de Singu_V2.public.suppliers + companies. A edicao continua no Singu. | 27 colunas | migration |
 | `next_best_actions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `oauth_sandbox_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -153,8 +161,11 @@
 | `workflow_status` (enum) | draft, active, paused, completed, failed, running, archived |  | banco |
 | `StepType` (TS) | email \| wait \| condition \| notify \| webhook \| tag \| scrape \| enrich \| filter |  | `src/components/automation/WorkflowEditor.tsx` |
 | `ScoreRange` (TS) | all \| 90+ \| 75-89 \| 60-74 \| <60 |  | `src/components/lux/company-filters-utils.ts` |
+| `LifecycleStage` (TS) | lead \| mql \| sql \| oportunidade \| cliente \| churn |  | `src/components/lux/company-filters-utils.ts` |
 | `ScoreTier` (TS) | excelente \| bom \| regular \| baixo |  | `src/components/lux/company-filters-utils.ts` |
 | `ScoreStyleVariant` (TS) | padrao \| anel \| simples |  | `src/components/lux/company-filters-utils.ts` |
+| `Forca` (TS) | high \| medium \| low |  | `src/components/lux/company-detail/strength.ts` |
+| `DetailsKind` (TS) | certifications \| courses \| awards |  | `src/components/lux/lusha/DetailsModal.tsx` |
 | `DMHistoryStatus` (TS) | done \| failed \| cancelled \| processing \| queued |  | `src/components/lux/lusha/historyUtils.ts` |
 | `InviteFilter` (TS) | all \| pending \| accepted \| revoked \| expired |  | `src/components/lux/organizations/InviteSection.tsx` |
 | `AccountDeletionStatus` (TS) | none \| pending \| cancelled \| completed |  | `src/hooks/useAccountDeletion.ts` |
@@ -221,15 +232,22 @@
 | `ServicoCookie` (TS) | lusha \| leadcontact \| linkedin |  | `supabase/functions/_shared/cookies.ts` |
 | `HikerErrorClass` (TS) | rate_limit \| server \| network \| client \| not_found \| auth \| timeout |  | `supabase/functions/_shared/hiker-client.ts` |
 | `InstagramTargetType` (TS) | profile \| posts \| hashtag \| comments |  | `supabase/functions/_shared/instagram-config-hash.ts` |
+| `LogLevel` (TS) | info \| warn \| error |  | `supabase/functions/_shared/log-estruturado.ts` |
 | `NotificationPrefKey` (TS) | email_notifs \| signal_notifs \| scrape_notifs \| weekly_report |  | `supabase/functions/_shared/notification-preferences.ts` |
 | `OmkarReviewsSort` (TS) | newest \| most_relevant \| highest_rating \| lowest_rating |  | `supabase/functions/_shared/omkar-gmaps-config.ts` |
 | `LogLevel` (TS) | info \| warn \| error |  | `supabase/functions/_shared/oracle-logger.ts` |
 | `AppEnv` (TS) | dev \| staging \| prod |  | `supabase/functions/_shared/rlsTableRegistry.ts` |
+| `ResultadoSmtp` (TS) | entregavel \| inexistente \| catch_all \| indefinido |  | `supabase/functions/_shared/smtp-check.ts` |
+| `PORTAS_SMTP` (TS) | 25, 587 |  | `supabase/functions/_shared/smtp-check.ts` |
 | `WEBHOOK_RETRY_DELAYS_MINUTES` (TS) | 1, 5, 15, 60, 360 |  | `supabase/functions/_shared/webhook-backoff.ts` |
 | `WORKFLOW_PHASES` (TS) | "scrape", "enrich", "ipc_score" |  | `supabase/functions/_shared/workflow-phases.ts` |
+| `TIPOS_DE_PASSO_DE_ACAO` (TS) | "email", "wait", "condition", "notify", "webhook", "tag", "filter", |  | `supabase/functions/_shared/workflow-steps.ts` |
+| `TIPOS_DE_FASE` (TS) | "scrape", "enrich" |  | `supabase/functions/_shared/workflow-steps.ts` |
 | `ScrapeJobStatus` (TS) | pending \| running \| completed \| failed \| paused |  | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
 | `CriterioId` (TS) | sector \| location \| employees \| revenue \| online_presence |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | `NivelPresencaOnline` (TS) | strong \| medium \| any |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
+| `ALLOWED_TABLES` (TS) | "companies", "deals", "stakeholders" |  | `supabase/functions/public-api/index-constants.ts` |
+| `FormatoDoDestino` (TS) | slack \| teams \| discord \| google_chat \| generico |  | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -296,7 +314,8 @@ _nenhum item encontrado_
 | status | valor `expiring_soon` para `health_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/lusha-cookie-health/index.ts` |
 | status | valor `job_exports` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts` |
 | status | valor `storage` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts`<br>`escreve:supabase/functions/prune-job-exports/index.ts` |
-| status | valor `save` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/workflow-engine/index.ts` |
+| status | valor `save` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/workflow-engine/execucao.ts` |
+| coluna | coluna `hubspot_id` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `user_id` usada no código não existe no schema de `profiles` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
@@ -305,10 +324,6 @@ _nenhum item encontrado_
 | tabela | tabela `fantasma` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `fixture_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `ghost_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
-| tabela | tabela `mirror_carriers` usada no código não existe nas migrations/types do repo | `src/hooks/useEspelhoEntidades.ts` |
-| tabela | tabela `mirror_contacts` usada no código não existe nas migrations/types do repo | `src/hooks/useEspelhoEntidades.ts` |
-| tabela | tabela `mirror_origins` usada no código não existe nas migrations/types do repo | `src/hooks/useEspelhoEntidades.ts` |
-| tabela | tabela `mirror_suppliers` usada no código não existe nas migrations/types do repo | `src/hooks/useEspelhoEntidades.ts` |
 | tabela | tabela `payments` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `runtime_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
@@ -359,6 +374,11 @@ _nenhum item encontrado_
 | tenant | `cron_job_esperado` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `account_deletion_requests` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `org_function_rate_limits` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
+| tenant | `mirror_origins` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
+| tenant | `mirror_suppliers` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
+| tenant | `mirror_carriers` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
+| tenant | `mirror_contacts` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
+| tenant | `mirror_employees` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -391,6 +411,7 @@ _nenhum item encontrado_
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/prune-job-exports/index.ts` |
 | dinâmico | 5 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/public-api/index.ts` |
 | dinâmico | 5 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/rls-tests/index.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/sync-espelho/index.ts` |
 | segurança | função `prune_auth_rate_limits` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260513164237_24ec468e-ca67-40db-a840-89690b09ca42.sql` |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
@@ -405,13 +426,14 @@ _nenhum item encontrado_
 - `automation_execution_logs.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `automation_execution_logs.step_index` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `automation_execution_logs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `circuit_breaker_alert_history.state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `vault_cookie_snapshots.health_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `web_scrape_results.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_run_events.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `company_lifecycle_history.from_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `mirror_employees.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 119/136 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
+- 119/144 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

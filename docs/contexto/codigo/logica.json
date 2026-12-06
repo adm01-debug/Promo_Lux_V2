@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 62,
+ "total": 64,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 50,
+  "lib": 52,
   "python": 5
  },
  "arquivos": [
@@ -244,7 +244,7 @@
     "valid_previous_snapshot",
     "write"
    ],
-   "linhas": 1808,
+   "linhas": 1829,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -304,7 +304,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 51,
+   "usado_por": 52,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -394,10 +394,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "hooks"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 0,
    "orfao": false
   },
@@ -422,7 +420,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 127,
+   "usado_por": 128,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -450,7 +448,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 7761,
+   "linhas": 7839,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -491,7 +489,7 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 517,
+   "linhas": 520,
    "tabelas": [],
    "rpcs": [
     "lixeira_excluir_definitivo",
@@ -504,7 +502,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 64,
+   "usado_por": 66,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -871,10 +869,11 @@
    "arquivo": "src/lib/dsar.ts",
    "camada": "lib",
    "exports": [
-    "diasDeAtraso"
+    "diasDeAtraso",
+    "listaDeTexto"
    ],
    "export_default": null,
-   "linhas": 19,
+   "linhas": 35,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1046,6 +1045,31 @@
     "components/lux"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/geo.ts",
+   "camada": "lib",
+   "exports": [
+    "Ponto",
+    "dentroDoRaio",
+    "distanciaKm"
+   ],
+   "export_default": null,
+   "linhas": 36,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -1658,7 +1682,7 @@
     "RLS_REGISTRY_TABLES"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 101,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1869,6 +1893,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/tracingBrowser.ts",
+   "camada": "lib",
+   "exports": [
+    "InstrumentarOpcoes",
+    "TRACEPARENT_HEADER",
+    "ehChamadaDeEdgeFunction",
+    "instrumentarFetchComTraceparent",
+    "mesmaOrigem"
+   ],
+   "export_default": null,
+   "linhas": 110,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/utils.ts",
    "camada": "lib",
    "exports": [
@@ -1891,12 +1940,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 93,
+   "usado_por": 94,
    "usado_por_modulos": [
     "components/automation",
     "components/lux",
     "components/ui",
     "hooks",
+    "lib",
     "pages"
    ],
    "coberto_por_testes": 1,

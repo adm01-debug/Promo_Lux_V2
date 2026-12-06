@@ -7,7 +7,7 @@
    "src/pages (12)"
   ],
   "componentes": [
-   "src/components (245)",
+   "src/components (248)",
    "src/pages (12)",
    "src/contexts (3)"
   ],
@@ -17,14 +17,14 @@
    "src/components (1)"
   ],
   "servicos_logica": [
-   "src/lib (50)",
+   "src/lib (52)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (180)",
-   "e2e/ (20)",
-   "co-localizado (*.test) (18)"
+   "co-localizado (__tests__) (208)",
+   "co-localizado (*.test) (25)",
+   "e2e/ (20)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -34,20 +34,20 @@
    "scripts/inventario (4)"
   ],
   "docs": [
-   "docs (21)",
+   "docs (24)",
    "(raiz) (5)"
   ]
  },
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (76%)",
-  "edge_functions": "kebab-case (95%)",
-  "tabelas": "snake_case (91%)"
+  "servicos": "camelCase (77%)",
+  "edge_functions": "kebab-case (96%)",
+  "tabelas": "snake_case (92%)"
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (263)"
+  ".tsx (266)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(automacao): alerta de automacao concluida chegava a ninguem (#456)",
    "feat(ui): tela de fornecedores e transportadoras lê o espelho do Singu (#459)",
    "fix(ci): guard de drift entende o formato com crase do CLI v3 (#457)",
    "fix: lixeira vazando em leitores, atalhos no Mac e locking da empresa (#455)",
-   "fix(technographics): impede SSRF ao buscar o site da empresa (#452)",
-   "fix(mapa): escapa popup contra XSS e bloqueia javascript: em website (#451)"
+   "fix(technographics): impede SSRF ao buscar o site da empresa (#452)"
   ]
  },
  "pr_template": null,

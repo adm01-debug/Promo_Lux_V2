@@ -37,6 +37,7 @@
     "useAuditTrail",
     "useAuth",
     "useAutomationsMonitor",
+    "useBitrixPull",
     "useBottomNavSwipe",
     "useCallback",
     "useCan",
@@ -185,6 +186,7 @@
     "useAuditTrail",
     "useAuth",
     "useAutomationsMonitor",
+    "useBitrixPull",
     "useBottomNavSwipe",
     "useCan",
     "useChangelog",
@@ -311,6 +313,7 @@
     "cnpj_enrich_queue",
     "companies",
     "company_reviews",
+    "company_score_history",
     "dashboard_layouts",
     "db_health_snapshots",
     "deal_activities",
@@ -425,11 +428,13 @@
     "set_org_credit_budget",
     "set_pii_rule",
     "set_places_api_new_flag",
+    "sistema_saude_atual",
     "submit_survey_response",
     "touch_last_known_ip"
    ],
    "edges": [
     "ai-agent",
+    "bitrix-pull",
     "campaign-dispatch",
     "campaign-enqueue-recipients",
     "cnpj-enrich",
@@ -462,10 +467,10 @@
    ],
    "canais_realtime": [
     "job-details:${jobId}",
-    "lusha-dm-history-sync",
     "org:${activeOrgId}:automations",
     "org:${activeOrgId}:companies",
     "org:${activeOrgId}:scrape-jobs",
+    "private:${uid}:lusha-dm-history",
     "private:${user.id}:${activeOrgId}:dashboard",
     "private:${user.id}:gmaps-jobs",
     "private:${user.id}:notifications",
@@ -495,7 +500,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 300
+   "arquivos_puxados": 308
   },
   {
    "protegida": true,
@@ -691,7 +696,7 @@
     "main",
     "separator"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 32
   },
   {
    "protegida": false,
@@ -721,6 +726,7 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
+    "AdminRoute",
     "PageTransition"
    ],
    "pai": null,
@@ -760,6 +766,7 @@
     "useDeadLetter",
     "useDeadLetterQueue",
     "useDeleteProxy",
+    "useDescobrirPaginasWebScrape",
     "useDlqAlertHistory",
     "useDlqAlertSettings",
     "useDlqHealth",
@@ -857,6 +864,7 @@
     "useDbHealth",
     "useDeadLetterQueue",
     "useDeleteProxy",
+    "useDescobrirPaginasWebScrape",
     "useDlqAlertHistory",
     "useDlqAlertSettings",
     "useDlqHealth",
@@ -1721,7 +1729,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 63
+   "arquivos_puxados": 66
   },
   {
    "id": "dashboard",
@@ -1741,6 +1749,7 @@
     "useAuditTrail",
     "useAuth",
     "useAutomationsMonitor",
+    "useBitrixPull",
     "useCallback",
     "useCan",
     "useCnpjAutoEnrichSetting",
@@ -1876,6 +1885,7 @@
     "useAuditTrail",
     "useAuth",
     "useAutomationsMonitor",
+    "useBitrixPull",
     "useCan",
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
@@ -1989,6 +1999,7 @@
     "cnpj_enrich_queue",
     "companies",
     "company_reviews",
+    "company_score_history",
     "dashboard_layouts",
     "db_health_snapshots",
     "deal_activities",
@@ -2108,6 +2119,7 @@
    ],
    "edges": [
     "ai-agent",
+    "bitrix-pull",
     "campaign-dispatch",
     "campaign-enqueue-recipients",
     "cnpj-enrich",
@@ -2140,8 +2152,8 @@
    ],
    "canais_realtime": [
     "job-details:${jobId}",
-    "lusha-dm-history-sync",
     "org:${activeOrgId}:automations",
+    "private:${uid}:lusha-dm-history",
     "private:${user.id}:${activeOrgId}:dashboard",
     "private:${user.id}:gmaps-jobs",
     "private:${user.id}:scrape-results"
@@ -2164,7 +2176,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 261
+   "arquivos_puxados": 269
   },
   {
    "id": "deals",
@@ -2438,6 +2450,7 @@
     "useUpdateMemberRole"
    ],
    "tabelas": [
+    "company_score_history",
     "ipc_config",
     "organization_invites",
     "organization_members",
@@ -2647,6 +2660,7 @@
    "hooks": [
     "useActiveOrganization",
     "useAuth",
+    "useBitrixPull",
     "useCallback",
     "useCan",
     "useContext",
@@ -2681,6 +2695,7 @@
    "hooks_locais": [
     "useActiveOrganization",
     "useAuth",
+    "useBitrixPull",
     "useCan",
     "useCreateInvite",
     "useCreateOrganization",
@@ -2724,6 +2739,7 @@
     "set_org_credit_budget"
    ],
    "edges": [
+    "bitrix-pull",
     "email-verify",
     "lusha-cookie-health",
     "lusha-decision-makers",
@@ -2734,7 +2750,7 @@
     "oracle-search-decisors"
    ],
    "canais_realtime": [
-    "lusha-dm-history-sync"
+    "private:${uid}:lusha-dm-history"
    ],
    "flags": [
     "oracle_v2"
@@ -2748,7 +2764,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "id": "map",
@@ -2780,7 +2796,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 21
   },
   {
    "id": "monitoring",
@@ -3286,7 +3302,6 @@
     "touch_last_known_ip"
    ],
    "edges": [
-    "hubspot-sync",
     "rls-tests",
     "scim"
    ],
@@ -3298,7 +3313,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 57
   },
   {
    "id": "stakeholders",
@@ -3378,7 +3393,7 @@
     "CTO",
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 33
   },
   {
    "id": "suppressions",

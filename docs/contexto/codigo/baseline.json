@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "58281c1b05cb490856ab2cd1ee2ffc5ffa29ebdd",
+  "commit": "f15ccc01a9fb34c187659c569ce5a4cedd54a16d",
   "branch": "main",
-  "data_commit": "2026-12-06T17:49:05-03:00",
+  "data_commit": "2026-12-06T19:53:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f15ccc0",
+    "data": "2026-12-06",
+    "assunto": "fix(automacao): alerta de automacao concluida chegava a ninguem (#456)"
+   },
    {
     "sha": "58281c1",
     "data": "2026-12-06",
@@ -126,22 +131,17 @@
     "sha": "18eaddb",
     "data": "2026-12-04",
     "assunto": "feat(campanhas): destinatarios montados a partir dos contatos (botao Enviar agora deixa de ser vazio) (#433)"
-   },
-   {
-    "sha": "6d4d259",
-    "data": "2026-12-04",
-    "assunto": "fix(campanhas): substitui as variaveis de modelo na hora do envio (#432)"
    }
   ],
-  "arquivos_mudados_7d": 401,
+  "arquivos_mudados_7d": 550,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 556
+    "mudancas": 600
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 122
+    "mudancas": 151
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 59
+    "mudancas": 64
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,14 +169,18 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 21
+    "mudancas": 24
    },
    {
-    "pasta": "scripts/automation.config.json",
-    "mudancas": 17
+    "pasta": "supabase/functions/public-api",
+    "mudancas": 20
    },
    {
     "pasta": "supabase/config.toml",
+    "mudancas": 18
+   },
+   {
+    "pasta": "scripts/automation.config.json",
     "mudancas": 17
    },
    {
@@ -184,16 +188,12 @@
     "mudancas": 17
    },
    {
-    "pasta": "supabase/functions/public-api",
+    "pasta": "docs/GAPS-ENTERPRISE.md",
     "mudancas": 15
    },
    {
-    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "pasta": "supabase/functions/workflow-engine",
     "mudancas": 14
-   },
-   {
-    "pasta": "src/pages/Monitoring.tsx",
-    "mudancas": 13
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -210,23 +210,31 @@
     "mudancas": 26
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 18
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 17
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 17
-   },
-   {
     "arquivo": "docs/GAPS-ENTERPRISE.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "supabase/functions/public-api/index.ts",
+    "mudancas": 14
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 13
    },
    {
@@ -238,64 +246,56 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/public-api/index.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
-   },
-   {
     "arquivo": ".github/workflows/db-migrations.yml",
     "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/edge-functions-deploy.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/ESTADO_ATUAL.md",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/edge-functions-deploy.yml",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "vitest.config.ts",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 7
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/LGPD.md",
+    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -310,24 +310,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1434,
-  "arquivos_codigo": 852,
-  "linhas_codigo": 145896,
+  "arquivos_total": 1536,
+  "arquivos_codigo": 917,
+  "linhas_codigo": 155861,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 22,
-  "componentes": 263,
+  "componentes": 266,
   "hooks": 103,
-  "edge_functions": 65,
-  "tabelas": 128,
-  "migrations": 362,
-  "cron_jobs": 50,
-  "testes": 232,
+  "edge_functions": 71,
+  "tabelas": 136,
+  "migrations": 394,
+  "cron_jobs": 53,
+  "testes": 267,
   "workflows": 12,
   "scripts": 76,
-  "docs_md": 104
+  "docs_md": 108
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -352,7 +352,7 @@
   },
   "e2e/dlq-web-smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 80
+   "linhas": 92
   },
   "e2e/helpers": {
    "arquivos": 4,
@@ -556,39 +556,39 @@
   },
   "scripts/supabase_snapshot": {
    "arquivos": 2,
-   "linhas": 2686
+   "linhas": 2707
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 362
+   "linhas": 382
   },
   "src/__tests__": {
    "arquivos": 1,
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 329,
-   "linhas": 56855
+   "arquivos": 344,
+   "linhas": 58717
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 679
   },
   "src/hooks": {
-   "arquivos": 134,
-   "linhas": 15850
+   "arquivos": 135,
+   "linhas": 16049
   },
   "src/integrations": {
-   "arquivos": 17,
-   "linhas": 9764
+   "arquivos": 19,
+   "linhas": 9946
   },
   "src/lib": {
-   "arquivos": 77,
-   "linhas": 7695
+   "arquivos": 81,
+   "linhas": 8126
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 43
+   "linhas": 49
   },
   "src/pages": {
    "arquivos": 13,
@@ -603,8 +603,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 181,
-   "linhas": 32328
+   "arquivos": 224,
+   "linhas": 39560
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -622,11 +622,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 7761
+   "linhas": 7839
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 2328
+   "linhas": 2275
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -634,15 +634,15 @@
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-   "linhas": 1808
+   "linhas": 1829
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 1247
   },
   {
-   "arquivo": "supabase/functions/workflow-engine/index.ts",
-   "linhas": 1191
+   "arquivo": "supabase/functions/workflow-engine/execucao.ts",
+   "linhas": 1171
   },
   {
    "arquivo": "scripts/automation.mjs",
@@ -654,23 +654,31 @@
   },
   {
    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-   "linhas": 946
+   "linhas": 966
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
    "linhas": 937
   },
   {
+   "arquivo": "src/components/lux/lusha/OracleV2Panel.tsx",
+   "linhas": 910
+  },
+  {
    "arquivo": "scripts/maintenance/run.mjs",
    "linhas": 899
   },
   {
-   "arquivo": "src/components/lux/lusha/OracleV2Panel.tsx",
-   "linhas": 873
-  },
-  {
    "arquivo": "supabase/functions/lusha-decision-makers/index.ts",
    "linhas": 828
+  },
+  {
+   "arquivo": "supabase/functions/workflow-engine/index.ts",
+   "linhas": 780
+  },
+  {
+   "arquivo": "supabase/functions/public-api/index.ts",
+   "linhas": 768
   },
   {
    "arquivo": "src/pages/Monitoring.tsx",
@@ -681,16 +689,16 @@
    "linhas": 735
   },
   {
-   "arquivo": "supabase/functions/public-api/index.ts",
-   "linhas": 694
-  },
-  {
    "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
    "linhas": 685
   },
   {
    "arquivo": "scripts/ci/lint-ratchet.mjs",
    "linhas": 651
+  },
+  {
+   "arquivo": "src/components/lux/CompaniesView.tsx",
+   "linhas": 613
   },
   {
    "arquivo": "supabase/functions/lusha-search/index.ts",
@@ -705,29 +713,21 @@
    "linhas": 604
   },
   {
-   "arquivo": "src/components/lux/CompaniesView.tsx",
-   "linhas": 598
-  },
-  {
-   "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-   "linhas": 585
+   "arquivo": "supabase/functions/email-verify/index.ts",
+   "linhas": 593
   },
   {
    "arquivo": "supabase/functions/_shared/hiker-client.ts",
    "linhas": 570
-  },
-  {
-   "arquivo": "src/components/lux/ScrapeResultsView.tsx",
-   "linhas": 547
   }
  ],
  "qualidade": {
-  "any": 23,
-  "console_log": 100,
+  "any": 24,
+  "console_log": 101,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 7,
-  "arquivos_acima_500_linhas": 35
+  "arquivos_acima_500_linhas": 40
  },
  "todos": [
   {
@@ -790,26 +790,26 @@
   ],
   "edges_chamadas_sem_pasta": [],
   "tabelas_sem_rls": [],
-  "tabelas_usadas_sem_definicao": [
-   "mirror_carriers",
-   "mirror_contacts",
-   "mirror_origins",
-   "mirror_suppliers"
-  ],
+  "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [
    "api_keys",
    "audit_logs",
    "circuit_breakers",
+   "data_subject_requests",
+   "deals",
    "email_accounts",
    "feature_flags",
    "idempotency_keys",
+   "lusha_contacts",
    "qa_test_runs",
    "reaper_alert_history",
    "sales_goals",
    "satisfaction_responses",
    "webhooks"
   ],
-  "rpcs_sem_definicao": [],
+  "rpcs_sem_definicao": [
+   "export_subject_data"
+  ],
   "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [
    "Toaster"

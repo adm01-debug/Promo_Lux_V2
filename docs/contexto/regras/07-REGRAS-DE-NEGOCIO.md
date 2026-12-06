@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `58281c1b05` · branch `main` · 2026-12-06 20:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f15ccc01a9` · branch `main` · 2026-12-06 23:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -192,7 +192,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lusha_credit_usage_log` | service_role_full_credit_usage | ALL | service_role | permissive | `true` | `true` |
 | `oracle_rate_limits` | org_members_view_rate_limits | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `oracle_rate_limits` | service_role_full_rate_limits | ALL | service_role | permissive | `true` | `true` |
-| `circuit_breaker_snapshots` | Snapshots visíveis a autenticados | SELECT | authenticated | permissive | `true` |  |
 | `circuit_breaker_snapshots` | Service role gerencia snapshots | ALL | service_role | permissive | `true` | `true` |
 | `circuit_breaker_alert_settings` | Admins leem settings | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `circuit_breaker_alert_settings` | Admins alteram settings | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
@@ -223,7 +222,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `instagram_scrape_queue` | org members delete ig queue | DELETE | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
 | `instagram_scrape_results` | org members read ig results | SELECT | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
 | `instagram_scrape_dead_letter` | org members read ig dlq | SELECT | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
-| `qa_test_runs` | qa_runs_read_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `qa_test_runs` | qa_runs_service_role_all | ALL | service_role | permissive | `true` | `true` |
 | `qa_reaper_runs` | authenticated can read reaper runs | SELECT | authenticated | permissive | `true` |  |
 | `qa_reaper_runs` | service_role manages reaper runs | ALL | service_role | permissive | `true` | `true` |
@@ -236,7 +234,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `sla_alert_settings` | sla_alert_settings_admin_insert | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
 | `sla_alert_settings` | sla_alert_settings_admin_update | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
 | `sla_alert_history` | sla_alert_history_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
-| `sla_snapshots` | sla_snapshots_auth_select | SELECT | authenticated | permissive | `true` |  |
 | `cnpj_enrich_queue` | cnpj_queue_read_own | SELECT | authenticated | permissive | `requested_by = auth.uid()` |  |
 | `cnpj_enrich_queue` | cnpj_queue_insert_own | INSERT | authenticated | permissive |  | `requested_by = auth.uid()` |
 | `queue_sla_defaults` | queue_sla_defaults_select | SELECT | authenticated | permissive | `true` |  |
@@ -311,7 +308,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pii_redaction_rules` | pii_rules_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
 | `pii_redaction_rules` | pii_rules_write_admin | ALL | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `next_best_actions` | Members view next_best_actions | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| … +54 linhas — lista completa em `context.json` | | | | | | |
+| `next_best_actions` | Members upsert next_best_actions | INSERT | authenticated | permissive |  | `public.is_org_member(organization_id, auth.uid())` |
+| `next_best_actions` | Members update next_best_actions | UPDATE | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` | `public.is_org_member(organization_id, auth.uid())` |
+| `next_best_actions` | Admins delete next_best_actions | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
+| … +63 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -329,6 +329,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `companies` | `user_id` | default auth.uid(); FK → users.id ON DELETE CASCADE |
 | `companies` | `organization_id` | default public.default_org_for_current_user() |
 | `companies` | `version` | default 1 |
+| `companies` | `(tabela)` | constraint companies_lifecycle_stage_check CHECK (lifecycle_stage IN ('lead','mql','sql','oportunidade','cliente','churn')) |
 | `scrape_jobs` | `id` | PK; default gen_random_uuid() |
 | `scrape_jobs` | `name` | obrigatório |
 | `scrape_jobs` | `status` | default 'pending'::public.scrape_job_status |
@@ -616,33 +617,15 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `email_sync_log` | `reconnect_required` | default false |
 | `email_sync_log` | `created_at` | default now() |
 | `oauth_sandbox_snapshots` | `id` | PK; default gen_random_uuid() |
-| `oauth_sandbox_snapshots` | `organization_id` | default public.default_org_for_current_user() |
-| … +901 linhas — lista completa em `context.json` | | |
+| … +971 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
 | Trigger | Quando | Tabela | Executa | Condição |
 |---|---|---|---|---|
-| update_companies_updated_at | BEFORE UPDATE | `companies` | `update_updated_at_column` |  |
-| update_scrape_jobs_updated_at | BEFORE UPDATE | `scrape_jobs` | `update_updated_at_column` |  |
-| update_ipc_config_updated_at | BEFORE UPDATE | `ipc_config` | `update_updated_at_column` |  |
-| update_workflows_updated_at | BEFORE UPDATE | `workflows` | `update_updated_at_column` |  |
-| update_stakeholders_updated_at | BEFORE UPDATE | `stakeholders` | `update_updated_at_column` |  |
 | on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
-| update_profiles_updated_at | BEFORE UPDATE | `profiles` | `update_updated_at_column` |  |
-| trg_notify_enrichment | AFTER UPDATE | `companies` | `notify_on_enrichment` |  |
 | trg_notify_workflow_complete | AFTER UPDATE | `workflow_runs` | `notify_on_workflow_complete` |  |
 | trg_validate_ipc_score | BEFORE INSERT OR UPDATE | `companies` | `validate_ipc_score` |  |
-| trg_prevent_user_id_change_companies | BEFORE UPDATE | `companies` | `prevent_user_id_change` |  |
-| trg_prevent_user_id_change_stakeholders | BEFORE UPDATE | `stakeholders` | `prevent_user_id_change` |  |
-| trg_prevent_user_id_change_scrape_results | BEFORE UPDATE | `scrape_results` | `prevent_user_id_change` |  |
-| trg_prevent_user_id_change_scrape_jobs | BEFORE UPDATE | `scrape_jobs` | `prevent_user_id_change` |  |
-| trg_prevent_user_id_change_campaigns | BEFORE UPDATE | `campaigns` | `prevent_user_id_change` |  |
-| trg_prevent_user_id_change_workflows | BEFORE UPDATE | `workflows` | `prevent_user_id_change` |  |
-| trg_prevent_user_id_change_workflow_runs | BEFORE UPDATE | `workflow_runs` | `prevent_user_id_change` |  |
-| trg_prevent_user_id_change_intent_signals | BEFORE UPDATE | `intent_signals` | `prevent_user_id_change` |  |
-| trg_prevent_user_id_change_ipc_config | BEFORE UPDATE | `ipc_config` | `prevent_user_id_change` |  |
-| trg_prevent_user_id_change_notifications | BEFORE UPDATE | `notifications` | `prevent_user_id_change` |  |
 | trg_prevent_user_id_change_agent_chat | BEFORE UPDATE | `agent_chat_messages` | `prevent_user_id_change` |  |
 | prevent_user_id_change_companies | BEFORE UPDATE | `companies` | `prevent_user_id_change` |  |
 | prevent_user_id_change_campaigns | BEFORE UPDATE | `campaigns` | `prevent_user_id_change` |  |
@@ -653,7 +636,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | prevent_user_id_change_notifications | BEFORE UPDATE | `notifications` | `prevent_user_id_change` |  |
 | prevent_user_id_change_ipc_config | BEFORE UPDATE | `ipc_config` | `prevent_user_id_change` |  |
 | prevent_user_id_change_intent_signals | BEFORE UPDATE | `intent_signals` | `prevent_user_id_change` |  |
-| prevent_user_id_change_stakeholders | BEFORE UPDATE | `stakeholders` | `prevent_user_id_change` |  |
 | trg_companies_updated_at | BEFORE UPDATE | `companies` | `update_updated_at_column` |  |
 | trg_campaigns_updated_at | BEFORE UPDATE | `campaigns` | `update_updated_at_column` |  |
 | trg_workflows_updated_at | BEFORE UPDATE | `workflows` | `update_updated_at_column` |  |
@@ -661,15 +643,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_ipc_config_updated_at | BEFORE UPDATE | `ipc_config` | `update_updated_at_column` |  |
 | trg_profiles_updated_at | BEFORE UPDATE | `profiles` | `update_updated_at_column` |  |
 | trg_stakeholders_updated_at | BEFORE UPDATE | `stakeholders` | `update_updated_at_column` |  |
-| trg_companies_validate_ipc | BEFORE INSERT OR UPDATE | `companies` | `validate_ipc_score` |  |
-| trg_companies_prevent_uid_change | BEFORE UPDATE | `companies` | `prevent_user_id_change` |  |
-| trg_campaigns_prevent_uid_change | BEFORE UPDATE | `campaigns` | `prevent_user_id_change` |  |
-| trg_workflows_prevent_uid_change | BEFORE UPDATE | `workflows` | `prevent_user_id_change` |  |
-| trg_scrape_jobs_prevent_uid_change | BEFORE UPDATE | `scrape_jobs` | `prevent_user_id_change` |  |
-| trg_notifications_prevent_uid_change | BEFORE UPDATE | `notifications` | `prevent_user_id_change` |  |
-| trg_stakeholders_prevent_uid_change | BEFORE UPDATE | `stakeholders` | `prevent_user_id_change` |  |
 | trg_companies_enrichment_notify | AFTER UPDATE | `companies` | `notify_on_enrichment` |  |
-| trg_workflow_runs_notify | AFTER UPDATE | `workflow_runs` | `notify_on_workflow_complete` |  |
 | on_organization_created | AFTER INSERT | `organizations` | `handle_new_organization` |  |
 | update_organizations_updated_at | BEFORE UPDATE | `organizations` | `update_updated_at_column` |  |
 | audit_companies | AFTER INSERT OR UPDATE OR DELETE | `companies` | `log_audit_event` |  |
@@ -696,8 +670,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | increment_deals_version | BEFORE UPDATE | `deals` | `increment_version` |  |
 | update_feature_flags_updated_at | BEFORE UPDATE | `feature_flags` | `update_updated_at_column` |  |
 | tr_update_auth_rate_limits_updated_at | BEFORE UPDATE | `auth_rate_limits` | `update_updated_at_column` |  |
-| tr_companies_version | BEFORE UPDATE | `companies` | `increment_version` |  |
-| tr_deals_version | BEFORE UPDATE | `deals` | `increment_version` |  |
 | update_email_suppressions_updated_at | BEFORE UPDATE | `email_suppressions` | `update_updated_at_column` |  |
 | normalize_email_suppressions | BEFORE INSERT OR UPDATE | `email_suppressions` | `normalize_suppression_email` |  |
 | sync_suppression_on_recipient_status | AFTER UPDATE OF STATUS | `campaign_recipients` | `sync_suppression_from_recipient` |  |
@@ -741,7 +713,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_workflow_run_events_no_update | BEFORE UPDATE | `workflow_run_events` | `prevent_workflow_run_events_update` |  |
 | trg_lc_updated_at | BEFORE UPDATE | `lusha_contacts` | `update_updated_at_column` |  |
 | trg_lss_updated_at | BEFORE UPDATE | `lusha_search_sessions` | `update_updated_at_column` |  |
-| update_auth_rate_limits_updated_at | BEFORE UPDATE | `auth_rate_limits` | `update_updated_at_column` |  |
 | trg_audit_api_keys | AFTER INSERT OR UPDATE OR DELETE | `api_keys` | `log_audit_event_safe` |  |
 | trg_audit_role_permissions | AFTER INSERT OR UPDATE OR DELETE | `role_permissions` | `log_audit_event_safe` |  |
 | trg_audit_stakeholders | AFTER INSERT OR UPDATE OR DELETE | `stakeholders` | `log_audit_event_safe` |  |
@@ -751,7 +722,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_deals_set_closed_at | BEFORE UPDATE OF STAGE_ID | `deals` | `set_deal_closed_at` |  |
 | trg_deals_set_closed_at_insert | BEFORE INSERT | `deals` | `set_deal_closed_at_insert` |  |
 | trg_deals_a_valida_transicao_etapa | BEFORE UPDATE OF STAGE_ID | `deals` | `validate_deal_stage_transition` |  |
-| trg_deals_b_exige_motivo_perda | BEFORE UPDATE OF STAGE_ID | `deals` | `require_lost_reason_on_loss` |  |
 | trg_deals_b_exige_motivo_perda_insert | BEFORE INSERT | `deals` | `require_lost_reason_on_loss` |  |
 | trg_audit_user_roles | AFTER INSERT OR UPDATE OR DELETE | `user_roles` | `log_audit_event_safe` |  |
 | trg_audit_ip_allowlist | AFTER INSERT OR UPDATE OR DELETE | `ip_allowlist` | `log_audit_event_safe` |  |
@@ -771,8 +741,17 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_org_function_rate_limits_updated_at | BEFORE UPDATE | `org_function_rate_limits` | `update_updated_at_column` |  |
 | trg_wh_scrape_jobs | AFTER UPDATE OF STATUS | `scrape_jobs` | `trg_scrape_job_webhook` |  |
 | trg_wh_workflow_runs | AFTER UPDATE OF STATUS | `workflow_runs` | `trg_workflow_run_webhook` |  |
+| trg_campaigns_status_transicao | BEFORE UPDATE OF STATUS | `campaigns` | `campaigns_status_transicao_valida` |  |
 | trg_audit_lusha_contacts | AFTER INSERT OR UPDATE OR DELETE | `lusha_contacts` | `auditar_contato_lusha` |  |
 | trg_lc_calcula_taxa | AFTER INSERT OR UPDATE OF ENRICHMENT_STATUS OR DELETE | `lusha_contacts` | `atualiza_taxa_da_sessao_do_contato` |  |
+| trg_companies_ciclo_de_vida_default | BEFORE INSERT | `companies` | `trg_companies_ciclo_de_vida` |  |
+| trg_companies_score_ciclo_de_vida | AFTER UPDATE OF IPC_SCORE | `companies` | `trg_companies_score_ciclo_de_vida` | `OLD.ipc_score IS DISTINCT FROM NEW.ipc_score` |
+| trg_companies_reuniao_campanha | AFTER UPDATE OF LIFECYCLE_STAGE | `companies` | `trg_reuniao_campanha` |  |
+| trg_mirror_origins_updated_at | BEFORE UPDATE | `mirror_origins` | `tg_mirror_set_updated_at` |  |
+| trg_mirror_suppliers_updated_at | BEFORE UPDATE | `mirror_suppliers` | `tg_mirror_set_updated_at` |  |
+| trg_mirror_carriers_updated_at | BEFORE UPDATE | `mirror_carriers` | `tg_mirror_set_updated_at` |  |
+| trg_mirror_contacts_updated_at | BEFORE UPDATE | `mirror_contacts` | `tg_mirror_set_updated_at` |  |
+| trg_mirror_employees_updated_at | BEFORE UPDATE | `mirror_employees` | `tg_mirror_set_updated_at` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -785,8 +764,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `accept_org_invite` | Convite revogado | `supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql` |
 | `accept_org_invite` | Convite já utilizado | `supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql` |
 | `accept_org_invite` | Convite expirado | `supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql` |
-| `pg_catalog_rls_tables` | Acesso negado: requer papel de administrador | `supabase/migrations/20260712112941_b8b623ce-a575-4757-98d5-1422d1ac9c66.sql` |
-| `pg_columns_for_insert` | Acesso negado: requer papel de administrador | `supabase/migrations/20260712112941_b8b623ce-a575-4757-98d5-1422d1ac9c66.sql` |
 | `enqueue_scrape_task` | Não autenticado | `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql` |
 | `enqueue_scrape_task` | Acesso negado à organização | `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql` |
 | `complete_scrape_task` | Somente o worker do sistema pode concluir tarefas | `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql` |
@@ -794,7 +771,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `replay_dead_letter` | Item não encontrado | `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql` |
 | `replay_dead_letter` | Acesso negado à organização | `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql` |
 | `replay_dead_letter` | Item já reprocessado | `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql` |
-| `evaluate_partition_policies` | Acesso negado: requer papel de administrador | `supabase/migrations/20260712184705_499e82f4-33c4-443a-82b6-21735caafc4b.sql` |
 | `log_automation_event` | organization_id é obrigatório | `supabase/migrations/20260712185444_c1c9c166-656a-49ca-8a1d-67dee4fddea0.sql` |
 | `log_automation_event` | Acesso negado à organização | `supabase/migrations/20260712185444_c1c9c166-656a-49ca-8a1d-67dee4fddea0.sql` |
 | `defer_scrape_task` | Somente o worker do sistema pode adiar tarefas | `supabase/migrations/20260712192136_d1537905-fe42-44d1-895b-0575288af134.sql` |
@@ -804,7 +780,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `reset_circuit_breaker` | Acesso negado: requer papel de administrador | `supabase/migrations/20260712193650_6a6d3b0a-39c4-4681-8273-82b2c2880329.sql` |
 | `reset_circuit_breaker` | service_name é obrigatório | `supabase/migrations/20260712193650_6a6d3b0a-39c4-4681-8273-82b2c2880329.sql` |
 | `reset_circuit_breaker` | Circuit breaker não encontrado: % | `supabase/migrations/20260712193650_6a6d3b0a-39c4-4681-8273-82b2c2880329.sql` |
-| `purge_dead_letter` | Acesso negado: requer papel de administrador | `supabase/migrations/20260712194532_9abe125d-6680-4fc4-a970-6b38016ca698.sql` |
 | `prune_dlq_health_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20260712195304_af0be010-9de3-4b89-a80b-ca8cd03fb754.sql` |
 | `validate_dlq_alert_settings` | pending_critical deve ser >= 1 | `supabase/migrations/20260712195625_958a9a6c-29bf-4cb9-9188-cb2258d8656c.sql` |
 | `validate_dlq_alert_settings` | consecutive deve estar entre 1 e 24 | `supabase/migrations/20260712195625_958a9a6c-29bf-4cb9-9188-cb2258d8656c.sql` |
@@ -826,7 +801,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `fail_web_scrape_task` | Somente o worker do sistema pode falhar tarefas | `supabase/migrations/20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql` |
 | `fail_web_scrape_task` | Tarefa não encontrada | `supabase/migrations/20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql` |
 | `defer_web_scrape_task` | Somente o worker do sistema pode adiar tarefas | `supabase/migrations/20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql` |
-| `pg_net_health` | Acesso negado: requer service_role ou admin | `supabase/migrations/20260722115903_e036397e-e483-46f6-8d8d-00fc632767e0.sql` |
 | `prune_pg_net_health_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20260722123959_e7c39e43-b1a2-4861-a445-6343f477981a.sql` |
 | `fail_scrape_task` | Somente o worker do sistema pode falhar tarefas | `supabase/migrations/20260723134607_c87d89db-1d71-4e34-a4a1-e25d9aab0e75.sql` |
 | `fail_scrape_task` | Tarefa não encontrada | `supabase/migrations/20260723134607_c87d89db-1d71-4e34-a4a1-e25d9aab0e75.sql` |
@@ -841,7 +815,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `check_api_key_rate_limit` | api_key_id é obrigatório | `supabase/migrations/20261121120000_api_key_rate_limit.sql` |
 | `refresh_lead_score` | stakeholder % nao encontrado | `supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql` |
 | `refresh_deal_prediction` | deal % nao encontrado | `supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql` |
-| `refresh_org_scores` | apenas admin da organizacao pode recalcular scores | `supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql` |
 | `prune_cron_job_run_details` | Acesso negado: requer papel de administrador | `supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql` |
 | `prune_cron_job_run_details` | retencao invalida: % (minimo 1 dia) | `supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql` |
 | `prune_cron_job_run_details` | lote invalido: % (entre 1 e 200000) | `supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql` |
@@ -853,16 +826,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `mark_email_template_used` | template inexistente ou sem permissao | `supabase/migrations/20261122200000_email_templates.sql` |
 | `duplicate_email_template` | template inexistente | `supabase/migrations/20261122200000_email_templates.sql` |
 | `duplicate_email_template` | sem permissao na organizacao | `supabase/migrations/20261122200000_email_templates.sql` |
-| `export_subject_data` | nao autenticado | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
-| `export_subject_data` | apenas admin da organizacao pode exportar dados de titular | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
-| `export_subject_data` | email do titular invalido | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
-| `create_dsar_request` | nao autenticado | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
-| `create_dsar_request` | apenas admin da organizacao pode registrar pedido de titular | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
 | `list_dsar_requests` | nao autenticado | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
 | `list_dsar_requests` | apenas admin da organizacao pode listar pedidos de titular | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
-| `fulfill_dsar_request` | nao autenticado | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
-| `fulfill_dsar_request` | apenas admin da organizacao pode atender pedido de titular | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
-| `fulfill_dsar_request` | pedido nao encontrado nesta organizacao | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
 | `dsar_sla_alerts` | nao autenticado | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
 | `dsar_sla_alerts` | apenas admin da organizacao pode consultar SLA de pedidos | `supabase/migrations/20261122250000_dsar_lgpd.sql` |
 | `pii_scan` | nao autenticado | `supabase/migrations/20261122260000_dlp_pii_masking.sql` |
@@ -916,9 +881,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `audit_log_facets` | apenas admin da organizacao pode listar facets | `supabase/migrations/20261126230000_auditoria_leitores_actor_id_e_trilha.sql` |
 | `read_audit_logs_safe` | nao autenticado | `supabase/migrations/20261126230000_auditoria_leitores_actor_id_e_trilha.sql` |
 | `read_audit_logs_safe` | apenas admin da organizacao pode ler audit log mascarado | `supabase/migrations/20261126230000_auditoria_leitores_actor_id_e_trilha.sql` |
-| `erase_subject_data` | nao autenticado | `supabase/migrations/20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql` |
-| `erase_subject_data` | apenas admin da organizacao pode apagar dados de titular | `supabase/migrations/20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql` |
-| `erase_subject_data` | email do titular invalido | `supabase/migrations/20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql` |
 | `get_hubspot_api_key` | Nao autenticado | `supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql` |
 | `get_hubspot_api_key` | Somente administradores da organizacao leem a chave do HubSpot | `supabase/migrations/20261126250000_chave_hubspot_sem_exposicao_anon.sql` |
 | `validate_deal_stage_transition` | negocio fechado (%) nao volta para etapa aberta (%) | `supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql` |
@@ -993,6 +955,20 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `read_client_error_summary` | sem sessao | `supabase/migrations/20261205170000_leitor_erros_cliente.sql` |
 | `read_client_error_summary` | apenas admin da organizacao pode ler os erros do cliente | `supabase/migrations/20261205170000_leitor_erros_cliente.sql` |
 | `my_deletion_dsar_status` | sem sessao | `supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql` |
+| `campaigns_status_transicao_valida` | transicao_invalida: campanha em % nao pode ir para %. Para disparar de novo, duplique a campanha. | `supabase/migrations/20261205180500_campaigns_transicao_status.sql` |
+| `export_subject_data` | nao autenticado | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `export_subject_data` | apenas admin da organizacao pode exportar dados de titular | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `export_subject_data` | email do titular invalido | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `erase_subject_data` | nao autenticado | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `erase_subject_data` | apenas admin da organizacao pode apagar dados de titular | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `erase_subject_data` | email do titular invalido | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `fulfill_dsar_request` | nao autenticado | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `fulfill_dsar_request` | apenas admin da organizacao pode atender pedido de titular | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `fulfill_dsar_request` | pedido nao encontrado nesta organizacao | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `create_dsar_request` | nao autenticado | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `create_dsar_request` | apenas admin da organizacao pode registrar pedido de titular | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `sistema_saude_atual` | Acesso negado | `supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql` |
+| `sistema_saude_atual` | Acesso negado | `supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1000,6 +976,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
 |---|---|---|---|
+| `companies` | `lifecycle_stage` | `churn`, `cliente`, `lead`, `mql`, `oportunidade`, `sql` |  |
 | `companies` | `business_status` | **livre (sem enum/CHECK)** |  |
 | `scrape_jobs` | `status` | `pending`, `running`, `working`, `completed`, `failed`, `cancelled` | `pending` |
 | `workflows` | `status` | `draft`, `active`, `paused`, `completed`, `failed`, `running`, `archived` | `draft` |
@@ -1025,9 +1002,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `automation_execution_logs` | `http_status` | **livre (sem enum/CHECK)** |  |
 | `lusha_dm_search_history` | `status` | `cancelled`, `done`, `failed`, `processing`, `queued` |  |
 | `lusha_contacts` | `enrichment_status` | `bitrix_duplicate`, `empty`, `enriched`, `enriching`, `error`, `error_auth`, `error_rate_limit`, `not_found`, `pending`, `pending_enrichment`, `pushing_bitrix`, `sent_to_bitrix` | `pending` |
+| `lusha_contacts` | `email_validation_status` | `inexistente`, `invalido`, `valido` |  |
 | `lusha_search_sessions` | `status` | `cancelled`, `completed`, `error`, `running` | `running` |
 | `circuit_breaker_snapshots` | `state` | `closed`, `half-open`, `open` |  |
-| `circuit_breaker_alert_history` | `state` | **livre (sem enum/CHECK)** |  |
+| `circuit_breaker_alert_history` | `state` | `closed`, `half-open`, `open` |  |
 | `vault_cookie_snapshots` | `health_status` | **livre (sem enum/CHECK)** |  |
 | `web_scrape_queue` | `status` | `queued`, `processing`, `succeeded`, `failed`, `dead` | `queued` |
 | `web_scrape_results` | `http_status` | **livre (sem enum/CHECK)** |  |
@@ -1041,6 +1019,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `data_subject_requests` | `status` | `completed`, `pending`, `processing`, `rejected` | `pending` |
 | `workflow_run_events` | `step_name` | **livre (sem enum/CHECK)** |  |
 | `account_deletion_requests` | `status` | `cancelled`, `completed`, `pending` | `pending` |
+| `company_lifecycle_history` | `from_stage` | **livre (sem enum/CHECK)** |  |
+| `company_lifecycle_history` | `to_stage` | `churn`, `cliente`, `lead`, `mql`, `oportunidade`, `sql` |  |
+| `mirror_origins` | `last_status` | `falha`, `ok`, `parcial` |  |
+| `mirror_employees` | `status` | **livre (sem enum/CHECK)** |  |
 | `v_lux_enrichment_health` | `cnt_other_status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1063,7 +1045,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `SUBSCRIBED` | compara | `src/components/lux/LushaIntelligenceView.tsx` |
 | `status` | `SUCCEEDED` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
 | `status` | `accepting` | compara | `src/pages/AcceptInvite.tsx` |
-| `status` | `active` | compara, escreve, filtra | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>… +3 |
+| `status` | `active` | compara, escreve, filtra | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>… +4 |
 | `status` | `all` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`supabase/functions/export-scrape-job/index.ts` |
 | `status` | `already_completed` | compara | `src/hooks/useDsar.ts` |
 | `status` | `bitrix_duplicate` | compara, escreve | `supabase/functions/oracle-push-bitrix/index.ts` |
@@ -1071,7 +1053,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `bounced` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | `status` | `cancelled` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/settings/AccountDeletionPanel.tsx` |
 | `status` | `circuit_open` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
-| `status` | `completed` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>… +18 |
+| `status` | `completed` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>… +19 |
 | `status` | `connected` | escreve | `src/components/lux/SettingsView.tsx` |
 | `status` | `crit` | compara | `src/components/lux/monitoring/SlaCompliancePanel.tsx` |
 | `status` | `dead` | compara, escreve | `src/components/lux/monitoring/InstagramEnqueuePanel.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>`supabase/functions/instagram-worker/index.ts`<br>`supabase/functions/retry-policy-tuner/index.ts` |
@@ -1088,20 +1070,20 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `error_rate_limit` | compara | `supabase/functions/oracle-enrich-contact/index.ts` |
 | `status` | `expired` | compara, escreve | `src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/lusha-cookie-health/index.ts`<br>`supabase/functions/prune-job-exports/index.ts` |
 | `status` | `expiring_soon` | compara | `src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
-| `status` | `failed` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>… +17 |
+| `status` | `failed` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>… +19 |
 | `status` | `fulfilled` | compara | `src/components/lux/StakeholderFinderView.tsx`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
-| `status` | `healthy` | compara, escreve | `src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/_shared/places-fallback.ts`<br>`supabase/functions/health/index.ts`<br>`supabase/functions/lusha-cookie-health/index.ts` |
+| `status` | `healthy` | compara, escreve | `src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/_shared/places-fallback.ts`<br>`supabase/functions/health/index.ts`<br>`supabase/functions/lusha-cookie-health/index.ts` |
 | `status` | `hit` | compara, escreve | `supabase/functions/_shared/apollo-cache.ts` |
 | `status` | `investigating` | escreve | `src/components/lux/monitoring/IncidentsPanel.tsx`<br>`src/hooks/useStatusPage.ts` |
 | `status` | `loading` | compara | `src/components/lux/LuxImage.tsx` |
 | `status` | `masked` | compara, escreve | `supabase/functions/_shared/lusha-client.ts` |
 | `status` | `not_found` | compara, escreve | `src/hooks/useCnpjEnrich.ts`<br>`src/lib/enrichFailureMessages.ts`<br>`supabase/functions/cnpj-enrich-worker/index.ts`<br>`supabase/functions/cnpj-enrich/index.ts`<br>`supabase/functions/cnpj-settings-status/index.ts`<br>… +1 |
-| `status` | `ok` | compara, escreve | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/monitoring/ScrapeQueuePanel.tsx`<br>`src/components/lux/monitoring/SlaCompliancePanel.tsx`<br>`src/pages/AcceptInvite.tsx`<br>`supabase/functions/health/index.ts` |
+| `status` | `ok` | compara, escreve | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/monitoring/ScrapeQueuePanel.tsx`<br>`src/components/lux/monitoring/SlaCompliancePanel.tsx`<br>`src/pages/AcceptInvite.tsx`<br>`supabase/functions/health/index.ts`<br>… +1 |
 | `status` | `paused` | compara, escreve | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/campaigns/CampaignRecipientsDrawer.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/monitoring/JobDetailsSheet.tsx`<br>… +12 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/campaigns/CampaignRecipientsDrawer.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/monitoring/JobDetailsSheet.tsx`<br>… +15 |
 | `status` | `processed` | compara | `supabase/functions/export-scrape-job/index.ts` |
 | `status` | `processing` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts` |
-| `status` | `queued` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts`<br>`src/hooks/useScrapeQueue.ts`<br>… +6 |
+| `status` | `queued` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts`<br>`src/hooks/useScrapeQueue.ts`<br>… +7 |
 | `status` | `refresh_failed` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`supabase/functions/email-poll-replies/index.ts` |
 | `status` | `rejected` | compara | `supabase/functions/scrape-queue-worker/index.ts` |
 | `status` | `replied` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
@@ -1112,7 +1094,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `sending` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `sent` | compara, escreve | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/hooks/useScheduledReports.ts`<br>`supabase/functions/send-scheduled-reports/index.ts` |
 | `status` | `sent_to_bitrix` | compara, escreve | `src/hooks/useOracleV2.ts`<br>`supabase/functions/oracle-push-bitrix/index.ts` |
-| `status` | `skipped` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`src/hooks/useScheduledReports.ts`<br>`supabase/functions/email-poll-replies/index.ts`<br>`supabase/functions/oracle-enrich-contact/index.ts`<br>`supabase/functions/oracle-push-bitrix/index.ts`<br>… +3 |
+| `status` | `skipped` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`src/hooks/useScheduledReports.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-poll-replies/index.ts`<br>`supabase/functions/email-unsubscribe/index.ts`<br>… +5 |
 | `status` | `started` | compara | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
 | `status` | `string` | compara | `src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
 | `status` | `succeeded` | compara, escreve, filtra | `src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>`src/components/lux/monitoring/MultiQueueResilienceCard.tsx`<br>`src/components/lux/monitoring/SystemRecoveryPanel.tsx`<br>… +2 |
@@ -1140,56 +1122,62 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `Video` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
 | `type` | `action` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts` |
-| `type` | `automation` | escreve | `supabase/functions/workflow-engine/index.ts` |
+| `type` | `apiKey` | escreve | `supabase/functions/public-api/openapi.ts` |
+| `type` | `array` | escreve | `supabase/functions/public-api/openapi.ts` |
+| `type` | `automation` | escreve | `supabase/functions/workflow-engine/execucao.ts`<br>`supabase/functions/workflow-engine/index.ts` |
 | `type` | `awards` | escreve | `src/components/lux/lusha/DecisionMakersGrid.tsx` |
-| `type` | `certifications` | escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/DecisionMakersGrid.test-d.ts`<br>`src/components/lux/lusha/DecisionMakersGrid.tsx` |
+| `type` | `certifications` | escreve | `src/components/lux/lusha/DecisionMakersGrid.test-d.ts`<br>`src/components/lux/lusha/DecisionMakersGrid.tsx` |
 | `type` | `column` | escreve | `src/components/lux/deals/DealColumn.tsx` |
-| `type` | `condition` | compara | `src/components/automation/WorkflowEditor.tsx` |
+| `type` | `condition` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `content_download` | escreve | `src/lib/demoData.ts` |
 | `type` | `conversation_intel` | compara, escreve | `src/components/lux/deals/DealDetailDrawer.tsx`<br>`supabase/functions/conversation-intel/index.ts` |
 | `type` | `courses` | escreve | `src/components/lux/lusha/DecisionMakersGrid.tsx` |
 | `type` | `deal` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/deals/DealCard.tsx` |
 | `type` | `discovery` | escreve | `src/hooks/useCompanyDetails.ts` |
-| `type` | `email` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`src/components/lux/campaigns/EmailTemplatePicker.tsx`<br>`supabase/functions/campaign-dispatch/index.ts` |
-| `type` | `enrich` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts` |
+| `type` | `email` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`src/components/lux/campaigns/EmailTemplatePicker.tsx`<br>`supabase/functions/_shared/workflow-steps.ts`<br>… +2 |
+| `type` | `enrich` | compara, escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `enrichment` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/hooks/useCompanyDetails.ts`<br>`src/lib/demoData.ts` |
 | `type` | `error` | escreve | `src/lib/demoData.ts` |
-| `type` | `filter` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts` |
+| `type` | `filter` | compara, escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `funding` | escreve | `src/lib/demoData.ts` |
 | `type` | `image` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
-| `type` | `job_completed` | escreve | `src/pages/Monitoring.tsx`<br>`supabase/functions/workflow-engine/index.ts` |
+| `type` | `integer` | escreve | `supabase/functions/public-api/openapi.ts` |
+| `type` | `job_completed` | escreve | `src/pages/Monitoring.tsx`<br>`supabase/functions/workflow-engine/execucao.ts` |
 | `type` | `job_failed` | escreve | `src/pages/Monitoring.tsx`<br>`supabase/functions/workflow-engine/index.ts` |
 | `type` | `job_posting` | escreve | `src/lib/demoData.ts` |
 | `type` | `json_object` | escreve | `supabase/functions/web-scrape-extract/index.ts` |
 | `type` | `lost` | compara | `src/components/lux/deals/DealDetailDrawer.tsx` |
+| `type` | `mrkdwn` | escreve | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
 | `type` | `note` | escreve | `src/hooks/useDeals.ts`<br>`supabase/functions/_shared/rlsTableRegistry.ts` |
-| `type` | `notify` | compara | `src/components/automation/WorkflowEditor.tsx` |
+| `type` | `notify` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `oauthbearertoken` | escreve | `supabase/functions/scim/index.ts` |
+| `type` | `object` | escreve | `supabase/functions/public-api/openapi.ts` |
 | `type` | `open` | escreve | `src/hooks/useDeals.ts` |
 | `type` | `range` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
-| `type` | `scrape` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/hooks/useRealtimeScrapeJobs.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/gmaps-proxy/index.ts` |
+| `type` | `scrape` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/hooks/useRealtimeScrapeJobs.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/gmaps-proxy/index.ts` |
+| `type` | `section` | escreve | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
 | `type` | `select` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
 | `type` | `signal` | escreve | `src/hooks/useCompanyDetails.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/lusha-search/index.ts`<br>`supabase/functions/org-violation-alerts/index.ts` |
 | `type` | `social_engagement` | escreve | `src/lib/demoData.ts` |
 | `type` | `source` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/api/workflows.ts`<br>`src/lib/demoData.ts` |
 | `type` | `spring` | escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/AnalyticsView.tsx`<br>`src/components/lux/AppBreadcrumbs.tsx`<br>`src/components/lux/CompanyTable.tsx`<br>`src/components/lux/ConnectionStatus.tsx`<br>… +10 |
-| `type` | `string` | compara | `supabase/functions/_shared/hiker-client.ts`<br>`supabase/functions/_shared/leadcontact-client.ts` |
+| `type` | `string` | compara, escreve | `supabase/functions/_shared/hiker-client.ts`<br>`supabase/functions/_shared/leadcontact-client.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/public-api/openapi.ts` |
 | `type` | `success` | compara, escreve | `src/components/lux/StepProgress.tsx`<br>`src/lib/demoData.ts` |
 | `type` | `system` | escreve | `src/lib/demoData.ts`<br>`supabase/functions/dlq-alerts/index.ts`<br>`supabase/functions/pg-net-watchdog/index.ts`<br>`supabase/functions/reaper-alerts/index.ts`<br>`supabase/functions/sla-alerts/index.ts`<br>… +1 |
-| `type` | `tag` | compara | `src/components/automation/WorkflowEditor.tsx` |
+| `type` | `tag` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `tags` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
 | `type` | `tech_adoption` | escreve, filtra | `supabase/functions/technographics-detect/index.ts` |
 | `type` | `technology_change` | escreve | `src/lib/demoData.ts` |
 | `type` | `text` | escreve | `src/lib/mcp/supabase.ts`<br>`src/lib/mcp/tools/get-company.ts`<br>`src/lib/mcp/tools/get-dashboard-stats.ts`<br>`src/lib/mcp/tools/list-companies.ts`<br>`src/lib/mcp/tools/list-decision-makers.ts`<br>… +2 |
 | `type` | `totp` | escreve | `src/hooks/useMFA.ts` |
-| `type` | `wait` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx` |
-| `type` | `webhook` | compara | `src/components/automation/WorkflowEditor.tsx` |
+| `type` | `wait` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
+| `type` | `webhook` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `website_visit` | escreve | `src/lib/demoData.ts` |
 | `type` | `won` | compara | `src/lib/deal-stages.ts` |
 | `role` | `CEO` | escreve | `src/lib/demoData.ts` |
 | `role` | `CFO` | escreve | `src/lib/demoData.ts` |
 | `role` | `CTO` | escreve | `src/lib/demoData.ts` |
-| `role` | `admin` | compara, escreve, filtra | `src/components/lux/OrganizationsView.tsx`<br>`src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/DlqAlertSettingsCard.tsx`<br>`src/hooks/usePermissions.ts`<br>… +12 |
+| `role` | `admin` | compara, escreve, filtra | `src/components/lux/OrganizationsView.tsx`<br>`src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/DlqAlertSettingsCard.tsx`<br>`src/hooks/usePermissions.ts`<br>… +15 |
 | `role` | `agent` | compara, escreve | `src/components/lux/AIAgentView.tsx` |
 | `role` | `sdr` | compara | `src/hooks/usePermissions.ts` |
 | `role` | `system` | escreve | `supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/lead-score-ai/index.ts`<br>`supabase/functions/web-scrape-extract/index.ts` |
@@ -1256,17 +1244,22 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `step` | `session_create` | escreve | `supabase/functions/oracle-search-decisors/index.ts` |
 | `step` | `stage_verificando` | escreve | `supabase/functions/oracle-push-bitrix/index.ts` |
 | `tipo` | `delay` | compara | `src/lib/campaigns.ts` |
+| `tipo` | `email` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
+| `tipo` | `notify` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
+| `tipo` | `tag` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
 | `tipo` | `wait` | compara | `src/lib/campaigns.ts` |
+| `tipo` | `webhook` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
 | `health_status` | `error` | compara | `supabase/functions/lusha-cookie-health/index.ts`<br>`supabase/functions/lusha-search/index.ts`<br>`supabase/functions/oracle-cookies-preflight/index.ts` |
 | `health_status` | `expired` | compara, escreve | `supabase/functions/_shared/cookies.ts`<br>`supabase/functions/lusha-cookie-health/index.ts`<br>`supabase/functions/lusha-search/index.ts`<br>`supabase/functions/oracle-cookies-preflight/index.ts` |
 | `health_status` | `expiring_soon` | compara | `supabase/functions/lusha-cookie-health/index.ts` |
+| `email_validation_status` | `valido` | escreve | `supabase/functions/email-verify/index.ts` |
 | `etapa` | `geral` | escreve | `supabase/functions/prune-job-exports/index.ts` |
 | `etapa` | `job_exports` | escreve | `supabase/functions/export-scrape-job/index.ts` |
 | `etapa` | `storage` | escreve | `supabase/functions/export-scrape-job/index.ts`<br>`supabase/functions/prune-job-exports/index.ts` |
-| `current_step` | `enrich` | escreve | `supabase/functions/workflow-engine/index.ts` |
-| `current_step` | `ipc_score` | escreve | `supabase/functions/workflow-engine/index.ts` |
-| `current_step` | `save` | escreve | `supabase/functions/workflow-engine/index.ts` |
-| `current_step` | `scrape` | escreve | `supabase/functions/workflow-engine/index.ts` |
+| `current_step` | `enrich` | escreve | `supabase/functions/workflow-engine/execucao.ts` |
+| `current_step` | `ipc_score` | escreve | `supabase/functions/workflow-engine/execucao.ts` |
+| `current_step` | `save` | escreve | `supabase/functions/workflow-engine/execucao.ts` |
+| `current_step` | `scrape` | escreve | `supabase/functions/workflow-engine/execucao.ts` |
 
 ### E.4 Enums e listas de valores
 
@@ -1282,8 +1275,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | workflow_status | `draft`, `active`, `paused`, `completed`, `failed`, `running`, `archived` | banco |
 | StepType | email \| wait \| condition \| notify \| webhook \| tag \| scrape \| enrich \| filter | `src/components/automation/WorkflowEditor.tsx` |
 | ScoreRange | all \| 90+ \| 75-89 \| 60-74 \| <60 | `src/components/lux/company-filters-utils.ts` |
+| LifecycleStage | lead \| mql \| sql \| oportunidade \| cliente \| churn | `src/components/lux/company-filters-utils.ts` |
 | ScoreTier | excelente \| bom \| regular \| baixo | `src/components/lux/company-filters-utils.ts` |
 | ScoreStyleVariant | padrao \| anel \| simples | `src/components/lux/company-filters-utils.ts` |
+| Forca | high \| medium \| low | `src/components/lux/company-detail/strength.ts` |
+| DetailsKind | certifications \| courses \| awards | `src/components/lux/lusha/DetailsModal.tsx` |
 | DMHistoryStatus | done \| failed \| cancelled \| processing \| queued | `src/components/lux/lusha/historyUtils.ts` |
 | InviteFilter | all \| pending \| accepted \| revoked \| expired | `src/components/lux/organizations/InviteSection.tsx` |
 | AccountDeletionStatus | none \| pending \| cancelled \| completed | `src/hooks/useAccountDeletion.ts` |
@@ -1350,15 +1346,22 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ServicoCookie | lusha \| leadcontact \| linkedin | `supabase/functions/_shared/cookies.ts` |
 | HikerErrorClass | rate_limit \| server \| network \| client \| not_found \| auth \| timeout | `supabase/functions/_shared/hiker-client.ts` |
 | InstagramTargetType | profile \| posts \| hashtag \| comments | `supabase/functions/_shared/instagram-config-hash.ts` |
+| LogLevel | info \| warn \| error | `supabase/functions/_shared/log-estruturado.ts` |
 | NotificationPrefKey | email_notifs \| signal_notifs \| scrape_notifs \| weekly_report | `supabase/functions/_shared/notification-preferences.ts` |
 | OmkarReviewsSort | newest \| most_relevant \| highest_rating \| lowest_rating | `supabase/functions/_shared/omkar-gmaps-config.ts` |
 | LogLevel | info \| warn \| error | `supabase/functions/_shared/oracle-logger.ts` |
 | AppEnv | dev \| staging \| prod | `supabase/functions/_shared/rlsTableRegistry.ts` |
+| ResultadoSmtp | entregavel \| inexistente \| catch_all \| indefinido | `supabase/functions/_shared/smtp-check.ts` |
+| PORTAS_SMTP | 25, 587 | `supabase/functions/_shared/smtp-check.ts` |
 | WEBHOOK_RETRY_DELAYS_MINUTES | 1, 5, 15, 60, 360 | `supabase/functions/_shared/webhook-backoff.ts` |
 | WORKFLOW_PHASES | "scrape", "enrich", "ipc_score" | `supabase/functions/_shared/workflow-phases.ts` |
+| TIPOS_DE_PASSO_DE_ACAO | "email", "wait", "condition", "notify", "webhook", "tag", "filter", | `supabase/functions/_shared/workflow-steps.ts` |
+| TIPOS_DE_FASE | "scrape", "enrich" | `supabase/functions/_shared/workflow-steps.ts` |
 | ScrapeJobStatus | pending \| running \| completed \| failed \| paused | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
 | CriterioId | sector \| location \| employees \| revenue \| online_presence | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | NivelPresencaOnline | strong \| medium \| any | `supabase/functions/_shared/domain/ipc/scoring.ts` |
+| ALLOWED_TABLES | "companies", "deals", "stakeholders" | `supabase/functions/public-api/index-constants.ts` |
+| FormatoDoDestino | slack \| teams \| discord \| google_chat \| generico | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
 
 ## F. Validações de entrada
 
@@ -1419,6 +1422,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { message: z.string().min(1, "Message is required").max(2000, "Message too long"), }
   ```
+- **CorpoSchema** (`supabase/functions/bitrix-pull/index.ts`, z.object):
+  ```ts
+  { // Limite baixo de proposito: cada contato custa duas chamadas ao Bitrix e o // webhook tem cota diaria por conta. limite: z.number().int().min(1).max(100).default(50), // Sem isso, so contatos que nunca foram conferidos ou que mudaram depois da // ultima conferencia entram na fila. forcar: z.boolean().default(false), }
+  ```
 - **BodySchema** (`supabase/functions/cnpj-enrich/index.ts`, z.object):
   ```ts
   { cnpj: z.string().min(11).max(20) }
@@ -1427,10 +1434,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { domain: z .string() .min(3) .max(255) .regex(/^[a-zA-Z0-9][a-zA-Z0-9.-]+[a-zA-Z0-9]$/, "Domínio inválido"), dkim_selector: z .string() .regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/, "Seletor DKIM inválido") .optional() .default("default"), }
   ```
-- **EmailVerifySchema** (`supabase/functions/email-verify/index.ts`, z.object):
+- **EmailVerifySchema** (`supabase/functions/email-verify/index.ts`, z.object, encadeia refine):
   ```ts
-  { email: z.string().email("Endereço de email inválido"), check_mx: z.boolean().optional().default(true), organization_id: z.string().uuid().optional(), }
+  { email: z.string().email("Endereço de email inválido").optional(), check_mx: z.boolean().optional().default(true), // Sondagem SMTP e opt-in: depende de a porta 25/587 estar liberada na saida // da funcao e custa ~1-3s por endereco. check_smtp: z.boolean().optional().default(false), organization_id: z.string().uuid().optional(), // Quando informado, o resultado e gravado no contato. Sem isso a verificacao // so aparece na tela e o bounce continua acontecendo no proximo disparo. contact_id: z.string().uuid().optional(), // PoC C: com `permutar: true` e sem `email`, gera candidatos a partir de // nome + dominio do contato e sonda um por um ate achar o entregavel. permutar: z.boolean().optional().default(false), }
   ```
+  - Regras cruzadas (refine): “Informe email, ou permutar=true com contact_id”
 - **BodySchema** (`supabase/functions/gmaps-places-search/index.ts`, z.object):
   ```ts
   { query: z.string().min(2).max(500), max_results: z.number().int().min(1).max(20).optional(), language: z.string().min(2).max(5).default("pt-BR"), }
@@ -1459,6 +1467,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { target_type: z.enum(["profile", "posts", "hashtag", "comments"]), target_value: z.string().trim().min(1).max(500), organization_id: z.string().uuid().optional(), params: ParamsSchema, }
   ```
+- **MetadataSchema** (`supabase/functions/lusha-reveal/index.ts`, z.object):
+  ```ts
+  { bitrix_card_id: z.string().max(100).nullish(), }
+  ```
+- **CorpoSchema** (`supabase/functions/lusha-reveal/index.ts`, z.object):
+  ```ts
+  { requestId: z.string({ required_error: "Campo 'requestId' obrigatório (retornado por lusha-decision-makers)" }) .min(1, "Campo 'requestId' obrigatório (retornado por lusha-decision-makers)"), contactIds: z.array(z.string().min(1)) .min(1, "Campo 'contactIds' obrigatório (array de IDs de decisores)") .max(100, "contactIds excede o limite (máx. 100 por chamada)"), revealEmails: z.boolean().default(true), revealPhones: z.boolean().default(true), metadata: MetadataSchema.optional(), }
+  ```
 - **SearchSchema** (`supabase/functions/lusha-search/index.ts`, z.object):
   ```ts
   { company_name: z.string().min(1).max(255), departments: z.array(z.string().min(1).max(100)).min(1).max(10), company_id: z.string().uuid().optional(), bitrix_card_id: z.string().optional(), bitrix_user_id: z.string().optional(), session_size: z.number().int().min(1).max(25).default(20), }
@@ -1479,6 +1495,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { organization_id: z.string().uuid(), dlq_ids: z.array(z.string().uuid()).max(500).optional(), limit: z.number().int().min(1).max(500).optional(), reason: z.string().min(1).max(200).optional(), }
   ```
+- **BodySchema** (`supabase/functions/web-scrape-discover/index.ts`, z.object):
+  ```ts
+  { url: z .string() .url() .refine((u) => u.startsWith("http://") || u.startsWith("https://"), { message: "URL deve ser http(s)", }), max_paginas: z.number().int().min(1).max(8).default(4), organization_id: z.string().uuid().optional(), // Simula sem enfileirar: devolve o que seria raspado. dry_run: z.boolean().default(false), }
+  ```
+  - Regras cruzadas (refine): “URL deve ser http(s)”
 - **BodySchema** (`supabase/functions/web-scrape-enqueue/index.ts`, z.object):
   ```ts
   { url: z.string().url().refine((u) => u.startsWith("http://") || u.startsWith("https://"), { message: "URL deve ser http(s)", }), formats: z.array(z.enum(["markdown", "html", "links"])).min(1).max(3).default(["markdown"]), extract_schema: z.record(z.unknown()).optional(), wait_for_ms: z.number().int().min(0).max(15000).default(0), max_bytes: z.number().int().min(1024).max(10 * 1024 * 1024).default(2 * 1024 * 1024), priority: z.number().int().min(0).max(10).default(0), // SLA opcional (segundos). Se omitido é derivado abaixo por heurística. sla_seconds: z.number().int().min(10).max(3600).optional(), // Organizacao ativa na tela. Opcional para nao quebrar clientes antigos: sem // ela o comportamento anterior e mantido (org default do usuario). organization_id: z.string().uuid().optional(), }
@@ -1506,7 +1527,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **ActionSchema** (`supabase/functions/workflow-engine/index.ts`, z.enum):
   ```ts
-  ["list", "create", "run", "retry-step", "toggle-status", "delete", "recalculate-scores"]
+  ["list", "create", "run", "run-scheduled", "retry-step", "toggle-status", "delete", "recalculate-scores"]
   ```
 
 ### F.2 react-hook-form (register/rules)
@@ -1551,6 +1572,7 @@ _nenhum item encontrado_
 | `warmup-days` | type=number, min=1 | `src/components/lux/settings/WarmupPanel.tsx` |
 | `warmup-from` | type=number, min=0, max=23 | `src/components/lux/settings/WarmupPanel.tsx` |
 | `warmup-to` | type=number, min=0, max=23 | `src/components/lux/settings/WarmupPanel.tsx` |
+| `stk-email` | type=email | `src/components/lux/stakeholders/StakeholderEditDialog.tsx` |
 
 ## G. Fórmulas e derivações (como valores são calculados)
 
@@ -1764,6 +1786,14 @@ _nenhum item encontrado_
   ```
   const envelope = exigirObjeto(bruto, "apify-gateway", operacao); const run = exigirObjeto(envelope.data, "apify-gateway", `${operacao}.data`); return { id: exigirTexto(run, "id", "apify-gateway", operacao), actId: exigirTexto(run, "actId", "apify-gateway", operacao), status: exigirUmDe(run, "status", APIFY_STATUS, "apify-gateway", operacao), defaultDatasetId: exigirTexto(run, "defaultDatasetId", "apify-gateway", operacao), startedAt: exigirTexto(run, "startedAt", "apify-gateway", operacao), fini …
   ```
+- **calcularMudancas(contatos: ContatoDoApp[], appAtual: Map< string, { stage_id?: string | null; full_name?: string | null } >, lerCardFn: ()** — `supabase/functions/_shared/bitrix-pull.ts`
+  ```
+  Promise<ItemBitrix | null>,
+  ```
+- **aplicarMudancas(mudancas: Mudanca[], gravar: (id: string, campos: Record<string, string>)** — `supabase/functions/_shared/bitrix-pull.ts`
+  ```
+  Promise<void>,
+  ```
 - **invalidateClosedCache(serviceName: string)** — `supabase/functions/_shared/circuit-breaker.ts`
   ```
   closedCache.delete(serviceName);
@@ -1775,6 +1805,10 @@ _nenhum item encontrado_
 - **validateCompanyPayload(body: Record<string, unknown>,)** — `supabase/functions/_shared/company-validation.ts`
   ```
   const erros: string[] = []; const texto = (campo: string): string | null => { const v = body[campo]; if (v === undefined || v === null) return null; return typeof v === "string" ? v : null; }; const cnpj = texto("cnpj"); if (cnpj !== null && cnpj.trim() !== "" && !isValidCnpj(cnpj)) { erros.push("cnpj invalido: envie os 14 digitos de um CNPJ real"); } const email = texto("email"); if (email !== null && email.trim() !== "" && !EMAIL_RE.test(email.trim())) { erros.push("email invalido"); } for (co …
+  ```
+- **gerarCandidatos(entrada: NomeParaPermutar, opts: { max?: number } = {},)** — `supabase/functions/_shared/email-permutator.ts`
+  ```
+  const max = opts.max ?? 6; if (!entrada.nomeCompleto || !entrada.dominio) return []; const partes = separarNome(entrada.nomeCompleto); if (!partes) return []; const dominio = normalizarDominio(entrada.dominio); if (!dominio) return []; // PADROES_PT primeiro porque o publico do LUX e empresa brasileira; os // padroes EN que nao coincidem ja estao representados nele. const vistos = new Set<string>(); const saida: string[] = []; for (const padrao of [...PADROES_PT, ...PADROES_EN]) { const local = …
   ```
 - **computeBackoff(attempt: number, baseMs: number, capMs: number, retryAfterMs?: number, rand: ()** — `supabase/functions/_shared/hiker-client.ts`
   ```
@@ -1807,6 +1841,10 @@ _nenhum item encontrado_
 - **canTransitionScrapeJob(current: ScrapeJobStatus, event: string)** — `supabase/functions/_shared/domain/scrape-job-machine.ts`
   ```
   const state = ScrapeJobStateMachine.states[current]; if (!state) return false; return !!state.on[event];
+  ```
+- **podeGravar(atual: ScrapeJobStatus | null | undefined, evento: string,)** — `supabase/functions/_shared/domain/scrape-job-machine.ts`
+  ```
+  if (!atual) return true; return canTransitionScrapeJob(atual, evento);
   ```
 - **calculateIPCScore(company: CompanyData, criteria?: IPCHittingCriteria | unknown,)** — `supabase/functions/_shared/domain/ipc/scoring.ts`
   ```
@@ -1890,6 +1928,7 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.06 }}` | `src/components/lux/workflows/WorkflowCard.tsx` |
 | `* (reduz ~66% das queries vs. o polling anterior de 10s sem perda` | `src/hooks/useCircuitBreakers.ts` |
 | `if (Math.abs(deltaX) > threshold && deltaY < Math.abs(deltaX) * 0.7) {` | `src/hooks/useSwipeGesture.ts` |
+| `* da esfera perfeita é de ~0,3%, desprezível para o caso.` | `src/lib/geo.ts` |
 | `* respeitar 100% das políticas RLS (isolamento multi-tenant por organização).` | `src/lib/mcp/supabase.ts` |
 | `/** +2pp em success OU −5% em p95 ⇒ improved; inverso ⇒ regressed. */` | `src/lib/resilience/compareReport.ts` |
 | `* - backoff exponencial com jitter (base 5s, cap 300s, 20% jitter)` | `src/lib/resilience/simulator.ts` |
@@ -1918,7 +1957,6 @@ _nenhum item encontrado_
 | `STATIC_CACHE` | `"lux-ia-static-v2"` | `public/sw.js` |
 | `OFFLINE_PAGE` | `"/offline.html"` | `public/sw.js` |
 | `MAX_MAP_COMPANIES` | `2000` | `src/components/lux/CompaniesMapView.tsx` |
-| `COLUNAS_FACETAS` | `"sector, location, source, enriched, ipc_score"` | `src/components/lux/CompaniesView.tsx` |
 | `ITENS_POR_PAGINA` | `20` | `src/components/lux/CompaniesView.tsx` |
 | `TETO_AMOSTRA_FACETAS` | `5` | `src/components/lux/CompaniesView.tsx` |
 | `LOTE_EXPORTACAO` | `1` | `src/components/lux/CompaniesView.tsx` |
@@ -1969,12 +2007,15 @@ _nenhum item encontrado_
 | `MAX_UNREAD` | `99` | `src/hooks/useNotificationCount.ts` |
 | `GOOGLE_MONTHLY_CREDIT_USD` | `200` | `src/hooks/usePlacesApiUsage.ts` |
 | `MAX_RECENT` | `5` | `src/hooks/useRecentViews.ts` |
+| `RAIO_DA_TERRA_KM` | `6371` | `src/lib/geo.ts` |
 | `FALLBACK_CURRENCY` | `"BRL"` | `src/lib/money.ts` |
 | `THROTTLE_MS` | `1500` | `src/lib/orgErrorHandler.ts` |
 | `CORRELATION_WINDOW_MS` | `5` | `src/lib/orgErrorHandler.ts` |
 | `AUDIT_THROTTLE_MS` | `1000` | `src/lib/orgErrorHandler.ts` |
 | `MAX_ENVIOS_POR_SESSAO` | `5` | `src/lib/reportarErro.ts` |
 | `INTERVALO_MINIMO_MS` | `1000` | `src/lib/reportarErro.ts` |
+| `TRACEPARENT_HEADER` | `"traceparent"` | `src/lib/tracingBrowser.ts` |
+| `SEGMENTO_FUNCTIONS` | `"/functions/v1/"` | `src/lib/tracingBrowser.ts` |
 | `IMPROVE_SUCCESS_DELTA` | `0.02` | `src/lib/resilience/compareReport.ts` |
 | `IMPROVE_P95_PCT` | `0.05` | `src/lib/resilience/compareReport.ts` |
 | `FAIL_OPEN_TOLERANCE_MS` | `60` | `supabase/functions/_shared/api-rate-limit.ts` |
@@ -1984,6 +2025,8 @@ _nenhum item encontrado_
 | `APOLLO_COOLDOWN_RATE_LIMIT_SECONDS` | `15` | `supabase/functions/_shared/apollo-cache.ts` |
 | `DEFAULT_TIMEOUT_MS` | `15` | `supabase/functions/_shared/apollo-client.ts` |
 | `CLOSED_CACHE_TTL_MS` | `3000` | `supabase/functions/_shared/circuit-breaker.ts` |
+| `UNSUBSCRIBE_MAX_AGE_SECONDS` | `180` | `supabase/functions/_shared/descadastro.ts` |
+| `UNSUBSCRIBE_TARGET` | `"unsubscribe"` | `supabase/functions/_shared/descadastro.ts` |
 | `CABECALHO_CORRELACAO` | `"x-correlation-id"` | `supabase/functions/_shared/erro-resposta.ts` |
 | `PRAZO_PADRAO_MS` | `20` | `supabase/functions/_shared/fetch-timeout.ts` |
 | `ESPERA_TOTAL_MAX_MS` | `20` | `supabase/functions/_shared/hiker-client.ts` |
@@ -1994,10 +2037,13 @@ _nenhum item encontrado_
 | `LIMITE` | `200` | `supabase/functions/_shared/qa-run-key.ts` |
 | `SCIM_USER_SCHEMA` | `"urn:ietf:params:scim:schemas:core:2.0:User"` | `supabase/functions/_shared/scim-core.ts` |
 | `SCIM_LIST_SCHEMA` | `"urn:ietf:params:scim:api:messages:2.0:ListResponse"` | `supabase/functions/_shared/scim-core.ts` |
+| `REMETENTE_SONDAGEM` | `"verify@example.com"` | `supabase/functions/_shared/smtp-check.ts` |
 | `MAX_TRACKED_LINKS` | `50` | `supabase/functions/_shared/tracking-links.ts` |
 | `TRACKING_MAX_AGE_SECONDS` | `90` | `supabase/functions/_shared/tracking-signature.ts` |
 | `TRACKING_CLOCK_SKEW_SECONDS` | `24` | `supabase/functions/_shared/tracking-signature.ts` |
+| `MAX_PASSOS` | `50` | `supabase/functions/_shared/workflow-steps.ts` |
 | `PONTOS_PERFIL` | `50` | `supabase/functions/_shared/domain/ipc/scoring.ts` |
+| `UA_SCRAPER` | `"lux-web-scraper"` | `supabase/functions/_shared/web-scrape/discover.ts` |
 | `LIMITE_POR_HORA` | `120` | `supabase/functions/ai-agent/index.ts` |
 | `MAX_ATTEMPTS` | `5` | `supabase/functions/auth-rate-limit/index.ts` |
 | `WINDOW_MINUTES` | `15` | `supabase/functions/auth-rate-limit/index.ts` |
@@ -2009,6 +2055,7 @@ _nenhum item encontrado_
 | `TTL_NOT_FOUND_MS` | `24` | `supabase/functions/cnpj-enrich/index.ts` |
 | `TTL_SUCCESS_MS` | `30` | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | `TTL_NOT_FOUND_MS` | `24` | `supabase/functions/cnpj-enrich-worker/index.ts` |
+| `PRAZO_SMTP_MS` | `5` | `supabase/functions/email-verify/index.ts` |
 | `MAX_BODY` | `8` | `supabase/functions/error-report/index.ts` |
 | `MAX_MESSAGE` | `1000` | `supabase/functions/error-report/index.ts` |
 | `MAX_STACK` | `4000` | `supabase/functions/error-report/index.ts` |
@@ -2029,6 +2076,7 @@ _nenhum item encontrado_
 | `ALERT_EVENT` | `"security.org_violation_threshold"` | `supabase/functions/org-violation-alerts/index.ts` |
 | `ERROR_RATE_THRESHOLD` | `5.0` | `supabase/functions/pg-net-watchdog/index.ts` |
 | `BACKLOG_THRESHOLD` | `100` | `supabase/functions/pg-net-watchdog/index.ts` |
+| `API` | `"https://api.pipedrive.com/v1"` | `supabase/functions/pipedrive-sync/pipedrive.ts` |
 | `BUCKET` | `"job-exports"` | `supabase/functions/prune-job-exports/index.ts` |
 | `RETENCAO_DIAS_PADRAO` | `90` | `supabase/functions/prune-job-exports/index.ts` |
 | `LOTE` | `500` | `supabase/functions/prune-job-exports/index.ts` |
@@ -2047,7 +2095,11 @@ _nenhum item encontrado_
 | `BATCH_SIZE` | `10` | `supabase/functions/scrape-queue-worker/index.ts` |
 | `PARALLEL_CHUNK` | `3` | `supabase/functions/scrape-queue-worker/index.ts` |
 | `MAX_RECIPIENTS` | `20` | `supabase/functions/send-scheduled-reports/index.ts` |
+| `PAGE_SIZE` | `500` | `supabase/functions/sync-espelho/index.ts` |
+| `MAX_PAGES` | `400` | `supabase/functions/sync-espelho/index.ts` |
+| `MAX_TENTATIVAS` | `3` | `supabase/functions/sync-espelho/index.ts` |
 | `CLICK_THROTTLE_MS` | `60` | `supabase/functions/track-click/index.ts` |
+| `LIMITE_POR_HORA` | `60` | `supabase/functions/web-scrape-discover/index.ts` |
 | `LIMITE_POR_HORA` | `300` | `supabase/functions/web-scrape-enqueue/index.ts` |
 | `LIMITE_POR_HORA` | `120` | `supabase/functions/web-scrape-extract/index.ts` |
 | `BATCH_SIZE` | `8` | `supabase/functions/web-scrape-worker/index.ts` |
@@ -2058,6 +2110,9 @@ _nenhum item encontrado_
 | `USER_AGENT` | `"lux-web-scraper/1.0 (+https://promo-lux-v2.vercel.app)"` | `supabase/functions/web-scrape-worker/index.ts` |
 | `MAX_ATTEMPTS` | `5` | `supabase/functions/webhook-dispatcher/index.ts` |
 | `BATCH` | `25` | `supabase/functions/webhook-dispatcher/index.ts` |
+| `MAXIMO_CAMPOS` | `8` | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
+| `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/execucao.ts` |
+| `LIMIAR_QUALIFICADO_PADRAO` | `60` | `supabase/functions/workflow-engine/execucao.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/index.ts` |
 | `IPC_SCORE_BATCH` | `500` | `supabase/functions/workflow-engine/index.ts` |
 | `IPC_RECALC_MAX_BATCHES` | `20` | `supabase/functions/workflow-engine/index.ts` |
@@ -2068,7 +2123,6 @@ _nenhum item encontrado_
 |---|---|
 | `timeout: 120_000,` | `playwright.config.ts` |
 | `await new Promise((r) => setTimeout(r, 1100));` | `src/components/lux/CompaniesMapView.tsx` |
-| `setTimeout(() => setCopied(false), 1500);` | `src/components/lux/CompanyDetailModal.tsx` |
 | `setTimeout(() => setShowReconnected(false), 3000);` | `src/components/lux/ConnectionStatus.tsx` |
 | `phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg("Buscando decisores (Decision Makers V3)..."); setSearchProgress(55); }, 2200));` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg("Persistindo contatos no banco..."); setSearchProgress(85); }, 7500));` | `src/components/lux/LushaIntelligenceView.tsx` |
@@ -2083,6 +2137,7 @@ _nenhum item encontrado_
 | `return Math.max(0, Math.ceil((expires - Date.now()) / (24 * 60 * 60 * 1000)));` | `src/components/lux/RecycleBinView.tsx` |
 | `setTimeout(() => window.location.reload(), 1000);` | `src/components/lux/SettingsView.tsx` |
 | `setTimeout(() => setCopiedEmail(null), 2000);` | `src/components/lux/StakeholderFinderView.tsx` |
+| `setTimeout(() => setCopied(false), 1500);` | `src/components/lux/company-detail/CopyButton.tsx` |
 | `setTimeout(() => setCopied(false), 1500);` | `src/components/lux/integrations/ApiKeysPanel.tsx` |
 | `.gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())` | `src/components/lux/layout/Sidebar.tsx` |
 | `setTimeout(() => setCopied(false), 1500);` | `src/components/lux/lusha/OracleV2Panel.tsx` |
@@ -2099,8 +2154,10 @@ _nenhum item encontrado_
 | `export const APOLLO_CACHE_TTL_EMPTY_SECONDS = 24 * 60 * 60; // 24 horas` | `supabase/functions/_shared/apollo-cache.ts` |
 | `export const APOLLO_CACHE_TTL_HIT_SECONDS = 7 * 24 * 60 * 60; // 7 dias` | `supabase/functions/_shared/apollo-cache.ts` |
 | `export const APOLLO_COOLDOWN_FORBIDDEN_SECONDS = 6 * 60 * 60; // 6 horas` | `supabase/functions/_shared/apollo-cache.ts` |
+| `export const UNSUBSCRIBE_MAX_AGE_SECONDS = 180 * 24 * 60 * 60;` | `supabase/functions/_shared/descadastro.ts` |
 | `const TRACKING_CLOCK_SKEW_SECONDS = 24 * 60 * 60;` | `supabase/functions/_shared/tracking-signature.ts` |
 | `export const TRACKING_MAX_AGE_SECONDS = 90 * 24 * 60 * 60;` | `supabase/functions/_shared/tracking-signature.ts` |
+| `const corte = new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString();` | `supabase/functions/bitrix-pull/index.ts` |
 | `_next_action_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(),` | `supabase/functions/campaign-dispatch/index.ts` |
 | `const TTL_NOT_FOUND_MS = 24 * 60 * 60 * 1000; // 24h` | `supabase/functions/cnpj-enrich/index.ts` |
 | `const TTL_SUCCESS_MS = 30 * 24 * 60 * 60 * 1000; // 30 dias` | `supabase/functions/cnpj-enrich/index.ts` |
@@ -2196,6 +2253,8 @@ _nenhum item encontrado_
 | `where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'` | `supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql` |
 | `COALESCE(d.due_at, d.created_at + interval '30 days'),` | `supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql` |
 | `ceil(extract(epoch FROM (COALESCE(d.due_at, d.created_at + interval '30 days') - now())) / 86400)::integer,` | `supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql` |
+| `_subject_user_id, _legal_basis, _notes, now() + interval '30 days',` | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
+| `(v_window + interval '1 hour');` | `supabase/migrations/20261207160000_chave_excluida_nao_autentica.sql` |
 
 ### H.3 Limites de paginação
 
@@ -2205,6 +2264,7 @@ _nenhum item encontrado_
 | 100 | `src/components/lux/CommandPalette.tsx` |
 | 50 | `src/components/lux/CommandPalette.tsx` |
 | 0 | `src/components/lux/CompaniesView.tsx` |
+| 10 | `src/components/lux/ICPConfigView.tsx` |
 | 50 | `src/components/lux/IntentSignalsView.tsx` |
 | 1 | `src/components/lux/LushaIntelligenceView.tsx` |
 | 200 | `src/components/lux/LushaIntelligenceView.tsx` |
@@ -2234,6 +2294,7 @@ _nenhum item encontrado_
 | 60 | `src/components/lux/monitoring/VaultCookiesPanel.tsx` |
 | 20 | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | 50 | `src/components/lux/settings/RLSVerificationPanel.tsx` |
+| 500 | `src/components/lux/stakeholders/StakeholderEditDialog.tsx` |
 | 1000 | `src/hooks/useAuditTrail.ts` |
 | 200 | `src/hooks/useAutomationLogs.ts` |
 | 100 | `src/hooks/useAutomationsMonitor.ts` |
@@ -2265,6 +2326,7 @@ _nenhum item encontrado_
 | 10 | `supabase/functions/gmaps-proxy/index.ts` |
 | 1 | `supabase/functions/health/index.ts` |
 | 100 | `supabase/functions/hubspot-sync/index.ts` |
+| 200 | `supabase/functions/hubspot-sync/index.ts` |
 | 1 | `supabase/functions/instagram-enqueue/index.ts` |
 | 10 | `supabase/functions/instagram-worker-health/index.ts` |
 | 1 | `supabase/functions/lead-score-ai/index.ts` |
@@ -2273,19 +2335,23 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/lusha-decision-makers/index.ts` |
 | 1 | `supabase/functions/mcp-query/index.ts` |
 | 2000 | `supabase/functions/oracle-search-decisors/index.ts` |
+| 100 | `supabase/functions/pipedrive-sync/index.ts` |
 | 50 | `supabase/functions/qa-ingest-run/index.ts` |
 | 1 | `supabase/functions/reaper-alerts/index.ts` |
 | 5000 | `supabase/functions/retry-policy-tuner/index.ts` |
 | 1 | `supabase/functions/rls-tests/index.ts` |
+| 100 | `supabase/functions/salesforce-sync/index.ts` |
 | 1 | `supabase/functions/send-scheduled-reports/index.ts` |
 | 1 | `supabase/functions/sla-alerts/index.ts` |
 | 1 | `supabase/functions/sla-auto-tune/index.ts` |
 | 1 | `supabase/functions/technographics-detect/index.ts` |
 | 1 | `supabase/functions/track-click/index.ts` |
+| 1 | `supabase/functions/web-scrape-discover/index.ts` |
 | 1 | `supabase/functions/web-scrape-enqueue/index.ts` |
+| 1 | `supabase/functions/workflow-engine/execucao.ts` |
+| 5 | `supabase/functions/workflow-engine/execucao.ts` |
+| 500 | `supabase/functions/workflow-engine/execucao.ts` |
 | 1 | `supabase/functions/workflow-engine/index.ts` |
-| 5 | `supabase/functions/workflow-engine/index.ts` |
-| 500 | `supabase/functions/workflow-engine/index.ts` |
 | 200 | `supabase/migrations/20261202053400_indices_liderados_por_organizacao.sql` |
 | 50 | `supabase/migrations/20261202053400_indices_liderados_por_organizacao.sql` |
 
@@ -2414,6 +2480,7 @@ _nenhum item encontrado_
 | A senha deve ter pelo menos 8 caracteres. | `src/components/lux/SettingsView.tsx` |
 | As senhas não coincidem. | `src/components/lux/SettingsView.tsx` |
 | Erro ao salvar | `src/components/lux/SettingsView.tsx` |
+| Erro ao abrir stakeholder | `src/components/lux/StakeholderFinderView.tsx` |
 | Erro no score IA | `src/components/lux/StakeholderFinderView.tsx` |
 | Erro ao executar | `src/components/lux/WorkflowsView.tsx` |
 | Erro ao ligar ou desligar o fluxo | `src/components/lux/WorkflowsView.tsx` |
@@ -2445,6 +2512,7 @@ _nenhum item encontrado_
 | Falha ao salvar | `src/components/lux/integrations/OAuthSnapshotsPanel.tsx` |
 | Informe um nome | `src/components/lux/integrations/OAuthSnapshotsPanel.tsx` |
 | Não foi possível copiar | `src/components/lux/integrations/RedirectUriChecklist.tsx` |
+| Falha na permutação: ${e.message} | `src/components/lux/lusha/EmailVerifyBadge.tsx` |
 |          aria-live= | `src/components/lux/lusha/OracleV2ErrorBoundary.tsx` |
 |        aria-live= | `src/components/lux/lusha/OracleV2Panel.tsx` |
 | Não foi possível copiar. Copie manualmente. | `src/components/lux/lusha/OracleV2Panel.tsx` |
@@ -2481,15 +2549,19 @@ _nenhum item encontrado_
 | Falha ao salvar | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | Sem organização ativa | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | ; import { Button } from  | `src/components/lux/settings/AuditLogExportPanel.tsx` |
-| API Key nao pode ser vazia | `src/components/lux/settings/HubSpotPanel.tsx` |
-| Erro de sincronizacao: ${err.message} | `src/components/lux/settings/HubSpotPanel.tsx` |
-| Erro: ${err.message} | `src/components/lux/settings/HubSpotPanel.tsx` |
-| Nao autenticado | `src/components/lux/settings/HubSpotPanel.tsx` |
-| Org nao selecionada | `src/components/lux/settings/HubSpotPanel.tsx` |
+| ${rotulo} nao pode ser vazio | `src/components/lux/settings/CrmPanel.tsx` |
+| Digite o novo valor para rotacionar | `src/components/lux/settings/CrmPanel.tsx` |
+| Erro de sincronizacao: ${err.message} | `src/components/lux/settings/CrmPanel.tsx` |
+| Erro: ${err.message} | `src/components/lux/settings/CrmPanel.tsx` |
+| Nao autenticado | `src/components/lux/settings/CrmPanel.tsx` |
+| Org nao selecionada | `src/components/lux/settings/CrmPanel.tsx` |
 | Erro ao desativar | `src/components/lux/settings/MFASetup.tsx` |
 | Erro na verificação | `src/components/lux/settings/MFASetup.tsx` |
 | Erro: ${err.message} | `src/components/lux/settings/ScimPanel.tsx` |
 | Org nao selecionada | `src/components/lux/settings/ScimPanel.tsx` |
+| Erro ao salvar stakeholder | `src/components/lux/stakeholders/StakeholderEditDialog.tsx` |
+| Escolha a empresa do contato | `src/components/lux/stakeholders/StakeholderEditDialog.tsx` |
+| O nome é obrigatório | `src/components/lux/stakeholders/StakeholderEditDialog.tsx` |
 |  className={cn(alertVariants({ variant }), className)} {...props} /> )); Alert.displayName =  | `src/components/ui/alert.tsx` |
 | useConfirm must be used within <ConfirmProvider> | `src/hooks/confirm-context.ts` |
 | Falha ao cancelar o pedido | `src/hooks/useAccountDeletion.ts` |
@@ -2548,11 +2620,13 @@ _nenhum item encontrado_
 | Bitrix indisponível — circuit breaker aberto. Tente em 1 min. | `src/hooks/useOracleV2.ts` |
 | Bitrix não configurado (secret BITRIX_WEBHOOK_BASE ausente). | `src/hooks/useOracleV2.ts` |
 | Busca de decisores falhou: ${msg} | `src/hooks/useOracleV2.ts` |
+| Conferência no Bitrix falhou: ${msg} | `src/hooks/useOracleV2.ts` |
 | Cookie LeadContact expirou. Renove no vault. | `src/hooks/useOracleV2.ts` |
 | Empresa não encontrada na Lusha. | `src/hooks/useOracleV2.ts` |
 | Enriquecimento falhou: ${err.message} | `src/hooks/useOracleV2.ts` |
 | Envio ao Bitrix falhou: ${msg} | `src/hooks/useOracleV2.ts` |
 | Limite de buscas atingido. Tente novamente em ~${mins} min. | `src/hooks/useOracleV2.ts` |
+| Limite de conferências no Bitrix atingido. Tente mais tarde. | `src/hooks/useOracleV2.ts` |
 | Limite de envios ao Bitrix atingido. Tente mais tarde. | `src/hooks/useOracleV2.ts` |
 | Rate limit atingido. ${enriched} enriquecidos, ${error_rate_limit} pendentes. | `src/hooks/useOracleV2.ts` |
 | Falha ao salvar o teto | `src/hooks/useOrgCreditBudget.ts` |
@@ -2582,18 +2656,10 @@ _nenhum item encontrado_
 | Falha ao expurgar: ${err.message} | `src/hooks/useScrapeQueue.ts` |
 | Falha ao reprocessar em lote: ${err.message} | `src/hooks/useScrapeQueue.ts` |
 | Falha ao reprocessar: ${err.message} | `src/hooks/useScrapeQueue.ts` |
+| Falha ao descobrir páginas: ${e.message} | `src/hooks/useWebScrape.ts` |
 | Falha ao enfileirar: ${e.message} | `src/hooks/useWebScrape.ts` |
 | Falha ao reprocessar DLQ: ${e.message} | `src/hooks/useWebScrape.ts` |
-| Falha na extração: ${e.message} | `src/hooks/useWebScrape.ts` |
-| Sessão indisponível: ${sessionError.message} | `src/hooks/useWebScrape.ts` |
-| Falha no reenvio | `src/hooks/useWebhooks.ts` |
-| [withOrg] Acesso bloqueado: tabela  | `src/integrations/supabase/withOrg.ts` |
-| Bloqueado por pop-up. Permita pop-ups para exportar PDF. | `src/lib/exportRLSReport.ts` |
-| Falha ao reexecutar | `src/lib/orgErrorHandler.ts` |
-| );     caixa.style.cssText =        | `src/lib/validarEnv.ts` |
-| Export failed: ${res.status} | `src/lib/api/gmaps.ts` |
-| Not authenticated | `src/lib/api/gmaps.ts` |
-| … +88 linhas — lista completa em `context.json` | |
+| … +117 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2613,7 +2679,9 @@ _nenhum item encontrado_
 | `input` | `src/hooks/useRolePermissions.ts` |
 | `true` | `src/lib/mfa-policy.ts` |
 | `admin` | `supabase/functions/hubspot-sync/index.ts` |
+| `admin` | `supabase/functions/pipedrive-sync/index.ts` |
 | `admin` | `supabase/functions/qa-ingest-run/index.ts` |
+| `admin` | `supabase/functions/salesforce-sync/index.ts` |
 | `true` | `supabase/functions/system-recovery-status/index.ts` |
 | `admin` | `supabase/migrations/20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql` |
 | `admin` | `supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql` |
@@ -2621,8 +2689,9 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
 | `admin` | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
+| `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (1929 testes em 214 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2231 testes em 249 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2635,6 +2704,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/lead-identity.test.ts` | 24 | normalizePersonName · remove acento, caixa e espaço extra · remove título de tratamento e sufixo geracional · remove pronomes/siglas entre parênteses e e-mail colado … |
 | `src/hooks/__tests__/useInstagramResults.test.ts` | 21 | flattenInstagramResult · achata o contato que vive dentro do JSONB normalized · aceita normalized serializado como texto JSON · não inventa dado quando normalized vem nulo ou inválido … |
 | `supabase/functions/_shared/__tests__/phone-br.test.ts` | 21 | normalizePhoneBR · normaliza celular BR 11 dígitos · normaliza fixo BR 10 dígitos · aceita já com +55 … |
+| `supabase/functions/_shared/__tests__/workflow-steps.test.ts` | 20 | passosDeAcao · ignora entradas invalidas e nao-array · traz os passos na ordem declarada · resolverTemplate … |
 | `supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts` | 20 | normalizarCriterios · traduz a lista da tela para sectors/locations · mantem o objeto legado como veio · devolve undefined quando nao ha configuracao … |
 | `supabase/functions/_shared/domain/ipc/__tests__/ponderacao.test.ts` | 20 | etapa 095 — uma formula para os dois caminhos · da a mesma nota para a empresa vinda do motor de fluxos e da raspagem · organizacao sem perfil configurado mantem a linha de base de 50 · nao da ponto de consolacao para empresa fora do perfil … |
 | `supabase/functions/_shared/__tests__/forma-resposta.test.ts` | 19 | resumoSeguro — só tipo e chaves, nunca valores · não expõe valores do fornecedor · descreve lista, nulo e primitivo · corta a lista de chaves longa … |
@@ -2644,14 +2714,19 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/apollo-cache.test.ts` | 18 | buildApolloCacheKey · é estável independente da ordem dos filtros · normaliza caixa do domínio e dos filtros · remove duplicatas dos filtros … |
 | `src/components/lux/__tests__/CompanyFilters.test.tsx` | 17 | CompanyFilters — P0 Mobile Collapsible · renders filter title with icon · renders all facet groups on desktop · computes sector facets correctly … |
 | `supabase/functions/_shared/__tests__/apollo-fallback.test.ts` | 17 | normalizeDomain · normaliza URLs completas · extrai domínio de e-mail corporativo · rejeita valores inválidos e provedores gratuitos … |
+| `src/components/lux/__tests__/SidebarFooter.test.tsx` | 16 | Sidebar — P1 Dynamic Footer · renders all nav items when expanded · renders system status section when expanded · hides system status when collapsed … |
 | `src/integrations/supabase/__tests__/withOrg.batch.test.ts` | 16 | db (withOrg) — batch operations atomic rejection · INSERT em lote · falha o lote inteiro quando a última linha é de outra org · falha o lote inteiro quando a primeira linha é de outra org … |
 | `src/lib/schemas/__tests__/validation.test.ts` | 16 | validateScrapeJob · accepts valid input · rejects empty name · rejects empty keywords … |
+| `supabase/functions/_shared/__tests__/descadastro.test.ts` | 16 | unsubscribeUrl · monta link assinado com o destinatario e a data · assinatura vale para o link emitido · verifyUnsubscribe … |
+| `supabase/functions/_shared/__tests__/email-permutator.test.ts` | 16 | normalizarDominio · aceita as formas em que o dominio aparece na pratica · recusa o que nao e dominio valido · separarNome … |
 | `supabase/functions/_shared/__tests__/erro-resposta.test.ts` | 16 | respostaDeErro — formato único (etapa 179) · devolve sempre error + code + correlation_id · preserva os cabeçalhos de CORS que a função passou · repete a correlação no cabeçalho, para rastrear sem ler o corpo … |
+| `supabase/functions/_shared/__tests__/smtp-check.test.ts` | 16 | smtp-check: parser de resposta · le o codigo dos tres primeiros digitos · resposta ilegivel vira 0, nao NaN nem crash · distingue continuacao de resposta final … |
 | `supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts` | 16 | calculateIPCScore · returns baseline 50 with no criteria and no enrichment signals · matches sector case-insensitively (substring) · matches sector as a substring, not just exact … |
 | `e2e/lusha-flows.spec.ts` | 15 | Lusha Intelligence — fluxos ampliados (R33) · A · Busca · 1) sucesso rápido devolve SearchResponse mínimo · 2) resposta lenta (2s) resolve sem erro … |
 | `src/hooks/__tests__/useReaperAlertSettings.test.ts` | 15 | validarAjustesReaper · aceita os valores padrão e valores no limite das faixas · recusa execuções consecutivas fora de 1–20 · recusa tarefas mortas negativas e aceita zero … |
 | `src/lib/lusha/__tests__/departmentMap.test.ts` | 15 | departmentMap — fonte de verdade compartilhada · congela DEPT_MAP e sugestões (imutabilidade) · mantém pelo menos 12 sugestões PT sem duplicatas · mapeia todas as sugestões PT canônicas para um enum EN válido … |
 | `supabase/functions/_shared/__tests__/bitrix-client.test.ts` | 15 | resolveDeptEnum · resolve Compras · resolve Marketing · resolve Recursos Humanos … |
+| `supabase/functions/_shared/__tests__/bitrix-pull.test.ts` | 15 | nomeCompleto · junta nome e sobrenome sem espaco duplo · usa o que existe quando falta um dos lados · devolve null quando nao ha nome utilizavel … |
 | `supabase/functions/_shared/__tests__/company-validation.test.ts` | 15 | normalizeCnpj · remove pontuacao · tolera valor nulo vindo de payload JSON · isValidCnpj … |
 | `supabase/functions/_shared/__tests__/cron-auth.test.ts` | 15 | timingSafeEqual · compara conteudo, nao referencia · rejeita tamanhos diferentes · requestToken … |
 | `supabase/functions/_shared/__tests__/org-credit-budget.test.ts` | 15 | parseOrgCreditBudgetDecision · lê a linha devolvida pela RPC (array de uma linha) · aceita o objeto solto · recusa (fail-closed) quando a resposta não é uma decisão … |
@@ -2665,6 +2740,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useLushaCreditUsage.test.ts` | 13 | monthStartIso · devolve o primeiro dia do mês em UTC · não recua de mês no último instante do mês · summarizeLushaCreditUsage … |
 | `src/hooks/__tests__/useRealtimeScrapeJobs.test.ts` | 13 | useRealtimeScrapeJobs · uses private channel name scoped to org id · applies organization_id filter for UPDATE events only · does not subscribe when user is null … |
 | `src/lib/__tests__/campaigns.test.ts` | 13 | checkCampaignTransition (etapa 108) · campanha concluida nao volta a ativa · campanha concluida nao vai para pausada nem rascunho · rascunho vira ativa e pausada volta a ativa … |
+| `src/lib/__tests__/tracingBrowser.test.ts` | 13 | mesmaOrigem · aceita subcaminho da origem e ignora barra final · recusa domínio parecido que não é a origem · recusa string vazia … |
 | `supabase/functions/_shared/__tests__/api-rate-limit.test.ts` | 13 | parseRateLimitDecision · aprova quando a RPC devolve allowed=true · bloqueia quando a RPC devolve allowed=false · marca indisponivel (e nao  … |
 | `supabase/functions/_shared/__tests__/leadcontact-client.test.ts` | 13 | assertLeadContactOk · deixa passar resposta sem code · deixa passar code 0 · deixa passar code 200 … |
 | `e2e/companies-crud.spec.ts` | 12 | Companies — List & Filters (Demo) · loads company list with header controls · real-time search filters list · filters panel exposes sector and IPC score facets … |
@@ -2675,11 +2751,14 @@ _nenhum item encontrado_
 | `src/lib/__tests__/mfa-policy.test.ts` | 12 | parseAdminMfaPolicy · lê a resposta da RPC · trata resposta ausente ou inválida como política desligada · não aceita valor que não seja booleano true … |
 | `e2e/auth.spec.ts` | 11 | Auth — Login Page · renders login card with brand and core elements · renders both Entrar and Criar Conta tabs · toggles password visibility … |
 | `e2e/rls-guarantees.spec.ts` | 11 | RLS — leitura anônima bloqueada em tabelas multi-tenant · anon não lê linhas de  · RLS — leitura anônima bloqueada em tabelas isentas sensíveis · anon não lê linhas de  … |
-| `src/components/lux/__tests__/SidebarFooter.test.tsx` | 11 | Sidebar — P1 Dynamic Footer · renders all nav items when expanded · renders system status section when expanded · hides system status when collapsed … |
 | `src/components/lux/__tests__/StakeholderCard.test.tsx` | 11 | StakeholderCard utilities · getInitials returns first+last initials · getSeniority returns correct config · getScoreGradient returns gradient classes … |
 | `src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx` | 11 | painéis de monitoramento: erro não se confunde com vazio · tendência de SLA mostra erro e não a mensagem de vazio · tendência de SLA: nova tentativa dispara outra leitura · resiliência multi-fila mostra erro e não  … |
 | `src/hooks/__tests__/useOrgCreditBudget.test.ts` | 11 | parseOrgCreditBudget · lê a linha da RPC (array de uma linha) · organização sem teto: consumo continua visível, teto não · resposta vazia ou inválida vira  … |
 | `src/hooks/__tests__/useRealtimeCompanies.test.ts` | 11 | useRealtimeCompanies · uses private channel name scoped to org id · applies organization_id filter in subscription config · does not subscribe when user is null … |
+| `src/lib/__tests__/geo.test.ts` | 11 | distanciaKm · é zero para o mesmo ponto · acerta São Paulo ↔ Rio de Janeiro (~357 km) · acerta São Paulo ↔ Brasília (~870 km) … |
+| `supabase/functions/_shared/__tests__/cors.test.ts` | 11 | corsPara: origem por requisicao · devolve a origem exata quando ela e legitima · cai para a origem canonica quando a origem e estranha · nunca devolve curinga … |
+| `supabase/functions/_shared/__tests__/crm-sync.test.ts` | 11 | salesforce: corpoDaConta manda o site como veio e os números arredondados · salesforce: campo opcional vazio não vira null no corpo · salesforce: acha por site OU nome e manda o Bearer · salesforce: apóstrofo no nome não quebra o SOQL (injeção) … |
+| `supabase/functions/_shared/__tests__/discover.test.ts` | 11 | descobrirPaginas · acha as paginas por grupo · nao sai do dominio da empresa · trata www como o mesmo site … |
 | `supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts` | 11 | checkFunctionRateLimit · libera (null) quando a RPC devolve allowed=true · recusa com 429 quando o teto foi atingido · usa escopo de usuario quando nao ha organizacao … |
 | `supabase/functions/_shared/__tests__/web-scrape.test.ts` | 11 | robots.txt parser · permite quando não há regras · aplica Disallow para User-agent: * · prefere grupo específico do UA sobre wildcard … |
 | `src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx` | 10 | CompanyDetailModal — acoes do rodape · le os dados do Google Meu Negocio escopados pela organizacao ativa · nao exibe mais o botao Iniciar Sequencia (sem motor de sequencias) · Enviar Email abre o cliente de e-mail do contato principal … |
@@ -2688,7 +2767,9 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePersistedFilters.test.ts` | 10 | usePersistedFilters · returns default state on first render · persists state updates to localStorage · restores state from localStorage … |
 | `supabase/functions/_shared/__tests__/scim-core.test.ts` | 10 | normalizeScimPath strips gateway prefix · normalizeScimPath strips bare /scim mount · normalizeScimPath keeps /v2 paths and normalizes leading slash · parseUserNameFilter extracts quoted value … |
 | `supabase/functions/email-oauth-callback/__tests__/nonce.test.ts` | 10 | email-oauth-connect: o nonce e guardado · grava o nonce com dono, provedor e escopo · nao inicia o fluxo quando o nonce nao pode ser guardado · o modo dry_run devolve antes de gastar nonce … |
+| `supabase/functions/hubspot-sync/__tests__/negocios-sem-duplicar.test.ts` | 10 | sincronizacao de negocios · usa o id guardado em hubspot_id para atualizar em vez de criar · procura por dealname antes de criar quando ainda nao tem id · salva o id devolvido pelo HubSpot no negocio local … |
 | `supabase/functions/public-api/__tests__/idempotencia.test.ts` | 10 | public-api: Idempotency-Key nas gravacoes · aceita o cabecalho no CORS (senao o navegador nem manda) · so olha o cabecalho em rota de gravacao · reserva a chave ANTES de gravar no recurso … |
+| `src/components/lux/__tests__/MapFilters.test.tsx` | 9 | MapFilters · renders search input and filter count · displays IPC score label with current value · calls onSearchChange when typing … |
 | `src/components/lux/lusha/DecisionMakersGrid.test.tsx` | 9 | DecisionMakersGrid · renderiza header do domínio + badge com total quando não há erro · renderiza badge de erro e não desenha a tabela quando r.error existe · renderiza linha por decisor com nome, cargo e link do LinkedIn … |
 | `src/components/lux/lusha/types.test.ts` | 9 | types.ts (R34) — contratos · DeptGroup: label + items · LushaContact aceita nullables e recusa campos ausentes · LushaSession: arrays nullable e status nullable … |
 | `src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx` | 9 | PainelComEstado · mostra a falha com nova tentativa e esconde o conteudo · mostra o esqueleto enquanto carrega · mostra o vazio no lugar do conteudo … |
@@ -2696,16 +2777,21 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts` | 9 | db (withOrg) — bulk DELETE scope guards · injeta organization_id ANTES de filtros adicionais (.in) · soft delete: em companies, DELETE vira UPDATE deleted_at mantendo escopo de org · soft delete cobre TODAS as tabelas da lixeira — nenhuma delas emite DELETE real … |
 | `src/integrations/supabase/__tests__/withOrg.switching.test.ts` | 9 | withOrg — E2E switching de organização ativa · fluxo completo: opera em Org A, troca para Org B, e o filtro de leitura acompanha · bloqueia leitura cross-org: estando em Org A, cliente NÃO consegue forçar SELECT em Org B · bloqueia escrita cross-org após switch: tentar inserir com org antiga é interceptado … |
 | `src/lib/__tests__/deal-stages.test.ts` | 9 | checkStageTransition · permite andar entre etapas abertas, inclusive voltando · permite fechar a partir de etapa aberta · recusa reabrir negocio ganho e explica o motivo … |
+| `src/lib/__tests__/dsar.test.ts` | 9 | diasDeAtraso (etapa 142) · pedido vencido ha 15 dias mostra 15 · vencido no mesmo dia conta 1 dia quando ja passou do horario · prazo no futuro nao vira atraso negativo … |
 | `src/lib/__tests__/enrichFailureMessages.test.ts` | 9 | describeEnrichFailure · usa o status not_found antes de olhar o erro cru · aponta o CNPJ fora do padrão como causa acionável pelo usuário · separa limite do provedor de credencial recusada … |
 | `src/lib/__tests__/validarEnv.test.ts` | 9 | variaveisAusentes · nao acusa nada quando as tres estao preenchidas · acusa cada uma das tres quando faltam · trata string vazia e so espacos como ausente … |
 | `src/lib/dlq/__tests__/classify.test.ts` | 9 | classifyDlqReason · classifica rede · classifica rate limit · classifica auth … |
 | `src/lib/resilience/simulator.test.ts` | 9 | simulator - backoff · cresce exponencialmente e respeita o cap · simulator - cenários · erro permanente (4xx) sempre vai para DLQ quando falha … |
 | `supabase/functions/_shared/__tests__/dns-guard.test.ts` | 9 | isBlockedLookupDomain · permite %s · MX nulo (RFC 7505) · reconhece  … |
+| `supabase/functions/_shared/__tests__/log-estruturado.test.ts` | 9 | log estruturado das edges · emite uma unica linha JSON com funcao, nivel, mensagem e horario · usa o console do nivel pedido · carimba o trace_id do traceparent do front … |
 | `supabase/functions/_shared/__tests__/qa-run-key.test.ts` | 9 | qa-run-key (etapa 166) · usa a chave pronta quando o CI manda run_key · monta a chave a partir do run_id do metadata · aceita run_id numerico … |
 | `supabase/functions/_shared/__tests__/webhook-backoff.test.ts` | 9 | webhookRetryDelayMs · segue exatamente 1min / 5min / 15min / 1h / 6h · nunca devolve undefined fora da faixa · e monotonicamente crescente … |
 | `src/components/lux/__tests__/CompanyTable.test.tsx` | 8 | CompanyTable — Virtualized list · renders Score IPC header · renders company names · applies correct score color classes … |
 | `src/components/lux/__tests__/DashboardView.test.tsx` | 8 | DashboardView — P1 Chart Legibility · renders Performance Semanal chart section · renders chart with strokeWidth 2.5 for better legibility · renders chart dots for data points … |
 | `src/components/lux/__tests__/MutationsErroAviso.test.tsx` | 8 | avisos de erro nas mutacoes (etapa 215) · avisa quando pausar o workflow falha, com o motivo do banco · avisa quando remover o workflow falha · avisos de erro nas mutacoes (etapa 216) … |
+| `src/components/lux/__tests__/StakeholderEditDialog.test.tsx` | 8 | normalizarTags · tira espaços e o cerquilha inicial · descarta repetidas ignorando maiúscula e minúscula · descarta vazias … |
+| `src/components/lux/__tests__/companyListFilters.cicloDeVida.test.ts` | 8 | filtro de ciclo de vida (item 29) · sem estagio marcado nao filtra · estagio especifico vira igualdade · marcar lead inclui a empresa sem estagio gravado … |
+| `src/components/lux/company-detail/strength.test.ts` | 8 | normalizeStrength · trata %s como alta · trata %s como baixa · texto desconhecido, vazio e nulo caem no meio … |
 | `src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts` | 8 | R35 fuzz — historyUtils robusto contra payloads adversos · filterHistory nunca lança e retorna subconjunto válido · filterHistory com janelas inválidas não estoura · formatDurationMs blindado contra NaN/negativos/infinito … |
 | `src/components/lux/monitoring/__tests__/DlqHealthCard.test.tsx` | 8 | DlqHealthCard · renderiza título e severidade  · mostra severidade  · exibe o valor de itens pendentes … |
 | `src/hooks/__tests__/usePiiRules.test.ts` | 8 | regrasAtivasPii · devolve lista vazia quando o hook ainda nao carregou · descarta regra desligada: so ela nao muda o arquivo exportado · resumoMascaramentoPii … |
@@ -2715,6 +2801,7 @@ _nenhum item encontrado_
 | `src/lib/resilience/autotune.test.ts` | 8 | autotune - score · recompensa sucesso e penaliza DLQ/SLA · autotune - enumeração · descarta políticas com cap menor que base … |
 | `supabase/functions/_shared/__tests__/fetch-timeout.test.ts` | 8 | fetchComPrazo · desiste no prazo com erro nomeado em vez de esperar para sempre · devolve a resposta e repassa método, cabeçalhos e corpo quando o destino responde · não engole erro de rede como tempo-limite … |
 | `supabase/functions/_shared/__tests__/instagram-config-hash.test.ts` | 8 | normalizeTarget: trim, lowercase, remove @ e # · clampLimit: default, floor, ceil e truncamento · computeConfigHash: mesma tupla ⇒ mesmo hash (estabilidade) · computeConfigHash: invariante a variações de forma do target … |
+| `supabase/functions/_shared/__tests__/scrape-job-machine.test.ts` | 8 | maquina de estados de scrape_jobs · caminho feliz: pending -> running -> completed · recusa pular a execucao · recusa ressuscitar job entregue … |
 | `supabase/functions/_shared/__tests__/scrape-results-save.test.ts` | 8 | saveScrapeResults: grava empresas e resultados com org e job do chamador · saveScrapeResults: linha recusada nao vira resultado nem some do log · saveScrapeResults: sem job grava a empresa e nao tenta scrape_results · saveScrapeResults: lote vazio devolve zero sem tocar no banco … |
 | `supabase/functions/_shared/__tests__/workflow-phases.test.ts` | 8 | declaredPhases · devolve vazio para steps ausente, nulo ou nao-array · ignora entradas sem phase ou com phase nao-string · coleta as fases declaradas … |
 | `supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts` | 8 | send-scheduled-reports: numeros isolados por organizacao · toda consulta de metrica filtra por organization_id · agendamento sem organizacao nao envia · a conta remetente continua presa a organizacao do agendamento … |
@@ -2723,6 +2810,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompaniesView.test.tsx` | 7 | CompaniesView — P0 Mobile Actions & P1 Score Tooltip · renders the view title · renders Score column header with HelpCircle tooltip · renders export CSV button … |
 | `src/components/lux/__tests__/ErrorBoundary.test.tsx` | 7 | ErrorBoundary · renders children when no error · renders error UI when child throws · shows error message in details … |
 | `src/components/lux/__tests__/company-filters-utils.test.ts` | 7 | classificacao de empresa por nota · cada nota cai numa unica faixa · o nivel e derivado da faixa, nunca da tela · o rotulo acompanha o nivel … |
+| `src/components/lux/lusha/DetailsModal.test.tsx` | 7 | DetailsModal · fechado nao renderiza conteudo · certificacoes: titulo, contagem e contexto do decisor · cursos e premios usam o titulo certo … |
 | `src/components/lux/lusha/constants.test.ts` | 7 | DEPT_GROUPS (R34) — estrutura e invariantes · expõe exatamente 5 grupos · labels PT-BR canônicos em ordem estável · grupo  … |
 | `src/components/lux/monitoring/__tests__/DlqAlertSettingsCard.test.tsx` | 7 | DlqAlertSettingsCard · renderiza título e campos de configuração · chama a mutação de salvar com valores saneados ao clicar em Salvar · desabilita edição para não-administradores … |
 | `src/components/lux/monitoring/__tests__/slaRiskAnalysis.test.ts` | 7 | detectSlaRisk · sinaliza fila cujo p95 excede o SLA configurado · não sinaliza quando o p95 está dentro do SLA · respeita a tolerância percentual … |
@@ -2743,6 +2831,12 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/companies-upsert.test.ts` | 7 | upsertCompanies: usa place_id quando o banco aceita · upsertCompanies: cai para name_source quando place_id da 42P10 · upsertCompanies: sem constraint, insere quando a empresa ainda nao existe · upsertCompanies: sem constraint, atualiza quando a empresa ja existe … |
 | `supabase/functions/_shared/__tests__/lista-destinatarios.test.ts` | 7 | emailValido · recusa vazio, sem @ e sem dominio · montarDestinatarios · inclui contato ativo com email valido e empresa ativa … |
 | `supabase/functions/_shared/__tests__/places-fallback.test.ts` | 7 | placeToRow maps Places API place to gosom-compatible row · placeToRow tolerates places with only required fields · fetchPlacesResults returns null when API key is absent · fetchPlacesResults returns null when every keyword call fails … |
+| `supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts` | 7 | reviews da raspagem do Google Maps · normaliza o formato aninhado do provedor · aceita a grafia user_reviews, autor em texto e epoch em segundos · descarta avaliacao sem nota e sem texto … |
+| `supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts` | 7 | corpo do lusha-reveal · valida por esquema em vez de ler campo a campo · corpo que nao e JSON vira 400 e nao 500 · recusa antes de chamar a Lusha (nao gasta credito com corpo invalido) … |
+| `supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts` | 7 | public-api: erro de banco nao vaza para o cliente · nenhuma resposta devolve error.message no corpo · usa o helper que troca o detalhe por texto seguro · o corpo do cliente vem do formato unico de erro … |
+| `supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts` | 7 | sync do espelho · recusa rodar sem a credencial da origem · so avanca last_synced_at quando o sync termina inteiro · nao apaga linha do espelho … |
+| `supabase/functions/webhook-dispatcher/payload-do-destino.test.ts` | 7 | reconhece o destino pelo host da URL · Slack recebe text obrigatorio e nao o JSON cru · Teams manda MessageCard com facts · Discord manda content … |
+| `supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts` | 7 | historico de nota ipc · o recalculo manual grava com origem recalculo · o motor grava com origem workflow · os dois guardam a nota anterior e a nova, nao so a nova … |
 | `e2e/mobile-screens.spec.ts` | 6 | Celular — telas principais · painel inicial mostra o bloco de visao geral no celular · lista de empresas cabe na largura do celular sem rolagem horizontal · lista de empresas troca os botoes por menu de acoes no celular … |
 | `src/components/lux/__tests__/CampaignsView.test.tsx` | 6 | CampaignsView · renders heading · renders create button · shows campaign card when data loads … |
 | `src/components/lux/__tests__/EmptyState.test.tsx` | 6 | EmptyState · renders title and description · renders action button when actionLabel and onAction provided · renders multiple action buttons … |
@@ -2751,6 +2845,7 @@ _nenhum item encontrado_
 | `src/components/lux/layout/__tests__/Header.test.tsx` | 6 | Header · renders user initial when no avatar · renders avatar component when url provided · calls onOpenMobileSidebar on menu click … |
 | `src/components/lux/monitoring/__tests__/MonitoringView.test.tsx` | 6 | MonitoringView com fontes reais · sem nenhuma fonte: selo fica em  · fila morta em nível crítico derruba o selo · saturação de conexões do banco derruba o selo mesmo com demais fontes saudáveis … |
 | `src/components/lux/monitoring/__tests__/slaHistoryChartData.test.ts` | 6 | buildSlaChartData · retorna vazio para entrada vazia · ordena cronologicamente mesmo com entrada fora de ordem · aplica carry-forward: fila não alterada mantém o último valor … |
+| `src/hooks/useOracleV2.pull.test.ts` | 6 | formatPullResumo · avisa quando nenhum contato foi enviado ao CRM ainda · prioriza o erro sobre a contagem de mudancas · avisa que card sumido nao foi apagado … |
 | `src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts` | 6 | usePermissions - papel desconhecido nao e administrador · enquanto as organizacoes carregam, nao se declara admin · se a busca falhou, nao se declara admin · resolve para admin quando o escopo pessoal e confirmado … |
 | `src/hooks/__tests__/useScheduledReports.test.ts` | 6 | useScheduledReports.sendNow · dispara a edge function com o report_id e avisa o envio · nao anuncia envio quando o periodo ja foi enviado (skipped) · mostra a falha devolvida pela funcao em vez de sucesso … |
 | `src/hooks/__tests__/useScrapeQueueJobs.test.ts` | 6 | useScrapeQueueJobs · usa o prefixo que o realtime de scrape_jobs invalida · nao consulta quando nenhuma tarefa tem job ligado · deduplica e ordena os ids para a chave nao variar com a ordem da fila … |
@@ -2758,25 +2853,25 @@ _nenhum item encontrado_
 | `src/lib/__tests__/csv.test.ts` | 6 | buildCsv · prepends a UTF-8 BOM for Excel/PT-BR compatibility · quotes cells containing comma, quote, newline or semicolon · neutralizes formula injection (CSV injection) … |
 | `supabase/functions/_shared/__tests__/chaos.chi2.test.ts` | 6 | Chaos — χ² & colisões (Rodada #20) · χ² para rate=${rate} em ${N} tasks (erro relativo < 5%) · rate=0 absoluto (0 hits em 5.000) · rate=1 absoluto (5.000/5.000) … |
 | `supabase/functions/_shared/__tests__/chaos.test.ts` | 6 | shouldInjectChaos · é determinístico para o mesmo task_id · respeita rate=0 (nunca injeta) · respeita rate=1 (sempre injeta) … |
+| `supabase/functions/_shared/__tests__/crm-empresa.test.ts` | 6 | dominio: tira protocolo, www e caminho · dominio: aceita site sem protocolo · dominio: sem site ou sem ponto devolve null · texto vazio vira undefined para nao sobrescrever campo no CRM … |
 | `supabase/functions/_shared/__tests__/hiker-normalize-extra.test.ts` | 6 | hashtags/mentions: unicode preservado, case lowercased, dedup · hashtags: extraídos do caption combinam com o campo  · hashtag(): tag do contexto entra como primeira hashtag sem duplicar · reply threads: parentCommentId resolvido em N níveis … |
 | `supabase/functions/_shared/__tests__/template-campanha.test.ts` | 6 | personalizarModelo · troca todas as variaveis oferecidas pela tela de modelos · mantem {{nome}} como primeiro nome e aceita espacos e maiusculas · variavel sem dado vira vazio, nunca o texto cru … |
 | `supabase/functions/_shared/__tests__/tracking-links.test.ts` | 6 | tracking-links · abre pixel com parâmetros assinados que o track-open aceita · gera link de click assinado para a URL destino · aplica pixel e reescreve links no corpo, preservando o texto original … |
 | `supabase/functions/_shared/tests/retry-classification.test.ts` | 6 | rede ou timeout sem status continua sendo tentado · erro do servidor do destino (5xx) continua sendo tentado · 4xx de requisicao errada nao e tentado de novo · 408, 425 e 429 sao transitorios … |
+| `supabase/functions/public-api/publicApiSpec.test.ts` | 6 | spec lista um caminho de busca e um por id para cada recurso de escrita · stakeholders e somente leitura na spec · rotas de identidade e polling existem · toda operacao declara resposta de credencial recusada e de quota … |
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
 | `src/components/lux/__tests__/AIAgentView.stream.test.ts` | 5 | lerRespostaEmStream · usa o evento done como texto final · monta o texto pelos deltas quando nao ha done · aceita resposta JSON do formato antigo … |
 | `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
 | `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
 | `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
-| `src/components/lux/__tests__/MapFilters.test.tsx` | 5 | MapFilters · renders search input and filter count · displays IPC score label with current value · calls onSearchChange when typing … |
 | `src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts` | 5 | resumirMotivo · mantem motivo curto intacto · corta motivo longo e sinaliza com reticencias · nao vaza quebras de linha nem espacos repetidos … |
 | `src/hooks/__tests__/orgCacheKeys.test.ts` | 5 | chave de cache escopada por organizacao · $nome troca de chave ao trocar de organizacao · relatorios agendados · a lista troca de chave ao trocar de organizacao … |
 | `src/hooks/__tests__/useDlqReplay.test.ts` | 5 | useDlqReplay · invoca instagram-dlq-replay com o payload correto e retorna o result · invoca web-dlq-replay quando motor é  · extrai a mensagem de FunctionsHttpError via context.text() … |
 | `src/integrations/supabase/__tests__/withOrg.trashRpc.test.ts` | 5 | lixeira passa pelas funcoes de administrador · db.trash chama lixeira_listar com org, tabela e coluna de rotulo · db.restore chama lixeira_restaurar e nao escreve na tabela · db.hardDelete chama lixeira_excluir_definitivo … |
 | `src/lib/__tests__/demoViews.test.ts` | 5 | shouldShowDemoNotice · avisa nas views sem dados de exemplo quando a demonstração está ativa · não avisa nas views que têm dados de exemplo · não avisa fora da demonstração … |
-| `src/lib/__tests__/dsar.test.ts` | 5 | diasDeAtraso (etapa 142) · pedido vencido ha 15 dias mostra 15 · vencido no mesmo dia conta 1 dia quando ja passou do horario · prazo no futuro nao vira atraso negativo … |
 | `src/lib/__tests__/safe-next-path.test.ts` | 5 | safeNextPath · aceita caminho relativo same-origin · recusa destino absoluto com //, evitando open redirect · recusa URL absoluta (http) e javascript: … |
 | `src/lib/resilience/__tests__/compareReport.test.ts` | 5 | buildComparison · classifies improvement, regression and stability · marks new and removed scenarios · computes aggregate deltas and top lists … |
-| `supabase/functions/_shared/__tests__/cors.test.ts` | 5 | corsHeaders · tem as três chaves que as funções espalham na resposta · libera todo cabeçalho que o cliente Supabase manda · libera os métodos que o cliente Supabase usa … |
+| `supabase/functions/_shared/__tests__/guard-centralizado-aplicado.test.ts` | 5 | guard centralizado do banco · revoga exatamente as 28 funcoes de manutencao · toda revogacao tira tambem PUBLIC, anon e authenticated · as funcoes usadas pela UI passam a chamar o helper … |
 | `supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts` | 5 | HikerClient — teto de espera por invocação · não dorme os 300s do Retry-After: devolve erro retryable para a fila reagendar · ainda tenta de novo quando o recuo cabe no teto, e soma as esperas · para de tentar quando a soma das esperas ultrapassaria o teto informado … |
 | `supabase/functions/_shared/__tests__/hiker-normalize.test.ts` | 5 | normalize(profile) — business + creator sem undefined · normalize(posts) — image, reel, carousel, sponsored sem undefined · normalize(hashtag) — inclui tag e cobre reel/carousel · normalize(comments) — root + reply sem undefined … |
 | `supabase/functions/_shared/__tests__/notification-preferences.test.ts` | 5 | tipo sem preferencia nunca e silenciado (alerta operacional) · preferencia desligada bloqueia o tipo correspondente · preferencia ausente herda o padrao · filtro mantem quem aceita e remove quem desligou … |
@@ -2791,6 +2886,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/GradientAvatar.test.tsx` | 4 | GradientAvatar · usa as iniciais quando não há src · troca para as iniciais quando a imagem falha (antes ficava ícone quebrado) · renderiza a imagem quando há src válido |
 | `src/components/lux/__tests__/ICPConfigView.test.tsx` | 4 | useICPConfig (mocked) · returns activeConfig with criteria · returns isLoading false · returns save function |
 | `src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx` | 4 | LostReasonsDialog — valor perdido por moeda (etapa 120) · nao soma moedas diferentes no valor perdido · mostra o valor do motivo por moeda ao lado da contagem · sem negocios perdidos, nao afirma valor nenhum |
+| `src/components/lux/__tests__/StakeholderCriacao.test.tsx` | 4 | StakeholderEditDialog — criação (item 51) · sem empresa em contexto pede a empresa antes de deixar criar · com empresa em contexto não pede empresa e cria vinculado · criar sem empresa escolhida fica bloqueado no botão |
 | `src/components/lux/__tests__/WorkflowsView.test.tsx` | 4 | WorkflowsView · renders heading · renders create button · shows workflow cards when data loads |
 | `src/components/lux/__tests__/companyListFilters.favoritos.test.ts` | 4 | filtro de favoritos (item 52) · sem a opcao marcada nao filtra por favorito · marcada, exige starred = true · estado antigo sem a chave continua valido (nao filtra) |
 | `src/components/lux/map/__tests__/popupEscape.test.ts` | 4 | popup do mapa · escapa nome setor e local · descarta href javascript: · mantem link https valido |
@@ -2806,9 +2902,13 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRateLimit.test.ts` | 4 | useRateLimit · should not be locked initially · should lock after exceeding max attempts · should unlock after window windowMs |
 | `src/hooks/__tests__/useRolePermissions.test.tsx` | 4 | useRolePermissions · aplica a mudanca antes da resposta do banco · desfaz a mudanca otimista e avisa quando a gravacao falha · mantem a mudanca quando a gravacao conclui sem erro |
 | `src/integrations/supabase/withOrg.test.ts` | 4 | withOrg Multi-tenant Isolation · should block access to unclassified tables (Deny-by-Default) · should allow access to scoped tables when org is active · should block write operations without active organization |
+| `src/integrations/supabase/__tests__/realtimeChannels.test.ts` | 4 | ADR-004: canais de Realtime · encontra os canais do front · todo canal carrega o escopo no nome · a lista de canais com nome fixo continua curta e explicita |
+| `src/integrations/supabase/__tests__/realtimeRls.test.ts` | 4 | ADR-004: tabelas publicadas no Realtime · encontra as tabelas publicadas · todas tem RLS habilitada em alguma migration · todas tem ao menos uma policy |
 | `src/integrations/supabase/__tests__/trashLabelColumns.test.ts` | 4 | TRASH_LABEL_COLUMN ↔ types.ts · cobre as oito tabelas com soft delete · a coluna de rotulo de %s (%s) existe no schema · deals usa title, nao name |
 | `src/tests/fuzzing-validation.test.ts` | 4 | Fuzzing & Validation: Webhooks and Edge Functions · should reject malformed JSON payloads · should reject missing required fields (e.g., event_type) · should handle invalid UUIDs gracefully |
 | `src/tests/multi-tenant.test.ts` | 4 | Multi-Tenant Isolation (SafeOrg) · should automatically inject organization_id into SELECT queries · should fail closed on SELECT when no organization is active · should block cross-tenant injection attempts in values |
+| `supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts` | 4 | relatorio agendado respeita a preferencia do dono · semanal bloqueia quando o dono desligou weekly_report · semanal passa quando o dono ligou weekly_report · relatorio diario e mensal seguem email_notifs |
+| `supabase/functions/_shared/__tests__/reviews-na-gravacao.test.ts` | 4 | gravacao da raspagem com reviews · empresa e resultados seguem gravados e as reviews entram na companhia certa · raspagem sem reviews nao toca a tabela · falha ao gravar review nao derruba a empresa nem o resultado |
 | `supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts` | 4 | gmaps-proxy: sync-results nao paga duas vezes pela mesma busca · confere o que ja esta gravado antes de chamar o provedor · conta sem baixar as linhas · devolve o sync reconciliado, sem inventar empresas criadas |
 | `supabase/functions/rls-tests/index.test.ts` | 4 | rls-tests: rejeita 401 quando NÃO há Authorization Bearer · rls-tests: rejeita Bearer JWT corrompido (gateway OU guard) · rls-tests: retorna 403 quando JWT é válido mas user não é admin · rls-tests: retorna relatório estruturado quando admin chama |
 | `e2e/accessibility.spec.ts` | 3 | Acessibilidade (axe-core) · Dashboard não tem violações WCAG 2 A/AA · Configurações não tem violações WCAG 2 A/AA |
@@ -2819,6 +2919,8 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/DemoNotice.test.tsx` | 3 | DemoNotice · explica qual área não tem demonstração e leva para criar conta · oferece voltar ao painel quando o layout passa a navegação |
 | `src/components/lux/__tests__/PlacesApiNewToggle.test.tsx` | 3 | PlacesApiNewToggle · grava pela RPC set_places_api_new_flag, nao por UPDATE direto na tabela · mostra o erro da RPC em vez de mentir sucesso |
 | `src/components/lux/__tests__/ProxyFormDialog.test.tsx` | 3 | ProxyFormDialog · mostra a mensagem de validacao no submit invalido em vez de lancar · envia os valores aparados quando o formulario e valido |
+| `src/components/lux/company-detail/CopyButton.test.tsx` | 3 | CopyButton · copia o texto e troca o rotulo para Copiado · volta ao rotulo normal depois de 1,5s |
+| `src/components/lux/company-detail/timeline.test.tsx` | 3 | timeline · todo tipo com icone tem cor · cobre os sete tipos que o banco emite |
 | `src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx` | 3 | AuditLogExportPanel — aviso de mascaramento · avisa que o arquivo sai mascarado quando ha regra ligada · nao avisa nada quando nenhuma regra esta ligada |
 | `src/contexts/__tests__/DemoContext.test.tsx` | 3 | DemoProvider · clears the query cache when entering demo mode so real data never shows as demo · clears the query cache when leaving demo mode so sample data never leaks to a real session |
 | `src/hooks/__tests__/useAutomationsMonitor.test.ts` | 3 | useAutomationsMonitor — canal em tempo real · abre o canal com a organização ativa · recria o canal com a organização nova quando ela muda |
@@ -2826,12 +2928,14 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/orgFixtureSync.test.ts` | 3 | fixture de tabelas multi-tenant é derivada das migrations · está em dia com supabase/migrations · o gerador produz uma lista não vazia e ordenada |
 | `src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts` | 3 | caminho de envio respeita a lixeira da lista de supressao · toda leitura de email_suppressions carrega deleted_at IS NULL · a consulta de supressao do lote e escopada pela organizacao da campanha |
 | `src/lib/mcp/__tests__/emissor-projeto.test.ts` | 3 | emissor de autenticacao do MCP (etapa 046) · usa o mesmo projeto do config.toml · aponta para um project ref plausivel, nunca para um projeto de teste |
+| `supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts` | 3 | CORS: origem restrita nas edge functions · encontra as edge functions · nenhuma devolve Access-Control-Allow-Origin com curinga |
 | `supabase/functions/_shared/__tests__/gmaps-mapper.test.ts` | 3 | parseCsv respects quoted commas and escapes · mapGmapsRow extracts full 36-field set from gosom CSV row · mapGmapsRow uses safe fallbacks for missing fields |
 | `supabase/functions/_shared/__tests__/linkedin-url.test.ts` | 3 | publicIdFromLinkedInUrl · extrai de ${nome} · retorna vazio para ${nome} |
 | `e2e/dlq-web-smoke.spec.ts` | 2 | DLQ web — smoke · ciclo enqueue → DLQ → snapshot → replay |
 | `e2e/lusha-smoke.spec.ts` | 2 | Lusha Intelligence — smoke · carrega a view sem erros de runtime |
 | `e2e/oracle-decisor-flow.spec.ts` | 2 | Oracle v2 — fluxo end-to-end real (busca → decisores → enriquecimento) · busca decisores em empresa real e enriquece pelo menos um contato |
 | `e2e/oracle-v2.spec.ts` | 2 | Oracle v2 — smoke · painel resiliente: Error Boundary não derruba a aba quando preflight falha |
+| `src/components/lux/__tests__/BotoesIconeComRotulo.test.ts` | 2 | botoes de icone tem nome acessivel · todo Button com size=icon declara aria-label ou title |
 | `src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx` | 2 | CompanyPagination - rotulos acessiveis (etapa 256) · anuncia as setas e as paginas |
 | `src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx` | 2 | StakeholderFinderView — paginacao no servidor · pede uma faixa de linhas, contagem exata e nenhuma coluna de dados brutos |
 | `src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx` | 2 | bloqueia quem nao e administrador · libera o administrador |
@@ -2870,7 +2974,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/components/lux/monitoring/QaHistoryPanel.tsx` |
 | `invoke(` | `src/components/lux/monitoring/VaultCookiesPanel.tsx` |
 | `invoke(` | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
-| `invoke(` | `src/components/lux/settings/HubSpotPanel.tsx` |
+| `invoke(` | `src/components/lux/settings/CrmPanel.tsx` |
 | `notify` | `src/components/lux/workflows/WorkflowCard.tsx` |
 | `invoke(` | `src/hooks/useDlqReplay.ts` |
 | `invoke(` | `src/hooks/useRateLimit.ts` |
@@ -2878,11 +2982,14 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useScheduledReports.ts` |
 | `invoke(` | `src/hooks/useWebhooks.ts` |
 | `invoke(` | `src/pages/AdminCompanies.tsx` |
+| `notify` | `supabase/functions/_shared/workflow-steps.ts` |
 | `enqueue(` | `supabase/functions/ai-agent/index.ts` |
 | `sendMail` | `supabase/functions/campaign-dispatch/index.ts` |
 | `notifyRows` | `supabase/functions/org-violation-alerts/index.ts` |
 | `sendMail` | `supabase/functions/send-scheduled-reports/index.ts` |
 | `mercadopago` | `supabase/functions/technographics-detect/index.ts` |
+| `slack.com` | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
+| `notifyError` | `supabase/functions/workflow-engine/execucao.ts` |
 | `notify` | `supabase/functions/workflow-engine/index.ts` |
 | `notifyError` | `supabase/functions/workflow-engine/index.ts` |
 | `notify_on_scrape_import` | `supabase/migrations/20260331104943_bad1a93f-0ffb-4464-9289-e3fc1ccfe273.sql` |
@@ -2908,6 +3015,8 @@ _nenhum item encontrado_
 | `notify_on_workflow_complete` | `supabase/migrations/20261204180000_revoke_anon_gatilhos.sql` |
 | `notify_on_enrichment` | `supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql` |
 | `notify_on_workflow_complete` | `supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql` |
+| `notify_on_enrichment` | `supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql` |
+| `notify_on_workflow_complete` | `supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql` |
 
 ## N. Regras citadas em comentários do código
 
@@ -2917,6 +3026,7 @@ _nenhum item encontrado_
 | Etapa 283 do docs/qa/04-PLANO.md (achado G2-2). O limite declarado era | `vitest.config.ts` |
 | portao vermelho no primeiro push. Entao o limite virou catraca no piso | `vitest.config.ts` |
 | PGRST301/PGRST302: JWT ausente/expirado. 42501: RLS/permissão negada. | `src/App.tsx` |
+| parece falha do sistema em vez de falta de permissao. | `src/App.tsx` |
 | Deve ser montado DENTRO de <BrowserRouter>. | `src/App.tsx` |
 | * Instala o listener de unhandledrejection apenas no client. */ | `src/App.tsx` |
 | Antes de tudo: configuracao incompleta deve virar mensagem legivel, nao tela branca. | `src/main.tsx` |
@@ -2940,6 +3050,7 @@ _nenhum item encontrado_
 | página 2 filtraria apenas o que veio na página 2. | `src/components/lux/StakeholderFinderView.tsx` |
 | * Limite conhecido: a busca livre não cobre mais um PEDAÇO de etiqueta — | `src/components/lux/StakeholderFinderView.tsx` |
 | deve ser persistido); se o servidor ainda responder JSON puro, cai no | `src/components/lux/ai-stream.ts` |
+| negocio fechado —, entao a tela so le e filtra; nunca escreve o estagio. | `src/components/lux/company-filters-utils.ts` |
 | `active` do registro em edicao: salvar nao pode reativar um relatorio | `src/components/lux/analytics/ScheduledReportsTab.tsx` |
 | Variantes A/B — apenas na primeira etapa de e-mail. */} | `src/components/lux/campaigns/CampaignFormFields.tsx` |
 | Falha de carregamento não pode virar "zero" silencioso: os KPIs abaixo | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
@@ -2957,6 +3068,8 @@ _nenhum item encontrado_
 | o portão real é a regra do banco (etapa 138). | `src/components/lux/layout/nav-items.ts` |
 | * Requisito de permissão de um item de menu, ou `null` se não há. */ | `src/components/lux/layout/nav-items.ts` |
 | Degradado: serviços bloqueantes prontos, apenas opcionais (LinkedIn) com falha. | `src/components/lux/lusha/OracleV2Panel.tsx` |
+| * Raio em km. `0` significa "sem limite" (filtro desligado). */ | `src/components/lux/map/MapFilters.tsx` |
+| Verde = lead qualificado. O limite vem da fonte unica do front (etapa 099), | `src/components/lux/map/MapMarkerIcons.tsx` |
 | nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(location)}`, | `src/components/lux/map/MapMarkerIcons.tsx` |
 | real é a regra do banco: feature_flags só aceita escrita de administrador | `src/components/lux/monitoring/ChaosEngineeringPanel.tsx` |
 | uma segunda regra de permissão que possa divergir do backend. | `src/components/lux/monitoring/QaHistoryPanel.tsx` |
@@ -2972,6 +3085,8 @@ _nenhum item encontrado_
 | - Mostra/edita configurações da org ativa (limite, janela, cooldown). | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | * Acesso: apenas admins (gate feito por `usePermissions` no caller). | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | * Abrir o pedido não apaga nada: inicia o prazo legal de 30 dias e registra um | `src/components/lux/settings/AccountDeletionPanel.tsx` |
+| Merge: rotacionar só o token não pode apagar o client_id já gravado. | `src/components/lux/settings/CrmPanel.tsx` |
+| (comparação sem diferenciar maiúsculas) e no máximo 20. | `src/components/lux/stakeholders/stakeholder-form-utils.ts` |
 | Regras: company_id não vazio; user_id somente dígitos. | `src/hooks/oracleV2Helpers.ts` |
 | apaga nada — inicia o prazo legal de 30 dias e espelha um pedido DSAR de | `src/hooks/useAccountDeletion.ts` |
 | * Preenchido apenas quando o disparo veio da taxa de erro 5xx. */ | `src/hooks/useApiLatencyAlertSettings.ts` |
@@ -3034,6 +3149,7 @@ _nenhum item encontrado_
 | - no maximo 5 envios por carregamento e 1 por segundo, para erro em laco; | `src/lib/reportarErro.ts` |
 | * Sanitize user input: trim, strip tags, limit length */ | `src/lib/sanitize.ts` |
 | Aqui ficam apenas transformações determinísticas — nada de I/O — para que | `src/lib/sourceQualityReport.ts` |
+| * Compara apenas origem, ignorando caixa e barra final. */ | `src/lib/tracingBrowser.ts` |
 | * Validacao das variaveis de ambiente exigidas na inicializacao do site. | `src/lib/validarEnv.ts` |
 | * Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores | `src/lib/validarEnv.ts` |
 | * Item mínimo do histórico de alertas necessário para as agregações. */ | `src/lib/dlq/aggregations.ts` |
@@ -3073,14 +3189,19 @@ _nenhum item encontrado_
 | // Usado APENAS como fallback de identificação quando a Lusha devolve zero | `supabase/functions/_shared/apollo-client.ts` |
 | • Timeout explícito: uma busca não pode ficar pendurada no Apollo. | `supabase/functions/_shared/apollo-client.ts` |
 | * true quando o fallback deve ser desligado nesta execução (401/403) */ | `supabase/functions/_shared/apollo-client.ts` |
+| negocio e, as vezes, o nome. O resto fica de fora de proposito. | `supabase/functions/_shared/bitrix-pull.ts` |
+| por causa do CRM e decisao de negocio, nao de sincronizacao. | `supabase/functions/_shared/bitrix-pull.ts` |
 | Cache local por-isolate SOMENTE do fast-path (state === "closed"). | `supabase/functions/_shared/circuit-breaker.ts` |
 | Invalidar cache imediatamente: qualquer falha deve forçar próxima | `supabase/functions/_shared/circuit-breaker.ts` |
 | * Etapas 118 e 119 (G20-1): validacao de empresa no lado do servidor. | `supabase/functions/_shared/company-validation.ts` |
 | function roda em Deno e nao importa de `src/`. Se a regra mudar, mude nos dois. | `supabase/functions/_shared/company-validation.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
+| nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e | `supabase/functions/_shared/cors.ts` |
+| `corsPara(req)`, que devolve a origem exata. O objeto fica apenas como valor | `supabase/functions/_shared/cors.ts` |
 | o gate apenas libera a execução, e todas as operações internas usam o client | `supabase/functions/_shared/cron-auth.ts` |
 | caminho relativo. NÃO adicionar deps externas aqui — deve permanecer puro. | `supabase/functions/_shared/departmentMap.ts` |
 | Business Development | `supabase/functions/_shared/departmentMap.ts` |
+| assinando o destinatario em lugar da URL, com `t` e prazo. Assim a rota nao | `supabase/functions/_shared/descadastro.ts` |
 | * true quando o domínio NÃO pode ser consultado (interno, reservado ou IP literal). */ | `supabase/functions/_shared/dns-guard.ts` |
 | Vai **somente** para o log, junto da correlação. Nunca para o corpo. | `supabase/functions/_shared/erro-resposta.ts` |
 | Tempo-limite para chamadas a serviços externos (etapas 181–190 de | `supabase/functions/_shared/fetch-timeout.ts` |
@@ -3115,6 +3236,7 @@ _nenhum item encontrado_
 | * Créditos que a chamada deve consumir. Default 1. */ | `supabase/functions/_shared/org-credit-budget.ts` |
 | * `_shared/api-rate-limit.ts` resolve o caso da API publica, onde a contagem | `supabase/functions/_shared/org-function-rate-limit.ts` |
 | * Regra de falha, igual a da etapa 038: FECHADO. Sem decisao da RPC a chamada | `supabase/functions/_shared/org-function-rate-limit.ts` |
+| um forjar o IP (e furar allowlist, rate limit por IP e registro de auditoria). | `supabase/functions/_shared/request-ip.ts` |
 | * A regra ? a mesma usada pelo worker de raspagem: erro de rede/timeout e | `supabase/functions/_shared/retry-classification.ts` |
 | (cedo demais) e 429 (limite de requisi??es), que s?o transit?rios e, no | `supabase/functions/_shared/retry-classification.ts` |
 | * 429 ? limite do destino: esperar mais do que o backoff normal. */ | `supabase/functions/_shared/retry-classification.ts` |
@@ -3122,6 +3244,8 @@ _nenhum item encontrado_
 | somente service_role como webhook_deliveries). | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | * Ambientes nos quais esta tabela ainda não existe ou deve ser ignorada no teste de isolamento. | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | empresa raspada e gravada com `organization_id`, e o banco garante no maximo | `supabase/functions/_shared/scrape-results-save.ts` |
+| Nota ausente nao pode virar 0: `Number("")` e `Number(null)` dao 0 e a | `supabase/functions/_shared/scrape-results-save.ts` |
+| * O SMTP aqui e deliberadamente minimo: EHLO, MAIL FROM, RCPT TO, RSET e QUIT. | `supabase/functions/_shared/smtp-check.ts` |
 | * Parte pura/síncrona da validação: protocolo, host literalmente proibido, e | `supabase/functions/_shared/ssrf-guard.ts` |
 | Limite defensivo do número de links reescritos por email (evita abuso/overhead). | `supabase/functions/_shared/tracking-links.ts` |
 | Se estourar o limite, mantém os links restantes originais (nunca quebra o email). | `supabase/functions/_shared/tracking-links.ts` |
@@ -3132,10 +3256,15 @@ _nenhum item encontrado_
 | prazo de validade. | `supabase/functions/_shared/tracking-signature.ts` |
 | varios caminhos no mesmo servidor fora do ar deve abrir UM disjuntor, e | `supabase/functions/_shared/webhook-backoff.ts` |
 | num nome fixo, para nunca gerar chave sem limite a partir de entrada do | `supabase/functions/_shared/webhook-backoff.ts` |
+| verdadeira: passo mal preenchido não pode derrubar a automação inteira. | `supabase/functions/_shared/workflow-steps.ts` |
+| pode cancelar o resto), exceto `condition`, que interrompe por regra. | `supabase/functions/_shared/workflow-steps.ts` |
 | * Simple State Machine for Business Workflows | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
 | * Criterio `select` da tela: nivel minimo de presenca online. */ | `supabase/functions/_shared/domain/ipc/normalizarCriterios.ts` |
 | * Nivel minimo de presenca online exigido. Etapa 097. */ | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | * Retorna true se a task deve receber injeção sintética de falha. | `supabase/functions/_shared/web-scrape/chaos.ts` |
+| robots.txt proibe, e no maximo `limite` paginas — o custo e previsivel. | `supabase/functions/_shared/web-scrape/discover.ts` |
+| * Links cortados pelo limite. */ | `supabase/functions/_shared/web-scrape/discover.ts` |
+| o limite de paginas ja contem o risco. | `supabase/functions/_shared/web-scrape/discover.ts` |
 | * SPA sem SSR: shell HTML mínimo, texto visível curto e scripts pesados. | `supabase/functions/_shared/web-scrape/heuristics.ts` |
 | Conversor mínimo HTML → Markdown sem dependências (para não depender de | `supabase/functions/_shared/web-scrape/html-to-markdown.ts` |
 | Parser mínimo de robots.txt (User-agent + Disallow/Allow) com cache em banco. | `supabase/functions/_shared/web-scrape/robots.ts` |
@@ -3144,6 +3273,8 @@ _nenhum item encontrado_
 | Precedência: o rule com prefixo mais específico vence (comprimento). | `supabase/functions/_shared/web-scrape/robots.ts` |
 | limite de email por RFC 5321 | `supabase/functions/auth-rate-limit/index.ts` |
 | limite). Com ele, um IP só alcança MAX_DISTINCT_PER_IP identificadores | `supabase/functions/auth-rate-limit/index.ts` |
+| tocar no banco (apagar por causa do CRM e decisao de negocio); | `supabase/functions/bitrix-pull/index.ts` |
+| Limite baixo de proposito: cada contato custa duas chamadas ao Bitrix e o | `supabase/functions/bitrix-pull/index.ts` |
 | { campaign_id } processa apenas aquela campanha (trigger manual). | `supabase/functions/campaign-dispatch/index.ts` |
 | limite defensivo por ciclo para respeitar rate limits do provedor | `supabase/functions/campaign-dispatch/index.ts` |
 | Gate de auth (gap R27-CRIT-01): aceita apenas | `supabase/functions/campaign-dispatch/index.ts` |
@@ -3154,6 +3285,7 @@ _nenhum item encontrado_
 | Seleção de variante A/B: apenas a etapa 0 decide (etapas seguintes | `supabase/functions/campaign-dispatch/index.ts` |
 | segredo está configurado. Senão, envia apenas texto simples (sem | `supabase/functions/campaign-dispatch/index.ts` |
 | Evento "sent" apenas na primeira mensagem da sequência (métrica de envio). | `supabase/functions/campaign-dispatch/index.ts` |
+| O destinatario nao entra na linha: e-mail e dado pessoal e nao pode ir para o log. | `supabase/functions/campaign-dispatch/index.ts` |
 | * Duração de uma etapa de espera em milissegundos (mínimo 1 minuto). */ | `supabase/functions/campaign-dispatch/index.ts` |
 | Fallback: continua enviando apenas texto simples (sem HTML/tracking). | `supabase/functions/campaign-dispatch/index.ts` |
 | // A regra de quem pode receber fica em _shared/lista-destinatarios.ts (testada). | `supabase/functions/campaign-enqueue-recipients/index.ts` |
@@ -3171,46 +3303,23 @@ _nenhum item encontrado_
 | autenticado e esteja no prazo, e o apaga ao usar (uso unico). | `supabase/functions/email-oauth-connect/index.ts` |
 | Permissão: dono pode remover a sua própria; org accounts exigem admin | `supabase/functions/email-oauth-disconnect/index.ts` |
 | Conta na lixeira (deleted_at) nao pode continuar sendo sincronizada. | `supabase/functions/email-poll-replies/index.ts` |
+| SMTP nao pode reprovar um e-mail bom. | `supabase/functions/email-verify/index.ts` |
+| A conexao inteira tem prazo; servidor lento nunca segura a resposta. | `supabase/functions/email-verify/index.ts` |
+| * Executa o minimo do protocolo ate o RCPT TO e devolve a interpretacao. */ | `supabase/functions/email-verify/index.ts` |
 | 1. teto por IP na janela (mesma tabela de rate limit do login, etapa 036); | `supabase/functions/error-report/index.ts` |
 | quebra: o CSV continua saindo na resposta, apenas sem arquivo guardado. | `supabase/functions/export-scrape-job/index.ts` |
 | Falha silenciosa: contabilidade não deve derrubar a resposta. | `supabase/functions/gmaps-places-search/index.ts` |
 | fluxo autenticado, porem sem usuario. Escopo estrito -- apenas atualiza o | `supabase/functions/gmaps-proxy/index.ts` |
+| * Cria ou atualiza o negocio no HubSpot e devolve o id usado la. | `supabase/functions/hubspot-sync/index.ts` |
+| * O pareamento e pelo `hubspot_id` que o sistema guarda. Se o negocio local | `supabase/functions/hubspot-sync/index.ts` |
+| create e o save local nao gera segundo negocio no proximo ciclo. | `supabase/functions/hubspot-sync/index.ts` |
+| 404 = negocio apagado la. Recria abaixo e troca o id. | `supabase/functions/hubspot-sync/index.ts` |
+| * Liga o negocio a empresa no HubSpot. Falha aqui nao invalida o negocio. */ | `supabase/functions/hubspot-sync/index.ts` |
+| Negocio local -> id da empresa no HubSpot, para ligar os dois la. | `supabase/functions/hubspot-sync/index.ts` |
+| Empresa fora do lote (ou negocio sem empresa numa sync pontual) fica | `supabase/functions/hubspot-sync/index.ts` |
 | params?: { limit?: number, max_attempts?: number, sla_seconds?: number, | `supabase/functions/instagram-enqueue/index.ts` |
 | Validacao por esquema (etapa 168): a validacao manual anterior deixava | `supabase/functions/instagram-enqueue/index.ts` |
 | `{ limit, ...params }` em seguida sobrescrevia o `limit` ja validado. O zod | `supabase/functions/instagram-enqueue/index.ts` |
 | apenas target_type, target_value, params.limit e organization_id). | `supabase/functions/instagram-enqueue/index.ts` |
 | Não expõe payload sensível — retorna somente resumo. | `supabase/functions/instagram-worker/index.ts` |
-| Etapa 170 (G17-4): TODA falha consome tentativa. A regra anterior | `supabase/functions/instagram-worker/index.ts` |
-| 24 * 60 * 60 * 1000).toISOString()).order("created_at", { ascending: false }).limit(10), | `supabase/functions/lead-score-ai/index.ts` |
-| 500, nao 200: a falha nao pode chegar como sucesso a quem monitora | `supabase/functions/lusha-cookie-health/index.ts` |
-| ── 3. Chamada Lusha V3 (apenas domínios sem cache) ── | `supabase/functions/lusha-decision-makers/index.ts` |
-| Desistência por prazo tem código próprio: a chamada é paga e o | `supabase/functions/lusha-decision-makers/index.ts` |
-| ── Rate limit dedicado: extrai Retry-After (segundos ou HTTP date) ── | `supabase/functions/lusha-decision-makers/index.ts` |
-| ── 4. Persistência em public.lusha_contacts (apenas resultados frescos) ── | `supabase/functions/lusha-decision-makers/index.ts` |
-| Reveal (V2) é crédito pago da Lusha por contato — sem limite por org, um | `supabase/functions/lusha-reveal/index.ts` |
-| ── 1b) Rate limit por organização — reveal gasta crédito pago da Lusha. | `supabase/functions/lusha-reveal/index.ts` |
-| Cliente service_role: usado no rate limit e no registro de consumo de | `supabase/functions/lusha-reveal/index.ts` |
-| Desistir por prazo não garante que a Lusha não cobrou: a tentativa é | `supabase/functions/lusha-reveal/index.ts` |
-| `_shared/api-rate-limit.ts` (mesma regra da etapa 038) cobre o soluco | `supabase/functions/lusha-search/index.ts` |
-| * Somente leitura: so passa comando iniciado por SELECT / WITH ... SELECT / | `supabase/functions/mcp-query/index.ts` |
-| EXPLAIN, e so uma instrucao. Lista de proibicoes (a anterior barrava apenas | `supabase/functions/mcp-query/index.ts` |
-| Auth: apenas leitura do proprio usuario; a familia /admin/ do GoTrue | `supabase/functions/mcp-query/index.ts` |
-| Etapa 180: a mensagem do tempo-limite carrega o host do destino; ela | `supabase/functions/mcp-query/index.ts` |
-| O prazo abaixo corta a ESPERA desta funcao; o cancelamento do lado do banco | `supabase/functions/mcp-query/index.ts` |
-| LinkedIn é opcional para o Oracle v2 (fluxo usa apenas Lusha + LeadContact). | `supabase/functions/oracle-cookies-preflight/index.ts` |
-| * Este preflight NÃO chama a API do serviço — ele apenas lê o que o vault | `supabase/functions/oracle-cookies-preflight/index.ts` |
-| além de manipular o rate limit de uma org à qual não pertence. | `supabase/functions/oracle-push-bitrix/index.ts` |
-| de consumir o rate limit de busca da vítima (IDOR cross-tenant). | `supabase/functions/oracle-search-decisors/index.ts` |
-| Rate limit por organização (30 buscas/hora) | `supabase/functions/oracle-search-decisors/index.ts` |
-| limite configurado de OrgMismatchError dentro da janela definida | `supabase/functions/org-violation-alerts/index.ts` |
-| limite e está fora do cooldown: | `supabase/functions/org-violation-alerts/index.ts` |
-| * O endpoint não retorna dados sensíveis: apenas resumo agregado. | `supabase/functions/org-violation-alerts/index.ts` |
-| continua intacto; some apenas o arquivo. | `supabase/functions/prune-job-exports/index.ts` |
-| apenas se forem mais velhos que a retencao - um upload feito entre a | `supabase/functions/prune-job-exports/index.ts` |
-| * Regra de selecao dos arquivos orfaos do bucket `job-exports`. | `supabase/functions/prune-job-exports/regras.ts` |
-| @param corte      ISO do limite de retencao; arquivo mais novo nunca entra | `supabase/functions/prune-job-exports/regras.ts` |
-| GET    /companies?limit=&offset= | `supabase/functions/public-api/index.ts` |
-| GET    /events?limit=&after=&table=&action=  (Zapier polling trigger) | `supabase/functions/public-api/index.ts` |
-| Limite de requisições por API key por hora (janela fixa, server-side) | `supabase/functions/public-api/index.ts` |
-| Só os campos de negócio legítimos abaixo passam; tudo mais é descartado | `supabase/functions/public-api/index.ts` |
-| … +39 linhas — lista completa em `context.json` | |
+| … +88 linhas — lista completa em `context.json` | |

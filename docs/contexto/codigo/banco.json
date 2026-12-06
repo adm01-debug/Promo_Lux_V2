@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 362,
+ "migrations": 394,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "33 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "35 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -93,6 +93,7 @@
   "_org_credit_used",
   "_pii_redact_jsonb",
   "_utc_month_start",
+  "aal2_quando_mfa_obrigatorio",
   "ab_two_proportion_test",
   "accept_org_invite",
   "admin_mfa_policy",
@@ -114,8 +115,10 @@
   "auditar_contato_lusha",
   "authenticate_api_key",
   "auto_tune_queue_slas",
+  "calcular_ciclo_de_vida_empresa",
   "calcular_taxa_enriquecimento",
   "campaign_ab_stats",
+  "campaigns_status_transicao_valida",
   "can_access",
   "cancel_account_deletion",
   "capture_api_latency_snapshots",
@@ -178,7 +181,6 @@
   "enqueue_scrape_task",
   "enqueue_webhook_event",
   "enrichment_funnel_counts",
-  "erase_subject_data",
   "evaluate_api_latency_alerts",
   "evaluate_circuit_breaker_alerts",
   "evaluate_dlq_alerts",
@@ -186,7 +188,6 @@
   "evaluate_partition_policies",
   "evaluate_vault_cookie_alerts",
   "export_audit_logs",
-  "export_subject_data",
   "fail_scrape_task",
   "fail_web_scrape_task",
   "fail_workflow_step",
@@ -281,6 +282,7 @@
   "prune_health_checks",
   "prune_pg_net_health_snapshots",
   "prune_qa_reaper_runs",
+  "prune_rate_limit_windows",
   "prune_scheduled_report_runs",
   "public_api_events",
   "public_api_list",
@@ -291,6 +293,9 @@
   "read_client_error_summary",
   "reap_stuck_campaign_messages",
   "reap_stuck_queue_tasks",
+  "recalcular_ciclo_de_vida_empresa",
+  "recalcular_ciclo_de_vida_todas",
+  "recontar_reunioes_campanha",
   "record_campaign_event",
   "record_campaign_reply",
   "record_org_violation",
@@ -300,6 +305,7 @@
   "refresh_lead_score",
   "refresh_next_best_actions",
   "refresh_org_scores",
+  "registrar_reuniao_campanha",
   "replay_dead_letter",
   "replay_dead_letter_batch",
   "replay_instagram_dead_letter_batch",
@@ -320,6 +326,7 @@
   "set_pii_rule",
   "set_places_api_new_flag",
   "set_require_admin_mfa_flag",
+  "sistema_saude_atual",
   "sla_autotune_blocked_streaks",
   "sla_compliance_stats",
   "sla_deadline",
@@ -328,8 +335,14 @@
   "submit_survey_response",
   "sync_suppression_from_recipient",
   "system_recovery_health",
+  "tg_mirror_set_updated_at",
   "touch_api_key",
   "touch_last_known_ip",
+  "trg_companies_ciclo_de_vida",
+  "trg_companies_score_ciclo_de_vida",
+  "trg_deal_ciclo_de_vida",
+  "trg_recipient_ciclo_de_vida",
+  "trg_reuniao_campanha",
   "trg_scrape_job_webhook",
   "trg_workflow_run_webhook",
   "update_automation_steps_updated_at",
@@ -404,13 +417,6 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "update_auth_rate_limits_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "auth_rate_limits",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "on_auth_user_created",
    "quando": "after",
    "evento": "insert",
@@ -467,11 +473,11 @@
    "funcao": "prevent_user_id_change"
   },
   {
-   "nome": "trg_campaigns_prevent_uid_change",
+   "nome": "trg_campaigns_status_transicao",
    "quando": "before",
-   "evento": "update",
+   "evento": "update of status",
    "tabela": "campaigns",
-   "funcao": "prevent_user_id_change"
+   "funcao": "campaigns_status_transicao_valida"
   },
   {
    "nome": "trg_campaigns_updated_at",
@@ -479,13 +485,6 @@
    "evento": "update",
    "tabela": "campaigns",
    "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "trg_prevent_user_id_change_campaigns",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "campaigns",
-   "funcao": "prevent_user_id_change"
   },
   {
    "nome": "trg_soft_delete_admin_campaigns",
@@ -530,11 +529,11 @@
    "funcao": "prevent_user_id_change"
   },
   {
-   "nome": "tr_companies_version",
+   "nome": "trg_companies_ciclo_de_vida_default",
    "quando": "before",
-   "evento": "update",
+   "evento": "insert",
    "tabela": "companies",
-   "funcao": "increment_version"
+   "funcao": "trg_companies_ciclo_de_vida"
   },
   {
    "nome": "trg_companies_enrichment_notify",
@@ -544,13 +543,6 @@
    "funcao": "notify_on_enrichment"
   },
   {
-   "nome": "trg_companies_prevent_uid_change",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "companies",
-   "funcao": "prevent_user_id_change"
-  },
-  {
    "nome": "trg_companies_propaga_soft_delete",
    "quando": "after",
    "evento": "update of deleted_at",
@@ -558,32 +550,25 @@
    "funcao": "propaga_soft_delete_stakeholders"
   },
   {
+   "nome": "trg_companies_reuniao_campanha",
+   "quando": "after",
+   "evento": "update of lifecycle_stage",
+   "tabela": "companies",
+   "funcao": "trg_reuniao_campanha"
+  },
+  {
+   "nome": "trg_companies_score_ciclo_de_vida",
+   "quando": "after",
+   "evento": "update of ipc_score",
+   "tabela": "companies",
+   "funcao": "trg_companies_score_ciclo_de_vida"
+  },
+  {
    "nome": "trg_companies_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "companies",
    "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "trg_companies_validate_ipc",
-   "quando": "before",
-   "evento": "insert or update",
-   "tabela": "companies",
-   "funcao": "validate_ipc_score"
-  },
-  {
-   "nome": "trg_notify_enrichment",
-   "quando": "after",
-   "evento": "update",
-   "tabela": "companies",
-   "funcao": "notify_on_enrichment"
-  },
-  {
-   "nome": "trg_prevent_user_id_change_companies",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "companies",
-   "funcao": "prevent_user_id_change"
   },
   {
    "nome": "trg_soft_delete_admin_companies",
@@ -605,13 +590,6 @@
    "evento": "insert or update or delete",
    "tabela": "companies",
    "funcao": "enqueue_webhook_event"
-  },
-  {
-   "nome": "update_companies_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "companies",
-   "funcao": "update_updated_at_column"
   },
   {
    "nome": "validate_company_rating_trg",
@@ -670,13 +648,6 @@
    "funcao": "increment_version"
   },
   {
-   "nome": "tr_deals_version",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "deals",
-   "funcao": "increment_version"
-  },
-  {
    "nome": "trg_audit_deals",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -696,13 +667,6 @@
    "evento": "update of stage_id",
    "tabela": "deals",
    "funcao": "validate_deal_stage_transition"
-  },
-  {
-   "nome": "trg_deals_b_exige_motivo_perda",
-   "quando": "before",
-   "evento": "update of stage_id",
-   "tabela": "deals",
-   "funcao": "require_lost_reason_on_loss"
   },
   {
    "nome": "trg_deals_b_exige_motivo_perda_insert",
@@ -824,13 +788,6 @@
    "funcao": "prevent_user_id_change"
   },
   {
-   "nome": "trg_prevent_user_id_change_intent_signals",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "intent_signals",
-   "funcao": "prevent_user_id_change"
-  },
-  {
    "nome": "trg_audit_ip_allowlist",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -853,20 +810,6 @@
   },
   {
    "nome": "trg_ipc_config_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "ipc_config",
-   "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "trg_prevent_user_id_change_ipc_config",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "ipc_config",
-   "funcao": "prevent_user_id_change"
-  },
-  {
-   "nome": "update_ipc_config_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "ipc_config",
@@ -901,13 +844,6 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "update_lusha_contacts_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "lusha_contacts",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "trg_lusha_dm_hist_updated",
    "quando": "before",
    "evento": "update",
@@ -922,11 +858,39 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "update_lusha_search_sessions_updated_at",
+   "nome": "trg_mirror_carriers_updated_at",
    "quando": "before",
    "evento": "update",
-   "tabela": "lusha_search_sessions",
-   "funcao": "update_updated_at_column"
+   "tabela": "mirror_carriers",
+   "funcao": "tg_mirror_set_updated_at"
+  },
+  {
+   "nome": "trg_mirror_contacts_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "mirror_contacts",
+   "funcao": "tg_mirror_set_updated_at"
+  },
+  {
+   "nome": "trg_mirror_employees_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "mirror_employees",
+   "funcao": "tg_mirror_set_updated_at"
+  },
+  {
+   "nome": "trg_mirror_origins_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "mirror_origins",
+   "funcao": "tg_mirror_set_updated_at"
+  },
+  {
+   "nome": "trg_mirror_suppliers_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "mirror_suppliers",
+   "funcao": "tg_mirror_set_updated_at"
   },
   {
    "nome": "trg_next_best_actions_updated",
@@ -937,20 +901,6 @@
   },
   {
    "nome": "prevent_user_id_change_notifications",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "notifications",
-   "funcao": "prevent_user_id_change"
-  },
-  {
-   "nome": "trg_notifications_prevent_uid_change",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "notifications",
-   "funcao": "prevent_user_id_change"
-  },
-  {
-   "nome": "trg_prevent_user_id_change_notifications",
    "quando": "before",
    "evento": "update",
    "tabela": "notifications",
@@ -1083,13 +1033,6 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "update_profiles_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "profiles",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "trg_log_queue_sla_change",
    "quando": "after",
    "evento": "insert or update",
@@ -1174,20 +1117,6 @@
    "funcao": "log_audit_event"
   },
   {
-   "nome": "trg_prevent_user_id_change_scrape_jobs",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "scrape_jobs",
-   "funcao": "prevent_user_id_change"
-  },
-  {
-   "nome": "trg_scrape_jobs_prevent_uid_change",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "scrape_jobs",
-   "funcao": "prevent_user_id_change"
-  },
-  {
    "nome": "trg_scrape_jobs_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1200,13 +1129,6 @@
    "evento": "update of status",
    "tabela": "scrape_jobs",
    "funcao": "trg_scrape_job_webhook"
-  },
-  {
-   "nome": "update_scrape_jobs_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "scrape_jobs",
-   "funcao": "update_updated_at_column"
   },
   {
    "nome": "trg_scrape_queue_updated_at",
@@ -1223,25 +1145,11 @@
    "funcao": "prevent_user_id_change"
   },
   {
-   "nome": "trg_prevent_user_id_change_scrape_results",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "scrape_results",
-   "funcao": "prevent_user_id_change"
-  },
-  {
    "nome": "update_sla_alert_settings_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "sla_alert_settings",
    "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "prevent_user_id_change_stakeholders",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "stakeholders",
-   "funcao": "prevent_user_id_change"
   },
   {
    "nome": "trg_audit_stakeholders",
@@ -1251,25 +1159,11 @@
    "funcao": "log_audit_event_safe"
   },
   {
-   "nome": "trg_prevent_user_id_change_stakeholders",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "stakeholders",
-   "funcao": "prevent_user_id_change"
-  },
-  {
    "nome": "trg_stakeholders_herda_soft_delete",
    "quando": "before",
    "evento": "insert",
    "tabela": "stakeholders",
    "funcao": "herda_soft_delete_da_empresa"
-  },
-  {
-   "nome": "trg_stakeholders_prevent_uid_change",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "stakeholders",
-   "funcao": "prevent_user_id_change"
   },
   {
    "nome": "trg_stakeholders_updated_at",
@@ -1284,13 +1178,6 @@
    "evento": "insert or update or delete",
    "tabela": "stakeholders",
    "funcao": "enqueue_webhook_event"
-  },
-  {
-   "nome": "update_stakeholders_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "stakeholders",
-   "funcao": "update_updated_at_column"
   },
   {
    "nome": "trg_audit_user_roles",
@@ -1349,25 +1236,11 @@
    "funcao": "notify_on_workflow_complete"
   },
   {
-   "nome": "trg_prevent_user_id_change_workflow_runs",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "workflow_runs",
-   "funcao": "prevent_user_id_change"
-  },
-  {
    "nome": "trg_wh_workflow_runs",
    "quando": "after",
    "evento": "update of status",
    "tabela": "workflow_runs",
    "funcao": "trg_workflow_run_webhook"
-  },
-  {
-   "nome": "trg_workflow_runs_notify",
-   "quando": "after",
-   "evento": "update",
-   "tabela": "workflow_runs",
-   "funcao": "notify_on_workflow_complete"
   },
   {
    "nome": "audit_workflows",
@@ -1384,13 +1257,6 @@
    "funcao": "prevent_user_id_change"
   },
   {
-   "nome": "trg_prevent_user_id_change_workflows",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "workflows",
-   "funcao": "prevent_user_id_change"
-  },
-  {
    "nome": "trg_soft_delete_admin_workflows",
    "quando": "before",
    "evento": "insert or update of deleted_at",
@@ -1398,21 +1264,7 @@
    "funcao": "enforce_soft_delete_admin_only"
   },
   {
-   "nome": "trg_workflows_prevent_uid_change",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "workflows",
-   "funcao": "prevent_user_id_change"
-  },
-  {
    "nome": "trg_workflows_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "workflows",
-   "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "update_workflows_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "workflows",
@@ -1423,7 +1275,7 @@
   {
    "nome": "campaign-dispatch-10min",
    "agenda": "*/10 * * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "campaign-dispatch"
   },
   {
@@ -1450,13 +1302,13 @@
   {
    "nome": "circuit-breaker-alerts-every-5min",
    "agenda": "*/5 * * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "circuit-breaker-alerts"
   },
   {
    "nome": "cnpj-enrich-worker-every-2min",
    "agenda": "*/2 * * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "cnpj-enrich-worker"
   },
   {
@@ -1485,15 +1337,20 @@
    "migration": "20260721225851_96d1133c-350c-4bd1-be9c-96de97456af1.sql"
   },
   {
+   "nome": "daily-rate-limit-retention",
+   "agenda": "33 3 * * *",
+   "migration": "20261207120000_retencao_das_janelas_de_limite.sql"
+  },
+  {
    "nome": "dlq-alerts-15min",
    "agenda": "*/15 * * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "dlq-alerts"
   },
   {
    "nome": "email-poll-replies-5min",
    "agenda": "*/5 * * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "email-poll-replies"
   },
   {
@@ -1509,13 +1366,13 @@
   {
    "nome": "instagram-worker-1min",
    "agenda": "* * * * *",
-   "migration": "20261122280000_cron_instagram_worker.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "instagram-worker"
   },
   {
    "nome": "job-exports-retencao-diaria",
    "agenda": "20 4 * * *",
-   "migration": "20261126180000_job_exports_retencao.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "prune-job-exports"
   },
   {
@@ -1527,7 +1384,7 @@
   {
    "nome": "org-violation-alerts-5min",
    "agenda": "4-59/5 * * * *",
-   "migration": "20261122130000_cron_org_violation_alerts.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "org-violation-alerts"
   },
   {
@@ -1538,13 +1395,13 @@
   {
    "nome": "pg-net-watchdog-30m",
    "agenda": "*/30 * * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "pg-net-watchdog"
   },
   {
    "nome": "process-scrape-queue",
    "agenda": "* * * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "scrape-queue-worker"
   },
   {
@@ -1603,7 +1460,7 @@
   {
    "nome": "purge-soft-deleted-daily",
    "agenda": "0 3 * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "purge-soft-deleted"
   },
   {
@@ -1619,7 +1476,7 @@
   {
    "nome": "reaper-alerts-30min",
    "agenda": "*/30 * * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "reaper-alerts"
   },
   {
@@ -1630,7 +1487,7 @@
   {
    "nome": "retry-policy-tuner-daily",
    "agenda": "0 3 * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "retry-policy-tuner"
   },
   {
@@ -1652,25 +1509,31 @@
   {
    "nome": "send-scheduled-reports-hourly",
    "agenda": "7 * * * *",
-   "migration": "20261121230000_scheduled_reports_bulk_imports_role_permissions.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "send-scheduled-reports"
   },
   {
    "nome": "sla-alerts-hourly",
    "agenda": "7 * * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "sla-alerts"
   },
   {
    "nome": "sla-auto-tune-daily",
    "agenda": "20 4 * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "sla-auto-tune"
   },
   {
    "nome": "sla-snapshot-daily",
    "agenda": "0 3 * * *",
    "migration": "20261124010000_cron_snapshot_org_guard.sql"
+  },
+  {
+   "nome": "sync-espelho-6h",
+   "agenda": "17 */6 * * *",
+   "migration": "20261207270000_cron_sync_espelho.sql",
+   "chama_edge": "sync-espelho"
   },
   {
    "nome": "sync-gmaps-jobs",
@@ -1681,20 +1544,26 @@
   {
    "nome": "vault-cookie-health-daily",
    "agenda": "0 9 * * *",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "vault-cookie-health"
   },
   {
    "nome": "web-scrape-worker-30s",
    "agenda": "30 seconds",
-   "migration": "20261121190000_version_crons_with_vault_key.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "web-scrape-worker"
   },
   {
    "nome": "webhook-dispatcher-1min",
    "agenda": "* * * * *",
-   "migration": "20261126170000_cron_webhook_dispatcher.sql",
+   "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "webhook-dispatcher"
+  },
+  {
+   "nome": "workflow-engine-scheduled-30min",
+   "agenda": "13,43 * * * *",
+   "migration": "20261206010000_cron_workflow_agendado.sql",
+   "chama_edge": "workflow-engine"
   }
  ],
  "buckets": [
@@ -3266,8 +3135,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
-    "tr_update_auth_rate_limits_updated_at",
-    "update_auth_rate_limits_updated_at"
+    "tr_update_auth_rate_limits_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": true
@@ -4152,6 +4020,80 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "campaign_meetings": {
+   "colunas": {
+    "campaign_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "campaigns"
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "companies"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "deal_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "deals"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Membros leem reunioes de campanha",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_campaign_meetings_org",
+     "colunas": "organization_id, created_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "campaign_id->campaigns",
+    "company_id->companies",
+    "deal_id->deals",
+    "organization_id->organizations"
+   ],
+   "criada_em": "20261206200000_reuniao_da_campanha.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "campaign_messages": {
    "colunas": {
     "campaign_id": {
@@ -4681,7 +4623,9 @@
    "usada_no_front": 2,
    "usada_em_edges": [
     "campaign-dispatch",
-    "campaign-enqueue-recipients"
+    "campaign-enqueue-recipients",
+    "email-unsubscribe",
+    "workflow-engine"
    ],
    "triggers": [
     "sync_suppression_on_recipient_status",
@@ -5288,14 +5232,14 @@
    "usada_no_front": 4,
    "usada_em_edges": [
     "campaign-dispatch",
-    "campaign-enqueue-recipients"
+    "campaign-enqueue-recipients",
+    "workflow-engine"
    ],
    "triggers": [
     "audit_campaigns",
     "prevent_user_id_change_campaigns",
-    "trg_campaigns_prevent_uid_change",
+    "trg_campaigns_status_transicao",
     "trg_campaigns_updated_at",
-    "trg_prevent_user_id_change_campaigns",
     "trg_soft_delete_admin_campaigns"
    ],
    "sem_rls": false,
@@ -5663,15 +5607,15 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Service role gerencia snapshots",
-     "comando": "all",
-     "para": "service_role",
+     "nome": "circuit_breaker_snapshots_admin_select",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "Snapshots visíveis a autenticados",
-     "comando": "select",
-     "para": "authenticated",
+     "nome": "Service role gerencia snapshots",
+     "comando": "all",
+     "para": "service_role",
      "tipo": "permissive"
     }
    ],
@@ -6330,6 +6274,20 @@
      "default": null,
      "ref": null
     },
+    "lifecycle_changed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "lifecycle_stage": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "linkedin_url": {
      "tipo": "text",
      "nn": false,
@@ -6638,6 +6596,11 @@
      "unico": false
     },
     {
+     "nome": "idx_companies_lifecycle_stage",
+     "colunas": "organization_id, lifecycle_stage",
+     "unico": false
+    },
+    {
      "nome": "idx_companies_location_trgm",
      "colunas": "location gin_trgm_ops",
      "unico": false
@@ -6696,6 +6659,11 @@
      "nome": "uq_companies_org_name_source",
      "colunas": "organization_id, name, source",
      "unico": true
+    },
+    {
+     "nome": "uq_companies_organization_cnpj",
+     "colunas": "organization_id, cnpj",
+     "unico": true
     }
    ],
    "fks": [
@@ -6721,6 +6689,8 @@
     "ipc_score": "number | null",
     "lat": "number | null",
     "latitude": "number | null",
+    "lifecycle_changed_at": "string | null",
+    "lifecycle_stage": "string | null",
     "linkedin_url": "string | null",
     "lng": "number | null",
     "location": "string | null",
@@ -6757,7 +6727,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 17,
+   "usada_no_front": 18,
    "usada_em_edges": [
     "_shared",
     "admin-list-companies",
@@ -6768,7 +6738,9 @@
     "hubspot-sync",
     "mcp",
     "oracle-search-decisors",
+    "pipedrive-sync",
     "rls-tests",
+    "salesforce-sync",
     "send-scheduled-reports",
     "technographics-detect",
     "workflow-engine"
@@ -6777,22 +6749,103 @@
     "audit_companies",
     "increment_companies_version",
     "prevent_user_id_change_companies",
-    "tr_companies_version",
+    "trg_companies_ciclo_de_vida_default",
     "trg_companies_enrichment_notify",
-    "trg_companies_prevent_uid_change",
     "trg_companies_propaga_soft_delete",
+    "trg_companies_reuniao_campanha",
+    "trg_companies_score_ciclo_de_vida",
     "trg_companies_updated_at",
-    "trg_companies_validate_ipc",
-    "trg_notify_enrichment",
-    "trg_prevent_user_id_change_companies",
     "trg_soft_delete_admin_companies",
     "trg_validate_ipc_score",
     "trg_wh_companies",
-    "update_companies_updated_at",
     "validate_company_rating_trg"
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "company_lifecycle_history": {
+   "colunas": {
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "companies"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "from_stage": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "to_stage": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Membros leem historico de ciclo de vida",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_lifecycle_history_empresa",
+     "colunas": "company_id, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_lifecycle_history_org",
+     "colunas": "organization_id, created_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "company_id->companies",
+    "organization_id->organizations"
+   ],
+   "criada_em": "20261206180000_ciclo_de_vida_do_lead.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "company_reviews": {
    "colunas": {
@@ -6949,7 +7002,122 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "company_score_history": {
+   "colunas": {
+    "actor_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "companies"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'recalculo'",
+     "ref": null
+    },
+    "score_anterior": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "score_novo": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Membros veem historico de nota da propria org",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Service role grava historico de nota",
+     "comando": "insert",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_company_score_history_company",
+     "colunas": "company_id, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_company_score_history_org",
+     "colunas": "organization_id, created_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "company_id->companies",
+    "organization_id->organizations"
+   ],
+   "criada_em": "20261205190500_historico_de_notas_ipc.sql",
+   "colunas_types": {
+    "actor_id": "string | null",
+    "company_id": "string",
+    "created_at": "string",
+    "id": "string",
+    "organization_id": "string",
+    "origem": "string",
+    "score_anterior": "number | null",
+    "score_novo": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "workflow-engine"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -7306,8 +7474,22 @@
      "default": null,
      "ref": null
     },
+    "subject_handles": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "subject_name": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "subject_urls": {
+     "tipo": "text[]",
      "nn": false,
      "pk": false,
      "default": null,
@@ -7385,7 +7567,10 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "subject_handles",
+     "subject_urls"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -8329,6 +8514,13 @@
      "default": null,
      "ref": null
     },
+    "hubspot_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": false,
@@ -8463,6 +8655,11 @@
    ],
    "indices": [
     {
+     "nome": "deals_org_hubspot_id_uk",
+     "colunas": "organization_id, hubspot_id",
+     "unico": true
+    },
+    {
      "nome": "idx_deals_active",
      "colunas": "organization_id",
      "unico": false
@@ -8535,22 +8732,23 @@
     "version": "number"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "hubspot_id"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
    "usada_em_edges": [
     "conversation-intel",
+    "hubspot-sync",
     "lead-score-ai",
     "send-scheduled-reports"
    ],
    "triggers": [
     "increment_deals_version",
-    "tr_deals_version",
     "trg_audit_deals",
     "trg_deal_stage_change",
     "trg_deals_a_valida_transicao_etapa",
-    "trg_deals_b_exige_motivo_perda",
     "trg_deals_b_exige_motivo_perda_insert",
     "trg_deals_set_closed_at",
     "trg_deals_set_closed_at_insert",
@@ -9168,7 +9366,8 @@
     "email-oauth-callback",
     "email-oauth-disconnect",
     "email-poll-replies",
-    "send-scheduled-reports"
+    "send-scheduled-reports",
+    "workflow-engine"
    ],
    "triggers": [
     "trg_audit_email_accounts",
@@ -9318,7 +9517,8 @@
    "usada_no_front": 1,
    "usada_em_edges": [
     "campaign-dispatch",
-    "campaign-enqueue-recipients"
+    "campaign-enqueue-recipients",
+    "email-unsubscribe"
    ],
    "triggers": [
     "normalize_email_suppressions",
@@ -10898,8 +11098,7 @@
     "technographics-detect"
    ],
    "triggers": [
-    "prevent_user_id_change_intent_signals",
-    "trg_prevent_user_id_change_intent_signals"
+    "prevent_user_id_change_intent_signals"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -11152,9 +11351,7 @@
    "triggers": [
     "prevent_user_id_change_ipc_config",
     "trg_ipc_config_unico_ativo",
-    "trg_ipc_config_updated_at",
-    "trg_prevent_user_id_change_ipc_config",
-    "update_ipc_config_updated_at"
+    "trg_ipc_config_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -11451,6 +11648,20 @@
      "default": null,
      "ref": null
     },
+    "bitrix_stage_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "bitrix_synced_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "company_email_domain": {
      "tipo": "text",
      "nn": false,
@@ -11550,6 +11761,20 @@
      "ref": null
     },
     "email_source": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email_validated_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email_validation_status": {
      "tipo": "text",
      "nn": false,
      "pk": false,
@@ -11938,6 +12163,11 @@
      "unico": false
     },
     {
+     "nome": "idx_lusha_contacts_email_recusado",
+     "colunas": "organization_id",
+     "unico": false
+    },
+    {
      "nome": "idx_lusha_contacts_linkedin_cache",
      "colunas": "lower(rtrim(btrim(linkedin_url",
      "unico": false
@@ -12075,12 +12305,19 @@
     "x_url": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "bitrix_stage_id",
+     "bitrix_synced_at",
+     "email_validation_status",
+     "email_validated_at"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 3,
    "usada_em_edges": [
     "_shared",
+    "bitrix-pull",
+    "email-verify",
     "lusha-decision-makers",
     "lusha-search",
     "mcp",
@@ -12091,8 +12328,7 @@
    "triggers": [
     "trg_audit_lusha_contacts",
     "trg_lc_calcula_taxa",
-    "trg_lc_updated_at",
-    "update_lusha_contacts_updated_at"
+    "trg_lc_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -12760,8 +12996,830 @@
     "oracle-search-decisors"
    ],
    "triggers": [
-    "trg_lss_updated_at",
-    "update_lusha_search_sessions_updated_at"
+    "trg_lss_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "mirror_carriers": {
+   "colunas": {
+    "cidades_atendidas": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cnpj": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "data_validacao": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "estados_atendidos": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "external_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "homologado": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "observacoes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origin_key": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'singu'",
+     "ref": "mirror_origins"
+    },
+    "origin_updated_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "phone": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo_por_trecho": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "raw_data": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "removed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "score_geral": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sector": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "synced_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tipo_frete": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo_transporte": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "trade_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "transportadora_validada": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "website": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "mirror_carriers_read",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_mirror_carriers_cnpj",
+     "colunas": "cnpj",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "origin_key->mirror_origins"
+   ],
+   "criada_em": "20261207260000_espelho_contatos_da_origem.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "sync-espelho"
+   ],
+   "triggers": [
+    "trg_mirror_carriers_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "mirror_contacts": {
+   "colunas": {
+    "cargo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "departamento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "entity_kind": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "external_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "full_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "origin_key": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'singu'",
+     "ref": "mirror_origins"
+    },
+    "origin_updated_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "phone": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "raw_data": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "removed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "synced_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "mirror_contacts_read",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_mirror_contacts_company",
+     "colunas": "origin_key, company_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "origin_key->mirror_origins"
+   ],
+   "criada_em": "20261207260000_espelho_contatos_da_origem.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_mirror_contacts_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "mirror_employees": {
+   "colunas": {
+    "cargo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cargo_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "data_admissao": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "departamento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "external_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "full_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "origin_key": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'dp'",
+     "ref": "mirror_origins"
+    },
+    "origin_updated_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "raw_data": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "removed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "synced_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "mirror_employees_read",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_mirror_employees_status",
+     "colunas": "status",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "origin_key->mirror_origins"
+   ],
+   "criada_em": "20261207260000_espelho_contatos_da_origem.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_mirror_employees_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "mirror_origins": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "label": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_message": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_rows": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_status": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_synced_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "project_ref": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "mirror_origins_read",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261207260000_espelho_contatos_da_origem.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "sync-espelho"
+   ],
+   "triggers": [
+    "trg_mirror_origins_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "mirror_suppliers": {
+   "colunas": {
+    "categoria": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cnpj": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "data_homologacao": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "external_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "forma_pagamento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "homologado": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origin_key": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'singu'",
+     "ref": "mirror_origins"
+    },
+    "origin_updated_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pedido_minimo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "phone": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo_entrega_medio": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo_pagamento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "raw_data": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "removed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "score_geral": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sector": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "synced_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tem_integracao": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "tipo_fornecedor": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "trade_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "website": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "mirror_suppliers_read",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_mirror_suppliers_cnpj",
+     "colunas": "cnpj",
+     "unico": false
+    },
+    {
+     "nome": "idx_mirror_suppliers_nome",
+     "colunas": "lower(name",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "origin_key->mirror_origins"
+   ],
+   "criada_em": "20261207260000_espelho_contatos_da_origem.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "sync-espelho"
+   ],
+   "triggers": [
+    "trg_mirror_suppliers_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -13105,9 +14163,7 @@
     "workflow-engine"
    ],
    "triggers": [
-    "prevent_user_id_change_notifications",
-    "trg_notifications_prevent_uid_change",
-    "trg_prevent_user_id_change_notifications"
+    "prevent_user_id_change_notifications"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -13725,7 +14781,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
-    "hubspot-sync"
+    "hubspot-sync",
+    "pipedrive-sync",
+    "salesforce-sync"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -14546,11 +15604,14 @@
     "lusha-decision-makers",
     "mcp-query",
     "org-violation-alerts",
+    "pipedrive-sync",
     "rls-tests",
+    "salesforce-sync",
     "scim",
     "sla-auto-tune",
     "technographics-detect",
     "web-dlq-replay",
+    "web-scrape-discover",
     "web-scrape-enqueue",
     "workflow-engine"
    ],
@@ -15387,8 +16448,7 @@
     "rls-tests"
    ],
    "triggers": [
-    "trg_profiles_updated_at",
-    "update_profiles_updated_at"
+    "trg_profiles_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -15735,15 +16795,15 @@
    "rls": true,
    "policies": [
     {
-     "nome": "qa_runs_read_authenticated",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "qa_runs_service_role_all",
      "comando": "all",
      "para": "service_role",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "qa_test_runs_admin_select",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -15854,32 +16914,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "queue_sla_defaults_admin_delete",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "queue_sla_defaults_admin_insert",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "queue_sla_defaults_admin_update",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "queue_sla_defaults_select",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [],
    "fks": [],
    "criada_em": "20260726155237_a262859f-a87b-4824-ab59-51e0702db5ee.sql",
@@ -17841,11 +18876,8 @@
     "prevent_user_id_change_scrape_jobs",
     "scrape_jobs_set_config_hash_trg",
     "trg_audit_scrape_jobs",
-    "trg_prevent_user_id_change_scrape_jobs",
-    "trg_scrape_jobs_prevent_uid_change",
     "trg_scrape_jobs_updated_at",
-    "trg_wh_scrape_jobs",
-    "update_scrape_jobs_updated_at"
+    "trg_wh_scrape_jobs"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -18237,8 +19269,7 @@
     "workflow-engine"
    ],
    "triggers": [
-    "prevent_user_id_change_scrape_results",
-    "trg_prevent_user_id_change_scrape_results"
+    "prevent_user_id_change_scrape_results"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -18726,7 +19757,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "sla_snapshots_auth_select",
+     "nome": "sla_snapshots_admin_select",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -19029,21 +20060,17 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "campaign-dispatch",
     "campaign-enqueue-recipients",
     "lead-score-ai"
    ],
    "triggers": [
-    "prevent_user_id_change_stakeholders",
     "trg_audit_stakeholders",
-    "trg_prevent_user_id_change_stakeholders",
     "trg_stakeholders_herda_soft_delete",
-    "trg_stakeholders_prevent_uid_change",
     "trg_stakeholders_updated_at",
-    "trg_wh_stakeholders",
-    "update_stakeholders_updated_at"
+    "trg_wh_stakeholders"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -19107,7 +20134,8 @@
     "qa-ingest-run",
     "reaper-alerts",
     "sla-alerts",
-    "sla-auto-tune"
+    "sla-auto-tune",
+    "sync-espelho"
    ],
    "triggers": [
     "trg_audit_user_roles"
@@ -19837,6 +20865,7 @@
    "usada_no_front": 2,
    "usada_em_edges": [
     "retry-policy-tuner",
+    "web-scrape-discover",
     "web-scrape-enqueue",
     "web-scrape-extract",
     "web-scrape-status"
@@ -20239,7 +21268,8 @@
    "usada_no_front": 1,
    "usada_em_edges": [
     "org-violation-alerts",
-    "webhook-dispatcher"
+    "webhook-dispatcher",
+    "workflow-engine"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -20429,7 +21459,8 @@
    "usada_no_front": 1,
    "usada_em_edges": [
     "org-violation-alerts",
-    "webhook-dispatcher"
+    "webhook-dispatcher",
+    "workflow-engine"
    ],
    "triggers": [
     "trg_webhooks_updated"
@@ -20779,9 +21810,7 @@
     "prevent_user_id_change_workflow_runs",
     "trg_audit_workflow_runs",
     "trg_notify_workflow_complete",
-    "trg_prevent_user_id_change_workflow_runs",
-    "trg_wh_workflow_runs",
-    "trg_workflow_runs_notify"
+    "trg_wh_workflow_runs"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -20994,22 +22023,14 @@
    "triggers": [
     "audit_workflows",
     "prevent_user_id_change_workflows",
-    "trg_prevent_user_id_change_workflows",
     "trg_soft_delete_admin_workflows",
-    "trg_workflows_prevent_uid_change",
-    "trg_workflows_updated_at",
-    "update_workflows_updated_at"
+    "trg_workflows_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
   }
  },
- "tabelas_usadas_no_codigo_sem_definicao": [
-  "mirror_carriers",
-  "mirror_contacts",
-  "mirror_origins",
-  "mirror_suppliers"
- ],
+ "tabelas_usadas_no_codigo_sem_definicao": [],
  "rpcs_usadas_no_codigo": [
   {
    "nome": "accept_org_invite",
@@ -21224,7 +22245,7 @@
   {
    "nome": "default_org_for_current_user",
    "definida": true,
-   "usada_em": 7
+   "usada_em": 8
   },
   {
    "nome": "default_role_permissions",
@@ -21303,7 +22324,7 @@
   },
   {
    "nome": "export_subject_data",
-   "definida": true,
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -21383,6 +22404,11 @@
   },
   {
    "nome": "has_role",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "ipc_qualified_threshold",
    "definida": true,
    "usada_em": 1
   },
@@ -21514,7 +22540,7 @@
   {
    "nome": "record_campaign_event",
    "definida": true,
-   "usada_em": 3
+   "usada_em": 4
   },
   {
    "nome": "record_campaign_reply",
@@ -21603,6 +22629,11 @@
   },
   {
    "nome": "set_places_api_new_flag",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "sistema_saude_atual",
    "definida": true,
    "usada_em": 1
   },

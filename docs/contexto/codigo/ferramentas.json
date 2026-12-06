@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (817)",
-   "SQL (375)",
-   "Markdown (104)",
+   "TypeScript (882)",
+   "SQL (407)",
+   "Markdown (108)",
    "JSON (40)",
    "JavaScript (29)",
    "Shell (24)",
@@ -554,7 +554,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Promo Lux V2 (LUX IA)",
-   "linhas": 191
+   "linhas": 196
   },
   {
    "arquivo": "CHANGELOG.md",
@@ -594,7 +594,7 @@
   {
    "arquivo": "docs/AUDITORIA_FIRECRAWL.md",
    "titulo": "Auditoria de Paridade — LUX IA vs Firecrawl",
-   "linhas": 199
+   "linhas": 216
   },
   {
    "arquivo": "docs/AUDITORIA_TECNICA_SCORECARD.md",
@@ -619,12 +619,27 @@
   {
    "arquivo": "docs/GAPS-ENTERPRISE.md",
    "titulo": "LUX IA — Gaps Enterprise",
-   "linhas": 433
+   "linhas": 435
+  },
+  {
+   "arquivo": "docs/LGPD-DPA.md",
+   "titulo": "DPA — Acordo de Tratamento de Dados com Operadores (LGPD art. 39)",
+   "linhas": 64
+  },
+  {
+   "arquivo": "docs/LGPD-DPIA.md",
+   "titulo": "DPIA — Avaliação de Impacto à Proteção de Dados (LGPD art. 38 / ANPD)",
+   "linhas": 67
+  },
+  {
+   "arquivo": "docs/LGPD-ROPA.md",
+   "titulo": "ROPA — Registro das Operações de Tratamento (LGPD art. 37)",
+   "linhas": 59
   },
   {
    "arquivo": "docs/LGPD.md",
    "titulo": "🛡️ Relatório de Conformidade LGPD — LUX IA",
-   "linhas": 157
+   "linhas": 167
   },
   {
    "arquivo": "docs/LUSHA-INTEGRATION.md",
@@ -659,7 +674,7 @@
   {
    "arquivo": "docs/erd.md",
    "titulo": "🗺️ Diagrama Entidade-Relacionamento (ERD)",
-   "linhas": 78
+   "linhas": 87
   },
   {
    "arquivo": "docs/pesquisa-oss-linkedin-enrichment.md",
@@ -701,7 +716,7 @@
   },
   {
    "pasta": "docs/estado",
-   "arquivos_md": 5
+   "arquivos_md": 6
   },
   {
    "pasta": "docs/runbooks",
@@ -741,8 +756,11 @@
    "CNPJA_LIMIT_RPM",
    "CNPJA_OPEN_LIMIT_RPM",
    "CNPJ_WORKER_BATCH",
+   "CORS_EXTRA_ORIGINS",
    "CRON_ANON_KEY",
    "CRON_SERVICE_KEY",
+   "DP_SECRET_KEY",
+   "DP_SUPABASE_URL",
    "EXTERNAL_VAULT_ANON_KEY",
    "GMAPS_OMKAR_API_KEY",
    "GMAPS_OMKAR_BASE_URL",
@@ -762,6 +780,8 @@
    "MS_OAUTH_CLIENT_SECRET",
    "PUBLIC_SUPABASE_URL",
    "QA_INGEST_TOKEN",
+   "SINGU_SECRET_KEY",
+   "SINGU_SUPABASE_URL",
    "SUPABASE_ANON_KEY",
    "SUPABASE_EXTERNAL_ANON_KEY",
    "SUPABASE_EXTERNAL_URL",
@@ -851,11 +871,15 @@
   "hosts_externos": [
    {
     "host": "promo-lux-v2.vercel.app",
-    "arquivos": 18
+    "arquivos": 20
    },
    {
     "host": "linkedin.com",
-    "arquivos": 9
+    "arquivos": 12
+   },
+   {
+    "host": "exemplo.com",
+    "arquivos": 6
    },
    {
     "host": "graph.microsoft.com",
@@ -870,7 +894,7 @@
     "arquivos": 5
    },
    {
-    "host": "exemplo.com",
+    "host": "gmaps.atomicabr.com.br",
     "arquivos": 5
    },
    {
@@ -898,7 +922,7 @@
     "arquivos": 4
    },
    {
-    "host": "gmaps.atomicabr.com.br",
+    "host": "www.acme.com.br",
     "arquivos": 4
    },
    {
@@ -926,7 +950,15 @@
     "arquivos": 3
    },
    {
+    "host": "projeto.supabase.co",
+    "arquivos": 3
+   },
+   {
     "host": "a.com",
+    "arquivos": 2
+   },
+   {
+    "host": "acme.com.br",
     "arquivos": 2
    },
    {
@@ -1018,6 +1050,14 @@
     "arquivos": 1
    },
    {
+    "host": "api.meu-sistema.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "api.pipedrive.com",
+    "arquivos": 1
+   },
+   {
     "host": "b.com",
     "arquivos": 1
    },
@@ -1027,6 +1067,10 @@
    },
    {
     "host": "beta.io",
+    "arquivos": 1
+   },
+   {
+    "host": "blog.acme.com.br",
     "arquivos": 1
    },
    {
@@ -1043,6 +1087,10 @@
    },
    {
     "host": "cdnjs.cloudflare.com",
+    "arquivos": 1
+   },
+   {
+    "host": "chat.googleapis.com",
     "arquivos": 1
    },
    {
@@ -1086,6 +1134,10 @@
     "arquivos": 1
    },
    {
+    "host": "discord.com",
+    "arquivos": 1
+   },
+   {
     "host": "docs.lux-ai.com.br",
     "arquivos": 1
    },
@@ -1107,6 +1159,14 @@
    },
    {
     "host": "example.test",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.supabase.co",
     "arquivos": 1
    },
    {
@@ -1138,7 +1198,15 @@
     "arquivos": 1
    },
    {
+    "host": "frjbfeamybqsejlvmqbl.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "greenenergy.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "hooks.slack.com",
     "arquivos": 1
    },
    {
@@ -1178,6 +1246,10 @@
     "arquivos": 1
    },
    {
+    "host": "maps.googleapis.com",
+    "arquivos": 1
+   },
+   {
     "host": "menu.example",
     "arquivos": 1
    },
@@ -1190,6 +1262,18 @@
     "arquivos": 1
    },
    {
+    "host": "org.my.salesforce.com",
+    "arquivos": 1
+   },
+   {
+    "host": "outraempresa.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "outro.example",
+    "arquivos": 1
+   },
+   {
     "host": "payflow.digital",
     "arquivos": 1
    },
@@ -1198,7 +1282,15 @@
     "arquivos": 1
    },
    {
+    "host": "pgxfvjmuubtbowutlide.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "pixelforge.design",
+    "arquivos": 1
+   },
+   {
+    "host": "preview-abc.vercel.app",
     "arquivos": 1
    },
    {
@@ -1214,7 +1306,7 @@
     "arquivos": 1
    },
    {
-    "host": "projeto.supabase.co",
+    "host": "projeto.supabase.co.evil.com",
     "arquivos": 1
    },
    {
@@ -1246,11 +1338,19 @@
     "arquivos": 1
    },
    {
+    "host": "site-qualquer.example",
+    "arquivos": 1
+   },
+   {
     "host": "smartfarm.agr.br",
     "arquivos": 1
    },
    {
     "host": "stacklabs.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "suaempresa.my.salesforce.com",
     "arquivos": 1
    },
    {
@@ -1262,15 +1362,23 @@
     "arquivos": 1
    },
    {
+    "host": "time.webhook.office.com",
+    "arquivos": 1
+   },
+   {
     "host": "vidaplena.com.br",
     "arquivos": 1
    },
    {
-    "host": "www.acme.com.br",
+    "host": "www.ambev.com.br",
     "arquivos": 1
    },
    {
-    "host": "www.ambev.com.br",
+    "host": "x.test",
+    "arquivos": 1
+   },
+   {
+    "host": "x.webhook.office.com",
     "arquivos": 1
    }
   ],
@@ -1281,6 +1389,7 @@
    "BITRIX_WEBHOOK_BASE",
    "BRIGHTDATA_API_TOKEN",
    "CNPJA_API_KEY",
+   "DP_SECRET_KEY",
    "GMAPS_OMKAR_API_KEY",
    "GOOGLE_MAPS_API_KEY",
    "GOOGLE_OAUTH_CLIENT_ID",
@@ -1292,42 +1401,49 @@
    "MS_OAUTH_CLIENT_ID",
    "MS_OAUTH_CLIENT_SECRET",
    "QA_INGEST_TOKEN",
+   "SINGU_SECRET_KEY",
    "TRACKING_SIGNING_SECRET"
   ],
   "webhooks_recebidos": [
    "admin-list-companies",
+   "bitrix-pull",
    "campaign-dispatch",
    "campaign-enqueue-recipients",
    "circuit-breaker-alerts",
    "dlq-alerts",
    "email-oauth-callback",
    "email-poll-replies",
+   "email-unsubscribe",
    "gmaps-proxy",
    "hubspot-sync",
    "mcp",
    "pg-net-watchdog",
+   "pipedrive-sync",
    "prune-job-exports",
    "public-api",
    "purge-soft-deleted",
    "qa-ingest-run",
    "reaper-alerts",
    "retry-policy-tuner",
+   "salesforce-sync",
    "scim",
    "scrape-queue-worker",
    "send-scheduled-reports",
    "sla-alerts",
    "sla-auto-tune",
+   "sync-espelho",
    "track-click",
    "track-open",
    "vault-cookie-health",
+   "web-scrape-discover",
    "web-scrape-worker"
   ],
   "realtime": [
    "job-details:${jobId}",
-   "lusha-dm-history-sync",
    "org:${activeOrgId}:automations",
    "org:${activeOrgId}:companies",
    "org:${activeOrgId}:scrape-jobs",
+   "private:${uid}:lusha-dm-history",
    "private:${user.id}:${activeOrgId}:dashboard",
    "private:${user.id}:gmaps-jobs",
    "private:${user.id}:notifications",
@@ -1338,7 +1454,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 17
+    "ocorrencias": 19
    },
    {
     "papel": "alert",

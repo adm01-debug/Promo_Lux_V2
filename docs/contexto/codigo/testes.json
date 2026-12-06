@@ -5,24 +5,24 @@
   "vitest",
   "playwright"
  ],
- "total": 232,
+ "total": 267,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 208
+  "unit": 243
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 180
+   "arquivos": 208
+  },
+  {
+   "padrao": "co-localizado (*.test)",
+   "arquivos": 25
   },
   {
    "padrao": "e2e/",
    "arquivos": 20
-  },
-  {
-   "padrao": "co-localizado (*.test)",
-   "arquivos": 18
   },
   {
    "padrao": "outro",
@@ -60,9 +60,9 @@
   {
    "arquivo": "e2e/dlq-web-smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 80,
+   "linhas": 92,
    "testa": [],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "e2e/helpers/auth.ts",
@@ -301,6 +301,13 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/lux/__tests__/BotoesIconeComRotulo.test.ts",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "src/components/lux/__tests__/CampaignsView.test.tsx",
    "tipo": "unit",
    "linhas": 133,
@@ -393,6 +400,17 @@
     "src/hooks/use-mobile.tsx"
    ],
    "casos": 16
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/companyListFilters.cicloDeVida.test.ts",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "src/components/lux/CompanyFilters.tsx",
+    "src/components/lux/companies/companyListFilters.ts",
+    "src/components/lux/company-filters-utils.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/lux/__tests__/companyListFilters.favoritos.test.ts",
@@ -538,11 +556,11 @@
   {
    "arquivo": "src/components/lux/__tests__/MapFilters.test.tsx",
    "tipo": "unit",
-   "linhas": 50,
+   "linhas": 75,
    "testa": [
     "src/components/lux/map/MapFilters.tsx"
    ],
-   "casos": 4
+   "casos": 8
   },
   {
    "arquivo": "src/components/lux/__tests__/MutationsErroAviso.test.tsx",
@@ -579,13 +597,13 @@
   {
    "arquivo": "src/components/lux/__tests__/SidebarFooter.test.tsx",
    "tipo": "unit",
-   "linhas": 120,
+   "linhas": 191,
    "testa": [
     "src/components/lux/layout/Sidebar.tsx",
     "src/components/lux/layout/nav-items.ts",
     "src/components/ui/tooltip.tsx"
    ],
-   "casos": 10
+   "casos": 14
   },
   {
    "arquivo": "src/components/lux/__tests__/StakeholderCard.test.tsx",
@@ -596,6 +614,24 @@
     "src/components/lux/stakeholders/stakeholder-utils.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/StakeholderCriacao.test.tsx",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/components/lux/stakeholders/StakeholderEditDialog.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/StakeholderEditDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/components/lux/stakeholders/stakeholder-form-utils.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx",
@@ -637,6 +673,33 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/lux/company-detail/CopyButton.test.tsx",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/components/lux/company-detail/CopyButton.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/lux/company-detail/strength.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/components/lux/company-detail/strength.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/lux/company-detail/timeline.test.tsx",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [
+    "src/components/lux/company-detail/timeline.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts",
@@ -707,6 +770,16 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/lux/lusha/DetailsModal.test.tsx",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/components/lux/lusha/DetailsModal.tsx",
+    "src/components/lux/lusha/types.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/lux/lusha/SessionsPanel.test.tsx",
@@ -1248,6 +1321,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/hooks/useOracleV2.pull.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/hooks/useOracleV2.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/integrations/supabase/__tests__/orgFixtureSync.test.ts",
    "tipo": "unit",
    "linhas": 51,
@@ -1264,6 +1346,20 @@
     "src/integrations/supabase/withOrg.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/integrations/supabase/__tests__/realtimeChannels.test.ts",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/integrations/supabase/__tests__/realtimeRls.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
@@ -1401,11 +1497,11 @@
   {
    "arquivo": "src/lib/__tests__/dsar.test.ts",
    "tipo": "unit",
-   "linhas": 30,
+   "linhas": 53,
    "testa": [
     "src/lib/dsar.ts"
    ],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "src/lib/__tests__/enrichFailureMessages.test.ts",
@@ -1424,6 +1520,15 @@
     "src/lib/exportCSV.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/lib/__tests__/geo.test.ts",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/lib/geo.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/lib/__tests__/mfa-policy.test.ts",
@@ -1509,6 +1614,15 @@
     "src/lib/sanitize.ts"
    ],
    "casos": 28
+  },
+  {
+   "arquivo": "src/lib/__tests__/tracingBrowser.test.ts",
+   "tipo": "unit",
+   "linhas": 175,
+   "testa": [
+    "src/lib/tracingBrowser.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/lib/__tests__/utils.test.ts",
@@ -1717,6 +1831,15 @@
    "casos": 13
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/bitrix-pull.test.ts",
+   "tipo": "unit",
+   "linhas": 170,
+   "testa": [
+    "supabase/functions/_shared/bitrix-pull.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
    "tipo": "unit",
    "linhas": 52,
@@ -1762,13 +1885,40 @@
    "casos": 12
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/cors.test.ts",
    "tipo": "unit",
-   "linhas": 42,
+   "linhas": 92,
    "testa": [
     "supabase/functions/_shared/cors.ts"
    ],
-   "casos": 4
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/crm-empresa.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "supabase/functions/_shared/crm-empresa.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/crm-sync.test.ts",
+   "tipo": "unit",
+   "linhas": 218,
+   "testa": [
+    "supabase/functions/_shared/crm-empresa.ts",
+    "supabase/functions/pipedrive-sync/pipedrive.ts",
+    "supabase/functions/salesforce-sync/salesforce.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/cron-auth.test.ts",
@@ -1780,6 +1930,24 @@
    "casos": 12
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/descadastro.test.ts",
+   "tipo": "unit",
+   "linhas": 125,
+   "testa": [
+    "supabase/functions/_shared/descadastro.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/discover.test.ts",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "supabase/functions/_shared/web-scrape/discover.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/dns-guard.test.ts",
    "tipo": "unit",
    "linhas": 85,
@@ -1787,6 +1955,15 @@
     "supabase/functions/_shared/dns-guard.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/email-permutator.test.ts",
+   "tipo": "unit",
+   "linhas": 126,
+   "testa": [
+    "supabase/functions/_shared/email-permutator.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
@@ -1823,6 +2000,13 @@
     "supabase/functions/_shared/gmaps-mapper.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/guard-centralizado-aplicado.test.ts",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts",
@@ -1897,6 +2081,15 @@
     "supabase/functions/_shared/lista-destinatarios.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/log-estruturado.test.ts",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "supabase/functions/_shared/log-estruturado.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/lusha-client.test.ts",
@@ -1983,6 +2176,33 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "supabase/functions/_shared/notification-preferences.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "supabase/functions/_shared/scrape-results-save.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/reviews-na-gravacao.test.ts",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [
+    "supabase/functions/_shared/scrape-results-save.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/scim-core.test.ts",
    "tipo": "unit",
    "linhas": 95,
@@ -1992,6 +2212,15 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/scrape-job-machine.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "supabase/functions/_shared/domain/scrape-job-machine.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
    "tipo": "unit",
    "linhas": 233,
@@ -1999,6 +2228,15 @@
     "supabase/functions/_shared/scrape-results-save.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/smtp-check.test.ts",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "supabase/functions/_shared/smtp-check.ts"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/ssrf-guard.test.ts",
@@ -2064,6 +2302,15 @@
     "supabase/functions/_shared/workflow-phases.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+   "tipo": "unit",
+   "linhas": 246,
+   "testa": [
+    "supabase/functions/_shared/workflow-steps.ts"
+   ],
+   "casos": 15
   },
   {
    "arquivo": "supabase/functions/_shared/apify-gateway.test.ts",
@@ -2140,6 +2387,20 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/hubspot-sync/__tests__/negocios-sem-duplicar.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/prune-job-exports/__tests__/selecao-de-orfaos.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -2149,6 +2410,13 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/public-api/__tests__/idempotencia.test.ts",
    "tipo": "unit",
    "linhas": 65,
@@ -2156,9 +2424,19 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/public-api/publicApiSpec.test.ts",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [
+    "supabase/functions/public-api/index-constants.ts",
+    "supabase/functions/public-api/openapi.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts",
    "tipo": "unit",
-   "linhas": 35,
+   "linhas": 37,
    "testa": [],
    "casos": 5
   },
@@ -2175,6 +2453,29 @@
    "arquivo": "supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts",
    "tipo": "unit",
    "linhas": 79,
+   "testa": [],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [
+    "supabase/functions/webhook-dispatcher/payload-do-destino.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts",
+   "tipo": "unit",
+   "linhas": 51,
    "testa": [],
    "casos": 6
   }
@@ -2197,7 +2498,7 @@
   "src/components/lux/CompaniesMapView.tsx": 1,
   "src/components/lux/CompaniesView.tsx": 3,
   "src/components/lux/CompanyDetailModal.tsx": 1,
-  "src/components/lux/CompanyFilters.tsx": 3,
+  "src/components/lux/CompanyFilters.tsx": 4,
   "src/components/lux/CompanyPagination.tsx": 1,
   "src/components/lux/CompanyTable.tsx": 2,
   "src/components/lux/DashboardView.tsx": 1,
@@ -2218,18 +2519,22 @@
   "src/components/lux/WorkflowsView.tsx": 2,
   "src/components/lux/ai-stream.ts": 1,
   "src/components/lux/companies/CompanyTableRow.tsx": 1,
-  "src/components/lux/companies/companyListFilters.ts": 2,
-  "src/components/lux/company-filters-utils.ts": 2,
+  "src/components/lux/companies/companyListFilters.ts": 3,
+  "src/components/lux/company-detail/CopyButton.tsx": 1,
+  "src/components/lux/company-detail/strength.ts": 1,
+  "src/components/lux/company-detail/timeline.tsx": 1,
+  "src/components/lux/company-filters-utils.ts": 3,
   "src/components/lux/deals/LostReasonsDialog.tsx": 1,
   "src/components/lux/layout/Header.tsx": 1,
   "src/components/lux/layout/Sidebar.tsx": 2,
   "src/components/lux/layout/nav-items.ts": 2,
   "src/components/lux/lusha/DecisionMakersGrid.tsx": 1,
+  "src/components/lux/lusha/DetailsModal.tsx": 1,
   "src/components/lux/lusha/SessionsPanel.tsx": 1,
   "src/components/lux/lusha/StatusBadge.tsx": 1,
   "src/components/lux/lusha/constants.ts": 1,
   "src/components/lux/lusha/historyUtils.ts": 2,
-  "src/components/lux/lusha/types.ts": 4,
+  "src/components/lux/lusha/types.ts": 5,
   "src/components/lux/map/MapFilters.tsx": 1,
   "src/components/lux/map/popupEmpresa.ts": 1,
   "src/components/lux/monitoring/AuditTrailPanel.tsx": 1,
@@ -2253,6 +2558,8 @@
   "src/components/lux/settings/AuditLogExportPanel.tsx": 1,
   "src/components/lux/settings/RLSDiscoveryView.tsx": 1,
   "src/components/lux/stakeholders/StakeholderCard.tsx": 1,
+  "src/components/lux/stakeholders/StakeholderEditDialog.tsx": 1,
+  "src/components/lux/stakeholders/stakeholder-form-utils.ts": 1,
   "src/components/lux/stakeholders/stakeholder-utils.ts": 1,
   "src/components/lux/workflows/WorkflowCard.tsx": 1,
   "src/components/ui/tooltip.tsx": 15,
@@ -2291,7 +2598,7 @@
   "src/hooks/useNotificationCount.ts": 2,
   "src/hooks/useOAuthSandboxSnapshots.ts": 1,
   "src/hooks/useOnboardingState.ts": 1,
-  "src/hooks/useOracleV2.ts": 3,
+  "src/hooks/useOracleV2.ts": 4,
   "src/hooks/useOrgCreditBudget.ts": 1,
   "src/hooks/usePermissions.ts": 1,
   "src/hooks/usePersistedFilters.ts": 1,
@@ -2325,6 +2632,7 @@
   "src/lib/encarregado-dados.ts": 1,
   "src/lib/enrichFailureMessages.ts": 1,
   "src/lib/exportCSV.ts": 1,
+  "src/lib/geo.ts": 1,
   "src/lib/lusha/departmentMap.data.ts": 1,
   "src/lib/mfa-policy.ts": 1,
   "src/lib/money.ts": 1,
@@ -2342,6 +2650,7 @@
   "src/lib/schemas/company.ts": 1,
   "src/lib/schemas/scrapeJob.ts": 1,
   "src/lib/sourceQualityReport.ts": 1,
+  "src/lib/tracingBrowser.ts": 1,
   "src/lib/utils.ts": 1,
   "src/lib/validarEnv.ts": 1,
   "src/lib/viewRegistry.ts": 2,
@@ -2354,14 +2663,19 @@
   "supabase/functions/_shared/apollo-client.ts": 1,
   "supabase/functions/_shared/apollo-departments.ts": 1,
   "supabase/functions/_shared/bitrix-client.ts": 1,
+  "supabase/functions/_shared/bitrix-pull.ts": 1,
   "supabase/functions/_shared/companies-upsert.ts": 1,
   "supabase/functions/_shared/company-domain.ts": 1,
   "supabase/functions/_shared/company-validation.ts": 1,
   "supabase/functions/_shared/cors.ts": 1,
+  "supabase/functions/_shared/crm-empresa.ts": 2,
   "supabase/functions/_shared/cron-auth.ts": 1,
+  "supabase/functions/_shared/descadastro.ts": 1,
   "supabase/functions/_shared/dns-guard.ts": 1,
   "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": 1,
   "supabase/functions/_shared/domain/ipc/scoring.ts": 3,
+  "supabase/functions/_shared/domain/scrape-job-machine.ts": 1,
+  "supabase/functions/_shared/email-permutator.ts": 1,
   "supabase/functions/_shared/erro-resposta.ts": 1,
   "supabase/functions/_shared/fetch-timeout.ts": 1,
   "supabase/functions/_shared/forma-resposta.ts": 1,
@@ -2372,10 +2686,11 @@
   "supabase/functions/_shared/leadcontact-client.ts": 1,
   "supabase/functions/_shared/linkedin-url.ts": 2,
   "supabase/functions/_shared/lista-destinatarios.ts": 1,
+  "supabase/functions/_shared/log-estruturado.ts": 1,
   "supabase/functions/_shared/lusha-client.ts": 1,
   "supabase/functions/_shared/lusha-credit-log.ts": 1,
   "supabase/functions/_shared/lusha-departments.ts": 1,
-  "supabase/functions/_shared/notification-preferences.ts": 1,
+  "supabase/functions/_shared/notification-preferences.ts": 2,
   "supabase/functions/_shared/omkar-gmaps-config.ts": 1,
   "supabase/functions/_shared/org-credit-budget.ts": 1,
   "supabase/functions/_shared/org-function-rate-limit.ts": 1,
@@ -2384,19 +2699,27 @@
   "supabase/functions/_shared/qa-run-key.ts": 1,
   "supabase/functions/_shared/retry-classification.ts": 1,
   "supabase/functions/_shared/scim-core.ts": 1,
-  "supabase/functions/_shared/scrape-results-save.ts": 1,
+  "supabase/functions/_shared/scrape-results-save.ts": 3,
+  "supabase/functions/_shared/smtp-check.ts": 1,
   "supabase/functions/_shared/ssrf-guard.ts": 1,
   "supabase/functions/_shared/template-campanha.ts": 1,
   "supabase/functions/_shared/tracking-links.ts": 1,
   "supabase/functions/_shared/tracking-signature.ts": 1,
   "supabase/functions/_shared/web-scrape/chaos.ts": 3,
+  "supabase/functions/_shared/web-scrape/discover.ts": 1,
   "supabase/functions/_shared/web-scrape/heuristics.ts": 1,
   "supabase/functions/_shared/web-scrape/html-to-markdown.ts": 1,
   "supabase/functions/_shared/web-scrape/robots.ts": 1,
   "supabase/functions/_shared/webhook-backoff.ts": 1,
   "supabase/functions/_shared/workflow-phases.ts": 1,
+  "supabase/functions/_shared/workflow-steps.ts": 1,
+  "supabase/functions/pipedrive-sync/pipedrive.ts": 1,
   "supabase/functions/prune-job-exports/regras.ts": 1,
-  "supabase/functions/rls-tests/_fixtures.ts": 1
+  "supabase/functions/public-api/index-constants.ts": 1,
+  "supabase/functions/public-api/openapi.ts": 1,
+  "supabase/functions/rls-tests/_fixtures.ts": 1,
+  "supabase/functions/salesforce-sync/salesforce.ts": 1,
+  "supabase/functions/webhook-dispatcher/payload-do-destino.ts": 1
  },
  "sem_teste": {
   "telas": [
@@ -2481,12 +2804,12 @@
    "email-oauth-connect",
    "email-oauth-disconnect",
    "email-poll-replies",
+   "email-unsubscribe",
    "email-verify",
    "error-report",
    "export-scrape-job",
    "gmaps-places-search",
    "health",
-   "hubspot-sync",
    "instagram-connection-status",
    "instagram-enqueue",
    "instagram-worker",
@@ -2494,7 +2817,6 @@
    "lead-score-ai",
    "lusha-cookie-health",
    "lusha-decision-makers",
-   "lusha-reveal",
    "lusha-search",
    "mcp-query",
    "oracle-cookies-preflight",
@@ -2503,9 +2825,11 @@
    "oracle-search-decisors",
    "org-violation-alerts",
    "pg-net-watchdog",
+   "pipedrive-sync",
    "purge-soft-deleted",
    "reaper-alerts",
    "retry-policy-tuner",
+   "salesforce-sync",
    "scim",
    "scrape-queue-worker",
    "sla-alerts",
@@ -2516,12 +2840,11 @@
    "track-open",
    "vault-cookie-health",
    "web-dlq-replay",
+   "web-scrape-discover",
    "web-scrape-enqueue",
    "web-scrape-extract",
    "web-scrape-status",
-   "web-scrape-worker",
-   "webhook-dispatcher",
-   "workflow-engine"
+   "web-scrape-worker"
   ],
   "servicos": []
  }
