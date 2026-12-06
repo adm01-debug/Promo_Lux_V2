@@ -164,6 +164,10 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
  */
 function AdminRoute({ children }: { children: React.ReactNode }) {
   const { papelConhecido, isAdmin } = usePermissions();
+  const { isDemoMode } = useDemo();
+  // No modo demonstracao nao existe sessao: `usePermissions` nunca resolve o
+  // papel e a tela ficaria presa no loader. Mesmo criterio do ProtectedRoute.
+  if (isDemoMode) return <>{children}</>;
   if (!papelConhecido) return <PageLoader />;
   if (!isAdmin) return <Navigate to="/" replace />;
   return <>{children}</>;
