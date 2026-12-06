@@ -15,6 +15,7 @@ import {
   type ResultadoSmtp,
 } from "../_shared/smtp-check.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { gerarCandidatos } from "../_shared/email-permutator.ts";
 
 // ── Domínios descartáveis mais usados (lista curada) ──────────────────────────
 const DISPOSABLE_DOMAINS = new Set([
@@ -136,17 +137,27 @@ const ROLE_ACCOUNTS = new Set([
 ]);
 
 // ── Zod schema ------------------------------------------------------
-const EmailVerifySchema = z.object({
-  email: z.string().email("Endereço de email inválido"),
-  check_mx: z.boolean().optional().default(true),
-  // Sondagem SMTP e opt-in: depende de a porta 25/587 estar liberada na saida
-  // da funcao e custa ~1-3s por endereco.
-  check_smtp: z.boolean().optional().default(false),
-  organization_id: z.string().uuid().optional(),
-  // Quando informado, o resultado e gravado no contato. Sem isso a verificacao
-  // so aparece na tela e o bounce continua acontecendo no proximo disparo.
-  contact_id: z.string().uuid().optional(),
-});
+const EmailVerifySchema = z
+  .object({
+    email: z.string().email("Endereço de email inválido").optional(),
+    check_mx: z.boolean().optional().default(true),
+    // Sondagem SMTP e opt-in: depende de a porta 25/587 estar liberada na saida
+    // da funcao e custa ~1-3s por endereco.
+    check_smtp: z.boolean().optional().default(false),
+    organization_id: z.string().uuid().optional(),
+    // Quando informado, o resultado e gravado no contato. Sem isso a verificacao
+    // so aparece na tela e o bounce continua acontecendo no proximo disparo.
+    contact_id: z.string().uuid().optional(),
+    // PoC C: com `permutar: true` e sem `email`, gera candidatos a partir de
+    // nome + dominio do contato e sonda um por um ate achar o entregavel.
+    permutar: z.boolean().optional().default(false),
+  })
+  .refine(
+    (b) => b.email !== undefined || (b.permutar && b.contact_id !== undefined),
+    {
+      message: "Informe email, ou permutar=true com contact_id",
+    },
+  );
 
 function jsonResponse(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -388,6 +399,91 @@ async function converseSmtp(
 }
 
 /**
+ * PoC C: gera os candidatos a partir do nome + dominio do contato e sonda um a
+ * um, na ordem de probabilidade, parando no primeiro entregavel.
+ *
+ * Grava no contato SO o candidato que a sondagem SMTP confirmou. Endereco
+ * inventado que "passou no MX" nao entra: por isso candidato sem confirmacao
+ * SMTP nao vira email do contato.
+ */
+async function permutarParaContato(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  client: any,
+  contactId: string,
+  opts: { checkMx: boolean; checkSmtp: boolean },
+): Promise<Record<string, unknown>> {
+  const { data: contato, error } = await client
+    .from("lusha_contacts")
+    .select("id, full_name, company_email_domain")
+    .eq("id", contactId)
+    .maybeSingle();
+
+  if (error) return { error: "falha_ao_ler_contato", detalhe: error.message };
+  if (!contato) return { error: "contato_nao_encontrado_ou_sem_permissao" };
+
+  const candidatos = gerarCandidatos({
+    nomeCompleto: contato.full_name,
+    dominio: contato.company_email_domain,
+  });
+  if (candidatos.length === 0) {
+    return {
+      candidatos: [],
+      achado: null,
+      motivo: "sem_nome_sobrenome_ou_dominio",
+    };
+  }
+
+  const tentativas: Array<{
+    email: string;
+    valid: boolean;
+    score: number;
+    smtp?: string;
+  }> = [];
+  let achado: string | null = null;
+  for (const candidato of candidatos) {
+    const r = await verifyEmail(candidato, opts.checkMx, opts.checkSmtp);
+    tentativas.push({
+      email: candidato,
+      valid: r.valid,
+      score: r.score,
+      smtp: r.smtp,
+    });
+    // Só aceita com prova de caixa: valid + entregavel pela sondagem SMTP.
+    if (r.valid && r.smtp === "entregavel") {
+      achado = candidato;
+      break;
+    }
+  }
+
+  if (achado) {
+    const gravacao = await client
+      .from("lusha_contacts")
+      .update({
+        email: achado,
+        email_source: "permutacao",
+        email_validation_status: "valido",
+        email_validated_at: new Date().toISOString(),
+      })
+      .eq("id", contactId)
+      .select("id");
+    if (gravacao.error) {
+      logErro("email-verify", "permutacao_gravacao_falhou", {
+        contact_id: contactId,
+        motivo: gravacao.error.message,
+      });
+      return {
+        candidatos: tentativas,
+        achado,
+        gravado: false,
+        motivo: gravacao.error.message,
+      };
+    }
+  }
+
+  return { candidatos: tentativas, achado, gravado: achado !== null };
+}
+
+/**
  * Grava o veredito em lusha_contacts. Usa o cliente do proprio usuario para a
  * RLS decidir se ele pode escrever naquele contato: um membro de outra
  * organizacao recebe nao_visivel em vez de sobrescrever o contato alheio.
@@ -461,8 +557,16 @@ serve(async (req) => {
     );
 
   try {
+    if (p.data.permutar && !p.data.email) {
+      const achado = await permutarParaContato(anonClient, p.data.contact_id!, {
+        checkMx: p.data.check_mx,
+        checkSmtp: p.data.check_smtp,
+      });
+      return jsonResponse(req, achado, 200);
+    }
+
     const resultado = await verifyEmail(
-      p.data.email,
+      p.data.email!,
       p.data.check_mx,
       p.data.check_smtp,
     );
