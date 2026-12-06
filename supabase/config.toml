@@ -92,6 +92,14 @@ verify_jwt = false
 [functions.hubspot-sync]
 verify_jwt = false
 
+# salesforce-sync e pipedrive-sync - mesmo modelo do hubspot-sync: cron
+# (CRON_SERVICE_KEY) ou admin logado, com o gate no codigo.
+[functions.salesforce-sync]
+verify_jwt = false
+
+[functions.pipedrive-sync]
+verify_jwt = false
+
 # ---------------------------------------------------------------------------
 # Restante das functions publicadas no projeto. O valor de verify_jwt abaixo e o
 # que esta de fato em producao (conferido via API de management do Supabase).
