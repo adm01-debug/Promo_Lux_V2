@@ -44,7 +44,7 @@
 
 ## Policies (RLS)
 
-### `queue_sla_defaults_admin_delete`
+### `queue_sla_defaults_so_admin_apaga`
 
 | campo | valor |
 |---|---|
@@ -54,17 +54,7 @@
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
-### `queue_sla_defaults_admin_insert`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING |  |
-| WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
-
-### `queue_sla_defaults_admin_update`
+### `queue_sla_defaults_so_admin_edita`
 
 | campo | valor |
 |---|---|
@@ -74,14 +64,24 @@
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
-### `queue_sla_defaults_select`
+### `queue_sla_defaults_so_admin_grava`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
+
+### `queue_sla_defaults_so_admin_le`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `true` |
+| USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
 
@@ -97,7 +97,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
-| service_role | DELETE, INSERT, SELECT, UPDATE |
+| service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

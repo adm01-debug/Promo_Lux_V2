@@ -9,9 +9,10 @@ declare
   v_deals int := 0;
   r record;
 begin
-  -- gate: cron entra sem uid; usuario comum so mexe na propria org e se for admin
+  -- Gate: cron/service_role entra sem uid. Admin de sistema passa pelo guard
+  -- central; usuario comum so mexe na propria org e se for admin dela.
   if auth.uid() is not null and not public.has_org_role(_org_id, auth.uid(), 'admin') then
-    raise exception 'apenas admin da organizacao pode recalcular scores';
+    perform public.assert_service_or_admin();
   end if;
 
   for r in select id from public.stakeholders

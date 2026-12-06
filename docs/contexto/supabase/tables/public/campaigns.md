@@ -60,6 +60,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.campaign_events | campaign_events_campaign_id_fkey | campaign_id | CASCADE |
+| public.campaign_meetings | campaign_meetings_campaign_id_fkey | campaign_id | CASCADE |
 | public.campaign_messages | campaign_messages_campaign_id_fkey | campaign_id | CASCADE |
 | public.campaign_recipients | campaign_recipients_campaign_id_fkey | campaign_id | CASCADE |
 | public.campaign_replies | campaign_replies_campaign_id_fkey | campaign_id | CASCADE |
@@ -137,10 +138,8 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | audit_campaigns | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
-| prevent_user_id_change_campaigns | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
-| trg_campaigns_prevent_uid_change | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
+| trg_campaigns_status_transicao | BEFORE | UPDATE | ROW | enabled | public.campaigns_status_transicao_valida |
 | trg_campaigns_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
-| trg_prevent_user_id_change_campaigns | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_soft_delete_admin_campaigns | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_soft_delete_admin_only |
 
 

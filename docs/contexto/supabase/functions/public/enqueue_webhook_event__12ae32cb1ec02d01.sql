@@ -27,10 +27,11 @@ BEGIN
     WHERE user_id = v_user_id
       AND organization_id = v_org_id
       AND active = true
+      AND deleted_at IS NULL
       AND v_event = ANY(events)
   LOOP
     INSERT INTO public.webhook_deliveries (user_id, organization_id, webhook_id, event, payload, status, next_retry_at)
-    VALUES (v_user_id, v_org_id, wh.id, v_event, v_payload, 'pending', now());  -- ← FIX
+    VALUES (v_user_id, v_org_id, wh.id, v_event, v_payload, 'pending', now());
   END LOOP;
 
   RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;

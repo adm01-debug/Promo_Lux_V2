@@ -139,7 +139,6 @@
 |---|---|---|---|---|---|
 | trg_lss_calcula_taxa | AFTER | INSERT OR UPDATE | ROW | enabled | public.atualiza_taxa_da_sessao_lusha |
 | trg_lss_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
-| update_lusha_search_sessions_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
 ## Grants

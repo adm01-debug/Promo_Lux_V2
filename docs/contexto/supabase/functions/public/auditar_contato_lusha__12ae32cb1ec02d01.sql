@@ -36,8 +36,6 @@ BEGIN
       'phone_raw', public.mascarar_contato_lusha(OLD.phone_raw),
       'phone_formatted', public.mascarar_contato_lusha(OLD.phone_formatted)
     );
-    -- Sem mudanca real nao gera linha de auditoria. `updated_at` muda de
-    -- proposito em reenriquecimentos e sozinho nao e alteracao de dado.
     IF (v_old - 'updated_at') = (v_new - 'updated_at') THEN
       RETURN NEW;
     END IF;
@@ -53,17 +51,21 @@ BEGIN
     v_campos := '[]'::jsonb;
   END IF;
 
-  INSERT INTO public.audit_logs (actor_id, table_name, record_id, action, old_data, new_data, organization_id, metadata)
-  VALUES (
-    auth.uid(),
-    'lusha_contacts',
-    v_record_id,
-    v_acao,
-    v_old,
-    v_new,
-    v_org_id,
-    jsonb_build_object('origin', 'trg_audit_lusha_contacts', 'changed', v_campos)
-  );
+  BEGIN
+    INSERT INTO public.audit_logs (actor_id, table_name, record_id, action, old_data, new_data, organization_id, metadata)
+    VALUES (
+      auth.uid(),
+      'lusha_contacts',
+      v_record_id,
+      v_acao,
+      v_old,
+      v_new,
+      v_org_id,
+      jsonb_build_object('origin', 'trg_audit_lusha_contacts', 'changed', v_campos)
+    );
+  EXCEPTION WHEN foreign_key_violation OR check_violation OR not_null_violation THEN
+    RAISE WARNING 'auditoria de lusha_contacts ignorada (contato %, org %): %', v_record_id, v_org_id, SQLERRM;
+  END;
 
   RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
 END $function$

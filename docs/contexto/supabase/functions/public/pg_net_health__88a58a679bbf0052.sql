@@ -7,7 +7,7 @@ AS $function$
 DECLARE
   v_total BIGINT := 0; v_errors BIGINT := 0; v_p95 NUMERIC := NULL; v_backlog BIGINT := 0;
 BEGIN
-  IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado'; END IF;
+  PERFORM public.assert_service_or_admin();
   BEGIN
     EXECUTE format($q$SELECT count(*), count(*) FILTER (WHERE status_code IS NULL OR status_code >= 500), NULL FROM net._http_response WHERE created >= now() - ($1 || ' hours')::interval$q$) INTO v_total, v_errors, v_p95 USING _window_hours;
   EXCEPTION WHEN OTHERS THEN v_total := 0; v_errors := 0; v_p95 := NULL; END;

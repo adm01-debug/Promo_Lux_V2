@@ -14,6 +14,7 @@ BEGIN
     FROM public.api_keys k
    WHERE k.key_hash = _key_hash
      AND k.active = true
+     AND k.deleted_at IS NULL
      AND (k.expires_at IS NULL OR k.expires_at > now())
    LIMIT 1;
 
@@ -23,13 +24,11 @@ BEGIN
 
   UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id;
 
-  -- Contador por chave: mantido apenas como historico/telemetria por chave.
   INSERT INTO public.api_rate_limits (api_key_id, window_start, count)
   VALUES (v_key.id, v_window, 1)
   ON CONFLICT (api_key_id, window_start)
   DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now();
 
-  -- Contador que decide liberacao: a conta inteira, somando todas as chaves.
   INSERT INTO public.api_org_rate_limits (organization_id, window_start, count)
   VALUES (v_key.organization_id, v_window, 1)
   ON CONFLICT ON CONSTRAINT api_org_rate_limits_window_key

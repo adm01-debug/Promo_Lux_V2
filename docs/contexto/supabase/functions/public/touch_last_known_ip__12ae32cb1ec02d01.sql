@@ -11,17 +11,7 @@ DECLARE
 BEGIN
   IF _uid IS NULL THEN RETURN; END IF;
 
-  BEGIN
-    _ip := split_part(
-      COALESCE(
-        current_setting('request.headers', true)::json ->> 'x-forwarded-for',
-        current_setting('request.headers', true)::json ->> 'x-real-ip',
-        ''
-      ), ',', 1);
-  EXCEPTION WHEN others THEN
-    _ip := NULL;
-  END;
-  _ip := NULLIF(trim(COALESCE(_ip, '')), '');
+  _ip := public.current_request_ip();
   IF _ip IS NULL THEN RETURN; END IF;
 
   -- Por vinculo: cada usuario guarda o proprio IP.

@@ -52,7 +52,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
+| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) AND COALESCE(((auth.jwt() ->> 'aal'::text) = 'aal2'::text), false))` |
 
 ### `Admins update feature flags`
 
@@ -61,8 +61,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_role(auth.uid(), 'admin'::app_role)` |
-| WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
+| USING | `(has_role(auth.uid(), 'admin'::app_role) AND COALESCE(((auth.jwt() ->> 'aal'::text) = 'aal2'::text), false))` |
+| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) AND COALESCE(((auth.jwt() ->> 'aal'::text) = 'aal2'::text), false))` |
 
 ### `Authenticated users view global feature flags`
 

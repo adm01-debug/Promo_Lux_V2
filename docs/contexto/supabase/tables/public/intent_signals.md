@@ -107,10 +107,7 @@
 
 ## Triggers
 
-| nome | timing | eventos | nível | status | função |
-|---|---|---|---|---|---|
-| prevent_user_id_change_intent_signals | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
-| trg_prevent_user_id_change_intent_signals | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
+_nenhum_
 
 
 ## Grants

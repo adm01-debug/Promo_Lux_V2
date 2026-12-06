@@ -52,13 +52,16 @@
 | public.automation_steps | automation_steps_organization_id_fkey | organization_id | CASCADE |
 | public.bulk_imports | bulk_imports_organization_id_fkey | organization_id | CASCADE |
 | public.campaign_events | campaign_events_organization_id_fkey | organization_id | CASCADE |
+| public.campaign_meetings | campaign_meetings_organization_id_fkey | organization_id | CASCADE |
 | public.campaign_messages | campaign_messages_organization_id_fkey | organization_id | CASCADE |
 | public.campaign_recipients | campaign_recipients_organization_id_fkey | organization_id | CASCADE |
 | public.campaign_replies | campaign_replies_organization_id_fkey | organization_id | CASCADE |
 | public.campaign_warmup_state | campaign_warmup_state_organization_id_fkey | organization_id | CASCADE |
 | public.campaigns | campaigns_organization_id_fkey | organization_id | RESTRICT |
 | public.companies | companies_organization_id_fkey | organization_id | RESTRICT |
+| public.company_lifecycle_history | company_lifecycle_history_organization_id_fkey | organization_id | CASCADE |
 | public.company_reviews | company_reviews_organization_id_fkey | organization_id | CASCADE |
+| public.company_score_history | company_score_history_organization_id_fkey | organization_id | CASCADE |
 | public.dashboard_layouts | dashboard_layouts_organization_id_fkey | organization_id | CASCADE |
 | public.data_subject_requests | data_subject_requests_organization_id_fkey | organization_id | CASCADE |
 | public.deal_activities | deal_activities_organization_id_fkey | organization_id | CASCADE |

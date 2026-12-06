@@ -79,6 +79,9 @@ Uso e tamanho em `stats.md`.
 | public.campaign_events | idx_campaign_events_recipient | btree | recipient_id | não | sim |  |
 | public.campaign_events | idx_campaign_events_recipient_type_url_time | btree | recipient_id, event_type, occurred_at | não | sim |  |
 | public.campaign_events | idx_campaign_events_type_time | btree | event_type, occurred_at | não | sim |  |
+| public.campaign_meetings | campaign_meetings_empresa_unica | btree | company_id, campaign_id | sim | sim |  |
+| public.campaign_meetings | campaign_meetings_pkey | btree | id | sim | sim |  |
+| public.campaign_meetings | idx_campaign_meetings_org | btree | organization_id, created_at | não | sim |  |
 | public.campaign_messages | campaign_messages_pkey | btree | id | sim | sim |  |
 | public.campaign_messages | idx_campaign_messages_campaign | btree | campaign_id | não | sim |  |
 | public.campaign_messages | idx_campaign_messages_email_account | btree | email_account_id | não | sim |  |
@@ -147,6 +150,7 @@ Uso e tamanho em `stats.md`.
 | public.companies | idx_companies_enriched | btree | enriched | não | sim |  |
 | public.companies | idx_companies_ipc_score | btree | ipc_score | não | sim |  |
 | public.companies | idx_companies_ipc_sector | btree | ipc_score, sector | não | sim |  |
+| public.companies | idx_companies_lifecycle_stage | btree | organization_id, lifecycle_stage | não | sim | `(deleted_at IS NULL)` |
 | public.companies | idx_companies_location_trgm | gin | location | não | sim | `(deleted_at IS NULL)` |
 | public.companies | idx_companies_name_trgm | gin | name | não | sim | `(deleted_at IS NULL)` |
 | public.companies | idx_companies_org | btree | organization_id | não | sim |  |
@@ -159,10 +163,17 @@ Uso e tamanho em `stats.md`.
 | public.companies | idx_companies_user_id_ipc_score | btree | user_id, ipc_score | não | sim |  |
 | public.companies | idx_companies_user_source | btree | user_id, source | não | sim |  |
 | public.companies | uq_companies_org_name_source | btree | organization_id, name, source | sim | sim |  |
+| public.companies | uq_companies_organization_cnpj | btree | organization_id, cnpj | sim | sim | `(cnpj IS NOT NULL)` |
+| public.company_lifecycle_history | company_lifecycle_history_pkey | btree | id | sim | sim |  |
+| public.company_lifecycle_history | idx_lifecycle_history_empresa | btree | company_id, created_at | não | sim |  |
+| public.company_lifecycle_history | idx_lifecycle_history_org | btree | organization_id, created_at | não | sim |  |
 | public.company_reviews | company_reviews_company_idx | btree | company_id, reviewed_at | não | sim |  |
 | public.company_reviews | company_reviews_ext_uk | btree | company_id, external_id | sim | sim | `(external_id IS NOT NULL)` |
 | public.company_reviews | company_reviews_pkey | btree | id | sim | sim |  |
 | public.company_reviews | idx_company_reviews_organization_id | btree | organization_id | não | sim |  |
+| public.company_score_history | company_score_history_pkey | btree | id | sim | sim |  |
+| public.company_score_history | idx_company_score_history_company | btree | company_id, created_at | não | sim |  |
+| public.company_score_history | idx_company_score_history_org | btree | organization_id, created_at | não | sim |  |
 | public.cron_http_archive | cron_http_archive_created_idx | btree | response_created | não | sim |  |
 | public.cron_http_archive | cron_http_archive_falhas_idx | btree | response_created | não | sim | `((status_code >= 500) OR timed_out)` |
 | public.cron_http_archive | cron_http_archive_pkey | btree | response_id | sim | sim |  |
@@ -194,6 +205,7 @@ Uso e tamanho em `stats.md`.
 | public.deal_tasks | idx_deal_tasks_deal | btree | deal_id | não | sim |  |
 | public.deal_tasks | idx_deal_tasks_org | btree | organization_id | não | sim |  |
 | public.deal_tasks | idx_deal_tasks_user_due | btree | user_id, due_at | não | sim |  |
+| public.deals | deals_org_hubspot_id_uk | btree | organization_id, hubspot_id | sim | sim | `(hubspot_id IS NOT NULL)` |
 | public.deals | deals_pkey | btree | id | sim | sim |  |
 | public.deals | idx_deals_active | btree | organization_id | não | sim | `(deleted_at IS NULL)` |
 | public.deals | idx_deals_company | btree | company_id | não | sim |  |
@@ -289,6 +301,7 @@ Uso e tamanho em `stats.md`.
 | public.lusha_contacts | idx_lusha_contacts_bitrix_contact_id | btree | bitrix_contact_id | não | sim | `((bitrix_contact_id IS NOT NULL) AND (bitrix_contact_id <> ''::text))` |
 | public.lusha_contacts | idx_lusha_contacts_company_id | btree | company_id | não | sim |  |
 | public.lusha_contacts | idx_lusha_contacts_dedup_hash | btree | dedup_hash | não | sim | `((dedup_hash IS NOT NULL) AND (dedup_hash <> ''::text))` |
+| public.lusha_contacts | idx_lusha_contacts_email_recusado | btree | organization_id | não | sim | `(email_validation_status = ANY (ARRAY['invalido'::text, 'inexistente'::text]))` |
 | public.lusha_contacts | idx_lusha_contacts_linkedin_cache | btree | last_enriched_at | não | sim | `((linkedin_url IS NOT NULL) AND (btrim(linkedin_url) <> ''::text) AND (last_enriched_at IS NOT NULL))` |
 | public.lusha_contacts | idx_lusha_contacts_org_pending | btree | organization_id | não | sim | `(enrichment_status = 'pending_enrichment'::text)` |
 | public.lusha_contacts | idx_lusha_contacts_org_status | btree | organization_id, enrichment_status | não | sim | `(enrichment_status IS NOT NULL)` |
@@ -322,6 +335,20 @@ Uso e tamanho em `stats.md`.
 | public.lusha_search_sessions | idx_lusha_sessions_user | btree | user_id | não | sim |  |
 | public.lusha_search_sessions | lusha_search_sessions_idem_uk | btree | idempotency_key | sim | sim | `(idempotency_key IS NOT NULL)` |
 | public.lusha_search_sessions | lusha_search_sessions_pkey | btree | id | sim | sim |  |
+| public.mirror_carriers | idx_mirror_carriers_cnpj | btree | cnpj | não | sim | `(cnpj IS NOT NULL)` |
+| public.mirror_carriers | mirror_carriers_origin_key_external_id_key | btree | origin_key, external_id | sim | sim |  |
+| public.mirror_carriers | mirror_carriers_pkey | btree | id | sim | sim |  |
+| public.mirror_contacts | idx_mirror_contacts_company | btree | origin_key, company_id | não | sim |  |
+| public.mirror_contacts | mirror_contacts_origin_key_external_id_key | btree | origin_key, external_id | sim | sim |  |
+| public.mirror_contacts | mirror_contacts_pkey | btree | id | sim | sim |  |
+| public.mirror_employees | idx_mirror_employees_status | btree | status | não | sim |  |
+| public.mirror_employees | mirror_employees_origin_key_external_id_key | btree | origin_key, external_id | sim | sim |  |
+| public.mirror_employees | mirror_employees_pkey | btree | id | sim | sim |  |
+| public.mirror_origins | mirror_origins_pkey | btree | key | sim | sim |  |
+| public.mirror_suppliers | idx_mirror_suppliers_cnpj | btree | cnpj | não | sim | `(cnpj IS NOT NULL)` |
+| public.mirror_suppliers | idx_mirror_suppliers_nome | btree |  | não | sim |  |
+| public.mirror_suppliers | mirror_suppliers_origin_key_external_id_key | btree | origin_key, external_id | sim | sim |  |
+| public.mirror_suppliers | mirror_suppliers_pkey | btree | id | sim | sim |  |
 | public.next_best_actions | idx_next_best_actions_org_priority | btree | organization_id, priority, suggested_at | não | sim |  |
 | public.next_best_actions | idx_next_best_actions_pending | btree | organization_id | não | sim | `(dismissed_at IS NULL)` |
 | public.next_best_actions | idx_next_best_actions_stakeholder_id | btree | stakeholder_id | não | sim |  |

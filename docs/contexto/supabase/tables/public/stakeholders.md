@@ -132,14 +132,10 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
-| prevent_user_id_change_stakeholders | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_audit_stakeholders | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
-| trg_prevent_user_id_change_stakeholders | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_stakeholders_herda_soft_delete | BEFORE | INSERT | ROW | enabled | public.herda_soft_delete_da_empresa |
-| trg_stakeholders_prevent_uid_change | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_stakeholders_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_wh_stakeholders | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.enqueue_webhook_event |
-| update_stakeholders_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
 ## Grants

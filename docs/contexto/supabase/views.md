@@ -304,8 +304,8 @@ SELECT e.extname AS extension_name,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | public.lusha_contacts |
 | populada | n/a |
 | comentário |  |
@@ -333,8 +333,8 @@ SELECT organization_id,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | public.lusha_contacts |
 | populada | n/a |
 | comentário |  |

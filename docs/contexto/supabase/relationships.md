@@ -22,6 +22,10 @@
 | public.campaign_events | campaign_id | public.campaigns | id | CASCADE | NO ACTION |
 | public.campaign_events | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.campaign_events | recipient_id | public.campaign_recipients | id | CASCADE | NO ACTION |
+| public.campaign_meetings | campaign_id | public.campaigns | id | CASCADE | NO ACTION |
+| public.campaign_meetings | company_id | public.companies | id | CASCADE | NO ACTION |
+| public.campaign_meetings | deal_id | public.deals | id | SET NULL | NO ACTION |
+| public.campaign_meetings | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.campaign_messages | campaign_id | public.campaigns | id | CASCADE | NO ACTION |
 | public.campaign_messages | email_account_id | public.email_accounts | id | SET NULL | NO ACTION |
 | public.campaign_messages | organization_id | public.organizations | id | CASCADE | NO ACTION |
@@ -41,8 +45,12 @@
 | public.campaigns | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.companies | organization_id | public.organizations | id | RESTRICT | NO ACTION |
 | public.companies | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.company_lifecycle_history | company_id | public.companies | id | CASCADE | NO ACTION |
+| public.company_lifecycle_history | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.company_reviews | company_id | public.companies | id | CASCADE | NO ACTION |
 | public.company_reviews | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.company_score_history | company_id | public.companies | id | CASCADE | NO ACTION |
+| public.company_score_history | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.dashboard_layouts | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.data_subject_requests | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.deal_activities | deal_id | public.deals | id | CASCADE | NO ACTION |
@@ -95,6 +103,10 @@
 | public.lusha_dm_search_history | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.lusha_search_sessions | company_id | public.companies | id | SET NULL | NO ACTION |
 | public.lusha_search_sessions | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.mirror_carriers | origin_key | public.mirror_origins | key | NO ACTION | NO ACTION |
+| public.mirror_contacts | origin_key | public.mirror_origins | key | NO ACTION | NO ACTION |
+| public.mirror_employees | origin_key | public.mirror_origins | key | NO ACTION | NO ACTION |
+| public.mirror_suppliers | origin_key | public.mirror_origins | key | NO ACTION | NO ACTION |
 | public.next_best_actions | deal_id | public.deals | id | CASCADE | NO ACTION |
 | public.next_best_actions | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.next_best_actions | stakeholder_id | public.stakeholders | id | SET NULL | NO ACTION |

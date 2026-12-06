@@ -132,11 +132,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
-| prevent_user_id_change_ipc_config | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_ipc_config_unico_ativo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.ipc_config_unico_ativo |
 | trg_ipc_config_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
-| trg_prevent_user_id_change_ipc_config | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
-| update_ipc_config_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
 ## Grants

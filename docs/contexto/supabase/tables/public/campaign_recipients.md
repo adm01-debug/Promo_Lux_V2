@@ -130,6 +130,7 @@
 |---|---|---|---|---|---|
 | sync_suppression_on_recipient_status | AFTER | UPDATE | ROW | enabled | public.sync_suppression_from_recipient |
 | trg_campaign_recipients_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_recipient_ciclo_de_vida | AFTER | UPDATE | ROW | enabled | public.trg_recipient_ciclo_de_vida |
 
 
 ## Grants

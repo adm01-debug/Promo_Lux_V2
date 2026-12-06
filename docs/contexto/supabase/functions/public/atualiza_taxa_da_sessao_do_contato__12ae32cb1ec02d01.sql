@@ -12,9 +12,13 @@ BEGIN
     RETURN NULL;
   END IF;
   v_taxa := public.calcular_taxa_enriquecimento(v_sessao);
-  UPDATE public.lusha_search_sessions
-     SET enrichment_rate = v_taxa
-   WHERE id = v_sessao
-     AND enrichment_rate IS DISTINCT FROM v_taxa;
+  BEGIN
+    UPDATE public.lusha_search_sessions
+       SET enrichment_rate = v_taxa
+     WHERE id = v_sessao
+       AND enrichment_rate IS DISTINCT FROM v_taxa;
+  EXCEPTION WHEN foreign_key_violation THEN
+    RAISE WARNING 'taxa da sessao % nao recalculada: %', v_sessao, SQLERRM;
+  END;
   RETURN NULL;
 END $function$

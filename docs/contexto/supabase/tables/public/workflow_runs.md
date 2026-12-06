@@ -134,12 +134,9 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
-| prevent_user_id_change_workflow_runs | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_audit_workflow_runs | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
 | trg_notify_workflow_complete | AFTER | UPDATE | ROW | enabled | public.notify_on_workflow_complete |
-| trg_prevent_user_id_change_workflow_runs | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_wh_workflow_runs | AFTER | UPDATE | ROW | enabled | public.trg_workflow_run_webhook |
-| trg_workflow_runs_notify | AFTER | UPDATE | ROW | enabled | public.notify_on_workflow_complete |
 
 
 ## Grants

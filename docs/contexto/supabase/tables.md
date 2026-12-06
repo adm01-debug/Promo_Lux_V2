@@ -24,6 +24,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.automation_steps](tables/public/automation_steps.md) | table | sim | 4 | 13 | não |  |
 | [public.bulk_imports](tables/public/bulk_imports.md) | table | sim | 3 | 11 | não |  |
 | [public.campaign_events](tables/public/campaign_events.md) | table | sim | 1 | 10 | não |  |
+| [public.campaign_meetings](tables/public/campaign_meetings.md) | table | sim | 1 | 6 | não | Uma linha por empresa que virou cliente por campanha. Fonte de campaigns.meetings: garante que o ganho conta uma vez so. |
 | [public.campaign_messages](tables/public/campaign_messages.md) | table | sim | 3 | 17 | não |  |
 | [public.campaign_recipients](tables/public/campaign_recipients.md) | table | sim | 4 | 26 | não |  |
 | [public.campaign_replies](tables/public/campaign_replies.md) | table | sim | 1 | 17 | não |  |
@@ -32,25 +33,27 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.changelog_entries](tables/public/changelog_entries.md) | table | sim | 2 | 8 | não |  |
 | [public.circuit_breaker_alert_history](tables/public/circuit_breaker_alert_history.md) | table | sim | 2 | 7 | não |  |
 | [public.circuit_breaker_alert_settings](tables/public/circuit_breaker_alert_settings.md) | table | sim | 2 | 7 | não |  |
-| [public.circuit_breaker_snapshots](tables/public/circuit_breaker_snapshots.md) | table | sim | 2 | 8 | não |  |
+| [public.circuit_breaker_snapshots](tables/public/circuit_breaker_snapshots.md) | table | sim | 3 | 8 | não |  |
 | [public.circuit_breakers](tables/public/circuit_breakers.md) | table | sim | 1 | 8 | não |  |
 | [public.client_error_reports](tables/public/client_error_reports.md) | table | sim | 1 | 12 | não | Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role. |
 | [public.cnpj_enrich_cache](tables/public/cnpj_enrich_cache.md) | table | sim | 0 | 7 | não |  |
 | [public.cnpj_enrich_queue](tables/public/cnpj_enrich_queue.md) | table | sim | 2 | 12 | não |  |
 | [public.cnpj_enrich_rate_state](tables/public/cnpj_enrich_rate_state.md) | table | sim | 0 | 5 | não |  |
-| [public.companies](tables/public/companies.md) | table | sim | 5 | 48 | sim |  |
+| [public.companies](tables/public/companies.md) | table | sim | 5 | 50 | sim |  |
+| [public.company_lifecycle_history](tables/public/company_lifecycle_history.md) | table | sim | 1 | 7 | não | Uma linha por mudanca de estagio de ciclo de vida da empresa. Serve de funil e de trilha de auditoria. |
 | [public.company_reviews](tables/public/company_reviews.md) | table | sim | 4 | 12 | não |  |
+| [public.company_score_history](tables/public/company_score_history.md) | table | sim | 2 | 8 | não | Etapa 098: uma linha por mudanca de ipc_score, para auditar e desfazer recalculo. |
 | [public.cron_http_archive](tables/public/cron_http_archive.md) | table | sim | 0 | 8 | não | Resposta HTTP das edge functions agendadas pelo cron, preservada por 7 dias. O pg_net mantem apenas ~6 h. |
 | [public.cron_job_esperado](tables/public/cron_job_esperado.md) | table | sim | 0 | 5 | não | Intervalo esperado de cada rotina agendada, para detectar job que parou de rodar (etapa 292). |
 | [public.dashboard_layouts](tables/public/dashboard_layouts.md) | table | sim | 5 | 7 | não |  |
-| [public.data_subject_requests](tables/public/data_subject_requests.md) | table | sim | 3 | 17 | não |  |
+| [public.data_subject_requests](tables/public/data_subject_requests.md) | table | sim | 3 | 19 | não |  |
 | [public.db_health_snapshots](tables/public/db_health_snapshots.md) | table | sim | 1 | 13 | não |  |
 | [public.deal_activities](tables/public/deal_activities.md) | table | sim | 4 | 9 | não |  |
 | [public.deal_lost_reasons](tables/public/deal_lost_reasons.md) | table | sim | 4 | 9 | não | Catálogo de motivos de perda por organização (GAPS-ENTERPRISE:83). |
 | [public.deal_predictions](tables/public/deal_predictions.md) | table | sim | 5 | 12 | não |  |
 | [public.deal_stages](tables/public/deal_stages.md) | table | sim | 4 | 10 | não |  |
 | [public.deal_tasks](tables/public/deal_tasks.md) | table | sim | 4 | 14 | não |  |
-| [public.deals](tables/public/deals.md) | table | sim | 5 | 21 | não |  |
+| [public.deals](tables/public/deals.md) | table | sim | 5 | 22 | não |  |
 | [public.dlq_alert_history](tables/public/dlq_alert_history.md) | table | sim | 1 | 8 | não |  |
 | [public.dlq_alert_settings](tables/public/dlq_alert_settings.md) | table | sim | 4 | 8 | não |  |
 | [public.dlq_health_snapshots](tables/public/dlq_health_snapshots.md) | table | sim | 1 | 8 | não |  |
@@ -70,10 +73,15 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ipc_config](tables/public/ipc_config.md) | table | sim | 8 | 8 | não |  |
 | [public.job_exports](tables/public/job_exports.md) | table | sim | 1 | 8 | não |  |
 | [public.lead_scores](tables/public/lead_scores.md) | table | sim | 5 | 11 | não |  |
-| [public.lusha_contacts](tables/public/lusha_contacts.md) | table | sim | 5 | 55 | não |  |
+| [public.lusha_contacts](tables/public/lusha_contacts.md) | table | sim | 5 | 59 | não |  |
 | [public.lusha_credit_usage_log](tables/public/lusha_credit_usage_log.md) | table | sim | 2 | 16 | não |  |
 | [public.lusha_dm_search_history](tables/public/lusha_dm_search_history.md) | table | sim | 1 | 12 | sim |  |
 | [public.lusha_search_sessions](tables/public/lusha_search_sessions.md) | table | sim | 5 | 29 | não |  |
+| [public.mirror_carriers](tables/public/mirror_carriers.md) | table | sim | 1 | 27 | não | Copia somente-leitura de Singu_V2.public.carriers + companies. A edicao continua no Singu. |
+| [public.mirror_contacts](tables/public/mirror_contacts.md) | table | sim | 1 | 17 | não | Copia somente-leitura de Singu_V2.public.contacts (so os ligados a fornecedor ou transportadora). |
+| [public.mirror_employees](tables/public/mirror_employees.md) | table | sim | 1 | 16 | não | Copia somente-leitura de Departamento_Pessoal_V3.public.colaboradores. Sem CPF e sem salario: dado pessoal sensivel nao sai da origem. |
+| [public.mirror_origins](tables/public/mirror_origins.md) | table | sim | 1 | 9 | não | Origens espelhadas no LUX (Singu_V2, Departamento Pessoal V3) e o horario do ultimo sync. last_synced_at so avanca quando o sync termina inteiro: falha no meio nao rebaixa a copia valida. |
+| [public.mirror_suppliers](tables/public/mirror_suppliers.md) | table | sim | 1 | 27 | não | Copia somente-leitura de Singu_V2.public.suppliers + companies. A edicao continua no Singu. |
 | [public.next_best_actions](tables/public/next_best_actions.md) | table | sim | 5 | 14 | não |  |
 | [public.notifications](tables/public/notifications.md) | table | sim | 5 | 9 | não |  |
 | [public.oauth_sandbox_snapshots](tables/public/oauth_sandbox_snapshots.md) | table | sim | 6 | 15 | não |  |
@@ -97,14 +105,14 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.places_api_usage](tables/public/places_api_usage.md) | table | sim | 1 | 10 | não |  |
 | [public.profiles](tables/public/profiles.md) | table | sim | 4 | 8 | não |  |
 | [public.qa_ingest_tokens](tables/public/qa_ingest_tokens.md) | table | sim | 0 | 7 | não | Tokens de ingestao do pipeline de QA (somente hash SHA-256). Sem policies de RLS: acesso exclusivo da edge function qa-ingest-run via service_role. |
-| [public.qa_reaper_runs](tables/public/qa_reaper_runs.md) | table | sim | 2 | 14 | não |  |
-| [public.qa_test_runs](tables/public/qa_test_runs.md) | table | sim | 2 | 15 | não |  |
+| [public.qa_reaper_runs](tables/public/qa_reaper_runs.md) | table | sim | 3 | 14 | não |  |
+| [public.qa_test_runs](tables/public/qa_test_runs.md) | table | sim | 3 | 15 | não |  |
 | [public.queue_sla_defaults](tables/public/queue_sla_defaults.md) | table | sim | 4 | 7 | não |  |
 | [public.queue_sla_history](tables/public/queue_sla_history.md) | table | sim | 1 | 7 | não |  |
-| [public.reaper_alert_history](tables/public/reaper_alert_history.md) | table | sim | 2 | 10 | não |  |
+| [public.reaper_alert_history](tables/public/reaper_alert_history.md) | table | sim | 3 | 10 | não |  |
 | [public.reaper_alert_settings](tables/public/reaper_alert_settings.md) | table | sim | 3 | 9 | não |  |
 | [public.retry_policy_advisories](tables/public/retry_policy_advisories.md) | table | sim | 1 | 20 | não |  |
-| [public.robots_cache](tables/public/robots_cache.md) | table | sim | 1 | 5 | não |  |
+| [public.robots_cache](tables/public/robots_cache.md) | table | sim | 2 | 5 | não |  |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 5 | 11 | não |  |
 | [public.sales_goals](tables/public/sales_goals.md) | table | sim | 4 | 11 | não | Metas e cotas por membro (GAPS-ENTERPRISE:147). |
 | [public.satisfaction_responses](tables/public/satisfaction_responses.md) | table | sim | 3 | 12 | não |  |
@@ -115,15 +123,15 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.scrape_jobs](tables/public/scrape_jobs.md) | table | sim | 5 | 18 | sim |  |
 | [public.scrape_queue](tables/public/scrape_queue.md) | table | sim | 1 | 20 | sim |  |
 | [public.scrape_results](tables/public/scrape_results.md) | table | sim | 6 | 8 | não |  |
-| [public.scrape_worker_state](tables/public/scrape_worker_state.md) | table | sim | 1 | 6 | não |  |
+| [public.scrape_worker_state](tables/public/scrape_worker_state.md) | table | sim | 2 | 6 | não |  |
 | [public.sla_alert_history](tables/public/sla_alert_history.md) | table | sim | 1 | 9 | não |  |
 | [public.sla_alert_settings](tables/public/sla_alert_settings.md) | table | sim | 4 | 8 | não |  |
 | [public.sla_autotune_runs](tables/public/sla_autotune_runs.md) | table | sim | 1 | 7 | não |  |
-| [public.sla_snapshots](tables/public/sla_snapshots.md) | table | sim | 1 | 13 | não |  |
+| [public.sla_snapshots](tables/public/sla_snapshots.md) | table | sim | 2 | 13 | não |  |
 | [public.stakeholders](tables/public/stakeholders.md) | table | sim | 5 | 21 | não |  |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 3 | não |  |
-| [public.vault_cookie_alert_history](tables/public/vault_cookie_alert_history.md) | table | sim | 1 | 6 | não |  |
-| [public.vault_cookie_snapshots](tables/public/vault_cookie_snapshots.md) | table | sim | 1 | 9 | não |  |
+| [public.vault_cookie_alert_history](tables/public/vault_cookie_alert_history.md) | table | sim | 2 | 6 | não |  |
+| [public.vault_cookie_snapshots](tables/public/vault_cookie_snapshots.md) | table | sim | 2 | 9 | não |  |
 | [public.warmup_profiles](tables/public/warmup_profiles.md) | table | sim | 5 | 12 | não |  |
 | [public.web_scrape_dead_letter](tables/public/web_scrape_dead_letter.md) | table | sim | 1 | 13 | não |  |
 | [public.web_scrape_queue](tables/public/web_scrape_queue.md) | table | sim | 1 | 23 | não |  |

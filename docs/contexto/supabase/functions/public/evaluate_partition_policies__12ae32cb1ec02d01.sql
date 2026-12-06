@@ -8,7 +8,8 @@ DECLARE
   v_pol public.partition_policies; v_rows bigint; v_bytes bigint;
   v_breach boolean; v_recent timestamptz; v_created boolean; v_reco text; v_admin uuid;
 BEGIN
-  IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado'; END IF;
+  -- Camada 2 da 20261206120000: guard centralizado no lugar do padrao fragil.
+  PERFORM public.assert_service_or_admin();
   FOR v_pol IN SELECT * FROM public.partition_policies WHERE enabled = true LOOP
     IF to_regclass('public.' || v_pol.table_name) IS NULL THEN CONTINUE; END IF;
     SELECT COALESCE(s.n_live_tup, 0) INTO v_rows FROM pg_stat_user_tables s WHERE s.schemaname = 'public' AND s.relname = v_pol.table_name;

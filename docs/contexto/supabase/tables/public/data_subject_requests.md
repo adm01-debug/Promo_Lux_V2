@@ -33,6 +33,8 @@
 | 15 | `result_summary` | `jsonb` | não | `'{}'::jsonb` |  |  |
 | 16 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 17 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 18 | `subject_handles` | `text[]` | sim |  |  |  |
+| 19 | `subject_urls` | `text[]` | sim |  |  |  |
 
 
 ## Constraints

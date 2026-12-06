@@ -8,9 +8,8 @@ DECLARE
   v_replayed integer := 0;
   v_stale    integer := 0;
 BEGIN
-  IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN
-    RAISE EXCEPTION 'Acesso negado: requer papel de administrador';
-  END IF;
+  -- Camada 2 da 20261206120000: guard centralizado no lugar do padrao fragil.
+  PERFORM public.assert_service_or_admin();
   WITH del AS (DELETE FROM public.scrape_dead_letter WHERE replayed_at IS NOT NULL AND replayed_at < now() - make_interval(days => GREATEST(_replayed_retention_days, 1)) RETURNING 1)
   SELECT count(*) INTO v_replayed FROM del;
   WITH del AS (DELETE FROM public.scrape_dead_letter WHERE replayed_at IS NULL AND failed_at < now() - make_interval(days => GREATEST(_stale_retention_days, 1)) RETURNING 1)

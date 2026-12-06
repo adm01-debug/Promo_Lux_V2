@@ -130,14 +130,10 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
-| prevent_user_id_change_scrape_jobs | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | scrape_jobs_set_config_hash_trg | BEFORE | INSERT OR UPDATE | ROW | enabled | public.scrape_jobs_set_config_hash |
 | trg_audit_scrape_jobs | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
-| trg_prevent_user_id_change_scrape_jobs | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
-| trg_scrape_jobs_prevent_uid_change | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_scrape_jobs_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_wh_scrape_jobs | AFTER | UPDATE | ROW | enabled | public.trg_scrape_job_webhook |
-| update_scrape_jobs_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
 ## Grants

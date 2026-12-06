@@ -120,12 +120,8 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | audit_workflows | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
-| prevent_user_id_change_workflows | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
-| trg_prevent_user_id_change_workflows | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_soft_delete_admin_workflows | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_soft_delete_admin_only |
-| trg_workflows_prevent_uid_change | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_workflows_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
-| update_workflows_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
 ## Grants

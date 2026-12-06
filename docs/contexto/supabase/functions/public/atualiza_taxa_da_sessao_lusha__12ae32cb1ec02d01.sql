@@ -9,11 +9,14 @@ DECLARE
   v_taxa numeric;
 BEGIN
   v_taxa := public.calcular_taxa_enriquecimento(v_sessao);
-  -- Sem UPDATE ... WHERE taxa IS DISTINCT FROM: o gatilho da sessao chamaria a
-  -- si mesmo. A taxa e sempre funcao dos contadores, entao regravar e seguro.
-  UPDATE public.lusha_search_sessions
-     SET enrichment_rate = v_taxa
-   WHERE id = v_sessao
-     AND enrichment_rate IS DISTINCT FROM v_taxa;
+  BEGIN
+    SET CONSTRAINTS ALL DEFERRED;
+    UPDATE public.lusha_search_sessions
+       SET enrichment_rate = v_taxa
+     WHERE id = v_sessao
+       AND enrichment_rate IS DISTINCT FROM v_taxa;
+  EXCEPTION WHEN foreign_key_violation THEN
+    RAISE WARNING 'taxa da sessao % nao recalculada: %', v_sessao, SQLERRM;
+  END;
   RETURN NULL;
 END $function$

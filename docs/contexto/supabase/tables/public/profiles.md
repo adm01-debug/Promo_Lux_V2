@@ -87,10 +87,7 @@
 
 ## Triggers
 
-| nome | timing | eventos | nível | status | função |
-|---|---|---|---|---|---|
-| trg_profiles_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
-| update_profiles_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+_nenhum_
 
 
 ## Grants

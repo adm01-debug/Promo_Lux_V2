@@ -30,6 +30,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | circuit_breaker_alert_history_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| circuit_breaker_alert_history_state_check | CHECK | `CHECK (state IS NULL OR (state = ANY (ARRAY['closed'::text, 'open'::text, 'half-open'::text])))` |  |  | sim |
 
 
 ## Índices

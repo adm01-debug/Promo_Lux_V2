@@ -30,9 +30,22 @@ BEGIN
   END IF;
 
   IF _req.request_type = 'erasure' THEN
-    _payload := public.erase_subject_data(_org_id, _req.subject_email, _req.subject_user_id, 'dsar:' || _request_id::text);
+    _payload := public.erase_subject_data(
+      _org_id := _org_id,
+      _subject_email := _req.subject_email,
+      _subject_user_id := _req.subject_user_id,
+      _reason := 'dsar:' || _request_id::text,
+      _subject_handles := _req.subject_handles,
+      _subject_urls := _req.subject_urls
+    );
   ELSE
-    _payload := public.export_subject_data(_org_id, _req.subject_email, _req.subject_user_id);
+    _payload := public.export_subject_data(
+      _org_id := _org_id,
+      _subject_email := _req.subject_email,
+      _subject_user_id := _req.subject_user_id,
+      _subject_handles := _req.subject_handles,
+      _subject_urls := _req.subject_urls
+    );
   END IF;
 
   UPDATE public.data_subject_requests

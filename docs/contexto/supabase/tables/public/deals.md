@@ -38,6 +38,7 @@
 | 19 | `deleted_at` | `timestamp with time zone` | sim |  |  |  |
 | 20 | `lost_reason_id` | `uuid` | sim |  |  |  |
 | 21 | `lost_notes` | `text` | sim |  |  |  |
+| 22 | `hubspot_id` | `text` | sim |  |  | Item 39: id do negocio no HubSpot, preenchido pela hubspot-sync. Vazio = ainda nao sincronizado. |
 
 
 ## Constraints
@@ -58,6 +59,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.campaign_meetings | campaign_meetings_deal_id_fkey | deal_id | SET NULL |
 | public.deal_activities | deal_activities_deal_id_fkey | deal_id | CASCADE |
 | public.deal_predictions | deal_predictions_deal_id_fkey | deal_id | CASCADE |
 | public.deal_tasks | deal_tasks_deal_id_fkey | deal_id | CASCADE |
@@ -68,6 +70,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| deals_org_hubspot_id_uk | btree | organization_id, hubspot_id | sim | sim | `(hubspot_id IS NOT NULL)` | `CREATE UNIQUE INDEX deals_org_hubspot_id_uk ON public.deals USING btree (organization_id, hubspot_id) WHERE (hubspot_id IS NOT NULL)` |
 | deals_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX deals_pkey ON public.deals USING btree (id)` |
 | idx_deals_active | btree | organization_id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_deals_active ON public.deals USING btree (organization_id) WHERE (deleted_at IS NULL)` |
 | idx_deals_company | btree | company_id | não | sim |  | `CREATE INDEX idx_deals_company ON public.deals USING btree (company_id)` |
@@ -137,11 +140,10 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | increment_deals_version | BEFORE | UPDATE | ROW | enabled | public.increment_version |
-| tr_deals_version | BEFORE | UPDATE | ROW | enabled | public.increment_version |
 | trg_audit_deals | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
+| trg_deal_ciclo_de_vida | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.trg_deal_ciclo_de_vida |
 | trg_deal_stage_change | AFTER | UPDATE | ROW | enabled | public.log_deal_stage_change |
 | trg_deals_a_valida_transicao_etapa | BEFORE | UPDATE | ROW | enabled | public.validate_deal_stage_transition |
-| trg_deals_b_exige_motivo_perda | BEFORE | UPDATE | ROW | enabled | public.require_lost_reason_on_loss |
 | trg_deals_b_exige_motivo_perda_insert | BEFORE | INSERT | ROW | enabled | public.require_lost_reason_on_loss |
 | trg_deals_set_closed_at | BEFORE | UPDATE | ROW | enabled | public.set_deal_closed_at |
 | trg_deals_set_closed_at_insert | BEFORE | INSERT | ROW | enabled | public.set_deal_closed_at_insert |

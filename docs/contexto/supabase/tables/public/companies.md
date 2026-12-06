@@ -65,6 +65,8 @@
 | 46 | `reservations_url` | `text` | sim |  |  |  |
 | 47 | `order_online_url` | `text` | sim |  |  |  |
 | 48 | `menu_url` | `text` | sim |  |  |  |
+| 49 | `lifecycle_stage` | `text` | sim |  |  | Estagio de ciclo de vida derivado (lead/mql/sql/oportunidade/cliente/churn). Mantido por recalcular_ciclo_de_vida_empresa(). |
+| 50 | `lifecycle_changed_at` | `timestamp with time zone` | sim |  |  | Ultima vez que o estagio mudou de valor. |
 
 
 ## Constraints
@@ -72,6 +74,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | companies_cnpj_formato | CHECK | `CHECK (cnpj IS NULL OR cnpj ~ '^[0-9]{14}$'::text)` |  |  | sim |
+| companies_lifecycle_stage_check | CHECK | `CHECK (lifecycle_stage = ANY (ARRAY['lead'::text, 'mql'::text, 'sql'::text, 'oportunidade'::text, 'cliente'::text, 'churn'::text]))` |  |  | sim |
 | companies_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT NOT VALID` | RESTRICT | NO ACTION | não |
 | companies_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | companies_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
@@ -81,8 +84,11 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.campaign_meetings | campaign_meetings_company_id_fkey | company_id | CASCADE |
 | public.campaign_recipients | campaign_recipients_company_id_fkey | company_id | SET NULL |
+| public.company_lifecycle_history | company_lifecycle_history_company_id_fkey | company_id | CASCADE |
 | public.company_reviews | company_reviews_company_id_fkey | company_id | CASCADE |
+| public.company_score_history | company_score_history_company_id_fkey | company_id | CASCADE |
 | public.deals | deals_company_id_fkey | company_id | SET NULL |
 | public.intent_signals | intent_signals_company_id_fkey | company_id | CASCADE |
 | public.lusha_contacts | lusha_contacts_company_id_fkey | company_id | SET NULL |
@@ -108,6 +114,7 @@
 | idx_companies_enriched | btree | enriched | não | sim |  | `CREATE INDEX idx_companies_enriched ON public.companies USING btree (enriched)` |
 | idx_companies_ipc_score | btree | ipc_score | não | sim |  | `CREATE INDEX idx_companies_ipc_score ON public.companies USING btree (ipc_score)` |
 | idx_companies_ipc_sector | btree | ipc_score, sector | não | sim |  | `CREATE INDEX idx_companies_ipc_sector ON public.companies USING btree (ipc_score DESC, sector)` |
+| idx_companies_lifecycle_stage | btree | organization_id, lifecycle_stage | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_companies_lifecycle_stage ON public.companies USING btree (organization_id, lifecycle_stage) WHERE (deleted_at IS NULL)` |
 | idx_companies_location_trgm | gin | location | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_companies_location_trgm ON public.companies USING gin (location gin_trgm_ops) WHERE (deleted_at IS NULL)` |
 | idx_companies_name_trgm | gin | name | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_companies_name_trgm ON public.companies USING gin (name gin_trgm_ops) WHERE (deleted_at IS NULL)` |
 | idx_companies_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_companies_org ON public.companies USING btree (organization_id)` |
@@ -120,6 +127,7 @@
 | idx_companies_user_id_ipc_score | btree | user_id, ipc_score | não | sim |  | `CREATE INDEX idx_companies_user_id_ipc_score ON public.companies USING btree (user_id, ipc_score DESC)` |
 | idx_companies_user_source | btree | user_id, source | não | sim |  | `CREATE INDEX idx_companies_user_source ON public.companies USING btree (user_id, source)` |
 | uq_companies_org_name_source | btree | organization_id, name, source | sim | sim |  | `CREATE UNIQUE INDEX uq_companies_org_name_source ON public.companies USING btree (organization_id, name, source)` |
+| uq_companies_organization_cnpj | btree | organization_id, cnpj | sim | sim | `(cnpj IS NOT NULL)` | `CREATE UNIQUE INDEX uq_companies_organization_cnpj ON public.companies USING btree (organization_id, cnpj) WHERE (cnpj IS NOT NULL)` |
 
 
 ## Policies (RLS)
@@ -181,19 +189,14 @@
 |---|---|---|---|---|---|
 | audit_companies | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
 | increment_companies_version | BEFORE | UPDATE | ROW | enabled | public.increment_version |
-| prevent_user_id_change_companies | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
-| tr_companies_version | BEFORE | UPDATE | ROW | enabled | public.increment_version |
+| trg_companies_ciclo_de_vida_default | BEFORE | INSERT | ROW | enabled | public.trg_companies_ciclo_de_vida |
 | trg_companies_enrichment_notify | AFTER | UPDATE | ROW | enabled | public.notify_on_enrichment |
-| trg_companies_prevent_uid_change | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_companies_propaga_soft_delete | AFTER | UPDATE | ROW | enabled | public.propaga_soft_delete_stakeholders |
+| trg_companies_reuniao_campanha | AFTER | UPDATE | ROW | enabled | public.trg_reuniao_campanha |
+| trg_companies_score_ciclo_de_vida | AFTER | UPDATE | ROW | enabled | public.trg_companies_score_ciclo_de_vida |
 | trg_companies_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
-| trg_companies_validate_ipc | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_ipc_score |
-| trg_notify_enrichment | AFTER | UPDATE | ROW | enabled | public.notify_on_enrichment |
-| trg_prevent_user_id_change_companies | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_soft_delete_admin_companies | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_soft_delete_admin_only |
-| trg_validate_ipc_score | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_ipc_score |
 | trg_wh_companies | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.enqueue_webhook_event |
-| update_companies_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | validate_company_rating_trg | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_company_rating |
 
 

@@ -31,7 +31,7 @@
 | 12 | `seniority` | `text` | sim |  |  |  |
 | 13 | `linkedin_url` | `text` | sim |  |  |  |
 | 14 | `email` | `text` | sim |  |  |  |
-| 15 | `email_source` | `text` | sim |  |  |  |
+| 15 | `email_source` | `text` | sim |  |  | De onde veio o email: leadcontact, payload_emails, previous_job, lusha_reveal ou permutacao (candidato gerado e confirmado por sondagem SMTP). |
 | 16 | `phone_raw` | `text` | sim |  |  |  |
 | 17 | `phone_formatted` | `text` | sim |  |  |  |
 | 18 | `phone_source` | `text` | sim |  |  |  |
@@ -72,6 +72,10 @@
 | 53 | `data_freshness_ttl` | `integer` | não | `90` |  |  |
 | 54 | `last_recheck_at` | `timestamp with time zone` | sim |  |  |  |
 | 55 | `contact_source` | `text` | não | `'lusha'::text` |  |  |
+| 56 | `bitrix_stage_id` | `text` | sim |  |  | Estagio do card no SPA do Bitrix (DT1328_284:*), sincronizado pelo bitrix-pull. Fonte da verdade e o Bitrix. |
+| 57 | `bitrix_synced_at` | `timestamp with time zone` | sim |  |  | Ultima leitura do contato/card no Bitrix pelo bitrix-pull. |
+| 58 | `email_validation_status` | `text` | sim |  |  | Veredito de email-verify: valido, invalido ou inexistente (SMTP recusou a caixa). Nulo = nunca verificado. |
+| 59 | `email_validated_at` | `timestamp with time zone` | sim |  |  | Quando o email_validation_status foi calculado. |
 
 
 ## Constraints
@@ -83,7 +87,8 @@
 | lusha_contacts_company_id_fkey | FOREIGN KEY | `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | lusha_contacts_confidence_score_check | CHECK | `CHECK (confidence_score >= 0 AND confidence_score <= 100)` |  |  | sim |
 | lusha_contacts_contact_source_check | CHECK | `CHECK (contact_source = ANY (ARRAY['lusha'::text, 'apollo'::text]))` |  |  | sim |
-| lusha_contacts_email_source_chk | CHECK | `CHECK (email_source IS NULL OR (email_source = ANY (ARRAY['leadcontact'::text, 'payload_emails'::text, 'previous_job'::text, 'lusha_reveal'::text])))` |  |  | sim |
+| lusha_contacts_email_source_chk | CHECK | `CHECK (email_source IS NULL OR (email_source = ANY (ARRAY['leadcontact'::text, 'payload_emails'::text, 'previous_job'::text, 'lusha_reveal'::text, 'permutacao'::text])))` |  |  | sim |
+| lusha_contacts_email_validation_status_chk | CHECK | `CHECK (email_validation_status IS NULL OR (email_validation_status = ANY (ARRAY['valido'::text, 'invalido'::text, 'inexistente'::text])))` |  |  | sim |
 | lusha_contacts_enrichment_status_chk | CHECK | `CHECK (enrichment_status IS NULL OR (enrichment_status = ANY (ARRAY['pending'::text, 'pending_enrichment'::text, 'enriching'::text, 'enriched'::text, 'not_found'::text, 'empty'::text, 'error'::text, 'error_auth'::text, 'error_rate_limit'::text, 'error_other'::text, 'error_bitrix'::text, 'same_session_dedup'::text, 'duplicate'::text, 'bitrix_duplicate'::text, 'revealed'::text, 'failed'::text, 'pushing_bitrix'::text, 'sent_to_bitrix'::text])))` |  |  | sim |
 | lusha_contacts_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT NOT VALID` | RESTRICT | NO ACTION | não |
 | lusha_contacts_phone_source_chk | CHECK | `CHECK (phone_source IS NULL OR (phone_source = ANY (ARRAY['leadcontact'::text, 'payload_phones'::text, 'lusha_reveal'::text])))` |  |  | sim |
@@ -112,6 +117,7 @@
 | idx_lusha_contacts_bitrix_contact_id | btree | bitrix_contact_id | não | sim | `((bitrix_contact_id IS NOT NULL) AND (bitrix_contact_id <> ''::text))` | `CREATE INDEX idx_lusha_contacts_bitrix_contact_id ON public.lusha_contacts USING btree (bitrix_contact_id) WHERE ((bitrix_contact_id IS NOT NULL) AND (bitrix_contact_id <> ''::text))` |
 | idx_lusha_contacts_company_id | btree | company_id | não | sim |  | `CREATE INDEX idx_lusha_contacts_company_id ON public.lusha_contacts USING btree (company_id)` |
 | idx_lusha_contacts_dedup_hash | btree | dedup_hash | não | sim | `((dedup_hash IS NOT NULL) AND (dedup_hash <> ''::text))` | `CREATE INDEX idx_lusha_contacts_dedup_hash ON public.lusha_contacts USING btree (dedup_hash) WHERE ((dedup_hash IS NOT NULL) AND (dedup_hash <> ''::text))` |
+| idx_lusha_contacts_email_recusado | btree | organization_id | não | sim | `(email_validation_status = ANY (ARRAY['invalido'::text, 'inexistente'::text]))` | `CREATE INDEX idx_lusha_contacts_email_recusado ON public.lusha_contacts USING btree (organization_id) WHERE (email_validation_status = ANY (ARRAY['invalido'::text, 'inexistente'::text]))` |
 | idx_lusha_contacts_linkedin_cache | btree | last_enriched_at | não | sim | `((linkedin_url IS NOT NULL) AND (btrim(linkedin_url) <> ''::text) AND (last_enriched_at IS NOT NULL))` | `CREATE INDEX idx_lusha_contacts_linkedin_cache ON public.lusha_contacts USING btree (lower(rtrim(btrim(linkedin_url), '/'::text)), last_enriched_at DESC) WHERE ((linkedin_url IS NOT NULL) AND (btrim(linkedin_url) <> ''::text) AND (last_enriched_at IS NOT NULL))` |
 | idx_lusha_contacts_org_pending | btree | organization_id | não | sim | `(enrichment_status = 'pending_enrichment'::text)` | `CREATE INDEX idx_lusha_contacts_org_pending ON public.lusha_contacts USING btree (organization_id) WHERE (enrichment_status = 'pending_enrichment'::text)` |
 | idx_lusha_contacts_org_status | btree | organization_id, enrichment_status | não | sim | `(enrichment_status IS NOT NULL)` | `CREATE INDEX idx_lusha_contacts_org_status ON public.lusha_contacts USING btree (organization_id, enrichment_status) WHERE (enrichment_status IS NOT NULL)` |
@@ -190,7 +196,6 @@
 | trg_audit_lusha_contacts | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.auditar_contato_lusha |
 | trg_lc_calcula_taxa | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.atualiza_taxa_da_sessao_do_contato |
 | trg_lc_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
-| update_lusha_contacts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
 ## Grants
