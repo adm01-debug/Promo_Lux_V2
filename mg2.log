@@ -1,0 +1,3 @@
+X Pull request adm01-debug/Promo_Lux_V2#281 is not mergeable: the head branch is not up to date with the base branch.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
