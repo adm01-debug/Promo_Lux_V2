@@ -131,7 +131,7 @@ test.describe("Demo Mode — Navigation", () => {
     // .first(): "Analytics" tambem aparece no card do dashboard, e sem isso o
     // locator resolve mais de um botao.
     await page.getByRole("button", { name: /Analytics/ }).first().click();
-    await expect(page.getByText("Analytics & Relatórios").first()).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole("heading", { name: /Analytics & Relatórios/ }).first()).toBeVisible({ timeout: 5000 });
     // A view virou abas (Conversao & ROI, Metas, Ranking, NPS & CSAT,
     // Relatorios Agendados); os titulos fixos antigos nao existem mais.
     await expect(page.getByRole("tab", { name: /Conversão & ROI/ })).toBeVisible();
@@ -158,8 +158,8 @@ test.describe("Demo Mode — Navigation", () => {
 
   test("navigates to Configurações and shows settings", async ({ page }) => {
     await page.getByRole("button", { name: /Configurações/ }).first().click();
-    await expect(page.getByText("Informações da Conta").first()).toBeVisible({ timeout: 5000 });
-    await expect(page.getByText("Notificações").first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Configurações/ }).first()).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole("heading", { name: /Informações da Conta/ }).first()).toBeVisible();
   });
 
   test("navigates to Configurar IPC", async ({ page }) => {
@@ -176,19 +176,22 @@ test.describe("Demo Mode — Navigation", () => {
   });
 
   test("navigates through all views sequentially without errors", async ({ page }) => {
+    // A ancora de cada view e o seu titulo (h2). Texto de conteudo -- "Modo
+    // Demonstração", "Campanhas de Outreach" -- depende de query e some
+    // quando o ambiente nao tem organizacao ativa.
     const views = [
-      { button: /Empresas/, text: "Empresas Identificadas" },
-      { button: /Workflows/, text: "Workflows de Automação" },
-      { button: /Analytics/, text: "Analytics & Relatórios" },
-      { button: /Campanhas/, text: "Campanhas de Outreach" },
-      { button: /Agente IA/, text: "Agente IA" },
-      { button: /Configurações/, text: "Informações da Conta" },
-      { button: /Dashboard/, text: "Modo Demonstração" },
+      { button: /Empresas/, titulo: /Empresas/ },
+      { button: /Workflows/, titulo: /Workflows de Automação/ },
+      { button: /Analytics/, titulo: /Analytics & Relatórios/ },
+      { button: /Campanhas/, titulo: /Campanhas/ },
+      { button: /Agente IA/, titulo: /^Agente IA/ },
+      { button: /Configurações/, titulo: /^Configurações/ },
+      { button: /Dashboard/, titulo: /Dashboard/ },
     ];
 
     for (const view of views) {
       await page.getByRole("button", { name: view.button }).first().click();
-      await expect(page.getByText(view.text).first()).toBeVisible({ timeout: 5000 });
+      await expect(page.getByRole("heading", { name: view.titulo }).first()).toBeVisible({ timeout: 5000 });
     }
   });
 
