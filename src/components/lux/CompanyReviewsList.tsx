@@ -30,12 +30,16 @@ const Stars = ({ value }: { value: number | null }) => {
         <Star
           key={n}
           className={`h-3 w-3 ${
-            n <= rating ? "fill-warning text-warning" : "text-muted-foreground/30"
+            n <= rating
+              ? "fill-warning text-warning"
+              : "text-muted-foreground/30"
           }`}
         />
       ))}
       {value != null && (
-        <span className="text-[10px] text-muted-foreground ml-1 font-mono">{value.toFixed(1)}</span>
+        <span className="text-[10px] text-muted-foreground ml-1 font-mono">
+          {value.toFixed(1)}
+        </span>
       )}
     </div>
   );
@@ -47,7 +51,8 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-8 text-xs text-muted-foreground gap-2">
-        <Loader2 className="h-3.5 w-3.5 animate-spin" /> Carregando avaliações...
+        <Loader2 className="h-3.5 w-3.5 animate-spin" /> Carregando
+        avaliações...
       </div>
     );
   }
@@ -60,8 +65,14 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
           Nenhuma avaliação individual coletada para esta empresa.
         </p>
         {onReprocess && (
-          <Button size="sm" variant="outline" onClick={onReprocess} className="gap-1.5">
-            <MessageSquare className="h-3 w-3" /> Reprocessar com reviews individuais
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={onReprocess}
+            className="gap-1.5"
+          >
+            <MessageSquare className="h-3 w-3" /> Reprocessar com reviews
+            individuais
           </Button>
         )}
       </div>
@@ -77,7 +88,12 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
           <Card key={r.id} className="p-3 bg-secondary/20 border-border/30">
             <div className="flex items-start gap-2.5">
               <Avatar className="h-7 w-7 shrink-0">
-                {r.author_avatar && <AvatarImage src={r.author_avatar} alt={r.author_name ?? "avatar"} />}
+                {r.author_avatar && (
+                  <AvatarImage
+                    src={r.author_avatar}
+                    alt={r.author_name ?? "avatar"}
+                  />
+                )}
                 <AvatarFallback className="text-[10px] bg-primary/10 text-primary">
                   {(r.author_name ?? "?").slice(0, 2).toUpperCase()}
                 </AvatarFallback>
@@ -91,7 +107,9 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
                     <Stars value={r.rating} />
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
-                    <span className="text-[10px] text-muted-foreground">{relativeDate(r.reviewed_at)}</span>
+                    <span className="text-[10px] text-muted-foreground">
+                      {relativeDate(r.reviewed_at)}
+                    </span>
                     {externalUrl && (
                       <a
                         href={externalUrl}
@@ -112,8 +130,12 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
                 )}
                 {r.owner_response && (
                   <div className="mt-2 pl-2 border-l-2 border-primary/30">
-                    <p className="text-[10px] text-primary font-medium">Resposta do dono</p>
-                    <p className="text-[11px] text-muted-foreground line-clamp-3">{r.owner_response}</p>
+                    <p className="text-[10px] text-primary font-medium">
+                      Resposta do dono
+                    </p>
+                    <p className="text-[11px] text-muted-foreground line-clamp-3">
+                      {r.owner_response}
+                    </p>
                   </div>
                 )}
               </div>
