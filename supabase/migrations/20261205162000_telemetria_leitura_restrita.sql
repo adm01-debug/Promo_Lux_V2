@@ -25,6 +25,20 @@
 -- aninhado: procura cada policy de SELECT em `true` para authenticated e
 -- troca por uma restrita a admin.
 
+-- Correcao de 2026-12-07: o mesmo assunto voltou em outra migration de
+-- 2026-12-07 18:00 (`20261207180000_gatilhos_duplicados_e_telemetria_restrita`),
+-- que foi removida. Ela:
+--   * repetia os 3 CREATE POLICY de admin deste bloco -> SQLSTATE 42710 no
+--     replay, porque a policy ja existia;
+--   * apagava `trg_workflow_runs_notify`, o UNICO gatilho de workflow_runs
+--     daquela funcao, que e o aviso de workflow concluido;
+--   * apagava `trg_companies_validate_ipc`, mas em producao o gatilho de
+--     `validate_company_rating` se chama `validate_company_rating_trg` — o DROP
+--     nao pegava nada.
+-- Ou seja: nenhum efeito util a mais e duas regressoes. O escopo util (os
+-- gatilhos duplicados e estas 9 policies) esta coberto por esta migration e
+-- pela 20261205152000.
+
 DO $$
 DECLARE
   alvos text[] := ARRAY[
