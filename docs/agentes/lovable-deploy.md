@@ -15,8 +15,13 @@ Ler quando for confirmar um deploy, mexer em env var, domínio ou deploy de edge
 
 ## Deploy e edge functions
 
-- **Front:** publicado pela Lovable. Merge em `main` = deploy em produção. Confirme o resultado abrindo a
-  URL de produção e reporte; não diga "deployado" sem isso.
+- **Front:** publicado pela Lovable. **`Merge em main` ≠ `deploy` automático comprovado**: em 2026-11-20 o bundle
+  servido por `lux-ai-company-finder.lovable.app` (`index-DmP-k5SW.js`) era snapshot anterior à importação de 01-ago
+  (11 views lazy: Dashboard, ICP, Workflows, Companies, Intent, Campaigns, Analytics, Settings, Gmaps, Map,
+  Stakeholders — **sem Admin, Monitoring, CNPJ**), enquanto a `main` tem 23 views + 9 páginas (incl.
+  `AdminCompanies`, `Monitoring`, `CnpjSettingsPage`). Título servido = título do `index.html` da main, mas o
+  conteúdo é antigo. Confirme SEMPRE o conteúdo (não só HTTP 200 — SPA fallback retorna 200 para qualquer rota)
+  e reporte; não diga "deployado" sem isso.
 - **Edge functions:** sobem pela própria Lovable ao salvar (`README.md` › Deploy). `verify_jwt` por função
   fica em `supabase/config.toml` — hoje com `verify_jwt = false` em `qa-ingest-run`, `admin-list-companies`
   e `migrate-helper`. Mexer nesses três é mexer em superfície pública: trate como mudança de segurança.
@@ -40,9 +45,10 @@ Ler quando for confirmar um deploy, mexer em env var, domínio ou deploy de edge
 - Vars usadas pelo front (`src/integrations/supabase/client.ts`): `VITE_SUPABASE_URL` e
   `VITE_SUPABASE_PUBLISHABLE_KEY`. `VITE_SUPABASE_PROJECT_ID` e `VITE_ADMIN_LIST_TOKEN` também existem no
   `.env`.
-- **`.env` está versionado** (`git ls-files .env` retorna o arquivo; o `.gitignore` não cobre `.env*`), e
-  carrega `VITE_ADMIN_LIST_TOKEN`. Não adicione nada novo ali e nunca imprima o conteúdo. Remover do
-  versionamento e rotacionar o token é decisão do dono.
+- **`.env` NÃO está mais versionado** (`.gitignore` L59 cobre o leak histórico de `.env`; `git ls-files .env` vazio). O valor
+  de `VITE_ADMIN_LIST_TOKEN` que vazou no histórico (commit `f7bec29`, 34 chars) foi testado contra a edge
+  `admin-list-companies` deployada → **401 (rejeitado)**, e o secret do projeto já foi rotacionado
+  (`updated_at` 2026-08-01, edge v6 deployada 53s depois) — o valor vazado está inativo. Nunca commitar `.env`.
 - Env vars de E2E, todas opcionais com fallback público: `E2E_BASE_URL`, `E2E_SUPABASE_URL`,
   `E2E_SUPABASE_ANON_KEY`, `E2E_USER_A_EMAIL`/`_PASSWORD`, `E2E_USER_B_EMAIL`/`_PASSWORD`
   (`e2e/helpers/supabase.ts`). Sem elas, os testes de RLS caem no ref divergente — ver `banco.md`.

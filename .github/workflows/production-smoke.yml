@@ -1,0 +1,42 @@
+﻿name: Production Smoke (conteúdo do bundle Lovable)
+
+# Confere o CONTEÚDO servido em produção, não só HTTP 200 (SPA fallback devolve 200
+# para qualquer rota — ver docs/agentes/lovable-deploy.md). Verifica que os marcadores
+# de Admin/Monitoring/CNPJ presentes no build da main existem no bundle que a Lovable
+# serve. Falha quando a produção está defasada do main.
+on:
+  schedule:
+    - cron: '17 4 * * *' # diário 04:17 UTC
+  workflow_dispatch:
+
+jobs:
+  content-smoke:
+    name: Bundle serve Admin/Monitoring/CNPJ
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar bundle servido e conferir marcadores de conteúdo
+        run: |
+          set -euo pipefail
+          BASE="https://lux-ai-company-finder.lovable.app"
+          HTML="$(curl -fsSL "$BASE/")"
+          MAIN_JS="$(printf '%s' "$HTML" | grep -oE 'src="[^"]*\/assets\/index-[^"]+\.js"' | head -1 | sed 's|src="||; s|"$||')"
+          if [ -z "$MAIN_JS" ]; then
+            echo "::error::HTML de produção não referencia /assets/index-*.js — formato de deploy mudou?"
+            exit 1
+          fi
+          curl -fsSL "${BASE}${MAIN_JS}" -o "$RUNNER_TEMP/lux-main.js"
+          echo "bundle: ${BASE}${MAIN_JS} ($(wc -c < "$RUNNER_TEMP/lux-main.js") bytes)"
+          MISSING=0
+          for marker in "admin/companies" "settings/cnpj" "Monitoring"; do
+            if grep -qF "$marker" "$RUNNER_TEMP/lux-main.js"; then
+              echo "OK  ${marker}"
+            else
+              echo "FALTA  ${marker}"
+              MISSING=$((MISSING+1))
+            fi
+          done
+          if [ "$MISSING" -gt 0 ]; then
+            echo "::error::Produção NÃO contém Admin/Monitoring/CNPJ ($MISSING marcador(es) ausente(s)) — bundle defasado do main. Rebuild no painel Lovable e rode este workflow (Run workflow) para confirmar."
+            exit 1
+          fi
+          echo "Produção reflete o conteúdo do main."
