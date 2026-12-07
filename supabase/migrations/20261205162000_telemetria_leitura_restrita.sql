@@ -60,16 +60,55 @@ BEGIN
     END LOOP;
 
     IF NOT EXISTS (
-      SELECT 1 FROM pg_policy pol
+      SELECT 1
+      FROM pg_policy pol
       JOIN pg_class c ON c.oid = pol.polrelid
       JOIN pg_namespace n ON n.oid = c.relnamespace
-      WHERE n.nspname = 'public' AND c.relname = t AND pol.polname = t || '_admin_select'
+      WHERE n.nspname = 'public'
+        AND c.relname = t
+        AND pol.polname = t || '_admin_select'
+        AND pol.polcmd = 'r'
     ) THEN
       EXECUTE format(
         'CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (public.has_role(auth.uid(), ''admin''::public.app_role))',
         t || '_admin_select', t
       );
     END IF;
+  END LOOP;
+END
+$$;
+
+-- A policy de admin acima e a original (`<tabela>_so_admin_le`) fazem a mesma
+-- coisa. Manter as duas nao muda o resultado, mas confunde a leitura e faz o
+-- replay falhar quando a primeira ja existe no ambiente. Unifica na de nome
+-- `<tabela>_admin_select`.
+DO $$
+DECLARE
+  alvos text[] := ARRAY[
+    'circuit_breaker_snapshots', 'qa_reaper_runs', 'qa_test_runs',
+    'reaper_alert_history', 'robots_cache', 'scrape_worker_state',
+    'sla_snapshots', 'vault_cookie_alert_history', 'vault_cookie_snapshots'
+  ];
+  t text;
+  p record;
+BEGIN
+  FOREACH t IN ARRAY alvos LOOP
+    FOR p IN
+      SELECT pol.polname
+      FROM pg_policy pol
+      JOIN pg_class c ON c.oid = pol.polrelid
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public'
+        AND c.relname = t
+        AND pol.polcmd = 'r'
+        AND pol.polname <> t || '_admin_select'
+        AND EXISTS (
+          SELECT 1 FROM pg_roles r
+          WHERE r.oid = ANY(pol.polroles) AND r.rolname = 'authenticated'
+        )
+    LOOP
+      EXECUTE format('DROP POLICY %I ON public.%I', p.polname, t);
+    END LOOP;
   END LOOP;
 END
 $$;
