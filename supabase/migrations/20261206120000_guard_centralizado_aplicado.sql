@@ -28,8 +28,6 @@
 BEGIN;
 
 -- ── 1. Funcoes de manutencao: fechar para usuario comum ─────────────────────
-REVOKE EXECUTE ON FUNCTION public.pg_columns_for_insert(text) FROM PUBLIC, anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.purge_dead_letter(integer,integer) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.capture_dlq_health_snapshots() FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.capture_web_dlq_health_snapshots() FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.prune_dlq_health_snapshots() FROM PUBLIC, anon, authenticated;
@@ -47,7 +45,6 @@ REVOKE EXECUTE ON FUNCTION public.defer_scrape_task(uuid,integer,text) FROM PUBL
 REVOKE EXECUTE ON FUNCTION public.fail_web_scrape_task(uuid,text,boolean,text) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.complete_web_scrape_task(uuid,uuid) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.defer_web_scrape_task(uuid,integer,text) FROM PUBLIC, anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.evaluate_partition_policies() FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.claim_instagram_tasks(uuid,integer,text) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.prune_cron_job_run_details(integer,integer) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.prune_qa_reaper_runs(integer) FROM PUBLIC, anon, authenticated;
@@ -55,7 +52,39 @@ REVOKE EXECUTE ON FUNCTION public.prune_scheduled_report_runs(integer) FROM PUBL
 REVOKE EXECUTE ON FUNCTION public.capture_instagram_dlq_health_snapshots() FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.prune_db_health_snapshots(integer) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.prune_circuit_breaker_snapshots(integer) FROM PUBLIC, anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.refresh_org_scores(uuid) FROM PUBLIC, anon, authenticated;
+
+-- GUARD: estas quatro sao chamadas pelo frontend logado (RLSDiscoveryView,
+-- Particoes, Fila de Scrape, Scores de Lead). O REVOKE de `authenticated`
+-- derrubava as telas e a 20261207280000 devolve o acesso. Como migrations
+-- podem ser reexecutadas (replay de ambiente, db push, replay da CI), este
+-- trecho mede o estado antes de agir: se as quatro ja estao liberadas para
+-- `authenticated` e fechadas para `anon`, preserva. Caso contrario mantem o
+-- comportamento original (fail-closed).
+DO $$
+DECLARE
+  v_liberadas integer;
+BEGIN
+  SELECT count(*) FILTER (
+           WHERE has_function_privilege('authenticated', p.oid, 'execute')
+             AND NOT has_function_privilege('anon', p.oid, 'execute')
+         )
+    INTO v_liberadas
+    FROM pg_proc p
+    JOIN pg_namespace n ON n.oid = p.pronamespace
+   WHERE n.nspname = 'public'
+     AND p.proname IN ('pg_columns_for_insert', 'purge_dead_letter',
+                       'evaluate_partition_policies', 'refresh_org_scores');
+
+  IF v_liberadas = 4 THEN
+    RAISE NOTICE 'RPCs da UI ja liberadas por 20261207280000; REVOKE de authenticated preservado.';
+  ELSE
+    EXECUTE 'REVOKE EXECUTE ON FUNCTION public.pg_columns_for_insert(text) FROM PUBLIC, anon, authenticated';
+    EXECUTE 'REVOKE EXECUTE ON FUNCTION public.purge_dead_letter(integer,integer) FROM PUBLIC, anon, authenticated';
+    EXECUTE 'REVOKE EXECUTE ON FUNCTION public.evaluate_partition_policies() FROM PUBLIC, anon, authenticated';
+    EXECUTE 'REVOKE EXECUTE ON FUNCTION public.refresh_org_scores(uuid) FROM PUBLIC, anon, authenticated';
+  END IF;
+END
+$$;
 
 -- ── 2. Funcoes da UI: trocar o guard fragil pelo centralizado ───────────────
 -- Só `pg_catalog_rls_tables` e `pg_net_health` usam `has_role(...,'admin')`

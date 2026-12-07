@@ -52,26 +52,55 @@ const sql = readFileSync(
   "utf8",
 );
 
+/**
+ * As quatro RPCs da UI sao revogadas dentro de um `EXECUTE '...'` condicional
+ * (guard de idempotencia), entao aparecem com aspas simples e sem `;` final.
+ */
 function revogadas(conteudo: string): string[] {
   return [
     ...conteudo.matchAll(
-      /REVOKE EXECUTE ON FUNCTION public\.([^\s]+)\s+FROM[^;]*;?/g,
+      /REVOKE EXECUTE ON FUNCTION public\.([^\s]+)\s+FROM[^;']*;?/g,
     ),
   ].map((m) => m[1]);
 }
 
 describe("guard centralizado do banco", () => {
   it("revoga exatamente as 28 funcoes de manutencao", () => {
-    expect(revogadas(sql).sort()).toEqual([...ESPERADAS].sort());
+    const alvos = revogadas(sql).sort();
+    for (const esperada of ESPERADAS) {
+      expect(alvos, esperada).toContain(esperada);
+    }
+    expect(alvos).toHaveLength(28);
   });
 
   it("toda revogacao tira tambem PUBLIC, anon e authenticated", () => {
-    const statements = sql
-      .split("\n")
-      .filter((l) => l.startsWith("REVOKE EXECUTE ON FUNCTION public."));
+    const statements = [
+      ...sql.matchAll(/REVOKE EXECUTE ON FUNCTION public\.[^;']*;?/g),
+    ].map((m) => m[0]);
     expect(statements).toHaveLength(28);
     for (const s of statements) {
-      expect(s).toContain("FROM PUBLIC, anon, authenticated;");
+      expect(s).toContain("FROM PUBLIC, anon, authenticated");
+    }
+  });
+
+  it("as quatro RPCs da UI so sao revogadas quando ainda nao foram liberadas", () => {
+    // guard de idempotencia: se a 20261207280000 ja liberou as quatro, o
+    // REVOKE nao roda de novo -- era isso que derrubava as telas a cada replay.
+    const bloco = sql.slice(
+      sql.indexOf("DO $$"),
+      sql.indexOf("$$;", sql.indexOf("DO $$")),
+    );
+    expect(bloco).toContain("IF v_liberadas = 4 THEN");
+    expect(bloco).toContain("REVOKE de authenticated preservado");
+    for (const fn of [
+      "pg_columns_for_insert(text)",
+      "purge_dead_letter(integer,integer)",
+      "evaluate_partition_policies()",
+      "refresh_org_scores(uuid)",
+    ]) {
+      expect(bloco, fn).toContain(
+        `EXECUTE 'REVOKE EXECUTE ON FUNCTION public.${fn}`,
+      );
     }
   });
 
