@@ -1,0 +1,7 @@
+﻿gh : the response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway
+No linha:3 caractere:1
++ gh api "repos/adm01-debug/Promo_Lux_V2/actions/jobs/136333344948/logs ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (the response co...utput it anyway:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
