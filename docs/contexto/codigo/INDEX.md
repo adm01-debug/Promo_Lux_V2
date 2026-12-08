@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f15ccc01a9fb34c187659c569ce5a4cedd54a16d` (2026-12-06T19:53:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6fc278c33271f196324953239f238dac01fba706` (2026-12-08T09:08:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1536 |
 | arquivos_codigo | 917 |
-| linhas_codigo | 155861 |
+| linhas_codigo | 155890 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -281,15 +281,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9676 nós · 20951 arestas · 882 comunidades · grafo do commit `f15ccc01`
+- 9676 nós · 20951 arestas · 882 comunidades · grafo do commit `6fc278c3`
 - comunidades maiores: Monitoring.tsx (204), react (178), CampaignsView.tsx (115), lucide-react (105), corsPara (105), LushaIntelligenceView.tsx (103), snapshot.py (101), vitest (89), cn (87), useAuth (86), ref_node_fs (82), scrape-queue-worker/index.ts (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (80)
-- package-lock.json (28)
-- package.json (26)
+- package-lock.json (27)
+- package.json (25)
 - src/integrations/supabase/types.ts (18)
 - supabase/config.toml (18)
 - scripts/automation.config.json (17)
@@ -410,6 +410,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-08 `6fc278c` fix(db): guard centralizado deixa de re-revogar as RPCs da UI (#461)
+- 2026-12-08 `ab37a38` chore: inventario de edges passa a registrar o sync-espelho (#470)
 - 2026-12-06 `f15ccc0` fix(automacao): alerta de automacao concluida chegava a ninguem (#456)
 - 2026-12-06 `58281c1` feat(ui): tela de fornecedores e transportadoras lê o espelho do Singu (#459)
 - 2026-12-06 `8713c4d` fix(ci): guard de drift entende o formato com crase do CLI v3 (#457)
@@ -423,8 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `64d414f` docs(integracoes): comprova o estado de Bitrix24, Apify e BrightData (#446)
 - 2026-12-05 `440590b` docs(auditoria): reverificacao de 2026-12-05 — 89 pendencias abertas entre docs e codigo (#445)
 - 2026-12-05 `bea4cfc` docs(estado): corrige anexos 01, 03 e 04 e fecha fallback do QR do 2FA (#444)
-- 2026-12-04 `7b7d2bb` docs(estado): corrige retrato de edge functions de ago/2026 (#443)
-- 2026-12-04 `5870869` fix(avatares): fallback quando a foto do usuario nao carrega (#442)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

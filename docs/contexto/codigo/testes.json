@@ -2004,9 +2004,9 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/guard-centralizado-aplicado.test.ts",
    "tipo": "unit",
-   "linhas": 113,
+   "linhas": 142,
    "testa": [],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts",

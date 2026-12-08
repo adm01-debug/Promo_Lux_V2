@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f15ccc01a9fb34c187659c569ce5a4cedd54a16d",
+  "commit": "6fc278c33271f196324953239f238dac01fba706",
   "branch": "main",
-  "data_commit": "2026-12-06T19:53:44-03:00",
+  "data_commit": "2026-12-08T09:08:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6fc278c",
+    "data": "2026-12-08",
+    "assunto": "fix(db): guard centralizado deixa de re-revogar as RPCs da UI (#461)"
+   },
+   {
+    "sha": "ab37a38",
+    "data": "2026-12-08",
+    "assunto": "chore: inventario de edges passa a registrar o sync-espelho (#470)"
+   },
    {
     "sha": "f15ccc0",
     "data": "2026-12-06",
@@ -121,16 +131,6 @@
     "sha": "3615cdc",
     "data": "2026-12-04",
     "assunto": "fix(banco): revoga EXECUTE de anon das funcoes de gatilho e fecha o default privilege (#434)"
-   },
-   {
-    "sha": "8958769",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): Database Guards avisa uma vez quando SUPABASE_DB_URL falta (#431)"
-   },
-   {
-    "sha": "18eaddb",
-    "data": "2026-12-04",
-    "assunto": "feat(campanhas): destinatarios montados a partir dos contatos (botao Enviar agora deixa de ser vazio) (#433)"
    }
   ],
   "arquivos_mudados_7d": 550,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 151
+    "mudancas": 152
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "package.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "package.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,18 +301,18 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 285
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 16
+    "commits": 15
    }
   ]
  },
  "contagens": {
   "arquivos_total": 1536,
   "arquivos_codigo": 917,
-  "linhas_codigo": 155861,
+  "linhas_codigo": 155890,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -604,7 +604,7 @@
   },
   "supabase/functions": {
    "arquivos": 224,
-   "linhas": 39560
+   "linhas": 39589
   },
   "tailwind.config.ts": {
    "arquivos": 1,
