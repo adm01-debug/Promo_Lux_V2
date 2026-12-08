@@ -129,7 +129,7 @@
     "react-leaflet": "5.0.0",
     "react-resizable-panels": "4",
     "react-router-dom": "7",
-    "recharts": "2",
+    "recharts": "3",
     "sonner": "1",
     "tailwind-merge": "2",
     "tailwindcss-animate": "^1.0.7",
