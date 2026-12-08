@@ -37,6 +37,78 @@ const strengthColors: Record<string, string> = {
   low: "bg-muted-foreground/20 text-muted-foreground border-muted-foreground/30",
 };
 
+
+type SignalFormProps = {
+  companyName: string; setCompanyName: (v: string) => void;
+  type: SignalType; setType: (v: SignalType) => void;
+  signal: string; setSignal: (v: string) => void;
+  strength: string; setStrength: (v: string) => void;
+  details: string; setDetails: (v: string) => void;
+};
+
+const SignalFormFields = ({
+  companyName, setCompanyName, type, setType, signal, setSignal, strength, setStrength, details, setDetails,
+}: SignalFormProps) => (
+  <div className="space-y-4 mt-2">
+    <div className="space-y-2">
+      <Label className="text-xs text-muted-foreground">Empresa</Label>
+      <Input value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="Nome da empresa" className="h-9 text-sm" />
+    </div>
+    <div className="grid grid-cols-2 gap-3">
+      <div className="space-y-2">
+        <Label className="text-xs text-muted-foreground">Tipo</Label>
+        <Select value={type} onValueChange={(v) => setType(v as SignalType)}>
+          <SelectTrigger className="h-9 text-sm"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            {Object.entries(signalConfig).map(([k, v]) => (
+              <SelectItem key={k} value={k}>{v.label}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="space-y-2">
+        <Label className="text-xs text-muted-foreground">Intensidade</Label>
+        <Select value={strength} onValueChange={setStrength}>
+          <SelectTrigger className="h-9 text-sm"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="high">🔥 Alta</SelectItem>
+            <SelectItem value="medium">Média</SelectItem>
+            <SelectItem value="low">Baixa</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+    </div>
+    <div className="space-y-2">
+      <Label className="text-xs text-muted-foreground">Sinal</Label>
+      <Input value={signal} onChange={(e) => setSignal(e.target.value)} placeholder="Ex: Visitou página de pricing 3x" className="h-9 text-sm" />
+    </div>
+    <div className="space-y-2">
+      <Label className="text-xs text-muted-foreground">Detalhes (opcional)</Label>
+      <Input value={details} onChange={(e) => setDetails(e.target.value)} placeholder="Contexto adicional" className="h-9 text-sm" />
+    </div>
+  </div>
+);
+
+const CreateSignalForm = (p: SignalFormProps & { createPending: boolean; onCreate: () => void }) => (
+  <>
+    <SignalFormFields {...p} />
+    <Button onClick={p.onCreate} disabled={p.createPending || !p.companyName.trim() || !p.signal.trim()} className="w-full gap-2 mt-4">
+      {p.createPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Radar className="h-4 w-4" />}
+      Registrar Sinal
+    </Button>
+  </>
+);
+
+const EditSignalForm = (p: SignalFormProps & { updatePending: boolean; onUpdate: () => void }) => (
+  <>
+    <SignalFormFields {...p} />
+    <Button onClick={p.onUpdate} disabled={p.updatePending || !p.companyName.trim() || !p.signal.trim()} className="w-full gap-2 mt-4">
+      {p.updatePending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Pencil className="h-4 w-4" />}
+      Salvar Alterações
+    </Button>
+  </>
+);
+
 export const IntentSignalsView = () => {
   const { isDemoMode } = useDemo();
   const { user } = useAuth();
@@ -167,57 +239,23 @@ export const IntentSignalsView = () => {
   const medCount = signals.filter((s) => s.strength === "medium").length;
   const lowCount = signals.filter((s) => s.strength === "low").length;
 
-  const FormFields = ({ isEdit = false }: { isEdit?: boolean }) => (
-    <div className="space-y-4 mt-2">
-      <div className="space-y-2">
-        <Label className="text-xs text-muted-foreground">Empresa</Label>
-        <Input value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="Nome da empresa" className="h-9 text-sm" />
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div className="space-y-2">
-          <Label className="text-xs text-muted-foreground">Tipo</Label>
-          <Select value={type} onValueChange={(v) => setType(v as SignalType)}>
-            <SelectTrigger className="h-9 text-sm"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              {Object.entries(signalConfig).map(([k, v]) => (
-                <SelectItem key={k} value={k}>{v.label}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="space-y-2">
-          <Label className="text-xs text-muted-foreground">Intensidade</Label>
-          <Select value={strength} onValueChange={setStrength}>
-            <SelectTrigger className="h-9 text-sm"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="high">🔥 Alta</SelectItem>
-              <SelectItem value="medium">Média</SelectItem>
-              <SelectItem value="low">Baixa</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-      <div className="space-y-2">
-        <Label className="text-xs text-muted-foreground">Sinal</Label>
-        <Input value={signal} onChange={(e) => setSignal(e.target.value)} placeholder="Ex: Visitou página de pricing 3x" className="h-9 text-sm" />
-      </div>
-      <div className="space-y-2">
-        <Label className="text-xs text-muted-foreground">Detalhes (opcional)</Label>
-        <Input value={details} onChange={(e) => setDetails(e.target.value)} placeholder="Contexto adicional" className="h-9 text-sm" />
-      </div>
-      {isEdit ? (
-        <Button onClick={() => updateMutation.mutate()} disabled={updateMutation.isPending || !companyName.trim() || !signal.trim()} className="w-full gap-2">
-          {updateMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Pencil className="h-4 w-4" />}
-          Salvar Alterações
-        </Button>
-      ) : (
-        <Button onClick={() => createMutation.mutate()} disabled={createMutation.isPending || !companyName.trim() || !signal.trim()} className="w-full gap-2">
-          {createMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Radar className="h-4 w-4" />}
-          Registrar Sinal
-        </Button>
-      )}
-    </div>
-  );
+  const formFieldsProps = {
+    companyName,
+    setCompanyName,
+    type,
+    setType,
+    signal,
+    setSignal,
+    strength,
+    setStrength,
+    details,
+    setDetails,
+    createPending: createMutation.isPending,
+    updatePending: updateMutation.isPending,
+    onCreate: () => createMutation.mutate(),
+    onUpdate: () => updateMutation.mutate(),
+  };
+
 
   return (
     <div className="space-y-6">
@@ -284,7 +322,7 @@ export const IntentSignalsView = () => {
                   <Radar className="h-5 w-5 text-primary" /> Novo Sinal de Intenção
                 </DialogTitle>
               </DialogHeader>
-              <FormFields />
+              <CreateSignalForm {...formFieldsProps} />
             </DialogContent>
           </Dialog>
         </div>
@@ -298,7 +336,7 @@ export const IntentSignalsView = () => {
               <Pencil className="h-5 w-5 text-primary" /> Editar Sinal
             </DialogTitle>
           </DialogHeader>
-          <FormFields isEdit />
+          <EditSignalForm {...formFieldsProps} />
         </DialogContent>
       </Dialog>
 

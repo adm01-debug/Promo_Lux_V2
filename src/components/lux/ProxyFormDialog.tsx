@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -45,6 +45,10 @@ export const ProxyFormDialog = ({ open, onOpenChange, proxy }: Props) => {
       is_active: true,
     },
   });
+
+  // useWatch em vez de form.watch(): o React Compiler consegue memoizar.
+  const proxyType = useWatch({ control: form.control, name: "proxy_type" });
+  const isActive = useWatch({ control: form.control, name: "is_active" });
 
   useEffect(() => {
     if (open) {
@@ -97,7 +101,7 @@ export const ProxyFormDialog = ({ open, onOpenChange, proxy }: Props) => {
           <div className="space-y-1.5">
             <Label>Tipo</Label>
             <Select
-              value={form.watch("proxy_type")}
+              value={proxyType}
               onValueChange={(v) => form.setValue("proxy_type", v as FormValues["proxy_type"])}
             >
               <SelectTrigger>
@@ -134,7 +138,7 @@ export const ProxyFormDialog = ({ open, onOpenChange, proxy }: Props) => {
             </div>
             <Switch
               id="is_active"
-              checked={form.watch("is_active")}
+              checked={isActive}
               onCheckedChange={(v) => form.setValue("is_active", v)}
             />
           </div>

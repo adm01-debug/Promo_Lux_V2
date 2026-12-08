@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { cn } from "@/lib/utils";
 
 interface LuxImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
@@ -29,13 +30,11 @@ export function LuxImage({
   fill = true,
   ...props
 }: LuxImageProps) {
-  const [status, setStatus] = useState<"loading" | "loaded" | "error">(
+  // Trocar a origem comeca de novo em "loading".
+  const [status, setStatus] = useResetOnChange<"loading" | "loaded" | "error">(
+    src ?? "",
     "loading",
   );
-
-  useEffect(() => {
-    setStatus(src ? "loading" : "error");
-  }, [src]);
 
   const failed = status === "error" || !src;
 

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { MapContainer, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
@@ -91,12 +92,15 @@ export const CompaniesMapView = () => {
   }, [companies, isGeocoding, queryClient, toast]);
 
   useEffect(() => {
-    if (companies && !isGeocoding) {
-      const needsGeo = companies.filter(
-        (c) => !coordsOf(c) && c.location
-      );
-      if (needsGeo.length > 0) geocodeCompanies();
-    }
+    // IIFE: a geocodificacao roda em continuacao assincrona, sem cascata no efeito.
+    void (async () => {
+      if (companies && !isGeocoding) {
+        const needsGeo = companies.filter(
+          (c) => !coordsOf(c) && c.location
+        );
+        if (needsGeo.length > 0) await geocodeCompanies();
+      }
+    })();
   }, [companies, isGeocoding, geocodeCompanies]);
 
   const allMappable = useMemo(() => {

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { motion, AnimatePresence } from "framer-motion";
 
 const COLORS = [
@@ -18,37 +19,40 @@ interface Particle {
   color: string;
   size: number;
   delay: number;
+  /** Queda final em % da altura e duracao em segundos, sorteadas uma unica vez. */
+  queda: number;
+  duracao: number;
 }
 
 export function ConfettiEffect({ active }: { active: boolean }) {
-  const [particles, setParticles] = useState<Particle[]>([]);
+  // O sorteio acontece na inicializacao do estado, nao no render.
+  const [particles, setParticles] = useResetOnChange<Particle[]>(String(active), () =>
+    active
+      ? Array.from({ length: 40 }).map((_, i) => ({
+          id: i,
+          x: Math.random() * 100,
+          y: -10 - Math.random() * 20,
+          rotation: Math.random() * 720 - 360,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          size: 4 + Math.random() * 6,
+          delay: Math.random() * 0.5,
+          queda: 100 + Math.random() * 20,
+          duracao: 2 + Math.random(),
+        }))
+      : [],
+  );
 
   useEffect(() => {
-    if (!active) {
-      setParticles([]);
-      return;
-    }
-
-    const items: Particle[] = Array.from({ length: 40 }).map((_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: -10 - Math.random() * 20,
-      rotation: Math.random() * 720 - 360,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      size: 4 + Math.random() * 6,
-      delay: Math.random() * 0.5,
-    }));
-    setParticles(items);
-
+    if (!active) return;
     const timer = setTimeout(() => setParticles([]), 3000);
     return () => clearTimeout(timer);
-  }, [active]);
+  }, [active, setParticles]);
 
   return (
     <AnimatePresence>
       {particles.length > 0 && (
         <div className="fixed inset-0 z-[300] pointer-events-none overflow-hidden">
-          {particles.map((p) => (
+          {particles.map((p: Particle) => (
             <motion.div
               key={p.id}
               initial={{
@@ -58,12 +62,12 @@ export function ConfettiEffect({ active }: { active: boolean }) {
                 opacity: 1,
               }}
               animate={{
-                top: `${100 + Math.random() * 20}%`,
+                top: `${p.queda}%`,
                 rotate: p.rotation,
                 opacity: 0,
               }}
               transition={{
-                duration: 2 + Math.random(),
+                duration: p.duracao,
                 delay: p.delay,
                 ease: [0.25, 0.46, 0.45, 0.94],
               }}

@@ -1,4 +1,5 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { formatDistanceToNow } from "date-fns";
@@ -157,9 +158,11 @@ export function SessionsPanel({
   const urlStatus = searchParams.get(S_KEY) ?? "all";
 
   // Buffer local para digitação fluida; sincroniza no URL de forma debounced.
-  const [q, setQ] = useState(urlQ);
-  const [status, setStatus] = useState(urlStatus);
-  const [limit, setLimit] = useState(PAGE_SIZE);
+  // Volta ao valor da URL quando o usuario navega (back/forward).
+  const [q, setQ] = useResetOnChange(String(urlQ), urlQ);
+  const [status, setStatus] = useResetOnChange(String(urlStatus), urlStatus);
+  // Carregamento incremental recomeca quando o filtro muda.
+  const [limit, setLimit] = useResetOnChange(`${q}|${status}`, PAGE_SIZE);
 
   const deferredQ = useDeferredValue(q);
 
@@ -181,17 +184,6 @@ export function SessionsPanel({
     return () => window.clearTimeout(t);
   }, [deferredQ, status, setSearchParams]);
 
-  // Sincroniza URL → estado quando o usuário navega (back/forward).
-  useEffect(() => {
-    setQ(urlQ);
-    setStatus(urlStatus);
-  }, [urlQ, urlStatus]);
-
-  // Reset do carregamento incremental quando os filtros mudam.
-  useEffect(() => {
-    setLimit(PAGE_SIZE);
-  }, [deferredQ, status]);
-
   const { data, isLoading, isFetching, error } = useQuery({
     queryKey: ["lusha-sessions", "list", deferredQ, status, limit],
     queryFn: () => fetcher({ q: deferredQ, status, limit }),
@@ -205,7 +197,7 @@ export function SessionsPanel({
 
   const loadMore = useCallback(() => {
     setLimit((n) => n + PAGE_SIZE);
-  }, []);
+  }, [setLimit]);
 
   const hasActiveFilters = useMemo(
     () => !!deferredQ.trim() || status !== "all",

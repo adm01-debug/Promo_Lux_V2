@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Plus, X } from "lucide-react";
 import {
@@ -82,9 +83,6 @@ export function StakeholderEditDialog({
   onSalvo,
 }: Props) {
   const queryClient = useQueryClient();
-  const [form, setForm] = useState<Formulario>(vazio);
-  const [novaTag, setNovaTag] = useState("");
-  const [empresaEscolhida, setEmpresaEscolhida] = useState<string>("");
   const criando = stakeholder === null;
 
   // Só na criação sem empresa em contexto: a tela de Stakeholder é global, não
@@ -107,26 +105,25 @@ export function StakeholderEditDialog({
     },
   });
 
-  useEffect(() => {
-    if (!open) return;
-    if (!stakeholder) {
-      setForm({ ...vazio, tags: [] });
-      setNovaTag("");
-      setEmpresaEscolhida("");
-      return;
-    }
-    setForm({
-      full_name: stakeholder.full_name ?? "",
-      role: stakeholder.role ?? "",
-      department: stakeholder.department ?? "",
-      email: stakeholder.email ?? "",
-      phone: stakeholder.phone ?? "",
-      linkedin_url: stakeholder.linkedin_url ?? "",
-      notes: stakeholder.notes ?? "",
-      tags: stakeholder.tags ?? [],
-    });
-    setNovaTag("");
-  }, [stakeholder, open]);
+  // Abrir o dialogo recomeca o formulario a partir do registro (ou vazio, no cadastro).
+  const [form, setForm] = useResetOnChange<Formulario>(
+    `${stakeholder?.id ?? ""}|${open}`,
+    () =>
+      stakeholder
+        ? {
+            full_name: stakeholder.full_name ?? "",
+            role: stakeholder.role ?? "",
+            department: stakeholder.department ?? "",
+            email: stakeholder.email ?? "",
+            phone: stakeholder.phone ?? "",
+            linkedin_url: stakeholder.linkedin_url ?? "",
+            notes: stakeholder.notes ?? "",
+            tags: stakeholder.tags ?? [],
+          }
+        : { ...vazio, tags: [] },
+  );
+  const [novaTag, setNovaTag] = useResetOnChange(`${stakeholder?.id ?? ""}|${open}`, "");
+  const [empresaEscolhida, setEmpresaEscolhida] = useResetOnChange(`${stakeholder?.id ?? ""}|${open}`, "");
 
   const salvar = useMutation({
     mutationFn: async (dados: Formulario) => {

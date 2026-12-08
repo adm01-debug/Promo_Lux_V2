@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useResetOnChange, useSyncedState, useNow } from "@/hooks/useSyncedState";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -47,8 +48,8 @@ export function DlqAlertSettingsCard() {
   const { data: history } = useDlqAlertHistory(activeOrgId, 50, queueKind);
   const save = useSaveDlqAlertSettings();
 
-  const [form, setForm] = useState<DlqAlertSettings | null>(null);
-  const [page, setPage] = useState(0);
+  // Formulario comeca do valor do servidor e guarda so a edicao local.
+  const [form, setForm] = useSyncedState<DlqAlertSettings>(data);
 
   // Preferências persistidas entre sessões (e sincronizadas entre abas).
   const [historyPrefs, setHistoryPrefs] = usePersistedFilters<{
@@ -71,19 +72,17 @@ export function DlqAlertSettingsCard() {
       sortDir: sortKey === key ? (sortDir === "desc" ? "asc" : "desc") : "desc",
     });
 
-  useEffect(() => {
-    if (data) setForm(data);
-  }, [data]);
-
-  // Reinicia a paginação quando o filtro, a ordenação ou o tamanho mudam.
-  useEffect(() => {
-    setPage(0);
-  }, [periodHours, sortKey, sortDir, pageSize]);
+  // Reinicia a paginacao quando o filtro, a ordenacao ou o tamanho mudam.
+  const [paginaExibida, setPaginaExibida] = useResetOnChange(
+    `${periodHours}|${sortKey}|${sortDir}|${pageSize}`,
+    0,
+  );
 
   // Aplica o filtro de período sobre o histórico carregado.
+  const agora = useNow(60_000);
   const filteredHistory = useMemo(
-    () => filterByPeriod(history ?? [], periodHours, Date.now()),
-    [history, periodHours]
+    () => filterByPeriod(history ?? [], periodHours, agora),
+    [history, periodHours, agora]
   );
 
   // Delta (variação vs. disparo anterior no tempo) é sempre calculado sobre a
@@ -105,7 +104,7 @@ export function DlqAlertSettingsCard() {
   );
 
   const pageCount = Math.max(1, Math.ceil(sortedHistory.length / pageSize));
-  const safePage = Math.min(page, pageCount - 1);
+  const safePage = Math.min(paginaExibida, pageCount - 1);
   const pagedHistory = sortedHistory
     .slice(safePage * pageSize, safePage * pageSize + pageSize)
     .map((h) => ({ ...h, delta: deltaById.get(h.id) ?? null }));
@@ -176,7 +175,7 @@ export function DlqAlertSettingsCard() {
               <button
                 key={k}
                 type="button"
-                onClick={() => { setQueueKind(k); setForm(null); }}
+                onClick={() => { setQueueKind(k); setForm(undefined); }}
                 className={cn(
                   "rounded px-2 py-0.5 text-xs font-medium transition-colors",
                   queueKind === k ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground",
@@ -451,7 +450,7 @@ export function DlqAlertSettingsCard() {
                           variant="ghost"
                           size="icon"
                           className="h-6 w-6"
-                          onClick={() => setPage((p) => Math.max(0, p - 1))}
+                          onClick={() => setPaginaExibida((p) => Math.max(0, p - 1))}
                           disabled={safePage === 0}
                           aria-label="Página anterior"
                         >
@@ -464,7 +463,7 @@ export function DlqAlertSettingsCard() {
                           variant="ghost"
                           size="icon"
                           className="h-6 w-6"
-                          onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
+                          onClick={() => setPaginaExibida((p) => Math.min(pageCount - 1, p + 1))}
                           disabled={safePage >= pageCount - 1}
                           aria-label="Próxima página"
                         >

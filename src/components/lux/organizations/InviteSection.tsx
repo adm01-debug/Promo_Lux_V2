@@ -3,6 +3,7 @@ import {
   History, RefreshCw, Copy, X 
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useNow } from "@/hooks/useSyncedState";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -59,8 +60,9 @@ export const InviteSection = ({
   setRevokeTarget,
   revokingId,
 }: InviteSectionProps) => {
+  const agora = useNow(60_000);
   const relTime = (ms: number) => {
-    const diff = Date.now() - ms;
+    const diff = agora - ms;
     const m = Math.floor(diff / 60000);
     if (m < 1) return "agora mesmo";
     if (m < 60) return `há ${m} min`;

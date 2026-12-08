@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useSyncedState } from "@/hooks/useSyncedState";
 import { Flame, Loader2, Save, Trash2, Gauge } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,34 +27,34 @@ const EMPTY: WarmupInput = {
 /** Painel de aquecimento de domínio: teto diário de envio por organização. */
 export function WarmupPanel() {
   const { data: profile, isLoading, save, remove } = useWarmupProfile();
-  const [form, setForm] = useState<WarmupInput>(EMPTY);
-
-  useEffect(() => {
-    if (!profile) return;
-    setForm({
-      start_per_day: profile.start_per_day,
-      daily_increment: profile.daily_increment,
-      max_per_day: profile.max_per_day,
-      ramp_days: profile.ramp_days,
-      allowed_weekdays: [...(profile.allowed_weekdays ?? [])].sort((a, b) => a - b),
-      send_window_start: profile.send_window_start,
-      send_window_end: profile.send_window_end,
-      enabled: profile.enabled,
-    });
-  }, [profile]);
+  const [form, setForm] = useSyncedState<WarmupInput>(
+    profile
+      ? {
+          start_per_day: profile.start_per_day,
+          daily_increment: profile.daily_increment,
+          max_per_day: profile.max_per_day,
+          ramp_days: profile.ramp_days,
+          allowed_weekdays: [...(profile.allowed_weekdays ?? [])].sort((a, b) => a - b),
+          send_window_start: profile.send_window_start,
+          send_window_end: profile.send_window_end,
+          enabled: profile.enabled,
+        }
+      : undefined,
+  );
+  const formAtual = form ?? EMPTY;
 
   const set = <K extends keyof WarmupInput>(key: K, value: WarmupInput[K]) =>
-    setForm((prev) => ({ ...prev, [key]: value }));
+    setForm((prev) => ({ ...(prev ?? EMPTY), [key]: value }));
 
   const toggleWeekday = (day: number) => {
-    const current = new Set(form.allowed_weekdays);
+    const current = new Set(formAtual.allowed_weekdays);
     if (current.has(day)) current.delete(day);
     else current.add(day);
     set("allowed_weekdays", [...current].sort((a, b) => a - b));
   };
 
-  const day1 = dailyLimitFor(form, 1);
-  const plateau = dailyLimitFor(form, form.ramp_days);
+  const day1 = dailyLimitFor(formAtual, 1);
+  const plateau = dailyLimitFor(formAtual, formAtual.ramp_days);
 
   return (
     <div className="space-y-4">
@@ -102,7 +103,7 @@ export function WarmupPanel() {
                 id="warmup-start"
                 type="number"
                 min={1}
-                value={form.start_per_day}
+                value={formAtual.start_per_day}
                 onChange={(e) => set("start_per_day", Number(e.target.value))}
               />
             </div>
@@ -112,7 +113,7 @@ export function WarmupPanel() {
                 id="warmup-inc"
                 type="number"
                 min={0}
-                value={form.daily_increment}
+                value={formAtual.daily_increment}
                 onChange={(e) => set("daily_increment", Number(e.target.value))}
               />
             </div>
@@ -122,7 +123,7 @@ export function WarmupPanel() {
                 id="warmup-max"
                 type="number"
                 min={1}
-                value={form.max_per_day}
+                value={formAtual.max_per_day}
                 onChange={(e) => set("max_per_day", Number(e.target.value))}
               />
             </div>
@@ -132,7 +133,7 @@ export function WarmupPanel() {
                 id="warmup-days"
                 type="number"
                 min={1}
-                value={form.ramp_days}
+                value={formAtual.ramp_days}
                 onChange={(e) => set("ramp_days", Number(e.target.value))}
               />
             </div>
@@ -142,7 +143,7 @@ export function WarmupPanel() {
             <Label>Dias permitidos</Label>
             <div className="flex flex-wrap gap-1.5">
               {WEEKDAY_LABELS.map((label, day) => {
-                const on = form.allowed_weekdays.includes(day);
+                const on = formAtual.allowed_weekdays.includes(day);
                 return (
                   <Button
                     key={label}
@@ -167,7 +168,7 @@ export function WarmupPanel() {
                 type="number"
                 min={0}
                 max={23}
-                value={form.send_window_start}
+                value={formAtual.send_window_start}
                 onChange={(e) => set("send_window_start", Number(e.target.value))}
               />
             </div>
@@ -178,7 +179,7 @@ export function WarmupPanel() {
                 type="number"
                 min={0}
                 max={23}
-                value={form.send_window_end}
+                value={formAtual.send_window_end}
                 onChange={(e) => set("send_window_end", Number(e.target.value))}
               />
             </div>
@@ -192,7 +193,7 @@ export function WarmupPanel() {
               </p>
             </div>
             <Switch
-              checked={form.enabled}
+              checked={formAtual.enabled}
               onCheckedChange={(v) => set("enabled", v)}
               aria-label="Aplicar teto no envio"
             />
@@ -201,13 +202,13 @@ export function WarmupPanel() {
           <div className="flex items-start gap-2 rounded-lg bg-muted/40 p-3 text-sm text-muted-foreground">
             <Gauge className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
             <span>
-              Dia 1: <strong className="text-foreground">{day1}</strong> e-mails · no dia {form.ramp_days}:{" "}
+              Dia 1: <strong className="text-foreground">{day1}</strong> e-mails · no dia {formAtual.ramp_days}:{" "}
               <strong className="text-foreground">{plateau}</strong> e-mails/dia. Daí em diante o limite
               fica estável.
             </span>
           </div>
 
-          <Button disabled={save.isPending} onClick={() => save.mutate(form)}>
+          <Button disabled={save.isPending} onClick={() => save.mutate(formAtual)}>
             {save.isPending ? (
               <Loader2 className="mr-1 h-4 w-4 animate-spin" aria-hidden />
             ) : (

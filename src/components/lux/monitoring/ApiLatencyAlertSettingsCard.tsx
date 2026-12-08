@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useSyncedState } from "@/hooks/useSyncedState";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -38,11 +39,7 @@ export function ApiLatencyAlertSettingsCard() {
   const { data: history } = useApiLatencyAlertHistory(activeOrgId, 20);
   const save = useSaveApiLatencyAlertSettings();
 
-  const [form, setForm] = useState<ApiLatencyAlertSettings | null>(null);
-
-  useEffect(() => {
-    if (data) setForm(data);
-  }, [data]);
+  const [form, setForm] = useSyncedState<ApiLatencyAlertSettings>(data);
 
   const state =
     form ?? (activeOrgId ? { organization_id: activeOrgId, ...API_LATENCY_ALERT_DEFAULTS } : null);

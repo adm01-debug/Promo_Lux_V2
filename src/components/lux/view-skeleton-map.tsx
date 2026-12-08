@@ -34,14 +34,11 @@ const SKELETON_MAP: Record<View, React.FC> = {
   espelho: StakeholdersSkeleton,
 };
 
-/** Render a view-specific skeleton with accessibility. Falls back to DashboardSkeleton. */
-export function getViewSkeleton(view: View): React.FC {
+export const ViewSkeleton = ({ view }: { view: View }) => {
   const Skeleton = SKELETON_MAP[view] ?? DashboardSkeleton;
-  return function ViewSkeletonWrapper() {
-    return (
-      <AccessibleSkeleton>
-        <Skeleton />
-      </AccessibleSkeleton>
-    );
-  };
-}
+  return (
+    <AccessibleSkeleton>
+      <Skeleton />
+    </AccessibleSkeleton>
+  );
+};

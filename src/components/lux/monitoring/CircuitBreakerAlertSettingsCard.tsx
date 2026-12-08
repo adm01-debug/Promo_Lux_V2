@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useSyncedState } from "@/hooks/useSyncedState";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -40,11 +41,7 @@ export function CircuitBreakerAlertSettingsCard() {
   const { data: history } = useCircuitBreakerAlertHistory(20);
   const save = useSaveCircuitBreakerAlertSettings();
 
-  const [form, setForm] = useState<CircuitBreakerAlertSettings | null>(null);
-
-  useEffect(() => {
-    if (data) setForm(data);
-  }, [data]);
+  const [form, setForm] = useSyncedState<CircuitBreakerAlertSettings>(data);
 
   const state = form ?? CB_ALERT_DEFAULTS;
 

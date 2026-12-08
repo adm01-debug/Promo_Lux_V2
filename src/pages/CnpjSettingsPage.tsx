@@ -35,7 +35,11 @@ export default function CnpjSettingsPage() {
     setLoading(false);
   };
 
-  useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    void (async () => {
+      await load();
+    })();
+  }, []);
 
   return (
     <div className="mx-auto max-w-4xl p-6 space-y-6">

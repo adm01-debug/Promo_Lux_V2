@@ -13,7 +13,8 @@ import { usePersistedFilters } from "@/hooks/usePersistedFilters";
 import { computePeriodDelta, computeAlertDots, correlateSpikesWithLogs } from "@/lib/dlq/aggregations";
 import { useAutomationLogs } from "@/hooks/useAutomationLogs";
 import { AlertTriangle } from "lucide-react";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
+import { useNow } from "@/hooks/useSyncedState";
 
 const sevStyles: Record<DlqHealthSeverity, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
@@ -117,7 +118,7 @@ export function DlqHealthCard() {
     { rangeHours: 48 }
   );
   const rangeHours = prefs.rangeHours;
-  const setRangeHours = (hours: number) => setPrefs({ rangeHours: hours });
+  const setRangeHours = useCallback((hours: number) => setPrefs({ rangeHours: hours }), [setPrefs]);
   const { data, isLoading } = useDlqHealth();
   const { data: trend } = useDlqTrend(rangeHours);
   const { data: trendPrev } = useDlqTrend(rangeHours * 2);
@@ -128,7 +129,8 @@ export function DlqHealthCard() {
 
   // Comparativo período-a-período: média de pendências na janela atual
   // versus a janela imediatamente anterior de mesma duração (função pura testada).
-  const periodDelta = computePeriodDelta(trendPrev ?? [], rangeHours, Date.now());
+  const agora = useNow(60_000);
+  const periodDelta = computePeriodDelta(trendPrev ?? [], rangeHours, agora);
 
 
   const criticalLimit = alertSettings?.enabled ? alertSettings.pending_critical : undefined;
@@ -153,7 +155,7 @@ export function DlqHealthCard() {
 
   // Marca cada alerta no ponto de tendência mais próximo dentro do intervalo
   // (função pura testada em aggregations).
-  const alertDots = computeAlertDots(alertHistory ?? [], trendData, rangeHours, Date.now());
+  const alertDots = computeAlertDots(alertHistory ?? [], trendData, rangeHours, agora);
 
   // Índice rótulo-do-eixo → alerta, para enriquecer o tooltip do gráfico.
   const alertByLabel = new Map(alertDots.map((d) => [d.x, d]));
@@ -161,13 +163,11 @@ export function DlqHealthCard() {
   // Correlação de picos de pendências com logs de automação próximos no tempo.
   // Logs de erro/aviso são os mais informativos para diagnosticar a causa raiz.
   const { data: automationLogs } = useAutomationLogs({ level: "all" });
-  const spikeCorrelations = useMemo(
-    () =>
-      correlateSpikesWithLogs(trendData, automationLogs ?? [], {
-        windowMs: 30 * 60_000,
-      }).slice(0, 3),
-    [trendData, automationLogs],
-  );
+  // Sem useMemo: o React Compiler memoiza sozinho e a memoizacao manual nao
+  // sobrevivia a compilacao (dependencia mutavel aos olhos do compilador).
+  const spikeCorrelations = correlateSpikesWithLogs(trendData, automationLogs ?? [], {
+    windowMs: 30 * 60_000,
+  }).slice(0, 3);
 
 
 

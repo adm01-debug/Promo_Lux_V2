@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNow } from "@/hooks/useSyncedState";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -86,11 +87,12 @@ export function OrgViolationsView() {
   const [periodFilter, setPeriodFilter] = useState<PeriodKey>("7d");
   const [correlationFilter, setCorrelationFilter] = useState<string>("");
 
+  const agora = useNow(60_000);
   const sinceIso = useMemo(() => {
     const opt = PERIOD_OPTIONS.find((p) => p.value === periodFilter);
     if (!opt?.ms) return null;
-    return new Date(Date.now() - opt.ms).toISOString();
-  }, [periodFilter]);
+    return new Date(agora - opt.ms).toISOString();
+  }, [periodFilter, agora]);
 
   const effectiveOrgId = orgFilter === "active" ? activeOrgId : orgFilter === "all" ? null : orgFilter;
 

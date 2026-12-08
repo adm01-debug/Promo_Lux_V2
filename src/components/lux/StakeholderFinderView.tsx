@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { ViewSkeleton } from "@/components/lux/ViewSkeleton";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
@@ -196,7 +197,6 @@ export const StakeholderFinderView = () => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
-  const [currentPage, setCurrentPage] = useState(1);
 
   // A busca vai para o servidor; sem atraso sairia uma consulta por tecla.
   const [buscaServidor, setBuscaServidor] = useState("");
@@ -205,9 +205,11 @@ export const StakeholderFinderView = () => {
     return () => clearTimeout(id);
   }, [search]);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [buscaServidor, selectedDepts, selectedSeniority]);
+  // Busca ou filtro novo sempre volta para a primeira pagina.
+  const [currentPage, setCurrentPage] = useResetOnChange(
+    `${buscaServidor}|${[...selectedDepts].sort().join(",")}|${selectedSeniority}`,
+    1,
+  );
 
   // Scores de lead (cargo + canais + engajamento) vêm materializados do banco.
   const { byId: leadScoreById, refresh: refreshScores } = useLeadScores();
@@ -279,9 +281,8 @@ export const StakeholderFinderView = () => {
   const totalPaginas = Math.max(1, Math.ceil(totalFiltrado / ITENS_POR_PAGINA));
   const paginaSegura = Math.min(currentPage, totalPaginas);
 
-  useEffect(() => {
-    if (currentPage > totalPaginas) setCurrentPage(totalPaginas);
-  }, [currentPage, totalPaginas]);
+  // A pagina atual pode nao existir mais depois de filtrar.
+  if (currentPage > totalPaginas) setCurrentPage(totalPaginas);
 
   // Resumo e facetas: contagens de toda a organização, não só da página.
   const { data: resumo } = useQuery<{

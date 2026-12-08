@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { Building2, Plus, Users, Shield, Loader2, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -66,16 +67,19 @@ export const OrganizationsView = () => {
   type ResendEntry = { at: number; newToken: string };
   type ResendHistory = Record<string, ResendEntry[]>;
   const resendStorageKey = activeOrgId ? `lux:invite-resends:${activeOrgId}` : null;
-  const [resendHistory, setResendHistory] = useState<ResendHistory>({});
-  useEffect(() => {
-    if (!resendStorageKey) { setResendHistory({}); return; }
-    try {
-      const raw = localStorage.getItem(resendStorageKey);
-      setResendHistory(raw ? JSON.parse(raw) : {});
-    } catch {
-      setResendHistory({});
-    }
-  }, [resendStorageKey]);
+  // O histórico é local; trocar de organização recomeça do que estiver gravado.
+  const [resendHistory, setResendHistory] = useResetOnChange<ResendHistory>(
+    resendStorageKey ?? "",
+    () => {
+      if (!resendStorageKey) return {};
+      try {
+        const raw = localStorage.getItem(resendStorageKey);
+        return raw ? (JSON.parse(raw) as ResendHistory) : {};
+      } catch {
+        return {};
+      }
+    },
+  );
   const recordResend = (originalToken: string, newToken: string) => {
     if (!resendStorageKey) return;
     setResendHistory(prev => {

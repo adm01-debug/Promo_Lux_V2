@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNow } from "@/hooks/useSyncedState";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
@@ -58,9 +59,10 @@ export function SlaHistoryCard() {
   const [periodFilter, setPeriodFilter] = useState<string>("30");
   const [limit, setLimit] = useState<number>(PAGE_SIZE);
 
+  const agora = useNow(60_000);
   const periodDays = PERIODS.find((p) => p.value === periodFilter)?.days ?? null;
   const sinceIso = periodDays
-    ? new Date(Date.now() - periodDays * 86_400_000).toISOString()
+    ? new Date(agora - periodDays * 86_400_000).toISOString()
     : null;
 
   /** Troca de filtro reinicia a paginação — evita exibir página N de outro recorte. */

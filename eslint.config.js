@@ -25,15 +25,14 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
       "@typescript-eslint/no-unused-vars": "off",
-      // Adiadas para saneamento: o compilador novo do react-hooks (v7) trouxe
-      // regras de analise estatica que acusam ~87 pontos preexistentes em
-      // componentes React. Ficam em "warn" para nao travar o lint geral.
-      "react-hooks/set-state-in-effect": "warn",
-      "react-hooks/static-components": "warn",
-      "react-hooks/purity": "warn",
-      "react-hooks/preserve-manual-memoization": "warn",
-      "react-hooks/refs": "warn",
-      "react-hooks/immutability": "warn",
+      // Regras do compilador do react-hooks (v7) saneadas por completo: os ~87
+      // pontos preexistentes foram corrigidos, entao voltam a valer como erro.
+      "react-hooks/set-state-in-effect": "error",
+      "react-hooks/static-components": "error",
+      "react-hooks/purity": "error",
+      "react-hooks/preserve-manual-memoization": "error",
+      "react-hooks/refs": "error",
+      "react-hooks/immutability": "error",
     },
   },
 );

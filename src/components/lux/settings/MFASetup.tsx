@@ -37,7 +37,10 @@ export const MFASetup = () => {
   };
 
   useEffect(() => {
-    fetchFactors();
+    // IIFE: a chamada e assincrona, entao o setState so roda depois do mount.
+    void (async () => {
+      await fetchFactors();
+    })();
   }, []);
 
   const startEnrollment = async () => {
