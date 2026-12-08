@@ -193,7 +193,7 @@ export const ResilienceReport = () => {
                 <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
                 <XAxis dataKey="id" className="text-[9px]" interval={0} angle={-30} textAnchor="end" height={60} />
                 <YAxis className="text-[10px]" domain={[0, 100]} />
-                <Tooltip formatter={(v: number) => `${v}%`} />
+                <Tooltip formatter={(v) => `${v}%`} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Bar dataKey="baseline" fill="hsl(var(--muted-foreground))" name="Baseline" />
                 <Bar dataKey="atual" fill="hsl(var(--primary))" name="Atual" />
@@ -216,7 +216,7 @@ export const ResilienceReport = () => {
                 <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
                 <XAxis dataKey="idx" className="text-[10px]" />
                 <YAxis className="text-[10px]" unit="s" />
-                <Tooltip formatter={(v: number) => `${v}s`} />
+                <Tooltip formatter={(v) => `${v}s`} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Line type="monotone" dataKey="baseline" stroke="hsl(var(--muted-foreground))" strokeWidth={2} dot={false} name="Baseline" />
                 <Line type="monotone" dataKey="atual" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} name="Atual" />

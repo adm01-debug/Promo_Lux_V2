@@ -128,13 +128,14 @@ export function SlaHistoryTrendChart({ rows, p95ByQueue }: SlaHistoryTrendChartP
                 color: "hsl(var(--popover-foreground))",
                 fontSize: 12,
               }}
-              formatter={(value: number, name: string, item: { payload?: DotPayload }) => {
-                const p = item?.payload;
+              formatter={(value, name, item) => {
+                const p = (item as { payload?: DotPayload } | undefined)?.payload;
+                const seriesName = String(name);
                 const suffix =
-                  p && p.changed === name
+                  p && p.changed === seriesName
                     ? ` (${SOURCE_LABELS[p.source] ?? p.source})`
                     : "";
-                return [`${value}s${suffix}`, LABELS[name] ?? name];
+                return [`${value}s${suffix}`, LABELS[seriesName] ?? seriesName];
               }}
             />
             <Legend

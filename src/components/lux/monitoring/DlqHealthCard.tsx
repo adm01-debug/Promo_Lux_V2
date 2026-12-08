@@ -371,7 +371,6 @@ export function DlqHealthCard() {
                       fill="hsl(var(--destructive))"
                       stroke="hsl(var(--background))"
                       strokeWidth={1.5}
-                      isFront
                     />
                   ))}
                 </AreaChart>
@@ -457,7 +456,7 @@ export function DlqHealthCard() {
                   <YAxis tick={{ fontSize: 10 }} tickLine={false} axisLine={false} allowDecimals={false} width={28} unit="h" />
                   <Tooltip
                     cursor={{ stroke: "hsl(var(--border))" }}
-                    formatter={(value: number) => [formatAge(value * 3600), "Idade"]}
+                    formatter={(value) => [formatAge(Number(value) * 3600), "Idade"]}
                     contentStyle={{
                       background: "hsl(var(--card))",
                       border: "1px solid hsl(var(--border))",

@@ -61,7 +61,7 @@ export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspect
               <FunnelChart>
                 <Tooltip content={<CustomTooltip />} />
                 <Funnel dataKey="value" data={funnelData} isAnimationActive>
-                  <LabelList position="right" fill="hsl(48, 20%, 96%)" fontSize={11} fontFamily="JetBrains Mono, monospace" formatter={(v: number) => v.toLocaleString()} />
+                  <LabelList position="right" fill="hsl(48, 20%, 96%)" fontSize={11} fontFamily="JetBrains Mono, monospace" formatter={(v) => Number(v).toLocaleString()} />
                   <LabelList position="center" fill="hsl(225, 30%, 3%)" fontSize={10} fontWeight={600} dataKey="name" />
                 </Funnel>
               </FunnelChart>
