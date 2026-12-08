@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "97dd24dcd57b826691fd785e74882e8fd4a62dba",
+  "commit": "8fe7e3d657de5bb593b494052320e4661102c2c7",
   "branch": "main",
-  "data_commit": "2026-12-08T11:26:20-03:00",
+  "data_commit": "2026-12-08T12:12:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "8fe7e3d",
+    "data": "2026-12-08",
+    "assunto": "chore(deps): 27 patches de producao (radix, hookform, react-query) (#475)"
+   },
    {
     "sha": "97dd24d",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "6953bd4",
     "data": "2026-12-04",
     "assunto": "fix(seguranca): guarda o IP por usuario, nao um so por organizacao (#438)"
-   },
-   {
-    "sha": "36156a6",
-    "data": "2026-12-04",
-    "assunto": "feat(seguranca): avisa o usuario quando o IP nao esta liberado (#437)"
    }
   ],
   "arquivos_mudados_7d": 555,
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
+    "commits": 287
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 14
+    "commits": 13
    }
   ]
  },
