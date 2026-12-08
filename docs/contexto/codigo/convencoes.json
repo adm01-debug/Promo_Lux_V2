@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)",
    "chore(deps): 27 patches de producao (radix, hookform, react-query) (#475)",
    "chore(deps): vite 8.4.2, patches e remocao do react-day-picker orfao (#473)",
    "chore(deps): lucide-react 1.87 e @lovable.dev/mcp-js 3.6.2 (producao minor/patch) (#471)",
-   "fix(banco): gatilhos duplicados sem perder funcao unica + 4 migrations de seguranca do lote 2026-12-05 (#462)",
-   "fix(db): guard centralizado deixa de re-revogar as RPCs da UI (#461)"
+   "fix(banco): gatilhos duplicados sem perder funcao unica + 4 migrations de seguranca do lote 2026-12-05 (#462)"
   ]
  },
  "pr_template": null,

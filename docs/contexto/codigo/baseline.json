@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8fe7e3d657de5bb593b494052320e4661102c2c7",
+  "commit": "a3eeca8a369f34a6e219bba16926fdc6e92ec536",
   "branch": "main",
-  "data_commit": "2026-12-08T12:12:16-03:00",
+  "data_commit": "2026-12-08T12:52:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a3eeca8",
+    "data": "2026-12-08",
+    "assunto": "chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)"
+   },
    {
     "sha": "8fe7e3d",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "d5af6d4",
     "data": "2026-12-04",
     "assunto": "fix: devolve EXECUTE as RPCs publicas e alinha replay com producao (#439)"
-   },
-   {
-    "sha": "6953bd4",
-    "data": "2026-12-04",
-    "assunto": "fix(seguranca): guarda o IP por usuario, nao um so por organizacao (#438)"
    }
   ],
-  "arquivos_mudados_7d": 555,
+  "arquivos_mudados_7d": 558,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "package-lock.json",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "package-lock.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1540,
-  "arquivos_codigo": 917,
-  "linhas_codigo": 155890,
+  "arquivos_total": 1539,
+  "arquivos_codigo": 916,
+  "linhas_codigo": 155884,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -417,10 +417,6 @@
   "playwright.config.ts": {
    "arquivos": 1,
    "linhas": 45
-  },
-  "postcss.config.js": {
-   "arquivos": 1,
-   "linhas": 7
   },
   "public/sw.js": {
    "arquivos": 1,
@@ -612,7 +608,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 42
+   "linhas": 43
   },
   "vitest.config.ts": {
    "arquivos": 1,

@@ -7,7 +7,7 @@
    "SQL (411)",
    "Markdown (108)",
    "JSON (40)",
-   "JavaScript (29)",
+   "JavaScript (28)",
    "Shell (24)",
    "YAML (14)",
    "Python (7)"
@@ -104,7 +104,7 @@
    "test:watch": "vitest"
   },
   "dependencias": 63,
-  "dev_dependencias": 31,
+  "dev_dependencias": 30,
   "principais": {
    "@supabase/supabase-js": "^2.120.0",
    "@tanstack/react-query": "^5.108.5",
@@ -142,7 +142,6 @@
   "eslint.config.js",
   "package.json",
   "playwright.config.ts",
-  "postcss.config.js",
   "supabase/config.toml",
   "tailwind.config.ts",
   "tsconfig.app.json",
