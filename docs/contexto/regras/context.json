@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1d6c35723c863782c0efdf5769ada5b97027da04",
+  "sha": "700621bb7764ce6d09f171e8c45fa763873f7740",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-08 12:34 UTC",
+  "generated_at": "2026-12-08 14:11 UTC",
   "files_total": 1562,
   "code_files": 1332,
   "code_lines": 191239
  },
  "version": "1.3.2",
- "facts_hash": "35d841c9226da90d",
+ "facts_hash": "2f20d801ba9d71f1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42,7 +42,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.84.0",
+    "version": "^1.89.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -131644,10 +131644,21 @@
   }
  },
  "git": {
-  "sha": "1d6c35723c863782c0efdf5769ada5b97027da04",
+  "sha": "700621bb7764ce6d09f171e8c45fa763873f7740",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "700621b",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore(deps): lucide-react 1.87 e @lovable.dev/mcp-js 3.6.2 (producao minor/patch) (#471)",
+    "files": [
+     "package-lock.json",
+     "package.json",
+     "supabase/functions/mcp/index.ts"
+    ]
+   },
    {
     "sha": "1d6c357",
     "date": "2026-12-08",
@@ -132271,38 +132282,19 @@
      "supabase/functions/_shared/template-campanha.ts",
      "supabase/functions/campaign-dispatch/index.ts"
     ]
-   },
-   {
-    "sha": "21f2006",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(lgpd): publica o encarregado na pagina /privacidade e fecha a etapa 154 (#430)",
-    "files": [
-     "docs/LGPD.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/App.tsx",
-     "src/components/lux/auth/LoginCard.tsx",
-     "src/lib/encarregado-dados.ts",
-     "src/pages/PrivacyPolicy.test.tsx",
-     "src/pages/PrivacyPolicy.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/App.tsx",
-    5
-   ],
    [
     "docs/estado/04-integracoes.md",
     4
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "src/App.tsx",
     4
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
+    "src/integrations/supabase/types.ts",
     4
    ],
    [
@@ -132324,6 +132316,18 @@
    [
     "scripts/sql/service-role-missing-baseline.txt",
     3
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    3
+   ],
+   [
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql",
@@ -132350,10 +132354,6 @@
     2
    ],
    [
-    "docs/LGPD.md",
-    2
-   ],
-   [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
     2
    ],
@@ -132363,10 +132363,6 @@
    ],
    [
     "docs/estado/03-dados-e-runtime.md",
-    2
-   ],
-   [
-    "docs/pendencias/_backlog-verificado.md",
     2
    ]
   ]
