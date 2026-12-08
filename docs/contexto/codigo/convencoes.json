@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): vite 8.4.2, patches e remocao do react-day-picker orfao (#473)",
    "chore(deps): lucide-react 1.87 e @lovable.dev/mcp-js 3.6.2 (producao minor/patch) (#471)",
    "fix(banco): gatilhos duplicados sem perder funcao unica + 4 migrations de seguranca do lote 2026-12-05 (#462)",
    "fix(db): guard centralizado deixa de re-revogar as RPCs da UI (#461)",
-   "chore: inventario de edges passa a registrar o sync-espelho (#470)",
-   "fix(automacao): alerta de automacao concluida chegava a ninguem (#456)"
+   "chore: inventario de edges passa a registrar o sync-espelho (#470)"
   ]
  },
  "pr_template": null,

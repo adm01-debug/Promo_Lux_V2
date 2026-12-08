@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "700621bb7764ce6d09f171e8c45fa763873f7740",
+  "commit": "97dd24dcd57b826691fd785e74882e8fd4a62dba",
   "branch": "main",
-  "data_commit": "2026-12-08T11:03:09-03:00",
+  "data_commit": "2026-12-08T11:26:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "97dd24d",
+    "data": "2026-12-08",
+    "assunto": "chore(deps): vite 8.4.2, patches e remocao do react-day-picker orfao (#473)"
+   },
    {
     "sha": "700621b",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "36156a6",
     "data": "2026-12-04",
     "assunto": "feat(seguranca): avisa o usuario quando o IP nao esta liberado (#437)"
-   },
-   {
-    "sha": "50be918",
-    "data": "2026-12-04",
-    "assunto": "feat(seguranca): liga a restricao por IP, que existia e nao bloqueava nada (#436)"
    }
   ],
   "arquivos_mudados_7d": 555,
@@ -160,11 +160,11 @@
     "mudancas": 42
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 26
+    "pasta": "package.json",
+    "mudancas": 27
    },
    {
-    "pasta": "package.json",
+    "pasta": "package-lock.json",
     "mudancas": 26
    },
    {
@@ -202,11 +202,11 @@
     "mudancas": 80
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 26
+    "arquivo": "package.json",
+    "mudancas": 27
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "package-lock.json",
     "mudancas": 26
    },
    {
