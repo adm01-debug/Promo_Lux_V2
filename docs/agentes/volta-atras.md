@@ -25,7 +25,7 @@ carrega a `main`, compare o `assets/index-*.js` que ele serve com o do Vercel.
 
 ## 1. Voltar o site (Vercel)
 
-**Quem pode:** qualquer pessoa com acesso ao projeto `juca1/promo-lux-v2` na Vercel.
+**Quem pode:** qualquer pessoa com acesso ao projeto `tipromos-projects/promo-lux-v2` na Vercel.
 **Tempo:** ~1 minuto para promover; ~2 minutos até o domínio servir a versão antiga.
 
 O Vercel guarda **todos** os deploys de produção. Promover um deploy anterior é
