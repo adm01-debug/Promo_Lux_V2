@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useSyncedState } from "@/hooks/useSyncedState";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -43,10 +44,7 @@ export function SlaAlertSettingsCard() {
     staleTime: 30_000,
   });
 
-  const [form, setForm] = useState<Settings | null>(null);
-  useEffect(() => {
-    if (data) setForm(data);
-  }, [data]);
+  const [form, setForm] = useSyncedState<Settings>(data);
 
   const save = useMutation({
     mutationFn: async (payload: Settings) => {

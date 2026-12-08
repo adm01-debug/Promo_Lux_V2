@@ -55,10 +55,10 @@ export const Sidebar = memo(({
   // Pre-compute grouped nav items to avoid mutable variable during render
   const { isAdmin, can } = usePermissions();
   const groupedItems = useMemo(() => {
-    let lastSection = "";
-    return NAV_ITEMS.map((item) => {
-      const showSection = !!item.section && item.section !== lastSection;
-      if (item.section) lastSection = item.section;
+    return NAV_ITEMS.map((item, index) => {
+      // Compara com o item anterior em vez de mutar um acumulador no render.
+      const anterior = NAV_ITEMS[index - 1];
+      const showSection = !!item.section && item.section !== anterior?.section;
       if (isNavLink(item)) {
         return {
           item,

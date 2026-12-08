@@ -169,7 +169,11 @@ export const RLSDiscoveryView = () => {
     setLoading(false);
   };
 
-  useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    void (async () => {
+      await load();
+    })();
+  }, []);
 
   const entries = useMemo<DiscoveredTable[]>(() => {
     const known = new Set(RLS_REGISTRY_TABLES);

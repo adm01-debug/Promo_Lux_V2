@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import {
   Building2, MapPin, Tag, Globe, Mail, Phone, Radar, ExternalLink,
   Briefcase, DollarSign, Users, Star, Copy, Check, Send, Loader2,
@@ -74,10 +75,14 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
   const { enrich: enrichCnpj } = useCnpjEnrich();
   const [enriching, setEnriching] = useState(false);
   const [crmSyncing, setCrmSyncing] = useState(false);
-  const [gmbData, setGmbData] = useState<{ open_hours: unknown; rating: number | null; review_count: number | null } | null>(null);
+  const chaveGmb = `${company?.id ?? ""}|${open}`;
+  const [gmbData, setGmbData] = useResetOnChange<{ open_hours: unknown; rating: number | null; review_count: number | null } | null>(
+    chaveGmb,
+    null,
+  );
 
   useEffect(() => {
-    if (!company?.id || !open) { setGmbData(null); return; }
+    if (!company?.id || !open) return;
     let cancelled = false;
     db
       .from("companies")

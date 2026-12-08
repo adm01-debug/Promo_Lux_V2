@@ -1,5 +1,6 @@
 import { useIsFetching, useIsMutating } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { TopProgressBar } from "./TopProgressBar";
 
 /**
@@ -12,18 +13,17 @@ export function AutoTopProgressBar() {
   const isMutating = useIsMutating();
   const [active, setActive] = useState(false);
 
+  const emAtividade = isFetching > 0 || isMutating > 0;
+
+  // Liga no mesmo render em que a rede fica pendente...
+  if (emAtividade && !active) setActive(true);
+
+  // ...e so desliga apos um pequeno delay, para nao piscar em respostas rapidas.
   useEffect(() => {
-    // Ativa se houver qualquer atividade de rede pendente
-    if (isFetching > 0 || isMutating > 0) {
-      setActive(true);
-    } else {
-      // Pequeno delay para evitar flashes em respostas instantâneas
-      const timer = setTimeout(() => {
-        setActive(false);
-      }, 300);
-      return () => clearTimeout(timer);
-    }
-  }, [isFetching, isMutating]);
+    if (emAtividade || !active) return;
+    const timer = setTimeout(() => setActive(false), 300);
+    return () => clearTimeout(timer);
+  }, [emAtividade, active]);
 
   return <TopProgressBar isAnimating={active} />;
 }

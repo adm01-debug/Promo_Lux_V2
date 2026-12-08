@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Switch } from "@/components/ui/switch";
@@ -491,24 +492,26 @@ export const LushaIntelligenceView = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const oracleV2Enabled = useFeatureFlag("oracle_v2");
   const { isAdmin } = usePermissions();
-  const [resultsTab, setResultsTab] = useState<"oracle" | "results" | "history" | "credits">(
-    (searchParams.get("tab") === "history"
-      ? "history"
-      : searchParams.get("tab") === "credits" && isAdmin
-        ? "credits"
-        : oracleV2Enabled
-          ? "oracle"
-          : "results"),
+  // A URL e a fonte de verdade da aba/destaque: mudou o parametro, o estado
+  // deriva dele no proprio render.
+  const tabDaUrl = searchParams.get("tab");
+  const historyIdDaUrl = searchParams.get("historyId");
+  const chaveDaUrl = `${tabDaUrl ?? ""}|${historyIdDaUrl ?? ""}`;
+  const [resultsTab, setResultsTab] = useResetOnChange<"oracle" | "results" | "history" | "credits">(
+    chaveDaUrl,
+    () =>
+      tabDaUrl === "history"
+        ? "history"
+        : tabDaUrl === "credits" && isAdmin
+          ? "credits"
+          : oracleV2Enabled
+            ? "oracle"
+            : "results",
   );
-  const [highlightedHistoryId, setHighlightedHistoryId] = useState<string | null>(
-    searchParams.get("historyId"),
+  const [highlightedHistoryId, setHighlightedHistoryId] = useResetOnChange<string | null>(
+    chaveDaUrl,
+    historyIdDaUrl,
   );
-  useEffect(() => {
-    const tab = searchParams.get("tab");
-    const hid = searchParams.get("historyId");
-    if (tab === "history") setResultsTab("history");
-    if (hid) setHighlightedHistoryId(hid);
-  }, [searchParams]);
   useEffect(() => {
     if (!highlightedHistoryId) return;
     // Aguarda a renderização e faz scroll suave até o item
@@ -549,25 +552,21 @@ export const LushaIntelligenceView = () => {
   // ── Auto-retry de buscas falhadas (respeita fila + rate-limit) ──
   const [autoRetryEnabled, setAutoRetryEnabled] = useState(false);
   const autoRetryAttemptedRef = useRef<Set<string>>(new Set());
-  const [autoRetryQueue, setAutoRetryQueue] = useState<string[]>([]);
-
-  // Popula a fila com domínios únicos que falharam e ainda não foram tentados nesta sessão
-  useEffect(() => {
-    if (!autoRetryEnabled) {
-      setAutoRetryQueue([]);
-      return;
-    }
+  // Fila derivada do historico: recalcula quando o auto-retry liga ou o
+  // historico muda. Os dominios ja tentados sao filtrados no consumo da fila.
+  const chaveFilaRetry = autoRetryEnabled ? dmHistory.map((h) => `${h.status}|${h.domain}`).join(",") : "";
+  const [autoRetryQueue, setAutoRetryQueue] = useResetOnChange<string[]>(chaveFilaRetry, () => {
+    if (!autoRetryEnabled) return [];
     const failedDomains: string[] = [];
     const seen = new Set<string>();
     for (const h of dmHistory) {
       if (h.status !== "failed") continue;
       if (seen.has(h.domain)) continue;
       seen.add(h.domain);
-      if (autoRetryAttemptedRef.current.has(h.domain)) continue;
       failedDomains.push(h.domain);
     }
-    setAutoRetryQueue(failedDomains);
-  }, [autoRetryEnabled, dmHistory]);
+    return failedDomains;
+  });
 
   // ── Helpers de normalização e validação ──
   const EXAMPLE_DOMAIN = "natura.com.br";
@@ -933,21 +932,23 @@ export const LushaIntelligenceView = () => {
     if (autoRetryQueue.length === 0) return;
     if (dmMutation.isPending) return;
     if (rateLimitCountdown != null && rateLimitCountdown > 0) return;
-    const nextDomain = autoRetryQueue[0];
+    const nextDomain = autoRetryQueue.find((d) => !autoRetryAttemptedRef.current.has(d));
     if (!nextDomain) return;
-    // marca como tentado e remove da fila antes de disparar (evita loop)
-    autoRetryAttemptedRef.current.add(nextDomain);
-    setAutoRetryQueue((q) => q.slice(1));
-    setDomain(nextDomain);
-    setLinkedinCompanyUrl("");
-    setDomainError(null);
-    setLinkedinError(null);
-    toast({
-      title: "Auto-retry",
-      description: `Reprocessando "${nextDomain}"…`,
-    });
-    // pequeno delay para o state settlar
-    const t = setTimeout(() => dmMutation.mutate(), 150);
+    // pequeno delay para o state settlar: tudo roda na continuacao, sem cascata
+    const t = setTimeout(() => {
+      // marca como tentado e remove da fila antes de disparar (evita loop)
+      autoRetryAttemptedRef.current.add(nextDomain);
+      setAutoRetryQueue((q) => q.filter((d) => d !== nextDomain && !autoRetryAttemptedRef.current.has(d)));
+      setDomain(nextDomain);
+      setLinkedinCompanyUrl("");
+      setDomainError(null);
+      setLinkedinError(null);
+      toast({
+        title: "Auto-retry",
+        description: `Reprocessando "${nextDomain}"…`,
+      });
+      dmMutation.mutate();
+    }, 150);
     return () => clearTimeout(t);
   }, [autoRetryEnabled, autoRetryQueue, dmMutation.isPending, rateLimitCountdown, dmMutation]);
 

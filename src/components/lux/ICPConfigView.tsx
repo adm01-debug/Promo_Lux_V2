@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useResetOnChange, useSyncedState } from "@/hooks/useSyncedState";
 import { Target, Plus, Trash2, Save, Sliders, Building2, MapPin, Users, DollarSign, Globe, Loader2, CheckCircle2, ChevronDown, Settings2, Sparkles, X, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -31,9 +32,10 @@ export const ICPConfigView = () => {
   const { configs, activeConfig, isLoading, save, isSaving, activate, delete: deleteConfig, DEFAULT_CRITERIA } = useICPConfig();
   const { setHasUnsavedChanges } = useUnsavedChanges();
   const queryClient = useQueryClient();
-  const [criteria, setCriteria] = useState<ICPCriterion[]>([]);
+  // Criterios comecam da configuracao ativa; edicoes ficam so no rascunho.
+  const [criteriosEditados, setCriteria] = useSyncedState<ICPCriterion[]>(activeConfig?.criteria);
+  const criteria = criteriosEditados ?? activeConfig?.criteria ?? [];
   const [newTagName, setNewTagName] = useState<Record<string, string>>({});
-  const [dirty, setDirty] = useState(false);
   const [newConfigDialogOpen, setNewConfigDialogOpen] = useState(false);
   const [newConfigName, setNewConfigName] = useState("");
 
@@ -86,14 +88,8 @@ export const ICPConfigView = () => {
     }
   };
 
-  // Sync from activeConfig when it changes or loads
-  useEffect(() => {
-    if (activeConfig?.criteria) {
-      setCriteria(activeConfig.criteria);
-      setDirty(false);
-    }
-  }, [activeConfig]);
-
+  // Trocar de configuracao descarta o rascunho e a marca de "sujo".
+  const [dirty, setDirty] = useResetOnChange(activeConfig?.id ?? "", false);
   useEffect(() => {
     setHasUnsavedChanges(dirty);
     return () => setHasUnsavedChanges(false);
@@ -101,7 +97,7 @@ export const ICPConfigView = () => {
 
   const updateCriteria = (updater: (prev: ICPCriterion[]) => ICPCriterion[]) => {
     setCriteria((prev) => {
-      const next = updater(prev);
+      const next = updater(prev ?? []);
       setDirty(true);
       return next;
     });
@@ -148,7 +144,7 @@ export const ICPConfigView = () => {
 
   const handleDiscard = () => {
     if (activeConfig?.criteria) {
-      setCriteria(activeConfig.criteria);
+      setCriteria([]);
       setDirty(false);
     }
   };

@@ -27,7 +27,9 @@ export function usePersistedFilters<T extends object>(
   // identidade a cada desenho): mantido numa ref para o escutador de `storage`
   // ser instalado uma única vez em vez de reinstalado a cada render.
   const defaultsRef = useRef(defaultState);
-  defaultsRef.current = defaultState;
+  useEffect(() => {
+    defaultsRef.current = defaultState;
+  });
 
   // Sincronização entre abas
   useEffect(() => {

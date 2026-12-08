@@ -2,6 +2,7 @@ import { useState, useRef, useCallback } from "react";
 import { Plus, Loader2, Building2, MapPin, CheckCircle2, XCircle, Sparkles, Users, Briefcase, Home } from "lucide-react";
 import type { CnpjPartner, CnpjActivity } from "@/hooks/useCnpjEnrich";
 import { Button } from "@/components/ui/button";
+import { FieldError } from "@/components/lux/FieldError";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -181,9 +182,6 @@ export const AddCompanyDialog = () => {
     }
   };
 
-  const FieldError = ({ field }: { field: string }) =>
-    fieldErrors[field] ? <p className="text-[11px] text-destructive mt-0.5">{fieldErrors[field]}</p> : null;
-
   const clearError = (field: string) => setFieldErrors((prev) => { const { [field]: _, ...rest } = prev; return rest; });
 
   return (
@@ -205,7 +203,7 @@ export const AddCompanyDialog = () => {
           <div className="col-span-2 sm:col-span-1">
             <Label>Nome *</Label>
             <Input placeholder="Nome da empresa" value={name} onChange={(e) => { setName(e.target.value); clearError("name"); }} className={`mt-1 ${fieldErrors.name ? "border-destructive" : ""}`} />
-            <FieldError field="name" />
+            <FieldError message={fieldErrors.name} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label className="flex items-center gap-1.5">
@@ -229,13 +227,13 @@ export const AddCompanyDialog = () => {
             {cnpjStatus === "not_found" && (
               <p className="text-[10px] text-destructive mt-1">CNPJ não encontrado na base pública.</p>
             )}
-            <FieldError field="cnpj" />
+            <FieldError message={fieldErrors.cnpj} />
           </div>
 
           <div className="col-span-2 sm:col-span-1">
             <Label>Setor</Label>
             <Input placeholder="Ex: SaaS B2B" value={sector} onChange={(e) => { setSector(e.target.value); clearError("sector"); }} className={`mt-1 ${fieldErrors.sector ? "border-destructive" : ""}`} />
-            <FieldError field="sector" />
+            <FieldError message={fieldErrors.sector} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label className="flex items-center gap-1.5">
@@ -251,42 +249,42 @@ export const AddCompanyDialog = () => {
                 {geoCoords.lat.toFixed(4)}, {geoCoords.lng.toFixed(4)}
               </p>
             )}
-            <FieldError field="location" />
+            <FieldError message={fieldErrors.location} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>Email</Label>
             <Input type="email" placeholder="contato@empresa.com" value={email} onChange={(e) => { setEmail(e.target.value); clearError("email"); }} className={`mt-1 ${fieldErrors.email ? "border-destructive" : ""}`} />
-            <FieldError field="email" />
+            <FieldError message={fieldErrors.email} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>Telefone</Label>
             <Input placeholder="(11) 99999-9999" value={phone} onChange={(e) => { setPhone(e.target.value); clearError("phone"); }} className={`mt-1 ${fieldErrors.phone ? "border-destructive" : ""}`} />
-            <FieldError field="phone" />
+            <FieldError message={fieldErrors.phone} />
           </div>
           <div className="col-span-2">
             <Label>Website</Label>
             <Input placeholder="https://empresa.com" value={website} onChange={(e) => { setWebsite(e.target.value); clearError("website"); }} className={`mt-1 ${fieldErrors.website ? "border-destructive" : ""}`} />
-            <FieldError field="website" />
+            <FieldError message={fieldErrors.website} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>LinkedIn</Label>
             <Input placeholder="https://linkedin.com/company/..." value={linkedinUrl} onChange={(e) => { setLinkedinUrl(e.target.value); clearError("linkedin_url"); }} className={`mt-1 ${fieldErrors.linkedin_url ? "border-destructive" : ""}`} />
-            <FieldError field="linkedin_url" />
+            <FieldError message={fieldErrors.linkedin_url} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>Instagram</Label>
             <Input placeholder="https://instagram.com/..." value={instagramUrl} onChange={(e) => { setInstagramUrl(e.target.value); clearError("instagram_url"); }} className={`mt-1 ${fieldErrors.instagram_url ? "border-destructive" : ""}`} />
-            <FieldError field="instagram_url" />
+            <FieldError message={fieldErrors.instagram_url} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>Funcionários</Label>
             <Input placeholder="Ex: 50-200" value={employees} onChange={(e) => { setEmployees(e.target.value); clearError("employees"); }} className={`mt-1 ${fieldErrors.employees ? "border-destructive" : ""}`} />
-            <FieldError field="employees" />
+            <FieldError message={fieldErrors.employees} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>Faturamento</Label>
             <Input placeholder="Ex: R$ 1M - 5M" value={revenue} onChange={(e) => { setRevenue(e.target.value); clearError("revenue"); }} className={`mt-1 ${fieldErrors.revenue ? "border-destructive" : ""}`} />
-            <FieldError field="revenue" />
+            <FieldError message={fieldErrors.revenue} />
           </div>
           <div className="col-span-2">
             <Label className="flex items-center gap-1.5">
@@ -356,7 +354,7 @@ export const AddCompanyDialog = () => {
           <div className="col-span-2">
             <Label>Descrição</Label>
             <Input placeholder="Breve resumo sobre a empresa..." value={description} onChange={(e) => { setDescription(e.target.value); clearError("description"); }} className={`mt-1 ${fieldErrors.description ? "border-destructive" : ""}`} />
-            <FieldError field="description" />
+            <FieldError message={fieldErrors.description} />
           </div>
         </div>
         <Button className="w-full mt-4 gap-2" onClick={handleSave} disabled={saving}>

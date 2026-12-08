@@ -124,8 +124,10 @@ export function useMFA() {
   }, []);
 
   useEffect(() => {
-    listFactors();
-    checkAssuranceLevel();
+    void (async () => {
+      await listFactors();
+      await checkAssuranceLevel();
+    })();
   }, [listFactors, checkAssuranceLevel]);
 
   const hasMFA = factors.some(f => f.status === "verified");

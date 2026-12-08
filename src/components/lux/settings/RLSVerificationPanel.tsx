@@ -162,7 +162,9 @@ export const RLSVerificationPanel = () => {
   }, [historyPeriod, historyStatus]);
 
   useEffect(() => {
-    void loadHistory();
+    void (async () => {
+      await loadHistory();
+    })();
   }, [loadHistory]);
 
   const run = async () => {

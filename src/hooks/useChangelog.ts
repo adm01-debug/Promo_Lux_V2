@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
@@ -67,11 +68,8 @@ export function useChangelog() {
   });
 
   const entries = query.data ?? [];
-  const [seen, setSeenState] = useState<string[]>([]);
-
-  useEffect(() => {
-    setSeenState(readSeen());
-  }, [entries.length]);
+  // Relê o que ja foi visto quando a lista de entrada muda (inclusive outra aba).
+  const [seen, setSeenState] = useResetOnChange(String(entries.length), readSeen);
 
   const unseen = entries.filter((e) => !seen.includes(e.slug));
 

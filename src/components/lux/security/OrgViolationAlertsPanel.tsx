@@ -57,7 +57,7 @@ export function OrgViolationAlertsPanel() {
   const { activeOrgId } = useActiveOrganization();
   const qc = useQueryClient();
 
-  const [draft, setDraft] = useState<Omit<AlertSettings, "organization_id">>(DEFAULT_SETTINGS);
+  const [draftEditado, setDraft] = useState<Omit<AlertSettings, "organization_id"> | undefined>(undefined);
   const [evaluating, setEvaluating] = useState(false);
 
   const settingsQuery = useQuery({
@@ -74,18 +74,17 @@ export function OrgViolationAlertsPanel() {
     },
   });
 
-  useEffect(() => {
-    if (settingsQuery.data) {
-      setDraft({
+  // O rascunho comeca do servidor e so passa a existir quando ele responde;
+  // antes disso vale DEFAULT_SETTINGS.
+  const draftServidor = settingsQuery.data
+    ? {
         enabled: settingsQuery.data.enabled,
         threshold: settingsQuery.data.threshold,
         window_minutes: settingsQuery.data.window_minutes,
         cooldown_minutes: settingsQuery.data.cooldown_minutes,
-      });
-    } else if (settingsQuery.isFetched) {
-      setDraft(DEFAULT_SETTINGS);
-    }
-  }, [settingsQuery.data, settingsQuery.isFetched]);
+      }
+    : undefined;
+  const draft = draftEditado ?? draftServidor ?? DEFAULT_SETTINGS;
 
   const alertsQuery = useQuery({
     queryKey: ["org-violation-alerts", activeOrgId],
@@ -177,7 +176,7 @@ export function OrgViolationAlertsPanel() {
               <Switch
                 id="alerts-enabled"
                 checked={draft.enabled}
-                onCheckedChange={(v) => setDraft((d) => ({ ...d, enabled: v }))}
+                onCheckedChange={(v) => setDraft((d) => ({ ...(d ?? draft), enabled: v }))}
               />
             </div>
             <div className="space-y-1.5">
@@ -188,7 +187,7 @@ export function OrgViolationAlertsPanel() {
                 min={1}
                 value={draft.threshold}
                 onChange={(e) =>
-                  setDraft((d) => ({ ...d, threshold: Math.max(1, Number(e.target.value) || 1) }))
+                  setDraft((d) => ({ ...(d ?? draft), threshold: Math.max(1, Number(e.target.value) || 1) }))
                 }
               />
             </div>
@@ -202,7 +201,7 @@ export function OrgViolationAlertsPanel() {
                 value={draft.window_minutes}
                 onChange={(e) =>
                   setDraft((d) => ({
-                    ...d,
+                    ...(d ?? draft),
                     window_minutes: Math.min(1440, Math.max(5, Number(e.target.value) || 60)),
                   }))
                 }
@@ -218,7 +217,7 @@ export function OrgViolationAlertsPanel() {
                 value={draft.cooldown_minutes}
                 onChange={(e) =>
                   setDraft((d) => ({
-                    ...d,
+                    ...(d ?? draft),
                     cooldown_minutes: Math.min(1440, Math.max(1, Number(e.target.value) || 30)),
                   }))
                 }
