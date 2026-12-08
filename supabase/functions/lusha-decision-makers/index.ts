@@ -279,7 +279,7 @@ serve(async (req) => {
     organizationId = membership.organization_id;
   }
 
-  let body: Record<string, unknown> | null = null;
+  let body: Record<string, unknown> | null;
   try {
     try {
       body = await req.json();

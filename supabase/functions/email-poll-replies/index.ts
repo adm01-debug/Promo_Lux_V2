@@ -244,7 +244,7 @@ async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promi
   if (expires > Date.now() + 30_000 && acc.access_token) return acc;
   if (!acc.refresh_token) throw new RefreshError("No refresh token; reconnect required", true);
 
-  let tokenUrl = "", clientId = "", secret = "";
+  let tokenUrl: string, clientId: string, secret: string;
   if (acc.provider === "gmail") {
     tokenUrl = "https://oauth2.googleapis.com/token";
     clientId = Deno.env.get("GOOGLE_OAUTH_CLIENT_ID") ?? "";

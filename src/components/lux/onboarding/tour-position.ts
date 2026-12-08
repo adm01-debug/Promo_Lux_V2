@@ -17,9 +17,9 @@ export function getTooltipPosition(
   const vw = window.innerWidth;
   const vh = window.innerHeight;
 
-  let top = 0;
-  let left = 0;
-  let arrowSide: TooltipPosition["arrowSide"] = "top";
+  let top: number;
+  let left: number;
+  let arrowSide: TooltipPosition["arrowSide"];
 
   switch (placement) {
     case "right":

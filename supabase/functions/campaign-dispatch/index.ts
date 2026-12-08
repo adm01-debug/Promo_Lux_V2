@@ -348,7 +348,7 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
         .update({ reconnect_required: true, last_error: e.message })
         .eq("id", account.id);
     }
-    throw new Error(`token refresh: ${e instanceof Error ? e.message : String(e)}`);
+    throw new Error(`token refresh: ${e instanceof Error ? e.message : String(e)}`, { cause: e });
   }
 
   let sent = 0;
@@ -418,7 +418,7 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
     // destinatário para consistência entre reprocessamentos e persistência
     // do rótulo escolhido em campaign_recipients.variant.
     const variants = emailVariants(cur);
-    let assignedVariant = r.variant;
+    let assignedVariant: string | null;
     let chosen: SequenceVariant = { subject: cur.subject, body: cur.body };
     if (stepIdx === 0 && variants.length > 1) {
       // Se já há vencedora decidida (auto-winner), todos os novos destinatários
@@ -765,7 +765,7 @@ async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promi
   if (expires > Date.now() + 30_000 && acc.access_token) return acc;
   if (!acc.refresh_token) throw new RefreshError("No refresh token; reconnect required", true);
 
-  let tokenUrl = "", clientId = "", secret = "";
+  let tokenUrl: string, clientId: string, secret: string;
   if (acc.provider === "gmail") {
     tokenUrl = "https://oauth2.googleapis.com/token";
     clientId = Deno.env.get("GOOGLE_OAUTH_CLIENT_ID") ?? "";

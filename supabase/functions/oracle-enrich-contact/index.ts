@@ -104,7 +104,7 @@ async function enrichOne(
 
   let bestEmail: FoundEmail | null = null;
   let rawEmail: unknown = null;
-  let emailStatus: "ok" | "auth" | "rate" | "other" | "empty" = "empty";
+  let emailStatus: "ok" | "auth" | "rate" | "other" | "empty";
   if (emailRes.status === "fulfilled") {
     bestEmail = pickBestEmail(emailRes.value.emails);
     rawEmail = emailRes.value.raw;
@@ -124,7 +124,7 @@ async function enrichOne(
 
   let bestPhone: FoundPhone | null = null;
   let rawPhone: unknown = null;
-  let phoneStatus: "ok" | "auth" | "rate" | "other" | "empty" = "empty";
+  let phoneStatus: "ok" | "auth" | "rate" | "other" | "empty";
   if (phoneRes.status === "fulfilled") {
     bestPhone = pickBestPhone(phoneRes.value.phones);
     rawPhone = phoneRes.value.raw;

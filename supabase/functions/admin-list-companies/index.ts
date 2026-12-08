@@ -124,7 +124,7 @@ serve(async (req) => {
 
   // Nomes das orgs vem do banco (o front nao guarda lista de id -> nome no
   // pacote publico). companies.organization_id nao tem FK, entao buscamos aqui.
-  let organizations: { id: string; name: string }[] = [];
+  let organizations: { id: string; name: string }[];
   {
     const { data: orgs, error: orgsErr } = await supabaseAdmin
       .from("organizations")
