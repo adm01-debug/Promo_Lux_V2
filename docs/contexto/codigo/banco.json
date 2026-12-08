@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 394,
+ "migrations": 398,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "36 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "39 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -309,7 +309,6 @@
   "replay_dead_letter",
   "replay_dead_letter_batch",
   "replay_instagram_dead_letter_batch",
-  "replay_web_dead_letter_batch",
   "request_account_deletion",
   "require_lost_reason_on_loss",
   "reset_circuit_breaker",
@@ -417,6 +416,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "update_auth_rate_limits_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "auth_rate_limits",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "on_auth_user_created",
    "quando": "after",
    "evento": "insert",
@@ -473,6 +479,13 @@
    "funcao": "prevent_user_id_change"
   },
   {
+   "nome": "trg_campaigns_prevent_uid_change",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "campaigns",
+   "funcao": "prevent_user_id_change"
+  },
+  {
    "nome": "trg_campaigns_status_transicao",
    "quando": "before",
    "evento": "update of status",
@@ -485,6 +498,13 @@
    "evento": "update",
    "tabela": "campaigns",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_prevent_user_id_change_campaigns",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "campaigns",
+   "funcao": "prevent_user_id_change"
   },
   {
    "nome": "trg_soft_delete_admin_campaigns",
@@ -529,6 +549,13 @@
    "funcao": "prevent_user_id_change"
   },
   {
+   "nome": "tr_companies_version",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "companies",
+   "funcao": "increment_version"
+  },
+  {
    "nome": "trg_companies_ciclo_de_vida_default",
    "quando": "before",
    "evento": "insert",
@@ -541,6 +568,13 @@
    "evento": "update",
    "tabela": "companies",
    "funcao": "notify_on_enrichment"
+  },
+  {
+   "nome": "trg_companies_prevent_uid_change",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "companies",
+   "funcao": "prevent_user_id_change"
   },
   {
    "nome": "trg_companies_propaga_soft_delete",
@@ -571,6 +605,27 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_companies_validate_ipc",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "companies",
+   "funcao": "validate_ipc_score"
+  },
+  {
+   "nome": "trg_notify_enrichment",
+   "quando": "after",
+   "evento": "update",
+   "tabela": "companies",
+   "funcao": "notify_on_enrichment"
+  },
+  {
+   "nome": "trg_prevent_user_id_change_companies",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "companies",
+   "funcao": "prevent_user_id_change"
+  },
+  {
    "nome": "trg_soft_delete_admin_companies",
    "quando": "before",
    "evento": "insert or update of deleted_at",
@@ -590,6 +645,13 @@
    "evento": "insert or update or delete",
    "tabela": "companies",
    "funcao": "enqueue_webhook_event"
+  },
+  {
+   "nome": "update_companies_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "companies",
+   "funcao": "update_updated_at_column"
   },
   {
    "nome": "validate_company_rating_trg",
@@ -648,6 +710,13 @@
    "funcao": "increment_version"
   },
   {
+   "nome": "tr_deals_version",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "deals",
+   "funcao": "increment_version"
+  },
+  {
    "nome": "trg_audit_deals",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -667,6 +736,13 @@
    "evento": "update of stage_id",
    "tabela": "deals",
    "funcao": "validate_deal_stage_transition"
+  },
+  {
+   "nome": "trg_deals_b_exige_motivo_perda",
+   "quando": "before",
+   "evento": "update of stage_id",
+   "tabela": "deals",
+   "funcao": "require_lost_reason_on_loss"
   },
   {
    "nome": "trg_deals_b_exige_motivo_perda_insert",
@@ -788,6 +864,13 @@
    "funcao": "prevent_user_id_change"
   },
   {
+   "nome": "trg_prevent_user_id_change_intent_signals",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "intent_signals",
+   "funcao": "prevent_user_id_change"
+  },
+  {
    "nome": "trg_audit_ip_allowlist",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -810,6 +893,20 @@
   },
   {
    "nome": "trg_ipc_config_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "ipc_config",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_prevent_user_id_change_ipc_config",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "ipc_config",
+   "funcao": "prevent_user_id_change"
+  },
+  {
+   "nome": "update_ipc_config_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "ipc_config",
@@ -844,6 +941,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "update_lusha_contacts_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "lusha_contacts",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "trg_lusha_dm_hist_updated",
    "quando": "before",
    "evento": "update",
@@ -852,6 +956,13 @@
   },
   {
    "nome": "trg_lss_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "lusha_search_sessions",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "update_lusha_search_sessions_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "lusha_search_sessions",
@@ -901,6 +1012,20 @@
   },
   {
    "nome": "prevent_user_id_change_notifications",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "notifications",
+   "funcao": "prevent_user_id_change"
+  },
+  {
+   "nome": "trg_notifications_prevent_uid_change",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "notifications",
+   "funcao": "prevent_user_id_change"
+  },
+  {
+   "nome": "trg_prevent_user_id_change_notifications",
    "quando": "before",
    "evento": "update",
    "tabela": "notifications",
@@ -1033,6 +1158,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "update_profiles_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "profiles",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "trg_log_queue_sla_change",
    "quando": "after",
    "evento": "insert or update",
@@ -1117,6 +1249,20 @@
    "funcao": "log_audit_event"
   },
   {
+   "nome": "trg_prevent_user_id_change_scrape_jobs",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "scrape_jobs",
+   "funcao": "prevent_user_id_change"
+  },
+  {
+   "nome": "trg_scrape_jobs_prevent_uid_change",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "scrape_jobs",
+   "funcao": "prevent_user_id_change"
+  },
+  {
    "nome": "trg_scrape_jobs_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1129,6 +1275,13 @@
    "evento": "update of status",
    "tabela": "scrape_jobs",
    "funcao": "trg_scrape_job_webhook"
+  },
+  {
+   "nome": "update_scrape_jobs_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "scrape_jobs",
+   "funcao": "update_updated_at_column"
   },
   {
    "nome": "trg_scrape_queue_updated_at",
@@ -1145,11 +1298,25 @@
    "funcao": "prevent_user_id_change"
   },
   {
+   "nome": "trg_prevent_user_id_change_scrape_results",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "scrape_results",
+   "funcao": "prevent_user_id_change"
+  },
+  {
    "nome": "update_sla_alert_settings_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "sla_alert_settings",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "prevent_user_id_change_stakeholders",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "stakeholders",
+   "funcao": "prevent_user_id_change"
   },
   {
    "nome": "trg_audit_stakeholders",
@@ -1159,11 +1326,25 @@
    "funcao": "log_audit_event_safe"
   },
   {
+   "nome": "trg_prevent_user_id_change_stakeholders",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "stakeholders",
+   "funcao": "prevent_user_id_change"
+  },
+  {
    "nome": "trg_stakeholders_herda_soft_delete",
    "quando": "before",
    "evento": "insert",
    "tabela": "stakeholders",
    "funcao": "herda_soft_delete_da_empresa"
+  },
+  {
+   "nome": "trg_stakeholders_prevent_uid_change",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "stakeholders",
+   "funcao": "prevent_user_id_change"
   },
   {
    "nome": "trg_stakeholders_updated_at",
@@ -1178,6 +1359,13 @@
    "evento": "insert or update or delete",
    "tabela": "stakeholders",
    "funcao": "enqueue_webhook_event"
+  },
+  {
+   "nome": "update_stakeholders_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "stakeholders",
+   "funcao": "update_updated_at_column"
   },
   {
    "nome": "trg_audit_user_roles",
@@ -1236,11 +1424,25 @@
    "funcao": "notify_on_workflow_complete"
   },
   {
+   "nome": "trg_prevent_user_id_change_workflow_runs",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "workflow_runs",
+   "funcao": "prevent_user_id_change"
+  },
+  {
    "nome": "trg_wh_workflow_runs",
    "quando": "after",
    "evento": "update of status",
    "tabela": "workflow_runs",
    "funcao": "trg_workflow_run_webhook"
+  },
+  {
+   "nome": "trg_workflow_runs_notify",
+   "quando": "after",
+   "evento": "update",
+   "tabela": "workflow_runs",
+   "funcao": "notify_on_workflow_complete"
   },
   {
    "nome": "audit_workflows",
@@ -1257,6 +1459,13 @@
    "funcao": "prevent_user_id_change"
   },
   {
+   "nome": "trg_prevent_user_id_change_workflows",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "workflows",
+   "funcao": "prevent_user_id_change"
+  },
+  {
    "nome": "trg_soft_delete_admin_workflows",
    "quando": "before",
    "evento": "insert or update of deleted_at",
@@ -1264,7 +1473,21 @@
    "funcao": "enforce_soft_delete_admin_only"
   },
   {
+   "nome": "trg_workflows_prevent_uid_change",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "workflows",
+   "funcao": "prevent_user_id_change"
+  },
+  {
    "nome": "trg_workflows_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "workflows",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "update_workflows_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "workflows",
@@ -3135,7 +3358,8 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
-    "tr_update_auth_rate_limits_updated_at"
+    "tr_update_auth_rate_limits_updated_at",
+    "update_auth_rate_limits_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": true
@@ -5238,8 +5462,10 @@
    "triggers": [
     "audit_campaigns",
     "prevent_user_id_change_campaigns",
+    "trg_campaigns_prevent_uid_change",
     "trg_campaigns_status_transicao",
     "trg_campaigns_updated_at",
+    "trg_prevent_user_id_change_campaigns",
     "trg_soft_delete_admin_campaigns"
    ],
    "sem_rls": false,
@@ -5607,15 +5833,15 @@
    "rls": true,
    "policies": [
     {
-     "nome": "circuit_breaker_snapshots_admin_select",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Service role gerencia snapshots",
      "comando": "all",
      "para": "service_role",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Snapshots visíveis a autenticados",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -6749,15 +6975,21 @@
     "audit_companies",
     "increment_companies_version",
     "prevent_user_id_change_companies",
+    "tr_companies_version",
     "trg_companies_ciclo_de_vida_default",
     "trg_companies_enrichment_notify",
+    "trg_companies_prevent_uid_change",
     "trg_companies_propaga_soft_delete",
     "trg_companies_reuniao_campanha",
     "trg_companies_score_ciclo_de_vida",
     "trg_companies_updated_at",
+    "trg_companies_validate_ipc",
+    "trg_notify_enrichment",
+    "trg_prevent_user_id_change_companies",
     "trg_soft_delete_admin_companies",
     "trg_validate_ipc_score",
     "trg_wh_companies",
+    "update_companies_updated_at",
     "validate_company_rating_trg"
    ],
    "sem_rls": false,
@@ -8746,9 +8978,11 @@
    ],
    "triggers": [
     "increment_deals_version",
+    "tr_deals_version",
     "trg_audit_deals",
     "trg_deal_stage_change",
     "trg_deals_a_valida_transicao_etapa",
+    "trg_deals_b_exige_motivo_perda",
     "trg_deals_b_exige_motivo_perda_insert",
     "trg_deals_set_closed_at",
     "trg_deals_set_closed_at_insert",
@@ -11098,7 +11332,8 @@
     "technographics-detect"
    ],
    "triggers": [
-    "prevent_user_id_change_intent_signals"
+    "prevent_user_id_change_intent_signals",
+    "trg_prevent_user_id_change_intent_signals"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -11351,7 +11586,9 @@
    "triggers": [
     "prevent_user_id_change_ipc_config",
     "trg_ipc_config_unico_ativo",
-    "trg_ipc_config_updated_at"
+    "trg_ipc_config_updated_at",
+    "trg_prevent_user_id_change_ipc_config",
+    "update_ipc_config_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -12328,7 +12565,8 @@
    "triggers": [
     "trg_audit_lusha_contacts",
     "trg_lc_calcula_taxa",
-    "trg_lc_updated_at"
+    "trg_lc_updated_at",
+    "update_lusha_contacts_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -12996,7 +13234,8 @@
     "oracle-search-decisors"
    ],
    "triggers": [
-    "trg_lss_updated_at"
+    "trg_lss_updated_at",
+    "update_lusha_search_sessions_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -14163,7 +14402,9 @@
     "workflow-engine"
    ],
    "triggers": [
-    "prevent_user_id_change_notifications"
+    "prevent_user_id_change_notifications",
+    "trg_notifications_prevent_uid_change",
+    "trg_prevent_user_id_change_notifications"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -16448,7 +16689,8 @@
     "rls-tests"
    ],
    "triggers": [
-    "trg_profiles_updated_at"
+    "trg_profiles_updated_at",
+    "update_profiles_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -16795,15 +17037,15 @@
    "rls": true,
    "policies": [
     {
-     "nome": "qa_runs_service_role_all",
-     "comando": "all",
-     "para": "service_role",
+     "nome": "qa_runs_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "qa_test_runs_admin_select",
-     "comando": "select",
-     "para": "authenticated",
+     "nome": "qa_runs_service_role_all",
+     "comando": "all",
+     "para": "service_role",
      "tipo": "permissive"
     }
    ],
@@ -18876,8 +19118,11 @@
     "prevent_user_id_change_scrape_jobs",
     "scrape_jobs_set_config_hash_trg",
     "trg_audit_scrape_jobs",
+    "trg_prevent_user_id_change_scrape_jobs",
+    "trg_scrape_jobs_prevent_uid_change",
     "trg_scrape_jobs_updated_at",
-    "trg_wh_scrape_jobs"
+    "trg_wh_scrape_jobs",
+    "update_scrape_jobs_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -19269,7 +19514,8 @@
     "workflow-engine"
    ],
    "triggers": [
-    "prevent_user_id_change_scrape_results"
+    "prevent_user_id_change_scrape_results",
+    "trg_prevent_user_id_change_scrape_results"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -19757,7 +20003,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "sla_snapshots_admin_select",
+     "nome": "sla_snapshots_auth_select",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -20067,10 +20313,14 @@
     "lead-score-ai"
    ],
    "triggers": [
+    "prevent_user_id_change_stakeholders",
     "trg_audit_stakeholders",
+    "trg_prevent_user_id_change_stakeholders",
     "trg_stakeholders_herda_soft_delete",
+    "trg_stakeholders_prevent_uid_change",
     "trg_stakeholders_updated_at",
-    "trg_wh_stakeholders"
+    "trg_wh_stakeholders",
+    "update_stakeholders_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -21810,7 +22060,9 @@
     "prevent_user_id_change_workflow_runs",
     "trg_audit_workflow_runs",
     "trg_notify_workflow_complete",
-    "trg_wh_workflow_runs"
+    "trg_prevent_user_id_change_workflow_runs",
+    "trg_wh_workflow_runs",
+    "trg_workflow_runs_notify"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -22023,8 +22275,11 @@
    "triggers": [
     "audit_workflows",
     "prevent_user_id_change_workflows",
+    "trg_prevent_user_id_change_workflows",
     "trg_soft_delete_admin_workflows",
-    "trg_workflows_updated_at"
+    "trg_workflows_prevent_uid_change",
+    "trg_workflows_updated_at",
+    "update_workflows_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -22589,7 +22844,7 @@
   },
   {
    "nome": "replay_web_dead_letter_batch",
-   "definida": true,
+   "definida": false,
    "usada_em": 1
   },
   {

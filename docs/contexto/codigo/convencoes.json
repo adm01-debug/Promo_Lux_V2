@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): gatilhos duplicados sem perder funcao unica + 4 migrations de seguranca do lote 2026-12-05 (#462)",
    "fix(db): guard centralizado deixa de re-revogar as RPCs da UI (#461)",
    "chore: inventario de edges passa a registrar o sync-espelho (#470)",
    "fix(automacao): alerta de automacao concluida chegava a ninguem (#456)",
-   "feat(ui): tela de fornecedores e transportadoras lê o espelho do Singu (#459)",
-   "fix(ci): guard de drift entende o formato com crase do CLI v3 (#457)"
+   "feat(ui): tela de fornecedores e transportadoras lê o espelho do Singu (#459)"
   ]
  },
  "pr_template": null,

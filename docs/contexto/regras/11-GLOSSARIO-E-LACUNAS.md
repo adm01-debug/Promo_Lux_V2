@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6fc278c332` · branch `main` · 2026-12-08 12:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d6c35723c` · branch `main` · 2026-12-08 12:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -397,6 +397,7 @@ _nenhum item encontrado_
 | rpc | RPC `is_admin` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
+| rpc | RPC `replay_web_dead_letter_batch` chamada mas não definida nas migrations/types | `e2e/dlq-web-smoke.spec.ts`<br>`supabase/functions/web-dlq-replay/index.ts` |
 | rpc | RPC `runtime_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `tools_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `e2e/rls-guarantees.spec.ts` |

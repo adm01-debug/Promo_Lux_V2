@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6fc278c33271f196324953239f238dac01fba706",
+  "commit": "1d6c35723c863782c0efdf5769ada5b97027da04",
   "branch": "main",
-  "data_commit": "2026-12-08T09:08:58-03:00",
+  "data_commit": "2026-12-08T09:26:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1d6c357",
+    "data": "2026-12-08",
+    "assunto": "fix(banco): gatilhos duplicados sem perder funcao unica + 4 migrations de seguranca do lote 2026-12-05 (#462)"
+   },
    {
     "sha": "6fc278c",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "51f678d",
     "data": "2026-12-04",
     "assunto": "chore(ci): alinha a divida de service_role com o banco e tira o conselho errado (#435)"
-   },
-   {
-    "sha": "3615cdc",
-    "data": "2026-12-04",
-    "assunto": "fix(banco): revoga EXECUTE de anon das funcoes de gatilho e fecha o default privilege (#434)"
    }
   ],
-  "arquivos_mudados_7d": 550,
+  "arquivos_mudados_7d": 555,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "pasta": "package.json",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "package.json",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1536,
+  "arquivos_total": 1540,
   "arquivos_codigo": 917,
   "linhas_codigo": 155890,
   "rotas": 14,
@@ -322,7 +322,7 @@
   "hooks": 103,
   "edge_functions": 71,
   "tabelas": 136,
-  "migrations": 394,
+  "migrations": 398,
   "cron_jobs": 53,
   "testes": 267,
   "workflows": 12,
@@ -808,7 +808,8 @@
    "webhooks"
   ],
   "rpcs_sem_definicao": [
-   "export_subject_data"
+   "export_subject_data",
+   "replay_web_dead_letter_batch"
   ],
   "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [

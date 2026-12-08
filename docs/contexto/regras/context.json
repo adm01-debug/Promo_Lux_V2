@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6fc278c33271f196324953239f238dac01fba706",
+  "sha": "1d6c35723c863782c0efdf5769ada5b97027da04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-08 12:26 UTC",
-  "files_total": 1558,
-  "code_files": 1328,
-  "code_lines": 190835
+  "generated_at": "2026-12-08 12:34 UTC",
+  "files_total": 1562,
+  "code_files": 1332,
+  "code_lines": 191239
  },
  "version": "1.3.2",
- "facts_hash": "5e9ef236468c839f",
+ "facts_hash": "35d841c9226da90d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 550,
-   ".sql": 407,
+   ".sql": 411,
    ".tsx": 332,
    ".mjs": 28,
    ".py": 7,
@@ -15514,6 +15514,16 @@
     "src": "supabase/migrations/20260715170326_8df3cb34-aee7-4980-903a-e98875f35c75.sql"
    },
    {
+    "name": "Snapshots visíveis a autenticados",
+    "table": "circuit_breaker_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20260715190111_34d421ca-d6a1-4754-ad88-4566225925c9.sql"
+   },
+   {
     "name": "Service role gerencia snapshots",
     "table": "circuit_breaker_snapshots",
     "cmd": "ALL",
@@ -15814,6 +15824,16 @@
     "src": "supabase/migrations/20260723105701_8063c052-209d-42e5-a34b-bd3c0f8427a5.sql"
    },
    {
+    "name": "qa_runs_read_authenticated",
+    "table": "qa_test_runs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20260723132331_88c31cec-6b47-4273-8e02-34f93b65ae7c.sql"
+   },
+   {
     "name": "qa_runs_service_role_all",
     "table": "qa_test_runs",
     "cmd": "ALL",
@@ -15932,6 +15952,16 @@
     "using": "public.has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20260723150429_c3feaad4-fe1d-4e25-93c8-5b45c6e7f364.sql"
+   },
+   {
+    "name": "sla_snapshots_auth_select",
+    "table": "sla_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20260723151608_e6d6bea6-4782-4c65-8e71-dc20990d36a2.sql"
    },
    {
     "name": "cnpj_queue_read_own",
@@ -17254,36 +17284,6 @@
     "src": "supabase/migrations/20261206200000_reuniao_da_campanha.sql"
    },
    {
-    "name": "circuit_breaker_snapshots_admin_select",
-    "table": "circuit_breaker_snapshots",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql"
-   },
-   {
-    "name": "qa_test_runs_admin_select",
-    "table": "qa_test_runs",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql"
-   },
-   {
-    "name": "sla_snapshots_admin_select",
-    "table": "sla_snapshots",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql"
-   },
-   {
     "name": "mirror_origins_read",
     "table": "mirror_origins",
     "cmd": "SELECT",
@@ -17336,6 +17336,51 @@
   ],
   "triggers": [
    {
+    "name": "update_companies_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "companies",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql"
+   },
+   {
+    "name": "update_scrape_jobs_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "scrape_jobs",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql"
+   },
+   {
+    "name": "update_ipc_config_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "ipc_config",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql"
+   },
+   {
+    "name": "update_workflows_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "workflows",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329204931_19a5a6fe-5bc6-49cb-b527-b0e6c4c00b68.sql"
+   },
+   {
+    "name": "update_stakeholders_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "stakeholders",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329210127_fcc12cf8-75cd-4115-bc0c-044112253d94.sql"
+   },
+   {
     "name": "on_auth_user_created",
     "when": "AFTER INSERT",
     "table": "auth.users",
@@ -17343,6 +17388,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260329230948_e4848145-36b1-4a64-bd22-24f09c5e6733.sql"
+   },
+   {
+    "name": "update_profiles_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "profiles",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329230948_e4848145-36b1-4a64-bd22-24f09c5e6733.sql"
+   },
+   {
+    "name": "trg_notify_enrichment",
+    "when": "AFTER UPDATE",
+    "table": "companies",
+    "function": "notify_on_enrichment",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260331113407_e60b6db5-9894-4230-8999-6f5365d420a3.sql"
    },
    {
     "name": "trg_notify_workflow_complete",
@@ -17361,6 +17424,96 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260403184048_3c59e2f7-1cf4-45f9-8c02-cd5b6bddadee.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_companies",
+    "when": "BEFORE UPDATE",
+    "table": "companies",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_stakeholders",
+    "when": "BEFORE UPDATE",
+    "table": "stakeholders",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_scrape_results",
+    "when": "BEFORE UPDATE",
+    "table": "scrape_results",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_scrape_jobs",
+    "when": "BEFORE UPDATE",
+    "table": "scrape_jobs",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_campaigns",
+    "when": "BEFORE UPDATE",
+    "table": "campaigns",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_workflows",
+    "when": "BEFORE UPDATE",
+    "table": "workflows",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_workflow_runs",
+    "when": "BEFORE UPDATE",
+    "table": "workflow_runs",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_intent_signals",
+    "when": "BEFORE UPDATE",
+    "table": "intent_signals",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_ipc_config",
+    "when": "BEFORE UPDATE",
+    "table": "ipc_config",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_notifications",
+    "when": "BEFORE UPDATE",
+    "table": "notifications",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
    },
    {
     "name": "trg_prevent_user_id_change_agent_chat",
@@ -17453,6 +17606,15 @@
     "src": "supabase/migrations/20260404172748_2299d1bd-90eb-4649-a208-e2badfc64dcb.sql"
    },
    {
+    "name": "prevent_user_id_change_stakeholders",
+    "when": "BEFORE UPDATE",
+    "table": "stakeholders",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404172748_2299d1bd-90eb-4649-a208-e2badfc64dcb.sql"
+   },
+   {
     "name": "trg_companies_updated_at",
     "when": "BEFORE UPDATE",
     "table": "companies",
@@ -17516,10 +17678,82 @@
     "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
    },
    {
+    "name": "trg_companies_validate_ipc",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "companies",
+    "function": "validate_ipc_score",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_companies_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "companies",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_campaigns_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "campaigns",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_workflows_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "workflows",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_scrape_jobs_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "scrape_jobs",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_notifications_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "notifications",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_stakeholders_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "stakeholders",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
     "name": "trg_companies_enrichment_notify",
     "when": "AFTER UPDATE",
     "table": "companies",
     "function": "notify_on_enrichment",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_workflow_runs_notify",
+    "when": "AFTER UPDATE",
+    "table": "workflow_runs",
+    "function": "notify_on_workflow_complete",
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
@@ -17757,6 +17991,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260513164237_24ec468e-ca67-40db-a840-89690b09ca42.sql"
+   },
+   {
+    "name": "tr_companies_version",
+    "when": "BEFORE UPDATE",
+    "table": "companies",
+    "function": "increment_version",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260513165326_4ad435d8-1535-46a2-84a3-f3113621bbe1.sql"
+   },
+   {
+    "name": "tr_deals_version",
+    "when": "BEFORE UPDATE",
+    "table": "deals",
+    "function": "increment_version",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260513165326_4ad435d8-1535-46a2-84a3-f3113621bbe1.sql"
    },
    {
     "name": "update_email_suppressions_updated_at",
@@ -18146,6 +18398,15 @@
     "src": "supabase/migrations/20261124060000_baseline_drift_indexes_policies_triggers.sql"
    },
    {
+    "name": "update_auth_rate_limits_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "auth_rate_limits",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261124060000_baseline_drift_indexes_policies_triggers.sql"
+   },
+   {
     "name": "trg_audit_api_keys",
     "when": "AFTER INSERT OR UPDATE OR DELETE",
     "table": "api_keys",
@@ -18225,6 +18486,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
+   },
+   {
+    "name": "trg_deals_b_exige_motivo_perda",
+    "when": "BEFORE UPDATE OF STAGE_ID",
+    "table": "deals",
+    "function": "require_lost_reason_on_loss",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql"
    },
    {
     "name": "trg_deals_b_exige_motivo_perda_insert",
@@ -19231,17 +19501,21 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261124010000_cron_snapshot_org_guard.sql",
+    "src": "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_count integer := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado: requer papel de administrador'; END IF; INSERT INTO public.dlq_health_snapshots ( organization_id, total_items, pending_items, replayed_items, oldest_pending_age_secs ) SELECT d.organization_id, count(*)::bigint, count(*) FILTER (WHERE d.replayed_at IS NULL)::bigint, count(*) FILTER (WHERE d.replayed_at IS NOT NULL)::bigint, COALESCE( EXTRACT(EPOCH FROM (now() - min(d.failed_at) FILTER (WHERE d.replayed_at IS NULL))), 0 )::numeric FROM public.scrape_dead_letter d JOIN public.organizations o ON o.id = d.organization_id GROUP BY d.organization_id; GET …",
+    "body": "DECLARE v_count integer := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado: requer papel de administrador'; END IF; INSERT INTO public.dlq_health_snapshots ( organization_id, queue_kind, total_items, pending_items, replayed_items, oldest_pending_age_secs ) WITH filas AS ( SELECT 'scrape'::text AS kind, d.organization_id, d.replayed_at, d.failed_at FROM public.scrape_dead_letter d UNION ALL SELECT 'web', w.organization_id, w.replayed_at, w.failed_at FROM public.web_scrape_dead_letter w UNION ALL SELECT 'instagram', i.organization_id, NULL::timestamptz, i.first_seen_at FROM public.instagram_scrape_dead_letter i ), agregado AS …",
     "raises": [
      "Acesso negado: requer papel de administrador"
     ],
     "tables": [
+     "agregado",
      "dlq_health_snapshots",
+     "filas",
+     "instagram_scrape_dead_letter",
      "organizations",
-     "scrape_dead_letter"
+     "scrape_dead_letter",
+     "web_scrape_dead_letter"
     ]
    },
    "prune_dlq_health_snapshots": {
@@ -19278,12 +19552,12 @@
     "args": "_pending_critical integer DEFAULT 100, _consecutive integer DEFAULT 3, _cooldown_hours integer DEFAULT 6",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712200213_b4344f28-90cf-4c1a-bdb9-2b6fdf0bc489.sql",
+    "src": "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_org uuid; v_pc integer; v_cons integer; v_cd integer; v_enabled boolean; v_recent integer; v_pending bigint; v_last timestamptz; v_admin uuid; v_notified integer; v_alerts integer := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado: requer papel de administrador'; END IF; FOR v_org IN SELECT DISTINCT organization_id FROM public.dlq_health_snapshots WHERE captured_at >= now() - interval '24 hours' LOOP SELECT s.pending_critical, s.consecutive, s.cooldown_hours, s.enabled INTO v_pc, v_cons, v_cd, v_enabled FROM public.dlq_alert_settings s WHERE s.organization_id = v_org; v_pc := COALESCE(v_pc, _pending_critical); v_co …",
+    "body": "DECLARE v_org uuid; v_pc integer; v_cons integer; v_cd integer; v_enabled boolean; v_recent integer; v_pending bigint; v_last timestamptz; v_admin uuid; v_notified integer; v_alerts integer := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado'; END IF; FOR v_org IN SELECT DISTINCT organization_id FROM public.dlq_health_snapshots WHERE captured_at >= now() - interval '24 hours' LOOP SELECT s.pending_critical, s.consecutive, s.cooldown_hours, s.enabled INTO v_pc, v_cons, v_cd, v_enabled FROM public.dlq_alert_settings s WHERE s.organization_id = v_org; v_pc := COALESCE(v_pc, _pending_critical); v_cons := COALESCE(v_cons, _consecu …",
     "raises": [
-     "Acesso negado: requer papel de administrador"
+     "Acesso negado"
     ],
     "tables": [
      "dlq_alert_history",
@@ -19773,25 +20047,6 @@
      "Somente o worker do sistema pode adiar tarefas"
     ],
     "tables": [
-     "web_scrape_queue"
-    ]
-   },
-   "replay_web_dead_letter_batch": {
-    "args": "p_organization_id UUID DEFAULT NULL, p_dlq_ids UUID[] DEFAULT NULL, p_limit INTEGER DEFAULT 50, p_actor UUID DEFAULT NULL, p_reason TEXT DEFAULT 'manual_replay'",
-    "returns": "JSONB",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261126200000_dlq_replay_exige_admin.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_user UUID := COALESCE(p_actor, auth.uid()); v_dlq public.web_scrape_dead_letter; v_count INTEGER := 0; v_ids UUID[] := ARRAY[]::UUID[]; v_payload JSONB; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF; IF p_organization_id IS NOT NULL AND NOT public.has_org_role(p_organization_id, v_user, 'admin') THEN RAISE EXCEPTION 'Somente administradores da organização podem reprocessar a fila morta' USING ERRCODE = '42501'; END IF; FOR v_dlq IN SELECT d.* FROM public.web_scrape_dead_letter d WHERE d.replayed_at IS NULL AND (p_organization_id IS NULL OR d.organization_id = p_organization_id) AND (p_dlq_ids IS NULL OR d.id = ANY(p_dlq_ids)) AND public.has_org_role(d.organ …",
-    "raises": [
-     "Não autenticado",
-     "Somente administradores da organização podem reprocessar a fila morta"
-    ],
-    "tables": [
-     "SKIP",
-     "audit_logs",
-     "web_scrape_dead_letter",
      "web_scrape_queue"
     ]
    },
@@ -26872,7 +27127,12 @@
    "supabase/migrations/20261204200000_ip_acesso_status.sql",
    "supabase/migrations/20261204203000_ip_por_usuario.sql",
    "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+   "supabase/migrations/20261205150000_lixeira_e_views_seguranca.sql",
+   "supabase/migrations/20261205152000_gatilhos_duplicados.sql",
    "supabase/migrations/20261205153000_views_de_diagnostico_fora_do_alcance.sql",
+   "supabase/migrations/20261205160000_replay_web_dlq_assinatura_unica.sql",
+   "supabase/migrations/20261205162000_telemetria_leitura_restrita.sql",
+   "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql",
    "supabase/migrations/20261205170000_leitor_erros_cliente.sql",
    "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql",
    "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
@@ -26900,7 +27160,6 @@
    "supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql",
    "supabase/migrations/20261207160000_chave_excluida_nao_autentica.sql",
    "supabase/migrations/20261207170000_webhook_na_lixeira_nao_dispara.sql",
-   "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql",
    "supabase/migrations/20261207190000_auditoria_nao_derruba_a_escrita.sql",
    "supabase/migrations/20261207200000_estagio_do_card_do_bitrix.sql",
    "supabase/migrations/20261207213000_agenda_das_automacoes.sql",
@@ -35538,6 +35797,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261205150000_lixeira_e_views_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205150000_lixeira_e_views_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "v_extensions_audit",
     "objkind": "table",
@@ -35551,6 +35826,22 @@
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261205153000_views_de_diagnostico_fora_do_alcance.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "replay_web_dead_letter_batch",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261205160000_replay_web_dlq_assinatura_unica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "replay_web_dead_letter_batch",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261205160000_replay_web_dlq_assinatura_unica.sql"
    },
    {
     "kind": "revoke",
@@ -36538,11 +36829,6 @@
     "src": "supabase/migrations/20260712195625_958a9a6c-29bf-4cb9-9188-cb2258d8656c.sql"
    },
    {
-    "function": "evaluate_dlq_alerts",
-    "msg": "Acesso negado: requer papel de administrador",
-    "src": "supabase/migrations/20260712200213_b4344f28-90cf-4c1a-bdb9-2b6fdf0bc489.sql"
-   },
-   {
     "function": "validate_api_latency_alert_settings",
     "msg": "p95_critical_ms deve ser >= 1",
     "src": "supabase/migrations/20260712220855_4ed03020-3c5a-4753-b895-59fc25ee7447.sql"
@@ -36886,11 +37172,6 @@
     "function": "company_sector_distribution",
     "msg": "sem permissao na organizacao",
     "src": "supabase/migrations/20261124000000_h37_company_analytics.sql"
-   },
-   {
-    "function": "capture_dlq_health_snapshots",
-    "msg": "Acesso negado: requer papel de administrador",
-    "src": "supabase/migrations/20261124010000_cron_snapshot_org_guard.sql"
    },
    {
     "function": "capture_web_dlq_health_snapshots",
@@ -37376,6 +37657,16 @@
     "function": "prune_circuit_breaker_snapshots",
     "msg": "retencao invalida: % (minimo 1 dia)",
     "src": "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql"
+   },
+   {
+    "function": "capture_dlq_health_snapshots",
+    "msg": "Acesso negado: requer papel de administrador",
+    "src": "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql"
+   },
+   {
+    "function": "evaluate_dlq_alerts",
+    "msg": "Acesso negado",
+    "src": "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql"
    },
    {
     "function": "read_client_error_summary",
@@ -42277,8 +42568,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 394,
-   "lines": 32362,
+   "files": 398,
+   "lines": 32766,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -64452,6 +64743,18 @@
     "line": "where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'"
    },
    {
+    "file": "supabase/migrations/20261205150000_lixeira_e_views_seguranca.sql",
+    "line": "(v_window + interval '1 hour');"
+   },
+   {
+    "file": "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql",
+    "line": "AND s.captured_at >= now() - interval '1 second'"
+   },
+   {
+    "file": "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql",
+    "line": "WHERE captured_at >= now() - interval '24 hours'"
+   },
+   {
     "file": "supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql",
     "line": "COALESCE(d.due_at, d.created_at + interval '30 days'),"
    },
@@ -73923,11 +74226,7 @@
     "call": "notify_on_workflow_complete"
    },
    {
-    "file": "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql",
-    "call": "notify_on_enrichment"
-   },
-   {
-    "file": "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql",
+    "file": "supabase/migrations/20261205152000_gatilhos_duplicados.sql",
     "call": "notify_on_workflow_complete"
    }
   ],
@@ -75743,6 +76042,16 @@
     "src": "supabase/migrations/20260715170326_8df3cb34-aee7-4980-903a-e98875f35c75.sql"
    },
    {
+    "name": "Snapshots visíveis a autenticados",
+    "table": "circuit_breaker_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20260715190111_34d421ca-d6a1-4754-ad88-4566225925c9.sql"
+   },
+   {
     "name": "Service role gerencia snapshots",
     "table": "circuit_breaker_snapshots",
     "cmd": "ALL",
@@ -76043,6 +76352,16 @@
     "src": "supabase/migrations/20260723105701_8063c052-209d-42e5-a34b-bd3c0f8427a5.sql"
    },
    {
+    "name": "qa_runs_read_authenticated",
+    "table": "qa_test_runs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20260723132331_88c31cec-6b47-4273-8e02-34f93b65ae7c.sql"
+   },
+   {
     "name": "qa_runs_service_role_all",
     "table": "qa_test_runs",
     "cmd": "ALL",
@@ -76161,6 +76480,16 @@
     "using": "public.has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20260723150429_c3feaad4-fe1d-4e25-93c8-5b45c6e7f364.sql"
+   },
+   {
+    "name": "sla_snapshots_auth_select",
+    "table": "sla_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20260723151608_e6d6bea6-4782-4c65-8e71-dc20990d36a2.sql"
    },
    {
     "name": "cnpj_queue_read_own",
@@ -77483,36 +77812,6 @@
     "src": "supabase/migrations/20261206200000_reuniao_da_campanha.sql"
    },
    {
-    "name": "circuit_breaker_snapshots_admin_select",
-    "table": "circuit_breaker_snapshots",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql"
-   },
-   {
-    "name": "qa_test_runs_admin_select",
-    "table": "qa_test_runs",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql"
-   },
-   {
-    "name": "sla_snapshots_admin_select",
-    "table": "sla_snapshots",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql"
-   },
-   {
     "name": "mirror_origins_read",
     "table": "mirror_origins",
     "cmd": "SELECT",
@@ -77565,6 +77864,51 @@
   ],
   "db_triggers": [
    {
+    "name": "update_companies_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "companies",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql"
+   },
+   {
+    "name": "update_scrape_jobs_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "scrape_jobs",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql"
+   },
+   {
+    "name": "update_ipc_config_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "ipc_config",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql"
+   },
+   {
+    "name": "update_workflows_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "workflows",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329204931_19a5a6fe-5bc6-49cb-b527-b0e6c4c00b68.sql"
+   },
+   {
+    "name": "update_stakeholders_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "stakeholders",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329210127_fcc12cf8-75cd-4115-bc0c-044112253d94.sql"
+   },
+   {
     "name": "on_auth_user_created",
     "when": "AFTER INSERT",
     "table": "auth.users",
@@ -77572,6 +77916,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260329230948_e4848145-36b1-4a64-bd22-24f09c5e6733.sql"
+   },
+   {
+    "name": "update_profiles_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "profiles",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260329230948_e4848145-36b1-4a64-bd22-24f09c5e6733.sql"
+   },
+   {
+    "name": "trg_notify_enrichment",
+    "when": "AFTER UPDATE",
+    "table": "companies",
+    "function": "notify_on_enrichment",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260331113407_e60b6db5-9894-4230-8999-6f5365d420a3.sql"
    },
    {
     "name": "trg_notify_workflow_complete",
@@ -77590,6 +77952,96 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260403184048_3c59e2f7-1cf4-45f9-8c02-cd5b6bddadee.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_companies",
+    "when": "BEFORE UPDATE",
+    "table": "companies",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_stakeholders",
+    "when": "BEFORE UPDATE",
+    "table": "stakeholders",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_scrape_results",
+    "when": "BEFORE UPDATE",
+    "table": "scrape_results",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_scrape_jobs",
+    "when": "BEFORE UPDATE",
+    "table": "scrape_jobs",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_campaigns",
+    "when": "BEFORE UPDATE",
+    "table": "campaigns",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_workflows",
+    "when": "BEFORE UPDATE",
+    "table": "workflows",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_workflow_runs",
+    "when": "BEFORE UPDATE",
+    "table": "workflow_runs",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_intent_signals",
+    "when": "BEFORE UPDATE",
+    "table": "intent_signals",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_ipc_config",
+    "when": "BEFORE UPDATE",
+    "table": "ipc_config",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+   },
+   {
+    "name": "trg_prevent_user_id_change_notifications",
+    "when": "BEFORE UPDATE",
+    "table": "notifications",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
    },
    {
     "name": "trg_prevent_user_id_change_agent_chat",
@@ -77682,6 +78134,15 @@
     "src": "supabase/migrations/20260404172748_2299d1bd-90eb-4649-a208-e2badfc64dcb.sql"
    },
    {
+    "name": "prevent_user_id_change_stakeholders",
+    "when": "BEFORE UPDATE",
+    "table": "stakeholders",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260404172748_2299d1bd-90eb-4649-a208-e2badfc64dcb.sql"
+   },
+   {
     "name": "trg_companies_updated_at",
     "when": "BEFORE UPDATE",
     "table": "companies",
@@ -77745,10 +78206,82 @@
     "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
    },
    {
+    "name": "trg_companies_validate_ipc",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "companies",
+    "function": "validate_ipc_score",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_companies_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "companies",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_campaigns_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "campaigns",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_workflows_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "workflows",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_scrape_jobs_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "scrape_jobs",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_notifications_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "notifications",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_stakeholders_prevent_uid_change",
+    "when": "BEFORE UPDATE",
+    "table": "stakeholders",
+    "function": "prevent_user_id_change",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
     "name": "trg_companies_enrichment_notify",
     "when": "AFTER UPDATE",
     "table": "companies",
     "function": "notify_on_enrichment",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+   },
+   {
+    "name": "trg_workflow_runs_notify",
+    "when": "AFTER UPDATE",
+    "table": "workflow_runs",
+    "function": "notify_on_workflow_complete",
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
@@ -77986,6 +78519,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260513164237_24ec468e-ca67-40db-a840-89690b09ca42.sql"
+   },
+   {
+    "name": "tr_companies_version",
+    "when": "BEFORE UPDATE",
+    "table": "companies",
+    "function": "increment_version",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260513165326_4ad435d8-1535-46a2-84a3-f3113621bbe1.sql"
+   },
+   {
+    "name": "tr_deals_version",
+    "when": "BEFORE UPDATE",
+    "table": "deals",
+    "function": "increment_version",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20260513165326_4ad435d8-1535-46a2-84a3-f3113621bbe1.sql"
    },
    {
     "name": "update_email_suppressions_updated_at",
@@ -78375,6 +78926,15 @@
     "src": "supabase/migrations/20261124060000_baseline_drift_indexes_policies_triggers.sql"
    },
    {
+    "name": "update_auth_rate_limits_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "auth_rate_limits",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261124060000_baseline_drift_indexes_policies_triggers.sql"
+   },
+   {
     "name": "trg_audit_api_keys",
     "when": "AFTER INSERT OR UPDATE OR DELETE",
     "table": "api_keys",
@@ -78454,6 +79014,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql"
+   },
+   {
+    "name": "trg_deals_b_exige_motivo_perda",
+    "when": "BEFORE UPDATE OF STAGE_ID",
+    "table": "deals",
+    "function": "require_lost_reason_on_loss",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql"
    },
    {
     "name": "trg_deals_b_exige_motivo_perda_insert",
@@ -79460,17 +80029,21 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261124010000_cron_snapshot_org_guard.sql",
+    "src": "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_count integer := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado: requer papel de administrador'; END IF; INSERT INTO public.dlq_health_snapshots ( organization_id, total_items, pending_items, replayed_items, oldest_pending_age_secs ) SELECT d.organization_id, count(*)::bigint, count(*) FILTER (WHERE d.replayed_at IS NULL)::bigint, count(*) FILTER (WHERE d.replayed_at IS NOT NULL)::bigint, COALESCE( EXTRACT(EPOCH FROM (now() - min(d.failed_at) FILTER (WHERE d.replayed_at IS NULL))), 0 )::numeric FROM public.scrape_dead_letter d JOIN public.organizations o ON o.id = d.organization_id GROUP BY d.organization_id; GET …",
+    "body": "DECLARE v_count integer := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado: requer papel de administrador'; END IF; INSERT INTO public.dlq_health_snapshots ( organization_id, queue_kind, total_items, pending_items, replayed_items, oldest_pending_age_secs ) WITH filas AS ( SELECT 'scrape'::text AS kind, d.organization_id, d.replayed_at, d.failed_at FROM public.scrape_dead_letter d UNION ALL SELECT 'web', w.organization_id, w.replayed_at, w.failed_at FROM public.web_scrape_dead_letter w UNION ALL SELECT 'instagram', i.organization_id, NULL::timestamptz, i.first_seen_at FROM public.instagram_scrape_dead_letter i ), agregado AS …",
     "raises": [
      "Acesso negado: requer papel de administrador"
     ],
     "tables": [
+     "agregado",
      "dlq_health_snapshots",
+     "filas",
+     "instagram_scrape_dead_letter",
      "organizations",
-     "scrape_dead_letter"
+     "scrape_dead_letter",
+     "web_scrape_dead_letter"
     ]
    },
    "prune_dlq_health_snapshots": {
@@ -79507,12 +80080,12 @@
     "args": "_pending_critical integer DEFAULT 100, _consecutive integer DEFAULT 3, _cooldown_hours integer DEFAULT 6",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712200213_b4344f28-90cf-4c1a-bdb9-2b6fdf0bc489.sql",
+    "src": "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_org uuid; v_pc integer; v_cons integer; v_cd integer; v_enabled boolean; v_recent integer; v_pending bigint; v_last timestamptz; v_admin uuid; v_notified integer; v_alerts integer := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado: requer papel de administrador'; END IF; FOR v_org IN SELECT DISTINCT organization_id FROM public.dlq_health_snapshots WHERE captured_at >= now() - interval '24 hours' LOOP SELECT s.pending_critical, s.consecutive, s.cooldown_hours, s.enabled INTO v_pc, v_cons, v_cd, v_enabled FROM public.dlq_alert_settings s WHERE s.organization_id = v_org; v_pc := COALESCE(v_pc, _pending_critical); v_co …",
+    "body": "DECLARE v_org uuid; v_pc integer; v_cons integer; v_cd integer; v_enabled boolean; v_recent integer; v_pending bigint; v_last timestamptz; v_admin uuid; v_notified integer; v_alerts integer := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado'; END IF; FOR v_org IN SELECT DISTINCT organization_id FROM public.dlq_health_snapshots WHERE captured_at >= now() - interval '24 hours' LOOP SELECT s.pending_critical, s.consecutive, s.cooldown_hours, s.enabled INTO v_pc, v_cons, v_cd, v_enabled FROM public.dlq_alert_settings s WHERE s.organization_id = v_org; v_pc := COALESCE(v_pc, _pending_critical); v_cons := COALESCE(v_cons, _consecu …",
     "raises": [
-     "Acesso negado: requer papel de administrador"
+     "Acesso negado"
     ],
     "tables": [
      "dlq_alert_history",
@@ -80002,25 +80575,6 @@
      "Somente o worker do sistema pode adiar tarefas"
     ],
     "tables": [
-     "web_scrape_queue"
-    ]
-   },
-   "replay_web_dead_letter_batch": {
-    "args": "p_organization_id UUID DEFAULT NULL, p_dlq_ids UUID[] DEFAULT NULL, p_limit INTEGER DEFAULT 50, p_actor UUID DEFAULT NULL, p_reason TEXT DEFAULT 'manual_replay'",
-    "returns": "JSONB",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261126200000_dlq_replay_exige_admin.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_user UUID := COALESCE(p_actor, auth.uid()); v_dlq public.web_scrape_dead_letter; v_count INTEGER := 0; v_ids UUID[] := ARRAY[]::UUID[]; v_payload JSONB; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF; IF p_organization_id IS NOT NULL AND NOT public.has_org_role(p_organization_id, v_user, 'admin') THEN RAISE EXCEPTION 'Somente administradores da organização podem reprocessar a fila morta' USING ERRCODE = '42501'; END IF; FOR v_dlq IN SELECT d.* FROM public.web_scrape_dead_letter d WHERE d.replayed_at IS NULL AND (p_organization_id IS NULL OR d.organization_id = p_organization_id) AND (p_dlq_ids IS NULL OR d.id = ANY(p_dlq_ids)) AND public.has_org_role(d.organ …",
-    "raises": [
-     "Não autenticado",
-     "Somente administradores da organização podem reprocessar a fila morta"
-    ],
-    "tables": [
-     "SKIP",
-     "audit_logs",
-     "web_scrape_dead_letter",
      "web_scrape_queue"
     ]
    },
@@ -83182,11 +83736,6 @@
     "src": "supabase/migrations/20260712195625_958a9a6c-29bf-4cb9-9188-cb2258d8656c.sql"
    },
    {
-    "function": "evaluate_dlq_alerts",
-    "msg": "Acesso negado: requer papel de administrador",
-    "src": "supabase/migrations/20260712200213_b4344f28-90cf-4c1a-bdb9-2b6fdf0bc489.sql"
-   },
-   {
     "function": "validate_api_latency_alert_settings",
     "msg": "p95_critical_ms deve ser >= 1",
     "src": "supabase/migrations/20260712220855_4ed03020-3c5a-4753-b895-59fc25ee7447.sql"
@@ -83530,11 +84079,6 @@
     "function": "company_sector_distribution",
     "msg": "sem permissao na organizacao",
     "src": "supabase/migrations/20261124000000_h37_company_analytics.sql"
-   },
-   {
-    "function": "capture_dlq_health_snapshots",
-    "msg": "Acesso negado: requer papel de administrador",
-    "src": "supabase/migrations/20261124010000_cron_snapshot_org_guard.sql"
    },
    {
     "function": "capture_web_dlq_health_snapshots",
@@ -84020,6 +84564,16 @@
     "function": "prune_circuit_breaker_snapshots",
     "msg": "retencao invalida: % (minimo 1 dia)",
     "src": "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql"
+   },
+   {
+    "function": "capture_dlq_health_snapshots",
+    "msg": "Acesso negado: requer papel de administrador",
+    "src": "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql"
+   },
+   {
+    "function": "evaluate_dlq_alerts",
+    "msg": "Acesso negado",
+    "src": "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql"
    },
    {
     "function": "read_client_error_summary",
@@ -86629,8 +87183,8 @@
    "circuit_breaker_snapshots": {
     "rls": "enabled",
     "SELECT": [
-     "service_role: true",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: true",
+     "service_role: true"
     ],
     "INSERT": [
      "service_role: true"
@@ -87665,8 +88219,8 @@
    "qa_test_runs": {
     "rls": "enabled",
     "SELECT": [
-     "service_role: true",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: true",
+     "service_role: true"
     ],
     "INSERT": [
      "service_role: true"
@@ -87972,7 +88526,7 @@
    "sla_snapshots": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: true"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -88511,7 +89065,11 @@
    "supabase/migrations/20261204200000_ip_acesso_status.sql",
    "supabase/migrations/20261204203000_ip_por_usuario.sql",
    "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
+   "supabase/migrations/20261205150000_lixeira_e_views_seguranca.sql",
    "supabase/migrations/20261205153000_views_de_diagnostico_fora_do_alcance.sql",
+   "supabase/migrations/20261205160000_replay_web_dlq_assinatura_unica.sql",
+   "supabase/migrations/20261205162000_telemetria_leitura_restrita.sql",
+   "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql",
    "supabase/migrations/20261205170000_leitor_erros_cliente.sql",
    "supabase/migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql",
    "supabase/migrations/20261205180500_campaigns_transicao_status.sql",
@@ -88721,7 +89279,6 @@
    "replay_dead_letter",
    "replay_dead_letter_batch",
    "replay_instagram_dead_letter_batch",
-   "replay_web_dead_letter_batch",
    "request_account_deletion",
    "require_lost_reason_on_loss",
    "reset_circuit_breaker",
@@ -97282,6 +97839,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261205150000_lixeira_e_views_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205150000_lixeira_e_views_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "v_extensions_audit",
     "objkind": "table",
@@ -97295,6 +97868,22 @@
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261205153000_views_de_diagnostico_fora_do_alcance.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "replay_web_dead_letter_batch",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261205160000_replay_web_dlq_assinatura_unica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "replay_web_dead_letter_batch",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261205160000_replay_web_dlq_assinatura_unica.sql"
    },
    {
     "kind": "revoke",
@@ -100015,6 +100604,14 @@
     "msg": "RPC `r1` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/ai-context/cenarios.mjs"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `replay_web_dead_letter_batch` chamada mas não definida nas migrations/types",
+    "where": [
+     "e2e/dlq-web-smoke.spec.ts",
+     "supabase/functions/web-dlq-replay/index.ts"
     ]
    },
    {
@@ -130804,9 +131401,43 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261205150000_lixeira_e_views_seguranca.sql": {
+   "path": "supabase/migrations/20261205150000_lixeira_e_views_seguranca.sql",
+   "lines": 72,
+   "temporal": [
+    "(v_window + interval '1 hour');"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261205152000_gatilhos_duplicados.sql": {
+   "path": "supabase/migrations/20261205152000_gatilhos_duplicados.sql",
+   "lines": 80,
+   "side_effects": [
+    "notify_on_workflow_complete"
+   ]
+  },
   "supabase/migrations/20261205153000_views_de_diagnostico_fora_do_alcance.sql": {
    "path": "supabase/migrations/20261205153000_views_de_diagnostico_fora_do_alcance.sql",
    "lines": 28,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261205160000_replay_web_dlq_assinatura_unica.sql": {
+   "path": "supabase/migrations/20261205160000_replay_web_dlq_assinatura_unica.sql",
+   "lines": 26,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261205162000_telemetria_leitura_restrita.sql": {
+   "path": "supabase/migrations/20261205162000_telemetria_leitura_restrita.sql",
+   "lines": 129,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql": {
+   "path": "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql",
+   "lines": 198,
+   "temporal": [
+    "AND s.captured_at >= now() - interval '1 second'",
+    "WHERE captured_at >= now() - interval '24 hours'"
+   ],
    "uses_service_role": true
   },
   "supabase/migrations/20261205170000_leitor_erros_cliente.sql": {
@@ -130959,14 +131590,6 @@
    "path": "supabase/migrations/20261207170000_webhook_na_lixeira_nao_dispara.sql",
    "lines": 48
   },
-  "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql": {
-   "path": "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql",
-   "lines": 101,
-   "side_effects": [
-    "notify_on_enrichment",
-    "notify_on_workflow_complete"
-   ]
-  },
   "supabase/migrations/20261207190000_auditoria_nao_derruba_a_escrita.sql": {
    "path": "supabase/migrations/20261207190000_auditoria_nao_derruba_a_escrita.sql",
    "lines": 146
@@ -131021,10 +131644,24 @@
   }
  },
  "git": {
-  "sha": "6fc278c33271f196324953239f238dac01fba706",
+  "sha": "1d6c35723c863782c0efdf5769ada5b97027da04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "1d6c357",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(banco): gatilhos duplicados sem perder funcao unica + 4 migrations de seguranca do lote 2026-12-05 (#462)",
+    "files": [
+     "supabase/migrations/20261205150000_lixeira_e_views_seguranca.sql",
+     "supabase/migrations/20261205152000_gatilhos_duplicados.sql",
+     "supabase/migrations/20261205160000_replay_web_dlq_assinatura_unica.sql",
+     "supabase/migrations/20261205162000_telemetria_leitura_restrita.sql",
+     "supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql",
+     "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql"
+    ]
+   },
    {
     "sha": "6fc278c",
     "date": "2026-12-08",
@@ -131649,15 +132286,6 @@
      "src/pages/PrivacyPolicy.test.tsx",
      "src/pages/PrivacyPolicy.tsx"
     ]
-   },
-   {
-    "sha": "cd003fc",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(qa): auditoria dos descartes de 2026-12-04 com prova por conteudo (#429)",
-    "files": [
-     "docs/qa/AUDITORIA-BRANCHES-261202.md"
-    ]
    }
   ],
   "hot_files": [
@@ -131698,6 +132326,10 @@
     3
    ],
    [
+    "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql",
+    2
+   ],
+   [
     "supabase/functions/_shared/__tests__/guard-centralizado-aplicado.test.ts",
     2
    ],
@@ -131735,10 +132367,6 @@
    ],
    [
     "docs/pendencias/_backlog-verificado.md",
-    2
-   ],
-   [
-    "docs/runbooks/disaster-recovery.md",
     2
    ]
   ]

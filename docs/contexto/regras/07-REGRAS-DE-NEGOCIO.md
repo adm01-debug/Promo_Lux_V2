@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6fc278c332` · branch `main` · 2026-12-08 12:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d6c35723c` · branch `main` · 2026-12-08 12:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -192,6 +192,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lusha_credit_usage_log` | service_role_full_credit_usage | ALL | service_role | permissive | `true` | `true` |
 | `oracle_rate_limits` | org_members_view_rate_limits | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `oracle_rate_limits` | service_role_full_rate_limits | ALL | service_role | permissive | `true` | `true` |
+| `circuit_breaker_snapshots` | Snapshots visíveis a autenticados | SELECT | authenticated | permissive | `true` |  |
 | `circuit_breaker_snapshots` | Service role gerencia snapshots | ALL | service_role | permissive | `true` | `true` |
 | `circuit_breaker_alert_settings` | Admins leem settings | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `circuit_breaker_alert_settings` | Admins alteram settings | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
@@ -222,6 +223,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `instagram_scrape_queue` | org members delete ig queue | DELETE | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
 | `instagram_scrape_results` | org members read ig results | SELECT | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
 | `instagram_scrape_dead_letter` | org members read ig dlq | SELECT | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
+| `qa_test_runs` | qa_runs_read_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `qa_test_runs` | qa_runs_service_role_all | ALL | service_role | permissive | `true` | `true` |
 | `qa_reaper_runs` | authenticated can read reaper runs | SELECT | authenticated | permissive | `true` |  |
 | `qa_reaper_runs` | service_role manages reaper runs | ALL | service_role | permissive | `true` | `true` |
@@ -234,6 +236,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `sla_alert_settings` | sla_alert_settings_admin_insert | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
 | `sla_alert_settings` | sla_alert_settings_admin_update | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
 | `sla_alert_history` | sla_alert_history_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `sla_snapshots` | sla_snapshots_auth_select | SELECT | authenticated | permissive | `true` |  |
 | `cnpj_enrich_queue` | cnpj_queue_read_own | SELECT | authenticated | permissive | `requested_by = auth.uid()` |  |
 | `cnpj_enrich_queue` | cnpj_queue_insert_own | INSERT | authenticated | permissive |  | `requested_by = auth.uid()` |
 | `queue_sla_defaults` | queue_sla_defaults_select | SELECT | authenticated | permissive | `true` |  |
@@ -308,9 +311,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pii_redaction_rules` | pii_rules_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
 | `pii_redaction_rules` | pii_rules_write_admin | ALL | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `next_best_actions` | Members view next_best_actions | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| `next_best_actions` | Members upsert next_best_actions | INSERT | authenticated | permissive |  | `public.is_org_member(organization_id, auth.uid())` |
-| `next_best_actions` | Members update next_best_actions | UPDATE | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` | `public.is_org_member(organization_id, auth.uid())` |
-| `next_best_actions` | Admins delete next_best_actions | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
 | … +63 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
@@ -623,9 +623,26 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 
 | Trigger | Quando | Tabela | Executa | Condição |
 |---|---|---|---|---|
+| update_companies_updated_at | BEFORE UPDATE | `companies` | `update_updated_at_column` |  |
+| update_scrape_jobs_updated_at | BEFORE UPDATE | `scrape_jobs` | `update_updated_at_column` |  |
+| update_ipc_config_updated_at | BEFORE UPDATE | `ipc_config` | `update_updated_at_column` |  |
+| update_workflows_updated_at | BEFORE UPDATE | `workflows` | `update_updated_at_column` |  |
+| update_stakeholders_updated_at | BEFORE UPDATE | `stakeholders` | `update_updated_at_column` |  |
 | on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
+| update_profiles_updated_at | BEFORE UPDATE | `profiles` | `update_updated_at_column` |  |
+| trg_notify_enrichment | AFTER UPDATE | `companies` | `notify_on_enrichment` |  |
 | trg_notify_workflow_complete | AFTER UPDATE | `workflow_runs` | `notify_on_workflow_complete` |  |
 | trg_validate_ipc_score | BEFORE INSERT OR UPDATE | `companies` | `validate_ipc_score` |  |
+| trg_prevent_user_id_change_companies | BEFORE UPDATE | `companies` | `prevent_user_id_change` |  |
+| trg_prevent_user_id_change_stakeholders | BEFORE UPDATE | `stakeholders` | `prevent_user_id_change` |  |
+| trg_prevent_user_id_change_scrape_results | BEFORE UPDATE | `scrape_results` | `prevent_user_id_change` |  |
+| trg_prevent_user_id_change_scrape_jobs | BEFORE UPDATE | `scrape_jobs` | `prevent_user_id_change` |  |
+| trg_prevent_user_id_change_campaigns | BEFORE UPDATE | `campaigns` | `prevent_user_id_change` |  |
+| trg_prevent_user_id_change_workflows | BEFORE UPDATE | `workflows` | `prevent_user_id_change` |  |
+| trg_prevent_user_id_change_workflow_runs | BEFORE UPDATE | `workflow_runs` | `prevent_user_id_change` |  |
+| trg_prevent_user_id_change_intent_signals | BEFORE UPDATE | `intent_signals` | `prevent_user_id_change` |  |
+| trg_prevent_user_id_change_ipc_config | BEFORE UPDATE | `ipc_config` | `prevent_user_id_change` |  |
+| trg_prevent_user_id_change_notifications | BEFORE UPDATE | `notifications` | `prevent_user_id_change` |  |
 | trg_prevent_user_id_change_agent_chat | BEFORE UPDATE | `agent_chat_messages` | `prevent_user_id_change` |  |
 | prevent_user_id_change_companies | BEFORE UPDATE | `companies` | `prevent_user_id_change` |  |
 | prevent_user_id_change_campaigns | BEFORE UPDATE | `campaigns` | `prevent_user_id_change` |  |
@@ -636,6 +653,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | prevent_user_id_change_notifications | BEFORE UPDATE | `notifications` | `prevent_user_id_change` |  |
 | prevent_user_id_change_ipc_config | BEFORE UPDATE | `ipc_config` | `prevent_user_id_change` |  |
 | prevent_user_id_change_intent_signals | BEFORE UPDATE | `intent_signals` | `prevent_user_id_change` |  |
+| prevent_user_id_change_stakeholders | BEFORE UPDATE | `stakeholders` | `prevent_user_id_change` |  |
 | trg_companies_updated_at | BEFORE UPDATE | `companies` | `update_updated_at_column` |  |
 | trg_campaigns_updated_at | BEFORE UPDATE | `campaigns` | `update_updated_at_column` |  |
 | trg_workflows_updated_at | BEFORE UPDATE | `workflows` | `update_updated_at_column` |  |
@@ -643,7 +661,15 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_ipc_config_updated_at | BEFORE UPDATE | `ipc_config` | `update_updated_at_column` |  |
 | trg_profiles_updated_at | BEFORE UPDATE | `profiles` | `update_updated_at_column` |  |
 | trg_stakeholders_updated_at | BEFORE UPDATE | `stakeholders` | `update_updated_at_column` |  |
+| trg_companies_validate_ipc | BEFORE INSERT OR UPDATE | `companies` | `validate_ipc_score` |  |
+| trg_companies_prevent_uid_change | BEFORE UPDATE | `companies` | `prevent_user_id_change` |  |
+| trg_campaigns_prevent_uid_change | BEFORE UPDATE | `campaigns` | `prevent_user_id_change` |  |
+| trg_workflows_prevent_uid_change | BEFORE UPDATE | `workflows` | `prevent_user_id_change` |  |
+| trg_scrape_jobs_prevent_uid_change | BEFORE UPDATE | `scrape_jobs` | `prevent_user_id_change` |  |
+| trg_notifications_prevent_uid_change | BEFORE UPDATE | `notifications` | `prevent_user_id_change` |  |
+| trg_stakeholders_prevent_uid_change | BEFORE UPDATE | `stakeholders` | `prevent_user_id_change` |  |
 | trg_companies_enrichment_notify | AFTER UPDATE | `companies` | `notify_on_enrichment` |  |
+| trg_workflow_runs_notify | AFTER UPDATE | `workflow_runs` | `notify_on_workflow_complete` |  |
 | on_organization_created | AFTER INSERT | `organizations` | `handle_new_organization` |  |
 | update_organizations_updated_at | BEFORE UPDATE | `organizations` | `update_updated_at_column` |  |
 | audit_companies | AFTER INSERT OR UPDATE OR DELETE | `companies` | `log_audit_event` |  |
@@ -670,6 +696,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | increment_deals_version | BEFORE UPDATE | `deals` | `increment_version` |  |
 | update_feature_flags_updated_at | BEFORE UPDATE | `feature_flags` | `update_updated_at_column` |  |
 | tr_update_auth_rate_limits_updated_at | BEFORE UPDATE | `auth_rate_limits` | `update_updated_at_column` |  |
+| tr_companies_version | BEFORE UPDATE | `companies` | `increment_version` |  |
+| tr_deals_version | BEFORE UPDATE | `deals` | `increment_version` |  |
 | update_email_suppressions_updated_at | BEFORE UPDATE | `email_suppressions` | `update_updated_at_column` |  |
 | normalize_email_suppressions | BEFORE INSERT OR UPDATE | `email_suppressions` | `normalize_suppression_email` |  |
 | sync_suppression_on_recipient_status | AFTER UPDATE OF STATUS | `campaign_recipients` | `sync_suppression_from_recipient` |  |
@@ -713,6 +741,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_workflow_run_events_no_update | BEFORE UPDATE | `workflow_run_events` | `prevent_workflow_run_events_update` |  |
 | trg_lc_updated_at | BEFORE UPDATE | `lusha_contacts` | `update_updated_at_column` |  |
 | trg_lss_updated_at | BEFORE UPDATE | `lusha_search_sessions` | `update_updated_at_column` |  |
+| update_auth_rate_limits_updated_at | BEFORE UPDATE | `auth_rate_limits` | `update_updated_at_column` |  |
 | trg_audit_api_keys | AFTER INSERT OR UPDATE OR DELETE | `api_keys` | `log_audit_event_safe` |  |
 | trg_audit_role_permissions | AFTER INSERT OR UPDATE OR DELETE | `role_permissions` | `log_audit_event_safe` |  |
 | trg_audit_stakeholders | AFTER INSERT OR UPDATE OR DELETE | `stakeholders` | `log_audit_event_safe` |  |
@@ -722,6 +751,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_deals_set_closed_at | BEFORE UPDATE OF STAGE_ID | `deals` | `set_deal_closed_at` |  |
 | trg_deals_set_closed_at_insert | BEFORE INSERT | `deals` | `set_deal_closed_at_insert` |  |
 | trg_deals_a_valida_transicao_etapa | BEFORE UPDATE OF STAGE_ID | `deals` | `validate_deal_stage_transition` |  |
+| trg_deals_b_exige_motivo_perda | BEFORE UPDATE OF STAGE_ID | `deals` | `require_lost_reason_on_loss` |  |
 | trg_deals_b_exige_motivo_perda_insert | BEFORE INSERT | `deals` | `require_lost_reason_on_loss` |  |
 | trg_audit_user_roles | AFTER INSERT OR UPDATE OR DELETE | `user_roles` | `log_audit_event_safe` |  |
 | trg_audit_ip_allowlist | AFTER INSERT OR UPDATE OR DELETE | `ip_allowlist` | `log_audit_event_safe` |  |
@@ -784,7 +814,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `validate_dlq_alert_settings` | pending_critical deve ser >= 1 | `supabase/migrations/20260712195625_958a9a6c-29bf-4cb9-9188-cb2258d8656c.sql` |
 | `validate_dlq_alert_settings` | consecutive deve estar entre 1 e 24 | `supabase/migrations/20260712195625_958a9a6c-29bf-4cb9-9188-cb2258d8656c.sql` |
 | `validate_dlq_alert_settings` | cooldown_hours deve estar entre 1 e 168 | `supabase/migrations/20260712195625_958a9a6c-29bf-4cb9-9188-cb2258d8656c.sql` |
-| `evaluate_dlq_alerts` | Acesso negado: requer papel de administrador | `supabase/migrations/20260712200213_b4344f28-90cf-4c1a-bdb9-2b6fdf0bc489.sql` |
 | `validate_api_latency_alert_settings` | p95_critical_ms deve ser >= 1 | `supabase/migrations/20260712220855_4ed03020-3c5a-4753-b895-59fc25ee7447.sql` |
 | `validate_api_latency_alert_settings` | consecutive deve estar entre 1 e 24 | `supabase/migrations/20260712220855_4ed03020-3c5a-4753-b895-59fc25ee7447.sql` |
 | `validate_api_latency_alert_settings` | cooldown_hours deve estar entre 1 e 168 | `supabase/migrations/20260712220855_4ed03020-3c5a-4753-b895-59fc25ee7447.sql` |
@@ -854,7 +883,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `company_source_distribution` | sem permissao na organizacao | `supabase/migrations/20261124000000_h37_company_analytics.sql` |
 | `company_sector_distribution` | org_id obrigatorio | `supabase/migrations/20261124000000_h37_company_analytics.sql` |
 | `company_sector_distribution` | sem permissao na organizacao | `supabase/migrations/20261124000000_h37_company_analytics.sql` |
-| `capture_dlq_health_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20261124010000_cron_snapshot_org_guard.sql` |
 | `capture_web_dlq_health_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20261124010000_cron_snapshot_org_guard.sql` |
 | `get_warmup_slot` | campaign % nao pertence a organizacao % | `supabase/migrations/20261124020000_c13_warmup_throttling.sql` |
 | `prevent_workflow_run_events_update` | workflow_run_events e append-only: UPDATE nao permitido (run %) | `supabase/migrations/20261124030000_d18_durable_workflow_execution.sql` |
@@ -952,6 +980,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `prune_db_health_snapshots` | retencao invalida: % (minimo 1 dia) | `supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql` |
 | `prune_circuit_breaker_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql` |
 | `prune_circuit_breaker_snapshots` | retencao invalida: % (minimo 1 dia) | `supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql` |
+| `capture_dlq_health_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql` |
+| `evaluate_dlq_alerts` | Acesso negado | `supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql` |
 | `read_client_error_summary` | sem sessao | `supabase/migrations/20261205170000_leitor_erros_cliente.sql` |
 | `read_client_error_summary` | apenas admin da organizacao pode ler os erros do cliente | `supabase/migrations/20261205170000_leitor_erros_cliente.sql` |
 | `my_deletion_dsar_status` | sem sessao | `supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql` |
@@ -2251,6 +2281,9 @@ _nenhum item encontrado_
 | `where r.created > now() - interval '60 minutes'` | `supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql` |
 | `where response_created < now() - interval '7 days';` | `supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql` |
 | `where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'` | `supabase/migrations/20261203150000_archive_cron_http_correlacao_eficiente.sql` |
+| `(v_window + interval '1 hour');` | `supabase/migrations/20261205150000_lixeira_e_views_seguranca.sql` |
+| `AND s.captured_at >= now() - interval '1 second'` | `supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql` |
+| `WHERE captured_at >= now() - interval '24 hours'` | `supabase/migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql` |
 | `COALESCE(d.due_at, d.created_at + interval '30 days'),` | `supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql` |
 | `ceil(extract(epoch FROM (COALESCE(d.due_at, d.created_at + interval '30 days') - now())) / 86400)::integer,` | `supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql` |
 | `_subject_user_id, _legal_basis, _notes, now() + interval '30 days',` | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
@@ -3015,8 +3048,7 @@ _nenhum item encontrado_
 | `notify_on_workflow_complete` | `supabase/migrations/20261204180000_revoke_anon_gatilhos.sql` |
 | `notify_on_enrichment` | `supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql` |
 | `notify_on_workflow_complete` | `supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql` |
-| `notify_on_enrichment` | `supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql` |
-| `notify_on_workflow_complete` | `supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql` |
+| `notify_on_workflow_complete` | `supabase/migrations/20261205152000_gatilhos_duplicados.sql` |
 
 ## N. Regras citadas em comentários do código
 
