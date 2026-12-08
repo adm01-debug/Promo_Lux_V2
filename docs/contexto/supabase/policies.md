@@ -69,7 +69,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.circuit_breaker_alert_settings | Service role gerencia settings | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.circuit_breaker_snapshots | Service role gerencia snapshots | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.circuit_breaker_snapshots | circuit_breaker_snapshots_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.circuit_breaker_snapshots | circuit_breaker_snapshots_so_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), ('admin'::text)::app_role)` |  |
 | public.circuit_breakers | Circuit breakers are viewable by authenticated users | SELECT | PERMISSIVE | public | `(auth.role() = 'authenticated'::text)` |  |
 | public.client_error_reports | Servico interno apenas | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.cnpj_enrich_queue | cnpj_queue_insert_own | INSERT | PERMISSIVE | authenticated |  | `(requested_by = auth.uid())` |
@@ -255,25 +254,21 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.profiles | Users can update own profile | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = id)` |  |
 | public.profiles | Users can view own profile | SELECT | PERMISSIVE | authenticated | `(auth.uid() = id)` |  |
 | public.qa_reaper_runs | qa_reaper_runs_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.qa_reaper_runs | qa_reaper_runs_so_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), ('admin'::text)::app_role)` |  |
 | public.qa_reaper_runs | service_role manages reaper runs | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.qa_test_runs | qa_runs_service_role_all | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.qa_test_runs | qa_test_runs_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.qa_test_runs | qa_test_runs_so_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), ('admin'::text)::app_role)` |  |
 | public.queue_sla_defaults | queue_sla_defaults_so_admin_apaga | DELETE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.queue_sla_defaults | queue_sla_defaults_so_admin_edita | UPDATE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.queue_sla_defaults | queue_sla_defaults_so_admin_grava | INSERT | PERMISSIVE | authenticated |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.queue_sla_defaults | queue_sla_defaults_so_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.queue_sla_history | queue_sla_history_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.reaper_alert_history | reaper_alert_history_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.reaper_alert_history | reaper_alert_history_so_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), ('admin'::text)::app_role)` |  |
 | public.reaper_alert_history | service_role manages reaper history | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.reaper_alert_settings | admins read reaper settings | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.reaper_alert_settings | admins update reaper settings | UPDATE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.reaper_alert_settings | service_role manages reaper settings | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.retry_policy_advisories | Advisories select scoped | SELECT | PERMISSIVE | authenticated | `(((organization_id IS NULL) AND has_role(auth.uid(), 'admin'::app_role)) OR ((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |  |
 | public.robots_cache | robots_cache_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.robots_cache | robots_cache_so_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), ('admin'::text)::app_role)` |  |
 | public.role_permissions | Admins delete role_permissions | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.role_permissions | Admins insert role_permissions | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.role_permissions | Admins update role_permissions | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
@@ -310,7 +305,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.scrape_results | Service can manage scrape_results | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.scrape_results | Users can delete own scrape_results | DELETE | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.scrape_worker_state | scrape_worker_state_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.scrape_worker_state | scrape_worker_state_so_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), ('admin'::text)::app_role)` |  |
 | public.sla_alert_history | sla_alert_history_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.sla_alert_settings | sla_alert_settings_admin_delete | DELETE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.sla_alert_settings | sla_alert_settings_admin_insert | INSERT | PERMISSIVE | authenticated |  | `has_role(auth.uid(), 'admin'::app_role)` |
@@ -318,7 +312,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.sla_alert_settings | sla_alert_settings_admin_update | UPDATE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.sla_autotune_runs | sla_autotune_runs_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.sla_snapshots | sla_snapshots_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.sla_snapshots | sla_snapshots_so_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), ('admin'::text)::app_role)` |  |
 | public.stakeholders | Admins delete stakeholders | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.stakeholders | Members view stakeholders | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |  |
 | public.stakeholders | SDR+ insert stakeholders | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
@@ -327,9 +320,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_roles | Service role can manage user roles | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.user_roles | Users can view their own roles | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.vault_cookie_alert_history | vault_cookie_alert_history_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.vault_cookie_alert_history | vault_cookie_alert_history_so_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), ('admin'::text)::app_role)` |  |
 | public.vault_cookie_snapshots | vault_cookie_snapshots_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.vault_cookie_snapshots | vault_cookie_snapshots_so_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), ('admin'::text)::app_role)` |  |
 | public.warmup_profiles | Admins delete warmup_profiles | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.warmup_profiles | Admins insert warmup_profiles | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.warmup_profiles | Admins update warmup_profiles | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |

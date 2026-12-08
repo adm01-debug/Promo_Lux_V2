@@ -33,7 +33,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.changelog_entries](tables/public/changelog_entries.md) | table | sim | 2 | 8 | não |  |
 | [public.circuit_breaker_alert_history](tables/public/circuit_breaker_alert_history.md) | table | sim | 2 | 7 | não |  |
 | [public.circuit_breaker_alert_settings](tables/public/circuit_breaker_alert_settings.md) | table | sim | 2 | 7 | não |  |
-| [public.circuit_breaker_snapshots](tables/public/circuit_breaker_snapshots.md) | table | sim | 3 | 8 | não |  |
+| [public.circuit_breaker_snapshots](tables/public/circuit_breaker_snapshots.md) | table | sim | 2 | 8 | não |  |
 | [public.circuit_breakers](tables/public/circuit_breakers.md) | table | sim | 1 | 8 | não |  |
 | [public.client_error_reports](tables/public/client_error_reports.md) | table | sim | 1 | 12 | não | Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role. |
 | [public.cnpj_enrich_cache](tables/public/cnpj_enrich_cache.md) | table | sim | 0 | 7 | não |  |
@@ -105,14 +105,14 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.places_api_usage](tables/public/places_api_usage.md) | table | sim | 1 | 10 | não |  |
 | [public.profiles](tables/public/profiles.md) | table | sim | 4 | 8 | não |  |
 | [public.qa_ingest_tokens](tables/public/qa_ingest_tokens.md) | table | sim | 0 | 7 | não | Tokens de ingestao do pipeline de QA (somente hash SHA-256). Sem policies de RLS: acesso exclusivo da edge function qa-ingest-run via service_role. |
-| [public.qa_reaper_runs](tables/public/qa_reaper_runs.md) | table | sim | 3 | 14 | não |  |
-| [public.qa_test_runs](tables/public/qa_test_runs.md) | table | sim | 3 | 15 | não |  |
+| [public.qa_reaper_runs](tables/public/qa_reaper_runs.md) | table | sim | 2 | 14 | não |  |
+| [public.qa_test_runs](tables/public/qa_test_runs.md) | table | sim | 2 | 15 | não |  |
 | [public.queue_sla_defaults](tables/public/queue_sla_defaults.md) | table | sim | 4 | 7 | não |  |
 | [public.queue_sla_history](tables/public/queue_sla_history.md) | table | sim | 1 | 7 | não |  |
-| [public.reaper_alert_history](tables/public/reaper_alert_history.md) | table | sim | 3 | 10 | não |  |
+| [public.reaper_alert_history](tables/public/reaper_alert_history.md) | table | sim | 2 | 10 | não |  |
 | [public.reaper_alert_settings](tables/public/reaper_alert_settings.md) | table | sim | 3 | 9 | não |  |
 | [public.retry_policy_advisories](tables/public/retry_policy_advisories.md) | table | sim | 1 | 20 | não |  |
-| [public.robots_cache](tables/public/robots_cache.md) | table | sim | 2 | 5 | não |  |
+| [public.robots_cache](tables/public/robots_cache.md) | table | sim | 1 | 5 | não |  |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 5 | 11 | não |  |
 | [public.sales_goals](tables/public/sales_goals.md) | table | sim | 4 | 11 | não | Metas e cotas por membro (GAPS-ENTERPRISE:147). |
 | [public.satisfaction_responses](tables/public/satisfaction_responses.md) | table | sim | 3 | 12 | não |  |
@@ -123,15 +123,15 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.scrape_jobs](tables/public/scrape_jobs.md) | table | sim | 5 | 18 | sim |  |
 | [public.scrape_queue](tables/public/scrape_queue.md) | table | sim | 1 | 20 | sim |  |
 | [public.scrape_results](tables/public/scrape_results.md) | table | sim | 6 | 8 | não |  |
-| [public.scrape_worker_state](tables/public/scrape_worker_state.md) | table | sim | 2 | 6 | não |  |
+| [public.scrape_worker_state](tables/public/scrape_worker_state.md) | table | sim | 1 | 6 | não |  |
 | [public.sla_alert_history](tables/public/sla_alert_history.md) | table | sim | 1 | 9 | não |  |
 | [public.sla_alert_settings](tables/public/sla_alert_settings.md) | table | sim | 4 | 8 | não |  |
 | [public.sla_autotune_runs](tables/public/sla_autotune_runs.md) | table | sim | 1 | 7 | não |  |
-| [public.sla_snapshots](tables/public/sla_snapshots.md) | table | sim | 2 | 13 | não |  |
+| [public.sla_snapshots](tables/public/sla_snapshots.md) | table | sim | 1 | 13 | não |  |
 | [public.stakeholders](tables/public/stakeholders.md) | table | sim | 5 | 21 | não |  |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 3 | não |  |
-| [public.vault_cookie_alert_history](tables/public/vault_cookie_alert_history.md) | table | sim | 2 | 6 | não |  |
-| [public.vault_cookie_snapshots](tables/public/vault_cookie_snapshots.md) | table | sim | 2 | 9 | não |  |
+| [public.vault_cookie_alert_history](tables/public/vault_cookie_alert_history.md) | table | sim | 1 | 6 | não |  |
+| [public.vault_cookie_snapshots](tables/public/vault_cookie_snapshots.md) | table | sim | 1 | 9 | não |  |
 | [public.warmup_profiles](tables/public/warmup_profiles.md) | table | sim | 5 | 12 | não |  |
 | [public.web_scrape_dead_letter](tables/public/web_scrape_dead_letter.md) | table | sim | 1 | 13 | não |  |
 | [public.web_scrape_queue](tables/public/web_scrape_queue.md) | table | sim | 1 | 23 | não |  |

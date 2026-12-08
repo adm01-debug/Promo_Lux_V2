@@ -359,7 +359,12 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261204200000 | [ip_acesso_status](migrations/20261204200000_ip_acesso_status.sql) | 4 |
 | 20261204203000 | [ip_por_usuario](migrations/20261204203000_ip_por_usuario.sql) | 7 |
 | 20261204220000 | [anon_apenas_rpcs_publicas](migrations/20261204220000_anon_apenas_rpcs_publicas.sql) | 0 |
+| 20261205150000 | [lixeira_e_views_seguranca](migrations/20261205150000_lixeira_e_views_seguranca.sql) | 0 |
+| 20261205152000 | [gatilhos_duplicados](migrations/20261205152000_gatilhos_duplicados.sql) | 0 |
 | 20261205153000 | [views_de_diagnostico_fora_do_alcance](migrations/20261205153000_views_de_diagnostico_fora_do_alcance.sql) | 2 |
+| 20261205160000 | [replay_web_dlq_assinatura_unica](migrations/20261205160000_replay_web_dlq_assinatura_unica.sql) | 0 |
+| 20261205162000 | [telemetria_leitura_restrita](migrations/20261205162000_telemetria_leitura_restrita.sql) | 0 |
+| 20261205164000 | [dlq_monitoramento_sem_ponto_cego](migrations/20261205164000_dlq_monitoramento_sem_ponto_cego.sql) | 0 |
 | 20261205170000 | [leitor_erros_cliente](migrations/20261205170000_leitor_erros_cliente.sql) | 5 |
 | 20261205171000 | [titular_ve_andamento_dsar](migrations/20261205171000_titular_ve_andamento_dsar.sql) | 5 |
 | 20261205180000 | [webhook_eventos_de_scrape_e_workflow](migrations/20261205180000_webhook_eventos_de_scrape_e_workflow.sql) | 11 |
@@ -387,7 +392,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207140000 | [leitura_de_saude_do_sistema](migrations/20261207140000_leitura_de_saude_do_sistema.sql) | 0 |
 | 20261207160000 | [chave_excluida_nao_autentica](migrations/20261207160000_chave_excluida_nao_autentica.sql) | 0 |
 | 20261207170000 | [webhook_na_lixeira_nao_dispara](migrations/20261207170000_webhook_na_lixeira_nao_dispara.sql) | 0 |
-| 20261207180000 | [gatilhos_duplicados_e_telemetria_restrita](migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql) | 0 |
 | 20261207190000 | [auditoria_nao_derruba_a_escrita](migrations/20261207190000_auditoria_nao_derruba_a_escrita.sql) | 0 |
 | 20261207200000 | [estagio_do_card_do_bitrix](migrations/20261207200000_estagio_do_card_do_bitrix.sql) | 0 |
 | 20261207213000 | [agenda_das_automacoes](migrations/20261207213000_agenda_das_automacoes.sql) | 0 |

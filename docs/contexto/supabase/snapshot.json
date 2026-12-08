@@ -35666,7 +35666,7 @@
         ],
         "definition": null,
         "definition_sha": "d5451b749a42d5aa",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -37205,7 +37205,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 52,
+          "code_total_files": 53,
           "cron": [],
           "db": [
             "public.admin_mfa_policy",
@@ -38875,7 +38875,7 @@
         ],
         "definition": null,
         "definition_sha": "5616aa668fe6b904",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -39293,13 +39293,9 @@
             {
               "file": "supabase/migrations/20260721230244_719383a4-5877-4561-a2f0-368eb1ce49be.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [
@@ -40185,7 +40181,7 @@
         ],
         "definition": null,
         "definition_sha": "c4ad7973db190663",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -40851,7 +40847,7 @@
         ],
         "definition": null,
         "definition_sha": "608ce371fd7e3804",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -42535,7 +42531,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 48,
+          "code_total_files": 49,
           "cron": [],
           "db": [],
           "triggers": [
@@ -42656,9 +42652,13 @@
             {
               "file": "supabase/migrations/20260721164832_429da0f9-d40e-4b2e-868f-e93baeea477a.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261205152000_gatilhos_duplicados.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -44264,6 +44264,13 @@
         {
           "arguments": "",
           "function_name": "evaluate_partition_policies",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "evaluate_partition_policies",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -45104,6 +45111,13 @@
         {
           "arguments": "_table_name text",
           "function_name": "pg_columns_for_insert",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_table_name text",
+          "function_name": "pg_columns_for_insert",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -45412,6 +45426,13 @@
         {
           "arguments": "_replayed_retention_days integer, _stale_retention_days integer",
           "function_name": "purge_dead_letter",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_replayed_retention_days integer, _stale_retention_days integer",
+          "function_name": "purge_dead_letter",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -45567,6 +45588,13 @@
           "arguments": "_org_id uuid",
           "function_name": "refresh_next_best_actions",
           "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid",
+          "function_name": "refresh_org_scores",
+          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -57699,12 +57727,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.circuit_breaker_snapshots.circuit_breaker_snapshots_so_admin_le",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.circuit_breakers.Circuit breakers are viewable by authenticated users",
         "severity": "BAIXA"
       },
@@ -58659,19 +58681,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.qa_reaper_runs.qa_reaper_runs_so_admin_le",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.qa_test_runs.qa_test_runs_admin_select",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.qa_test_runs.qa_test_runs_so_admin_le",
         "severity": "BAIXA"
       },
       {
@@ -58713,12 +58723,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.reaper_alert_history.reaper_alert_history_so_admin_le",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.reaper_alert_settings.admins read reaper settings",
         "severity": "BAIXA"
       },
@@ -58738,12 +58742,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.robots_cache.robots_cache_admin_select",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.robots_cache.robots_cache_so_admin_le",
         "severity": "BAIXA"
       },
       {
@@ -58935,12 +58933,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.scrape_worker_state.scrape_worker_state_so_admin_le",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.sla_alert_history.sla_alert_history_admin_select",
         "severity": "BAIXA"
       },
@@ -58983,12 +58975,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.sla_snapshots.sla_snapshots_so_admin_le",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.stakeholders.Admins delete stakeholders",
         "severity": "BAIXA"
       },
@@ -59025,19 +59011,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.vault_cookie_alert_history.vault_cookie_alert_history_so_admin_le",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.vault_cookie_snapshots.vault_cookie_snapshots_admin_select",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.vault_cookie_snapshots.vault_cookie_snapshots_so_admin_le",
         "severity": "BAIXA"
       },
       {
@@ -61151,10 +61125,35 @@
         "version": "20261204220000"
       },
       {
+        "name": "lixeira_e_views_seguranca",
+        "statements": [],
+        "version": "20261205150000"
+      },
+      {
+        "name": "gatilhos_duplicados",
+        "statements": [],
+        "version": "20261205152000"
+      },
+      {
         "name": "views_de_diagnostico_fora_do_alcance",
         "statements": 2,
         "statements_sha": "b91a95725e20c8ec",
         "version": "20261205153000"
+      },
+      {
+        "name": "replay_web_dlq_assinatura_unica",
+        "statements": [],
+        "version": "20261205160000"
+      },
+      {
+        "name": "telemetria_leitura_restrita",
+        "statements": [],
+        "version": "20261205162000"
+      },
+      {
+        "name": "dlq_monitoramento_sem_ponto_cego",
+        "statements": [],
+        "version": "20261205164000"
       },
       {
         "name": "leitor_erros_cliente",
@@ -61309,11 +61308,6 @@
         "name": "webhook_na_lixeira_nao_dispara",
         "statements": null,
         "version": "20261207170000"
-      },
-      {
-        "name": "gatilhos_duplicados_e_telemetria_restrita",
-        "statements": null,
-        "version": "20261207180000"
       },
       {
         "name": "auditoria_nao_derruba_a_escrita",
@@ -62133,18 +62127,6 @@
         "schema": "public",
         "table": "circuit_breaker_snapshots",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "circuit_breaker_snapshots_so_admin_le",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "circuit_breaker_snapshots",
-        "using": "has_role(auth.uid(), ('admin'::text)::app_role)",
         "with_check": null
       },
       {
@@ -64368,18 +64350,6 @@
         "with_check": null
       },
       {
-        "cmd": "SELECT",
-        "name": "qa_reaper_runs_so_admin_le",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "qa_reaper_runs",
-        "using": "has_role(auth.uid(), ('admin'::text)::app_role)",
-        "with_check": null
-      },
-      {
         "cmd": "ALL",
         "name": "service_role manages reaper runs",
         "permissive": "PERMISSIVE",
@@ -64413,18 +64383,6 @@
         "schema": "public",
         "table": "qa_test_runs",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "qa_test_runs_so_admin_le",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "qa_test_runs",
-        "using": "has_role(auth.uid(), ('admin'::text)::app_role)",
         "with_check": null
       },
       {
@@ -64500,18 +64458,6 @@
         "with_check": null
       },
       {
-        "cmd": "SELECT",
-        "name": "reaper_alert_history_so_admin_le",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "reaper_alert_history",
-        "using": "has_role(auth.uid(), ('admin'::text)::app_role)",
-        "with_check": null
-      },
-      {
         "cmd": "ALL",
         "name": "service_role manages reaper history",
         "permissive": "PERMISSIVE",
@@ -64581,18 +64527,6 @@
         "schema": "public",
         "table": "robots_cache",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "robots_cache_so_admin_le",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "robots_cache",
-        "using": "has_role(auth.uid(), ('admin'::text)::app_role)",
         "with_check": null
       },
       {
@@ -65029,18 +64963,6 @@
       },
       {
         "cmd": "SELECT",
-        "name": "scrape_worker_state_so_admin_le",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "scrape_worker_state",
-        "using": "has_role(auth.uid(), ('admin'::text)::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
         "name": "sla_alert_history_admin_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -65121,18 +65043,6 @@
         "schema": "public",
         "table": "sla_snapshots",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "sla_snapshots_so_admin_le",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sla_snapshots",
-        "using": "has_role(auth.uid(), ('admin'::text)::app_role)",
         "with_check": null
       },
       {
@@ -65233,18 +65143,6 @@
       },
       {
         "cmd": "SELECT",
-        "name": "vault_cookie_alert_history_so_admin_le",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "vault_cookie_alert_history",
-        "using": "has_role(auth.uid(), ('admin'::text)::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
         "name": "vault_cookie_snapshots_admin_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -65253,18 +65151,6 @@
         "schema": "public",
         "table": "vault_cookie_snapshots",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "vault_cookie_snapshots_so_admin_le",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "vault_cookie_snapshots",
-        "using": "has_role(auth.uid(), ('admin'::text)::app_role)",
         "with_check": null
       },
       {

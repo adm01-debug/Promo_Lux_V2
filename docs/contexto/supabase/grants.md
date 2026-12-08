@@ -695,6 +695,7 @@ _nenhum_
 | public.evaluate_circuit_breaker_alerts() | service_role | EXECUTE |
 | public.evaluate_dlq_alerts(_pending_critical integer, _consecutive integer, _cooldown_hours integer) | service_role | EXECUTE |
 | public.evaluate_org_violation_alerts() | service_role | EXECUTE |
+| public.evaluate_partition_policies() | authenticated | EXECUTE |
 | public.evaluate_partition_policies() | service_role | EXECUTE |
 | public.evaluate_vault_cookie_alerts() | service_role | EXECUTE |
 | public.export_audit_logs(_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid, _after_created_at timestamp with time zone, _after_id uuid, _limit integer) | authenticated | EXECUTE |
@@ -815,6 +816,7 @@ _nenhum_
 | public.org_credit_budget_status(_org_id uuid, _provider text) | service_role | EXECUTE |
 | public.pg_catalog_rls_tables() | authenticated | EXECUTE |
 | public.pg_catalog_rls_tables() | service_role | EXECUTE |
+| public.pg_columns_for_insert(_table_name text) | authenticated | EXECUTE |
 | public.pg_columns_for_insert(_table_name text) | service_role | EXECUTE |
 | public.pg_net_health(_window_hours integer) | authenticated | EXECUTE |
 | public.pg_net_health(_window_hours integer) | service_role | EXECUTE |
@@ -859,6 +861,7 @@ _nenhum_
 | public.public_api_events(_key_hash text, _limit integer, _after uuid, _table_name text, _action text) | service_role | EXECUTE |
 | public.public_api_list(_key_hash text, _table_name text, _limit integer, _offset integer, _name text, _sector text) | service_role | EXECUTE |
 | public.public_api_me(_key_hash text) | service_role | EXECUTE |
+| public.purge_dead_letter(_replayed_retention_days integer, _stale_retention_days integer) | authenticated | EXECUTE |
 | public.purge_dead_letter(_replayed_retention_days integer, _stale_retention_days integer) | service_role | EXECUTE |
 | public.purge_soft_deleted() | service_role | EXECUTE |
 | public.read_audit_logs_safe(_org_id uuid, _limit integer, _offset integer, _action text, _tables text[], _from timestamp with time zone, _to timestamp with time zone) | authenticated | EXECUTE |
@@ -882,6 +885,7 @@ _nenhum_
 | public.refresh_lead_score(_stakeholder_id uuid) | service_role | EXECUTE |
 | public.refresh_next_best_actions(_org_id uuid) | authenticated | EXECUTE |
 | public.refresh_next_best_actions(_org_id uuid) | service_role | EXECUTE |
+| public.refresh_org_scores(_org_id uuid) | authenticated | EXECUTE |
 | public.refresh_org_scores(_org_id uuid) | service_role | EXECUTE |
 | public.registrar_reuniao_campanha(p_company_id uuid, p_deal_id uuid) | service_role | EXECUTE |
 | public.replay_dead_letter(_dlq_id uuid) | authenticated | EXECUTE |
