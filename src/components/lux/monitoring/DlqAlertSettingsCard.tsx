@@ -353,7 +353,7 @@ export function DlqAlertSettingsCard() {
                           <XAxis dataKey="day" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} minTickGap={12} />
                           <Tooltip
                             cursor={{ fill: "hsl(var(--muted) / 0.3)" }}
-                            formatter={(value: number) => [`${value} disparo(s)`, "Frequência"]}
+                            formatter={(value) => [`${value} disparo(s)`, "Frequência"]}
                             contentStyle={{
                               background: "hsl(var(--card))",
                               border: "1px solid hsl(var(--border))",

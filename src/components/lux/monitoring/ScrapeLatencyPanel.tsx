@@ -89,8 +89,8 @@ export const ScrapeLatencyPanel = () => {
                     />
                     <YAxis className="text-[10px]" />
                     <Tooltip
-                      labelFormatter={(v) => new Date(v).toLocaleString("pt-BR")}
-                      formatter={(val: number, name: string) => [`${val}ms`, name]}
+                      labelFormatter={(v) => new Date(String(v)).toLocaleString("pt-BR")}
+                      formatter={(val, name) => [`${val}ms`, String(name)]}
                     />
                     <Line type="monotone" dataKey="p50_ms" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} name="p50" />
                     <Line type="monotone" dataKey="p95_ms" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} name="p95" />
