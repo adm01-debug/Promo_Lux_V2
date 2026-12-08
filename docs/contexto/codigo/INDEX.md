@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a3eeca8a369f34a6e219bba16926fdc6e92ec536` (2026-12-08T12:52:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a5a416f05b0e625f6e4d4609c0b8fcceb99f7df5` (2026-12-08T13:27:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1539 |
 | arquivos_codigo | 916 |
-| linhas_codigo | 155884 |
+| linhas_codigo | 155893 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -281,26 +281,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9687 nós · 20960 arestas · 899 comunidades · grafo do commit `a3eeca8a`
+- 9687 nós · 20960 arestas · 899 comunidades · grafo do commit `a5a416f0`
 - comunidades maiores: button.tsx (212), lucide-react (209), react (144), cn (114), framer-motion (96), ref_node_fs (93), CompaniesView.tsx (82), vitest (81), JobDetailsSheet.tsx (79), LushaIntelligenceView.tsx (79), gerar.mjs (79), gmaps-proxy/index.ts (77)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (80)
-- package.json (28)
+- package.json (29)
 - package-lock.json (26)
 - src/integrations/supabase/types.ts (18)
 - supabase/config.toml (18)
 - scripts/automation.config.json (17)
 - docs/GAPS-ENTERPRISE.md (15)
 - src/integrations/supabase/withOrg.ts (14)
+- supabase/functions/gmaps-proxy/index.ts (14)
 - supabase/functions/public-api/index.ts (14)
 - .github/workflows/ci.yml (13)
 - src/pages/Monitoring.tsx (13)
-- supabase/functions/gmaps-proxy/index.ts (13)
+- supabase/functions/campaign-dispatch/index.ts (13)
 - .github/workflows/db-migrations.yml (12)
-- supabase/functions/campaign-dispatch/index.ts (12)
 - supabase/functions/workflow-engine/index.ts (12)
 
 ## Workflows
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-08 `a5a416f` chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)
 - 2026-12-08 `a3eeca8` chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)
 - 2026-12-08 `8fe7e3d` chore(deps): 27 patches de producao (radix, hookform, react-query) (#475)
 - 2026-12-08 `97dd24d` chore(deps): vite 8.4.2, patches e remocao do react-day-picker orfao (#473)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `fc862ec` fix(technographics): impede SSRF ao buscar o site da empresa (#452)
 - 2026-12-05 `46d29a1` fix(mapa): escapa popup contra XSS e bloqueia javascript: em website (#451)
 - 2026-12-05 `a725494` fix(admin): fecha vazamento entre organizacoes e le colunas inexistentes (#450)
-- 2026-12-05 `e954be8` fix(contexto): seção grants deixa de estourar statement_timeout no gerador (#449)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

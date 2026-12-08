@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a3eeca8a369f34a6e219bba16926fdc6e92ec536",
+  "commit": "a5a416f05b0e625f6e4d4609c0b8fcceb99f7df5",
   "branch": "main",
-  "data_commit": "2026-12-08T12:52:52-03:00",
+  "data_commit": "2026-12-08T13:27:12-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a5a416f",
+    "data": "2026-12-08",
+    "assunto": "chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)"
+   },
    {
     "sha": "a3eeca8",
     "data": "2026-12-08",
@@ -126,18 +131,13 @@
     "sha": "c452013",
     "data": "2026-12-04",
     "assunto": "docs: marca os retratos de ago/nov como historicos com a medicao de hoje (#440)"
-   },
-   {
-    "sha": "d5af6d4",
-    "data": "2026-12-04",
-    "assunto": "fix: devolve EXECUTE as RPCs publicas e alinha replay com producao (#439)"
    }
   ],
-  "arquivos_mudados_7d": 558,
+  "arquivos_mudados_7d": 562,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 600
+    "mudancas": 601
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "package-lock.json",
@@ -180,11 +180,11 @@
     "mudancas": 18
    },
    {
-    "pasta": "scripts/automation.config.json",
-    "mudancas": 17
+    "pasta": "supabase/functions/gmaps-proxy",
+    "mudancas": 18
    },
    {
-    "pasta": "supabase/functions/gmaps-proxy",
+    "pasta": "scripts/automation.config.json",
     "mudancas": 17
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "package-lock.json",
@@ -230,6 +230,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "mudancas": 14
+   },
+   {
     "arquivo": "supabase/functions/public-api/index.ts",
     "mudancas": 14
    },
@@ -242,15 +246,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 12
    },
    {
@@ -301,18 +301,18 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 287
+    "commits": 288
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 13
+    "commits": 12
    }
   ]
  },
  "contagens": {
   "arquivos_total": 1539,
   "arquivos_codigo": 916,
-  "linhas_codigo": 155884,
+  "linhas_codigo": 155893,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -408,7 +408,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 31
+   "linhas": 40
   },
   "playwright-fixture.ts": {
    "arquivos": 1,

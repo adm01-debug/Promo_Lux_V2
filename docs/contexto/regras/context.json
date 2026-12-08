@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a3eeca8a369f34a6e219bba16926fdc6e92ec536",
+  "sha": "a5a416f05b0e625f6e4d4609c0b8fcceb99f7df5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-08 15:56 UTC",
+  "generated_at": "2026-12-08 16:52 UTC",
   "files_total": 1561,
   "code_files": 1331,
-  "code_lines": 191233
+  "code_lines": 191242
  },
  "version": "1.3.2",
- "facts_hash": "e4b1fdb4e4bce8fd",
+ "facts_hash": "871adbe2228aad2a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41197,7 +41197,7 @@
   {
    "module": "(raiz)",
    "files": 7,
-   "lines": 361,
+   "lines": 370,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -100758,7 +100758,7 @@
   },
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 31,
+   "lines": 40,
    "exports": [
     "default tseslint"
    ]
@@ -131640,10 +131640,32 @@
   }
  },
  "git": {
-  "sha": "a3eeca8a369f34a6e219bba16926fdc6e92ec536",
+  "sha": "a5a416f05b0e625f6e4d4609c0b8fcceb99f7df5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a5a416f",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)",
+    "files": [
+     "eslint.config.js",
+     "package-lock.json",
+     "package.json",
+     "scripts/ci/eslint-baseline.json",
+     "src/components/lux/onboarding/tour-position.ts",
+     "supabase/functions/admin-list-companies/index.ts",
+     "supabase/functions/campaign-dispatch/index.ts",
+     "supabase/functions/email-poll-replies/index.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/lusha-decision-makers/index.ts",
+     "supabase/functions/oracle-enrich-contact/index.ts",
+     "supabase/functions/rls-tests/index.test.ts",
+     "supabase/functions/send-scheduled-reports/index.ts",
+     "supabase/functions/web-scrape-extract/index.ts"
+    ]
+   },
    {
     "sha": "a3eeca8",
     "date": "2026-12-08",
@@ -132260,31 +132282,16 @@
      "scripts/check-function-grants.sh",
      "scripts/sql/service-role-missing-baseline.txt"
     ]
-   },
-   {
-    "sha": "3615cdc",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(banco): revoga EXECUTE de anon das funcoes de gatilho e fecha o default privilege (#434)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/check-anon-grants-view.sh",
-     "scripts/check-security-definer.sh",
-     "scripts/sql/anon-execute-baseline.txt",
-     "scripts/sql/security-definer-allowlist.txt",
-     "scripts/sql/service-role-missing-baseline.txt",
-     "supabase/migrations/20261204180000_revoke_anon_gatilhos.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    5
+    6
    ],
    [
     "package.json",
-    5
+    6
    ],
    [
     "docs/estado/04-integracoes.md",
@@ -132299,6 +132306,14 @@
     4
    ],
    [
+    "supabase/functions/admin-list-companies/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/email-poll-replies/index.ts",
+    3
+   ],
+   [
     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     3
    ],
@@ -132311,8 +132326,24 @@
     3
    ],
    [
-    "scripts/sql/service-role-missing-baseline.txt",
-    3
+    "supabase/functions/campaign-dispatch/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/gmaps-proxy/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/lusha-decision-makers/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/send-scheduled-reports/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/web-scrape-extract/index.ts",
+    2
    ],
    [
     "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql",
@@ -132332,30 +132363,6 @@
    ],
    [
     "docs/GAPS-ENTERPRISE.md",
-    2
-   ],
-   [
-    "docs/auditoria-planejado/02-gaps-enterprise.md",
-    2
-   ],
-   [
-    "docs/auditoria-planejado/06-backend-banco.md",
-    2
-   ],
-   [
-    "docs/estado/03-dados-e-runtime.md",
-    2
-   ],
-   [
-    "docs/pendencias/_backlog-verificado.md",
-    2
-   ],
-   [
-    "docs/runbooks/disaster-recovery.md",
-    2
-   ],
-   [
-    "docs/runbooks/migrations.md",
     2
    ]
   ]
