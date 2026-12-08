@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
@@ -46,16 +47,6 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
   const qc = useQueryClient();
   const orgId = getActiveOrgId();
 
-  // Estado inicial síncrono: evita flash de ordem padrão no primeiro paint.
-  const [order, setOrder] = useState<T[]>(() => {
-    const local = readLocal();
-    if (!local) return defaultOrder;
-    const ids = local.map((w) => w.id).filter((id): id is T => (defaultOrder as string[]).includes(id));
-    // preserva widgets novos que ainda não estavam no layout salvo
-    const missing = defaultOrder.filter((d) => !ids.includes(d));
-    return [...ids, ...missing];
-  });
-
   const query = useQuery({
     queryKey: ["dashboard_layout", user?.id, orgId, DASHBOARD_KEY],
     enabled: !!user,
@@ -73,17 +64,33 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
     },
   });
 
-  // Reconcilia banco -> tela assim que a query responde.
+  function reconciliar(ids: string[] | null): T[] {
+    if (!ids) {
+      // Estado inicial síncrono: evita flash de ordem padrão no primeiro paint.
+      const local = readLocal();
+      if (!local) return defaultOrder;
+      const locais = local.map((w) => w.id).filter((id): id is T => (defaultOrder as string[]).includes(id));
+      // preserva widgets novos que ainda não estavam no layout salvo
+      const faltando = defaultOrder.filter((d) => !locais.includes(d));
+      return [...locais, ...faltando];
+    }
+    const validos = ids.filter((id): id is T => (defaultOrder as string[]).includes(id));
+    const faltando = defaultOrder.filter((d) => !validos.includes(d));
+    return [...validos, ...faltando];
+  }
+
+  // Reconcilia banco -> tela no proprio render: a chave e a ordem gravada.
+  // null = banco ainda sem resposta; "" = resposta vazia (cai na ordem padrao).
+  const idsDoBanco =
+    query.data == null ? null : query.data.map((w) => w.id).join(",");
+  const [order, setOrder] = useResetOnChange<T[]>(idsDoBanco ?? "sem-layout", () =>
+    reconciliar(idsDoBanco === null ? null : idsDoBanco.split(",")),
+  );
+
+  // Espelha a ordem exibida no cache local (o banco segue via saveOrder).
   useEffect(() => {
-    if (!query.data) return;
-    const ids = query.data.map((w) => w.id).filter((id): id is T => (defaultOrder as string[]).includes(id));
-    const missing = defaultOrder.filter((d) => !ids.includes(d));
-    const next = [...ids, ...missing];
-    setOrder(next);
-    writeLocal(next.map((id) => ({ id })));
-    // defaultOrder é constante de módulo na prática; comparar por conteúdo
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query.data, defaultOrder.join(",")]);
+    writeLocal(order.map((id) => ({ id })));
+  }, [order]);
 
   const persist = useMutation({
     mutationFn: async (next: T[]) => {

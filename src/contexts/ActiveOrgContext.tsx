@@ -14,7 +14,7 @@
  * árvore. A API pública (`{ activeOrgId, activeOrg, setActive }`) é
  * idêntica — nenhum dos ~13 consumidores precisou mudar.
  */
-import { useEffect, useState, useCallback, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useState, useCallback, useMemo, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/auth-context";
 import { setActiveOrgId, ACTIVE_ORG_STORAGE_KEY } from "@/integrations/supabase/withOrg";
@@ -33,20 +33,24 @@ export function ActiveOrgProvider({ children }: { children: ReactNode }) {
   );
   // Identificador desta aba, só em memória, para distinguir o evento sintético
   // que nós mesmos disparamos dos eventos vindos de outras abas.
-  const tabId = useRef(`tab-${Math.random().toString(36).slice(2)}`).current;
+  const [tabId] = useState(() => `tab-${Math.random().toString(36).slice(2)}`);
+
+  // A organização ativa precisa existir na lista; sem isso vale a primeira.
+  // Derivar (em vez de corrigir por efeito) evita o render extra e o estado
+  // intermediário nulo entre a resposta da lista e a escolha.
+  const activeIdResolvido = useMemo(() => {
+    if (!orgs || orgs.length === 0) return activeId;
+    if (orgs.some((o) => o.organization_id === activeId)) return activeId;
+    return orgs[0].organization_id;
+  }, [orgs, activeId]);
 
   useEffect(() => {
-    if (!orgs || orgs.length === 0) return;
-    const valid = orgs.find((o) => o.organization_id === activeId);
-    if (!valid) {
-      const first = orgs[0].organization_id;
-      setActiveId(first);
-      localStorage.setItem(ACTIVE_ORG_STORAGE_KEY, first);
-      setActiveOrgId(first);
-    } else {
-      setActiveOrgId(activeId);
+    if (!activeIdResolvido) return;
+    if (activeIdResolvido !== activeId) {
+      localStorage.setItem(ACTIVE_ORG_STORAGE_KEY, activeIdResolvido);
     }
-  }, [orgs, activeId]);
+    setActiveOrgId(activeIdResolvido);
+  }, [activeId, activeIdResolvido]);
 
   // Sincroniza entre abas: outra aba trocando de org (ou o signOut limpando
   // a chave) dispara um evento `storage` que esta aba escuta e aplica.
@@ -69,7 +73,7 @@ export function ActiveOrgProvider({ children }: { children: ReactNode }) {
   }, [qc, tabId]);
 
   const setActive = useCallback((id: string) => {
-    if (id === activeId) return;
+    if (id === activeIdResolvido) return;
     setActiveId(id);
     localStorage.setItem(ACTIVE_ORG_STORAGE_KEY, id);
     setActiveOrgId(id);
@@ -86,21 +90,21 @@ export function ActiveOrgProvider({ children }: { children: ReactNode }) {
     }) as OrgStorageEvent;
     echo.__originTab = tabId;
     window.dispatchEvent(echo);
-  }, [activeId, qc, tabId]);
+  }, [activeIdResolvido, qc, tabId]);
 
   const active = useMemo(
-    () => (orgs ?? []).find((o) => o.organization_id === activeId) ?? null,
-    [orgs, activeId]
+    () => (orgs ?? []).find((o) => o.organization_id === activeIdResolvido) ?? null,
+    [orgs, activeIdResolvido]
   );
 
   // Etapa 258: enquanto n??o h?? organiza????o aplic??vel, as telas consultam
   // com `enabled: !!activeOrgId` e ficariam mudas. Este sinal permite avisar
   // "carregando sua organiza????o" em vez de deixar o usu??rio sem explica????o.
-  const isResolvingOrg = !!user && !activeId && (orgsPending || (orgs ?? []).length > 0);
+  const isResolvingOrg = !!user && !activeIdResolvido && (orgsPending || (orgs ?? []).length > 0);
 
   const value = useMemo(
-    () => ({ activeOrgId: activeId, activeOrg: active, setActive, isResolvingOrg }),
-    [activeId, active, setActive, isResolvingOrg]
+    () => ({ activeOrgId: activeIdResolvido, activeOrg: active, setActive, isResolvingOrg }),
+    [activeIdResolvido, active, setActive, isResolvingOrg]
   );
 
   return <ActiveOrgContext.Provider value={value}>{children}</ActiveOrgContext.Provider>;

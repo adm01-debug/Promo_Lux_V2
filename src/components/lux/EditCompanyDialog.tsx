@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { Loader2, Pencil, MapPin, CheckCircle2, XCircle, Save, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FieldError } from "@/components/lux/FieldError";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -37,35 +39,89 @@ interface EditCompanyDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
+type CamposEmpresa = {
+  name: string;
+  cnpj: string;
+  sector: string;
+  location: string;
+  email: string;
+  phone: string;
+  website: string;
+  linkedinUrl: string;
+  instagramUrl: string;
+  employees: string;
+  revenue: string;
+  description: string;
+};
+
+const CAMPOS_VAZIOS: CamposEmpresa = {
+  name: "",
+  cnpj: "",
+  sector: "",
+  location: "",
+  email: "",
+  phone: "",
+  website: "",
+  linkedinUrl: "",
+  instagramUrl: "",
+  employees: "",
+  revenue: "",
+  description: "",
+};
+
 export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDialogProps) => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const { setHasUnsavedChanges, confirmNavigation } = useUnsavedChanges();
   const [saving, setSaving] = useState(false);
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const chaveFormulario = `${company?.id ?? ""}|${open}`;
+  const [fieldErrors, setFieldErrors] = useResetOnChange<Record<string, string>>(chaveFormulario, {});
 
-  const [name, setName] = useState("");
-  const [cnpj, setCnpj] = useState("");
-  const [sector, setSector] = useState("");
-  const [location, setLocation] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [website, setWebsite] = useState("");
-  const [linkedinUrl, setLinkedinUrl] = useState("");
-  const [instagramUrl, setInstagramUrl] = useState("");
-  const [employees, setEmployees] = useState("");
-  const [revenue, setRevenue] = useState("");
-  const [description, setDescription] = useState("");
+  // Os campos sao um unico rascunho que comeca do registro ao abrir o dialogo.
+  const [campos, setCampos] = useResetOnChange<CamposEmpresa>(chaveFormulario, () =>
+    company
+      ? {
+          name: company.name,
+          cnpj: company.cnpj ?? "",
+          sector: company.sector === "—" ? "" : company.sector,
+          location: company.location === "—" ? "" : company.location,
+          email: company.email ?? "",
+          phone: company.phone ?? "",
+          website: company.website ?? "",
+          linkedinUrl: company.linkedin_url ?? "",
+          instagramUrl: company.instagram_url ?? "",
+          employees: company.employees === "—" ? "" : company.employees,
+          revenue: company.revenue === "—" ? "" : company.revenue,
+          description: company.description ?? "",
+        }
+      : CAMPOS_VAZIOS,
+  );
+  const { name, cnpj, sector, location, email, phone, website, linkedinUrl, instagramUrl, employees, revenue, description } =
+    campos ?? CAMPOS_VAZIOS;
+  const atualizar = (campo: keyof CamposEmpresa) => (valor: string) =>
+    setCampos((atual) => ({ ...(atual ?? CAMPOS_VAZIOS), [campo]: valor }));
+  const setName = atualizar("name");
+  const setCnpj = atualizar("cnpj");
+  const setSector = atualizar("sector");
+  const setLocation = atualizar("location");
+  const setEmail = atualizar("email");
+  const setPhone = atualizar("phone");
+  const setWebsite = atualizar("website");
+  const setLinkedinUrl = atualizar("linkedinUrl");
+  const setInstagramUrl = atualizar("instagramUrl");
+  const setEmployees = atualizar("employees");
+  const setRevenue = atualizar("revenue");
+  const setDescription = atualizar("description");
 
-  const [geoStatus, setGeoStatus] = useState<GeoStatus>("idle");
-  const [geoCoords, setGeoCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [geoStatus, setGeoStatus] = useResetOnChange<GeoStatus>(chaveFormulario, "idle");
+  const [geoCoords, setGeoCoords] = useResetOnChange<{ lat: number; lng: number } | null>(chaveFormulario, null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [dirty, setDirty] = useState(false);
+  const [dirty, setDirty] = useResetOnChange(chaveFormulario, false);
   // Snapshot da organização do registro carregado (hidden field). Usado
   // para validar no submit que a org ativa não mudou enquanto o usuário
   // editava — bloqueia salvar registro de outra org.
-  const [recordOrgId, setRecordOrgId] = useState<string | null>(null);
+  const [recordOrgId, setRecordOrgId] = useResetOnChange<string | null>(chaveFormulario, null);
   const markDirty = useCallback(() => setDirty(true), []);
 
   // Re-renderiza quando a org ativa muda (evento global emitido pelo
@@ -136,28 +192,6 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
       );
     }
   }, [open, company, recordOrgId, activeOrgId]);
-
-  useEffect(() => {
-    if (company && open) {
-      setName(company.name);
-      setCnpj(company.cnpj ?? "");
-      setSector(company.sector === "—" ? "" : company.sector);
-      setLocation(company.location === "—" ? "" : company.location);
-      setEmail(company.email ?? "");
-      setPhone(company.phone ?? "");
-      setWebsite(company.website ?? "");
-      setLinkedinUrl(company.linkedin_url ?? "");
-      setInstagramUrl(company.instagram_url ?? "");
-      setEmployees(company.employees === "—" ? "" : company.employees);
-      setRevenue(company.revenue === "—" ? "" : company.revenue);
-      setDescription(company.description ?? "");
-      setGeoStatus("idle");
-      setGeoCoords(null);
-      setFieldErrors({});
-      setDirty(false);
-      setRecordOrgId(company.organization_id ?? null);
-    }
-  }, [company, open]);
 
   // Sync local dirty flag with global guard while dialog is open
   useEffect(() => {
@@ -296,9 +330,6 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
     }
   };
 
-  const FieldError = ({ field }: { field: string }) =>
-    fieldErrors[field] ? <p className="text-[11px] text-destructive mt-0.5">{fieldErrors[field]}</p> : null;
-
   const clearError = (field: string) => setFieldErrors((prev) => { const { [field]: _, ...rest } = prev; return rest; });
 
   if (!company) return null;
@@ -331,17 +362,17 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
           <div className="col-span-2 sm:col-span-1">
             <Label>Nome *</Label>
             <Input disabled={locked} value={name} onChange={(e) => { setName(e.target.value); markDirty(); clearError("name"); }} className={`mt-1 ${fieldErrors.name ? "border-destructive" : ""}`} />
-            <FieldError field="name" />
+            <FieldError message={fieldErrors.name} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>CNPJ</Label>
             <Input disabled={locked} value={cnpj} onChange={(e) => { setCnpj(e.target.value); markDirty(); clearError("cnpj"); }} className={`mt-1 ${fieldErrors.cnpj ? "border-destructive" : ""}`} />
-            <FieldError field="cnpj" />
+            <FieldError message={fieldErrors.cnpj} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>Setor</Label>
             <Input disabled={locked} value={sector} onChange={(e) => { setSector(e.target.value); markDirty(); clearError("sector"); }} className={`mt-1 ${fieldErrors.sector ? "border-destructive" : ""}`} />
-            <FieldError field="sector" />
+            <FieldError message={fieldErrors.sector} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label className="flex items-center gap-1.5">
@@ -357,47 +388,47 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
                 {geoCoords.lat.toFixed(4)}, {geoCoords.lng.toFixed(4)}
               </p>
             )}
-            <FieldError field="location" />
+            <FieldError message={fieldErrors.location} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>Email</Label>
             <Input disabled={locked} type="email" value={email} onChange={(e) => { setEmail(e.target.value); markDirty(); clearError("email"); }} className={`mt-1 ${fieldErrors.email ? "border-destructive" : ""}`} />
-            <FieldError field="email" />
+            <FieldError message={fieldErrors.email} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>Telefone</Label>
             <Input disabled={locked} value={phone} onChange={(e) => { setPhone(e.target.value); markDirty(); clearError("phone"); }} className={`mt-1 ${fieldErrors.phone ? "border-destructive" : ""}`} />
-            <FieldError field="phone" />
+            <FieldError message={fieldErrors.phone} />
           </div>
           <div className="col-span-2">
             <Label>Website</Label>
             <Input disabled={locked} value={website} onChange={(e) => { setWebsite(e.target.value); markDirty(); clearError("website"); }} className={`mt-1 ${fieldErrors.website ? "border-destructive" : ""}`} />
-            <FieldError field="website" />
+            <FieldError message={fieldErrors.website} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>LinkedIn</Label>
             <Input disabled={locked} value={linkedinUrl} onChange={(e) => { setLinkedinUrl(e.target.value); markDirty(); clearError("linkedin_url"); }} className={`mt-1 ${fieldErrors.linkedin_url ? "border-destructive" : ""}`} />
-            <FieldError field="linkedin_url" />
+            <FieldError message={fieldErrors.linkedin_url} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>Instagram</Label>
             <Input disabled={locked} value={instagramUrl} onChange={(e) => { setInstagramUrl(e.target.value); markDirty(); clearError("instagram_url"); }} className={`mt-1 ${fieldErrors.instagram_url ? "border-destructive" : ""}`} />
-            <FieldError field="instagram_url" />
+            <FieldError message={fieldErrors.instagram_url} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>Funcionários</Label>
             <Input disabled={locked} value={employees} onChange={(e) => { setEmployees(e.target.value); markDirty(); clearError("employees"); }} className={`mt-1 ${fieldErrors.employees ? "border-destructive" : ""}`} />
-            <FieldError field="employees" />
+            <FieldError message={fieldErrors.employees} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Label>Faturamento</Label>
             <Input disabled={locked} value={revenue} onChange={(e) => { setRevenue(e.target.value); markDirty(); clearError("revenue"); }} className={`mt-1 ${fieldErrors.revenue ? "border-destructive" : ""}`} />
-            <FieldError field="revenue" />
+            <FieldError message={fieldErrors.revenue} />
           </div>
           <div className="col-span-2">
             <Label>Descrição</Label>
             <Input disabled={locked} value={description} onChange={(e) => { setDescription(e.target.value); markDirty(); clearError("description"); }} className={`mt-1 ${fieldErrors.description ? "border-destructive" : ""}`} />
-            <FieldError field="description" />
+            <FieldError message={fieldErrors.description} />
           </div>
         </div>
         <Button className="w-full mt-4 gap-2" onClick={handleSave} disabled={saving || locked}>

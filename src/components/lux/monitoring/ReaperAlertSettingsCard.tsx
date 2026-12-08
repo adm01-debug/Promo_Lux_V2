@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
+import { useSyncedState } from "@/hooks/useSyncedState";
 import { BellRing, Save, Undo2 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -53,36 +54,39 @@ const CAMPOS: Array<{
 export function ReaperAlertSettingsCard() {
   const settings = useReaperAlertSettings();
   const salvar = useUpdateReaperAlertSettings();
-  const [form, setForm] = useState<ReaperAlertSettingsInput>(REAPER_SETTINGS_DEFAULTS);
+  const [form, setForm] = useSyncedState<ReaperAlertSettingsInput>(
+    settings.data
+      ? {
+          enabled: settings.data.enabled,
+          consecutive: settings.data.consecutive,
+          min_dead_per_run: settings.data.min_dead_per_run,
+          no_run_hours: settings.data.no_run_hours,
+          cooldown_hours: settings.data.cooldown_hours,
+        }
+      : undefined,
+  );
 
-  useEffect(() => {
-    if (!settings.data) return;
-    setForm({
-      enabled: settings.data.enabled,
-      consecutive: settings.data.consecutive,
-      min_dead_per_run: settings.data.min_dead_per_run,
-      no_run_hours: settings.data.no_run_hours,
-      cooldown_hours: settings.data.cooldown_hours,
-    });
-  }, [settings.data]);
+  // Sem dados do servidor o formulario assume os padroes; depois disso o
+  // usuario editou uma copia, que o useSyncedState refaz so quando a query muda.
+  const formAtual = form ?? REAPER_SETTINGS_DEFAULTS;
 
-  const erros = useMemo(() => validarAjustesReaper(form), [form]);
+  const erros = useMemo(() => validarAjustesReaper(formAtual), [formAtual]);
 
   const alterado = useMemo(() => {
     if (!settings.data) return false;
     return (
-      form.enabled !== settings.data.enabled ||
-      form.consecutive !== settings.data.consecutive ||
-      form.min_dead_per_run !== settings.data.min_dead_per_run ||
-      form.no_run_hours !== settings.data.no_run_hours ||
-      form.cooldown_hours !== settings.data.cooldown_hours
+      formAtual.enabled !== settings.data.enabled ||
+      formAtual.consecutive !== settings.data.consecutive ||
+      formAtual.min_dead_per_run !== settings.data.min_dead_per_run ||
+      formAtual.no_run_hours !== settings.data.no_run_hours ||
+      formAtual.cooldown_hours !== settings.data.cooldown_hours
     );
-  }, [form, settings.data]);
+  }, [formAtual, settings.data]);
 
   const invalido = Object.keys(erros).length > 0;
 
   const enviar = () => {
-    salvar.mutate(form, {
+    salvar.mutate(formAtual, {
       onSuccess: () => toast.success("Limiares do reaper atualizados"),
       onError: (e: Error) =>
         toast.error("Não foi possível salvar os limiares", { description: e.message }),
@@ -136,8 +140,8 @@ export function ReaperAlertSettingsCard() {
               </div>
               <Switch
                 id="reaper-enabled"
-                checked={form.enabled}
-                onCheckedChange={(v) => setForm((f) => ({ ...f, enabled: v }))}
+                checked={formAtual.enabled}
+                onCheckedChange={(v) => setForm((f) => ({ ...(f ?? REAPER_SETTINGS_DEFAULTS), ...(f ?? REAPER_SETTINGS_DEFAULTS), enabled: v }))}
               />
             </div>
 
@@ -153,11 +157,11 @@ export function ReaperAlertSettingsCard() {
                     inputMode="numeric"
                     min={REAPER_SETTINGS_LIMITS[campo.key].min}
                     max={REAPER_SETTINGS_LIMITS[campo.key].max ?? undefined}
-                    value={form[campo.key]}
+                    value={formAtual[campo.key]}
                     aria-invalid={!!erros[campo.key]}
                     aria-describedby={`reaper-${campo.key}-hint`}
                     onChange={(e) =>
-                      setForm((f) => ({
+                      setForm((f) => ({ ...(f ?? REAPER_SETTINGS_DEFAULTS),
                         ...f,
                         [campo.key]: e.target.value === "" ? 0 : Number(e.target.value),
                       }))

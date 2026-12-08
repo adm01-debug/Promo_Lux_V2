@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
@@ -33,23 +34,14 @@ const STORAGE_KEY = "lux:oauth:authorized-uris";
  * query, fragment) que normalmente quebram OAuth em produção.
  */
 export function RedirectUriChecklist({ candidate, provider }: RedirectUriChecklistProps) {
-  const [authorizedRaw, setAuthorizedRaw] = useState<string>(() => {
-    if (typeof window === "undefined") return "";
+  // O cache é por provedor; alternar gmail/outlook recomeça do que estiver gravado.
+  const [authorizedRaw, setAuthorizedRaw] = useResetOnChange(provider, () => {
     try {
       return localStorage.getItem(`${STORAGE_KEY}:${provider}`) ?? "";
     } catch {
       return "";
     }
   });
-
-  // Carrega o cache do provedor quando alterna gmail/outlook.
-  useEffect(() => {
-    try {
-      setAuthorizedRaw(localStorage.getItem(`${STORAGE_KEY}:${provider}`) ?? "");
-    } catch {
-      /* noop */
-    }
-  }, [provider]);
 
   // Persiste por provedor — facilita reuso entre validações.
   useEffect(() => {

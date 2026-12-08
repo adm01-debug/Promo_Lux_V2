@@ -14,20 +14,21 @@ export function useOnboardingState() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!user) {
-      setLoading(false);
-      return;
-    }
+    // Toda a checagem roda em continuacao assincrona: nada de setState sincrono
+    // dentro do efeito (evita render em cascata no mount).
+    void (async () => {
+      if (!user) {
+        setLoading(false);
+        return;
+      }
 
-    // Quick local check first
-    if (localStorage.getItem(LOCAL_KEY) === "true") {
-      setShouldShow(false);
-      setLoading(false);
-      return;
-    }
+      // Quick local check first
+      if (localStorage.getItem(LOCAL_KEY) === "true") {
+        setShouldShow(false);
+        setLoading(false);
+        return;
+      }
 
-    // Check database
-    const check = async () => {
       try {
         // O cliente devolve `{ data, error }` em vez de lançar em erro de
         // resposta: ler só `data` faria o bloco `catch` nunca rodar e a tela
@@ -53,9 +54,7 @@ export function useOnboardingState() {
       } finally {
         setLoading(false);
       }
-    };
-
-    check();
+    })();
   }, [user]);
 
   const markCompleted = useCallback(async () => {

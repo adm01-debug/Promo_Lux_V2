@@ -14,7 +14,7 @@ import { KeyboardShortcutsDialog } from "@/components/lux/KeyboardShortcutsDialo
 import { useRealtimeCompanies } from "@/hooks/useRealtimeCompanies";
 import { useRealtimeScrapeJobs } from "@/hooks/useRealtimeScrapeJobs";
 import { OnboardingTour } from "@/components/lux/OnboardingTour";
-import { getViewSkeleton } from "@/components/lux/view-skeleton-map";
+import { ViewSkeleton } from "@/components/lux/view-skeleton-map";
 import { Sidebar } from "@/components/lux/layout/Sidebar";
 import { Header } from "@/components/lux/layout/Header";
 import { MobileBottomNav } from "@/components/lux/layout/MobileBottomNav";
@@ -112,7 +112,6 @@ const Index = () => {
 
   const mainMargin = collapsed ? "lg:ml-16" : "lg:ml-64";
   const ActiveComponent = VIEW_MAP[activeView];
-  const ActiveSkeleton = getViewSkeleton(activeView);
   const showDemoNotice = shouldShowDemoNotice(activeView, isDemoMode);
 
   const handleExitDemo = () => {
@@ -247,7 +246,7 @@ const Index = () => {
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.2 }}
             >
-              <ActiveSkeleton />
+              <ViewSkeleton view={activeView} />
             </motion.div>
           }>
             <AnimatePresence mode="wait" custom={direction}>

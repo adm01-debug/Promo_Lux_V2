@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import {
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator,
 } from "@/components/ui/command";
@@ -27,7 +28,6 @@ interface QuickAction {
 
 export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteProps) => {
   const [open, setOpen] = useState(false);
-  const [search, setSearch] = useState("");
   const { activeOrgId } = useActiveOrganization();
   const { can } = usePermissions();
 
@@ -38,6 +38,9 @@ export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteP
     const exigido = VIEW_PERMISSION[id];
     return !exigido || can(exigido.entity, exigido.action);
   };
+
+  // Abrir ou fechar o painel comeca com a busca vazia.
+  const [search, setSearch] = useResetOnChange(String(open), "");
   const recentesVisiveis = recentViews.filter((rv) => podeVer(rv.id));
   const secoesVisiveis = sections
     .map((secao) => ({ ...secao, items: secao.items.filter((item) => podeVer(item.id)) }))
@@ -109,7 +112,6 @@ export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteP
     return () => document.removeEventListener("keydown", down);
   }, []);
 
-  useEffect(() => { if (!open) setSearch(""); }, [open]);
 
   const searchFailed = companiesError || stakeholdersError || workflowsError;
 

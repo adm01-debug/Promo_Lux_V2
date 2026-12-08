@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useSyncedState } from "@/hooks/useSyncedState";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,17 +12,15 @@ import { useOrgRateLimit, useUpsertOrgRateLimit } from "@/hooks/useOrgRateLimit"
 export const OrgRateLimitsView = () => {
   const { data, isLoading } = useOrgRateLimit();
   const save = useUpsertOrgRateLimit();
-  const [concurrent, setConcurrent] = useState(5);
-  const [perHour, setPerHour] = useState(100);
-  const [notes, setNotes] = useState("");
-
-  useEffect(() => {
-    if (data) {
-      setConcurrent(data.max_concurrent);
-      setPerHour(data.max_per_hour);
-      setNotes(data.notes ?? "");
-    }
-  }, [data]);
+  const [form, setForm] = useSyncedState({
+    concurrent: data?.max_concurrent ?? 5,
+    perHour: data?.max_per_hour ?? 100,
+    notes: data?.notes ?? "",
+  });
+  const { concurrent, perHour, notes } = form ?? { concurrent: 5, perHour: 100, notes: "" };
+  const setConcurrent = (v: number) => setForm((f) => ({ ...(f ?? { concurrent: 5, perHour: 100, notes: "" }), concurrent: v }));
+  const setPerHour = (v: number) => setForm((f) => ({ ...(f ?? { concurrent: 5, perHour: 100, notes: "" }), perHour: v }));
+  const setNotes = (v: string) => setForm((f) => ({ ...(f ?? { concurrent: 5, perHour: 100, notes: "" }), notes: v }));
 
   const validate = (): string | null => {
     if (concurrent < 1 || concurrent > 100) return "Simultaneidade deve estar entre 1 e 100";

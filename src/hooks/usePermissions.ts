@@ -60,7 +60,7 @@ export function usePermissions() {
     }
     const m = (members ?? []).find((mm) => mm.user_id === user.id);
     return (m?.role as AppRole | undefined) ?? null;
-  }, [user?.id, activeOrgId, members, papelConhecido]);
+  }, [user, activeOrgId, members, papelConhecido]);
 
   const isOwner = !!(activeOrg && user?.id && (activeOrg as { organizations?: { owner_id?: string } }).organizations?.owner_id === user.id);
 

@@ -24,6 +24,7 @@ import {
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { evaluateCronFreshness, type CronFreshness } from "./cronFreshness";
+import { useNow } from "@/hooks/useSyncedState";
 
 interface RecoveryCron {
   jobname: string;
@@ -205,7 +206,7 @@ export function SystemRecoveryPanel() {
 
   const crons = [...(data?.crons ?? [])].sort((a, b) => a.jobname.localeCompare(b.jobname));
   const failing = crons.filter((c) => c.last_status === "failed").length;
-  const agora = Date.now();
+  const agora = useNow(30_000);
   const freshness = new Map(crons.map((c) => [c.jobname, evaluateCronFreshness(c, agora)]));
   const stale = crons.filter((c) => freshness.get(c.jobname)?.stale).length;
   const pgNetAge = toSeconds(data?.snapshots.pg_net_age_secs ?? null);

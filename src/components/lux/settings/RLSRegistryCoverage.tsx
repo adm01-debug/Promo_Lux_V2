@@ -50,7 +50,9 @@ export const RLSRegistryCoverage = () => {
   };
 
   useEffect(() => {
-    void load();
+    void (async () => {
+      await load();
+    })();
   }, []);
 
   const entries = useMemo<TableEntry[]>(() => {

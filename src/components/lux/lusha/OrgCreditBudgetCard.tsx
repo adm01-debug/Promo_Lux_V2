@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { Loader2, ShieldCheck, TriangleAlert, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,15 +29,11 @@ const numberFormat = new Intl.NumberFormat("pt-BR");
 export function OrgCreditBudgetCard() {
   const { isAdmin } = usePermissions();
   const { budget, isLoading, isError, refetch, saveBudget } = useOrgCreditBudget();
-  const [valor, setValor] = useState("");
-
-  useEffect(() => {
-    if (budget?.configured && budget.monthlyLimit !== null) {
-      setValor(String(budget.monthlyLimit));
-    } else {
-      setValor("");
-    }
-  }, [budget?.configured, budget?.monthlyLimit]);
+  // O campo comeca do teto gravado e so passa a existir quando ele muda.
+  const [valor, setValor] = useResetOnChange(
+    `${budget?.configured}|${budget?.monthlyLimit}`,
+    () => (budget?.configured && budget.monthlyLimit !== null ? String(budget.monthlyLimit) : ""),
+  );
 
   if (!isAdmin) return null;
 

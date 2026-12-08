@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
+import { useResetOnChange } from "@/hooks/useSyncedState";
 import { usePersistedFilters } from "@/hooks/usePersistedFilters";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
@@ -179,7 +180,6 @@ export const CompaniesView = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [sortBy, setSortBy] = useState<"score" | "name" | "sector">("score");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
-  const [currentPage, setCurrentPage] = useState(1);
   const [isExporting, setIsExporting] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isBulkDeleting, setIsBulkDeleting] = useState(false);
@@ -193,6 +193,12 @@ export const CompaniesView = () => {
     const id = setTimeout(() => setBuscaServidor(filters.search), 300);
     return () => clearTimeout(id);
   }, [filters.search]);
+
+  // Filtro, busca ou ordenacao nova sempre volta para a primeira pagina.
+  const [currentPage, setCurrentPage] = useResetOnChange(
+    `${sortBy}|${sortDir}|${assinaturaFiltros(filters, buscaServidor)}`,
+    1,
+  );
 
   const { data: facetas } = useQuery<{ linhas: LinhaFaceta[]; total: number; truncado: boolean }>({
     queryKey: ["companies-facets", isDemoMode, activeOrgId],
@@ -267,15 +273,8 @@ export const CompaniesView = () => {
   const totalPages = Math.max(1, Math.ceil(totalFiltrado / itemsPerPage));
   const safePage = Math.min(currentPage, totalPages);
 
-  // Filtro novo (ou ordenação nova) sempre volta para a primeira página.
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [buscaServidor, filters.selectedSectors, filters.selectedLocations, filters.selectedSources, filters.selectedStatus, filters.selectedScores, filters.selectedStages, filters.onlyFavorites, sortBy, sortDir]);
-
-  // Depois de filtrar, a página atual pode não existir mais.
-  useEffect(() => {
-    if (currentPage > totalPages) setCurrentPage(totalPages);
-  }, [currentPage, totalPages]);
+  // Depois de filtrar, a pagina atual pode nao existir mais.
+  if (currentPage > totalPages) setCurrentPage(totalPages);
 
   const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size + (filters.selectedStages?.size ?? 0) + (filters.onlyFavorites ? 1 : 0);
 
