@@ -2782,6 +2782,7 @@
    "src/hooks/useSatisfaction.ts",
    "src/hooks/useSkin.ts",
    "src/hooks/useSwipeGesture.ts",
+   "src/hooks/useSyncedState.ts",
    "src/hooks/useTaskReminders.ts",
    "src/hooks/useThemeColors.ts",
    "src/hooks/useUnsavedChanges.tsx",

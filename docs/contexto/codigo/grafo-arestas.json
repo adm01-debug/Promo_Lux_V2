@@ -116,6 +116,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/lux/AddCompanyDialog.tsx": [
+   "src/components/lux/FieldError.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
@@ -152,7 +153,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/lux/AutoTopProgressBar.tsx": [
-   "src/components/lux/TopProgressBar.tsx"
+   "src/components/lux/TopProgressBar.tsx",
+   "src/hooks/useSyncedState.ts"
   ],
   "src/components/lux/AutomationsList.tsx": [
    "src/components/lux/EmptyState.tsx",
@@ -208,6 +210,7 @@
    "src/hooks/useNavigationHistory.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/useRecentViews.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/withOrg.ts"
   ],
   "src/components/lux/CompaniesMapView.tsx": [
@@ -217,6 +220,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/use-toast.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/geo.ts"
   ],
@@ -244,6 +248,7 @@
    "src/hooks/use-toast.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/usePersistedFilters.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/demoData.ts",
    "src/lib/exportCSV.ts"
@@ -266,6 +271,7 @@
    "src/hooks/use-toast.ts",
    "src/hooks/useCnpjEnrich.ts",
    "src/hooks/useCompanyDetails.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/sanitize.ts"
@@ -342,12 +348,14 @@
    "src/components/ui/button.tsx"
   ],
   "src/components/lux/EditCompanyDialog.tsx": [
+   "src/components/lux/FieldError.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/hooks/unsaved-changes-context.ts",
    "src/hooks/use-toast.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/orgErrorHandler.ts",
@@ -420,6 +428,7 @@
    "src/contexts/active-org-context.ts",
    "src/hooks/unsaved-changes-context.ts",
    "src/hooks/useICPConfig.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/api/workflows.ts"
   ],
@@ -485,12 +494,14 @@
    "src/hooks/use-toast.ts",
    "src/hooks/useFeatureFlags.ts",
    "src/hooks/usePermissions.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/exportCSV.ts"
   ],
   "src/components/lux/LuxImage.tsx": [
+   "src/hooks/useSyncedState.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/NotificationsPanel.tsx": [
@@ -546,6 +557,7 @@
    "src/components/ui/table.tsx",
    "src/hooks/useOrganizations.ts",
    "src/hooks/usePermissions.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/lux/OrganizationsView.tsx": [
@@ -569,6 +581,7 @@
    "src/contexts/auth-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useOrganizations.ts",
+   "src/hooks/useSyncedState.ts",
    "src/lib/exportCSV.ts"
   ],
   "src/components/lux/PageTransition.tsx": [
@@ -668,6 +681,7 @@
    "src/contexts/demo-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useLeadScores.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/demoData.ts"
@@ -1125,6 +1139,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/use-toast.ts",
+   "src/hooks/useSyncedState.ts",
    "src/lib/redirectUriChecklist.ts"
   ],
   "src/components/lux/integrations/WebhooksPanel.tsx": [
@@ -1237,7 +1252,8 @@
    "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
    "src/hooks/useOrgCreditBudget.ts",
-   "src/hooks/usePermissions.ts"
+   "src/hooks/usePermissions.ts",
+   "src/hooks/useSyncedState.ts"
   ],
   "src/components/lux/lusha/SessionsPanel.tsx": [
    "src/components/lux/lusha/StatusBadge.tsx",
@@ -1249,6 +1265,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/use-toast.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/lux/lusha/StatusBadge.tsx": [
@@ -1284,7 +1301,8 @@
    "src/components/ui/label.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useApiLatencyAlertSettings.ts",
-   "src/hooks/useOrganizations.ts"
+   "src/hooks/useOrganizations.ts",
+   "src/hooks/useSyncedState.ts"
   ],
   "src/components/lux/monitoring/ApiLatencyPanel.tsx": [
    "src/components/lux/monitoring/LatencySparkline.tsx",
@@ -1347,7 +1365,8 @@
    "src/components/ui/label.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useCircuitBreakerAlerts.ts",
-   "src/hooks/useOrganizations.ts"
+   "src/hooks/useOrganizations.ts",
+   "src/hooks/useSyncedState.ts"
   ],
   "src/components/lux/monitoring/CircuitBreakerPanel.tsx": [
    "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -1390,6 +1409,7 @@
    "src/hooks/useDlqAlertSettings.ts",
    "src/hooks/useOrganizations.ts",
    "src/hooks/usePersistedFilters.ts",
+   "src/hooks/useSyncedState.ts",
    "src/lib/csv.ts",
    "src/lib/dlq/aggregations.ts",
    "src/lib/utils.ts"
@@ -1403,6 +1423,7 @@
    "src/hooks/useDlqHealth.ts",
    "src/hooks/useOrganizations.ts",
    "src/hooks/usePersistedFilters.ts",
+   "src/hooks/useSyncedState.ts",
    "src/lib/csv.ts",
    "src/lib/dlq/aggregations.ts",
    "src/lib/utils.ts"
@@ -1524,7 +1545,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useOrgRateLimit.ts"
+   "src/hooks/useOrgRateLimit.ts",
+   "src/hooks/useSyncedState.ts"
   ],
   "src/components/lux/monitoring/PainelComEstado.tsx": [
    "src/components/ui/button.tsx"
@@ -1556,7 +1578,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/switch.tsx",
-   "src/hooks/useReaperAlertSettings.ts"
+   "src/hooks/useReaperAlertSettings.ts",
+   "src/hooks/useSyncedState.ts"
   ],
   "src/components/lux/monitoring/ReaperHistoryPanel.tsx": [
    "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -1630,6 +1653,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/switch.tsx",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/lux/monitoring/SlaAutoTuneBlockedCard.tsx": [
@@ -1653,6 +1677,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/exportCSV.ts"
   ],
@@ -1704,6 +1729,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/table.tsx",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/lux/monitoring/VaultCookiesPanel.tsx": [
@@ -1729,6 +1755,9 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useWebScrape.ts"
   ],
+  "src/components/lux/onboarding/ConfettiEffect.tsx": [
+   "src/hooks/useSyncedState.ts"
+  ],
   "src/components/lux/onboarding/TourTooltip.tsx": [
    "src/components/lux/onboarding/TourSteps.ts",
    "src/components/lux/onboarding/tour-position.ts",
@@ -1743,7 +1772,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltip.tsx",
-   "src/hooks/useOrganizations.ts"
+   "src/hooks/useOrganizations.ts",
+   "src/hooks/useSyncedState.ts"
   ],
   "src/components/lux/organizations/MemberRow.tsx": [
    "src/components/ui/avatar.tsx",
@@ -1916,6 +1946,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/switch.tsx",
+   "src/hooks/useSyncedState.ts",
    "src/hooks/useWarmupProfile.ts"
   ],
   "src/components/lux/skeletons/DashboardSkeleton.tsx": [
@@ -1940,6 +1971,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/use-toast.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/withOrg.ts"
   ],
   "src/components/lux/stakeholders/StakeholderListRow.tsx": [
@@ -2123,6 +2155,7 @@
   ],
   "src/hooks/useChangelog.ts": [
    "src/contexts/auth-context.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useCircuitBreakerAlerts.ts": [
@@ -2163,6 +2196,7 @@
   ],
   "src/hooks/useDashboardLayout.ts": [
    "src/contexts/auth-context.ts",
+   "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts"
   ],

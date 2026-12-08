@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 103,
+ "total": 104,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -234,7 +234,7 @@
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useEffect"
+    "useSyncExternalStore"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -575,7 +575,7 @@
    "hooks_exportados": [
     "useChangelog"
    ],
-   "linhas": 89,
+   "linhas": 87,
    "dominio": "hooks",
    "tabelas": [
     "changelog_entries"
@@ -584,8 +584,8 @@
    "edges": [],
    "hooks_internos": [
     "useAuth",
-    "useEffect",
-    "useQuery"
+    "useQuery",
+    "useResetOnChange"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -826,7 +826,7 @@
    "hooks_exportados": [
     "useDashboardLayout"
    ],
-   "linhas": 138,
+   "linhas": 145,
    "dominio": "hooks",
    "tabelas": [
     "dashboard_layouts"
@@ -1605,7 +1605,7 @@
    "hooks_exportados": [
     "useMFA"
    ],
-   "linhas": 140,
+   "linhas": 142,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1746,7 +1746,7 @@
    "hooks_exportados": [
     "useOnboardingState"
    ],
-   "linhas": 75,
+   "linhas": 74,
    "dominio": "hooks",
    "tabelas": [
     "profiles"
@@ -2019,7 +2019,7 @@
    "hooks_exportados": [
     "usePersistedFilters"
    ],
-   "linhas": 93,
+   "linhas": 95,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2601,6 +2601,58 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/hooks/useBottomNavSwipe.ts"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useSyncedState.ts",
+   "hooks_exportados": [
+    "useNow",
+    "useResetOnChange",
+    "useSyncedState"
+   ],
+   "linhas": 85,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 30,
+   "usado_por_arquivos": [
+    "src/components/lux/AutoTopProgressBar.tsx",
+    "src/components/lux/CommandPalette.tsx",
+    "src/components/lux/CompaniesMapView.tsx",
+    "src/components/lux/CompaniesView.tsx",
+    "src/components/lux/CompanyDetailModal.tsx",
+    "src/components/lux/EditCompanyDialog.tsx",
+    "src/components/lux/ICPConfigView.tsx",
+    "src/components/lux/LushaIntelligenceView.tsx",
+    "src/components/lux/LuxImage.tsx",
+    "src/components/lux/OrgViolationsView.tsx",
+    "src/components/lux/OrganizationsView.tsx",
+    "src/components/lux/StakeholderFinderView.tsx",
+    "src/components/lux/integrations/RedirectUriChecklist.tsx",
+    "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
+    "src/components/lux/lusha/SessionsPanel.tsx",
+    "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx",
+    "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx",
+    "src/components/lux/monitoring/DlqAlertSettingsCard.tsx",
+    "src/components/lux/monitoring/DlqHealthCard.tsx",
+    "src/components/lux/monitoring/OrgRateLimitsView.tsx",
+    "src/components/lux/monitoring/ReaperAlertSettingsCard.tsx",
+    "src/components/lux/monitoring/SlaAlertSettingsCard.tsx",
+    "src/components/lux/monitoring/SlaHistoryCard.tsx",
+    "src/components/lux/monitoring/SystemRecoveryPanel.tsx",
+    "src/components/lux/onboarding/ConfettiEffect.tsx",
+    "src/components/lux/organizations/InviteSection.tsx",
+    "src/components/lux/settings/WarmupPanel.tsx",
+    "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
+    "src/hooks/useChangelog.ts",
+    "src/hooks/useDashboardLayout.ts"
    ],
    "coberto_por_testes": 0
   },

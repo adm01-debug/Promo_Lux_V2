@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6444176c2908bd92a2242043d96242eec7e02a27",
+  "sha": "551bc143dae59f5279b861d2e30be7292af6eebb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-08 17:06 UTC",
-  "files_total": 1561,
-  "code_files": 1331,
-  "code_lines": 191242
+  "generated_at": "2026-12-08 22:14 UTC",
+  "files_total": 1563,
+  "code_files": 1333,
+  "code_lines": 191425
  },
  "version": "1.3.2",
- "facts_hash": "5425b7844b849945",
+ "facts_hash": "fa6ab2d0273199c0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 550,
+   ".ts": 551,
    ".sql": 411,
-   ".tsx": 332,
+   ".tsx": 333,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -37885,7 +37885,7 @@
      "lixeira_restaurar",
      "sistema_saude_atual"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -37977,7 +37977,7 @@
      "sla_recommendations",
      "source_quality_report"
     ],
-    "deps_count": 138
+    "deps_count": 139
    },
    {
     "path": "",
@@ -40434,7 +40434,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 344,
+  "components_count": 345,
   "hooks": [
    {
     "name": "useContacts",
@@ -41089,6 +41089,18 @@
     "file": "src/hooks/useSwipeGesture.ts"
    },
    {
+    "name": "useSyncedState",
+    "file": "src/hooks/useSyncedState.ts"
+   },
+   {
+    "name": "useResetOnChange",
+    "file": "src/hooks/useSyncedState.ts"
+   },
+   {
+    "name": "useNow",
+    "file": "src/hooks/useSyncedState.ts"
+   },
+   {
     "name": "useTaskReminders",
     "file": "src/hooks/useTaskReminders.ts"
    },
@@ -41197,7 +41209,7 @@
   {
    "module": "(raiz)",
    "files": 7,
-   "lines": 370,
+   "lines": 369,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -41531,8 +41543,8 @@
   },
   {
    "module": "src/components",
-   "files": 344,
-   "lines": 58717,
+   "files": 345,
+   "lines": 58801,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -41608,6 +41620,7 @@
     "EnrichmentFunnel.tsx: EnrichmentFunnel",
     "ErrorBoundary.tsx: ErrorBoundary",
     "EspelhoView.tsx: EspelhoView",
+    "FieldError.tsx: FieldError",
     "GmapsScraperView.tsx: GmapsScraperView",
     "GradientAvatar.tsx: GradientAvatar",
     "ICPConfigView.tsx: ICPConfigView",
@@ -41615,16 +41628,15 @@
     "IntentSignalsView.tsx: IntentSignalsView",
     "KeyboardShortcutsDialog.tsx: KeyboardShortcutsDialog",
     "LushaIntelligenceView.tsx: LushaIntelligenceView",
-    "LuxImage.tsx: LuxImage",
-    "NotificationsPanel.tsx: NotificationsPanel"
+    "LuxImage.tsx: LuxImage"
    ],
    "docs": [
+    "FieldError.tsx: Mensagem de erro de campo de formulario. Existe como componente de modulo (e nao dentro do componente pai) porque um componente criado no corpo do pai e uma entidade nova a cada render: o React desmonta e remonta a subarvore, perdendo foco e estado do input.",
     "ai-stream.ts: Separado do componente: exportar funcao em arquivo .tsx quebra o fast refresh.",
     "strength.ts: Extraido do CompanyDetailModal (N15 do ADR 021): a forca do sinal chega do banco em pt-BR ou en-US; o rotulo e a cor nunca dependem do texto cru.",
     "historyUtils.ts: Utilitários puros para o histórico do Oráculo. Extraídos do componente para viabilizar testes unitários determinísticos.",
     "types.ts: Tipos compartilhados do módulo Lusha Intelligence. Extraídos de LushaIntelligenceView.tsx na Rodada #30 (refactor safety).",
-    "MultiQueueResilienceCard.tsx: MultiQueueResilienceCard — Panorama unificado das duas filas (scrape/web). Read-only: usa snapshots existentes + advisories + web_scrape_queue direta.",
-    "cronFreshness.ts: Frescor dos agendamentos do pg_cron. O painel já mostra `last_status`, mas \"succeeded\" de cinco dias atrás é indistinguível de \"ok\": um job que parou de rodar (cron.deschedule acidental, worker morto, migração que não recriou o schedule) mantém `succeeded` na última linha para sempre. A morte só apa …"
+    "MultiQueueResilienceCard.tsx: MultiQueueResilienceCard — Panorama unificado das duas filas (scrape/web). Read-only: usa snapshots existentes + advisories + web_scrape_queue direta."
    ],
    "deps": [
     "@dnd-kit/core",
@@ -41693,6 +41705,7 @@
     "src/components/lux/EnrichmentFunnel.tsx",
     "src/components/lux/ErrorBoundary.tsx",
     "src/components/lux/EspelhoView.tsx",
+    "src/components/lux/FieldError.tsx",
     "src/components/lux/GmapsScraperView.tsx",
     "src/components/lux/GradientAvatar.tsx",
     "src/components/lux/ICPConfigView.tsx",
@@ -41740,14 +41753,13 @@
     "src/components/lux/__tests__/CompaniesView.test.tsx",
     "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
-    "src/components/lux/__tests__/CompanyFilters.test.tsx",
-    "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx"
+    "src/components/lux/__tests__/CompanyFilters.test.tsx"
    ]
   },
   {
    "module": "src/contexts",
    "files": 10,
-   "lines": 679,
+   "lines": 683,
    "tables": [],
    "exports": [
     "ActiveOrgContext.tsx: ActiveOrgProvider",
@@ -41785,8 +41797,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 135,
-   "lines": 16049,
+   "files": 136,
+   "lines": 16142,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -42239,7 +42251,7 @@
   {
    "module": "src/pages",
    "files": 13,
-   "lines": 2527,
+   "lines": 2530,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -100758,7 +100770,7 @@
   },
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 40,
+   "lines": 39,
    "exports": [
     "default tseslint"
    ]
@@ -103329,7 +103341,7 @@
   },
   "src/components/lux/AddCompanyDialog.tsx": {
    "path": "src/components/lux/AddCompanyDialog.tsx",
-   "lines": 370,
+   "lines": 368,
    "exports": [
     "const AddCompanyDialog"
    ],
@@ -103549,7 +103561,7 @@
   },
   "src/components/lux/CommandPalette.tsx": {
    "path": "src/components/lux/CommandPalette.tsx",
-   "lines": 235,
+   "lines": 237,
    "exports": [
     "const CommandPalette"
    ],
@@ -103603,7 +103615,7 @@
   },
   "src/components/lux/CompaniesMapView.tsx": {
    "path": "src/components/lux/CompaniesMapView.tsx",
-   "lines": 217,
+   "lines": 221,
    "exports": [
     "const CompaniesMapView"
    ],
@@ -103646,7 +103658,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 613,
+   "lines": 612,
    "exports": [
     "const CompaniesView"
    ],
@@ -103719,7 +103731,7 @@
   },
   "src/components/lux/CompanyDetailModal.tsx": {
    "path": "src/components/lux/CompanyDetailModal.tsx",
-   "lines": 536,
+   "lines": 541,
    "exports": [
     "const CompanyDetailModal"
    ],
@@ -103883,7 +103895,7 @@
   },
   "src/components/lux/EditCompanyDialog.tsx": {
    "path": "src/components/lux/EditCompanyDialog.tsx",
-   "lines": 411,
+   "lines": 442,
    "exports": [
     "const EditCompanyDialog"
    ],
@@ -103989,6 +104001,14 @@
     "transition={{ delay: Math.min(i * 0.015, 0.3) }}"
    ]
   },
+  "src/components/lux/FieldError.tsx": {
+   "path": "src/components/lux/FieldError.tsx",
+   "lines": 11,
+   "exports": [
+    "function FieldError"
+   ],
+   "doc": "Mensagem de erro de campo de formulario. Existe como componente de modulo (e nao dentro do componente pai) porque um componente criado no corpo do pai e uma entidade nova a cada render: o React desmonta e remonta a subarvore, perdendo foco e estado do input."
+  },
   "src/components/lux/GmapsScraperView.tsx": {
    "path": "src/components/lux/GmapsScraperView.tsx",
    "lines": 460,
@@ -104085,7 +104105,7 @@
   },
   "src/components/lux/ICPConfigView.tsx": {
    "path": "src/components/lux/ICPConfigView.tsx",
-   "lines": 523,
+   "lines": 519,
    "exports": [
     "const ICPConfigView"
    ],
@@ -104138,7 +104158,7 @@
   },
   "src/components/lux/IntentSignalsView.tsx": {
    "path": "src/components/lux/IntentSignalsView.tsx",
-   "lines": 407,
+   "lines": 445,
    "exports": [
     "const IntentSignalsView"
    ],
@@ -104195,7 +104215,7 @@
   },
   "src/components/lux/LushaIntelligenceView.tsx": {
    "path": "src/components/lux/LushaIntelligenceView.tsx",
-   "lines": 2275,
+   "lines": 2276,
    "exports": [
     "const LushaIntelligenceView"
    ],
@@ -104512,7 +104532,7 @@
   },
   "src/components/lux/LuxImage.tsx": {
    "path": "src/components/lux/LuxImage.tsx",
-   "lines": 96,
+   "lines": 95,
    "exports": [
     "function LuxImage"
    ],
@@ -104610,7 +104630,7 @@
   },
   "src/components/lux/OrgViolationsView.tsx": {
    "path": "src/components/lux/OrgViolationsView.tsx",
-   "lines": 415,
+   "lines": 417,
    "exports": [
     "function OrgViolationsView"
    ],
@@ -104645,7 +104665,7 @@
   },
   "src/components/lux/OrganizationsView.tsx": {
    "path": "src/components/lux/OrganizationsView.tsx",
-   "lines": 541,
+   "lines": 545,
    "exports": [
     "const OrganizationsView"
    ],
@@ -104715,7 +104735,7 @@
   },
   "src/components/lux/ProxyFormDialog.tsx": {
    "path": "src/components/lux/ProxyFormDialog.tsx",
-   "lines": 155,
+   "lines": 159,
    "exports": [
     "const ProxyFormDialog"
    ],
@@ -104967,7 +104987,7 @@
   },
   "src/components/lux/StakeholderFinderView.tsx": {
    "path": "src/components/lux/StakeholderFinderView.tsx",
-   "lines": 544,
+   "lines": 545,
    "exports": [
     "const StakeholderFinderView"
    ],
@@ -105309,9 +105329,9 @@
   },
   "src/components/lux/view-skeleton-map.tsx": {
    "path": "src/components/lux/view-skeleton-map.tsx",
-   "lines": 48,
+   "lines": 45,
    "exports": [
-    "function getViewSkeleton"
+    "const ViewSkeleton"
    ]
   },
   "src/components/lux/__tests__/AIAgentView.stream.test.ts": {
@@ -107114,7 +107134,7 @@
   },
   "src/components/lux/integrations/RedirectUriChecklist.tsx": {
    "path": "src/components/lux/integrations/RedirectUriChecklist.tsx",
-   "lines": 271,
+   "lines": 263,
    "exports": [
     "function RedirectUriChecklist"
    ],
@@ -107618,7 +107638,7 @@
   },
   "src/components/lux/lusha/OrgCreditBudgetCard.tsx": {
    "path": "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
-   "lines": 140,
+   "lines": 137,
    "exports": [
     "function OrgCreditBudgetCard"
    ]
@@ -107649,7 +107669,7 @@
   },
   "src/components/lux/lusha/SessionsPanel.tsx": {
    "path": "src/components/lux/lusha/SessionsPanel.tsx",
-   "lines": 408,
+   "lines": 400,
    "exports": [
     "interface RetryOutcome",
     "function SessionsPanel"
@@ -107969,7 +107989,7 @@
   },
   "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx": {
    "path": "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx",
-   "lines": 212,
+   "lines": 209,
    "exports": [
     "function ApiLatencyAlertSettingsCard"
    ],
@@ -108172,7 +108192,7 @@
   },
   "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx": {
    "path": "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx",
-   "lines": 191,
+   "lines": 188,
    "exports": [
     "function CircuitBreakerAlertSettingsCard"
    ],
@@ -108236,7 +108256,7 @@
   },
   "src/components/lux/monitoring/DlqAlertSettingsCard.tsx": {
    "path": "src/components/lux/monitoring/DlqAlertSettingsCard.tsx",
-   "lines": 486,
+   "lines": 485,
    "exports": [
     "function DlqAlertSettingsCard"
    ],
@@ -108694,7 +108714,7 @@
   },
   "src/components/lux/monitoring/OrgRateLimitsView.tsx": {
    "path": "src/components/lux/monitoring/OrgRateLimitsView.tsx",
-   "lines": 105,
+   "lines": 104,
    "exports": [
     "const OrgRateLimitsView"
    ],
@@ -108780,7 +108800,7 @@
   },
   "src/components/lux/monitoring/ReaperAlertSettingsCard.tsx": {
    "path": "src/components/lux/monitoring/ReaperAlertSettingsCard.tsx",
-   "lines": 211,
+   "lines": 215,
    "exports": [
     "function ReaperAlertSettingsCard"
    ],
@@ -108879,7 +108899,7 @@
   },
   "src/components/lux/monitoring/SlaAlertSettingsCard.tsx": {
    "path": "src/components/lux/monitoring/SlaAlertSettingsCard.tsx",
-   "lines": 193,
+   "lines": 191,
    "exports": [
     "function SlaAlertSettingsCard"
    ],
@@ -109014,7 +109034,7 @@
   },
   "src/components/lux/monitoring/SlaHistoryCard.tsx": {
    "path": "src/components/lux/monitoring/SlaHistoryCard.tsx",
-   "lines": 401,
+   "lines": 403,
    "exports": [
     "function SlaHistoryCard"
    ],
@@ -109186,7 +109206,7 @@
   },
   "src/components/lux/monitoring/SystemRecoveryPanel.tsx": {
    "path": "src/components/lux/monitoring/SystemRecoveryPanel.tsx",
-   "lines": 406,
+   "lines": 407,
    "exports": [
     "function SystemRecoveryPanel"
    ],
@@ -109488,7 +109508,7 @@
   },
   "src/components/lux/onboarding/ConfettiEffect.tsx": {
    "path": "src/components/lux/onboarding/ConfettiEffect.tsx",
-   "lines": 83,
+   "lines": 87,
    "exports": [
     "function ConfettiEffect"
    ],
@@ -109545,7 +109565,7 @@
   },
   "src/components/lux/organizations/InviteSection.tsx": {
    "path": "src/components/lux/organizations/InviteSection.tsx",
-   "lines": 285,
+   "lines": 287,
    "exports": [
     "type InviteFilter",
     "interface ResendEntry",
@@ -109628,7 +109648,7 @@
   },
   "src/components/lux/security/OrgViolationAlertsPanel.tsx": {
    "path": "src/components/lux/security/OrgViolationAlertsPanel.tsx",
-   "lines": 313,
+   "lines": 312,
    "exports": [
     "function OrgViolationAlertsPanel"
    ],
@@ -109855,7 +109875,7 @@
   },
   "src/components/lux/settings/MFASetup.tsx": {
    "path": "src/components/lux/settings/MFASetup.tsx",
-   "lines": 213,
+   "lines": 216,
    "exports": [
     "const MFASetup"
    ],
@@ -109890,7 +109910,7 @@
   },
   "src/components/lux/settings/RLSDiscoveryView.tsx": {
    "path": "src/components/lux/settings/RLSDiscoveryView.tsx",
-   "lines": 508,
+   "lines": 512,
    "exports": [
     "const RLSDiscoveryView"
    ],
@@ -109908,7 +109928,7 @@
   },
   "src/components/lux/settings/RLSRegistryCoverage.tsx": {
    "path": "src/components/lux/settings/RLSRegistryCoverage.tsx",
-   "lines": 169,
+   "lines": 171,
    "exports": [
     "const RLSRegistryCoverage"
    ],
@@ -109918,7 +109938,7 @@
   },
   "src/components/lux/settings/RLSVerificationPanel.tsx": {
    "path": "src/components/lux/settings/RLSVerificationPanel.tsx",
-   "lines": 541,
+   "lines": 543,
    "exports": [
     "const RLSVerificationPanel"
    ],
@@ -109974,7 +109994,7 @@
   },
   "src/components/lux/settings/WarmupPanel.tsx": {
    "path": "src/components/lux/settings/WarmupPanel.tsx",
-   "lines": 223,
+   "lines": 224,
    "exports": [
     "function WarmupPanel"
    ],
@@ -110071,7 +110091,7 @@
   },
   "src/components/lux/stakeholders/StakeholderEditDialog.tsx": {
    "path": "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
-   "lines": 365,
+   "lines": 362,
    "exports": [
     "interface StakeholderEditavel",
     "function StakeholderEditDialog"
@@ -110349,7 +110369,7 @@
   },
   "src/contexts/ActiveOrgContext.tsx": {
    "path": "src/contexts/ActiveOrgContext.tsx",
-   "lines": 108,
+   "lines": 112,
    "exports": [
     "function ActiveOrgProvider"
    ]
@@ -111019,7 +111039,7 @@
   },
   "src/hooks/useChangelog.ts": {
    "path": "src/hooks/useChangelog.ts",
-   "lines": 89,
+   "lines": 87,
    "exports": [
     "interface ChangelogEntry",
     "const CATEGORY_LABEL",
@@ -111482,7 +111502,7 @@
   },
   "src/hooks/useDashboardLayout.ts": {
    "path": "src/hooks/useDashboardLayout.ts",
-   "lines": 138,
+   "lines": 145,
    "exports": [
     "interface DashboardWidget",
     "function useDashboardLayout"
@@ -112758,7 +112778,7 @@
   },
   "src/hooks/useMFA.ts": {
    "path": "src/hooks/useMFA.ts",
-   "lines": 140,
+   "lines": 142,
    "exports": [
     "interface MFAFactor",
     "interface MFAEnrollData",
@@ -112992,7 +113012,7 @@
   },
   "src/hooks/useOnboardingState.ts": {
    "path": "src/hooks/useOnboardingState.ts",
-   "lines": 75,
+   "lines": 74,
    "exports": [
     "function useOnboardingState"
    ],
@@ -113388,7 +113408,7 @@
   },
   "src/hooks/usePersistedFilters.ts": {
    "path": "src/hooks/usePersistedFilters.ts",
-   "lines": 93,
+   "lines": 95,
    "exports": [
     "function usePersistedFilters"
    ],
@@ -114246,6 +114266,20 @@
    ],
    "percents": [
     "if (Math.abs(deltaX) > threshold && deltaY < Math.abs(deltaX) * 0.7) {"
+   ]
+  },
+  "src/hooks/useSyncedState.ts": {
+   "path": "src/hooks/useSyncedState.ts",
+   "lines": 85,
+   "exports": [
+    "function useSyncedState",
+    "function useResetOnChange",
+    "function useNow"
+   ],
+   "hooks": [
+    "useSyncedState",
+    "useResetOnChange",
+    "useNow"
    ]
   },
   "src/hooks/useTaskReminders.ts": {
@@ -118330,14 +118364,14 @@
   },
   "src/pages/CnpjSettingsPage.tsx": {
    "path": "src/pages/CnpjSettingsPage.tsx",
-   "lines": 270,
+   "lines": 274,
    "exports": [
     "function CnpjSettingsPage"
    ]
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 297,
+   "lines": 296,
    "exports": [
     "default Index"
    ],
@@ -131640,10 +131674,71 @@
   }
  },
  "git": {
-  "sha": "6444176c2908bd92a2242043d96242eec7e02a27",
+  "sha": "551bc143dae59f5279b861d2e30be7292af6eebb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "551bc14",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)",
+    "files": [
+     "eslint.config.js",
+     "scripts/ci/eslint-baseline.json",
+     "src/components/lux/AddCompanyDialog.tsx",
+     "src/components/lux/AutoTopProgressBar.tsx",
+     "src/components/lux/CommandPalette.tsx",
+     "src/components/lux/CompaniesMapView.tsx",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/EditCompanyDialog.tsx",
+     "src/components/lux/FieldError.tsx",
+     "src/components/lux/ICPConfigView.tsx",
+     "src/components/lux/IntentSignalsView.tsx",
+     "src/components/lux/LushaIntelligenceView.tsx",
+     "src/components/lux/LuxImage.tsx",
+     "src/components/lux/OrgViolationsView.tsx",
+     "src/components/lux/OrganizationsView.tsx",
+     "src/components/lux/ProxyFormDialog.tsx",
+     "src/components/lux/StakeholderFinderView.tsx",
+     "src/components/lux/integrations/EmailAccountsPanel.tsx",
+     "src/components/lux/integrations/RedirectUriChecklist.tsx",
+     "src/components/lux/layout/Sidebar.tsx",
+     "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
+     "src/components/lux/lusha/SessionsPanel.tsx",
+     "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx",
+     "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx",
+     "src/components/lux/monitoring/DlqAlertSettingsCard.tsx",
+     "src/components/lux/monitoring/DlqHealthCard.tsx",
+     "src/components/lux/monitoring/OrgRateLimitsView.tsx",
+     "src/components/lux/monitoring/ReaperAlertSettingsCard.tsx",
+     "src/components/lux/monitoring/SlaAlertSettingsCard.tsx",
+     "src/components/lux/monitoring/SlaHistoryCard.tsx",
+     "src/components/lux/monitoring/SystemRecoveryPanel.tsx",
+     "src/components/lux/onboarding/ConfettiEffect.tsx",
+     "src/components/lux/organizations/InviteSection.tsx",
+     "src/components/lux/security/OrgViolationAlertsPanel.tsx",
+     "src/components/lux/settings/MFASetup.tsx",
+     "src/components/lux/settings/RLSDiscoveryView.tsx",
+     "src/components/lux/settings/RLSRegistryCoverage.tsx",
+     "src/components/lux/settings/RLSVerificationPanel.tsx",
+     "src/components/lux/settings/WarmupPanel.tsx",
+     "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
+     "src/components/lux/view-skeleton-map.tsx",
+     "src/contexts/ActiveOrgContext.tsx",
+     "src/hooks/use-mobile.tsx",
+     "src/hooks/useChangelog.ts",
+     "src/hooks/useDashboardLayout.ts",
+     "src/hooks/useMFA.ts",
+     "src/hooks/useOnboardingState.ts",
+     "src/hooks/usePermissions.ts",
+     "src/hooks/usePersistedFilters.ts",
+     "src/hooks/useSyncedState.ts",
+     "src/pages/CnpjSettingsPage.tsx",
+     "src/pages/Index.tsx"
+    ]
+   },
    {
     "sha": "6444176",
     "date": "2026-12-08",
@@ -132277,17 +132372,6 @@
      "src/integrations/supabase/types.ts",
      "supabase/migrations/20261204200000_ip_acesso_status.sql"
     ]
-   },
-   {
-    "sha": "50be918",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): liga a restricao por IP, que existia e nao bloqueava nada (#436)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/lux/settings/IpAllowlistPanel.tsx",
-     "supabase/migrations/20261204190000_enforce_ip_allowlist.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -132298,6 +132382,10 @@
    [
     "package.json",
     7
+   ],
+   [
+    "src/components/lux/CompanyDetailModal.tsx",
+    4
    ],
    [
     "docs/estado/04-integracoes.md",
@@ -132312,6 +132400,10 @@
     4
    ],
    [
+    "src/components/lux/CompaniesView.tsx",
+    3
+   ],
+   [
     "supabase/functions/admin-list-companies/index.ts",
     3
    ],
@@ -132324,51 +132416,43 @@
     3
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
-    3
-   ],
-   [
     "supabase/functions/technographics-detect/index.ts",
     3
    ],
    [
-    "src/components/lux/analytics/ConversionTab.tsx",
+    "eslint.config.js",
     2
    ],
    [
-    "supabase/functions/campaign-dispatch/index.ts",
+    "scripts/ci/eslint-baseline.json",
     2
    ],
    [
-    "supabase/functions/gmaps-proxy/index.ts",
+    "src/components/lux/CompaniesMapView.tsx",
     2
    ],
    [
-    "supabase/functions/lusha-decision-makers/index.ts",
+    "src/components/lux/ICPConfigView.tsx",
     2
    ],
    [
-    "supabase/functions/send-scheduled-reports/index.ts",
+    "src/components/lux/LushaIntelligenceView.tsx",
     2
    ],
    [
-    "supabase/functions/web-scrape-extract/index.ts",
+    "src/components/lux/LuxImage.tsx",
     2
    ],
    [
-    "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql",
+    "src/components/lux/StakeholderFinderView.tsx",
     2
    ],
    [
-    "supabase/functions/_shared/__tests__/guard-centralizado-aplicado.test.ts",
+    "src/components/lux/integrations/EmailAccountsPanel.tsx",
     2
    ],
    [
-    "supabase/migrations/20261206120000_guard_centralizado_aplicado.sql",
-    2
-   ],
-   [
-    "inventario/estado/edges.json",
+    "src/components/lux/layout/Sidebar.tsx",
     2
    ]
   ]

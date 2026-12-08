@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 266,
+ "total": 268,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -84,7 +84,7 @@
     "AddCompanyDialog"
    ],
    "export_default": null,
-   "linhas": 370,
+   "linhas": 368,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -720,11 +720,12 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 235,
+   "linhas": 237,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
-    "usePermissions"
+    "usePermissions",
+    "useResetOnChange"
    ],
    "tabelas": [
     "companies",
@@ -775,7 +776,7 @@
     "CompaniesMapView"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 221,
    "dominio": "components/lux",
    "hooks_locais": [
     "useToast"
@@ -793,13 +794,14 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 613,
+   "linhas": 612,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useCan",
     "useConfirm",
     "useDemo",
+    "useResetOnChange",
     "useToast"
    ],
    "tabelas": [
@@ -829,7 +831,7 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 536,
+   "linhas": 541,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -1161,9 +1163,10 @@
     "EditCompanyDialog"
    ],
    "export_default": null,
-   "linhas": 411,
+   "linhas": 442,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useResetOnChange",
     "useToast",
     "useUnsavedChanges"
    ],
@@ -1251,6 +1254,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/FieldError.tsx",
+   "exports": [
+    "FieldError"
+   ],
+   "export_default": null,
+   "linhas": 11,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/GmapsScraperView.tsx",
    "exports": [
     "GmapsScraperView"
@@ -1300,11 +1317,12 @@
     "ICPConfigView"
    ],
    "export_default": null,
-   "linhas": 523,
+   "linhas": 519,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useICPConfig",
+    "useResetOnChange",
     "useUnsavedChanges"
    ],
    "tabelas": [
@@ -1527,9 +1545,11 @@
     "RedirectUriChecklist"
    ],
    "export_default": null,
-   "linhas": 271,
+   "linhas": 263,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useResetOnChange"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1573,7 +1593,7 @@
     "IntentSignalsView"
    ],
    "export_default": null,
-   "linhas": 407,
+   "linhas": 445,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -1777,11 +1797,12 @@
     "OrgCreditBudgetCard"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 137,
    "dominio": "components/lux",
    "hooks_locais": [
     "useOrgCreditBudget",
-    "usePermissions"
+    "usePermissions",
+    "useResetOnChange"
    ],
    "tabelas": [],
    "edges": [],
@@ -1795,9 +1816,10 @@
     "SessionsPanel"
    ],
    "export_default": null,
-   "linhas": 408,
+   "linhas": 400,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useResetOnChange",
     "useToast"
    ],
    "tabelas": [
@@ -1829,7 +1851,7 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2275,
+   "linhas": 2276,
    "dominio": "components/lux",
    "hooks_locais": [
     "useFeatureFlag",
@@ -1854,7 +1876,7 @@
     "LuxImage"
    ],
    "export_default": "LuxImage",
-   "linhas": 96,
+   "linhas": 95,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1896,7 +1918,7 @@
     "ApiLatencyAlertSettingsCard"
    ],
    "export_default": null,
-   "linhas": 212,
+   "linhas": 209,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2001,7 +2023,7 @@
     "CircuitBreakerAlertSettingsCard"
    ],
    "export_default": null,
-   "linhas": 191,
+   "linhas": 188,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2053,12 +2075,14 @@
     "DlqAlertSettingsCard"
    ],
    "export_default": null,
-   "linhas": 486,
+   "linhas": 485,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useDlqAlertHistory",
     "useDlqAlertSettings",
+    "useNow",
+    "useResetOnChange",
     "useSaveDlqAlertSettings"
    ],
    "tabelas": [],
@@ -2080,7 +2104,8 @@
     "useDlqAlertHistory",
     "useDlqAlertSettings",
     "useDlqHealth",
-    "useDlqTrend"
+    "useDlqTrend",
+    "useNow"
    ],
    "tabelas": [],
    "edges": [],
@@ -2310,10 +2335,11 @@
     "OrgRateLimitsView"
    ],
    "export_default": null,
-   "linhas": 105,
+   "linhas": 104,
    "dominio": "components/lux",
    "hooks_locais": [
     "useOrgRateLimit",
+    "useSyncedState",
     "useUpsertOrgRateLimit"
    ],
    "tabelas": [],
@@ -2378,7 +2404,7 @@
     "ReaperAlertSettingsCard"
    ],
    "export_default": null,
-   "linhas": 211,
+   "linhas": 215,
    "dominio": "components/lux",
    "hooks_locais": [
     "useReaperAlertSettings",
@@ -2515,7 +2541,7 @@
     "SlaAlertSettingsCard"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 191,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -2561,9 +2587,11 @@
     "SlaHistoryCard"
    ],
    "export_default": null,
-   "linhas": 401,
+   "linhas": 403,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useNow"
+   ],
    "tabelas": [
     "queue_sla_defaults",
     "queue_sla_history"
@@ -2684,9 +2712,11 @@
     "SystemRecoveryPanel"
    ],
    "export_default": "SystemRecoveryPanel",
-   "linhas": 406,
+   "linhas": 407,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useNow"
+   ],
    "tabelas": [],
    "edges": [
     "system-recovery-status"
@@ -2763,7 +2793,7 @@
     "ConfettiEffect"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 87,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -2837,9 +2867,11 @@
     "ResendEntry"
    ],
    "export_default": null,
-   "linhas": 285,
+   "linhas": 287,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useNow"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -2927,7 +2959,7 @@
     "OrganizationsView"
    ],
    "export_default": null,
-   "linhas": 541,
+   "linhas": 545,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2984,11 +3016,12 @@
     "OrgViolationsView"
    ],
    "export_default": "OrgViolationsView",
-   "linhas": 415,
+   "linhas": 417,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useMyOrganizations",
+    "useNow",
     "usePermissions"
    ],
    "tabelas": [
@@ -3067,7 +3100,7 @@
     "ProxyFormDialog"
    ],
    "export_default": null,
-   "linhas": 155,
+   "linhas": 159,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCreateProxy",
@@ -3149,7 +3182,7 @@
     "OrgViolationAlertsPanel"
    ],
    "export_default": null,
-   "linhas": 313,
+   "linhas": 312,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization"
@@ -3270,7 +3303,7 @@
     "MFASetup"
    ],
    "export_default": null,
-   "linhas": 213,
+   "linhas": 216,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3320,7 +3353,7 @@
     "RLSDiscoveryView"
    ],
    "export_default": "RLSDiscoveryView",
-   "linhas": 508,
+   "linhas": 512,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3334,7 +3367,7 @@
     "RLSRegistryCoverage"
    ],
    "export_default": null,
-   "linhas": 169,
+   "linhas": 171,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3348,7 +3381,7 @@
     "RLSVerificationPanel"
    ],
    "export_default": null,
-   "linhas": 541,
+   "linhas": 543,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -3386,7 +3419,7 @@
     "WarmupPanel"
    ],
    "export_default": null,
-   "linhas": 223,
+   "linhas": 224,
    "dominio": "components/lux",
    "hooks_locais": [
     "useWarmupProfile"
@@ -3477,12 +3510,13 @@
     "StakeholderFinderView"
    ],
    "export_default": null,
-   "linhas": 544,
+   "linhas": 545,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useDemo",
-    "useLeadScores"
+    "useLeadScores",
+    "useResetOnChange"
    ],
    "tabelas": [
     "stakeholders"
@@ -3514,9 +3548,11 @@
     "StakeholderEditavel"
    ],
    "export_default": null,
-   "linhas": 365,
+   "linhas": 362,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useResetOnChange"
+   ],
    "tabelas": [
     "companies",
     "stakeholders"
@@ -3625,6 +3661,20 @@
    "hooks_locais": [
     "useUnsavedChanges"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/view-skeleton-map.tsx",
+   "exports": [
+    "ViewSkeleton"
+   ],
+   "export_default": null,
+   "linhas": 45,
+   "dominio": "components/lux",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4194,7 +4244,7 @@
     "ActiveOrgProvider"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 112,
    "dominio": "contexts",
    "hooks_locais": [
     "useAuth",
@@ -4297,7 +4347,7 @@
     "CnpjSettingsPage"
    ],
    "export_default": "CnpjSettingsPage",
-   "linhas": 270,
+   "linhas": 274,
    "dominio": "pages",
    "hooks_locais": [
     "useCnpjAutoEnrichSetting",
@@ -4316,7 +4366,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 297,
+   "linhas": 296,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",

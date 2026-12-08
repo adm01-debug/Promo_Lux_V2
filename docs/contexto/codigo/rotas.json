@@ -111,6 +111,7 @@
     "useNavigationHistory",
     "useNextBestActions",
     "useNotificationCount",
+    "useNow",
     "useOAuthSandboxSnapshots",
     "useOnboardingState",
     "useOracleEnrichContact",
@@ -140,6 +141,7 @@
     "useRef",
     "useRefreshNextBestActions",
     "useRemoveMember",
+    "useResetOnChange",
     "useResolveIncident",
     "useRevokeInvite",
     "useRolePermissions",
@@ -157,6 +159,7 @@
     "useState",
     "useSurveys",
     "useSwipeGesture",
+    "useSyncExternalStore",
     "useTaskReminders",
     "useTheme",
     "useThemeColors",
@@ -246,6 +249,7 @@
     "useNavigationHistory",
     "useNextBestActions",
     "useNotificationCount",
+    "useNow",
     "useOAuthSandboxSnapshots",
     "useOnboardingState",
     "useOracleEnrichContact",
@@ -270,6 +274,7 @@
     "useRecentViews",
     "useRefreshNextBestActions",
     "useRemoveMember",
+    "useResetOnChange",
     "useResolveIncident",
     "useRevokeInvite",
     "useRolePermissions",
@@ -500,7 +505,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 308
+   "arquivos_puxados": 310
   },
   {
    "protegida": true,
@@ -787,6 +792,7 @@
     "useMemo",
     "useMutation",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "useOrgProxies",
@@ -816,6 +822,7 @@
     "useReplayDlqBatch",
     "useReplayWebDlq",
     "useResetCircuitBreaker",
+    "useResetOnChange",
     "useResilienceComparison",
     "useResilienceSimulator",
     "useResolveIncident",
@@ -829,12 +836,14 @@
     "useScrapeQueueJobs",
     "useSnapshotHistory",
     "useState",
+    "useSyncedState",
     "useToast",
     "useTriggerHealthCheck",
     "useUpdateMemberRole",
     "useUpdateProxy",
     "useUpdateReaperAlertSettings",
     "useUpsertOrgRateLimit",
+    "useWatch",
     "useWebDlqHealth",
     "useWebScrapeExtract",
     "useWebScrapeState",
@@ -880,6 +889,7 @@
     "useInstagramQueue",
     "useInstagramResults",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "useOrgProxies",
@@ -904,6 +914,7 @@
     "useReplayDlqBatch",
     "useReplayWebDlq",
     "useResetCircuitBreaker",
+    "useResetOnChange",
     "useResilienceComparison",
     "useResilienceSimulator",
     "useResolveIncident",
@@ -915,6 +926,7 @@
     "useSaveIncident",
     "useScrapeQueue",
     "useScrapeQueueJobs",
+    "useSyncedState",
     "useToast",
     "useUpdateMemberRole",
     "useUpdateProxy",
@@ -1031,7 +1043,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 138
+   "arquivos_puxados": 139
   },
   {
    "protegida": false,
@@ -1646,6 +1658,7 @@
     "useMemo",
     "useMutation",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
@@ -1655,9 +1668,11 @@
     "useRecentCompanies",
     "useRef",
     "useRemoveMember",
+    "useResetOnChange",
     "useRevokeInvite",
     "useRolePermissions",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useUnsavedChanges",
     "useUpdateMemberRole"
@@ -1677,12 +1692,14 @@
     "useDemo",
     "useIsMobile",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
+    "useResetOnChange",
     "useRevokeInvite",
     "useRolePermissions",
     "useToast",
@@ -1729,7 +1746,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 66
+   "arquivos_puxados": 68
   },
   {
    "id": "dashboard",
@@ -1817,6 +1834,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
     "useOraclePreflight",
@@ -1842,6 +1860,7 @@
     "useRef",
     "useRefreshNextBestActions",
     "useRemoveMember",
+    "useResetOnChange",
     "useResolveIncident",
     "useRevokeInvite",
     "useRolePermissions",
@@ -1856,6 +1875,7 @@
     "useSortable",
     "useState",
     "useSurveys",
+    "useSyncExternalStore",
     "useTaskReminders",
     "useTheme",
     "useThemeColors",
@@ -1940,6 +1960,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
     "useOraclePreflight",
@@ -1960,6 +1981,7 @@
     "useRecentCompanies",
     "useRefreshNextBestActions",
     "useRemoveMember",
+    "useResetOnChange",
     "useResolveIncident",
     "useRevokeInvite",
     "useRolePermissions",
@@ -2176,7 +2198,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 269
+   "arquivos_puxados": 271
   },
   {
    "id": "deals",
@@ -2423,11 +2445,13 @@
     "useICPConfig",
     "useMutation",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "useQuery",
     "useQueryClient",
     "useRemoveMember",
+    "useResetOnChange",
     "useRevokeInvite",
     "useState",
     "useToast",
@@ -2441,9 +2465,11 @@
     "useCreateOrganization",
     "useICPConfig",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "useRemoveMember",
+    "useResetOnChange",
     "useRevokeInvite",
     "useToast",
     "useUnsavedChanges",
@@ -2468,7 +2494,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "id": "integrations",
@@ -2494,6 +2520,7 @@
     "useMemo",
     "useMutation",
     "useMyOrganizations",
+    "useNow",
     "useOAuthSandboxSnapshots",
     "useOrgInvites",
     "useOrgMembers",
@@ -2501,6 +2528,7 @@
     "useQuery",
     "useQueryClient",
     "useRemoveMember",
+    "useResetOnChange",
     "useRevokeInvite",
     "useRolePermissions",
     "useSaveOAuthSnapshot",
@@ -2525,11 +2553,13 @@
     "useEmailSyncLog",
     "useEnvProfiles",
     "useMyOrganizations",
+    "useNow",
     "useOAuthSandboxSnapshots",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
     "useRemoveMember",
+    "useResetOnChange",
     "useRevokeInvite",
     "useRolePermissions",
     "useSaveOAuthSnapshot",
@@ -2576,7 +2606,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 56
   },
   {
    "id": "intent",
@@ -2674,6 +2704,7 @@
     "useMemo",
     "useMutation",
     "useMyOrganizations",
+    "useNow",
     "useOracleEnrichContact",
     "useOraclePreflight",
     "useOraclePushBitrix",
@@ -2685,6 +2716,7 @@
     "useQuery",
     "useQueryClient",
     "useRemoveMember",
+    "useResetOnChange",
     "useRevokeInvite",
     "useRolePermissions",
     "useSearchParams",
@@ -2703,6 +2735,7 @@
     "useFeatureFlags",
     "useLushaCreditUsage",
     "useMyOrganizations",
+    "useNow",
     "useOracleEnrichContact",
     "useOraclePreflight",
     "useOraclePushBitrix",
@@ -2712,6 +2745,7 @@
     "useOrgMembers",
     "usePermissions",
     "useRemoveMember",
+    "useResetOnChange",
     "useRevokeInvite",
     "useRolePermissions",
     "useToast",
@@ -2764,7 +2798,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 53
   },
   {
    "id": "map",
@@ -2776,12 +2810,14 @@
     "useEffect",
     "useMap",
     "useMemo",
+    "useNow",
     "useQuery",
     "useQueryClient",
     "useState",
     "useToast"
    ],
    "hooks_locais": [
+    "useNow",
     "useToast"
    ],
    "tabelas": [
@@ -2796,7 +2832,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 22
   },
   {
    "id": "monitoring",
@@ -2898,6 +2934,7 @@
     "useMemo",
     "useMutation",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
@@ -2916,6 +2953,7 @@
     "useCreateInvite",
     "useCreateOrganization",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
@@ -2949,7 +2987,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "id": "organizations",
@@ -2968,6 +3006,7 @@
     "useMemo",
     "useMutation",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "useQuery",
@@ -2987,6 +3026,7 @@
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "useRemoveMember",
@@ -3016,7 +3056,7 @@
     "admin",
     "button"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 39
   },
   {
    "id": "recycle-bin",
@@ -3210,6 +3250,7 @@
     "useMutation",
     "useMyOrganizations",
     "useNextBestActions",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
@@ -3243,6 +3284,7 @@
     "useIpAllowlist",
     "useMyOrganizations",
     "useNextBestActions",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
@@ -3313,7 +3355,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 58
   },
   {
    "id": "stakeholders",
@@ -3333,6 +3375,7 @@
     "useMemo",
     "useMutation",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "useQuery",
@@ -3340,6 +3383,7 @@
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
+    "useResetOnChange",
     "useRevokeInvite",
     "useState",
     "useToast",
@@ -3354,11 +3398,13 @@
     "useDemo",
     "useLeadScores",
     "useMyOrganizations",
+    "useNow",
     "useOrgInvites",
     "useOrgMembers",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
+    "useResetOnChange",
     "useRevokeInvite",
     "useToast",
     "useUpdateMemberRole"
@@ -3393,7 +3439,7 @@
     "CTO",
     "status"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 34
   },
   {
    "id": "suppressions",

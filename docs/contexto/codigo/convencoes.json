@@ -7,12 +7,12 @@
    "src/pages (12)"
   ],
   "componentes": [
-   "src/components (248)",
+   "src/components (250)",
    "src/pages (12)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (99)",
+   "src/hooks (100)",
    "src/contexts (3)",
    "src/components (1)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (266)"
+  ".tsx (268)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)",
    "chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)",
    "chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)",
    "chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)",
-   "chore(deps): 27 patches de producao (radix, hookform, react-query) (#475)",
-   "chore(deps): vite 8.4.2, patches e remocao do react-day-picker orfao (#473)"
+   "chore(deps): 27 patches de producao (radix, hookform, react-query) (#475)"
   ]
  },
  "pr_template": null,

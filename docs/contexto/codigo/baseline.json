@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6444176c2908bd92a2242043d96242eec7e02a27",
+  "commit": "551bc143dae59f5279b861d2e30be7292af6eebb",
   "branch": "main",
-  "data_commit": "2026-12-08T13:58:21-03:00",
+  "data_commit": "2026-12-08T19:10:18-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "551bc14",
+    "data": "2026-12-08",
+    "assunto": "chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)"
+   },
    {
     "sha": "6444176",
     "data": "2026-12-08",
@@ -126,18 +131,13 @@
     "sha": "5870869",
     "data": "2026-12-04",
     "assunto": "fix(avatares): fallback quando a foto do usuario nao carrega (#442)"
-   },
-   {
-    "sha": "e16c28a",
-    "data": "2026-12-04",
-    "assunto": "feat(catalogo): recupera LuxImage e elimina imagem quebrada sem fallback (#441)"
    }
   ],
-  "arquivos_mudados_7d": 567,
+  "arquivos_mudados_7d": 601,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 607
+    "mudancas": 647
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -262,6 +262,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 11
    },
@@ -270,7 +274,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 10
    },
    {
@@ -282,44 +286,40 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 8
+    "arquivo": "src/components/lux/StakeholderFinderView.tsx",
+    "mudancas": 9
    },
    {
-    "arquivo": "docs/LGPD.md",
+    "arquivo": "AGENTS.md",
     "mudancas": 8
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 10
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 1539,
-  "arquivos_codigo": 916,
-  "linhas_codigo": 155893,
+  "arquivos_total": 1541,
+  "arquivos_codigo": 918,
+  "linhas_codigo": 156076,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 22,
-  "componentes": 266,
-  "hooks": 103,
+  "componentes": 268,
+  "hooks": 104,
   "edge_functions": 71,
   "tabelas": 136,
   "migrations": 398,
@@ -408,7 +408,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 40
+   "linhas": 39
   },
   "playwright-fixture.ts": {
    "arquivos": 1,
@@ -563,16 +563,16 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 344,
-   "linhas": 58717
+   "arquivos": 345,
+   "linhas": 58801
   },
   "src/contexts": {
    "arquivos": 10,
-   "linhas": 679
+   "linhas": 683
   },
   "src/hooks": {
-   "arquivos": 135,
-   "linhas": 16049
+   "arquivos": 136,
+   "linhas": 16142
   },
   "src/integrations": {
    "arquivos": 19,
@@ -588,7 +588,7 @@
   },
   "src/pages": {
    "arquivos": 13,
-   "linhas": 2527
+   "linhas": 2530
   },
   "src/test": {
    "arquivos": 4,
@@ -622,7 +622,7 @@
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 2275
+   "linhas": 2276
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -694,7 +694,7 @@
   },
   {
    "arquivo": "src/components/lux/CompaniesView.tsx",
-   "linhas": 613
+   "linhas": 612
   },
   {
    "arquivo": "supabase/functions/lusha-search/index.ts",
@@ -746,7 +746,7 @@
   },
   {
    "arquivo": "src/components/lux/settings/RLSDiscoveryView.tsx",
-   "linha": 443,
+   "linha": 447,
    "tipo": "TODO",
    "texto": "</code> por valores reais quando necessário."
   },
