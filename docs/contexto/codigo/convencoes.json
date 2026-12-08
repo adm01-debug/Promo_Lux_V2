@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)",
    "chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)",
    "chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)",
    "chore(deps): 27 patches de producao (radix, hookform, react-query) (#475)",
-   "chore(deps): vite 8.4.2, patches e remocao do react-day-picker orfao (#473)",
-   "chore(deps): lucide-react 1.87 e @lovable.dev/mcp-js 3.6.2 (producao minor/patch) (#471)"
+   "chore(deps): vite 8.4.2, patches e remocao do react-day-picker orfao (#473)"
   ]
  },
  "pr_template": null,

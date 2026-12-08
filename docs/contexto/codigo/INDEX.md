@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a5a416f05b0e625f6e4d4609c0b8fcceb99f7df5` (2026-12-08T13:27:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6444176c2908bd92a2242043d96242eec7e02a27` (2026-12-08T13:58:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -281,14 +281,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9687 nós · 20960 arestas · 899 comunidades · grafo do commit `a5a416f0`
-- comunidades maiores: button.tsx (212), lucide-react (209), react (144), cn (114), framer-motion (96), ref_node_fs (93), CompaniesView.tsx (82), vitest (81), JobDetailsSheet.tsx (79), LushaIntelligenceView.tsx (79), gerar.mjs (79), gmaps-proxy/index.ts (77)
+- 9689 nós · 20962 arestas · 898 comunidades · grafo do commit `6444176c`
+- comunidades maiores: button.tsx (185), lucide-react (163), badge.tsx (143), Itens IMPLEMENTADO (prova de cobertura) (127), cn (113), @tanstack/react-query (106), ref_https (99), ref_node_fs (91), useActiveOrganization (90), CompaniesView.tsx (80), gerar.mjs (79), campaign-dispatch/index.ts (78)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (80)
-- package.json (29)
+- package.json (30)
 - package-lock.json (26)
 - src/integrations/supabase/types.ts (18)
 - supabase/config.toml (18)
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-08 `6444176` chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)
 - 2026-12-08 `a5a416f` chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)
 - 2026-12-08 `a3eeca8` chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)
 - 2026-12-08 `8fe7e3d` chore(deps): 27 patches de producao (radix, hookform, react-query) (#475)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `1419c60` fix: lixeira vazando em leitores, atalhos no Mac e locking da empresa (#455)
 - 2026-12-05 `fc862ec` fix(technographics): impede SSRF ao buscar o site da empresa (#452)
 - 2026-12-05 `46d29a1` fix(mapa): escapa popup contra XSS e bloqueia javascript: em website (#451)
-- 2026-12-05 `a725494` fix(admin): fecha vazamento entre organizacoes e le colunas inexistentes (#450)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

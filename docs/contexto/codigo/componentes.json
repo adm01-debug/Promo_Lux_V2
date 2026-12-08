@@ -2072,7 +2072,7 @@
     "DlqHealthCard"
    ],
    "export_default": null,
-   "linhas": 497,
+   "linhas": 496,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2578,7 +2578,7 @@
     "SlaHistoryTrendChart"
    ],
    "export_default": null,
-   "linhas": 201,
+   "linhas": 202,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],

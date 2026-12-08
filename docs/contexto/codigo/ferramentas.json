@@ -103,7 +103,7 @@
    "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
    "test:watch": "vitest"
   },
-  "dependencias": 63,
+  "dependencias": 64,
   "dev_dependencias": 30,
   "principais": {
    "@supabase/supabase-js": "^2.120.0",
@@ -114,10 +114,11 @@
    "react": "19",
    "react-dom": "19",
    "react-hook-form": "7",
+   "react-is": "^19.3.1",
    "react-leaflet": "5.0.0",
    "react-resizable-panels": "4",
    "react-router-dom": "7",
-   "recharts": "^2.15.4",
+   "recharts": "^3.11.3",
    "tailwindcss-animate": "^1.0.7",
    "zod": "^4.6.7"
   },

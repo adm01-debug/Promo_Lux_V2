@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a5a416f05b0e625f6e4d4609c0b8fcceb99f7df5",
+  "commit": "6444176c2908bd92a2242043d96242eec7e02a27",
   "branch": "main",
-  "data_commit": "2026-12-08T13:27:12-03:00",
+  "data_commit": "2026-12-08T13:58:21-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6444176",
+    "data": "2026-12-08",
+    "assunto": "chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)"
+   },
    {
     "sha": "a5a416f",
     "data": "2026-12-08",
@@ -126,18 +131,13 @@
     "sha": "e16c28a",
     "data": "2026-12-04",
     "assunto": "feat(catalogo): recupera LuxImage e elimina imagem quebrada sem fallback (#441)"
-   },
-   {
-    "sha": "c452013",
-    "data": "2026-12-04",
-    "assunto": "docs: marca os retratos de ago/nov como historicos com a medicao de hoje (#440)"
    }
   ],
-  "arquivos_mudados_7d": 562,
+  "arquivos_mudados_7d": 567,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 601
+    "mudancas": 607
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "package-lock.json",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "package-lock.json",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 288
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 12
+    "commits": 11
    }
   ]
  },
