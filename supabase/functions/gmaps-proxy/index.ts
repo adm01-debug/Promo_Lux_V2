@@ -352,7 +352,7 @@ async function sincronizaResultadosDoJob(
       error: (err as Error).message,
       job_id: job.id,
     });
-    throw new Error("Failed to download results from external API");
+    throw new Error("Failed to download results from external API", { cause: err });
   }
 
   // Gravacao unica (G16-1): vive em _shared/scrape-results-save.ts.

@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
 
   const aiJson = await aiRes.json();
   const content = aiJson.choices?.[0]?.message?.content;
-  let extracted: unknown = null;
+  let extracted: unknown;
   try {
     extracted = typeof content === "string" ? JSON.parse(content) : content;
   } catch {

@@ -56,7 +56,7 @@ function corsAndJson(extra: Record<string, string> = {}) {
  */
 async function safeJson(res: Response): Promise<Record<string, unknown>> {
   const contentType = res.headers.get("content-type") ?? "";
-  let text = "";
+  let text: string;
   try {
     text = await res.text();
   } catch (e) {
