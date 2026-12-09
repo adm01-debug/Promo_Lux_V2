@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc5b8079b74c83a9454dbe250123d7dea1f376d3` (2026-12-09T13:16:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2f78b96d65d9854d10584aff48cba47e9a9a3c22` (2026-12-09T13:51:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1544 |
 | arquivos_codigo | 921 |
-| linhas_codigo | 156477 |
+| linhas_codigo | 156563 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -281,15 +281,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9725 nós · 21115 arestas · 901 comunidades · grafo do commit `fc5b8079`
-- comunidades maiores: lucide-react (206), Button (176), utils.ts (170), react (122), LushaIntelligenceView.tsx (95), ref_node_fs (94), vitest (87), workflow-engine/index.ts (86), button.tsx (86), withOrg.ts (81), gerar.mjs (79), campaign-dispatch/index.ts (77)
+- 9725 nós · 21123 arestas · 904 comunidades · grafo do commit `2f78b96d`
+- comunidades maiores: lucide-react (206), Button (176), utils.ts (170), react (122), ref_https (114), LushaIntelligenceView.tsx (95), ref_node_fs (94), button.tsx (86), vitest (86), gerar.mjs (79), tooltip.tsx (76), withOrg.ts (72)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (80)
-- package.json (28)
-- package-lock.json (22)
+- package.json (27)
+- package-lock.json (21)
 - src/integrations/supabase/types.ts (18)
 - supabase/config.toml (18)
 - scripts/automation.config.json (17)
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-09 `2f78b96` fix(workflows): busca cai na Places API quando o scraper externo esta fora do ar (#486)
 - 2026-12-09 `fc5b807` fix(health): alerta quando o segredo de descadastro falta (#485)
 - 2026-12-09 `555a291` docs: item 22 fecha com deploy confirmado e 2 runs criados (#484)
 - 2026-12-09 `fb3deac` fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `1d6c357` fix(banco): gatilhos duplicados sem perder funcao unica + 4 migrations de seguranca do lote 2026-12-05 (#462)
 - 2026-12-08 `6fc278c` fix(db): guard centralizado deixa de re-revogar as RPCs da UI (#461)
 - 2026-12-08 `ab37a38` chore: inventario de edges passa a registrar o sync-espelho (#470)
-- 2026-12-06 `f15ccc0` fix(automacao): alerta de automacao concluida chegava a ninguem (#456)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

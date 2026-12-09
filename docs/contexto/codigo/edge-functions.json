@@ -2881,7 +2881,7 @@
    "nome": "workflow-engine",
    "entrada": "supabase/functions/workflow-engine/index.ts",
    "arquivos": 3,
-   "linhas": 2064,
+   "linhas": 2150,
    "verify_jwt": true,
    "metodos": [
     "DELETE",
@@ -2933,7 +2933,9 @@
     "companies-upsert.ts",
     "cron-auth.ts",
     "erro-resposta.ts",
+    "places-fallback.ts",
     "scoring.ts",
+    "scrape-results-save.ts",
     "ssrf-guard.ts",
     "workflow-phases.ts",
     "workflow-steps.ts"

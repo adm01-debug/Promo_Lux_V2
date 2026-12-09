@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fc5b8079b74c83a9454dbe250123d7dea1f376d3",
+  "commit": "2f78b96d65d9854d10584aff48cba47e9a9a3c22",
   "branch": "main",
-  "data_commit": "2026-12-09T13:16:16-03:00",
+  "data_commit": "2026-12-09T13:51:31-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "2f78b96",
+    "data": "2026-12-09",
+    "assunto": "fix(workflows): busca cai na Places API quando o scraper externo esta fora do ar (#486)"
+   },
    {
     "sha": "fc5b807",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "9fe0e97",
     "data": "2026-12-05",
     "assunto": "docs(estado): RBAC em duas tabelas e papel admin da conta principal (#447)"
-   },
-   {
-    "sha": "64d414f",
-    "data": "2026-12-05",
-    "assunto": "docs(integracoes): comprova o estado de Bitrix24, Apify e BrightData (#446)"
    }
   ],
   "arquivos_mudados_7d": 427,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -184,11 +184,11 @@
     "mudancas": 18
    },
    {
-    "pasta": "scripts/automation.config.json",
-    "mudancas": 17
+    "pasta": "supabase/functions/workflow-engine",
+    "mudancas": 18
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
+    "pasta": "scripts/automation.config.json",
     "mudancas": 17
    },
    {
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,18 +301,18 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 294
+    "commits": 295
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    }
   ]
  },
  "contagens": {
   "arquivos_total": 1544,
   "arquivos_codigo": 921,
-  "linhas_codigo": 156477,
+  "linhas_codigo": 156563,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 39816
+   "linhas": 39902
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -633,12 +633,12 @@
    "linhas": 1829
   },
   {
-   "arquivo": "scripts/graphify-local.mjs",
-   "linhas": 1247
+   "arquivo": "supabase/functions/workflow-engine/execucao.ts",
+   "linhas": 1257
   },
   {
-   "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1171
+   "arquivo": "scripts/graphify-local.mjs",
+   "linhas": 1247
   },
   {
    "arquivo": "scripts/automation.mjs",

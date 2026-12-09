@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fc5b8079b74c83a9454dbe250123d7dea1f376d3",
+  "sha": "2f78b96d65d9854d10584aff48cba47e9a9a3c22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-09 16:21 UTC",
+  "generated_at": "2026-12-09 16:57 UTC",
   "files_total": 1566,
   "code_files": 1336,
-  "code_lines": 191826
+  "code_lines": 191912
  },
  "version": "1.3.2",
- "facts_hash": "72ee113066dc158d",
+ "facts_hash": "be7e19a36b94216c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39970,6 +39970,7 @@
      "campaign_recipients",
      "campaigns",
      "companies",
+     "company_reviews",
      "company_score_history",
      "email_accounts",
      "ipc_config",
@@ -42358,7 +42359,7 @@
   {
    "module": "supabase/functions",
    "files": 226,
-   "lines": 39816,
+   "lines": 39902,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -43996,6 +43997,9 @@
     "insert": [
      "supabase/functions/gmaps-proxy/__tests__/nao-importa-jobs-alheios.test.ts",
      "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/workflow-engine/execucao.ts"
+    ],
+    "ref": [
      "supabase/functions/workflow-engine/execucao.ts"
     ]
    },
@@ -129132,7 +129136,7 @@
   },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
-   "lines": 1171,
+   "lines": 1257,
    "exports": [
     "type ResultadoDaExecucao",
     "type DependenciasDoMotor",
@@ -129178,8 +129182,12 @@
      "op": "insert,select"
     },
     {
+     "table": "scrape_results",
+     "op": "select"
+    },
+    {
      "table": "scrape_jobs",
-     "op": "update"
+     "op": "ref"
     },
     {
      "table": "workflow_runs",
@@ -129187,6 +129195,10 @@
     },
     {
      "table": "scrape_jobs",
+     "op": "select"
+    },
+    {
+     "table": "scrape_results",
      "op": "select"
     },
     {
@@ -129305,18 +129317,20 @@
     "automation_steps": [
      "id"
     ],
+    "scrape_results": [
+     "company_id",
+     "id",
+     "job_id",
+     "organization_id",
+     "processed"
+    ],
     "scrape_jobs": [
+     "config",
      "external_id",
      "id",
      "organization_id",
      "source",
      "status"
-    ],
-    "scrape_results": [
-     "id",
-     "job_id",
-     "organization_id",
-     "processed"
     ],
     "ipc_config": [
      "is_active",
@@ -131956,10 +131970,19 @@
   }
  },
  "git": {
-  "sha": "fc5b8079b74c83a9454dbe250123d7dea1f376d3",
+  "sha": "2f78b96d65d9854d10584aff48cba47e9a9a3c22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "2f78b96",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(workflows): busca cai na Places API quando o scraper externo esta fora do ar (#486)",
+    "files": [
+     "supabase/functions/workflow-engine/execucao.ts"
+    ]
+   },
    {
     "sha": "fc5b807",
     "date": "2026-12-09",
@@ -132644,18 +132667,6 @@
      "src/components/lux/__tests__/GradientAvatar.test.tsx",
      "src/components/lux/monitoring/AuditTrailPanel.tsx"
     ]
-   },
-   {
-    "sha": "e16c28a",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(catalogo): recupera LuxImage e elimina imagem quebrada sem fallback (#441)",
-    "files": [
-     "src/components/lux/CompanyDetailModal.tsx",
-     "src/components/lux/CompanyTable.tsx",
-     "src/components/lux/LuxImage.tsx",
-     "src/components/lux/__tests__/LuxImage.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -132672,10 +132683,6 @@
     6
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
-    4
-   ],
-   [
     "docs/estado/04-integracoes.md",
     4
    ],
@@ -132685,6 +132692,10 @@
    ],
    [
     "src/components/lux/CompaniesView.tsx",
+    3
+   ],
+   [
+    "src/components/lux/CompanyDetailModal.tsx",
     3
    ],
    [
@@ -132702,6 +132713,10 @@
    [
     "supabase/functions/technographics-detect/index.ts",
     3
+   ],
+   [
+    "supabase/functions/workflow-engine/execucao.ts",
+    2
    ],
    [
     "supabase/functions/health/index.ts",
@@ -132729,10 +132744,6 @@
    ],
    [
     "src/components/lux/LushaIntelligenceView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/LuxImage.tsx",
     2
    ],
    [
