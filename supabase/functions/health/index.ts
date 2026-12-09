@@ -48,6 +48,7 @@ serve(async (req) => {
     latency_ms?: number;
     status_code?: number;
     error?: string;
+    note?: string;
   };
   const results: {
     status: string;
@@ -127,6 +128,18 @@ serve(async (req) => {
   } catch (err) {
     results.checks.ai_gateway = { status: "unhealthy", error: (err as Error).message };
   }
+
+  // Conformidade do envio: sem TRACKING_SIGNING_SECRET o rodape de descadastro
+  // e o List-Unsubscribe do e-mail saem vazios e o link de descadastro responde
+  // 503 — degradacao silenciosa, por isso entra no health.
+  results.checks.email_compliance = Deno.env.get("TRACKING_SIGNING_SECRET")
+    ? { status: "healthy" }
+    : {
+      status: "unhealthy",
+      error: "TRACKING_SIGNING_SECRET ausente",
+      note: "envio sai sem rodape de descadastro e o link publico responde 503",
+    };
+  if (results.checks.email_compliance.status !== "healthy") results.status = "degraded";
 
   // Log to health_checks table
   try {
