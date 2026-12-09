@@ -15,6 +15,11 @@ import {
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
+import { fetchPlacesResults } from "../_shared/places-fallback.ts";
+import {
+  loadIpcCriteria,
+  saveScrapeResults,
+} from "../_shared/scrape-results-save.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -419,6 +424,45 @@ export async function executarWorkflow(
           );
       }
 
+      // Fallback: com o scraper externo fora do ar (404 em qualquer caminho),
+      // a Places API entrega o mesmo dado. Sem isto o job morria em `failed`,
+      // o enrich nao encontrava nada e o run terminava com 0 empresas.
+      let viaPlaces = false;
+      if (!externalId && scrapeJobId) {
+        const lugares = await fetchPlacesResults(keywords, 20, lang).catch(
+          () => null,
+        );
+        if (lugares?.length) {
+          externalId = `places:${scrapeJobId}`;
+          viaPlaces = true;
+
+          // Grava aqui mesmo: o enrich ja pula job com `scrape_results`, entao
+          // repetir a busca la pagaria a Places API duas vezes pela mesma query.
+          const { saved } = await saveScrapeResults(supabase, {
+            organizationId: workflow.organization_id,
+            userId,
+            jobId: scrapeJobId,
+            rows: lugares,
+            ipcCriteria: await loadIpcCriteria(
+              supabase,
+              userId,
+              workflow.organization_id,
+            ),
+            onRowError: (error, name) =>
+              log.warn("company_upsert_failed", { error: error.message, name }),
+          });
+
+          const { data: gravadas } = await supabase
+            .from("scrape_results")
+            .select("company_id")
+            .eq("job_id", scrapeJobId);
+          for (const g of gravadas ?? []) {
+            if (g.company_id) touchedCompanyIds.add(g.company_id as string);
+          }
+          log.info("scrape_places_fallback", { saved, keywords });
+        }
+      }
+
       const stepSearch = await insertStep(
         "Busca de Leads",
         "Iniciando busca no Google Maps",
@@ -430,7 +474,8 @@ export async function executarWorkflow(
           .from("scrape_jobs")
           .update({
             external_id: externalId,
-            status: externalId ? "running" : "failed",
+            status: externalId ? (viaPlaces ? "completed" : "running") : "failed",
+            ...(viaPlaces ? { completed_at: new Date().toISOString() } : {}),
           })
           .eq("id", scrapeJobId);
       }
@@ -439,7 +484,9 @@ export async function executarWorkflow(
         await updateStep(
           stepSearch.data.id,
           "completed",
-          "Busca iniciada remotamente",
+          viaPlaces
+            ? "Busca concluída pela Places API (fallback)"
+            : "Busca iniciada remotamente",
           { external_id: externalId },
         );
       } else if (stepSearch.data) {
@@ -489,7 +536,7 @@ export async function executarWorkflow(
     try {
       const { data: completedJobs } = await supabase
         .from("scrape_jobs")
-        .select("id, external_id")
+        .select("id, external_id, config")
         .eq("status", "completed")
         .eq("source", "gmaps")
         .eq("organization_id", workflowOrgId)
@@ -506,6 +553,45 @@ export async function executarWorkflow(
             .eq("job_id", job.id);
 
           if ((count || 0) > 0) continue;
+
+          // Job do fallback: o scraper externo nunca o viu, entao nao existe
+          // download para buscar — os dados vem da Places API.
+          if (String(job.external_id).startsWith("places:")) {
+            const cfgDoJob = (job.config ?? {}) as {
+              keywords?: string[];
+              lang?: string;
+            };
+            const lugares = await fetchPlacesResults(
+              cfgDoJob.keywords ?? [],
+              20,
+              cfgDoJob.lang ?? "pt-BR",
+            ).catch(() => null);
+            if (!lugares?.length) continue;
+
+            const { saved } = await saveScrapeResults(supabase, {
+              organizationId: workflowOrgId,
+              userId,
+              jobId: job.id,
+              rows: lugares,
+              ipcCriteria: await loadIpcCriteria(
+                supabase,
+                userId,
+                workflowOrgId,
+              ),
+              onRowError: (error, name) =>
+                log.warn("company_upsert_failed", { error: error.message, name }),
+            });
+
+            const { data: gravadas } = await supabase
+              .from("scrape_results")
+              .select("company_id")
+              .eq("job_id", job.id);
+            for (const g of gravadas ?? []) {
+              if (g.company_id) touchedCompanyIds.add(g.company_id as string);
+            }
+            enrichedCount += saved;
+            continue;
+          }
 
           try {
             const res = await fetch(
