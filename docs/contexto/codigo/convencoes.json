@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(health): alerta quando o segredo de descadastro falta (#485)",
+   "docs: item 22 fecha com deploy confirmado e 2 runs criados (#484)",
    "fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)",
    "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)",
-   "chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)",
-   "chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)",
-   "chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)"
+   "chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)"
   ]
  },
  "pr_template": null,

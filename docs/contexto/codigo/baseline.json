@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fb3deac62d3b303b98617ac7314a0f90ad50308d",
+  "commit": "fc5b8079b74c83a9454dbe250123d7dea1f376d3",
   "branch": "main",
-  "data_commit": "2026-12-09T11:54:30-03:00",
+  "data_commit": "2026-12-09T13:16:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "fc5b807",
+    "data": "2026-12-09",
+    "assunto": "fix(health): alerta quando o segredo de descadastro falta (#485)"
+   },
+   {
+    "sha": "555a291",
+    "data": "2026-12-09",
+    "assunto": "docs: item 22 fecha com deploy confirmado e 2 runs criados (#484)"
+   },
    {
     "sha": "fb3deac",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "64d414f",
     "data": "2026-12-05",
     "assunto": "docs(integracoes): comprova o estado de Bitrix24, Apify e BrightData (#446)"
-   },
-   {
-    "sha": "440590b",
-    "data": "2026-12-05",
-    "assunto": "docs(auditoria): reverificacao de 2026-12-05 — 89 pendencias abertas entre docs e codigo (#445)"
-   },
-   {
-    "sha": "bea4cfc",
-    "data": "2026-12-05",
-    "assunto": "docs(estado): corrige anexos 01, 03 e 04 e fecha fallback do QR do 2FA (#444)"
    }
   ],
-  "arquivos_mudados_7d": 428,
+  "arquivos_mudados_7d": 427,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -258,16 +258,16 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 11
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
@@ -301,18 +301,18 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 294
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 6
    }
   ]
  },
  "contagens": {
   "arquivos_total": 1544,
   "arquivos_codigo": 921,
-  "linhas_codigo": 156464,
+  "linhas_codigo": 156477,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 39803
+   "linhas": 39816
   },
   "tailwind.config.ts": {
    "arquivos": 1,

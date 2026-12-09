@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fb3deac62d3b303b98617ac7314a0f90ad50308d",
+  "sha": "fc5b8079b74c83a9454dbe250123d7dea1f376d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-09 14:58 UTC",
+  "generated_at": "2026-12-09 16:21 UTC",
   "files_total": 1566,
   "code_files": 1336,
-  "code_lines": 191813
+  "code_lines": 191826
  },
  "version": "1.3.2",
- "facts_hash": "f71c2e14c35df0b5",
+ "facts_hash": "72ee113066dc158d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -38721,7 +38721,8 @@
     "env": [
      "GOOGLE_MAPS_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
+     "SUPABASE_URL",
+     "TRACKING_SIGNING_SECRET"
     ],
     "external": [
      "https://ai.gateway.lovable.dev/health",
@@ -42357,7 +42358,7 @@
   {
    "module": "supabase/functions",
    "files": 226,
-   "lines": 39803,
+   "lines": 39816,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -45736,6 +45737,7 @@
    "TRACKING_SIGNING_SECRET": [
     "supabase/functions/campaign-dispatch/index.ts",
     "supabase/functions/email-unsubscribe/index.ts",
+    "supabase/functions/health/index.ts",
     "supabase/functions/track-click/index.ts",
     "supabase/functions/track-open/index.ts"
    ],
@@ -62084,6 +62086,24 @@
     "field": "status",
     "value": "unhealthy",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/health/index.ts",
+    "field": "status",
+    "value": "healthy",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/health/index.ts",
+    "field": "status",
+    "value": "unhealthy",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/health/index.ts",
+    "field": "status",
+    "value": "healthy",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/health/index.ts",
@@ -124397,7 +124417,7 @@
   },
   "supabase/functions/health/index.ts": {
    "path": "supabase/functions/health/index.ts",
-   "lines": 148,
+   "lines": 161,
    "tables": [
     {
      "table": "organizations",
@@ -124421,7 +124441,8 @@
    "env": [
     "GOOGLE_MAPS_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
+    "SUPABASE_URL",
+    "TRACKING_SIGNING_SECRET"
    ],
    "status_values": [
     {
@@ -124463,6 +124484,21 @@
      "field": "status",
      "value": "unhealthy",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "healthy",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "unhealthy",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "healthy",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -131920,10 +131956,29 @@
   }
  },
  "git": {
-  "sha": "fb3deac62d3b303b98617ac7314a0f90ad50308d",
+  "sha": "fc5b8079b74c83a9454dbe250123d7dea1f376d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "fc5b807",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(health): alerta quando o segredo de descadastro falta (#485)",
+    "files": [
+     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+     "supabase/functions/health/index.ts"
+    ]
+   },
+   {
+    "sha": "555a291",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs: item 22 fecha com deploy confirmado e 2 runs criados (#484)",
+    "files": [
+     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
+    ]
+   },
    {
     "sha": "fb3deac",
     "date": "2026-12-09",
@@ -132601,30 +132656,6 @@
      "src/components/lux/LuxImage.tsx",
      "src/components/lux/__tests__/LuxImage.test.tsx"
     ]
-   },
-   {
-    "sha": "c452013",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs: marca os retratos de ago/nov como historicos com a medicao de hoje (#440)",
-    "files": [
-     "docs/estado/05-infra-ci-testes.md",
-     "docs/pendencias/_backlog-verificado.md",
-     "docs/pendencias/_estado-itens-1-3.md"
-    ]
-   },
-   {
-    "sha": "d5af6d4",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: devolve EXECUTE as RPCs publicas e alinha replay com producao (#439)",
-    "files": [
-     ".github/workflows/db-migrations.yml",
-     "scripts/sql/anon-execute-baseline.txt",
-     "scripts/sql/security-definer-allowlist.txt",
-     "scripts/sql/service-role-missing-baseline.txt",
-     "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -132638,7 +132669,7 @@
    ],
    [
     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    4
+    6
    ],
    [
     "src/components/lux/CompanyDetailModal.tsx",
@@ -132673,6 +132704,10 @@
     3
    ],
    [
+    "supabase/functions/health/index.ts",
+    2
+   ],
+   [
     "docs/agentes/lovable-deploy.md",
     2
    ],
@@ -132702,10 +132737,6 @@
    ],
    [
     "src/components/lux/StakeholderFinderView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/integrations/EmailAccountsPanel.tsx",
     2
    ]
   ]
