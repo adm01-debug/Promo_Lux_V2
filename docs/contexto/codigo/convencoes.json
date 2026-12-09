@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)",
    "chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)",
    "chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)",
    "chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)",
-   "chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)",
-   "chore(deps): 27 patches de producao (radix, hookform, react-query) (#475)"
+   "chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)"
   ]
  },
  "pr_template": null,

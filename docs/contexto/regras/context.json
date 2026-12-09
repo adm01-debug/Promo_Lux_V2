@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "551bc143dae59f5279b861d2e30be7292af6eebb",
+  "sha": "cd5d1f83445f009948cd012054556bb0862d156c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-08 22:14 UTC",
+  "generated_at": "2026-12-09 02:10 UTC",
   "files_total": 1563,
   "code_files": 1333,
   "code_lines": 191425
@@ -131674,10 +131674,20 @@
   }
  },
  "git": {
-  "sha": "551bc143dae59f5279b861d2e30be7292af6eebb",
+  "sha": "cd5d1f83445f009948cd012054556bb0862d156c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "cd5d1f8",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)",
+    "files": [
+     "docs/agentes/lovable-deploy.md",
+     "docs/agentes/volta-atras.md"
+    ]
+   },
    {
     "sha": "551bc14",
     "date": "2026-12-08",
@@ -132360,18 +132370,6 @@
      "src/integrations/supabase/types.ts",
      "supabase/migrations/20261204203000_ip_por_usuario.sql"
     ]
-   },
-   {
-    "sha": "36156a6",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): avisa o usuario quando o IP nao esta liberado (#437)",
-    "files": [
-     "src/App.tsx",
-     "src/hooks/useIpBlockedNotice.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261204200000_ip_acesso_status.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -132392,14 +132390,6 @@
     4
    ],
    [
-    "src/App.tsx",
-    4
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
     "src/components/lux/CompaniesView.tsx",
     3
    ],
@@ -132416,8 +132406,20 @@
     3
    ],
    [
+    "src/App.tsx",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
     "supabase/functions/technographics-detect/index.ts",
     3
+   ],
+   [
+    "docs/agentes/lovable-deploy.md",
+    2
    ],
    [
     "eslint.config.js",
@@ -132449,10 +132451,6 @@
    ],
    [
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/layout/Sidebar.tsx",
     2
    ]
   ]

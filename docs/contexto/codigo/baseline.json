@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "551bc143dae59f5279b861d2e30be7292af6eebb",
+  "commit": "cd5d1f83445f009948cd012054556bb0862d156c",
   "branch": "main",
-  "data_commit": "2026-12-08T19:10:18-03:00",
+  "data_commit": "2026-12-08T19:35:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "cd5d1f8",
+    "data": "2026-12-08",
+    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)"
+   },
    {
     "sha": "551bc14",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "7b7d2bb",
     "data": "2026-12-04",
     "assunto": "docs(estado): corrige retrato de edge functions de ago/2026 (#443)"
-   },
-   {
-    "sha": "5870869",
-    "data": "2026-12-04",
-    "assunto": "fix(avatares): fallback quando a foto do usuario nao carrega (#442)"
    }
   ],
   "arquivos_mudados_7d": 601,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "pasta": "src/lib/__tests__",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -286,26 +286,26 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/agentes/lovable-deploy.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/lux/StakeholderFinderView.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 8
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 10
+    "commits": 9
    }
   ]
  },
