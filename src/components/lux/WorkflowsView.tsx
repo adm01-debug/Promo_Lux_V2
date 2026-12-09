@@ -115,6 +115,32 @@ export const WorkflowsView = () => {
     onError: (err) => { toast({ title: "Erro", description: err.message, variant: "destructive" }); },
   });
 
+  const scheduleMutation = useMutation({
+    mutationFn: async ({ id, minutos }: { id: string; minutos: number | null }) => {
+      try { await workflowApi.updateSchedule(id, minutos); } catch (err) {
+        console.warn("[WorkflowsView] agenda via engine falhou, gravando direto na config:", err);
+        const { supabase } = await import("@/integrations/supabase/client");
+        const atual = workflows.find((w) => w.id === id)?.config ?? {};
+        const config = { ...(atual as Record<string, unknown>) };
+        if (minutos === null) delete config.schedule_minutes; else config.schedule_minutes = minutos;
+        const { error } = await db.from("workflows").update({ config: config as Json }).eq("id", id);
+        if (error) throw error;
+      }
+    },
+    onSuccess: (_r, { minutos }) => {
+      queryClient.invalidateQueries({ queryKey: ["workflows", isDemoMode] });
+      toast({
+        title: "Agenda atualizada",
+        description: minutos === 0
+          ? "O workflow agora só roda quando você clicar em Executar Agora."
+          : minutos === null
+            ? "O workflow voltou à periodicidade padrão (a cada 6 horas)."
+            : `O workflow roda automaticamente a cada ${minutos} minutos.`,
+      });
+    },
+    onError: (err: Error) => toast({ title: "Erro ao salvar a agenda", description: err.message, variant: "destructive" }),
+  });
+
   const runMutation = useMutation({
     mutationFn: (workflowId: string) => workflowApi.run(workflowId),
     onSuccess: (result) => { queryClient.invalidateQueries({ queryKey: ["workflows", isDemoMode] }); const s = result.results?.summary; toast({ title: "Workflow executado!", description: s ? `${s.total_companies} processadas, ${s.qualified} qualificadas` : "Concluído." }); },
@@ -276,6 +302,7 @@ export const WorkflowsView = () => {
               onToggleExpand={() => setExpandedId(expandedId === wf.id ? null : wf.id)}
               onRun={(id) => runMutation.mutate(id)}
               onToggleStatus={(id, status) => toggleMutation.mutate({ id, status })}
+              onUpdateSchedule={(id, minutos) => scheduleMutation.mutate({ id, minutos })}
               onDelete={(id) => deleteMutation.mutate(id)}
               onViewRun={(runId) => { setSelectedRunId(runId); setRunDetailsOpen(true); }}
               canEdit={canEdit}

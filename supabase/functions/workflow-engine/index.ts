@@ -9,6 +9,7 @@ import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { executarWorkflow, limiarQualificadoDoBanco, type DependenciasDoMotor } from "./execucao.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { workflowsProntosParaAgenda } from "./agenda.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -164,11 +165,28 @@ const ToggleStatusSchema = z.object({
   new_status: z.enum(["active", "paused", "draft"]),
 });
 
+/**
+ * Agenda do workflow: `config.schedule_minutes` e o que o agendador
+ * (`run-scheduled`) le para decidir a janela entre execucoes. `null` remove a
+ * chave e o workflow volta a rodar so pelo botao. Teto de 7 dias.
+ */
+const UpdateScheduleSchema = z.object({
+  workflow_id: z.string().uuid("Invalid workflow_id"),
+  /** `0` = so pelo botao; `null` = volta ao padrao do motor (360 min). */
+  schedule_minutes: z
+    .number()
+    .int()
+    .min(0)
+    .max(10080)
+    .refine((m) => m === 0 || m >= 15, { message: "Use 0 (manual) ou pelo menos 15 minutos" })
+    .nullable(),
+});
+
 const RecalculateSchema = z.object({
   organization_id: z.string().uuid("Invalid organization_id"),
 });
 
-const ActionSchema = z.enum(["list", "create", "run", "run-scheduled", "retry-step", "toggle-status", "delete", "recalculate-scores"]);
+const ActionSchema = z.enum(["list", "create", "run", "run-scheduled", "retry-step", "toggle-status", "update-schedule", "delete", "recalculate-scores"]);
 
 serve(async (req) => {
   const requestId = crypto.randomUUID();
@@ -244,37 +262,12 @@ serve(async (req) => {
     ipcQualifiedThreshold: limiarQualificadoDoBanco,
   });
 
-  /**
-   * Workflows `active` que o cron deve executar: sem run vivo (o indice
-   * `uq_workflow_runs_one_active` recusaria) e fora da janela de espera.
-   * `config.schedule_minutes` (padrao 360) evita que todo workflow ativo rode
-   * de hora em hora so porque alguem trocou `status` para `active`.
-   */
-  const workflowsProntosParaAgenda = async (limite: number) => {
-    const { data, error } = await supabase
-      .from("workflows")
-      .select("id, name, organization_id, user_id, config, last_run_at, organization:organizations(suspended_at)")
-      .eq("status", "active")
-      .is("deleted_at", null)
-      .order("last_run_at", { ascending: true, nullsFirst: true })
-      .limit(limite);
-    if (error) throw error;
-    const agora = Date.now();
-    return (data ?? []).filter((w) => {
-      const cfg = (w.config ?? {}) as { schedule_minutes?: unknown };
-      const minutos = Number(cfg.schedule_minutes);
-      const janela = (Number.isFinite(minutos) && minutos >= 15 ? minutos : 360) * 60_000;
-      if (!w.last_run_at) return true;
-      return agora - new Date(w.last_run_at as string).getTime() >= janela;
-    });
-  };
-
   const url = new URL(req.url);
   const actionRaw = url.searchParams.get("action");
 
   const actionParsed = ActionSchema.safeParse(actionRaw);
   if (!actionParsed.success) {
-    return badRequest(corsHeaders, { action: "Must be one of: list, create, run, toggle-status, delete" });
+    return badRequest(corsHeaders, { action: "Must be one of: list, create, run, toggle-status, update-schedule, delete" });
   }
   const action = actionParsed.data;
 
@@ -562,16 +555,11 @@ serve(async (req) => {
     // itera over os workflows `active` e executa cada um com o proprio dono.
     if (action === "run-scheduled" && req.method === "POST") {
       const limite = Math.min(Math.max(Number(urlDaExecucao.searchParams.get("limit")) || 5, 1), 20);
-      const prontos = await workflowsProntosParaAgenda(limite);
+      const prontos = await workflowsProntosParaAgenda(supabase, limite);
       const executados: Array<{ workflow_id: string; run_id?: string; erro?: string }> = [];
 
       for (const wf of prontos) {
         try {
-          const orgSuspensa = (wf.organization as unknown as { suspended_at?: string | null } | null)?.suspended_at;
-          if (orgSuspensa) {
-            executados.push({ workflow_id: wf.id, erro: "organizacao_suspensa" });
-            continue;
-          }
           userId = wf.user_id as string;
           runLease = null;
           runContext = null;
@@ -660,6 +648,48 @@ serve(async (req) => {
       log.info("request_complete", { action, duration_ms: duration, workflow_id, new_status });
 
       return new Response(JSON.stringify({ success: true }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // UPDATE SCHEDULE (agenda do cron `run-scheduled`)
+    if (action === "update-schedule" && req.method === "POST") {
+      const parsed = UpdateScheduleSchema.safeParse(await req.json());
+      if (!parsed.success) {
+        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
+      }
+      const { workflow_id, schedule_minutes } = parsed.data;
+
+      const { data: wf, error: wfLookupError } = await supabase
+        .from("workflows")
+        .select("id, organization_id, config")
+        .eq("id", workflow_id)
+        .is("deleted_at", null)
+        .maybeSingle();
+      if (wfLookupError) throw wfLookupError;
+      if (!wf) return notFound(corsHeaders);
+
+      const role = await callerRoleIn(supabase, userId, wf.organization_id);
+      if (!hasMinRole(role, "sdr")) {
+        return forbidden(corsHeaders, "Requires sdr or admin role in the workflow organization");
+      }
+
+      const config = { ...((wf.config ?? {}) as Record<string, unknown>) };
+      if (schedule_minutes === null) {
+        delete config.schedule_minutes;
+      } else {
+        config.schedule_minutes = schedule_minutes;
+      }
+
+      const { error } = await supabase
+        .from("workflows")
+        .update({ config })
+        .eq("id", workflow_id);
+      if (error) throw error;
+
+      const duration = Math.round(performance.now() - start);
+      log.info("request_complete", { action, duration_ms: duration, workflow_id, schedule_minutes });
+      return new Response(JSON.stringify({ success: true, schedule_minutes }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

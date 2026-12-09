@@ -26,3 +26,15 @@ Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => {},
   }),
 });
+
+// Radix (Select, DropdownMenu) chama Pointer Capture e scrollIntoView, que o
+// jsdom nao implementa. Sem isso, abrir um Select em teste quebra a suite.
+const prototipoDoElemento = Element.prototype as unknown as Record<string, unknown>;
+if (typeof prototipoDoElemento.hasPointerCapture !== "function") {
+  prototipoDoElemento.hasPointerCapture = () => false;
+  prototipoDoElemento.setPointerCapture = () => {};
+  prototipoDoElemento.releasePointerCapture = () => {};
+}
+if (typeof prototipoDoElemento.scrollIntoView !== "function") {
+  prototipoDoElemento.scrollIntoView = () => {};
+}

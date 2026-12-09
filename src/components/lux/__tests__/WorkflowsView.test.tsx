@@ -43,6 +43,7 @@ vi.mock("@/lib/api/workflows", () => ({
     update: vi.fn(),
     delete: vi.fn(),
     execute: vi.fn(),
+    updateSchedule: vi.fn(),
   },
 }));
 
