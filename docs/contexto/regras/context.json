@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e76b69c803578147bedbbea798254bb73826db8c",
+  "sha": "37336785672257479d85e6a5a5bde8640dfb4ce4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-09 18:17 UTC",
+  "generated_at": "2026-12-09 19:55 UTC",
   "files_total": 1568,
   "code_files": 1338,
-  "code_lines": 192350
+  "code_lines": 192354
  },
  "version": "1.3.2",
- "facts_hash": "cb741172217ecf0d",
+ "facts_hash": "5acd4337337b8abe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42359,7 +42359,7 @@
   {
    "module": "supabase/functions",
    "files": 228,
-   "lines": 40340,
+   "lines": 40344,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -85281,7 +85281,7 @@
    },
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
-    "limit": "20"
+    "limit": "200"
    },
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
@@ -129246,7 +129246,7 @@
   },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
-   "lines": 1344,
+   "lines": 1348,
    "exports": [
     "type ResultadoDaExecucao",
     "type DependenciasDoMotor",
@@ -129670,7 +129670,7 @@
    ],
    "pagination": [
     "1",
-    "20",
+    "200",
     "5",
     "500"
    ],
@@ -132095,10 +132095,19 @@
   }
  },
  "git": {
-  "sha": "e76b69c803578147bedbbea798254bb73826db8c",
+  "sha": "37336785672257479d85e6a5a5bde8640dfb4ce4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "3733678",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix: rotaciona o retroativo de e-mail do site para nao travar nas mesmas empresas (#490)",
+    "files": [
+     "supabase/functions/workflow-engine/execucao.ts"
+    ]
+   },
    {
     "sha": "e76b69c",
     "date": "2026-12-09",
@@ -132779,19 +132788,6 @@
      "docs/auditoria-planejado/00-RESUMO.md",
      "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "bea4cfc",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(estado): corrige anexos 01, 03 e 04 e fecha fallback do QR do 2FA (#444)",
-    "files": [
-     "docs/ESTADO_ATUAL.md",
-     "docs/estado/01-frontend.md",
-     "docs/estado/03-dados-e-runtime.md",
-     "docs/estado/04-integracoes.md",
-     "src/components/lux/settings/MFASetup.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -132808,12 +132804,8 @@
     7
    ],
    [
-    "docs/estado/04-integracoes.md",
-    4
-   ],
-   [
     "supabase/functions/workflow-engine/execucao.ts",
-    3
+    4
    ],
    [
     "supabase/functions/workflow-engine/index.ts",
@@ -132833,6 +132825,10 @@
    ],
    [
     "supabase/functions/email-poll-replies/index.ts",
+    3
+   ],
+   [
+    "docs/estado/04-integracoes.md",
     3
    ],
    [

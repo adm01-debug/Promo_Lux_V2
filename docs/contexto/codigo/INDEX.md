@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e76b69c803578147bedbbea798254bb73826db8c` (2026-12-09T15:06:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `37336785672257479d85e6a5a5bde8640dfb4ce4` (2026-12-09T16:28:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1546 |
 | arquivos_codigo | 923 |
-| linhas_codigo | 157001 |
+| linhas_codigo | 157005 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -281,7 +281,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9742 nós · 21157 arestas · 900 comunidades · grafo do commit `e76b69c8`
+- 9742 nós · 21157 arestas · 900 comunidades · grafo do commit `37336785`
 - comunidades maiores: lucide-react (242), @tanstack/react-query (241), react (216), cn (153), CompanyDetailModal.tsx (128), framer-motion (123), LushaIntelligenceView.tsx (122), snapshot.py (101), corsPara (87), CompaniesView.tsx (81), @testing-library/react (79), gerar.mjs (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -297,11 +297,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/withOrg.ts (14)
 - supabase/functions/gmaps-proxy/index.ts (14)
 - supabase/functions/public-api/index.ts (14)
-- .github/workflows/ci.yml (13)
 - src/pages/Monitoring.tsx (13)
 - supabase/functions/campaign-dispatch/index.ts (13)
 - supabase/functions/workflow-engine/index.ts (13)
-- .github/workflows/db-migrations.yml (12)
+- .github/workflows/ci.yml (12)
+- .github/workflows/db-migrations.yml (11)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-09 `3733678` fix: rotaciona o retroativo de e-mail do site para nao travar nas mesmas empresas (#490)
 - 2026-12-09 `e76b69c` feat(workflow): recupera o e-mail da empresa pelo site no fallback Places (#489)
 - 2026-12-09 `6a3f723` docs(reverificacao): prova de producao do item 22 com o fallback Places (#488)
 - 2026-12-09 `2f78b96` fix(workflows): busca cai na Places API quando o scraper externo esta fora do ar (#486)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `8fe7e3d` chore(deps): 27 patches de producao (radix, hookform, react-query) (#475)
 - 2026-12-08 `97dd24d` chore(deps): vite 8.4.2, patches e remocao do react-day-picker orfao (#473)
 - 2026-12-08 `700621b` chore(deps): lucide-react 1.87 e @lovable.dev/mcp-js 3.6.2 (producao minor/patch) (#471)
-- 2026-12-08 `1d6c357` fix(banco): gatilhos duplicados sem perder funcao unica + 4 migrations de seguranca do lote 2026-12-05 (#462)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

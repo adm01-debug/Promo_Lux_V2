@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e76b69c803` · branch `main` · 2026-12-09 18:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3733678567` · branch `main` · 2026-12-09 19:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2392,7 +2392,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/web-scrape-discover/index.ts` |
 | 1 | `supabase/functions/web-scrape-enqueue/index.ts` |
 | 1 | `supabase/functions/workflow-engine/execucao.ts` |
-| 20 | `supabase/functions/workflow-engine/execucao.ts` |
+| 200 | `supabase/functions/workflow-engine/execucao.ts` |
 | 5 | `supabase/functions/workflow-engine/execucao.ts` |
 | 500 | `supabase/functions/workflow-engine/execucao.ts` |
 | 1 | `supabase/functions/workflow-engine/index.ts` |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e76b69c803578147bedbbea798254bb73826db8c",
+  "commit": "37336785672257479d85e6a5a5bde8640dfb4ce4",
   "branch": "main",
-  "data_commit": "2026-12-09T15:06:54-03:00",
+  "data_commit": "2026-12-09T16:28:32-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3733678",
+    "data": "2026-12-09",
+    "assunto": "fix: rotaciona o retroativo de e-mail do site para nao travar nas mesmas empresas (#490)"
+   },
    {
     "sha": "e76b69c",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "a725494",
     "data": "2026-12-05",
     "assunto": "fix(admin): fecha vazamento entre organizacoes e le colunas inexistentes (#450)"
-   },
-   {
-    "sha": "e954be8",
-    "data": "2026-12-05",
-    "assunto": "fix(contexto): seção grants deixa de estourar statement_timeout no gerador (#449)"
    }
   ],
   "arquivos_mudados_7d": 429,
@@ -172,11 +172,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 19
+    "pasta": "supabase/functions/workflow-engine",
+    "mudancas": 20
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
+    "pasta": "package-lock.json",
     "mudancas": 19
    },
    {
@@ -238,10 +238,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 13
    },
@@ -254,8 +250,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/db-migrations.yml",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
+   },
+   {
+    "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/lux/CompaniesView.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1546,
   "arquivos_codigo": 923,
-  "linhas_codigo": 157001,
+  "linhas_codigo": 157005,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 228,
-   "linhas": 40340
+   "linhas": 40344
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1344
+   "linhas": 1348
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

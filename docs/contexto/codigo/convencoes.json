@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: rotaciona o retroativo de e-mail do site para nao travar nas mesmas empresas (#490)",
    "feat(workflow): recupera o e-mail da empresa pelo site no fallback Places (#489)",
    "docs(reverificacao): prova de producao do item 22 com o fallback Places (#488)",
    "fix(workflows): busca cai na Places API quando o scraper externo esta fora do ar (#486)",
-   "fix(health): alerta quando o segredo de descadastro falta (#485)",
-   "docs: item 22 fecha com deploy confirmado e 2 runs criados (#484)"
+   "fix(health): alerta quando o segredo de descadastro falta (#485)"
   ]
  },
  "pr_template": null,
