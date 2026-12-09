@@ -19,10 +19,26 @@
 | Itens dos 76 resolvidos desde 28/11 | **17** (1, 2, 9, 10, 12, 13, 25, 26, 30, 31, 32, 36, 38, 50, 61, 70, 76) |
 | Itens dos 76 ainda abertos | **59** (29 pendentes · 27 parciais · 1 errado · 2 não verificáveis) |
 | Itens novos (fora dos 76) | **30** |
-| **Total em aberto** | **89** |
+| **Total em aberto (28/11)** | **89** |
 
 Por origem: implementado errado **26** · marcado feito sem estar **5** · iniciado e abandonado **16** ·
 paralisado **18** · planejado e nunca feito **17** · doc contradiz o código **7**.
+
+| **Total em aberto medido em 2026-12-09** | **9** (88 linhas de item nas secoes 3 a 8: 79 fechadas) |
+
+**O que continua aberto em 2026-12-09, com o motivo real de cada um:**
+
+| item | motivo |
+|---|---|
+| 64 | A catraca de cobertura (`vitest.config.ts`) esta correta e nunca foi atingida (57,45/47,27/48/60,43 na `main`). Subir os numeros e decisao de custo/qualidade do dono, nao defeito. |
+| 19 | SSO (SAML) depende do plano pago do Supabase Auth — custo. SCIM ja existe (`scim` com 7 rotas, `ScimPanel` em `SettingsView.tsx:403`). |
+| 63 | `rls-tests` diario custa ~30 min de runner/dia; ligar no diario e decisao de custo do dono. |
+| 40 | RD Station fora com justificativa escrita; Salesforce e Pipedrive prontos. |
+| 56 | Cobranca, planos, assentos e transferencia de dono: funcionalidade de negocio nova, nunca iniciada. |
+| N11 | PoC B (People Data Labs) exige `PDL_API_KEY` e contrato — so o dono decide. |
+| N15 | Refatoracao do `CompanyDetailModal` parou nas 5 abas (`584 -> 531` linhas). Trabalho tecnico parcial de agente, sem efeito de negocio — retomavel a qualquer momento. |
+| N-M | Regras de negocio humanas (`docs/contexto/regras/manual/`) nunca escritas — precisa do dono. |
+| 68 | `qa/02-CENARIOS.md` com 22 EXECUTADO e 117 RASTREADO: os cenarios foram seguidos no codigo, mas nao executados um a um. |
 
 `#` = número do item em `00-RESUMO.md`; `N`/`C` = item novo desta reverificação.
 
@@ -190,6 +206,7 @@ Itens de ?2 e ?3 tratados depois da primeira rodada, com o que foi verificado na
 | C6 | **Falso positivo.** Nada grava `download` nem `email_open` em `intent_signals.type`; o `download` citado em `FUNCIONALIDADES.md` ? atributo HTML de bot?o de CSV. | `grep` em `src/` |
 | 22 | **Fechado 2026-12-09, provado em producao.** O agendador ja rodava (corrigido antes), mas todo run terminava com 0 empresas porque o passo `scrape` do motor exige id do scraper externo (`gmaps.atomicabr.com.br`, 404 em qualquer caminho desde julho) e marcava o job como `failed`. Agora o motor cai na Places API pelo helper que `gmaps-proxy` e `scrape-queue-worker` ja usavam, grava o job como `places:<id>`/`completed` e salva os resultados na hora. Prova: runs `59e553f6` e `c741d0e1`, criados 17:02 UTC -- `scrape_jobs` com `external_id = places:...`, 20 empresas importadas, `filter` "Filtro deixou 20 de 20", `scrape_results` 20/20 com `company_id`. Antes dos dois runs o mesmo fluxo devolvia "0 de 0". | `workflow-engine/execucao.ts`; prod `workflow_runs`/`scrape_jobs` |
 | 22 (residuo) | **Fechado 2026-12-09, provado em producao.** O retroativo de e-mail do site travava sempre nas mesmas 20 empresas: `limit(20)` sem `ORDER BY` devolvia as mais antigas, e quem nao publica e-mail nunca saia da lista. Agora le 200 candidatas, filtra as que ja tem e-mail e sorteia 20 por execucao. Prova: run `8f2d8460-dc62-4e81-97ef-7b961d7d468d`, empresas com e-mail **5 -> 7** (`info@kutzenterprises.com`, `info@northmarket.org`, ambas lidas do site). Os 18 restantes nao publicam e-mail no proprio site -- nao e falha do coletor. | `workflow-engine/execucao.ts`; prod `companies` |
+| 21 (residuo) | **Fechado 2026-12-09, provado em producao.** O passo de e-mail do editor nao exigia assunto nem corpo: com `config: {}` ele montava o envio com `"(sem assunto)"` e corpo vazio -- um lead receberia mensagem vazia assim que houvesse conta conectada. Agora falha antes de montar com motivo legivel. Prova: run `0b5b7126-367b-47e1-bc6d-7fe8cfce1995` no fluxo `2a434f98`, `filter` "Filtro deixou 20 de 20 empresa(s)" e `email` `failed` com "Passo de e-mail sem assunto ou corpo configurado". **Continua aberto (dono):** os dois fluxos ativos tem os passos de e-mail com `config: {}` e `email_accounts` esta vazia -- falta o texto do e-mail e a conta conectada. | `_shared/workflow-steps.ts`; prod `workflow_runs`; `WorkflowEditor.tsx:163-178` |
 | C3 | **Fechado 2026-12-07 (completado).** A taxa ja era calculada pelo gatilho, mas a unica sessao existente (12 contatos, criada 30/07) aponta para a organizacao `...0099`, que nao existe: os gatilhos de auditoria e de taxa gravavam com FK obrigatoria, entao toda escrita nesses contatos abortava a transacao -- `UPDATE` de contadores, `DELETE`, tudo. `20261207190000` torna os tres gatilhos best-effort (WARNING no log). Prova em transacao revertida: `UPDATE` da sessao, `UPDATE` dos 12 contatos, `DELETE` dos 12 e `DELETE` da sessao todos passam; rollback confirmado, producao intacta. | `20261207190000_auditoria_nao_derruba_a_escrita.sql` |
 
 ## 11. O que a CI pegou nas migrations (2026-12-08)
