@@ -113,7 +113,7 @@
    "modulo": "components/lux",
    "arquivos": 244,
    "testes": 66,
-   "linhas": 49580,
+   "linhas": 49644,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -720,7 +720,8 @@
     "lib/dlq",
     "lib/lusha",
     "lib/resilience",
-    "lib/schemas"
+    "lib/schemas",
+    "lib/workflows"
    ],
    "pacotes_externos": [
     "@dnd-kit/core",
@@ -2176,7 +2177,7 @@
    "modulo": "lib/api",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 256,
+   "linhas": 268,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2394,6 +2395,36 @@
    "pacotes_externos": [
     "zod"
    ]
+  },
+  {
+   "modulo": "lib/workflows",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 37,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/lux"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
   },
   {
    "modulo": "pages",

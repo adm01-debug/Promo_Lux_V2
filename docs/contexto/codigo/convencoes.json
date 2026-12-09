@@ -17,12 +17,12 @@
    "src/components (1)"
   ],
   "servicos_logica": [
-   "src/lib (52)",
+   "src/lib (53)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (208)",
+   "co-localizado (__tests__) (209)",
    "co-localizado (*.test) (25)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)",
    "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)",
    "chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)",
    "chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)",
-   "chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)",
-   "chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)"
+   "chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)"
   ]
  },
  "pr_template": null,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cd5d1f83445f009948cd012054556bb0862d156c",
+  "sha": "fb3deac62d3b303b98617ac7314a0f90ad50308d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-09 02:10 UTC",
-  "files_total": 1563,
-  "code_files": 1333,
-  "code_lines": 191425
+  "generated_at": "2026-12-09 14:58 UTC",
+  "files_total": 1566,
+  "code_files": 1336,
+  "code_lines": 191813
  },
  "version": "1.3.2",
- "facts_hash": "fa6ab2d0273199c0",
+ "facts_hash": "f71c2e14c35df0b5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 551,
+   ".ts": 554,
    ".sql": 411,
    ".tsx": 333,
    ".mjs": 28,
@@ -41544,7 +41544,7 @@
   {
    "module": "src/components",
    "files": 345,
-   "lines": 58801,
+   "lines": 58914,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42087,8 +42087,8 @@
   },
   {
    "module": "src/lib",
-   "files": 81,
-   "lines": 8126,
+   "files": 82,
+   "lines": 8175,
    "tables": [
     "campaigns",
     "companies",
@@ -42308,7 +42308,7 @@
   {
    "module": "src/test",
    "files": 4,
-   "lines": 179,
+   "lines": 191,
    "tables": [],
    "exports": [
     "mockFramerMotion.ts: mockFramerMotion",
@@ -42356,8 +42356,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 224,
-   "lines": 39589,
+   "files": 226,
+   "lines": 39803,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -44230,6 +44230,7 @@
      "src/lib/exportAnalyticsPDF.ts",
      "supabase/functions/ai-agent/index.ts",
      "supabase/functions/rls-tests/index.ts",
+     "supabase/functions/workflow-engine/agenda.ts",
      "supabase/functions/workflow-engine/execucao.ts",
      "supabase/functions/workflow-engine/index.ts"
     ],
@@ -46998,6 +46999,16 @@
    },
    {
     "file": "supabase/functions/workflow-engine/index.ts",
+    "name": "UpdateScheduleSchema",
+    "kind": "object",
+    "body": "{ workflow_id: z.string().uuid(\"Invalid workflow_id\"), /** `0` = so pelo botao; `null` = volta ao padrao do motor (360 min). */ schedule_minutes: z .number() .int() .min(0) .max(10080) .refine((m) => m === 0 || m >= 15, { message: \"Use 0 (manual) ou pelo menos 15 minutos\" }) .nullable(), }",
+    "refines": [
+     "Use 0 (manual) ou pelo menos 15 minutos"
+    ],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
     "name": "RecalculateSchema",
     "kind": "object",
     "body": "{ organization_id: z.string().uuid(\"Invalid organization_id\"), }",
@@ -47008,7 +47019,7 @@
     "file": "supabase/functions/workflow-engine/index.ts",
     "name": "ActionSchema",
     "kind": "enum",
-    "body": "[\"list\", \"create\", \"run\", \"run-scheduled\", \"retry-step\", \"toggle-status\", \"delete\", \"recalculate-scores\"]",
+    "body": "[\"list\", \"create\", \"run\", \"run-scheduled\", \"retry-step\", \"toggle-status\", \"update-schedule\", \"delete\", \"recalculate-scores\"]",
     "refines": [],
     "chain": []
    }
@@ -48142,6 +48153,10 @@
    {
     "file": "src/components/lux/WorkflowsView.tsx",
     "msg": "Erro ao remover o workflow"
+   },
+   {
+    "file": "src/components/lux/WorkflowsView.tsx",
+    "msg": "Erro ao salvar a agenda"
    },
    {
     "file": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -49932,6 +49947,10 @@
     "text": "* Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores"
    },
    {
+    "file": "src/lib/api/workflows.ts",
+    "text": "A regra mora em `@/lib/workflows/agenda`."
+   },
+   {
     "file": "src/lib/dlq/aggregations.ts",
     "text": "* Item mínimo do histórico de alertas necessário para as agregações. */"
    },
@@ -50002,6 +50021,10 @@
    {
     "file": "src/lib/resilience/simulator.ts",
     "text": "espelha `defer_scrape_task` no banco: a tarefa apenas aguarda o provedor."
+   },
+   {
+    "file": "src/lib/workflows/agenda.ts",
+    "text": "usarem a mesma regra que o motor aplica em `supabase/functions/workflow-engine/agenda.ts`."
    },
    {
     "file": "src/pages/Index.tsx",
@@ -50872,16 +50895,24 @@
     "text": "limite do destino."
    },
    {
+    "file": "supabase/functions/workflow-engine/agenda.ts",
+    "text": "* Quem o cron `run-scheduled` deve executar agora."
+   },
+   {
+    "file": "supabase/functions/workflow-engine/agenda.ts",
+    "text": "janela de espera (`config.schedule_minutes`) e a paginacao sao a regra de"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/agenda.ts",
+    "text": "negocio do agendador, nao detalhe de infraestrutura."
+   },
+   {
     "file": "supabase/functions/workflow-engine/execucao.ts",
     "text": "perder o run inteiro nao pode."
    },
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
     "text": "nao pode executar scrape/enrich/score duas vezes. O run e criado em"
-   },
-   {
-    "file": "supabase/functions/workflow-engine/index.ts",
-    "text": "* Workflows `active` que o cron deve executar: sem run vivo (o indice"
    },
    {
     "file": "supabase/functions/workflow-engine/index.ts",
@@ -57643,6 +57674,11 @@
     "value": "0.05"
    },
    {
+    "file": "src/lib/workflows/agenda.ts",
+    "name": "JANELA_PADRAO_MINUTOS",
+    "value": "360"
+   },
+   {
     "file": "supabase/functions/_shared/api-rate-limit.ts",
     "name": "FAIL_OPEN_TOLERANCE_MS",
     "value": "60"
@@ -58106,6 +58142,21 @@
     "file": "supabase/functions/webhook-dispatcher/payload-do-destino.ts",
     "name": "MAXIMO_CAMPOS",
     "value": "8"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/agenda.ts",
+    "name": "JANELA_PADRAO_MINUTOS",
+    "value": "360"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/agenda.ts",
+    "name": "TAMANHO_DA_PAGINA",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/agenda.ts",
+    "name": "MAX_PAGINAS",
+    "value": "20"
    },
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
@@ -59999,6 +60050,12 @@
     "field": "type",
     "value": "action",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/lux/workflows/WorkflowCard.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
    },
    {
     "file": "src/components/lux/workflows/WorkflowCard.tsx",
@@ -63583,6 +63640,12 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/workflow-engine/agenda.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "filtra"
+   },
+   {
     "file": "supabase/functions/workflow-engine/execucao.ts",
     "field": "status",
     "value": "pending",
@@ -63791,12 +63854,6 @@
     "field": "type",
     "value": "job_failed",
     "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/workflow-engine/index.ts",
-    "field": "status",
-    "value": "active",
-    "kind": "filtra"
    },
    {
     "file": "supabase/functions/workflow-engine/index.ts",
@@ -66553,6 +66610,22 @@
    {
     "file": "src/components/lux/__tests__/WorkflowCard.test.tsx",
     "name": "shows running state on button"
+   },
+   {
+    "file": "src/components/lux/__tests__/WorkflowCard.test.tsx",
+    "name": "mostra a agenda padrao quando o config nao tem schedule_minutes"
+   },
+   {
+    "file": "src/components/lux/__tests__/WorkflowCard.test.tsx",
+    "name": "mostra a periodicidade configurada"
+   },
+   {
+    "file": "src/components/lux/__tests__/WorkflowCard.test.tsx",
+    "name": "avisa quando o workflow esta ativo mas a agenda e manual"
+   },
+   {
+    "file": "src/components/lux/__tests__/WorkflowCard.test.tsx",
+    "name": "entrega a nova periodicidade ao salvar pelo seletor"
    },
    {
     "file": "src/components/lux/__tests__/WorkflowsView.test.tsx",
@@ -73957,6 +74030,54 @@
    {
     "file": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
     "name": "evento sem data ainda produz corpo aceito pelo Slack"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "janela do workflow"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "sem schedule_minutes no config usa 6 horas"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "schedule_minutes 0 e manual"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "respeita o valor configurado e descarta valores invalidos"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "deveRodarAgora"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "workflow manual nunca entra na agenda, nem sem execucao anterior"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "workflow nunca executado entra na agenda"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "respeita a janela configurada"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "workflowsProntosParaAgenda"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "para de ler quando encontrou o limite de prontos"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "nao para na primeira pagina: workflow vencido atras de manuais ainda roda"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+    "name": "ultima pagina parcial encerra a leitura"
    },
    {
     "file": "supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts",
@@ -85707,7 +85828,7 @@
       "escreve:supabase/functions/workflow-engine/index.ts",
       "filtra:src/components/lux/layout/Sidebar.tsx",
       "filtra:supabase/functions/campaign-dispatch/index.ts",
-      "filtra:supabase/functions/workflow-engine/index.ts"
+      "filtra:supabase/functions/workflow-engine/agenda.ts"
      ],
      "paused": [
       "compara:src/components/lux/AutomationsList.tsx",
@@ -105157,7 +105278,7 @@
   },
   "src/components/lux/WorkflowsView.tsx": {
    "path": "src/components/lux/WorkflowsView.tsx",
-   "lines": 296,
+   "lines": 323,
    "exports": [
     "const WorkflowsView"
    ],
@@ -105176,6 +105297,10 @@
     },
     {
      "table": "workflows",
+     "op": "update"
+    },
+    {
+     "table": "workflows",
      "op": "delete"
     }
    ],
@@ -105187,7 +105312,8 @@
    "errors": [
     "Erro ao executar",
     "Erro ao ligar ou desligar o fluxo",
-    "Erro ao remover o workflow"
+    "Erro ao remover o workflow",
+    "Erro ao salvar a agenda"
    ],
    "status_values": [
     {
@@ -105900,7 +106026,7 @@
   },
   "src/components/lux/__tests__/WorkflowCard.test.tsx": {
    "path": "src/components/lux/__tests__/WorkflowCard.test.tsx",
-   "lines": 71,
+   "lines": 119,
    "is_test": true,
    "transition_maps": [
     {
@@ -105914,12 +106040,16 @@
     "renders status badge",
     "calls onToggleExpand when clicked",
     "shows expanded content with stats when expanded",
-    "shows running state on button"
+    "shows running state on button",
+    "mostra a agenda padrao quando o config nao tem schedule_minutes",
+    "mostra a periodicidade configurada",
+    "avisa quando o workflow esta ativo mas a agenda e manual",
+    "entrega a nova periodicidade ao salvar pelo seletor"
    ]
   },
   "src/components/lux/__tests__/WorkflowsView.test.tsx": {
    "path": "src/components/lux/__tests__/WorkflowsView.test.tsx",
-   "lines": 105,
+   "lines": 106,
    "is_test": true,
    "tests": [
     "WorkflowsView",
@@ -110168,7 +110298,7 @@
   },
   "src/components/lux/workflows/WorkflowCard.tsx": {
    "path": "src/components/lux/workflows/WorkflowCard.tsx",
-   "lines": 193,
+   "lines": 230,
    "exports": [
     "const WorkflowCard"
    ],
@@ -110192,6 +110322,11 @@
      "field": "type",
      "value": "action",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -117506,7 +117641,7 @@
   },
   "src/lib/api/workflows.ts": {
    "path": "src/lib/api/workflows.ts",
-   "lines": 118,
+   "lines": 130,
    "exports": [
     "type WorkflowPhase",
     "interface WorkflowStep",
@@ -117541,6 +117676,9 @@
      "value": "source",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "A regra mora em `@/lib/workflows/agenda`."
    ],
    "uses_service_role": true
   },
@@ -118306,6 +118444,26 @@
     "accepts empty optional fields"
    ]
   },
+  "src/lib/workflows/agenda.ts": {
+   "path": "src/lib/workflows/agenda.ts",
+   "lines": 37,
+   "exports": [
+    "const JANELA_PADRAO_MINUTOS",
+    "const AGENDA_OPCOES",
+    "function agendaDoWorkflow",
+    "function rotuloDaAgenda"
+   ],
+   "params": [
+    {
+     "name": "JANELA_PADRAO_MINUTOS",
+     "value": "360"
+    }
+   ],
+   "rule_comments": [
+    "usarem a mesma regra que o motor aplica em `supabase/functions/workflow-engine/agenda.ts`."
+   ],
+   "doc": "Agenda do agendador de workflows (`run-scheduled`). Modulo proprio (sem puxar o client Supabase) para o card da tela e os testes usarem a mesma regra que o motor aplica em `supabase/functions/workflow-engine/agenda.ts`."
+  },
   "src/pages/AcceptInvite.tsx": {
    "path": "src/pages/AcceptInvite.tsx",
    "lines": 95,
@@ -118594,7 +118752,7 @@
   },
   "src/test/setup.ts": {
    "path": "src/test/setup.ts",
-   "lines": 29,
+   "lines": 41,
    "is_test": true,
    "calc_fns": [
     {
@@ -128878,6 +129036,64 @@
     "slack.com"
    ]
   },
+  "supabase/functions/workflow-engine/agenda.ts": {
+   "path": "supabase/functions/workflow-engine/agenda.ts",
+   "lines": 83,
+   "exports": [
+    "const JANELA_PADRAO_MINUTOS",
+    "const TAMANHO_DA_PAGINA",
+    "const MAX_PAGINAS",
+    "type WorkflowAgendavel",
+    "function janelaDoWorkflow",
+    "function deveRodarAgora",
+    "function workflowsProntosParaAgenda"
+   ],
+   "tables": [
+    {
+     "table": "workflows",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "workflows": [
+     "config",
+     "deleted_at",
+     "id",
+     "last_run_at",
+     "name",
+     "organization_id",
+     "status",
+     "user_id"
+    ]
+   },
+   "params": [
+    {
+     "name": "JANELA_PADRAO_MINUTOS",
+     "value": "360"
+    },
+    {
+     "name": "TAMANHO_DA_PAGINA",
+     "value": "200"
+    },
+    {
+     "name": "MAX_PAGINAS",
+     "value": "20"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "* Quem o cron `run-scheduled` deve executar agora.",
+    "janela de espera (`config.schedule_minutes`) e a paginacao sao a regra de",
+    "negocio do agendador, nao detalhe de infraestrutura."
+   ],
+   "doc": "Quem o cron `run-scheduled` deve executar agora. Fica fora do `index.ts` para poder ser testado sem subir o servidor: a janela de espera (`config.schedule_minutes`) e a paginacao sao a regra de negocio do agendador, nao detalhe de infraestrutura."
+  },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
    "lines": 1171,
@@ -129287,7 +129503,7 @@
   },
   "supabase/functions/workflow-engine/index.ts": {
    "path": "supabase/functions/workflow-engine/index.ts",
-   "lines": 780,
+   "lines": 810,
    "tables": [
     {
      "table": "organization_members",
@@ -129295,10 +129511,6 @@
     },
     {
      "table": "organization_members",
-     "op": "select"
-    },
-    {
-     "table": "workflows",
      "op": "select"
     },
     {
@@ -129370,6 +129582,14 @@
      "op": "update"
     },
     {
+     "table": "workflows",
+     "op": "select"
+    },
+    {
+     "table": "workflows",
+     "op": "update"
+    },
+    {
      "table": "automation_alerts",
      "op": "select"
     },
@@ -129383,16 +129603,6 @@
      "created_at",
      "organization_id",
      "role",
-     "user_id"
-    ],
-    "workflows": [
-     "config",
-     "deleted_at",
-     "id",
-     "last_run_at",
-     "name",
-     "organization_id",
-     "status",
      "user_id"
     ],
     "automation_steps": [
@@ -129412,6 +129622,12 @@
      "organization_id"
     ],
     "companies": [
+     "deleted_at",
+     "id",
+     "organization_id"
+    ],
+    "workflows": [
+     "config",
      "deleted_at",
      "id",
      "organization_id"
@@ -129456,6 +129672,15 @@
      "chain": []
     },
     {
+     "name": "UpdateScheduleSchema",
+     "kind": "object",
+     "body": "{ workflow_id: z.string().uuid(\"Invalid workflow_id\"), /** `0` = so pelo botao; `null` = volta ao padrao do motor (360 min). */ schedule_minutes: z .number() .int() .min(0) .max(10080) .refine((m) => m === 0 || m >= 15, { message: \"Use 0 (manual) ou pelo menos 15 minutos\" }) .nullable(), }",
+     "refines": [
+      "Use 0 (manual) ou pelo menos 15 minutos"
+     ],
+     "chain": []
+    },
+    {
      "name": "RecalculateSchema",
      "kind": "object",
      "body": "{ organization_id: z.string().uuid(\"Invalid organization_id\"), }",
@@ -129465,7 +129690,7 @@
     {
      "name": "ActionSchema",
      "kind": "enum",
-     "body": "[\"list\", \"create\", \"run\", \"run-scheduled\", \"retry-step\", \"toggle-status\", \"delete\", \"recalculate-scores\"]",
+     "body": "[\"list\", \"create\", \"run\", \"run-scheduled\", \"retry-step\", \"toggle-status\", \"update-schedule\", \"delete\", \"recalculate-scores\"]",
      "refines": [],
      "chain": []
     }
@@ -129517,17 +129742,11 @@
     },
     {
      "field": "status",
-     "value": "active",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
      "value": "failed",
      "kind": "filtra"
     }
    ],
    "rule_comments": [
-    "* Workflows `active` que o cron deve executar: sem run vivo (o indice",
     "apenas marcar \"pending\" fazia a UI anunciar \"reiniciado\" com o",
     "DELETE de workflow exige admin da org (mesma regra da policy",
     "best-effort: falha ao marcar o run nao deve mascarar o erro original */ }",
@@ -129541,6 +129760,33 @@
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/workflow-engine/__tests__/agenda.test.ts": {
+   "path": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+   "lines": 101,
+   "is_test": true,
+   "rule_comments": [
+    "julho/agosto. O cron rodava, mas a query aplicava `limit` ANTES de filtrar a",
+    "nunca eram olhados. Estes testes travam a regra: janela e paginacao."
+   ],
+   "doc": "Item 22 da reverificacao de 05/12: workflows `active` com `last_run_at` de julho/agosto. O cron rodava, mas a query aplicava `limit` ANTES de filtrar a janela em memoria -- os mais antigos vencidos ocupavam as vagas e os demais nunca eram olhados. Estes testes travam a regra: janela e paginacao.",
+   "temporal": [
+    "const duasHorasAtras = new Date(agora - 2 * 60 * 60_000).toISOString();"
+   ],
+   "tests": [
+    "janela do workflow",
+    "sem schedule_minutes no config usa 6 horas",
+    "schedule_minutes 0 e manual",
+    "respeita o valor configurado e descarta valores invalidos",
+    "deveRodarAgora",
+    "workflow manual nunca entra na agenda, nem sem execucao anterior",
+    "workflow nunca executado entra na agenda",
+    "respeita a janela configurada",
+    "workflowsProntosParaAgenda",
+    "para de ler quando encontrou o limite de prontos",
+    "nao para na primeira pagina: workflow vencido atras de manuais ainda roda",
+    "ultima pagina parcial encerra a leitura"
+   ]
   },
   "supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts": {
    "path": "supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts",
@@ -131674,10 +131920,29 @@
   }
  },
  "git": {
-  "sha": "cd5d1f83445f009948cd012054556bb0862d156c",
+  "sha": "fb3deac62d3b303b98617ac7314a0f90ad50308d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "fb3deac",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)",
+    "files": [
+     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+     "src/components/lux/WorkflowsView.tsx",
+     "src/components/lux/__tests__/WorkflowCard.test.tsx",
+     "src/components/lux/__tests__/WorkflowsView.test.tsx",
+     "src/components/lux/workflows/WorkflowCard.tsx",
+     "src/lib/api/workflows.ts",
+     "src/lib/workflows/agenda.ts",
+     "src/test/setup.ts",
+     "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+     "supabase/functions/workflow-engine/agenda.ts",
+     "supabase/functions/workflow-engine/index.ts"
+    ]
+   },
    {
     "sha": "cd5d1f8",
     "date": "2026-12-08",
@@ -132360,16 +132625,6 @@
      "scripts/sql/service-role-missing-baseline.txt",
      "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql"
     ]
-   },
-   {
-    "sha": "6953bd4",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): guarda o IP por usuario, nao um so por organizacao (#438)",
-    "files": [
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261204203000_ip_por_usuario.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -132382,12 +132637,20 @@
     7
    ],
    [
+    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    4
+   ],
+   [
     "src/components/lux/CompanyDetailModal.tsx",
     4
    ],
    [
     "docs/estado/04-integracoes.md",
     4
+   ],
+   [
+    "supabase/functions/workflow-engine/index.ts",
+    3
    ],
    [
     "src/components/lux/CompaniesView.tsx",
@@ -132402,15 +132665,7 @@
     3
    ],
    [
-    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    3
-   ],
-   [
     "src/App.tsx",
-    3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     3
    ],
    [

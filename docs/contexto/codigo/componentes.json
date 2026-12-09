@@ -3686,7 +3686,7 @@
     "WorkflowCard"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 230,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3700,7 +3700,7 @@
     "WorkflowsView"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 323,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -4036,7 +4036,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "orfao": false
   },
   {

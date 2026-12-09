@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cd5d1f83445f009948cd012054556bb0862d156c` (2026-12-08T19:35:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fb3deac62d3b303b98617ac7314a0f90ad50308d` (2026-12-09T11:54:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (884), SQL (411), Markdown (108), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (887), SQL (411), Markdown (108), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1541 |
-| arquivos_codigo | 918 |
-| linhas_codigo | 156076 |
+| arquivos_total | 1544 |
+| arquivos_codigo | 921 |
+| linhas_codigo | 156464 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
 | itens_menu | 29 |
-| modulos | 22 |
+| modulos | 23 |
 | componentes | 268 |
 | hooks | 104 |
 | edge_functions | 71 |
 | tabelas | 136 |
 | migrations | 398 |
 | cron_jobs | 53 |
-| testes | 267 |
+| testes | 268 |
 | workflows | 12 |
 | scripts | 76 |
 | docs_md | 108 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/components (24), src/pages (12)
 - componentes: src/components (250), src/pages (12), src/contexts (3)
 - hooks: src/hooks (100), src/contexts (3), src/components (1)
-- servicos_logica: src/lib (52), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (208), co-localizado (*.test) (25), e2e/ (20)
+- servicos_logica: src/lib (53), src/integrations (4), src/contexts (3)
+- testes: co-localizado (__tests__) (209), co-localizado (*.test) (25), e2e/ (20)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (11), scripts/ci (5), scripts/inventario (4)
@@ -281,15 +281,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9704 nós · 21075 arestas · 905 comunidades · grafo do commit `cd5d1f83`
-- comunidades maiores: lucide-react (172), react (155), @tanstack/react-query (130), cn (124), select.tsx (110), ref_node_fs (104), CompaniesView.tsx (100), badge.tsx (96), DealsView.tsx (92), req (91), useDemo (89), vitest (82)
+- 9725 nós · 21115 arestas · 901 comunidades · grafo do commit `fb3deac6`
+- comunidades maiores: lucide-react (206), Button (176), utils.ts (170), react (122), LushaIntelligenceView.tsx (95), ref_node_fs (94), vitest (87), workflow-engine/index.ts (86), button.tsx (86), withOrg.ts (81), gerar.mjs (79), campaign-dispatch/index.ts (77)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (80)
 - package.json (29)
-- package-lock.json (24)
+- package-lock.json (23)
 - src/integrations/supabase/types.ts (18)
 - supabase/config.toml (18)
 - scripts/automation.config.json (17)
@@ -300,8 +300,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (13)
 - src/pages/Monitoring.tsx (13)
 - supabase/functions/campaign-dispatch/index.ts (13)
+- supabase/functions/workflow-engine/index.ts (13)
 - .github/workflows/db-migrations.yml (12)
-- supabase/functions/workflow-engine/index.ts (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-09 `fb3deac` fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)
 - 2026-12-08 `cd5d1f8` docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)
 - 2026-12-08 `551bc14` chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)
 - 2026-12-08 `6444176` chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `f15ccc0` fix(automacao): alerta de automacao concluida chegava a ninguem (#456)
 - 2026-12-06 `58281c1` feat(ui): tela de fornecedores e transportadoras lê o espelho do Singu (#459)
 - 2026-12-06 `8713c4d` fix(ci): guard de drift entende o formato com crase do CLI v3 (#457)
-- 2026-12-05 `1419c60` fix: lixeira vazando em leitores, atalhos no Mac e locking da empresa (#455)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

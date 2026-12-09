@@ -1988,8 +1988,10 @@
   "src/components/lux/workflows/WorkflowCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/select.tsx",
    "src/lib/api/workflows.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/lib/workflows/agenda.ts"
   ],
   "src/components/ui/alert-dialog.tsx": [
    "src/components/ui/button-variants.ts",
@@ -3210,6 +3212,7 @@
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/_shared/workflow-phases.ts",
+   "supabase/functions/workflow-engine/agenda.ts",
    "supabase/functions/workflow-engine/execucao.ts"
   ]
  }

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cd5d1f83445f009948cd012054556bb0862d156c",
+  "commit": "fb3deac62d3b303b98617ac7314a0f90ad50308d",
   "branch": "main",
-  "data_commit": "2026-12-08T19:35:22-03:00",
+  "data_commit": "2026-12-09T11:54:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "fb3deac",
+    "data": "2026-12-09",
+    "assunto": "fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)"
+   },
    {
     "sha": "cd5d1f8",
     "data": "2026-12-08",
@@ -126,18 +131,13 @@
     "sha": "bea4cfc",
     "data": "2026-12-05",
     "assunto": "docs(estado): corrige anexos 01, 03 e 04 e fecha fallback do QR do 2FA (#444)"
-   },
-   {
-    "sha": "7b7d2bb",
-    "data": "2026-12-04",
-    "assunto": "docs(estado): corrige retrato de edge functions de ago/2026 (#443)"
    }
   ],
-  "arquivos_mudados_7d": 601,
+  "arquivos_mudados_7d": 428,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 647
+    "mudancas": 651
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -164,12 +164,12 @@
     "mudancas": 29
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": "src/lib/__tests__",
     "mudancas": 24
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 24
+    "pasta": "package-lock.json",
+    "mudancas": 23
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -188,12 +188,12 @@
     "mudancas": 17
    },
    {
-    "pasta": "docs/GAPS-ENTERPRISE.md",
-    "mudancas": 15
+    "pasta": "supabase/functions/workflow-engine",
+    "mudancas": 17
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 14
+    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 15
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -250,11 +250,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 12
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "arquivo": ".github/workflows/db-migrations.yml",
     "mudancas": 12
    },
    {
@@ -301,30 +301,30 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 8
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 1541,
-  "arquivos_codigo": 918,
-  "linhas_codigo": 156076,
+  "arquivos_total": 1544,
+  "arquivos_codigo": 921,
+  "linhas_codigo": 156464,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
-  "modulos": 22,
+  "modulos": 23,
   "componentes": 268,
   "hooks": 104,
   "edge_functions": 71,
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 267,
+  "testes": 268,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 108
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 345,
-   "linhas": 58801
+   "linhas": 58914
   },
   "src/contexts": {
    "arquivos": 10,
@@ -579,8 +579,8 @@
    "linhas": 9946
   },
   "src/lib": {
-   "arquivos": 81,
-   "linhas": 8126
+   "arquivos": 82,
+   "linhas": 8175
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -592,15 +592,15 @@
   },
   "src/test": {
    "arquivos": 4,
-   "linhas": 179
+   "linhas": 191
   },
   "src/tests": {
    "arquivos": 3,
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 224,
-   "linhas": 39589
+   "arquivos": 226,
+   "linhas": 39803
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -670,7 +670,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/index.ts",
-   "linhas": 780
+   "linhas": 810
   },
   {
    "arquivo": "supabase/functions/public-api/index.ts",

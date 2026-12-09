@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 267,
+ "total": 268,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 243
+  "unit": 244
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 208
+   "arquivos": 209
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -657,17 +657,17 @@
   {
    "arquivo": "src/components/lux/__tests__/WorkflowCard.test.tsx",
    "tipo": "unit",
-   "linhas": 71,
+   "linhas": 119,
    "testa": [
     "src/components/lux/workflows/WorkflowCard.tsx",
     "src/lib/api/workflows.ts"
    ],
-   "casos": 5
+   "casos": 9
   },
   {
    "arquivo": "src/components/lux/__tests__/WorkflowsView.test.tsx",
    "tipo": "unit",
-   "linhas": 105,
+   "linhas": 106,
    "testa": [
     "src/components/lux/WorkflowsView.tsx",
     "src/components/ui/tooltip.tsx"
@@ -1761,7 +1761,7 @@
   {
    "arquivo": "src/test/setup.ts",
    "tipo": "unit",
-   "linhas": 29,
+   "linhas": 41,
    "testa": [],
    "casos": 0
   },
@@ -2473,6 +2473,15 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "supabase/functions/workflow-engine/agenda.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts",
    "tipo": "unit",
    "linhas": 51,
@@ -2719,7 +2728,8 @@
   "supabase/functions/public-api/openapi.ts": 1,
   "supabase/functions/rls-tests/_fixtures.ts": 1,
   "supabase/functions/salesforce-sync/salesforce.ts": 1,
-  "supabase/functions/webhook-dispatcher/payload-do-destino.ts": 1
+  "supabase/functions/webhook-dispatcher/payload-do-destino.ts": 1,
+  "supabase/functions/workflow-engine/agenda.ts": 1
  },
  "sem_teste": {
   "telas": [

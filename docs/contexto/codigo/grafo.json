@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 652,
- "arestas": 2260,
+ "nos": 654,
+ "arestas": 2263,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 41
+   "importado_por": 42
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -236,7 +236,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "components/lux",
-   "depende_de": 12,
+   "depende_de": 13,
    "importado_por": 3
   },
   {
@@ -310,6 +310,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "lib/workflows",
+   "depende_de": 0,
+   "importado_por": 1
+  },
+  {
    "modulo": "__tests__",
    "depende_de": 0,
    "importado_por": 0
@@ -326,11 +331,6 @@
   },
   {
    "modulo": "lib/__tests__",
-   "depende_de": 0,
-   "importado_por": 0
-  },
-  {
-   "modulo": "lib/mcp",
    "depende_de": 0,
    "importado_por": 0
   }

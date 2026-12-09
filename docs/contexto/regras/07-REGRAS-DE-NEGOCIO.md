@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cd5d1f8344` · branch `main` · 2026-12-09 02:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fb3deac62d` · branch `main` · 2026-12-09 14:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1075,7 +1075,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `SUBSCRIBED` | compara | `src/components/lux/LushaIntelligenceView.tsx` |
 | `status` | `SUCCEEDED` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
 | `status` | `accepting` | compara | `src/pages/AcceptInvite.tsx` |
-| `status` | `active` | compara, escreve, filtra | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>… +4 |
+| `status` | `active` | compara, escreve, filtra | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>… +5 |
 | `status` | `all` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`supabase/functions/export-scrape-job/index.ts` |
 | `status` | `already_completed` | compara | `src/hooks/useDsar.ts` |
 | `status` | `bitrix_duplicate` | compara, escreve | `supabase/functions/oracle-push-bitrix/index.ts` |
@@ -1551,13 +1551,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { workflow_id: z.string().uuid("Invalid workflow_id"), new_status: z.enum(["active", "paused", "draft"]), }
   ```
+- **UpdateScheduleSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+  ```ts
+  { workflow_id: z.string().uuid("Invalid workflow_id"), /** `0` = so pelo botao; `null` = volta ao padrao do motor (360 min). */ schedule_minutes: z .number() .int() .min(0) .max(10080) .refine((m) => m === 0 || m >= 15, { message: "Use 0 (manual) ou pelo menos 15 minutos" }) .nullable(), }
+  ```
+  - Regras cruzadas (refine): “Use 0 (manual) ou pelo menos 15 minutos”
 - **RecalculateSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
   ```ts
   { organization_id: z.string().uuid("Invalid organization_id"), }
   ```
 - **ActionSchema** (`supabase/functions/workflow-engine/index.ts`, z.enum):
   ```ts
-  ["list", "create", "run", "run-scheduled", "retry-step", "toggle-status", "delete", "recalculate-scores"]
+  ["list", "create", "run", "run-scheduled", "retry-step", "toggle-status", "update-schedule", "delete", "recalculate-scores"]
   ```
 
 ### F.2 react-hook-form (register/rules)
@@ -2048,6 +2053,7 @@ _nenhum item encontrado_
 | `SEGMENTO_FUNCTIONS` | `"/functions/v1/"` | `src/lib/tracingBrowser.ts` |
 | `IMPROVE_SUCCESS_DELTA` | `0.02` | `src/lib/resilience/compareReport.ts` |
 | `IMPROVE_P95_PCT` | `0.05` | `src/lib/resilience/compareReport.ts` |
+| `JANELA_PADRAO_MINUTOS` | `360` | `src/lib/workflows/agenda.ts` |
 | `FAIL_OPEN_TOLERANCE_MS` | `60` | `supabase/functions/_shared/api-rate-limit.ts` |
 | `APOLLO_CACHE_TTL_HIT_SECONDS` | `7` | `supabase/functions/_shared/apollo-cache.ts` |
 | `APOLLO_CACHE_TTL_EMPTY_SECONDS` | `24` | `supabase/functions/_shared/apollo-cache.ts` |
@@ -2141,6 +2147,9 @@ _nenhum item encontrado_
 | `MAX_ATTEMPTS` | `5` | `supabase/functions/webhook-dispatcher/index.ts` |
 | `BATCH` | `25` | `supabase/functions/webhook-dispatcher/index.ts` |
 | `MAXIMO_CAMPOS` | `8` | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
+| `JANELA_PADRAO_MINUTOS` | `360` | `supabase/functions/workflow-engine/agenda.ts` |
+| `TAMANHO_DA_PAGINA` | `200` | `supabase/functions/workflow-engine/agenda.ts` |
+| `MAX_PAGINAS` | `20` | `supabase/functions/workflow-engine/agenda.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/execucao.ts` |
 | `LIMIAR_QUALIFICADO_PADRAO` | `60` | `supabase/functions/workflow-engine/execucao.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/index.ts` |
@@ -2518,6 +2527,7 @@ _nenhum item encontrado_
 | Erro ao executar | `src/components/lux/WorkflowsView.tsx` |
 | Erro ao ligar ou desligar o fluxo | `src/components/lux/WorkflowsView.tsx` |
 | Erro ao remover o workflow | `src/components/lux/WorkflowsView.tsx` |
+| Erro ao salvar a agenda | `src/components/lux/WorkflowsView.tsx` |
 | Organizacao ativa nao definida | `src/components/lux/analytics/useAnalyticsData.ts` |
 |        aria-live= | `src/components/lux/auth/RateLimitWarning.tsx` |
 | Campanha não selecionada | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
@@ -2691,8 +2701,7 @@ _nenhum item encontrado_
 | Falha ao reprocessar: ${err.message} | `src/hooks/useScrapeQueue.ts` |
 | Falha ao descobrir páginas: ${e.message} | `src/hooks/useWebScrape.ts` |
 | Falha ao enfileirar: ${e.message} | `src/hooks/useWebScrape.ts` |
-| Falha ao reprocessar DLQ: ${e.message} | `src/hooks/useWebScrape.ts` |
-| … +117 linhas — lista completa em `context.json` | |
+| … +118 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2724,7 +2733,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2232 testes em 249 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2248 testes em 250 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2782,6 +2791,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAuditTrail.test.ts` | 12 | fetchAuditTrail · lê pelo leitor mascarado com a organização ativa · pagina via _limit/_offset a partir de page/pageSize (1-indexada) · envia o período como timestamps ISO inclusivos … |
 | `src/lib/__tests__/exportCSV.test.ts` | 12 | sanitizeCell · prefixes formula injection with a quote · does not corrupt legitimate negative numbers · still blocks a non-numeric string that merely starts with - … |
 | `src/lib/__tests__/mfa-policy.test.ts` | 12 | parseAdminMfaPolicy · lê a resposta da RPC · trata resposta ausente ou inválida como política desligada · não aceita valor que não seja booleano true … |
+| `supabase/functions/workflow-engine/__tests__/agenda.test.ts` | 12 | janela do workflow · sem schedule_minutes no config usa 6 horas · schedule_minutes 0 e manual · respeita o valor configurado e descarta valores invalidos … |
 | `e2e/auth.spec.ts` | 11 | Auth — Login Page · renders login card with brand and core elements · renders both Entrar and Criar Conta tabs · toggles password visibility … |
 | `e2e/rls-guarantees.spec.ts` | 11 | RLS — leitura anônima bloqueada em tabelas multi-tenant · anon não lê linhas de  · RLS — leitura anônima bloqueada em tabelas isentas sensíveis · anon não lê linhas de  … |
 | `src/components/lux/__tests__/StakeholderCard.test.tsx` | 11 | StakeholderCard utilities · getInitials returns first+last initials · getSeniority returns correct config · getScoreGradient returns gradient classes … |
@@ -2795,6 +2805,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts` | 11 | checkFunctionRateLimit · libera (null) quando a RPC devolve allowed=true · recusa com 429 quando o teto foi atingido · usa escopo de usuario quando nao ha organizacao … |
 | `supabase/functions/_shared/__tests__/web-scrape.test.ts` | 11 | robots.txt parser · permite quando não há regras · aplica Disallow para User-agent: * · prefere grupo específico do UA sobre wildcard … |
 | `src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx` | 10 | CompanyDetailModal — acoes do rodape · le os dados do Google Meu Negocio escopados pela organizacao ativa · nao exibe mais o botao Iniciar Sequencia (sem motor de sequencias) · Enviar Email abre o cliente de e-mail do contato principal … |
+| `src/components/lux/__tests__/WorkflowCard.test.tsx` | 10 | WorkflowCard · renders workflow name and description · renders status badge · calls onToggleExpand when clicked … |
 | `src/components/lux/lusha/StatusBadge.test.tsx` | 10 | StatusBadge — contrato visual (R34) · renderiza status  · cobre exatamente as 13 chaves conhecidas do map · agrupa todos os estados error* sob label  … |
 | `src/hooks/__tests__/oracleV2Helpers.test.ts` | 10 | computeBitrixReadiness · marca pronto quando company_id e user_id numérico estão preenchidos · bloqueia quando company_id vazio · bloqueia quando user_id vazio … |
 | `src/hooks/__tests__/usePersistedFilters.test.ts` | 10 | usePersistedFilters · returns default state on first render · persists state updates to localStorage · restores state from localStorage … |
@@ -2874,7 +2885,6 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CampaignsView.test.tsx` | 6 | CampaignsView · renders heading · renders create button · shows campaign card when data loads … |
 | `src/components/lux/__tests__/EmptyState.test.tsx` | 6 | EmptyState · renders title and description · renders action button when actionLabel and onAction provided · renders multiple action buttons … |
 | `src/components/lux/__tests__/LuxImage.test.tsx` | 6 | LuxImage · mostra fallback quando não há src · mostra o ícone de fallback (não o texto N/A) quando o consumidor passa fallbackIcon · troca para o fallback quando a imagem falha (antes ficava um buraco vazio) … |
-| `src/components/lux/__tests__/WorkflowCard.test.tsx` | 6 | WorkflowCard · renders workflow name and description · renders status badge · calls onToggleExpand when clicked … |
 | `src/components/lux/layout/__tests__/Header.test.tsx` | 6 | Header · renders user initial when no avatar · renders avatar component when url provided · calls onOpenMobileSidebar on menu click … |
 | `src/components/lux/monitoring/__tests__/MonitoringView.test.tsx` | 6 | MonitoringView com fontes reais · sem nenhuma fonte: selo fica em  · fila morta em nível crítico derruba o selo · saturação de conexões do banco derruba o selo mesmo com demais fontes saudáveis … |
 | `src/components/lux/monitoring/__tests__/slaHistoryChartData.test.ts` | 6 | buildSlaChartData · retorna vazio para entrada vazia · ordena cronologicamente mesmo com entrada fora de ordem · aplica carry-forward: fila não alterada mantém o último valor … |
@@ -3184,6 +3194,7 @@ _nenhum item encontrado_
 | * Compara apenas origem, ignorando caixa e barra final. */ | `src/lib/tracingBrowser.ts` |
 | * Validacao das variaveis de ambiente exigidas na inicializacao do site. | `src/lib/validarEnv.ts` |
 | * Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores | `src/lib/validarEnv.ts` |
+| A regra mora em `@/lib/workflows/agenda`. | `src/lib/api/workflows.ts` |
 | * Item mínimo do histórico de alertas necessário para as agregações. */ | `src/lib/dlq/aggregations.ts` |
 | * Ponto mínimo de tendência necessário para o comparativo período-a-período. */ | `src/lib/dlq/aggregations.ts` |
 | janela; usamos isso — em vez de um limite absoluto — para que a detecção se | `src/lib/dlq/aggregations.ts` |
@@ -3202,6 +3213,7 @@ _nenhum item encontrado_
 | SLA mínimo elevado de 30s → 120s: 30s é menor que o próprio backoff base | `src/lib/resilience/scenarios.ts` |
 | * Máximo de deferrals (esperas por recuperação do provedor) antes de | `src/lib/resilience/simulator.ts` |
 | espelha `defer_scrape_task` no banco: a tarefa apenas aguarda o provedor. | `src/lib/resilience/simulator.ts` |
+| usarem a mesma regra que o motor aplica em `supabase/functions/workflow-engine/agenda.ts`. | `src/lib/workflows/agenda.ts` |
 | AutoTopProgressBar está no App.tsx para escopo global, o local trata apenas navegação suave se necessário */} | `src/pages/Index.tsx` |
 | apenas os três métodos usados, sem depender de tipos ainda não publicados. | `src/pages/OAuthConsent.tsx` |
 | Logic-a pura de decisao de rate-limit da public-api, extraida para teste | `supabase/functions/_shared/api-rate-limit.ts` |
@@ -3352,6 +3364,4 @@ _nenhum item encontrado_
 | params?: { limit?: number, max_attempts?: number, sla_seconds?: number, | `supabase/functions/instagram-enqueue/index.ts` |
 | Validacao por esquema (etapa 168): a validacao manual anterior deixava | `supabase/functions/instagram-enqueue/index.ts` |
 | `{ limit, ...params }` em seguida sobrescrevia o `limit` ja validado. O zod | `supabase/functions/instagram-enqueue/index.ts` |
-| apenas target_type, target_value, params.limit e organization_id). | `supabase/functions/instagram-enqueue/index.ts` |
-| Não expõe payload sensível — retorna somente resumo. | `supabase/functions/instagram-worker/index.ts` |
-| … +88 linhas — lista completa em `context.json` | |
+| … +92 linhas — lista completa em `context.json` | |
