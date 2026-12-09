@@ -4,7 +4,7 @@ Ler quando for confirmar um deploy, mexer em env var, domínio ou deploy de edge
 
 | O que | Valor |
 |---|---|
-| Plataforma de deploy | **Vercel** (projeto `tipromos-projects/promo-lux-v2`) — deploy automático a cada merge em `main` (`vercel.json` presente na raiz; `installCommand: npm install --legacy-peer-deps`, `buildCommand: npm run build`, `framework: vite`). Lovable foi **abandonado** como plataforma de deploy (ver `README.md` para histórico) |
+| Plataforma de deploy | **Vercel** (projeto `promo-brindes-2027/promo-lux-v2`) — deploy automático a cada merge em `main` (`vercel.json` presente na raiz; `installCommand: npm install --legacy-peer-deps`, `buildCommand: npm run build`, `framework: vite`). Lovable foi **abandonado** como plataforma de deploy (ver `README.md` para histórico) |
 | Produção (front) | `https://promo-lux-v2.vercel.app` |
 | Backend | Supabase `pttzwlbidamibjssqiqb` (ver `docs/agentes/banco.md`) |
 | Lovable (legado, **morto**) | `https://lux-ai-company-finder.lovable.app` responde 200 mas serve bundle congelado de ~mai/2026 que aponta para `cjxkodfpohnugpionkam.supabase.co` — **projeto extinto (NXDOMAIN, verificado em 2026-11-22 via DNS do Windows, Google DoH e Cloudflare DoH)**. Reconferido em **2026-11-29**: o Lovable serve `index-DmP-k5SW.js` (273 KB) sem nenhuma das rotas atuais — `/status`, `/survey`, `/monitoring`, `/admin` e `/scrape` estão ausentes no bundle dele e presentes no do Vercel (`index-DlN5tBUv.js`). **200 não significa produção atualizada.** O bundle tem só `/`, `/login`, `/reset-password`, `*` — sem `/status`, `/survey/:token`, `/monitoring`, `/admin`. Não use como referência do que está em produção; validar lá produz falso negativo |
