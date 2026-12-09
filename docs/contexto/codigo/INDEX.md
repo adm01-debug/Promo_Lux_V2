@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `37336785672257479d85e6a5a5bde8640dfb4ce4` (2026-12-09T16:28:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3e7f461a43b5663e380e8371fe2bdb89f78da66d` (2026-12-09T17:20:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1546 |
 | arquivos_codigo | 923 |
-| linhas_codigo | 157005 |
+| linhas_codigo | 157021 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -281,7 +281,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9742 nós · 21157 arestas · 900 comunidades · grafo do commit `37336785`
+- 9742 nós · 21157 arestas · 900 comunidades · grafo do commit `3e7f461a`
 - comunidades maiores: lucide-react (242), @tanstack/react-query (241), react (216), cn (153), CompanyDetailModal.tsx (128), framer-motion (123), LushaIntelligenceView.tsx (122), snapshot.py (101), corsPara (87), CompaniesView.tsx (81), @testing-library/react (79), gerar.mjs (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-09 `3e7f461` fix: passo de e-mail sem assunto ou corpo falha em vez de enviar vazio (#491)
 - 2026-12-09 `3733678` fix: rotaciona o retroativo de e-mail do site para nao travar nas mesmas empresas (#490)
 - 2026-12-09 `e76b69c` feat(workflow): recupera o e-mail da empresa pelo site no fallback Places (#489)
 - 2026-12-09 `6a3f723` docs(reverificacao): prova de producao do item 22 com o fallback Places (#488)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `a3eeca8` chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)
 - 2026-12-08 `8fe7e3d` chore(deps): 27 patches de producao (radix, hookform, react-query) (#475)
 - 2026-12-08 `97dd24d` chore(deps): vite 8.4.2, patches e remocao do react-day-picker orfao (#473)
-- 2026-12-08 `700621b` chore(deps): lucide-react 1.87 e @lovable.dev/mcp-js 3.6.2 (producao minor/patch) (#471)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

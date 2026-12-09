@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "37336785672257479d85e6a5a5bde8640dfb4ce4",
+  "sha": "3e7f461a43b5663e380e8371fe2bdb89f78da66d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-09 19:55 UTC",
+  "generated_at": "2026-12-09 20:37 UTC",
   "files_total": 1568,
   "code_files": 1338,
-  "code_lines": 192354
+  "code_lines": 192370
  },
  "version": "1.3.2",
- "facts_hash": "5acd4337337b8abe",
+ "facts_hash": "1b6179de20609e10",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42359,7 +42359,7 @@
   {
    "module": "supabase/functions",
    "files": 228,
-   "lines": 40344,
+   "lines": 40360,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -49015,6 +49015,10 @@
    {
     "file": "supabase/functions/_shared/workflow-steps.ts",
     "msg": "Nome da tag não preenchido"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
+    "msg": "Passo de e-mail sem assunto ou corpo configurado"
    },
    {
     "file": "supabase/functions/_shared/workflow-steps.ts",
@@ -73451,6 +73455,10 @@
    {
     "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
     "name": "email sem destinatario nenhum falha com motivo claro"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "email sem assunto ou corpo configurado falha antes de montar o envio"
    },
    {
     "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
@@ -120743,7 +120751,7 @@
   },
   "supabase/functions/_shared/workflow-steps.ts": {
    "path": "supabase/functions/_shared/workflow-steps.ts",
-   "lines": 389,
+   "lines": 393,
    "exports": [
     "const TIPOS_DE_PASSO_DE_ACAO",
     "const TIPOS_DE_FASE",
@@ -120762,6 +120770,7 @@
    ],
    "errors": [
     "Nome da tag não preenchido",
+    "Passo de e-mail sem assunto ou corpo configurado",
     "Passo de e-mail sem destinatário e a empresa não tem e-mail",
     "URL do webhook não preenchida"
    ],
@@ -122212,7 +122221,7 @@
   },
   "supabase/functions/_shared/__tests__/workflow-steps.test.ts": {
    "path": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-   "lines": 246,
+   "lines": 258,
    "is_test": true,
    "tests": [
     "passosDeAcao",
@@ -122233,6 +122242,7 @@
     "condicao falsa interrompe os passos seguintes",
     "passo que falha nao derruba os seguintes",
     "email sem destinatario nenhum falha com motivo claro",
+    "email sem assunto ou corpo configurado falha antes de montar o envio",
     "filtro reduz a lista usada pelos passos seguintes",
     "tipo desconhecido e registrado como ignorado, nao quebra"
    ],
@@ -132095,10 +132105,20 @@
   }
  },
  "git": {
-  "sha": "37336785672257479d85e6a5a5bde8640dfb4ce4",
+  "sha": "3e7f461a43b5663e380e8371fe2bdb89f78da66d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "3e7f461",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix: passo de e-mail sem assunto ou corpo falha em vez de enviar vazio (#491)",
+    "files": [
+     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+     "supabase/functions/_shared/workflow-steps.ts"
+    ]
+   },
    {
     "sha": "3733678",
     "date": "2026-12-09",
@@ -132778,23 +132798,9 @@
     "files": [
      "docs/estado/04-integracoes.md"
     ]
-   },
-   {
-    "sha": "440590b",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): reverificacao de 2026-12-05 — 89 pendencias abertas entre docs e codigo (#445)",
-    "files": [
-     "docs/auditoria-planejado/00-RESUMO.md",
-     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    7
-   ],
    [
     "package-lock.json",
     7
@@ -132802,6 +132808,10 @@
    [
     "package.json",
     7
+   ],
+   [
+    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    6
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",
@@ -132840,6 +132850,14 @@
     3
    ],
    [
+    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/workflow-steps.ts",
+    2
+   ],
+   [
     "supabase/functions/health/index.ts",
     2
    ],
@@ -132861,14 +132879,6 @@
    ],
    [
     "src/components/lux/ICPConfigView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/StakeholderFinderView.tsx",
     2
    ]
   ]

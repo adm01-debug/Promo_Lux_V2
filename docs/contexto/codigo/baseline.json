@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "37336785672257479d85e6a5a5bde8640dfb4ce4",
+  "commit": "3e7f461a43b5663e380e8371fe2bdb89f78da66d",
   "branch": "main",
-  "data_commit": "2026-12-09T16:28:32-03:00",
+  "data_commit": "2026-12-09T17:20:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3e7f461",
+    "data": "2026-12-09",
+    "assunto": "fix: passo de e-mail sem assunto ou corpo falha em vez de enviar vazio (#491)"
+   },
    {
     "sha": "3733678",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "46d29a1",
     "data": "2026-12-05",
     "assunto": "fix(mapa): escapa popup contra XSS e bloqueia javascript: em website (#451)"
-   },
-   {
-    "sha": "a725494",
-    "data": "2026-12-05",
-    "assunto": "fix(admin): fecha vazamento entre organizacoes e le colunas inexistentes (#450)"
    }
   ],
   "arquivos_mudados_7d": 429,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 154
+    "mudancas": 156
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1546,
   "arquivos_codigo": 923,
-  "linhas_codigo": 157005,
+  "linhas_codigo": 157021,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 228,
-   "linhas": 40344
+   "linhas": 40360
   },
   "tailwind.config.ts": {
    "arquivos": 1,
