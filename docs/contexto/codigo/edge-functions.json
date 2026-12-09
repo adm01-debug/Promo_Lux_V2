@@ -86,6 +86,7 @@
   "supabase/functions/_shared/__tests__/scim-core.test.ts",
   "supabase/functions/_shared/__tests__/scrape-job-machine.test.ts",
   "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
+  "supabase/functions/_shared/__tests__/site-email.test.ts",
   "supabase/functions/_shared/__tests__/smtp-check.test.ts",
   "supabase/functions/_shared/__tests__/ssrf-guard.test.ts",
   "supabase/functions/_shared/__tests__/template-campanha.test.ts",
@@ -152,6 +153,7 @@
   "supabase/functions/_shared/schemas.ts",
   "supabase/functions/_shared/scim-core.ts",
   "supabase/functions/_shared/scrape-results-save.ts",
+  "supabase/functions/_shared/site-email.ts",
   "supabase/functions/_shared/smtp-check.ts",
   "supabase/functions/_shared/ssrf-guard.ts",
   "supabase/functions/_shared/template-campanha.ts",
@@ -2881,7 +2883,7 @@
    "nome": "workflow-engine",
    "entrada": "supabase/functions/workflow-engine/index.ts",
    "arquivos": 3,
-   "linhas": 2150,
+   "linhas": 2237,
    "verify_jwt": true,
    "metodos": [
     "DELETE",
@@ -2936,6 +2938,7 @@
     "places-fallback.ts",
     "scoring.ts",
     "scrape-results-save.ts",
+    "site-email.ts",
     "ssrf-guard.ts",
     "workflow-phases.ts",
     "workflow-steps.ts"

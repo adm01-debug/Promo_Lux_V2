@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2f78b96d65d9854d10584aff48cba47e9a9a3c22",
+  "sha": "e76b69c803578147bedbbea798254bb73826db8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-09 16:57 UTC",
-  "files_total": 1566,
-  "code_files": 1336,
-  "code_lines": 191912
+  "generated_at": "2026-12-09 18:17 UTC",
+  "files_total": 1568,
+  "code_files": 1338,
+  "code_lines": 192350
  },
  "version": "1.3.2",
- "facts_hash": "be7e19a36b94216c",
+ "facts_hash": "cb741172217ecf0d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 554,
+   ".ts": 556,
    ".sql": 411,
    ".tsx": 333,
    ".mjs": 28,
@@ -42358,8 +42358,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 226,
-   "lines": 39902,
+   "files": 228,
+   "lines": 40340,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -42549,6 +42549,7 @@
     "supabase/functions/_shared/schemas.ts",
     "supabase/functions/_shared/scim-core.ts",
     "supabase/functions/_shared/scrape-results-save.ts",
+    "supabase/functions/_shared/site-email.ts",
     "supabase/functions/_shared/smtp-check.ts",
     "supabase/functions/_shared/ssrf-guard.ts",
     "supabase/functions/_shared/template-campanha.ts",
@@ -42576,8 +42577,7 @@
     "supabase/functions/_shared/__tests__/descadastro.test.ts",
     "supabase/functions/_shared/__tests__/discover.test.ts",
     "supabase/functions/_shared/__tests__/dns-guard.test.ts",
-    "supabase/functions/_shared/__tests__/email-permutator.test.ts",
-    "supabase/functions/_shared/__tests__/erro-resposta.test.ts"
+    "supabase/functions/_shared/__tests__/email-permutator.test.ts"
    ]
   },
   {
@@ -50333,6 +50333,10 @@
     "text": "Nota ausente nao pode virar 0: `Number(\"\")` e `Number(null)` dao 0 e a"
    },
    {
+    "file": "supabase/functions/_shared/site-email.ts",
+    "text": "// Custo controlado: nunca mais que `maxPaginas` requests por empresa, prazo"
+   },
+   {
     "file": "supabase/functions/_shared/smtp-check.ts",
     "text": "* O SMTP aqui e deliberadamente minimo: EHLO, MAIL FROM, RCPT TO, RSET e QUIT."
    },
@@ -57778,6 +57782,11 @@
     "file": "supabase/functions/_shared/scim-core.ts",
     "name": "SCIM_LIST_SCHEMA",
     "value": "\"urn:ietf:params:scim:api:messages:2.0:ListResponse\""
+   },
+   {
+    "file": "supabase/functions/_shared/site-email.ts",
+    "name": "UA_SITE",
+    "value": "\"Mozilla/5.0 (compatible; lux-site-email/1.0)\""
    },
    {
     "file": "supabase/functions/_shared/smtp-check.ts",
@@ -72940,6 +72949,54 @@
     "name": "gmaps-proxy: download do provedor usa o mesmo gravador"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "extrairEmails"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "descarta arquivo, dominio de lixo e caixa que nao responde"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "escolherEmail"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "prefere o dominio do site e depois o prefixo comercial"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "hostDoSite"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "normaliza com e sem esquema e sem www"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "emailDoSite"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "acha o e-mail na home"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "segue o link de contato quando a home nao tem e-mail"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "devolve null quando o site nao responde ou nao publica e-mail"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "preencherEmailsPorSite"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
+    "name": "grava so quem tem e-mail e respeita o limite"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/smtp-check.test.ts",
     "name": "smtp-check: parser de resposta"
    },
@@ -85221,6 +85278,10 @@
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
     "limit": "1"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/execucao.ts",
+    "limit": "20"
    },
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
@@ -120474,6 +120535,30 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/site-email.ts": {
+   "path": "supabase/functions/_shared/site-email.ts",
+   "lines": 226,
+   "exports": [
+    "const UA_SITE",
+    "function extrairEmails",
+    "function hostDoSite",
+    "function escolherEmail",
+    "function linksDeContato",
+    "interface OpcoesEmailDoSite",
+    "function emailDoSite",
+    "function preencherEmailsPorSite"
+   ],
+   "params": [
+    {
+     "name": "UA_SITE",
+     "value": "\"Mozilla/5.0 (compatible; lux-site-email/1.0)\""
+    }
+   ],
+   "rule_comments": [
+    "// Custo controlado: nunca mais que `maxPaginas` requests por empresa, prazo"
+   ],
+   "doc": "_shared/site-email.ts O scraper externo de mapas devolvia `email` junto do resto do resultado. O fallback da Places API nao devolve: a empresa chega com site e telefone, mas sem e-mail, e o passo de e-mail do motor falhava sempre com \"sem destinatario\". Aqui o e-mail e recuperado da unica fonte que …"
+  },
   "supabase/functions/_shared/smtp-check.ts": {
    "path": "supabase/functions/_shared/smtp-check.ts",
    "lines": 78,
@@ -121912,6 +121997,31 @@
     "loadIpcCriteria: sem usuario nao consulta o banco",
     "scrape-queue-worker: contingencia grava antes de concluir a tarefa",
     "gmaps-proxy: download do provedor usa o mesmo gravador"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/site-email.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/site-email.test.ts",
+   "lines": 125,
+   "is_test": true,
+   "navigates": [
+    "/fale-conosco"
+   ],
+   "errors": [
+    "nao encontrado"
+   ],
+   "tests": [
+    "extrairEmails",
+    "descarta arquivo, dominio de lixo e caixa que nao responde",
+    "escolherEmail",
+    "prefere o dominio do site e depois o prefixo comercial",
+    "hostDoSite",
+    "normaliza com e sem esquema e sem www",
+    "emailDoSite",
+    "acha o e-mail na home",
+    "segue o link de contato quando a home nao tem e-mail",
+    "devolve null quando o site nao responde ou nao publica e-mail",
+    "preencherEmailsPorSite",
+    "grava so quem tem e-mail e respeita o limite"
    ]
   },
   "supabase/functions/_shared/__tests__/smtp-check.test.ts": {
@@ -129136,7 +129246,7 @@
   },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
-   "lines": 1257,
+   "lines": 1344,
    "exports": [
     "type ResultadoDaExecucao",
     "type DependenciasDoMotor",
@@ -129145,6 +129255,10 @@
     "function executarWorkflow"
    ],
    "tables": [
+    {
+     "table": "companies",
+     "op": "update"
+    },
     {
      "table": "workflows",
      "op": "select"
@@ -129206,12 +129320,20 @@
      "op": "select"
     },
     {
+     "table": "companies",
+     "op": "select"
+    },
+    {
      "table": "scrape_results",
      "op": "insert"
     },
     {
      "table": "scrape_jobs",
      "op": "update"
+    },
+    {
+     "table": "companies",
+     "op": "select"
     },
     {
      "table": "workflow_runs",
@@ -129307,6 +129429,14 @@
     }
    ],
    "table_cols": {
+    "companies": [
+     "deleted_at",
+     "email",
+     "id",
+     "organization_id",
+     "raw_data",
+     "website"
+    ],
     "workflows": [
      "deleted_at",
      "id"
@@ -129335,12 +129465,6 @@
     "ipc_config": [
      "is_active",
      "organization_id"
-    ],
-    "companies": [
-     "deleted_at",
-     "id",
-     "organization_id",
-     "raw_data"
     ],
     "email_accounts": [
      "active",
@@ -129546,6 +129670,7 @@
    ],
    "pagination": [
     "1",
+    "20",
     "5",
     "500"
    ],
@@ -131970,10 +132095,30 @@
   }
  },
  "git": {
-  "sha": "2f78b96d65d9854d10584aff48cba47e9a9a3c22",
+  "sha": "e76b69c803578147bedbbea798254bb73826db8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e76b69c",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(workflow): recupera o e-mail da empresa pelo site no fallback Places (#489)",
+    "files": [
+     "supabase/functions/_shared/__tests__/site-email.test.ts",
+     "supabase/functions/_shared/site-email.ts",
+     "supabase/functions/workflow-engine/execucao.ts"
+    ]
+   },
+   {
+    "sha": "6a3f723",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(reverificacao): prova de producao do item 22 com o fallback Places (#488)",
+    "files": [
+     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
+    ]
+   },
    {
     "sha": "2f78b96",
     "date": "2026-12-09",
@@ -132647,29 +132792,13 @@
      "docs/estado/04-integracoes.md",
      "src/components/lux/settings/MFASetup.tsx"
     ]
-   },
-   {
-    "sha": "7b7d2bb",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(estado): corrige retrato de edge functions de ago/2026 (#443)",
-    "files": [
-     "docs/estado/02-backend-edge-functions.md"
-    ]
-   },
-   {
-    "sha": "5870869",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(avatares): fallback quando a foto do usuario nao carrega (#442)",
-    "files": [
-     "src/components/lux/GradientAvatar.tsx",
-     "src/components/lux/__tests__/GradientAvatar.test.tsx",
-     "src/components/lux/monitoring/AuditTrailPanel.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    7
+   ],
    [
     "package-lock.json",
     7
@@ -132679,12 +132808,12 @@
     7
    ],
    [
-    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    6
-   ],
-   [
     "docs/estado/04-integracoes.md",
     4
+   ],
+   [
+    "supabase/functions/workflow-engine/execucao.ts",
+    3
    ],
    [
     "supabase/functions/workflow-engine/index.ts",
@@ -132713,10 +132842,6 @@
    [
     "supabase/functions/technographics-detect/index.ts",
     3
-   ],
-   [
-    "supabase/functions/workflow-engine/execucao.ts",
-    2
    ],
    [
     "supabase/functions/health/index.ts",

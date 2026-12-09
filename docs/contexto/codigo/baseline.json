@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2f78b96d65d9854d10584aff48cba47e9a9a3c22",
+  "commit": "e76b69c803578147bedbbea798254bb73826db8c",
   "branch": "main",
-  "data_commit": "2026-12-09T13:51:31-03:00",
+  "data_commit": "2026-12-09T15:06:54-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e76b69c",
+    "data": "2026-12-09",
+    "assunto": "feat(workflow): recupera o e-mail da empresa pelo site no fallback Places (#489)"
+   },
+   {
+    "sha": "6a3f723",
+    "data": "2026-12-09",
+    "assunto": "docs(reverificacao): prova de producao do item 22 com o fallback Places (#488)"
+   },
    {
     "sha": "2f78b96",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "e954be8",
     "data": "2026-12-05",
     "assunto": "fix(contexto): seção grants deixa de estourar statement_timeout no gerador (#449)"
-   },
-   {
-    "sha": "c8e8065",
-    "data": "2026-12-05",
-    "assunto": "chore(ui): traz para a main o trabalho preservado do editor de workflow (#448)"
-   },
-   {
-    "sha": "9fe0e97",
-    "data": "2026-12-05",
-    "assunto": "docs(estado): RBAC em duas tabelas e papel admin da conta principal (#447)"
    }
   ],
-  "arquivos_mudados_7d": 427,
+  "arquivos_mudados_7d": 429,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 152
+    "mudancas": 154
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -161,19 +161,23 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 27
+    "mudancas": 25
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 24
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 21
-   },
-   {
     "pasta": "supabase/functions/public-api",
     "mudancas": 20
+   },
+   {
+    "pasta": "package-lock.json",
+    "mudancas": 19
+   },
+   {
+    "pasta": "supabase/functions/workflow-engine",
+    "mudancas": 19
    },
    {
     "pasta": "supabase/config.toml",
@@ -181,10 +185,6 @@
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 18
-   },
-   {
-    "pasta": "supabase/functions/workflow-engine",
     "mudancas": 18
    },
    {
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 27
+    "mudancas": 25
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 21
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1544,
-  "arquivos_codigo": 921,
-  "linhas_codigo": 156563,
+  "arquivos_total": 1546,
+  "arquivos_codigo": 923,
+  "linhas_codigo": 157001,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 268,
+  "testes": 269,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 108
@@ -599,8 +599,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 226,
-   "linhas": 39902
+   "arquivos": 228,
+   "linhas": 40340
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1257
+   "linhas": 1344
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

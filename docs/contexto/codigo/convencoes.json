@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (209)",
+   "co-localizado (__tests__) (210)",
    "co-localizado (*.test) (25)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(workflow): recupera o e-mail da empresa pelo site no fallback Places (#489)",
+   "docs(reverificacao): prova de producao do item 22 com o fallback Places (#488)",
    "fix(workflows): busca cai na Places API quando o scraper externo esta fora do ar (#486)",
    "fix(health): alerta quando o segredo de descadastro falta (#485)",
-   "docs: item 22 fecha com deploy confirmado e 2 runs criados (#484)",
-   "fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)",
-   "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)"
+   "docs: item 22 fecha com deploy confirmado e 2 runs criados (#484)"
   ]
  },
  "pr_template": null,

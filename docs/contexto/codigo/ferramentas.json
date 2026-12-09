@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (887)",
+   "TypeScript (889)",
    "SQL (411)",
    "Markdown (108)",
    "JSON (40)",
@@ -909,6 +909,10 @@
     "arquivos": 5
    },
    {
+    "host": "www.acme.com.br",
+    "arquivos": 5
+   },
+   {
     "host": "br.linkedin.com",
     "arquivos": 4
    },
@@ -921,16 +925,16 @@
     "arquivos": 4
    },
    {
-    "host": "www.acme.com.br",
-    "arquivos": 4
-   },
-   {
     "host": "www.linkedin.com",
     "arquivos": 4
    },
    {
     "host": "x.com",
     "arquivos": 4
+   },
+   {
+    "host": "acme.com.br",
+    "arquivos": 3
    },
    {
     "host": "api.cnpja.com",
@@ -954,10 +958,6 @@
    },
    {
     "host": "a.com",
-    "arquivos": 2
-   },
-   {
-    "host": "acme.com.br",
     "arquivos": 2
    },
    {
@@ -1003,6 +1003,10 @@
    {
     "host": "x.supabase.co",
     "arquivos": 2
+   },
+   {
+    "host": "a.com.br",
+    "arquivos": 1
    },
    {
     "host": "accounts.google.com",
@@ -1061,6 +1065,10 @@
     "arquivos": 1
    },
    {
+    "host": "b.com.br",
+    "arquivos": 1
+   },
+   {
     "host": "bella.example",
     "arquivos": 1
    },
@@ -1078,6 +1086,10 @@
    },
    {
     "host": "brightdata.com",
+    "arquivos": 1
+   },
+   {
+    "host": "c.com.br",
     "arquivos": 1
    },
    {
@@ -1114,6 +1126,10 @@
    },
    {
     "host": "cybershield.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "d.com.br",
     "arquivos": 1
    },
    {
@@ -1190,6 +1206,10 @@
    },
    {
     "host": "foodtech.delivery",
+    "arquivos": 1
+   },
+   {
+    "host": "fora-do-ar.com.br",
     "arquivos": 1
    },
    {
@@ -1334,6 +1354,14 @@
    },
    {
     "host": "saudetech.pro",
+    "arquivos": 1
+   },
+   {
+    "host": "sem-email.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "sentry.io",
     "arquivos": 1
    },
    {

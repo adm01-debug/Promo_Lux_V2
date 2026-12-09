@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2f78b96d65` · branch `main` · 2026-12-09 16:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e76b69c803` · branch `main` · 2026-12-09 18:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2073,6 +2073,7 @@ _nenhum item encontrado_
 | `LIMITE` | `200` | `supabase/functions/_shared/qa-run-key.ts` |
 | `SCIM_USER_SCHEMA` | `"urn:ietf:params:scim:schemas:core:2.0:User"` | `supabase/functions/_shared/scim-core.ts` |
 | `SCIM_LIST_SCHEMA` | `"urn:ietf:params:scim:api:messages:2.0:ListResponse"` | `supabase/functions/_shared/scim-core.ts` |
+| `UA_SITE` | `"Mozilla/5.0 (compatible; lux-site-email/1.0)"` | `supabase/functions/_shared/site-email.ts` |
 | `REMETENTE_SONDAGEM` | `"verify@example.com"` | `supabase/functions/_shared/smtp-check.ts` |
 | `MAX_TRACKED_LINKS` | `50` | `supabase/functions/_shared/tracking-links.ts` |
 | `TRACKING_MAX_AGE_SECONDS` | `90` | `supabase/functions/_shared/tracking-signature.ts` |
@@ -2391,6 +2392,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/web-scrape-discover/index.ts` |
 | 1 | `supabase/functions/web-scrape-enqueue/index.ts` |
 | 1 | `supabase/functions/workflow-engine/execucao.ts` |
+| 20 | `supabase/functions/workflow-engine/execucao.ts` |
 | 5 | `supabase/functions/workflow-engine/execucao.ts` |
 | 500 | `supabase/functions/workflow-engine/execucao.ts` |
 | 1 | `supabase/functions/workflow-engine/index.ts` |
@@ -2733,7 +2735,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2248 testes em 250 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2260 testes em 251 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2791,6 +2793,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAuditTrail.test.ts` | 12 | fetchAuditTrail · lê pelo leitor mascarado com a organização ativa · pagina via _limit/_offset a partir de page/pageSize (1-indexada) · envia o período como timestamps ISO inclusivos … |
 | `src/lib/__tests__/exportCSV.test.ts` | 12 | sanitizeCell · prefixes formula injection with a quote · does not corrupt legitimate negative numbers · still blocks a non-numeric string that merely starts with - … |
 | `src/lib/__tests__/mfa-policy.test.ts` | 12 | parseAdminMfaPolicy · lê a resposta da RPC · trata resposta ausente ou inválida como política desligada · não aceita valor que não seja booleano true … |
+| `supabase/functions/_shared/__tests__/site-email.test.ts` | 12 | extrairEmails · descarta arquivo, dominio de lixo e caixa que nao responde · escolherEmail · prefere o dominio do site e depois o prefixo comercial … |
 | `supabase/functions/workflow-engine/__tests__/agenda.test.ts` | 12 | janela do workflow · sem schedule_minutes no config usa 6 horas · schedule_minutes 0 e manual · respeita o valor configurado e descarta valores invalidos … |
 | `e2e/auth.spec.ts` | 11 | Auth — Login Page · renders login card with brand and core elements · renders both Entrar and Criar Conta tabs · toggles password visibility … |
 | `e2e/rls-guarantees.spec.ts` | 11 | RLS — leitura anônima bloqueada em tabelas multi-tenant · anon não lê linhas de  · RLS — leitura anônima bloqueada em tabelas isentas sensíveis · anon não lê linhas de  … |
@@ -3289,6 +3292,7 @@ _nenhum item encontrado_
 | * Ambientes nos quais esta tabela ainda não existe ou deve ser ignorada no teste de isolamento. | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | empresa raspada e gravada com `organization_id`, e o banco garante no maximo | `supabase/functions/_shared/scrape-results-save.ts` |
 | Nota ausente nao pode virar 0: `Number("")` e `Number(null)` dao 0 e a | `supabase/functions/_shared/scrape-results-save.ts` |
+| // Custo controlado: nunca mais que `maxPaginas` requests por empresa, prazo | `supabase/functions/_shared/site-email.ts` |
 | * O SMTP aqui e deliberadamente minimo: EHLO, MAIL FROM, RCPT TO, RSET e QUIT. | `supabase/functions/_shared/smtp-check.ts` |
 | * Parte pura/síncrona da validação: protocolo, host literalmente proibido, e | `supabase/functions/_shared/ssrf-guard.ts` |
 | Limite defensivo do número de links reescritos por email (evita abuso/overhead). | `supabase/functions/_shared/tracking-links.ts` |
@@ -3363,5 +3367,4 @@ _nenhum item encontrado_
 | Empresa fora do lote (ou negocio sem empresa numa sync pontual) fica | `supabase/functions/hubspot-sync/index.ts` |
 | params?: { limit?: number, max_attempts?: number, sla_seconds?: number, | `supabase/functions/instagram-enqueue/index.ts` |
 | Validacao por esquema (etapa 168): a validacao manual anterior deixava | `supabase/functions/instagram-enqueue/index.ts` |
-| `{ limit, ...params }` em seguida sobrescrevia o `limit` ja validado. O zod | `supabase/functions/instagram-enqueue/index.ts` |
-| … +92 linhas — lista completa em `context.json` | |
+| … +93 linhas — lista completa em `context.json` | |

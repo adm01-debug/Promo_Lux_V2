@@ -3203,6 +3203,7 @@
    "supabase/functions/_shared/domain/ipc/scoring.ts",
    "supabase/functions/_shared/places-fallback.ts",
    "supabase/functions/_shared/scrape-results-save.ts",
+   "supabase/functions/_shared/site-email.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/_shared/workflow-phases.ts",
    "supabase/functions/_shared/workflow-steps.ts"
