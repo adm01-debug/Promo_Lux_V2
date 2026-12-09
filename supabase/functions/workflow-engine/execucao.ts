@@ -16,6 +16,7 @@ import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { fetchPlacesResults } from "../_shared/places-fallback.ts";
+import { preencherEmailsPorSite } from "../_shared/site-email.ts";
 import {
   loadIpcCriteria,
   saveScrapeResults,
@@ -58,6 +59,45 @@ export type DependenciasDoMotor = {
   /** Nota minima de lead qualificado, lida de `ipc_qualified_threshold()`. */
   ipcQualifiedThreshold: (supabase: SupabaseClient) => Promise<number>;
 };
+
+/**
+ * Preenche o e-mail das empresas que ainda nao tem, buscando no site delas.
+ *
+ * A Places API nao devolve e-mail — quem devolvia era o scraper externo, entao
+ * sem isso o passo `email` do run falhava sempre com "sem destinatario".
+ * Best-effort: site fora do ar vira `null` e nao derruba o run.
+ */
+async function preencherEmailsDaOrg(
+  supabase: SupabaseClient,
+  organizationId: string,
+  empresas: readonly { id: string; website: string | null }[],
+  log: Logador,
+  rotulo: string,
+): Promise<number> {
+  const semEmail = empresas.filter((e) => !!e.website);
+  if (!semEmail.length) return 0;
+  try {
+    const { preenchidas } = await preencherEmailsPorSite(
+      semEmail,
+      async (id, email) => {
+        const { error } = await supabase
+          .from("companies")
+          .update({ email })
+          .eq("id", id)
+          .eq("organization_id", organizationId);
+        return !error;
+      },
+      { limite: 20, concorrencia: 5, timeoutMs: 5000, maxPaginas: 2 },
+    );
+    if (preenchidas > 0) log.info(rotulo, { preenchidas, tentadas: semEmail.length });
+    return preenchidas;
+  } catch (err) {
+    log.warn(`${rotulo}_falhou`, {
+      error: err instanceof Error ? err.message : String(err),
+    });
+    return 0;
+  }
+}
 
 /**
  * Le `public.ipc_qualified_threshold()` uma vez por run. Falha na leitura cai no
@@ -589,6 +629,27 @@ export async function executarWorkflow(
             for (const g of gravadas ?? []) {
               if (g.company_id) touchedCompanyIds.add(g.company_id as string);
             }
+
+            // A Places API nao devolve e-mail. Recupera pelo site da empresa.
+            const idsDoJob = (gravadas ?? [])
+              .map((g) => g.company_id as string)
+              .filter(Boolean);
+            if (idsDoJob.length) {
+              const { data: doJob } = await supabase
+                .from("companies")
+                .select("id, website, email")
+                .in("id", idsDoJob)
+                .eq("organization_id", workflowOrgId);
+              await preencherEmailsDaOrg(
+                supabase,
+                workflowOrgId,
+                ((doJob ?? []) as { id: string; website: string | null; email: string | null }[])
+                  .filter((c) => !c.email?.trim()),
+                log,
+                "email_do_site_preenchido",
+              );
+            }
+
             enrichedCount += saved;
             continue;
           }
@@ -694,6 +755,32 @@ export async function executarWorkflow(
             });
           }
         }
+      }
+
+      // Empresas que ja entraram antes deste recurso nunca passam pelo bloco
+      // acima: `enrich` pula job cujos resultados ja existem. Sem esta
+      // varredura elas ficariam sem e-mail para sempre. Teto de 20 por run —
+      // na pratica termina na primeira ou segunda execucao.
+      const { data: semEmailDaOrg } = await supabase
+        .from("companies")
+        .select("id, website, email")
+        .eq("organization_id", workflowOrgId)
+        .is("deleted_at", null)
+        .not("website", "is", null)
+        .limit(20);
+      const candidatas = ((semEmailDaOrg ?? []) as {
+        id: string;
+        website: string | null;
+        email: string | null;
+      }[]).filter((c) => !c.email?.trim());
+      if (candidatas.length) {
+        await preencherEmailsDaOrg(
+          supabase,
+          workflowOrgId,
+          candidatas,
+          log,
+          "email_do_site_retroativo",
+        );
       }
 
       if (stepEnrich.data)
