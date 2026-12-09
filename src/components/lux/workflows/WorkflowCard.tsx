@@ -1,8 +1,10 @@
-import { Play, Pause, Trash2, Loader2, ArrowRight, Globe, ChevronRight, Activity, Database, Filter, Mail, Clock, GitBranch, Bell, Webhook, Tag } from "lucide-react";
+import { Play, Pause, Trash2, Loader2, ArrowRight, Globe, ChevronRight, Activity, Database, Filter, Mail, Clock, GitBranch, Bell, Webhook, Tag, CalendarClock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { AGENDA_OPCOES, agendaDoWorkflow, rotuloDaAgenda } from "@/lib/workflows/agenda";
 import type { Workflow } from "@/lib/api/workflows";
 
 const statusConfig: Record<string, { label: string; color: string; icon: React.ReactNode }> = {
@@ -49,6 +51,8 @@ interface WorkflowCardProps {
   onToggleExpand: () => void;
   onRun: (id: string) => void;
   onToggleStatus: (id: string, status: string) => void;
+  /** `minutos`: 0 = manual; null = volta ao padrao do motor. */
+  onUpdateSchedule?: (id: string, minutos: number | null) => void;
   onDelete: (id: string) => void;
   onViewRun?: (runId: string) => void;
   canDelete?: boolean;
@@ -62,10 +66,11 @@ const defaultSteps = [
   { id: "s4", type: "action" as const, label: "Salvar no Banco", provider: "Lovable Cloud" },
 ];
 
-export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onToggleExpand, onRun, onToggleStatus, onDelete, onViewRun, canDelete = true, canEdit = true }: WorkflowCardProps) => {
+export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onToggleExpand, onRun, onToggleStatus, onUpdateSchedule, onDelete, onViewRun, canDelete = true, canEdit = true }: WorkflowCardProps) => {
   const config = statusConfig[wf.status] || statusConfig.draft;
   const steps = (wf.steps || defaultSteps) as typeof defaultSteps;
   const lastRun = wf.workflow_runs?.[0];
+  const agenda = agendaDoWorkflow(wf.config);
 
   return (
     <motion.div
@@ -134,6 +139,38 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
                 <div><span className="text-muted-foreground">Qualificados:</span><span className="ml-2 font-mono font-bold text-success">{(wf.leads_qualified || 0).toLocaleString()}</span></div>
                 <div><span className="text-muted-foreground">Taxa:</span><span className="ml-2 font-mono font-bold text-primary">{wf.success_rate || 0}%</span></div>
                 <div><span className="text-muted-foreground">Último run:</span><span className="ml-2 text-foreground">{wf.last_run_at ? new Date(wf.last_run_at).toLocaleString("pt-BR") : "Nunca"}</span></div>
+              </div>
+
+              {/* Agenda do agendador (cron run-scheduled) */}
+              <div className="flex items-center gap-3 flex-wrap">
+                <div className="flex items-center gap-2 text-sm">
+                  <CalendarClock className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Agenda:</span>
+                </div>
+                {canEdit && onUpdateSchedule ? (
+                  <Select
+                    value={agenda === null ? "padrao" : String(agenda)}
+                    onValueChange={(valor) => onUpdateSchedule(wf.id, valor === "padrao" ? null : Number(valor))}
+                  >
+                    <SelectTrigger className="h-8 w-[240px] text-xs" aria-label={`Agenda do workflow ${wf.name}`}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="padrao">{rotuloDaAgenda(null)}</SelectItem>
+                      {AGENDA_OPCOES.map((opcao) => (
+                        <SelectItem key={String(opcao.minutos)} value={String(opcao.minutos)}>{opcao.label}</SelectItem>
+                      ))}
+                      {agenda !== null && !AGENDA_OPCOES.some((o) => o.minutos === agenda) && (
+                        <SelectItem value={String(agenda)}>{rotuloDaAgenda(agenda)}</SelectItem>
+                      )}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <span className="text-sm text-foreground">{rotuloDaAgenda(agenda)}</span>
+                )}
+                {wf.status === "active" && agenda === 0 && (
+                  <span className="text-[11px] text-warning">Ativo, mas só roda no clique de "Executar Agora".</span>
+                )}
               </div>
 
               {/* Last run results */}

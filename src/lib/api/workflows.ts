@@ -46,6 +46,10 @@ export interface Workflow {
   workflow_runs?: WorkflowRun[];
 }
 
+/**
+ * Periodo entre execucoes automaticas do workflow (cron `run-scheduled`).
+ * A regra mora em `@/lib/workflows/agenda`.
+ */
 async function callWorkflowApi(action: string, options: RequestInit = {}, params: Record<string, string> = {}) {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session?.access_token) throw new Error("Not authenticated");
@@ -108,6 +112,14 @@ export const workflowApi = {
     await callWorkflowApi("toggle-status", {
       method: "POST",
       body: JSON.stringify({ workflow_id: workflowId, new_status: newStatus }),
+    });
+  },
+
+  /** `schedule_minutes`: 0 = manual; null = volta ao padrao do motor. */
+  async updateSchedule(workflowId: string, scheduleMinutes: number | null): Promise<void> {
+    await callWorkflowApi("update-schedule", {
+      method: "POST",
+      body: JSON.stringify({ workflow_id: workflowId, schedule_minutes: scheduleMinutes }),
     });
   },
 

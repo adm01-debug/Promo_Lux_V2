@@ -67,4 +67,52 @@ describe("WorkflowCard", () => {
     render(<WorkflowCard {...defaultProps} isExpanded={true} isRunning={true} />);
     expect(screen.getByText("Executando...")).toBeInTheDocument();
   });
+
+  it("mostra a agenda padrao quando o config nao tem schedule_minutes", () => {
+    render(<WorkflowCard {...defaultProps} isExpanded={true} />);
+    expect(screen.getByText("Padrão (a cada 6 h)")).toBeInTheDocument();
+  });
+
+  it("mostra a periodicidade configurada", () => {
+    render(
+      <WorkflowCard
+        {...defaultProps}
+        workflow={{ ...mockWorkflow, config: { schedule_minutes: 720 } }}
+        isExpanded={true}
+      />,
+    );
+    expect(screen.getByText("A cada 12 horas")).toBeInTheDocument();
+  });
+
+  it("avisa quando o workflow esta ativo mas a agenda e manual", () => {
+    render(
+      <WorkflowCard
+        {...defaultProps}
+        workflow={{ ...mockWorkflow, config: { schedule_minutes: 0 } }}
+        isExpanded={true}
+      />,
+    );
+    expect(screen.getByText(/só roda no clique/i)).toBeInTheDocument();
+  });
+
+  it("entrega a nova periodicidade ao salvar pelo seletor", async () => {
+    const onUpdateSchedule = vi.fn();
+    render(
+      <WorkflowCard
+        {...defaultProps}
+        workflow={{ ...mockWorkflow, config: { schedule_minutes: 360 } }}
+        isExpanded={true}
+        onUpdateSchedule={onUpdateSchedule}
+      />,
+    );
+
+    fireEvent.pointerDown(screen.getByLabelText("Agenda do workflow Prospecção SP"), {
+      button: 0,
+      ctrlKey: false,
+      pointerType: "mouse",
+    });
+    fireEvent.click(await screen.findByRole("option", { name: "A cada 24 horas" }));
+
+    expect(onUpdateSchedule).toHaveBeenCalledWith("wf-1", 1440);
+  });
 });
