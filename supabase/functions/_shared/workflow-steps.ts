@@ -353,12 +353,16 @@ export async function executarPassosDeAcao(
           primeira,
           ctx.variaveis,
         );
+        if (!assunto.trim() || !corpo.trim())
+          throw new Error(
+            "Passo de e-mail sem assunto ou corpo configurado",
+          );
         if (!para)
           throw new Error(
             "Passo de e-mail sem destinatário e a empresa não tem e-mail",
           );
         const via = await exec.enviarEmail(
-          { tipo: "email", para, assunto: assunto || "(sem assunto)", corpo },
+          { tipo: "email", para, assunto, corpo },
           primeira,
         );
         resultados.push({

@@ -200,12 +200,24 @@ describe("executarPassosDeAcao", () => {
     const semEmail = ctx();
     semEmail.empresas = [{ id: "c1", name: "Sem contato" }];
     const r = await executarPassosDeAcao(
-      [{ id: "e", type: "email", config: { subject: "s" } }],
+      [{ id: "e", type: "email", config: { subject: "s", body: "b" } }],
       semEmail,
       exec,
     );
     expect(r[0].status).toBe("failed");
     expect(r[0].message).toMatch(/destinat/);
+  });
+
+  it("email sem assunto ou corpo configurado falha antes de montar o envio", async () => {
+    const exec = executorEspiao();
+    const r = await executarPassosDeAcao(
+      [{ id: "e", type: "email", config: {} }],
+      ctx(),
+      exec,
+    );
+    expect(r[0].status).toBe("failed");
+    expect(r[0].message).toBe("Passo de e-mail sem assunto ou corpo configurado");
+    expect(exec.emails).toEqual([]);
   });
 
   it("filtro reduz a lista usada pelos passos seguintes", async () => {
