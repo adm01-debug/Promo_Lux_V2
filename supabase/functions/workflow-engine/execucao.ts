@@ -759,20 +759,24 @@ export async function executarWorkflow(
 
       // Empresas que ja entraram antes deste recurso nunca passam pelo bloco
       // acima: `enrich` pula job cujos resultados ja existem. Sem esta
-      // varredura elas ficariam sem e-mail para sempre. Teto de 20 por run —
-      // na pratica termina na primeira ou segunda execucao.
+      // varredura elas ficariam sem e-mail para sempre.
+      //
+      // Sorteio e nao "as 20 primeiras": site que nao publica e-mail nunca sai
+      // da lista, entao sem rotacao as mesmas 20 seriam tentadas em todo run e
+      // as demais nunca seriam alcancadas.
       const { data: semEmailDaOrg } = await supabase
         .from("companies")
         .select("id, website, email")
         .eq("organization_id", workflowOrgId)
         .is("deleted_at", null)
         .not("website", "is", null)
-        .limit(20);
-      const candidatas = ((semEmailDaOrg ?? []) as {
-        id: string;
-        website: string | null;
-        email: string | null;
-      }[]).filter((c) => !c.email?.trim());
+        .limit(200);
+      const candidatas = ((
+        semEmailDaOrg ?? []
+      ) as { id: string; website: string | null; email: string | null }[])
+        .filter((c) => !c.email?.trim())
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 20);
       if (candidatas.length) {
         await preencherEmailsDaOrg(
           supabase,
