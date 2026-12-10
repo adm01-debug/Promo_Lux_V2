@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7aa7c47a9a1f1b2eb59c748ea53652a9d5fca84f",
+  "commit": "a01e9c45bbc2b43eaf949188f3c01e963e67f9d1",
   "branch": "main",
-  "data_commit": "2026-12-10T11:49:58-03:00",
+  "data_commit": "2026-12-10T18:10:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a01e9c4",
+    "data": "2026-12-10",
+    "assunto": "fix(automacao): keywords do scrape aceitam o texto que o editor salva (#497)"
+   },
    {
     "sha": "7aa7c47",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "f15ccc0",
     "data": "2026-12-06",
     "assunto": "fix(automacao): alerta de automacao concluida chegava a ninguem (#456)"
-   },
-   {
-    "sha": "58281c1",
-    "data": "2026-12-06",
-    "assunto": "feat(ui): tela de fornecedores e transportadoras lê o espelho do Singu (#459)"
    }
   ],
-  "arquivos_mudados_7d": 429,
+  "arquivos_mudados_7d": 413,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 156
+    "mudancas": 158
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -161,18 +161,18 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 24
    },
    {
-    "pasta": "supabase/functions/public-api",
-    "mudancas": 20
+    "pasta": "supabase/functions/workflow-engine",
+    "mudancas": 21
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
+    "pasta": "supabase/functions/public-api",
     "mudancas": 20
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "package-lock.json",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1546,
   "arquivos_codigo": 923,
-  "linhas_codigo": 157023,
+  "linhas_codigo": 157060,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 228,
-   "linhas": 40360
+   "linhas": 40397
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1348
+   "linhas": 1351
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

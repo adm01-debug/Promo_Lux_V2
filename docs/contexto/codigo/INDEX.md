@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7aa7c47a9a1f1b2eb59c748ea53652a9d5fca84f` (2026-12-10T11:49:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a01e9c45bbc2b43eaf949188f3c01e963e67f9d1` (2026-12-10T18:10:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1546 |
 | arquivos_codigo | 923 |
-| linhas_codigo | 157023 |
+| linhas_codigo | 157060 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -281,14 +281,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9743 nós · 21165 arestas · 893 comunidades · grafo do commit `7aa7c47a`
-- comunidades maiores: Monitoring.tsx (209), lucide-react (194), utils.ts (133), ref_node_fs (110), react (103), DlqAlertSettingsCard.tsx (97), @testing-library/react (86), withOrg.ts (82), campaign-dispatch/index.ts (81), cn (81), vitest (79), gerar.mjs (79)
+- 9744 nós · 21169 arestas · 880 comunidades · grafo do commit `a01e9c45`
+- comunidades maiores: react (229), Monitoring.tsx (192), vitest (134), gmaps-proxy/index.ts (111), @tanstack/react-query (110), ref_node_fs (106), useActiveOrganization (104), cn (103), CompanyDetailModal.tsx (103), snapshot.py (101), withOrg.ts (94), corsPara (91)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (80)
-- package.json (25)
+- package.json (24)
 - package-lock.json (18)
 - src/integrations/supabase/types.ts (18)
 - supabase/config.toml (17)
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-10 `a01e9c4` fix(automacao): keywords do scrape aceitam o texto que o editor salva (#497)
 - 2026-12-10 `7aa7c47` fix(automacao): passo de filtro ganha campos de configuração no editor (#495)
 - 2026-12-10 `f8c2f43` chore(docs): auditoria de perdas nas 104 PRs fechadas sem merge (#494)
 - 2026-12-09 `f4b47a8` chore(docs): placar real da reverificacao (9 abertos) e prova do passo de e-mail em producao (#493)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `fb3deac` fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)
 - 2026-12-08 `cd5d1f8` docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)
 - 2026-12-08 `551bc14` chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)
-- 2026-12-08 `6444176` chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

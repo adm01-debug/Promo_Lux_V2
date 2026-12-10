@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7aa7c47a9a1f1b2eb59c748ea53652a9d5fca84f",
+  "sha": "a01e9c45bbc2b43eaf949188f3c01e963e67f9d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-10 14:58 UTC",
+  "generated_at": "2026-12-10 21:11 UTC",
   "files_total": 1568,
   "code_files": 1338,
-  "code_lines": 192372
+  "code_lines": 192409
  },
  "version": "1.3.2",
- "facts_hash": "2c87ec5447999961",
+ "facts_hash": "180da2825668a63d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42359,7 +42359,7 @@
   {
    "module": "supabase/functions",
    "files": 228,
-   "lines": 40360,
+   "lines": 40397,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -73435,6 +73435,22 @@
    {
     "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
     "name": "contains compara texto sem caixa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "normalizarKeywords"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "quebra o texto separado por virgula que o editor salva"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "mantem array e descarta vazios"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "devolve lista vazia para valor ausente"
    },
    {
     "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
@@ -120774,7 +120790,7 @@
   },
   "supabase/functions/_shared/workflow-steps.ts": {
    "path": "supabase/functions/_shared/workflow-steps.ts",
-   "lines": 393,
+   "lines": 407,
    "exports": [
     "const TIPOS_DE_PASSO_DE_ACAO",
     "const TIPOS_DE_FASE",
@@ -120785,6 +120801,7 @@
     "interface ContextoExecucao",
     "function passosDeAcao",
     "function resolverTemplate",
+    "function normalizarKeywords",
     "function avaliarCondicao",
     "function duracaoEmMs",
     "type AcaoDePasso",
@@ -122244,7 +122261,7 @@
   },
   "supabase/functions/_shared/__tests__/workflow-steps.test.ts": {
    "path": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-   "lines": 258,
+   "lines": 278,
    "is_test": true,
    "tests": [
     "passosDeAcao",
@@ -122257,6 +122274,10 @@
     "condicao sem campo ou sem valor e verdadeira",
     "compara numeros com gte e lte",
     "contains compara texto sem caixa",
+    "normalizarKeywords",
+    "quebra o texto separado por virgula que o editor salva",
+    "mantem array e descarta vazios",
+    "devolve lista vazia para valor ausente",
     "duracaoEmMs",
     "converte horas, dias e semanas",
     "valor invalido cai para 1",
@@ -129279,7 +129300,7 @@
   },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
-   "lines": 1348,
+   "lines": 1351,
    "exports": [
     "type ResultadoDaExecucao",
     "type DependenciasDoMotor",
@@ -132128,10 +132149,21 @@
   }
  },
  "git": {
-  "sha": "7aa7c47a9a1f1b2eb59c748ea53652a9d5fca84f",
+  "sha": "a01e9c45bbc2b43eaf949188f3c01e963e67f9d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a01e9c4",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(automacao): keywords do scrape aceitam o texto que o editor salva (#497)",
+    "files": [
+     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+     "supabase/functions/_shared/workflow-steps.ts",
+     "supabase/functions/workflow-engine/execucao.ts"
+    ]
+   },
    {
     "sha": "7aa7c47",
     "date": "2026-12-10",
@@ -132802,20 +132834,6 @@
      "src/components/lux/map/__tests__/popupEscape.test.ts",
      "src/components/lux/map/popupEmpresa.ts"
     ]
-   },
-   {
-    "sha": "a725494",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(admin): fecha vazamento entre organizacoes e le colunas inexistentes (#450)",
-    "files": [
-     "src/pages/AdminCompanies.tsx",
-     "supabase/config.toml",
-     "supabase/functions/admin-list-companies/index.ts",
-     "supabase/functions/conversation-intel/index.ts",
-     "supabase/functions/instagram-worker-health/index.ts",
-     "supabase/functions/lead-score-ai/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -132833,7 +132851,15 @@
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",
-    4
+    5
+   ],
+   [
+    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    3
+   ],
+   [
+    "supabase/functions/_shared/workflow-steps.ts",
+    3
    ],
    [
     "supabase/functions/workflow-engine/index.ts",
@@ -132848,10 +132874,6 @@
     3
    ],
    [
-    "supabase/functions/admin-list-companies/index.ts",
-    3
-   ],
-   [
     "supabase/functions/email-poll-replies/index.ts",
     3
    ],
@@ -132862,14 +132884,6 @@
    [
     "supabase/functions/technographics-detect/index.ts",
     3
-   ],
-   [
-    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/workflow-steps.ts",
-    2
    ],
    [
     "supabase/functions/health/index.ts",
@@ -132897,6 +132911,10 @@
    ],
    [
     "src/components/lux/LushaIntelligenceView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/StakeholderFinderView.tsx",
     2
    ]
   ]
