@@ -3,18 +3,24 @@ import { Label } from "@/components/ui/label";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import { markEmailTemplateUsed, useEmailTemplates } from "@/hooks/useEmailTemplates";
+import {
+  markEmailTemplateUsed,
+  useEmailTemplates,
+  type EmailTemplate,
+} from "@/hooks/useEmailTemplates";
 import type { SequenceStep } from "./CampaignFormFields";
 
 type Props = {
-  onApply: (sequence: SequenceStep[]) => void;
+  onApply?: (sequence: SequenceStep[]) => void;
+  /** Recebe o template de origem, para quem precisa guardar a referencia (ex.: passo de e-mail do workflow). */
+  onApplyTemplate?: (template: EmailTemplate, sequence: SequenceStep[]) => void;
 };
 
 /**
  * Aplica um template da biblioteca na sequencia da campanha.
  * Template sem `sequence` vira uma unica etapa de e-mail com subject/body.
  */
-export function EmailTemplatePicker({ onApply }: Props) {
+export function EmailTemplatePicker({ onApply, onApplyTemplate }: Props) {
   const { data: templates } = useEmailTemplates();
 
   if (!templates || templates.length === 0) return null;
@@ -25,7 +31,8 @@ export function EmailTemplatePicker({ onApply }: Props) {
     const steps: SequenceStep[] = t.sequence && t.sequence.length > 0
       ? t.sequence.map((s, i) => ({ ...s, id: s.id || `t${Date.now()}-${i}` }))
       : [{ id: `t${Date.now()}`, type: "email", label: t.name, subject: t.subject ?? "", body: t.body ?? "" }];
-    onApply(steps);
+    onApply?.(steps);
+    onApplyTemplate?.(t, steps);
     void markEmailTemplateUsed(t.id);
   };
 
