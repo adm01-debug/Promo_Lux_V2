@@ -2032,6 +2032,7 @@ export type Database = {
       }
       deal_tasks: {
         Row: {
+          assigned_to: string | null
           completed: boolean
           completed_at: string | null
           created_at: string
@@ -2041,13 +2042,16 @@ export type Database = {
           id: string
           organization_id: string
           priority: string
+          recurrence: string
           remind_at: string | null
           reminded: boolean
+          snoozed_until: string | null
           title: string
           updated_at: string
           user_id: string
         }
         Insert: {
+          assigned_to?: string | null
           completed?: boolean
           completed_at?: string | null
           created_at?: string
@@ -2057,13 +2061,16 @@ export type Database = {
           id?: string
           organization_id?: string
           priority?: string
+          recurrence?: string
           remind_at?: string | null
           reminded?: boolean
+          snoozed_until?: string | null
           title: string
           updated_at?: string
           user_id?: string
         }
         Update: {
+          assigned_to?: string | null
           completed?: boolean
           completed_at?: string | null
           created_at?: string
@@ -2073,8 +2080,10 @@ export type Database = {
           id?: string
           organization_id?: string
           priority?: string
+          recurrence?: string
           remind_at?: string | null
           reminded?: boolean
+          snoozed_until?: string | null
           title?: string
           updated_at?: string
           user_id?: string
