@@ -32,7 +32,7 @@ const statusConfig: Record<CampaignStatus, { label: string; color: string; icon:
   completed: { label: "Concluída", color: "bg-primary/20 text-primary border-primary/30", icon: <CheckCircle2 className="h-3 w-3" /> },
 };
 
-import { CampaignFormFields, type SequenceStep, type AbConfig } from "@/components/lux/campaigns/CampaignFormFields";
+import { CampaignFormFields, type SequenceStep, type AbConfig, type SendWindowConfig } from "@/components/lux/campaigns/CampaignFormFields";
 
 const defaultSequence: SequenceStep[] = [
   { id: "s1", type: "email", label: "Email inicial" },
@@ -43,6 +43,9 @@ const defaultSequence: SequenceStep[] = [
 ];
 
 const defaultAb: AbConfig = { enabled: false, minSample: 20, metric: "reply" };
+
+// C6 — janela de envio; começa desligada, igual ao padrão do banco.
+const defaultJanela: SendWindowConfig = { enabled: false, startHour: 8, endHour: 18, days: [1, 2, 3, 4, 5] };
 
 /**
  * O trigger `trg_campaigns_status_transicao` recusa no banco a transicao que
@@ -73,6 +76,7 @@ export const CampaignsView = () => {
   const [formProspects, setFormProspects] = useState("50");
   const [formSequence, setFormSequence] = useState<SequenceStep[]>(defaultSequence);
   const [formAb, setFormAb] = useState<AbConfig>(defaultAb);
+  const [formJanela, setFormJanela] = useState<SendWindowConfig>(defaultJanela);
   const [dirty, setDirty] = useState(false);
   const [view, setView] = useState<"campanhas" | "templates">("campanhas");
 
@@ -81,6 +85,7 @@ export const CampaignsView = () => {
     setFormProspects("50");
     setFormSequence([...defaultSequence]);
     setFormAb({ ...defaultAb });
+    setFormJanela({ ...defaultJanela });
     setDirty(false);
   };
 
@@ -141,6 +146,10 @@ export const CampaignsView = () => {
         ab_test_enabled: formAb.enabled,
         ab_min_sample: formAb.minSample,
         ab_winner_metric: formAb.metric,
+        send_window_enabled: formJanela.enabled,
+        send_window_start: formJanela.startHour,
+        send_window_end: formJanela.endHour,
+        send_window_days: formJanela.days,
       });
       if (error) throw error;
 
@@ -165,6 +174,10 @@ export const CampaignsView = () => {
         ab_test_enabled: formAb.enabled,
         ab_min_sample: formAb.minSample,
         ab_winner_metric: formAb.metric,
+        send_window_enabled: formJanela.enabled,
+        send_window_start: formJanela.startHour,
+        send_window_end: formJanela.endHour,
+        send_window_days: formJanela.days,
       }).eq("id", editingCampaign.id);
       if (error) throw error;
 
@@ -246,6 +259,14 @@ export const CampaignsView = () => {
       minSample: campaign.ab_min_sample ?? 20,
       metric: (campaign.ab_winner_metric as AbConfig["metric"]) ?? "reply",
     });
+    setFormJanela({
+      enabled: campaign.send_window_enabled ?? false,
+      startHour: campaign.send_window_start ?? defaultJanela.startHour,
+      endHour: campaign.send_window_end ?? defaultJanela.endHour,
+      days: Array.isArray(campaign.send_window_days) && campaign.send_window_days.length > 0
+        ? campaign.send_window_days.map(Number)
+        : [...defaultJanela.days],
+    });
     setDirty(false);
     setEditOpen(true);
   };
@@ -302,6 +323,7 @@ export const CampaignsView = () => {
               prospects={formProspects} setProspects={(v) => { setFormProspects(v); setDirty(true); }}
               sequence={formSequence} setSequence={(v) => { setFormSequence(v); setDirty(true); }}
               ab={formAb} setAb={(v) => { setFormAb(v); setDirty(true); }}
+              sendWindow={formJanela} setSendWindow={(v) => { setFormJanela(v); setDirty(true); }}
             />
 
             <Button onClick={() => createMutation.mutate()} disabled={createMutation.isPending || !formName.trim()} className="w-full gap-2">
@@ -326,6 +348,7 @@ export const CampaignsView = () => {
             prospects={formProspects} setProspects={(v) => { setFormProspects(v); setDirty(true); }}
             sequence={formSequence} setSequence={(v) => { setFormSequence(v); setDirty(true); }}
             ab={formAb} setAb={(v) => { setFormAb(v); setDirty(true); }}
+            sendWindow={formJanela} setSendWindow={(v) => { setFormJanela(v); setDirty(true); }}
             isEdit
 
           />

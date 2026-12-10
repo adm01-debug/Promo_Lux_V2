@@ -1,4 +1,4 @@
-import { Plus, Trash2, FlaskConical } from "lucide-react";
+import { Plus, Trash2, FlaskConical, Clock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -28,6 +28,28 @@ export type AbConfig = {
   metric: "open" | "click" | "reply";
 };
 
+// C6 — janela de envio: em que horas LOCAIS do destinatario a campanha pode
+// disparar, e em que dias da semana.
+export type SendWindowConfig = {
+  enabled: boolean;
+  startHour: number;
+  endHour: number;
+  days: number[];
+};
+
+const DIAS_SEMANA: { valor: number; curto: string; nome: string }[] = [
+  { valor: 1, curto: "Seg", nome: "segunda-feira" },
+  { valor: 2, curto: "Ter", nome: "terça-feira" },
+  { valor: 3, curto: "Qua", nome: "quarta-feira" },
+  { valor: 4, curto: "Qui", nome: "quinta-feira" },
+  { valor: 5, curto: "Sex", nome: "sexta-feira" },
+  { valor: 6, curto: "Sáb", nome: "sábado" },
+  { valor: 7, curto: "Dom", nome: "domingo" },
+];
+
+const HORAS: number[] = Array.from({ length: 24 }, (_, i) => i);
+const horaLabel = (h: number) => `${String(h % 24).padStart(2, "0")}:00`;
+
 interface CampaignFormFieldsProps {
   name: string;
   setName: (v: string) => void;
@@ -37,6 +59,8 @@ interface CampaignFormFieldsProps {
   setSequence: (v: SequenceStep[]) => void;
   ab: AbConfig;
   setAb: (v: AbConfig) => void;
+  sendWindow: SendWindowConfig;
+  setSendWindow: (v: SendWindowConfig) => void;
   isEdit?: boolean;
 }
 
@@ -47,6 +71,7 @@ function firstEmailIndex(sequence: SequenceStep[]): number {
 
 export const CampaignFormFields = ({
   name, setName, prospects, setProspects, sequence, setSequence, ab, setAb,
+  sendWindow, setSendWindow,
 }: CampaignFormFieldsProps) => {
   const abIdx = firstEmailIndex(sequence);
 
@@ -191,6 +216,97 @@ export const CampaignFormFields = ({
             <Plus className="h-3 w-3" /> Espera
           </Button>
         </div>
+      </div>
+
+      {/* C6 — janela de envio por fuso do destinatário. */}
+      <div className="glass rounded-md p-3 space-y-3">
+        <div className="flex items-center justify-between">
+          <Label className="text-xs text-foreground flex items-center gap-1.5">
+            <Clock className="h-3.5 w-3.5 text-primary" /> Enviar só no horário do destinatário
+          </Label>
+          <Switch
+            checked={sendWindow.enabled}
+            onCheckedChange={(v) => setSendWindow({ ...sendWindow, enabled: v })}
+          />
+        </div>
+        {sendWindow.enabled && (
+          <>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <Label className="text-[10px] text-muted-foreground">Abre às (hora local)</Label>
+                <Select
+                  value={String(sendWindow.startHour)}
+                  onValueChange={(v) => {
+                    const inicio = parseInt(v, 10);
+                    // Nunca deixa a janela fechar antes de abrir: empurra o fim.
+                    setSendWindow({
+                      ...sendWindow,
+                      startHour: inicio,
+                      endHour: Math.max(inicio + 1, sendWindow.endHour),
+                    });
+                  }}
+                >
+                  <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {HORAS.map((h) => <SelectItem key={h} value={String(h)}>{horaLabel(h)}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1">
+                <Label className="text-[10px] text-muted-foreground">Fecha às (hora local)</Label>
+                <Select
+                  value={String(sendWindow.endHour)}
+                  onValueChange={(v) => {
+                    const fim = parseInt(v, 10);
+                    setSendWindow({
+                      ...sendWindow,
+                      endHour: fim,
+                      startHour: Math.min(sendWindow.startHour, fim - 1),
+                    });
+                  }}
+                >
+                  <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {HORAS.map((h) => <SelectItem key={h} value={String(h)}>{horaLabel(h)}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="space-y-1">
+              <Label className="text-[10px] text-muted-foreground">Dias permitidos</Label>
+              <div className="flex flex-wrap gap-1">
+                {DIAS_SEMANA.map((d) => {
+                  const ativo = sendWindow.days.includes(d.valor);
+                  return (
+                    <Button
+                      key={d.valor}
+                      type="button"
+                      size="sm"
+                      variant={ativo ? "secondary" : "outline"}
+                      className="h-7 px-2 text-[10px]"
+                      aria-pressed={ativo}
+                      aria-label={d.nome}
+                      onClick={() => {
+                        const dias = ativo
+                          ? sendWindow.days.filter((x) => x !== d.valor)
+                          : [...sendWindow.days, d.valor].sort((a, b) => a - b);
+                        // Ao menos um dia tem que sobrar; senão a campanha nunca envia.
+                        if (dias.length === 0) return;
+                        setSendWindow({ ...sendWindow, days: dias });
+                      }}
+                    >
+                      {d.curto}
+                    </Button>
+                  );
+                })}
+              </div>
+            </div>
+            <p className="text-[10px] text-muted-foreground">
+              O disparo que cair fora da janela é reagendado para a próxima abertura, usando o fuso da
+              empresa do contato. Sem fuso cadastrado, vale o horário de Brasília.
+            </p>
+          </>
+        )}
       </div>
 
       {/* Configuração do teste A/B automático. */}

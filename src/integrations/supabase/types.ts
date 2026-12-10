@@ -1066,6 +1066,10 @@ export type Database = {
           prospects: number
           replied: number
           sent: number
+          send_window_days: number[]
+          send_window_enabled: boolean
+          send_window_end: number
+          send_window_start: number
           sequence: Json
           start_date: string | null
           status: Database["public"]["Enums"]["campaign_status"]
@@ -1094,6 +1098,10 @@ export type Database = {
           prospects?: number
           replied?: number
           sent?: number
+          send_window_days?: number[]
+          send_window_enabled?: boolean
+          send_window_end?: number
+          send_window_start?: number
           sequence?: Json
           start_date?: string | null
           status?: Database["public"]["Enums"]["campaign_status"]
@@ -1122,6 +1130,10 @@ export type Database = {
           prospects?: number
           replied?: number
           sent?: number
+          send_window_days?: number[]
+          send_window_enabled?: boolean
+          send_window_end?: number
+          send_window_start?: number
           sequence?: Json
           start_date?: string | null
           status?: Database["public"]["Enums"]["campaign_status"]
