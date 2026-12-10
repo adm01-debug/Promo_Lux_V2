@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a01e9c45bbc2b43eaf949188f3c01e963e67f9d1",
+  "commit": "4b2c3460ba63dedde45d002eb88593c9163a46c4",
   "branch": "main",
-  "data_commit": "2026-12-10T18:10:35-03:00",
+  "data_commit": "2026-12-10T18:21:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4b2c346",
+    "data": "2026-12-10",
+    "assunto": "test(automacao): cobre os campos de configuracao do passo de filtro (#496)"
+   },
    {
     "sha": "a01e9c4",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "ab37a38",
     "data": "2026-12-08",
     "assunto": "chore: inventario de edges passa a registrar o sync-espelho (#470)"
-   },
-   {
-    "sha": "f15ccc0",
-    "data": "2026-12-06",
-    "assunto": "fix(automacao): alerta de automacao concluida chegava a ninguem (#456)"
    }
   ],
-  "arquivos_mudados_7d": 413,
+  "arquivos_mudados_7d": 414,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -168,11 +168,11 @@
     "mudancas": 24
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 21
+    "pasta": "supabase/functions/public-api",
+    "mudancas": 20
    },
    {
-    "pasta": "supabase/functions/public-api",
+    "pasta": "supabase/functions/workflow-engine",
     "mudancas": 20
    },
    {
@@ -180,11 +180,11 @@
     "mudancas": 18
    },
    {
-    "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 18
+    "pasta": "supabase/config.toml",
+    "mudancas": 17
    },
    {
-    "pasta": "supabase/config.toml",
+    "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 17
    },
    {
@@ -230,10 +230,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 14
-   },
-   {
     "arquivo": "supabase/functions/public-api/index.ts",
     "mudancas": 14
    },
@@ -246,11 +242,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 12
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1546,
-  "arquivos_codigo": 923,
-  "linhas_codigo": 157060,
+  "arquivos_total": 1547,
+  "arquivos_codigo": 924,
+  "linhas_codigo": 157110,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 269,
+  "testes": 270,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 108
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 345,
-   "linhas": 58916
+   "arquivos": 346,
+   "linhas": 58966
   },
   "src/contexts": {
    "arquivos": 10,

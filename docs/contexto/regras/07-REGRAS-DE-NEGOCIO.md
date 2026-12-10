@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a01e9c45bb` · branch `main` · 2026-12-10 21:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b2c3460ba` · branch `main` · 2026-12-10 21:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2735,7 +2735,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2265 testes em 251 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2268 testes em 252 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2961,6 +2961,7 @@ _nenhum item encontrado_
 | `e2e/instagram-worker-smoke.spec.ts` | 3 | Instagram motor — smoke · enfileira → worker processa → resultados gravados (profile + hashtag) · deduplicação: mesmo config_hash não cria duplicata em queued/running |
 | `e2e/monitoring-navigation.spec.ts` | 3 | Monitoramento — navegação · carrega a página com o título e as abas de monitoramento · troca de aba atualiza o conteúdo exibido |
 | `src/__tests__/botoes-com-manipulador.test.ts` | 3 | varredura de botões sem manipulador (etapa 080) · acusa botão oco e absolve botão com ação, gatilho asChild e link · nenhum <Button> de src/ e um controle morto |
+| `src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx` | 3 | WorkflowEditor — configuracao do passo de filtro · mostra campo, operador e valor para o passo filter · guarda no passo filter o valor digitado |
 | `src/components/lux/__tests__/CompaniesView.colunas.test.tsx` | 3 | CompaniesView — volume da consulta da lista · pede so as colunas que a tabela usa, sem o bloco de dados brutos · pagina no servidor: pede contagem exata e uma faixa de linhas |
 | `src/components/lux/__tests__/DemoNotice.test.tsx` | 3 | DemoNotice · explica qual área não tem demonstração e leva para criar conta · oferece voltar ao painel quando o layout passa a navegação |
 | `src/components/lux/__tests__/PlacesApiNewToggle.test.tsx` | 3 | PlacesApiNewToggle · grava pela RPC set_places_api_new_flag, nao por UPDATE direto na tabela · mostra o erro da RPC em vez de mentir sucesso |

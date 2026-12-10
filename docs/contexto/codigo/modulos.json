@@ -77,7 +77,7 @@
   {
    "modulo": "components/automation",
    "arquivos": 1,
-   "testes": 0,
+   "testes": 1,
    "linhas": 529,
    "itens_menu": [],
    "telas": [],

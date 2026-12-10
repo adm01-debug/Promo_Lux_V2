@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (210)",
+   "co-localizado (__tests__) (211)",
    "co-localizado (*.test) (25)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(automacao): cobre os campos de configuracao do passo de filtro (#496)",
    "fix(automacao): keywords do scrape aceitam o texto que o editor salva (#497)",
    "fix(automacao): passo de filtro ganha campos de configuração no editor (#495)",
    "chore(docs): auditoria de perdas nas 104 PRs fechadas sem merge (#494)",
-   "chore(docs): placar real da reverificacao (9 abertos) e prova do passo de e-mail em producao (#493)",
-   "chore(docs): fecha os itens 16, 59 e 67 da reverificacao e registra a rotacao do retroativo (#492)"
+   "chore(docs): placar real da reverificacao (9 abertos) e prova do passo de e-mail em producao (#493)"
   ]
  },
  "pr_template": null,

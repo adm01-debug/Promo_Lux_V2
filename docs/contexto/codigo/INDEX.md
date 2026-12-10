@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a01e9c45bbc2b43eaf949188f3c01e963e67f9d1` (2026-12-10T18:10:35-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4b2c3460ba63dedde45d002eb88593c9163a46c4` (2026-12-10T18:21:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (889), SQL (411), Markdown (108), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (890), SQL (411), Markdown (108), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1546 |
-| arquivos_codigo | 923 |
-| linhas_codigo | 157060 |
+| arquivos_total | 1547 |
+| arquivos_codigo | 924 |
+| linhas_codigo | 157110 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 136 |
 | migrations | 398 |
 | cron_jobs | 53 |
-| testes | 269 |
+| testes | 270 |
 | workflows | 12 |
 | scripts | 76 |
 | docs_md | 108 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (250), src/pages (12), src/contexts (3)
 - hooks: src/hooks (100), src/contexts (3), src/components (1)
 - servicos_logica: src/lib (53), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (210), co-localizado (*.test) (25), e2e/ (20)
+- testes: co-localizado (__tests__) (211), co-localizado (*.test) (25), e2e/ (20)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (11), scripts/ci (5), scripts/inventario (4)
@@ -281,8 +281,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9744 nós · 21169 arestas · 880 comunidades · grafo do commit `a01e9c45`
-- comunidades maiores: react (229), Monitoring.tsx (192), vitest (134), gmaps-proxy/index.ts (111), @tanstack/react-query (110), ref_node_fs (106), useActiveOrganization (104), cn (103), CompanyDetailModal.tsx (103), snapshot.py (101), withOrg.ts (94), corsPara (91)
+- 9746 nós · 21174 arestas · 907 comunidades · grafo do commit `4b2c3460`
+- comunidades maiores: Monitoring.tsx (191), Button (175), cn (132), lucide-react (128), DealDetailDrawer.tsx (104), react (102), ref_node_fs (88), DealsView.tsx (83), DlqAlertSettingsCard.tsx (82), button.tsx (82), useActiveOrganization (81), campaign-dispatch/index.ts (80)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -295,12 +295,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (16)
 - docs/GAPS-ENTERPRISE.md (15)
 - src/integrations/supabase/withOrg.ts (14)
-- supabase/functions/gmaps-proxy/index.ts (14)
 - supabase/functions/public-api/index.ts (14)
 - src/pages/Monitoring.tsx (13)
 - supabase/functions/campaign-dispatch/index.ts (13)
-- supabase/functions/workflow-engine/index.ts (13)
+- supabase/functions/gmaps-proxy/index.ts (13)
 - .github/workflows/ci.yml (12)
+- supabase/functions/workflow-engine/index.ts (12)
 - .github/workflows/db-migrations.yml (11)
 
 ## Workflows
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-10 `4b2c346` test(automacao): cobre os campos de configuracao do passo de filtro (#496)
 - 2026-12-10 `a01e9c4` fix(automacao): keywords do scrape aceitam o texto que o editor salva (#497)
 - 2026-12-10 `7aa7c47` fix(automacao): passo de filtro ganha campos de configuração no editor (#495)
 - 2026-12-10 `f8c2f43` chore(docs): auditoria de perdas nas 104 PRs fechadas sem merge (#494)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `555a291` docs: item 22 fecha com deploy confirmado e 2 runs criados (#484)
 - 2026-12-09 `fb3deac` fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)
 - 2026-12-08 `cd5d1f8` docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)
-- 2026-12-08 `551bc14` chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
