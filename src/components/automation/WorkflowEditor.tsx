@@ -132,6 +132,17 @@ function ConfigFields({
             placeholder="restaurantes, bares"
           />
         </div>
+        <div className="space-y-1 col-span-2">
+          <Label className="text-[10px] text-muted-foreground">
+            Local (cidade/UF)
+          </Label>
+          <Input
+            value={(cfg.location as string) ?? ""}
+            onChange={(e) => onChange({ location: e.target.value })}
+            className="h-7 text-xs"
+            placeholder="São Paulo, SP"
+          />
+        </div>
         <div className="space-y-1">
           <Label className="text-[10px] text-muted-foreground">Raio (m)</Label>
           <Input
@@ -318,7 +329,12 @@ function ConfigFields({
 function defaultConfig(type: StepType): Record<string, unknown> {
   switch (type) {
     case "scrape":
-      return { keywords: "restaurantes", radius: 10000, depth: 1 };
+      return {
+        keywords: "restaurantes",
+        location: "",
+        radius: 10000,
+        depth: 1,
+      };
     case "email":
       return { subject: "", body: "" };
     case "wait":

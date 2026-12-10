@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   avaliarCondicao,
   duracaoEmMs,
+  keywordsComLocal,
   normalizarKeywords,
   executarPassosDeAcao,
   passosDeAcao,
@@ -124,6 +125,29 @@ describe("normalizarKeywords", () => {
     expect(normalizarKeywords(undefined)).toEqual([]);
     expect(normalizarKeywords(null)).toEqual([]);
     expect(normalizarKeywords(42)).toEqual([]);
+  });
+});
+
+describe("keywordsComLocal", () => {
+  it("junta o local em cada palavra-chave", () => {
+    expect(keywordsComLocal(["restaurantes", "bares"], "Sao Paulo")).toEqual([
+      "restaurantes Sao Paulo",
+      "bares Sao Paulo",
+    ]);
+  });
+
+  it("nao duplica quando a palavra-chave ja traz o local", () => {
+    expect(keywordsComLocal(["brindes sao paulo"], "Sao Paulo")).toEqual([
+      "brindes sao paulo",
+    ]);
+  });
+
+  it("sem local, devolve a lista intacta", () => {
+    expect(keywordsComLocal(["restaurantes"], "")).toEqual(["restaurantes"]);
+    expect(keywordsComLocal(["restaurantes"], undefined)).toEqual([
+      "restaurantes",
+    ]);
+    expect(keywordsComLocal(["restaurantes"], 42)).toEqual(["restaurantes"]);
   });
 });
 
