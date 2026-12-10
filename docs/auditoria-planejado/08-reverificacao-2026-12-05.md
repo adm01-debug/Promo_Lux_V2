@@ -233,3 +233,57 @@ produziu (o job ficou ativo?) -> aborta, porque ai o erro e real.
 
 Depois das tres correcoes o `Supabase Preview` passou, o que prova que as
 migrations da #456 aplicam do zero num banco limpo.
+
+## 12. Auditoria de perdas nas PRs fechadas sem merge (2026-12-09)
+
+Pergunta que esta secao responde: **algum trabalho de agente foi perdido quando
+uma PR foi fechada sem merge?** A resposta medida e **nao**, e abaixo esta o
+metodo e a prova, para que a pergunta nao precise ser refeita.
+
+**Metodo.** Listadas as **104 PRs fechadas sem merge** (`gh pr list --state closed`,
+`mergedAt == null`) e buscado o ref de cada uma (`refs/pull/<n>/head`, 482 refs
+disponiveis). Para cada PR, comparado o diff entre a *merge-base* com a `main` e o
+topo da PR. A prova usada foi **arquivo novo**: se a PR criou um arquivo e esse
+arquivo existe na `main` hoje, o trabalho entrou; se nao existe, o trabalho
+precisa de explicacao item a item.
+
+> Reverter o patch com `git apply --reverse --check` **nao serve** como prova:
+> falhou em 87 das 104 PRs apenas porque o contexto das linhas mudou depois, e
+> nao porque o conteudo faltasse. Comparar blob (`git rev-parse <ref>:<arquivo>`)
+> tambem nao serve sozinho, porque quase todo arquivo tocado evoluiu depois.
+
+**Resultado.** As 104 PRs criaram **254 arquivos novos**. **247 existem na `main`**.
+Os 7 restantes sao migrations, e todos os sete tem o **efeito presente em producao**
+por caminho equivalente:
+
+| PR | arquivo ausente na `main` | onde o efeito esta hoje |
+|---|---|---|
+| 120 | `20261122140000_cron_instagram_worker.sql` | `cron.job` tem `instagram-worker-1min` (`* * * * *`) em producao |
+| 148 | `20261122290000_c13_warmup_throttling.sql` | tabelas `warmup_profiles` e `campaign_warmup_state` existem em producao; `WarmupPanel.tsx` esta na `main` |
+| 245 | `20261125234500_mcp_query_read_only.sql` | a funcao foi **renomeada de proposito** para `run_readonly_query` (PR #321, remocao do `exec_sql`); existe em producao |
+| 316 | `20261130050000_deals_closed_at_automatico.sql` | `set_deal_closed_at` + `trg_deals_set_closed_at` (e `_insert`) existem em producao |
+| 387 | `20261202081000_direito_eliminacao_conta.sql` | tabela `account_deletion_requests` existe em producao; `useAccountDeletion`/`AccountDeletionPanel` na `main` |
+| 387 | `20261202082000_mfa_obrigatorio_administradores.sql` | `admin_mfa_policy()` existe em producao |
+| 453 | `20261205143000_webhook_nao_entrega_se_na_lixeira.sql` | `enqueue_webhook_event()` em producao contem a guarda de `deleted_at` (1018 bytes de fonte) |
+
+**Consulta de conferencia** (producao `pttzwlbidamibjssqiqb`):
+
+```sql
+select jobname, schedule from cron.job where jobname ilike '%instagram%';
+select table_name from information_schema.tables
+  where table_schema='public' and table_name in ('warmup_profiles','campaign_warmup_state','account_deletion_requests');
+select proname from pg_proc where proname in ('run_readonly_query','set_deal_closed_at','admin_mfa_policy','enqueue_webhook_event');
+select tgname, tgrelid::regclass from pg_trigger where tgname ilike '%closed_at%';
+select prosrc ~ 'deleted_at' as guarda_lixeira from pg_proc where proname='enqueue_webhook_event';
+```
+
+**Branches.** `computador_local` e `contexto` foram conferidas antes: `git cherry
+origin/main origin/<branch>` = 0 commits nao incorporados e
+`git diff --stat origin/main...origin/<branch>` vazio (so merges). As branches de
+trabalho (`claude/*`) sao removidas junto com a PR. A auditoria byte a byte da
+branch `claude/chore-placar-final-doc08-261209-2200` — os 3 arquivos com
+`git rev-parse` identico ao da `main` e `git diff --stat` vazio — foi feita antes
+de apagar, com tag de arquivo `arquivo/20261209/placar-doc08` enviada ao GitHub.
+
+**Gatilho para refazer esta auditoria:** nova PR fechada sem merge. Enquanto
+nenhuma aparecer, o placar desta secao continua valido.
