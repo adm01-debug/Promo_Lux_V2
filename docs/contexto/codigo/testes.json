@@ -2324,11 +2324,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
    "tipo": "unit",
-   "linhas": 278,
+   "linhas": 302,
    "testa": [
     "supabase/functions/_shared/workflow-steps.ts"
    ],
-   "casos": 19
+   "casos": 22
   },
   {
    "arquivo": "supabase/functions/_shared/apify-gateway.test.ts",

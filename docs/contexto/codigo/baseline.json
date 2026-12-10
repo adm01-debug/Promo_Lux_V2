@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4b2c3460ba63dedde45d002eb88593c9163a46c4",
+  "commit": "6075ce938c9b94914177d5b1e6ecec05c189114c",
   "branch": "main",
-  "data_commit": "2026-12-10T18:21:22-03:00",
+  "data_commit": "2026-12-10T18:26:19-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6075ce9",
+    "data": "2026-12-10",
+    "assunto": "feat(automacao): local da busca vira campo e entra nas palavras-chave (#498)"
+   },
    {
     "sha": "4b2c346",
     "data": "2026-12-10",
@@ -126,11 +131,6 @@
     "sha": "6fc278c",
     "data": "2026-12-08",
     "assunto": "fix(db): guard centralizado deixa de re-revogar as RPCs da UI (#461)"
-   },
-   {
-    "sha": "ab37a38",
-    "data": "2026-12-08",
-    "assunto": "chore: inventario de edges passa a registrar o sync-espelho (#470)"
    }
   ],
   "arquivos_mudados_7d": 414,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 158
+    "mudancas": 160
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -168,11 +168,11 @@
     "mudancas": 24
    },
    {
-    "pasta": "supabase/functions/public-api",
-    "mudancas": 20
+    "pasta": "supabase/functions/workflow-engine",
+    "mudancas": 21
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
+    "pasta": "supabase/functions/public-api",
     "mudancas": 20
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1547,
   "arquivos_codigo": 924,
-  "linhas_codigo": 157110,
+  "linhas_codigo": 157167,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 346,
-   "linhas": 58966
+   "linhas": 58982
   },
   "src/contexts": {
    "arquivos": 10,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 228,
-   "linhas": 40397
+   "linhas": 40438
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1351
+   "linhas": 1354
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

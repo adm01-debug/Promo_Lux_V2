@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(automacao): local da busca vira campo e entra nas palavras-chave (#498)",
    "test(automacao): cobre os campos de configuracao do passo de filtro (#496)",
    "fix(automacao): keywords do scrape aceitam o texto que o editor salva (#497)",
    "fix(automacao): passo de filtro ganha campos de configuração no editor (#495)",
-   "chore(docs): auditoria de perdas nas 104 PRs fechadas sem merge (#494)",
-   "chore(docs): placar real da reverificacao (9 abertos) e prova do passo de e-mail em producao (#493)"
+   "chore(docs): auditoria de perdas nas 104 PRs fechadas sem merge (#494)"
   ]
  },
  "pr_template": null,
