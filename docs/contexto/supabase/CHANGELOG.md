@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-10 05:26 UTC
+
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages`
+- **realtime** removido (7): `supabase_realtime_messages_publication:realtime.messages_2026_11_26`, `supabase_realtime_messages_publication:realtime.messages_2026_11_27`, `supabase_realtime_messages_publication:realtime.messages_2026_11_28`, `supabase_realtime_messages_publication:realtime.messages_2026_11_29`, `supabase_realtime_messages_publication:realtime.messages_2026_11_30`, `supabase_realtime_messages_publication:realtime.messages_2026_12_01`, `supabase_realtime_messages_publication:realtime.messages_2026_12_02`
+
 ## 2026-12-08 17:04 UTC
 
 - **functions** alterado (8): `public.evaluate_partition_policies()`, `public.has_role(_user_id uuid, _role app_role)`, `public.pg_columns_for_insert(_table_name text)`, `public.prevent_user_id_change()`, `public.purge_dead_letter(_replayed_retention_days integer, _stale_retention_days integer)`, `public.refresh_org_scores(_org_id uuid)`, `public.update_updated_at_column()`, `public.validate_company_rating()`

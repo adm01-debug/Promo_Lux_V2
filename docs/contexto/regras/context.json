@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3e7f461a43b5663e380e8371fe2bdb89f78da66d",
+  "sha": "f4b47a84dbad55a30a865085179e71c1742e6eb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-09 20:37 UTC",
+  "generated_at": "2026-12-10 05:24 UTC",
   "files_total": 1568,
   "code_files": 1338,
   "code_lines": 192370
@@ -132105,10 +132105,28 @@
   }
  },
  "git": {
-  "sha": "3e7f461a43b5663e380e8371fe2bdb89f78da66d",
+  "sha": "f4b47a84dbad55a30a865085179e71c1742e6eb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "f4b47a8",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(docs): placar real da reverificacao (9 abertos) e prova do passo de e-mail em producao (#493)",
+    "files": [
+     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
+    ]
+   },
+   {
+    "sha": "40650be",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(docs): fecha os itens 16, 59 e 67 da reverificacao e registra a rotacao do retroativo (#492)",
+    "files": [
+     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
+    ]
+   },
    {
     "sha": "3e7f461",
     "date": "2026-12-09",
@@ -132779,28 +132797,13 @@
      "src/components/lux/CompanyPagination.tsx",
      "src/components/lux/DemoNotice.tsx"
     ]
-   },
-   {
-    "sha": "9fe0e97",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(estado): RBAC em duas tabelas e papel admin da conta principal (#447)",
-    "files": [
-     "docs/estado/01-frontend.md",
-     "docs/estado/04-integracoes.md"
-    ]
-   },
-   {
-    "sha": "64d414f",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(integracoes): comprova o estado de Bitrix24, Apify e BrightData (#446)",
-    "files": [
-     "docs/estado/04-integracoes.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    8
+   ],
    [
     "package-lock.json",
     7
@@ -132808,10 +132811,6 @@
    [
     "package.json",
     7
-   ],
-   [
-    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    6
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",
@@ -132835,10 +132834,6 @@
    ],
    [
     "supabase/functions/email-poll-replies/index.ts",
-    3
-   ],
-   [
-    "docs/estado/04-integracoes.md",
     3
    ],
    [
@@ -132879,6 +132874,10 @@
    ],
    [
     "src/components/lux/ICPConfigView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/LushaIntelligenceView.tsx",
     2
    ]
   ]

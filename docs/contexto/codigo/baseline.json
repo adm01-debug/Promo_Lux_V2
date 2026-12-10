@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3e7f461a43b5663e380e8371fe2bdb89f78da66d",
+  "commit": "f4b47a84dbad55a30a865085179e71c1742e6eb6",
   "branch": "main",
-  "data_commit": "2026-12-09T17:20:35-03:00",
+  "data_commit": "2026-12-09T18:08:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f4b47a8",
+    "data": "2026-12-09",
+    "assunto": "chore(docs): placar real da reverificacao (9 abertos) e prova do passo de e-mail em producao (#493)"
+   },
+   {
+    "sha": "40650be",
+    "data": "2026-12-09",
+    "assunto": "chore(docs): fecha os itens 16, 59 e 67 da reverificacao e registra a rotacao do retroativo (#492)"
+   },
    {
     "sha": "3e7f461",
     "data": "2026-12-09",
@@ -121,16 +131,6 @@
     "sha": "1419c60",
     "data": "2026-12-05",
     "assunto": "fix: lixeira vazando em leitores, atalhos no Mac e locking da empresa (#455)"
-   },
-   {
-    "sha": "fc862ec",
-    "data": "2026-12-05",
-    "assunto": "fix(technographics): impede SSRF ao buscar o site da empresa (#452)"
-   },
-   {
-    "sha": "46d29a1",
-    "data": "2026-12-05",
-    "assunto": "fix(mapa): escapa popup contra XSS e bloqueia javascript: em website (#451)"
    }
   ],
   "arquivos_mudados_7d": 429,
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "pasta": "supabase/config.toml",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -286,7 +286,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/lovable-deploy.md",
+    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 9
    },
    {
