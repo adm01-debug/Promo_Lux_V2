@@ -214,7 +214,7 @@ function ConfigFields({
     );
   }
 
-  if (step.type === "condition") {
+  if (step.type === "condition" || step.type === "filter") {
     return (
       <div className="grid grid-cols-2 gap-2">
         <div className="space-y-1 col-span-2">
@@ -228,9 +228,10 @@ function ConfigFields({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="ipc_score">IPC Score</SelectItem>
-              <SelectItem value="email_verified">Email verificado</SelectItem>
               <SelectItem value="sector">Setor</SelectItem>
-              <SelectItem value="employee_count">Funcionários</SelectItem>
+              <SelectItem value="employees">Funcionários</SelectItem>
+              <SelectItem value="email">Email</SelectItem>
+              <SelectItem value="website">Site</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -323,6 +324,7 @@ function defaultConfig(type: StepType): Record<string, unknown> {
     case "wait":
       return { amount: 3, unit: "days" };
     case "condition":
+    case "filter":
       return { field: "ipc_score", operator: "gte", value: "50" };
     case "webhook":
       return { url: "", method: "POST" };
