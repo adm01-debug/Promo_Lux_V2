@@ -131,6 +131,20 @@ export function normalizarKeywords(bruto: unknown): string[] {
 }
 
 /**
+ * O passo `scrape` guarda o local separado das palavras-chave, mas o scraper e
+ * o fallback Places buscam por texto: sem juntar, a cidade do workflow nunca
+ * entrava na busca.
+ */
+export function keywordsComLocal(keywords: string[], local: unknown): string[] {
+  const lugar = typeof local === "string" ? local.trim() : "";
+  if (!lugar) return keywords;
+  const alvo = lugar.toLowerCase();
+  return keywords.map((k) =>
+    k.toLowerCase().includes(alvo) ? k : `${k} ${lugar}`.trim(),
+  );
+}
+
+/**
  * Avalia a condição do passo. Sem `field` ou com `value` vazio, a condição é
  * verdadeira: passo mal preenchido não pode derrubar a automação inteira.
  */

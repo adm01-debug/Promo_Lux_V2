@@ -9,6 +9,7 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import {
   executarPassosDeAcao,
+  keywordsComLocal,
   normalizarKeywords,
   type EmpresaDoPasso,
   type ExecutorDePassos,
@@ -369,8 +370,10 @@ export async function executarWorkflow(
   } else {
     try {
       const keywordsDoPasso = normalizarKeywords(config.keywords);
-      const keywords =
-        keywordsDoPasso.length > 0 ? keywordsDoPasso : ["empresas"];
+      const keywords = keywordsComLocal(
+        keywordsDoPasso.length > 0 ? keywordsDoPasso : ["empresas"],
+        config.location,
+      );
       const lang = (config.lang as string) || "pt";
       const radius = (config.radius as number) || 10000;
       const depth = (config.depth as number) || 1;
