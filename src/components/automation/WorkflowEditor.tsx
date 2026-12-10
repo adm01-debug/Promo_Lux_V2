@@ -27,6 +27,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { EmailTemplatePicker } from "@/components/lux/campaigns/EmailTemplatePicker";
+import { configDoPassoDeEmail } from "@/components/automation/email-step-template";
 
 export type StepType =
   | "email"
@@ -174,6 +176,16 @@ function ConfigFields({
   if (step.type === "email") {
     return (
       <div className="space-y-2">
+        <EmailTemplatePicker
+          onApplyTemplate={(template, sequence) =>
+            onChange(configDoPassoDeEmail(template, sequence))
+          }
+        />
+        {typeof cfg.template_name === "string" && cfg.template_name ? (
+          <p className="text-[10px] text-muted-foreground">
+            Baseado no template: {cfg.template_name}
+          </p>
+        ) : null}
         <Input
           value={(cfg.subject as string) ?? ""}
           onChange={(e) => onChange({ subject: e.target.value })}
@@ -183,7 +195,7 @@ function ConfigFields({
         <Textarea
           value={(cfg.body as string) ?? ""}
           onChange={(e) => onChange({ body: e.target.value })}
-          placeholder="Corpo (use {{nome}}, {{empresa}})"
+          placeholder="Corpo (use {{empresa}}, {{contato}}, {{cargo}}, {{cidade}}, {{segmento}})"
           className="text-xs min-h-[60px]"
         />
       </div>
