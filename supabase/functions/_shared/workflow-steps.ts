@@ -117,6 +117,20 @@ function numero(v: unknown): number {
 }
 
 /**
+ * O editor grava as palavras-chave como texto separado por vírgula, mas o
+ * worker de scrape exige array (`Array.isArray`): string fazia o job ser
+ * descartado sem coletar nada. Normaliza as duas formas para o motor.
+ */
+export function normalizarKeywords(bruto: unknown): string[] {
+  const itens = Array.isArray(bruto)
+    ? bruto
+    : typeof bruto === "string"
+      ? bruto.split(",")
+      : [];
+  return itens.map((k) => String(k).trim()).filter((k) => k.length > 0);
+}
+
+/**
  * Avalia a condição do passo. Sem `field` ou com `value` vazio, a condição é
  * verdadeira: passo mal preenchido não pode derrubar a automação inteira.
  */

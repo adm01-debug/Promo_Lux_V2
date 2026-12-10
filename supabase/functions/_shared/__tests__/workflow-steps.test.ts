@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   avaliarCondicao,
   duracaoEmMs,
+  normalizarKeywords,
   executarPassosDeAcao,
   passosDeAcao,
   resolverTemplate,
@@ -104,6 +105,25 @@ describe("avaliarCondicao", () => {
         { sector: "Padaria" },
       ),
     ).toBe(true);
+  });
+});
+
+describe("normalizarKeywords", () => {
+  it("quebra o texto separado por virgula que o editor salva", () => {
+    expect(normalizarKeywords("restaurantes, bares")).toEqual([
+      "restaurantes",
+      "bares",
+    ]);
+  });
+
+  it("mantem array e descarta vazios", () => {
+    expect(normalizarKeywords([" a ", "", "b"])).toEqual(["a", "b"]);
+  });
+
+  it("devolve lista vazia para valor ausente", () => {
+    expect(normalizarKeywords(undefined)).toEqual([]);
+    expect(normalizarKeywords(null)).toEqual([]);
+    expect(normalizarKeywords(42)).toEqual([]);
   });
 });
 

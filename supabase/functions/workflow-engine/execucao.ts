@@ -9,6 +9,7 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import {
   executarPassosDeAcao,
+  normalizarKeywords,
   type EmpresaDoPasso,
   type ExecutorDePassos,
 } from "../_shared/workflow-steps.ts";
@@ -367,7 +368,9 @@ export async function executarWorkflow(
     results.scrape = { status: "skipped" };
   } else {
     try {
-      const keywords = (config.keywords as string[]) || ["empresas"];
+      const keywordsDoPasso = normalizarKeywords(config.keywords);
+      const keywords =
+        keywordsDoPasso.length > 0 ? keywordsDoPasso : ["empresas"];
       const lang = (config.lang as string) || "pt";
       const radius = (config.radius as number) || 10000;
       const depth = (config.depth as number) || 1;
