@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f4b47a84dbad55a30a865085179e71c1742e6eb6` (2026-12-09T18:08:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7aa7c47a9a1f1b2eb59c748ea53652a9d5fca84f` (2026-12-10T11:49:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1546 |
 | arquivos_codigo | 923 |
-| linhas_codigo | 157021 |
+| linhas_codigo | 157023 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -281,8 +281,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9742 nós · 21162 arestas · 896 comunidades · grafo do commit `f4b47a84`
-- comunidades maiores: Monitoring.tsx (298), @tanstack/react-query (282), react (228), cn (153), framer-motion (142), SettingsView.tsx (130), ref_node_fs (110), campaign-dispatch/index.ts (82), gerar.mjs (79), ref_https (77), CompaniesView.tsx (73), public-api/index.ts (72)
+- 9743 nós · 21165 arestas · 893 comunidades · grafo do commit `7aa7c47a`
+- comunidades maiores: Monitoring.tsx (209), lucide-react (194), utils.ts (133), ref_node_fs (110), react (103), DlqAlertSettingsCard.tsx (97), @testing-library/react (86), withOrg.ts (82), campaign-dispatch/index.ts (81), cn (81), vitest (79), gerar.mjs (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -291,8 +291,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (25)
 - package-lock.json (18)
 - src/integrations/supabase/types.ts (18)
-- supabase/config.toml (18)
-- scripts/automation.config.json (17)
+- supabase/config.toml (17)
+- scripts/automation.config.json (16)
 - docs/GAPS-ENTERPRISE.md (15)
 - src/integrations/supabase/withOrg.ts (14)
 - supabase/functions/gmaps-proxy/index.ts (14)
@@ -410,6 +410,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-10 `7aa7c47` fix(automacao): passo de filtro ganha campos de configuração no editor (#495)
+- 2026-12-10 `f8c2f43` chore(docs): auditoria de perdas nas 104 PRs fechadas sem merge (#494)
 - 2026-12-09 `f4b47a8` chore(docs): placar real da reverificacao (9 abertos) e prova do passo de e-mail em producao (#493)
 - 2026-12-09 `40650be` chore(docs): fecha os itens 16, 59 e 67 da reverificacao e registra a rotacao do retroativo (#492)
 - 2026-12-09 `3e7f461` fix: passo de e-mail sem assunto ou corpo falha em vez de enviar vazio (#491)
@@ -423,8 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `cd5d1f8` docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)
 - 2026-12-08 `551bc14` chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)
 - 2026-12-08 `6444176` chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)
-- 2026-12-08 `a5a416f` chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)
-- 2026-12-08 `a3eeca8` chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

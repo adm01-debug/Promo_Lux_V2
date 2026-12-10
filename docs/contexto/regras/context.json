@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f4b47a84dbad55a30a865085179e71c1742e6eb6",
+  "sha": "7aa7c47a9a1f1b2eb59c748ea53652a9d5fca84f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-10 05:24 UTC",
+  "generated_at": "2026-12-10 14:58 UTC",
   "files_total": 1568,
   "code_files": 1338,
-  "code_lines": 192370
+  "code_lines": 192372
  },
  "version": "1.3.2",
- "facts_hash": "1b6179de20609e10",
+ "facts_hash": "2c87ec5447999961",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41546,7 +41546,7 @@
   {
    "module": "src/components",
    "files": 345,
-   "lines": 58914,
+   "lines": 58916,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -58267,6 +58267,12 @@
    {
     "file": "src/components/automation/WorkflowEditor.tsx",
     "field": "type",
+    "value": "filter",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/automation/WorkflowEditor.tsx",
+    "field": "type",
     "value": "webhook",
     "kind": "compara"
    },
@@ -58304,6 +58310,12 @@
     "file": "src/components/automation/WorkflowEditor.tsx",
     "field": "type",
     "value": "condition",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/automation/WorkflowEditor.tsx",
+    "field": "type",
+    "value": "filter",
     "kind": "compara"
    },
    {
@@ -86368,6 +86380,13 @@
       "compara:src/components/automation/WorkflowEditor.tsx",
       "compara:supabase/functions/_shared/workflow-steps.ts"
      ],
+     "filter": [
+      "compara:src/components/automation/WorkflowEditor.tsx",
+      "compara:supabase/functions/_shared/workflow-steps.ts",
+      "escreve:src/components/lux/WorkflowsView.tsx",
+      "escreve:src/components/lux/workflows/WorkflowCard.tsx",
+      "escreve:src/lib/demoData.ts"
+     ],
      "webhook": [
       "compara:src/components/automation/WorkflowEditor.tsx",
       "compara:supabase/functions/_shared/workflow-steps.ts"
@@ -86429,12 +86448,6 @@
       "escreve:src/lib/demoData.ts"
      ],
      "enrich": [
-      "compara:supabase/functions/_shared/workflow-steps.ts",
-      "escreve:src/components/lux/WorkflowsView.tsx",
-      "escreve:src/components/lux/workflows/WorkflowCard.tsx",
-      "escreve:src/lib/demoData.ts"
-     ],
-     "filter": [
       "compara:supabase/functions/_shared/workflow-steps.ts",
       "escreve:src/components/lux/WorkflowsView.tsx",
       "escreve:src/components/lux/workflows/WorkflowCard.tsx",
@@ -103327,7 +103340,7 @@
   },
   "src/components/automation/WorkflowEditor.tsx": {
    "path": "src/components/automation/WorkflowEditor.tsx",
-   "lines": 527,
+   "lines": 529,
    "exports": [
     "type StepType",
     "interface WorkflowStep",
@@ -103378,6 +103391,11 @@
     },
     {
      "field": "type",
+     "value": "filter",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
      "value": "webhook",
      "kind": "compara"
     },
@@ -103409,6 +103427,11 @@
     {
      "field": "type",
      "value": "condition",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "filter",
      "kind": "compara"
     },
     {
@@ -132105,10 +132128,28 @@
   }
  },
  "git": {
-  "sha": "f4b47a84dbad55a30a865085179e71c1742e6eb6",
+  "sha": "7aa7c47a9a1f1b2eb59c748ea53652a9d5fca84f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "7aa7c47",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(automacao): passo de filtro ganha campos de configuração no editor (#495)",
+    "files": [
+     "src/components/automation/WorkflowEditor.tsx"
+    ]
+   },
+   {
+    "sha": "f8c2f43",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "chore(docs): auditoria de perdas nas 104 PRs fechadas sem merge (#494)",
+    "files": [
+     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
+    ]
+   },
    {
     "sha": "f4b47a8",
     "date": "2026-12-09",
@@ -132775,42 +132816,20 @@
      "supabase/functions/instagram-worker-health/index.ts",
      "supabase/functions/lead-score-ai/index.ts"
     ]
-   },
-   {
-    "sha": "e954be8",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(contexto): seção grants deixa de estourar statement_timeout no gerador (#449)",
-    "files": [
-     "package-lock.json",
-     "package.json",
-     "scripts/supabase_snapshot/snapshot.py"
-    ]
-   },
-   {
-    "sha": "c8e8065",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "chore(ui): traz para a main o trabalho preservado do editor de workflow (#448)",
-    "files": [
-     "src/components/automation/WorkflowEditor.tsx",
-     "src/components/lux/CompanyPagination.tsx",
-     "src/components/lux/DemoNotice.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    8
+    9
    ],
    [
     "package-lock.json",
-    7
+    6
    ],
    [
     "package.json",
-    7
+    6
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",

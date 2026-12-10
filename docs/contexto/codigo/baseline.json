@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f4b47a84dbad55a30a865085179e71c1742e6eb6",
+  "commit": "7aa7c47a9a1f1b2eb59c748ea53652a9d5fca84f",
   "branch": "main",
-  "data_commit": "2026-12-09T18:08:59-03:00",
+  "data_commit": "2026-12-10T11:49:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7aa7c47",
+    "data": "2026-12-10",
+    "assunto": "fix(automacao): passo de filtro ganha campos de configuração no editor (#495)"
+   },
+   {
+    "sha": "f8c2f43",
+    "data": "2026-12-10",
+    "assunto": "chore(docs): auditoria de perdas nas 104 PRs fechadas sem merge (#494)"
+   },
    {
     "sha": "f4b47a8",
     "data": "2026-12-09",
@@ -121,16 +131,6 @@
     "sha": "58281c1",
     "data": "2026-12-06",
     "assunto": "feat(ui): tela de fornecedores e transportadoras lê o espelho do Singu (#459)"
-   },
-   {
-    "sha": "8713c4d",
-    "data": "2026-12-06",
-    "assunto": "fix(ci): guard de drift entende o formato com crase do CLI v3 (#457)"
-   },
-   {
-    "sha": "1419c60",
-    "data": "2026-12-05",
-    "assunto": "fix: lixeira vazando em leitores, atalhos no Mac e locking da empresa (#455)"
    }
   ],
   "arquivos_mudados_7d": 429,
@@ -180,16 +180,16 @@
     "mudancas": 18
    },
    {
-    "pasta": "supabase/config.toml",
-    "mudancas": 18
-   },
-   {
     "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 18
    },
    {
-    "pasta": "scripts/automation.config.json",
+    "pasta": "supabase/config.toml",
     "mudancas": 17
+   },
+   {
+    "pasta": "scripts/automation.config.json",
+    "mudancas": 16
    },
    {
     "pasta": "docs/GAPS-ENTERPRISE.md",
@@ -215,11 +215,11 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/GAPS-ENTERPRISE.md",
@@ -266,6 +266,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 10
    },
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "docs/ESTADO_ATUAL.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 9
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1546,
   "arquivos_codigo": 923,
-  "linhas_codigo": 157021,
+  "linhas_codigo": 157023,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 345,
-   "linhas": 58914
+   "linhas": 58916
   },
   "src/contexts": {
    "arquivos": 10,

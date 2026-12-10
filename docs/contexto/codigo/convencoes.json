@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(automacao): passo de filtro ganha campos de configuração no editor (#495)",
+   "chore(docs): auditoria de perdas nas 104 PRs fechadas sem merge (#494)",
    "chore(docs): placar real da reverificacao (9 abertos) e prova do passo de e-mail em producao (#493)",
    "chore(docs): fecha os itens 16, 59 e 67 da reverificacao e registra a rotacao do retroativo (#492)",
-   "fix: passo de e-mail sem assunto ou corpo falha em vez de enviar vazio (#491)",
-   "fix: rotaciona o retroativo de e-mail do site para nao travar nas mesmas empresas (#490)",
-   "feat(workflow): recupera o e-mail da empresa pelo site no fallback Places (#489)"
+   "fix: passo de e-mail sem assunto ou corpo falha em vez de enviar vazio (#491)"
   ]
  },
  "pr_template": null,

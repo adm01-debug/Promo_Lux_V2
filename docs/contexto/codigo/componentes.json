@@ -54,7 +54,7 @@
     "WorkflowStep"
    ],
    "export_default": null,
-   "linhas": 527,
+   "linhas": 529,
    "dominio": "components/automation",
    "hooks_locais": [],
    "tabelas": [],
