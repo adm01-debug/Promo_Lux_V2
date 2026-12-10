@@ -54,7 +54,7 @@
     "WorkflowStep"
    ],
    "export_default": null,
-   "linhas": 545,
+   "linhas": 557,
    "dominio": "components/automation",
    "hooks_locais": [],
    "tabelas": [],
@@ -597,7 +597,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -644,14 +644,14 @@
     "EmailTemplatePicker"
    ],
    "export_default": null,
-   "linhas": 51,
+   "linhas": 58,
    "dominio": "components/lux",
    "hooks_locais": [
     "useEmailTemplates"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {

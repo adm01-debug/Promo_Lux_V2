@@ -505,7 +505,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 311
+   "arquivos_puxados": 312
   },
   {
    "protegida": true,
@@ -2198,7 +2198,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 272
+   "arquivos_puxados": 273
   },
   {
    "id": "deals",
@@ -3510,8 +3510,12 @@
     "useCreateInvite",
     "useCreateOrganization",
     "useDashboardStats",
+    "useDeleteEmailTemplate",
     "useDemo",
+    "useDuplicateEmailTemplate",
     "useEffect",
+    "useEmailTemplateStats",
+    "useEmailTemplates",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -3526,6 +3530,7 @@
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
+    "useSaveEmailTemplate",
     "useState",
     "useToast",
     "useUpdateMemberRole"
@@ -3537,7 +3542,11 @@
     "useCreateInvite",
     "useCreateOrganization",
     "useDashboardStats",
+    "useDeleteEmailTemplate",
     "useDemo",
+    "useDuplicateEmailTemplate",
+    "useEmailTemplateStats",
+    "useEmailTemplates",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -3548,12 +3557,15 @@
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
+    "useSaveEmailTemplate",
     "useToast",
     "useUpdateMemberRole"
    ],
    "tabelas": [
     "automation_steps",
     "companies",
+    "email_template_stats",
+    "email_templates",
     "notifications",
     "organization_invites",
     "organization_members",
@@ -3567,10 +3579,12 @@
    ],
    "rpcs": [
     "default_role_permissions",
+    "duplicate_email_template",
     "get_dashboard_stats",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "mark_email_template_used"
    ],
    "edges": [
     "workflow-engine"
@@ -3589,7 +3603,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 46
   }
  ],
  "menu": [

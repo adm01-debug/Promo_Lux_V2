@@ -76,21 +76,53 @@
   },
   {
    "modulo": "components/automation",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 545,
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 578,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useActiveOrganization",
+    "useAuth",
+    "useCreateInvite",
+    "useCreateOrganization",
+    "useDeleteEmailTemplate",
+    "useDuplicateEmailTemplate",
+    "useEmailTemplateStats",
+    "useEmailTemplates",
+    "useMyOrganizations",
+    "useOrgInvites",
+    "useOrgMembers",
+    "useRemoveMember",
+    "useRevokeInvite",
+    "useSaveEmailTemplate",
+    "useUpdateMemberRole"
+   ],
    "hooks_definidos": [],
    "edges": [],
-   "tabelas": [],
-   "rpcs": [],
+   "tabelas": [
+    "email_template_stats",
+    "email_templates",
+    "organization_invites",
+    "organization_members",
+    "organizations",
+    "profiles"
+   ],
+   "rpcs": [
+    "duplicate_email_template",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
+    "mark_email_template_used"
+   ],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -102,7 +134,9 @@
     "components/lux"
    ],
    "depende_de_modulos": [
+    "components/lux",
     "components/ui",
+    "hooks",
     "lib"
    ],
    "pacotes_externos": [
@@ -113,7 +147,7 @@
    "modulo": "components/lux",
    "arquivos": 244,
    "testes": 66,
-   "linhas": 49644,
+   "linhas": 49651,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -704,6 +738,7 @@
     ]
    },
    "importado_por_outros_modulos": [
+    "components/automation",
     "hooks",
     "lib",
     "pages"
@@ -1649,6 +1684,7 @@
    },
    "importado_por_outros_modulos": [
     "components/auth",
+    "components/automation",
     "components/lux",
     "components/ui",
     "contexts",

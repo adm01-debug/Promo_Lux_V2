@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6075ce938c` · branch `main` · 2026-12-10 21:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5c464df844` · branch `main` · 2026-12-10 23:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1659,7 +1659,7 @@ _nenhum item encontrado_
   ```
 - **apply(id: string)** — `src/components/lux/campaigns/EmailTemplatePicker.tsx`
   ```
-  const t = templates.find((x) => x.id === id); if (!t) return; const steps: SequenceStep[] = t.sequence && t.sequence.length > 0 ? t.sequence.map((s, i) => ({ ...s, id: s.id || `t${Date.now()}-${i}` })) : [{ id: `t${Date.now()}`, type: "email", label: t.name, subject: t.subject ?? "", body: t.body ?? "" }]; onApply(steps); void markEmailTemplateUsed(t.id);
+  const t = templates.find((x) => x.id === id); if (!t) return; const steps: SequenceStep[] = t.sequence && t.sequence.length > 0 ? t.sequence.map((s, i) => ({ ...s, id: s.id || `t${Date.now()}-${i}` })) : [{ id: `t${Date.now()}`, type: "email", label: t.name, subject: t.subject ?? "", body: t.body ?? "" }]; onApply?.(steps); onApplyTemplate?.(t, steps); void markEmailTemplateUsed(t.id);
   ```
 - **valorOr(valor: string)** — `src/components/lux/companies/companyListFilters.ts`
   ```
@@ -2735,7 +2735,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2272 testes em 252 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2276 testes em 253 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2926,6 +2926,7 @@ _nenhum item encontrado_
 | `supabase/functions/prune-job-exports/__tests__/selecao-de-orfaos.test.ts` | 5 | arquivo com linha no banco nunca e candidato · orfao mais velho que a retencao e candidato · orfao dentro da retencao espera a proxima janela · pasta (uuid sem extensao) nunca e apagada, nem se estiver orfa … |
 | `e2e/instagram-dlq-replay.spec.ts` | 4 | Instagram motor — enqueue → resultados → DLQ replay · ciclo completo: sucesso + DLQ + replay bem-sucedido · Monitoring → aba Instagram (UI) · renderiza painel de conexão e expõe ação de testar credenciais |
 | `e2e/invite-accept.spec.ts` | 4 | Convite — /invite/:token · redireciona visitante não autenticado para /login preservando o token · página de login continua funcional após vir de um convite · não aceita o convite automaticamente (requer ação do usuário) |
+| `src/components/automation/__tests__/WorkflowEditor.template.test.tsx` | 4 | WorkflowEditor - template no passo de e-mail · copia assunto e corpo do template e guarda a referencia · usa a primeira etapa da sequencia quando o template nao tem assunto/corpo · mostra a biblioteca de templates dentro da configuracao do passo de e-mail |
 | `src/components/lux/SafeHTML.test.tsx` | 4 | SafeHTML XSS Protection · should escape script tags · should escape event handlers · should convert newlines to <br /> |
 | `src/components/lux/__tests__/CompaniesViewDelete.test.tsx` | 4 | CompaniesView — falha ao excluir empresa (etapas 204/205) · mostra um resumo e registra o detalhe quando a exclusão individual falha por permissão · não promete motivo técnico: falha genérica vira resumo neutro · invalida os indicadores do painel depois da exclusão em lote |
 | `src/components/lux/__tests__/DealsView.currency.test.tsx` | 4 | DealsView — total por moeda (etapa 120) · mostra um total rotulado por moeda, nunca a soma das duas · mostra o total ponderado tambem por moeda · mantem um total unico quando todos os negocios estao na mesma moeda |

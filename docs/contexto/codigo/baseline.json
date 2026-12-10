@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6075ce938c9b94914177d5b1e6ecec05c189114c",
+  "commit": "5c464df844adb599bd40e8b4a8f75e84b8b919e4",
   "branch": "main",
-  "data_commit": "2026-12-10T18:26:19-03:00",
+  "data_commit": "2026-12-10T20:20:12-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5c464df",
+    "data": "2026-12-10",
+    "assunto": "feat(automacao): passo de e-mail usa template da biblioteca (#499)"
+   },
+   {
+    "sha": "cd4b8b8",
+    "data": "2026-12-10",
+    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#487)"
+   },
    {
     "sha": "6075ce9",
     "data": "2026-12-10",
@@ -121,23 +131,13 @@
     "sha": "700621b",
     "data": "2026-12-08",
     "assunto": "chore(deps): lucide-react 1.87 e @lovable.dev/mcp-js 3.6.2 (producao minor/patch) (#471)"
-   },
-   {
-    "sha": "1d6c357",
-    "data": "2026-12-08",
-    "assunto": "fix(banco): gatilhos duplicados sem perder funcao unica + 4 migrations de seguranca do lote 2026-12-05 (#462)"
-   },
-   {
-    "sha": "6fc278c",
-    "data": "2026-12-08",
-    "assunto": "fix(db): guard centralizado deixa de re-revogar as RPCs da UI (#461)"
    }
   ],
-  "arquivos_mudados_7d": 414,
+  "arquivos_mudados_7d": 417,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 651
+    "mudancas": 652
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -290,11 +290,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
+    "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/StakeholderFinderView.tsx",
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1547,
-  "arquivos_codigo": 924,
-  "linhas_codigo": 157167,
+  "arquivos_total": 1549,
+  "arquivos_codigo": 926,
+  "linhas_codigo": 157282,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 270,
+  "testes": 271,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 108
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 346,
-   "linhas": 58982
+   "arquivos": 348,
+   "linhas": 59097
   },
   "src/contexts": {
    "arquivos": 10,

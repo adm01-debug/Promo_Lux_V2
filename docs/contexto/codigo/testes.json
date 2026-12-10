@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 270,
+ "total": 271,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 246
+  "unit": 247
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 211
+   "arquivos": 212
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -289,6 +289,16 @@
     "src/components/automation/WorkflowEditor.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/automation/__tests__/WorkflowEditor.template.test.tsx",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "src/components/automation/WorkflowEditor.tsx",
+    "src/components/automation/email-step-template.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/lux/__tests__/AIAgentView.stream.test.ts",
@@ -2520,7 +2530,8 @@
   "scripts/lib/seguranca-processo.mjs": 2,
   "scripts/maintenance/lib.mjs": 1,
   "scripts/maintenance/run.mjs": 1,
-  "src/components/automation/WorkflowEditor.tsx": 1,
+  "src/components/automation/WorkflowEditor.tsx": 2,
+  "src/components/automation/email-step-template.ts": 1,
   "src/components/lux/AutomationsList.tsx": 1,
   "src/components/lux/CampaignsView.tsx": 2,
   "src/components/lux/CompaniesMapView.tsx": 1,

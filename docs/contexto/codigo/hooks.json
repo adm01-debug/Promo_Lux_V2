@@ -1195,8 +1195,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/automation/email-step-template.ts",
     "src/components/lux/campaigns/EmailTemplatePicker.tsx",
     "src/components/lux/campaigns/EmailTemplatesTab.tsx"
    ],
