@@ -25,6 +25,7 @@ import { comRodapeDeDescadastro, listUnsubscribeHeaders, unsubscribeUrl } from "
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { personalizarModelo } from "../_shared/template-campanha.ts";
+import { textoDoEnvio } from "../_shared/email-writer.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 
@@ -65,6 +66,10 @@ interface Recipient {
   next_action_at: string | null;
   sequence_completed_at: string | null;
   variant: string | null;
+  // Texto escrito por destinatario (email-writer-bulk, I4). Nulo = usa o passo.
+  personalized_subject: string | null;
+  personalized_body: string | null;
+  personalized_step: number | null;
 }
 
 interface Campaign {
@@ -79,6 +84,7 @@ interface Campaign {
   send_window_start: number | null;
   send_window_end: number | null;
   send_window_days: number[] | null;
+  start_date: string | null;
 }
 
 
@@ -201,8 +207,11 @@ Deno.serve(async (req) => {
 
   let cq = admin
     .from("campaigns")
-    .select("id, name, status, organization_id, sequence, ab_test_enabled, ab_winner_variant, send_window_enabled, send_window_start, send_window_end, send_window_days")
+    .select("id, name, status, organization_id, sequence, ab_test_enabled, ab_winner_variant, send_window_enabled, send_window_start, send_window_end, send_window_days, start_date")
     .eq("status", "active")
+    // Data de inicio configuravel: sem data, dispara assim que ativa; com data
+    // futura, a campanha espera o dia marcado.
+    .or(`start_date.is.null,start_date.lte.${new Date().toISOString()}`)
     .is("deleted_at", null);
   if (campaignFilter) cq = cq.eq("id", campaignFilter);
 
@@ -276,7 +285,7 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
   const nowIso = new Date().toISOString();
   const { data: recipients, error: recErr } = await admin
     .from("campaign_recipients")
-    .select("id,organization_id,campaign_id,company_id,stakeholder_id,email,full_name,status,current_step,next_action_at,sequence_completed_at,variant")
+    .select("id,organization_id,campaign_id,company_id,stakeholder_id,email,full_name,status,current_step,next_action_at,sequence_completed_at,variant,personalized_subject,personalized_body,personalized_step")
     .eq("campaign_id", campaign.id)
     .eq("organization_id", campaign.organization_id) // defesa extra de isolamento
     .is("sequence_completed_at", null)
@@ -474,14 +483,30 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
       remetente: account.display_name || account.email,
       ...(dadosContato.get(r.id) ?? {}),
     };
-    const subject = personalizarModelo(
-      chosen.subject?.trim() || cur.subject?.trim() || campaign.name,
-      dados,
+    const padrao = {
+      subject: personalizarModelo(
+        chosen.subject?.trim() || cur.subject?.trim() || campaign.name,
+        dados,
+      ),
+      body: personalizarModelo(
+        chosen.body?.trim() || cur.body?.trim() || defaultBody(campaign.name),
+        dados,
+      ),
+    };
+    // I4: texto escrito para este destinatario (email-writer-bulk) vence o passo
+    // da sequencia, mas so no passo a que foi escrito — follow-ups continuam
+    // vindo da sequencia.
+    const texto = textoDoEnvio(
+      {
+        subject: r.personalized_subject,
+        body: r.personalized_body,
+        step: r.personalized_step,
+      },
+      stepIdx,
+      padrao,
     );
-    let body = personalizarModelo(
-      chosen.body?.trim() || cur.body?.trim() || defaultBody(campaign.name),
-      dados,
-    );
+    const subject = texto.subject;
+    let body = texto.body;
 
     // Item 33: sem link de descadastro o contato nao tem como pedir para parar
     // (LGPD art. 18, §2) e os provedores penalizam o remetente. Assinado com o
@@ -501,7 +526,22 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
     const publicBase = Deno.env.get("PUBLIC_SUPABASE_URL") || Deno.env.get("SUPABASE_URL") || "";
     if (trackingSecret && publicBase) {
       try {
-        htmlBody = (await applyEmailTracking(publicBase, r.id, body, trackingSecret)).html;
+        // C3: UTM nos links rastreados — sem isso o clique chegava no site do
+        // cliente sem dizer de qual campanha/passo veio, e o relatório de
+        // conversão do cliente não atribuía nada ao e-mail.
+        const slugCampanha = campaign.name
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 60) || campaign.id;
+        htmlBody = (await applyEmailTracking(publicBase, r.id, body, trackingSecret, undefined, {
+          source: "promo-lux",
+          medium: "email",
+          campaign: slugCampanha,
+          content: "passo-" + stepIdx + (assignedVariant ? "-" + assignedVariant : ""),
+        })).html;
       } catch {
         htmlBody = null; // tracking é best-effort; envio nunca falha por isso
       }

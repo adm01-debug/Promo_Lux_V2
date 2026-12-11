@@ -3,7 +3,7 @@ import { useResetOnChange } from "@/hooks/useSyncedState";
 import {
   Building2, MapPin, Tag, Globe, Mail, Phone, Radar, ExternalLink,
   Briefcase, DollarSign, Users, Star, Copy, Check, Send, Loader2,
-  Eye, Clock, Zap, Database, User, Shield
+  Eye, Clock, Zap, Database, User, Shield, History
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
@@ -18,6 +18,9 @@ import { motion } from "framer-motion";
 import { toast } from "@/hooks/use-toast";
 import { useCompanyDetails } from "@/hooks/useCompanyDetails";
 import { useCnpjEnrich } from "@/hooks/useCnpjEnrich";
+import { useCompanyLifecycle } from "@/hooks/useCompanyLifecycle";
+import { LifecycleSection } from "@/components/lux/company-detail/LifecycleSection";
+import { lifecycleBadgeClass, lifecycleLabel } from "@/components/lux/company-filters-utils";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { sanitizeUrl } from "@/lib/sanitize";
 import { CompanyOpenHours } from "@/components/lux/CompanyOpenHours";
@@ -70,6 +73,7 @@ const EmptyTab = ({ text }: { text: string }) => (
 
 export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetailModalProps) => {
   const { data, isLoading } = useCompanyDetails(company?.id, open && !!company);
+  const { data: ciclo, isLoading: cicloCarregando } = useCompanyLifecycle(company?.id, open && !!company);
   const queryClient = useQueryClient();
   const { activeOrgId } = useActiveOrganization();
   const { enrich: enrichCnpj } = useCnpjEnrich();
@@ -249,6 +253,9 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
                     <MapPin className="h-3 w-3" />{company.location}
                   </span>
                   <Badge variant="outline" className="text-[10px] bg-secondary/50 uppercase">{company.source}</Badge>
+                  <Badge variant="outline" className={`text-[10px] ${lifecycleBadgeClass(ciclo?.stage)}`}>
+                    Ciclo de vida: {lifecycleLabel(ciclo?.stage)}
+                  </Badge>
                   {company.cnpj && (
                     <Badge variant="outline" className="text-[10px] bg-secondary/50 font-mono">CNPJ: {company.cnpj}</Badge>
                   )}
@@ -325,6 +332,9 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
             </TabsTrigger>
             <TabsTrigger value="tech" className="text-xs data-[state=active]:bg-primary/10 data-[state=active]:text-primary rounded-md gap-1.5">
               <Globe className="h-3 w-3" /> Tech Stack
+            </TabsTrigger>
+            <TabsTrigger value="ciclo" className="text-xs data-[state=active]:bg-primary/10 data-[state=active]:text-primary rounded-md gap-1.5">
+              <History className="h-3 w-3" /> Ciclo de vida ({ciclo?.transitions.length ?? 0})
             </TabsTrigger>
             <TabsTrigger value="gmb" className="text-xs data-[state=active]:bg-primary/10 data-[state=active]:text-primary rounded-md gap-1.5">
               <MapPin className="h-3 w-3" /> Google
@@ -500,6 +510,21 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
                 </div>
                 <CompanyReviewsList companyId={company.id} />
               </div>
+            </TabsContent>
+
+            {/* Ciclo de vida Tab — item 29 */}
+            <TabsContent value="ciclo" className="p-5 space-y-3 mt-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className={`text-[10px] px-1.5 py-0.5 rounded border font-medium ${lifecycleBadgeClass(ciclo?.stage)}`}>
+                  {lifecycleLabel(ciclo?.stage)}
+                </span>
+                {ciclo?.changedAt && (
+                  <span className="text-[10px] text-muted-foreground">
+                    desde {new Date(ciclo.changedAt).toLocaleDateString("pt-BR")}
+                  </span>
+                )}
+              </div>
+              <LifecycleSection transitions={ciclo?.transitions ?? []} isLoading={cicloCarregando} />
             </TabsContent>
           </div>
         </Tabs>

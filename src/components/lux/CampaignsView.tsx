@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import { validateCampaign } from "@/lib/schemas/campaign";
+import { dataDeInicioParaIso, dataDeInicioParaCampo, situacaoDeInicio } from "@/lib/campaign-start";
 import { useDemo } from "@/contexts/demo-context";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { DEMO_CAMPAIGNS } from "@/lib/demoData";
-import { Mail, Plus, Play, Pause, BarChart3, Users, Clock, Trash2, Loader2, CheckCircle2, Pencil, Activity, FileText } from "lucide-react";
+import { Mail, Plus, Play, Pause, BarChart3, Users, Clock, Trash2, Loader2, CheckCircle2, Pencil, Activity, FileText, Wand2 } from "lucide-react";
 import { CampaignTrackingDrawer } from "@/components/lux/campaigns/CampaignTrackingDrawer";
 import { CampaignRecipientsDrawer } from "@/components/lux/campaigns/CampaignRecipientsDrawer";
 import { EmailTemplatesTab } from "@/components/lux/campaigns/EmailTemplatesTab";
+import { BulkEmailWriter } from "@/components/lux/campaigns/BulkEmailWriter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -70,9 +72,11 @@ export const CampaignsView = () => {
   const [editOpen, setEditOpen] = useState(false);
   const [editingCampaign, setEditingCampaign] = useState<Tables<"campaigns"> | null>(null);
   const [trackingCampaign, setTrackingCampaign] = useState<Tables<"campaigns"> | null>(null);
+  const [writerCampaign, setWriterCampaign] = useState<Tables<"campaigns"> | null>(null);
   const [recipientsCampaign, setRecipientsCampaign] = useState<Tables<"campaigns"> | null>(null);
 
   const [formName, setFormName] = useState("");
+  const [formStartDate, setFormStartDate] = useState("");
   const [formProspects, setFormProspects] = useState("50");
   const [formSequence, setFormSequence] = useState<SequenceStep[]>(defaultSequence);
   const [formAb, setFormAb] = useState<AbConfig>(defaultAb);
@@ -86,6 +90,7 @@ export const CampaignsView = () => {
     setFormSequence([...defaultSequence]);
     setFormAb({ ...defaultAb });
     setFormJanela({ ...defaultJanela });
+    setFormStartDate("");
     setDirty(false);
   };
 
@@ -142,6 +147,7 @@ export const CampaignsView = () => {
         name: formName.trim(),
         prospects: parseInt(formProspects) || 50,
         status: "draft",
+        start_date: dataDeInicioParaIso(formStartDate),
         sequence: formSequence,
         ab_test_enabled: formAb.enabled,
         ab_min_sample: formAb.minSample,
@@ -170,6 +176,7 @@ export const CampaignsView = () => {
       const { error } = await db.from("campaigns").update({
         name: formName.trim(),
         prospects: parseInt(formProspects) || 50,
+        start_date: dataDeInicioParaIso(formStartDate),
         sequence: formSequence,
         ab_test_enabled: formAb.enabled,
         ab_min_sample: formAb.minSample,
@@ -252,6 +259,7 @@ export const CampaignsView = () => {
     setEditingCampaign(campaign);
     setFormName(campaign.name);
     setFormProspects(String(campaign.prospects));
+    setFormStartDate(dataDeInicioParaCampo(campaign.start_date));
     const seq = Array.isArray(campaign.sequence) ? campaign.sequence as SequenceStep[] : defaultSequence;
     setFormSequence(seq);
     setFormAb({
@@ -324,6 +332,7 @@ export const CampaignsView = () => {
               sequence={formSequence} setSequence={(v) => { setFormSequence(v); setDirty(true); }}
               ab={formAb} setAb={(v) => { setFormAb(v); setDirty(true); }}
               sendWindow={formJanela} setSendWindow={(v) => { setFormJanela(v); setDirty(true); }}
+              startDate={formStartDate} setStartDate={(v) => { setFormStartDate(v); setDirty(true); }}
             />
 
             <Button onClick={() => createMutation.mutate()} disabled={createMutation.isPending || !formName.trim()} className="w-full gap-2">
@@ -349,6 +358,7 @@ export const CampaignsView = () => {
             sequence={formSequence} setSequence={(v) => { setFormSequence(v); setDirty(true); }}
             ab={formAb} setAb={(v) => { setFormAb(v); setDirty(true); }}
             sendWindow={formJanela} setSendWindow={(v) => { setFormJanela(v); setDirty(true); }}
+            startDate={formStartDate} setStartDate={(v) => { setFormStartDate(v); setDirty(true); }}
             isEdit
 
           />
@@ -420,6 +430,11 @@ export const CampaignsView = () => {
                     </div>
                     <p className="text-xs text-muted-foreground">
                       {campaign.prospects} prospects · Criada em {new Date(campaign.created_at).toLocaleDateString("pt-BR")}
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {situacaoDeInicio(campaign.start_date) === "sem-data"
+                          ? "Sem data de início"
+                          : `${situacaoDeInicio(campaign.start_date) === "agendada" ? "Agendada para" : "Iniciada em"} ${new Date(campaign.start_date!).toLocaleDateString("pt-BR")}`}
+                      </p>
                     </p>
                   </div>
                   <div className="flex gap-2">
@@ -448,7 +463,16 @@ export const CampaignsView = () => {
                       onClick={() => setTrackingCampaign(campaign)}
                     >
                       <Activity className="h-3 w-3" /> Tracking
-                    </Button>
+                    </Button>                    {canEdit && !isDemoMode && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="gap-1 text-xs h-8"
+                        onClick={() => setWriterCampaign(campaign)}
+                      >
+                        <Wand2 className="h-3 w-3" /> E-mails em lote
+                      </Button>
+                    )}
                     {canEdit && campaignToggleAction(campaign.status) && <Button
                       size="sm"
                       variant="outline"
@@ -526,6 +550,11 @@ export const CampaignsView = () => {
         campaign={recipientsCampaign}
         canEdit={canEdit}
         onClose={() => setRecipientsCampaign(null)}
+      />      <BulkEmailWriter
+        campaignId={writerCampaign?.id ?? ""}
+        campaignName={writerCampaign?.name ?? ""}
+        open={!!writerCampaign}
+        onOpenChange={(v) => { if (!v) setWriterCampaign(null); }}
       />
     </div>
   );

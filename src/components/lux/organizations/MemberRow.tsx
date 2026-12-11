@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { UserCog, Shield, Trash2 } from "lucide-react";
+import { UserCog, Shield, Trash2, ArrowRightLeft, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { motion } from "framer-motion";
@@ -30,6 +30,10 @@ interface MemberRowProps {
   index: number;
   onRoleChange: (member: OrgMember, role: AppRole) => void;
   onRemove: (member: OrgMember) => void;
+  /** A7: quem esta olhando e o dono atual da organizacao. */
+  isCurrentUserOwner?: boolean;
+  onTransferOwnership?: (member: OrgMember) => void;
+  onTransferRecords?: (member: OrgMember) => void;
 }
 
 export const MemberRow = ({
@@ -41,6 +45,9 @@ export const MemberRow = ({
   index,
   onRoleChange,
   onRemove,
+  isCurrentUserOwner = false,
+  onTransferOwnership,
+  onTransferRecords,
 }: MemberRowProps) => {
   const displayName = isMe
     ? "Você"
@@ -97,6 +104,32 @@ export const MemberRow = ({
           <Badge variant="outline" className={`text-[10px] ${ROLE_COLOR[member.role]}`}>
             {ROLE_LABEL[member.role]}
           </Badge>
+        )}
+
+        {onTransferRecords && !isMe && isAdmin && (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 text-muted-foreground hover:text-primary hover:bg-primary/10"
+            aria-label={`Transferir registros de ${member.profile?.full_name ?? "membro"}`}
+            title="Transferir registros deste membro para outro"
+            onClick={() => onTransferRecords(member)}
+          >
+            <ArrowRightLeft className="h-3.5 w-3.5" />
+          </Button>
+        )}
+
+        {onTransferOwnership && isCurrentUserOwner && !isOwner && !isMe && (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 text-muted-foreground hover:text-primary hover:bg-primary/10"
+            aria-label={`Tornar ${member.profile?.full_name ?? "membro"} dono da organizacao`}
+            title="Transferir propriedade da organizacao"
+            onClick={() => onTransferOwnership(member)}
+          >
+            <Crown className="h-3.5 w-3.5" />
+          </Button>
         )}
 
         {(isAdmin && !isOwner) || isMe ? (

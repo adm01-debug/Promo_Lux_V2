@@ -83,8 +83,26 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
   // null = banco ainda sem resposta; "" = resposta vazia (cai na ordem padrao).
   const idsDoBanco =
     query.data == null ? null : query.data.map((w) => w.id).join(",");
+  const ocultosDoBanco =
+    query.data == null
+      ? null
+      : query.data
+          .filter((w) => w.visible === false)
+          .map((w) => w.id)
+          .join(",");
   const [order, setOrder] = useResetOnChange<T[]>(idsDoBanco ?? "sem-layout", () =>
     reconciliar(idsDoBanco === null ? null : idsDoBanco.split(",")),
+  );
+  // Widget oculto nao sai da ordem: ele volta para o fim quando reexibido, e o
+  // usuario nao perde o lugar dele no layout.
+  const [ocultos, setOcultos] = useResetOnChange<T[]>(
+    ocultosDoBanco ?? "sem-layout",
+    () => {
+      if (ocultosDoBanco == null || ocultosDoBanco === "") return [];
+      return ocultosDoBanco
+        .split(",")
+        .filter((id): id is T => (defaultOrder as string[]).includes(id));
+    },
   );
 
   // Espelha a ordem exibida no cache local (o banco segue via saveOrder).
@@ -93,7 +111,7 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
   }, [order]);
 
   const persist = useMutation({
-    mutationFn: async (next: T[]) => {
+    mutationFn: async (next: { ids: T[]; ocultos: T[] }) => {
       if (!user) return;
       const { error } = await supabase
         .from("dashboard_layouts")
@@ -102,7 +120,10 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
             user_id: user.id,
             organization_id: orgId,
             dashboard_key: DASHBOARD_KEY,
-            widgets: next.map((id) => ({ id })) as unknown as never,
+            widgets: next.ids.map((id) => ({
+              id,
+              visible: !next.ocultos.includes(id),
+            })) as unknown as never,
           },
           { onConflict: "user_id,organization_id,dashboard_key" },
         );
@@ -124,19 +145,34 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
     (next: T[]) => {
       setOrder(next);
       writeLocal(next.map((id) => ({ id })));
-      persist.mutate(next);
+      persist.mutate({ ids: next, ocultos });
     },
-    [persist],
+    [persist, ocultos, setOrder],
+  );
+
+  /** Mostra/esconde um widget, mantendo-o na ordem para quando voltar. */
+  const toggleVisible = useCallback(
+    (id: T) => {
+      const nextOcultos = ocultos.includes(id)
+        ? ocultos.filter((o) => o !== id)
+        : [...ocultos, id];
+      setOcultos(nextOcultos);
+      persist.mutate({ ids: order, ocultos: nextOcultos });
+    },
+    [ocultos, order, persist, setOcultos],
   );
 
   const resetOrder = useCallback(() => {
+    setOcultos([]);
     saveOrder(defaultOrder);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [saveOrder]);
 
   return {
     order,
+    ocultos,
     saveOrder,
+    toggleVisible,
     resetOrder,
     isLoading: query.isLoading,
     isSaving: persist.isPending,
