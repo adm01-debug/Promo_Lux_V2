@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(types): elimina os 19 any explicitos restantes em scripts e edge functions (#527)",
    "fix(react-hooks): sana os 6 warnings de exhaustive-deps e trava regressao (#526)",
    "chore: remove toggle-variants.ts orfao (sem componente Toggle associado) (#525)",
    "feat(espelho): adiciona aba de colaboradores (mirror_employees) (#524)",
-   "fix(ci): cancela deploy preso em waiting ao chegar push mais novo (#523)",
-   "feat(campanhas): janela de envio por fuso do destinatario (#503)"
+   "fix(ci): cancela deploy preso em waiting ao chegar push mais novo (#523)"
   ]
  },
  "pr_template": null,

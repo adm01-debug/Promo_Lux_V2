@@ -1333,7 +1333,7 @@
    "nome": "instagram-worker",
    "entrada": "supabase/functions/instagram-worker/index.ts",
    "arquivos": 1,
-   "linhas": 206,
+   "linhas": 205,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2afc2f53cb2afba84cf0145c9b93b138cf35f6d2",
+  "commit": "4133381b6b981bade5aead2b487a5764d8cd6700",
   "branch": "main",
-  "data_commit": "2026-12-11T14:25:51-03:00",
+  "data_commit": "2026-12-11T15:28:01-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4133381",
+    "data": "2026-12-11",
+    "assunto": "fix(types): elimina os 19 any explicitos restantes em scripts e edge functions (#527)"
+   },
    {
     "sha": "2afc2f5",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "e363deb",
     "data": "2026-12-10",
     "assunto": "feat(analytics): funil por etapa do negocio na aba de conversao (#508)"
-   },
-   {
-    "sha": "8032618",
-    "data": "2026-12-10",
-    "assunto": "feat(empresas): timeline unificada com negocios, tarefas e campanhas (#505)"
    }
   ],
-  "arquivos_mudados_7d": 463,
+  "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 166
+    "mudancas": 167
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -278,10 +278,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": ".github/workflows/edge-functions-deploy.yml",
     "mudancas": 9
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 9
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1596,
   "arquivos_codigo": 966,
-  "linhas_codigo": 162145,
+  "linhas_codigo": 162169,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -448,7 +448,7 @@
   },
   "scripts/gen-round18-preflight.ts": {
    "arquivos": 1,
-   "linhas": 57
+   "linhas": 70
   },
   "scripts/gen-round19-preflight.ts": {
    "arquivos": 1,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 233,
-   "linhas": 41480
+   "linhas": 41491
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -718,7 +718,7 @@
   }
  ],
  "qualidade": {
-  "any": 24,
+  "any": 10,
   "console_log": 101,
   "ts_ignore": 0,
   "eslint_disable": 0,

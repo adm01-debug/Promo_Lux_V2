@@ -325,7 +325,7 @@
   {
    "arquivo": "scripts/gen-round18-preflight.ts",
    "descricao": "Rodada #18 — Preflight: combina simulação web + genérica e compara com Round17.",
-   "linhas": 57,
+   "linhas": 70,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
