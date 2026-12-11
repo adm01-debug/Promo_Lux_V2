@@ -47,7 +47,7 @@
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
 | B3 | Activities timeline: "Timeline unificada por empresa/contato" (doc: ✅) | GAPS:80 | IMPLEMENTADO | `src/lib/companyTimeline.ts` agrega sinais de intenção, eventos de campanha (`campaign_events`), negócios, atividades, tarefas, histórico de score (`company_score_history`), respostas de satisfação (`satisfaction_responses`) e mudança de estágio de ciclo de vida, numa lista única ordenada | Falta a timeline por **contato** (hoje é por empresa) |
-| B4 | Tasks & reminders: "Due dates, assignee, recurring, snooze" | GAPS:81 | PARCIAL | `deal_tasks` tem `due_at`, `remind_at`, `reminded` e `priority`, sem `assignee`, recorrência ou snooze (`20260422202642_*.sql:68-82`). O lembrete roda **só no navegador**, via `useTaskReminders` montado em `DealsView` (`useTaskReminders.ts:29-46`) | Coluna de responsável, recorrência, snooze e um lembrete server-side (cron/notificação) que funcione com a tela fechada |
+| B4 | Tasks & reminders: "Due dates, assignee, recurring, snooze" | GAPS:81 | IMPLEMENTADO no código · migration pendente de aplicação | `20261210200000_tarefas_do_deal_atribuicao_e_recorrencia.sql` acrescenta `assigned_to`, `recurrence` e `snoozed_until`; `20261210201000_lembretes_de_tarefa_servidor.sql` cria `notificar_tarefas_vencidas()` + cron `notificar-tarefas-5min` que grava em `notifications` com `type='task_due'`. UI em `DealTasksPanel.tsx` (responsável, repetição, adiar lembrete) e `NotificationsPanel` (aba Tarefas) | Aplicar as duas migrations em produção; o lembrete client-side (`useTaskReminders`) continua como fallback |
 | B5 | Lifecycle stages: "MQL → SQL → Opportunity → Customer → Churn" | GAPS:82 | IMPLEMENTADO | `companies.lifecycle_stage` + `company_lifecycle_history` + 4 gatilhos de derivação (`20261206180000_ciclo_de_vida_do_lead.sql`), confirmados em produção; badge em `CompanyTableRow.tsx:121`, facetas em `CompanyFilters.tsx` e funil + histórico do lead em `CompaniesView.tsx` / `CompanyDetailModal.tsx` (aba "Ciclo de vida") | Nada pendente — a linha anterior estava desatualizada (a varredura original procurou `rg -il "MQL"` e não achou porque o estágio é derivado pelo banco, não escrito à mão) |
 
 ### GAPS-ENTERPRISE.md (§2.3 Outreach & Engagement)
@@ -151,7 +151,7 @@
 | 7 | SOC 2 | 🟡 | NÃO VERIFICÁVEL | Processo externo |
 | 8 | GDPR/LGPD docs | ✅ | PARCIAL | Faltam DPA, Política de Privacidade, ROPA e DPIA (H8) |
 | 10 | Activities timeline | ✅ | PARCIAL | Só por deal (B3) |
-| 11 | Tasks & reminders | ✅ | PARCIAL | Sem assignee/recorrência; lembrete só client-side (B4) |
+| 11 | Tasks & reminders | ✅ | IMPLEMENTADO no código | Assignee, recorrência e snooze em `deal_tasks`; lembrete server-side por cron (B4) |
 | 16 | LinkedIn touches | ✅ | AUSENTE | `lusha-*`/`StakeholderFinderView` fazem **enriquecimento**; não há toque/outreach no LinkedIn (C8) |
 | 19 | Webhooks de saída | ✅ | PARCIAL | Sem cron versionado do dispatcher (G3) |
 | 20 | Zapier/Make app | ✅ | PARCIAL | Só polling `/events` (G5) |
@@ -181,7 +181,7 @@
 | R2.5 | Editor visual de sequência "com delay/branch" | GAPS:334 | PARCIAL | Só os steps `email` e `wait` (`CampaignFormFields.tsx:183,189`) | Branch condicional (ex.: se abriu/não abriu) |
 | R2.6 | Templates "com variáveis `{{first_name}}`, `{{company}}`" | GAPS:335 | IMPLEMENTADO | `_shared/template-campanha.ts` cobre `{{nome}}`, `{{contato}}`, `{{email}}`, `{{empresa}}`, `{{segmento}}`, `{{cidade}}`, `{{cargo}}` e `{{remetente}}` (#432) | Nada pendente neste item |
 | R3.2 | Tabela `activities` + timeline unificada | GAPS:347 | PARCIAL | Ver B3 | Timeline por empresa/contato |
-| R3.3 | Tabela `tasks` com assignee e recurrence | GAPS:348 | PARCIAL | Ver B4 | Assignee, recorrência |
+| R3.3 | Tabela `tasks` com assignee e recurrence | GAPS:348 | IMPLEMENTADO no código | Ver B4: `deal_tasks.assigned_to` + `deal_tasks.recurrence` | Aplicar a migration em produção |
 | R3.4 | API REST "com OpenAPI spec + rate limiting server-side por API key" | GAPS:349 | PARCIAL | Rate limit OK (`public-api:172`); OpenAPI ausente (G1) | Spec da `public-api` | **OpenAPI fechado 2026-12-07:** a spec 3.1 e servida por `GET /public-api/openapi.json`, gerada do mesmo roteador (ver G5). **OpenAPI fechado 2026-12-07:** servida em `GET /public-api/openapi.json`.
 | R3.5 | Tabela `webhooks` + worker | GAPS:350 | PARCIAL | Ver G3 | Cron do worker |
 | R3.6 | Conectores HubSpot, Salesforce (bi), Slack, Google Calendar | GAPS:351 | PARCIAL | HubSpot, Salesforce e Pipedrive one-way (G6); Slack e Calendar ausentes | Salesforce bidirecional, Slack nativo, Calendar |
