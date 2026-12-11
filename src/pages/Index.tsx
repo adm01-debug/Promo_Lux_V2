@@ -14,6 +14,7 @@ import { KeyboardShortcutsDialog } from "@/components/lux/KeyboardShortcutsDialo
 import { useRealtimeCompanies } from "@/hooks/useRealtimeCompanies";
 import { useRealtimeScrapeJobs } from "@/hooks/useRealtimeScrapeJobs";
 import { OnboardingTour } from "@/components/lux/OnboardingTour";
+import { ChecklistPrimeirosPassos } from "@/components/lux/onboarding/ChecklistPrimeirosPassos";
 import { ViewSkeleton } from "@/components/lux/view-skeleton-map";
 import { Sidebar } from "@/components/lux/layout/Sidebar";
 import { Header } from "@/components/lux/layout/Header";
@@ -129,6 +130,7 @@ const Index = () => {
       <CommandPalette onNavigate={handleNav} recentViews={recentViews} />
       <KeyboardShortcutsDialog />
       <OnboardingTour />
+      <ChecklistPrimeirosPassos onNavigate={handleNav} />
 
       {/* Unsaved changes dialog é gerenciado globalmente no App.tsx */}
 

@@ -141,7 +141,7 @@
 | J6 | Observabilidade "Sentry, Datadog, New Relic front+back" | GAPS:221 | PARCIAL | Só logs estruturados. `rg '"@sentry' package.json` → 0 | APM/erro de front e back |
 | J7 | Backup PITR + DR runbook | GAPS:222 | PARCIAL | O runbook existe (`docs/runbooks/disaster-recovery.md:4`, RPO ≤15 min/RTO ≤30 min). Se o PITR está ativo é config de painel (NÃO VERIFICÁVEL) | Confirmar PITR no plano Supabase e testar o restore |
 | J8 | Sandbox/staging "Ambiente cliente para testes" | GAPS:223 | PARCIAL | Existe o Environment `staging` só para o deploy de edge (`.github/workflows/edge-functions-deploy.yml:49`) | Sandbox por cliente/org |
-| J12 | Onboarding self-serve "+ checklist progressivo + sample data" | GAPS:227 | PARCIAL | `OnboardingTour` em `pages/Index.tsx` + modo demo com dados fake (`contexts/demo-context`, `lib/demoData.ts`) | Checklist progressivo |
+| J12 | Onboarding self-serve + checklist progressivo + sample data | GAPS:227 | IMPLEMENTADO (PR nova) | Tour (`OnboardingTour`) e modo demo seguem como estavam. **Novo:** checklist de primeiros passos (`onboarding/ChecklistPrimeirosPassos.tsx` + `useChecklistPrimeirosPassos`) medido por contagem real na organizacao ativa (empresas, empresas com CNPJ, negocios, campanhas, workflows), com barra de progresso, navegacao para a tela do passo, recolher/dispensar e desaparecimento automatico quando concluido. 5 testes de componente. Dados de exemplo: modo demo (inalterado) | Nada |
 
 ### GAPS-ENTERPRISE.md (§3 Matriz Comparativa — linhas que divergem do ✅ do doc)
 | # | Capacidade | Doc | Real | Evidência / o que falta |
