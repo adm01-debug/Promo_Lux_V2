@@ -1536,7 +1536,7 @@
    "hooks_exportados": [
     "useKeyboardShortcuts"
    ],
-   "linhas": 79,
+   "linhas": 86,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

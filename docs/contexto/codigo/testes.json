@@ -1199,12 +1199,12 @@
   {
    "arquivo": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 72,
    "testa": [
     "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useNavigationHistory.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useLushaCreditUsage.test.ts",

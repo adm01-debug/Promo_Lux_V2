@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3c29297b11` · branch `main` · 2026-12-11 04:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `237b090e64` · branch `main` · 2026-12-11 04:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2757,7 +2757,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2331 testes em 261 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2333 testes em 261 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2845,6 +2845,7 @@ _nenhum item encontrado_
 | `src/components/lux/lusha/types.test.ts` | 9 | types.ts (R34) — contratos · DeptGroup: label + items · LushaContact aceita nullables e recusa campos ausentes · LushaSession: arrays nullable e status nullable … |
 | `src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx` | 9 | PainelComEstado · mostra a falha com nova tentativa e esconde o conteudo · mostra o esqueleto enquanto carrega · mostra o vazio no lugar do conteudo … |
 | `src/components/lux/monitoring/__tests__/cronFreshness.test.ts` | 9 | expectedIntervalSecs · lê a cadência das formas usadas no projeto · devolve null para expressão fora do subconjunto suportado · evaluateCronFreshness … |
+| `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 9 | useKeyboardShortcuts — layout do teclado · Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito · Alt+1 navega no macOS, onde Option+1 chega como e.key  · Alt+9 abre o Mapa de Empresas, como promete o doc de funcionalidades … |
 | `src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts` | 9 | db (withOrg) — bulk DELETE scope guards · injeta organization_id ANTES de filtros adicionais (.in) · soft delete: em companies, DELETE vira UPDATE deleted_at mantendo escopo de org · soft delete cobre TODAS as tabelas da lixeira — nenhuma delas emite DELETE real … |
 | `src/integrations/supabase/__tests__/withOrg.switching.test.ts` | 9 | withOrg — E2E switching de organização ativa · fluxo completo: opera em Org A, troca para Org B, e o filtro de leitura acompanha · bloqueia leitura cross-org: estando em Org A, cliente NÃO consegue forçar SELECT em Org B · bloqueia escrita cross-org após switch: tentar inserir com org antiga é interceptado … |
 | `src/lib/__tests__/deal-stages.test.ts` | 9 | checkStageTransition · permite andar entre etapas abertas, inclusive voltando · permite fechar a partir de etapa aberta · recusa reabrir negocio ganho e explica o motivo … |
@@ -2888,7 +2889,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCnpjEnrichFailures.test.ts` | 7 | useCnpjEnrichFailures · lista apenas o que terminou sem dados, nao o que ainda esta na fila · nao consulta empresas quando a fila nao tem falha · procura o CNPJ com e sem mascara, porque companies.cnpj e texto livre … |
 | `src/hooks/__tests__/useDealsSeed.test.ts` | 7 | useDealStages - auto-preenchimento (etapas 195/196) · cria as etapas padrao uma unica vez mesmo com lista vazia nova a cada render · avisa o usuario e nao repete a tentativa quando a funcao do banco falha · nao semeia quando o funil ja tem etapas … |
 | `src/hooks/__tests__/useEspelhoEntidades.test.ts` | 7 | view espelho registrada em todos os pontos de navegação · está no registry de views · é reconhecida como view válida · mostra o aviso da demonstração em vez de tela vazia … |
-| `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 7 | useKeyboardShortcuts — layout do teclado · Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito · Alt+1 navega no macOS, onde Option+1 chega como e.key  · Alt+9 chega em settings, a última view da lista … |
 | `src/hooks/__tests__/useRecentViews.test.ts` | 7 | useRecentViews · starts with empty recent views · tracks a viewed page · deduplicates on revisit and moves to front … |
 | `src/hooks/__tests__/useStatusPage.test.ts` | 7 | useSaveIncident / divulgacao na pagina publica · nao manda is_public quando o chamador nao decidiu (incidente nasce interno) · manda is_public = true quando o admin decide divulgar · permite tirar da pagina publica (is_public = false) num incidente existente … |
 | `src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts` | 7 | get_public_status() nao devolve incidente de outra organizacao · filtra por is_public no bloco de incidentes · continua escondendo incidente na lixeira · nao expoe a organizacao do incidente no payload publico … |

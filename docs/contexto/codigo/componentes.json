@@ -1691,7 +1691,7 @@
     "KeyboardShortcutsDialog"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 129,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1737,7 +1737,7 @@
     "Sidebar"
    ],
    "export_default": null,
-   "linhas": 385,
+   "linhas": 387,
    "dominio": "components/lux",
    "hooks_locais": [
     "usePermissions"

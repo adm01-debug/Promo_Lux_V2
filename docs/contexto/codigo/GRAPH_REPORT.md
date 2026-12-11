@@ -1,17 +1,17 @@
 # Graph Report - Promo_Lux_V2  (2026-12-11)
 
 ## Corpus Check
-- 1542 files · ~1,118,029 words
+- 1542 files · ~1,118,155 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 22 file(s) not represented in the graph (top: (none) 14, .toml 5, .css 2)
 
 ## Summary
-- 9844 nodes · 21473 edges · 907 communities (513 shown, 394 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 1050 edges (avg confidence: 0.93)
+- 9844 nodes · 21472 edges · 907 communities (513 shown, 394 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 1049 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3c29297b`
+- Built from commit: `237b090e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1051,7 +1051,7 @@ Cohesion: 0.11
 Nodes (23): ALLOWED_ORIGINS, ContatoComOrigem, InputSchema, ApolloError, ApolloSearchContact, ApolloSearchResult, isApolloConfigured(), makeApolloError() (+15 more)
 
 ### Community 75 - "Index.tsx"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (22): FUNCIONALIDADES (§3 Recursos transversais), 3.2 Realtime, 3.3 Atalhos de Teclado (`useKeyboardShortcuts`), 3.5 Navegação e Histórico, 3.6 Acessibilidade (a11y), 3.7 PWA, 3. Recursos Transversais, 6.1 Testes (+14 more)
 
 ### Community 76 - "20260404121540_8d61fd97-fcb0-424b-852c-ddb647e09dc2.sql"

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)",
    "feat(empresas): timeline recupera historico de score, NPS e ciclo de vida (#518)",
    "feat(onboarding): checklist de primeiros passos medido por dados reais (#513)",
    "feat(analytics): cohort analysis na aba de conversao (#511)",
-   "feat(tracking): utm nos links rastreados das campanhas (#502)",
-   "feat(dashboard): mostrar e ocultar widgets com layout por usuario (#507)"
+   "feat(tracking): utm nos links rastreados das campanhas (#502)"
   ]
  },
  "pr_template": null,

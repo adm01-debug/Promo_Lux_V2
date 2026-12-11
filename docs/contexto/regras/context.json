@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3c29297b111aff77b69e57a773691a9c4ce722c1",
+  "sha": "237b090e64c9ad422d49989ae1f31c4a4afd9395",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 04:48 UTC",
+  "generated_at": "2026-12-11 04:58 UTC",
   "files_total": 1597,
   "code_files": 1365,
-  "code_lines": 194763
+  "code_lines": 194787
  },
  "version": "1.3.2",
- "facts_hash": "2966e859dfb8922b",
+ "facts_hash": "34e7a1e5e4bd1d40",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41562,7 +41562,7 @@
   {
    "module": "src/components",
    "files": 362,
-   "lines": 60110,
+   "lines": 60117,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -41819,7 +41819,7 @@
   {
    "module": "src/hooks",
    "files": 138,
-   "lines": 16381,
+   "lines": 16398,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -68373,7 +68373,15 @@
    },
    {
     "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
-    "name": "Alt+9 chega em settings, a última view da lista"
+    "name": "Alt+9 abre o Mapa de Empresas, como promete o doc de funcionalidades"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "Alt+8 continua no Google Maps"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "Alt+, abre as Configurações"
    },
    {
     "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
@@ -105078,7 +105086,7 @@
   },
   "src/components/lux/KeyboardShortcutsDialog.tsx": {
    "path": "src/components/lux/KeyboardShortcutsDialog.tsx",
-   "lines": 128,
+   "lines": 129,
    "exports": [
     "const KeyboardShortcutsDialog"
    ],
@@ -108303,7 +108311,7 @@
   },
   "src/components/lux/layout/Sidebar.tsx": {
    "path": "src/components/lux/layout/Sidebar.tsx",
-   "lines": 385,
+   "lines": 387,
    "exports": [
     "const Sidebar"
    ],
@@ -108375,7 +108383,7 @@
   },
   "src/components/lux/layout/nav-items.ts": {
    "path": "src/components/lux/layout/nav-items.ts",
-   "lines": 116,
+   "lines": 120,
    "exports": [
     "interface NavViewItem",
     "interface NavLinkItem",
@@ -113779,7 +113787,7 @@
   },
   "src/hooks/useKeyboardShortcuts.ts": {
    "path": "src/hooks/useKeyboardShortcuts.ts",
-   "lines": 79,
+   "lines": 86,
    "exports": [
     "function useKeyboardShortcuts"
    ],
@@ -116062,13 +116070,15 @@
   },
   "src/hooks/__tests__/useKeyboardShortcuts.test.ts": {
    "path": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
-   "lines": 62,
+   "lines": 72,
    "is_test": true,
    "tests": [
     "useKeyboardShortcuts — layout do teclado",
     "Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito",
     "Alt+1 navega no macOS, onde Option+1 chega como e.key ",
-    "Alt+9 chega em settings, a última view da lista",
+    "Alt+9 abre o Mapa de Empresas, como promete o doc de funcionalidades",
+    "Alt+8 continua no Google Maps",
+    "Alt+, abre as Configurações",
     "Alt+D navega no macOS, onde Option+D chega como e.key ",
     "Cmd+B no macOS alterna a barra lateral",
     "atalho é ignorado enquanto o usuário digita em um campo"
@@ -133348,10 +133358,24 @@
   }
  },
  "git": {
-  "sha": "3c29297b111aff77b69e57a773691a9c4ce722c1",
+  "sha": "237b090e64c9ad422d49989ae1f31c4a4afd9395",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "237b090",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)",
+    "files": [
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+     "src/components/lux/KeyboardShortcutsDialog.tsx",
+     "src/components/lux/layout/Sidebar.tsx",
+     "src/components/lux/layout/nav-items.ts",
+     "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+     "src/hooks/useKeyboardShortcuts.ts"
+    ]
+   },
    {
     "sha": "3c29297",
     "date": "2026-12-11",
@@ -133669,25 +133693,6 @@
     "files": [
      "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "fb3deac",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)",
-    "files": [
-     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-     "src/components/lux/WorkflowsView.tsx",
-     "src/components/lux/__tests__/WorkflowCard.test.tsx",
-     "src/components/lux/__tests__/WorkflowsView.test.tsx",
-     "src/components/lux/workflows/WorkflowCard.tsx",
-     "src/lib/api/workflows.ts",
-     "src/lib/workflows/agenda.ts",
-     "src/test/setup.ts",
-     "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
-     "supabase/functions/workflow-engine/agenda.ts",
-     "supabase/functions/workflow-engine/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -133697,7 +133702,7 @@
    ],
    [
     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    8
+    7
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",
@@ -133732,6 +133737,30 @@
     2
    ],
    [
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    1
+   ],
+   [
+    "src/components/lux/KeyboardShortcutsDialog.tsx",
+    1
+   ],
+   [
+    "src/components/lux/layout/Sidebar.tsx",
+    1
+   ],
+   [
+    "src/components/lux/layout/nav-items.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useKeyboardShortcuts.ts",
+    1
+   ],
+   [
     "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
     1
    ],
@@ -133745,30 +133774,6 @@
    ],
    [
     "src/pages/Index.tsx",
-    1
-   ],
-   [
-    "src/components/lux/analytics/CohortCard.tsx",
-    1
-   ],
-   [
-    "src/components/lux/analytics/useCohort.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/cohort.test.ts",
-    1
-   ],
-   [
-    "src/lib/cohort.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/tracking-links.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/tracking-links.ts",
     1
    ]
   ]

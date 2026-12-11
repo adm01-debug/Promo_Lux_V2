@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3c29297b111aff77b69e57a773691a9c4ce722c1",
+  "commit": "237b090e64c9ad422d49989ae1f31c4a4afd9395",
   "branch": "main",
-  "data_commit": "2026-12-11T01:48:08-03:00",
+  "data_commit": "2026-12-11T01:55:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "237b090",
+    "data": "2026-12-11",
+    "assunto": "fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)"
+   },
    {
     "sha": "3c29297",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "3733678",
     "data": "2026-12-09",
     "assunto": "fix: rotaciona o retroativo de e-mail do site para nao travar nas mesmas empresas (#490)"
-   },
-   {
-    "sha": "e76b69c",
-    "data": "2026-12-09",
-    "assunto": "feat(workflow): recupera o e-mail da empresa pelo site no fallback Places (#489)"
    }
   ],
-  "arquivos_mudados_7d": 442,
+  "arquivos_mudados_7d": 444,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 668
+    "mudancas": 671
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/lib/__tests__",
@@ -282,10 +282,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/ESTADO_ATUAL.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 9
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/lux/SettingsView.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/lux/StakeholderFinderView.tsx",
     "mudancas": 9
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1574,
   "arquivos_codigo": 950,
-  "linhas_codigo": 159414,
+  "linhas_codigo": 159438,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 362,
-   "linhas": 60110
+   "linhas": 60117
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 138,
-   "linhas": 16381
+   "linhas": 16398
   },
   "src/integrations": {
    "arquivos": 19,
