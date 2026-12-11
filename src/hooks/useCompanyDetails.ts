@@ -1,5 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
+import { montarTimeline, type CompanyTimelineEntry } from "@/lib/companyTimeline";
+
+export type { CompanyTimelineEntry };
 
 export interface CompanyStakeholder {
   id: string;
@@ -19,23 +22,12 @@ export interface CompanySignal {
   created_at: string;
 }
 
-export interface CompanyTimelineEntry {
-  id: string;
-  action: string;
-  type: string;
-  date: string;
-  detail: string;
-}
-
 export interface CompanyDetails {
   contacts: CompanyStakeholder[];
   signals: CompanySignal[];
   timeline: CompanyTimelineEntry[];
   technologies: string[];
 }
-
-const fmtDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
 
 /**
  * Busca dados reais da empresa (contatos, sinais, timeline e tech stack)
@@ -48,7 +40,7 @@ export function useCompanyDetails(companyId: string | null | undefined, enabled:
     queryKey: ["company-details", companyId, orgId],
     enabled: !!companyId && !!orgId && enabled,
     queryFn: async () => {
-      const [contactsRes, signalsRes, companyRes] = await Promise.all([
+      const [contactsRes, signalsRes, companyRes, dealsRes, recipientsRes] = await Promise.all([
         db
           .from("stakeholders")
           .select("id, full_name, role, email, linkedin_url, confidence_score")
@@ -64,6 +56,18 @@ export function useCompanyDetails(companyId: string | null | undefined, enabled:
           .select("raw_data, created_at, enriched")
           .eq("id", companyId!)
           .maybeSingle(),
+        db
+          .from("deals")
+          .select("id, title, created_at")
+          .eq("company_id", companyId!)
+          .is("deleted_at", null)
+          .order("created_at", { ascending: false })
+          .limit(40),
+        db
+          .from("campaign_recipients")
+          .select("id")
+          .eq("company_id", companyId!)
+          .limit(200),
       ]);
 
       if (contactsRes.error) throw contactsRes.error;
@@ -72,39 +76,37 @@ export function useCompanyDetails(companyId: string | null | undefined, enabled:
       const contacts = (contactsRes.data ?? []) as CompanyStakeholder[];
       const signals = (signalsRes.data ?? []) as CompanySignal[];
 
-      // Timeline derivada de eventos reais: criação, enriquecimento e sinais.
-      const timeline: CompanyTimelineEntry[] = [];
+      const deals = (dealsRes.data ?? []) as { id: string; title: string | null; created_at: string }[];
+      const dealIds = deals.map((d) => d.id);
+      const recipientIds = ((recipientsRes.data ?? []) as { id: string }[]).map((r) => r.id);
+
+      // Negócios, tarefas e eventos de campanha são complementares: se uma
+      // dessas consultas falhar (RLS, tabela vazia), a timeline ainda aparece
+      // com o que existe — por isso aqui não se lança erro.
+      const [activitiesRes, tasksRes, eventsRes] = await Promise.all([
+        dealIds.length
+          ? db.from("deal_activities").select("id, title, content, type, created_at").in("deal_id", dealIds).order("created_at", { ascending: false }).limit(40)
+          : Promise.resolve({ data: [] as { id: string; title: string | null; content: string | null; type: string | null; created_at: string }[] }),
+        dealIds.length
+          ? db.from("deal_tasks").select("id, title, description, due_at, completed, created_at").in("deal_id", dealIds).order("created_at", { ascending: false }).limit(40)
+          : Promise.resolve({ data: [] as { id: string; title: string; description: string | null; due_at: string | null; completed: boolean; created_at: string }[] }),
+        recipientIds.length
+          ? db.from("campaign_events").select("id, event_type, occurred_at, url").in("recipient_id", recipientIds).order("occurred_at", { ascending: false }).limit(60)
+          : Promise.resolve({ data: [] as { id: string; event_type: string; occurred_at: string; url: string | null }[] }),
+      ]);
+
+      const timeline = montarTimeline({
+        sinais: signals,
+        negocios: deals,
+        atividades: (activitiesRes.data ?? []) as { id: string; title: string | null; content: string | null; type: string | null; created_at: string }[],
+        tarefas: (tasksRes.data ?? []) as { id: string; title: string; description: string | null; due_at: string | null; completed: boolean; created_at: string }[],
+        eventos: (eventsRes.data ?? []) as { id: string; event_type: string; occurred_at: string; url: string | null }[],
+        criadaEm: (companyRes.data?.created_at as string | null) ?? null,
+        enriquecida: !!companyRes.data?.enriched,
+        contatos: contacts.length,
+      });
+
       const rawData = (companyRes.data?.raw_data ?? {}) as Record<string, unknown>;
-
-      for (const s of signals) {
-        timeline.push({
-          id: `signal-${s.id}`,
-          action: s.signal,
-          type: "signal",
-          date: fmtDate(s.created_at),
-          detail: s.details ?? s.type,
-        });
-      }
-
-      if (companyRes.data?.enriched) {
-        timeline.push({
-          id: "enrichment",
-          action: "Empresa enriquecida",
-          type: "enrichment",
-          date: contacts.length ? "—" : "—",
-          detail: `${contacts.length} contato(s) encontrado(s)`,
-        });
-      }
-
-      if (companyRes.data?.created_at) {
-        timeline.push({
-          id: "created",
-          action: "Empresa adicionada",
-          type: "discovery",
-          date: fmtDate(companyRes.data.created_at),
-          detail: "Registro criado no LUX IA",
-        });
-      }
 
       // Tech stack via raw_data.technologies quando disponível.
       const rawTech = rawData["technologies"];
