@@ -333,6 +333,7 @@
    "src/components/ui/button.tsx"
   ],
   "src/components/lux/DealsView.tsx": [
+   "src/components/lux/deals/AcoesDoDiaPanel.tsx",
    "src/components/lux/deals/AddDealDialog.tsx",
    "src/components/lux/deals/DealCard.tsx",
    "src/components/lux/deals/DealColumn.tsx",
@@ -970,6 +971,10 @@
   ],
   "src/components/lux/dashboard/PerformanceChart.tsx": [
    "src/hooks/useThemeColors.ts"
+  ],
+  "src/components/lux/deals/AcoesDoDiaPanel.tsx": [
+   "src/components/lux/settings/NextBestActionPanel.tsx",
+   "src/hooks/useNextBestActions.ts"
   ],
   "src/components/lux/deals/AddDealDialog.tsx": [
    "src/components/ui/button.tsx",

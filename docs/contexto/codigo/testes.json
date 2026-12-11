@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 273,
+ "total": 274,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 249
+  "unit": 250
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 214
+   "arquivos": 215
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -719,6 +719,15 @@
     "src/components/lux/company-detail/timeline.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "src/components/lux/deals/AcoesDoDiaPanel.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts",
@@ -2581,6 +2590,7 @@
   "src/components/lux/company-detail/strength.ts": 1,
   "src/components/lux/company-detail/timeline.tsx": 1,
   "src/components/lux/company-filters-utils.ts": 3,
+  "src/components/lux/deals/AcoesDoDiaPanel.tsx": 1,
   "src/components/lux/deals/LostReasonsDialog.tsx": 1,
   "src/components/lux/layout/Header.tsx": 1,
   "src/components/lux/layout/Sidebar.tsx": 2,

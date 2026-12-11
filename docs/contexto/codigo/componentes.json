@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 269,
+ "total": 270,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -1005,6 +1005,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/deals/AcoesDoDiaPanel.tsx",
+   "exports": [
+    "AcoesDoDiaPanel"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useNextBestActions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/deals/AddDealDialog.tsx",
    "exports": [
     "AddDealDialog"
@@ -1145,7 +1161,7 @@
     "DealsView"
    ],
    "export_default": null,
-   "linhas": 213,
+   "linhas": 217,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDealPredictions",
@@ -3342,7 +3358,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {

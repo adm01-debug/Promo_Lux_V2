@@ -507,7 +507,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 316
+   "arquivos_puxados": 317
   },
   {
    "protegida": true,
@@ -2211,7 +2211,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 277
+   "arquivos_puxados": 278
   },
   {
    "id": "deals",
@@ -2231,6 +2231,7 @@
     "useDealStages",
     "useDealTasks",
     "useDeals",
+    "useDismissNextBestAction",
     "useDroppable",
     "useEffect",
     "useLeadScores",
@@ -2240,11 +2241,13 @@
     "useMemo",
     "useMutation",
     "useMyOrganizations",
+    "useNextBestActions",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
     "useQuery",
     "useQueryClient",
+    "useRefreshNextBestActions",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
@@ -2267,14 +2270,17 @@
     "useDealStages",
     "useDealTasks",
     "useDeals",
+    "useDismissNextBestAction",
     "useLeadScores",
     "useLostReasonSeed",
     "useLostReasonStats",
     "useLostReasons",
     "useMyOrganizations",
+    "useNextBestActions",
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
+    "useRefreshNextBestActions",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
@@ -2299,9 +2305,12 @@
    "rpcs": [
     "create_default_deal_stages",
     "default_role_permissions",
+    "dismiss_next_best_action",
+    "list_next_best_actions",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
+    "refresh_next_best_actions",
     "refresh_org_scores"
    ],
    "edges": [
@@ -2314,7 +2323,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 43
   },
   {
    "id": "espelho",

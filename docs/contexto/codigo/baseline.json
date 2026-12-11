@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e363deb8801601e28af190dbe057555db55c3068",
+  "commit": "a7c59b411fb370b24fa601221c5827c722b988ed",
   "branch": "main",
-  "data_commit": "2026-12-10T23:47:23-03:00",
+  "data_commit": "2026-12-11T00:38:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a7c59b4",
+    "data": "2026-12-11",
+    "assunto": "feat(negocios): fila de proximas melhores acoes dentro do pipeline (#514)"
+   },
+   {
+    "sha": "83f3503",
+    "data": "2026-12-11",
+    "assunto": "feat(seguranca): politica de divulgacao de vulnerabilidades e security.txt (#512)"
+   },
+   {
+    "sha": "b1dd4f1",
+    "data": "2026-12-11",
+    "assunto": "docs: reauditoria dos gaps E2, E9, C10, B3, G3 e Q6 contra producao (#516)"
+   },
    {
     "sha": "e363deb",
     "data": "2026-12-10",
@@ -116,28 +131,13 @@
     "sha": "551bc14",
     "data": "2026-12-08",
     "assunto": "chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)"
-   },
-   {
-    "sha": "6444176",
-    "data": "2026-12-08",
-    "assunto": "chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)"
-   },
-   {
-    "sha": "a5a416f",
-    "data": "2026-12-08",
-    "assunto": "chore(lint): sobe ESLint 10 e react-hooks 7 com saneamento do codigo existente (#478)"
-   },
-   {
-    "sha": "a3eeca8",
-    "data": "2026-12-08",
-    "assunto": "chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)"
    }
   ],
-  "arquivos_mudados_7d": 418,
+  "arquivos_mudados_7d": 423,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 654
+    "mudancas": 656
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/public-api",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "pasta": "package-lock.json",
@@ -227,11 +227,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "supabase/functions/public-api/index.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
@@ -242,11 +238,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "arquivo": "supabase/functions/public-api/index.ts",
+    "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 11
    },
    {
@@ -310,24 +310,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1555,
-  "arquivos_codigo": 932,
-  "linhas_codigo": 157803,
+  "arquivos_total": 1558,
+  "arquivos_codigo": 934,
+  "linhas_codigo": 157907,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 23,
-  "componentes": 269,
+  "componentes": 270,
   "hooks": 105,
   "edge_functions": 71,
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 273,
+  "testes": 274,
   "workflows": 12,
   "scripts": 76,
-  "docs_md": 108
+  "docs_md": 109
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 350,
-   "linhas": 59236
+   "arquivos": 352,
+   "linhas": 59340
   },
   "src/contexts": {
    "arquivos": 10,

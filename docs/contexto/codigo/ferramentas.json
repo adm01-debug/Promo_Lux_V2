@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (898)",
+   "TypeScript (900)",
    "SQL (411)",
-   "Markdown (108)",
+   "Markdown (109)",
    "JSON (40)",
    "JavaScript (28)",
    "Shell (24)",
@@ -574,6 +574,11 @@
    "arquivo": "README.md",
    "titulo": "LUX IA — Sistema de Prospecção B2B Inteligente",
    "linhas": 282
+  },
+  {
+   "arquivo": "SECURITY.md",
+   "titulo": "Politica de Seguranca",
+   "linhas": 72
   },
   {
    "arquivo": "docs/AUDITORIA-FUNCIONALIDADES.md",

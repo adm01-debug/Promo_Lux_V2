@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e363deb880` · branch `main` · 2026-12-11 03:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a7c59b411f` · branch `main` · 2026-12-11 03:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2751,7 +2751,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2288 testes em 255 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2293 testes em 256 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2929,6 +2929,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
 | `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
 | `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
+| `src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx` | 5 | AcoesDoDiaPanel · mostra a contagem de sugestoes fechado · usa singular para uma sugestao · abre o painel ao clicar … |
 | `src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts` | 5 | resumirMotivo · mantem motivo curto intacto · corta motivo longo e sinaliza com reticencias · nao vaza quebras de linha nem espacos repetidos … |
 | `src/hooks/__tests__/orgCacheKeys.test.ts` | 5 | chave de cache escopada por organizacao · $nome troca de chave ao trocar de organizacao · relatorios agendados · a lista troca de chave ao trocar de organizacao … |
 | `src/hooks/__tests__/useDlqReplay.test.ts` | 5 | useDlqReplay · invoca instagram-dlq-replay com o payload correto e retorna o result · invoca web-dlq-replay quando motor é  · extrai a mensagem de FunctionsHttpError via context.text() … |
@@ -3124,6 +3125,7 @@ _nenhum item encontrado_
 | só no navegador, a página 2 passa a filtrar apenas o que veio na página 2. | `src/components/lux/companies/companyListFilters.ts` |
 | * Limite conhecido: o filtro de cidade compara o trecho antes da primeira | `src/components/lux/companies/companyListFilters.ts` |
 | Item 52 (reverificacao 2026-12-05): somente favoritos. `starred` nulo | `src/components/lux/companies/companyListFilters.ts` |
+| * Fila de proximas melhores acoes dentro do Pipeline. O painel existia apenas | `src/components/lux/deals/AcoesDoDiaPanel.tsx` |
 | * Captura do motivo quando o negocio vai para uma etapa de perda (etapa 107). | `src/components/lux/deals/LostReasonPromptDialog.tsx` |
 | * Chamado quando o usuario desiste: o negocio nao se move. */ | `src/components/lux/deals/LostReasonPromptDialog.tsx` |
 | Dispara validação automática para feedback rápido por perfil | `src/components/lux/integrations/OAuthSandboxPanel.tsx` |
@@ -3386,5 +3388,4 @@ _nenhum item encontrado_
 | create e o save local nao gera segundo negocio no proximo ciclo. | `supabase/functions/hubspot-sync/index.ts` |
 | 404 = negocio apagado la. Recria abaixo e troca o id. | `supabase/functions/hubspot-sync/index.ts` |
 | * Liga o negocio a empresa no HubSpot. Falha aqui nao invalida o negocio. */ | `supabase/functions/hubspot-sync/index.ts` |
-| Negocio local -> id da empresa no HubSpot, para ligar os dois la. | `supabase/functions/hubspot-sync/index.ts` |
-| … +96 linhas — lista completa em `context.json` | |
+| … +97 linhas — lista completa em `context.json` | |
