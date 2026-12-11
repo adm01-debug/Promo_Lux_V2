@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 273,
+ "total": 274,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -2865,6 +2865,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
+   "exports": [
+    "ChecklistPrimeirosPassos"
+   ],
+   "export_default": null,
+   "linhas": 125,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useChecklistPrimeirosPassos"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/onboarding/ConfettiEffect.tsx",
    "exports": [
     "ConfettiEffect"
@@ -3894,7 +3910,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 151,
+   "usado_por": 152,
    "orfao": false
   },
   {
@@ -4443,7 +4459,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 296,
+   "linhas": 298,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",

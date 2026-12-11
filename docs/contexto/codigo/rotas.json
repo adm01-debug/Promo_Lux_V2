@@ -42,6 +42,7 @@
     "useCallback",
     "useCan",
     "useChangelog",
+    "useChecklistPrimeirosPassos",
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
     "useCohort",
@@ -196,6 +197,7 @@
     "useBottomNavSwipe",
     "useCan",
     "useChangelog",
+    "useChecklistPrimeirosPassos",
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
     "useCohort",
@@ -512,7 +514,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 326
+   "arquivos_puxados": 328
   },
   {
    "protegida": true,

@@ -1809,6 +1809,11 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useWebScrape.ts"
   ],
+  "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx": [
+   "src/components/ui/button.tsx",
+   "src/hooks/useChecklistPrimeirosPassos.ts",
+   "src/hooks/useNavigationHistory.ts"
+  ],
   "src/components/lux/onboarding/ConfettiEffect.tsx": [
    "src/hooks/useSyncedState.ts"
   ],
@@ -2213,6 +2218,13 @@
    "src/contexts/auth-context.ts",
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useChecklistPrimeirosPassos.ts": [
+   "src/contexts/active-org-context.ts",
+   "src/contexts/demo-context.ts",
+   "src/hooks/useNavigationHistory.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/demoData.ts"
   ],
   "src/hooks/useCircuitBreakerAlerts.ts": [
    "src/integrations/supabase/client.ts"
@@ -2703,6 +2715,7 @@
    "src/components/lux/layout/Header.tsx",
    "src/components/lux/layout/MobileBottomNav.tsx",
    "src/components/lux/layout/Sidebar.tsx",
+   "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
    "src/components/lux/view-skeleton-map.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",

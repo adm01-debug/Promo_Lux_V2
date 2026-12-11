@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a6c5da6697` · branch `main` · 2026-12-11 04:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8cde0a0d0e` · branch `main` · 2026-12-11 04:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2032,6 +2032,7 @@ _nenhum item encontrado_
 | `MINUTE` | `60` | `src/components/lux/monitoring/cronFreshness.ts` |
 | `HOUR` | `60` | `src/components/lux/monitoring/cronFreshness.ts` |
 | `DAY` | `24` | `src/components/lux/monitoring/cronFreshness.ts` |
+| `CHAVE_DISPENSA` | `"lux-checklist-primeiros-passos-dispensado"` | `src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx` |
 | `PAGE_SIZE` | `50` | `src/components/lux/organizations/MembershipAuditLog.tsx` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
@@ -2753,7 +2754,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2318 testes em 260 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2324 testes em 261 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2910,6 +2911,7 @@ _nenhum item encontrado_
 | `src/components/lux/layout/__tests__/Header.test.tsx` | 6 | Header · renders user initial when no avatar · renders avatar component when url provided · calls onOpenMobileSidebar on menu click … |
 | `src/components/lux/monitoring/__tests__/MonitoringView.test.tsx` | 6 | MonitoringView com fontes reais · sem nenhuma fonte: selo fica em  · fila morta em nível crítico derruba o selo · saturação de conexões do banco derruba o selo mesmo com demais fontes saudáveis … |
 | `src/components/lux/monitoring/__tests__/slaHistoryChartData.test.ts` | 6 | buildSlaChartData · retorna vazio para entrada vazia · ordena cronologicamente mesmo com entrada fora de ordem · aplica carry-forward: fila não alterada mantém o último valor … |
+| `src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx` | 6 | ChecklistPrimeirosPassos · mostra o progresso e os passos pendentes · leva para a tela do passo ao clicar · some quando todos os passos estão concluídos … |
 | `src/hooks/useOracleV2.pull.test.ts` | 6 | formatPullResumo · avisa quando nenhum contato foi enviado ao CRM ainda · prioriza o erro sobre a contagem de mudancas · avisa que card sumido nao foi apagado … |
 | `src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts` | 6 | usePermissions - papel desconhecido nao e administrador · enquanto as organizacoes carregam, nao se declara admin · se a busca falhou, nao se declara admin · resolve para admin quando o escopo pessoal e confirmado … |
 | `src/hooks/__tests__/useScheduledReports.test.ts` | 6 | useScheduledReports.sendNow · dispara a edge function com o report_id e avisa o envio · nao anuncia envio quando o periodo ja foi enviado (skipped) · mostra a falha devolvida pela funcao em vez de sucesso … |

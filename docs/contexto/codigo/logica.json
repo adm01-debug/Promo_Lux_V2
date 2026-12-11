@@ -304,7 +304,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 53,
+   "usado_por": 54,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -366,7 +366,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -420,7 +420,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 130,
+   "usado_por": 131,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -840,7 +840,7 @@
     "CFO",
     "CTO"
    ],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/lux",
     "hooks"

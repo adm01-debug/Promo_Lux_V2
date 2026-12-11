@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a6c5da6697a5e8d84e99ebb17d27aa02cbe783e9",
+  "commit": "8cde0a0d0e97bc44dad56327cf9bbdf7e31563b7",
   "branch": "main",
-  "data_commit": "2026-12-11T01:39:11-03:00",
+  "data_commit": "2026-12-11T01:44:03-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "8cde0a0",
+    "data": "2026-12-11",
+    "assunto": "feat(onboarding): checklist de primeiros passos medido por dados reais (#513)"
+   },
    {
     "sha": "a6c5da6",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "6a3f723",
     "data": "2026-12-09",
     "assunto": "docs(reverificacao): prova de producao do item 22 com o fallback Places (#488)"
-   },
-   {
-    "sha": "2f78b96",
-    "data": "2026-12-09",
-    "assunto": "fix(workflows): busca cai na Places API quando o scraper externo esta fora do ar (#486)"
    }
   ],
-  "arquivos_mudados_7d": 439,
+  "arquivos_mudados_7d": 442,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 666
+    "mudancas": 668
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1571,
-  "arquivos_codigo": 947,
-  "linhas_codigo": 158918,
+  "arquivos_total": 1574,
+  "arquivos_codigo": 950,
+  "linhas_codigo": 159257,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 23,
-  "componentes": 273,
-  "hooks": 107,
+  "componentes": 274,
+  "hooks": 108,
   "edge_functions": 71,
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 278,
+  "testes": 279,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -563,16 +563,16 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 360,
-   "linhas": 59893
+   "arquivos": 362,
+   "linhas": 60110
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 683
   },
   "src/hooks": {
-   "arquivos": 137,
-   "linhas": 16225
+   "arquivos": 138,
+   "linhas": 16345
   },
   "src/integrations": {
    "arquivos": 19,
@@ -588,7 +588,7 @@
   },
   "src/pages": {
    "arquivos": 13,
-   "linhas": 2530
+   "linhas": 2532
   },
   "src/test": {
    "arquivos": 4,

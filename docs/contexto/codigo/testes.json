@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 278,
+ "total": 279,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 254
+  "unit": 255
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 219
+   "arquivos": 220
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -969,6 +969,16 @@
     "src/components/lux/monitoring/slaRiskAnalysis.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
+    "src/hooks/useChecklistPrimeirosPassos.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/lux/SafeHTML.test.tsx",
@@ -2661,6 +2671,7 @@
   "src/components/lux/monitoring/cronFreshness.ts": 1,
   "src/components/lux/monitoring/slaHistoryChartData.ts": 1,
   "src/components/lux/monitoring/slaRiskAnalysis.ts": 1,
+  "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx": 1,
   "src/components/lux/settings/AuditLogExportPanel.tsx": 1,
   "src/components/lux/settings/RLSDiscoveryView.tsx": 1,
   "src/components/lux/stakeholders/StakeholderCard.tsx": 1,
@@ -2682,6 +2693,7 @@
   "src/hooks/useApiLatency.ts": 1,
   "src/hooks/useAuditTrail.ts": 4,
   "src/hooks/useAutomationsMonitor.ts": 2,
+  "src/hooks/useChecklistPrimeirosPassos.ts": 1,
   "src/hooks/useCnpjEnrichFailures.ts": 2,
   "src/hooks/useConfirm.tsx": 5,
   "src/hooks/useDashboardData.ts": 3,

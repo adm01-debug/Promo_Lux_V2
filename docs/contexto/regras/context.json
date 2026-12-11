@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a6c5da6697a5e8d84e99ebb17d27aa02cbe783e9",
+  "sha": "8cde0a0d0e97bc44dad56327cf9bbdf7e31563b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 04:42 UTC",
-  "files_total": 1594,
-  "code_files": 1362,
-  "code_lines": 194267
+  "generated_at": "2026-12-11 04:45 UTC",
+  "files_total": 1597,
+  "code_files": 1365,
+  "code_lines": 194606
  },
  "version": "1.3.2",
- "facts_hash": "a0c7ff2185792823",
+ "facts_hash": "734a7f9e75e0c673",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 572,
+   ".ts": 573,
    ".sql": 411,
-   ".tsx": 341,
+   ".tsx": 343,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -37885,7 +37885,7 @@
      "lixeira_restaurar",
      "sistema_saude_atual"
     ],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "",
@@ -40436,7 +40436,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 360,
+  "components_count": 362,
   "hooks": [
    {
     "name": "useContacts",
@@ -40541,6 +40541,10 @@
    {
     "name": "useChangelog",
     "file": "src/hooks/useChangelog.ts"
+   },
+   {
+    "name": "useChecklistPrimeirosPassos",
+    "file": "src/hooks/useChecklistPrimeirosPassos.ts"
    },
    {
     "name": "useCircuitBreakerAlertSettings",
@@ -41557,8 +41561,8 @@
   },
   {
    "module": "src/components",
-   "files": 360,
-   "lines": 59893,
+   "files": 362,
+   "lines": 60110,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -41814,8 +41818,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 137,
-   "lines": 16225,
+   "files": 138,
+   "lines": 16345,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -41912,6 +41916,7 @@
     "useAutomationsMonitor.ts: CompanyAutomationRow, QueueRow, EventRow, DeadLetterRow, AutomationStage, StageStatus",
     "useBottomNavSwipe.ts: useBottomNavSwipe",
     "useChangelog.ts: ChangelogEntry, CATEGORY_LABEL, markChangelogSeen, useChangelog",
+    "useChecklistPrimeirosPassos.ts: PassoDoChecklist, useChecklistPrimeirosPassos",
     "useCircuitBreakerAlerts.ts: CircuitBreakerAlertSettings, CB_ALERT_DEFAULTS, useCircuitBreakerAlertSettings, useSaveCircuitBreakerAlertSettings, CircuitBreakerAlertHistoryItem, useCircuitBreakerAlertHistory",
     "useCircuitBreakers.ts: CircuitBreakerState, CircuitBreaker, useCircuitBreakers, useResetCircuitBreaker",
     "useCnpjAutoEnrichSetting.ts: useCnpjAutoEnrichSetting",
@@ -41934,8 +41939,7 @@
     "useDsar.ts: DsarRequestType, DsarStatus, DsarRequest, DsarSlaAlert, useDsar",
     "useEmailAccountAuditLog.ts: EmailAccountAuditAction, EmailAccountAuditEntry, EmailAccountAuditPage, useEmailAccountAuditLog",
     "useEmailSuppressions.ts: SuppressionReason, EmailSuppression, SUPPRESSION_REASON_LABELS, useEmailSuppressions",
-    "useEmailSyncLog.ts: EmailSyncStatus, EmailSyncLogEntry, useEmailSyncLog",
-    "useEmailTemplates.ts: EmailTemplate, EmailTemplateInput, EmailTemplateStat, TEMPLATE_CATEGORIES, TEMPLATE_VARIABLES, useEmailTemplates"
+    "useEmailSyncLog.ts: EmailSyncStatus, EmailSyncLogEntry, useEmailSyncLog"
    ],
    "docs": [
     "oracleV2Helpers.ts: Helpers puros de UI/formatação do Oracle v2. Extraídos para permitir testes unitários sem montar contexto de React/Query.",
@@ -41979,6 +41983,7 @@
     "src/hooks/useAutomationsMonitor.ts",
     "src/hooks/useBottomNavSwipe.ts",
     "src/hooks/useChangelog.ts",
+    "src/hooks/useChecklistPrimeirosPassos.ts",
     "src/hooks/useCircuitBreakerAlerts.ts",
     "src/hooks/useCircuitBreakers.ts",
     "src/hooks/useCnpjAutoEnrichSetting.ts",
@@ -42041,8 +42046,7 @@
     "src/hooks/useRealtimeJobDetails.ts",
     "src/hooks/useRealtimeScrapeJobs.ts",
     "src/hooks/useReaperAlertSettings.ts",
-    "src/hooks/useReaperAlerts.ts",
-    "src/hooks/useReaperHistory.ts"
+    "src/hooks/useReaperAlerts.ts"
    ]
   },
   {
@@ -42271,7 +42275,7 @@
   {
    "module": "src/pages",
    "files": 13,
-   "lines": 2530,
+   "lines": 2532,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -46495,6 +46499,10 @@
    {
     "file": "src/components/lux/monitoring/AutomationStatusPanel.tsx",
     "count": 2
+   },
+   {
+    "file": "src/hooks/useChecklistPrimeirosPassos.ts",
+    "count": 1
    },
    {
     "file": "src/hooks/__tests__/contagemTotalListas.test.ts",
@@ -57625,6 +57633,11 @@
     "value": "24"
    },
    {
+    "file": "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
+    "name": "CHAVE_DISPENSA",
+    "value": "\"lux-checklist-primeiros-passos-dispensado\""
+   },
+   {
     "file": "src/components/lux/organizations/MembershipAuditLog.tsx",
     "name": "PAGE_SIZE",
     "value": "50"
@@ -67800,6 +67813,30 @@
    {
     "file": "src/components/lux/monitoring/__tests__/slaRiskAnalysis.test.ts",
     "name": "retorna vazio sem dados de p95"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+    "name": "ChecklistPrimeirosPassos"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+    "name": "mostra o progresso e os passos pendentes"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+    "name": "leva para a tela do passo ao clicar"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+    "name": "some quando todos os passos estão concluídos"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+    "name": "dispensa e não volta a aparecer nesta máquina"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+    "name": "não renderiza enquanto carrega ou em erro"
    },
    {
     "file": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
@@ -101347,6 +101384,13 @@
    },
    {
     "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/hooks/useChecklistPrimeirosPassos.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
     "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/hooks/__tests__/contagemTotalListas.test.ts"
@@ -110432,6 +110476,19 @@
     "retorna vazio sem dados de p95"
    ]
   },
+  "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx": {
+   "path": "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
+   "lines": 125,
+   "exports": [
+    "const ChecklistPrimeirosPassos"
+   ],
+   "params": [
+    {
+     "name": "CHAVE_DISPENSA",
+     "value": "\"lux-checklist-primeiros-passos-dispensado\""
+    }
+   ]
+  },
   "src/components/lux/onboarding/ConfettiEffect.tsx": {
    "path": "src/components/lux/onboarding/ConfettiEffect.tsx",
    "lines": 87,
@@ -110480,6 +110537,25 @@
    "exports": [
     "interface TooltipPosition",
     "function getTooltipPosition"
+   ]
+  },
+  "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx": {
+   "path": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "\"lux-checklist-primeiros-passos-dispensado\""
+    }
+   ],
+   "tests": [
+    "ChecklistPrimeirosPassos",
+    "mostra o progresso e os passos pendentes",
+    "leva para a tela do passo ao clicar",
+    "some quando todos os passos estão concluídos",
+    "dispensa e não volta a aparecer nesta máquina",
+    "não renderiza enquanto carrega ou em erro"
    ]
   },
   "src/components/lux/organizations/ActivityHistory.tsx": {
@@ -111999,6 +112075,18 @@
    ],
    "pagination": [
     "20"
+   ]
+  },
+  "src/hooks/useChecklistPrimeirosPassos.ts": {
+   "path": "src/hooks/useChecklistPrimeirosPassos.ts",
+   "lines": 120,
+   "exports": [
+    "interface PassoDoChecklist",
+    "function useChecklistPrimeirosPassos"
+   ],
+   "dyn_from": 1,
+   "hooks": [
+    "useChecklistPrimeirosPassos"
    ]
   },
   "src/hooks/useCircuitBreakerAlerts.ts": {
@@ -119607,7 +119695,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 296,
+   "lines": 298,
    "exports": [
     "default Index"
    ],
@@ -133106,10 +133194,23 @@
   }
  },
  "git": {
-  "sha": "a6c5da6697a5e8d84e99ebb17d27aa02cbe783e9",
+  "sha": "8cde0a0d0e97bc44dad56327cf9bbdf7e31563b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "8cde0a0",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(onboarding): checklist de primeiros passos medido por dados reais (#513)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
+     "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+     "src/hooks/useChecklistPrimeirosPassos.ts",
+     "src/pages/Index.tsx"
+    ]
+   },
    {
     "sha": "a6c5da6",
     "date": "2026-12-11",
@@ -133431,73 +133532,12 @@
      "docs/agentes/lovable-deploy.md",
      "docs/agentes/volta-atras.md"
     ]
-   },
-   {
-    "sha": "551bc14",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)",
-    "files": [
-     "eslint.config.js",
-     "scripts/ci/eslint-baseline.json",
-     "src/components/lux/AddCompanyDialog.tsx",
-     "src/components/lux/AutoTopProgressBar.tsx",
-     "src/components/lux/CommandPalette.tsx",
-     "src/components/lux/CompaniesMapView.tsx",
-     "src/components/lux/CompaniesView.tsx",
-     "src/components/lux/CompanyDetailModal.tsx",
-     "src/components/lux/EditCompanyDialog.tsx",
-     "src/components/lux/FieldError.tsx",
-     "src/components/lux/ICPConfigView.tsx",
-     "src/components/lux/IntentSignalsView.tsx",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/LuxImage.tsx",
-     "src/components/lux/OrgViolationsView.tsx",
-     "src/components/lux/OrganizationsView.tsx",
-     "src/components/lux/ProxyFormDialog.tsx",
-     "src/components/lux/StakeholderFinderView.tsx",
-     "src/components/lux/integrations/EmailAccountsPanel.tsx",
-     "src/components/lux/integrations/RedirectUriChecklist.tsx",
-     "src/components/lux/layout/Sidebar.tsx",
-     "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
-     "src/components/lux/lusha/SessionsPanel.tsx",
-     "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx",
-     "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx",
-     "src/components/lux/monitoring/DlqAlertSettingsCard.tsx",
-     "src/components/lux/monitoring/DlqHealthCard.tsx",
-     "src/components/lux/monitoring/OrgRateLimitsView.tsx",
-     "src/components/lux/monitoring/ReaperAlertSettingsCard.tsx",
-     "src/components/lux/monitoring/SlaAlertSettingsCard.tsx",
-     "src/components/lux/monitoring/SlaHistoryCard.tsx",
-     "src/components/lux/monitoring/SystemRecoveryPanel.tsx",
-     "src/components/lux/onboarding/ConfettiEffect.tsx",
-     "src/components/lux/organizations/InviteSection.tsx",
-     "src/components/lux/security/OrgViolationAlertsPanel.tsx",
-     "src/components/lux/settings/MFASetup.tsx",
-     "src/components/lux/settings/RLSDiscoveryView.tsx",
-     "src/components/lux/settings/RLSRegistryCoverage.tsx",
-     "src/components/lux/settings/RLSVerificationPanel.tsx",
-     "src/components/lux/settings/WarmupPanel.tsx",
-     "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
-     "src/components/lux/view-skeleton-map.tsx",
-     "src/contexts/ActiveOrgContext.tsx",
-     "src/hooks/use-mobile.tsx",
-     "src/hooks/useChangelog.ts",
-     "src/hooks/useDashboardLayout.ts",
-     "src/hooks/useMFA.ts",
-     "src/hooks/useOnboardingState.ts",
-     "src/hooks/usePermissions.ts",
-     "src/hooks/usePersistedFilters.ts",
-     "src/hooks/useSyncedState.ts",
-     "src/pages/CnpjSettingsPage.tsx",
-     "src/pages/Index.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    10
+    11
    ],
    [
     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
@@ -133524,24 +133564,28 @@
     2
    ],
    [
-    "src/hooks/useDashboardLayout.ts",
-    2
-   ],
-   [
-    "src/components/lux/CompaniesView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/CompanyDetailModal.tsx",
-    2
-   ],
-   [
     "docs/agentes/lovable-deploy.md",
     2
    ],
    [
     "docs/agentes/volta-atras.md",
     2
+   ],
+   [
+    "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
+    1
+   ],
+   [
+    "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useChecklistPrimeirosPassos.ts",
+    1
+   ],
+   [
+    "src/pages/Index.tsx",
+    1
    ],
    [
     "src/components/lux/analytics/CohortCard.tsx",
@@ -133569,10 +133613,6 @@
    ],
    [
     "supabase/functions/campaign-dispatch/index.ts",
-    1
-   ],
-   [
-    "src/components/lux/DashboardView.tsx",
     1
    ]
   ]
