@@ -1707,7 +1707,7 @@
     "IntentSignalsView"
    ],
    "export_default": null,
-   "linhas": 445,
+   "linhas": 508,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",

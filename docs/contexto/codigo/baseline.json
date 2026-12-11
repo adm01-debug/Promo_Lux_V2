@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c3f3374197ea8822014ee9972acb187a8a4ace4b",
+  "commit": "c01fd19a4f95e6afb0d2ec1fb63d58d7bfd2efc2",
   "branch": "main",
-  "data_commit": "2026-12-11T08:57:30-03:00",
+  "data_commit": "2026-12-11T09:21:12-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "c01fd19",
+    "data": "2026-12-11",
+    "assunto": "feat(sinais): feed agrupado por empresa (gap F8) (#520)"
+   },
    {
     "sha": "c3f3374",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "4b2c346",
     "data": "2026-12-10",
     "assunto": "test(automacao): cobre os campos de configuracao do passo de filtro (#496)"
-   },
-   {
-    "sha": "a01e9c4",
-    "data": "2026-12-10",
-    "assunto": "fix(automacao): keywords do scrape aceitam o texto que o editor salva (#497)"
    }
   ],
-  "arquivos_mudados_7d": 463,
+  "arquivos_mudados_7d": 465,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 672
+    "mudancas": 673
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "package.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1592,
-  "arquivos_codigo": 963,
-  "linhas_codigo": 161443,
+  "arquivos_total": 1594,
+  "arquivos_codigo": 965,
+  "linhas_codigo": 161667,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 403,
   "cron_jobs": 55,
-  "testes": 283,
+  "testes": 284,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 366,
-   "linhas": 60943
+   "linhas": 61006
   },
   "src/contexts": {
    "arquivos": 10,
@@ -579,8 +579,8 @@
    "linhas": 10015
   },
   "src/lib": {
-   "arquivos": 96,
-   "linhas": 9288
+   "arquivos": 98,
+   "linhas": 9449
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -723,7 +723,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 7,
-  "arquivos_acima_500_linhas": 40
+  "arquivos_acima_500_linhas": 41
  },
  "todos": [
   {

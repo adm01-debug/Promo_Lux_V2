@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c3f3374197` · branch `main` · 2026-12-11 12:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c01fd19a4f` · branch `main` · 2026-12-11 12:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2790,7 +2790,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2378 testes em 265 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2385 testes em 266 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2930,6 +2930,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/withOrg.readGuard.test.ts` | 7 | withOrg - leitura sem organizacao ativa · lanca MissingOrgContextError no select em tabela org-escopada · nao chega a montar a consulta no cliente · avisa o handler global antes de lancar … |
 | `src/lib/__tests__/money.test.ts` | 7 | money — totais por moeda (etapa 120) · agrupa os valores por moeda em vez de somar tudo num número só · trata moeda ausente ou em branco como BRL e valor inválido como zero · formata cada total com o símbolo da própria moeda … |
 | `src/lib/__tests__/orgErrorHandler.audit.test.ts` | 7 | recordOrgViolation — resiliência fire-and-forget · não quebra quando RLS rejeita o insert (retorno {error}) · não quebra quando o insert rejeita (rede/offline) · não quebra quando supabase.from(...).insert lança síncrono … |
+| `src/lib/__tests__/signal-groups.test.ts` | 7 | agruparPorEmpresa · reune a mesma empresa e conta por forca · junta nomes iguais com caixa e espacos diferentes · ordena por sinais fortes e depois por volume … |
 | `src/lib/__tests__/utils.test.ts` | 7 | cn (class merge utility) · merges class names · handles conditional classes · deduplicates conflicting tailwind classes … |
 | `src/tests/load-stress.test.ts` | 7 | load-stress: motor de resiliência · processa 500 cenários em menos de 5s (throughput >= 100 cenários/s) · mantém sucesso >= 70% no agregado com política default · cenários client_4xx com failureRate 0.95 vão majoritariamente para DLQ (comportamento correto) … |
 | `supabase/functions/_shared/apify-gateway.test.ts` | 7 | fault: rate_limit_429 em startActorRun · fault: timeout em startActorRun respeita timeoutMs · fault: actor_run_failed marca run como FAILED e propaga no poll · fault: empty_dataset devolve [] em getDatasetItems … |

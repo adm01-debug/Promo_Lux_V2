@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c3f3374197ea8822014ee9972acb187a8a4ace4b",
+  "sha": "c01fd19a4f95e6afb0d2ec1fb63d58d7bfd2efc2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 12:21 UTC",
-  "files_total": 1615,
-  "code_files": 1383,
-  "code_lines": 197155
+  "generated_at": "2026-12-11 12:51 UTC",
+  "files_total": 1617,
+  "code_files": 1385,
+  "code_lines": 197379
  },
  "version": "1.3.2",
- "facts_hash": "ff26aa9f616aa34b",
+ "facts_hash": "becb997e68980313",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 583,
+   ".ts": 585,
    ".sql": 416,
    ".tsx": 346,
    ".mjs": 28,
@@ -41916,7 +41916,7 @@
   {
    "module": "src/components",
    "files": 366,
-   "lines": 60943,
+   "lines": 61006,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42467,8 +42467,8 @@
   },
   {
    "module": "src/lib",
-   "files": 96,
-   "lines": 9288,
+   "files": 98,
+   "lines": 9449,
    "tables": [
     "campaigns",
     "companies",
@@ -42508,6 +42508,7 @@
     "rlsRegistry.ts: RLS_REGISTRY_TABLES, RLS_REGISTRY_EXEMPT",
     "safe-next-path.ts: safeNextPath",
     "sanitize.ts: escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail",
+    "signal-groups.ts: SinalAgrupavel, GrupoDeSinais, agruparPorEmpresa",
     "sourceQualityReport.ts: ContactSource, SourceQualityRow, SourceTotals, SourceDelta, totalsForSource, compareSources",
     "task-recurrence.ts: TaskRecurrence, TASK_RECURRENCE_LABEL, proximoVencimento",
     "tracingBrowser.ts: TRACEPARENT_HEADER, mesmaOrigem, ehChamadaDeEdgeFunction, InstrumentarOpcoes, instrumentarFetchComTraceparent",
@@ -42515,8 +42516,7 @@
     "validarEnv.ts: EnvLike, VARIAVEIS_OBRIGATORIAS, VariavelObrigatoria, variaveisAusentes, mensagemConfiguracaoAusente, validarEnvNaInicializacao",
     "viewRegistry.ts: prefetchView, VIEW_MAP",
     "gmaps.ts: ScrapeJob, CreateJobRequest, gmapsApi",
-    "workflows.ts: WorkflowPhase, WorkflowStep, WorkflowRunResults, WorkflowRun, Workflow, workflowApi",
-    "aggregations.ts: AlertHistoryPoint, TrendPoint, filterByPeriod, PeriodStats, computePeriodStats, DailyFrequencyPoint"
+    "workflows.ts: WorkflowPhase, WorkflowStep, WorkflowRunResults, WorkflowRun, Workflow, workflowApi"
    ],
    "docs": [
     "attribution.ts: Atribuicao multi-toque: distribui a receita dos negocios ganhos entre as campanhas que tocaram a empresa antes do fechamento. Um \"toque\" e uma linha de `campaign_recipients` (uma campanha alcancou uma empresa). Negocios cuja empresa nunca foi tocada ficam em `receitaSemAtribuicao` - sem isso o relat …",
@@ -42577,6 +42577,7 @@
     "src/lib/rlsRegistry.ts",
     "src/lib/safe-next-path.ts",
     "src/lib/sanitize.ts",
+    "src/lib/signal-groups.ts",
     "src/lib/sourceQualityReport.test.ts",
     "src/lib/sourceQualityReport.ts",
     "src/lib/task-recurrence.ts",
@@ -42607,6 +42608,7 @@
     "src/lib/__tests__/reportarErro.test.ts",
     "src/lib/__tests__/safe-next-path.test.ts",
     "src/lib/__tests__/sanitize.test.ts",
+    "src/lib/__tests__/signal-groups.test.ts",
     "src/lib/__tests__/task-recurrence.test.ts",
     "src/lib/__tests__/tracingBrowser.test.ts",
     "src/lib/__tests__/utils.test.ts",
@@ -42623,9 +42625,7 @@
     "src/lib/mcp/index.ts",
     "src/lib/mcp/supabase.ts",
     "src/lib/mcp/__tests__/emissor-projeto.test.ts",
-    "src/lib/mcp/tools/get-company.ts",
-    "src/lib/mcp/tools/get-dashboard-stats.ts",
-    "src/lib/mcp/tools/list-companies.ts"
+    "src/lib/mcp/tools/get-company.ts"
    ]
   },
   {
@@ -71165,6 +71165,34 @@
    {
     "file": "src/lib/__tests__/sanitize.test.ts",
     "name": "rejects email without domain"
+   },
+   {
+    "file": "src/lib/__tests__/signal-groups.test.ts",
+    "name": "agruparPorEmpresa"
+   },
+   {
+    "file": "src/lib/__tests__/signal-groups.test.ts",
+    "name": "reune a mesma empresa e conta por forca"
+   },
+   {
+    "file": "src/lib/__tests__/signal-groups.test.ts",
+    "name": "junta nomes iguais com caixa e espacos diferentes"
+   },
+   {
+    "file": "src/lib/__tests__/signal-groups.test.ts",
+    "name": "ordena por sinais fortes e depois por volume"
+   },
+   {
+    "file": "src/lib/__tests__/signal-groups.test.ts",
+    "name": "ordena os sinais do grupo do mais recente para o mais antigo"
+   },
+   {
+    "file": "src/lib/__tests__/signal-groups.test.ts",
+    "name": "nao descarta empresa sem nome nem sinal sem tipo"
+   },
+   {
+    "file": "src/lib/__tests__/signal-groups.test.ts",
+    "name": "lista os tipos distintos sem repetir"
    },
    {
     "file": "src/lib/__tests__/task-recurrence.test.ts",
@@ -106061,7 +106089,7 @@
   },
   "src/components/lux/IntentSignalsView.tsx": {
    "path": "src/components/lux/IntentSignalsView.tsx",
-   "lines": 445,
+   "lines": 508,
    "exports": [
     "const IntentSignalsView"
    ],
@@ -119531,6 +119559,16 @@
    ],
    "doc": "Input sanitization utilities to prevent XSS. Use these before rendering user-generated content or sending to APIs."
   },
+  "src/lib/signal-groups.ts": {
+   "path": "src/lib/signal-groups.ts",
+   "lines": 90,
+   "exports": [
+    "interface SinalAgrupavel",
+    "interface GrupoDeSinais",
+    "const agruparPorEmpresa"
+   ],
+   "doc": "Agrupamento do feed de sinais por empresa (F8 de `docs/auditoria-planejado/01-funcionalidades-frontend.md`). O feed era uma lista plana: a mesma empresa aparecia repetida em cada sinal, e nao dava para ver \"esta conta tem 4 sinais, dois deles fortes\". Aqui os sinais sao reunidos por empresa, com o t …"
+  },
   "src/lib/sourceQualityReport.test.ts": {
    "path": "src/lib/sourceQualityReport.test.ts",
    "lines": 100,
@@ -120125,6 +120163,20 @@
     "rejects invalid email",
     "rejects email without @",
     "rejects email without domain"
+   ]
+  },
+  "src/lib/__tests__/signal-groups.test.ts": {
+   "path": "src/lib/__tests__/signal-groups.test.ts",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "agruparPorEmpresa",
+    "reune a mesma empresa e conta por forca",
+    "junta nomes iguais com caixa e espacos diferentes",
+    "ordena por sinais fortes e depois por volume",
+    "ordena os sinais do grupo do mais recente para o mais antigo",
+    "nao descarta empresa sem nome nem sinal sem tipo",
+    "lista os tipos distintos sem repetir"
    ]
   },
   "src/lib/__tests__/task-recurrence.test.ts": {
@@ -134863,10 +134915,22 @@
   }
  },
  "git": {
-  "sha": "c3f3374197ea8822014ee9972acb187a8a4ace4b",
+  "sha": "c01fd19a4f95e6afb0d2ec1fb63d58d7bfd2efc2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "c01fd19",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(sinais): feed agrupado por empresa (gap F8) (#520)",
+    "files": [
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+     "src/components/lux/IntentSignalsView.tsx",
+     "src/lib/__tests__/signal-groups.test.ts",
+     "src/lib/signal-groups.ts"
+    ]
+   },
    {
     "sha": "c3f3374",
     "date": "2026-12-11",
@@ -135218,16 +135282,6 @@
     "files": [
      "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "3e7f461",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix: passo de e-mail sem assunto ou corpo falha em vez de enviar vazio (#491)",
-    "files": [
-     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-     "supabase/functions/_shared/workflow-steps.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -135244,6 +135298,10 @@
     4
    ],
    [
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    3
+   ],
+   [
     "src/integrations/supabase/types.ts",
     3
    ],
@@ -135252,19 +135310,7 @@
     3
    ],
    [
-    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-    3
-   ],
-   [
-    "supabase/functions/_shared/workflow-steps.ts",
-    3
-   ],
-   [
     "src/components/lux/CampaignsView.tsx",
-    2
-   ],
-   [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     2
    ],
    [
@@ -135284,8 +135330,28 @@
     2
    ],
    [
+    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/workflow-steps.ts",
+    2
+   ],
+   [
     "supabase/functions/workflow-engine/execucao.ts",
     2
+   ],
+   [
+    "src/components/lux/IntentSignalsView.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/signal-groups.test.ts",
+    1
+   ],
+   [
+    "src/lib/signal-groups.ts",
+    1
    ],
    [
     "src/components/lux/AnalyticsView.tsx",
@@ -135297,18 +135363,6 @@
    ],
    [
     "src/components/lux/analytics/useAtribuicao.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/attribution.test.ts",
-    1
-   ],
-   [
-    "src/lib/attribution.ts",
-    1
-   ],
-   [
-    "src/components/lux/NotificationsPanel.tsx",
     1
    ]
   ]
