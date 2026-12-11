@@ -194,6 +194,58 @@ export function useUpdateMemberRole(orgId: string | null) {
   });
 }
 
+export interface ResultadoReatribuicao {
+  empresas: number;
+  negocios: number;
+  tarefas: number;
+  atividades: number;
+  de: string;
+  para: string;
+}
+
+// A7: move os registros de um membro para outro e limpa os caches das telas afetadas.
+export function useReassignRecords(orgId: string | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (vars: { de: string; para: string }): Promise<ResultadoReatribuicao> => {
+      // RPC nova ainda nao esta nos tipos gerados (types.ts vem do banco de producao);
+      // o cast segue o padrao `as never` usado em useRolePermissions.ts:102.
+      const { data, error } = await supabase.rpc("reatribuir_registros" as never, {
+        p_org: orgId!,
+        p_de: vars.de,
+        p_para: vars.para,
+      } as never);
+      if (error) throw error;
+      return data as unknown as ResultadoReatribuicao;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["companies-virtual"] });
+      qc.invalidateQueries({ queryKey: ["deals"] });
+      qc.invalidateQueries({ queryKey: ["deal-tasks"] });
+      qc.invalidateQueries({ queryKey: ["deal-activities"] });
+    },
+  });
+}
+
+// A7: troca o dono da organizacao (somente o dono atual).
+export function useTransferOwnership(orgId: string | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (novoDono: string) => {
+      const { data, error } = await supabase.rpc("transferir_propriedade" as never, {
+        p_org: orgId!,
+        p_novo_dono: novoDono,
+      } as never);
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["my-organizations"] });
+      qc.invalidateQueries({ queryKey: ["org-members", orgId] });
+    },
+  });
+}
+
 export function useRemoveMember(orgId: string | null) {
   const qc = useQueryClient();
   return useMutation({
