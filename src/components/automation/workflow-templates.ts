@@ -28,37 +28,65 @@ export const WORKFLOW_TEMPLATES: WorkflowTemplate[] = [
   {
     id: "prospeccao-outbound",
     nome: "Prospecção outbound",
-    descricao: "Coleta leads pelo Google Maps, enriquece e separa só quem tem score ICP alto.",
+    descricao:
+      "Coleta leads pelo Google Maps, enriquece e separa só quem tem score ICP alto.",
     passos: [
-      passo("t1-coleta", "scrape", "Coletar leads", "scrape", { keywords: "brindes corporativos, fornecedor brindes", limit: "50" }),
+      passo("t1-coleta", "scrape", "Coletar leads", "scrape", {
+        keywords: "brindes corporativos, fornecedor brindes",
+        limit: "50",
+      }),
       passo("t1-enriquecer", "enrich", "Enriquecer com CNPJ", "enrich", {}),
-      passo("t1-filtro", "filter", "Só score ICP ≥ 60", "ipc_score", { field: "ipc_score", operator: "gte", value: "60" }),
+      passo("t1-filtro", "filter", "Só score ICP ≥ 60", "ipc_score", {
+        field: "ipc_score",
+        operator: "gte",
+        value: "60",
+      }),
     ],
   },
   {
     id: "enriquecimento-em-massa",
     nome: "Enriquecimento em massa",
-    descricao: "Passa a base já carregada pelo enriquecimento de CNPJ e contatos, sem coletar de novo.",
+    descricao:
+      "Passa a base já carregada pelo enriquecimento de CNPJ e contatos, sem coletar de novo.",
     passos: [
       passo("t2-enriquecer", "enrich", "Enriquecer base", "enrich", {}),
-      passo("t2-filtro", "filter", "Mantém quem tem e-mail ou telefone", "ipc_score", { field: "has_contact", operator: "eq", value: "true" }),
+      passo(
+        "t2-filtro",
+        "filter",
+        "Mantém quem tem e-mail ou telefone",
+        "ipc_score",
+        { field: "has_contact", operator: "eq", value: "true" },
+      ),
     ],
   },
   {
     id: "qualificacao-por-score",
     nome: "Qualificação por score",
-    descricao: "Recalcula o IPC da base e mantém apenas as empresas qualificadas.",
+    descricao:
+      "Recalcula o IPC da base e mantém apenas as empresas qualificadas.",
     passos: [
-      passo("t3-filtro", "filter", "Recalcular e filtrar score", "ipc_score", { field: "ipc_score", operator: "gte", value: "60" }),
+      passo("t3-filtro", "filter", "Recalcular e filtrar score", "ipc_score", {
+        field: "ipc_score",
+        operator: "gte",
+        value: "60",
+      }),
     ],
   },
   {
     id: "coleta-focada",
     nome: "Coleta focada por região",
-    descricao: "Coleta um nicho específico com limite baixo, para testar uma praça nova sem gastar cota.",
+    descricao:
+      "Coleta um nicho específico com limite baixo, para testar uma praça nova sem gastar cota.",
     passos: [
-      passo("t4-coleta", "scrape", "Coletar nicho", "scrape", { keywords: "gráfica rápida", limit: "20" }),
-      passo("t4-filtro", "filter", "Só score ICP ≥ 50", "ipc_score", { field: "ipc_score", operator: "gte", value: "50" }),
+      passo("t4-coleta", "scrape", "Coletar nicho", "scrape", {
+        keywords: "gráfica rápida",
+        limit: "20",
+      }),
+      passo("t4-filtro", "filter", "Só score ICP ≥ 50", "ipc_score", {
+        field: "ipc_score",
+        operator: "gte",
+        value: "50",
+      }),
     ],
   },
 ];

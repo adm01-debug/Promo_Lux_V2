@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { WORKFLOW_TEMPLATES, passosDoModelo } from "@/components/automation/workflow-templates";
+import {
+  WORKFLOW_TEMPLATES,
+  passosDoModelo,
+} from "@/components/automation/workflow-templates";
 import { WORKFLOW_PHASES } from "../../../../supabase/functions/_shared/workflow-phases";
 
 describe("modelos de workflow", () => {
@@ -9,7 +12,9 @@ describe("modelos de workflow", () => {
       expect(t.nome.length).toBeGreaterThan(0);
       expect(t.descricao.length).toBeGreaterThan(0);
     }
-    expect(new Set(WORKFLOW_TEMPLATES.map((t) => t.id)).size).toBe(WORKFLOW_TEMPLATES.length);
+    expect(new Set(WORKFLOW_TEMPLATES.map((t) => t.id)).size).toBe(
+      WORKFLOW_TEMPLATES.length,
+    );
   });
 
   it("todo passo de modelo tem fase que o motor executa", () => {
@@ -26,7 +31,9 @@ describe("modelos de workflow", () => {
     const a = passosDoModelo(t);
     const b = passosDoModelo(t);
     expect(a[0].id).not.toBe(t.passos[0].id);
-    expect(new Set([...a, ...b].map((p) => p.id)).size).toBe(a.length + b.length);
+    expect(new Set([...a, ...b].map((p) => p.id)).size).toBe(
+      a.length + b.length,
+    );
     expect(a[0].config).not.toBe(t.passos[0].config);
   });
 });

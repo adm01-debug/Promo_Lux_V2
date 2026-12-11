@@ -50,4 +50,3 @@ export async function lerRespostaEmStream(res: Response): Promise<string> {
 
   return completo || texto;
 }
-
