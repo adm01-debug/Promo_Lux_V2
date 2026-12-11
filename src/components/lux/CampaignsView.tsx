@@ -4,10 +4,11 @@ import { dataDeInicioParaIso, dataDeInicioParaCampo, situacaoDeInicio } from "@/
 import { useDemo } from "@/contexts/demo-context";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { DEMO_CAMPAIGNS } from "@/lib/demoData";
-import { Mail, Plus, Play, Pause, BarChart3, Users, Clock, Trash2, Loader2, CheckCircle2, Pencil, Activity, FileText } from "lucide-react";
+import { Mail, Plus, Play, Pause, BarChart3, Users, Clock, Trash2, Loader2, CheckCircle2, Pencil, Activity, FileText, Wand2 } from "lucide-react";
 import { CampaignTrackingDrawer } from "@/components/lux/campaigns/CampaignTrackingDrawer";
 import { CampaignRecipientsDrawer } from "@/components/lux/campaigns/CampaignRecipientsDrawer";
 import { EmailTemplatesTab } from "@/components/lux/campaigns/EmailTemplatesTab";
+import { BulkEmailWriter } from "@/components/lux/campaigns/BulkEmailWriter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -68,6 +69,7 @@ export const CampaignsView = () => {
   const [editOpen, setEditOpen] = useState(false);
   const [editingCampaign, setEditingCampaign] = useState<Tables<"campaigns"> | null>(null);
   const [trackingCampaign, setTrackingCampaign] = useState<Tables<"campaigns"> | null>(null);
+  const [writerCampaign, setWriterCampaign] = useState<Tables<"campaigns"> | null>(null);
   const [recipientsCampaign, setRecipientsCampaign] = useState<Tables<"campaigns"> | null>(null);
 
   const [formName, setFormName] = useState("");
@@ -438,7 +440,16 @@ export const CampaignsView = () => {
                       onClick={() => setTrackingCampaign(campaign)}
                     >
                       <Activity className="h-3 w-3" /> Tracking
-                    </Button>
+                    </Button>                    {canEdit && !isDemoMode && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="gap-1 text-xs h-8"
+                        onClick={() => setWriterCampaign(campaign)}
+                      >
+                        <Wand2 className="h-3 w-3" /> E-mails em lote
+                      </Button>
+                    )}
                     {canEdit && campaignToggleAction(campaign.status) && <Button
                       size="sm"
                       variant="outline"
@@ -516,6 +527,11 @@ export const CampaignsView = () => {
         campaign={recipientsCampaign}
         canEdit={canEdit}
         onClose={() => setRecipientsCampaign(null)}
+      />      <BulkEmailWriter
+        campaignId={writerCampaign?.id ?? ""}
+        campaignName={writerCampaign?.name ?? ""}
+        open={!!writerCampaign}
+        onOpenChange={(v) => { if (!v) setWriterCampaign(null); }}
       />
     </div>
   );
