@@ -20,6 +20,7 @@ import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
 import { groupByCurrency, formatCurrencyTotals } from "@/lib/money";
 import { checkStageTransition } from "@/lib/deal-stages";
 import { LostReasonPromptDialog } from "./deals/LostReasonPromptDialog";
+import { AcoesDoDiaPanel } from "./deals/AcoesDoDiaPanel";
 import { toast } from "sonner";
 
 export function DealsView() {
@@ -152,6 +153,9 @@ export function DealsView() {
           </PermissionGate>
         </div>
       </div>
+
+      {/* Fila de sugestoes por deal (antes so existia em Configuracoes) */}
+      <AcoesDoDiaPanel />
 
       {/* Board */}
       {stagesLoading ? (
