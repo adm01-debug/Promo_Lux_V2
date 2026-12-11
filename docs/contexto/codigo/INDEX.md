@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `57d2a4a578b69918eba8f6b4a062c529330a5c1c` (2026-12-11T02:00:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `91579bee41cf8f25427096c3905484f92c8e29bc` (2026-12-11T03:05:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (918), SQL (411), Markdown (109), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (918), SQL (412), Markdown (109), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1576 |
+| arquivos_total | 1577 |
 | arquivos_codigo | 952 |
 | linhas_codigo | 159533 |
 | rotas | 14 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 108 |
 | edge_functions | 71 |
 | tabelas | 136 |
-| migrations | 398 |
-| cron_jobs | 53 |
+| migrations | 399 |
+| cron_jobs | 54 |
 | testes | 280 |
 | workflows | 12 |
 | scripts | 76 |
@@ -235,6 +235,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `reap-stuck-campaign-messages` */5 * * * * (20261126270000_campaign_messages_reserva_envio.sql)
 - `reap-stuck-queue-tasks` * * * * * (20260723134028_4f3b5c29-1e04-4d63-95d1-2bb0f069e917.sql)
 - `reaper-alerts-30min` */30 * * * * → edge reaper-alerts (20261207213000_agenda_das_automacoes.sql)
+- `reenfileirar-enriquecimento-diario` 32 4 * * * (20261210120000_refresh_automatico_enriquecimento.sql)
 - `refresh-scores-daily` 23 5 * * * (20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql)
 - `retry-policy-tuner-daily` 0 3 * * * → edge retry-policy-tuner (20261207213000_agenda_das_automacoes.sql)
 - `round18-capture-dlq-snapshots-10m` */10 * * * * (20261124010000_cron_snapshot_org_guard.sql)
@@ -281,8 +282,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9849 nós · 21487 arestas · 907 comunidades · grafo do commit `57d2a4a5`
-- comunidades maiores: lucide-react (210), button.tsx (201), react (168), corsPara (143), CompanyDetailModal.tsx (133), LushaIntelligenceView.tsx (115), ref_node_fs (111), framer-motion (106), vitest (105), snapshot.py (101), cn (90), ref_https (81)
+- 9853 nós · 21490 arestas · 917 comunidades · grafo do commit `91579bee`
+- comunidades maiores: lucide-react (185), button.tsx (165), corsPara (156), react (125), CompaniesView.tsx (108), snapshot.py (107), cn (97), ref_node_fs (94), LushaIntelligenceView.tsx (90), CampaignsView.tsx (86), Itens IMPLEMENTADO (prova de cobertura) (84), gerar.mjs (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -291,9 +292,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (23)
 - src/integrations/supabase/types.ts (19)
 - package-lock.json (18)
+- docs/auditoria-planejado/02-gaps-enterprise.md (16)
 - scripts/automation.config.json (16)
 - docs/GAPS-ENTERPRISE.md (15)
-- docs/auditoria-planejado/02-gaps-enterprise.md (15)
 - supabase/config.toml (14)
 - src/integrations/supabase/withOrg.ts (13)
 - src/pages/Monitoring.tsx (13)
@@ -411,6 +412,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-11 `91579be` feat(enriquecimento): refresh automatico de CNPJ vencido (#509)
 - 2026-12-11 `57d2a4a` feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)
 - 2026-12-11 `237b090` fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)
 - 2026-12-11 `3c29297` feat(empresas): timeline recupera historico de score, NPS e ciclo de vida (#518)
@@ -425,7 +427,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `b1dd4f1` docs: reauditoria dos gaps E2, E9, C10, B3, G3 e Q6 contra producao (#516)
 - 2026-12-10 `e363deb` feat(analytics): funil por etapa do negocio na aba de conversao (#508)
 - 2026-12-10 `8032618` feat(empresas): timeline unificada com negocios, tarefas e campanhas (#505)
-- 2026-12-10 `bb85f2a` docs: migrations aplicadas em producao e C9 fechado (#500)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

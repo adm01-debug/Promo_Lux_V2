@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 398,
+ "migrations": 399,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -301,6 +301,7 @@
   "record_org_violation",
   "record_places_api_call",
   "record_vault_cookie_snapshots",
+  "reenfileirar_enriquecimento",
   "refresh_deal_prediction",
   "refresh_lead_score",
   "refresh_next_best_actions",
@@ -1701,6 +1702,11 @@
    "agenda": "*/30 * * * *",
    "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "reaper-alerts"
+  },
+  {
+   "nome": "reenfileirar-enriquecimento-diario",
+   "agenda": "32 4 * * *",
+   "migration": "20261210120000_refresh_automatico_enriquecimento.sql"
   },
   {
    "nome": "refresh-scores-daily",

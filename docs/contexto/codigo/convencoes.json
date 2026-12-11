@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(enriquecimento): refresh automatico de CNPJ vencido (#509)",
    "feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)",
    "fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)",
    "feat(empresas): timeline recupera historico de score, NPS e ciclo de vida (#518)",
-   "feat(onboarding): checklist de primeiros passos medido por dados reais (#513)",
-   "feat(analytics): cohort analysis na aba de conversao (#511)"
+   "feat(onboarding): checklist de primeiros passos medido por dados reais (#513)"
   ]
  },
  "pr_template": null,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "57d2a4a578b69918eba8f6b4a062c529330a5c1c",
+  "sha": "91579bee41cf8f25427096c3905484f92c8e29bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 05:01 UTC",
-  "files_total": 1599,
-  "code_files": 1367,
-  "code_lines": 194882
+  "generated_at": "2026-12-11 06:06 UTC",
+  "files_total": 1600,
+  "code_files": 1368,
+  "code_lines": 194976
  },
  "version": "1.3.2",
- "facts_hash": "030301d07c8c541e",
+ "facts_hash": "d3e0658253fcea99",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 575,
-   ".sql": 411,
+   ".sql": 412,
    ".tsx": 343,
    ".mjs": 28,
    ".py": 7,
@@ -22947,6 +22947,23 @@
     "raises": [],
     "tables": []
    },
+   "reenfileirar_enriquecimento": {
+    "args": "p_dias integer default 90, p_limite integer default 200",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_total integer; begin with alvo as ( select distinct regexp_replace(c.cnpj, '\\D', '', 'g') as cnpj_limpo from public.companies c where c.deleted_at is null and c.cnpj is not null and length(regexp_replace(c.cnpj, '\\D', '', 'g')) = 14 and ( coalesce(c.enriched, false) = false or c.updated_at < now() - make_interval(days => greatest(p_dias, 1)) ) and not exists ( select 1 from public.cnpj_enrich_queue q where q.cnpj = regexp_replace(c.cnpj, '\\D', '', 'g') and q.status in ('pending', 'processing') ) limit greatest(p_limite, 1) ), inseridos as ( insert into public.cnpj_enrich_queue (cnpj, status, source) select a.cnpj_limpo, 'pending', 'refresh-automatico' from alvo a returning 1 ) sele …",
+    "raises": [],
+    "tables": [
+     "alvo",
+     "cnpj_enrich_queue",
+     "companies",
+     "inseridos",
+     "v_total"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -27170,6 +27187,7 @@
    "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql",
    "supabase/migrations/20261207270000_cron_sync_espelho.sql",
    "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
+   "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -36690,6 +36708,38 @@
     "objkind": "function",
     "roles": "anon",
     "src": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reenfileirar_enriquecimento",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reenfileirar_enriquecimento",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reenfileirar_enriquecimento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reenfileirar_enriquecimento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
    }
   ],
   "raises": [
@@ -42606,8 +42656,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 398,
-   "lines": 32766,
+   "files": 399,
+   "lines": 32860,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -84278,6 +84328,23 @@
     "raises": [],
     "tables": []
    },
+   "reenfileirar_enriquecimento": {
+    "args": "p_dias integer default 90, p_limite integer default 200",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_total integer; begin with alvo as ( select distinct regexp_replace(c.cnpj, '\\D', '', 'g') as cnpj_limpo from public.companies c where c.deleted_at is null and c.cnpj is not null and length(regexp_replace(c.cnpj, '\\D', '', 'g')) = 14 and ( coalesce(c.enriched, false) = false or c.updated_at < now() - make_interval(days => greatest(p_dias, 1)) ) and not exists ( select 1 from public.cnpj_enrich_queue q where q.cnpj = regexp_replace(c.cnpj, '\\D', '', 'g') and q.status in ('pending', 'processing') ) limit greatest(p_limite, 1) ), inseridos as ( insert into public.cnpj_enrich_queue (cnpj, status, source) select a.cnpj_limpo, 'pending', 'refresh-automatico' from alvo a returning 1 ) sele …",
+    "raises": [],
+    "tables": [
+     "alvo",
+     "cnpj_enrich_queue",
+     "companies",
+     "inseridos",
+     "v_total"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -89944,7 +90011,8 @@
    "supabase/migrations/20261207213000_agenda_das_automacoes.sql",
    "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql",
    "supabase/migrations/20261207270000_cron_sync_espelho.sql",
-   "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql"
+   "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
+   "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -90126,6 +90194,7 @@
    "record_org_violation",
    "record_places_api_call",
    "record_vault_cookie_snapshots",
+   "reenfileirar_enriquecimento",
    "refresh_deal_prediction",
    "refresh_lead_score",
    "refresh_next_best_actions",
@@ -99587,6 +99656,38 @@
     "objkind": "function",
     "roles": "anon",
     "src": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reenfileirar_enriquecimento",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reenfileirar_enriquecimento",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reenfileirar_enriquecimento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reenfileirar_enriquecimento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
    }
   ],
   "guards": [
@@ -133408,6 +133509,11 @@
    "lines": 150,
    "uses_service_role": true
   },
+  "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql": {
+   "path": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
+   "lines": 94,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -133418,10 +133524,20 @@
   }
  },
  "git": {
-  "sha": "57d2a4a578b69918eba8f6b4a062c529330a5c1c",
+  "sha": "91579bee41cf8f25427096c3905484f92c8e29bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "91579be",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(enriquecimento): refresh automatico de CNPJ vencido (#509)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
+    ]
+   },
    {
     "sha": "57d2a4a",
     "date": "2026-12-11",
@@ -133748,26 +133864,16 @@
     "files": [
      "supabase/functions/workflow-engine/execucao.ts"
     ]
-   },
-   {
-    "sha": "fc5b807",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(health): alerta quando o segredo de descadastro falta (#485)",
-    "files": [
-     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-     "supabase/functions/health/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    12
+    13
    ],
    [
     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    6
+    5
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",
@@ -133810,6 +133916,10 @@
     2
    ],
    [
+    "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
+    1
+   ],
+   [
     "src/components/lux/CampaignsView.tsx",
     1
    ],
@@ -133835,10 +133945,6 @@
    ],
    [
     "src/components/lux/layout/nav-items.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
     1
    ]
   ]

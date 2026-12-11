@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "57d2a4a578b69918eba8f6b4a062c529330a5c1c",
+  "commit": "91579bee41cf8f25427096c3905484f92c8e29bc",
   "branch": "main",
-  "data_commit": "2026-12-11T02:00:52-03:00",
+  "data_commit": "2026-12-11T03:05:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "91579be",
+    "data": "2026-12-11",
+    "assunto": "feat(enriquecimento): refresh automatico de CNPJ vencido (#509)"
+   },
    {
     "sha": "57d2a4a",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "40650be",
     "data": "2026-12-09",
     "assunto": "chore(docs): fecha os itens 16, 59 e 67 da reverificacao e registra a rotacao do retroativo (#492)"
-   },
-   {
-    "sha": "3e7f461",
-    "data": "2026-12-09",
-    "assunto": "fix: passo de e-mail sem assunto ou corpo falha em vez de enviar vazio (#491)"
    }
   ],
-  "arquivos_mudados_7d": 447,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -180,6 +180,10 @@
     "mudancas": 18
    },
    {
+    "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "mudancas": 16
+   },
+   {
     "pasta": "scripts/automation.config.json",
     "mudancas": 16
    },
@@ -189,10 +193,6 @@
    },
    {
     "pasta": "docs/GAPS-ENTERPRISE.md",
-    "mudancas": 15
-   },
-   {
-    "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 15
    }
   ],
@@ -214,15 +214,15 @@
     "mudancas": 18
    },
    {
+    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "mudancas": 16
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    },
    {
     "arquivo": "docs/GAPS-ENTERPRISE.md",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 15
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1576,
+  "arquivos_total": 1577,
   "arquivos_codigo": 952,
   "linhas_codigo": 159533,
   "rotas": 14,
@@ -322,8 +322,8 @@
   "hooks": 108,
   "edge_functions": 71,
   "tabelas": 136,
-  "migrations": 398,
-  "cron_jobs": 53,
+  "migrations": 399,
+  "cron_jobs": 54,
   "testes": 280,
   "workflows": 12,
   "scripts": 76,
