@@ -402,3 +402,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207260000 | [espelho_contatos_da_origem](migrations/20261207260000_espelho_contatos_da_origem.sql) | 0 |
 | 20261207270000 | [cron_sync_espelho](migrations/20261207270000_cron_sync_espelho.sql) | 0 |
 | 20261207280000 | [rpcs_da_ui_de_volta_ao_alcance](migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql) | 0 |
+| 20261210120000 | [refresh_automatico_enriquecimento](migrations/20261210120000_refresh_automatico_enriquecimento.sql) | 0 |
+| 20261210130000 | [transferencia_e_reatribuicao](migrations/20261210130000_transferencia_e_reatribuicao.sql) | 0 |
+| 20261210200000 | [tarefas_do_deal_atribuicao_e_recorrencia](migrations/20261210200000_tarefas_do_deal_atribuicao_e_recorrencia.sql) | 0 |
+| 20261210201000 | [lembretes_de_tarefa_servidor](migrations/20261210201000_lembretes_de_tarefa_servidor.sql) | 0 |
+| 20261210202000 | [janela_de_envio_das_campanhas](migrations/20261210202000_janela_de_envio_das_campanhas.sql) | 0 |
+| 20261211120000 | [email_personalizado_por_destinatario](migrations/20261211120000_email_personalizado_por_destinatario.sql) | 0 |

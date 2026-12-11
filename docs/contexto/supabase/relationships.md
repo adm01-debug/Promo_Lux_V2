@@ -59,6 +59,7 @@
 | public.deal_predictions | deal_id | public.deals | id | CASCADE | NO ACTION |
 | public.deal_predictions | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.deal_stages | organization_id | public.organizations | id | RESTRICT | NO ACTION |
+| public.deal_tasks | assigned_to | auth.users | id | SET NULL | NO ACTION |
 | public.deal_tasks | deal_id | public.deals | id | CASCADE | NO ACTION |
 | public.deal_tasks | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.deals | company_id | public.companies | id | SET NULL | NO ACTION |

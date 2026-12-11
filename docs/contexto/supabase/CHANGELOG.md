@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 10:58 UTC
+
+- **colunas** adicionado (12): `public.campaign_recipients.personalized_at`, `public.campaign_recipients.personalized_body`, `public.campaign_recipients.personalized_by`, `public.campaign_recipients.personalized_step`, `public.campaign_recipients.personalized_subject`, `public.campaigns.send_window_days`, `public.campaigns.send_window_enabled`, `public.campaigns.send_window_end`, `public.campaigns.send_window_start`, `public.deal_tasks.assigned_to`, `public.deal_tasks.recurrence`, `public.deal_tasks.snoozed_until`
+- **constraints** adicionado (4): `public.campaigns.campaigns_send_window_dias_check`, `public.campaigns.campaigns_send_window_horas_check`, `public.deal_tasks.deal_tasks_assigned_to_fkey`, `public.deal_tasks.deal_tasks_recurrence_check`
+- **constraints** alterado (1): `public.notifications.notifications_type_check`
+- **cron jobs** adicionado (2): `194:notificar-tarefas-5min`, `195:reenfileirar-enriquecimento-diario`
+- **functions** adicionado (4): `public.notificar_tarefas_vencidas()`, `public.reatribuir_registros(p_org uuid, p_de uuid, p_para uuid)`, `public.reenfileirar_enriquecimento(p_dias integer, p_limite integer)`, `public.transferir_propriedade(p_org uuid, p_novo_dono uuid)`
+- **functions** alterado (1): `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`
+- **grants de funcoes** adicionado (6): `public.notificar_tarefas_vencidas():service_role`, `public.reatribuir_registros(p_org uuid, p_de uuid, p_para uuid):authenticated`, `public.reatribuir_registros(p_org uuid, p_de uuid, p_para uuid):service_role`, `public.reenfileirar_enriquecimento(p_dias integer, p_limite integer):service_role`, `public.transferir_propriedade(p_org uuid, p_novo_dono uuid):authenticated`, `public.transferir_propriedade(p_org uuid, p_novo_dono uuid):service_role`
+- **indexes** adicionado (3): `public.idx_campaign_recipients_personalized_pendente`, `public.idx_companies_timezone`, `public.idx_deal_tasks_responsavel`
+- **lints** adicionado (1): `fk_without_index:public.deal_tasks.deal_tasks_assigned_to_fkey`
+- **migrations** adicionado (6): `20261210120000_refresh_automatico_enriquecimento`, `20261210130000_transferencia_e_reatribuicao`, `20261210200000_tarefas_do_deal_atribuicao_e_recorrencia`, `20261210201000_lembretes_de_tarefa_servidor`, `20261210202000_janela_de_envio_das_campanhas`, `20261211120000_email_personalizado_por_destinatario`
+
 ## 2026-12-10 05:26 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages`

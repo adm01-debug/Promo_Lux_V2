@@ -42,6 +42,11 @@
 | 24 | `sequence_completed_at` | `timestamp with time zone` | sim |  |  |  |
 | 25 | `last_step_error` | `text` | sim |  |  |  |
 | 26 | `variant` | `text` | sim |  |  |  |
+| 27 | `personalized_subject` | `text` | sim |  |  | Assunto escrito para este destinatario (email-writer-bulk). Nulo = usa o assunto do passo da sequencia. |
+| 28 | `personalized_body` | `text` | sim |  |  | Corpo escrito para este destinatario (email-writer-bulk). Nulo = usa o corpo do passo da sequencia. |
+| 29 | `personalized_step` | `integer` | sim |  |  | Indice do passo da sequencia a que o texto personalizado se aplica. |
+| 30 | `personalized_at` | `timestamp with time zone` | sim |  |  |  |
+| 31 | `personalized_by` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -77,6 +82,7 @@
 | idx_campaign_recipients_email | btree | campaign_id, email | não | sim |  | `CREATE INDEX idx_campaign_recipients_email ON public.campaign_recipients USING btree (campaign_id, email)` |
 | idx_campaign_recipients_next_action | btree | campaign_id, next_action_at | não | sim | `(sequence_completed_at IS NULL)` | `CREATE INDEX idx_campaign_recipients_next_action ON public.campaign_recipients USING btree (campaign_id, next_action_at) WHERE (sequence_completed_at IS NULL)` |
 | idx_campaign_recipients_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_campaign_recipients_org ON public.campaign_recipients USING btree (organization_id)` |
+| idx_campaign_recipients_personalized_pendente | btree | campaign_id, personalized_step | não | sim | `(personalized_body IS NULL)` | `CREATE INDEX idx_campaign_recipients_personalized_pendente ON public.campaign_recipients USING btree (campaign_id, personalized_step) WHERE (personalized_body IS NULL)` |
 | idx_campaign_recipients_stakeholder | btree | stakeholder_id | não | sim |  | `CREATE INDEX idx_campaign_recipients_stakeholder ON public.campaign_recipients USING btree (stakeholder_id)` |
 | idx_campaign_recipients_variant | btree | campaign_id, variant | não | sim |  | `CREATE INDEX idx_campaign_recipients_variant ON public.campaign_recipients USING btree (campaign_id, variant)` |
 

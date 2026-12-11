@@ -808,6 +808,7 @@ _nenhum_
 | public.normal_two_sided_p(_z double precision) | service_role | EXECUTE |
 | public.normalize_suppression_email() | authenticated | EXECUTE |
 | public.normalize_suppression_email() | service_role | EXECUTE |
+| public.notificar_tarefas_vencidas() | service_role | EXECUTE |
 | public.notify_on_enrichment() | authenticated | EXECUTE |
 | public.notify_on_enrichment() | service_role | EXECUTE |
 | public.notify_on_workflow_complete() | authenticated | EXECUTE |
@@ -870,6 +871,8 @@ _nenhum_
 | public.read_client_error_summary(_org_id uuid, _horas integer, _limite integer) | service_role | EXECUTE |
 | public.reap_stuck_campaign_messages(p_stale_after_seconds integer) | service_role | EXECUTE |
 | public.reap_stuck_queue_tasks(p_stale_after_seconds integer) | service_role | EXECUTE |
+| public.reatribuir_registros(p_org uuid, p_de uuid, p_para uuid) | authenticated | EXECUTE |
+| public.reatribuir_registros(p_org uuid, p_de uuid, p_para uuid) | service_role | EXECUTE |
 | public.recalcular_ciclo_de_vida_empresa(p_company_id uuid) | service_role | EXECUTE |
 | public.recalcular_ciclo_de_vida_todas(p_org_id uuid) | service_role | EXECUTE |
 | public.recontar_reunioes_campanha(p_org_id uuid) | service_role | EXECUTE |
@@ -879,6 +882,7 @@ _nenhum_
 | public.record_org_violation(_expected_org uuid, _payload jsonb) | service_role | EXECUTE |
 | public.record_places_api_call(_organization_id uuid, _tier text, _calls integer) | service_role | EXECUTE |
 | public.record_vault_cookie_snapshots(_payload jsonb) | service_role | EXECUTE |
+| public.reenfileirar_enriquecimento(p_dias integer, p_limite integer) | service_role | EXECUTE |
 | public.refresh_deal_prediction(_deal_id uuid) | authenticated | EXECUTE |
 | public.refresh_deal_prediction(_deal_id uuid) | service_role | EXECUTE |
 | public.refresh_lead_score(_stakeholder_id uuid) | authenticated | EXECUTE |
@@ -946,6 +950,8 @@ _nenhum_
 | public.touch_api_key(_key_id uuid) | service_role | EXECUTE |
 | public.touch_last_known_ip() | authenticated | EXECUTE |
 | public.touch_last_known_ip() | service_role | EXECUTE |
+| public.transferir_propriedade(p_org uuid, p_novo_dono uuid) | authenticated | EXECUTE |
+| public.transferir_propriedade(p_org uuid, p_novo_dono uuid) | service_role | EXECUTE |
 | public.trg_companies_ciclo_de_vida() | service_role | EXECUTE |
 | public.trg_companies_score_ciclo_de_vida() | service_role | EXECUTE |
 | public.trg_deal_ciclo_de_vida() | service_role | EXECUTE |

@@ -30,16 +30,21 @@
 | 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 13 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 14 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  |  |
+| 15 | `assigned_to` | `uuid` | sim |  |  | Membro da organizacao responsavel pela tarefa; nulo = responsavel e o dono (user_id). |
+| 16 | `recurrence` | `text` | não | `'none'::text` |  | none \| daily \| weekly \| monthly. Ao concluir, a proxima ocorrencia e criada. |
+| 17 | `snoozed_until` | `timestamp with time zone` | sim |  |  | Lembrete silenciado ate este instante. |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| deal_tasks_assigned_to_fkey | FOREIGN KEY | `FOREIGN KEY (assigned_to) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | deal_tasks_deal_id_fkey | FOREIGN KEY | `FOREIGN KEY (deal_id) REFERENCES deals(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | deal_tasks_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE NOT VALID` | CASCADE | NO ACTION | não |
 | deal_tasks_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | deal_tasks_priority_check | CHECK | `CHECK (priority = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text]))` |  |  | sim |
+| deal_tasks_recurrence_check | CHECK | `CHECK (recurrence = ANY (ARRAY['none'::text, 'daily'::text, 'weekly'::text, 'monthly'::text]))` |  |  | sim |
 
 
 ## Índices
@@ -49,6 +54,7 @@
 | deal_tasks_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX deal_tasks_pkey ON public.deal_tasks USING btree (id)` |
 | idx_deal_tasks_deal | btree | deal_id | não | sim |  | `CREATE INDEX idx_deal_tasks_deal ON public.deal_tasks USING btree (deal_id)` |
 | idx_deal_tasks_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_deal_tasks_org ON public.deal_tasks USING btree (organization_id)` |
+| idx_deal_tasks_responsavel | btree | organization_id, assigned_to, completed | não | sim |  | `CREATE INDEX idx_deal_tasks_responsavel ON public.deal_tasks USING btree (organization_id, assigned_to, completed)` |
 | idx_deal_tasks_user_due | btree | user_id, due_at | não | sim |  | `CREATE INDEX idx_deal_tasks_user_due ON public.deal_tasks USING btree (user_id, due_at)` |
 
 

@@ -26,10 +26,10 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.campaign_events](tables/public/campaign_events.md) | table | sim | 1 | 10 | não |  |
 | [public.campaign_meetings](tables/public/campaign_meetings.md) | table | sim | 1 | 6 | não | Uma linha por empresa que virou cliente por campanha. Fonte de campaigns.meetings: garante que o ganho conta uma vez so. |
 | [public.campaign_messages](tables/public/campaign_messages.md) | table | sim | 3 | 17 | não |  |
-| [public.campaign_recipients](tables/public/campaign_recipients.md) | table | sim | 4 | 26 | não |  |
+| [public.campaign_recipients](tables/public/campaign_recipients.md) | table | sim | 4 | 31 | não |  |
 | [public.campaign_replies](tables/public/campaign_replies.md) | table | sim | 1 | 17 | não |  |
 | [public.campaign_warmup_state](tables/public/campaign_warmup_state.md) | table | sim | 2 | 8 | não |  |
-| [public.campaigns](tables/public/campaigns.md) | table | sim | 5 | 26 | não |  |
+| [public.campaigns](tables/public/campaigns.md) | table | sim | 5 | 30 | não |  |
 | [public.changelog_entries](tables/public/changelog_entries.md) | table | sim | 2 | 8 | não |  |
 | [public.circuit_breaker_alert_history](tables/public/circuit_breaker_alert_history.md) | table | sim | 2 | 7 | não |  |
 | [public.circuit_breaker_alert_settings](tables/public/circuit_breaker_alert_settings.md) | table | sim | 2 | 7 | não |  |
@@ -52,7 +52,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.deal_lost_reasons](tables/public/deal_lost_reasons.md) | table | sim | 4 | 9 | não | Catálogo de motivos de perda por organização (GAPS-ENTERPRISE:83). |
 | [public.deal_predictions](tables/public/deal_predictions.md) | table | sim | 5 | 12 | não |  |
 | [public.deal_stages](tables/public/deal_stages.md) | table | sim | 4 | 10 | não |  |
-| [public.deal_tasks](tables/public/deal_tasks.md) | table | sim | 4 | 14 | não |  |
+| [public.deal_tasks](tables/public/deal_tasks.md) | table | sim | 4 | 17 | não |  |
 | [public.deals](tables/public/deals.md) | table | sim | 5 | 22 | não |  |
 | [public.dlq_alert_history](tables/public/dlq_alert_history.md) | table | sim | 1 | 8 | não |  |
 | [public.dlq_alert_settings](tables/public/dlq_alert_settings.md) | table | sim | 4 | 8 | não |  |

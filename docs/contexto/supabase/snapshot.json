@@ -3191,6 +3191,71 @@
         "type": "text"
       },
       {
+        "comment": "Assunto escrito para este destinatario (email-writer-bulk). Nulo = usa o assunto do passo da sequencia.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "personalized_subject",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "campaign_recipients",
+        "type": "text"
+      },
+      {
+        "comment": "Corpo escrito para este destinatario (email-writer-bulk). Nulo = usa o corpo do passo da sequencia.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "personalized_body",
+        "nullable": true,
+        "position": 28,
+        "schema": "public",
+        "table": "campaign_recipients",
+        "type": "text"
+      },
+      {
+        "comment": "Indice do passo da sequencia a que o texto personalizado se aplica.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "personalized_step",
+        "nullable": true,
+        "position": 29,
+        "schema": "public",
+        "table": "campaign_recipients",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "personalized_at",
+        "nullable": true,
+        "position": 30,
+        "schema": "public",
+        "table": "campaign_recipients",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "personalized_by",
+        "nullable": true,
+        "position": 31,
+        "schema": "public",
+        "table": "campaign_recipients",
+        "type": "uuid"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -3852,6 +3917,58 @@
         "schema": "public",
         "table": "campaigns",
         "type": "text"
+      },
+      {
+        "comment": "Quando true, o disparo so acontece dentro da janela local do destinatario (C6).",
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "send_window_enabled",
+        "nullable": false,
+        "position": 27,
+        "schema": "public",
+        "table": "campaigns",
+        "type": "boolean"
+      },
+      {
+        "comment": "Hora local (0-23) em que a janela abre.",
+        "default": "8",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "send_window_start",
+        "nullable": false,
+        "position": 28,
+        "schema": "public",
+        "table": "campaigns",
+        "type": "smallint"
+      },
+      {
+        "comment": "Hora local (1-24) em que a janela fecha (exclusiva).",
+        "default": "18",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "send_window_end",
+        "nullable": false,
+        "position": 29,
+        "schema": "public",
+        "table": "campaigns",
+        "type": "smallint"
+      },
+      {
+        "comment": "Dias da semana permitidos, ISO: 1=segunda ... 7=domingo.",
+        "default": "'{1,2,3,4,5}'::smallint[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "send_window_days",
+        "nullable": false,
+        "position": 30,
+        "schema": "public",
+        "table": "campaigns",
+        "type": "smallint[]"
       },
       {
         "comment": null,
@@ -7271,6 +7388,45 @@
         "schema": "public",
         "table": "deal_tasks",
         "type": "uuid"
+      },
+      {
+        "comment": "Membro da organizacao responsavel pela tarefa; nulo = responsavel e o dono (user_id).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "assigned_to",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "deal_tasks",
+        "type": "uuid"
+      },
+      {
+        "comment": "none | daily | weekly | monthly. Ao concluir, a proxima ocorrencia e criada.",
+        "default": "'none'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recurrence",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "deal_tasks",
+        "type": "text"
+      },
+      {
+        "comment": "Lembrete silenciado ate este instante.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "snoozed_until",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "deal_tasks",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -24246,6 +24402,41 @@
       },
       {
         "columns": [
+          "send_window_days"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (send_window_days <@ ARRAY[1::smallint, 2::smallint, 3::smallint, 4::smallint, 5::smallint, 6::smallint, 7::smallint])",
+        "name": "campaigns_send_window_dias_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "send_window_start",
+          "send_window_end"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (send_window_start >= 0 AND send_window_end <= 24 AND send_window_start < send_window_end)",
+        "name": "campaigns_send_window_horas_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "user_id"
         ],
         "deferrable": false,
@@ -25422,6 +25613,25 @@
       },
       {
         "columns": [
+          "assigned_to"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (assigned_to) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "deal_tasks_assigned_to_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "deal_tasks",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "deal_id"
         ],
         "deferrable": false,
@@ -25482,6 +25692,23 @@
         "deferrable": false,
         "definition": "CHECK (priority = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text]))",
         "name": "deal_tasks_priority_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "deal_tasks",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "recurrence"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (recurrence = ANY (ARRAY['none'::text, 'daily'::text, 'weekly'::text, 'monthly'::text]))",
+        "name": "deal_tasks_recurrence_check",
         "on_delete": null,
         "on_update": null,
         "ref_columns": [],
@@ -27819,7 +28046,7 @@
           "type"
         ],
         "deferrable": false,
-        "definition": "CHECK (type = ANY (ARRAY['system'::text, 'signal'::text, 'scrape'::text, 'enrichment'::text, 'discovery'::text]))",
+        "definition": "CHECK (type = ANY (ARRAY['system'::text, 'signal'::text, 'scrape'::text, 'enrichment'::text, 'discovery'::text, 'task_due'::text]))",
         "name": "notifications_type_check",
         "on_delete": null,
         "on_update": null,
@@ -31763,6 +31990,24 @@
           "jobid": 193,
           "jobname": "workflow-engine-scheduled-30min",
           "schedule": "13,43 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": " select public.notificar_tarefas_vencidas(); ",
+          "database": "postgres",
+          "jobid": 194,
+          "jobname": "notificar-tarefas-5min",
+          "schedule": "*/5 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": " select public.reenfileirar_enriquecimento(90, 200); ",
+          "database": "postgres",
+          "jobid": 195,
+          "jobname": "reenfileirar-enriquecimento-diario",
+          "schedule": "32 4 * * *",
           "username": "postgres"
         }
       ]
@@ -36990,7 +37235,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 63,
+          "code_total_files": 64,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -37015,6 +37260,7 @@
             "public.pii_scan",
             "public.read_audit_logs_safe",
             "public.read_client_error_summary",
+            "public.reatribuir_registros",
             "public.refresh_org_scores",
             "public.replay_instagram_dead_letter_batch",
             "public.replay_web_dead_letter_batch",
@@ -38661,6 +38907,38 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [
+            "194:notificar-tarefas-5min"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Cria a notificacao dos lembretes de tarefa vencidos e marca reminded. Roda a cada 5 min pelo cron.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d5aaf7e3e0797243",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "notificar_tarefas_vencidas",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -40387,6 +40665,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_org uuid, p_de uuid, p_para uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useOrganizations.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "A7: move empresas/negocios/tarefas/atividades de um membro para outro dentro da org. Admin-only.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "0121ea95a4e7f617",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "reatribuir_registros",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_company_id uuid",
         "callers": {
           "code": [
@@ -40692,6 +41005,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "record_vault_cookie_snapshots",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_dias integer, p_limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "195:reenfileirar-enriquecimento-diario"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Reenfileira empresas com CNPJ vencido (nunca enriquecidas ou updated_at antigo). Retorna quantas entradas criou.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d9cd0861415024f0",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "reenfileirar_enriquecimento",
         "owner": "postgres",
         "returns": "integer",
         "schema": "public",
@@ -42097,6 +42447,41 @@
         "name": "touch_last_known_ip",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_org uuid, p_novo_dono uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useOrganizations.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "A7: troca organizations.owner_id, exigindo que o chamador seja o dono atual e o destino um membro (promovido a admin).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7949529480589adf",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "transferir_propriedade",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -45054,6 +45439,13 @@
         },
         {
           "arguments": "",
+          "function_name": "notificar_tarefas_vencidas",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
           "function_name": "notify_on_enrichment",
           "grantee": "authenticated",
           "privileges": "EXECUTE",
@@ -45487,6 +45879,20 @@
           "schema": "public"
         },
         {
+          "arguments": "p_org uuid, p_de uuid, p_para uuid",
+          "function_name": "reatribuir_registros",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_org uuid, p_de uuid, p_para uuid",
+          "function_name": "reatribuir_registros",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "p_company_id uuid",
           "function_name": "recalcular_ciclo_de_vida_empresa",
           "grantee": "service_role",
@@ -45545,6 +45951,13 @@
         {
           "arguments": "_payload jsonb",
           "function_name": "record_vault_cookie_snapshots",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_dias integer, p_limite integer",
+          "function_name": "reenfileirar_enriquecimento",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -46014,6 +46427,20 @@
         {
           "arguments": "",
           "function_name": "touch_last_known_ip",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_org uuid, p_novo_dono uuid",
+          "function_name": "transferir_propriedade",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_org uuid, p_novo_dono uuid",
+          "function_name": "transferir_propriedade",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -50772,6 +51199,21 @@
       },
       {
         "columns": [
+          "campaign_id",
+          "personalized_step"
+        ],
+        "definition": "CREATE INDEX idx_campaign_recipients_personalized_pendente ON public.campaign_recipients USING btree (campaign_id, personalized_step) WHERE (personalized_body IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_campaign_recipients_personalized_pendente",
+        "predicate": "(personalized_body IS NULL)",
+        "schema": "public",
+        "table": "campaign_recipients"
+      },
+      {
+        "columns": [
           "stakeholder_id"
         ],
         "definition": "CREATE INDEX idx_campaign_recipients_stakeholder ON public.campaign_recipients USING btree (stakeholder_id)",
@@ -51597,6 +52039,21 @@
       },
       {
         "columns": [
+          "organization_id",
+          "id"
+        ],
+        "definition": "CREATE INDEX idx_companies_timezone ON public.companies USING btree (organization_id, id) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_companies_timezone",
+        "predicate": "(deleted_at IS NULL)",
+        "schema": "public",
+        "table": "companies"
+      },
+      {
+        "columns": [
           "user_id",
           "created_at"
         ],
@@ -52257,6 +52714,22 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_deal_tasks_org",
+        "predicate": null,
+        "schema": "public",
+        "table": "deal_tasks"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "assigned_to",
+          "completed"
+        ],
+        "definition": "CREATE INDEX idx_deal_tasks_responsavel ON public.deal_tasks USING btree (organization_id, assigned_to, completed)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_deal_tasks_responsavel",
         "predicate": null,
         "schema": "public",
         "table": "deal_tasks"
@@ -57432,6 +57905,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['assigned_to']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.deal_tasks.deal_tasks_assigned_to_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['organization_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.feature_flags.feature_flags_organization_id_fkey",
         "severity": "BAIXA"
@@ -61358,6 +61837,36 @@
         "name": "rpcs_da_ui_de_volta_ao_alcance",
         "statements": null,
         "version": "20261207280000"
+      },
+      {
+        "name": "refresh_automatico_enriquecimento",
+        "statements": null,
+        "version": "20261210120000"
+      },
+      {
+        "name": "transferencia_e_reatribuicao",
+        "statements": null,
+        "version": "20261210130000"
+      },
+      {
+        "name": "tarefas_do_deal_atribuicao_e_recorrencia",
+        "statements": null,
+        "version": "20261210200000"
+      },
+      {
+        "name": "lembretes_de_tarefa_servidor",
+        "statements": null,
+        "version": "20261210201000"
+      },
+      {
+        "name": "janela_de_envio_das_campanhas",
+        "statements": null,
+        "version": "20261210202000"
+      },
+      {
+        "name": "email_personalizado_por_destinatario",
+        "statements": null,
+        "version": "20261211120000"
       }
     ],
     "policies": [

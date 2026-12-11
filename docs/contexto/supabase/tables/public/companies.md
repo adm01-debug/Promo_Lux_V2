@@ -122,6 +122,7 @@
 | idx_companies_sector_trgm | gin | sector | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_companies_sector_trgm ON public.companies USING gin (sector gin_trgm_ops) WHERE (deleted_at IS NULL)` |
 | idx_companies_source | btree | source | não | sim |  | `CREATE INDEX idx_companies_source ON public.companies USING btree (source)` |
 | idx_companies_starred | btree | starred | não | sim |  | `CREATE INDEX idx_companies_starred ON public.companies USING btree (starred)` |
+| idx_companies_timezone | btree | organization_id, id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_companies_timezone ON public.companies USING btree (organization_id, id) WHERE (deleted_at IS NULL)` |
 | idx_companies_user_created | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_companies_user_created ON public.companies USING btree (user_id, created_at DESC)` |
 | idx_companies_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_companies_user_id ON public.companies USING btree (user_id)` |
 | idx_companies_user_id_ipc_score | btree | user_id, ipc_score | não | sim |  | `CREATE INDEX idx_companies_user_id_ipc_score ON public.companies USING btree (user_id, ipc_score DESC)` |

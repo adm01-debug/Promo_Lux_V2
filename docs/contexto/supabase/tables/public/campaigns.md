@@ -42,6 +42,10 @@
 | 24 | `ab_winner_p_value` | `numeric` | sim |  |  |  |
 | 25 | `ab_winner_lift` | `numeric` | sim |  |  |  |
 | 26 | `ab_winner_reason` | `text` | sim |  |  |  |
+| 27 | `send_window_enabled` | `boolean` | não | `false` |  | Quando true, o disparo so acontece dentro da janela local do destinatario (C6). |
+| 28 | `send_window_start` | `smallint` | não | `8` |  | Hora local (0-23) em que a janela abre. |
+| 29 | `send_window_end` | `smallint` | não | `18` |  | Hora local (1-24) em que a janela fecha (exclusiva). |
+| 30 | `send_window_days` | `smallint[]` | não | `'{1,2,3,4,5}'::smallint[]` |  | Dias da semana permitidos, ISO: 1=segunda ... 7=domingo. |
 
 
 ## Constraints
@@ -52,6 +56,8 @@
 | campaigns_ab_winner_metric_check | CHECK | `CHECK (ab_winner_metric = ANY (ARRAY['open'::text, 'click'::text, 'reply'::text]))` |  |  | sim |
 | campaigns_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT NOT VALID` | RESTRICT | NO ACTION | não |
 | campaigns_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| campaigns_send_window_dias_check | CHECK | `CHECK (send_window_days <@ ARRAY[1::smallint, 2::smallint, 3::smallint, 4::smallint, 5::smallint, 6::smallint, 7::smallint])` |  |  | sim |
+| campaigns_send_window_horas_check | CHECK | `CHECK (send_window_start >= 0 AND send_window_end <= 24 AND send_window_start < send_window_end)` |  |  | sim |
 | campaigns_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 
 

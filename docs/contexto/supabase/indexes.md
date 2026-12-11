@@ -100,6 +100,7 @@ Uso e tamanho em `stats.md`.
 | public.campaign_recipients | idx_campaign_recipients_email | btree | campaign_id, email | não | sim |  |
 | public.campaign_recipients | idx_campaign_recipients_next_action | btree | campaign_id, next_action_at | não | sim | `(sequence_completed_at IS NULL)` |
 | public.campaign_recipients | idx_campaign_recipients_org | btree | organization_id | não | sim |  |
+| public.campaign_recipients | idx_campaign_recipients_personalized_pendente | btree | campaign_id, personalized_step | não | sim | `(personalized_body IS NULL)` |
 | public.campaign_recipients | idx_campaign_recipients_stakeholder | btree | stakeholder_id | não | sim |  |
 | public.campaign_recipients | idx_campaign_recipients_variant | btree | campaign_id, variant | não | sim |  |
 | public.campaign_replies | campaign_replies_pkey | btree | id | sim | sim |  |
@@ -158,6 +159,7 @@ Uso e tamanho em `stats.md`.
 | public.companies | idx_companies_sector_trgm | gin | sector | não | sim | `(deleted_at IS NULL)` |
 | public.companies | idx_companies_source | btree | source | não | sim |  |
 | public.companies | idx_companies_starred | btree | starred | não | sim |  |
+| public.companies | idx_companies_timezone | btree | organization_id, id | não | sim | `(deleted_at IS NULL)` |
 | public.companies | idx_companies_user_created | btree | user_id, created_at | não | sim |  |
 | public.companies | idx_companies_user_id | btree | user_id | não | sim |  |
 | public.companies | idx_companies_user_id_ipc_score | btree | user_id, ipc_score | não | sim |  |
@@ -204,6 +206,7 @@ Uso e tamanho em `stats.md`.
 | public.deal_tasks | deal_tasks_pkey | btree | id | sim | sim |  |
 | public.deal_tasks | idx_deal_tasks_deal | btree | deal_id | não | sim |  |
 | public.deal_tasks | idx_deal_tasks_org | btree | organization_id | não | sim |  |
+| public.deal_tasks | idx_deal_tasks_responsavel | btree | organization_id, assigned_to, completed | não | sim |  |
 | public.deal_tasks | idx_deal_tasks_user_due | btree | user_id, due_at | não | sim |  |
 | public.deals | deals_org_hubspot_id_uk | btree | organization_id, hubspot_id | sim | sim | `(hubspot_id IS NOT NULL)` |
 | public.deals | deals_pkey | btree | id | sim | sim |  |
