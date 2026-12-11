@@ -23,7 +23,8 @@ import { applyEmailTracking } from "../_shared/tracking-links.ts";
 import { comRodapeDeDescadastro, listUnsubscribeHeaders, unsubscribeUrl } from "../_shared/descadastro.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
-import { personalizarModelo } from "../_shared/template-campanha.ts";`nimport { textoDoEnvio } from "../_shared/email-writer.ts";
+import { personalizarModelo } from "../_shared/template-campanha.ts";
+import { textoDoEnvio } from "../_shared/email-writer.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 
