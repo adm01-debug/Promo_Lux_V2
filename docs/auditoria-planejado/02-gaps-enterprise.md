@@ -128,7 +128,7 @@
 |---|---|---|---|---|---|
 | I2 | Lead scoring por ML "Modelo treinado em dados históricos do tenant" (matriz #28 ✅) | GAPS:201, GAPS:266 | PARCIAL | Score heurístico em SQL (`refresh_lead_score`, cron `refresh-scores-daily` em `20261121193000_*.sql:451`) + LLM por prompt (`lead-score-ai/index.ts:32,135`, Gemini 2.5 Flash), chamado em `StakeholderFinderView.tsx:71` | Modelo treinado no histórico de ganhos/perdas do tenant |
 | I3 | Next best action "Sugestão por contato" (matriz #49 ✅) | GAPS:202, GAPS:287 | PARCIAL | As RPCs existem e o painel também, mas só dentro de Configurações e só para admin (`SettingsView.tsx:288-305`, `isAdmin = useCan("audit_logs","view")`) | Mostrar a NBA no deal/contato para SDR (`DealDetailDrawer`/`StakeholderFinderView`) |
-| I4 | Email writer em massa (matriz #30 ✅ "ai-agent") | GAPS:203, GAPS:268 | AUSENTE | `ai-agent` é um chat unitário com contexto das top 10 empresas por `user_id` (`ai-agent/index.ts:116-120`). `rg -i "bulk\|lote\|personaliz" ai-agent` → 0 | Geração em lote por prospect, ligada a campanha/template |
+| I4 | Email writer em massa (matriz #30 ✅ "ai-agent") | GAPS:203, GAPS:268 | IMPLEMENTADO | `email-writer-bulk/index.ts` gera assunto+corpo por destinatário (até 25 por lote, concorrência 3, `tone`/`instructions`), grava em `campaign_recipients.personalized_*` (`20261211120000_email_personalizado_por_destinatario.sql`); `campaign-dispatch` usa o texto quando `personalized_step` bate com o passo (`_shared/email-writer.ts`, `textoDoEnvio`); UI `BulkEmailWriter.tsx` aberta por "E-mails em lote" em `CampaignsView.tsx` | Restam: transcrição do resultado no histórico do destinatário e reescrita individual |
 | I5 | Conversation intelligence "Transcrever calls, summary, sentiment, talk ratio" (matriz #29 ✅) | GAPS:204, GAPS:267 | PARCIAL | `conversation-intel/index.ts:3,38,101` analisa texto colado (sentimento, sinais de compra, próximos passos); chamado em `DealDetailDrawer.tsx:47` | Transcrição de áudio e talk ratio |
 | I7 | Buyer intent agregado (Bombora, G2) | GAPS:206 | AUSENTE | Só sinais manuais + technographics | Provedor externo de intent |
 | I8 | Content recommendation | GAPS:207 | AUSENTE | Nada | Tudo |
@@ -160,7 +160,7 @@
 | 24 | Mobile native | ✅ | PARCIAL | Só PWA, sem push (G11) |
 | 28 | Lead scoring ML | ✅ | PARCIAL | Heurística + LLM, sem modelo treinado (I2) |
 | 29 | Conversation intel | ✅ | PARCIAL | Sem transcrição (I5) |
-| 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário; em massa = AUSENTE (I4) |
+| 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário + lote por destinatário (I4 implementado); falta reescrita individual no drawer |
 | 31 | Workflow visual editor | ✅ | PARCIAL | 6 de 9 tipos não executam (E1) |
 | 32 | Workflow scheduling | ✅ | AUSENTE | Nenhum cron chama `workflow-engine` (E2) |
 | 33 | Custom dashboards | ✅ | PARCIAL | Só reordenar (F1) |
@@ -192,7 +192,7 @@
 | R4.4 | Auditoria SOC 2 Type II (Vanta/Drata) | GAPS:365 | NÃO VERIFICÁVEL | Externo | — |
 | R4.5 | DPA, Privacy Policy, ROPA, DPIA documentados | GAPS:366 | AUSENTE | Ver H8 (só `LGPD.md`) | Os 4 documentos |
 | R4.6 | Lead scoring por ML treinado | GAPS:367 | PARCIAL | Ver I2 | Modelo treinado |
-| R4.7 | Email writer IA em massa | GAPS:368 | AUSENTE | Ver I4 | Tudo |
+| R4.7 | Email writer IA em massa | GAPS:368 | IMPLEMENTADO | Ver I4 | Reescrita individual |
 | R4.8 | Conversation intelligence "transcrição + sentiment via Gemini Pro" | GAPS:369 | PARCIAL | Sentimento com Gemini **Flash**, sem transcrição (I5) | Transcrição |
 | R4.9 | Dashboards customizáveis (drag-and-drop widgets) | GAPS:370 | PARCIAL | Ver F1 | Adicionar/remover/redimensionar |
 
