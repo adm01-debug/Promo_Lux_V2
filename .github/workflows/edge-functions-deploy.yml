@@ -53,8 +53,18 @@ concurrency:
   # Serializa deploys por ambiente. Duas publicações simultâneas no mesmo
   # projeto podem deixar versões intercaladas de functions que compartilham
   # código em _shared.
+  #
+  # cancel-in-progress: true (não false). O job `apply` fica em `waiting` no
+  # Environment `Production` até um reviewer aprovar; enquanto ninguém aprova,
+  # o run antigo prendia o grupo pra sempre e todo push seguinte ficava
+  # `pending` com 0 jobs (runs 48651339779 de 2026-12-10 21:26 a 2026-12-11
+  # 14:04, quase 17h parado). `cancel-in-progress: true` cancela esse run
+  # `waiting` assim que chega um push mais novo no mesmo grupo -- como o job
+  # ainda não começou a executar (só está esperando aprovação), não há deploy
+  # em andamento para interromper, então não recria o risco de versões
+  # intercaladas que o comentário original queria evitar.
   group: edge-fn-deploy-${{ github.event_name == 'pull_request' && 'staging' || (inputs.environment || 'Production') }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   # -------------------------------------------------------------------------
