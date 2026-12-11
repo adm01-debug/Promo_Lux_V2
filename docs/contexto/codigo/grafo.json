@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 678,
- "arestas": 2344,
+ "nos": 681,
+ "arestas": 2357,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 154
+   "importado_por": 155
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 134
+   "importado_por": 135
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 89
+   "importado_por": 90
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
-   "importado_por": 57
+   "importado_por": 58
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -61,12 +61,12 @@
    "importado_por": 38
   },
   {
-   "arquivo": "supabase/functions/_shared/cron-auth.ts",
+   "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 33
   },
   {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 32
+   "arquivo": "supabase/functions/_shared/cron-auth.ts",
+   "importado_por": 33
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -85,12 +85,12 @@
    "importado_por": 26
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
+   "arquivo": "src/components/lux/DataError.tsx",
    "importado_por": 25
   },
   {
-   "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 24
+   "arquivo": "src/components/ui/switch.tsx",
+   "importado_por": 25
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -98,7 +98,7 @@
   },
   {
    "arquivo": "src/contexts/demo-context.ts",
-   "importado_por": 21
+   "importado_por": 22
   },
   {
    "arquivo": "src/hooks/usePermissions.ts",

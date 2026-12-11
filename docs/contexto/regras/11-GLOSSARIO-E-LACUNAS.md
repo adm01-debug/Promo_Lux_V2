@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3542f832d` · branch `main` · 2026-12-11 11:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c3f3374197` · branch `main` · 2026-12-11 12:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -208,6 +208,7 @@
 | `ComponentState` (TS) | operational \| degraded \| outage \| unknown |  | `src/hooks/useStatusPage.ts` |
 | `WebhookHealth` (TS) | ativo \| com-falhas \| desativado-por-erro |  | `src/hooks/useWebhooks.ts` |
 | `WEBHOOK_EVENTS` (TS) | "companies.insert", "companies.update", "companies.delete", "deals.insert", "deals.update", "deals.delete", "stakeholders.insert", "stakeholders.update", "stakeholders.delete", "security.org_violation_threshold", "scrape_jobs.completed", "scrape_jobs.failed", "workflows.completed", "workflows.failed … |  | `src/hooks/useWebhooks.ts` |
+| `ModeloAtribuicao` (TS) | primeiro \| ultimo \| linear |  | `src/lib/attribution.ts` |
 | `SituacaoDeInicio` (TS) | sem-data \| agendada \| iniciada |  | `src/lib/campaign-start.ts` |
 | `CampaignStatus` (TS) | active \| paused \| draft \| completed |  | `src/lib/campaigns.ts` |
 | `StageType` (TS) | open \| won \| lost |  | `src/lib/deal-stages.ts` |

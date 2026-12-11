@@ -32,6 +32,7 @@
     "useApiKeys",
     "useApiLatency",
     "useApiLatencyTrend",
+    "useAtribuicao",
     "useAuditLogExport",
     "useAuditTables",
     "useAuditTrail",
@@ -190,6 +191,7 @@
     "useApiKeys",
     "useApiLatency",
     "useApiLatencyTrend",
+    "useAtribuicao",
     "useAuditLogExport",
     "useAuditTables",
     "useAuditTrail",
@@ -521,7 +523,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 332
+   "arquivos_puxados": 335
   },
   {
    "protegida": true,
@@ -1383,6 +1385,7 @@
    "hooks": [
     "useActiveOrganization",
     "useAnalyticsData",
+    "useAtribuicao",
     "useAuth",
     "useCohort",
     "useContext",
@@ -1425,6 +1428,7 @@
    "hooks_locais": [
     "useActiveOrganization",
     "useAnalyticsData",
+    "useAtribuicao",
     "useAuth",
     "useCohort",
     "useCreateGoal",
@@ -1456,6 +1460,7 @@
     "useUpdateMemberRole"
    ],
    "tabelas": [
+    "campaign_recipients",
     "campaigns",
     "companies",
     "deal_stages",
@@ -1503,7 +1508,7 @@
     "CFO",
     "CTO"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 52
   },
   {
    "id": "automations",
@@ -1837,6 +1842,7 @@
     "useApiKeys",
     "useApiLatency",
     "useApiLatencyTrend",
+    "useAtribuicao",
     "useAuditLogExport",
     "useAuditTables",
     "useAuditTrail",
@@ -1981,6 +1987,7 @@
     "useApiKeys",
     "useApiLatency",
     "useApiLatencyTrend",
+    "useAtribuicao",
     "useAuditLogExport",
     "useAuditTables",
     "useAuditTrail",
@@ -2288,7 +2295,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 291
+   "arquivos_puxados": 294
   },
   {
    "id": "deals",

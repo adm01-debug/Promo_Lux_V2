@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3542f832d` · branch `main` · 2026-12-11 11:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c3f3374197` · branch `main` · 2026-12-11 12:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1216,7 +1216,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `wait` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `webhook` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `website_visit` | escreve | `src/lib/demoData.ts` |
-| `type` | `won` | compara, escreve | `src/components/lux/analytics/usePipelineFunnel.ts`<br>`src/lib/deal-stages.ts` |
+| `type` | `won` | compara, escreve, filtra | `src/components/lux/analytics/useAtribuicao.ts`<br>`src/components/lux/analytics/usePipelineFunnel.ts`<br>`src/lib/deal-stages.ts` |
 | `type` | `workflow` | escreve | `src/lib/companyTimeline.ts` |
 | `role` | `CEO` | escreve | `src/lib/demoData.ts` |
 | `role` | `CFO` | escreve | `src/lib/demoData.ts` |
@@ -1369,6 +1369,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ComponentState | operational \| degraded \| outage \| unknown | `src/hooks/useStatusPage.ts` |
 | WebhookHealth | ativo \| com-falhas \| desativado-por-erro | `src/hooks/useWebhooks.ts` |
 | WEBHOOK_EVENTS | "companies.insert", "companies.update", "companies.delete", "deals.insert", "deals.update", "deals.delete", "stakeholders.insert", "stakeholders.update", "stakeholders.delete", "security.org_violation_threshold", "scrape_jobs.completed", "scrape_jobs.failed", "workflows.completed", "workflows.failed … | `src/hooks/useWebhooks.ts` |
+| ModeloAtribuicao | primeiro \| ultimo \| linear | `src/lib/attribution.ts` |
 | SituacaoDeInicio | sem-data \| agendada \| iniciada | `src/lib/campaign-start.ts` |
 | CampaignStatus | active \| paused \| draft \| completed | `src/lib/campaigns.ts` |
 | StageType | open \| won \| lost | `src/lib/deal-stages.ts` |
@@ -1764,6 +1765,10 @@ _nenhum item encontrado_
 - **validate(input: WarmupInput)** — `src/hooks/useWarmupProfile.ts`
   ```
   if (!Number.isInteger(input.start_per_day) || input.start_per_day < 1) return "Envios no dia 1 deve ser >= 1."; if (!Number.isInteger(input.daily_increment) || input.daily_increment < 0) return "Incremento diário inválido."; if (!Number.isInteger(input.max_per_day) || input.max_per_day < input.start_per_day) return "Teto diário deve ser >= envios do dia 1."; if (!Number.isInteger(input.ramp_days) || input.ramp_days < 1) return "Duração do ramp-up deve ser >= 1 dia."; if (input.allowed_weekdays.l …
+  ```
+- **calcularAtribuicao(toques: ToqueDeCampanha[], negocios: NegocioFechado[], modelo: ModeloAtribuicao = "ultimo",)** — `src/lib/attribution.ts`
+  ```
+  const toquesPorEmpresa = new Map<string, ToqueDeCampanha[]>(); const totalDeToques = new Map<string, number>(); const nomeDaCampanha = new Map<string, string>(); for (const t of toques) { if (!t.companyId || !t.campaignId) continue; if (emMilissegundos(t.em) === null) continue; const lista = toquesPorEmpresa.get(t.companyId); if (lista) lista.push(t); else toquesPorEmpresa.set(t.companyId, [t]); totalDeToques.set(t.campaignId, (totalDeToques.get(t.campaignId) ?? 0) + 1); if (t.campanha) nomeDaCa …
   ```
 - **calc(base: string, weights: number[])** — `src/lib/cnpj.ts`
   ```
@@ -2356,6 +2361,8 @@ _nenhum item encontrado_
 | 10 | `src/components/lux/ScrapeResultsView.tsx` |
 | 500 | `src/components/lux/ScrapeResultsView.tsx` |
 | 0 | `src/components/lux/StakeholderFinderView.tsx` |
+| 1000 | `src/components/lux/analytics/useAtribuicao.ts` |
+| 20000 | `src/components/lux/analytics/useAtribuicao.ts` |
 | 20000 | `src/components/lux/analytics/usePipelineFunnel.ts` |
 | 500 | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | 100 | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
@@ -2580,6 +2587,7 @@ _nenhum item encontrado_
 | Erro ao remover o workflow | `src/components/lux/WorkflowsView.tsx` |
 | Erro ao salvar a agenda | `src/components/lux/WorkflowsView.tsx` |
 | Organizacao ativa nao definida | `src/components/lux/analytics/useAnalyticsData.ts` |
+| Organizacao ativa nao definida | `src/components/lux/analytics/useAtribuicao.ts` |
 | Organizacao ativa nao definida | `src/components/lux/analytics/usePipelineFunnel.ts` |
 |        aria-live= | `src/components/lux/auth/RateLimitWarning.tsx` |
 | Falha ao escrever os e-mails | `src/components/lux/campaigns/BulkEmailWriter.tsx` |
@@ -2750,8 +2758,7 @@ _nenhum item encontrado_
 | Erro ao criar relatório | `src/hooks/useScheduledReports.ts` |
 | Erro ao enviar agora | `src/hooks/useScheduledReports.ts` |
 | Erro ao excluir | `src/hooks/useScheduledReports.ts` |
-| Falha no envio | `src/hooks/useScheduledReports.ts` |
-| … +125 linhas — lista completa em `context.json` | |
+| … +126 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2783,7 +2790,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2369 testes em 264 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2378 testes em 265 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2875,6 +2882,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 9 | useKeyboardShortcuts — layout do teclado · Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito · Alt+1 navega no macOS, onde Option+1 chega como e.key  · Alt+9 abre o Mapa de Empresas, como promete o doc de funcionalidades … |
 | `src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts` | 9 | db (withOrg) — bulk DELETE scope guards · injeta organization_id ANTES de filtros adicionais (.in) · soft delete: em companies, DELETE vira UPDATE deleted_at mantendo escopo de org · soft delete cobre TODAS as tabelas da lixeira — nenhuma delas emite DELETE real … |
 | `src/integrations/supabase/__tests__/withOrg.switching.test.ts` | 9 | withOrg — E2E switching de organização ativa · fluxo completo: opera em Org A, troca para Org B, e o filtro de leitura acompanha · bloqueia leitura cross-org: estando em Org A, cliente NÃO consegue forçar SELECT em Org B · bloqueia escrita cross-org após switch: tentar inserir com org antiga é interceptado … |
+| `src/lib/__tests__/attribution.test.ts` | 9 | calcularAtribuicao · primeiro toque credita a campanha mais antiga antes do fechamento · ultimo toque credita a campanha mais recente antes do fechamento · toque posterior ao fechamento nao conta … |
 | `src/lib/__tests__/deal-stages.test.ts` | 9 | checkStageTransition · permite andar entre etapas abertas, inclusive voltando · permite fechar a partir de etapa aberta · recusa reabrir negocio ganho e explica o motivo … |
 | `src/lib/__tests__/dsar.test.ts` | 9 | diasDeAtraso (etapa 142) · pedido vencido ha 15 dias mostra 15 · vencido no mesmo dia conta 1 dia quando ja passou do horario · prazo no futuro nao vira atraso negativo … |
 | `src/lib/__tests__/enrichFailureMessages.test.ts` | 9 | describeEnrichFailure · usa o status not_found antes de olhar o erro cru · aponta o CNPJ fora do padrão como causa acionável pelo usuário · separa limite do provedor de credencial recusada … |
@@ -3244,6 +3252,7 @@ _nenhum item encontrado_
 | * Limite do dia para um dia do ramp-up: start + incremento*(dia-1), truncado em max. */ | `src/hooks/useWarmupProfile.ts` |
 | `any`, modelamos apenas o contrato realmente usado pelo wrapper e a cadeia de | `src/integrations/supabase/withOrg.ts` |
 | ou apenas por edge functions / admin). Ficam sob RLS específica e NÃO | `src/integrations/supabase/withOrg.ts` |
+| campanha uma unica vez por negocio. | `src/lib/attribution.ts` |
 | * Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o | `src/lib/campaigns.ts` |
 | * Utilitários de CNPJ — normalização e validação dos dígitos verificadores. | `src/lib/cnpj.ts` |
 | empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos | `src/lib/cohort.ts` |
@@ -3429,5 +3438,4 @@ _nenhum item encontrado_
 | Permissão: dono pode remover a sua própria; org accounts exigem admin | `supabase/functions/email-oauth-disconnect/index.ts` |
 | Conta na lixeira (deleted_at) nao pode continuar sendo sincronizada. | `supabase/functions/email-poll-replies/index.ts` |
 | SMTP nao pode reprovar um e-mail bom. | `supabase/functions/email-verify/index.ts` |
-| A conexao inteira tem prazo; servidor lento nunca segura a resposta. | `supabase/functions/email-verify/index.ts` |
-| … +110 linhas — lista completa em `context.json` | |
+| … +111 linhas — lista completa em `context.json` | |

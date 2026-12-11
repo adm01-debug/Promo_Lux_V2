@@ -149,9 +149,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 255,
+   "arquivos": 257,
    "testes": 69,
-   "linhas": 50905,
+   "linhas": 51169,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -208,7 +208,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 226,
+   "componentes": 227,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",
@@ -220,6 +220,7 @@
     "useApiLatencyAlertHistory",
     "useApiLatencyAlertSettings",
     "useApiLatencyTrend",
+    "useAtribuicao",
     "useAuditLogExport",
     "useAuditTables",
     "useAuditTrail",
@@ -389,6 +390,7 @@
    ],
    "hooks_definidos": [
     "useAnalyticsData",
+    "useAtribuicao",
     "useCohort",
     "usePipelineFunnel"
    ],
@@ -987,6 +989,7 @@
     "useApiLatencyAlertHistory",
     "useApiLatencyAlertSettings",
     "useApiLatencyTrend",
+    "useAtribuicao",
     "useAuditLogExport",
     "useAuditTables",
     "useAuditTrail",
@@ -1867,9 +1870,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 36,
+   "arquivos": 37,
    "testes": 1,
-   "linhas": 3682,
+   "linhas": 3826,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1882,6 +1885,7 @@
     "useApiKeys",
     "useApiLatency",
     "useApiLatencyTrend",
+    "useAtribuicao",
     "useAuditLogExport",
     "useAuditTables",
     "useAuditTrail",
@@ -2237,7 +2241,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 26,
+   "testes": 27,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -2551,6 +2555,7 @@
     "useApiLatencyAlertHistory",
     "useApiLatencyAlertSettings",
     "useApiLatencyTrend",
+    "useAtribuicao",
     "useAuditLogExport",
     "useAuditTables",
     "useAuditTrail",

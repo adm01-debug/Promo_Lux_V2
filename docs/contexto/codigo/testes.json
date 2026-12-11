@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 282,
+ "total": 283,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 258
+  "unit": 259
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 223
+   "arquivos": 224
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1515,6 +1515,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/__tests__/attribution.test.ts",
+   "tipo": "unit",
+   "linhas": 111,
+   "testa": [
+    "src/lib/attribution.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/lib/__tests__/campaign-start.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -2767,6 +2776,7 @@
   "src/integrations/supabase/client.ts": 1,
   "src/integrations/supabase/withOrg.ts": 22,
   "src/lib/api/workflows.ts": 1,
+  "src/lib/attribution.ts": 1,
   "src/lib/campaign-start.ts": 1,
   "src/lib/campaigns.ts": 1,
   "src/lib/cohort.ts": 1,
@@ -2890,6 +2900,7 @@
   ],
   "hooks": [
    "src/components/lux/analytics/useAnalyticsData.ts",
+   "src/components/lux/analytics/useAtribuicao.ts",
    "src/components/lux/analytics/useCohort.ts",
    "src/components/lux/analytics/usePipelineFunnel.ts",
    "src/hooks/unsaved-changes-context.ts",

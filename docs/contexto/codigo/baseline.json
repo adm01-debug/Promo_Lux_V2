@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3542f832db58fb99f897a334c5768846c425431",
+  "commit": "c3f3374197ea8822014ee9972acb187a8a4ace4b",
   "branch": "main",
-  "data_commit": "2026-12-11T08:15:58-03:00",
+  "data_commit": "2026-12-11T08:57:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "c3f3374",
+    "data": "2026-12-11",
+    "assunto": "feat(analytics): atribuicao multi-toque de receita por campanha (gap F5) (#519)"
+   },
    {
     "sha": "f3542f8",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "a01e9c4",
     "data": "2026-12-10",
     "assunto": "fix(automacao): keywords do scrape aceitam o texto que o editor salva (#497)"
-   },
-   {
-    "sha": "7aa7c47",
-    "data": "2026-12-10",
-    "assunto": "fix(automacao): passo de filtro ganha campos de configuração no editor (#495)"
    }
   ],
-  "arquivos_mudados_7d": 459,
+  "arquivos_mudados_7d": 463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 676
+    "mudancas": 672
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 65
+    "mudancas": 62
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "package.json",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -206,11 +206,11 @@
     "mudancas": 23
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 20
    },
    {
-    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 19
    },
    {
@@ -224,10 +224,6 @@
    {
     "arquivo": "docs/GAPS-ENTERPRISE.md",
     "mudancas": 15
-   },
-   {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
-    "mudancas": 13
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
@@ -258,6 +254,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 12
    },
@@ -279,7 +279,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "docs/agentes/lovable-deploy.md",
@@ -294,7 +294,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/StakeholderFinderView.tsx",
+    "arquivo": "src/pages/Index.tsx",
     "mudancas": 9
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1588,
-  "arquivos_codigo": 959,
-  "linhas_codigo": 160924,
+  "arquivos_total": 1592,
+  "arquivos_codigo": 963,
+  "linhas_codigo": 161443,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 23,
-  "componentes": 276,
-  "hooks": 108,
+  "componentes": 277,
+  "hooks": 109,
   "edge_functions": 72,
   "tabelas": 136,
   "migrations": 403,
   "cron_jobs": 55,
-  "testes": 282,
+  "testes": 283,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 364,
-   "linhas": 60679
+   "arquivos": 366,
+   "linhas": 60943
   },
   "src/contexts": {
    "arquivos": 10,
@@ -579,8 +579,8 @@
    "linhas": 10015
   },
   "src/lib": {
-   "arquivos": 94,
-   "linhas": 9033
+   "arquivos": 96,
+   "linhas": 9288
   },
   "src/main.tsx": {
    "arquivos": 1,

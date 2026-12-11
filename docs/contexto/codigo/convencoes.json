@@ -7,22 +7,22 @@
    "src/pages (12)"
   ],
   "componentes": [
-   "src/components (258)",
+   "src/components (259)",
    "src/pages (12)",
    "src/contexts (3)"
   ],
   "hooks": [
    "src/hooks (102)",
-   "src/components (3)",
+   "src/components (4)",
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (59)",
+   "src/lib (60)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (223)",
+   "co-localizado (__tests__) (224)",
    "co-localizado (*.test) (25)",
    "e2e/ (20)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (73%)",
+  "servicos": "camelCase (74%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (276)"
+  ".tsx (277)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(analytics): atribuicao multi-toque de receita por campanha (gap F5) (#519)",
    "feat(tarefas): responsavel, recorrencia, snooze e lembrete no servidor (#501)",
    "feat(campanhas): e-mail personalizado por destinatario em lote (gap I4) (#517)",
    "feat(organizacoes): transferir propriedade e reatribuir registros de membro (#510)",
-   "feat(enriquecimento): refresh automatico de CNPJ vencido (#509)",
-   "feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)"
+   "feat(enriquecimento): refresh automatico de CNPJ vencido (#509)"
   ]
  },
  "pr_template": null,
