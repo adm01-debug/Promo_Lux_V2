@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 683,
+ "nos": 682,
  "arestas": 2359,
  "hubs": [
   {
@@ -234,7 +234,6 @@
   "playwright-fixture.ts",
   "public/sw.js",
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
-  "src/components/ui/toggle-variants.ts",
   "src/integrations/lovable/index.ts",
   "src/lib/constants.ts",
   "src/lib/mcp/index.ts",

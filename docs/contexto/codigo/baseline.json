@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0913566d4242dfa21964c2035057a1e6562303cc",
+  "commit": "3580227a34fc9b429851097871fde37c64453361",
   "branch": "main",
-  "data_commit": "2026-12-11T11:57:30-03:00",
+  "data_commit": "2026-12-11T12:48:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3580227",
+    "data": "2026-12-11",
+    "assunto": "chore: remove toggle-variants.ts orfao (sem componente Toggle associado) (#525)"
+   },
    {
     "sha": "0913566",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "bb85f2a",
     "data": "2026-12-10",
     "assunto": "docs: migrations aplicadas em producao e C9 fechado (#500)"
-   },
-   {
-    "sha": "5c464df",
-    "data": "2026-12-10",
-    "assunto": "feat(automacao): passo de e-mail usa template da biblioteca (#499)"
    }
   ],
-  "arquivos_mudados_7d": 464,
+  "arquivos_mudados_7d": 465,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 79
+    "mudancas": 80
    },
    {
     "pasta": "src/integrations/supabase",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1597,
-  "arquivos_codigo": 967,
-  "linhas_codigo": 162164,
+  "arquivos_total": 1596,
+  "arquivos_codigo": 966,
+  "linhas_codigo": 162141,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 366,
-   "linhas": 61209
+   "arquivos": 365,
+   "linhas": 61186
   },
   "src/contexts": {
    "arquivos": 10,

@@ -803,9 +803,9 @@
   },
   {
    "modulo": "components/ui",
-   "arquivos": 33,
+   "arquivos": 32,
    "testes": 0,
-   "linhas": 1749,
+   "linhas": 1726,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

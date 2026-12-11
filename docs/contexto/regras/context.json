@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0913566d4242dfa21964c2035057a1e6562303cc",
+  "sha": "3580227a34fc9b429851097871fde37c64453361",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 15:07 UTC",
-  "files_total": 1620,
-  "code_files": 1388,
-  "code_lines": 197929
+  "generated_at": "2026-12-11 15:55 UTC",
+  "files_total": 1619,
+  "code_files": 1387,
+  "code_lines": 197906
  },
  "version": "1.3.2",
- "facts_hash": "a8202b634ce0efdb",
+ "facts_hash": "1c0a559881e47ba8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 587,
+   ".ts": 586,
    ".sql": 417,
    ".tsx": 346,
    ".mjs": 28,
@@ -40819,7 +40819,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 366,
+  "components_count": 365,
   "hooks": [
    {
     "name": "useContacts",
@@ -41956,8 +41956,8 @@
   },
   {
    "module": "src/components",
-   "files": 366,
-   "lines": 61209,
+   "files": 365,
+   "lines": 61186,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -112747,13 +112747,6 @@
     "function Toaster"
    ]
   },
-  "src/components/ui/toggle-variants.ts": {
-   "path": "src/components/ui/toggle-variants.ts",
-   "lines": 23,
-   "exports": [
-    "const toggleVariants"
-   ]
-  },
   "src/components/ui/tooltip.tsx": {
    "path": "src/components/ui/tooltip.tsx",
    "lines": 29
@@ -135120,10 +135113,19 @@
   }
  },
  "git": {
-  "sha": "0913566d4242dfa21964c2035057a1e6562303cc",
+  "sha": "3580227a34fc9b429851097871fde37c64453361",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "3580227",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore: remove toggle-variants.ts orfao (sem componente Toggle associado) (#525)",
+    "files": [
+     "src/components/ui/toggle-variants.ts"
+    ]
+   },
    {
     "sha": "0913566",
     "date": "2026-12-11",
@@ -135486,15 +135488,6 @@
      "supabase/functions/_shared/workflow-steps.ts",
      "supabase/functions/workflow-engine/execucao.ts"
     ]
-   },
-   {
-    "sha": "7aa7c47",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(automacao): passo de filtro ganha campos de configuração no editor (#495)",
-    "files": [
-     "src/components/automation/WorkflowEditor.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -135511,15 +135504,15 @@
     4
    ],
    [
-    "src/components/automation/WorkflowEditor.tsx",
-    4
-   ],
-   [
     "src/components/lux/CampaignsView.tsx",
     3
    ],
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    3
+   ],
+   [
+    "src/components/automation/WorkflowEditor.tsx",
     3
    ],
    [
@@ -135555,6 +135548,10 @@
     2
    ],
    [
+    "src/components/ui/toggle-variants.ts",
+    1
+   ],
+   [
     "src/components/lux/EspelhoView.tsx",
     1
    ],
@@ -135572,10 +135569,6 @@
    ],
    [
     "supabase/functions/_shared/send-window.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql",
     1
    ]
   ]
