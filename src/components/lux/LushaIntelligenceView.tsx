@@ -527,7 +527,7 @@ export const LushaIntelligenceView = () => {
       setSearchParams(next, { replace: true });
     }, 6000);
     return () => { clearTimeout(t); clearTimeout(clear); };
-  }, [highlightedHistoryId, searchParams, setSearchParams]);
+  }, [highlightedHistoryId, searchParams, setSearchParams, setHighlightedHistoryId]);
 
   const formatDuration = formatDurationMs;
 
@@ -950,7 +950,7 @@ export const LushaIntelligenceView = () => {
       dmMutation.mutate();
     }, 150);
     return () => clearTimeout(t);
-  }, [autoRetryEnabled, autoRetryQueue, dmMutation.isPending, rateLimitCountdown, dmMutation]);
+  }, [autoRetryEnabled, autoRetryQueue, dmMutation.isPending, rateLimitCountdown, dmMutation, setAutoRetryQueue]);
 
   // ── Hidratação: carrega emails/telefones já persistidos em lusha_contacts ──
   useEffect(() => {

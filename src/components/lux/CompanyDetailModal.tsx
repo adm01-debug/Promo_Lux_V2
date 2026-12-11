@@ -97,7 +97,7 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
         if (!cancelled && data) setGmbData(data as typeof gmbData);
       });
     return () => { cancelled = true; };
-  }, [company?.id, open]);
+  }, [company?.id, open, setGmbData]);
 
   if (!company) return null;
 

@@ -2,27 +2,11 @@
   "schemaVersion": 1,
   "command": "eslint . --format json",
   "eslintVersion": "10.16.0",
-  "eslintConfigSha256": "da0b2b9328ed35749ac909e686d0dba9649035f63a8a77cdf6ac811a56c9032a",
+  "eslintConfigSha256": "cc69adfa4e005cb9f5ee8c706ca34a38f3aec752520a63eecdbef48abb4279a3",
   "files": [
     {
       "path": "scripts/gen-round18-preflight.ts",
       "sha256": "84c4001a3902db284ebf2aeee0f6be7c4bb0e2cbd02bfafe1acea4f3c3f62514"
-    },
-    {
-      "path": "src/components/lux/CompanyDetailModal.tsx",
-      "sha256": "27fffb99b4cbe4d72fbc6b30a1036f0f2c2510ac275da835da56fcca4a70dacc"
-    },
-    {
-      "path": "src/components/lux/EditCompanyDialog.tsx",
-      "sha256": "41405964f7787c795649012c44b262a93769a2dacfd7ff89bc08edc67d160070"
-    },
-    {
-      "path": "src/components/lux/LushaIntelligenceView.tsx",
-      "sha256": "2892e4e8e8b0dcadbc846f44a40da844adc0cb961bc2583cfe247b5633716f84"
-    },
-    {
-      "path": "src/hooks/useDashboardLayout.ts",
-      "sha256": "37ae76a83c28d9982447f996a144648ba0c5399afec5ab61087e21cbff7de679"
     },
     {
       "path": "supabase/functions/_shared/hiker-client.ts",
@@ -61,104 +45,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "c7554a21f7dd24da05687f08886d4cb7fe2c99c7bbdb22f93eb9660fa07684aa",
       "contextHash": "91a9d7b86b00224fc647f6fe984d5c828ae492b3d48389c80d32234bde4729f5"
-    },
-    {
-      "file": "src/components/lux/CompanyDetailModal.tsx",
-      "line": 96,
-      "column": 6,
-      "endLine": 96,
-      "endColumn": 25,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'setGmbData'. Either include it or remove the dependency array.",
-      "spanHash": "2367bce256f6a4d5d2846615af9a4c9c5de44eda8f501025d01bcfad4522c321",
-      "lineHash": "e2f4ff0b36f182b39d1eab29440b180a32db8b30ed973b4ebcb604eb8a6d282b",
-      "contextHash": "f94d7a884d69e10d7beb1eee11231a066bb2d913ea09483f64ad836fb9acbed9"
-    },
-    {
-      "file": "src/components/lux/EditCompanyDialog.tsx",
-      "line": 125,
-      "column": 55,
-      "endLine": 125,
-      "endColumn": 57,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useCallback has a missing dependency: 'setDirty'. Either include it or remove the dependency array.",
-      "spanHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "lineHash": "d8f1e116e1021ebff3a9e6616ca5a2190d68f54a653ee29c83ea661f10ec80a5",
-      "contextHash": "88b37d6ae14e058843e90a6e3b598b98c12619ca7472aa7fffd54a229f01b57b"
-    },
-    {
-      "file": "src/components/lux/EditCompanyDialog.tsx",
-      "line": 166,
-      "column": 6,
-      "endLine": 166,
-      "endColumn": 46,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'setDirty'. Either include it or remove the dependency array.",
-      "spanHash": "0b6e4968ad3d470930d06713caa66aaa70a7159ee826954793ab404b4db55166",
-      "lineHash": "081bb1fc92e3d3efcc0bb8d55f2d63d3912ecdd949fe59e22744b22efa5696cf",
-      "contextHash": "fced953bd0e3aff980dfa431bc6252cb9f0b9287eeb14093943b629b6490aec4"
-    },
-    {
-      "file": "src/components/lux/EditCompanyDialog.tsx",
-      "line": 239,
-      "column": 6,
-      "endLine": 239,
-      "endColumn": 8,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useCallback has missing dependencies: 'setDirty', 'setFieldErrors', 'setGeoCoords', 'setGeoStatus', and 'setLocation'. Either include them or remove the dependency array.",
-      "spanHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "lineHash": "27c7e19d1e112eeabf093062e0e24babd319cebac309a618f8cf7a9aa324b972",
-      "contextHash": "52e47baddd4b2df20bd2715d3e3a795b7cc329de37c28f0632176a22b95e8251"
-    },
-    {
-      "file": "src/components/lux/LushaIntelligenceView.tsx",
-      "line": 530,
-      "column": 6,
-      "endLine": 530,
-      "endColumn": 59,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'setHighlightedHistoryId'. Either include it or remove the dependency array.",
-      "spanHash": "064e4aca8ae40c5b310f51a1961b7e4732d1ce6e93c0a48c222241118f5bd9ea",
-      "lineHash": "ada2d113905a4304b01e13181463448b6a4a138932878002bd57c41325cec9ff",
-      "contextHash": "9cec8cc5896d4ea0463b44d55ffebe5be42f4d5f3641012005e885ed26c8d77b"
-    },
-    {
-      "file": "src/components/lux/LushaIntelligenceView.tsx",
-      "line": 953,
-      "column": 6,
-      "endLine": 953,
-      "endColumn": 94,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'setAutoRetryQueue'. Either include it or remove the dependency array.",
-      "spanHash": "9c9c4b90562b8eed7aa40ad047d23df3a63242de0b8dea847cb5c181e2b93102",
-      "lineHash": "d584a537ca9eb3ee20c4a9219d65254d5da7d223ca33d5de3f92da1223313100",
-      "contextHash": "9bbe2b8530e6a436a93519e7f5d4bc87247c6bdd611a272b7b4030b76d10a1d7"
-    },
-    {
-      "file": "src/hooks/useDashboardLayout.ts",
-      "line": 127,
-      "column": 5,
-      "endLine": 127,
-      "endColumn": 14,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useCallback has a missing dependency: 'setOrder'. Either include it or remove the dependency array.",
-      "spanHash": "b0d0bea84dfd8b9b76242aa73eb2eac36103b0726797ee8ba31f9a2c792d0d6a",
-      "lineHash": "b7cfe7567fa39866f8640a6637b72b59847cf0f08bcd2d689936fef1f748fb56",
-      "contextHash": "6b2f6ca540112282c96d02f54ab7f21bdabd60b1dfe1f8d31638cc88d74bf7a1"
     },
     {
       "file": "supabase/functions/_shared/hiker-client.ts",

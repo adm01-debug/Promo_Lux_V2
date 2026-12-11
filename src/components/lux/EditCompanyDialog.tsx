@@ -122,7 +122,7 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
   // para validar no submit que a org ativa não mudou enquanto o usuário
   // editava — bloqueia salvar registro de outra org.
   const [recordOrgId, setRecordOrgId] = useResetOnChange<string | null>(chaveFormulario, null);
-  const markDirty = useCallback(() => setDirty(true), []);
+  const markDirty = useCallback(() => setDirty(true), [setDirty]);
 
   // Re-renderiza quando a org ativa muda (evento global emitido pelo
   // WorkspaceSwitcher / useOrganizations).
@@ -163,7 +163,7 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
       setDirty(false);
       onOpenChange(false);
     }
-  }, [open, activeOrgId, toast, onOpenChange]);
+  }, [open, activeOrgId, toast, onOpenChange, setDirty]);
 
   const orgMismatch = useMemo(
     () => Boolean(recordOrgId && activeOrgId && recordOrgId !== activeOrgId),
@@ -236,7 +236,7 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
       if (coords) { setGeoStatus("found"); setGeoCoords(coords); }
       else setGeoStatus("not_found");
     }, 800);
-  }, []);
+  }, [setLocation, setDirty, setGeoCoords, setFieldErrors, setGeoStatus]);
 
   const handleSave = async () => {
     if (!company) return;
