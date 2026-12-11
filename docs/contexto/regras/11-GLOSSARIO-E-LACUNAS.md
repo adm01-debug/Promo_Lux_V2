@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `06f9bf8fbc` · branch `main` · 2026-12-11 06:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3542f832d` · branch `main` · 2026-12-11 11:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -54,7 +54,7 @@
 | `deal_lost_reasons` | Catálogo de motivos de perda por organização (GAPS-ENTERPRISE:83). | 9 colunas | migration |
 | `deal_predictions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `deal_stages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `deal_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `deal_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `deals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `dlq_alert_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `dlq_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -219,6 +219,7 @@
 | `Entity` (TS) | companies \| stakeholders \| deals \| campaigns \| workflows \| scrape_jobs \| integrations \| members \| invites \| audit_logs |  | `src/lib/permissions.ts` |
 | `CheckSeverity` (TS) | ok \| warning \| error |  | `src/lib/redirectUriChecklist.ts` |
 | `ContactSource` (TS) | lusha \| apollo |  | `src/lib/sourceQualityReport.ts` |
+| `TaskRecurrence` (TS) | none \| daily \| weekly \| monthly |  | `src/lib/ta[REDACTED].ts` |
 | `VARIAVEIS_OBRIGATORIAS` (TS) | "VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY", "VITE_SUPABASE_PROJECT_ID", |  | `src/lib/validarEnv.ts` |
 | `WorkflowPhase` (TS) | scrape \| enrich \| ipc_score |  | `src/lib/api/workflows.ts` |
 | `SortKey` (TS) | date \| volume |  | `src/lib/dlq/aggregations.ts` |

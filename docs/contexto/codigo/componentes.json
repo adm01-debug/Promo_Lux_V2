@@ -1155,11 +1155,14 @@
     "DealTasksPanel"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 208,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useActiveOrganization",
+    "useAuth",
     "useConfirm",
-    "useDealTasks"
+    "useDealTasks",
+    "useOrgMembers"
    ],
    "tabelas": [],
    "edges": [],
@@ -2868,7 +2871,7 @@
     "NotificationsPanel"
    ],
    "export_default": null,
-   "linhas": 332,
+   "linhas": 335,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -3910,7 +3913,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 124,
+   "usado_por": 125,
    "orfao": false
   },
   {
@@ -4051,7 +4054,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -4164,7 +4167,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "orfao": false
   },
   {

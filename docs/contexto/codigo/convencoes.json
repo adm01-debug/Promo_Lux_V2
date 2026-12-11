@@ -17,12 +17,12 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (58)",
+   "src/lib (59)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (222)",
+   "co-localizado (__tests__) (223)",
    "co-localizado (*.test) (25)",
    "e2e/ (20)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (74%)",
+  "servicos": "camelCase (73%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(tarefas): responsavel, recorrencia, snooze e lembrete no servidor (#501)",
    "feat(campanhas): e-mail personalizado por destinatario em lote (gap I4) (#517)",
    "feat(organizacoes): transferir propriedade e reatribuir registros de membro (#510)",
    "feat(enriquecimento): refresh automatico de CNPJ vencido (#509)",
-   "feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)",
-   "fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)"
+   "feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)"
   ]
  },
  "pr_template": null,

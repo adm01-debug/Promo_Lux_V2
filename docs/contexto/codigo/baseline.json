@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "06f9bf8fbcc731d8446e2862738e8f1020c41b91",
+  "commit": "f3542f832db58fb99f897a334c5768846c425431",
   "branch": "main",
-  "data_commit": "2026-12-11T03:12:52-03:00",
+  "data_commit": "2026-12-11T08:15:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3542f8",
+    "data": "2026-12-11",
+    "assunto": "feat(tarefas): responsavel, recorrencia, snooze e lembrete no servidor (#501)"
+   },
    {
     "sha": "06f9bf8",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "7aa7c47",
     "data": "2026-12-10",
     "assunto": "fix(automacao): passo de filtro ganha campos de configuração no editor (#495)"
-   },
-   {
-    "sha": "f8c2f43",
-    "data": "2026-12-10",
-    "assunto": "chore(docs): auditoria de perdas nas 104 PRs fechadas sem merge (#494)"
    }
   ],
-  "arquivos_mudados_7d": 457,
+  "arquivos_mudados_7d": 459,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 678
+    "mudancas": 676
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "package.json",
@@ -172,12 +172,12 @@
     "mudancas": 21
    },
    {
-    "pasta": "supabase/functions/public-api",
+    "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 19
    },
    {
-    "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 18
+    "pasta": "supabase/functions/public-api",
+    "mudancas": 19
    },
    {
     "pasta": "package-lock.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "package-lock.json",
@@ -226,15 +226,15 @@
     "mudancas": 15
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 13
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 13
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1584,
-  "arquivos_codigo": 957,
-  "linhas_codigo": 160708,
+  "arquivos_total": 1588,
+  "arquivos_codigo": 959,
+  "linhas_codigo": 160924,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -322,9 +322,9 @@
   "hooks": 108,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 401,
-  "cron_jobs": 54,
-  "testes": 281,
+  "migrations": 403,
+  "cron_jobs": 55,
+  "testes": 282,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 364,
-   "linhas": 60577
+   "linhas": 60679
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,15 +572,15 @@
   },
   "src/hooks": {
    "arquivos": 138,
-   "linhas": 16450
+   "linhas": 16495
   },
   "src/integrations": {
    "arquivos": 19,
-   "linhas": 10006
+   "linhas": 10015
   },
   "src/lib": {
-   "arquivos": 92,
-   "linhas": 8973
+   "arquivos": 94,
+   "linhas": 9033
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -618,7 +618,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 7899
+   "linhas": 7908
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",

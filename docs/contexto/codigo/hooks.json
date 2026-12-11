@@ -100,7 +100,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 54,
+   "usado_por": 55,
    "usado_por_arquivos": [
     "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
@@ -111,6 +111,7 @@
     "src/components/lux/analytics/GoalsTab.tsx",
     "src/components/lux/analytics/useAnalyticsData.ts",
     "src/components/lux/analytics/usePipelineFunnel.ts",
+    "src/components/lux/deals/DealTasksPanel.tsx",
     "src/components/lux/monitoring/DLQReplayPanel.tsx",
     "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
     "src/components/lux/monitoring/JobDetailsSheet.tsx",
@@ -130,8 +131,7 @@
     "src/hooks/useEmailSuppressions.ts",
     "src/hooks/useEmailTemplates.ts",
     "src/hooks/useFeatureFlags.ts",
-    "src/hooks/useInstagramResults.ts",
-    "src/hooks/useIpAllowlist.ts"
+    "src/hooks/useInstagramResults.ts"
    ],
    "coberto_por_testes": 2
   },
@@ -149,7 +149,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -163,6 +163,7 @@
     "src/components/lux/SettingsView.tsx",
     "src/components/lux/auth/LoginCard.tsx",
     "src/components/lux/auth/MfaEnrollmentGate.tsx",
+    "src/components/lux/deals/DealTasksPanel.tsx",
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/lusha/OracleV2Panel.tsx",
     "src/contexts/ActiveOrgContext.tsx",
@@ -179,8 +180,7 @@
     "src/hooks/useEspelhoEntidades.ts",
     "src/hooks/useICPConfig.ts",
     "src/hooks/useIpBlockedNotice.ts",
-    "src/hooks/useLeadScores.ts",
-    "src/hooks/useLostReasons.ts"
+    "src/hooks/useLeadScores.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -1007,7 +1007,7 @@
     "useDealTasks",
     "useDeals"
    ],
-   "linhas": 360,
+   "linhas": 401,
    "dominio": "hooks",
    "tabelas": [
     "deal_activities",
@@ -1944,12 +1944,13 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_arquivos": [
     "src/components/lux/OrgViolationsView.tsx",
     "src/components/lux/OrganizationsView.tsx",
     "src/components/lux/analytics/GoalsTab.tsx",
     "src/components/lux/analytics/useCohort.ts",
+    "src/components/lux/deals/DealTasksPanel.tsx",
     "src/components/lux/integrations/EmailAccountsAuditPanel.tsx",
     "src/components/lux/lusha/OracleV2Panel.tsx",
     "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx",
@@ -2778,7 +2779,7 @@
    "hooks_exportados": [
     "useTaskReminders"
    ],
-   "linhas": 67,
+   "linhas": 71,
    "dominio": "hooks",
    "tabelas": [
     "deal_tasks"

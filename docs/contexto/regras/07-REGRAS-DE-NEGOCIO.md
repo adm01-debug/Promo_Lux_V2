@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `06f9bf8fbc` · branch `main` · 2026-12-11 06:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3542f832d` · branch `main` · 2026-12-11 11:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -407,7 +407,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `notifications` | `created_at` | default now() |
 | `notifications` | `user_id` | default auth.uid(); FK → users.id ON DELETE CASCADE |
 | `notifications` | `organization_id` | default public.default_org_for_current_user() |
-| `notifications` | `(tabela)` | constraint notifications_type_check CHECK (type IN ('system','signal','scrape','enrichment','discovery')) |
+| `notifications` | `(tabela)` | constraint notifications_type_check check (type = any (array['system','signal','scrape','enrichment','discovery','task_due']::text[])) |
 | `intent_signals` | `id` | PK; default gen_random_uuid() |
 | `intent_signals` | `company_id` | FK → companies.id ON DELETE CASCADE |
 | `intent_signals` | `company_name` | obrigatório |
@@ -517,6 +517,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `deal_tasks` | `created_at` | default now() |
 | `deal_tasks` | `updated_at` | default now() |
 | `deal_tasks` | `organization_id` | default public.default_org_for_current_user() |
+| `deal_tasks` | `assigned_to` | FK → users.id on delete set null |
+| `deal_tasks` | `recurrence` | obrigatório |
 | `api_keys` | `id` | PK; default gen_random_uuid() |
 | `api_keys` | `user_id` | default auth.uid() |
 | `api_keys` | `name` | obrigatório |
@@ -615,9 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `email_sync_log` | `provider` | obrigatório |
 | `email_sync_log` | `status` | obrigatório; CHECK status IN ('success','error','skipped','refresh_failed') |
 | `email_sync_log` | `reconnect_required` | default false |
-| `email_sync_log` | `created_at` | default now() |
-| `oauth_sandbox_snapshots` | `id` | PK; default gen_random_uuid() |
-| … +971 linhas — lista completa em `context.json` | | |
+| … +973 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1380,6 +1380,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Entity | companies \| stakeholders \| deals \| campaigns \| workflows \| scrape_jobs \| integrations \| members \| invites \| audit_logs | `src/lib/permissions.ts` |
 | CheckSeverity | ok \| warning \| error | `src/lib/redirectUriChecklist.ts` |
 | ContactSource | lusha \| apollo | `src/lib/sourceQualityReport.ts` |
+| TaskRecurrence | none \| daily \| weekly \| monthly | `src/lib/ta[REDACTED].ts` |
 | VARIAVEIS_OBRIGATORIAS | "VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY", "VITE_SUPABASE_PROJECT_ID", | `src/lib/validarEnv.ts` |
 | WorkflowPhase | scrape \| enrich \| ipc_score | `src/lib/api/workflows.ts` |
 | SortKey | date \| volume | `src/lib/dlq/aggregations.ts` |
@@ -2216,6 +2217,7 @@ _nenhum item encontrado_
 | `setTimeout(() => window.location.reload(), 1000);` | `src/components/lux/SettingsView.tsx` |
 | `setTimeout(() => setCopiedEmail(null), 2000);` | `src/components/lux/StakeholderFinderView.tsx` |
 | `setTimeout(() => setCopied(false), 1500);` | `src/components/lux/company-detail/CopyButton.tsx` |
+| `until: new Date(Date.now() + dias * 24 * 60 * 60 * 1000).toISOString(),` | `src/components/lux/deals/DealTasksPanel.tsx` |
 | `setTimeout(() => setCopied(false), 1500);` | `src/components/lux/integrations/ApiKeysPanel.tsx` |
 | `.gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())` | `src/components/lux/layout/Sidebar.tsx` |
 | `setTimeout(() => setCopied(false), 1500);` | `src/components/lux/lusha/OracleV2Panel.tsx` |
@@ -2676,6 +2678,7 @@ _nenhum item encontrado_
 | Erro ao atualizar estágio | `src/hooks/useDeals.ts` |
 | Erro ao criar estágio | `src/hooks/useDeals.ts` |
 | No deal selected | `src/hooks/useDeals.ts` |
+| Não foi possível adiar o lembrete | `src/hooks/useDeals.ts` |
 | Não foi possível adicionar a atividade | `src/hooks/useDeals.ts` |
 | Não foi possível atualizar a tarefa | `src/hooks/useDeals.ts` |
 | Não foi possível criar a tarefa | `src/hooks/useDeals.ts` |
@@ -2748,8 +2751,7 @@ _nenhum item encontrado_
 | Erro ao enviar agora | `src/hooks/useScheduledReports.ts` |
 | Erro ao excluir | `src/hooks/useScheduledReports.ts` |
 | Falha no envio | `src/hooks/useScheduledReports.ts` |
-| Falha ao expurgar: ${err.message} | `src/hooks/useScrapeQueue.ts` |
-| … +124 linhas — lista completa em `context.json` | |
+| … +125 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2781,7 +2783,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2364 testes em 263 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2369 testes em 264 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2972,6 +2974,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/withOrg.trashRpc.test.ts` | 5 | lixeira passa pelas funcoes de administrador · db.trash chama lixeira_listar com org, tabela e coluna de rotulo · db.restore chama lixeira_restaurar e nao escreve na tabela · db.hardDelete chama lixeira_excluir_definitivo … |
 | `src/lib/__tests__/demoViews.test.ts` | 5 | shouldShowDemoNotice · avisa nas views sem dados de exemplo quando a demonstração está ativa · não avisa nas views que têm dados de exemplo · não avisa fora da demonstração … |
 | `src/lib/__tests__/safe-next-path.test.ts` | 5 | safeNextPath · aceita caminho relativo same-origin · recusa destino absoluto com //, evitando open redirect · recusa URL absoluta (http) e javascript: … |
+| `src/lib/__tests__/ta[REDACTED].test.ts` | 5 | proximoVencimento · nao repete quando recurrence e none · avanca um dia, uma semana e um mes · mensal em dia 31 nao transborda para o mes seguinte … |
 | `src/lib/resilience/__tests__/compareReport.test.ts` | 5 | buildComparison · classifies improvement, regression and stability · marks new and removed scenarios · computes aggregate deltas and top lists … |
 | `supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts` | 5 | HikerClient — teto de espera por invocação · não dorme os 300s do Retry-After: devolve erro retryable para a fila reagendar · ainda tenta de novo quando o recuo cabe no teto, e soma as esperas · para de tentar quando a soma das esperas ultrapassaria o teto informado … |
 | `supabase/functions/_shared/__tests__/hiker-normalize.test.ts` | 5 | normalize(profile) — business + creator sem undefined · normalize(posts) — image, reel, carousel, sponsored sem undefined · normalize(hashtag) — inclui tag e cobre reel/carousel · normalize(comments) — root + reply sem undefined … |
@@ -3265,6 +3268,7 @@ _nenhum item encontrado_
 | - no maximo 5 envios por carregamento e 1 por segundo, para erro em laco; | `src/lib/reportarErro.ts` |
 | * Sanitize user input: trim, strip tags, limit length */ | `src/lib/sanitize.ts` |
 | Aqui ficam apenas transformações determinísticas — nada de I/O — para que | `src/lib/sourceQualityReport.ts` |
+| * Proximo vencimento de uma tarefa recorrente a partir da data de referencia. | `src/lib/ta[REDACTED].ts` |
 | * Compara apenas origem, ignorando caixa e barra final. */ | `src/lib/tracingBrowser.ts` |
 | * Validacao das variaveis de ambiente exigidas na inicializacao do site. | `src/lib/validarEnv.ts` |
 | * Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores | `src/lib/validarEnv.ts` |
@@ -3426,5 +3430,4 @@ _nenhum item encontrado_
 | Conta na lixeira (deleted_at) nao pode continuar sendo sincronizada. | `supabase/functions/email-poll-replies/index.ts` |
 | SMTP nao pode reprovar um e-mail bom. | `supabase/functions/email-verify/index.ts` |
 | A conexao inteira tem prazo; servidor lento nunca segura a resposta. | `supabase/functions/email-verify/index.ts` |
-| * Executa o minimo do protocolo ate o RCPT TO e devolve a interpretacao. */ | `supabase/functions/email-verify/index.ts` |
-| … +109 linhas — lista completa em `context.json` | |
+| … +110 linhas — lista completa em `context.json` | |

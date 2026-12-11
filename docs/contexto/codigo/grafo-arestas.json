@@ -1057,11 +1057,18 @@
    "src/lib/deal-stages.ts"
   ],
   "src/components/lux/deals/DealTasksPanel.tsx": [
+   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
+   "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/contexts/active-org-context.ts",
+   "src/contexts/auth-context.ts",
    "src/hooks/confirm-context.ts",
    "src/hooks/useDeals.ts",
+   "src/hooks/useOrganizations.ts",
+   "src/lib/task-recurrence.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/deals/LostReasonPromptDialog.tsx": [
@@ -2307,7 +2314,8 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/task-recurrence.ts"
   ],
   "src/hooks/useDlqAlertSettings.ts": [
    "src/integrations/supabase/client.ts"

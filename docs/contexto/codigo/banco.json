@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 401,
+ "migrations": 403,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -249,6 +249,7 @@
   "nba_recommend",
   "normal_two_sided_p",
   "normalize_suppression_email",
+  "notificar_tarefas_vencidas",
   "notify_on_enrichment",
   "notify_on_workflow_complete",
   "org_credit_budget_status",
@@ -1606,6 +1607,11 @@
    "agenda": "*/15 * * * *",
    "migration": "20261121190000_version_crons_with_vault_key.sql",
    "chama_edge": "latency-alerts"
+  },
+  {
+   "nome": "notificar-tarefas-5min",
+   "agenda": "*/5 * * * *",
+   "migration": "20261210201000_lembretes_de_tarefa_servidor.sql"
   },
   {
    "nome": "org-violation-alerts-5min",
@@ -8588,6 +8594,13 @@
   },
   "deal_tasks": {
    "colunas": {
+    "assigned_to": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
     "completed": {
      "tipo": "boolean",
      "nn": true,
@@ -8651,6 +8664,13 @@
      "default": "'medium'",
      "ref": null
     },
+    "recurrence": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'none'",
+     "ref": null
+    },
     "remind_at": {
      "tipo": "timestamptz",
      "nn": false,
@@ -8663,6 +8683,13 @@
      "nn": true,
      "pk": false,
      "default": "false",
+     "ref": null
+    },
+    "snoozed_until": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "title": {
@@ -8726,17 +8753,24 @@
      "unico": false
     },
     {
+     "nome": "idx_deal_tasks_responsavel",
+     "colunas": "organization_id, assigned_to, completed",
+     "unico": false
+    },
+    {
      "nome": "idx_deal_tasks_user_due",
      "colunas": "user_id, due_at",
      "unico": false
     }
    ],
    "fks": [
+    "assigned_to->auth",
     "deal_id->deals",
     "organization_id->organizations"
    ],
    "criada_em": "20260422202642_9410556c-61fb-4602-976b-7856c033c13d.sql",
    "colunas_types": {
+    "assigned_to": "string | null",
     "completed": "boolean",
     "completed_at": "string | null",
     "created_at": "string",
@@ -8746,8 +8780,10 @@
     "id": "string",
     "organization_id": "string",
     "priority": "string",
+    "recurrence": "string",
     "remind_at": "string | null",
     "reminded": "boolean",
+    "snoozed_until": "string | null",
     "title": "string",
     "updated_at": "string",
     "user_id": "string"

@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 281,
+ "total": 282,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 257
+  "unit": 258
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 222
+   "arquivos": 223
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1718,6 +1718,15 @@
    "casos": 28
   },
   {
+   "arquivo": "src/lib/__tests__/task-recurrence.test.ts",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [
+    "src/lib/task-recurrence.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/__tests__/tracingBrowser.test.ts",
    "tipo": "unit",
    "linhas": 175,
@@ -2791,6 +2800,7 @@
   "src/lib/schemas/company.ts": 1,
   "src/lib/schemas/scrapeJob.ts": 1,
   "src/lib/sourceQualityReport.ts": 1,
+  "src/lib/task-recurrence.ts": 1,
   "src/lib/tracingBrowser.ts": 1,
   "src/lib/utils.ts": 1,
   "src/lib/validarEnv.ts": 1,

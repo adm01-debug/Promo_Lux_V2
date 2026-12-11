@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "06f9bf8fbcc731d8446e2862738e8f1020c41b91",
+  "sha": "f3542f832db58fb99f897a334c5768846c425431",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 06:13 UTC",
-  "files_total": 1607,
-  "code_files": 1375,
-  "code_lines": 196325
+  "generated_at": "2026-12-11 11:25 UTC",
+  "files_total": 1611,
+  "code_files": 1379,
+  "code_lines": 196636
  },
  "version": "1.3.2",
- "facts_hash": "01d7bf7dcc296fba",
+ "facts_hash": "c2f769e84142168a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,8 +263,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 578,
-   ".sql": 414,
+   ".ts": 580,
+   ".sql": 416,
    ".tsx": 345,
    ".mjs": 28,
    ".py": 7,
@@ -1453,7 +1453,7 @@
      }
     ],
     "constraints": [
-     "constraint notifications_type_check CHECK (type IN ('system','signal','scrape','enrichment','discovery'))"
+     "constraint notifications_type_check check (type = any (array['system','signal','scrape','enrichment','discovery','task_due']::text[]))"
     ],
     "src": "supabase/migrations/20260330103933_75d0c0e8-bff6-4ebe-9593-0d6ee62a418a.sql",
     "comment": "",
@@ -2510,6 +2510,27 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
+     },
+     {
+      "name": "assigned_to",
+      "type": "uuid references auth.users(id) on delete set null",
+      "fk": "users.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261210200000_tarefas_do_deal_atribuicao_e_recorrencia.sql"
+     },
+     {
+      "name": "recurrence",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "snoozed_until",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -23043,6 +23064,20 @@
      "v_dono_atual"
     ]
    },
+   "notificar_tarefas_vencidas": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare t record; total integer := 0; begin for t in select id, user_id, organization_id, title, deal_id, due_at from public.deal_tasks where completed = false and reminded = false and remind_at is not null and remind_at <= now() and (snoozed_until is null or snoozed_until <= now()) order by remind_at limit 500 loop insert into public.notifications (user_id, organization_id, type, title, message, metadata) values ( t.user_id, t.organization_id, 'task_due', 'Lembrete de tarefa', t.title, jsonb_build_object('deal_task_id', t.id, 'deal_id', t.deal_id, 'due_at', t.due_at) ); update public.deal_tasks set reminded = true where id = t.id; total := total + 1; end loop; return total; end;",
+    "raises": [],
+    "tables": [
+     "deal_tasks",
+     "notifications"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -26777,6 +26812,14 @@
     "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
    },
    {
+    "name": "idx_deal_tasks_responsavel",
+    "table": "deal_tasks",
+    "columns": "organization_id, assigned_to, completed",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261210200000_tarefas_do_deal_atribuicao_e_recorrencia.sql"
+   },
+   {
     "name": "idx_campaign_recipients_personalized_pendente",
     "table": "campaign_recipients",
     "columns": "campaign_id, personalized_step",
@@ -27276,6 +27319,8 @@
    "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
    "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
    "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
+   "supabase/migrations/20261210200000_tarefas_do_deal_atribuicao_e_recorrencia.sql",
+   "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql",
    "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
@@ -36877,6 +36922,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notificar_tarefas_vencidas",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notificar_tarefas_vencidas",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql"
    }
   ],
   "raises": [
@@ -38053,6 +38114,9 @@
    "table:mirror_carriers": "Copia somente-leitura de Singu_V2.public.carriers + companies. A edicao continua no Singu.",
    "table:mirror_contacts": "Copia somente-leitura de Singu_V2.public.contacts (so os ligados a fornecedor ou transportadora).",
    "table:mirror_employees": "Copia somente-leitura de Departamento_Pessoal_V3.public.colaboradores. Sem CPF e sem salario: dado pessoal sensivel nao sai da origem.",
+   "column:deal_tasks.assigned_to": "Membro da organizacao responsavel pela tarefa; nulo = responsavel e o dono (user_id).",
+   "column:deal_tasks.recurrence": "none | daily | weekly | monthly. Ao concluir, a proxima ocorrencia e criada.",
+   "column:deal_tasks.snoozed_until": "Lembrete silenciado ate este instante.",
    "column:campaign_recipients.personalized_subject": "Assunto escrito para este destinatario (email-writer-bulk). Nulo = usa o assunto do passo da sequencia.",
    "column:campaign_recipients.personalized_body": "Corpo escrito para este destinatario (email-writer-bulk). Nulo = usa o corpo do passo da sequencia.",
    "column:campaign_recipients.personalized_step": "Indice do passo da sequencia a que o texto personalizado se aplica."
@@ -41848,7 +41912,7 @@
   {
    "module": "src/components",
    "files": 364,
-   "lines": 60577,
+   "lines": 60679,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42105,7 +42169,7 @@
   {
    "module": "src/hooks",
    "files": 138,
-   "lines": 16450,
+   "lines": 16495,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -42340,7 +42404,7 @@
   {
    "module": "src/integrations",
    "files": 19,
-   "lines": 10006,
+   "lines": 10015,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -42399,8 +42463,8 @@
   },
   {
    "module": "src/lib",
-   "files": 92,
-   "lines": 8973,
+   "files": 94,
+   "lines": 9033,
    "tables": [
     "campaigns",
     "companies",
@@ -42440,6 +42504,7 @@
     "safe-next-path.ts: safeNextPath",
     "sanitize.ts: escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail",
     "sourceQualityReport.ts: ContactSource, SourceQualityRow, SourceTotals, SourceDelta, totalsForSource, compareSources",
+    "task-recurrence.ts: TaskRecurrence, TASK_RECURRENCE_LABEL, proximoVencimento",
     "tracingBrowser.ts: TRACEPARENT_HEADER, mesmaOrigem, ehChamadaDeEdgeFunction, InstrumentarOpcoes, instrumentarFetchComTraceparent",
     "utils.ts: cn, generateTraceId, generateSpanId, createTraceparent, parseTraceparent",
     "validarEnv.ts: EnvLike, VARIAVEIS_OBRIGATORIAS, VariavelObrigatoria, variaveisAusentes, mensagemConfiguracaoAusente, validarEnvNaInicializacao",
@@ -42447,8 +42512,7 @@
     "gmaps.ts: ScrapeJob, CreateJobRequest, gmapsApi",
     "workflows.ts: WorkflowPhase, WorkflowStep, WorkflowRunResults, WorkflowRun, Workflow, workflowApi",
     "aggregations.ts: AlertHistoryPoint, TrendPoint, filterByPeriod, PeriodStats, computePeriodStats, DailyFrequencyPoint",
-    "classify.ts: DlqReasonCategory, DlqReasonLabel, classifyDlqReason, DLQ_CATEGORIES, dlqCategoryLabel, dlqCategoryRetryable",
-    "departmentMap.data.ts: DEPT_MAP, SUGGESTED_DEPARTMENTS_PT, DepartmentResolution, resolveDepartments, findPtLabelForEn"
+    "classify.ts: DlqReasonCategory, DlqReasonLabel, classifyDlqReason, DLQ_CATEGORIES, dlqCategoryLabel, dlqCategoryRetryable"
    ],
    "docs": [
     "campaign-start.ts: Data de inicio da campanha: o valor do `<input type=\"date\">` e \"AAAA-MM-DD\" no fuso do navegador, e o banco guarda `timestamp with time zone`. Converter ao meio-dia UTC evita que a campanha \"comece\" no dia anterior em fuso negativo - o navegador do usuario no Brasil (UTC-3) mostraria a data certa, m …",
@@ -42510,6 +42574,7 @@
     "src/lib/sanitize.ts",
     "src/lib/sourceQualityReport.test.ts",
     "src/lib/sourceQualityReport.ts",
+    "src/lib/task-recurrence.ts",
     "src/lib/tracingBrowser.ts",
     "src/lib/utils.ts",
     "src/lib/validarEnv.ts",
@@ -42536,6 +42601,7 @@
     "src/lib/__tests__/reportarErro.test.ts",
     "src/lib/__tests__/safe-next-path.test.ts",
     "src/lib/__tests__/sanitize.test.ts",
+    "src/lib/__tests__/task-recurrence.test.ts",
     "src/lib/__tests__/tracingBrowser.test.ts",
     "src/lib/__tests__/utils.test.ts",
     "src/lib/__tests__/validarEnv.test.ts",
@@ -42555,9 +42621,7 @@
     "src/lib/mcp/tools/get-dashboard-stats.ts",
     "src/lib/mcp/tools/list-companies.ts",
     "src/lib/mcp/tools/list-decision-makers.ts",
-    "src/lib/mcp/tools/list-scrape-jobs.ts",
-    "src/lib/resilience/autotune.test.ts",
-    "src/lib/resilience/autotune.ts"
+    "src/lib/mcp/tools/list-scrape-jobs.ts"
    ]
   },
   {
@@ -42893,8 +42957,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 401,
-   "lines": 33034,
+   "files": 403,
+   "lines": 33129,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43465,6 +43529,9 @@
     "update": [
      "src/hooks/useDeals.ts",
      "src/hooks/useTaskReminders.ts"
+    ],
+    "ref": [
+     "src/hooks/useDeals.ts"
     ],
     "delete": [
      "src/hooks/useDeals.ts"
@@ -44924,6 +44991,7 @@
     "id",
     "remind_at",
     "reminded",
+    "snoozed_until",
     "title",
     "user_id"
    ],
@@ -47915,6 +47983,11 @@
     "values": "lusha | apollo"
    },
    {
+    "file": "src/lib/task-recurrence.ts",
+    "name": "TaskRecurrence",
+    "values": "none | daily | weekly | monthly"
+   },
+   {
     "file": "src/lib/validarEnv.ts",
     "name": "VARIAVEIS_OBRIGATORIAS",
     "values": "\"VITE_SUPABASE_URL\", \"VITE_SUPABASE_PUBLISHABLE_KEY\", \"VITE_SUPABASE_PROJECT_ID\","
@@ -48978,6 +49051,10 @@
    {
     "file": "src/hooks/useDeals.ts",
     "msg": "No deal selected"
+   },
+   {
+    "file": "src/hooks/useDeals.ts",
+    "msg": "Não foi possível adiar o lembrete"
    },
    {
     "file": "src/hooks/useDeals.ts",
@@ -50422,6 +50499,10 @@
    {
     "file": "src/lib/sourceQualityReport.ts",
     "text": "Aqui ficam apenas transformações determinísticas — nada de I/O — para que"
+   },
+   {
+    "file": "src/lib/task-recurrence.ts",
+    "text": "* Proximo vencimento de uma tarefa recorrente a partir da data de referencia."
    },
    {
     "file": "src/lib/tracingBrowser.ts",
@@ -51962,7 +52043,7 @@
    {
     "table": "notifications",
     "column": "(tabela)",
-    "rule": "constraint notifications_type_check CHECK (type IN ('system','signal','scrape','enrichment','discovery'))"
+    "rule": "constraint notifications_type_check check (type = any (array['system','signal','scrape','enrichment','discovery','task_due']::text[]))"
    },
    {
     "table": "intent_signals",
@@ -52508,6 +52589,16 @@
     "table": "deal_tasks",
     "column": "organization_id",
     "rule": "default public.default_org_for_current_user()"
+   },
+   {
+    "table": "deal_tasks",
+    "column": "assigned_to",
+    "rule": "FK → users.id on delete set null"
+   },
+   {
+    "table": "deal_tasks",
+    "column": "recurrence",
+    "rule": "obrigatório"
    },
    {
     "table": "api_keys",
@@ -65091,6 +65182,10 @@
     "line": "setTimeout(() => setCopied(false), 1500);"
    },
    {
+    "file": "src/components/lux/deals/DealTasksPanel.tsx",
+    "line": "until: new Date(Date.now() + dias * 24 * 60 * 60 * 1000).toISOString(),"
+   },
+   {
     "file": "src/components/lux/integrations/ApiKeysPanel.tsx",
     "line": "setTimeout(() => setCopied(false), 1500);"
    },
@@ -70997,6 +71092,26 @@
    {
     "file": "src/lib/__tests__/sanitize.test.ts",
     "name": "rejects email without domain"
+   },
+   {
+    "file": "src/lib/__tests__/task-recurrence.test.ts",
+    "name": "proximoVencimento"
+   },
+   {
+    "file": "src/lib/__tests__/task-recurrence.test.ts",
+    "name": "nao repete quando recurrence e none"
+   },
+   {
+    "file": "src/lib/__tests__/task-recurrence.test.ts",
+    "name": "avanca um dia, uma semana e um mes"
+   },
+   {
+    "file": "src/lib/__tests__/task-recurrence.test.ts",
+    "name": "mensal em dia 31 nao transborda para o mes seguinte"
+   },
+   {
+    "file": "src/lib/__tests__/task-recurrence.test.ts",
+    "name": "nao muta a data de referencia"
    },
    {
     "file": "src/lib/__tests__/tracingBrowser.test.ts",
@@ -84880,6 +84995,20 @@
      "v_dono_atual"
     ]
    },
+   "notificar_tarefas_vencidas": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare t record; total integer := 0; begin for t in select id, user_id, organization_id, title, deal_id, due_at from public.deal_tasks where completed = false and reminded = false and remind_at is not null and remind_at <= now() and (snoozed_until is null or snoozed_until <= now()) order by remind_at limit 500 loop insert into public.notifications (user_id, organization_id, type, title, message, metadata) values ( t.user_id, t.organization_id, 'task_due', 'Lembrete de tarefa', t.title, jsonb_build_object('deal_task_id', t.id, 'deal_id', t.deal_id, 'due_at', t.due_at) ); update public.deal_tasks set reminded = true where id = t.id; total := total + 1; end loop; return total; end;",
+    "raises": [],
+    "tables": [
+     "deal_tasks",
+     "notifications"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -90616,7 +90745,8 @@
    "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql",
    "supabase/migrations/20261207270000_cron_sync_espelho.sql",
    "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
-   "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
+   "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
+   "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -90751,6 +90881,7 @@
    "mark_email_template_used",
    "my_account_deletion_request",
    "my_deletion_dsar_status",
+   "notificar_tarefas_vencidas",
    "notify_on_enrichment",
    "notify_on_workflow_complete",
    "org_credit_budget_status",
@@ -100342,6 +100473,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notificar_tarefas_vencidas",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notificar_tarefas_vencidas",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql"
    }
   ],
   "guards": [
@@ -106230,7 +106377,7 @@
   },
   "src/components/lux/NotificationsPanel.tsx": {
    "path": "src/components/lux/NotificationsPanel.tsx",
-   "lines": 332,
+   "lines": 335,
    "exports": [
     "const NotificationsPanel"
    ],
@@ -108718,9 +108865,12 @@
   },
   "src/components/lux/deals/DealTasksPanel.tsx": {
    "path": "src/components/lux/deals/DealTasksPanel.tsx",
-   "lines": 109,
+   "lines": 208,
    "exports": [
     "function DealTasksPanel"
+   ],
+   "temporal": [
+    "until: new Date(Date.now() + dias * 24 * 60 * 60 * 1000).toISOString(),"
    ]
   },
   "src/components/lux/deals/LostReasonPromptDialog.tsx": {
@@ -113656,7 +113806,7 @@
   },
   "src/hooks/useDeals.ts": {
    "path": "src/hooks/useDeals.ts",
-   "lines": 360,
+   "lines": 401,
    "exports": [
     "interface DealStage",
     "interface Deal",
@@ -113722,7 +113872,15 @@
     },
     {
      "table": "deal_tasks",
+     "op": "ref"
+    },
+    {
+     "table": "deal_tasks",
      "op": "delete"
+    },
+    {
+     "table": "deal_tasks",
+     "op": "update"
     }
    ],
    "table_cols": {
@@ -113746,6 +113904,7 @@
     "Erro ao atualizar estágio",
     "Erro ao criar estágio",
     "No deal selected",
+    "Não foi possível adiar o lembrete",
     "Não foi possível adicionar a atividade",
     "Não foi possível atualizar a tarefa",
     "Não foi possível criar a tarefa",
@@ -116350,7 +116509,7 @@
   },
   "src/hooks/useTaskReminders.ts": {
    "path": "src/hooks/useTaskReminders.ts",
-   "lines": 67,
+   "lines": 71,
    "exports": [
     "function useTaskReminders"
    ],
@@ -116370,6 +116529,7 @@
      "id",
      "remind_at",
      "reminded",
+     "snoozed_until",
      "title",
      "user_id"
     ]
@@ -117385,7 +117545,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 7899,
+   "lines": 7908,
    "exports": [
     "type Json",
     "type Database",
@@ -119236,6 +119396,24 @@
     }
    ]
   },
+  "src/lib/task-recurrence.ts": {
+   "path": "src/lib/task-recurrence.ts",
+   "lines": 33,
+   "exports": [
+    "type TaskRecurrence",
+    "const TASK_RECURRENCE_LABEL",
+    "function proximoVencimento"
+   ],
+   "enums": [
+    {
+     "name": "TaskRecurrence",
+     "values": "none | daily | weekly | monthly"
+    }
+   ],
+   "rule_comments": [
+    "* Proximo vencimento de uma tarefa recorrente a partir da data de referencia."
+   ]
+  },
   "src/lib/tracingBrowser.ts": {
    "path": "src/lib/tracingBrowser.ts",
    "lines": 110,
@@ -119742,6 +119920,18 @@
     "rejects invalid email",
     "rejects email without @",
     "rejects email without domain"
+   ]
+  },
+  "src/lib/__tests__/task-recurrence.test.ts": {
+   "path": "src/lib/__tests__/task-recurrence.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "proximoVencimento",
+    "nao repete quando recurrence e none",
+    "avanca um dia, uma semana e um mes",
+    "mensal em dia 31 nao transborda para o mes seguinte",
+    "nao muta a data de referencia"
    ]
   },
   "src/lib/__tests__/tracingBrowser.test.ts": {
@@ -134445,6 +134635,15 @@
    "path": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
    "lines": 147
   },
+  "supabase/migrations/20261210200000_tarefas_do_deal_atribuicao_e_recorrencia.sql": {
+   "path": "supabase/migrations/20261210200000_tarefas_do_deal_atribuicao_e_recorrencia.sql",
+   "lines": 32
+  },
+  "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql": {
+   "path": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql",
+   "lines": 63,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql": {
    "path": "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
    "lines": 27
@@ -134459,10 +134658,28 @@
   }
  },
  "git": {
-  "sha": "06f9bf8fbcc731d8446e2862738e8f1020c41b91",
+  "sha": "f3542f832db58fb99f897a334c5768846c425431",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "f3542f8",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(tarefas): responsavel, recorrencia, snooze e lembrete no servidor (#501)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/NotificationsPanel.tsx",
+     "src/components/lux/deals/DealTasksPanel.tsx",
+     "src/hooks/useDeals.ts",
+     "src/hooks/useTaskReminders.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/__tests__/task-recurrence.test.ts",
+     "src/lib/task-recurrence.ts",
+     "supabase/migrations/20261210200000_tarefas_do_deal_atribuicao_e_recorrencia.sql",
+     "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql"
+    ]
+   },
    {
     "sha": "06f9bf8",
     "date": "2026-12-11",
@@ -134801,23 +135018,12 @@
     "files": [
      "supabase/functions/workflow-engine/execucao.ts"
     ]
-   },
-   {
-    "sha": "e76b69c",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(workflow): recupera o e-mail da empresa pelo site no fallback Places (#489)",
-    "files": [
-     "supabase/functions/_shared/__tests__/site-email.test.ts",
-     "supabase/functions/_shared/site-email.ts",
-     "supabase/functions/workflow-engine/execucao.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    15
+    16
    ],
    [
     "src/components/automation/WorkflowEditor.tsx",
@@ -134828,8 +135034,8 @@
     4
    ],
    [
-    "supabase/functions/workflow-engine/execucao.ts",
-    4
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "supabase/functions/campaign-dispatch/index.ts",
@@ -134844,11 +135050,11 @@
     3
    ],
    [
-    "src/components/lux/CampaignsView.tsx",
-    2
+    "supabase/functions/workflow-engine/execucao.ts",
+    3
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "src/components/lux/CampaignsView.tsx",
     2
    ],
    [
@@ -134872,27 +135078,27 @@
     2
    ],
    [
-    "src/components/lux/campaigns/BulkEmailWriter.tsx",
+    "src/components/lux/NotificationsPanel.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "src/components/lux/deals/DealTasksPanel.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/email-writer.ts",
+    "src/hooks/useDeals.ts",
     1
    ],
    [
-    "supabase/functions/email-writer-bulk/index.ts",
+    "src/hooks/useTaskReminders.ts",
     1
    ],
    [
-    "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
+    "src/lib/__tests__/task-recurrence.test.ts",
     1
    ],
    [
-    "src/components/lux/OrganizationsView.tsx",
+    "src/lib/task-recurrence.ts",
     1
    ]
   ]
