@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useDemo } from "@/contexts/demo-context";
 import { DEMO_INTENT_SIGNALS } from "@/lib/demoData";
-import { Radar, TrendingUp, Eye, Globe, Briefcase, Plus, Loader2, Trash2, Pencil, Cpu } from "lucide-react";
+import { Radar, TrendingUp, Eye, Globe, Briefcase, Plus, Loader2, Trash2, Pencil, Cpu, ChevronDown, ChevronRight, Building2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +20,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { motion } from "framer-motion";
+import { agruparPorEmpresa } from "@/lib/signal-groups";
 
 type SignalType = "website_visit" | "hiring" | "funding" | "tech_adoption" | "content_engagement";
 
@@ -239,6 +240,11 @@ export const IntentSignalsView = () => {
   const medCount = signals.filter((s) => s.strength === "medium").length;
   const lowCount = signals.filter((s) => s.strength === "low").length;
 
+  const grupos = agruparPorEmpresa(signals);
+  const [expandidas, setExpandidas] = useState<Record<string, boolean>>({});
+  const alternar = (empresa: string) =>
+    setExpandidas((atual) => ({ ...atual, [empresa]: !(atual[empresa] ?? true) }));
+
   const formFieldsProps = {
     companyName,
     setCompanyName,
@@ -361,7 +367,10 @@ export const IntentSignalsView = () => {
       {/* Signals list */}
       <div className="glass rounded-lg overflow-hidden">
         <div className="p-4 border-b border-border/50">
-          <h3 className="font-semibold text-foreground text-sm">Feed de Sinais</h3>
+          <h3 className="font-semibold text-foreground text-sm">Sinais por empresa</h3>
+          <p className="text-[11px] text-muted-foreground mt-0.5">
+            {grupos.length} empresa{grupos.length === 1 ? "" : "s"} com sinal ? clique para abrir e editar cada sinal
+          </p>
         </div>
 
         {signalsError ? (
@@ -390,7 +399,57 @@ export const IntentSignalsView = () => {
           />
         ) : (
           <div className="divide-y divide-border/20">
-            {signals.map((sig, i) => {
+            {grupos.map((grupo, i) => {
+              // Grupos comecam abertos (preserva o fluxo de excluir/editar sem
+              // clique extra); o usuario pode recolher explicitamente.
+              const aberto = expandidas[grupo.empresa] ?? true;
+              const tipoPredominante = grupo.tipos[0] as SignalType | undefined;
+              const configGrupo = (tipoPredominante && signalConfig[tipoPredominante]) || signalConfig.website_visit;
+              return (
+                <motion.div
+                  key={grupo.empresa}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: i * 0.03 }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => alternar(grupo.empresa)}
+                    aria-expanded={aberto}
+                    className="w-full text-left p-4 hover:bg-secondary/20 transition-colors flex items-center justify-between gap-3"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="h-8 w-8 rounded-lg flex items-center justify-center border bg-secondary/40 border-border/60 flex-shrink-0">
+                        <Building2 className="h-4 w-4 text-muted-foreground" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-medium text-sm text-foreground truncate">{grupo.empresa}</span>
+                          <Badge variant="outline" className={`text-[10px] ${strengthColors[grupo.forca] || strengthColors.medium}`}>
+                            {grupo.forca === "high" ? "?? Alta" : grupo.forca === "medium" ? "M?dia" : "Baixa"}
+                          </Badge>
+                          {tipoPredominante && (
+                            <Badge variant="outline" className={`text-[10px] ${configGrupo.color}`}>
+                              {configGrupo.label}
+                            </Badge>
+                          )}
+                        </div>
+                        <p className="text-[11px] text-muted-foreground mt-0.5">
+                          {grupo.total} sinal{grupo.total === 1 ? "" : "s"}
+                          {grupo.fortes > 0 && ` ? ${grupo.fortes} forte${grupo.fortes === 1 ? "" : "s"}`}
+                          {` ? mais recente `}
+                          {(() => {
+                            try { return formatDistanceToNow(new Date(grupo.ultimoEm), { addSuffix: true, locale: ptBR }); }
+                            catch { return grupo.ultimoEm; }
+                          })()}
+                        </p>
+                      </div>
+                    </div>
+                    {aberto ? <ChevronDown className="h-4 w-4 text-muted-foreground flex-shrink-0" /> : <ChevronRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />}
+                  </button>
+                  {aberto && (
+                  <div className="divide-y divide-border/20 border-t border-border/30">
+            {grupo.sinais.map((sig, i) => {
               const config = signalConfig[sig.type as SignalType] || signalConfig.website_visit;
               return (
                 <motion.div
@@ -407,7 +466,6 @@ export const IntentSignalsView = () => {
                       </div>
                       <div>
                         <div className="flex items-center gap-2 mb-1 flex-wrap">
-                          <span className="font-medium text-sm text-foreground">{sig.company_name}</span>
                           <Badge variant="outline" className={`text-[10px] ${strengthColors[sig.strength] || strengthColors.medium}`}>
                             {sig.strength === "high" ? "🔥 Alta" : sig.strength === "medium" ? "Média" : "Baixa"}
                           </Badge>
@@ -434,6 +492,11 @@ export const IntentSignalsView = () => {
                       </Button>
                     </div>
                   </div>
+                </motion.div>
+              );
+            })}
+                  </div>
+                  )}
                 </motion.div>
               );
             })}
