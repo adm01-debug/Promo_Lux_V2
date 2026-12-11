@@ -34,8 +34,18 @@ describe("useKeyboardShortcuts — layout do teclado", () => {
     expect(onNavigate).toHaveBeenCalledWith("dashboard");
   });
 
-  it("Alt+9 chega em settings, a última view da lista", () => {
+  it("Alt+9 abre o Mapa de Empresas, como promete o doc de funcionalidades", () => {
     dispara({ key: "9", code: "Digit9", altKey: true });
+    expect(onNavigate).toHaveBeenCalledWith("map");
+  });
+
+  it("Alt+8 continua no Google Maps", () => {
+    dispara({ key: "8", code: "Digit8", altKey: true });
+    expect(onNavigate).toHaveBeenCalledWith("gmaps");
+  });
+
+  it("Alt+, abre as Configurações", () => {
+    dispara({ key: ",", code: "Comma", altKey: true });
     expect(onNavigate).toHaveBeenCalledWith("settings");
   });
 

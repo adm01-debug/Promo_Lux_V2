@@ -14,6 +14,40 @@
 // parâmetros) para permitir testes unitários sem rede nem env.
 import { signTrackingParams, trackingIssuedAt, verifyTrackingParams } from "./tracking-signature.ts";
 
+/** Parâmetros de campanha acrescentados aos links de destino (GA4/HubSpot). */
+export interface UtmParams {
+  source?: string;
+  medium?: string;
+  campaign?: string;
+  content?: string;
+  term?: string;
+}
+
+/**
+ * Acrescenta UTMs à URL de destino sem sobrescrever UTM que o remetente já
+ * tenha colocado no corpo. URL inválida volta intacta (o envio nunca quebra).
+ *
+ * Precisa rodar ANTES da assinatura: o track-click assina a URL final, então o
+ * destino que o navegador recebe é exatamente o que foi assinado.
+ */
+export function comUtm(targetUrl: string, utm?: UtmParams): string {
+  if (!utm) return targetUrl;
+  try {
+    const u = new URL(targetUrl);
+    const set = (chave: string, valor?: string) => {
+      if (valor && !u.searchParams.has(chave)) u.searchParams.set(chave, valor);
+    };
+    set("utm_source", utm.source);
+    set("utm_medium", utm.medium || "email");
+    set("utm_campaign", utm.campaign);
+    set("utm_content", utm.content);
+    set("utm_term", utm.term);
+    return u.toString();
+  } catch {
+    return targetUrl;
+  }
+}
+
 /**
  * Monta a URL pública do pixel de open para um destinatário.
  *
@@ -37,9 +71,13 @@ export async function clickTrackingUrl(
   targetUrl: string,
   secret: string,
   issuedAt: number = trackingIssuedAt(),
+  utm?: UtmParams,
 ): Promise<string> {
-  const sig = await signTrackingParams(recipientId, targetUrl, secret, issuedAt);
-  return `${basePublicUrl}/functions/v1/track-click?r=${encodeURIComponent(recipientId)}&u=${encodeURIComponent(targetUrl)}&t=${issuedAt}&s=${encodeURIComponent(sig)}`;
+  // A assinatura cobre a URL COM as UTMs: o track-click confere o mesmo valor
+  // que recebe em `u`, então o destino final é exatamente o assinado.
+  const destino = comUtm(targetUrl, utm);
+  const sig = await signTrackingParams(recipientId, destino, secret, issuedAt);
+  return `${basePublicUrl}/functions/v1/track-click?r=${encodeURIComponent(recipientId)}&u=${encodeURIComponent(destino)}&t=${issuedAt}&s=${encodeURIComponent(sig)}`;
 }
 
 // Limite defensivo do número de links reescritos por email (evita abuso/overhead).
@@ -61,6 +99,7 @@ export async function applyEmailTracking(
   bodyPlain: string,
   secret: string,
   issuedAt: number = trackingIssuedAt(),
+  utm?: UtmParams,
 ): Promise<{ html: string; trackedCount: number }> {
   const segments = bodyPlain.split(URL_RE);
   const links = bodyPlain.match(URL_RE) ?? [];
@@ -72,7 +111,7 @@ export async function applyEmailTracking(
       tracked.push(url); // preserva sem wrap
       continue;
     }
-    tracked.push(await clickTrackingUrl(basePublicUrl, recipientId, url, secret, issuedAt));
+    tracked.push(await clickTrackingUrl(basePublicUrl, recipientId, url, secret, issuedAt, utm));
   }
   // Se estourar o limite, mantém os links restantes originais (nunca quebra o email).
   for (let i = MAX_TRACKED_LINKS; i < links.length; i++) tracked.push(links[i]);
