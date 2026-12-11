@@ -4,7 +4,9 @@
 // enriquecimento e os sinais de intenção — negócios, atividades do CRM,
 // tarefas e o que aconteceu nas campanhas (enviado/aberto/clicado/respondido)
 // não apareciam, embora tudo já estivesse gravado no banco. Este módulo junta
-// as fontes numa lista única, da mais recente para a mais antiga.
+// as fontes numa lista única, da mais recente para a mais antiga. Também traz o
+// histórico de score, as respostas de satisfação (NPS) e a mudança de estágio de
+// ciclo de vida — fontes que já existiam no banco e ficavam fora da timeline.
 
 export interface CompanyTimelineEntry {
   id: string;
@@ -16,10 +18,13 @@ export interface CompanyTimelineEntry {
 
 export interface FonteTimeline {
   sinais: { id: string; signal: string | null; details: string | null; type: string | null; created_at: string }[];
-  negocios: { id: string; title: string | null; created_at: string }[];
+  negocios: { id: string; title: string | null; created_at: string; closed_at?: string | null; valor?: number | null; moeda?: string | null }[];
   atividades: { id: string; title: string | null; content: string | null; type: string | null; created_at: string }[];
   tarefas: { id: string; title: string; description: string | null; due_at: string | null; completed: boolean; created_at: string }[];
-  eventos: { id: string; event_type: string; occurred_at: string; url: string | null }[];
+  eventos: { id: string; event_type: string; occurred_at: string; url: string | null; campanha?: string | null; etapa?: string | null }[];
+  scores: { id: string; score_anterior: number | null; score_novo: number | null; origem: string | null; created_at: string }[];
+  nps: { id: string; score: number | null; comment: string | null; responded_at: string | null }[];
+  ciclo: { estagio: string | null; em: string | null };
   criadaEm: string | null;
   enriquecida: boolean;
   contatos: number;
@@ -73,7 +78,7 @@ export const montarTimeline = (f: FonteTimeline, limite = 60): CompanyTimelineEn
       id: `event-${e.id}`,
       action: acao,
       type: meta?.tipo ?? "outreach",
-      detail: e.url ? corta(e.url) : "Campanha de e-mail",
+      detail: [e.campanha, e.etapa, e.url ? corta(e.url) : null].filter(Boolean).join(" ? ") || "Campanha de e-mail",
     });
   }
 
@@ -83,6 +88,19 @@ export const montarTimeline = (f: FonteTimeline, limite = 60): CompanyTimelineEn
       action: `Negócio aberto${n.title ? `: ${n.title}` : ""}`,
       type: "qualification",
       detail: "Registrado no CRM",
+    });
+  }
+
+  // Negocio fechado: so entra quando o negocio foi ganho ou perdido de fato. Sem
+  // esta linha a timeline mostrava a abertura e escondia o desfecho.
+  for (const n of f.negocios) {
+    if (!n.closed_at) continue;
+    const valor = n.valor == null ? "" : ` ? ${n.valor.toLocaleString("pt-BR", { style: "currency", currency: n.moeda || "BRL", maximumFractionDigits: 0 })}`;
+    push(n.closed_at, {
+      id: `deal-closed-${n.id}`,
+      action: `Negocio fechado${n.title ? `: ${n.title}` : ""}`,
+      type: "qualification",
+      detail: `Desfecho registrado no CRM${valor}`,
     });
   }
 
@@ -101,6 +119,33 @@ export const montarTimeline = (f: FonteTimeline, limite = 60): CompanyTimelineEn
       action: `${t.completed ? "Tarefa concluída" : "Tarefa"}: ${t.title}`,
       type: "workflow",
       detail: corta(t.description) || (t.completed ? "Concluída" : "Pendente"),
+    });
+  }
+
+  for (const h of f.scores) {
+    push(h.created_at, {
+      id: `score-${h.id}`,
+      action: `Score ${h.score_anterior ?? "—"} → ${h.score_novo ?? "—"}`,
+      type: "qualification",
+      detail: h.origem ? `Recalculado por ${h.origem}` : "Score recalculado",
+    });
+  }
+
+  for (const n of f.nps) {
+    push(n.responded_at ?? null, {
+      id: `nps-${n.id}`,
+      action: `NPS ${n.score ?? "—"}`,
+      type: "engagement",
+      detail: corta(n.comment) || "Resposta de satisfação",
+    });
+  }
+
+  if (f.ciclo?.estagio && f.ciclo?.em) {
+    push(f.ciclo.em, {
+      id: "lifecycle",
+      action: `Estágio de ciclo de vida: ${f.ciclo.estagio}`,
+      type: "qualification",
+      detail: "Classificação automática da conta",
     });
   }
 

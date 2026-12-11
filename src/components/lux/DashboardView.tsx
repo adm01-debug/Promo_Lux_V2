@@ -8,20 +8,33 @@ import { ActivityFeed } from "@/components/lux/ActivityFeed";
 import { EnrichmentFunnel } from "@/components/lux/EnrichmentFunnel";
 import { QuickActions } from "@/components/lux/QuickActions";
 import { motion } from "framer-motion";
-import { TrendingUp, Calendar, Lock, Unlock, RotateCcw, GripVertical, CheckCircle2, AlertCircle } from "lucide-react";
+import { TrendingUp, Calendar, Lock, Unlock, RotateCcw, GripVertical, CheckCircle2, AlertCircle, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useThemeColors } from "@/hooks/useThemeColors";
 import { useWeeklyPerformance } from "@/hooks/useWeeklyPerformance";
 import { useDashboardLayout } from "@/hooks/useDashboardLayout";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { reordenarVisiveis, visiveis } from "@/lib/dashboard-layout";
 import { Badge } from "@/components/ui/badge";
 
 const PerformanceChart = lazy(() => import("@/components/lux/dashboard/PerformanceChart"));
 
-type WidgetId = "chart" | "funnel-automations" | "companies-activity";
+type WidgetId =
+  | "quick-actions"
+  | "stats"
+  | "chart"
+  | "funnel-automations"
+  | "companies-activity";
 
-const DEFAULT_ORDER: WidgetId[] = ["chart", "funnel-automations", "companies-activity"];
+const DEFAULT_ORDER: WidgetId[] = [
+  "quick-actions",
+  "stats",
+  "chart",
+  "funnel-automations",
+  "companies-activity",
+];
+
 
 interface DashboardViewProps {
   onNavigate?: (view: string) => void;
@@ -35,8 +48,9 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
   const [editing, setEditing] = useState(false);
   // Layout agora vive no banco por usuário (public.dashboard_layouts); o hook
   // mantém o localStorage como cache síncrono para não piscar no primeiro paint.
-  const { order: widgetOrder, saveOrder, resetOrder } =
+  const { order: widgetOrder, ocultos, saveOrder, resetOrder, toggleVisible } =
     useDashboardLayout<WidgetId>(DEFAULT_ORDER);
+  const widgetsVisiveis = visiveis(widgetOrder, ocultos);
   const [dragOver, setDragOver] = useState<number | null>(null);
   const [dragging, setDragging] = useState<number | null>(null);
 
@@ -60,15 +74,20 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
       setDragging(null);
       return;
     }
-    const next = [...widgetOrder];
-    const [moved] = next.splice(dragging, 1);
-    next.splice(targetIdx, 0, moved);
-    saveOrder(next);
+    saveOrder(reordenarVisiveis(widgetOrder, ocultos, dragging, targetIdx));
     setDragOver(null);
     setDragging(null);
-  }, [dragging, widgetOrder, saveOrder]);
+  }, [dragging, widgetOrder, ocultos, saveOrder]);
 
   const widgets: Record<WidgetId, { title: string; content: React.ReactNode }> = {
+    "quick-actions": {
+      title: "Ações rápidas",
+      content: <QuickActions onNavigate={(v) => onNavigate?.(v)} />,
+    },
+    stats: {
+      title: "Indicadores",
+      content: <StatsGrid onNavigate={onNavigate} />,
+    },
     chart: {
       title: "Performance Semanal",
       content: (
@@ -270,11 +289,35 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
         </div>
       </div>
 
-      <QuickActions onNavigate={(v) => onNavigate?.(v)} />
+      {editing && ocultos.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-dashed border-border/60 px-3 py-2">
+          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+            Ocultos
+          </span>
+          {ocultos.map((id) => (
+            <Button
+              key={id}
+              variant="outline"
+              size="sm"
+              className="gap-1.5 text-[10px] h-6"
+              onClick={() => toggleVisible(id)}
+            >
+              <Eye className="h-3 w-3" />
+              {widgets[id].title}
+            </Button>
+          ))}
+        </div>
+      )}
 
-      <StatsGrid onNavigate={onNavigate} />
+      {widgetsVisiveis.length === 0 && (
+        <div className="rounded-lg border border-dashed border-border/60 p-6 text-center">
+          <p className="text-xs text-muted-foreground">
+            Todos os widgets estão ocultos. Use "Reset" para voltar ao layout padrão.
+          </p>
+        </div>
+      )}
 
-      {widgetOrder.map((id, idx) => {
+      {widgetsVisiveis.map((id, idx) => {
         const widget = widgets[id];
         return (
           <motion.div
@@ -300,6 +343,14 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
               <div className="absolute -top-2 left-4 z-10 flex items-center gap-1.5 bg-primary/10 border border-primary/20 rounded-full px-2.5 py-0.5">
                 <GripVertical className="h-3 w-3 text-primary/60" />
                 <span className="text-[9px] font-medium text-primary/80 uppercase tracking-wider">{widget.title}</span>
+                <button
+                  type="button"
+                  className="text-primary/60 hover:text-primary"
+                  title={`Ocultar ${widget.title}`}
+                  onClick={() => toggleVisible(id)}
+                >
+                  <EyeOff className="h-3 w-3" />
+                </button>
               </div>
             )}
             {widget.content}
