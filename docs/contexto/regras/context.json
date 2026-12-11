@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a9ae5ad394335c8caece365636b3615a4b0733ff",
+  "sha": "0913566d4242dfa21964c2035057a1e6562303cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 14:44 UTC",
+  "generated_at": "2026-12-11 15:07 UTC",
   "files_total": 1620,
   "code_files": 1388,
-  "code_lines": 197847
+  "code_lines": 197929
  },
  "version": "1.3.2",
- "facts_hash": "fd7e46e2eeb4206e",
+ "facts_hash": "a8202b634ce0efdb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41957,7 +41957,7 @@
   {
    "module": "src/components",
    "files": 366,
-   "lines": 61145,
+   "lines": 61209,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42214,7 +42214,7 @@
   {
    "module": "src/hooks",
    "files": 138,
-   "lines": 16495,
+   "lines": 16513,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -42261,6 +42261,7 @@
     "lusha_credit_usage_log",
     "mirror_carriers",
     "mirror_contacts",
+    "mirror_employees",
     "mirror_origins",
     "mirror_suppliers",
     "notifications",
@@ -43976,6 +43977,11 @@
     ]
    },
    "mirror_contacts": {
+    "select": [
+     "src/hooks/useEspelhoEntidades.ts"
+    ]
+   },
+   "mirror_employees": {
     "select": [
      "src/hooks/useEspelhoEntidades.ts"
     ]
@@ -47185,7 +47191,6 @@
    "cron_http_archive",
    "cron_job_esperado",
    "data_subject_requests",
-   "mirror_employees",
    "next_best_actions",
    "oracle_rate_limits",
    "oracle_v2_health",
@@ -106044,7 +106049,7 @@
   },
   "src/components/lux/EspelhoView.tsx": {
    "path": "src/components/lux/EspelhoView.tsx",
-   "lines": 401,
+   "lines": 465,
    "exports": [
     "function EspelhoView"
    ],
@@ -114747,13 +114752,14 @@
   },
   "src/hooks/useEspelhoEntidades.ts": {
    "path": "src/hooks/useEspelhoEntidades.ts",
-   "lines": 156,
+   "lines": 174,
    "exports": [
     "type EspelhoEntidade",
     "interface EspelhoOrigem",
     "interface FornecedorEspelho",
     "interface TransportadoraEspelho",
     "interface ContatoEspelho",
+    "interface ColaboradorEspelho",
     "const ESPELHO_NAO_CRIADO",
     "const ESPELHO_NAO_CRIADO_POSTGREST",
     "const espelhoAindaNaoExiste",
@@ -114774,6 +114780,10 @@
     },
     {
      "table": "mirror_contacts",
+     "op": "select"
+    },
+    {
+     "table": "mirror_employees",
      "op": "select"
     }
    ],
@@ -135110,10 +135120,20 @@
   }
  },
  "git": {
-  "sha": "a9ae5ad394335c8caece365636b3615a4b0733ff",
+  "sha": "0913566d4242dfa21964c2035057a1e6562303cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "0913566",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(espelho): adiciona aba de colaboradores (mirror_employees) (#524)",
+    "files": [
+     "src/components/lux/EspelhoView.tsx",
+     "src/hooks/useEspelhoEntidades.ts"
+    ]
+   },
    {
     "sha": "a9ae5ad",
     "date": "2026-12-11",
@@ -135475,15 +135495,6 @@
     "files": [
      "src/components/automation/WorkflowEditor.tsx"
     ]
-   },
-   {
-    "sha": "f8c2f43",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "chore(docs): auditoria de perdas nas 104 PRs fechadas sem merge (#494)",
-    "files": [
-     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
-    ]
    }
   ],
   "hot_files": [
@@ -135532,10 +135543,6 @@
     2
    ],
    [
-    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    2
-   ],
-   [
     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
     2
    ],
@@ -135546,6 +135553,14 @@
    [
     "supabase/functions/workflow-engine/execucao.ts",
     2
+   ],
+   [
+    "src/components/lux/EspelhoView.tsx",
+    1
+   ],
+   [
+    "src/hooks/useEspelhoEntidades.ts",
+    1
    ],
    [
     ".github/workflows/edge-functions-deploy.yml",
@@ -135561,10 +135576,6 @@
    ],
    [
     "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql",
-    1
-   ],
-   [
-    "src/components/lux/IntentSignalsView.tsx",
     1
    ]
   ]

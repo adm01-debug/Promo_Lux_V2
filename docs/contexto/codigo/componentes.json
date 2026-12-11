@@ -1358,7 +1358,7 @@
     "EspelhoView"
    ],
    "export_default": null,
-   "linhas": 401,
+   "linhas": 465,
    "dominio": "components/lux",
    "hooks_locais": [
     "useEspelhoEntidades"

@@ -361,6 +361,7 @@
     "lusha_search_sessions",
     "mirror_carriers",
     "mirror_contacts",
+    "mirror_employees",
     "mirror_origins",
     "mirror_suppliers",
     "notifications",
@@ -2143,6 +2144,7 @@
     "lusha_search_sessions",
     "mirror_carriers",
     "mirror_contacts",
+    "mirror_employees",
     "mirror_origins",
     "mirror_suppliers",
     "notifications",
@@ -2465,6 +2467,7 @@
    "tabelas": [
     "mirror_carriers",
     "mirror_contacts",
+    "mirror_employees",
     "mirror_origins",
     "mirror_suppliers",
     "organization_invites",

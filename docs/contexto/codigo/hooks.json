@@ -1387,11 +1387,12 @@
    "hooks_exportados": [
     "useEspelhoEntidades"
    ],
-   "linhas": 156,
+   "linhas": 174,
    "dominio": "hooks",
    "tabelas": [
     "mirror_carriers",
     "mirror_contacts",
+    "mirror_employees",
     "mirror_origins",
     "mirror_suppliers"
    ],

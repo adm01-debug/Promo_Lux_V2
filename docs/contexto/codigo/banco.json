@@ -13891,13 +13891,13 @@
     "origin_key->mirror_origins"
    ],
    "criada_em": "20261207260000_espelho_contatos_da_origem.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_mirror_employees_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "mirror_origins": {
    "colunas": {
