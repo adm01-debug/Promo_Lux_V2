@@ -20,6 +20,7 @@
 // { campaign_id } processa apenas aquela campanha (trigger manual).
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { applyEmailTracking } from "../_shared/tracking-links.ts";
+import { dentroDaJanela, janelaDaCampanha, proximaJanela, fusoValido } from "../_shared/send-window.ts";
 import { comRodapeDeDescadastro, listUnsubscribeHeaders, unsubscribeUrl } from "../_shared/descadastro.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
@@ -79,6 +80,11 @@ interface Campaign {
   sequence: unknown;
   ab_test_enabled: boolean | null;
   ab_winner_variant: string | null;
+  send_window_enabled: boolean | null;
+  send_window_start: number | null;
+  send_window_end: number | null;
+  send_window_days: number[] | null;
+  start_date: string | null;
 }
 
 
@@ -201,7 +207,7 @@ Deno.serve(async (req) => {
 
   let cq = admin
     .from("campaigns")
-    .select("id, name, status, organization_id, sequence, ab_test_enabled, ab_winner_variant, start_date")
+    .select("id, name, status, organization_id, sequence, ab_test_enabled, ab_winner_variant, send_window_enabled, send_window_start, send_window_end, send_window_days, start_date")
     .eq("status", "active")
     // Data de inicio configuravel: sem data, dispara assim que ativa; com data
     // futura, a campanha espera o dia marcado.
@@ -301,6 +307,13 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
   // sem aquela variavel.
   const dadosContato = await carregarDadosContato(admin, campaign.organization_id, recipients);
 
+  // C6 — janela de envio por fuso do destinatario. Desligada (padrao), nada
+  // muda: nenhuma consulta extra e o disparo segue igual.
+  const janela = janelaDaCampanha(campaign);
+  const fusos = janela.enabled
+    ? await carregarFusos(admin, campaign.organization_id, recipients)
+    : new Map<string, string>();
+
   // C13 — aquecimento (warm-up) de domínio. Sem perfil configurado a RPC libera
   // tudo (no_profile); com perfil aplica teto diário, dias e janela de envio.
   const { data: warmup, error: warmupErr } = await admin.rpc("get_warmup_slot", {
@@ -379,6 +392,22 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
       });
       completed++;
       continue;
+    }
+
+    // C6 — fora da janela local do destinatario: nao envia, apenas reagenda
+    // para a abertura seguinte mantendo a mesma etapa.
+    if (janela.enabled) {
+      const fuso = fusoValido(r.company_id ? fusos.get(r.company_id) : null);
+      const agora = new Date();
+      if (!dentroDaJanela(agora, fuso, janela)) {
+        await admin.rpc("advance_recipient_step", {
+          _recipient_id: r.id, _next_step: stepIdx,
+          _next_action_at: proximaJanela(agora, fuso, janela).toISOString(),
+          _completed: false, _error: null,
+        });
+        waiting++;
+        continue;
+      }
     }
 
     // Etapas de espera (wait/delay): apenas agenda a próxima ação e avança.
@@ -753,6 +782,33 @@ function defaultBody(campaignName: string): string {
  * organizacao. Devolve um mapa `recipient_id -> DadosContato`, com `null` onde
  * o cadastro nao tem o dado (a variavel vira string vazia, nunca o `{{...}}`).
  */
+/**
+ * C6 — fuso horario por empresa do lote (`company_id -> timezone`). Uma
+ * consulta por lote, filtrada por organizacao. Falha aqui nao derruba o envio:
+ * a empresa sem fuso cai no padrao da operacao.
+ */
+async function carregarFusos(
+  admin: SupabaseClient,
+  orgId: string,
+  recipients: Recipient[],
+): Promise<Map<string, string>> {
+  const mapa = new Map<string, string>();
+  const ids = [...new Set(recipients.map((r) => r.company_id).filter((v): v is string => !!v))];
+  if (ids.length === 0) return mapa;
+  const { data, error } = await admin
+    .from("companies")
+    .select("id,timezone")
+    .eq("organization_id", orgId)
+    .in("id", ids);
+  if (!error) {
+    for (const c of data ?? []) {
+      const fuso = (c as { timezone: string | null }).timezone;
+      if (fuso) mapa.set((c as { id: string }).id, fuso);
+    }
+  }
+  return mapa;
+}
+
 async function carregarDadosContato(
   admin: SupabaseClient,
   orgId: string,
