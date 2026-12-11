@@ -401,6 +401,7 @@
   ],
   "src/components/lux/ErrorBoundary.tsx": [
    "src/components/ui/button.tsx",
+   "src/lib/helpLinks.ts",
    "src/lib/reportarErro.ts"
   ],
   "src/components/lux/EspelhoView.tsx": [
@@ -999,7 +1000,8 @@
    "src/hooks/useEmailTemplates.ts"
   ],
   "src/components/lux/command-palette/commandPaletteData.ts": [
-   "src/hooks/useNavigationHistory.ts"
+   "src/hooks/useNavigationHistory.ts",
+   "src/lib/helpLinks.ts"
   ],
   "src/components/lux/companies/CompanyTableRow.tsx": [
    "src/components/lux/SafeHTML.tsx",

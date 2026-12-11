@@ -2019,7 +2019,8 @@
     "request-ip.ts"
    ],
    "chamada_pelo_front": [
-    "src/components/lux/integrations/ApiDocsCard.tsx"
+    "src/components/lux/integrations/ApiDocsCard.tsx",
+    "src/lib/helpLinks.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,

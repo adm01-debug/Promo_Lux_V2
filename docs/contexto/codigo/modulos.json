@@ -151,7 +151,7 @@
    "modulo": "components/lux",
    "arquivos": 257,
    "testes": 69,
-   "linhas": 51435,
+   "linhas": 51437,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -1873,9 +1873,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 38,
-   "testes": 1,
-   "linhas": 3916,
+   "arquivos": 39,
+   "testes": 2,
+   "linhas": 3929,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2207,7 +2207,8 @@
    ],
    "diretos": {
     "edges": [
-     "error-report"
+     "error-report",
+     "public-api"
     ],
     "tabelas": [
      "campaigns",

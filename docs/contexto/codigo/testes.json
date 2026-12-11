@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 285,
+ "total": 286,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 261
+  "unit": 262
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 25
+   "arquivos": 26
   },
   {
    "padrao": "e2e/",
@@ -1790,6 +1790,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/lib/helpLinks.test.ts",
+   "tipo": "unit",
+   "linhas": 20,
+   "testa": [
+    "src/lib/helpLinks.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/lusha/__tests__/departmentMap.test.ts",
    "tipo": "unit",
    "linhas": 101,
@@ -2810,6 +2819,7 @@
   "src/lib/enrichFailureMessages.ts": 1,
   "src/lib/exportCSV.ts": 1,
   "src/lib/geo.ts": 1,
+  "src/lib/helpLinks.ts": 1,
   "src/lib/lusha/departmentMap.data.ts": 1,
   "src/lib/mfa-policy.ts": 1,
   "src/lib/money.ts": 1,

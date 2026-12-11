@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (932)",
+   "TypeScript (934)",
    "SQL (417)",
    "Markdown (109)",
    "JSON (40)",
@@ -994,6 +994,10 @@
     "arquivos": 2
    },
    {
+    "host": "promobrindes.com.br",
+    "arquivos": 2
+   },
+   {
     "host": "www.acme.com",
     "arquivos": 2
    },
@@ -1035,10 +1039,6 @@
    },
    {
     "host": "alfa.com.br",
-    "arquivos": 1
-   },
-   {
-    "host": "api-docs.lux-ai.com.br",
     "arquivos": 1
    },
    {
@@ -1159,10 +1159,6 @@
    },
    {
     "host": "discord.com",
-    "arquivos": 1
-   },
-   {
-    "host": "docs.lux-ai.com.br",
     "arquivos": 1
    },
    {

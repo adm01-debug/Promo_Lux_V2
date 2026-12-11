@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4133381b6b981bade5aead2b487a5764d8cd6700",
+  "commit": "1bff15ae57453a34f22ccc15ccb8213cb43ccc83",
   "branch": "main",
-  "data_commit": "2026-12-11T15:28:01-03:00",
+  "data_commit": "2026-12-11T20:51:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1bff15a",
+    "data": "2026-12-11",
+    "assunto": "fix(ui): atalhos de ajuda deixam de apontar para o dominio morto lux-ai.com.br (#532)"
+   },
    {
     "sha": "4133381",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "b1dd4f1",
     "data": "2026-12-11",
     "assunto": "docs: reauditoria dos gaps E2, E9, C10, B3, G3 e Q6 contra producao (#516)"
-   },
-   {
-    "sha": "e363deb",
-    "data": "2026-12-10",
-    "assunto": "feat(analytics): funil por etapa do negocio na aba de conversao (#508)"
    }
   ],
-  "arquivos_mudados_7d": 461,
+  "arquivos_mudados_7d": 456,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 679
+    "mudancas": 681
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1596,
-  "arquivos_codigo": 966,
-  "linhas_codigo": 162169,
+  "arquivos_total": 1598,
+  "arquivos_codigo": 968,
+  "linhas_codigo": 162204,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 404,
   "cron_jobs": 55,
-  "testes": 285,
+  "testes": 286,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 365,
-   "linhas": 61186
+   "linhas": 61188
   },
   "src/contexts": {
    "arquivos": 10,
@@ -579,8 +579,8 @@
    "linhas": 10027
   },
   "src/lib": {
-   "arquivos": 98,
-   "linhas": 9449
+   "arquivos": 100,
+   "linhas": 9482
   },
   "src/main.tsx": {
    "arquivos": 1,

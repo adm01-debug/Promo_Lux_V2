@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4133381b6b` · branch `main` · 2026-12-11 18:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bff15ae57` · branch `main` · 2026-12-11 23:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2799,7 +2799,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2394 testes em 267 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2398 testes em 268 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3030,6 +3030,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/realtimeChannels.test.ts` | 4 | ADR-004: canais de Realtime · encontra os canais do front · todo canal carrega o escopo no nome · a lista de canais com nome fixo continua curta e explicita |
 | `src/integrations/supabase/__tests__/realtimeRls.test.ts` | 4 | ADR-004: tabelas publicadas no Realtime · encontra as tabelas publicadas · todas tem RLS habilitada em alguma migration · todas tem ao menos uma policy |
 | `src/integrations/supabase/__tests__/trashLabelColumns.test.ts` | 4 | TRASH_LABEL_COLUMN ↔ types.ts · cobre as oito tabelas com soft delete · a coluna de rotulo de %s (%s) existe no schema · deals usa title, nao name |
+| `src/lib/helpLinks.test.ts` | 4 | HELP_DESTINATIONS · nao aponta para o dominio morto lux-ai.com.br · usa o site institucional que responde e o e-mail da Promo · aponta a documentacao da API para o OpenAPI da public-api |
 | `src/tests/fuzzing-validation.test.ts` | 4 | Fuzzing & Validation: Webhooks and Edge Functions · should reject malformed JSON payloads · should reject missing required fields (e.g., event_type) · should handle invalid UUIDs gracefully |
 | `src/tests/multi-tenant.test.ts` | 4 | Multi-Tenant Isolation (SafeOrg) · should automatically inject organization_id into SELECT queries · should fail closed on SELECT when no organization is active · should block cross-tenant injection attempts in values |
 | `supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts` | 4 | relatorio agendado respeita a preferencia do dono · semanal bloqueia quando o dono desligou weekly_report · semanal passa quando o dono ligou weekly_report · relatorio diario e mensal seguem email_notifs |
