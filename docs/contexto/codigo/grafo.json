@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 661,
- "arestas": 2282,
+ "nos": 662,
+ "arestas": 2284,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 7,
+  "total": 8,
   "maiores": [
    {
     "tamanho": 4,
@@ -183,6 +183,13 @@
      "src/components/lux/campaigns/CampaignFormFields.tsx",
      "src/components/lux/campaigns/EmailTemplatePicker.tsx",
      "src/hooks/useEmailTemplates.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/components/automation/WorkflowEditor.tsx",
+     "src/components/automation/workflow-templates.ts"
     ]
    },
    {

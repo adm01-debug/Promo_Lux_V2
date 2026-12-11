@@ -54,12 +54,12 @@
     "WorkflowStep"
    ],
    "export_default": null,
-   "linhas": 557,
+   "linhas": 601,
    "dominio": "components/automation",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {

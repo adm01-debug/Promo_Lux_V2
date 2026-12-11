@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a7c59b411fb370b24fa601221c5827c722b988ed",
+  "commit": "5e2d1c80143b814a647f8d28b4896a695f431e94",
   "branch": "main",
-  "data_commit": "2026-12-11T00:38:35-03:00",
+  "data_commit": "2026-12-11T01:00:40-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5e2d1c8",
+    "data": "2026-12-11",
+    "assunto": "feat(automacao): modelos prontos de workflow e aviso de passos nao executados (#506)"
+   },
    {
     "sha": "a7c59b4",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "cd5d1f8",
     "data": "2026-12-08",
     "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)"
-   },
-   {
-    "sha": "551bc14",
-    "data": "2026-12-08",
-    "assunto": "chore(lint): fecha os avisos do react-hooks 7 e volta as regras para erro (#481)"
    }
   ],
-  "arquivos_mudados_7d": 423,
+  "arquivos_mudados_7d": 425,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -290,11 +290,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1558,
-  "arquivos_codigo": 934,
-  "linhas_codigo": 157907,
+  "arquivos_total": 1560,
+  "arquivos_codigo": 936,
+  "linhas_codigo": 158063,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 274,
+  "testes": 275,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 352,
-   "linhas": 59340
+   "arquivos": 354,
+   "linhas": 59496
   },
   "src/contexts": {
    "arquivos": 10,
@@ -709,12 +709,12 @@
    "linhas": 604
   },
   {
-   "arquivo": "supabase/functions/email-verify/index.ts",
-   "linhas": 593
+   "arquivo": "src/components/automation/WorkflowEditor.tsx",
+   "linhas": 601
   },
   {
-   "arquivo": "supabase/functions/_shared/hiker-client.ts",
-   "linhas": 570
+   "arquivo": "supabase/functions/email-verify/index.ts",
+   "linhas": 593
   }
  ],
  "qualidade": {
@@ -825,7 +825,7 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL"
   ],
-  "ciclos_de_import": 7,
+  "ciclos_de_import": 8,
   "possiveis_segredos_no_codigo": [
    "supabase/functions/_shared/__tests__/lusha-client.test.ts:33",
    "supabase/functions/_shared/__tests__/lusha-client.test.ts:36"

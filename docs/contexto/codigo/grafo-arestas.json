@@ -91,6 +91,7 @@
   ],
   "src/components/automation/WorkflowEditor.tsx": [
    "src/components/automation/email-step-template.ts",
+   "src/components/automation/workflow-templates.ts",
    "src/components/lux/campaigns/EmailTemplatePicker.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
@@ -102,6 +103,9 @@
   "src/components/automation/email-step-template.ts": [
    "src/components/lux/campaigns/CampaignFormFields.tsx",
    "src/hooks/useEmailTemplates.ts"
+  ],
+  "src/components/automation/workflow-templates.ts": [
+   "src/components/automation/WorkflowEditor.tsx"
   ],
   "src/components/lux/AIAgentView.tsx": [
    "src/components/lux/ai-stream.ts",
