@@ -1,4 +1,3 @@
-// deno-lint-ignore-file no-explicit-any
 /**
  * instagram-worker — consome instagram_scrape_queue e grava resultados/DLQ.
  *
@@ -36,7 +35,7 @@ type Job = {
   organization_id: string;
   target_type: "profile" | "posts" | "hashtag" | "comments";
   target_value: string;
-  params: any;
+  params: Record<string, unknown> | null;
   attempt: number;
   max_attempts: number;
   trace_id: string;
@@ -78,7 +77,7 @@ Deno.serve(async (req) => {
   if (!claimed.length) return json(200, { worker_id: workerId, processed: 0 }, req);
 
   const client = new HikerClient();
-  const summary: any[] = [];
+  const summary: Record<string, unknown>[] = [];
 
   for (const job of claimed) {
     const started = Date.now();

@@ -295,23 +295,33 @@ export class HikerClient {
 }
 
 // ---------- Payload extractors (defensivos p/ variações do provedor) ----------
-function extractMedias(raw: unknown): any[] {
+function extractMedias(raw: unknown): unknown[] {
   if (!raw) return [];
   const r = raw as Record<string, unknown>;
-  if (Array.isArray(r.items)) return r.items as any[];
-  if (Array.isArray(r.medias)) return r.medias as any[];
-  if (Array.isArray(r.response)) return r.response as any[];
-  if (Array.isArray(raw)) return raw as any[];
+  if (Array.isArray(r.items)) return r.items;
+  if (Array.isArray(r.medias)) return r.medias;
+  if (Array.isArray(r.response)) return r.response;
+  if (Array.isArray(raw)) return raw;
   return [];
 }
 
-function extractComments(raw: unknown): any[] {
+function extractComments(raw: unknown): unknown[] {
   if (!raw) return [];
   const r = raw as Record<string, unknown>;
-  if (Array.isArray(r.comments)) return r.comments as any[];
-  if (Array.isArray(r.items)) return r.items as any[];
-  if (Array.isArray(raw)) return raw as any[];
+  if (Array.isArray(r.comments)) return r.comments;
+  if (Array.isArray(r.items)) return r.items;
+  if (Array.isArray(raw)) return raw;
   return [];
+}
+
+/** Acesso seguro a campos aninhados de payloads externos sem tipagem (substitui encadeamento `?.` sobre `any`). */
+function pick(obj: unknown, ...path: Array<string | number>): unknown {
+  let cur: unknown = obj;
+  for (const key of path) {
+    if (cur === null || cur === undefined || typeof cur !== "object") return undefined;
+    cur = (cur as Record<string | number, unknown>)[key];
+  }
+  return cur;
 }
 
 // ---------- Normalizers (self-contained, defensive) ----------
@@ -386,8 +396,8 @@ export function normalize(
 }
 
 export function normalizeProfile(raw: unknown): NormalizedInstagramItem {
-  const r = (raw ?? {}) as Record<string, any>;
-  const u = (r.user ?? r) as Record<string, any>;
+  const r = (raw ?? {}) as Record<string, unknown>;
+  const u = (r.user ?? r) as Record<string, unknown>;
   const bio = str(u.biography ?? u.bio);
   const item = baseItem("profile");
   item.username = str(u.username);
@@ -411,7 +421,7 @@ export function normalizeProfile(raw: unknown): NormalizedInstagramItem {
   return item;
 }
 
-function classifyMedia(r: any): "image" | "video" | "carousel" {
+function classifyMedia(r: Record<string, unknown>): "image" | "video" | "carousel" {
   const t = typeof r.type === "string" ? r.type.toLowerCase() : "";
   const children = arr(r.carousel_media).length || arr(r.childPosts).length;
   if (t === "sidecar" || t === "carousel" || children > 1) return "carousel";
@@ -427,13 +437,15 @@ function classifyMedia(r: any): "image" | "video" | "carousel" {
 }
 
 export function normalizePost(raw: unknown): NormalizedInstagramItem {
-  const r = (raw ?? {}) as Record<string, any>;
+  const r = (raw ?? {}) as Record<string, unknown>;
   const caption = str(
-    r.caption?.text ?? r.caption ?? r.edge_media_to_caption?.edges?.[0]?.node?.text,
+    pick(r, "caption", "text") ??
+      (typeof r.caption === "string" ? r.caption : undefined) ??
+      pick(r, "edge_media_to_caption", "edges", 0, "node", "text"),
   );
   const mediaType = classifyMedia(r);
   const shortcode = str(r.code ?? r.shortcode ?? r.shortCode) ?? "";
-  const owner = str(r.user?.username ?? r.owner?.username ?? r.ownerUsername);
+  const owner = str(pick(r, "user", "username") ?? pick(r, "owner", "username") ?? r.ownerUsername);
   const isReel = Boolean(
     r.product_type === "clips" ||
       r.productType === "clips" ||
@@ -477,17 +489,17 @@ export function normalizePost(raw: unknown): NormalizedInstagramItem {
   item.media = {
     type: mediaType,
     displayUrl: str(
-      r.image_versions2?.candidates?.[0]?.url ??
+      pick(r, "image_versions2", "candidates", 0, "url") ??
         r.display_url ??
         r.displayUrl ??
         r.thumbnail_url ??
         r.thumbnailUrl,
     ),
-    videoUrl: str(r.video_versions?.[0]?.url ?? r.video_url ?? r.videoUrl),
+    videoUrl: str(pick(r, "video_versions", 0, "url") ?? r.video_url ?? r.videoUrl),
     thumbnailUrl: str(
       r.thumbnail_url ??
         r.thumbnailUrl ??
-        r.image_versions2?.candidates?.[0]?.url ??
+        pick(r, "image_versions2", "candidates", 0, "url") ??
         r.display_url ??
         r.displayUrl,
     ),
@@ -499,7 +511,7 @@ export function normalizePost(raw: unknown): NormalizedInstagramItem {
 }
 
 export function normalizeHashtag(raw: unknown, tag: string): NormalizedInstagramItem {
-  const r = (raw ?? {}) as Record<string, any>;
+  const r = (raw ?? {}) as Record<string, unknown>;
   const item = normalizePost(r);
   item.source_type = "hashtag";
   const t = (str(r.hashtag) ?? tag ?? "").replace(/^#/, "").toLowerCase();
@@ -510,9 +522,9 @@ export function normalizeHashtag(raw: unknown, tag: string): NormalizedInstagram
 }
 
 export function normalizeComment(raw: unknown, parentMediaId: string): NormalizedInstagramItem {
-  const r = (raw ?? {}) as Record<string, any>;
+  const r = (raw ?? {}) as Record<string, unknown>;
   const text = str(r.text) ?? "";
-  const author = str(r.user?.username ?? r.owner?.username ?? r.ownerUsername) ?? "";
+  const author = str(pick(r, "user", "username") ?? pick(r, "owner", "username") ?? r.ownerUsername) ?? "";
   const item = baseItem("comments");
   item.username = author || null;
   item.comment = {
