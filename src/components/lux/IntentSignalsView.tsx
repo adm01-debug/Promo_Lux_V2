@@ -243,7 +243,7 @@ export const IntentSignalsView = () => {
   const grupos = agruparPorEmpresa(signals);
   const [expandidas, setExpandidas] = useState<Record<string, boolean>>({});
   const alternar = (empresa: string) =>
-    setExpandidas((atual) => ({ ...atual, [empresa]: !atual[empresa] }));
+    setExpandidas((atual) => ({ ...atual, [empresa]: !(atual[empresa] ?? true) }));
 
   const formFieldsProps = {
     companyName,
@@ -400,7 +400,9 @@ export const IntentSignalsView = () => {
         ) : (
           <div className="divide-y divide-border/20">
             {grupos.map((grupo, i) => {
-              const aberto = !!expandidas[grupo.empresa];
+              // Grupos comecam abertos (preserva o fluxo de excluir/editar sem
+              // clique extra); o usuario pode recolher explicitamente.
+              const aberto = expandidas[grupo.empresa] ?? true;
               const tipoPredominante = grupo.tipos[0] as SignalType | undefined;
               const configGrupo = (tipoPredominante && signalConfig[tipoPredominante]) || signalConfig.website_visit;
               return (
@@ -464,7 +466,6 @@ export const IntentSignalsView = () => {
                       </div>
                       <div>
                         <div className="flex items-center gap-2 mb-1 flex-wrap">
-                          <span className="font-medium text-sm text-foreground">{sig.company_name}</span>
                           <Badge variant="outline" className={`text-[10px] ${strengthColors[sig.strength] || strengthColors.medium}`}>
                             {sig.strength === "high" ? "🔥 Alta" : sig.strength === "medium" ? "Média" : "Baixa"}
                           </Badge>
