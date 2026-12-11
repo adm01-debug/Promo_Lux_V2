@@ -749,10 +749,15 @@
   "src/components/lux/analytics/AnimatedDonut.tsx": [
    "src/components/lux/analytics/AnimatedCounter.tsx"
   ],
+  "src/components/lux/analytics/CohortCard.tsx": [
+   "src/components/lux/analytics/useCohort.ts",
+   "src/lib/cohort.ts"
+  ],
   "src/components/lux/analytics/ConversionTab.tsx": [
    "src/components/lux/analytics/AnalyticsChartTooltip.tsx",
    "src/components/lux/analytics/AnimatedCounter.tsx",
    "src/components/lux/analytics/AnimatedDonut.tsx",
+   "src/components/lux/analytics/CohortCard.tsx",
    "src/components/lux/analytics/PipelineFunnelCard.tsx",
    "src/components/lux/analytics/useAnalyticsData.ts"
   ],
@@ -821,6 +826,12 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/demoData.ts"
+  ],
+  "src/components/lux/analytics/useCohort.ts": [
+   "src/contexts/demo-context.ts",
+   "src/hooks/useOrganizations.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/cohort.ts"
   ],
   "src/components/lux/analytics/usePipelineFunnel.ts": [
    "src/contexts/active-org-context.ts",

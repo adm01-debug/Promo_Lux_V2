@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 272,
+ "total": 273,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -162,12 +162,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/analytics/CohortCard.tsx",
+   "exports": [
+    "CohortCard"
+   ],
+   "export_default": null,
+   "linhas": 80,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useCohort"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/analytics/ConversionTab.tsx",
    "exports": [
     "ConversionTab"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 163,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],

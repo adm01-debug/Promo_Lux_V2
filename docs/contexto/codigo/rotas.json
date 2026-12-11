@@ -44,6 +44,7 @@
     "useChangelog",
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
+    "useCohort",
     "useCompanies",
     "useCompanyDetails",
     "useCompanyLifecycle",
@@ -197,6 +198,7 @@
     "useChangelog",
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
+    "useCohort",
     "useCompanyDetails",
     "useCompanyLifecycle",
     "useCompanyReviews",
@@ -510,7 +512,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 323
+   "arquivos_puxados": 326
   },
   {
    "protegida": true,
@@ -1355,6 +1357,7 @@
     "useActiveOrganization",
     "useAnalyticsData",
     "useAuth",
+    "useCohort",
     "useContext",
     "useCreateGoal",
     "useCreateInvite",
@@ -1394,6 +1397,7 @@
     "useActiveOrganization",
     "useAnalyticsData",
     "useAuth",
+    "useCohort",
     "useCreateGoal",
     "useCreateInvite",
     "useCreateOrganization",
@@ -1466,7 +1470,7 @@
     "CFO",
     "CTO"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 49
   },
   {
    "id": "automations",
@@ -1788,6 +1792,7 @@
     "useCan",
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
+    "useCohort",
     "useCompanies",
     "useCompanyDetails",
     "useCompanyLifecycle",
@@ -1928,6 +1933,7 @@
     "useCan",
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
+    "useCohort",
     "useCompanyDetails",
     "useCompanyLifecycle",
     "useCompanyReviews",
@@ -2220,7 +2226,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 284
+   "arquivos_puxados": 287
   },
   {
    "id": "deals",

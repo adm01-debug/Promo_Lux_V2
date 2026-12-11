@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ed73b3130ff082f102f44438ab02f0500776ec5e",
+  "sha": "a6c5da6697a5e8d84e99ebb17d27aa02cbe783e9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 04:38 UTC",
-  "files_total": 1590,
-  "code_files": 1358,
-  "code_lines": 193952
+  "generated_at": "2026-12-11 04:42 UTC",
+  "files_total": 1594,
+  "code_files": 1362,
+  "code_lines": 194267
  },
  "version": "1.3.2",
- "facts_hash": "a9b88e0d1a2ecc3d",
+ "facts_hash": "a0c7ff2185792823",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 569,
+   ".ts": 572,
    ".sql": 411,
-   ".tsx": 340,
+   ".tsx": 341,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -40436,7 +40436,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 358,
+  "components_count": 360,
   "hooks": [
    {
     "name": "useContacts",
@@ -40445,6 +40445,10 @@
    {
     "name": "useAnalyticsData",
     "file": "src/components/lux/analytics/useAnalyticsData.ts"
+   },
+   {
+    "name": "useCohort",
+    "file": "src/components/lux/analytics/useCohort.ts"
    },
    {
     "name": "usePipelineFunnel",
@@ -41553,8 +41557,8 @@
   },
   {
    "module": "src/components",
-   "files": 358,
-   "lines": 59749,
+   "files": 360,
+   "lines": 59893,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42103,8 +42107,8 @@
   },
   {
    "module": "src/lib",
-   "files": 88,
-   "lines": 8617,
+   "files": 90,
+   "lines": 8788,
    "tables": [
     "campaigns",
     "companies",
@@ -42115,6 +42119,7 @@
    "exports": [
     "campaigns.ts: CampaignStatus, isCampaignStatus, CampaignTransitionResult, checkCampaignTransition, campaignToggleAction, campaignHasEmailStep",
     "cnpj.ts: normalizeCnpj, formatCnpj, isValidCnpj",
+    "cohort.ts: EmpresaDaCoorte, EventoDaCoorte, LinhaDeCoorte, mesDaCoorte, mesesDeDiferenca, montarCoortes",
     "companyTimeline.ts: CompanyTimelineEntry, FonteTimeline, EVENTO_CAMPANHA, montarTimeline",
     "constants.ts: BUNDLE_BUDGETS, APP_CONFIG",
     "csv.ts: CsvValue, buildCsv, downloadCsv",
@@ -42151,16 +42156,15 @@
     "aggregations.ts: AlertHistoryPoint, TrendPoint, filterByPeriod, PeriodStats, computePeriodStats, DailyFrequencyPoint",
     "classify.ts: DlqReasonCategory, DlqReasonLabel, classifyDlqReason, DLQ_CATEGORIES, dlqCategoryLabel, dlqCategoryRetryable",
     "departmentMap.data.ts: DEPT_MAP, SUGGESTED_DEPARTMENTS_PT, DepartmentResolution, resolveDepartments, findPtLabelForEn",
-    "index.ts: defineMcp",
-    "supabase.ts: supabaseForUser, toolError, requireAuth"
+    "index.ts: defineMcp"
    ],
    "docs": [
     "campaigns.ts: Etapa 108 (achado G29-2): transicoes validas de campanha num unico lugar. O botao da tela era uma alternancia de dois estados (\"active\" <-> qualquer outra coisa) numa entidade que tem quatro. Consequencia: rascunho virava ativa por um clique e, pior, campanha CONCLUIDA voltava a ativa e recomecava a …",
     "cnpj.ts: Utilitários de CNPJ — normalização e validação dos dígitos verificadores. Espelha a lógica usada na edge function `cnpj-enrich`.",
+    "cohort.ts: F4 — cohort analysis (gap do docs/auditoria-planejado/02-gaps-enterprise.md). Coorte = empresas criadas no mesmo mes. Para cada coorte contamos quantas empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos a entrada. E a leitura que responde \"o lead que entra em marco converte …",
     "companyTimeline.ts: Timeline unificada da empresa (B3 do `docs/auditoria-planejado/02-gaps-enterprise.md`). Antes a aba \"Timeline\" do modal só mostrava a criação da empresa, o enriquecimento e os sinais de intenção — negócios, atividades do CRM, tarefas e o que aconteceu nas campanhas (enviado/aberto/clicado/respondido …",
     "constants.ts: Definições de constantes gerais do sistema. Evita magic numbers espalhados pelo codebase. O scoring IPC (pesos/thresholds) vive só em supabase/functions/_shared/domain/ipc/scoring.ts — é a única implementação que roda de verdade (persiste ipc_score via gmaps-proxy). Chegou a existir uma cópia fronte …",
-    "csv.ts: Utilitário de exportação CSV compatível com Excel/PT-BR (BOM UTF-8), com escape correto de vírgulas, aspas e quebras de linha.",
-    "dashboard-layout.ts: Regras de ordenação do layout do dashboard (gap F1 do `02-gaps-enterprise.md`). Widget oculto continua na ordem salva: quando volta, reaparece no lugar que ele ocupava em relação aos outros ocultos, e o arraste só reordena o que está visível. Manter isso fora do componente deixa a regra testável."
+    "csv.ts: Utilitário de exportação CSV compatível com Excel/PT-BR (BOM UTF-8), com escape correto de vírgulas, aspas e quebras de linha."
    ],
    "deps": [
     "@lovable.dev/mcp-js",
@@ -42184,6 +42188,7 @@
    "file_list": [
     "src/lib/campaigns.ts",
     "src/lib/cnpj.ts",
+    "src/lib/cohort.ts",
     "src/lib/companyTimeline.ts",
     "src/lib/constants.ts",
     "src/lib/csv.ts",
@@ -42217,6 +42222,7 @@
     "src/lib/validarEnv.ts",
     "src/lib/viewRegistry.ts",
     "src/lib/__tests__/campaigns.test.ts",
+    "src/lib/__tests__/cohort.test.ts",
     "src/lib/__tests__/companyTimeline.test.ts",
     "src/lib/__tests__/csv.test.ts",
     "src/lib/__tests__/dashboard-layout.test.ts",
@@ -42259,9 +42265,7 @@
     "src/lib/resilience/autotune.test.ts",
     "src/lib/resilience/autotune.ts",
     "src/lib/resilience/compareReport.ts",
-    "src/lib/resilience/report.ts",
-    "src/lib/resilience/scenarios.ts",
-    "src/lib/resilience/simulator.test.ts"
+    "src/lib/resilience/report.ts"
    ]
   },
   {
@@ -42973,6 +42977,7 @@
      "src/components/lux/CompaniesView.tsx",
      "src/components/lux/CompanyDetailModal.tsx",
      "src/components/lux/ScrapeResultsView.tsx",
+     "src/components/lux/analytics/useCohort.ts",
      "src/components/lux/companies/ImportCompaniesDialog.tsx",
      "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
      "src/hooks/useAutomationsMonitor.ts",
@@ -43168,6 +43173,7 @@
    },
    "deals": {
     "select": [
+     "src/components/lux/analytics/useCohort.ts",
      "src/components/lux/analytics/usePipelineFunnel.ts",
      "src/hooks/useCompanyDetails.ts",
      "src/hooks/useDeals.ts",
@@ -49607,6 +49613,10 @@
     "text": "negocio fechado —, entao a tela so le e filtra; nunca escreve o estagio."
    },
    {
+    "file": "src/components/lux/analytics/CohortCard.tsx",
+    "text": "F4: quanto de cada coorte de entrada virou negocio 0..5 meses depois."
+   },
+   {
     "file": "src/components/lux/analytics/ScheduledReportsTab.tsx",
     "text": "`active` do registro em edicao: salvar nao pode reativar um relatorio"
    },
@@ -49941,6 +49951,10 @@
    {
     "file": "src/lib/cnpj.ts",
     "text": "* Utilitários de CNPJ — normalização e validação dos dígitos verificadores."
+   },
+   {
+    "file": "src/lib/cohort.ts",
+    "text": "empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos"
    },
    {
     "file": "src/lib/companyTimeline.ts",
@@ -57514,6 +57528,11 @@
     "file": "src/components/lux/company-filters-utils.ts",
     "name": "QUALIFIED_SCORE_THRESHOLD",
     "value": "60"
+   },
+   {
+    "file": "src/components/lux/analytics/useCohort.ts",
+    "name": "MESES",
+    "value": "6"
    },
    {
     "file": "src/components/lux/auth/FloatingParticles.tsx",
@@ -69669,6 +69688,30 @@
    {
     "file": "src/lib/__tests__/campaigns.test.ts",
     "name": "campaignHasEmailStep ignora item que nao e objeto"
+   },
+   {
+    "file": "src/lib/__tests__/cohort.test.ts",
+    "name": "cohort"
+   },
+   {
+    "file": "src/lib/__tests__/cohort.test.ts",
+    "name": "extrai o mes em UTC"
+   },
+   {
+    "file": "src/lib/__tests__/cohort.test.ts",
+    "name": "conta diferenca em meses atravessando o ano"
+   },
+   {
+    "file": "src/lib/__tests__/cohort.test.ts",
+    "name": "monta coortes contando empresas distintas e ignorando eventos fora da janela"
+   },
+   {
+    "file": "src/lib/__tests__/cohort.test.ts",
+    "name": "respeita o limite de meses e nao inventa coluna"
+   },
+   {
+    "file": "src/lib/__tests__/cohort.test.ts",
+    "name": "calcula percentual e rotulo sem quebrar em coorte vazia"
    },
    {
     "file": "src/lib/__tests__/companyTimeline.test.ts",
@@ -106702,9 +106745,19 @@
     "const MiniDonut"
    ]
   },
+  "src/components/lux/analytics/CohortCard.tsx": {
+   "path": "src/components/lux/analytics/CohortCard.tsx",
+   "lines": 80,
+   "exports": [
+    "const CohortCard"
+   ],
+   "rule_comments": [
+    "F4: quanto de cada coorte de entrada virou negocio 0..5 meses depois."
+   ]
+  },
   "src/components/lux/analytics/ConversionTab.tsx": {
    "path": "src/components/lux/analytics/ConversionTab.tsx",
-   "lines": 160,
+   "lines": 163,
    "exports": [
     "const ConversionTab"
    ]
@@ -106860,6 +106913,46 @@
    ],
    "hooks": [
     "useAnalyticsData"
+   ]
+  },
+  "src/components/lux/analytics/useCohort.ts": {
+   "path": "src/components/lux/analytics/useCohort.ts",
+   "lines": 61,
+   "exports": [
+    "function useCohort"
+   ],
+   "tables": [
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "deals",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "companies": [
+     "created_at",
+     "deleted_at",
+     "id",
+     "organization_id"
+    ],
+    "deals": [
+     "company_id",
+     "created_at",
+     "deleted_at",
+     "organization_id"
+    ]
+   },
+   "params": [
+    {
+     "name": "MESES",
+     "value": "6"
+    }
+   ],
+   "hooks": [
+    "useCohort"
    ]
   },
   "src/components/lux/analytics/usePipelineFunnel.ts": {
@@ -116973,6 +117066,24 @@
     }
    ]
   },
+  "src/lib/cohort.ts": {
+   "path": "src/lib/cohort.ts",
+   "lines": 107,
+   "exports": [
+    "interface EmpresaDaCoorte",
+    "interface EventoDaCoorte",
+    "interface LinhaDeCoorte",
+    "const mesDaCoorte",
+    "const mesesDeDiferenca",
+    "const montarCoortes",
+    "const percentualDaCelula",
+    "const rotuloDoMes"
+   ],
+   "rule_comments": [
+    "empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos"
+   ],
+   "doc": "F4 — cohort analysis (gap do docs/auditoria-planejado/02-gaps-enterprise.md). Coorte = empresas criadas no mesmo mes. Para cada coorte contamos quantas empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos a entrada. E a leitura que responde \"o lead que entra em marco converte …"
+  },
   "src/lib/companyTimeline.ts": {
    "path": "src/lib/companyTimeline.ts",
    "lines": 127,
@@ -118143,6 +118254,19 @@
     "sequencia com etapa de e-mail ativa",
     "sequencia vazia, ausente ou so com espera nao ativa e explica o motivo",
     "campaignHasEmailStep ignora item que nao e objeto"
+   ]
+  },
+  "src/lib/__tests__/cohort.test.ts": {
+   "path": "src/lib/__tests__/cohort.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "tests": [
+    "cohort",
+    "extrai o mes em UTC",
+    "conta diferenca em meses atravessando o ano",
+    "monta coortes contando empresas distintas e ignorando eventos fora da janela",
+    "respeita o limite de meses e nao inventa coluna",
+    "calcula percentual e rotulo sem quebrar em coorte vazia"
    ]
   },
   "src/lib/__tests__/companyTimeline.test.ts": {
@@ -132982,10 +133106,24 @@
   }
  },
  "git": {
-  "sha": "ed73b3130ff082f102f44438ab02f0500776ec5e",
+  "sha": "a6c5da6697a5e8d84e99ebb17d27aa02cbe783e9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a6c5da6",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(analytics): cohort analysis na aba de conversao (#511)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/analytics/CohortCard.tsx",
+     "src/components/lux/analytics/ConversionTab.tsx",
+     "src/components/lux/analytics/useCohort.ts",
+     "src/lib/__tests__/cohort.test.ts",
+     "src/lib/cohort.ts"
+    ]
+   },
    {
     "sha": "ed73b31",
     "date": "2026-12-11",
@@ -133354,28 +133492,12 @@
      "src/pages/CnpjSettingsPage.tsx",
      "src/pages/Index.tsx"
     ]
-   },
-   {
-    "sha": "6444176",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore(deps): recharts 3 e react-is explicito no lugar do peer implicito (#479)",
-    "files": [
-     "package-lock.json",
-     "package.json",
-     "src/components/lux/analytics/ConversionTab.tsx",
-     "src/components/lux/monitoring/DlqAlertSettingsCard.tsx",
-     "src/components/lux/monitoring/DlqHealthCard.tsx",
-     "src/components/lux/monitoring/ResilienceReport.tsx",
-     "src/components/lux/monitoring/ScrapeLatencyPanel.tsx",
-     "src/components/lux/monitoring/SlaHistoryTrendChart.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    9
+    10
    ],
    [
     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
@@ -133398,6 +133520,10 @@
     3
    ],
    [
+    "src/components/lux/analytics/ConversionTab.tsx",
+    2
+   ],
+   [
     "src/hooks/useDashboardLayout.ts",
     2
    ],
@@ -133410,10 +133536,6 @@
     2
    ],
    [
-    "src/components/lux/analytics/ConversionTab.tsx",
-    2
-   ],
-   [
     "docs/agentes/lovable-deploy.md",
     2
    ],
@@ -133422,12 +133544,20 @@
     2
    ],
    [
-    "src/components/lux/monitoring/DlqAlertSettingsCard.tsx",
-    2
+    "src/components/lux/analytics/CohortCard.tsx",
+    1
    ],
    [
-    "src/components/lux/monitoring/DlqHealthCard.tsx",
-    2
+    "src/components/lux/analytics/useCohort.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/cohort.test.ts",
+    1
+   ],
+   [
+    "src/lib/cohort.ts",
+    1
    ],
    [
     "supabase/functions/_shared/__tests__/tracking-links.test.ts",
@@ -133443,14 +133573,6 @@
    ],
    [
     "src/components/lux/DashboardView.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/dashboard-layout.test.ts",
-    1
-   ],
-   [
-    "src/lib/dashboard-layout.ts",
     1
    ]
   ]

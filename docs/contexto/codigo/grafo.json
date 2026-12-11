@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 667,
- "arestas": 2295,
+ "nos": 670,
+ "arestas": 2302,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 130
+   "importado_por": 131
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -85,6 +85,10 @@
    "importado_por": 25
   },
   {
+   "arquivo": "src/hooks/useOrganizations.ts",
+   "importado_por": 25
+  },
+  {
    "arquivo": "src/components/lux/DataError.tsx",
    "importado_por": 24
   },
@@ -93,16 +97,12 @@
    "importado_por": 24
   },
   {
-   "arquivo": "src/hooks/useOrganizations.ts",
-   "importado_por": 24
+   "arquivo": "src/contexts/demo-context.ts",
+   "importado_por": 20
   },
   {
    "arquivo": "src/hooks/usePermissions.ts",
    "importado_por": 20
-  },
-  {
-   "arquivo": "src/contexts/demo-context.ts",
-   "importado_por": 19
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 68,
+ "total": 69,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 56,
+  "lib": 57,
   "python": 5
  },
  "arquivos": [
@@ -366,7 +366,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -420,7 +420,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 129,
+   "usado_por": 130,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -630,6 +630,36 @@
     "lib/schemas"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/cohort.ts",
+   "camada": "lib",
+   "exports": [
+    "EmpresaDaCoorte",
+    "EventoDaCoorte",
+    "LinhaDeCoorte",
+    "mesDaCoorte",
+    "mesesDeDiferenca",
+    "montarCoortes",
+    "percentualDaCelula",
+    "rotuloDoMes"
+   ],
+   "export_default": null,
+   "linhas": 107,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

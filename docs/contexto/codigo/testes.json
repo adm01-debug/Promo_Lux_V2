@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 277,
+ "total": 278,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 253
+  "unit": 254
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 218
+   "arquivos": 219
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1514,6 +1514,15 @@
    "casos": 10
   },
   {
+   "arquivo": "src/lib/__tests__/cohort.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "src/lib/cohort.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/__tests__/companyTimeline.test.ts",
    "tipo": "unit",
    "linhas": 62,
@@ -2720,6 +2729,7 @@
   "src/integrations/supabase/withOrg.ts": 22,
   "src/lib/api/workflows.ts": 1,
   "src/lib/campaigns.ts": 1,
+  "src/lib/cohort.ts": 1,
   "src/lib/companyTimeline.ts": 1,
   "src/lib/csv.ts": 1,
   "src/lib/dashboard-layout.ts": 1,
@@ -2838,6 +2848,7 @@
   ],
   "hooks": [
    "src/components/lux/analytics/useAnalyticsData.ts",
+   "src/components/lux/analytics/useCohort.ts",
    "src/components/lux/analytics/usePipelineFunnel.ts",
    "src/hooks/unsaved-changes-context.ts",
    "src/hooks/use-toast.ts",

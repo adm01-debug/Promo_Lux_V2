@@ -145,9 +145,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 250,
+   "arquivos": 252,
    "testes": 68,
-   "linhas": 50067,
+   "linhas": 50211,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -204,7 +204,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 222,
+   "componentes": 223,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",
@@ -231,6 +231,7 @@
     "useCircuitBreakers",
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
+    "useCohort",
     "useCompanyDetails",
     "useCompanyLifecycle",
     "useCompanyReviews",
@@ -381,6 +382,7 @@
    ],
    "hooks_definidos": [
     "useAnalyticsData",
+    "useCohort",
     "usePipelineFunnel"
    ],
    "edges": [
@@ -987,6 +989,7 @@
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
     "useCnpjEnrichFailures",
+    "useCohort",
     "useCompanyDetails",
     "useCompanyLifecycle",
     "useCompanyReviews",
@@ -1836,9 +1839,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 33,
+   "arquivos": 34,
    "testes": 1,
-   "linhas": 3463,
+   "linhas": 3570,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1860,6 +1863,7 @@
     "useCan",
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
+    "useCohort",
     "useCompanyDetails",
     "useCompanyLifecycle",
     "useCompanyReviews",
@@ -2200,7 +2204,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 23,
+   "testes": 24,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -2531,6 +2535,7 @@
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
     "useCnpjEnrichFailures",
+    "useCohort",
     "useCompanyDetails",
     "useCompanyLifecycle",
     "useCompanyReviews",

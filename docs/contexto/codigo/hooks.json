@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 106,
+ "total": 107,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -33,6 +33,31 @@
    "usado_por_arquivos": [
     "src/components/lux/AnalyticsView.tsx",
     "src/components/lux/analytics/ConversionTab.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/lux/analytics/useCohort.ts",
+   "hooks_exportados": [
+    "useCohort"
+   ],
+   "linhas": 61,
+   "dominio": "components/lux",
+   "tabelas": [
+    "companies",
+    "deals"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useDemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/analytics/CohortCard.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -173,7 +198,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AutomationsList.tsx",
@@ -186,6 +211,7 @@
     "src/components/lux/StakeholderFinderView.tsx",
     "src/components/lux/WorkflowsView.tsx",
     "src/components/lux/analytics/useAnalyticsData.ts",
+    "src/components/lux/analytics/useCohort.ts",
     "src/components/lux/analytics/usePipelineFunnel.ts",
     "src/contexts/DemoContext.tsx",
     "src/hooks/useDashboardData.ts",
@@ -1884,11 +1910,12 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "usado_por_arquivos": [
     "src/components/lux/OrgViolationsView.tsx",
     "src/components/lux/OrganizationsView.tsx",
     "src/components/lux/analytics/GoalsTab.tsx",
+    "src/components/lux/analytics/useCohort.ts",
     "src/components/lux/integrations/EmailAccountsAuditPanel.tsx",
     "src/components/lux/lusha/OracleV2Panel.tsx",
     "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx",

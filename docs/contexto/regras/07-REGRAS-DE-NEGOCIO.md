@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed73b3130f` · branch `main` · 2026-12-11 04:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a6c5da6697` · branch `main` · 2026-12-11 04:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2013,6 +2013,7 @@ _nenhum item encontrado_
 | `ITENS_POR_PAGINA` | `24` | `src/components/lux/StakeholderFinderView.tsx` |
 | `TETO_AMOSTRA_RESUMO` | `5` | `src/components/lux/StakeholderFinderView.tsx` |
 | `QUALIFIED_SCORE_THRESHOLD` | `60` | `src/components/lux/company-filters-utils.ts` |
+| `MESES` | `6` | `src/components/lux/analytics/useCohort.ts` |
 | `COUNT` | `35` | `src/components/lux/auth/FloatingParticles.tsx` |
 | `MOUSE_RADIUS` | `120` | `src/components/lux/auth/FloatingParticles.tsx` |
 | `PAGE_SIZE` | `20` | `src/components/lux/integrations/EmailSyncHistorySheet.tsx` |
@@ -2752,7 +2753,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2312 testes em 259 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2318 testes em 260 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2914,6 +2915,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useScheduledReports.test.ts` | 6 | useScheduledReports.sendNow · dispara a edge function com o report_id e avisa o envio · nao anuncia envio quando o periodo ja foi enviado (skipped) · mostra a falha devolvida pela funcao em vez de sucesso … |
 | `src/hooks/__tests__/useScrapeQueueJobs.test.ts` | 6 | useScrapeQueueJobs · usa o prefixo que o realtime de scrape_jobs invalida · nao consulta quando nenhuma tarefa tem job ligado · deduplica e ordena os ids para a chave nao variar com a ordem da fila … |
 | `src/hooks/__tests__/useSidebarState.test.ts` | 6 | useSidebarState · starts expanded by default · toggles collapse state · persists collapsed state to localStorage … |
+| `src/lib/__tests__/cohort.test.ts` | 6 | cohort · extrai o mes em UTC · conta diferenca em meses atravessando o ano · monta coortes contando empresas distintas e ignorando eventos fora da janela … |
 | `src/lib/__tests__/companyTimeline.test.ts` | 6 | montarTimeline · traduz os eventos de campanha e separa engajamento de envio · ordena da mais recente para a mais antiga misturando fontes · marca tarefa concluída e usa due_at quando existe … |
 | `src/lib/__tests__/csv.test.ts` | 6 | buildCsv · prepends a UTF-8 BOM for Excel/PT-BR compatibility · quotes cells containing comma, quote, newline or semicolon · neutralizes formula injection (CSV injection) … |
 | `src/lib/__tests__/dashboard-layout.test.ts` | 6 | layout do dashboard · sem ocultos, todos aparecem na ordem salva · esconde o widget pedido sem perder a ordem dos demais · reordenar visiveis mantem os ocultos no fim, na ordem original … |
@@ -3122,6 +3124,7 @@ _nenhum item encontrado_
 | * Limite conhecido: a busca livre não cobre mais um PEDAÇO de etiqueta — | `src/components/lux/StakeholderFinderView.tsx` |
 | deve ser persistido); se o servidor ainda responder JSON puro, cai no | `src/components/lux/ai-stream.ts` |
 | negocio fechado —, entao a tela so le e filtra; nunca escreve o estagio. | `src/components/lux/company-filters-utils.ts` |
+| F4: quanto de cada coorte de entrada virou negocio 0..5 meses depois. | `src/components/lux/analytics/CohortCard.tsx` |
 | `active` do registro em edicao: salvar nao pode reativar um relatorio | `src/components/lux/analytics/ScheduledReportsTab.tsx` |
 | * Funil construído a partir das etapas de negócio configuradas pela | `src/components/lux/analytics/usePipelineFunnel.ts` |
 | misturar pipelines de orgs diferentes somaria etapas de outro negócio. | `src/components/lux/analytics/usePipelineFunnel.ts` |
@@ -3206,6 +3209,7 @@ _nenhum item encontrado_
 | ou apenas por edge functions / admin). Ficam sob RLS específica e NÃO | `src/integrations/supabase/withOrg.ts` |
 | * Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o | `src/lib/campaigns.ts` |
 | * Utilitários de CNPJ — normalização e validação dos dígitos verificadores. | `src/lib/cnpj.ts` |
+| empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos | `src/lib/cohort.ts` |
 | * Junta as fontes numa timeline única, cortada em `limite` eventos. Datas | `src/lib/companyTimeline.ts` |
 | visível. Manter isso fora do componente deixa a regra testável. | `src/lib/dashboard-layout.ts` |
 | * Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para | `src/lib/deal-stages.ts` |
@@ -3391,6 +3395,4 @@ _nenhum item encontrado_
 | Falha silenciosa: contabilidade não deve derrubar a resposta. | `supabase/functions/gmaps-places-search/index.ts` |
 | fluxo autenticado, porem sem usuario. Escopo estrito -- apenas atualiza o | `supabase/functions/gmaps-proxy/index.ts` |
 | * Cria ou atualiza o negocio no HubSpot e devolve o id usado la. | `supabase/functions/hubspot-sync/index.ts` |
-| * O pareamento e pelo `hubspot_id` que o sistema guarda. Se o negocio local | `supabase/functions/hubspot-sync/index.ts` |
-| create e o save local nao gera segundo negocio no proximo ciclo. | `supabase/functions/hubspot-sync/index.ts` |
-| … +99 linhas — lista completa em `context.json` | |
+| … +101 linhas — lista completa em `context.json` | |

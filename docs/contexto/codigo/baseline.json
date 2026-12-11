@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed73b3130ff082f102f44438ab02f0500776ec5e",
+  "commit": "a6c5da6697a5e8d84e99ebb17d27aa02cbe783e9",
   "branch": "main",
-  "data_commit": "2026-12-11T01:34:19-03:00",
+  "data_commit": "2026-12-11T01:39:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a6c5da6",
+    "data": "2026-12-11",
+    "assunto": "feat(analytics): cohort analysis na aba de conversao (#511)"
+   },
    {
     "sha": "ed73b31",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "2f78b96",
     "data": "2026-12-09",
     "assunto": "fix(workflows): busca cai na Places API quando o scraper externo esta fora do ar (#486)"
-   },
-   {
-    "sha": "fc5b807",
-    "data": "2026-12-09",
-    "assunto": "fix(health): alerta quando o segredo de descadastro falta (#485)"
    }
   ],
-  "arquivos_mudados_7d": 435,
+  "arquivos_mudados_7d": 439,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 663
+    "mudancas": 666
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "package.json",
@@ -180,11 +180,11 @@
     "mudancas": 18
    },
    {
-    "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 17
+    "pasta": "scripts/automation.config.json",
+    "mudancas": 16
    },
    {
-    "pasta": "scripts/automation.config.json",
+    "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 16
    },
    {
@@ -226,15 +226,15 @@
     "mudancas": 15
    },
    {
+    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 13
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 13
    },
    {
@@ -246,15 +246,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 12
    },
    {
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 11
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1567,
-  "arquivos_codigo": 943,
-  "linhas_codigo": 158603,
+  "arquivos_total": 1571,
+  "arquivos_codigo": 947,
+  "linhas_codigo": 158918,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 23,
-  "componentes": 272,
-  "hooks": 106,
+  "componentes": 273,
+  "hooks": 107,
   "edge_functions": 71,
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 277,
+  "testes": 278,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 358,
-   "linhas": 59749
+   "arquivos": 360,
+   "linhas": 59893
   },
   "src/contexts": {
    "arquivos": 10,
@@ -579,8 +579,8 @@
    "linhas": 9991
   },
   "src/lib": {
-   "arquivos": 88,
-   "linhas": 8617
+   "arquivos": 90,
+   "linhas": 8788
   },
   "src/main.tsx": {
    "arquivos": 1,

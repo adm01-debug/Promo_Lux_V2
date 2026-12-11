@@ -6953,7 +6953,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 19,
+   "usada_no_front": 20,
    "usada_em_edges": [
     "_shared",
     "admin-list-companies",
@@ -8982,7 +8982,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "conversation-intel",
     "hubspot-sync",
