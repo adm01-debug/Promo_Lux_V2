@@ -272,3 +272,15 @@ Como cada uma decide quem pode escrever:
 **Único vazamento encontrado e corrigido:** `purge_dead_letter` — `DELETE` global em `scrape_dead_letter`, sem filtro de `organization_id`, liberada para `authenticated`: qualquer usuário logado apagava dead letters de **todos os tenants**. Correção em `supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql` (PR #530), validada em 5 cenários em Postgres 15 efêmero (viewer da org1 remove só org1; sem vínculo → `42501`; `service_role` e cron seguem globais; `anon` negado).
 
 **Pendente:** `assert_service_or_admin` continua no-op nas outras 5 funções — todas de metadados/leitura, mais `refresh_org_scores`, que tem gate próprio (`has_org_role`). Efetivá-la é decisão de arquitetura, porque passa a negar usuário não-admin nas telas de Settings que dependem desses metadados.
+
+## Reconferência 2026-12-12 — três conclusões anteriores estavam erradas
+
+Ao remedir com `grep`/SQL de produção (e não com busca de texto no Windows) apareceram três correções que mudam o veredito de itens acima. O motivo do erro foi o mesmo nas três: busca de texto em diretório de migrations retornou vazio por falha silenciosa da ferramenta, e o vazio foi lido como "não existe".
+
+| Item | O que estava escrito | Medição de 2026-12-12 |
+|---|---|---|
+| IP allowlist "não bloqueia nada" (00-RESUMO §2.1 item 6) | "`is_ip_allowed` só aparece em `types.ts`; nenhuma policy ou edge a chama" | **Errado.** `20261204190000_enforce_ip_allowlist.sql` ligou o gate em `has_org_role`/`is_org_member`/`has_role` via `ip_blocked_org` + `current_request_ip`, e `20261205230000_ip_confiavel_ultimo_do_forwarded.sql` fechou o spoof de `x-forwarded-for`. A regra é aplicada; estava dormente porque nenhuma organização tem a flag ligada |
+| Índice único do Oráculo (O2, [05](05-integracoes-lgpd.md)) | "nenhuma migration o recria como total; falta migration" | **Parcialmente errado.** Existe `20261205220000_indice_unico_linkedin_public_id.sql`, mas o guard dela é `IF NOT EXISTS` **por nome** e o nome já existe como índice **parcial** (`20260715164721`) → no replay ela é no-op, e o replay termina em `42P10`. Fix na **PR #533** |
+| Inventário de objetos de produção vs migrations | — | 884 objetos de `public` conferidos: **135 tabelas, 11 views, 276 funções e 117 gatilhos aparecem todos em migrations**; das **345 policies**, **9** não aparecem (`circuit_breaker_snapshots_admin_select`, `qa_reaper_runs_admin_select`, `qa_test_runs_admin_select`, `reaper_alert_history_admin_select`, `robots_cache_admin_select`, `scrape_worker_state_admin_select`, `sla_snapshots_admin_select`, `vault_cookie_alert_history_admin_select`, `vault_cookie_snapshots_admin_select`) — todas `SELECT` de admin criadas direto no banco |
+
+Lição de método: conclusão do tipo "não existe no repositório" só vale com `grep -rn` dentro do WSL e a saída colada; busca de texto em caminho UNC pode devolver nada sem erro.
