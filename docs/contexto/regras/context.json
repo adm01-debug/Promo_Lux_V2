@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3580227a34fc9b429851097871fde37c64453361",
+  "sha": "2afc2f53cb2afba84cf0145c9b93b138cf35f6d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 15:55 UTC",
+  "generated_at": "2026-12-11 17:27 UTC",
   "files_total": 1619,
   "code_files": 1387,
-  "code_lines": 197906
+  "code_lines": 197910
  },
  "version": "1.3.2",
- "facts_hash": "1c0a559881e47ba8",
+ "facts_hash": "95eaca5a24c9885c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41622,7 +41622,7 @@
   {
    "module": "(raiz)",
    "files": 7,
-   "lines": 369,
+   "lines": 373,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -50020,6 +50020,10 @@
    }
   ],
   "comments": [
+   {
+    "file": "eslint.config.js",
+    "text": "esquecida nao pode mais passar em CI como warning)."
+   },
    {
     "file": "playwright-fixture.ts",
     "text": "* O axe deve enxergar a página já assentada: no primeiro instante após o modo"
@@ -102772,9 +102776,12 @@
   },
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 39,
+   "lines": 43,
    "exports": [
     "default tseslint"
+   ],
+   "rule_comments": [
+    "esquecida nao pode mais passar em CI como warning)."
    ]
   },
   "playwright-fixture.ts": {
@@ -135113,10 +135120,23 @@
   }
  },
  "git": {
-  "sha": "3580227a34fc9b429851097871fde37c64453361",
+  "sha": "2afc2f53cb2afba84cf0145c9b93b138cf35f6d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "2afc2f5",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(react-hooks): sana os 6 warnings de exhaustive-deps e trava regressao (#526)",
+    "files": [
+     "eslint.config.js",
+     "scripts/ci/eslint-baseline.json",
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/EditCompanyDialog.tsx",
+     "src/components/lux/LushaIntelligenceView.tsx"
+    ]
+   },
    {
     "sha": "3580227",
     "date": "2026-12-11",
@@ -135477,17 +135497,6 @@
     "files": [
      "src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx"
     ]
-   },
-   {
-    "sha": "a01e9c4",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(automacao): keywords do scrape aceitam o texto que o editor salva (#497)",
-    "files": [
-     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-     "supabase/functions/_shared/workflow-steps.ts",
-     "supabase/functions/workflow-engine/execucao.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -135516,6 +135525,10 @@
     3
    ],
    [
+    "src/components/lux/CompanyDetailModal.tsx",
+    2
+   ],
+   [
     "src/components/lux/campaigns/CampaignFormFields.tsx",
     2
    ],
@@ -135536,16 +135549,20 @@
     2
    ],
    [
-    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-    2
+    "eslint.config.js",
+    1
    ],
    [
-    "supabase/functions/_shared/workflow-steps.ts",
-    2
+    "scripts/ci/eslint-baseline.json",
+    1
    ],
    [
-    "supabase/functions/workflow-engine/execucao.ts",
-    2
+    "src/components/lux/EditCompanyDialog.tsx",
+    1
+   ],
+   [
+    "src/components/lux/LushaIntelligenceView.tsx",
+    1
    ],
    [
     "src/components/ui/toggle-variants.ts",
@@ -135561,14 +135578,6 @@
    ],
    [
     ".github/workflows/edge-functions-deploy.yml",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/send-window.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/send-window.ts",
     1
    ]
   ]

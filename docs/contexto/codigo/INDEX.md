@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3580227a34fc9b429851097871fde37c64453361` (2026-12-11T12:48:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2afc2f53cb2afba84cf0145c9b93b138cf35f6d2` (2026-12-11T14:25:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1596 |
 | arquivos_codigo | 966 |
-| linhas_codigo | 162141 |
+| linhas_codigo | 162145 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -284,7 +284,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9958 nós · 21797 arestas · 907 comunidades · grafo do commit `3580227a`
+- 9958 nós · 21797 arestas · 907 comunidades · grafo do commit `2afc2f53`
 - comunidades maiores: Monitoring.tsx (203), react (157), @tanstack/react-query (125), DealsView.tsx (112), snapshot.py (107), OrgViolationsView.tsx (105), ref_node_fs (103), useActiveOrganization (102), cn (98), useAuth (94), withOrg.ts (88), framer-motion (83)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -304,7 +304,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/public-api/index.ts (13)
 - .github/workflows/ci.yml (12)
 - src/components/lux/CompaniesView.tsx (12)
-- src/integrations/supabase/withOrg.ts (12)
+- src/components/lux/CompanyDetailModal.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -414,6 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-11 `2afc2f5` fix(react-hooks): sana os 6 warnings de exhaustive-deps e trava regressao (#526)
 - 2026-12-11 `3580227` chore: remove toggle-variants.ts orfao (sem componente Toggle associado) (#525)
 - 2026-12-11 `0913566` feat(espelho): adiciona aba de colaboradores (mirror_employees) (#524)
 - 2026-12-11 `a9ae5ad` fix(ci): cancela deploy preso em waiting ao chegar push mais novo (#523)
@@ -428,7 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `237b090` fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)
 - 2026-12-11 `3c29297` feat(empresas): timeline recupera historico de score, NPS e ciclo de vida (#518)
 - 2026-12-11 `8cde0a0` feat(onboarding): checklist de primeiros passos medido por dados reais (#513)
-- 2026-12-11 `a6c5da6` feat(analytics): cohort analysis na aba de conversao (#511)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3580227a34` · branch `main` · 2026-12-11 15:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2afc2f53cb` · branch `main` · 2026-12-11 17:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3149,6 +3149,7 @@ _nenhum item encontrado_
 
 | Comentário | Arquivo |
 |---|---|
+| esquecida nao pode mais passar em CI como warning). | `eslint.config.js` |
 | * O axe deve enxergar a página já assentada: no primeiro instante após o modo | `playwright-fixture.ts` |
 | Etapa 283 do docs/qa/04-PLANO.md (achado G2-2). O limite declarado era | `vitest.config.ts` |
 | portao vermelho no primeiro push. Entao o limite virou catraca no piso | `vitest.config.ts` |
@@ -3448,5 +3449,4 @@ _nenhum item encontrado_
 | Validação básica de redirect_uri | `supabase/functions/email-oauth-connect/index.ts` |
 | prazo de 10 minutos; o callback exige que exista, seja do usuario | `supabase/functions/email-oauth-connect/index.ts` |
 | autenticado e esteja no prazo, e o apaga ao usar (uso unico). | `supabase/functions/email-oauth-connect/index.ts` |
-| Permissão: dono pode remover a sua própria; org accounts exigem admin | `supabase/functions/email-oauth-disconnect/index.ts` |
-| … +113 linhas — lista completa em `context.json` | |
+| … +114 linhas — lista completa em `context.json` | |

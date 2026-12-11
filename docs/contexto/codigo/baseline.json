@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3580227a34fc9b429851097871fde37c64453361",
+  "commit": "2afc2f53cb2afba84cf0145c9b93b138cf35f6d2",
   "branch": "main",
-  "data_commit": "2026-12-11T12:48:59-03:00",
+  "data_commit": "2026-12-11T14:25:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "2afc2f5",
+    "data": "2026-12-11",
+    "assunto": "fix(react-hooks): sana os 6 warnings de exhaustive-deps e trava regressao (#526)"
+   },
    {
     "sha": "3580227",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "8032618",
     "data": "2026-12-10",
     "assunto": "feat(empresas): timeline unificada com negocios, tarefas e campanhas (#505)"
-   },
-   {
-    "sha": "bb85f2a",
-    "data": "2026-12-10",
-    "assunto": "docs: migrations aplicadas em producao e C9 fechado (#500)"
    }
   ],
-  "arquivos_mudados_7d": 465,
+  "arquivos_mudados_7d": 463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 676
+    "mudancas": 679
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -254,6 +254,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 12
    },
@@ -267,10 +271,6 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 11
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 9
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1596,
   "arquivos_codigo": 966,
-  "linhas_codigo": 162141,
+  "linhas_codigo": 162145,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -408,7 +408,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 39
+   "linhas": 43
   },
   "playwright-fixture.ts": {
    "arquivos": 1,
