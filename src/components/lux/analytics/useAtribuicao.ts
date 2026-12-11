@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/supabase/withOrg";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { calcularAtribuicao, type ModeloAtribuicao, type NegocioFechado, type ToqueDeCampanha } from "@/lib/attribution";
@@ -57,7 +58,7 @@ export function useAtribuicao(modelo: ModeloAtribuicao) {
           .select("campaign_id, company_id, sent_at, first_opened_at, first_clicked_at, replied_at")
           .eq("organization_id", activeOrgId)
           .limit(20000),
-        supabase.from("campaigns").select("id, name").eq("organization_id", activeOrgId).limit(1000),
+        db.from("campaigns").select("id, name").limit(1000),
       ]);
       if (dealsRes.error) throw dealsRes.error;
       if (recipientesRes.error) throw recipientesRes.error;
