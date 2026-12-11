@@ -23,6 +23,7 @@ import { db, ensureSameOrg, getActiveOrgId } from "@/integrations/supabase/withO
 import { useToast } from "@/hooks/use-toast";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CompanyTableRow } from "./companies/CompanyTableRow";
+import { LifecycleFunnel } from "./companies/LifecycleFunnel";
 import { aplicaFiltrosServidor, COLUNA_ORDENACAO } from "./companies/companyListFilters";
 import { useCan } from "@/hooks/usePermissions";
 import { useConfirm } from "@/hooks/confirm-context";
@@ -505,6 +506,11 @@ export const CompaniesView = () => {
         />
 
         <div className="flex-1 space-y-3">
+          <LifecycleFunnel
+            linhas={facetCompanies}
+            selected={filters.selectedStages}
+            onToggle={(v) => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) }))}
+          />
           {activeFilterChips.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {activeFilterChips.map((chip, i) => (
