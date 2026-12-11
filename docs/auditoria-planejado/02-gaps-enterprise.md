@@ -137,7 +137,7 @@
 ### GAPS-ENTERPRISE.md (§2.10 Operações & DevEx)
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
-| J4 | Help center (artigos, vídeos, chat) | GAPS:219 | PARCIAL | Só um link externo, "Central de Ajuda" → `https://docs.lux-ai.com.br` (`command-palette/commandPaletteData.ts:61`). Se o site existe: NÃO VERIFICADO (proxy 403) | Conteúdo de ajuda real e chat de suporte |
+| J4 | Help center (artigos, vídeos, chat) | GAPS:219 | PARCIAL | Só um link externo, "Central de Ajuda" → `https://docs.lux-ai.com.br` (`command-palette/commandPaletteData.ts:61`). **Medido 2026-12-12:** `https://docs.lux-ai.com.br` **não resolve** (NXDOMAIN) — o item "Central de Ajuda" do command palette abre link morto em produção | Conteúdo de ajuda real e chat de suporte |
 | J6 | Observabilidade "Sentry, Datadog, New Relic front+back" | GAPS:221 | PARCIAL | Só logs estruturados. `rg '"@sentry' package.json` → 0 | APM/erro de front e back |
 | J7 | Backup PITR + DR runbook | GAPS:222 | PARCIAL | O runbook existe (`docs/runbooks/disaster-recovery.md:4`, RPO ≤15 min/RTO ≤30 min). Se o PITR está ativo é config de painel (NÃO VERIFICÁVEL) | Confirmar PITR no plano Supabase e testar o restore |
 | J8 | Sandbox/staging "Ambiente cliente para testes" | GAPS:223 | PARCIAL | Existe o Environment `staging` só para o deploy de edge (`.github/workflows/edge-functions-deploy.yml:49`) | Sandbox por cliente/org |
