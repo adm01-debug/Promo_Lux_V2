@@ -1,0 +1,7 @@
+# RFC 9116 - politica de divulgacao de vulnerabilidades da LUX IA
+Contact: mailto:ti@promobrindes.com.br
+Expires: 2027-12-11T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://promo-lux-v2.vercel.app/.well-known/security.txt
+Policy: https://github.com/adm01-debug/Promo_Lux_V2/blob/main/SECURITY.md
+Hiring: https://promo-lux-v2.vercel.app

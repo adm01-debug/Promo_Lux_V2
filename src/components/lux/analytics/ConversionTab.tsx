@@ -8,6 +8,7 @@ import { AnimatedCounter } from "./AnimatedCounter";
 import { MiniDonut } from "./AnimatedDonut";
 import { CustomTooltip } from "./AnalyticsChartTooltip";
 import type { AnalyticsCampaign } from "./useAnalyticsData";
+import { PipelineFunnelCard } from "./PipelineFunnelCard";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 16 },
@@ -44,6 +45,8 @@ export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspect
         );
       })}
     </div>
+
+    <PipelineFunnelCard />
 
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Conversion Funnel */}
