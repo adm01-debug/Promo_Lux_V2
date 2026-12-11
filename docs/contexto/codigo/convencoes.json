@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): cancela deploy preso em waiting ao chegar push mais novo (#523)",
    "feat(campanhas): janela de envio por fuso do destinatario (#503)",
    "feat(sinais): feed agrupado por empresa (gap F8) (#520)",
    "feat(analytics): atribuicao multi-toque de receita por campanha (gap F5) (#519)",
-   "feat(tarefas): responsavel, recorrencia, snooze e lembrete no servidor (#501)",
-   "feat(campanhas): e-mail personalizado por destinatario em lote (gap I4) (#517)"
+   "feat(tarefas): responsavel, recorrencia, snooze e lembrete no servidor (#501)"
   ]
  },
  "pr_template": null,

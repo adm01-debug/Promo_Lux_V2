@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e9312fa696720bd5881af8e4d4db0ab43f843374",
+  "sha": "a9ae5ad394335c8caece365636b3615a4b0733ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 13:25 UTC",
+  "generated_at": "2026-12-11 14:44 UTC",
   "files_total": 1620,
   "code_files": 1388,
   "code_lines": 197847
@@ -135110,10 +135110,19 @@
   }
  },
  "git": {
-  "sha": "e9312fa696720bd5881af8e4d4db0ab43f843374",
+  "sha": "a9ae5ad394335c8caece365636b3615a4b0733ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a9ae5ad",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(ci): cancela deploy preso em waiting ao chegar push mais novo (#523)",
+    "files": [
+     ".github/workflows/edge-functions-deploy.yml"
+    ]
+   },
    {
     "sha": "e9312fa",
     "date": "2026-12-11",
@@ -135475,15 +135484,6 @@
     "files": [
      "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "f4b47a8",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(docs): placar real da reverificacao (9 abertos) e prova do passo de e-mail em producao (#493)",
-    "files": [
-     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
-    ]
    }
   ],
   "hot_files": [
@@ -135512,10 +135512,6 @@
     3
    ],
    [
-    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    3
-   ],
-   [
     "src/components/lux/campaigns/CampaignFormFields.tsx",
     2
    ],
@@ -135536,6 +135532,10 @@
     2
    ],
    [
+    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    2
+   ],
+   [
     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
     2
    ],
@@ -135546,6 +135546,10 @@
    [
     "supabase/functions/workflow-engine/execucao.ts",
     2
+   ],
+   [
+    ".github/workflows/edge-functions-deploy.yml",
+    1
    ],
    [
     "supabase/functions/_shared/__tests__/send-window.test.ts",
@@ -135561,10 +135565,6 @@
    ],
    [
     "src/components/lux/IntentSignalsView.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/signal-groups.test.ts",
     1
    ]
   ]

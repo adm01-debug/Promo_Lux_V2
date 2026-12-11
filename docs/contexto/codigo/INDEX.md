@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e9312fa696720bd5881af8e4d4db0ab43f843374` (2026-12-11T10:09:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9ae5ad394335c8caece365636b3615a4b0733ff` (2026-12-11T11:36:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -284,7 +284,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9959 nós · 21798 arestas · 935 comunidades · grafo do commit `e9312fa6`
+- 9959 nós · 21798 arestas · 935 comunidades · grafo do commit `a9ae5ad3`
 - comunidades maiores: button.tsx (197), Monitoring.tsx (181), @tanstack/react-query (127), cn (124), vitest (110), useActiveOrganization (101), ref_node_fs (88), LushaIntelligenceView.tsx (81), withOrg.ts (79), gerar.mjs (79), db (76), react (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -414,6 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-11 `a9ae5ad` fix(ci): cancela deploy preso em waiting ao chegar push mais novo (#523)
 - 2026-12-11 `e9312fa` feat(campanhas): janela de envio por fuso do destinatario (#503)
 - 2026-12-11 `c01fd19` feat(sinais): feed agrupado por empresa (gap F8) (#520)
 - 2026-12-11 `c3f3374` feat(analytics): atribuicao multi-toque de receita por campanha (gap F5) (#519)
@@ -428,7 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `a6c5da6` feat(analytics): cohort analysis na aba de conversao (#511)
 - 2026-12-11 `ed73b31` feat(tracking): utm nos links rastreados das campanhas (#502)
 - 2026-12-11 `a9a84fd` feat(dashboard): mostrar e ocultar widgets com layout por usuario (#507)
-- 2026-12-11 `6b1c606` feat(empresas): funil e historico do ciclo de vida do lead (#504)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

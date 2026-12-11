@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e9312fa696720bd5881af8e4d4db0ab43f843374",
+  "commit": "a9ae5ad394335c8caece365636b3615a4b0733ff",
   "branch": "main",
-  "data_commit": "2026-12-11T10:09:25-03:00",
+  "data_commit": "2026-12-11T11:36:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a9ae5ad",
+    "data": "2026-12-11",
+    "assunto": "fix(ci): cancela deploy preso em waiting ao chegar push mais novo (#523)"
+   },
    {
     "sha": "e9312fa",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "cd4b8b8",
     "data": "2026-12-10",
     "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#487)"
-   },
-   {
-    "sha": "6075ce9",
-    "data": "2026-12-10",
-    "assunto": "feat(automacao): local da busca vira campo e entra nas palavras-chave (#498)"
    }
   ],
-  "arquivos_mudados_7d": 468,
+  "arquivos_mudados_7d": 464,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -188,11 +188,11 @@
     "mudancas": 16
    },
    {
-    "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 16
+    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 15
    },
    {
-    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 15
    }
   ],
@@ -258,10 +258,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 12
-   },
-   {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 12
    },
@@ -278,8 +274,16 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/edge-functions-deploy.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/agentes/lovable-deploy.md",
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/Index.tsx",
     "mudancas": 9
    }
   ],
