@@ -46,6 +46,7 @@
     "useCnpjEnrich",
     "useCompanies",
     "useCompanyDetails",
+    "useCompanyLifecycle",
     "useCompanyReviews",
     "useConfirm",
     "useContext",
@@ -197,6 +198,7 @@
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
     "useCompanyDetails",
+    "useCompanyLifecycle",
     "useCompanyReviews",
     "useConfirm",
     "useCreateGoal",
@@ -319,6 +321,7 @@
     "changelog_entries",
     "cnpj_enrich_queue",
     "companies",
+    "company_lifecycle_history",
     "company_reviews",
     "company_score_history",
     "dashboard_layouts",
@@ -507,7 +510,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 318
+   "arquivos_puxados": 322
   },
   {
    "protegida": true,
@@ -1652,6 +1655,7 @@
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
     "useCompanyDetails",
+    "useCompanyLifecycle",
     "useCompanyReviews",
     "useConfirm",
     "useContext",
@@ -1690,6 +1694,7 @@
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
     "useCompanyDetails",
+    "useCompanyLifecycle",
     "useCompanyReviews",
     "useConfirm",
     "useCreateInvite",
@@ -1718,6 +1723,7 @@
     "campaign_recipients",
     "cnpj_enrich_queue",
     "companies",
+    "company_lifecycle_history",
     "company_reviews",
     "deal_activities",
     "deal_tasks",
@@ -1757,7 +1763,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 69
+   "arquivos_puxados": 73
   },
   {
    "id": "dashboard",
@@ -1784,6 +1790,7 @@
     "useCnpjEnrich",
     "useCompanies",
     "useCompanyDetails",
+    "useCompanyLifecycle",
     "useCompanyReviews",
     "useConfirm",
     "useContext",
@@ -1922,6 +1929,7 @@
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
     "useCompanyDetails",
+    "useCompanyLifecycle",
     "useCompanyReviews",
     "useConfirm",
     "useCreateGoal",
@@ -2033,6 +2041,7 @@
     "campaigns",
     "cnpj_enrich_queue",
     "companies",
+    "company_lifecycle_history",
     "company_reviews",
     "company_score_history",
     "dashboard_layouts",
@@ -2211,7 +2220,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 279
+   "arquivos_puxados": 283
   },
   {
    "id": "deals",

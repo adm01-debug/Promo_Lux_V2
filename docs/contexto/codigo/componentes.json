@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 270,
+ "total": 272,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -787,6 +787,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/companies/LifecycleFunnel.tsx",
+   "exports": [
+    "LifecycleFunnel"
+   ],
+   "export_default": null,
+   "linhas": 83,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/CompaniesMapView.tsx",
    "exports": [
     "CompaniesMapView"
@@ -810,7 +824,7 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 612,
+   "linhas": 618,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -842,17 +856,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/company-detail/LifecycleSection.tsx",
+   "exports": [
+    "LifecycleSection"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
    "exports": [
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 541,
+   "linhas": 566,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useCnpjEnrich",
-    "useCompanyDetails"
+    "useCompanyDetails",
+    "useCompanyLifecycle"
    ],
    "tabelas": [
     "companies"
@@ -3849,7 +3878,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 150,
+   "usado_por": 151,
    "orfao": false
   },
   {

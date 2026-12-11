@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5e2d1c80143b814a647f8d28b4896a695f431e94",
+  "commit": "6b1c606646fae07d2213e9ea83c6ab67977ab826",
   "branch": "main",
-  "data_commit": "2026-12-11T01:00:40-03:00",
+  "data_commit": "2026-12-11T01:17:34-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6b1c606",
+    "data": "2026-12-11",
+    "assunto": "feat(empresas): funil e historico do ciclo de vida do lead (#504)"
+   },
    {
     "sha": "5e2d1c8",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "fb3deac",
     "data": "2026-12-09",
     "assunto": "fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)"
-   },
-   {
-    "sha": "cd5d1f8",
-    "data": "2026-12-08",
-    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#480)"
    }
   ],
-  "arquivos_mudados_7d": 425,
+  "arquivos_mudados_7d": 430,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 656
+    "mudancas": 662
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -180,15 +180,15 @@
     "mudancas": 18
    },
    {
-    "pasta": "supabase/config.toml",
-    "mudancas": 17
-   },
-   {
     "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 17
    },
    {
     "pasta": "scripts/automation.config.json",
+    "mudancas": 16
+   },
+   {
+    "pasta": "supabase/config.toml",
     "mudancas": 16
    },
    {
@@ -203,22 +203,22 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 24
+    "mudancas": 23
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 19
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 18
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    },
    {
@@ -246,6 +246,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 12
    },
@@ -258,7 +262,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 11
    },
    {
@@ -270,11 +274,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 10
    },
    {
@@ -287,10 +291,6 @@
    },
    {
     "arquivo": "docs/agentes/lovable-deploy.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 9
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1560,
-  "arquivos_codigo": 936,
-  "linhas_codigo": 158063,
+  "arquivos_total": 1565,
+  "arquivos_codigo": 941,
+  "linhas_codigo": 158355,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 23,
-  "componentes": 270,
-  "hooks": 105,
+  "componentes": 272,
+  "hooks": 106,
   "edge_functions": 71,
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 275,
+  "testes": 276,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -563,20 +563,20 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 354,
-   "linhas": 59496
+   "arquivos": 358,
+   "linhas": 59698
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 683
   },
   "src/hooks": {
-   "arquivos": 136,
-   "linhas": 16144
+   "arquivos": 137,
+   "linhas": 16189
   },
   "src/integrations": {
    "arquivos": 19,
-   "linhas": 9946
+   "linhas": 9991
   },
   "src/lib": {
    "arquivos": 86,
@@ -618,7 +618,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 7839
+   "linhas": 7884
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -694,7 +694,7 @@
   },
   {
    "arquivo": "src/components/lux/CompaniesView.tsx",
-   "linhas": 612
+   "linhas": 618
   },
   {
    "arquivo": "supabase/functions/lusha-search/index.ts",

@@ -7,12 +7,12 @@
    "src/pages (12)"
   ],
   "componentes": [
-   "src/components (252)",
+   "src/components (254)",
    "src/pages (12)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (100)",
+   "src/hooks (101)",
    "src/contexts (3)",
    "src/components (2)"
   ],
@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (216)",
+   "co-localizado (__tests__) (217)",
    "co-localizado (*.test) (25)",
    "e2e/ (20)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (270)"
+  ".tsx (272)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(empresas): funil e historico do ciclo de vida do lead (#504)",
    "feat(automacao): modelos prontos de workflow e aviso de passos nao executados (#506)",
    "feat(negocios): fila de proximas melhores acoes dentro do pipeline (#514)",
    "feat(seguranca): politica de divulgacao de vulnerabilidades e security.txt (#512)",
-   "docs: reauditoria dos gaps E2, E9, C10, B3, G3 e Q6 contra producao (#516)",
-   "feat(analytics): funil por etapa do negocio na aba de conversao (#508)"
+   "docs: reauditoria dos gaps E2, E9, C10, B3, G3 e Q6 contra producao (#516)"
   ]
  },
  "pr_template": null,

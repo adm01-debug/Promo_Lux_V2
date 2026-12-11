@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 105,
+ "total": 106,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -771,6 +771,28 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/lux/CompanyDetailModal.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCompanyLifecycle.ts",
+   "hooks_exportados": [
+    "useCompanyLifecycle"
+   ],
+   "linhas": 45,
+   "dominio": "hooks",
+   "tabelas": [
+    "companies",
+    "company_lifecycle_history"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/lux/CompanyDetailModal.tsx",
+    "src/components/lux/company-detail/LifecycleSection.tsx"
    ],
    "coberto_por_testes": 0
   },

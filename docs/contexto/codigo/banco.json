@@ -6953,7 +6953,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 18,
+   "usada_no_front": 19,
    "usada_em_edges": [
     "_shared",
     "admin-list-companies",
@@ -7073,11 +7073,24 @@
     "organization_id->organizations"
    ],
    "criada_em": "20261206180000_ciclo_de_vida_do_lead.sql",
-   "usada_no_front": 0,
+   "colunas_types": {
+    "company_id": "string",
+    "created_at": "string",
+    "from_stage": "string | null",
+    "id": "string",
+    "organization_id": "string",
+    "reason": "string | null",
+    "to_stage": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "company_reviews": {
    "colunas": {

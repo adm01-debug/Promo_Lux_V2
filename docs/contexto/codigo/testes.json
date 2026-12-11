@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 275,
+ "total": 276,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 251
+  "unit": 252
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 216
+   "arquivos": 217
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -702,6 +702,15 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [
+    "src/components/lux/companies/lifecycle-funnel-utils.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/lux/company-detail/CopyButton.test.tsx",
@@ -2597,6 +2606,7 @@
   "src/components/lux/ai-stream.ts": 1,
   "src/components/lux/companies/CompanyTableRow.tsx": 1,
   "src/components/lux/companies/companyListFilters.ts": 3,
+  "src/components/lux/companies/lifecycle-funnel-utils.ts": 1,
   "src/components/lux/company-detail/CopyButton.tsx": 1,
   "src/components/lux/company-detail/strength.ts": 1,
   "src/components/lux/company-detail/timeline.tsx": 1,
@@ -2833,6 +2843,7 @@
    "src/hooks/useCnpjAutoEnrichSetting.ts",
    "src/hooks/useCnpjEnrich.ts",
    "src/hooks/useCompanyDetails.ts",
+   "src/hooks/useCompanyLifecycle.ts",
    "src/hooks/useCompanyReviews.ts",
    "src/hooks/useDashboardLayout.ts",
    "src/hooks/useDealPredictions.ts",

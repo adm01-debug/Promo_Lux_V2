@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5e2d1c8014` · branch `main` · 2026-12-11 04:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b1c606646` · branch `main` · 2026-12-11 04:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2361,6 +2361,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useCompanyDetails.ts` |
 | 40 | `src/hooks/useCompanyDetails.ts` |
 | 60 | `src/hooks/useCompanyDetails.ts` |
+| 50 | `src/hooks/useCompanyLifecycle.ts` |
 | 10 | `src/hooks/useDashboardData.ts` |
 | 50 | `src/hooks/useOAuthSandboxSnapshots.ts` |
 | 50 | `src/hooks/usePartitionAdvisories.ts` |
@@ -2751,7 +2752,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2297 testes em 257 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2302 testes em 258 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2929,6 +2930,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
 | `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
 | `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
+| `src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts` | 5 | contarPorEstagio · conta estagio nulo como lead · devolve os seis estagios na ordem do funil, com zero quando vazio · soma o total de linhas recebidas … |
 | `src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx` | 5 | AcoesDoDiaPanel · mostra a contagem de sugestoes fechado · usa singular para uma sugestao · abre o painel ao clicar … |
 | `src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts` | 5 | resumirMotivo · mantem motivo curto intacto · corta motivo longo e sinaliza com reticencias · nao vaza quebras de linha nem espacos repetidos … |
 | `src/hooks/__tests__/orgCacheKeys.test.ts` | 5 | chave de cache escopada por organizacao · $nome troca de chave ao trocar de organizacao · relatorios agendados · a lista troca de chave ao trocar de organizacao … |
@@ -3124,6 +3126,7 @@ _nenhum item encontrado_
 | misturar pipelines de orgs diferentes somaria etapas de outro negócio. | `src/components/lux/analytics/usePipelineFunnel.ts` |
 | Variantes A/B — apenas na primeira etapa de e-mail. */} | `src/components/lux/campaigns/CampaignFormFields.tsx` |
 | Falha de carregamento não pode virar "zero" silencioso: os KPIs abaixo | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
+| (score, resposta de campanha, negócio ganho/perdido); este painel só mostra o | `src/components/lux/companies/LifecycleFunnel.tsx` |
 | só no navegador, a página 2 passa a filtrar apenas o que veio na página 2. | `src/components/lux/companies/companyListFilters.ts` |
 | * Limite conhecido: o filtro de cidade compara o trecho antes da primeira | `src/components/lux/companies/companyListFilters.ts` |
 | Item 52 (reverificacao 2026-12-05): somente favoritos. `starred` nulo | `src/components/lux/companies/companyListFilters.ts` |
@@ -3389,5 +3392,4 @@ _nenhum item encontrado_
 | * O pareamento e pelo `hubspot_id` que o sistema guarda. Se o negocio local | `supabase/functions/hubspot-sync/index.ts` |
 | create e o save local nao gera segundo negocio no proximo ciclo. | `supabase/functions/hubspot-sync/index.ts` |
 | 404 = negocio apagado la. Recria abaixo e troca o id. | `supabase/functions/hubspot-sync/index.ts` |
-| * Liga o negocio a empresa no HubSpot. Falha aqui nao invalida o negocio. */ | `supabase/functions/hubspot-sync/index.ts` |
-| … +97 linhas — lista completa em `context.json` | |
+| … +98 linhas — lista completa em `context.json` | |
