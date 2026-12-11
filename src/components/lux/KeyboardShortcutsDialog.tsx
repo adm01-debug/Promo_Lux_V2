@@ -15,7 +15,8 @@ const groups: ShortcutGroup[] = [
     icon: Navigation,
     shortcuts: [
       { keys: ["⌘", "K"], description: "Abrir busca rápida" },
-      { keys: ["Alt", "1-9"], description: "Navegar entre seções" },
+      { keys: ["Alt", "1-9"], description: "Navegar entre seções (9 = Mapa de Empresas)" },
+      { keys: ["Alt", ","], description: "Abrir Configurações" },
       { keys: ["⌘", "⇧", "F"], description: "Modo Foco" },
     ],
   },
