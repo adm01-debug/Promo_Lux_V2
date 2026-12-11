@@ -15,7 +15,9 @@ import { navigateToPath } from "@/lib/deepLink";
 const getShortcut = (id: View | null): string | null => {
   if (!id) return null;
   const idx = SHORTCUT_VIEWS.indexOf(id);
-  return idx >= 0 ? `Alt+${idx + 1}` : null;
+  if (idx >= 0) return `Alt+${idx + 1}`;
+  // Configuracoes ficou fora da sequencia Alt+1..9 e usa o atalho convencional.
+  return id === "settings" ? "Alt+," : null;
 };
 
 interface SidebarProps {
