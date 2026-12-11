@@ -55,6 +55,13 @@ export function useKeyboardShortcuts({
       }
 
       // Alt + 1-9 → navigate to view
+      // Alt + , abre configuracoes (saiu do Alt+9, que agora abre o mapa)
+      if (e.altKey && e.code === "Comma") {
+        e.preventDefault();
+        onNavigate("settings");
+        return;
+      }
+
       if (e.altKey && digito >= "1" && digito <= "9") {
         const idx = parseInt(digito, 10) - 1;
         if (idx < SHORTCUT_VIEWS.length) {
