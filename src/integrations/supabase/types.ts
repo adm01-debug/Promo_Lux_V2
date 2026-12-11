@@ -815,6 +815,11 @@ export type Database = {
           last_step_error: string | null
           next_action_at: string
           open_count: number
+          personalized_at: string | null
+          personalized_body: string | null
+          personalized_by: string | null
+          personalized_step: number | null
+          personalized_subject: string | null
           organization_id: string
           replied_at: string | null
           sent_at: string | null
@@ -843,6 +848,11 @@ export type Database = {
           last_step_error?: string | null
           next_action_at?: string
           open_count?: number
+          personalized_at?: string | null
+          personalized_body?: string | null
+          personalized_by?: string | null
+          personalized_step?: number | null
+          personalized_subject?: string | null
           organization_id?: string
           replied_at?: string | null
           sent_at?: string | null
@@ -871,6 +881,11 @@ export type Database = {
           last_step_error?: string | null
           next_action_at?: string
           open_count?: number
+          personalized_at?: string | null
+          personalized_body?: string | null
+          personalized_by?: string | null
+          personalized_step?: number | null
+          personalized_subject?: string | null
           organization_id?: string
           replied_at?: string | null
           sent_at?: string | null

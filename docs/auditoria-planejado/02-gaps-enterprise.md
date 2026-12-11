@@ -41,7 +41,7 @@
 | A3 | Roles: "Admin, Manager, SDR, Viewer com matriz de permissões" (doc: ✅) | GAPS:64 | PARCIAL | O enum `app_role` tem só `'admin','sdr','viewer'` (`20261124070000_baseline_drift_schema_logico.sql:42-46`). `role_permissions` e `usePermissions` (13 usos) existem; `has_org_role`/`has_role` estão em `20260713105447_*.sql:31-32` | Papel **Manager** ausente |
 | A4 | Compartilhamento: "Visibilidade configurável (privado/time/org)" | GAPS:65 | PARCIAL | O doc diz "Tudo privado por user", mas isso está defasado: os dados são escopados por org (`src/integrations/supabase/withOrg.ts:1-17`). Não há coluna `visibility` (`rg visibility migrations` → 0 colunas) | Visibilidade por registro (privado/time/org) e o conceito de "time" |
 | A5 | Billing por seat (Stripe/Paddle + limites por plano) | GAPS:66 | AUSENTE | `rg -il "stripe\|paddle\|seat\|plan_limit" src supabase` → só falsos positivos (`redirectUriChecklist.ts`, `technographics-detect`). Não há tabelas `subscriptions`/`plans`/`billing` | Tudo: tabelas de plano/assinatura, integração de pagamento, limites por plano e gate na UI |
-| A7 | Transferência de propriedade (reassign de empresas/campanhas) | GAPS:68 | AUSENTE | `rg -i "transfer_owner\|reassign\|transferir\|change_owner"` → 0. Existe `organizations.owner_id` (`20260422201601_*.sql:10`), mas sem fluxo de troca | Função/RPC de reassign de registros entre membros, troca de owner da org e UI |
+| A7 | Transferência de propriedade (reassign de empresas/campanhas) | GAPS:68 | **IMPLEMENTADO** (PR #510) | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql`: `reatribuir_registros(p_org, p_de, p_para)` move `companies`/`deals`/`deal_tasks`/`deal_activities` de um membro para outro (admin-only, destino e origem precisam ser membros, idempotente) e `transferir_propriedade(p_org, p_novo_dono)` troca `organizations.owner_id` exigindo que o chamador seja o dono atual e promovendo o destino a `admin`. UI: ícone de reatribuição e coroa em `MemberRow.tsx` + `TransferRecordsDialog.tsx` (contagens antes de confirmar). Validado em Postgres 16 descartável com 12 cenários (permissão, idempotência, promoção, grants) | **Não cobre campanhas**: `campaigns.user_id` é registro de marketing compartilhado, não de carteira. RLS `Admins can update organizations` continua permitindo `UPDATE` direto de `owner_id` — a RPC é o caminho com invariante, não uma proibição |
 
 ### GAPS-ENTERPRISE.md (§2.2 CRM & Pipeline)
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
@@ -69,7 +69,7 @@
 | D5 | News & triggers: "Funding rounds, hiring, layoffs, exec changes" | GAPS:115 | PARCIAL | Os tipos `hiring`/`funding` existem em `IntentSignalsView.tsx:24-29`, mas a entrada é **manual**. A única fonte automática é a technographics (`tech_adoption`) | Fonte automática de notícias/vagas/rodadas e um cron de coleta |
 | D6 | Social signals: "Posts recentes, sentiment, engagement" | GAPS:116 | PARCIAL | `instagram-worker/index.ts:36,48` coleta perfil e posts; a UI fica só nos painéis de Monitoring (`InstagramEnqueuePanel`) | Ligar os sinais sociais à empresa/lead, com sentimento e engajamento na ficha |
 | D7 | Waterfall enrichment com cost tracking | GAPS:117 | AUSENTE | "Waterfall" só aparece como **rótulo** em `WorkflowsView.tsx:52` e em `src/lib/demoData.ts:75-81`. `rg -il "enrichment_cost\|provider_cost\|credits_used"` → 0 | Orquestrador provider 1→2→3 com fallback e registro de custo |
-| D8 | Refresh automático (re-enriquecer a cada N dias) | GAPS:118 | AUSENTE | Não há cron de re-enfileiramento: `rg "interval '[0-9]+ days'"` filtrado por enrich/refresh → 0. O `cnpj-enrich-worker` só drena a fila | Cron que re-enfileire registros com `enriched_at` velho |
+| D8 | Refresh automático (re-enriquecer a cada N dias) | GAPS:118 | **IMPLEMENTADO** (PR #509) | `supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql`: `reenfileirar_enriquecimento(p_dias, p_limite)` reenfileira em `cnpj_enrich_queue` a empresa com CNPJ de 14 dígitos que nunca foi enriquecida ou cuja linha não é tocada há 90 dias, pulando o que já está pending/processing; cron `reenfileirar-enriquecimento-diario` (`32 4 * * *`). Restrito a service_role (não é RPC de UI). **Limitação real:** só alcança empresa com CNPJ — hoje 68 enriquecidas, 6 não, das quais **5 estão sem CNPJ** e não podem passar por essa via | Enriquecer sem CNPJ exige outra fonte (site/Instagram); a UI de fila já mostra o estado |
 
 ### GAPS-ENTERPRISE.md (§2.5 Workflows & Automação)
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
@@ -128,7 +128,7 @@
 |---|---|---|---|---|---|
 | I2 | Lead scoring por ML "Modelo treinado em dados históricos do tenant" (matriz #28 ✅) | GAPS:201, GAPS:266 | PARCIAL | Score heurístico em SQL (`refresh_lead_score`, cron `refresh-scores-daily` em `20261121193000_*.sql:451`) + LLM por prompt (`lead-score-ai/index.ts:32,135`, Gemini 2.5 Flash), chamado em `StakeholderFinderView.tsx:71` | Modelo treinado no histórico de ganhos/perdas do tenant |
 | I3 | Next best action por contato | GAPS:202, GAPS:287 | IMPLEMENTADO (PR nova) | As RPCs (`list_next_best_actions`/`refresh_next_best_actions`/`dismiss_next_best_action`) e o painel seguem iguais em Configuracoes. **Novo:** `deals/AcoesDoDiaPanel` coloca a fila dentro do Pipeline de Vendas, recolhida, com a contagem do cache do proprio painel; ao abrir renderiza o `NextBestActionPanel` completo (contato clicavel no canal, recalcular, dispensar). 4 testes de componente. A RPC e por organizacao, entao nao ha mais dependencia de ser admin para ver a sugestao | Nada |
-| I4 | Email writer em massa (matriz #30 ✅ "ai-agent") | GAPS:203, GAPS:268 | AUSENTE | `ai-agent` é um chat unitário com contexto das top 10 empresas por `user_id` (`ai-agent/index.ts:116-120`). `rg -i "bulk\|lote\|personaliz" ai-agent` → 0 | Geração em lote por prospect, ligada a campanha/template |
+| I4 | Email writer em massa (matriz #30 ✅ "ai-agent") | GAPS:203, GAPS:268 | IMPLEMENTADO | `email-writer-bulk/index.ts` gera assunto+corpo por destinatário (até 25 por lote, concorrência 3, `tone`/`instructions`), grava em `campaign_recipients.personalized_*` (`20261211120000_email_personalizado_por_destinatario.sql`); `campaign-dispatch` usa o texto quando `personalized_step` bate com o passo (`_shared/email-writer.ts`, `textoDoEnvio`); UI `BulkEmailWriter.tsx` aberta por "E-mails em lote" em `CampaignsView.tsx` | Restam: transcrição do resultado no histórico do destinatário e reescrita individual |
 | I5 | Conversation intelligence "Transcrever calls, summary, sentiment, talk ratio" (matriz #29 ✅) | GAPS:204, GAPS:267 | PARCIAL | `conversation-intel/index.ts:3,38,101` analisa texto colado (sentimento, sinais de compra, próximos passos); chamado em `DealDetailDrawer.tsx:47` | Transcrição de áudio e talk ratio |
 | I7 | Buyer intent agregado (Bombora, G2) | GAPS:206 | AUSENTE | Só sinais manuais + technographics | Provedor externo de intent |
 | I8 | Content recommendation | GAPS:207 | AUSENTE | Nada | Tudo |
@@ -160,7 +160,7 @@
 | 24 | Mobile native | ✅ | PARCIAL | Só PWA, sem push (G11) |
 | 28 | Lead scoring ML | ✅ | PARCIAL | Heurística + LLM, sem modelo treinado (I2) |
 | 29 | Conversation intel | ✅ | PARCIAL | Sem transcrição (I5) |
-| 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário; em massa = AUSENTE (I4) |
+| 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário + lote por destinatário (I4 implementado); falta reescrita individual no drawer |
 | 31 | Workflow visual editor | ✅ | PARCIAL | 6 de 9 tipos não executam (E1) |
 | 32 | Workflow scheduling | ✅ | AUSENTE | Nenhum cron chama `workflow-engine` (E2) |
 | 33 | Custom dashboards | ✅ | PARCIAL | Só reordenar (F1) |
@@ -192,7 +192,7 @@
 | R4.4 | Auditoria SOC 2 Type II (Vanta/Drata) | GAPS:365 | NÃO VERIFICÁVEL | Externo | — |
 | R4.5 | DPA, Privacy Policy, ROPA, DPIA documentados | GAPS:366 | AUSENTE | Ver H8 (só `LGPD.md`) | Os 4 documentos |
 | R4.6 | Lead scoring por ML treinado | GAPS:367 | PARCIAL | Ver I2 | Modelo treinado |
-| R4.7 | Email writer IA em massa | GAPS:368 | AUSENTE | Ver I4 | Tudo |
+| R4.7 | Email writer IA em massa | GAPS:368 | IMPLEMENTADO | Ver I4 | Reescrita individual |
 | R4.8 | Conversation intelligence "transcrição + sentiment via Gemini Pro" | GAPS:369 | PARCIAL | Sentimento com Gemini **Flash**, sem transcrição (I5) | Transcrição |
 | R4.9 | Dashboards customizáveis (drag-and-drop widgets) | GAPS:370 | PARCIAL | Ver F1 | Adicionar/remover/redimensionar |
 
