@@ -33,6 +33,10 @@ export default tseslint.config(
       "react-hooks/preserve-manual-memoization": "error",
       "react-hooks/refs": "error",
       "react-hooks/immutability": "error",
+      // Os 6 pontos preexistentes de exhaustive-deps foram corrigidos; volta a
+      // valer como erro para travar regressao (dependencia de efeito/estado
+      // esquecida nao pode mais passar em CI como warning).
+      "react-hooks/exhaustive-deps": "error",
     },
   },
 );
