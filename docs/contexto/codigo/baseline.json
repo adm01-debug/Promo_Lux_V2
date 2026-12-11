@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "237b090e64c9ad422d49989ae1f31c4a4afd9395",
+  "commit": "57d2a4a578b69918eba8f6b4a062c529330a5c1c",
   "branch": "main",
-  "data_commit": "2026-12-11T01:55:58-03:00",
+  "data_commit": "2026-12-11T02:00:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "57d2a4a",
+    "data": "2026-12-11",
+    "assunto": "feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)"
+   },
    {
     "sha": "237b090",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "3e7f461",
     "data": "2026-12-09",
     "assunto": "fix: passo de e-mail sem assunto ou corpo falha em vez de enviar vazio (#491)"
-   },
-   {
-    "sha": "3733678",
-    "data": "2026-12-09",
-    "assunto": "fix: rotaciona o retroativo de e-mail do site para nao travar nas mesmas empresas (#490)"
    }
   ],
-  "arquivos_mudados_7d": 444,
+  "arquivos_mudados_7d": 447,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 671
+    "mudancas": 673
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "package.json",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -250,6 +250,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 12
    },
@@ -266,20 +270,16 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 10
    },
    {
     "arquivo": "docs/agentes/lovable-deploy.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1574,
-  "arquivos_codigo": 950,
-  "linhas_codigo": 159438,
+  "arquivos_total": 1576,
+  "arquivos_codigo": 952,
+  "linhas_codigo": 159533,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 279,
+  "testes": 280,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 362,
-   "linhas": 60117
+   "linhas": 60145
   },
   "src/contexts": {
    "arquivos": 10,
@@ -579,8 +579,8 @@
    "linhas": 9991
   },
   "src/lib": {
-   "arquivos": 90,
-   "linhas": 8909
+   "arquivos": 92,
+   "linhas": 8973
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 228,
-   "linhas": 40537
+   "linhas": 40540
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -650,7 +650,7 @@
   },
   {
    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-   "linhas": 981
+   "linhas": 984
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

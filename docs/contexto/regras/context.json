@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "237b090e64c9ad422d49989ae1f31c4a4afd9395",
+  "sha": "57d2a4a578b69918eba8f6b4a062c529330a5c1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 04:58 UTC",
-  "files_total": 1597,
-  "code_files": 1365,
-  "code_lines": 194787
+  "generated_at": "2026-12-11 05:01 UTC",
+  "files_total": 1599,
+  "code_files": 1367,
+  "code_lines": 194882
  },
  "version": "1.3.2",
- "facts_hash": "34e7a1e5e4bd1d40",
+ "facts_hash": "030301d07c8c541e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 573,
+   ".ts": 575,
    ".sql": 411,
    ".tsx": 343,
    ".mjs": 28,
@@ -41562,7 +41562,7 @@
   {
    "module": "src/components",
    "files": 362,
-   "lines": 60117,
+   "lines": 60145,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42113,8 +42113,8 @@
   },
   {
    "module": "src/lib",
-   "files": 90,
-   "lines": 8909,
+   "files": 92,
+   "lines": 8973,
    "tables": [
     "campaigns",
     "companies",
@@ -42123,6 +42123,7 @@
     "workflows"
    ],
    "exports": [
+    "campaign-start.ts: dataDeInicioParaIso, dataDeInicioParaCampo, SituacaoDeInicio, situacaoDeInicio",
     "campaigns.ts: CampaignStatus, isCampaignStatus, CampaignTransitionResult, checkCampaignTransition, campaignToggleAction, campaignHasEmailStep",
     "cnpj.ts: normalizeCnpj, formatCnpj, isValidCnpj",
     "cohort.ts: EmpresaDaCoorte, EventoDaCoorte, LinhaDeCoorte, mesDaCoorte, mesesDeDiferenca, montarCoortes",
@@ -42161,16 +42162,15 @@
     "workflows.ts: WorkflowPhase, WorkflowStep, WorkflowRunResults, WorkflowRun, Workflow, workflowApi",
     "aggregations.ts: AlertHistoryPoint, TrendPoint, filterByPeriod, PeriodStats, computePeriodStats, DailyFrequencyPoint",
     "classify.ts: DlqReasonCategory, DlqReasonLabel, classifyDlqReason, DLQ_CATEGORIES, dlqCategoryLabel, dlqCategoryRetryable",
-    "departmentMap.data.ts: DEPT_MAP, SUGGESTED_DEPARTMENTS_PT, DepartmentResolution, resolveDepartments, findPtLabelForEn",
-    "index.ts: defineMcp"
+    "departmentMap.data.ts: DEPT_MAP, SUGGESTED_DEPARTMENTS_PT, DepartmentResolution, resolveDepartments, findPtLabelForEn"
    ],
    "docs": [
+    "campaign-start.ts: Data de inicio da campanha: o valor do `<input type=\"date\">` e \"AAAA-MM-DD\" no fuso do navegador, e o banco guarda `timestamp with time zone`. Converter ao meio-dia UTC evita que a campanha \"comece\" no dia anterior em fuso negativo - o navegador do usuario no Brasil (UTC-3) mostraria a data certa, m …",
     "campaigns.ts: Etapa 108 (achado G29-2): transicoes validas de campanha num unico lugar. O botao da tela era uma alternancia de dois estados (\"active\" <-> qualquer outra coisa) numa entidade que tem quatro. Consequencia: rascunho virava ativa por um clique e, pior, campanha CONCLUIDA voltava a ativa e recomecava a …",
     "cnpj.ts: Utilitários de CNPJ — normalização e validação dos dígitos verificadores. Espelha a lógica usada na edge function `cnpj-enrich`.",
     "cohort.ts: F4 — cohort analysis (gap do docs/auditoria-planejado/02-gaps-enterprise.md). Coorte = empresas criadas no mesmo mes. Para cada coorte contamos quantas empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos a entrada. E a leitura que responde \"o lead que entra em marco converte …",
     "companyTimeline.ts: Timeline unificada da empresa (B3 do `docs/auditoria-planejado/02-gaps-enterprise.md`). Antes a aba \"Timeline\" do modal só mostrava a criação da empresa, o enriquecimento e os sinais de intenção — negócios, atividades do CRM, tarefas e o que aconteceu nas campanhas (enviado/aberto/clicado/respondido …",
-    "constants.ts: Definições de constantes gerais do sistema. Evita magic numbers espalhados pelo codebase. O scoring IPC (pesos/thresholds) vive só em supabase/functions/_shared/domain/ipc/scoring.ts — é a única implementação que roda de verdade (persiste ipc_score via gmaps-proxy). Chegou a existir uma cópia fronte …",
-    "csv.ts: Utilitário de exportação CSV compatível com Excel/PT-BR (BOM UTF-8), com escape correto de vírgulas, aspas e quebras de linha."
+    "constants.ts: Definições de constantes gerais do sistema. Evita magic numbers espalhados pelo codebase. O scoring IPC (pesos/thresholds) vive só em supabase/functions/_shared/domain/ipc/scoring.ts — é a única implementação que roda de verdade (persiste ipc_score via gmaps-proxy). Chegou a existir uma cópia fronte …"
    ],
    "deps": [
     "@lovable.dev/mcp-js",
@@ -42192,6 +42192,7 @@
     "src/integrations"
    ],
    "file_list": [
+    "src/lib/campaign-start.ts",
     "src/lib/campaigns.ts",
     "src/lib/cnpj.ts",
     "src/lib/cohort.ts",
@@ -42227,6 +42228,7 @@
     "src/lib/utils.ts",
     "src/lib/validarEnv.ts",
     "src/lib/viewRegistry.ts",
+    "src/lib/__tests__/campaign-start.test.ts",
     "src/lib/__tests__/campaigns.test.ts",
     "src/lib/__tests__/cohort.test.ts",
     "src/lib/__tests__/companyTimeline.test.ts",
@@ -42269,9 +42271,7 @@
     "src/lib/mcp/tools/list-decision-makers.ts",
     "src/lib/mcp/tools/list-scrape-jobs.ts",
     "src/lib/resilience/autotune.test.ts",
-    "src/lib/resilience/autotune.ts",
-    "src/lib/resilience/compareReport.ts",
-    "src/lib/resilience/report.ts"
+    "src/lib/resilience/autotune.ts"
    ]
   },
   {
@@ -42383,7 +42383,7 @@
   {
    "module": "supabase/functions",
    "files": 228,
-   "lines": 40537,
+   "lines": 40540,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -44448,6 +44448,7 @@
     "replied",
     "sent",
     "sequence",
+    "start_date",
     "status"
    ],
    "changelog_entries": [
@@ -47530,6 +47531,11 @@
     "file": "src/hooks/useWebhooks.ts",
     "name": "WEBHOOK_EVENTS",
     "values": "\"companies.insert\", \"companies.update\", \"companies.delete\", \"deals.insert\", \"deals.update\", \"deals.delete\", \"stakeholders.insert\", \"stakeholders.update\", \"stakeholders.delete\", \"security.org_violation_threshold\", \"scrape_jobs.completed\", \"scrape_jobs.failed\", \"workflows.completed\", \"workflows.failed …"
+   },
+   {
+    "file": "src/lib/campaign-start.ts",
+    "name": "SituacaoDeInicio",
+    "values": "sem-data | agendada | iniciada"
    },
    {
     "file": "src/lib/campaigns.ts",
@@ -69726,6 +69732,30 @@
    {
     "file": "src/lib/sourceQualityReport.test.ts",
     "name": "escapa valores com separador"
+   },
+   {
+    "file": "src/lib/__tests__/campaign-start.test.ts",
+    "name": "data de inicio da campanha"
+   },
+   {
+    "file": "src/lib/__tests__/campaign-start.test.ts",
+    "name": "converte AAAA-MM-DD para meio-dia UTC, sem escorregar de dia em fuso negativo"
+   },
+   {
+    "file": "src/lib/__tests__/campaign-start.test.ts",
+    "name": "devolve null para campo vazio ou incompleto, para o banco receber null"
+   },
+   {
+    "file": "src/lib/__tests__/campaign-start.test.ts",
+    "name": "recusa data impossivel em vez de deixar o Date normalizar"
+   },
+   {
+    "file": "src/lib/__tests__/campaign-start.test.ts",
+    "name": "preenche o campo de edicao com o dia gravado"
+   },
+   {
+    "file": "src/lib/__tests__/campaign-start.test.ts",
+    "name": "distingue agendada de iniciada pela hora atual"
    },
    {
     "file": "src/lib/__tests__/campaigns.test.ts",
@@ -104327,7 +104357,7 @@
   },
   "src/components/lux/CampaignsView.tsx": {
    "path": "src/components/lux/CampaignsView.tsx",
-   "lines": 509,
+   "lines": 522,
    "exports": [
     "const CampaignsView"
    ],
@@ -107358,7 +107388,7 @@
   },
   "src/components/lux/campaigns/CampaignFormFields.tsx": {
    "path": "src/components/lux/campaigns/CampaignFormFields.tsx",
-   "lines": 235,
+   "lines": 250,
    "exports": [
     "type SequenceVariant",
     "type SequenceStep",
@@ -117224,6 +117254,23 @@
     "sem organizacao ativa nenhuma das tres sai"
    ]
   },
+  "src/lib/campaign-start.ts": {
+   "path": "src/lib/campaign-start.ts",
+   "lines": 34,
+   "exports": [
+    "function dataDeInicioParaIso",
+    "function dataDeInicioParaCampo",
+    "type SituacaoDeInicio",
+    "function situacaoDeInicio"
+   ],
+   "enums": [
+    {
+     "name": "SituacaoDeInicio",
+     "values": "sem-data | agendada | iniciada"
+    }
+   ],
+   "doc": "Data de inicio da campanha: o valor do `<input type=\"date\">` e \"AAAA-MM-DD\" no fuso do navegador, e o banco guarda `timestamp with time zone`. Converter ao meio-dia UTC evita que a campanha \"comece\" no dia anterior em fuso negativo - o navegador do usuario no Brasil (UTC-3) mostraria a data certa, m …"
+  },
   "src/lib/campaigns.ts": {
    "path": "src/lib/campaigns.ts",
    "lines": 102,
@@ -118479,6 +118526,19 @@
    "exports": [
     "function prefetchView",
     "const VIEW_MAP"
+   ]
+  },
+  "src/lib/__tests__/campaign-start.test.ts": {
+   "path": "src/lib/__tests__/campaign-start.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "data de inicio da campanha",
+    "converte AAAA-MM-DD para meio-dia UTC, sem escorregar de dia em fuso negativo",
+    "devolve null para campo vazio ou incompleto, para o banco receber null",
+    "recusa data impossivel em vez de deixar o Date normalizar",
+    "preenche o campo de edicao com o dia gravado",
+    "distingue agendada de iniciada pela hora atual"
    ]
   },
   "src/lib/__tests__/campaigns.test.ts": {
@@ -124032,7 +124092,7 @@
   },
   "supabase/functions/campaign-dispatch/index.ts": {
    "path": "supabase/functions/campaign-dispatch/index.ts",
-   "lines": 981,
+   "lines": 984,
    "tables": [
     {
      "table": "campaigns",
@@ -124095,11 +124155,11 @@
     "campaigns": [
      "ab_test_enabled",
      "ab_winner_variant",
-     "deleted_at",
      "id",
      "name",
      "organization_id",
      "sequence",
+     "start_date",
      "status"
     ],
     "email_accounts": [
@@ -133358,10 +133418,24 @@
   }
  },
  "git": {
-  "sha": "237b090e64c9ad422d49989ae1f31c4a4afd9395",
+  "sha": "57d2a4a578b69918eba8f6b4a062c529330a5c1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "57d2a4a",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)",
+    "files": [
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+     "src/components/lux/CampaignsView.tsx",
+     "src/components/lux/campaigns/CampaignFormFields.tsx",
+     "src/lib/__tests__/campaign-start.test.ts",
+     "src/lib/campaign-start.ts",
+     "supabase/functions/campaign-dispatch/index.ts"
+    ]
+   },
    {
     "sha": "237b090",
     "date": "2026-12-11",
@@ -133684,15 +133758,6 @@
      "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
      "supabase/functions/health/index.ts"
     ]
-   },
-   {
-    "sha": "555a291",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs: item 22 fecha com deploy confirmado e 2 runs criados (#484)",
-    "files": [
-     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
-    ]
    }
   ],
   "hot_files": [
@@ -133702,7 +133767,7 @@
    ],
    [
     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    7
+    6
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",
@@ -133721,6 +133786,14 @@
     3
    ],
    [
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    2
+   ],
+   [
+    "supabase/functions/campaign-dispatch/index.ts",
+    2
+   ],
+   [
     "src/hooks/useCompanyDetails.ts",
     2
    ],
@@ -133737,7 +133810,19 @@
     2
    ],
    [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "src/components/lux/CampaignsView.tsx",
+    1
+   ],
+   [
+    "src/components/lux/campaigns/CampaignFormFields.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/campaign-start.test.ts",
+    1
+   ],
+   [
+    "src/lib/campaign-start.ts",
     1
    ],
    [
@@ -133754,26 +133839,6 @@
    ],
    [
     "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useKeyboardShortcuts.ts",
-    1
-   ],
-   [
-    "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
-    1
-   ],
-   [
-    "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useChecklistPrimeirosPassos.ts",
-    1
-   ],
-   [
-    "src/pages/Index.tsx",
     1
    ]
   ]

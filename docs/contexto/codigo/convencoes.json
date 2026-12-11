@@ -17,12 +17,12 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (57)",
+   "src/lib (58)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (220)",
+   "co-localizado (__tests__) (221)",
    "co-localizado (*.test) (25)",
    "e2e/ (20)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (75%)",
+  "servicos": "camelCase (74%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)",
    "fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)",
    "feat(empresas): timeline recupera historico de score, NPS e ciclo de vida (#518)",
    "feat(onboarding): checklist de primeiros passos medido por dados reais (#513)",
-   "feat(analytics): cohort analysis na aba de conversao (#511)",
-   "feat(tracking): utm nos links rastreados das campanhas (#502)"
+   "feat(analytics): cohort analysis na aba de conversao (#511)"
   ]
  },
  "pr_template": null,

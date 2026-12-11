@@ -624,7 +624,7 @@
     "SequenceVariant"
    ],
    "export_default": null,
-   "linhas": 235,
+   "linhas": 250,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -712,7 +712,7 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 509,
+   "linhas": 522,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",

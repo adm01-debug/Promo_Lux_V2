@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 279,
+ "total": 280,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 255
+  "unit": 256
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 220
+   "arquivos": 221
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1515,6 +1515,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/__tests__/campaign-start.test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [
+    "src/lib/campaign-start.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/__tests__/campaigns.test.ts",
    "tipo": "unit",
    "linhas": 65,
@@ -2740,6 +2749,7 @@
   "src/integrations/supabase/client.ts": 1,
   "src/integrations/supabase/withOrg.ts": 22,
   "src/lib/api/workflows.ts": 1,
+  "src/lib/campaign-start.ts": 1,
   "src/lib/campaigns.ts": 1,
   "src/lib/cohort.ts": 1,
   "src/lib/companyTimeline.ts": 1,
