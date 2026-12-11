@@ -46,7 +46,7 @@
 ### GAPS-ENTERPRISE.md (§2.2 CRM & Pipeline)
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
-| B3 | Activities timeline: "Timeline unificada por empresa/contato" (doc: ✅) | GAPS:80 | PARCIAL | `deal_activities` só é lida por `deal_id` (`src/hooks/useDeals.ts:239-255`) e mostrada no `DealDetailDrawer` | Timeline por empresa/contato que agregue deals, e-mails de campanha (`campaign_events`), respostas e tarefas |
+| B3 | Activities timeline: "Timeline unificada por empresa/contato" (doc: ✅) | GAPS:80 | IMPLEMENTADO | `src/lib/companyTimeline.ts` agrega sinais de intenção, eventos de campanha (`campaign_events`), negócios, atividades, tarefas, histórico de score (`company_score_history`), respostas de satisfação (`satisfaction_responses`) e mudança de estágio de ciclo de vida, numa lista única ordenada | Falta a timeline por **contato** (hoje é por empresa) |
 | B4 | Tasks & reminders: "Due dates, assignee, recurring, snooze" | GAPS:81 | PARCIAL | `deal_tasks` tem `due_at`, `remind_at`, `reminded` e `priority`, sem `assignee`, recorrência ou snooze (`20260422202642_*.sql:68-82`). O lembrete roda **só no navegador**, via `useTaskReminders` montado em `DealsView` (`useTaskReminders.ts:29-46`) | Coluna de responsável, recorrência, snooze e um lembrete server-side (cron/notificação) que funcione com a tela fechada |
 | B5 | Lifecycle stages: "MQL → SQL → Opportunity → Customer → Churn" | GAPS:82 | AUSENTE | `rg -il "lifecycle_stage\|MQL"` → 0 (só falso positivo em `use-mobile.tsx`) | Coluna/enum de estágio de ciclo de vida em companies/stakeholders, transições e UI |
 

@@ -53,7 +53,7 @@ export function useCompanyDetails(companyId: string | null | undefined, enabled:
           .order("created_at", { ascending: false }),
         db
           .from("companies")
-          .select("raw_data, created_at, enriched")
+          .select("raw_data, created_at, enriched, lifecycle_stage, lifecycle_changed_at")
           .eq("id", companyId!)
           .maybeSingle(),
         db
@@ -83,7 +83,7 @@ export function useCompanyDetails(companyId: string | null | undefined, enabled:
       // Negócios, tarefas e eventos de campanha são complementares: se uma
       // dessas consultas falhar (RLS, tabela vazia), a timeline ainda aparece
       // com o que existe — por isso aqui não se lança erro.
-      const [activitiesRes, tasksRes, eventsRes] = await Promise.all([
+      const [activitiesRes, tasksRes, eventsRes, scoresRes, npsRes] = await Promise.all([
         dealIds.length
           ? db.from("deal_activities").select("id, title, content, type, created_at").in("deal_id", dealIds).order("created_at", { ascending: false }).limit(40)
           : Promise.resolve({ data: [] as { id: string; title: string | null; content: string | null; type: string | null; created_at: string }[] }),
@@ -93,6 +93,19 @@ export function useCompanyDetails(companyId: string | null | undefined, enabled:
         recipientIds.length
           ? db.from("campaign_events").select("id, event_type, occurred_at, url").in("recipient_id", recipientIds).order("occurred_at", { ascending: false }).limit(60)
           : Promise.resolve({ data: [] as { id: string; event_type: string; occurred_at: string; url: string | null }[] }),
+        db
+          .from("company_score_history")
+          .select("id, score_anterior, score_novo, origem, created_at")
+          .eq("company_id", companyId!)
+          .order("created_at", { ascending: false })
+          .limit(20),
+        db
+          .from("satisfaction_responses")
+          .select("id, score, comment, responded_at")
+          .eq("company_id", companyId!)
+          .not("responded_at", "is", null)
+          .order("responded_at", { ascending: false })
+          .limit(10),
       ]);
 
       const timeline = montarTimeline({
@@ -101,6 +114,12 @@ export function useCompanyDetails(companyId: string | null | undefined, enabled:
         atividades: (activitiesRes.data ?? []) as { id: string; title: string | null; content: string | null; type: string | null; created_at: string }[],
         tarefas: (tasksRes.data ?? []) as { id: string; title: string; description: string | null; due_at: string | null; completed: boolean; created_at: string }[],
         eventos: (eventsRes.data ?? []) as { id: string; event_type: string; occurred_at: string; url: string | null }[],
+        scores: (scoresRes.data ?? []) as { id: string; score_anterior: number | null; score_novo: number | null; origem: string | null; created_at: string }[],
+        nps: (npsRes.data ?? []) as { id: string; score: number | null; comment: string | null; responded_at: string | null }[],
+        ciclo: {
+          estagio: (companyRes.data?.lifecycle_stage as string | null) ?? null,
+          em: (companyRes.data?.lifecycle_changed_at as string | null) ?? null,
+        },
         criadaEm: (companyRes.data?.created_at as string | null) ?? null,
         enriquecida: !!companyRes.data?.enriched,
         contatos: contacts.length,

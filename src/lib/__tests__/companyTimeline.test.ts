@@ -3,6 +3,7 @@ import { montarTimeline, type FonteTimeline } from "@/lib/companyTimeline";
 
 const vazio: FonteTimeline = {
   sinais: [], negocios: [], atividades: [], tarefas: [], eventos: [],
+  scores: [], nps: [], ciclo: { estagio: null, em: null },
   criadaEm: null, enriquecida: false, contatos: 0,
 };
 
@@ -40,6 +41,49 @@ describe("montarTimeline", () => {
     });
     expect(r[0].action).toBe("Tarefa concluída: Enviar proposta");
     expect(r[0].detail).toBe("Concluída");
+  });
+
+  it("mostra a variação de score com a origem do recálculo", () => {
+    const r = montarTimeline({
+      ...vazio,
+      scores: [
+        { id: "h1", score_anterior: 40, score_novo: 72, origem: "engajamento", created_at: "2026-12-02T00:00:00Z" },
+        { id: "h2", score_anterior: null, score_novo: 40, origem: "cadastro", created_at: "2026-11-20T00:00:00Z" },
+      ],
+    });
+    expect(r[0].action).toBe("Score 40 → 72");
+    expect(r[0].type).toBe("qualification");
+    expect(r[0].detail).toBe("Recalculado por engajamento");
+    expect(r[1].action).toBe("Score — → 40");
+  });
+
+  it("traz a resposta de NPS com comentário e usa o responded_at", () => {
+    const r = montarTimeline({
+      ...vazio,
+      nps: [
+        { id: "n1", score: 9, comment: "Atendimento rápido", responded_at: "2026-12-03T00:00:00Z" },
+        { id: "n2", score: 7, comment: null, responded_at: "2026-12-01T00:00:00Z" },
+      ],
+    });
+    expect(r[0].action).toBe("NPS 9");
+    expect(r[0].type).toBe("engagement");
+    expect(r[0].detail).toBe("Atendimento rápido");
+    expect(r[1].detail).toBe("Resposta de satisfação");
+    expect(r[1].date).not.toBe("—");
+  });
+
+  it("registra a mudança de estágio de ciclo de vida", () => {
+    const r = montarTimeline({
+      ...vazio,
+      ciclo: { estagio: "cliente", em: "2026-12-04T00:00:00Z" },
+    });
+    expect(r).toHaveLength(1);
+    expect(r[0].action).toBe("Estágio de ciclo de vida: cliente");
+    expect(r[0].detail).toBe("Classificação automática da conta");
+  });
+
+  it("não inventa evento de ciclo sem data", () => {
+    expect(montarTimeline({ ...vazio, ciclo: { estagio: "cliente", em: null } })).toHaveLength(0);
   });
 
   it("corta em 60 eventos por padrão", () => {
