@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6b1c606646fae07d2213e9ea83c6ab67977ab826",
+  "commit": "a9a84fda2e99316dd73e4ea9be3ca809be8e98dc",
   "branch": "main",
-  "data_commit": "2026-12-11T01:17:34-03:00",
+  "data_commit": "2026-12-11T01:26:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a9a84fd",
+    "data": "2026-12-11",
+    "assunto": "feat(dashboard): mostrar e ocultar widgets com layout por usuario (#507)"
+   },
    {
     "sha": "6b1c606",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "555a291",
     "data": "2026-12-09",
     "assunto": "docs: item 22 fecha com deploy confirmado e 2 runs criados (#484)"
-   },
-   {
-    "sha": "fb3deac",
-    "data": "2026-12-09",
-    "assunto": "fix(workflows): agendador volta a rodar e a agenda fica configuravel (#483)"
    }
   ],
-  "arquivos_mudados_7d": 430,
+  "arquivos_mudados_7d": 433,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 662
+    "mudancas": 663
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "package.json",
@@ -258,6 +258,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 11
    },
@@ -274,16 +278,8 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 10
-   },
-   {
-    "arquivo": ".github/workflows/edge-functions-deploy.yml",
-    "mudancas": 9
    },
    {
     "arquivo": "docs/ESTADO_ATUAL.md",
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/App.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1565,
-  "arquivos_codigo": 941,
-  "linhas_codigo": 158355,
+  "arquivos_total": 1567,
+  "arquivos_codigo": 943,
+  "linhas_codigo": 158504,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 276,
+  "testes": 277,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 358,
-   "linhas": 59698
+   "linhas": 59749
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,15 +572,15 @@
   },
   "src/hooks": {
    "arquivos": 137,
-   "linhas": 16189
+   "linhas": 16225
   },
   "src/integrations": {
    "arquivos": 19,
    "linhas": 9991
   },
   "src/lib": {
-   "arquivos": 86,
-   "linhas": 8555
+   "arquivos": 88,
+   "linhas": 8617
   },
   "src/main.tsx": {
    "arquivos": 1,

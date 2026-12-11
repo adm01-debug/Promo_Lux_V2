@@ -1006,7 +1006,7 @@
     "DashboardView"
    ],
    "export_default": null,
-   "linhas": 312,
+   "linhas": 363,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",

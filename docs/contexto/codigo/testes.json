@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 276,
+ "total": 277,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 252
+  "unit": 253
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 217
+   "arquivos": 218
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1532,6 +1532,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/__tests__/dashboard-layout.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "src/lib/dashboard-layout.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/__tests__/deal-stages.test.ts",
    "tipo": "unit",
    "linhas": 57,
@@ -2713,6 +2722,7 @@
   "src/lib/campaigns.ts": 1,
   "src/lib/companyTimeline.ts": 1,
   "src/lib/csv.ts": 1,
+  "src/lib/dashboard-layout.ts": 1,
   "src/lib/deal-stages.ts": 1,
   "src/lib/demoViews.ts": 2,
   "src/lib/dlq/aggregations.ts": 1,

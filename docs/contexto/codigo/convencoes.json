@@ -17,12 +17,12 @@
    "src/components (2)"
   ],
   "servicos_logica": [
-   "src/lib (55)",
+   "src/lib (56)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (217)",
+   "co-localizado (__tests__) (218)",
    "co-localizado (*.test) (25)",
    "e2e/ (20)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (76%)",
+  "servicos": "camelCase (75%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(dashboard): mostrar e ocultar widgets com layout por usuario (#507)",
    "feat(empresas): funil e historico do ciclo de vida do lead (#504)",
    "feat(automacao): modelos prontos de workflow e aviso de passos nao executados (#506)",
    "feat(negocios): fila de proximas melhores acoes dentro do pipeline (#514)",
-   "feat(seguranca): politica de divulgacao de vulnerabilidades e security.txt (#512)",
-   "docs: reauditoria dos gaps E2, E9, C10, B3, G3 e Q6 contra producao (#516)"
+   "feat(seguranca): politica de divulgacao de vulnerabilidades e security.txt (#512)"
   ]
  },
  "pr_template": null,

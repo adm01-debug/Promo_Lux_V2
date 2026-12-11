@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b1c606646` · branch `main` · 2026-12-11 04:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9a84fda2e` · branch `main` · 2026-12-11 04:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2752,7 +2752,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2302 testes em 258 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2308 testes em 259 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2915,6 +2915,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSidebarState.test.ts` | 6 | useSidebarState · starts expanded by default · toggles collapse state · persists collapsed state to localStorage … |
 | `src/lib/__tests__/companyTimeline.test.ts` | 6 | montarTimeline · traduz os eventos de campanha e separa engajamento de envio · ordena da mais recente para a mais antiga misturando fontes · marca tarefa concluída e usa due_at quando existe … |
 | `src/lib/__tests__/csv.test.ts` | 6 | buildCsv · prepends a UTF-8 BOM for Excel/PT-BR compatibility · quotes cells containing comma, quote, newline or semicolon · neutralizes formula injection (CSV injection) … |
+| `src/lib/__tests__/dashboard-layout.test.ts` | 6 | layout do dashboard · sem ocultos, todos aparecem na ordem salva · esconde o widget pedido sem perder a ordem dos demais · reordenar visiveis mantem os ocultos no fim, na ordem original … |
 | `src/lib/__tests__/pipeline-funnel.test.ts` | 6 | funil por etapa do pipeline · ordena pelas posicoes das etapas e conta os negocios · agrupa etapas duplicadas na mesma posicao · negocio sem etapa conhecida vira linha  … |
 | `supabase/functions/_shared/__tests__/chaos.chi2.test.ts` | 6 | Chaos — χ² & colisões (Rodada #20) · χ² para rate=${rate} em ${N} tasks (erro relativo < 5%) · rate=0 absoluto (0 hits em 5.000) · rate=1 absoluto (5.000/5.000) … |
 | `supabase/functions/_shared/__tests__/chaos.test.ts` | 6 | shouldInjectChaos · é determinístico para o mesmo task_id · respeita rate=0 (nunca injeta) · respeita rate=1 (sempre injeta) … |
@@ -3206,6 +3207,7 @@ _nenhum item encontrado_
 | * Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o | `src/lib/campaigns.ts` |
 | * Utilitários de CNPJ — normalização e validação dos dígitos verificadores. | `src/lib/cnpj.ts` |
 | * Junta as fontes numa timeline única, cortada em `limite` eventos. Datas | `src/lib/companyTimeline.ts` |
+| visível. Manter isso fora do componente deixa a regra testável. | `src/lib/dashboard-layout.ts` |
 | * Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para | `src/lib/deal-stages.ts` |
 | qualquer outra: um negócio ganho voltava para "contato inicial" e inflava a | `src/lib/deal-stages.ts` |
 | * O banco repete a mesma regra (migration da etapa 106) porque a API pública e | `src/lib/deal-stages.ts` |
@@ -3391,5 +3393,4 @@ _nenhum item encontrado_
 | * Cria ou atualiza o negocio no HubSpot e devolve o id usado la. | `supabase/functions/hubspot-sync/index.ts` |
 | * O pareamento e pelo `hubspot_id` que o sistema guarda. Se o negocio local | `supabase/functions/hubspot-sync/index.ts` |
 | create e o save local nao gera segundo negocio no proximo ciclo. | `supabase/functions/hubspot-sync/index.ts` |
-| 404 = negocio apagado la. Recria abaixo e troca o id. | `supabase/functions/hubspot-sync/index.ts` |
-| … +98 linhas — lista completa em `context.json` | |
+| … +99 linhas — lista completa em `context.json` | |

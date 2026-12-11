@@ -334,6 +334,7 @@
    "src/hooks/useDashboardLayout.ts",
    "src/hooks/useThemeColors.ts",
    "src/hooks/useWeeklyPerformance.ts",
+   "src/lib/dashboard-layout.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/DataError.tsx": [
