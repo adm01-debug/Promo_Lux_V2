@@ -37,6 +37,8 @@ interface CampaignFormFieldsProps {
   setSequence: (v: SequenceStep[]) => void;
   ab: AbConfig;
   setAb: (v: AbConfig) => void;
+  startDate: string;
+  setStartDate: (v: string) => void;
   isEdit?: boolean;
 }
 
@@ -47,6 +49,7 @@ function firstEmailIndex(sequence: SequenceStep[]): number {
 
 export const CampaignFormFields = ({
   name, setName, prospects, setProspects, sequence, setSequence, ab, setAb,
+  startDate, setStartDate,
 }: CampaignFormFieldsProps) => {
   const abIdx = firstEmailIndex(sequence);
 
@@ -85,6 +88,18 @@ export const CampaignFormFields = ({
       <div className="space-y-2">
         <Label className="text-xs text-muted-foreground">Nº de Prospects</Label>
         <Input value={prospects} onChange={(e) => setProspects(e.target.value)} type="number" className="h-9 text-sm" />
+      </div>
+      <div className="space-y-2">
+        <Label className="text-xs text-muted-foreground">Data de inicio</Label>
+        <Input
+          value={startDate}
+          onChange={(e) => setStartDate(e.target.value)}
+          type="date"
+          className="h-9 text-sm"
+        />
+        <p className="text-[11px] text-muted-foreground">
+          Em branco = comeca assim que for ativada. Com data futura, a campanha fica ativa mas so dispara a partir desse dia.
+        </p>
       </div>
 
       <EmailTemplatePicker onApply={setSequence} />

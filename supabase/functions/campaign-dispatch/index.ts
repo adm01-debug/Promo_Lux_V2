@@ -196,8 +196,11 @@ Deno.serve(async (req) => {
 
   let cq = admin
     .from("campaigns")
-    .select("id, name, status, organization_id, sequence, ab_test_enabled, ab_winner_variant")
+    .select("id, name, status, organization_id, sequence, ab_test_enabled, ab_winner_variant, start_date")
     .eq("status", "active")
+    // Data de inicio configuravel: sem data, dispara assim que ativa; com data
+    // futura, a campanha espera o dia marcado.
+    .or(`start_date.is.null,start_date.lte.${new Date().toISOString()}`)
     .is("deleted_at", null);
   if (campaignFilter) cq = cq.eq("id", campaignFilter);
 
