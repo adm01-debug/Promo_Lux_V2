@@ -1535,11 +1535,11 @@
   {
    "arquivo": "src/lib/__tests__/companyTimeline.test.ts",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 138,
    "testa": [
     "src/lib/companyTimeline.ts"
    ],
-   "casos": 5
+   "casos": 11
   },
   {
    "arquivo": "src/lib/__tests__/csv.test.ts",

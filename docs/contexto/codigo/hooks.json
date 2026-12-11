@@ -801,16 +801,19 @@
    "hooks_exportados": [
     "useCompanyDetails"
    ],
-   "linhas": 121,
+   "linhas": 157,
    "dominio": "hooks",
    "tabelas": [
     "campaign_events",
     "campaign_recipients",
+    "campaigns",
     "companies",
+    "company_score_history",
     "deal_activities",
     "deal_tasks",
     "deals",
     "intent_signals",
+    "satisfaction_responses",
     "stakeholders"
    ],
    "rpcs": [],

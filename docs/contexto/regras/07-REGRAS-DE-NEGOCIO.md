@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8cde0a0d0e` · branch `main` · 2026-12-11 04:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3c29297b11` · branch `main` · 2026-12-11 04:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1165,6 +1165,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `deal` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/deals/DealCard.tsx` |
 | `type` | `discovery` | escreve | `src/lib/companyTimeline.ts` |
 | `type` | `email` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`src/components/lux/campaigns/EmailTemplatePicker.tsx`<br>`supabase/functions/_shared/workflow-steps.ts`<br>… +2 |
+| `type` | `engagement` | escreve | `src/lib/companyTimeline.ts` |
 | `type` | `enrich` | compara, escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `enrichment` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/lib/companyTimeline.ts`<br>`src/lib/demoData.ts` |
 | `type` | `error` | escreve | `src/lib/demoData.ts` |
@@ -2360,6 +2361,8 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useAutomationsMonitor.ts` |
 | 500 | `src/hooks/useAutomationsMonitor.ts` |
 | 20 | `src/hooks/useChangelog.ts` |
+| 10 | `src/hooks/useCompanyDetails.ts` |
+| 20 | `src/hooks/useCompanyDetails.ts` |
 | 200 | `src/hooks/useCompanyDetails.ts` |
 | 40 | `src/hooks/useCompanyDetails.ts` |
 | 60 | `src/hooks/useCompanyDetails.ts` |
@@ -2754,7 +2757,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2324 testes em 261 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2331 testes em 261 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2803,6 +2806,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useLushaCreditUsage.test.ts` | 13 | monthStartIso · devolve o primeiro dia do mês em UTC · não recua de mês no último instante do mês · summarizeLushaCreditUsage … |
 | `src/hooks/__tests__/useRealtimeScrapeJobs.test.ts` | 13 | useRealtimeScrapeJobs · uses private channel name scoped to org id · applies organization_id filter for UPDATE events only · does not subscribe when user is null … |
 | `src/lib/__tests__/campaigns.test.ts` | 13 | checkCampaignTransition (etapa 108) · campanha concluida nao volta a ativa · campanha concluida nao vai para pausada nem rascunho · rascunho vira ativa e pausada volta a ativa … |
+| `src/lib/__tests__/companyTimeline.test.ts` | 13 | montarTimeline · traduz os eventos de campanha e separa engajamento de envio · ordena da mais recente para a mais antiga misturando fontes · marca tarefa concluída e usa due_at quando existe … |
 | `src/lib/__tests__/tracingBrowser.test.ts` | 13 | mesmaOrigem · aceita subcaminho da origem e ignora barra final · recusa domínio parecido que não é a origem · recusa string vazia … |
 | `supabase/functions/_shared/__tests__/api-rate-limit.test.ts` | 13 | parseRateLimitDecision · aprova quando a RPC devolve allowed=true · bloqueia quando a RPC devolve allowed=false · marca indisponivel (e nao  … |
 | `supabase/functions/_shared/__tests__/leadcontact-client.test.ts` | 13 | assertLeadContactOk · deixa passar resposta sem code · deixa passar code 0 · deixa passar code 200 … |
@@ -2918,7 +2922,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useScrapeQueueJobs.test.ts` | 6 | useScrapeQueueJobs · usa o prefixo que o realtime de scrape_jobs invalida · nao consulta quando nenhuma tarefa tem job ligado · deduplica e ordena os ids para a chave nao variar com a ordem da fila … |
 | `src/hooks/__tests__/useSidebarState.test.ts` | 6 | useSidebarState · starts expanded by default · toggles collapse state · persists collapsed state to localStorage … |
 | `src/lib/__tests__/cohort.test.ts` | 6 | cohort · extrai o mes em UTC · conta diferenca em meses atravessando o ano · monta coortes contando empresas distintas e ignorando eventos fora da janela … |
-| `src/lib/__tests__/companyTimeline.test.ts` | 6 | montarTimeline · traduz os eventos de campanha e separa engajamento de envio · ordena da mais recente para a mais antiga misturando fontes · marca tarefa concluída e usa due_at quando existe … |
 | `src/lib/__tests__/csv.test.ts` | 6 | buildCsv · prepends a UTF-8 BOM for Excel/PT-BR compatibility · quotes cells containing comma, quote, newline or semicolon · neutralizes formula injection (CSV injection) … |
 | `src/lib/__tests__/dashboard-layout.test.ts` | 6 | layout do dashboard · sem ocultos, todos aparecem na ordem salva · esconde o widget pedido sem perder a ordem dos demais · reordenar visiveis mantem os ocultos no fim, na ordem original … |
 | `src/lib/__tests__/pipeline-funnel.test.ts` | 6 | funil por etapa do pipeline · ordena pelas posicoes das etapas e conta os negocios · agrupa etapas duplicadas na mesma posicao · negocio sem etapa conhecida vira linha  … |
@@ -3173,6 +3176,7 @@ _nenhum item encontrado_
 | `new_data` e `metadata` — mesmo motor usado no arquivo exportado. Sem regra | `src/hooks/useAuditTrail.ts` |
 | * Configuração global (singleton) dos alertas de disjuntor. Somente admins | `src/hooks/useCircuitBreakerAlerts.ts` |
 | leitura devolve apenas o que o próprio usuário pediu — não há vazamento | `src/hooks/useCnpjEnrichFailures.ts` |
+| Nome da campanha de cada evento: sem isso a timeline dizia apenas "Campanha de | `src/hooks/useCompanyDetails.ts` |
 | Auto-seed default stages. Roda no máximo uma vez por montagem e por | `src/hooks/useDeals.ts` |
 | negocio na errada. | `src/hooks/useDeals.ts` |
 | * Incrementa usage_count. Best-effort: falhar aqui nao deve travar o envio. */ | `src/hooks/useEmailTemplates.ts` |
@@ -3213,6 +3217,7 @@ _nenhum item encontrado_
 | * Utilitários de CNPJ — normalização e validação dos dígitos verificadores. | `src/lib/cnpj.ts` |
 | empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos | `src/lib/cohort.ts` |
 | * Junta as fontes numa timeline única, cortada em `limite` eventos. Datas | `src/lib/companyTimeline.ts` |
+| Negocio fechado: so entra quando o negocio foi ganho ou perdido de fato. Sem | `src/lib/companyTimeline.ts` |
 | visível. Manter isso fora do componente deixa a regra testável. | `src/lib/dashboard-layout.ts` |
 | * Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para | `src/lib/deal-stages.ts` |
 | qualquer outra: um negócio ganho voltava para "contato inicial" e inflava a | `src/lib/deal-stages.ts` |
@@ -3395,6 +3400,4 @@ _nenhum item encontrado_
 | 1. teto por IP na janela (mesma tabela de rate limit do login, etapa 036); | `supabase/functions/error-report/index.ts` |
 | quebra: o CSV continua saindo na resposta, apenas sem arquivo guardado. | `supabase/functions/export-scrape-job/index.ts` |
 | Falha silenciosa: contabilidade não deve derrubar a resposta. | `supabase/functions/gmaps-places-search/index.ts` |
-| fluxo autenticado, porem sem usuario. Escopo estrito -- apenas atualiza o | `supabase/functions/gmaps-proxy/index.ts` |
-| * Cria ou atualiza o negocio no HubSpot e devolve o id usado la. | `supabase/functions/hubspot-sync/index.ts` |
-| … +101 linhas — lista completa em `context.json` | |
+| … +103 linhas — lista completa em `context.json` | |

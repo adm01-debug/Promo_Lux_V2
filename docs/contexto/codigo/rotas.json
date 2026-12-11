@@ -1727,10 +1727,12 @@
     "bulk_imports",
     "campaign_events",
     "campaign_recipients",
+    "campaigns",
     "cnpj_enrich_queue",
     "companies",
     "company_lifecycle_history",
     "company_reviews",
+    "company_score_history",
     "deal_activities",
     "deal_tasks",
     "deals",
@@ -1741,6 +1743,7 @@
     "organizations",
     "profiles",
     "role_permissions",
+    "satisfaction_responses",
     "stakeholders"
    ],
    "rpcs": [

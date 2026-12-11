@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8cde0a0d0e97bc44dad56327cf9bbdf7e31563b7",
+  "commit": "3c29297b111aff77b69e57a773691a9c4ce722c1",
   "branch": "main",
-  "data_commit": "2026-12-11T01:44:03-03:00",
+  "data_commit": "2026-12-11T01:48:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3c29297",
+    "data": "2026-12-11",
+    "assunto": "feat(empresas): timeline recupera historico de score, NPS e ciclo de vida (#518)"
+   },
    {
     "sha": "8cde0a0",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "e76b69c",
     "data": "2026-12-09",
     "assunto": "feat(workflow): recupera o e-mail da empresa pelo site no fallback Places (#489)"
-   },
-   {
-    "sha": "6a3f723",
-    "data": "2026-12-09",
-    "assunto": "docs(reverificacao): prova de producao do item 22 com o fallback Places (#488)"
    }
   ],
   "arquivos_mudados_7d": 442,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "package.json",
@@ -192,7 +192,7 @@
     "mudancas": 15
    },
    {
-    "pasta": "supabase/config.toml",
+    "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 15
    }
   ],
@@ -222,12 +222,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 15
    },
    {
-    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 14
+    "arquivo": "supabase/config.toml",
+    "mudancas": 15
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1574,
   "arquivos_codigo": 950,
-  "linhas_codigo": 159257,
+  "linhas_codigo": 159414,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 138,
-   "linhas": 16345
+   "linhas": 16381
   },
   "src/integrations": {
    "arquivos": 19,
@@ -580,7 +580,7 @@
   },
   "src/lib": {
    "arquivos": 90,
-   "linhas": 8788
+   "linhas": 8909
   },
   "src/main.tsx": {
    "arquivos": 1,
