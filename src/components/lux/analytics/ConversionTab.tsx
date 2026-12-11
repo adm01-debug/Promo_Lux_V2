@@ -8,6 +8,7 @@ import { AnimatedCounter } from "./AnimatedCounter";
 import { MiniDonut } from "./AnimatedDonut";
 import { CustomTooltip } from "./AnalyticsChartTooltip";
 import type { AnalyticsCampaign } from "./useAnalyticsData";
+import { CohortCard } from "./CohortCard";
 import { PipelineFunnelCard } from "./PipelineFunnelCard";
 
 const cardVariants = {
@@ -26,6 +27,8 @@ interface ConversionTabProps {
 
 export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspects, totalMeetings, conversionRate }: ConversionTabProps) => (
   <div className="space-y-6">
+    {/* F4: coortes de entrada x negocios abertos */}
+    <CohortCard />
     {/* Funnel stats row */}
     <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
       {funnelData.map((step, i) => {
