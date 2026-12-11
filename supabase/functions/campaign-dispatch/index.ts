@@ -201,8 +201,11 @@ Deno.serve(async (req) => {
 
   let cq = admin
     .from("campaigns")
-    .select("id, name, status, organization_id, sequence, ab_test_enabled, ab_winner_variant")
+    .select("id, name, status, organization_id, sequence, ab_test_enabled, ab_winner_variant, start_date")
     .eq("status", "active")
+    // Data de inicio configuravel: sem data, dispara assim que ativa; com data
+    // futura, a campanha espera o dia marcado.
+    .or(`start_date.is.null,start_date.lte.${new Date().toISOString()}`)
     .is("deleted_at", null);
   if (campaignFilter) cq = cq.eq("id", campaignFilter);
 
@@ -494,7 +497,22 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
     const publicBase = Deno.env.get("PUBLIC_SUPABASE_URL") || Deno.env.get("SUPABASE_URL") || "";
     if (trackingSecret && publicBase) {
       try {
-        htmlBody = (await applyEmailTracking(publicBase, r.id, body, trackingSecret)).html;
+        // C3: UTM nos links rastreados — sem isso o clique chegava no site do
+        // cliente sem dizer de qual campanha/passo veio, e o relatório de
+        // conversão do cliente não atribuía nada ao e-mail.
+        const slugCampanha = campaign.name
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 60) || campaign.id;
+        htmlBody = (await applyEmailTracking(publicBase, r.id, body, trackingSecret, undefined, {
+          source: "promo-lux",
+          medium: "email",
+          campaign: slugCampanha,
+          content: "passo-" + stepIdx + (assignedVariant ? "-" + assignedVariant : ""),
+        })).html;
       } catch {
         htmlBody = null; // tracking é best-effort; envio nunca falha por isso
       }

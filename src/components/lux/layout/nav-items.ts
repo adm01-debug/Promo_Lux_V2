@@ -52,10 +52,14 @@ export type NavItem = NavViewItem | NavLinkItem;
  * Ordem das views no `Alt+1` até `Alt+9`. Fonte única: o hook de atalho e a
  * legenda da barra lateral leem daqui, para o atalho exibido nunca divergir
  * do que a tecla faz.
+ *
+ * As 9 posicoes seguem `docs/FUNCIONALIDADES.md` (1 dashboard -> 9 Mapa de
+ * Empresas, com Google Maps em 8). Configuracoes sai da sequencia e ganha
+ * `Alt+,`, o atalho convencional de preferencias, sem disputar posicao.
  */
 export const SHORTCUT_VIEWS: View[] = [
   "dashboard", "analytics", "icp", "companies", "intent",
-  "stakeholders", "workflows", "gmaps", "settings",
+  "stakeholders", "workflows", "gmaps", "map",
 ];
 
 export const isNavLink = (item: NavItem): item is NavLinkItem => "path" in item;

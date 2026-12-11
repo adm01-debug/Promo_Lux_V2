@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { validateCampaign } from "@/lib/schemas/campaign";
+import { dataDeInicioParaIso, dataDeInicioParaCampo, situacaoDeInicio } from "@/lib/campaign-start";
 import { useDemo } from "@/contexts/demo-context";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { DEMO_CAMPAIGNS } from "@/lib/demoData";
@@ -72,6 +73,7 @@ export const CampaignsView = () => {
   const [recipientsCampaign, setRecipientsCampaign] = useState<Tables<"campaigns"> | null>(null);
 
   const [formName, setFormName] = useState("");
+  const [formStartDate, setFormStartDate] = useState("");
   const [formProspects, setFormProspects] = useState("50");
   const [formSequence, setFormSequence] = useState<SequenceStep[]>(defaultSequence);
   const [formAb, setFormAb] = useState<AbConfig>(defaultAb);
@@ -83,6 +85,7 @@ export const CampaignsView = () => {
     setFormProspects("50");
     setFormSequence([...defaultSequence]);
     setFormAb({ ...defaultAb });
+    setFormStartDate("");
     setDirty(false);
   };
 
@@ -139,6 +142,7 @@ export const CampaignsView = () => {
         name: formName.trim(),
         prospects: parseInt(formProspects) || 50,
         status: "draft",
+        start_date: dataDeInicioParaIso(formStartDate),
         sequence: formSequence,
         ab_test_enabled: formAb.enabled,
         ab_min_sample: formAb.minSample,
@@ -163,6 +167,7 @@ export const CampaignsView = () => {
       const { error } = await db.from("campaigns").update({
         name: formName.trim(),
         prospects: parseInt(formProspects) || 50,
+        start_date: dataDeInicioParaIso(formStartDate),
         sequence: formSequence,
         ab_test_enabled: formAb.enabled,
         ab_min_sample: formAb.minSample,
@@ -241,6 +246,7 @@ export const CampaignsView = () => {
     setEditingCampaign(campaign);
     setFormName(campaign.name);
     setFormProspects(String(campaign.prospects));
+    setFormStartDate(dataDeInicioParaCampo(campaign.start_date));
     const seq = Array.isArray(campaign.sequence) ? campaign.sequence as SequenceStep[] : defaultSequence;
     setFormSequence(seq);
     setFormAb({
@@ -304,6 +310,7 @@ export const CampaignsView = () => {
               prospects={formProspects} setProspects={(v) => { setFormProspects(v); setDirty(true); }}
               sequence={formSequence} setSequence={(v) => { setFormSequence(v); setDirty(true); }}
               ab={formAb} setAb={(v) => { setFormAb(v); setDirty(true); }}
+              startDate={formStartDate} setStartDate={(v) => { setFormStartDate(v); setDirty(true); }}
             />
 
             <Button onClick={() => createMutation.mutate()} disabled={createMutation.isPending || !formName.trim()} className="w-full gap-2">
@@ -328,6 +335,7 @@ export const CampaignsView = () => {
             prospects={formProspects} setProspects={(v) => { setFormProspects(v); setDirty(true); }}
             sequence={formSequence} setSequence={(v) => { setFormSequence(v); setDirty(true); }}
             ab={formAb} setAb={(v) => { setFormAb(v); setDirty(true); }}
+            startDate={formStartDate} setStartDate={(v) => { setFormStartDate(v); setDirty(true); }}
             isEdit
 
           />
@@ -399,6 +407,11 @@ export const CampaignsView = () => {
                     </div>
                     <p className="text-xs text-muted-foreground">
                       {campaign.prospects} prospects · Criada em {new Date(campaign.created_at).toLocaleDateString("pt-BR")}
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {situacaoDeInicio(campaign.start_date) === "sem-data"
+                          ? "Sem data de início"
+                          : `${situacaoDeInicio(campaign.start_date) === "agendada" ? "Agendada para" : "Iniciada em"} ${new Date(campaign.start_date!).toLocaleDateString("pt-BR")}`}
+                      </p>
                     </p>
                   </div>
                   <div className="flex gap-2">

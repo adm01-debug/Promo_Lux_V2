@@ -20,13 +20,14 @@ import { useAuth } from "@/contexts/auth-context";
 import {
   useMyOrganizations, useActiveOrganization, useOrgMembers, useOrgInvites,
   useCreateOrganization, useCreateInvite, useRevokeInvite,
-  useUpdateMemberRole, useRemoveMember, type AppRole,
+  useUpdateMemberRole, useRemoveMember, useTransferOwnership, type AppRole,
 } from "@/hooks/useOrganizations";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { DataError } from "@/components/lux/DataError";
 import { PermissionsMatrix } from "@/components/lux/permissions/PermissionsMatrix";
 import { MembershipAuditLog } from "@/components/lux/organizations/MembershipAuditLog";
 import { MemberRow } from "@/components/lux/organizations/MemberRow";
+import { TransferRecordsDialog } from "@/components/lux/organizations/TransferRecordsDialog";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { downloadCSV } from "@/lib/exportCSV";
 import { WorkspaceSelector } from "./organizations/WorkspaceSelector";
@@ -52,11 +53,15 @@ export const OrganizationsView = () => {
   const revokeInvite = useRevokeInvite(activeOrgId);
   const updateRole = useUpdateMemberRole(activeOrgId);
   const removeMember = useRemoveMember(activeOrgId);
+  const transferOwnership = useTransferOwnership(activeOrgId);
 
   const [newOrgName, setNewOrgName] = useState("");
   const [newOrgOpen, setNewOrgOpen] = useState(false);
   const [inviteRole, setInviteRole] = useState<AppRole>("viewer");
   const [removeTarget, setRemoveTarget] = useState<{ id: string; label: string; isMe: boolean } | null>(null);
+  // A7: reatribuicao de registros e transferencia de propriedade
+  const [recordsTarget, setRecordsTarget] = useState<{ user_id: string; nome: string } | null>(null);
+  const [ownershipTarget, setOwnershipTarget] = useState<{ user_id: string; nome: string } | null>(null);
   const [memberFilter, setMemberFilter] = useState<"all" | "active">("all");
   const [inviteFilter, setInviteFilter] = useState<"all" | "pending" | "accepted" | "revoked" | "expired">("all");
   const [revokeTarget, setRevokeTarget] = useState<{ id: string; role: AppRole; token: string } | null>(null);
@@ -161,6 +166,31 @@ export const OrganizationsView = () => {
     if (inviteFilter === "pending") return !inv.revoked && !used && !expired;
     return true;
   });
+
+  const nomeDoMembro = (m: { user_id: string; profile?: { full_name: string | null } | null }) =>
+    m.profile?.full_name?.trim() || `${m.user_id.slice(0, 8)}…`;
+
+  const handleTransferOwnership = () => {
+    if (!ownershipTarget) return;
+    transferOwnership.mutate(ownershipTarget.user_id, {
+      onSuccess: () => {
+        toast({
+          title: "Propriedade transferida",
+          description: `${ownershipTarget.nome} agora e o dono da organizacao.`,
+        });
+        pushActivity({
+          icon: "role",
+          title: "Propriedade transferida",
+          detail: `Novo dono: ${ownershipTarget.nome}.`,
+        });
+        setOwnershipTarget(null);
+      },
+      onError: (e) => {
+        toast({ title: "Erro ao transferir", description: (e as Error).message, variant: "destructive" });
+        setOwnershipTarget(null);
+      },
+    });
+  };
 
   const handleCreate = async () => {
     const name = newOrgName.trim();
@@ -413,6 +443,9 @@ export const OrganizationsView = () => {
                         index={i}
                         onRoleChange={handleRoleChange}
                         onRemove={(member) => setRemoveTarget({ id: member.id, label: member.user_id === user?.id ? "Você" : member.profile?.full_name?.trim() || `${member.user_id.slice(0, 8)}…`, isMe: member.user_id === user?.id })}
+                        isCurrentUserOwner={activeOrg.organizations.owner_id === user?.id}
+                        onTransferRecords={(member) => setRecordsTarget({ user_id: member.user_id, nome: nomeDoMembro(member) })}
+                        onTransferOwnership={(member) => setOwnershipTarget({ user_id: member.user_id, nome: nomeDoMembro(member) })}
                       />
                     ))}
                 </div>
@@ -466,6 +499,33 @@ export const OrganizationsView = () => {
           )}
         </>
       )}
+
+      <TransferRecordsDialog
+        open={!!recordsTarget}
+        onOpenChange={(o) => !o && setRecordsTarget(null)}
+        orgId={activeOrgId}
+        origem={recordsTarget}
+        membros={members ?? []}
+      />
+
+      <AlertDialog open={!!ownershipTarget} onOpenChange={(o) => !o && setOwnershipTarget(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Transferir a propriedade da organizacao?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {ownershipTarget?.nome} passa a ser o dono de "{activeOrg?.organizations.name}" — pode excluir o
+              workspace e gerenciar todos os membros. Voce continua como admin. Esta acao pode ser revertida
+              somente pelo novo dono.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={transferOwnership.isPending}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={handleTransferOwnership} disabled={transferOwnership.isPending}>
+              Transferir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog open={!!removeTarget} onOpenChange={(o) => !o && setRemoveTarget(null)}>
         <AlertDialogContent>
