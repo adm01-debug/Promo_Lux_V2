@@ -1,4 +1,4 @@
-import { BarChart3, TrendingUp, Building2, Target, FileDown, Loader2, Filter, CalendarClock, Gauge, Trophy, MessageSquareHeart } from "lucide-react";
+import { BarChart3, TrendingUp, Building2, Target, FileDown, Loader2, Filter, CalendarClock, Gauge, Trophy, MessageSquareHeart, GitBranch } from "lucide-react";
 import { DataError } from "@/components/lux/DataError";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,6 +14,7 @@ import { ScheduledReportsTab } from "./analytics/ScheduledReportsTab";
 import { GoalsTab } from "./analytics/GoalsTab";
 import { LeaderboardTab } from "./analytics/LeaderboardTab";
 import { SatisfactionTab } from "./analytics/SatisfactionTab";
+import { AttributionTab } from "./analytics/AttributionTab";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 16 },
@@ -123,6 +124,9 @@ export const AnalyticsView = () => {
           <TabsTrigger value="agendados" className="gap-1.5 text-xs">
             <CalendarClock className="h-3.5 w-3.5" /> Relatórios Agendados
           </TabsTrigger>
+          <TabsTrigger value="atribuicao" className="gap-1.5 text-xs">
+            <GitBranch className="h-3.5 w-3.5" /> Atribuição
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="conversao" className="space-y-6">
@@ -161,6 +165,10 @@ export const AnalyticsView = () => {
 
         <TabsContent value="agendados" className="space-y-6">
           <ScheduledReportsTab />
+        </TabsContent>
+
+        <TabsContent value="atribuicao" className="space-y-6">
+          <AttributionTab />
         </TabsContent>
       </Tabs>
     </div>
