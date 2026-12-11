@@ -248,7 +248,7 @@ Verificação por tabela: `CREATE TABLE` em `supabase/migrations/` + referência
 | PR9 | "Lovable deploy em produção ✅ · Vercel não é produção" | :102 | PARCIAL (doc contraditório) | O próprio doc em :83 e AGENTS.md dizem o inverso: Vercel (`promo-lux-v2.vercel.app`, vercel.json) é produção e Lovable é legado morto | Corrigir :102. |
 | PR10 | 217 migrations; 99 tabelas; 107 `enable RLS`; 401 policies | :94-96, :129 | IMPLEMENTADO (doc defasado) | Hoje 241 migrations (AGENTS.md); 135 linhas `ENABLE ROW LEVEL SECURITY` nas migrations | Atualizar números. |
 | PR11 | Drift: `20261113185209` (revoke) não aplicada | :97, :130 | NÃO VERIFICÁVEL (provavelmente resolvido) | AGENTS.md: ledger reconciliado em 2026-11-22 | Confirmar `schema_migrations`. |
-| PR12 | 3 funções SECURITY DEFINER órfãs (`exec_sql`, `_qa_run_test`, `mcp_exec`) — RCE via `exec_sql` | :98, :116, :131 | PARCIAL | supabase/migrations/20261113185209_c8b5eb39-*.sql:2-13 faz `REVOKE ALL ... FROM PUBLIC, anon, authenticated`, mas **não há `DROP FUNCTION`** para nenhuma das 3 (`rg "DROP FUNCTION[^;]*(exec_sql\|_qa_run_test\|mcp_exec)" supabase/migrations` = 0) | As funções continuam existindo no banco (executáveis por service_role/postgres) e fora do schema versionado. Remover com DROP (DDL → dono). |
+| PR12 | 3 funções SECURITY DEFINER órfãs (`exec_sql`, `_qa_run_test`, `mcp_exec`) — RCE via `exec_sql` | :98, :116, :131 | IMPLEMENTADO | `20261113185209` só revogou `EXECUTE`; o `DROP` de verdade veio depois, em `20261130060000_remove_exec_sql_run_readonly.sql:51-60` (exec_sql) e `20261202183000_remove_sql_arbitrario_restante.sql:39` (bloco sobre `pg_proc` para `mcp_exec`, `mcp_exec_many`, `_qa_run_test`) | **Medido 2026-12-12 em produção:** `exec_sql`, `mcp_exec`, `mcp_exec_many` e `_qa_run_test` **não existem** (`pg_proc` = 0 linhas); `run_readonly_query(text,integer)` existe e só `service_role` executa (`anon=false`, `authenticated=false`). RCE fechado. |
 | PR13 | Advisors: 2 ERROR falso-positivo (`v_sec_definer_anon_grants`/`v_extensions_audit`) | :97 | NÃO VERIFICÁVEL | Views definidas em 20260721083823_A1 e 20260721084800_A3A4 | `v_extensions_audit` sem nenhum uso no código (D3-6). |
 | PR14 | TODO/FIXME reais = 2 em RLSDiscoveryView.tsx (gerador de snippet) | :109 | IMPLEMENTADO | src/components/lux/settings/RLSDiscoveryView.tsx:40, :97 (texto gerado para o dev) | — |
 | PR15 | "Mock/hardcode/handler vazio: nenhum" | :110 | PARCIAL | Contra-exemplo: alerta `job_completed` só loga (workflow-engine/index.ts:874 "In a real scenario..."); org sentinela de teste `...0099` citada em src/pages/AdminCompanies.tsx:30 (segundo 20261124010000_cron_snapshot_org_guard.sql:7-8) | Afirmação absoluta não se sustenta. |
@@ -256,3 +256,19 @@ Verificação por tabela: `CREATE TABLE` em `supabase/migrations/` + referência
 | PR17 | Environment `production` com Required reviewers | :122, :132 | NÃO VERIFICÁVEL | Config do GitHub; não consultei a API | — |
 | PR18 | `npm run build` falha no PowerShell por `&&` | :18 | PARCIAL | package.json:15 ainda usa `vite build && (...)` | Só afeta Windows/PowerShell antigo. |
 
+
+## Isolamento multi-tenant em funções `SECURITY DEFINER` (medido 2026-12-12)
+
+Varredura de **todas as 233** funções `SECURITY DEFINER` do schema `public` em produção, cruzando `prosrc` com as ACLs. **57** delas escrevem (`INSERT`/`UPDATE`/`DELETE`/`TRUNCATE`) e são executáveis por `authenticated`.
+
+Como cada uma decide quem pode escrever:
+
+| Gate | Funções | Veredicto |
+|---|---|---|
+| `has_org_role(org, uid, 'admin')` / `is_org_member(org, uid)` | `lixeira_excluir_definitivo`, `lixeira_restaurar` (via `lixeira_exige_admin`), `replay_dead_letter`, `replay_dead_letter_batch`, `replay_web_dead_letter_batch`, `enqueue_scrape_task`, `erase_subject_data`, `fulfill_dsar_request`, `transferir_propriedade`, `reatribuir_registros`, `set_org_credit_budget`, `set_pii_rule`, `generate_scim_token`, `apply_retry_advisory` e demais `log_*`/`refresh_*` | Escopado por organização — correto |
+| `has_role(uid, 'admin')` = `user_roles` global (**admin de plataforma**) | `apply_sla_recommendation`, `set_places_api_new_flag`, `set_require_admin_mfa_flag` | Correto: escrevem em tabelas globais (`queue_sla_defaults`, `feature_flags`) e exigem admin de plataforma, não admin de tenant |
+| `assert_service_or_admin()` | `purge_dead_letter`, `pg_catalog_rls_tables`, `pg_columns_for_insert`, `pg_net_health`, `evaluate_partition_policies`, `refresh_org_scores` | **No-op** (guard decide por `current_user` dentro de `SECURITY DEFINER` owned by `postgres`) |
+
+**Único vazamento encontrado e corrigido:** `purge_dead_letter` — `DELETE` global em `scrape_dead_letter`, sem filtro de `organization_id`, liberada para `authenticated`: qualquer usuário logado apagava dead letters de **todos os tenants**. Correção em `supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql` (PR #530), validada em 5 cenários em Postgres 15 efêmero (viewer da org1 remove só org1; sem vínculo → `42501`; `service_role` e cron seguem globais; `anon` negado).
+
+**Pendente:** `assert_service_or_admin` continua no-op nas outras 5 funções — todas de metadados/leitura, mais `refresh_org_scores`, que tem gate próprio (`has_org_role`). Efetivá-la é decisão de arquitetura, porque passa a negar usuário não-admin nas telas de Settings que dependem desses metadados.
