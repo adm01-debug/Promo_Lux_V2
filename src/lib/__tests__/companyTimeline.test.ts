@@ -103,3 +103,35 @@ describe("montarTimeline", () => {
     expect(r[1].date).toBe("—");
   });
 });
+
+describe("montarTimeline ? desfecho e origem", () => {
+  it("mostra o negocio fechado quando existe closed_at", () => {
+    const r = montarTimeline({
+      ...vazio,
+      criadaEm: null,
+      negocios: [
+        { id: "n1", title: "Kit 500", created_at: "2026-01-10T10:00:00Z" },
+        {
+          id: "n2",
+          title: "Kit 500",
+          created_at: "2026-01-05T10:00:00Z",
+          closed_at: "2026-02-01T10:00:00Z",
+          valor: 12000,
+          moeda: "BRL",
+        },
+      ],
+    });
+    const fechado = r.find((e) => e.id === "deal-closed-n2");
+    expect(fechado).toBeDefined();
+    expect(fechado?.action).toContain("fechado");
+    expect(r.find((e) => e.id === "deal-closed-n1")).toBeUndefined();
+  });
+
+  it("diz de qual campanha veio o evento", () => {
+    const r = montarTimeline({
+      ...vazio,
+      eventos: [{ id: "e1", event_type: "click", occurred_at: "2026-01-10T10:00:00Z", url: null, campanha: "Black Friday" }],
+    });
+    expect(r[0].detail).toContain("Black Friday");
+  });
+});
