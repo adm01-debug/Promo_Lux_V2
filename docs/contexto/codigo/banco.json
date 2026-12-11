@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 399,
+ "migrations": 400,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -293,6 +293,7 @@
   "read_client_error_summary",
   "reap_stuck_campaign_messages",
   "reap_stuck_queue_tasks",
+  "reatribuir_registros",
   "recalcular_ciclo_de_vida_empresa",
   "recalcular_ciclo_de_vida_todas",
   "recontar_reunioes_campanha",
@@ -338,6 +339,7 @@
   "tg_mirror_set_updated_at",
   "touch_api_key",
   "touch_last_known_ip",
+  "transferir_propriedade",
   "trg_companies_ciclo_de_vida",
   "trg_companies_score_ciclo_de_vida",
   "trg_deal_ciclo_de_vida",
@@ -22812,6 +22814,11 @@
    "usada_em": 1
   },
   {
+   "nome": "reatribuir_registros",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "record_campaign_event",
    "definida": true,
    "usada_em": 4
@@ -22948,6 +22955,11 @@
   },
   {
    "nome": "touch_last_known_ip",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "transferir_propriedade",
    "definida": true,
    "usada_em": 1
   },

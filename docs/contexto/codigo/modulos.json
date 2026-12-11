@@ -95,9 +95,11 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useSaveEmailTemplate",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_definidos": [],
@@ -115,7 +117,9 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
-    "mark_email_template_used"
+    "mark_email_template_used",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -145,9 +149,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 253,
+   "arquivos": 254,
    "testes": 69,
-   "linhas": 50371,
+   "linhas": 50608,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -204,7 +208,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 224,
+   "componentes": 225,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",
@@ -329,6 +333,7 @@
     "useReaperAlertSettings",
     "useReaperAlerts",
     "useReaperHistory",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRecentViews",
@@ -362,6 +367,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
     "useUpdateMemberRole",
@@ -585,6 +591,7 @@
     "purge_dead_letter",
     "read_audit_logs_safe",
     "read_client_error_summary",
+    "reatribuir_registros",
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
@@ -604,7 +611,8 @@
     "sla_recommendations",
     "source_quality_report",
     "submit_survey_response",
-    "touch_last_known_ip"
+    "touch_last_known_ip",
+    "transferir_propriedade"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -873,8 +881,10 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_definidos": [
@@ -893,7 +903,9 @@
     "admin_mfa_policy",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -957,7 +969,7 @@
    "modulo": "hooks",
    "arquivos": 103,
    "testes": 1,
-   "linhas": 11757,
+   "linhas": 11809,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1091,6 +1103,7 @@
     "useReaperAlertSettings",
     "useReaperAlerts",
     "useReaperHistory",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRecentViews",
@@ -1125,6 +1138,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
     "useUpdateMemberRole",
@@ -1249,8 +1263,10 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
+    "useTransferOwnership",
     "useUpdateMemberRole",
     "useOrgCreditBudget",
     "useCreateProxy",
@@ -1508,6 +1524,7 @@
     "purge_dead_letter",
     "read_audit_logs_safe",
     "read_client_error_summary",
+    "reatribuir_registros",
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
@@ -1521,7 +1538,8 @@
     "set_pii_rule",
     "set_places_api_new_flag",
     "submit_survey_response",
-    "touch_last_known_ip"
+    "touch_last_known_ip",
+    "transferir_propriedade"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -1689,6 +1707,7 @@
      "purge_dead_letter",
      "read_audit_logs_safe",
      "read_client_error_summary",
+     "reatribuir_registros",
      "refresh_next_best_actions",
      "refresh_org_scores",
      "replay_dead_letter",
@@ -1700,7 +1719,8 @@
      "set_org_credit_budget",
      "set_pii_rule",
      "submit_survey_response",
-     "touch_last_known_ip"
+     "touch_last_known_ip",
+     "transferir_propriedade"
     ]
    },
    "importado_por_outros_modulos": [
@@ -1939,6 +1959,7 @@
     "usePublicStatus",
     "usePublicUptime",
     "useRealtimeJobDetails",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRefreshNextBestActions",
@@ -1957,6 +1978,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
     "useUpdateMemberRole",
@@ -2125,6 +2147,7 @@
     "pii_redact_text",
     "pii_scan",
     "read_audit_logs_safe",
+    "reatribuir_registros",
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
@@ -2135,7 +2158,8 @@
     "set_pii_rule",
     "set_places_api_new_flag",
     "submit_survey_response",
-    "touch_last_known_ip"
+    "touch_last_known_ip",
+    "transferir_propriedade"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -2644,6 +2668,7 @@
     "useReaperAlertSettings",
     "useReaperAlerts",
     "useReaperHistory",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRecentViews",
@@ -2679,6 +2704,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
     "useUpdateMemberRole",
@@ -2901,6 +2927,7 @@
     "purge_dead_letter",
     "read_audit_logs_safe",
     "read_client_error_summary",
+    "reatribuir_registros",
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
@@ -2920,7 +2947,8 @@
     "sla_recommendations",
     "source_quality_report",
     "submit_survey_response",
-    "touch_last_known_ip"
+    "touch_last_known_ip",
+    "transferir_propriedade"
    ],
    "buckets": [],
    "canais_realtime": [

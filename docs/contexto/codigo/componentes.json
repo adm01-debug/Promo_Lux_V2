@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 274,
+ "total": 275,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -2977,7 +2977,7 @@
     "OrgMember"
    ],
    "export_default": null,
-   "linhas": 118,
+   "linhas": 151,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3009,6 +3009,22 @@
    "dominio": "components/lux",
    "hooks_locais": [
     "useMembershipAuditLogPaged"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/organizations/TransferRecordsDialog.tsx",
+   "exports": [
+    "TransferRecordsDialog"
+   ],
+   "export_default": null,
+   "linhas": 144,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useReassignRecords"
    ],
    "tabelas": [],
    "edges": [],
@@ -3052,7 +3068,7 @@
     "OrganizationsView"
    ],
    "export_default": null,
-   "linhas": 545,
+   "linhas": 605,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -3064,6 +3080,7 @@
     "useOrgMembers",
     "useRemoveMember",
     "useRevokeInvite",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [],
@@ -3910,7 +3927,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 152,
+   "usado_por": 153,
    "orfao": false
   },
   {
@@ -3988,7 +4005,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 37,
    "orfao": false
   },
   {
@@ -4061,7 +4078,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 53,
+   "usado_por": 54,
    "orfao": false
   },
   {
@@ -4129,7 +4146,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "orfao": false
   },
   {

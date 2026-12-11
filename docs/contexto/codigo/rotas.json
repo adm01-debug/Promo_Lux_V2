@@ -139,6 +139,7 @@
     "useRealtimeInvalidation",
     "useRealtimeJobDetails",
     "useRealtimeScrapeJobs",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRecentViews",
@@ -169,6 +170,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
     "useUpdateMemberRole",
@@ -277,6 +279,7 @@
     "useRealtimeCompanies",
     "useRealtimeJobDetails",
     "useRealtimeScrapeJobs",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRecentViews",
@@ -299,6 +302,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
     "useUpdateMemberRole",
@@ -433,6 +437,7 @@
     "pii_redact_text",
     "pii_scan",
     "read_audit_logs_safe",
+    "reatribuir_registros",
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
@@ -444,7 +449,8 @@
     "set_places_api_new_flag",
     "sistema_saude_atual",
     "submit_survey_response",
-    "touch_last_known_ip"
+    "touch_last_known_ip",
+    "transferir_propriedade"
    ],
    "edges": [
     "ai-agent",
@@ -514,7 +520,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 329
+   "arquivos_puxados": 330
   },
   {
    "protegida": true,
@@ -824,6 +830,7 @@
     "useReaperAlertSettings",
     "useReaperAlerts",
     "useReaperHistory",
+    "useReassignRecords",
     "useRef",
     "useRemoveMember",
     "useReplayDeadLetter",
@@ -847,6 +854,7 @@
     "useState",
     "useSyncedState",
     "useToast",
+    "useTransferOwnership",
     "useTriggerHealthCheck",
     "useUpdateMemberRole",
     "useUpdateProxy",
@@ -917,6 +925,7 @@
     "useReaperAlertSettings",
     "useReaperAlerts",
     "useReaperHistory",
+    "useReassignRecords",
     "useRemoveMember",
     "useReplayDeadLetter",
     "useReplayDeadLetterBatch",
@@ -937,6 +946,7 @@
     "useScrapeQueueJobs",
     "useSyncedState",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole",
     "useUpdateProxy",
     "useUpdateReaperAlertSettings",
@@ -1019,6 +1029,7 @@
     "purge_dead_letter",
     "read_audit_logs_safe",
     "read_client_error_summary",
+    "reatribuir_registros",
     "replay_dead_letter",
     "replay_dead_letter_batch",
     "reset_circuit_breaker",
@@ -1027,7 +1038,8 @@
     "sla_autotune_blocked_streaks",
     "sla_compliance_stats",
     "sla_recommendations",
-    "source_quality_report"
+    "source_quality_report",
+    "transferir_propriedade"
    ],
    "edges": [
     "instagram-connection-status",
@@ -1145,9 +1157,11 @@
     "useOrgMembers",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useState",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -1160,8 +1174,10 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -1175,7 +1191,9 @@
    "rpcs": [
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [
     "cnpj-settings-status"
@@ -1262,12 +1280,14 @@
     "useOrgMembers",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useState",
     "useSurveys",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -1281,11 +1301,13 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useSurveys",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -1302,7 +1324,9 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
-    "submit_survey_response"
+    "reatribuir_registros",
+    "submit_survey_response",
+    "transferir_propriedade"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -1382,6 +1406,7 @@
     "usePipelineFunnel",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
@@ -1392,6 +1417,7 @@
     "useSurveys",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUpdateGoal",
     "useUpdateMemberRole"
    ],
@@ -1414,6 +1440,7 @@
     "useOrgInvites",
     "useOrgMembers",
     "usePipelineFunnel",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
@@ -1423,6 +1450,7 @@
     "useSurveys",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUpdateGoal",
     "useUpdateMemberRole"
    ],
@@ -1458,7 +1486,9 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
-    "submit_survey_response"
+    "reatribuir_registros",
+    "submit_survey_response",
+    "transferir_propriedade"
    ],
    "edges": [
     "send-scheduled-reports"
@@ -1499,9 +1529,11 @@
     "useQueryClient",
     "useQueue",
     "useRealtimeInvalidation",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useState",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -1513,8 +1545,10 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -1530,7 +1564,9 @@
    "rpcs": [
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [],
    "canais_realtime": [
@@ -1567,6 +1603,7 @@
     "usePermissions",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
@@ -1575,6 +1612,7 @@
     "useSaveEmailTemplate",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateMemberRole"
    ],
@@ -1594,6 +1632,7 @@
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
@@ -1601,6 +1640,7 @@
     "useRolePermissions",
     "useSaveEmailTemplate",
     "useToast",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateMemberRole"
    ],
@@ -1628,7 +1668,9 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
-    "mark_email_template_used"
+    "mark_email_template_used",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [
     "campaign-dispatch",
@@ -1680,6 +1722,7 @@
     "usePermissions",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRef",
@@ -1690,6 +1733,7 @@
     "useState",
     "useSyncExternalStore",
     "useToast",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateMemberRole"
    ],
@@ -1713,6 +1757,7 @@
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
@@ -1720,6 +1765,7 @@
     "useRevokeInvite",
     "useRolePermissions",
     "useToast",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateMemberRole"
    ],
@@ -1752,7 +1798,9 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
-    "record_org_violation"
+    "reatribuir_registros",
+    "record_org_violation",
+    "transferir_propriedade"
    ],
    "edges": [
     "cnpj-enrich",
@@ -1884,6 +1932,7 @@
     "useQueue",
     "useRealtimeInvalidation",
     "useRealtimeJobDetails",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRef",
@@ -1910,6 +1959,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
     "useUpdateMemberRole",
@@ -2009,6 +2059,7 @@
     "usePublicStatus",
     "usePublicUptime",
     "useRealtimeJobDetails",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRefreshNextBestActions",
@@ -2027,6 +2078,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
     "useUpdateMemberRole",
@@ -2160,6 +2212,7 @@
     "pii_redact_text",
     "pii_scan",
     "read_audit_logs_safe",
+    "reatribuir_registros",
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
@@ -2170,7 +2223,8 @@
     "set_pii_rule",
     "set_places_api_new_flag",
     "submit_survey_response",
-    "touch_last_known_ip"
+    "touch_last_known_ip",
+    "transferir_propriedade"
    ],
    "edges": [
     "ai-agent",
@@ -2231,7 +2285,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 288
+   "arquivos_puxados": 289
   },
   {
    "id": "deals",
@@ -2267,6 +2321,7 @@
     "usePermissions",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRefreshNextBestActions",
     "useRemoveMember",
     "useRevokeInvite",
@@ -2276,6 +2331,7 @@
     "useSortable",
     "useState",
     "useTaskReminders",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -2300,11 +2356,13 @@
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
+    "useReassignRecords",
     "useRefreshNextBestActions",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
     "useTaskReminders",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -2330,8 +2388,10 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
+    "reatribuir_registros",
     "refresh_next_best_actions",
-    "refresh_org_scores"
+    "refresh_org_scores",
+    "transferir_propriedade"
    ],
    "edges": [
     "conversation-intel"
@@ -2366,10 +2426,12 @@
     "usePermissions",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
     "useState",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -2383,9 +2445,11 @@
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -2400,7 +2464,9 @@
     "role_permissions"
    ],
    "rpcs": [
-    "default_role_permissions"
+    "default_role_permissions",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -2431,10 +2497,12 @@
     "usePlacesApiUsage",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -2446,9 +2514,11 @@
     "useOrgInvites",
     "useOrgMembers",
     "usePlacesApiUsage",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -2460,7 +2530,9 @@
     "profiles"
    ],
    "rpcs": [
-    "set_places_api_new_flag"
+    "reatribuir_registros",
+    "set_places_api_new_flag",
+    "transferir_propriedade"
    ],
    "edges": [
     "gmaps-proxy"
@@ -2492,11 +2564,13 @@
     "useOrgMembers",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useResetOnChange",
     "useRevokeInvite",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateMemberRole"
    ],
@@ -2510,10 +2584,12 @@
     "useNow",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRemoveMember",
     "useResetOnChange",
     "useRevokeInvite",
     "useToast",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateMemberRole"
    ],
@@ -2528,7 +2604,9 @@
    "rpcs": [
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [
     "workflow-engine"
@@ -2569,6 +2647,7 @@
     "usePermissions",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useResetOnChange",
     "useRevokeInvite",
@@ -2576,6 +2655,7 @@
     "useSaveOAuthSnapshot",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole",
     "useWebhookDeliveries",
     "useWebhookHealth",
@@ -2600,12 +2680,14 @@
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
+    "useReassignRecords",
     "useRemoveMember",
     "useResetOnChange",
     "useRevokeInvite",
     "useRolePermissions",
     "useSaveOAuthSnapshot",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole",
     "useWebhookDeliveries",
     "useWebhookHealth",
@@ -2629,7 +2711,9 @@
     "default_role_permissions",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [
     "deliverability-check",
@@ -2670,12 +2754,14 @@
     "useOrgMembers",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
     "useRevokeInvite",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -2688,11 +2774,13 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
     "useRevokeInvite",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -2708,7 +2796,9 @@
     "get_dashboard_stats",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [
     "technographics-detect"
@@ -2757,6 +2847,7 @@
     "usePermissions",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useResetOnChange",
     "useRevokeInvite",
@@ -2764,6 +2855,7 @@
     "useSearchParams",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -2786,11 +2878,13 @@
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
+    "useReassignRecords",
     "useRemoveMember",
     "useResetOnChange",
     "useRevokeInvite",
     "useRolePermissions",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -2812,7 +2906,9 @@
     "lixeira_listar",
     "lixeira_restaurar",
     "org_credit_budget_status",
-    "set_org_credit_budget"
+    "reatribuir_registros",
+    "set_org_credit_budget",
+    "transferir_propriedade"
    ],
    "edges": [
     "bitrix-pull",
@@ -2903,10 +2999,12 @@
     "usePublicUptime",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useResolveIncident",
     "useRevokeInvite",
     "useSaveIncident",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -2927,10 +3025,12 @@
     "useOrgMembers",
     "usePublicStatus",
     "usePublicUptime",
+    "useReassignRecords",
     "useRemoveMember",
     "useResolveIncident",
     "useRevokeInvite",
     "useSaveIncident",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -2952,7 +3052,9 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
-    "read_audit_logs_safe"
+    "read_audit_logs_safe",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -2982,10 +3084,12 @@
     "usePermissions",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
     "useState",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -2999,9 +3103,11 @@
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -3015,7 +3121,9 @@
     "role_permissions"
    ],
    "rpcs": [
-    "default_role_permissions"
+    "default_role_permissions",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [
     "org-violation-alerts"
@@ -3053,11 +3161,13 @@
     "useOrgMembers",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -3071,10 +3181,12 @@
     "useNow",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -3089,7 +3201,9 @@
     "default_role_permissions",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -3098,7 +3212,7 @@
     "admin",
     "button"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "id": "recycle-bin",
@@ -3147,11 +3261,13 @@
     "usePermissions",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -3164,10 +3280,12 @@
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -3180,7 +3298,9 @@
    "rpcs": [
     "default_role_permissions",
     "pg_catalog_rls_tables",
-    "pg_columns_for_insert"
+    "pg_columns_for_insert",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -3213,11 +3333,13 @@
     "usePermissions",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -3230,10 +3352,12 @@
     "useOrgInvites",
     "useOrgMembers",
     "usePermissions",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -3251,7 +3375,9 @@
     "default_role_permissions",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [
     "export-scrape-job"
@@ -3301,12 +3427,14 @@
     "usePiiScan",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRefreshNextBestActions",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateMemberRole",
     "useWarmupProfile"
@@ -3333,11 +3461,13 @@
     "usePiiPreview",
     "usePiiRules",
     "usePiiScan",
+    "useReassignRecords",
     "useRefreshNextBestActions",
     "useRemoveMember",
     "useRevokeInvite",
     "useRolePermissions",
     "useToast",
+    "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateMemberRole",
     "useWarmupProfile"
@@ -3378,12 +3508,14 @@
     "pg_catalog_rls_tables",
     "pii_redact_text",
     "pii_scan",
+    "reatribuir_registros",
     "refresh_next_best_actions",
     "request_account_deletion",
     "revoke_my_session",
     "revoke_other_sessions",
     "set_pii_rule",
-    "touch_last_known_ip"
+    "touch_last_known_ip",
+    "transferir_propriedade"
    ],
    "edges": [
     "rls-tests",
@@ -3422,6 +3554,7 @@
     "useOrgMembers",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
@@ -3429,6 +3562,7 @@
     "useRevokeInvite",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -3443,12 +3577,14 @@
     "useNow",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
     "useResetOnChange",
     "useRevokeInvite",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -3466,7 +3602,9 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
-    "refresh_org_scores"
+    "reatribuir_registros",
+    "refresh_org_scores",
+    "transferir_propriedade"
    ],
    "edges": [
     "lead-score-ai"
@@ -3502,9 +3640,11 @@
     "useOrgMembers",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
     "useState",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -3516,8 +3656,10 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -3530,7 +3672,9 @@
    "rpcs": [
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -3567,6 +3711,7 @@
     "useQuery",
     "useQueryClient",
     "useRealtimeJobDetails",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
@@ -3575,6 +3720,7 @@
     "useSaveEmailTemplate",
     "useState",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "hooks_locais": [
@@ -3594,6 +3740,7 @@
     "useOrgMembers",
     "usePermissions",
     "useRealtimeJobDetails",
+    "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
@@ -3601,6 +3748,7 @@
     "useRolePermissions",
     "useSaveEmailTemplate",
     "useToast",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
    "tabelas": [
@@ -3626,7 +3774,9 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
-    "mark_email_template_used"
+    "mark_email_template_used",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [
     "workflow-engine"

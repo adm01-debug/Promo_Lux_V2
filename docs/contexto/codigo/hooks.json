@@ -310,7 +310,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -1917,11 +1917,13 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
+    "useTransferOwnership",
     "useUpdateMemberRole"
    ],
-   "linhas": 210,
+   "linhas": 262,
    "dominio": "hooks",
    "tabelas": [
     "organization_invites",
@@ -1929,7 +1931,10 @@
     "organizations",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "reatribuir_registros",
+    "transferir_propriedade"
+   ],
    "edges": [],
    "hooks_internos": [
     "useAuth",
@@ -1938,7 +1943,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "usado_por_arquivos": [
     "src/components/lux/OrgViolationsView.tsx",
     "src/components/lux/OrganizationsView.tsx",
@@ -1952,6 +1957,7 @@
     "src/components/lux/monitoring/DlqHealthCard.tsx",
     "src/components/lux/organizations/InviteSection.tsx",
     "src/components/lux/organizations/MemberRow.tsx",
+    "src/components/lux/organizations/TransferRecordsDialog.tsx",
     "src/components/lux/organizations/WorkspaceSelector.tsx",
     "src/components/lux/organizations/WorkspaceSwitcher.tsx",
     "src/components/lux/security/OrgViolationAlertsPanel.tsx",

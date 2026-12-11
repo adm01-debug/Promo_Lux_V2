@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "91579bee41cf8f25427096c3905484f92c8e29bc",
+  "commit": "1644c3115fe979b5bfd8a82ca51a8af083ada5f9",
   "branch": "main",
-  "data_commit": "2026-12-11T03:05:51-03:00",
+  "data_commit": "2026-12-11T03:08:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1644c31",
+    "data": "2026-12-11",
+    "assunto": "feat(organizacoes): transferir propriedade e reatribuir registros de membro (#510)"
+   },
    {
     "sha": "91579be",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "f4b47a8",
     "data": "2026-12-09",
     "assunto": "chore(docs): placar real da reverificacao (9 abertos) e prova do passo de e-mail em producao (#493)"
-   },
-   {
-    "sha": "40650be",
-    "data": "2026-12-09",
-    "assunto": "chore(docs): fecha os itens 16, 59 e 67 da reverificacao e registra a rotacao do retroativo (#492)"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 452,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 673
+    "mudancas": 676
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "pasta": "scripts/automation.config.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -310,19 +310,19 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1577,
-  "arquivos_codigo": 952,
-  "linhas_codigo": 159533,
+  "arquivos_total": 1579,
+  "arquivos_codigo": 953,
+  "linhas_codigo": 159822,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 23,
-  "componentes": 274,
+  "componentes": 275,
   "hooks": 108,
   "edge_functions": 71,
   "tabelas": 136,
-  "migrations": 399,
+  "migrations": 400,
   "cron_jobs": 54,
   "testes": 280,
   "workflows": 12,
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 362,
-   "linhas": 60145
+   "arquivos": 363,
+   "linhas": 60382
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 138,
-   "linhas": 16398
+   "linhas": 16450
   },
   "src/integrations": {
    "arquivos": 19,
@@ -705,16 +705,16 @@
    "linhas": 607
   },
   {
+   "arquivo": "src/components/lux/OrganizationsView.tsx",
+   "linhas": 605
+  },
+  {
    "arquivo": "src/components/lux/integrations/EmailAccountsPanel.tsx",
    "linhas": 604
   },
   {
    "arquivo": "src/components/automation/WorkflowEditor.tsx",
    "linhas": 601
-  },
-  {
-   "arquivo": "supabase/functions/email-verify/index.ts",
-   "linhas": 593
   }
  ],
  "qualidade": {

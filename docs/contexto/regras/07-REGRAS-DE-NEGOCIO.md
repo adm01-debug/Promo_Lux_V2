@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `91579bee41` · branch `main` · 2026-12-11 06:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1644c3115f` · branch `main` · 2026-12-11 06:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -999,6 +999,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_dsar_request` | apenas admin da organizacao pode registrar pedido de titular | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
 | `sistema_saude_atual` | Acesso negado | `supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql` |
 | `sistema_saude_atual` | Acesso negado | `supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql` |
+| `reatribuir_registros` | sem sessao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
+| `reatribuir_registros` | somente admin da organizacao pode reatribuir registros | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
+| `reatribuir_registros` | origem e destino sao o mesmo usuario | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
+| `reatribuir_registros` | o destino precisa ser membro da organizacao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
+| `reatribuir_registros` | a origem nao e membro da organizacao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
+| `transferir_propriedade` | sem sessao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
+| `transferir_propriedade` | organizacao nao encontrada | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
+| `transferir_propriedade` | somente o dono atual pode transferir a propriedade | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
+| `transferir_propriedade` | o destino ja e o dono | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
+| `transferir_propriedade` | o novo dono precisa ser membro da organizacao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2531,6 +2541,7 @@ _nenhum item encontrado_
 | ; import { EmptyState } from  | `src/components/lux/OrgViolationsView.tsx` |
 | Erro ao criar | `src/components/lux/OrganizationsView.tsx` |
 | Erro ao reenviar | `src/components/lux/OrganizationsView.tsx` |
+| Erro ao transferir | `src/components/lux/OrganizationsView.tsx` |
 | Falha ao alterar papel | `src/components/lux/OrganizationsView.tsx` |
 | Falha ao revogar | `src/components/lux/OrganizationsView.tsx` |
 | Nada para exportar | `src/components/lux/OrganizationsView.tsx` |
@@ -2614,6 +2625,7 @@ _nenhum item encontrado_
 | Sessão expirada — entre novamente. | `src/components/lux/monitoring/SystemRecoveryPanel.tsx` |
 | Falha na checagem | `src/components/lux/monitoring/VaultCookiesPanel.tsx` |
 | Falha ao copiar | `src/components/lux/organizations/MembershipAuditDetailSheet.tsx` |
+| Erro ao transferir | `src/components/lux/organizations/TransferRecordsDialog.tsx` |
 | Falha ao avaliar | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | Falha ao salvar | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | Sem organização ativa | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
@@ -2724,9 +2736,7 @@ _nenhum item encontrado_
 | Falha no envio | `src/hooks/useScheduledReports.ts` |
 | Falha ao expurgar: ${err.message} | `src/hooks/useScrapeQueue.ts` |
 | Falha ao reprocessar em lote: ${err.message} | `src/hooks/useScrapeQueue.ts` |
-| Falha ao reprocessar: ${err.message} | `src/hooks/useScrapeQueue.ts` |
-| Falha ao descobrir páginas: ${e.message} | `src/hooks/useWebScrape.ts` |
-| … +120 linhas — lista completa em `context.json` | |
+| … +122 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3194,6 +3204,7 @@ _nenhum item encontrado_
 | * true somente quando TODOS os serviços, inclusive o opcional linkedin, estão prontos. */ | `src/hooks/useOracleV2.ts` |
 | HTTP 429 do rate-limit por organização vem com Retry-After em segundos. | `src/hooks/useOracleV2.ts` |
 | e não pode esperar a janela global de 2 min (src/App.tsx:51). | `src/hooks/useOrganizations.ts` |
+| A7: troca o dono da organizacao (somente o dono atual). | `src/hooks/useOrganizations.ts` |
 | * A permissão vem de `public.role_permissions` (editável pelo admin). Enquanto a | `src/hooks/usePermissions.ts` |
 | * `papelConhecido` existe porque esse fallback não pode valer antes de sabermos | `src/hooks/usePermissions.ts` |
 | Devolve string vazia quando nao ha regra ligada (nenhum efeito). | `src/hooks/usePiiRules.ts` |
@@ -3401,5 +3412,4 @@ _nenhum item encontrado_
 | * Executa o minimo do protocolo ate o RCPT TO e devolve a interpretacao. */ | `supabase/functions/email-verify/index.ts` |
 | 1. teto por IP na janela (mesma tabela de rate limit do login, etapa 036); | `supabase/functions/error-report/index.ts` |
 | quebra: o CSV continua saindo na resposta, apenas sem arquivo guardado. | `supabase/functions/export-scrape-job/index.ts` |
-| Falha silenciosa: contabilidade não deve derrubar a resposta. | `supabase/functions/gmaps-places-search/index.ts` |
-| … +103 linhas — lista completa em `context.json` | |
+| … +104 linhas — lista completa em `context.json` | |

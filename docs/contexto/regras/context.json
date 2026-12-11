@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "91579bee41cf8f25427096c3905484f92c8e29bc",
+  "sha": "1644c3115fe979b5bfd8a82ca51a8af083ada5f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 06:06 UTC",
-  "files_total": 1600,
-  "code_files": 1368,
-  "code_lines": 194976
+  "generated_at": "2026-12-11 06:09 UTC",
+  "files_total": 1602,
+  "code_files": 1370,
+  "code_lines": 195412
  },
  "version": "1.3.2",
- "facts_hash": "d3e0658253fcea99",
+ "facts_hash": "715e1721d6409d8e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,8 +264,8 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 575,
-   ".sql": 412,
-   ".tsx": 343,
+   ".sql": 413,
+   ".tsx": 344,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -22964,6 +22964,50 @@
      "v_total"
     ]
    },
+   "reatribuir_registros": {
+    "args": "p_org uuid, p_de uuid, p_para uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_empresas integer := 0; v_negocios integer := 0; v_tarefas integer := 0; v_atividades integer := 0; begin if auth.uid() is null then raise exception 'sem sessao' using errcode = '42501'; end if; if not public.has_org_role(p_org, auth.uid(), 'admin') then raise exception 'somente admin da organizacao pode reatribuir registros' using errcode = '42501'; end if; if p_de = p_para then raise exception 'origem e destino sao o mesmo usuario' using errcode = '22023'; end if; if not exists ( select 1 from public.organization_members m where m.organization_id = p_org and m.user_id = p_para ) then raise exception 'o destino precisa ser membro da organizacao' using errcode = '22023'; end if; if …",
+    "raises": [
+     "sem sessao",
+     "somente admin da organizacao pode reatribuir registros",
+     "origem e destino sao o mesmo usuario",
+     "o destino precisa ser membro da organizacao",
+     "a origem nao e membro da organizacao"
+    ],
+    "tables": [
+     "companies",
+     "deal_activities",
+     "deal_tasks",
+     "deals",
+     "organization_members"
+    ]
+   },
+   "transferir_propriedade": {
+    "args": "p_org uuid, p_novo_dono uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_dono_atual uuid; begin if auth.uid() is null then raise exception 'sem sessao' using errcode = '42501'; end if; select o.owner_id into v_dono_atual from public.organizations o where o.id = p_org; if v_dono_atual is null then raise exception 'organizacao nao encontrada' using errcode = '22023'; end if; if v_dono_atual <> auth.uid() then raise exception 'somente o dono atual pode transferir a propriedade' using errcode = '42501'; end if; if p_novo_dono = v_dono_atual then raise exception 'o destino ja e o dono' using errcode = '22023'; end if; if not exists ( select 1 from public.organization_members m where m.organization_id = p_org and m.user_id = p_novo_dono ) then raise exception …",
+    "raises": [
+     "sem sessao",
+     "organizacao nao encontrada",
+     "somente o dono atual pode transferir a propriedade",
+     "o destino ja e o dono",
+     "o novo dono precisa ser membro da organizacao"
+    ],
+    "tables": [
+     "organization_members",
+     "organizations",
+     "v_dono_atual"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -27188,6 +27232,7 @@
    "supabase/migrations/20261207270000_cron_sync_espelho.sql",
    "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
    "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
+   "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -36740,6 +36785,54 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reatribuir_registros",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reatribuir_registros",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reatribuir_registros",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transferir_propriedade",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transferir_propriedade",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "transferir_propriedade",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
    }
   ],
   "raises": [
@@ -37802,6 +37895,56 @@
     "function": "sistema_saude_atual",
     "msg": "Acesso negado",
     "src": "supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "somente admin da organizacao pode reatribuir registros",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "origem e destino sao o mesmo usuario",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "o destino precisa ser membro da organizacao",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "a origem nao e membro da organizacao",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "transferir_propriedade",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "transferir_propriedade",
+    "msg": "organizacao nao encontrada",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "transferir_propriedade",
+    "msg": "somente o dono atual pode transferir a propriedade",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "transferir_propriedade",
+    "msg": "o destino ja e o dono",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "transferir_propriedade",
+    "msg": "o novo dono precisa ser membro da organizacao",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
    }
   ],
   "seed": [],
@@ -37905,7 +38048,9 @@
     "rpc_transitive": [
      "lixeira_excluir_definitivo",
      "lixeira_listar",
-     "lixeira_restaurar"
+     "lixeira_restaurar",
+     "reatribuir_registros",
+     "transferir_propriedade"
     ],
     "deps_count": 18
    },
@@ -37933,7 +38078,9 @@
      "lixeira_excluir_definitivo",
      "lixeira_listar",
      "lixeira_restaurar",
-     "sistema_saude_atual"
+     "reatribuir_registros",
+     "sistema_saude_atual",
+     "transferir_propriedade"
     ],
     "deps_count": 75
    },
@@ -38017,6 +38164,7 @@
      "purge_dead_letter",
      "read_audit_logs_safe",
      "read_client_error_summary",
+     "reatribuir_registros",
      "replay_dead_letter",
      "replay_dead_letter_batch",
      "reset_circuit_breaker",
@@ -38025,7 +38173,8 @@
      "sla_autotune_blocked_streaks",
      "sla_compliance_stats",
      "sla_recommendations",
-     "source_quality_report"
+     "source_quality_report",
+     "transferir_propriedade"
     ],
     "deps_count": 139
    },
@@ -38112,7 +38261,9 @@
      "lixeira_excluir_definitivo",
      "lixeira_listar",
      "lixeira_restaurar",
-     "submit_survey_response"
+     "reatribuir_registros",
+     "submit_survey_response",
+     "transferir_propriedade"
     ],
     "deps_count": 14
    },
@@ -40486,7 +40637,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 362,
+  "components_count": 363,
   "hooks": [
    {
     "name": "useContacts",
@@ -40962,6 +41113,14 @@
    },
    {
     "name": "useUpdateMemberRole",
+    "file": "src/hooks/useOrganizations.ts"
+   },
+   {
+    "name": "useReassignRecords",
+    "file": "src/hooks/useOrganizations.ts"
+   },
+   {
+    "name": "useTransferOwnership",
     "file": "src/hooks/useOrganizations.ts"
    },
    {
@@ -41611,8 +41770,8 @@
   },
   {
    "module": "src/components",
-   "files": 362,
-   "lines": 60145,
+   "files": 363,
+   "lines": 60382,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -41869,7 +42028,7 @@
   {
    "module": "src/hooks",
    "files": 138,
-   "lines": 16398,
+   "lines": 16450,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -42656,8 +42815,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 399,
-   "lines": 32860,
+   "files": 400,
+   "lines": 33007,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -46280,6 +46439,9 @@
    "read_client_error_summary": [
     "src/hooks/useErrosCliente.ts"
    ],
+   "reatribuir_registros": [
+    "src/hooks/useOrganizations.ts"
+   ],
    "record_campaign_event": [
     "supabase/functions/campaign-dispatch/index.ts",
     "supabase/functions/email-unsubscribe/index.ts",
@@ -46377,6 +46539,9 @@
    ],
    "touch_last_known_ip": [
     "src/hooks/useIpAllowlist.ts"
+   ],
+   "transferir_propriedade": [
+    "src/hooks/useOrganizations.ts"
    ],
    "verify_api_key": [
     "supabase/functions/public-api/index.ts"
@@ -46563,6 +46728,10 @@
    {
     "file": "src/components/lux/monitoring/AutomationStatusPanel.tsx",
     "count": 2
+   },
+   {
+    "file": "src/components/lux/organizations/TransferRecordsDialog.tsx",
+    "count": 1
    },
    {
     "file": "src/hooks/useChecklistPrimeirosPassos.ts",
@@ -48211,6 +48380,10 @@
    },
    {
     "file": "src/components/lux/OrganizationsView.tsx",
+    "msg": "Erro ao transferir"
+   },
+   {
+    "file": "src/components/lux/OrganizationsView.tsx",
     "msg": "Falha ao alterar papel"
    },
    {
@@ -48540,6 +48713,10 @@
    {
     "file": "src/components/lux/organizations/MembershipAuditDetailSheet.tsx",
     "msg": "Falha ao copiar"
+   },
+   {
+    "file": "src/components/lux/organizations/TransferRecordsDialog.tsx",
+    "msg": "Erro ao transferir"
    },
    {
     "file": "src/components/lux/security/OrgViolationAlertsPanel.tsx",
@@ -49940,6 +50117,10 @@
    {
     "file": "src/hooks/useOrganizations.ts",
     "text": "e não pode esperar a janela global de 2 min (src/App.tsx:51)."
+   },
+   {
+    "file": "src/hooks/useOrganizations.ts",
+    "text": "A7: troca o dono da organizacao (somente o dono atual)."
    },
    {
     "file": "src/hooks/usePermissions.ts",
@@ -84345,6 +84526,50 @@
      "v_total"
     ]
    },
+   "reatribuir_registros": {
+    "args": "p_org uuid, p_de uuid, p_para uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_empresas integer := 0; v_negocios integer := 0; v_tarefas integer := 0; v_atividades integer := 0; begin if auth.uid() is null then raise exception 'sem sessao' using errcode = '42501'; end if; if not public.has_org_role(p_org, auth.uid(), 'admin') then raise exception 'somente admin da organizacao pode reatribuir registros' using errcode = '42501'; end if; if p_de = p_para then raise exception 'origem e destino sao o mesmo usuario' using errcode = '22023'; end if; if not exists ( select 1 from public.organization_members m where m.organization_id = p_org and m.user_id = p_para ) then raise exception 'o destino precisa ser membro da organizacao' using errcode = '22023'; end if; if …",
+    "raises": [
+     "sem sessao",
+     "somente admin da organizacao pode reatribuir registros",
+     "origem e destino sao o mesmo usuario",
+     "o destino precisa ser membro da organizacao",
+     "a origem nao e membro da organizacao"
+    ],
+    "tables": [
+     "companies",
+     "deal_activities",
+     "deal_tasks",
+     "deals",
+     "organization_members"
+    ]
+   },
+   "transferir_propriedade": {
+    "args": "p_org uuid, p_novo_dono uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_dono_atual uuid; begin if auth.uid() is null then raise exception 'sem sessao' using errcode = '42501'; end if; select o.owner_id into v_dono_atual from public.organizations o where o.id = p_org; if v_dono_atual is null then raise exception 'organizacao nao encontrada' using errcode = '22023'; end if; if v_dono_atual <> auth.uid() then raise exception 'somente o dono atual pode transferir a propriedade' using errcode = '42501'; end if; if p_novo_dono = v_dono_atual then raise exception 'o destino ja e o dono' using errcode = '22023'; end if; if not exists ( select 1 from public.organization_members m where m.organization_id = p_org and m.user_id = p_novo_dono ) then raise exception …",
+    "raises": [
+     "sem sessao",
+     "organizacao nao encontrada",
+     "somente o dono atual pode transferir a propriedade",
+     "o destino ja e o dono",
+     "o novo dono precisa ser membro da organizacao"
+    ],
+    "tables": [
+     "organization_members",
+     "organizations",
+     "v_dono_atual"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -85529,6 +85754,56 @@
     "function": "sistema_saude_atual",
     "msg": "Acesso negado",
     "src": "supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "somente admin da organizacao pode reatribuir registros",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "origem e destino sao o mesmo usuario",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "o destino precisa ser membro da organizacao",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "a origem nao e membro da organizacao",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "transferir_propriedade",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "transferir_propriedade",
+    "msg": "organizacao nao encontrada",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "transferir_propriedade",
+    "msg": "somente o dono atual pode transferir a propriedade",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "transferir_propriedade",
+    "msg": "o destino ja e o dono",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "transferir_propriedade",
+    "msg": "o novo dono precisa ser membro da organizacao",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
    }
   ],
   "db_generated": [],
@@ -90186,6 +90461,7 @@
    "read_client_error_summary",
    "reap_stuck_campaign_messages",
    "reap_stuck_queue_tasks",
+   "reatribuir_registros",
    "recalcular_ciclo_de_vida_empresa",
    "recalcular_ciclo_de_vida_todas",
    "recontar_reunioes_campanha",
@@ -90227,6 +90503,7 @@
    "system_recovery_health",
    "touch_api_key",
    "touch_last_known_ip",
+   "transferir_propriedade",
    "trg_companies_ciclo_de_vida",
    "trg_companies_score_ciclo_de_vida",
    "trg_deal_ciclo_de_vida",
@@ -99688,6 +99965,54 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reatribuir_registros",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reatribuir_registros",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reatribuir_registros",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transferir_propriedade",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transferir_propriedade",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "transferir_propriedade",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
    }
   ],
   "guards": [
@@ -101603,6 +101928,13 @@
     "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/components/lux/monitoring/AutomationStatusPanel.tsx"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/components/lux/organizations/TransferRecordsDialog.tsx"
     ]
    },
    {
@@ -105677,13 +106009,14 @@
   },
   "src/components/lux/OrganizationsView.tsx": {
    "path": "src/components/lux/OrganizationsView.tsx",
-   "lines": 545,
+   "lines": 605,
    "exports": [
     "const OrganizationsView"
    ],
    "errors": [
     "Erro ao criar",
     "Erro ao reenviar",
+    "Erro ao transferir",
     "Falha ao alterar papel",
     "Falha ao revogar",
     "Nada para exportar",
@@ -110805,7 +111138,7 @@
   },
   "src/components/lux/organizations/MemberRow.tsx": {
    "path": "src/components/lux/organizations/MemberRow.tsx",
-   "lines": 118,
+   "lines": 151,
    "exports": [
     "interface OrgMember",
     "const MemberRow"
@@ -110835,6 +111168,17 @@
      "name": "PAGE_SIZE",
      "value": "50"
     }
+   ]
+  },
+  "src/components/lux/organizations/TransferRecordsDialog.tsx": {
+   "path": "src/components/lux/organizations/TransferRecordsDialog.tsx",
+   "lines": 144,
+   "exports": [
+    "const TransferRecordsDialog"
+   ],
+   "dyn_from": 1,
+   "errors": [
+    "Erro ao transferir"
    ]
   },
   "src/components/lux/organizations/WorkspaceSelector.tsx": {
@@ -114577,7 +114921,7 @@
   },
   "src/hooks/useOrganizations.ts": {
    "path": "src/hooks/useOrganizations.ts",
-   "lines": 210,
+   "lines": 262,
    "exports": [
     "type AppRole",
     "interface OrgMembership",
@@ -114590,6 +114934,9 @@
     "function useCreateInvite",
     "function useRevokeInvite",
     "function useUpdateMemberRole",
+    "interface ResultadoReatribuicao",
+    "function useReassignRecords",
+    "function useTransferOwnership",
     "function useRemoveMember"
    ],
    "tables": [
@@ -114665,12 +115012,17 @@
      "slug"
     ]
    },
+   "rpc": [
+    "reatribuir_registros",
+    "transferir_propriedade"
+   ],
    "errors": [
     "Não autenticado",
     "Org ou usuário ausente"
    ],
    "rule_comments": [
-    "e não pode esperar a janela global de 2 min (src/App.tsx:51)."
+    "e não pode esperar a janela global de 2 min (src/App.tsx:51).",
+    "A7: troca o dono da organizacao (somente o dono atual)."
    ],
    "hooks": [
     "useMyOrganizations",
@@ -114680,6 +115032,8 @@
     "useCreateInvite",
     "useRevokeInvite",
     "useUpdateMemberRole",
+    "useReassignRecords",
+    "useTransferOwnership",
     "useRemoveMember"
    ]
   },
@@ -133514,6 +133868,10 @@
    "lines": 94,
    "uses_service_role": true
   },
+  "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql": {
+   "path": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
+   "lines": 147
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -133524,10 +133882,24 @@
   }
  },
  "git": {
-  "sha": "91579bee41cf8f25427096c3905484f92c8e29bc",
+  "sha": "1644c3115fe979b5bfd8a82ca51a8af083ada5f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "1644c31",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(organizacoes): transferir propriedade e reatribuir registros de membro (#510)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/OrganizationsView.tsx",
+     "src/components/lux/organizations/MemberRow.tsx",
+     "src/components/lux/organizations/TransferRecordsDialog.tsx",
+     "src/hooks/useOrganizations.ts",
+     "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+    ]
+   },
    {
     "sha": "91579be",
     "date": "2026-12-11",
@@ -133855,32 +134227,23 @@
     "files": [
      "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "2f78b96",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(workflows): busca cai na Places API quando o scraper externo esta fora do ar (#486)",
-    "files": [
-     "supabase/functions/workflow-engine/execucao.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    13
+    14
    ],
    [
     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     5
    ],
    [
-    "supabase/functions/workflow-engine/execucao.ts",
-    5
+    "src/components/automation/WorkflowEditor.tsx",
+    4
    ],
    [
-    "src/components/automation/WorkflowEditor.tsx",
+    "supabase/functions/workflow-engine/execucao.ts",
     4
    ],
    [
@@ -133916,6 +134279,26 @@
     2
    ],
    [
+    "src/components/lux/OrganizationsView.tsx",
+    1
+   ],
+   [
+    "src/components/lux/organizations/MemberRow.tsx",
+    1
+   ],
+   [
+    "src/components/lux/organizations/TransferRecordsDialog.tsx",
+    1
+   ],
+   [
+    "src/hooks/useOrganizations.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
     1
    ],
@@ -133925,26 +134308,6 @@
    ],
    [
     "src/components/lux/campaigns/CampaignFormFields.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/campaign-start.test.ts",
-    1
-   ],
-   [
-    "src/lib/campaign-start.ts",
-    1
-   ],
-   [
-    "src/components/lux/KeyboardShortcutsDialog.tsx",
-    1
-   ],
-   [
-    "src/components/lux/layout/Sidebar.tsx",
-    1
-   ],
-   [
-    "src/components/lux/layout/nav-items.ts",
     1
    ]
   ]

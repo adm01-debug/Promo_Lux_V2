@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 673,
- "arestas": 2312,
+ "nos": 674,
+ "arestas": 2320,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 152
+   "importado_por": 153
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 132
+   "importado_por": 133
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 57
+   "importado_por": 58
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 53
+   "importado_por": 54
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
@@ -54,11 +54,11 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 42
+   "importado_por": 43
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 36
+   "importado_por": 37
   },
   {
    "arquivo": "supabase/functions/_shared/cron-auth.ts",
@@ -81,11 +81,11 @@
    "importado_por": 26
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 25
+   "arquivo": "src/hooks/useOrganizations.ts",
+   "importado_por": 26
   },
   {
-   "arquivo": "src/hooks/useOrganizations.ts",
+   "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 25
   },
   {
