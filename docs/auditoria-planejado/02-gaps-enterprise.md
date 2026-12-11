@@ -120,7 +120,7 @@
 | H10 | Audit log exportável: "Immutable, retention 5 anos, export SIEM" | GAPS:185 | PARCIAL | Export, contagem e facetas: `export_audit_logs`/`count_audit_logs`/`audit_log_facets` (front RPCs). Retenção de 5 anos: `prune_audit_logs(1827)` (`20261125150000_auditoria_retencao_5_anos.sql:28`). Imutabilidade: nenhum trigger ou `REVOKE UPDATE/DELETE` encontrado (`rg` → 0) | Tornar `audit_logs` append-only e criar export/stream para SIEM |
 | H12 | BYOK (KMS do cliente) | GAPS:187 | AUSENTE | Nada no repo | Tudo |
 | H14 | Pen test report anual | GAPS:189 | AUSENTE | Nada no repo | Contratar e publicar o pentest |
-| H15 | Vulnerability disclosure / bug bounty | GAPS:190 | AUSENTE | Não há `SECURITY.md` nem `security.txt` (`find . -name security.txt` → 0) | `SECURITY.md` + `/.well-known/security.txt` |
+| H15 | Vulnerability disclosure / bug bounty | GAPS:190 | IMPLEMENTADO (PR #512) | `SECURITY.md` (contato `ti@promobrindes.com.br`, escopo, prazos, salvo-conduto) e `public/.well-known/security.txt` (RFC 9116, `Expires` 2027-12-11). Conferido no build: `dist/.well-known/security.txt` existe, logo a rota responde no deploy. O Security Advisory do GitHub passa a ter politica para ler. Sem programa de recompensa: o documento diz isso explicitamente | Nada: recompensa financeira e decisao de negocio |
 | H16 | (posicionamento LGPD §6) Consentimento/base legal por lead | GAPS:411 | AUSENTE | Não há tabelas `consents`/`consent_records` (0 `CREATE TABLE`); sem opt-out no e-mail (C10) | Registro de base legal/consentimento por titular e link de descadastro |
 
 ### GAPS-ENTERPRISE.md (§2.9 IA & ML)
