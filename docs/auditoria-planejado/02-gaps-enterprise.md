@@ -88,7 +88,7 @@
 |---|---|---|---|---|---|
 | F1 | Dashboards customizáveis: "Drag widgets, salvar layouts por usuário/org" (matriz #33 ✅) | GAPS:141, GAPS:271 | PARCIAL | `DashboardView.tsx:71-102` permite só **reordenar** widgets fixos por drag, persistidos em `dashboard_layouts` (`useDashboardLayout.ts`) | Adicionar, remover e redimensionar widgets; layout padrão por org |
 | F3 | Funil customizável (stages configuráveis) | GAPS:143 | AUSENTE | O funil está hardcoded (Prospects→Enviados→Abertos→Respondidos→Reuniões) em `analytics/useAnalyticsData.ts:226-232` | Funil a partir de `deal_stages` ou configurável |
-| F4 | Cohort analysis | GAPS:144 | AUSENTE | `rg -il "cohort\|coorte" src/components/lux/analytics` → 0 | Tudo |
+| F4 | Cohort analysis | GAPS:144 | **IMPLEMENTADO** (PR #511) | `src/lib/cohort.ts` (`mesDaCoorte`, `mesesDeDiferenca`, `montarCoortes`, `percentualDaCelula`) + `useCohort.ts` (empresas da org ativa × negocios criados) + `CohortCard.tsx` no topo da aba Conversao: tabela entrada × M0..M5 com percentual de empresas que abriram negocio. 5 testes em `src/lib/__tests__/cohort.test.ts` | **Limitacao:** evento = negocio criado (`deals.company_id`), nao "ganho"; deals antigos sem `company_id` nao entram. Cohort so quebra por mes, nao por canal/fonte |
 | F5 | Attribution (multi-touch) | GAPS:145 | AUSENTE | `rg -il "attribution\|atribui" src/components/lux/analytics` → 0 | Tudo |
 | F8 | Export: "+ Excel multi-aba, API de relatórios, embedded BI" | GAPS:148 | PARCIAL | PDF (`src/lib/exportAnalyticsPDF.ts`, `jspdf` em `package.json:115`) e CSV (`src/lib/exportCSV.ts`). Sem `xlsx`/`exceljs` | Excel multi-aba, endpoint de relatórios em `public-api`, BI embutido |
 
