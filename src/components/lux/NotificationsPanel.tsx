@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect, useCallback } from "react";
 import { useDemo } from "@/contexts/demo-context";
 import { DEMO_NOTIFICATIONS } from "@/lib/demoData";
-import { Bell, Radar, Zap, Building2, CheckCircle2, X, Trash2, Clock } from "lucide-react";
+import { Bell, Radar, Zap, Building2, CheckCircle2, X, Trash2, Clock, AlarmClock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sheet,
@@ -25,7 +25,7 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { Tables } from "@/integrations/supabase/types";
 
-type NotificationType = "signal" | "scrape" | "enrichment" | "system";
+type NotificationType = "signal" | "scrape" | "enrichment" | "system" | "task_due";
 type Notification = Tables<"notifications">;
 
 const iconMap: Record<string, React.ReactNode> = {
@@ -33,6 +33,7 @@ const iconMap: Record<string, React.ReactNode> = {
   scrape: <Zap className="h-4 w-4 text-success" />,
   enrichment: <Building2 className="h-4 w-4 text-accent-foreground" />,
   system: <CheckCircle2 className="h-4 w-4 text-muted-foreground" />,
+  task_due: <AlarmClock className="h-4 w-4 text-amber-500" />,
 };
 
 const typeLabels: Record<string, string> = {
@@ -40,6 +41,7 @@ const typeLabels: Record<string, string> = {
   scrape: "Raspagem",
   enrichment: "Enriquecimento",
   system: "Sistema",
+  task_due: "Tarefa",
 };
 
 function timeAgo(dateStr: string) {
@@ -222,6 +224,7 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
             <TabsList className="w-full bg-secondary/30 h-8">
               <TabsTrigger value="all" className="text-[11px] h-6 flex-1">Todas</TabsTrigger>
               <TabsTrigger value="signal" className="text-[11px] h-6 flex-1">Sinais</TabsTrigger>
+              <TabsTrigger value="task_due" className="text-[11px] h-6 flex-1">Tarefas</TabsTrigger>
               <TabsTrigger value="scrape" className="text-[11px] h-6 flex-1">Raspagem</TabsTrigger>
               <TabsTrigger value="system" className="text-[11px] h-6 flex-1">Sistema</TabsTrigger>
             </TabsList>

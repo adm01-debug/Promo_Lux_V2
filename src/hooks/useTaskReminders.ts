@@ -26,17 +26,21 @@ export function useTaskReminders() {
       const nowIso = new Date().toISOString();
       const { data, error } = await db
         .from("deal_tasks")
-        .select("id,title,remind_at,reminded,completed")
+        .select("id,title,remind_at,reminded,completed,snoozed_until")
         .eq("user_id", user.id)
         .eq("completed", false)
         .eq("reminded", false)
         .lte("remind_at", nowIso)
-        .not("remind_at", "is", null);
+        .not("remind_at", "is", null)
+        .or(`snoozed_until.is.null,snoozed_until.lte.${nowIso}`);
 
       if (cancelled || error || !data) return;
 
       for (const t of data) {
         if (cancelled) return;
+        // Tarefa adiada nao toca: o snooze existe para silenciar o lembrete ate
+        // a hora escolhida pelo usuario.
+        if (t.snoozed_until && new Date(t.snoozed_until) > new Date()) continue;
         if (fired.current.has(t.id)) continue;
         fired.current.add(t.id);
         toast.info("⏰ Lembrete de tarefa", {

@@ -5,6 +5,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
+import { proximoVencimento, type TaskRecurrence } from "@/lib/task-recurrence";
 
 export interface DealStage {
   id: string;
@@ -293,6 +294,9 @@ export interface DealTask {
   completed_at: string | null;
   priority: "low" | "medium" | "high";
   created_at: string;
+  assigned_to: string | null;
+  recurrence: TaskRecurrence;
+  snoozed_until: string | null;
 }
 
 export function useDealTasks(dealId?: string | null) {
@@ -321,6 +325,8 @@ export function useDealTasks(dealId?: string | null) {
         due_at: input.due_at ?? null,
         remind_at: input.remind_at ?? null,
         priority: input.priority ?? "medium",
+        assigned_to: input.assigned_to ?? null,
+        recurrence: input.recurrence ?? "none",
       });
       if (error) throw error;
     },
@@ -332,12 +338,35 @@ export function useDealTasks(dealId?: string | null) {
   });
 
   const toggleTask = useMutation({
-    mutationFn: async ({ id, completed }: { id: string; completed: boolean }) => {
+    mutationFn: async ({ id, completed, task }: { id: string; completed: boolean; task?: DealTask }) => {
+      // Concluir uma tarefa recorrente precisa gerar a proxima ocorrencia; sem isso
+      // "semanalmente" virava uma tarefa unica e o acompanhamento parava na 1a semana.
+      const recorrencia = task?.recurrence ?? "none";
+      const proximo = completed && task?.due_at
+        ? proximoVencimento(new Date(task.due_at), recorrencia)
+        : null;
+
       const { error } = await db
         .from("deal_tasks")
         .update({ completed, completed_at: completed ? new Date().toISOString() : null })
         .eq("id", id);
       if (error) throw error;
+
+      if (proximo && task) {
+        const { error: insErr } = await db.from("deal_tasks").insert({
+          deal_id: task.deal_id,
+          title: task.title,
+          description: task.description,
+          priority: task.priority,
+          assigned_to: task.assigned_to,
+          recurrence: task.recurrence,
+          due_at: proximo.toISOString(),
+          remind_at: task.remind_at
+            ? new Date(new Date(task.remind_at).getTime() + (proximo.getTime() - new Date(task.due_at!).getTime())).toISOString()
+            : null,
+        });
+        if (insErr) throw insErr;
+      }
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["deal_tasks"] }),
     onError: (e: Error) =>
@@ -356,5 +385,17 @@ export function useDealTasks(dealId?: string | null) {
     onError: (e: Error) => toast.error("Não foi possível remover a tarefa", { description: e.message }),
   });
 
-  return { ...query, createTask, toggleTask, deleteTask };
+  const snoozeTask = useMutation({
+    mutationFn: async ({ id, until }: { id: string; until: string | null }) => {
+      const { error } = await db.from("deal_tasks").update({ snoozed_until: until }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: (_d, v) => {
+      qc.invalidateQueries({ queryKey: ["deal_tasks"] });
+      if (v.until) toast.success("Lembrete adiado");
+    },
+    onError: (e: Error) => toast.error("Não foi possível adiar o lembrete", { description: e.message }),
+  });
+
+  return { ...query, createTask, toggleTask, deleteTask, snoozeTask };
 }

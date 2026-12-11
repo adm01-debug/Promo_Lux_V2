@@ -1,22 +1,48 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Trash2, Plus, Bell, Calendar as CalIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Trash2, Plus, Bell, Calendar as CalIcon, Repeat, User, AlarmClock } from "lucide-react";
 import { format, isPast, isToday } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useDealTasks } from "@/hooks/useDeals";
+import { useOrgMembers } from "@/hooks/useOrganizations";
+import { useActiveOrganization } from "@/contexts/active-org-context";
+import { useAuth } from "@/contexts/auth-context";
 import { useConfirm } from "@/hooks/confirm-context";
 import { cn } from "@/lib/utils";
+import { TASK_RECURRENCE_LABEL, type TaskRecurrence } from "@/lib/task-recurrence";
 
 interface Props { dealId?: string | null; }
 
+const DIAS_SONECA = [1, 3, 7];
+
 export function DealTasksPanel({ dealId }: Props) {
-  const { data: tasks = [], createTask, toggleTask, deleteTask } = useDealTasks(dealId);
+  const { data: tasks = [], createTask, toggleTask, deleteTask, snoozeTask } = useDealTasks(dealId);
+  const { activeOrgId } = useActiveOrganization();
+  const { data: members = [] } = useOrgMembers(activeOrgId);
+  const { user } = useAuth();
   const confirm = useConfirm();
   const [title, setTitle] = useState("");
   const [dueAt, setDueAt] = useState("");
   const [remindAt, setRemindAt] = useState("");
+  const [assignedTo, setAssignedTo] = useState<string>("");
+  const [recurrence, setRecurrence] = useState<TaskRecurrence>("none");
+
+  // Nome legivel do responsavel: perfil quando a RLS permite, senao o id curto.
+  const nomeResponsavel = useMemo(() => {
+    const byId = new Map(members.map((m) => [m.user_id, m.profile?.full_name ?? null]));
+    return (id: string | null) => {
+      if (!id) return null;
+      if (id === user?.id) return "Eu";
+      return byId.get(id) ?? "Membro " + id.slice(0, 6);
+    };
+  }, [members, user?.id]);
 
   const submit = async () => {
     if (!title.trim()) return;
@@ -25,8 +51,10 @@ export function DealTasksPanel({ dealId }: Props) {
       due_at: dueAt ? new Date(dueAt).toISOString() : null,
       remind_at: remindAt ? new Date(remindAt).toISOString() : null,
       deal_id: dealId ?? null,
+      assigned_to: assignedTo || null,
+      recurrence,
     });
-    setTitle(""); setDueAt(""); setRemindAt("");
+    setTitle(""); setDueAt(""); setRemindAt(""); setAssignedTo(""); setRecurrence("none");
   };
 
   return (
@@ -47,6 +75,35 @@ export function DealTasksPanel({ dealId }: Props) {
             </label>
             <Input type="datetime-local" value={remindAt} onChange={(e) => setRemindAt(e.target.value)} />
           </div>
+          <div>
+            <label className="text-[10px] text-muted-foreground flex items-center gap-1">
+              <User className="h-3 w-3" /> Responsável
+            </label>
+            <Select value={assignedTo || "__eu"} onValueChange={(v) => setAssignedTo(v === "__eu" ? "" : v)}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="__eu">Eu</SelectItem>
+                {members.filter((m) => m.user_id !== user?.id).map((m) => (
+                  <SelectItem key={m.user_id} value={m.user_id}>
+                    {m.profile?.full_name ?? "Membro " + m.user_id.slice(0, 6)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <label className="text-[10px] text-muted-foreground flex items-center gap-1">
+              <Repeat className="h-3 w-3" /> Repetição
+            </label>
+            <Select value={recurrence} onValueChange={(v) => setRecurrence(v as TaskRecurrence)}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {(Object.keys(TASK_RECURRENCE_LABEL) as TaskRecurrence[]).map((r) => (
+                  <SelectItem key={r} value={r}>{TASK_RECURRENCE_LABEL[r]}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
         <Button size="sm" onClick={submit} disabled={!title.trim() || createTask.isPending} className="w-full">
           <Plus className="h-3.5 w-3.5 mr-1" /> Adicionar tarefa
@@ -56,6 +113,8 @@ export function DealTasksPanel({ dealId }: Props) {
       <div className="space-y-1.5">
         {tasks.map((t) => {
           const overdue = !t.completed && t.due_at && isPast(new Date(t.due_at)) && !isToday(new Date(t.due_at));
+          const adiadoAte = t.snoozed_until && new Date(t.snoozed_until) > new Date() ? t.snoozed_until : null;
+          const responsavel = nomeResponsavel(t.assigned_to);
           return (
             <div key={t.id}
               className={cn(
@@ -63,10 +122,10 @@ export function DealTasksPanel({ dealId }: Props) {
                 t.completed ? "opacity-50 border-border/20" : "border-border/40",
                 overdue && "border-destructive/40 bg-destructive/5"
               )}>
-              <Checkbox checked={t.completed} onCheckedChange={(c) => toggleTask.mutate({ id: t.id, completed: !!c })} className="mt-0.5" />
+              <Checkbox checked={t.completed} onCheckedChange={(c) => toggleTask.mutate({ id: t.id, completed: !!c, task: t })} className="mt-0.5" />
               <div className="flex-1 min-w-0">
                 <p className={cn("text-sm", t.completed && "line-through text-muted-foreground")}>{t.title}</p>
-                <div className="flex flex-wrap gap-2 mt-1 text-[10px] text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-2 mt-1 text-[10px] text-muted-foreground">
                   {t.due_at && (
                     <span className={cn("flex items-center gap-1", overdue && "text-destructive")}>
                       <CalIcon className="h-2.5 w-2.5" />
@@ -79,8 +138,47 @@ export function DealTasksPanel({ dealId }: Props) {
                       {format(new Date(t.remind_at), "dd MMM HH:mm", { locale: ptBR })}
                     </span>
                   )}
+                  {responsavel && (
+                    <Badge variant="secondary" className="text-[9px] px-1.5 py-0 h-4">{responsavel}</Badge>
+                  )}
+                  {t.recurrence !== "none" && (
+                    <span className="flex items-center gap-1">
+                      <Repeat className="h-2.5 w-2.5" />
+                      {TASK_RECURRENCE_LABEL[t.recurrence]}
+                    </span>
+                  )}
+                  {adiadoAte && (
+                    <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400">
+                      <AlarmClock className="h-2.5 w-2.5" />
+                      adiado até {format(new Date(adiadoAte), "dd MMM HH:mm", { locale: ptBR })}
+                    </span>
+                  )}
                 </div>
               </div>
+              {!t.completed && (t.remind_at || adiadoAte) && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button size="icon" variant="ghost" aria-label={`Adiar lembrete: ${t.title}`} className="h-6 w-6">
+                      <AlarmClock className="h-3 w-3" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    {DIAS_SONECA.map((dias) => (
+                      <DropdownMenuItem key={dias} onSelect={() => snoozeTask.mutate({
+                        id: t.id,
+                        until: new Date(Date.now() + dias * 24 * 60 * 60 * 1000).toISOString(),
+                      })}>
+                        Adiar {dias} dia{dias > 1 ? "s" : ""}
+                      </DropdownMenuItem>
+                    ))}
+                    {adiadoAte && (
+                      <DropdownMenuItem onSelect={() => snoozeTask.mutate({ id: t.id, until: null })}>
+                        Reativar lembrete
+                      </DropdownMenuItem>
+                    )}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
               <Button
                 size="icon" variant="ghost"
                 aria-label={`Excluir tarefa: ${t.title}`}
