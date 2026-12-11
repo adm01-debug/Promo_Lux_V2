@@ -324,7 +324,7 @@
    "nome": "campaign-dispatch",
    "entrada": "supabase/functions/campaign-dispatch/index.ts",
    "arquivos": 1,
-   "linhas": 966,
+   "linhas": 981,
    "verify_jwt": false,
    "metodos": [
     "GET",

@@ -2342,11 +2342,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/tracking-links.test.ts",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 115,
    "testa": [
     "supabase/functions/_shared/tracking-links.ts"
    ],
-   "casos": 5
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/tracking-signature.test.ts",

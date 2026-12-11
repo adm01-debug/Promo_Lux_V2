@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9a84fda2e` · branch `main` · 2026-12-11 04:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed73b3130f` · branch `main` · 2026-12-11 04:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2752,7 +2752,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2308 testes em 259 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2312 testes em 259 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2830,6 +2830,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/oracleV2Helpers.test.ts` | 10 | computeBitrixReadiness · marca pronto quando company_id e user_id numérico estão preenchidos · bloqueia quando company_id vazio · bloqueia quando user_id vazio … |
 | `src/hooks/__tests__/usePersistedFilters.test.ts` | 10 | usePersistedFilters · returns default state on first render · persists state updates to localStorage · restores state from localStorage … |
 | `supabase/functions/_shared/__tests__/scim-core.test.ts` | 10 | normalizeScimPath strips gateway prefix · normalizeScimPath strips bare /scim mount · normalizeScimPath keeps /v2 paths and normalizes leading slash · parseUserNameFilter extracts quoted value … |
+| `supabase/functions/_shared/__tests__/tracking-links.test.ts` | 10 | tracking-links · abre pixel com parâmetros assinados que o track-open aceita · gera link de click assinado para a URL destino · aplica pixel e reescreve links no corpo, preservando o texto original … |
 | `supabase/functions/email-oauth-callback/__tests__/nonce.test.ts` | 10 | email-oauth-connect: o nonce e guardado · grava o nonce com dono, provedor e escopo · nao inicia o fluxo quando o nonce nao pode ser guardado · o modo dry_run devolve antes de gastar nonce … |
 | `supabase/functions/hubspot-sync/__tests__/negocios-sem-duplicar.test.ts` | 10 | sincronizacao de negocios · usa o id guardado em hubspot_id para atualizar em vez de criar · procura por dealname antes de criar quando ainda nao tem id · salva o id devolvido pelo HubSpot no negocio local … |
 | `supabase/functions/public-api/__tests__/idempotencia.test.ts` | 10 | public-api: Idempotency-Key nas gravacoes · aceita o cabecalho no CORS (senao o navegador nem manda) · so olha o cabecalho em rota de gravacao · reserva a chave ANTES de gravar no recurso … |
@@ -2923,7 +2924,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/guard-centralizado-aplicado.test.ts` | 6 | guard centralizado do banco · revoga exatamente as 28 funcoes de manutencao · toda revogacao tira tambem PUBLIC, anon e authenticated · as quatro RPCs da UI so sao revogadas quando ainda nao foram liberadas … |
 | `supabase/functions/_shared/__tests__/hiker-normalize-extra.test.ts` | 6 | hashtags/mentions: unicode preservado, case lowercased, dedup · hashtags: extraídos do caption combinam com o campo  · hashtag(): tag do contexto entra como primeira hashtag sem duplicar · reply threads: parentCommentId resolvido em N níveis … |
 | `supabase/functions/_shared/__tests__/template-campanha.test.ts` | 6 | personalizarModelo · troca todas as variaveis oferecidas pela tela de modelos · mantem {{nome}} como primeiro nome e aceita espacos e maiusculas · variavel sem dado vira vazio, nunca o texto cru … |
-| `supabase/functions/_shared/__tests__/tracking-links.test.ts` | 6 | tracking-links · abre pixel com parâmetros assinados que o track-open aceita · gera link de click assinado para a URL destino · aplica pixel e reescreve links no corpo, preservando o texto original … |
 | `supabase/functions/_shared/tests/retry-classification.test.ts` | 6 | rede ou timeout sem status continua sendo tentado · erro do servidor do destino (5xx) continua sendo tentado · 4xx de requisicao errada nao e tentado de novo · 408, 425 e 429 sao transitorios … |
 | `supabase/functions/public-api/publicApiSpec.test.ts` | 6 | spec lista um caminho de busca e um por id para cada recurso de escrita · stakeholders e somente leitura na spec · rotas de identidade e polling existem · toda operacao declara resposta de credencial recusada e de quota … |
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9a84fda2e99316dd73e4ea9be3ca809be8e98dc",
+  "commit": "ed73b3130ff082f102f44438ab02f0500776ec5e",
   "branch": "main",
-  "data_commit": "2026-12-11T01:26:20-03:00",
+  "data_commit": "2026-12-11T01:34:19-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ed73b31",
+    "data": "2026-12-11",
+    "assunto": "feat(tracking): utm nos links rastreados das campanhas (#502)"
+   },
    {
     "sha": "a9a84fd",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "fc5b807",
     "data": "2026-12-09",
     "assunto": "fix(health): alerta quando o segredo de descadastro falta (#485)"
-   },
-   {
-    "sha": "555a291",
-    "data": "2026-12-09",
-    "assunto": "docs: item 22 fecha com deploy confirmado e 2 runs criados (#484)"
    }
   ],
-  "arquivos_mudados_7d": 433,
+  "arquivos_mudados_7d": 435,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 160
+    "mudancas": 162
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -188,11 +188,11 @@
     "mudancas": 16
    },
    {
-    "pasta": "supabase/config.toml",
-    "mudancas": 16
+    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 15
    },
    {
-    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "pasta": "supabase/config.toml",
     "mudancas": 15
    }
   ],
@@ -218,11 +218,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 16
+    "arquivo": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 15
    },
    {
-    "arquivo": "docs/GAPS-ENTERPRISE.md",
+    "arquivo": "supabase/config.toml",
     "mudancas": 15
    },
    {
@@ -246,7 +246,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 12
    },
    {
@@ -255,10 +263,6 @@
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 11
    },
    {
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 11
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1567,
   "arquivos_codigo": 943,
-  "linhas_codigo": 158504,
+  "linhas_codigo": 158603,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 228,
-   "linhas": 40438
+   "linhas": 40537
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -650,7 +650,7 @@
   },
   {
    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-   "linhas": 966
+   "linhas": 981
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

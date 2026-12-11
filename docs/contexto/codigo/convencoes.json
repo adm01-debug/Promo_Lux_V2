@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(tracking): utm nos links rastreados das campanhas (#502)",
    "feat(dashboard): mostrar e ocultar widgets com layout por usuario (#507)",
    "feat(empresas): funil e historico do ciclo de vida do lead (#504)",
    "feat(automacao): modelos prontos de workflow e aviso de passos nao executados (#506)",
-   "feat(negocios): fila de proximas melhores acoes dentro do pipeline (#514)",
-   "feat(seguranca): politica de divulgacao de vulnerabilidades e security.txt (#512)"
+   "feat(negocios): fila de proximas melhores acoes dentro do pipeline (#514)"
   ]
  },
  "pr_template": null,

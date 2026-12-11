@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9a84fda2e99316dd73e4ea9be3ca809be8e98dc` (2026-12-11T01:26:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ed73b3130ff082f102f44438ab02f0500776ec5e` (2026-12-11T01:34:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1567 |
 | arquivos_codigo | 943 |
-| linhas_codigo | 158504 |
+| linhas_codigo | 158603 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -281,8 +281,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9813 nós · 21370 arestas · 901 comunidades · grafo do commit `a9a84fda`
-- comunidades maiores: lucide-react (274), Monitoring.tsx (230), @tanstack/react-query (109), react (107), cn (105), req (100), ref_node_fs (91), useActiveOrganization (84), gerar.mjs (79), useAuth (76), LushaIntelligenceView.tsx (72), useDemo (68)
+- 9815 nós · 21375 arestas · 896 comunidades · grafo do commit `ed73b313`
+- comunidades maiores: cn (258), react (162), badge.tsx (142), lucide-react (131), ref_node_fs (104), @tanstack/react-query (100), CompaniesView.tsx (97), DealsView.tsx (89), vitest (88), public-api/index.ts (83), corsPara (83), campaign-dispatch/index.ts (81)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -292,16 +292,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (19)
 - package-lock.json (18)
 - scripts/automation.config.json (16)
-- supabase/config.toml (16)
 - docs/GAPS-ENTERPRISE.md (15)
+- supabase/config.toml (15)
 - src/integrations/supabase/withOrg.ts (13)
 - src/pages/Monitoring.tsx (13)
 - supabase/functions/gmaps-proxy/index.ts (13)
 - supabase/functions/public-api/index.ts (13)
 - .github/workflows/ci.yml (12)
+- docs/auditoria-planejado/02-gaps-enterprise.md (12)
 - src/components/lux/CompaniesView.tsx (12)
-- supabase/functions/workflow-engine/index.ts (12)
-- .github/workflows/db-migrations.yml (11)
+- supabase/functions/campaign-dispatch/index.ts (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-11 `ed73b31` feat(tracking): utm nos links rastreados das campanhas (#502)
 - 2026-12-11 `a9a84fd` feat(dashboard): mostrar e ocultar widgets com layout por usuario (#507)
 - 2026-12-11 `6b1c606` feat(empresas): funil e historico do ciclo de vida do lead (#504)
 - 2026-12-11 `5e2d1c8` feat(automacao): modelos prontos de workflow e aviso de passos nao executados (#506)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `6075ce9` feat(automacao): local da busca vira campo e entra nas palavras-chave (#498)
 - 2026-12-10 `4b2c346` test(automacao): cobre os campos de configuracao do passo de filtro (#496)
 - 2026-12-10 `a01e9c4` fix(automacao): keywords do scrape aceitam o texto que o editor salva (#497)
-- 2026-12-10 `7aa7c47` fix(automacao): passo de filtro ganha campos de configuração no editor (#495)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
