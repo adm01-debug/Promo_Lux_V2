@@ -815,6 +815,11 @@ export type Database = {
           last_step_error: string | null
           next_action_at: string
           open_count: number
+          personalized_at: string | null
+          personalized_body: string | null
+          personalized_by: string | null
+          personalized_step: number | null
+          personalized_subject: string | null
           organization_id: string
           replied_at: string | null
           sent_at: string | null
@@ -843,6 +848,11 @@ export type Database = {
           last_step_error?: string | null
           next_action_at?: string
           open_count?: number
+          personalized_at?: string | null
+          personalized_body?: string | null
+          personalized_by?: string | null
+          personalized_step?: number | null
+          personalized_subject?: string | null
           organization_id?: string
           replied_at?: string | null
           sent_at?: string | null
@@ -871,6 +881,11 @@ export type Database = {
           last_step_error?: string | null
           next_action_at?: string
           open_count?: number
+          personalized_at?: string | null
+          personalized_body?: string | null
+          personalized_by?: string | null
+          personalized_step?: number | null
+          personalized_subject?: string | null
           organization_id?: string
           replied_at?: string | null
           sent_at?: string | null
@@ -1585,6 +1600,51 @@ export type Database = {
           },
           {
             foreignKeyName: "company_score_history_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      company_lifecycle_history: {
+        Row: {
+          company_id: string
+          created_at: string
+          from_stage: string | null
+          id: string
+          organization_id: string
+          reason: string | null
+          to_stage: string
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          from_stage?: string | null
+          id?: string
+          organization_id: string
+          reason?: string | null
+          to_stage: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          from_stage?: string | null
+          id?: string
+          organization_id?: string
+          reason?: string | null
+          to_stage?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_lifecycle_history_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "company_lifecycle_history_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"

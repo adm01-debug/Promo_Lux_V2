@@ -29,6 +29,7 @@ import {
 import { cn } from "@/lib/utils";
 import { EmailTemplatePicker } from "@/components/lux/campaigns/EmailTemplatePicker";
 import { configDoPassoDeEmail } from "@/components/automation/email-step-template";
+import { WORKFLOW_TEMPLATES, passosDoModelo } from "@/components/automation/workflow-templates";
 
 export type StepType =
   | "email"
@@ -419,8 +420,43 @@ export function WorkflowEditor({
     });
   }, []);
 
+  const temPassoNaoExecutado = steps.some((s) => !STEP_META[s.type]?.phase);
+
   return (
     <div className={cn("space-y-3", className)}>
+      {!readOnly && steps.length === 0 && (
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] uppercase tracking-widest text-muted-foreground shrink-0">
+            Modelo
+          </span>
+          <Select
+            onValueChange={(id) => {
+              const t = WORKFLOW_TEMPLATES.find((x) => x.id === id);
+              if (t) setSteps(passosDoModelo(t));
+            }}
+          >
+            <SelectTrigger className="h-7 text-xs">
+              <SelectValue placeholder="Começar de um modelo pronto" />
+            </SelectTrigger>
+            <SelectContent>
+              {WORKFLOW_TEMPLATES.map((t) => (
+                <SelectItem key={t.id} value={t.id} className="text-xs">
+                  {t.nome} — {t.descricao}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      )}
+
+      {temPassoNaoExecutado && (
+        <div className="rounded-md border border-warning/30 bg-warning/5 p-2 text-[10px] text-warning">
+          Passos de e-mail, espera, condição, notificação, webhook e tag ficam salvos no workflow,
+          mas o motor de execução ainda não os roda — hoje o pipeline executa só coleta,
+          enriquecimento e score.
+        </div>
+      )}
+
       {steps.length === 0 && (
         <div className="rounded-lg border border-dashed border-border/50 p-6 text-center text-xs text-muted-foreground">
           Nenhum passo configurado. Adicione etapas abaixo.
@@ -458,6 +494,14 @@ export function WorkflowEditor({
                   disabled={readOnly}
                   className="h-7 text-xs flex-1 bg-background/60"
                 />
+                {!STEP_META[step.type]?.phase && (
+                  <span
+                    className="rounded px-1 py-0.5 text-[9px] font-medium border border-warning/40 bg-warning/10 text-warning shrink-0"
+                    title="O motor executa só as fases de coleta, enriquecimento e score. Este passo é salvo mas não roda."
+                  >
+                    não executa
+                  </span>
+                )}
                 {!readOnly && (
                   <div className="flex gap-1 shrink-0">
                     <Button
