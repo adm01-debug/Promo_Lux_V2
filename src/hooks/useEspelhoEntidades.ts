@@ -83,6 +83,18 @@ export interface ContatoEspelho {
   removed_at: string | null;
 }
 
+export interface ColaboradorEspelho {
+  id: string;
+  full_name: string;
+  email: string | null;
+  cargo: string | null;
+  departamento: string | null;
+  status: string | null;
+  data_admissao: string | null;
+  synced_at: string;
+  removed_at: string | null;
+}
+
 const COLUNAS_FORNECEDOR =
   "id,name,trade_name,cnpj,email,phone,website,categoria,tipo_fornecedor,homologado,data_homologacao,score_geral,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento,tem_integracao,synced_at,removed_at";
 
@@ -91,6 +103,9 @@ const COLUNAS_TRANSPORTADORA =
 
 const COLUNAS_CONTATO =
   "id,company_id,entity_kind,full_name,email,phone,cargo,departamento,synced_at,removed_at";
+
+const COLUNAS_COLABORADOR =
+  "id,full_name,email,cargo,departamento,status,data_admissao,synced_at,removed_at";
 
 /** Linhas que a origem apagou continuam no espelho com `removed_at`. */
 const soAtivos = <T extends { removed_at: string | null }>(rows: T[] | null) =>
@@ -125,16 +140,18 @@ export function useEspelhoEntidades() {
     enabled: !!user && isAdmin,
     staleTime: 60_000,
     queryFn: async () => {
-      const [origens, fornecedores, transportadoras, contatos] = await Promise.all([
+      const [origens, fornecedores, transportadoras, contatos, colaboradores] = await Promise.all([
         mirror
           .from("mirror_origins")
           .select("key,label,last_synced_at,last_status,last_message,last_rows"),
         mirror.from("mirror_suppliers").select(COLUNAS_FORNECEDOR).order("name"),
         mirror.from("mirror_carriers").select(COLUNAS_TRANSPORTADORA).order("name"),
         mirror.from("mirror_contacts").select(COLUNAS_CONTATO).order("full_name"),
+        mirror.from("mirror_employees").select(COLUNAS_COLABORADOR).order("full_name"),
       ]);
 
-      const erro = origens.error ?? fornecedores.error ?? transportadoras.error ?? contatos.error;
+      const erro =
+        origens.error ?? fornecedores.error ?? transportadoras.error ?? contatos.error ?? colaboradores.error;
       if (erro) throw erro;
 
       return {
@@ -144,6 +161,7 @@ export function useEspelhoEntidades() {
           transportadoras.data as unknown as TransportadoraEspelho[] | null,
         ),
         contatos: soAtivos(contatos.data as unknown as ContatoEspelho[] | null),
+        colaboradores: soAtivos(colaboradores.data as unknown as ColaboradorEspelho[] | null),
       };
     },
   });

@@ -8,6 +8,7 @@ import {
   RefreshCw,
   Building2,
   Users,
+  Briefcase,
   AlertTriangle,
   CheckCircle2,
   MinusCircle,
@@ -23,12 +24,13 @@ import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { cn } from "@/lib/utils";
 
-type Aba = "fornecedores" | "transportadoras" | "contatos";
+type Aba = "fornecedores" | "transportadoras" | "contatos" | "colaboradores";
 
 const ABAS: { id: Aba; label: string; icon: typeof Factory }[] = [
   { id: "fornecedores", label: "Fornecedores", icon: Factory },
   { id: "transportadoras", label: "Transportadoras", icon: Truck },
   { id: "contatos", label: "Contatos", icon: Users },
+  { id: "colaboradores", label: "Colaboradores", icon: Briefcase },
 ];
 
 const STATUS_LABEL: Record<string, string> = {
@@ -98,6 +100,18 @@ export function EspelhoView() {
         (r.cargo ?? "").toLowerCase().includes(filtro),
     );
   }, [data?.contatos, filtro]);
+
+  const colaboradores = useMemo(() => {
+    const rows = data?.colaboradores ?? [];
+    if (!filtro) return rows;
+    return rows.filter(
+      (r) =>
+        r.full_name.toLowerCase().includes(filtro) ||
+        (r.email ?? "").toLowerCase().includes(filtro) ||
+        (r.cargo ?? "").toLowerCase().includes(filtro) ||
+        (r.departamento ?? "").toLowerCase().includes(filtro),
+    );
+  }, [data?.colaboradores, filtro]);
 
   const contatosPorEmpresa = useMemo(() => {
     const mapa = new Map<string, ContatoEspelho[]>();
@@ -213,7 +227,9 @@ export function EspelhoView() {
                       ? data?.fornecedores.length ?? 0
                       : b.id === "transportadoras"
                         ? data?.transportadoras.length ?? 0
-                        : data?.contatos.length ?? 0;
+                        : b.id === "contatos"
+                          ? data?.contatos.length ?? 0
+                          : data?.colaboradores.length ?? 0;
                   return (
                     <Button
                       key={b.id}
@@ -341,7 +357,8 @@ export function EspelhoView() {
                   ))}
                 </div>
               )
-            ) : contatos.length === 0 ? (
+            ) : aba === "contatos" ? (
+              contatos.length === 0 ? (
               <EmptyState
                 icon={Users}
                 title={filtro ? "Nenhum contato encontrado" : "Nenhum contato sincronizado"}
@@ -384,6 +401,51 @@ export function EspelhoView() {
                   </motion.div>
                 ))}
               </div>
+              )
+            ) : colaboradores.length === 0 ? (
+              <EmptyState
+                icon={Briefcase}
+                title={filtro ? "Nenhum colaborador encontrado" : "Nenhum colaborador sincronizado"}
+                description={
+                  filtro
+                    ? "Nenhum colaborador do espelho corresponde a busca."
+                    : "Quando a rotina de sincronizacao do Departamento Pessoal rodar, os colaboradores aparecem aqui."
+                }
+              />
+            ) : (
+              <div className="divide-y divide-border/60 rounded-xl border border-border/60">
+                {colaboradores.map((col, i) => (
+                  <motion.div
+                    key={col.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: Math.min(i * 0.015, 0.3) }}
+                    className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-medium text-foreground">{col.full_name}</p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {[col.cargo, col.departamento, col.email].filter(Boolean).join(" - ") ||
+                          "sem dados adicionais"}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {col.status ? (
+                        <Badge
+                          className={cn(
+                            "border-0",
+                            col.status.toLowerCase() === "ativo"
+                              ? "bg-emerald-500/15 text-emerald-500"
+                              : "bg-muted text-muted-foreground",
+                          )}
+                        >
+                          {col.status}
+                        </Badge>
+                      ) : null}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
             )}
 
             <p className="text-right text-xs text-muted-foreground">
@@ -391,7 +453,9 @@ export function EspelhoView() {
                 ? `${fornecedores.length} de ${data?.fornecedores.length ?? 0} fornecedor(es)`
                 : aba === "transportadoras"
                   ? `${transportadoras.length} de ${data?.transportadoras.length ?? 0} transportadora(s)`
-                  : `${contatos.length} de ${data?.contatos.length ?? 0} contato(s)`}
+                  : aba === "contatos"
+                    ? `${contatos.length} de ${data?.contatos.length ?? 0} contato(s)`
+                    : `${colaboradores.length} de ${data?.colaboradores.length ?? 0} colaborador(es)`}
             </p>
           </div>
         </>
