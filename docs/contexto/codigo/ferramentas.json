@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (919)",
-   "SQL (413)",
+   "TypeScript (923)",
+   "SQL (414)",
    "Markdown (109)",
    "JSON (40)",
    "JavaScript (28)",
@@ -882,6 +882,10 @@
     "arquivos": 12
    },
    {
+    "host": "ai.gateway.lovable.dev",
+    "arquivos": 6
+   },
+   {
     "host": "exemplo.com",
     "arquivos": 6
    },
@@ -892,10 +896,6 @@
    {
     "host": "oauth2.googleapis.com",
     "arquivos": 6
-   },
-   {
-    "host": "ai.gateway.lovable.dev",
-    "arquivos": 5
    },
    {
     "host": "gmaps.atomicabr.com.br",
@@ -1498,7 +1498,11 @@
    },
    {
     "papel": "user",
-    "ocorrencias": 6
+    "ocorrencias": 7
+   },
+   {
+    "papel": "system",
+    "ocorrencias": 5
    },
    {
     "papel": "button",
@@ -1506,10 +1510,6 @@
    },
    {
     "papel": "dialog",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "system",
     "ocorrencias": 4
    },
    {

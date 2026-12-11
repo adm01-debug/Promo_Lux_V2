@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1644c3115fe979b5bfd8a82ca51a8af083ada5f9",
+  "sha": "06f9bf8fbcc731d8446e2862738e8f1020c41b91",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 06:09 UTC",
-  "files_total": 1602,
-  "code_files": 1370,
-  "code_lines": 195412
+  "generated_at": "2026-12-11 06:13 UTC",
+  "files_total": 1607,
+  "code_files": 1375,
+  "code_lines": 196325
  },
  "version": "1.3.2",
- "facts_hash": "715e1721d6409d8e",
+ "facts_hash": "01d7bf7dcc296fba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 575,
-   ".sql": 413,
-   ".tsx": 344,
+   ".ts": 578,
+   ".sql": 414,
+   ".tsx": 345,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -2987,6 +2987,13 @@
       "src": "supabase/migrations/20260711174027_42346d35-19a8-464a-a5ee-16dfa967d334.sql"
      },
      {
+      "name": "personalized_subject",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql"
+     },
+     {
       "name": "last_step_error",
       "type": "string | null",
       "fk": "",
@@ -2996,6 +3003,34 @@
      {
       "name": "next_action_at",
       "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "personalized_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "personalized_body",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "personalized_by",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "personalized_step",
+      "type": "number | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -26740,6 +26775,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
+   },
+   {
+    "name": "idx_campaign_recipients_personalized_pendente",
+    "table": "campaign_recipients",
+    "columns": "campaign_id, personalized_step",
+    "unique": false,
+    "where": "WHERE personalized_body IS NULL",
+    "src": "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql"
    }
   ],
   "cron_jobs": [
@@ -27233,6 +27276,7 @@
    "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
    "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
    "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
+   "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -38008,7 +38052,10 @@
    "table:mirror_suppliers": "Copia somente-leitura de Singu_V2.public.suppliers + companies. A edicao continua no Singu.",
    "table:mirror_carriers": "Copia somente-leitura de Singu_V2.public.carriers + companies. A edicao continua no Singu.",
    "table:mirror_contacts": "Copia somente-leitura de Singu_V2.public.contacts (so os ligados a fornecedor ou transportadora).",
-   "table:mirror_employees": "Copia somente-leitura de Departamento_Pessoal_V3.public.colaboradores. Sem CPF e sem salario: dado pessoal sensivel nao sai da origem."
+   "table:mirror_employees": "Copia somente-leitura de Departamento_Pessoal_V3.public.colaboradores. Sem CPF e sem salario: dado pessoal sensivel nao sai da origem.",
+   "column:campaign_recipients.personalized_subject": "Assunto escrito para este destinatario (email-writer-bulk). Nulo = usa o assunto do passo da sequencia.",
+   "column:campaign_recipients.personalized_body": "Corpo escrito para este destinatario (email-writer-bulk). Nulo = usa o corpo do passo da sequencia.",
+   "column:campaign_recipients.personalized_step": "Indice do passo da sequencia a que o texto personalizado se aplica."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -38791,6 +38838,36 @@
     "invokes": [],
     "doc": "",
     "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "email-writer-bulk",
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "campaign_recipients",
+     "campaigns",
+     "companies",
+     "email_templates",
+     "organization_members"
+    ],
+    "env": [
+     "LOVABLE_API_KEY",
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "I4 (docs/auditoria-planejado/02-gaps-enterprise.md): escrita de e-mail em lote. O `ai-agent` completa o e-mail de UM prospect por vez, no chat. Aqui um lote de destinatarios de uma campanha (ou de empresas escolhidas) recebe assunto e corpo escritos para ele, gravados em `campaign_recipients.persona …",
+    "errors": [
+     "gateway de IA ${resposta.status}: ${erro.slice(0, 160)}"
+    ],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -40637,7 +40714,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 363,
+  "components_count": 364,
   "hooks": [
    {
     "name": "useContacts",
@@ -41770,8 +41847,8 @@
   },
   {
    "module": "src/components",
-   "files": 363,
-   "lines": 60382,
+   "files": 364,
+   "lines": 60577,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42263,7 +42340,7 @@
   {
    "module": "src/integrations",
    "files": 19,
-   "lines": 9991,
+   "lines": 10006,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -42591,8 +42668,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 228,
-   "lines": 40540,
+   "files": 231,
+   "lines": 41216,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -42620,6 +42697,7 @@
     "email_accounts",
     "email_suppressions",
     "email_sync_log",
+    "email_templates",
     "feature_flags",
     "health_checks",
     "idempotency_keys",
@@ -42689,6 +42767,7 @@
     "descadastro.ts: UNSUBSCRIBE_PATH, UNSUBSCRIBE_MAX_AGE_SECONDS, UNSUBSCRIBE_TARGET, unsubscribeUrl, verifyUnsubscribe, comRodapeDeDescadastro",
     "dns-guard.ts: isBlockedLookupDomain, isNullMx, usableMx, isRevokedDkim",
     "email-permutator.ts: NomeParaPermutar, Permutacao, normalizarParte, normalizarDominio, separarNome, gerarCandidatos",
+    "email-writer.ts: DestinatarioDoLote, TextoPersonalizado, LIMITE_POR_LOTE, TONS_VALIDOS, Tom, ehTomValido",
     "erro-resposta.ts: CABECALHO_CORRELACAO, CorpoErro, OpcoesRespostaErro, novaCorrelacao, detalheParaLog, registrarErroInterno",
     "fetch-timeout.ts: PRAZOS_MS, PRAZO_PADRAO_MS, TempoLimiteExcedidoError, OpcoesFetchComPrazo, rotuloDoDestino, fetchComPrazo",
     "forma-resposta.ts: RespostaInesperadaError, resumoSeguro, exigirObjeto, exigirLista, exigirTexto, textoOpcional",
@@ -42707,8 +42786,7 @@
     "omkar-gmaps-config.ts: LuxScrapeConfig, OmkarReviewsSort, OmkarTaskInput, OmkarMapResult, normalizeLang, MapOptions",
     "oracle-logger.ts: OracleLoggerInit, LogLevel, LogEntry, OracleLogger",
     "org-credit-budget.ts: OrgCreditBudgetDecision, parseOrgCreditBudgetDecision, OrgCreditBudgetClient, OrgCreditBudgetCheck, checkOrgCreditBudget, budgetRefusalMessage",
-    "org-function-rate-limit.ts: RpcCapableClient, FunctionRateLimitInput, FunctionRateLimitDecision, checkFunctionRateLimit, rateLimitResponseBody",
-    "org-membership.ts: getUserOrgIds, isUserOrgMember"
+    "org-function-rate-limit.ts: RpcCapableClient, FunctionRateLimitInput, FunctionRateLimitDecision, checkFunctionRateLimit, rateLimitResponseBody"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -42752,6 +42830,7 @@
     "supabase/functions/_shared/descadastro.ts",
     "supabase/functions/_shared/dns-guard.ts",
     "supabase/functions/_shared/email-permutator.ts",
+    "supabase/functions/_shared/email-writer.ts",
     "supabase/functions/_shared/erro-resposta.ts",
     "supabase/functions/_shared/fetch-timeout.ts",
     "supabase/functions/_shared/forma-resposta.ts",
@@ -42809,14 +42888,13 @@
     "supabase/functions/_shared/__tests__/cron-auth.test.ts",
     "supabase/functions/_shared/__tests__/descadastro.test.ts",
     "supabase/functions/_shared/__tests__/discover.test.ts",
-    "supabase/functions/_shared/__tests__/dns-guard.test.ts",
-    "supabase/functions/_shared/__tests__/email-permutator.test.ts"
+    "supabase/functions/_shared/__tests__/dns-guard.test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 400,
-   "lines": 33007,
+   "files": 401,
+   "lines": 33034,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43072,11 +43150,13 @@
      "src/hooks/useCompanyDetails.ts",
      "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/campaign-enqueue-recipients/index.ts",
-     "supabase/functions/email-unsubscribe/index.ts"
+     "supabase/functions/email-unsubscribe/index.ts",
+     "supabase/functions/email-writer-bulk/index.ts"
     ],
     "update": [
      "supabase/functions/campaign-dispatch/index.ts",
-     "supabase/functions/email-unsubscribe/index.ts"
+     "supabase/functions/email-unsubscribe/index.ts",
+     "supabase/functions/email-writer-bulk/index.ts"
     ],
     "upsert": [
      "supabase/functions/campaign-enqueue-recipients/index.ts"
@@ -43099,6 +43179,7 @@
      "src/lib/exportAnalyticsPDF.ts",
      "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/campaign-enqueue-recipients/index.ts",
+     "supabase/functions/email-writer-bulk/index.ts",
      "supabase/functions/workflow-engine/execucao.ts"
     ],
     "insert": [
@@ -43218,6 +43299,7 @@
      "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/campaign-enqueue-recipients/index.ts",
      "supabase/functions/conversation-intel/index.ts",
+     "supabase/functions/email-writer-bulk/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
      "supabase/functions/mcp/index.ts",
      "supabase/functions/oracle-search-decisors/index.ts",
@@ -43502,7 +43584,8 @@
    },
    "email_templates": {
     "select": [
-     "src/hooks/useEmailTemplates.ts"
+     "src/hooks/useEmailTemplates.ts",
+     "supabase/functions/email-writer-bulk/index.ts"
     ],
     "update": [
      "src/hooks/useEmailTemplates.ts"
@@ -43936,6 +44019,7 @@
      "supabase/functions/admin-list-companies/index.ts",
      "supabase/functions/conversation-intel/index.ts",
      "supabase/functions/dlq-alerts/index.ts",
+     "supabase/functions/email-writer-bulk/index.ts",
      "supabase/functions/error-report/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
      "supabase/functions/instagram-dlq-replay/index.ts",
@@ -44614,6 +44698,7 @@
     "thread_id"
    ],
    "campaign_recipients": [
+    "bounced_at",
     "campaign_id",
     "company_id",
     "current_step",
@@ -44622,9 +44707,14 @@
     "id",
     "next_action_at",
     "organization_id",
+    "personalized_at",
+    "personalized_body",
+    "personalized_step",
+    "personalized_subject",
     "sequence_completed_at",
     "stakeholder_id",
     "status",
+    "unsubscribed_at",
     "variant"
    ],
    "campaign_replies": [
@@ -44923,8 +45013,11 @@
     "status"
    ],
    "email_templates": [
+    "body",
     "deleted_at",
-    "id"
+    "id",
+    "organization_id",
+    "subject"
    ],
    "feature_flags": [
     "flag_key",
@@ -45683,6 +45776,7 @@
     "supabase/functions/_shared/apollo-client.ts",
     "supabase/functions/ai-agent/index.ts",
     "supabase/functions/conversation-intel/index.ts",
+    "supabase/functions/email-writer-bulk/index.ts",
     "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/lead-score-ai/index.ts",
     "supabase/functions/web-scrape-extract/index.ts"
@@ -45814,6 +45908,7 @@
     "supabase/functions/email-oauth-connect/index.ts",
     "supabase/functions/email-oauth-disconnect/index.ts",
     "supabase/functions/email-verify/index.ts",
+    "supabase/functions/email-writer-bulk/index.ts",
     "supabase/functions/export-scrape-job/index.ts",
     "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/gmaps-proxy/index.ts",
@@ -45892,6 +45987,7 @@
     "supabase/functions/email-oauth-disconnect/index.ts",
     "supabase/functions/email-poll-replies/index.ts",
     "supabase/functions/email-unsubscribe/index.ts",
+    "supabase/functions/email-writer-bulk/index.ts",
     "supabase/functions/error-report/index.ts",
     "supabase/functions/export-scrape-job/index.ts",
     "supabase/functions/gmaps-places-search/index.ts",
@@ -45968,6 +46064,7 @@
     "supabase/functions/email-poll-replies/index.ts",
     "supabase/functions/email-unsubscribe/index.ts",
     "supabase/functions/email-verify/index.ts",
+    "supabase/functions/email-writer-bulk/index.ts",
     "supabase/functions/error-report/index.ts",
     "supabase/functions/export-scrape-job/index.ts",
     "supabase/functions/gmaps-places-search/index.ts",
@@ -46591,6 +46688,9 @@
    "email-verify": [
     "src/components/lux/lusha/EmailVerifyBadge.tsx"
    ],
+   "email-writer-bulk": [
+    "src/components/lux/campaigns/BulkEmailWriter.tsx"
+   ],
    "fixture-edge": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
@@ -47133,6 +47233,14 @@
     "chain": [
      "refine"
     ]
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "name": "BodySchema",
+    "kind": "object",
+    "body": "{ campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }",
+    "refines": [],
+    "chain": []
    },
    {
     "file": "supabase/functions/gmaps-places-search/index.ts",
@@ -47867,6 +47975,11 @@
     "values": "lusha | leadcontact | linkedin"
    },
    {
+    "file": "supabase/functions/_shared/email-writer.ts",
+    "name": "TONS_VALIDOS",
+    "values": "\"consultivo\", \"direto\", \"amigavel\", \"formal\""
+   },
+   {
     "file": "supabase/functions/_shared/hiker-client.ts",
     "name": "HikerErrorClass",
     "values": "rate_limit | server | network | client | not_found | auth | timeout"
@@ -48481,6 +48594,10 @@
    {
     "file": "src/components/lux/auth/RateLimitWarning.tsx",
     "msg": "\n      aria-live="
+   },
+   {
+    "file": "src/components/lux/campaigns/BulkEmailWriter.tsx",
+    "msg": "Falha ao escrever os e-mails"
    },
    {
     "file": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
@@ -49417,6 +49534,10 @@
    {
     "file": "supabase/functions/email-poll-replies/index.ts",
     "msg": "Refresh failed: ${summary}"
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "msg": "gateway de IA ${resposta.status}: ${erro.slice(0, 160)}"
    },
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
@@ -50527,6 +50648,14 @@
     "text": "* true quando o domínio NÃO pode ser consultado (interno, reservado ou IP literal). */"
    },
    {
+    "file": "supabase/functions/_shared/email-writer.ts",
+    "text": "Corta na ultima palavra inteira antes do limite: nao entrega palavra pela metade."
+   },
+   {
+    "file": "supabase/functions/_shared/email-writer.ts",
+    "text": "* Texto final que o disparo vai enviar. Personalizado vale apenas para o passo"
+   },
+   {
     "file": "supabase/functions/_shared/erro-resposta.ts",
     "text": "Vai **somente** para o log, junto da correlação. Nunca para o corpo."
    },
@@ -50941,6 +51070,18 @@
    {
     "file": "supabase/functions/email-verify/index.ts",
     "text": "* Executa o minimo do protocolo ate o RCPT TO e devolve a interpretacao. */"
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "text": "// POST { campaign_id?, company_ids?, template_id?, tone?, instructions?, limit?, dry_run? }"
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "text": "LIMITE_POR_LOTE textos, entao o limite e menor que o do chat unitario."
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "text": "Chamadas simultaneas ao gateway: rapido sem estourar o limite do provedor."
    },
    {
     "file": "supabase/functions/error-report/index.ts",
@@ -58116,6 +58257,21 @@
     "value": "\"unsubscribe\""
    },
    {
+    "file": "supabase/functions/_shared/email-writer.ts",
+    "name": "LIMITE_POR_LOTE",
+    "value": "25"
+   },
+   {
+    "file": "supabase/functions/_shared/email-writer.ts",
+    "name": "LIMITE_ASSUNTO",
+    "value": "70"
+   },
+   {
+    "file": "supabase/functions/_shared/email-writer.ts",
+    "name": "LIMITE_CORPO",
+    "value": "900"
+   },
+   {
     "file": "supabase/functions/_shared/erro-resposta.ts",
     "name": "CABECALHO_CORRELACAO",
     "value": "\"x-correlation-id\""
@@ -58264,6 +58420,16 @@
     "file": "supabase/functions/email-verify/index.ts",
     "name": "PRAZO_SMTP_MS",
     "value": "5"
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "name": "LIMITE_POR_HORA",
+    "value": "40"
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "name": "CONCORRENCIA",
+    "value": "3"
    },
    {
     "file": "supabase/functions/error-report/index.ts",
@@ -62405,6 +62571,42 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "field": "type",
+    "value": "email",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "field": "role",
+    "value": "system",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "field": "role",
+    "value": "user",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "field": "tipo",
+    "value": "email",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "field": "status",
+    "value": "rejected",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/export-scrape-job/index.ts",
     "field": "status",
     "value": "all",
@@ -65605,6 +65807,10 @@
    {
     "file": "supabase/functions/_shared/cookies.ts",
     "line": "const jitter = base * 0.3 * (Math.random() * 2 - 1);"
+   },
+   {
+    "file": "supabase/functions/_shared/email-writer.ts",
+    "line": "return (espaco > limite * 0.6 ? corte.slice(0, espaco) : corte).trim();"
    },
    {
     "file": "supabase/functions/_shared/hiker-client.ts",
@@ -72297,6 +72503,106 @@
     "name": "local part com mais de 64 caracteres e descartado"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "lerTextoPersonalizado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "aceita JSON puro"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "remove cerca de markdown"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "devolve null quando nao e JSON"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "devolve null quando falta assunto ou corpo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "corta assunto longo na ultima palavra inteira"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "respeita o teto do corpo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "limparRespostaIA"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "tira espacos e cerca"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "baseResolvida"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "troca as variaveis do modelo pelos dados do destinatario"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "mantem nulo quando o modelo nao tem campo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "contextoDoDestinatario"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "inclui score arredondado e marca campos ausentes"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "mensagemDoDestinatario"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "leva tom, modelo e instrucoes"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "omite instrucoes vazias"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "ehTomValido"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "aceita apenas os tons conhecidos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "textoDoEnvio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "usa o texto personalizado no passo a que ele se refere"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "ignora o personalizado em outros passos (follow-up segue a sequencia)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "passo nulo conta como 0"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "cai no padrao quando o campo personalizado esta vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    "name": "sem personalizacao usa a sequencia"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
     "name": "respostaDeErro — formato único (etapa 179)"
    },
@@ -75041,6 +75347,10 @@
    },
    {
     "file": "src/components/lux/StakeholderFinderView.tsx",
+    "call": "invoke("
+   },
+   {
+    "file": "src/components/lux/campaigns/BulkEmailWriter.tsx",
     "call": "invoke("
    },
    {
@@ -86127,6 +86437,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/email-writer-bulk/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/error-report/index.ts",
     "limit": "1"
    },
@@ -86401,6 +86715,14 @@
      "allowed": [],
      "default": "",
      "type": "string | null"
+    },
+    {
+     "table": "campaign_recipients",
+     "column": "personalized_step",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "number | null"
     },
     {
      "table": "campaign_messages",
@@ -87215,6 +87537,10 @@
       "escreve:supabase/functions/_shared/places-fallback.ts",
       "escreve:supabase/functions/health/index.ts"
      ],
+     "rejected": [
+      "compara:supabase/functions/email-writer-bulk/index.ts",
+      "compara:supabase/functions/scrape-queue-worker/index.ts"
+     ],
      "processed": [
       "compara:supabase/functions/export-scrape-job/index.ts"
      ],
@@ -87249,9 +87575,6 @@
      ],
      "warning": [
       "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "rejected": [
-      "compara:supabase/functions/scrape-queue-worker/index.ts"
      ],
      "sending": [
       "escreve:supabase/functions/webhook-dispatcher/index.ts"
@@ -87307,6 +87630,7 @@
       "escreve:src/components/lux/campaigns/CampaignFormFields.tsx",
       "escreve:src/components/lux/campaigns/EmailTemplatePicker.tsx",
       "escreve:supabase/functions/campaign-dispatch/index.ts",
+      "escreve:supabase/functions/email-writer-bulk/index.ts",
       "escreve:supabase/functions/workflow-engine/execucao.ts"
      ],
      "wait": [
@@ -87527,6 +87851,7 @@
       "compara:supabase/functions/_shared/hiker-client.ts",
       "compara:supabase/functions/_shared/leadcontact-client.ts",
       "compara:supabase/functions/_shared/workflow-steps.ts",
+      "compara:supabase/functions/email-writer-bulk/index.ts",
       "escreve:supabase/functions/public-api/openapi.ts"
      ],
      "integer": [
@@ -87569,6 +87894,7 @@
       "escreve:supabase/functions/_shared/rlsTableRegistry.ts",
       "escreve:supabase/functions/ai-agent/index.ts",
       "escreve:supabase/functions/conversation-intel/index.ts",
+      "escreve:supabase/functions/email-writer-bulk/index.ts",
       "escreve:supabase/functions/lead-score-ai/index.ts",
       "escreve:supabase/functions/web-scrape-extract/index.ts"
      ],
@@ -87618,6 +87944,7 @@
      "system": [
       "escreve:supabase/functions/ai-agent/index.ts",
       "escreve:supabase/functions/conversation-intel/index.ts",
+      "escreve:supabase/functions/email-writer-bulk/index.ts",
       "escreve:supabase/functions/lead-score-ai/index.ts",
       "escreve:supabase/functions/web-scrape-extract/index.ts"
      ]
@@ -87863,6 +88190,7 @@
       "escreve:src/lib/pipeline-funnel.ts"
      ],
      "email": [
+      "compara:supabase/functions/email-writer-bulk/index.ts",
       "escreve:supabase/functions/_shared/workflow-steps.ts"
      ],
      "notify": [
@@ -90033,6 +90361,7 @@
    "supabase/functions/email-oauth-disconnect/index.ts",
    "supabase/functions/email-poll-replies/index.ts",
    "supabase/functions/email-unsubscribe/index.ts",
+   "supabase/functions/email-writer-bulk/index.ts",
    "supabase/functions/error-report/index.ts",
    "supabase/functions/export-scrape-job/index.ts",
    "supabase/functions/gmaps-places-search/index.ts",
@@ -102028,6 +102357,7 @@
    "`workflow_runs.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`campaign_recipients.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`campaign_recipients.last_step_error` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`campaign_recipients.personalized_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`campaign_messages.step_index` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`campaign_messages.delivery_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`automation_execution_logs.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -104790,7 +105120,7 @@
   },
   "src/components/lux/CampaignsView.tsx": {
    "path": "src/components/lux/CampaignsView.tsx",
-   "lines": 522,
+   "lines": 538,
    "exports": [
     "const CampaignsView"
    ],
@@ -107818,6 +108148,22 @@
    "lines": 88,
    "exports": [
     "function CompanyAutomationTable"
+   ]
+  },
+  "src/components/lux/campaigns/BulkEmailWriter.tsx": {
+   "path": "src/components/lux/campaigns/BulkEmailWriter.tsx",
+   "lines": 179,
+   "exports": [
+    "function BulkEmailWriter"
+   ],
+   "invokes": [
+    "email-writer-bulk"
+   ],
+   "errors": [
+    "Falha ao escrever os e-mails"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/components/lux/campaigns/CampaignFormFields.tsx": {
@@ -117039,7 +117385,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 7884,
+   "lines": 7899,
    "exports": [
     "type Json",
     "type Database",
@@ -121467,6 +121813,53 @@
     }
    ]
   },
+  "supabase/functions/_shared/email-writer.ts": {
+   "path": "supabase/functions/_shared/email-writer.ts",
+   "lines": 167,
+   "exports": [
+    "interface DestinatarioDoLote",
+    "interface TextoPersonalizado",
+    "const LIMITE_POR_LOTE",
+    "const TONS_VALIDOS",
+    "type Tom",
+    "function ehTomValido",
+    "const PROMPT_SISTEMA",
+    "function contextoDoDestinatario",
+    "function mensagemDoDestinatario",
+    "function baseResolvida",
+    "function limparRespostaIA",
+    "function lerTextoPersonalizado",
+    "function textoDoEnvio"
+   ],
+   "enums": [
+    {
+     "name": "TONS_VALIDOS",
+     "values": "\"consultivo\", \"direto\", \"amigavel\", \"formal\""
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_POR_LOTE",
+     "value": "25"
+    },
+    {
+     "name": "LIMITE_ASSUNTO",
+     "value": "70"
+    },
+    {
+     "name": "LIMITE_CORPO",
+     "value": "900"
+    }
+   ],
+   "rule_comments": [
+    "Corta na ultima palavra inteira antes do limite: nao entrega palavra pela metade.",
+    "* Texto final que o disparo vai enviar. Personalizado vale apenas para o passo"
+   ],
+   "doc": "I4 (docs/auditoria-planejado/02-gaps-enterprise.md): escrita de e-mail em lote. O `ai-agent` e um chat unico com o contexto das top 10 empresas; aqui a logica pura da geracao em lote fica separada do IO para poder ser testada pelo vitest (o `index.ts` das edges fica fora da suite, por convencao).",
+   "percents": [
+    "return (espaco > limite * 0.6 ? corte.slice(0, espaco) : corte).trim();"
+   ]
+  },
   "supabase/functions/_shared/erro-resposta.ts": {
    "path": "supabase/functions/_shared/erro-resposta.ts",
    "lines": 151,
@@ -123122,6 +123515,38 @@
     "local part com mais de 64 caracteres e descartado"
    ]
   },
+  "supabase/functions/_shared/__tests__/email-writer.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+   "lines": 148,
+   "is_test": true,
+   "tests": [
+    "lerTextoPersonalizado",
+    "aceita JSON puro",
+    "remove cerca de markdown",
+    "devolve null quando nao e JSON",
+    "devolve null quando falta assunto ou corpo",
+    "corta assunto longo na ultima palavra inteira",
+    "respeita o teto do corpo",
+    "limparRespostaIA",
+    "tira espacos e cerca",
+    "baseResolvida",
+    "troca as variaveis do modelo pelos dados do destinatario",
+    "mantem nulo quando o modelo nao tem campo",
+    "contextoDoDestinatario",
+    "inclui score arredondado e marca campos ausentes",
+    "mensagemDoDestinatario",
+    "leva tom, modelo e instrucoes",
+    "omite instrucoes vazias",
+    "ehTomValido",
+    "aceita apenas os tons conhecidos",
+    "textoDoEnvio",
+    "usa o texto personalizado no passo a que ele se refere",
+    "ignora o personalizado em outros passos (follow-up segue a sequencia)",
+    "passo nulo conta como 0",
+    "cai no padrao quando o campo personalizado esta vazio",
+    "sem personalizacao usa a sequencia"
+   ]
+  },
   "supabase/functions/_shared/__tests__/erro-resposta.test.ts": {
    "path": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
    "lines": 146,
@@ -124547,7 +124972,7 @@
   },
   "supabase/functions/campaign-dispatch/index.ts": {
    "path": "supabase/functions/campaign-dispatch/index.ts",
-   "lines": 984,
+   "lines": 1005,
    "tables": [
     {
      "table": "campaigns",
@@ -124640,6 +125065,9 @@
      "id",
      "next_action_at",
      "organization_id",
+     "personalized_body",
+     "personalized_step",
+     "personalized_subject",
      "sequence_completed_at",
      "stakeholder_id",
      "status",
@@ -125769,6 +126197,151 @@
     "A conexao inteira tem prazo; servidor lento nunca segura a resposta.",
     "* Executa o minimo do protocolo ate o RCPT TO e devolve a interpretacao. */"
    ]
+  },
+  "supabase/functions/email-writer-bulk/index.ts": {
+   "path": "supabase/functions/email-writer-bulk/index.ts",
+   "lines": 340,
+   "tables": [
+    {
+     "table": "email_templates",
+     "op": "select"
+    },
+    {
+     "table": "organization_members",
+     "op": "select"
+    },
+    {
+     "table": "campaigns",
+     "op": "select"
+    },
+    {
+     "table": "campaign_recipients",
+     "op": "select"
+    },
+    {
+     "table": "campaign_recipients",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "campaign_recipients",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "email_templates": [
+     "body",
+     "deleted_at",
+     "id",
+     "organization_id",
+     "subject"
+    ],
+    "organization_members": [
+     "organization_id",
+     "user_id"
+    ],
+    "campaigns": [
+     "deleted_at",
+     "id",
+     "organization_id",
+     "sequence"
+    ],
+    "campaign_recipients": [
+     "bounced_at",
+     "campaign_id",
+     "company_id",
+     "current_step",
+     "email",
+     "full_name",
+     "id",
+     "organization_id",
+     "personalized_at",
+     "sequence_completed_at",
+     "unsubscribed_at"
+    ],
+    "companies": [
+     "deleted_at",
+     "id",
+     "ipc_score",
+     "location",
+     "name",
+     "organization_id",
+     "sector"
+    ]
+   },
+   "env": [
+    "LOVABLE_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "gateway de IA ${resposta.status}: ${erro.slice(0, 160)}"
+   ],
+   "zod": [
+    {
+     "name": "BodySchema",
+     "kind": "object",
+     "body": "{ campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_POR_HORA",
+     "value": "40"
+    },
+    {
+     "name": "CONCORRENCIA",
+     "value": "3"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "email",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "system",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "user",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "email",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "// POST { campaign_id?, company_ids?, template_id?, tone?, instructions?, limit?, dry_run? }",
+    "LIMITE_POR_LOTE textos, entao o limite e menor que o do chat unitario.",
+    "Chamadas simultaneas ao gateway: rapido sem estourar o limite do provedor."
+   ],
+   "doc": "I4 (docs/auditoria-planejado/02-gaps-enterprise.md): escrita de e-mail em lote. O `ai-agent` completa o e-mail de UM prospect por vez, no chat. Aqui um lote de destinatarios de uma campanha (ou de empresas escolhidas) recebe assunto e corpo escritos para ele, gravados em `campaign_recipients.persona …",
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/error-report/index.ts": {
    "path": "supabase/functions/error-report/index.ts",
@@ -133872,6 +134445,10 @@
    "path": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
    "lines": 147
   },
+  "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql": {
+   "path": "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
+   "lines": 27
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -133882,10 +134459,27 @@
   }
  },
  "git": {
-  "sha": "1644c3115fe979b5bfd8a82ca51a8af083ada5f9",
+  "sha": "06f9bf8fbcc731d8446e2862738e8f1020c41b91",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "06f9bf8",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(campanhas): e-mail personalizado por destinatario em lote (gap I4) (#517)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/CampaignsView.tsx",
+     "src/components/lux/campaigns/BulkEmailWriter.tsx",
+     "src/integrations/supabase/types.ts",
+     "supabase/functions/_shared/__tests__/email-writer.test.ts",
+     "supabase/functions/_shared/email-writer.ts",
+     "supabase/functions/campaign-dispatch/index.ts",
+     "supabase/functions/email-writer-bulk/index.ts",
+     "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql"
+    ]
+   },
    {
     "sha": "1644c31",
     "date": "2026-12-11",
@@ -134218,33 +134812,28 @@
      "supabase/functions/_shared/site-email.ts",
      "supabase/functions/workflow-engine/execucao.ts"
     ]
-   },
-   {
-    "sha": "6a3f723",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(reverificacao): prova de producao do item 22 com o fallback Places (#488)",
-    "files": [
-     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    14
-   ],
-   [
-    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    5
+    15
    ],
    [
     "src/components/automation/WorkflowEditor.tsx",
     4
    ],
    [
+    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    4
+   ],
+   [
     "supabase/functions/workflow-engine/execucao.ts",
     4
+   ],
+   [
+    "supabase/functions/campaign-dispatch/index.ts",
+    3
    ],
    [
     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
@@ -134255,11 +134844,15 @@
     3
    ],
    [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "src/components/lux/CampaignsView.tsx",
     2
    ],
    [
-    "supabase/functions/campaign-dispatch/index.ts",
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     2
    ],
    [
@@ -134279,35 +134872,27 @@
     2
    ],
    [
+    "src/components/lux/campaigns/BulkEmailWriter.tsx",
+    1
+   ],
+   [
+    "supabase/functions/_shared/__tests__/email-writer.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/email-writer.ts",
+    1
+   ],
+   [
+    "supabase/functions/email-writer-bulk/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
+    1
+   ],
+   [
     "src/components/lux/OrganizationsView.tsx",
-    1
-   ],
-   [
-    "src/components/lux/organizations/MemberRow.tsx",
-    1
-   ],
-   [
-    "src/components/lux/organizations/TransferRecordsDialog.tsx",
-    1
-   ],
-   [
-    "src/hooks/useOrganizations.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
-    1
-   ],
-   [
-    "src/components/lux/CampaignsView.tsx",
-    1
-   ],
-   [
-    "src/components/lux/campaigns/CampaignFormFields.tsx",
     1
    ]
   ]

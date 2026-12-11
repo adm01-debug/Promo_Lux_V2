@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 400,
+ "migrations": 401,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -4675,6 +4675,41 @@
      "default": "public.default_org_for_current_user()",
      "ref": null
     },
+    "personalized_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "personalized_body": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "personalized_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "personalized_step": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "personalized_subject": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "replied_at": {
      "tipo": "timestamptz",
      "nn": false,
@@ -4803,6 +4838,11 @@
      "unico": false
     },
     {
+     "nome": "idx_campaign_recipients_personalized_pendente",
+     "colunas": "campaign_id, personalized_step",
+     "unico": false
+    },
+    {
      "nome": "idx_campaign_recipients_stakeholder",
      "colunas": "stakeholder_id",
      "unico": false
@@ -4838,6 +4878,11 @@
     "next_action_at": "string",
     "open_count": "number",
     "organization_id": "string",
+    "personalized_at": "string | null",
+    "personalized_body": "string | null",
+    "personalized_by": "string | null",
+    "personalized_step": "number | null",
+    "personalized_subject": "string | null",
     "replied_at": "string | null",
     "sent_at": "string | null",
     "sequence_completed_at": "string | null",
@@ -4857,6 +4902,7 @@
     "campaign-dispatch",
     "campaign-enqueue-recipients",
     "email-unsubscribe",
+    "email-writer-bulk",
     "workflow-engine"
    ],
    "triggers": [
@@ -5465,6 +5511,7 @@
    "usada_em_edges": [
     "campaign-dispatch",
     "campaign-enqueue-recipients",
+    "email-writer-bulk",
     "workflow-engine"
    ],
    "triggers": [
@@ -6969,6 +7016,7 @@
     "campaign-dispatch",
     "campaign-enqueue-recipients",
     "conversation-intel",
+    "email-writer-bulk",
     "hubspot-sync",
     "mcp",
     "oracle-search-decisors",
@@ -10167,7 +10215,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "email-writer-bulk"
+   ],
    "triggers": [
     "trg_email_templates_updated"
    ],
@@ -15858,6 +15908,7 @@
     "admin-list-companies",
     "conversation-intel",
     "dlq-alerts",
+    "email-writer-bulk",
     "error-report",
     "hubspot-sync",
     "instagram-dlq-replay",

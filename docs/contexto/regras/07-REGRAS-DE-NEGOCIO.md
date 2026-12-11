@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1644c3115f` · branch `main` · 2026-12-11 06:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `06f9bf8fbc` · branch `main` · 2026-12-11 06:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1027,6 +1027,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `campaign_recipients` | `status` | `bounced`, `failed`, `pending`, `queued`, `replied`, `sent`, `unsubscribed` | `pending` |
 | `campaign_recipients` | `current_step` | **livre (sem enum/CHECK)** | `0` |
 | `campaign_recipients` | `last_step_error` | **livre (sem enum/CHECK)** |  |
+| `campaign_recipients` | `personalized_step` | **livre (sem enum/CHECK)** |  |
 | `campaign_messages` | `step_index` | **livre (sem enum/CHECK)** | `0` |
 | `campaign_messages` | `delivery_status` | **livre (sem enum/CHECK)** |  |
 | `email_sync_log` | `status` | `error`, `refresh_failed`, `skipped`, `success` |  |
@@ -1125,7 +1126,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `processing` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts` |
 | `status` | `queued` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts`<br>`src/hooks/useScrapeQueue.ts`<br>… +7 |
 | `status` | `refresh_failed` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`supabase/functions/email-poll-replies/index.ts` |
-| `status` | `rejected` | compara | `supabase/functions/scrape-queue-worker/index.ts` |
+| `status` | `rejected` | compara | `supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/scrape-queue-worker/index.ts` |
 | `status` | `replied` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | `status` | `resolved` | compara, escreve | `src/components/lux/monitoring/IncidentsPanel.tsx`<br>`src/hooks/useStatusPage.ts`<br>`src/pages/StatusPage.tsx` |
 | `status` | `retry` | escreve | `supabase/functions/instagram-worker/index.ts` |
@@ -1174,7 +1175,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `courses` | escreve | `src/components/lux/lusha/DecisionMakersGrid.tsx` |
 | `type` | `deal` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/deals/DealCard.tsx` |
 | `type` | `discovery` | escreve | `src/lib/companyTimeline.ts` |
-| `type` | `email` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`src/components/lux/campaigns/EmailTemplatePicker.tsx`<br>`supabase/functions/_shared/workflow-steps.ts`<br>… +2 |
+| `type` | `email` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`src/components/lux/campaigns/EmailTemplatePicker.tsx`<br>`supabase/functions/_shared/workflow-steps.ts`<br>… +3 |
 | `type` | `engagement` | escreve | `src/lib/companyTimeline.ts` |
 | `type` | `enrich` | compara, escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `enrichment` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/lib/companyTimeline.ts`<br>`src/lib/demoData.ts` |
@@ -1203,7 +1204,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `social_engagement` | escreve | `src/lib/demoData.ts` |
 | `type` | `source` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/api/workflows.ts`<br>`src/lib/demoData.ts` |
 | `type` | `spring` | escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/AnalyticsView.tsx`<br>`src/components/lux/AppBreadcrumbs.tsx`<br>`src/components/lux/CompanyTable.tsx`<br>`src/components/lux/ConnectionStatus.tsx`<br>… +10 |
-| `type` | `string` | compara, escreve | `supabase/functions/_shared/hiker-client.ts`<br>`supabase/functions/_shared/leadcontact-client.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/public-api/openapi.ts` |
+| `type` | `string` | compara, escreve | `supabase/functions/_shared/hiker-client.ts`<br>`supabase/functions/_shared/leadcontact-client.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/public-api/openapi.ts` |
 | `type` | `success` | compara, escreve | `src/components/lux/StepProgress.tsx`<br>`src/lib/demoData.ts` |
 | `type` | `system` | escreve | `src/lib/demoData.ts`<br>`supabase/functions/dlq-alerts/index.ts`<br>`supabase/functions/pg-net-watchdog/index.ts`<br>`supabase/functions/reaper-alerts/index.ts`<br>`supabase/functions/sla-alerts/index.ts`<br>… +1 |
 | `type` | `tag` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
@@ -1223,8 +1224,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `admin` | compara, escreve, filtra | `src/components/lux/OrganizationsView.tsx`<br>`src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/DlqAlertSettingsCard.tsx`<br>`src/hooks/usePermissions.ts`<br>… +15 |
 | `role` | `agent` | compara, escreve | `src/components/lux/AIAgentView.tsx` |
 | `role` | `sdr` | compara | `src/hooks/usePermissions.ts` |
-| `role` | `system` | escreve | `supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/lead-score-ai/index.ts`<br>`supabase/functions/web-scrape-extract/index.ts` |
-| `role` | `user` | compara, escreve | `src/components/lux/AIAgentView.tsx`<br>`supabase/functions/_shared/rlsTableRegistry.ts`<br>`supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/lead-score-ai/index.ts`<br>… +1 |
+| `role` | `system` | escreve | `supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/lead-score-ai/index.ts`<br>`supabase/functions/web-scrape-extract/index.ts` |
+| `role` | `user` | compara, escreve | `src/components/lux/AIAgentView.tsx`<br>`supabase/functions/_shared/rlsTableRegistry.ts`<br>`supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>… +2 |
 | `role` | `viewer` | compara, escreve | `src/hooks/usePermissions.ts`<br>`supabase/functions/scim/index.ts` |
 | `last_status` | `failed` | compara | `src/components/lux/monitoring/SystemRecoveryPanel.tsx` |
 | `last_status` | `ok` | compara, escreve | `src/components/lux/EspelhoView.tsx`<br>`src/hooks/useEspelhoEntidades.ts` |
@@ -1287,7 +1288,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `step` | `session_create` | escreve | `supabase/functions/oracle-search-decisors/index.ts` |
 | `step` | `stage_verificando` | escreve | `supabase/functions/oracle-push-bitrix/index.ts` |
 | `tipo` | `delay` | compara | `src/lib/campaigns.ts` |
-| `tipo` | `email` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
+| `tipo` | `email` | compara, escreve | `supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-writer-bulk/index.ts` |
 | `tipo` | `engagement` | escreve | `src/lib/companyTimeline.ts` |
 | `tipo` | `notify` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
 | `tipo` | `open` | escreve | `src/lib/pipeline-funnel.ts` |
@@ -1391,6 +1392,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ApolloRateReason | ok \| cooldown \| minute_limit \| daily_limit \| unavailable | `supabase/functions/_shared/apollo-cache.ts` |
 | UpsertStrategy | place_id \| name_source \| manual | `supabase/functions/_shared/companies-upsert.ts` |
 | ServicoCookie | lusha \| leadcontact \| linkedin | `supabase/functions/_shared/cookies.ts` |
+| TONS_VALIDOS | "consultivo", "direto", "amigavel", "formal" | `supabase/functions/_shared/email-writer.ts` |
 | HikerErrorClass | rate_limit \| server \| network \| client \| not_found \| auth \| timeout | `supabase/functions/_shared/hiker-client.ts` |
 | InstagramTargetType | profile \| posts \| hashtag \| comments | `supabase/functions/_shared/instagram-config-hash.ts` |
 | LogLevel | info \| warn \| error | `supabase/functions/_shared/log-estruturado.ts` |
@@ -1486,6 +1488,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   { email: z.string().email("Endereço de email inválido").optional(), check_mx: z.boolean().optional().default(true), // Sondagem SMTP e opt-in: depende de a porta 25/587 estar liberada na saida // da funcao e custa ~1-3s por endereco. check_smtp: z.boolean().optional().default(false), organization_id: z.string().uuid().optional(), // Quando informado, o resultado e gravado no contato. Sem isso a verificacao // so aparece na tela e o bounce continua acontecendo no proximo disparo. contact_id: z.string().uuid().optional(), // PoC C: com `permutar: true` e sem `email`, gera candidatos a partir de // nome + dominio do contato e sonda um por um ate achar o entregavel. permutar: z.boolean().optional().default(false), }
   ```
   - Regras cruzadas (refine): “Informe email, ou permutar=true com contact_id”
+- **BodySchema** (`supabase/functions/email-writer-bulk/index.ts`, z.object):
+  ```ts
+  { campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }
+  ```
 - **BodySchema** (`supabase/functions/gmaps-places-search/index.ts`, z.object):
   ```ts
   { query: z.string().min(2).max(500), max_results: z.number().int().min(1).max(20).optional(), language: z.string().min(2).max(5).default("pt-BR"), }
@@ -1994,6 +2000,7 @@ _nenhum item encontrado_
 | `// aceita sem consultar o banco. Reduz load em ~80% em cenário de carga` | `supabase/functions/_shared/circuit-breaker.ts` |
 | `// Jitter ±30% para evitar thundering herd quando múltiplas edges falham simultaneamente` | `supabase/functions/_shared/cookies.ts` |
 | `const jitter = base * 0.3 * (Math.random() * 2 - 1);` | `supabase/functions/_shared/cookies.ts` |
+| `return (espaco > limite * 0.6 ? corte.slice(0, espaco) : corte).trim();` | `supabase/functions/_shared/email-writer.ts` |
 | `* - Base 15s, cap 600s, max 4 tentativas, jitter ±20%.` | `supabase/functions/_shared/hiker-client.ts` |
 | `const jitter = 1 + (rand() * 0.2 - 0.1);` | `supabase/functions/_shared/hiker-client.ts` |
 | `const jitter = 1 + (rand() * 0.4 - 0.2); // ±20%` | `supabase/functions/_shared/hiker-client.ts` |
@@ -2089,6 +2096,9 @@ _nenhum item encontrado_
 | `CLOSED_CACHE_TTL_MS` | `3000` | `supabase/functions/_shared/circuit-breaker.ts` |
 | `UNSUBSCRIBE_MAX_AGE_SECONDS` | `180` | `supabase/functions/_shared/descadastro.ts` |
 | `UNSUBSCRIBE_TARGET` | `"unsubscribe"` | `supabase/functions/_shared/descadastro.ts` |
+| `LIMITE_POR_LOTE` | `25` | `supabase/functions/_shared/email-writer.ts` |
+| `LIMITE_ASSUNTO` | `70` | `supabase/functions/_shared/email-writer.ts` |
+| `LIMITE_CORPO` | `900` | `supabase/functions/_shared/email-writer.ts` |
 | `CABECALHO_CORRELACAO` | `"x-correlation-id"` | `supabase/functions/_shared/erro-resposta.ts` |
 | `PRAZO_PADRAO_MS` | `20` | `supabase/functions/_shared/fetch-timeout.ts` |
 | `ESPERA_TOTAL_MAX_MS` | `20` | `supabase/functions/_shared/hiker-client.ts` |
@@ -2119,6 +2129,8 @@ _nenhum item encontrado_
 | `TTL_SUCCESS_MS` | `30` | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | `TTL_NOT_FOUND_MS` | `24` | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | `PRAZO_SMTP_MS` | `5` | `supabase/functions/email-verify/index.ts` |
+| `LIMITE_POR_HORA` | `40` | `supabase/functions/email-writer-bulk/index.ts` |
+| `CONCORRENCIA` | `3` | `supabase/functions/email-writer-bulk/index.ts` |
 | `MAX_BODY` | `8` | `supabase/functions/error-report/index.ts` |
 | `MAX_MESSAGE` | `1000` | `supabase/functions/error-report/index.ts` |
 | `MAX_STACK` | `4000` | `supabase/functions/error-report/index.ts` |
@@ -2397,6 +2409,7 @@ _nenhum item encontrado_
 | 1000 | `supabase/functions/cnpj-settings-status/index.ts` |
 | 1 | `supabase/functions/conversation-intel/index.ts` |
 | 1 | `supabase/functions/dlq-alerts/index.ts` |
+| 1 | `supabase/functions/email-writer-bulk/index.ts` |
 | 1 | `supabase/functions/error-report/index.ts` |
 | 1 | `supabase/functions/gmaps-proxy/index.ts` |
 | 10 | `supabase/functions/gmaps-proxy/index.ts` |
@@ -2567,6 +2580,7 @@ _nenhum item encontrado_
 | Organizacao ativa nao definida | `src/components/lux/analytics/useAnalyticsData.ts` |
 | Organizacao ativa nao definida | `src/components/lux/analytics/usePipelineFunnel.ts` |
 |        aria-live= | `src/components/lux/auth/RateLimitWarning.tsx` |
+| Falha ao escrever os e-mails | `src/components/lux/campaigns/BulkEmailWriter.tsx` |
 | Campanha não selecionada | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | Erro ao montar a lista | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | CSV precisa de uma coluna de nome (ex:  | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
@@ -2735,8 +2749,7 @@ _nenhum item encontrado_
 | Erro ao excluir | `src/hooks/useScheduledReports.ts` |
 | Falha no envio | `src/hooks/useScheduledReports.ts` |
 | Falha ao expurgar: ${err.message} | `src/hooks/useScrapeQueue.ts` |
-| Falha ao reprocessar em lote: ${err.message} | `src/hooks/useScrapeQueue.ts` |
-| … +122 linhas — lista completa em `context.json` | |
+| … +124 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2768,7 +2781,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2339 testes em 262 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2364 testes em 263 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2778,6 +2791,7 @@ _nenhum item encontrado_
 | `src/lib/dlq/__tests__/aggregations.test.ts` | 39 | filterByPeriod · retorna tudo quando period é null · filtra por janela de 24h · filtra por janela de 7 dias … |
 | `src/lib/__tests__/sanitize.test.ts` | 33 | escapeHtml · escapes & < > \ · leaves safe strings unchanged · handles empty string … |
 | `supabase/functions/_shared/__tests__/workflow-steps.test.ts` | 29 | passosDeAcao · ignora entradas invalidas e nao-array · traz os passos na ordem declarada · resolverTemplate … |
+| `supabase/functions/_shared/__tests__/email-writer.test.ts` | 25 | lerTextoPersonalizado · aceita JSON puro · remove cerca de markdown · devolve null quando nao e JSON … |
 | `supabase/functions/_shared/__tests__/ssrf-guard.test.ts` | 25 | isPrivateOrReservedIPv4 · bloqueia ${nome} (${ip}) · permite ${nome} (${ip}) · isPrivateOrReservedIPv6 … |
 | `supabase/functions/_shared/__tests__/lead-identity.test.ts` | 24 | normalizePersonName · remove acento, caixa e espaço extra · remove título de tratamento e sufixo geracional · remove pronomes/siglas entre parênteses e e-mail colado … |
 | `src/hooks/__tests__/useInstagramResults.test.ts` | 21 | flattenInstagramResult · achata o contato que vive dentro do JSONB normalized · aceita normalized serializado como texto JSON · não inventa dado quando normalized vem nulo ou inválido … |
@@ -3052,6 +3066,7 @@ _nenhum item encontrado_
 | `notifyOnCancel` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `notifyOnFailure` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `invoke(` | `src/components/lux/StakeholderFinderView.tsx` |
+| `invoke(` | `src/components/lux/campaigns/BulkEmailWriter.tsx` |
 | `invoke(` | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | `invoke(` | `src/components/lux/deals/DealDetailDrawer.tsx` |
 | `invoke(` | `src/components/lux/integrations/DeliverabilityCheckDialog.tsx` |
@@ -3306,6 +3321,8 @@ _nenhum item encontrado_
 | Business Development | `supabase/functions/_shared/departmentMap.ts` |
 | assinando o destinatario em lugar da URL, com `t` e prazo. Assim a rota nao | `supabase/functions/_shared/descadastro.ts` |
 | * true quando o domínio NÃO pode ser consultado (interno, reservado ou IP literal). */ | `supabase/functions/_shared/dns-guard.ts` |
+| Corta na ultima palavra inteira antes do limite: nao entrega palavra pela metade. | `supabase/functions/_shared/email-writer.ts` |
+| * Texto final que o disparo vai enviar. Personalizado vale apenas para o passo | `supabase/functions/_shared/email-writer.ts` |
 | Vai **somente** para o log, junto da correlação. Nunca para o corpo. | `supabase/functions/_shared/erro-resposta.ts` |
 | Tempo-limite para chamadas a serviços externos (etapas 181–190 de | `supabase/functions/_shared/fetch-timeout.ts` |
 | limite da plataforma, o ciclo seguinte do cron se sobrepõe e a fila para. | `supabase/functions/_shared/fetch-timeout.ts` |
@@ -3410,6 +3427,4 @@ _nenhum item encontrado_
 | SMTP nao pode reprovar um e-mail bom. | `supabase/functions/email-verify/index.ts` |
 | A conexao inteira tem prazo; servidor lento nunca segura a resposta. | `supabase/functions/email-verify/index.ts` |
 | * Executa o minimo do protocolo ate o RCPT TO e devolve a interpretacao. */ | `supabase/functions/email-verify/index.ts` |
-| 1. teto por IP na janela (mesma tabela de rate limit do login, etapa 036); | `supabase/functions/error-report/index.ts` |
-| quebra: o CSV continua saindo na resposta, apenas sem arquivo guardado. | `supabase/functions/export-scrape-job/index.ts` |
-| … +104 linhas — lista completa em `context.json` | |
+| … +109 linhas — lista completa em `context.json` | |

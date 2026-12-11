@@ -465,6 +465,7 @@
     "email-oauth-disconnect",
     "email-poll-replies",
     "email-verify",
+    "email-writer-bulk",
     "export-scrape-job",
     "gmaps-proxy",
     "hubspot-sync",
@@ -520,7 +521,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 330
+   "arquivos_puxados": 331
   },
   {
    "protegida": true,
@@ -1674,7 +1675,8 @@
    ],
    "edges": [
     "campaign-dispatch",
-    "campaign-enqueue-recipients"
+    "campaign-enqueue-recipients",
+    "email-writer-bulk"
    ],
    "canais_realtime": [
     "private:${user.id}:${activeOrgId}:dashboard"
@@ -1688,7 +1690,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "id": "companies",
@@ -2239,6 +2241,7 @@
     "email-oauth-disconnect",
     "email-poll-replies",
     "email-verify",
+    "email-writer-bulk",
     "export-scrape-job",
     "gmaps-proxy",
     "hubspot-sync",
@@ -2285,7 +2288,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 289
+   "arquivos_puxados": 290
   },
   {
    "id": "deals",

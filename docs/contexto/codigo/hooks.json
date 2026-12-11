@@ -310,7 +310,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 58,
+   "usado_por": 59,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -332,6 +332,7 @@
     "src/components/lux/SettingsView.tsx",
     "src/components/lux/StakeholderFinderView.tsx",
     "src/components/lux/WorkflowsView.tsx",
+    "src/components/lux/campaigns/BulkEmailWriter.tsx",
     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
     "src/components/lux/companies/ImportCompaniesDialog.tsx",
     "src/components/lux/integrations/AuthUrlConfirmDialog.tsx",
@@ -340,8 +341,7 @@
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/integrations/EnvProfilesPanel.tsx",
     "src/components/lux/integrations/OAuthSandboxPanel.tsx",
-    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
-    "src/components/lux/integrations/RedirectUriChecklist.tsx"
+    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -1300,9 +1300,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/automation/email-step-template.ts",
+    "src/components/lux/campaigns/BulkEmailWriter.tsx",
     "src/components/lux/campaigns/EmailTemplatePicker.tsx",
     "src/components/lux/campaigns/EmailTemplatesTab.tsx"
    ],

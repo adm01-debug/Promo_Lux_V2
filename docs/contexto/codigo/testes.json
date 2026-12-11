@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 280,
+ "total": 281,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 256
+  "unit": 257
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 221
+   "arquivos": 222
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2068,6 +2068,15 @@
    "casos": 14
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/email-writer.test.ts",
+   "tipo": "unit",
+   "linhas": 148,
+   "testa": [
+    "supabase/functions/_shared/email-writer.ts"
+   ],
+   "casos": 18
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
    "tipo": "unit",
    "linhas": 146,
@@ -2808,6 +2817,7 @@
   "supabase/functions/_shared/domain/ipc/scoring.ts": 3,
   "supabase/functions/_shared/domain/scrape-job-machine.ts": 1,
   "supabase/functions/_shared/email-permutator.ts": 1,
+  "supabase/functions/_shared/email-writer.ts": 1,
   "supabase/functions/_shared/erro-resposta.ts": 1,
   "supabase/functions/_shared/fetch-timeout.ts": 1,
   "supabase/functions/_shared/forma-resposta.ts": 1,
@@ -2944,6 +2954,7 @@
    "email-poll-replies",
    "email-unsubscribe",
    "email-verify",
+   "email-writer-bulk",
    "error-report",
    "export-scrape-job",
    "gmaps-places-search",

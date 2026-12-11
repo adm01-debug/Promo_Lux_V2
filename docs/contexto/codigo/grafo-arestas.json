@@ -182,6 +182,7 @@
   "src/components/lux/CampaignsView.tsx": [
    "src/components/lux/DataError.tsx",
    "src/components/lux/EmptyState.tsx",
+   "src/components/lux/campaigns/BulkEmailWriter.tsx",
    "src/components/lux/campaigns/CampaignFormFields.tsx",
    "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
    "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
@@ -917,6 +918,17 @@
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useAutomationsMonitor.ts"
+  ],
+  "src/components/lux/campaigns/BulkEmailWriter.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/use-toast.ts",
+   "src/hooks/useEmailTemplates.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/lux/campaigns/CampaignFormFields.tsx": [
    "src/components/lux/campaigns/EmailTemplatePicker.tsx",
@@ -2869,6 +2881,9 @@
   "supabase/functions/_shared/domain/ipc/scoring.ts": [
    "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts"
   ],
+  "supabase/functions/_shared/email-writer.ts": [
+   "supabase/functions/_shared/template-campanha.ts"
+  ],
   "supabase/functions/_shared/hiker-client.ts": [
    "supabase/functions/_shared/apify-fixtures.ts"
   ],
@@ -2930,6 +2945,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/descadastro.ts",
+   "supabase/functions/_shared/email-writer.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/template-campanha.ts",
@@ -2998,6 +3014,12 @@
    "supabase/functions/_shared/email-permutator.ts",
    "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/smtp-check.ts"
+  ],
+  "supabase/functions/email-writer-bulk/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/email-writer.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/org-function-rate-limit.ts"
   ],
   "supabase/functions/error-report/index.ts": [
    "supabase/functions/_shared/cors.ts",

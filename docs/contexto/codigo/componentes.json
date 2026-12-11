@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 275,
+ "total": 276,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -616,6 +616,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/campaigns/BulkEmailWriter.tsx",
+   "exports": [
+    "BulkEmailWriter"
+   ],
+   "export_default": null,
+   "linhas": 179,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useEmailTemplates"
+   ],
+   "tabelas": [],
+   "edges": [
+    "email-writer-bulk"
+   ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/campaigns/CampaignFormFields.tsx",
    "exports": [
     "AbConfig",
@@ -712,7 +730,7 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 522,
+   "linhas": 538,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -3892,7 +3910,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 123,
+   "usado_por": 124,
    "orfao": false
   },
   {
@@ -3927,7 +3945,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 153,
+   "usado_por": 154,
    "orfao": false
   },
   {
@@ -4005,7 +4023,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "orfao": false
   },
   {
@@ -4078,7 +4096,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 54,
+   "usado_por": 55,
    "orfao": false
   },
   {
@@ -4146,7 +4164,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "orfao": false
   },
   {
@@ -4292,7 +4310,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "orfao": false
   },
   {

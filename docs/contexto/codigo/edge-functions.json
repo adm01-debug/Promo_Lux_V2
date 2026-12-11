@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 71,
+ "total": 72,
  "verify_jwt_false": [
   "admin-list-companies",
   "bitrix-pull",
@@ -57,6 +57,7 @@
   "supabase/functions/_shared/__tests__/discover.test.ts",
   "supabase/functions/_shared/__tests__/dns-guard.test.ts",
   "supabase/functions/_shared/__tests__/email-permutator.test.ts",
+  "supabase/functions/_shared/__tests__/email-writer.test.ts",
   "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
   "supabase/functions/_shared/__tests__/fetch-timeout.test.ts",
   "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
@@ -123,6 +124,7 @@
   "supabase/functions/_shared/domain/ipc/scoring.ts",
   "supabase/functions/_shared/domain/scrape-job-machine.ts",
   "supabase/functions/_shared/email-permutator.ts",
+  "supabase/functions/_shared/email-writer.ts",
   "supabase/functions/_shared/erro-resposta.ts",
   "supabase/functions/_shared/fetch-timeout.ts",
   "supabase/functions/_shared/forma-resposta.ts",
@@ -324,7 +326,7 @@
    "nome": "campaign-dispatch",
    "entrada": "supabase/functions/campaign-dispatch/index.ts",
    "arquivos": 1,
-   "linhas": 984,
+   "linhas": 1005,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -371,6 +373,7 @@
     "cors.ts",
     "cron-auth.ts",
     "descadastro.ts",
+    "email-writer.ts",
     "fetch-timeout.ts",
     "log-estruturado.ts",
     "template-campanha.ts",
@@ -926,6 +929,49 @@
    ],
    "chamada_pelo_front": [
     "src/components/lux/lusha/EmailVerifyBadge.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "email-writer-bulk",
+   "entrada": "supabase/functions/email-writer-bulk/index.ts",
+   "arquivos": 1,
+   "linhas": 340,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "campaign_recipients",
+    "campaigns",
+    "companies",
+    "email_templates",
+    "organization_members"
+   ],
+   "rpcs": [],
+   "env": [
+    "LOVABLE_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "cors.ts",
+    "email-writer.ts",
+    "fetch-timeout.ts",
+    "org-function-rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/lux/campaigns/BulkEmailWriter.tsx"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,

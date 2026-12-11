@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 674,
- "arestas": 2320,
+ "nos": 677,
+ "arestas": 2336,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 153
+   "importado_por": 154
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 133
+   "importado_por": 134
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 123
+   "importado_por": 124
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 58
+   "importado_por": 59
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
@@ -42,23 +42,23 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 54
+   "importado_por": 55
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 51
+   "importado_por": 52
+  },
+  {
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 44
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
    "importado_por": 44
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 43
-  },
-  {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 37
+   "importado_por": 38
   },
   {
    "arquivo": "supabase/functions/_shared/cron-auth.ts",
@@ -105,15 +105,15 @@
    "importado_por": 20
   },
   {
+   "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
+   "importado_por": 20
+  },
+  {
    "arquivo": "src/hooks/useNavigationHistory.ts",
    "importado_por": 19
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 19
-  },
-  {
-   "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
    "importado_por": 19
   },
   {
@@ -145,15 +145,15 @@
    "importado_por": 14
   },
   {
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 13
+  },
+  {
    "arquivo": "src/lib/demoData.ts",
    "importado_por": 13
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 12
-  },
-  {
-   "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 12
   },
   {
