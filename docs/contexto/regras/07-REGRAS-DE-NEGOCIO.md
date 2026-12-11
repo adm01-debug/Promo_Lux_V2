@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c01fd19a4f` · branch `main` · 2026-12-11 12:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e9312fa696` · branch `main` · 2026-12-11 13:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -435,9 +435,13 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `campaigns` | `failed` | default 0 |
 | `campaigns` | `ab_test_enabled` | default false |
 | `campaigns` | `ab_min_confidence` | default 0.95 |
+| `campaigns` | `send_window_enabled` | default false |
 | `campaigns` | `ab_min_sample` | obrigatório |
 | `campaigns` | `ab_winner_metric` | obrigatório |
 | `campaigns` | `bounced` | obrigatório |
+| `campaigns` | `send_window_days` | obrigatório |
+| `campaigns` | `send_window_end` | obrigatório |
+| `campaigns` | `send_window_start` | obrigatório |
 | `agent_chat_messages` | `id` | PK; default gen_random_uuid() |
 | `agent_chat_messages` | `user_id` | default auth.uid() |
 | `agent_chat_messages` | `role` | obrigatório; CHECK role IN ('user', 'agent') |
@@ -613,11 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `email_sync_log` | `id` | PK; default gen_random_uuid() |
 | `email_sync_log` | `email_account_id` | obrigatório; FK → email_accounts.id ON DELETE CASCADE |
 | `email_sync_log` | `organization_id` | obrigatório |
-| `email_sync_log` | `scope_type` | obrigatório; CHECK scope_type IN ('user','organization') |
-| `email_sync_log` | `provider` | obrigatório |
-| `email_sync_log` | `status` | obrigatório; CHECK status IN ('success','error','skipped','refresh_failed') |
-| `email_sync_log` | `reconnect_required` | default false |
-| … +973 linhas — lista completa em `context.json` | | |
+| … +977 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1898,6 +1898,14 @@ _nenhum item encontrado_
   ```
   const bad = en.filter((d) => !LUSHA_DEPARTMENTS.includes(d)); if (bad.length > 0) { throw new Error( `departamento inválido para a Lusha: ${bad.join(", ")}. ` + `Válidos: ${LUSHA_DEPARTMENTS.join(", ")}`, ); }
   ```
+- **fusoValido(timeZone: string | null | undefined)** — `supabase/functions/_shared/send-window.ts`
+  ```
+  if (!timeZone) return FUSO_PADRAO; try { new Intl.DateTimeFormat("en-US", { timeZone }).format(new Date()); return timeZone; } catch { return FUSO_PADRAO; }
+  ```
+- **valor(tipo: string)** — `supabase/functions/_shared/send-window.ts`
+  ```
+  Number(partes.find((p) => p.type === tipo)?.value ?? 0);
+  ```
 - **generateTraceId()** — `supabase/functions/_shared/tracing.ts`
   ```
   return Array.from(crypto.getRandomValues(new Uint8Array(16))) .map(b => b.toString(16).padStart(2, '0')) .join('');
@@ -2115,6 +2123,7 @@ _nenhum item encontrado_
 | `LIMITE` | `200` | `supabase/functions/_shared/qa-run-key.ts` |
 | `SCIM_USER_SCHEMA` | `"urn:ietf:params:scim:schemas:core:2.0:User"` | `supabase/functions/_shared/scim-core.ts` |
 | `SCIM_LIST_SCHEMA` | `"urn:ietf:params:scim:api:messages:2.0:ListResponse"` | `supabase/functions/_shared/scim-core.ts` |
+| `FUSO_PADRAO` | `"America/Sao_Paulo"` | `supabase/functions/_shared/send-window.ts` |
 | `UA_SITE` | `"Mozilla/5.0 (compatible; lux-site-email/1.0)"` | `supabase/functions/_shared/site-email.ts` |
 | `REMETENTE_SONDAGEM` | `"verify@example.com"` | `supabase/functions/_shared/smtp-check.ts` |
 | `MAX_TRACKED_LINKS` | `50` | `supabase/functions/_shared/tracking-links.ts` |
@@ -2790,7 +2799,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2385 testes em 266 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2394 testes em 267 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2892,6 +2901,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/dns-guard.test.ts` | 9 | isBlockedLookupDomain · permite %s · MX nulo (RFC 7505) · reconhece  … |
 | `supabase/functions/_shared/__tests__/log-estruturado.test.ts` | 9 | log estruturado das edges · emite uma unica linha JSON com funcao, nivel, mensagem e horario · usa o console do nivel pedido · carimba o trace_id do traceparent do front … |
 | `supabase/functions/_shared/__tests__/qa-run-key.test.ts` | 9 | qa-run-key (etapa 166) · usa a chave pronta quando o CI manda run_key · monta a chave a partir do run_id do metadata · aceita run_id numerico … |
+| `supabase/functions/_shared/__tests__/send-window.test.ts` | 9 | janela de envio (C6) · libera sempre quando a campanha nao tem janela configurada · bloqueia fora do horario comercial e reagenda para a abertura do proximo dia util · reagenda para a manha seguinte quando o expediente do dia ja fechou … |
 | `supabase/functions/_shared/__tests__/webhook-backoff.test.ts` | 9 | webhookRetryDelayMs · segue exatamente 1min / 5min / 15min / 1h / 6h · nunca devolve undefined fora da faixa · e monotonicamente crescente … |
 | `src/components/lux/__tests__/CompanyTable.test.tsx` | 8 | CompanyTable — Virtualized list · renders Score IPC header · renders company names · applies correct score color classes … |
 | `src/components/lux/__tests__/DashboardView.test.tsx` | 8 | DashboardView — P1 Chart Legibility · renders Performance Semanal chart section · renders chart with strokeWidth 2.5 for better legibility · renders chart dots for data points … |
@@ -3379,6 +3389,7 @@ _nenhum item encontrado_
 | * Ambientes nos quais esta tabela ainda não existe ou deve ser ignorada no teste de isolamento. | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | empresa raspada e gravada com `organization_id`, e o banco garante no maximo | `supabase/functions/_shared/scrape-results-save.ts` |
 | Nota ausente nao pode virar 0: `Number("")` e `Number(null)` dao 0 e a | `supabase/functions/_shared/scrape-results-save.ts` |
+| Regra explicita (nao e' modelo): a campanha diz em que horas locais e em que | `supabase/functions/_shared/send-window.ts` |
 | // Custo controlado: nunca mais que `maxPaginas` requests por empresa, prazo | `supabase/functions/_shared/site-email.ts` |
 | * O SMTP aqui e deliberadamente minimo: EHLO, MAIL FROM, RCPT TO, RSET e QUIT. | `supabase/functions/_shared/smtp-check.ts` |
 | * Parte pura/síncrona da validação: protocolo, host literalmente proibido, e | `supabase/functions/_shared/ssrf-guard.ts` |
@@ -3415,6 +3426,7 @@ _nenhum item encontrado_
 | Gate de auth (gap R27-CRIT-01): aceita apenas | `supabase/functions/campaign-dispatch/index.ts` |
 | podem mais ser contatados. Consulta apenas os e-mails do batch corrente. | `supabase/functions/campaign-dispatch/index.ts` |
 | Regra: só o descadastro ATIVO bloqueia envio. Registro na lixeira | `supabase/functions/campaign-dispatch/index.ts` |
+| C6 — fora da janela local do destinatario: nao envia, apenas reagenda | `supabase/functions/campaign-dispatch/index.ts` |
 | Etapas de espera (wait/delay): apenas agenda a próxima ação e avança. | `supabase/functions/campaign-dispatch/index.ts` |
 | Etapa de e-mail: validação defensiva do endereço. | `supabase/functions/campaign-dispatch/index.ts` |
 | Seleção de variante A/B: apenas a etapa 0 decide (etapas seguintes | `supabase/functions/campaign-dispatch/index.ts` |
@@ -3437,6 +3449,4 @@ _nenhum item encontrado_
 | prazo de 10 minutos; o callback exige que exista, seja do usuario | `supabase/functions/email-oauth-connect/index.ts` |
 | autenticado e esteja no prazo, e o apaga ao usar (uso unico). | `supabase/functions/email-oauth-connect/index.ts` |
 | Permissão: dono pode remover a sua própria; org accounts exigem admin | `supabase/functions/email-oauth-disconnect/index.ts` |
-| Conta na lixeira (deleted_at) nao pode continuar sendo sincronizada. | `supabase/functions/email-poll-replies/index.ts` |
-| SMTP nao pode reprovar um e-mail bom. | `supabase/functions/email-verify/index.ts` |
-| … +111 linhas — lista completa em `context.json` | |
+| … +113 linhas — lista completa em `context.json` | |

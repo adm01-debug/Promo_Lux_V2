@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 403,
+ "migrations": 404,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -5373,6 +5373,34 @@
      "default": "0",
      "ref": null
     },
+    "send_window_days": {
+     "tipo": "smallint[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{1",
+     "ref": null
+    },
+    "send_window_enabled": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "send_window_end": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "18",
+     "ref": null
+    },
+    "send_window_start": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "8",
+     "ref": null
+    },
     "sent": {
      "tipo": "integer",
      "nn": true,
@@ -5502,6 +5530,10 @@
     "organization_id": "string",
     "prospects": "number",
     "replied": "number",
+    "send_window_days": "number[]",
+    "send_window_enabled": "boolean",
+    "send_window_end": "number",
+    "send_window_start": "number",
     "sent": "number",
     "sequence": "Json",
     "start_date": "string | null",
@@ -6920,6 +6952,11 @@
     {
      "nome": "idx_companies_starred",
      "colunas": "starred",
+     "unico": false
+    },
+    {
+     "nome": "idx_companies_timezone",
+     "colunas": "organization_id, id",
      "unico": false
     },
     {

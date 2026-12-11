@@ -2974,6 +2974,7 @@
    "supabase/functions/_shared/email-writer.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/send-window.ts",
    "supabase/functions/_shared/template-campanha.ts",
    "supabase/functions/_shared/tracking-links.ts"
   ],

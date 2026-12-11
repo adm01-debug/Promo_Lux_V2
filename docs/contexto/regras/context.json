@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c01fd19a4f95e6afb0d2ec1fb63d58d7bfd2efc2",
+  "sha": "e9312fa696720bd5881af8e4d4db0ab43f843374",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-11 12:51 UTC",
-  "files_total": 1617,
-  "code_files": 1385,
-  "code_lines": 197379
+  "generated_at": "2026-12-11 13:25 UTC",
+  "files_total": 1620,
+  "code_files": 1388,
+  "code_lines": 197847
  },
  "version": "1.3.2",
- "facts_hash": "becb997e68980313",
+ "facts_hash": "fd7e46e2eeb4206e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,8 +263,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 585,
-   ".sql": 416,
+   ".ts": 587,
+   ".sql": 417,
    ".tsx": 346,
    ".mjs": 28,
    ".py": 7,
@@ -1675,6 +1675,13 @@
       "src": "supabase/migrations/20261122310000_c14_ab_significance.sql"
      },
      {
+      "name": "send_window_enabled",
+      "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql"
+     },
+     {
       "name": "ab_min_sample",
       "type": "number not null",
       "fk": "",
@@ -1725,6 +1732,27 @@
      },
      {
       "name": "bounced",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "send_window_days",
+      "type": "number[] not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "send_window_end",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "send_window_start",
       "type": "number not null",
       "fk": "",
       "generated": "",
@@ -26820,6 +26848,14 @@
     "src": "supabase/migrations/20261210200000_tarefas_do_deal_atribuicao_e_recorrencia.sql"
    },
    {
+    "name": "idx_companies_timezone",
+    "table": "companies",
+    "columns": "organization_id, id",
+    "unique": false,
+    "where": "WHERE deleted_at IS NULL",
+    "src": "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql"
+   },
+   {
     "name": "idx_campaign_recipients_personalized_pendente",
     "table": "campaign_recipients",
     "columns": "campaign_id, personalized_step",
@@ -27321,6 +27357,7 @@
    "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
    "supabase/migrations/20261210200000_tarefas_do_deal_atribuicao_e_recorrencia.sql",
    "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql",
+   "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql",
    "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
@@ -38117,6 +38154,10 @@
    "column:deal_tasks.assigned_to": "Membro da organizacao responsavel pela tarefa; nulo = responsavel e o dono (user_id).",
    "column:deal_tasks.recurrence": "none | daily | weekly | monthly. Ao concluir, a proxima ocorrencia e criada.",
    "column:deal_tasks.snoozed_until": "Lembrete silenciado ate este instante.",
+   "column:campaigns.send_window_enabled": "Quando true, o disparo so acontece dentro da janela local do destinatario (C6).",
+   "column:campaigns.send_window_start": "Hora local (0-23) em que a janela abre.",
+   "column:campaigns.send_window_end": "Hora local (1-24) em que a janela fecha (exclusiva).",
+   "column:campaigns.send_window_days": "Dias da semana permitidos, ISO: 1=segunda ... 7=domingo.",
    "column:campaign_recipients.personalized_subject": "Assunto escrito para este destinatario (email-writer-bulk). Nulo = usa o assunto do passo da sequencia.",
    "column:campaign_recipients.personalized_body": "Corpo escrito para este destinatario (email-writer-bulk). Nulo = usa o corpo do passo da sequencia.",
    "column:campaign_recipients.personalized_step": "Indice do passo da sequencia a que o texto personalizado se aplica."
@@ -41916,7 +41957,7 @@
   {
    "module": "src/components",
    "files": 366,
-   "lines": 61006,
+   "lines": 61145,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42408,7 +42449,7 @@
   {
    "module": "src/integrations",
    "files": 19,
-   "lines": 10015,
+   "lines": 10027,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -42736,8 +42777,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 231,
-   "lines": 41216,
+   "files": 233,
+   "lines": 41480,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -42929,6 +42970,7 @@
     "supabase/functions/_shared/schemas.ts",
     "supabase/functions/_shared/scim-core.ts",
     "supabase/functions/_shared/scrape-results-save.ts",
+    "supabase/functions/_shared/send-window.ts",
     "supabase/functions/_shared/site-email.ts",
     "supabase/functions/_shared/smtp-check.ts",
     "supabase/functions/_shared/ssrf-guard.ts",
@@ -42955,14 +42997,13 @@
     "supabase/functions/_shared/__tests__/crm-sync.test.ts",
     "supabase/functions/_shared/__tests__/cron-auth.test.ts",
     "supabase/functions/_shared/__tests__/descadastro.test.ts",
-    "supabase/functions/_shared/__tests__/discover.test.ts",
-    "supabase/functions/_shared/__tests__/dns-guard.test.ts"
+    "supabase/functions/_shared/__tests__/discover.test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 403,
-   "lines": 33129,
+   "files": 404,
+   "lines": 33182,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -44824,6 +44865,10 @@
     "organization_id",
     "prospects",
     "replied",
+    "send_window_days",
+    "send_window_enabled",
+    "send_window_end",
+    "send_window_start",
     "sent",
     "sequence",
     "start_date",
@@ -44923,6 +44968,7 @@
     "source",
     "starred",
     "thumbnail_url",
+    "timezone",
     "updated_at",
     "user_id",
     "version",
@@ -50930,6 +50976,10 @@
     "text": "Nota ausente nao pode virar 0: `Number(\"\")` e `Number(null)` dao 0 e a"
    },
    {
+    "file": "supabase/functions/_shared/send-window.ts",
+    "text": "Regra explicita (nao e' modelo): a campanha diz em que horas locais e em que"
+   },
+   {
     "file": "supabase/functions/_shared/site-email.ts",
     "text": "// Custo controlado: nunca mais que `maxPaginas` requests por empresa, prazo"
    },
@@ -51072,6 +51122,10 @@
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "text": "Regra: só o descadastro ATIVO bloqueia envio. Registro na lixeira"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "text": "C6 — fora da janela local do destinatario: nao envia, apenas reagenda"
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
@@ -52207,6 +52261,11 @@
    },
    {
     "table": "campaigns",
+    "column": "send_window_enabled",
+    "rule": "default false"
+   },
+   {
+    "table": "campaigns",
     "column": "ab_min_sample",
     "rule": "obrigatório"
    },
@@ -52218,6 +52277,21 @@
    {
     "table": "campaigns",
     "column": "bounced",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "campaigns",
+    "column": "send_window_days",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "campaigns",
+    "column": "send_window_end",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "campaigns",
+    "column": "send_window_start",
     "rule": "obrigatório"
    },
    {
@@ -58436,6 +58510,11 @@
     "file": "supabase/functions/_shared/scim-core.ts",
     "name": "SCIM_LIST_SCHEMA",
     "value": "\"urn:ietf:params:scim:api:messages:2.0:ListResponse\""
+   },
+   {
+    "file": "supabase/functions/_shared/send-window.ts",
+    "name": "FUSO_PADRAO",
+    "value": "\"America/Sao_Paulo\""
    },
    {
     "file": "supabase/functions/_shared/site-email.ts",
@@ -65081,6 +65160,18 @@
     "name": "assertValidDepartments",
     "params": "en: readonly string[]",
     "body": "const bad = en.filter((d) => !LUSHA_DEPARTMENTS.includes(d)); if (bad.length > 0) { throw new Error( `departamento inválido para a Lusha: ${bad.join(\", \")}. ` + `Válidos: ${LUSHA_DEPARTMENTS.join(\", \")}`, ); }"
+   },
+   {
+    "file": "supabase/functions/_shared/send-window.ts",
+    "name": "fusoValido",
+    "params": "timeZone: string | null | undefined",
+    "body": "if (!timeZone) return FUSO_PADRAO; try { new Intl.DateTimeFormat(\"en-US\", { timeZone }).format(new Date()); return timeZone; } catch { return FUSO_PADRAO; }"
+   },
+   {
+    "file": "supabase/functions/_shared/send-window.ts",
+    "name": "valor",
+    "params": "tipo: string",
+    "body": "Number(partes.find((p) => p.type === tipo)?.value ?? 0);"
    },
    {
     "file": "supabase/functions/_shared/tracing.ts",
@@ -74233,6 +74324,42 @@
    {
     "file": "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
     "name": "gmaps-proxy: download do provedor usa o mesmo gravador"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/send-window.test.ts",
+    "name": "janela de envio (C6)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/send-window.test.ts",
+    "name": "libera sempre quando a campanha nao tem janela configurada"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/send-window.test.ts",
+    "name": "bloqueia fora do horario comercial e reagenda para a abertura do proximo dia util"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/send-window.test.ts",
+    "name": "reagenda para a manha seguinte quando o expediente do dia ja fechou"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/send-window.test.ts",
+    "name": "nao reagenda quem ja esta dentro da janela"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/send-window.test.ts",
+    "name": "respeita o fuso do destinatario, nao o do servidor"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/send-window.test.ts",
+    "name": "cai no fuso padrao quando o fuso da empresa e invalido"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/send-window.test.ts",
+    "name": "calcula dia da semana ISO da hora local"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/send-window.test.ts",
+    "name": "saneia config invalida vinda do banco"
    },
    {
     "file": "supabase/functions/_shared/__tests__/site-email.test.ts",
@@ -105377,7 +105504,7 @@
   },
   "src/components/lux/CampaignsView.tsx": {
    "path": "src/components/lux/CampaignsView.tsx",
-   "lines": 538,
+   "lines": 561,
    "exports": [
     "const CampaignsView"
    ],
@@ -108503,11 +108630,12 @@
   },
   "src/components/lux/campaigns/CampaignFormFields.tsx": {
    "path": "src/components/lux/campaigns/CampaignFormFields.tsx",
-   "lines": 250,
+   "lines": 366,
    "exports": [
     "type SequenceVariant",
     "type SequenceStep",
     "type AbConfig",
+    "type SendWindowConfig",
     "const CampaignFormFields"
    ],
    "status_values": [
@@ -117733,7 +117861,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 7908,
+   "lines": 7920,
    "exports": [
     "type Json",
     "type Database",
@@ -123135,6 +123263,43 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/send-window.ts": {
+   "path": "supabase/functions/_shared/send-window.ts",
+   "lines": 143,
+   "exports": [
+    "interface SendWindowConfig",
+    "const JANELA_PADRAO",
+    "const FUSO_PADRAO",
+    "function fusoValido",
+    "interface HoraLocal",
+    "function horaLocal",
+    "function dentroDaJanela",
+    "function proximaJanela",
+    "function janelaDaCampanha"
+   ],
+   "params": [
+    {
+     "name": "FUSO_PADRAO",
+     "value": "\"America/Sao_Paulo\""
+    }
+   ],
+   "rule_comments": [
+    "Regra explicita (nao e' modelo): a campanha diz em que horas locais e em que"
+   ],
+   "doc": "C6 — janela de envio por fuso do destinatario. Regra explicita (nao e' modelo): a campanha diz em que horas locais e em que dias da semana pode disparar; o motor respeita e reagenda o que ficou fora.",
+   "calc_fns": [
+    {
+     "name": "fusoValido",
+     "params": "timeZone: string | null | undefined",
+     "body": "if (!timeZone) return FUSO_PADRAO; try { new Intl.DateTimeFormat(\"en-US\", { timeZone }).format(new Date()); return timeZone; } catch { return FUSO_PADRAO; }"
+    },
+    {
+     "name": "valor",
+     "params": "tipo: string",
+     "body": "Number(partes.find((p) => p.type === tipo)?.value ?? 0);"
+    }
+   ]
+  },
   "supabase/functions/_shared/site-email.ts": {
    "path": "supabase/functions/_shared/site-email.ts",
    "lines": 226,
@@ -124636,6 +124801,22 @@
     "gmaps-proxy: download do provedor usa o mesmo gravador"
    ]
   },
+  "supabase/functions/_shared/__tests__/send-window.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/send-window.test.ts",
+   "lines": 65,
+   "is_test": true,
+   "tests": [
+    "janela de envio (C6)",
+    "libera sempre quando a campanha nao tem janela configurada",
+    "bloqueia fora do horario comercial e reagenda para a abertura do proximo dia util",
+    "reagenda para a manha seguinte quando o expediente do dia ja fechou",
+    "nao reagenda quem ja esta dentro da janela",
+    "respeita o fuso do destinatario, nao o do servidor",
+    "cai no fuso padrao quando o fuso da empresa e invalido",
+    "calcula dia da semana ISO da hora local",
+    "saneia config invalida vinda do banco"
+   ]
+  },
   "supabase/functions/_shared/__tests__/site-email.test.ts": {
    "path": "supabase/functions/_shared/__tests__/site-email.test.ts",
    "lines": 125,
@@ -125419,7 +125600,7 @@
   },
   "supabase/functions/campaign-dispatch/index.ts": {
    "path": "supabase/functions/campaign-dispatch/index.ts",
-   "lines": 1005,
+   "lines": 1061,
    "tables": [
     {
      "table": "campaigns",
@@ -125470,6 +125651,10 @@
      "op": "select"
     },
     {
+     "table": "companies",
+     "op": "select"
+    },
+    {
      "table": "stakeholders",
      "op": "select"
     },
@@ -125485,6 +125670,10 @@
      "id",
      "name",
      "organization_id",
+     "send_window_days",
+     "send_window_enabled",
+     "send_window_end",
+     "send_window_start",
      "sequence",
      "start_date",
      "status"
@@ -125537,7 +125726,8 @@
      "location",
      "name",
      "organization_id",
-     "sector"
+     "sector",
+     "timezone"
     ],
     "stakeholders": [
      "id",
@@ -125641,6 +125831,7 @@
     "Gate de auth (gap R27-CRIT-01): aceita apenas",
     "podem mais ser contatados. Consulta apenas os e-mails do batch corrente.",
     "Regra: só o descadastro ATIVO bloqueia envio. Registro na lixeira",
+    "C6 — fora da janela local do destinatario: nao envia, apenas reagenda",
     "Etapas de espera (wait/delay): apenas agenda a próxima ação e avança.",
     "Etapa de e-mail: validação defensiva do endereço.",
     "Seleção de variante A/B: apenas a etapa 0 decide (etapas seguintes",
@@ -134901,6 +135092,10 @@
    "lines": 63,
    "uses_service_role": true
   },
+  "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql": {
+   "path": "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql",
+   "lines": 53
+  },
   "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql": {
    "path": "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
    "lines": 27
@@ -134915,10 +135110,26 @@
   }
  },
  "git": {
-  "sha": "c01fd19a4f95e6afb0d2ec1fb63d58d7bfd2efc2",
+  "sha": "e9312fa696720bd5881af8e4d4db0ab43f843374",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e9312fa",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(campanhas): janela de envio por fuso do destinatario (#503)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/CampaignsView.tsx",
+     "src/components/lux/campaigns/CampaignFormFields.tsx",
+     "src/integrations/supabase/types.ts",
+     "supabase/functions/_shared/__tests__/send-window.test.ts",
+     "supabase/functions/_shared/send-window.ts",
+     "supabase/functions/campaign-dispatch/index.ts",
+     "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql"
+    ]
+   },
    {
     "sha": "c01fd19",
     "date": "2026-12-11",
@@ -135273,44 +135484,39 @@
     "files": [
      "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "40650be",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(docs): fecha os itens 16, 59 e 67 da reverificacao e registra a rotacao do retroativo (#492)",
-    "files": [
-     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    17
+    18
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    4
+   ],
+   [
+    "supabase/functions/campaign-dispatch/index.ts",
+    4
    ],
    [
     "src/components/automation/WorkflowEditor.tsx",
     4
    ],
    [
-    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    4
+    "src/components/lux/CampaignsView.tsx",
+    3
    ],
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     3
    ],
    [
-    "supabase/functions/campaign-dispatch/index.ts",
-    3
-   ],
-   [
-    "src/components/lux/CampaignsView.tsx",
+    "src/components/lux/campaigns/CampaignFormFields.tsx",
     2
    ],
    [
@@ -135342,27 +135548,23 @@
     2
    ],
    [
+    "supabase/functions/_shared/__tests__/send-window.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/send-window.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql",
+    1
+   ],
+   [
     "src/components/lux/IntentSignalsView.tsx",
     1
    ],
    [
     "src/lib/__tests__/signal-groups.test.ts",
-    1
-   ],
-   [
-    "src/lib/signal-groups.ts",
-    1
-   ],
-   [
-    "src/components/lux/AnalyticsView.tsx",
-    1
-   ],
-   [
-    "src/components/lux/analytics/AttributionTab.tsx",
-    1
-   ],
-   [
-    "src/components/lux/analytics/useAtribuicao.ts",
     1
    ]
   ]

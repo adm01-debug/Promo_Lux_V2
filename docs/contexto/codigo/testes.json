@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 284,
+ "total": 285,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 260
+  "unit": 261
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 225
+   "arquivos": 226
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2368,6 +2368,15 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/send-window.test.ts",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "supabase/functions/_shared/send-window.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/site-email.test.ts",
    "tipo": "unit",
    "linhas": 125,
@@ -2872,6 +2881,7 @@
   "supabase/functions/_shared/retry-classification.ts": 1,
   "supabase/functions/_shared/scim-core.ts": 1,
   "supabase/functions/_shared/scrape-results-save.ts": 3,
+  "supabase/functions/_shared/send-window.ts": 1,
   "supabase/functions/_shared/site-email.ts": 1,
   "supabase/functions/_shared/smtp-check.ts": 1,
   "supabase/functions/_shared/ssrf-guard.ts": 1,

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c01fd19a4f` · branch `main` · 2026-12-11 12:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e9312fa696` · branch `main` · 2026-12-11 13:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -30,7 +30,7 @@
 | `campaign_recipients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
 | `campaign_replies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `campaign_warmup_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `campaigns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
+| `campaigns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 30 colunas | migration |
 | `changelog_entries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `circuit_breaker_alert_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `circuit_breaker_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |

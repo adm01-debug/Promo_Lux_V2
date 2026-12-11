@@ -87,6 +87,7 @@
   "supabase/functions/_shared/__tests__/scim-core.test.ts",
   "supabase/functions/_shared/__tests__/scrape-job-machine.test.ts",
   "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
+  "supabase/functions/_shared/__tests__/send-window.test.ts",
   "supabase/functions/_shared/__tests__/site-email.test.ts",
   "supabase/functions/_shared/__tests__/smtp-check.test.ts",
   "supabase/functions/_shared/__tests__/ssrf-guard.test.ts",
@@ -155,6 +156,7 @@
   "supabase/functions/_shared/schemas.ts",
   "supabase/functions/_shared/scim-core.ts",
   "supabase/functions/_shared/scrape-results-save.ts",
+  "supabase/functions/_shared/send-window.ts",
   "supabase/functions/_shared/site-email.ts",
   "supabase/functions/_shared/smtp-check.ts",
   "supabase/functions/_shared/ssrf-guard.ts",
@@ -326,7 +328,7 @@
    "nome": "campaign-dispatch",
    "entrada": "supabase/functions/campaign-dispatch/index.ts",
    "arquivos": 1,
-   "linhas": 1005,
+   "linhas": 1061,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -376,6 +378,7 @@
     "email-writer.ts",
     "fetch-timeout.ts",
     "log-estruturado.ts",
+    "send-window.ts",
     "template-campanha.ts",
     "tracking-links.ts"
    ],
