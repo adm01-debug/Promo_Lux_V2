@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 268,
+ "total": 269,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -167,7 +167,7 @@
     "ConversionTab"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 160,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -220,6 +220,22 @@
    "dominio": "components/lux",
    "hooks_locais": [
     "useLeaderboard"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/analytics/PipelineFunnelCard.tsx",
+   "exports": [
+    "PipelineFunnelCard"
+   ],
+   "export_default": null,
+   "linhas": 75,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "usePipelineFunnel"
    ],
    "tabelas": [],
    "edges": [],
@@ -4087,7 +4103,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "orfao": false
   },
   {

@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 271,
+ "total": 273,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 247
+  "unit": 249
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 212
+   "arquivos": 214
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1486,6 +1486,15 @@
    "casos": 10
   },
   {
+   "arquivo": "src/lib/__tests__/companyTimeline.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/lib/companyTimeline.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/__tests__/csv.test.ts",
    "tipo": "unit",
    "linhas": 44,
@@ -1606,6 +1615,15 @@
     "src/lib/orgErrorHandler.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/lib/__tests__/pipeline-funnel.test.ts",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "src/lib/pipeline-funnel.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/lib/__tests__/reportarErro.test.ts",
@@ -2662,6 +2680,7 @@
   "src/integrations/supabase/withOrg.ts": 22,
   "src/lib/api/workflows.ts": 1,
   "src/lib/campaigns.ts": 1,
+  "src/lib/companyTimeline.ts": 1,
   "src/lib/csv.ts": 1,
   "src/lib/deal-stages.ts": 1,
   "src/lib/demoViews.ts": 2,
@@ -2676,6 +2695,7 @@
   "src/lib/mfa-policy.ts": 1,
   "src/lib/money.ts": 1,
   "src/lib/orgErrorHandler.ts": 4,
+  "src/lib/pipeline-funnel.ts": 1,
   "src/lib/reportarErro.ts": 1,
   "src/lib/resilience/autotune.ts": 1,
   "src/lib/resilience/compareReport.ts": 1,
@@ -2777,6 +2797,7 @@
   ],
   "hooks": [
    "src/components/lux/analytics/useAnalyticsData.ts",
+   "src/components/lux/analytics/usePipelineFunnel.ts",
    "src/hooks/unsaved-changes-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useAccountDeletion.ts",

@@ -125,6 +125,7 @@
     "usePiiPreview",
     "usePiiRules",
     "usePiiScan",
+    "usePipelineFunnel",
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",
@@ -263,6 +264,7 @@
     "usePiiPreview",
     "usePiiRules",
     "usePiiScan",
+    "usePipelineFunnel",
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",
@@ -505,7 +507,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 312
+   "arquivos_puxados": 316
   },
   {
    "protegida": true,
@@ -1369,6 +1371,7 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "usePipelineFunnel",
     "useQuery",
     "useQueryClient",
     "useRecentActivity",
@@ -1401,6 +1404,7 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "usePipelineFunnel",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
@@ -1416,6 +1420,8 @@
    "tabelas": [
     "campaigns",
     "companies",
+    "deal_stages",
+    "deals",
     "notifications",
     "org_leaderboard",
     "organization_invites",
@@ -1457,7 +1463,7 @@
     "CFO",
     "CTO"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 46
   },
   {
    "id": "automations",
@@ -1708,9 +1714,14 @@
    ],
    "tabelas": [
     "bulk_imports",
+    "campaign_events",
+    "campaign_recipients",
     "cnpj_enrich_queue",
     "companies",
     "company_reviews",
+    "deal_activities",
+    "deal_tasks",
+    "deals",
     "intent_signals",
     "notifications",
     "organization_invites",
@@ -1746,7 +1757,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 68
+   "arquivos_puxados": 69
   },
   {
    "id": "dashboard",
@@ -1847,6 +1858,7 @@
     "usePiiPreview",
     "usePiiRules",
     "usePiiScan",
+    "usePipelineFunnel",
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",
@@ -1973,6 +1985,7 @@
     "usePiiPreview",
     "usePiiRules",
     "usePiiScan",
+    "usePipelineFunnel",
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",
@@ -2198,7 +2211,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 273
+   "arquivos_puxados": 277
   },
   {
    "id": "deals",

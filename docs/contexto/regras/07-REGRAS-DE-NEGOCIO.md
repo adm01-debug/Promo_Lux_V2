@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5c464df844` · branch `main` · 2026-12-10 23:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e363deb880` · branch `main` · 2026-12-11 03:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1163,10 +1163,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `conversation_intel` | compara, escreve | `src/components/lux/deals/DealDetailDrawer.tsx`<br>`supabase/functions/conversation-intel/index.ts` |
 | `type` | `courses` | escreve | `src/components/lux/lusha/DecisionMakersGrid.tsx` |
 | `type` | `deal` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/deals/DealCard.tsx` |
-| `type` | `discovery` | escreve | `src/hooks/useCompanyDetails.ts` |
+| `type` | `discovery` | escreve | `src/lib/companyTimeline.ts` |
 | `type` | `email` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`src/components/lux/campaigns/EmailTemplatePicker.tsx`<br>`supabase/functions/_shared/workflow-steps.ts`<br>… +2 |
 | `type` | `enrich` | compara, escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
-| `type` | `enrichment` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/hooks/useCompanyDetails.ts`<br>`src/lib/demoData.ts` |
+| `type` | `enrichment` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/lib/companyTimeline.ts`<br>`src/lib/demoData.ts` |
 | `type` | `error` | escreve | `src/lib/demoData.ts` |
 | `type` | `filter` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `funding` | escreve | `src/lib/demoData.ts` |
@@ -1183,11 +1183,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `oauthbearertoken` | escreve | `supabase/functions/scim/index.ts` |
 | `type` | `object` | escreve | `supabase/functions/public-api/openapi.ts` |
 | `type` | `open` | escreve | `src/hooks/useDeals.ts` |
+| `type` | `qualification` | escreve | `src/lib/companyTimeline.ts` |
 | `type` | `range` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
 | `type` | `scrape` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/hooks/useRealtimeScrapeJobs.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/gmaps-proxy/index.ts` |
 | `type` | `section` | escreve | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
 | `type` | `select` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
-| `type` | `signal` | escreve | `src/hooks/useCompanyDetails.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/lusha-search/index.ts`<br>`supabase/functions/org-violation-alerts/index.ts` |
+| `type` | `signal` | escreve | `src/lib/companyTimeline.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/lusha-search/index.ts`<br>`supabase/functions/org-violation-alerts/index.ts` |
 | `type` | `social_engagement` | escreve | `src/lib/demoData.ts` |
 | `type` | `source` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/api/workflows.ts`<br>`src/lib/demoData.ts` |
 | `type` | `spring` | escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/AnalyticsView.tsx`<br>`src/components/lux/AppBreadcrumbs.tsx`<br>`src/components/lux/CompanyTable.tsx`<br>`src/components/lux/ConnectionStatus.tsx`<br>… +10 |
@@ -1203,7 +1204,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `wait` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `webhook` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `website_visit` | escreve | `src/lib/demoData.ts` |
-| `type` | `won` | compara | `src/lib/deal-stages.ts` |
+| `type` | `won` | compara, escreve | `src/components/lux/analytics/usePipelineFunnel.ts`<br>`src/lib/deal-stages.ts` |
+| `type` | `workflow` | escreve | `src/lib/companyTimeline.ts` |
 | `role` | `CEO` | escreve | `src/lib/demoData.ts` |
 | `role` | `CFO` | escreve | `src/lib/demoData.ts` |
 | `role` | `CTO` | escreve | `src/lib/demoData.ts` |
@@ -1275,7 +1277,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `step` | `stage_verificando` | escreve | `supabase/functions/oracle-push-bitrix/index.ts` |
 | `tipo` | `delay` | compara | `src/lib/campaigns.ts` |
 | `tipo` | `email` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
+| `tipo` | `engagement` | escreve | `src/lib/companyTimeline.ts` |
 | `tipo` | `notify` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
+| `tipo` | `open` | escreve | `src/lib/pipeline-funnel.ts` |
+| `tipo` | `outreach` | escreve | `src/lib/companyTimeline.ts` |
 | `tipo` | `tag` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
 | `tipo` | `wait` | compara | `src/lib/campaigns.ts` |
 | `tipo` | `webhook` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
@@ -1757,6 +1762,10 @@ _nenhum item encontrado_
   ```
   return totals.map((t) => formatMoney(t.total, t.currency)).join(" · ");
   ```
+- **totaisDoFunil(linhas: EstagioDoFunil[])** — `src/lib/pipeline-funnel.ts`
+  ```
+  
+  ```
 - **totalsForSource(rows: readonly SourceQualityRow[], source: ContactSource,)** — `src/lib/sourceQualityReport.ts`
   ```
   const scoped = rows.filter((row) => row.source === source); const total = scoped.reduce((sum, row) => sum + (row.total ?? 0), 0); const withEmail = scoped.reduce((sum, row) => sum + (row.with_email ?? 0), 0); const brCount = scoped.reduce((sum, row) => sum + (row.br_count ?? 0), 0); const suppressed = scoped.reduce((sum, row) => sum + (row.suppressed ?? 0), 0); return { source, total, with_email: withEmail, br_count: brCount, suppressed, email_rate: rate(withEmail, total), br_rate: rate(brCount, …
@@ -1942,6 +1951,7 @@ _nenhum item encontrado_
 | `transition={{ delay: Math.min(i * 0.02, 0.3) }}` | `src/components/lux/ScrapeResultsView.tsx` |
 | `let val = Math.max(seed * 0.4, 1);` | `src/components/lux/StatsGrid.tsx` |
 | `val = Math.max(0, val + (Math.sin(seed + i * 1.3) * seed * 0.15));` | `src/components/lux/StatsGrid.tsx` |
+| `transition={{ delay: i * 0.05, duration: 0.5 }}` | `src/components/lux/analytics/PipelineFunnelCard.tsx` |
 | `const baseO = Math.random() * 0.35 + 0.1;` | `src/components/lux/auth/FloatingParticles.tsx` |
 | `dx: (Math.random() - 0.5) * 0.25,` | `src/components/lux/auth/FloatingParticles.tsx` |
 | `dy: (Math.random() - 0.5) * 0.25,` | `src/components/lux/auth/FloatingParticles.tsx` |
@@ -2047,6 +2057,8 @@ _nenhum item encontrado_
 | `THROTTLE_MS` | `1500` | `src/lib/orgErrorHandler.ts` |
 | `CORRELATION_WINDOW_MS` | `5` | `src/lib/orgErrorHandler.ts` |
 | `AUDIT_THROTTLE_MS` | `1000` | `src/lib/orgErrorHandler.ts` |
+| `SEM_ETAPA` | `"sem-etapa"` | `src/lib/pipeline-funnel.ts` |
+| `COR_PADRAO` | `"hsl(215, 12%, 50%)"` | `src/lib/pipeline-funnel.ts` |
 | `MAX_ENVIOS_POR_SESSAO` | `5` | `src/lib/reportarErro.ts` |
 | `INTERVALO_MINIMO_MS` | `1000` | `src/lib/reportarErro.ts` |
 | `TRACEPARENT_HEADER` | `"traceparent"` | `src/lib/tracingBrowser.ts` |
@@ -2316,6 +2328,7 @@ _nenhum item encontrado_
 | 10 | `src/components/lux/ScrapeResultsView.tsx` |
 | 500 | `src/components/lux/ScrapeResultsView.tsx` |
 | 0 | `src/components/lux/StakeholderFinderView.tsx` |
+| 20000 | `src/components/lux/analytics/usePipelineFunnel.ts` |
 | 500 | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | 100 | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | 50 | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
@@ -2345,6 +2358,9 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useAutomationsMonitor.ts` |
 | 500 | `src/hooks/useAutomationsMonitor.ts` |
 | 20 | `src/hooks/useChangelog.ts` |
+| 200 | `src/hooks/useCompanyDetails.ts` |
+| 40 | `src/hooks/useCompanyDetails.ts` |
+| 60 | `src/hooks/useCompanyDetails.ts` |
 | 10 | `src/hooks/useDashboardData.ts` |
 | 50 | `src/hooks/useOAuthSandboxSnapshots.ts` |
 | 50 | `src/hooks/usePartitionAdvisories.ts` |
@@ -2531,6 +2547,7 @@ _nenhum item encontrado_
 | Erro ao remover o workflow | `src/components/lux/WorkflowsView.tsx` |
 | Erro ao salvar a agenda | `src/components/lux/WorkflowsView.tsx` |
 | Organizacao ativa nao definida | `src/components/lux/analytics/useAnalyticsData.ts` |
+| Organizacao ativa nao definida | `src/components/lux/analytics/usePipelineFunnel.ts` |
 |        aria-live= | `src/components/lux/auth/RateLimitWarning.tsx` |
 | Campanha não selecionada | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | Erro ao montar a lista | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
@@ -2702,8 +2719,7 @@ _nenhum item encontrado_
 | Falha ao reprocessar em lote: ${err.message} | `src/hooks/useScrapeQueue.ts` |
 | Falha ao reprocessar: ${err.message} | `src/hooks/useScrapeQueue.ts` |
 | Falha ao descobrir páginas: ${e.message} | `src/hooks/useWebScrape.ts` |
-| Falha ao enfileirar: ${e.message} | `src/hooks/useWebScrape.ts` |
-| … +119 linhas — lista completa em `context.json` | |
+| … +120 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2735,7 +2751,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2276 testes em 253 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2288 testes em 255 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2896,7 +2912,9 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useScheduledReports.test.ts` | 6 | useScheduledReports.sendNow · dispara a edge function com o report_id e avisa o envio · nao anuncia envio quando o periodo ja foi enviado (skipped) · mostra a falha devolvida pela funcao em vez de sucesso … |
 | `src/hooks/__tests__/useScrapeQueueJobs.test.ts` | 6 | useScrapeQueueJobs · usa o prefixo que o realtime de scrape_jobs invalida · nao consulta quando nenhuma tarefa tem job ligado · deduplica e ordena os ids para a chave nao variar com a ordem da fila … |
 | `src/hooks/__tests__/useSidebarState.test.ts` | 6 | useSidebarState · starts expanded by default · toggles collapse state · persists collapsed state to localStorage … |
+| `src/lib/__tests__/companyTimeline.test.ts` | 6 | montarTimeline · traduz os eventos de campanha e separa engajamento de envio · ordena da mais recente para a mais antiga misturando fontes · marca tarefa concluída e usa due_at quando existe … |
 | `src/lib/__tests__/csv.test.ts` | 6 | buildCsv · prepends a UTF-8 BOM for Excel/PT-BR compatibility · quotes cells containing comma, quote, newline or semicolon · neutralizes formula injection (CSV injection) … |
+| `src/lib/__tests__/pipeline-funnel.test.ts` | 6 | funil por etapa do pipeline · ordena pelas posicoes das etapas e conta os negocios · agrupa etapas duplicadas na mesma posicao · negocio sem etapa conhecida vira linha  … |
 | `supabase/functions/_shared/__tests__/chaos.chi2.test.ts` | 6 | Chaos — χ² & colisões (Rodada #20) · χ² para rate=${rate} em ${N} tasks (erro relativo < 5%) · rate=0 absoluto (0 hits em 5.000) · rate=1 absoluto (5.000/5.000) … |
 | `supabase/functions/_shared/__tests__/chaos.test.ts` | 6 | shouldInjectChaos · é determinístico para o mesmo task_id · respeita rate=0 (nunca injeta) · respeita rate=1 (sempre injeta) … |
 | `supabase/functions/_shared/__tests__/crm-empresa.test.ts` | 6 | dominio: tira protocolo, www e caminho · dominio: aceita site sem protocolo · dominio: sem site ou sem ponto devolve null · texto vazio vira undefined para nao sobrescrever campo no CRM … |
@@ -3099,6 +3117,8 @@ _nenhum item encontrado_
 | deve ser persistido); se o servidor ainda responder JSON puro, cai no | `src/components/lux/ai-stream.ts` |
 | negocio fechado —, entao a tela so le e filtra; nunca escreve o estagio. | `src/components/lux/company-filters-utils.ts` |
 | `active` do registro em edicao: salvar nao pode reativar um relatorio | `src/components/lux/analytics/ScheduledReportsTab.tsx` |
+| * Funil construído a partir das etapas de negócio configuradas pela | `src/components/lux/analytics/usePipelineFunnel.ts` |
+| misturar pipelines de orgs diferentes somaria etapas de outro negócio. | `src/components/lux/analytics/usePipelineFunnel.ts` |
 | Variantes A/B — apenas na primeira etapa de e-mail. */} | `src/components/lux/campaigns/CampaignFormFields.tsx` |
 | Falha de carregamento não pode virar "zero" silencioso: os KPIs abaixo | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | só no navegador, a página 2 passa a filtrar apenas o que veio na página 2. | `src/components/lux/companies/companyListFilters.ts` |
@@ -3178,6 +3198,7 @@ _nenhum item encontrado_
 | ou apenas por edge functions / admin). Ficam sob RLS específica e NÃO | `src/integrations/supabase/withOrg.ts` |
 | * Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o | `src/lib/campaigns.ts` |
 | * Utilitários de CNPJ — normalização e validação dos dígitos verificadores. | `src/lib/cnpj.ts` |
+| * Junta as fontes numa timeline única, cortada em `limite` eventos. Datas | `src/lib/companyTimeline.ts` |
 | * Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para | `src/lib/deal-stages.ts` |
 | qualquer outra: um negócio ganho voltava para "contato inicial" e inflava a | `src/lib/deal-stages.ts` |
 | * O banco repete a mesma regra (migration da etapa 106) porque a API pública e | `src/lib/deal-stages.ts` |
@@ -3366,7 +3387,4 @@ _nenhum item encontrado_
 | 404 = negocio apagado la. Recria abaixo e troca o id. | `supabase/functions/hubspot-sync/index.ts` |
 | * Liga o negocio a empresa no HubSpot. Falha aqui nao invalida o negocio. */ | `supabase/functions/hubspot-sync/index.ts` |
 | Negocio local -> id da empresa no HubSpot, para ligar os dois la. | `supabase/functions/hubspot-sync/index.ts` |
-| Empresa fora do lote (ou negocio sem empresa numa sync pontual) fica | `supabase/functions/hubspot-sync/index.ts` |
-| params?: { limit?: number, max_attempts?: number, sla_seconds?: number, | `supabase/functions/instagram-enqueue/index.ts` |
-| Validacao por esquema (etapa 168): a validacao manual anterior deixava | `supabase/functions/instagram-enqueue/index.ts` |
-| … +93 linhas — lista completa em `context.json` | |
+| … +96 linhas — lista completa em `context.json` | |

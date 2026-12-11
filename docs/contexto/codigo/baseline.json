@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5c464df844adb599bd40e8b4a8f75e84b8b919e4",
+  "commit": "e363deb8801601e28af190dbe057555db55c3068",
   "branch": "main",
-  "data_commit": "2026-12-10T20:20:12-03:00",
+  "data_commit": "2026-12-10T23:47:23-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e363deb",
+    "data": "2026-12-10",
+    "assunto": "feat(analytics): funil por etapa do negocio na aba de conversao (#508)"
+   },
+   {
+    "sha": "8032618",
+    "data": "2026-12-10",
+    "assunto": "feat(empresas): timeline unificada com negocios, tarefas e campanhas (#505)"
+   },
+   {
+    "sha": "bb85f2a",
+    "data": "2026-12-10",
+    "assunto": "docs: migrations aplicadas em producao e C9 fechado (#500)"
+   },
    {
     "sha": "5c464df",
     "data": "2026-12-10",
@@ -116,28 +131,13 @@
     "sha": "a3eeca8",
     "data": "2026-12-08",
     "assunto": "chore(build): migra Tailwind 3 para 4 via @tailwindcss/vite (#477)"
-   },
-   {
-    "sha": "8fe7e3d",
-    "data": "2026-12-08",
-    "assunto": "chore(deps): 27 patches de producao (radix, hookform, react-query) (#475)"
-   },
-   {
-    "sha": "97dd24d",
-    "data": "2026-12-08",
-    "assunto": "chore(deps): vite 8.4.2, patches e remocao do react-day-picker orfao (#473)"
-   },
-   {
-    "sha": "700621b",
-    "data": "2026-12-08",
-    "assunto": "chore(deps): lucide-react 1.87 e @lovable.dev/mcp-js 3.6.2 (producao minor/patch) (#471)"
    }
   ],
-  "arquivos_mudados_7d": 417,
+  "arquivos_mudados_7d": 418,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 652
+    "mudancas": 654
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 80
+    "mudancas": 81
    },
    {
     "pasta": "src/components/ui",
@@ -160,11 +160,11 @@
     "mudancas": 42
    },
    {
-    "pasta": "package.json",
-    "mudancas": 24
+    "pasta": "src/lib/__tests__",
+    "mudancas": 26
    },
    {
-    "pasta": "src/lib/__tests__",
+    "pasta": "package.json",
     "mudancas": 24
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 80
+    "mudancas": 81
    },
    {
     "arquivo": "package.json",
@@ -238,15 +238,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 12
    },
    {
@@ -258,20 +258,16 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
@@ -294,6 +290,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 9
    }
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1549,
-  "arquivos_codigo": 926,
-  "linhas_codigo": 157282,
+  "arquivos_total": 1555,
+  "arquivos_codigo": 932,
+  "linhas_codigo": 157803,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 23,
-  "componentes": 268,
-  "hooks": 104,
+  "componentes": 269,
+  "hooks": 105,
   "edge_functions": 71,
   "tabelas": 136,
   "migrations": 398,
   "cron_jobs": 53,
-  "testes": 271,
+  "testes": 273,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 108
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 348,
-   "linhas": 59097
+   "arquivos": 350,
+   "linhas": 59236
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,15 +572,15 @@
   },
   "src/hooks": {
    "arquivos": 136,
-   "linhas": 16142
+   "linhas": 16144
   },
   "src/integrations": {
    "arquivos": 19,
    "linhas": 9946
   },
   "src/lib": {
-   "arquivos": 82,
-   "linhas": 8175
+   "arquivos": 86,
+   "linhas": 8555
   },
   "src/main.tsx": {
    "arquivos": 1,

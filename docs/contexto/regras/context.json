@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5c464df844adb599bd40e8b4a8f75e84b8b919e4",
+  "sha": "e363deb8801601e28af190dbe057555db55c3068",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-10 23:34 UTC",
-  "files_total": 1571,
-  "code_files": 1341,
-  "code_lines": 192631
+  "generated_at": "2026-12-11 03:02 UTC",
+  "files_total": 1577,
+  "code_files": 1347,
+  "code_lines": 193152
  },
  "version": "1.3.2",
- "facts_hash": "59e5e9339d70134c",
+ "facts_hash": "f1f92456358c8a1f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 557,
+   ".ts": 562,
    ".sql": 411,
-   ".tsx": 335,
+   ".tsx": 336,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -40436,7 +40436,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 348,
+  "components_count": 350,
   "hooks": [
    {
     "name": "useContacts",
@@ -40445,6 +40445,10 @@
    {
     "name": "useAnalyticsData",
     "file": "src/components/lux/analytics/useAnalyticsData.ts"
+   },
+   {
+    "name": "usePipelineFunnel",
+    "file": "src/components/lux/analytics/usePipelineFunnel.ts"
    },
    {
     "name": "useActiveOrganization",
@@ -41545,8 +41549,8 @@
   },
   {
    "module": "src/components",
-   "files": 348,
-   "lines": 59097,
+   "files": 350,
+   "lines": 59236,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -41560,6 +41564,8 @@
     "campaigns",
     "companies",
     "company_score_history",
+    "deal_stages",
+    "deals",
     "dlq_health_snapshots",
     "email_accounts",
     "feature_flags",
@@ -41800,13 +41806,15 @@
   {
    "module": "src/hooks",
    "files": 136,
-   "lines": 16142,
+   "lines": 16144,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
     "api_latency_alert_settings",
     "audit_logs",
     "automation_execution_logs",
+    "campaign_events",
+    "campaign_recipients",
     "changelog_entries",
     "circuit_breaker_alert_history",
     "circuit_breaker_alert_settings",
@@ -41899,7 +41907,7 @@
     "useCnpjAutoEnrichSetting.ts: useCnpjAutoEnrichSetting",
     "useCnpjEnrich.ts: CnpjPartner, CnpjActivity, CnpjEnrichData, CnpjEnrichStatus, useCnpjEnrich",
     "useCnpjEnrichFailures.ts: CnpjEnrichFailure, useCnpjEnrichFailures",
-    "useCompanyDetails.ts: CompanyStakeholder, CompanySignal, CompanyTimelineEntry, CompanyDetails, useCompanyDetails",
+    "useCompanyDetails.ts: CompanyStakeholder, CompanySignal, CompanyDetails, useCompanyDetails",
     "useCompanyReviews.ts: CompanyReview, useCompanyReviews",
     "useConfirm.tsx: ConfirmProvider",
     "useDashboardData.ts: DashboardStats, useDashboardStats, RecentCompany, useRecentCompanies, ActivityItem, useRecentActivity",
@@ -42089,8 +42097,8 @@
   },
   {
    "module": "src/lib",
-   "files": 82,
-   "lines": 8175,
+   "files": 86,
+   "lines": 8555,
    "tables": [
     "campaigns",
     "companies",
@@ -42101,6 +42109,7 @@
    "exports": [
     "campaigns.ts: CampaignStatus, isCampaignStatus, CampaignTransitionResult, checkCampaignTransition, campaignToggleAction, campaignHasEmailStep",
     "cnpj.ts: normalizeCnpj, formatCnpj, isValidCnpj",
+    "companyTimeline.ts: CompanyTimelineEntry, FonteTimeline, EVENTO_CAMPANHA, montarTimeline",
     "constants.ts: BUNDLE_BUDGETS, APP_CONFIG",
     "csv.ts: CsvValue, buildCsv, downloadCsv",
     "deal-stages.ts: StageType, StageLike, isClosedStageType, TransitionCheck, checkStageTransition",
@@ -42119,6 +42128,7 @@
     "money.ts: CurrencyTotal, groupByCurrency, formatMoney, formatCurrencyTotals",
     "orgErrorHandler.ts: registerQueryClient, viewForTable, navigateAfterOrgMismatch, runWithOrgRetry, OrgErrorBannerState, subscribeOrgErrorBanner",
     "permissions.ts: AppRole, Action, Entity, PERMISSION_MATRIX, can, ROLE_LABEL",
+    "pipeline-funnel.ts: EtapaParaFunil, NegocioParaFunil, EstagioDoFunil, montarFunilDeEstagios, totaisDoFunil",
     "redirectUriChecklist.ts: CheckSeverity, ChecklistItem, UriComparison, ChecklistReport, normalizeRedirectUri, buildRedirectUriChecklist",
     "reportarErro.ts: descreverErro, ReportarErroOptions, reportarErro, resetarEnvioDeErros",
     "rlsRegistry.ts: RLS_REGISTRY_TABLES, RLS_REGISTRY_EXEMPT",
@@ -42136,17 +42146,15 @@
     "departmentMap.data.ts: DEPT_MAP, SUGGESTED_DEPARTMENTS_PT, DepartmentResolution, resolveDepartments, findPtLabelForEn",
     "index.ts: defineMcp",
     "supabase.ts: supabaseForUser, toolError, requireAuth",
-    "get-company.ts: defineTool",
-    "get-dashboard-stats.ts: defineTool",
-    "list-companies.ts: defineTool"
+    "get-company.ts: defineTool"
    ],
    "docs": [
     "campaigns.ts: Etapa 108 (achado G29-2): transicoes validas de campanha num unico lugar. O botao da tela era uma alternancia de dois estados (\"active\" <-> qualquer outra coisa) numa entidade que tem quatro. Consequencia: rascunho virava ativa por um clique e, pior, campanha CONCLUIDA voltava a ativa e recomecava a …",
     "cnpj.ts: Utilitários de CNPJ — normalização e validação dos dígitos verificadores. Espelha a lógica usada na edge function `cnpj-enrich`.",
+    "companyTimeline.ts: Timeline unificada da empresa (B3 do `docs/auditoria-planejado/02-gaps-enterprise.md`). Antes a aba \"Timeline\" do modal só mostrava a criação da empresa, o enriquecimento e os sinais de intenção — negócios, atividades do CRM, tarefas e o que aconteceu nas campanhas (enviado/aberto/clicado/respondido …",
     "constants.ts: Definições de constantes gerais do sistema. Evita magic numbers espalhados pelo codebase. O scoring IPC (pesos/thresholds) vive só em supabase/functions/_shared/domain/ipc/scoring.ts — é a única implementação que roda de verdade (persiste ipc_score via gmaps-proxy). Chegou a existir uma cópia fronte …",
     "csv.ts: Utilitário de exportação CSV compatível com Excel/PT-BR (BOM UTF-8), com escape correto de vírgulas, aspas e quebras de linha.",
-    "deal-stages.ts: Transições permitidas entre etapas do funil (etapa 106 / G29-2). Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para qualquer outra: um negócio ganho voltava para \"contato inicial\" e inflava a contagem de conversão. As regras aqui são deliberadamente permissivas — voltar uma eta …",
-    "deepLink.ts: Navega para uma rota real do SPA pelo mesmo canal dos deep links de notificação (`lux:deep-link`), que o `DeepLinkBridge` (`src/App.tsx`) converte em `navigate()` do react-router — mantém o SPA, sem recarregar a página nem perder o cache das consultas."
+    "deal-stages.ts: Transições permitidas entre etapas do funil (etapa 106 / G29-2). Antes disso `DealsView.tsx:70-74` movia o negócio de qualquer etapa para qualquer outra: um negócio ganho voltava para \"contato inicial\" e inflava a contagem de conversão. As regras aqui são deliberadamente permissivas — voltar uma eta …"
    ],
    "deps": [
     "@lovable.dev/mcp-js",
@@ -42170,6 +42178,7 @@
    "file_list": [
     "src/lib/campaigns.ts",
     "src/lib/cnpj.ts",
+    "src/lib/companyTimeline.ts",
     "src/lib/constants.ts",
     "src/lib/csv.ts",
     "src/lib/deal-stages.ts",
@@ -42188,6 +42197,7 @@
     "src/lib/money.ts",
     "src/lib/orgErrorHandler.ts",
     "src/lib/permissions.ts",
+    "src/lib/pipeline-funnel.ts",
     "src/lib/redirectUriChecklist.ts",
     "src/lib/reportarErro.ts",
     "src/lib/rlsRegistry.ts",
@@ -42200,6 +42210,7 @@
     "src/lib/validarEnv.ts",
     "src/lib/viewRegistry.ts",
     "src/lib/__tests__/campaigns.test.ts",
+    "src/lib/__tests__/companyTimeline.test.ts",
     "src/lib/__tests__/csv.test.ts",
     "src/lib/__tests__/deal-stages.test.ts",
     "src/lib/__tests__/demoViews.test.ts",
@@ -42213,6 +42224,7 @@
     "src/lib/__tests__/orgErrorHandler.e2e.test.ts",
     "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
     "src/lib/__tests__/orgErrorHandler.test.ts",
+    "src/lib/__tests__/pipeline-funnel.test.ts",
     "src/lib/__tests__/reportarErro.test.ts",
     "src/lib/__tests__/safe-next-path.test.ts",
     "src/lib/__tests__/sanitize.test.ts",
@@ -42243,11 +42255,7 @@
     "src/lib/resilience/scenarios.ts",
     "src/lib/resilience/simulator.test.ts",
     "src/lib/resilience/simulator.ts",
-    "src/lib/resilience/__tests__/compareReport.test.ts",
-    "src/lib/schemas/auth.ts",
-    "src/lib/schemas/campaign.ts",
-    "src/lib/schemas/company.ts",
-    "src/lib/schemas/scrapeJob.ts"
+    "src/lib/resilience/__tests__/compareReport.test.ts"
    ]
   },
   {
@@ -42815,6 +42823,7 @@
    "campaign_events": {
     "select": [
      "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+     "src/hooks/useCompanyDetails.ts",
      "supabase/functions/send-scheduled-reports/index.ts",
      "supabase/functions/track-click/index.ts"
     ]
@@ -42835,6 +42844,7 @@
     "select": [
      "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
      "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+     "src/hooks/useCompanyDetails.ts",
      "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/campaign-enqueue-recipients/index.ts",
      "supabase/functions/email-unsubscribe/index.ts"
@@ -43076,6 +43086,7 @@
    },
    "deal_activities": {
     "select": [
+     "src/hooks/useCompanyDetails.ts",
      "src/hooks/useDeals.ts",
      "supabase/functions/conversation-intel/index.ts"
     ],
@@ -43113,6 +43124,7 @@
    },
    "deal_stages": {
     "select": [
+     "src/components/lux/analytics/usePipelineFunnel.ts",
      "src/hooks/useDeals.ts"
     ],
     "insert": [
@@ -43127,6 +43139,7 @@
    },
    "deal_tasks": {
     "select": [
+     "src/hooks/useCompanyDetails.ts",
      "src/hooks/useDeals.ts",
      "src/hooks/useTaskReminders.ts"
     ],
@@ -43143,6 +43156,8 @@
    },
    "deals": {
     "select": [
+     "src/components/lux/analytics/usePipelineFunnel.ts",
+     "src/hooks/useCompanyDetails.ts",
      "src/hooks/useDeals.ts",
      "src/integrations/supabase/__tests__/withOrg.readGuard.test.ts",
      "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
@@ -44522,8 +44537,12 @@
     "widgets"
    ],
    "deal_activities": [
+    "content",
+    "created_at",
     "deal_id",
-    "id"
+    "id",
+    "title",
+    "type"
    ],
    "deal_lost_reason_stats": [
     "category",
@@ -44550,10 +44569,20 @@
     "win_probability"
    ],
    "deal_stages": [
-    "id"
+    "color",
+    "id",
+    "name",
+    "organization_id",
+    "position",
+    "probability",
+    "type"
    ],
    "deal_tasks": [
     "completed",
+    "created_at",
+    "deal_id",
+    "description",
+    "due_at",
     "id",
     "remind_at",
     "reminded",
@@ -48169,6 +48198,10 @@
     "msg": "Organizacao ativa nao definida"
    },
    {
+    "file": "src/components/lux/analytics/usePipelineFunnel.ts",
+    "msg": "Organizacao ativa nao definida"
+   },
+   {
     "file": "src/components/lux/auth/RateLimitWarning.tsx",
     "msg": "\n      aria-live="
    },
@@ -49557,6 +49590,14 @@
     "text": "`active` do registro em edicao: salvar nao pode reativar um relatorio"
    },
    {
+    "file": "src/components/lux/analytics/usePipelineFunnel.ts",
+    "text": "* Funil construído a partir das etapas de negócio configuradas pela"
+   },
+   {
+    "file": "src/components/lux/analytics/usePipelineFunnel.ts",
+    "text": "misturar pipelines de orgs diferentes somaria etapas de outro negócio."
+   },
+   {
     "file": "src/components/lux/campaigns/CampaignFormFields.tsx",
     "text": "Variantes A/B — apenas na primeira etapa de e-mail. */}"
    },
@@ -49871,6 +49912,10 @@
    {
     "file": "src/lib/cnpj.ts",
     "text": "* Utilitários de CNPJ — normalização e validação dos dígitos verificadores."
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "text": "* Junta as fontes numa timeline única, cortada em `limite` eventos. Datas"
    },
    {
     "file": "src/lib/deal-stages.ts",
@@ -57658,6 +57703,16 @@
     "value": "1000"
    },
    {
+    "file": "src/lib/pipeline-funnel.ts",
+    "name": "SEM_ETAPA",
+    "value": "\"sem-etapa\""
+   },
+   {
+    "file": "src/lib/pipeline-funnel.ts",
+    "name": "COR_PADRAO",
+    "value": "\"hsl(215, 12%, 50%)\""
+   },
+   {
     "file": "src/lib/reportarErro.ts",
     "name": "MAX_ENVIOS_POR_SESSAO",
     "value": "5"
@@ -59057,6 +59112,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/lux/analytics/usePipelineFunnel.ts",
+    "field": "type",
+    "value": "won",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/lux/auth/AuthLogo.tsx",
     "field": "type",
     "value": "spring",
@@ -60245,24 +60306,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/hooks/useCompanyDetails.ts",
-    "field": "type",
-    "value": "signal",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useCompanyDetails.ts",
-    "field": "type",
-    "value": "enrichment",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useCompanyDetails.ts",
-    "field": "type",
-    "value": "discovery",
-    "kind": "escreve"
-   },
-   {
     "file": "src/hooks/useDeals.ts",
     "field": "type",
     "value": "open",
@@ -60507,6 +60550,84 @@
     "field": "tipo",
     "value": "delay",
     "kind": "compara"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "tipo",
+    "value": "outreach",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "tipo",
+    "value": "outreach",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "tipo",
+    "value": "engagement",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "tipo",
+    "value": "engagement",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "tipo",
+    "value": "engagement",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "tipo",
+    "value": "outreach",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "tipo",
+    "value": "outreach",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "type",
+    "value": "signal",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "type",
+    "value": "qualification",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "type",
+    "value": "qualification",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "type",
+    "value": "workflow",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "type",
+    "value": "enrichment",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/companyTimeline.ts",
+    "field": "type",
+    "value": "discovery",
+    "kind": "escreve"
    },
    {
     "file": "src/lib/deal-stages.ts",
@@ -60975,6 +61096,12 @@
     "field": "status",
     "value": "verified",
     "kind": "compara"
+   },
+   {
+    "file": "src/lib/pipeline-funnel.ts",
+    "field": "tipo",
+    "value": "open",
+    "kind": "escreve"
    },
    {
     "file": "src/lib/api/workflows.ts",
@@ -64111,6 +64238,12 @@
     "body": "return totals.map((t) => formatMoney(t.total, t.currency)).join(\" · \");"
    },
    {
+    "file": "src/lib/pipeline-funnel.ts",
+    "name": "totaisDoFunil",
+    "params": "linhas: EstagioDoFunil[]",
+    "body": ""
+   },
+   {
     "file": "src/lib/sourceQualityReport.ts",
     "name": "totalsForSource",
     "params": "rows: readonly SourceQualityRow[], source: ContactSource,",
@@ -65001,6 +65134,10 @@
    {
     "file": "src/components/lux/StatsGrid.tsx",
     "line": "val = Math.max(0, val + (Math.sin(seed + i * 1.3) * seed * 0.15));"
+   },
+   {
+    "file": "src/components/lux/analytics/PipelineFunnelCard.tsx",
+    "line": "transition={{ delay: i * 0.05, duration: 0.5 }}"
    },
    {
     "file": "src/components/lux/auth/FloatingParticles.tsx",
@@ -69445,6 +69582,30 @@
     "name": "campaignHasEmailStep ignora item que nao e objeto"
    },
    {
+    "file": "src/lib/__tests__/companyTimeline.test.ts",
+    "name": "montarTimeline"
+   },
+   {
+    "file": "src/lib/__tests__/companyTimeline.test.ts",
+    "name": "traduz os eventos de campanha e separa engajamento de envio"
+   },
+   {
+    "file": "src/lib/__tests__/companyTimeline.test.ts",
+    "name": "ordena da mais recente para a mais antiga misturando fontes"
+   },
+   {
+    "file": "src/lib/__tests__/companyTimeline.test.ts",
+    "name": "marca tarefa concluída e usa due_at quando existe"
+   },
+   {
+    "file": "src/lib/__tests__/companyTimeline.test.ts",
+    "name": "corta em 60 eventos por padrão"
+   },
+   {
+    "file": "src/lib/__tests__/companyTimeline.test.ts",
+    "name": "data invalida vai para o fim em vez de quebrar a ordem"
+   },
+   {
     "file": "src/lib/__tests__/csv.test.ts",
     "name": "buildCsv"
    },
@@ -69887,6 +70048,30 @@
    {
     "file": "src/lib/__tests__/orgErrorHandler.test.ts",
     "name": "retorna false (não consome) para erro genérico"
+   },
+   {
+    "file": "src/lib/__tests__/pipeline-funnel.test.ts",
+    "name": "funil por etapa do pipeline"
+   },
+   {
+    "file": "src/lib/__tests__/pipeline-funnel.test.ts",
+    "name": "ordena pelas posicoes das etapas e conta os negocios"
+   },
+   {
+    "file": "src/lib/__tests__/pipeline-funnel.test.ts",
+    "name": "agrupa etapas duplicadas na mesma posicao"
+   },
+   {
+    "file": "src/lib/__tests__/pipeline-funnel.test.ts",
+    "name": "negocio sem etapa conhecida vira linha "
+   },
+   {
+    "file": "src/lib/__tests__/pipeline-funnel.test.ts",
+    "name": "pct usa o total de negocios, nao so os classificados"
+   },
+   {
+    "file": "src/lib/__tests__/pipeline-funnel.test.ts",
+    "name": "valores nulos contam como zero e nao quebram a soma"
    },
    {
     "file": "src/lib/__tests__/reportarErro.test.ts",
@@ -85056,6 +85241,10 @@
     "limit": "0"
    },
    {
+    "file": "src/components/lux/analytics/usePipelineFunnel.ts",
+    "limit": "20000"
+   },
+   {
     "file": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
     "limit": "500"
    },
@@ -85170,6 +85359,18 @@
    {
     "file": "src/hooks/useChangelog.ts",
     "limit": "20"
+   },
+   {
+    "file": "src/hooks/useCompanyDetails.ts",
+    "limit": "200"
+   },
+   {
+    "file": "src/hooks/useCompanyDetails.ts",
+    "limit": "40"
+   },
+   {
+    "file": "src/hooks/useCompanyDetails.ts",
+    "limit": "60"
    },
    {
     "file": "src/hooks/useDashboardData.ts",
@@ -86482,7 +86683,7 @@
      ],
      "enrichment": [
       "compara:src/components/lux/ActivityFeed.tsx",
-      "escreve:src/hooks/useCompanyDetails.ts",
+      "escreve:src/lib/companyTimeline.ts",
       "escreve:src/lib/demoData.ts"
      ],
      "tags": [
@@ -86517,6 +86718,10 @@
       "escreve:src/components/lux/WorkflowsView.tsx",
       "escreve:src/components/lux/workflows/WorkflowCard.tsx",
       "escreve:src/lib/demoData.ts"
+     ],
+     "won": [
+      "compara:src/lib/deal-stages.ts",
+      "escreve:src/components/lux/analytics/usePipelineFunnel.ts"
      ],
      "column": [
       "escreve:src/components/lux/deals/DealColumn.tsx"
@@ -86554,15 +86759,6 @@
       "compara:src/hooks/use-toast.ts",
       "escreve:src/hooks/use-toast.ts"
      ],
-     "signal": [
-      "escreve:src/hooks/useCompanyDetails.ts",
-      "escreve:src/lib/demoData.ts",
-      "escreve:supabase/functions/lusha-search/index.ts",
-      "escreve:supabase/functions/org-violation-alerts/index.ts"
-     ],
-     "discovery": [
-      "escreve:src/hooks/useCompanyDetails.ts"
-     ],
      "open": [
       "escreve:src/hooks/useDeals.ts"
      ],
@@ -86573,8 +86769,20 @@
      "totp": [
       "escreve:src/hooks/useMFA.ts"
      ],
-     "won": [
-      "compara:src/lib/deal-stages.ts"
+     "signal": [
+      "escreve:src/lib/companyTimeline.ts",
+      "escreve:src/lib/demoData.ts",
+      "escreve:supabase/functions/lusha-search/index.ts",
+      "escreve:supabase/functions/org-violation-alerts/index.ts"
+     ],
+     "qualification": [
+      "escreve:src/lib/companyTimeline.ts"
+     ],
+     "workflow": [
+      "escreve:src/lib/companyTimeline.ts"
+     ],
+     "discovery": [
+      "escreve:src/lib/companyTimeline.ts"
      ],
      "system": [
       "escreve:src/lib/demoData.ts",
@@ -86963,6 +87171,15 @@
      ],
      "delay": [
       "compara:src/lib/campaigns.ts"
+     ],
+     "outreach": [
+      "escreve:src/lib/companyTimeline.ts"
+     ],
+     "engagement": [
+      "escreve:src/lib/companyTimeline.ts"
+     ],
+     "open": [
+      "escreve:src/lib/pipeline-funnel.ts"
      ],
      "email": [
       "escreve:supabase/functions/_shared/workflow-steps.ts"
@@ -106327,7 +106544,7 @@
   },
   "src/components/lux/analytics/ConversionTab.tsx": {
    "path": "src/components/lux/analytics/ConversionTab.tsx",
-   "lines": 157,
+   "lines": 160,
    "exports": [
     "const ConversionTab"
    ]
@@ -106358,6 +106575,16 @@
    "lines": 152,
    "exports": [
     "const LeaderboardTab"
+   ]
+  },
+  "src/components/lux/analytics/PipelineFunnelCard.tsx": {
+   "path": "src/components/lux/analytics/PipelineFunnelCard.tsx",
+   "lines": 75,
+   "exports": [
+    "const PipelineFunnelCard"
+   ],
+   "percents": [
+    "transition={{ delay: i * 0.05, duration: 0.5 }}"
    ]
   },
   "src/components/lux/analytics/SatisfactionTab.tsx": {
@@ -106473,6 +106700,60 @@
    ],
    "hooks": [
     "useAnalyticsData"
+   ]
+  },
+  "src/components/lux/analytics/usePipelineFunnel.ts": {
+   "path": "src/components/lux/analytics/usePipelineFunnel.ts",
+   "lines": 61,
+   "exports": [
+    "function usePipelineFunnel"
+   ],
+   "tables": [
+    {
+     "table": "deal_stages",
+     "op": "select"
+    },
+    {
+     "table": "deals",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "deal_stages": [
+     "color",
+     "id",
+     "name",
+     "organization_id",
+     "position",
+     "probability",
+     "type"
+    ],
+    "deals": [
+     "deleted_at",
+     "organization_id",
+     "stage_id",
+     "value"
+    ]
+   },
+   "errors": [
+    "Organizacao ativa nao definida"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "won",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Funil construído a partir das etapas de negócio configuradas pela",
+    "misturar pipelines de orgs diferentes somaria etapas de outro negócio."
+   ],
+   "hooks": [
+    "usePipelineFunnel"
+   ],
+   "pagination": [
+    "20000"
    ]
   },
   "src/components/lux/auth/AuthLogo.tsx": {
@@ -111683,11 +111964,10 @@
   },
   "src/hooks/useCompanyDetails.ts": {
    "path": "src/hooks/useCompanyDetails.ts",
-   "lines": 119,
+   "lines": 121,
    "exports": [
     "interface CompanyStakeholder",
     "interface CompanySignal",
-    "interface CompanyTimelineEntry",
     "interface CompanyDetails",
     "function useCompanyDetails"
    ],
@@ -111702,6 +111982,26 @@
     },
     {
      "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "deals",
+     "op": "select"
+    },
+    {
+     "table": "campaign_recipients",
+     "op": "select"
+    },
+    {
+     "table": "deal_activities",
+     "op": "select"
+    },
+    {
+     "table": "deal_tasks",
+     "op": "select"
+    },
+    {
+     "table": "campaign_events",
      "op": "select"
     }
    ],
@@ -111729,27 +112029,50 @@
      "enriched",
      "id",
      "raw_data"
+    ],
+    "deals": [
+     "company_id",
+     "created_at",
+     "deleted_at",
+     "id",
+     "title"
+    ],
+    "campaign_recipients": [
+     "company_id",
+     "id"
+    ],
+    "deal_activities": [
+     "content",
+     "created_at",
+     "deal_id",
+     "id",
+     "title",
+     "type"
+    ],
+    "deal_tasks": [
+     "completed",
+     "created_at",
+     "deal_id",
+     "description",
+     "due_at",
+     "id",
+     "title"
+    ],
+    "campaign_events": [
+     "event_type",
+     "id",
+     "occurred_at",
+     "recipient_id",
+     "url"
     ]
    },
-   "status_values": [
-    {
-     "field": "type",
-     "value": "signal",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "enrichment",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "discovery",
-     "kind": "escreve"
-    }
-   ],
    "hooks": [
     "useCompanyDetails"
+   ],
+   "pagination": [
+    "200",
+    "40",
+    "60"
    ]
   },
   "src/hooks/useCompanyReviews.ts": {
@@ -116392,6 +116715,87 @@
     }
    ]
   },
+  "src/lib/companyTimeline.ts": {
+   "path": "src/lib/companyTimeline.ts",
+   "lines": 127,
+   "exports": [
+    "interface CompanyTimelineEntry",
+    "interface FonteTimeline",
+    "const EVENTO_CAMPANHA",
+    "const montarTimeline"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "outreach",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "outreach",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "engagement",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "engagement",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "engagement",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "outreach",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "outreach",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "signal",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "qualification",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "qualification",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "workflow",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "enrichment",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "discovery",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Junta as fontes numa timeline única, cortada em `limite` eventos. Datas"
+   ],
+   "doc": "Timeline unificada da empresa (B3 do `docs/auditoria-planejado/02-gaps-enterprise.md`). Antes a aba \"Timeline\" do modal só mostrava a criação da empresa, o enriquecimento e os sinais de intenção — negócios, atividades do CRM, tarefas e o que aconteceu nas campanhas (enviado/aberto/clicado/respondido …"
+  },
   "src/lib/constants.ts": {
    "path": "src/lib/constants.ts",
    "lines": 21,
@@ -117185,6 +117589,42 @@
    ],
    "doc": "Role-based permissions matrix for LUX. Roles (from public.app_role enum): - admin : full control of the workspace, members and all data - sdr : day-to-day operator — can create/edit business data, cannot delete or manage workspace - viewer : read-only consumer Entities are kept stable so the matrix …"
   },
+  "src/lib/pipeline-funnel.ts": {
+   "path": "src/lib/pipeline-funnel.ts",
+   "lines": 130,
+   "exports": [
+    "interface EtapaParaFunil",
+    "interface NegocioParaFunil",
+    "interface EstagioDoFunil",
+    "function montarFunilDeEstagios",
+    "const totaisDoFunil"
+   ],
+   "params": [
+    {
+     "name": "SEM_ETAPA",
+     "value": "\"sem-etapa\""
+    },
+    {
+     "name": "COR_PADRAO",
+     "value": "\"hsl(215, 12%, 50%)\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "open",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Funil por etapa do pipeline (gap F3 do `02-gaps-enterprise.md`). O funil de conversão de campanhas é fixo (Prospects → Enviados → Abertos → Respondidos → Reuniões). Este aqui é outro: sai de `deal_stages` + `deals`, ou seja, respeita as etapas que a organização configurou. Etapas repetidas na mesma …",
+   "calc_fns": [
+    {
+     "name": "totaisDoFunil",
+     "params": "linhas: EstagioDoFunil[]",
+     "body": ""
+    }
+   ]
+  },
   "src/lib/redirectUriChecklist.ts": {
    "path": "src/lib/redirectUriChecklist.ts",
    "lines": 342,
@@ -117432,6 +117872,19 @@
     "sequencia com etapa de e-mail ativa",
     "sequencia vazia, ausente ou so com espera nao ativa e explica o motivo",
     "campaignHasEmailStep ignora item que nao e objeto"
+   ]
+  },
+  "src/lib/__tests__/companyTimeline.test.ts": {
+   "path": "src/lib/__tests__/companyTimeline.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "montarTimeline",
+    "traduz os eventos de campanha e separa engajamento de envio",
+    "ordena da mais recente para a mais antiga misturando fontes",
+    "marca tarefa concluída e usa due_at quando existe",
+    "corta em 60 eventos por padrão",
+    "data invalida vai para o fim em vez de quebrar a ordem"
    ]
   },
   "src/lib/__tests__/csv.test.ts": {
@@ -117688,6 +118141,19 @@
     "navigateAfterOrgMismatch redireciona para a view correta e dispara popstate",
     "usa ação ",
     "retorna false (não consome) para erro genérico"
+   ]
+  },
+  "src/lib/__tests__/pipeline-funnel.test.ts": {
+   "path": "src/lib/__tests__/pipeline-funnel.test.ts",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "funil por etapa do pipeline",
+    "ordena pelas posicoes das etapas e conta os negocios",
+    "agrupa etapas duplicadas na mesma posicao",
+    "negocio sem etapa conhecida vira linha ",
+    "pct usa o total de negocios, nao so os classificados",
+    "valores nulos contam como zero e nao quebram a soma"
    ]
   },
   "src/lib/__tests__/reportarErro.test.ts": {
@@ -132226,10 +132692,46 @@
   }
  },
  "git": {
-  "sha": "5c464df844adb599bd40e8b4a8f75e84b8b919e4",
+  "sha": "e363deb8801601e28af190dbe057555db55c3068",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e363deb",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(analytics): funil por etapa do negocio na aba de conversao (#508)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/analytics/ConversionTab.tsx",
+     "src/components/lux/analytics/PipelineFunnelCard.tsx",
+     "src/components/lux/analytics/usePipelineFunnel.ts",
+     "src/lib/__tests__/pipeline-funnel.test.ts",
+     "src/lib/pipeline-funnel.ts"
+    ]
+   },
+   {
+    "sha": "8032618",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(empresas): timeline unificada com negocios, tarefas e campanhas (#505)",
+    "files": [
+     "src/hooks/useCompanyDetails.ts",
+     "src/lib/__tests__/companyTimeline.test.ts",
+     "src/lib/companyTimeline.ts"
+    ]
+   },
+   {
+    "sha": "bb85f2a",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs: migrations aplicadas em producao e C9 fechado (#500)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "5c464df",
     "date": "2026-12-10",
@@ -132582,290 +133084,12 @@
      "supabase/functions/_shared/__tests__/guard-centralizado-aplicado.test.ts",
      "supabase/migrations/20261206120000_guard_centralizado_aplicado.sql"
     ]
-   },
-   {
-    "sha": "ab37a38",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore: inventario de edges passa a registrar o sync-espelho (#470)",
-    "files": [
-     "inventario/estado/edges.json"
-    ]
-   },
-   {
-    "sha": "f15ccc0",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(automacao): alerta de automacao concluida chegava a ninguem (#456)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/edge-functions-deploy.yml",
-     "AGENTS.md",
-     "docs/AUDITORIA_FIRECRAWL.md",
-     "docs/FUNCIONALIDADES.md",
-     "docs/GAPS-ENTERPRISE.md",
-     "docs/LGPD-DPA.md",
-     "docs/LGPD-DPIA.md",
-     "docs/LGPD-ROPA.md",
-     "docs/LGPD.md",
-     "docs/adr/001-design-system.md",
-     "docs/adr/002-rls-isolation.md",
-     "docs/adr/004-private-realtime-channels.md",
-     "docs/adr/007-multi-tenant-defense-in-depth.md",
-     "docs/adr/007-org-isolation-proxy.md",
-     "docs/adr/010-motor-de-scrape-web-nativo.md",
-     "docs/agentes/banco.md",
-     "docs/agentes/lovable-deploy.md",
-     "docs/agentes/mapa-repo.md",
-     "docs/agentes/regras-dominio.md",
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "docs/auditoria-planejado/06-backend-banco.md",
-     "docs/auditoria-planejado/07-adrs-infra-pendencias.md",
-     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-     "docs/erd.md",
-     "docs/estado/03-dados-e-runtime.md",
-     "docs/estado/04-integracoes.md",
-     "docs/estado/06-fontes-de-entidades.md",
-     "docs/pendencias/_backlog-verificado.md",
-     "docs/prod-readiness.md",
-     "docs/runbooks/disaster-recovery.md",
-     "docs/runbooks/migrations.md",
-     "e2e/dlq-web-smoke.spec.ts",
-     "inventario/estado/edges.json",
-     "oo.txt",
-     "scripts/sql/anon-table-select-baseline.txt",
-     "scripts/sql/check-dsar-erasure.sql",
-     "scripts/supabase_snapshot/snapshot.py",
-     "src/App.tsx",
-     "src/components/lux/CampaignsView.tsx",
-     "src/components/lux/CompaniesMapView.tsx",
-     "src/components/lux/CompaniesView.tsx",
-     "src/components/lux/CompanyDetailModal.tsx",
-     "src/components/lux/CompanyFilters.tsx",
-     "src/components/lux/ICPConfigView.tsx",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/SettingsView.tsx",
-     "src/components/lux/StakeholderFinderView.tsx",
-     "src/components/lux/__tests__/BotoesIconeComRotulo.test.ts",
-     "src/components/lux/__tests__/MapFilters.test.tsx",
-     "src/components/lux/__tests__/SidebarFooter.test.tsx",
-     "src/components/lux/__tests__/StakeholderCriacao.test.tsx",
-     "src/components/lux/__tests__/StakeholderEditDialog.test.tsx",
-     "src/components/lux/__tests__/companyListFilters.cicloDeVida.test.ts",
-     "src/components/lux/analytics/ConversionTab.tsx",
-     "src/components/lux/companies/CompanyTableRow.tsx",
-     "src/components/lux/companies/companyListFilters.ts",
-     "src/components/lux/company-detail/CopyButton.test.tsx",
-     "src/components/lux/company-detail/CopyButton.tsx",
-     "src/components/lux/company-detail/strength.test.ts",
-     "src/components/lux/company-detail/strength.ts",
-     "src/components/lux/company-detail/timeline.test.tsx",
-     "src/components/lux/company-detail/timeline.tsx",
-     "src/components/lux/company-filters-utils.ts",
-     "src/components/lux/layout/Sidebar.tsx",
-     "src/components/lux/layout/nav-items.ts",
-     "src/components/lux/lusha/DetailsModal.test.tsx",
-     "src/components/lux/lusha/DetailsModal.tsx",
-     "src/components/lux/lusha/EmailVerifyBadge.tsx",
-     "src/components/lux/lusha/OracleV2Panel.tsx",
-     "src/components/lux/map/MapFilters.tsx",
-     "src/components/lux/map/MapMarkerIcons.tsx",
-     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
-     "src/components/lux/monitoring/JobDetailsSheet.tsx",
-     "src/components/lux/monitoring/WebScrapeView.tsx",
-     "src/components/lux/settings/CrmPanel.tsx",
-     "src/components/lux/settings/DsarPanel.tsx",
-     "src/components/lux/settings/HubSpotPanel.tsx",
-     "src/components/lux/settings/crm-conectores.ts",
-     "src/components/lux/stakeholders/StakeholderCard.tsx",
-     "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
-     "src/components/lux/stakeholders/StakeholderListRow.tsx",
-     "src/components/lux/stakeholders/stakeholder-form-utils.ts",
-     "src/hooks/useDsar.ts",
-     "src/hooks/useKeyboardShortcuts.ts",
-     "src/hooks/useLoginForm.ts",
-     "src/hooks/useOracleV2.pull.test.ts",
-     "src/hooks/useOracleV2.ts",
-     "src/hooks/useWebScrape.ts",
-     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-     "src/integrations/supabase/__tests__/realtimeChannels.test.ts",
-     "src/integrations/supabase/__tests__/realtimeRls.test.ts",
-     "src/integrations/supabase/types.ts",
-     "src/integrations/supabase/withOrg.ts",
-     "src/lib/__tests__/dsar.test.ts",
-     "src/lib/__tests__/geo.test.ts",
-     "src/lib/__tests__/tracingBrowser.test.ts",
-     "src/lib/demoData.ts",
-     "src/lib/dsar.ts",
-     "src/lib/geo.ts",
-     "src/lib/rlsRegistry.ts",
-     "src/lib/tracingBrowser.ts",
-     "src/main.tsx",
-     "supabase/config.toml",
-     "supabase/functions/_shared/__tests__/bitrix-pull.test.ts",
-     "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
-     "supabase/functions/_shared/__tests__/cors.test.ts",
-     "supabase/functions/_shared/__tests__/crm-empresa.test.ts",
-     "supabase/functions/_shared/__tests__/crm-sync.test.ts",
-     "supabase/functions/_shared/__tests__/descadastro.test.ts",
-     "supabase/functions/_shared/__tests__/discover.test.ts",
-     "supabase/functions/_shared/__tests__/email-permutator.test.ts",
-     "supabase/functions/_shared/__tests__/guard-centralizado-aplicado.test.ts",
-     "supabase/functions/_shared/__tests__/log-estruturado.test.ts",
-     "supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts",
-     "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts",
-     "supabase/functions/_shared/__tests__/reviews-na-gravacao.test.ts",
-     "supabase/functions/_shared/__tests__/scrape-job-machine.test.ts",
-     "supabase/functions/_shared/__tests__/smtp-check.test.ts",
-     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-     "supabase/functions/_shared/bitrix-pull.ts",
-     "supabase/functions/_shared/cors.ts",
-     "supabase/functions/_shared/crm-empresa.ts",
-     "supabase/functions/_shared/descadastro.ts",
-     "supabase/functions/_shared/domain/scrape-job-machine.ts",
-     "supabase/functions/_shared/email-permutator.ts",
-     "supabase/functions/_shared/log-estruturado.ts",
-     "supabase/functions/_shared/request-ip.ts",
-     "supabase/functions/_shared/rlsTableRegistry.ts",
-     "supabase/functions/_shared/scrape-results-save.ts",
-     "supabase/functions/_shared/smtp-check.ts",
-     "supabase/functions/_shared/web-scrape/discover.ts",
-     "supabase/functions/_shared/workflow-steps.ts",
-     "supabase/functions/admin-list-companies/index.ts",
-     "supabase/functions/auth-rate-limit/index.ts",
-     "supabase/functions/bitrix-pull/index.ts",
-     "supabase/functions/campaign-dispatch/index.ts",
-     "supabase/functions/campaign-enqueue-recipients/index.ts",
-     "supabase/functions/circuit-breaker-alerts/index.ts",
-     "supabase/functions/cnpj-enrich-worker/index.ts",
-     "supabase/functions/cnpj-enrich/index.ts",
-     "supabase/functions/cnpj-settings-status/index.ts",
-     "supabase/functions/conversation-intel/index.ts",
-     "supabase/functions/deliverability-check/index.ts",
-     "supabase/functions/dlq-alerts/index.ts",
-     "supabase/functions/email-oauth-callback/index.ts",
-     "supabase/functions/email-oauth-connect/index.ts",
-     "supabase/functions/email-oauth-disconnect/index.ts",
-     "supabase/functions/email-poll-replies/index.ts",
-     "supabase/functions/email-unsubscribe/index.ts",
-     "supabase/functions/email-verify/index.ts",
-     "supabase/functions/error-report/index.ts",
-     "supabase/functions/export-scrape-job/index.ts",
-     "supabase/functions/gmaps-places-search/index.ts",
-     "supabase/functions/health/index.ts",
-     "supabase/functions/hubspot-sync/__tests__/negocios-sem-duplicar.test.ts",
-     "supabase/functions/hubspot-sync/index.ts",
-     "supabase/functions/instagram-connection-status/index.ts",
-     "supabase/functions/instagram-dlq-replay/index.ts",
-     "supabase/functions/instagram-enqueue/index.ts",
-     "supabase/functions/instagram-worker/index.ts",
-     "supabase/functions/lead-score-ai/index.ts",
-     "supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts",
-     "supabase/functions/lusha-reveal/index.ts",
-     "supabase/functions/mcp-query/index.ts",
-     "supabase/functions/org-violation-alerts/index.ts",
-     "supabase/functions/pg-net-watchdog/index.ts",
-     "supabase/functions/pipedrive-sync/index.ts",
-     "supabase/functions/pipedrive-sync/pipedrive.ts",
-     "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts",
-     "supabase/functions/public-api/index-constants.ts",
-     "supabase/functions/public-api/index.ts",
-     "supabase/functions/public-api/openapi.ts",
-     "supabase/functions/public-api/publicApiSpec.test.ts",
-     "supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts",
-     "supabase/functions/qa-ingest-run/index.ts",
-     "supabase/functions/reaper-alerts/index.ts",
-     "supabase/functions/retry-policy-tuner/index.ts",
-     "supabase/functions/rls-tests/index.ts",
-     "supabase/functions/salesforce-sync/index.ts",
-     "supabase/functions/salesforce-sync/salesforce.ts",
-     "supabase/functions/scim/index.ts",
-     "supabase/functions/scrape-queue-worker/index.ts",
-     "supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts",
-     "supabase/functions/send-scheduled-reports/index.ts",
-     "supabase/functions/sla-alerts/index.ts",
-     "supabase/functions/sla-auto-tune/index.ts",
-     "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts",
-     "supabase/functions/sync-espelho/index.ts",
-     "supabase/functions/system-recovery-status/index.ts",
-     "supabase/functions/technographics-detect/index.ts",
-     "supabase/functions/track-click/index.ts",
-     "supabase/functions/track-open/index.ts",
-     "supabase/functions/vault-cookie-health/index.ts",
-     "supabase/functions/web-dlq-replay/index.ts",
-     "supabase/functions/web-scrape-discover/index.ts",
-     "supabase/functions/web-scrape-enqueue/index.ts",
-     "supabase/functions/web-scrape-extract/index.ts",
-     "supabase/functions/web-scrape-status/index.ts",
-     "supabase/functions/web-scrape-worker/index.ts",
-     "supabase/functions/webhook-dispatcher/index.ts",
-     "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
-     "supabase/functions/webhook-dispatcher/payload-do-destino.ts",
-     "supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts",
-     "supabase/functions/workflow-engine/execucao.ts",
-     "supabase/functions/workflow-engine/index.ts",
-     "supabase/migrations/20261204220000_anon_apenas_rpcs_publicas.sql",
-     "supabase/migrations/20261205153000_views_de_diagnostico_fora_do_alcance.sql",
-     "supabase/migrations/20261205180500_campaigns_transicao_status.sql",
-     "supabase/migrations/20261205190500_historico_de_notas_ipc.sql",
-     "supabase/migrations/20261205210500_mfa_obrigatorio_nas_escritas_de_admin.sql",
-     "supabase/migrations/20261205220000_indice_unico_linkedin_public_id.sql",
-     "supabase/migrations/20261205230000_ip_confiavel_ultimo_do_forwarded.sql",
-     "supabase/migrations/20261206010000_cron_workflow_agendado.sql",
-     "supabase/migrations/20261206120000_guard_centralizado_aplicado.sql",
-     "supabase/migrations/20261206180000_ciclo_de_vida_do_lead.sql",
-     "supabase/migrations/20261206200000_reuniao_da_campanha.sql",
-     "supabase/migrations/20261206220000_cron_workflow_agendado_reaplicado.sql",
-     "supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql",
-     "supabase/migrations/20261206234500_crons_duplicados_da_rodada_18.sql",
-     "supabase/migrations/20261206235500_tabelas_de_operacao_somente_para_admin.sql",
-     "supabase/migrations/20261207000000_state_do_disjuntor_com_check.sql",
-     "supabase/migrations/20261207003000_deals_mapeados_ao_hubspot.sql",
-     "supabase/migrations/20261207090000_sequencia_nao_trava_em_sent.sql",
-     "supabase/migrations/20261207120000_retencao_das_janelas_de_limite.sql",
-     "supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql",
-     "supabase/migrations/20261207160000_chave_excluida_nao_autentica.sql",
-     "supabase/migrations/20261207170000_webhook_na_lixeira_nao_dispara.sql",
-     "supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql",
-     "supabase/migrations/20261207190000_auditoria_nao_derruba_a_escrita.sql",
-     "supabase/migrations/20261207200000_estagio_do_card_do_bitrix.sql",
-     "supabase/migrations/20261207213000_agenda_das_automacoes.sql",
-     "supabase/migrations/20261207230000_validacao_de_email_do_contato.sql",
-     "supabase/migrations/20261207233000_origem_email_permutacao.sql",
-     "supabase/migrations/20261207240000_snapshot_da_dlq_uma_vez_por_hora.sql",
-     "supabase/migrations/20261207250000_espelho_empresas_cnpj_unico.sql",
-     "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql",
-     "supabase/migrations/20261207270000_cron_sync_espelho.sql",
-     "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql"
-    ]
-   },
-   {
-    "sha": "58281c1",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(ui): tela de fornecedores e transportadoras lê o espelho do Singu (#459)",
-    "files": [
-     "src/App.tsx",
-     "src/components/lux/EspelhoView.tsx",
-     "src/components/lux/command-palette/commandPaletteData.ts",
-     "src/components/lux/layout/nav-items.ts",
-     "src/components/lux/view-skeleton-map.tsx",
-     "src/hooks/__tests__/useEspelhoEntidades.test.ts",
-     "src/hooks/useEspelhoEntidades.ts",
-     "src/hooks/useNavigationHistory.ts",
-     "src/lib/demoViews.ts",
-     "src/lib/viewRegistry.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     8
-   ],
-   [
-    "supabase/functions/workflow-engine/execucao.ts",
-    6
    ],
    [
     "package-lock.json",
@@ -132876,31 +133100,35 @@
     6
    ],
    [
-    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-    4
-   ],
-   [
-    "supabase/functions/_shared/workflow-steps.ts",
-    4
+    "supabase/functions/workflow-engine/execucao.ts",
+    5
    ],
    [
     "src/components/automation/WorkflowEditor.tsx",
     3
    ],
    [
-    "docs/agentes/lovable-deploy.md",
+    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
     3
    ],
    [
+    "supabase/functions/_shared/workflow-steps.ts",
+    3
+   ],
+   [
+    "docs/auditoria-planejado/02-gaps-enterprise.md",
+    2
+   ],
+   [
+    "src/components/lux/analytics/ConversionTab.tsx",
+    2
+   ],
+   [
+    "docs/agentes/lovable-deploy.md",
+    2
+   ],
+   [
     "docs/agentes/volta-atras.md",
-    2
-   ],
-   [
-    "supabase/functions/health/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/workflow-engine/index.ts",
     2
    ],
    [
@@ -132912,32 +133140,32 @@
     2
    ],
    [
-    "src/components/lux/CompaniesMapView.tsx",
+    "src/components/lux/monitoring/DlqAlertSettingsCard.tsx",
     2
    ],
    [
-    "src/components/lux/CompaniesView.tsx",
+    "src/components/lux/monitoring/DlqHealthCard.tsx",
     2
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
-    2
+    "src/components/lux/analytics/PipelineFunnelCard.tsx",
+    1
    ],
    [
-    "src/components/lux/ICPConfigView.tsx",
-    2
+    "src/components/lux/analytics/usePipelineFunnel.ts",
+    1
    ],
    [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    2
+    "src/lib/__tests__/pipeline-funnel.test.ts",
+    1
    ],
    [
-    "src/components/lux/StakeholderFinderView.tsx",
-    2
+    "src/lib/pipeline-funnel.ts",
+    1
    ],
    [
-    "src/components/lux/layout/Sidebar.tsx",
-    2
+    "src/hooks/useCompanyDetails.ts",
+    1
    ]
   ]
  }

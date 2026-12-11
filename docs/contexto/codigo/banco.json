@@ -4235,7 +4235,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "send-scheduled-reports",
     "track-click"
@@ -4844,7 +4844,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "campaign-dispatch",
     "campaign-enqueue-recipients",
@@ -8078,7 +8078,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "conversation-intel"
    ],
@@ -8509,7 +8509,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trg_deal_stages_updated"
@@ -8687,7 +8687,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "trg_deal_tasks_updated"
@@ -8969,7 +8969,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "conversation-intel",
     "hubspot-sync",

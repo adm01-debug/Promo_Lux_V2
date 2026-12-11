@@ -7,22 +7,22 @@
    "src/pages (12)"
   ],
   "componentes": [
-   "src/components (250)",
+   "src/components (251)",
    "src/pages (12)",
    "src/contexts (3)"
   ],
   "hooks": [
    "src/hooks (100)",
    "src/contexts (3)",
-   "src/components (1)"
+   "src/components (2)"
   ],
   "servicos_logica": [
-   "src/lib (53)",
+   "src/lib (55)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (212)",
+   "co-localizado (__tests__) (214)",
    "co-localizado (*.test) (25)",
    "e2e/ (20)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (77%)",
+  "servicos": "camelCase (76%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (268)"
+  ".tsx (269)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(analytics): funil por etapa do negocio na aba de conversao (#508)",
+   "feat(empresas): timeline unificada com negocios, tarefas e campanhas (#505)",
+   "docs: migrations aplicadas em producao e C9 fechado (#500)",
    "feat(automacao): passo de e-mail usa template da biblioteca (#499)",
-   "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#487)",
-   "feat(automacao): local da busca vira campo e entra nas palavras-chave (#498)",
-   "test(automacao): cobre os campos de configuracao do passo de filtro (#496)",
-   "fix(automacao): keywords do scrape aceitam o texto que o editor salva (#497)"
+   "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#487)"
   ]
  },
  "pr_template": null,

@@ -744,6 +744,7 @@
    "src/components/lux/analytics/AnalyticsChartTooltip.tsx",
    "src/components/lux/analytics/AnimatedCounter.tsx",
    "src/components/lux/analytics/AnimatedDonut.tsx",
+   "src/components/lux/analytics/PipelineFunnelCard.tsx",
    "src/components/lux/analytics/useAnalyticsData.ts"
   ],
   "src/components/lux/analytics/DataEnrichmentTab.tsx": [
@@ -773,6 +774,11 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useLeaderboard.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/lux/analytics/PipelineFunnelCard.tsx": [
+   "src/components/lux/analytics/usePipelineFunnel.ts",
+   "src/components/ui/skeleton.tsx",
+   "src/lib/pipeline-funnel.ts"
   ],
   "src/components/lux/analytics/SatisfactionTab.tsx": [
    "src/components/ui/badge.tsx",
@@ -806,6 +812,12 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/demoData.ts"
+  ],
+  "src/components/lux/analytics/usePipelineFunnel.ts": [
+   "src/contexts/active-org-context.ts",
+   "src/contexts/demo-context.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/pipeline-funnel.ts"
   ],
   "src/components/lux/auth/EmailInput.tsx": [
    "src/components/ui/input.tsx",
@@ -2183,7 +2195,8 @@
    "src/lib/cnpj.ts"
   ],
   "src/hooks/useCompanyDetails.ts": [
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/companyTimeline.ts"
   ],
   "src/hooks/useCompanyReviews.ts": [
    "src/integrations/supabase/client.ts"

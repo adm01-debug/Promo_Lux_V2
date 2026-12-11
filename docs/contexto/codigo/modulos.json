@@ -145,9 +145,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 244,
+   "arquivos": 246,
    "testes": 66,
-   "linhas": 49651,
+   "linhas": 49790,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -204,7 +204,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 218,
+   "componentes": 219,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",
@@ -317,6 +317,7 @@
     "usePiiPreview",
     "usePiiRules",
     "usePiiScan",
+    "usePipelineFunnel",
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",
@@ -378,7 +379,8 @@
     "useWeeklyPerformance"
    ],
    "hooks_definidos": [
-    "useAnalyticsData"
+    "useAnalyticsData",
+    "usePipelineFunnel"
    ],
    "edges": [
     "ai-agent",
@@ -684,6 +686,8 @@
      "campaigns",
      "companies",
      "company_score_history",
+     "deal_stages",
+     "deals",
      "dlq_health_snapshots",
      "email_accounts",
      "feature_flags",
@@ -948,7 +952,7 @@
    "modulo": "hooks",
    "arquivos": 101,
    "testes": 1,
-   "linhas": 11511,
+   "linhas": 11513,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1067,6 +1071,7 @@
     "usePiiPreview",
     "usePiiRules",
     "usePiiScan",
+    "usePipelineFunnel",
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",
@@ -1561,6 +1566,8 @@
      "api_latency_alert_settings",
      "audit_logs",
      "automation_execution_logs",
+     "campaign_events",
+     "campaign_recipients",
      "changelog_entries",
      "circuit_breaker_alert_history",
      "circuit_breaker_alert_settings",
@@ -1823,9 +1830,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 30,
+   "arquivos": 32,
    "testes": 1,
-   "linhas": 3175,
+   "linhas": 3432,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1911,6 +1918,7 @@
     "usePiiPreview",
     "usePiiRules",
     "usePiiScan",
+    "usePipelineFunnel",
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",
@@ -2184,7 +2192,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 20,
+   "testes": 22,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -2604,6 +2612,7 @@
     "usePiiPreview",
     "usePiiRules",
     "usePiiScan",
+    "usePipelineFunnel",
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",

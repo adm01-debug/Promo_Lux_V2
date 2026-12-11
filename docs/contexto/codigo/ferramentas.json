@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (892)",
+   "TypeScript (898)",
    "SQL (411)",
    "Markdown (108)",
    "JSON (40)",
@@ -1005,6 +1005,10 @@
     "arquivos": 2
    },
    {
+    "host": "x.test",
+    "arquivos": 2
+   },
+   {
     "host": "a.com.br",
     "arquivos": 1
    },
@@ -1398,10 +1402,6 @@
    },
    {
     "host": "www.ambev.com.br",
-    "arquivos": 1
-   },
-   {
-    "host": "x.test",
     "arquivos": 1
    },
    {

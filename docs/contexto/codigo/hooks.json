@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 104,
+ "total": 105,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -37,6 +37,31 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/components/lux/analytics/usePipelineFunnel.ts",
+   "hooks_exportados": [
+    "usePipelineFunnel"
+   ],
+   "linhas": 61,
+   "dominio": "components/lux",
+   "tabelas": [
+    "deal_stages",
+    "deals"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useDemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/analytics/PipelineFunnelCard.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/contexts/active-org-context.ts",
    "hooks_exportados": [
     "useActiveOrganization"
@@ -50,7 +75,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 52,
+   "usado_por": 53,
    "usado_por_arquivos": [
     "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
@@ -60,6 +85,7 @@
     "src/components/lux/WorkflowsView.tsx",
     "src/components/lux/analytics/GoalsTab.tsx",
     "src/components/lux/analytics/useAnalyticsData.ts",
+    "src/components/lux/analytics/usePipelineFunnel.ts",
     "src/components/lux/monitoring/DLQReplayPanel.tsx",
     "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
     "src/components/lux/monitoring/JobDetailsSheet.tsx",
@@ -80,8 +106,7 @@
     "src/hooks/useFeatureFlags.ts",
     "src/hooks/useInstagramResults.ts",
     "src/hooks/useIpAllowlist.ts",
-    "src/hooks/useLeaderboard.ts",
-    "src/hooks/useLostReasons.ts"
+    "src/hooks/useLeaderboard.ts"
    ],
    "coberto_por_testes": 2
   },
@@ -148,7 +173,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AutomationsList.tsx",
@@ -161,6 +186,7 @@
     "src/components/lux/StakeholderFinderView.tsx",
     "src/components/lux/WorkflowsView.tsx",
     "src/components/lux/analytics/useAnalyticsData.ts",
+    "src/components/lux/analytics/usePipelineFunnel.ts",
     "src/contexts/DemoContext.tsx",
     "src/hooks/useDashboardData.ts",
     "src/hooks/useNotificationCount.ts",
@@ -726,10 +752,15 @@
    "hooks_exportados": [
     "useCompanyDetails"
    ],
-   "linhas": 119,
+   "linhas": 121,
    "dominio": "hooks",
    "tabelas": [
+    "campaign_events",
+    "campaign_recipients",
     "companies",
+    "deal_activities",
+    "deal_tasks",
+    "deals",
     "intent_signals",
     "stakeholders"
    ],
