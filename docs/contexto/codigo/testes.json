@@ -1868,12 +1868,12 @@
   {
    "arquivo": "src/pages/PrivacyPolicy.test.tsx",
    "tipo": "unit",
-   "linhas": 22,
+   "linhas": 36,
    "testa": [
     "src/lib/encarregado-dados.ts",
     "src/pages/PrivacyPolicy.tsx"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/test/example.test.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bff15ae57` · branch `main` · 2026-12-11 23:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c9028e640` · branch `main` · 2026-12-12 00:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2799,7 +2799,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2398 testes em 268 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2399 testes em 268 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3055,6 +3055,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/orgFixtureSync.test.ts` | 3 | fixture de tabelas multi-tenant é derivada das migrations · está em dia com supabase/migrations · o gerador produz uma lista não vazia e ordenada |
 | `src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts` | 3 | caminho de envio respeita a lixeira da lista de supressao · toda leitura de email_suppressions carrega deleted_at IS NULL · a consulta de supressao do lote e escopada pela organizacao da campanha |
 | `src/lib/mcp/__tests__/emissor-projeto.test.ts` | 3 | emissor de autenticacao do MCP (etapa 046) · usa o mesmo projeto do config.toml · aponta para um project ref plausivel, nunca para um projeto de teste |
+| `src/pages/PrivacyPolicy.test.tsx` | 3 | PrivacyPolicy · publica o encarregado com o mesmo nome e e-mail do módulo (art. 41, §1) · nao publica canal de contato no dominio morto lux-ai.com.br |
 | `supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts` | 3 | CORS: origem restrita nas edge functions · encontra as edge functions · nenhuma devolve Access-Control-Allow-Origin com curinga |
 | `supabase/functions/_shared/__tests__/gmaps-mapper.test.ts` | 3 | parseCsv respects quoted commas and escapes · mapGmapsRow extracts full 36-field set from gosom CSV row · mapGmapsRow uses safe fallbacks for missing fields |
 | `supabase/functions/_shared/__tests__/linkedin-url.test.ts` | 3 | publicIdFromLinkedInUrl · extrai de ${nome} · retorna vazio para ${nome} |
@@ -3069,7 +3070,6 @@ _nenhum item encontrado_
 | `src/contexts/__tests__/AuthContext.test.tsx` | 2 | AuthProvider.signOut · clears the React Query cache and the active org before calling supabase.auth.signOut |
 | `src/integrations/supabase/__tests__/orgScopedCallSites.test.ts` | 2 | telas do painel consultam tabelas multi-tenant pelo wrapper · ${arquivo} ${op ===  |
 | `src/lib/__tests__/orgErrorHandler.mensagens.test.ts` | 2 | mensagens de aviso de organizacao · cobre as cinco operacoes nos dois cenarios |
-| `src/pages/PrivacyPolicy.test.tsx` | 2 | PrivacyPolicy · publica o encarregado com o mesmo nome e e-mail do módulo (art. 41, §1) |
 | `src/test/example.test.ts` | 2 | example · should pass |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

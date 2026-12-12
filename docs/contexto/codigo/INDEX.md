@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1bff15ae57453a34f22ccc15ccb8213cb43ccc83` (2026-12-11T20:51:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9c9028e64078b9215050d841b54d2fa98984e567` (2026-12-11T21:19:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1598 |
 | arquivos_codigo | 968 |
-| linhas_codigo | 162204 |
+| linhas_codigo | 162221 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -284,7 +284,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9967 nós · 21813 arestas · 913 comunidades · grafo do commit `1bff15ae`
+- 9967 nós · 21813 arestas · 913 comunidades · grafo do commit `9c9028e6`
 - comunidades maiores: Monitoring.tsx (186), cn (133), react (132), LushaIntelligenceView.tsx (118), use-toast.ts (118), vitest (109), useAuth (104), ref_node_fs (104), WorkflowsView.tsx (100), useActiveOrganization (96), @tanstack/react-query (95), gerar.mjs (91)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -398,7 +398,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/LGPD-DPA.md` — DPA — Acordo de Tratamento de Dados com Operadores (LGPD art. 39) (64 linhas)
 - `docs/LGPD-DPIA.md` — DPIA — Avaliação de Impacto à Proteção de Dados (LGPD art. 38 / ANPD) (67 linhas)
 - `docs/LGPD-ROPA.md` — ROPA — Registro das Operações de Tratamento (LGPD art. 37) (59 linhas)
-- `docs/LGPD.md` — 🛡️ Relatório de Conformidade LGPD — LUX IA (167 linhas)
+- `docs/LGPD.md` — 🛡️ Relatório de Conformidade LGPD — LUX IA (168 linhas)
 - `docs/LUSHA-INTEGRATION.md` — Lusha Intelligence — Integração LUX (181 linhas)
 - `docs/ORACLE_V2.md` — Oracle v2 — Runbook (123 linhas)
 - `docs/apify-mock-mode.md` — Apify Mock Mode (Dev / E2E) (51 linhas)
@@ -414,6 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-11 `9c9028e` fix(lgpd): politica de privacidade deixa de publicar canal no dominio morto lux-ai.com.br (#538)
 - 2026-12-11 `1bff15a` fix(ui): atalhos de ajuda deixam de apontar para o dominio morto lux-ai.com.br (#532)
 - 2026-12-11 `4133381` fix(types): elimina os 19 any explicitos restantes em scripts e edge functions (#527)
 - 2026-12-11 `2afc2f5` fix(react-hooks): sana os 6 warnings de exhaustive-deps e trava regressao (#526)
@@ -428,7 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `1644c31` feat(organizacoes): transferir propriedade e reatribuir registros de membro (#510)
 - 2026-12-11 `91579be` feat(enriquecimento): refresh automatico de CNPJ vencido (#509)
 - 2026-12-11 `57d2a4a` feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)
-- 2026-12-11 `237b090` fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

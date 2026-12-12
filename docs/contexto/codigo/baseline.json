@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1bff15ae57453a34f22ccc15ccb8213cb43ccc83",
+  "commit": "9c9028e64078b9215050d841b54d2fa98984e567",
   "branch": "main",
-  "data_commit": "2026-12-11T20:51:26-03:00",
+  "data_commit": "2026-12-11T21:19:29-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "9c9028e",
+    "data": "2026-12-11",
+    "assunto": "fix(lgpd): politica de privacidade deixa de publicar canal no dominio morto lux-ai.com.br (#538)"
+   },
    {
     "sha": "1bff15a",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "83f3503",
     "data": "2026-12-11",
     "assunto": "feat(seguranca): politica de divulgacao de vulnerabilidades e security.txt (#512)"
-   },
-   {
-    "sha": "b1dd4f1",
-    "data": "2026-12-11",
-    "assunto": "docs: reauditoria dos gaps E2, E9, C10, B3, G3 e Q6 contra producao (#516)"
    }
   ],
-  "arquivos_mudados_7d": 456,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -282,6 +282,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/LGPD.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 9
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 9
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1598,
   "arquivos_codigo": 968,
-  "linhas_codigo": 162204,
+  "linhas_codigo": 162221,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -580,7 +580,7 @@
   },
   "src/lib": {
    "arquivos": 100,
-   "linhas": 9482
+   "linhas": 9485
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -588,7 +588,7 @@
   },
   "src/pages": {
    "arquivos": 13,
-   "linhas": 2532
+   "linhas": 2546
   },
   "src/test": {
    "arquivos": 4,
