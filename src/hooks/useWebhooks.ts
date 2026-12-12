@@ -4,6 +4,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export interface Webhook {
   id: string;
@@ -140,18 +141,22 @@ export function useWebhooks() {
 
   const updateWebhook = useMutation({
     mutationFn: async ({ id, ...patch }: Partial<Webhook> & { id: string }) => {
-      const { error } = await db.from("webhooks").update(patch).eq("id", id);
+      const { data, error } = await db.from("webhooks").update(patch).eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem alterar webhooks.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["webhooks", user?.id] }),
+    onError: (e: Error) => toast.error("Erro ao atualizar webhook", { description: e.message }),
   });
 
   const deleteWebhook = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("webhooks").delete().eq("id", id);
+      const { data, error } = await db.from("webhooks").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem remover webhooks.");
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["webhooks", user?.id] }); toast.success("Webhook removido"); },
+    onError: (e: Error) => toast.error("Erro ao remover webhook", { description: e.message }),
   });
 
   return { ...query, createWebhook, updateWebhook, deleteWebhook };
@@ -181,7 +186,7 @@ export function useWebhookDeliveries(webhookId: string | null) {
     mutationFn: async (deliveryId: string) => {
       // Reset delivery state so the dispatcher will pick it up even if it
       // previously hit MAX_ATTEMPTS or was marked as failed.
-      const { error: resetErr } = await supabase
+      const { data: resetRows, error: resetErr } = await supabase
         .from("webhook_deliveries")
         .update({
           status: "pending",
@@ -192,8 +197,10 @@ export function useWebhookDeliveries(webhookId: string | null) {
           response_body: null,
           delivered_at: null,
         })
-        .eq("id", deliveryId);
+        .eq("id", deliveryId)
+        .select("id");
       if (resetErr) throw resetErr;
+      exigirLinhaGravada(resetRows, "Só administradores podem reenviar entregas.");
 
       const { data, error } = await supabase.functions.invoke("webhook-dispatcher", {
         body: { delivery_id: deliveryId },
