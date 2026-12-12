@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { AlertCircle, RefreshCcw, Home, LifeBuoy } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { reportarErro } from "@/lib/reportarErro";
+import { HELP_DESTINATIONS } from "@/lib/helpLinks";
 
 interface Props {
   children: ReactNode;
@@ -99,7 +100,7 @@ export class ErrorBoundary extends Component<Props, State> {
                     </Button>
                     <Button 
                       variant="ghost" 
-                      onClick={() => window.open("mailto:suporte@lux-ai.com.br")}
+                      onClick={() => window.open(HELP_DESTINATIONS.errorEmail)}
                       className="rounded-xl h-11 gap-2 text-muted-foreground"
                     >
                       <LifeBuoy className="h-4 w-4" />
