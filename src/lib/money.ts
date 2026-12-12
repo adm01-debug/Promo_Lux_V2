@@ -56,3 +56,32 @@ export function formatMoney(value: number, currency: string | null | undefined):
 export function formatCurrencyTotals(totals: readonly CurrencyTotal[]): string {
   return totals.map((t) => formatMoney(t.total, t.currency)).join(" · ");
 }
+
+/**
+ * Le a quebra por moeda que o banco devolve em jsonb (`achieved_by_currency`,
+ * `won_value_by_currency`). Qualquer coisa fora do formato vira lista vazia:
+ * a tela cai no total antigo em vez de quebrar.
+ */
+export function parseCurrencyTotals(raw: unknown): CurrencyTotal[] {
+  if (!Array.isArray(raw)) return [];
+  const totals: CurrencyTotal[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const record = item as { currency?: unknown; total?: unknown };
+    const total = Number(record.total ?? 0);
+    if (!Number.isFinite(total)) continue;
+    totals.push({
+      currency: normalizeCurrency(typeof record.currency === "string" ? record.currency : null),
+      total,
+    });
+  }
+  return totals;
+}
+
+/** Soma duas quebras por moeda (ex.: acumular meses no ranking). */
+export function mergeCurrencyTotals(
+  a: readonly CurrencyTotal[],
+  b: readonly CurrencyTotal[],
+): CurrencyTotal[] {
+  return groupByCurrency([...a, ...b], (t) => t.total, (t) => t.currency);
+}
