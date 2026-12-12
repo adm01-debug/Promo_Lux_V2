@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/hooks/useOrganizations";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export interface OAuthSnapshot {
   id: string;
@@ -78,8 +79,9 @@ export function useDeleteOAuthSnapshot() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("oauth_sandbox_snapshots").delete().eq("id", id);
+      const { data, error } = await db.from("oauth_sandbox_snapshots").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem excluir snapshots.");
       return id;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),

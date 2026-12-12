@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
+import { useDemo } from "@/contexts/demo-context";
 
 interface AdminCompany {
   id: string;
@@ -38,9 +39,15 @@ function rotuloDaOrg(id: string | null, rotulos: Map<string, string>): string {
 
 export default function AdminCompaniesView() {
   const [search, setSearch] = useState("");
+  const { isDemoMode } = useDemo();
 
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery<AdminResponse>({
-    queryKey: ["admin-companies", search],
+    queryKey: ["admin-companies", search, isDemoMode],
+    // A demonstração não tem sessão: chamar a function só devolveria 401 e a tela
+    // exibiria "Acesso restrito" — o aviso de demonstração explica a ausência de dados.
+    enabled: !isDemoMode,
+    // 401/403 não melhora com retentativa; sem isso a tela espera 3 retries antes do aviso.
+    retry: (falhas, err) => !/Forbidden|401|403/.test(String(err)) && falhas < 3,
     queryFn: async () => {
       const params = new URLSearchParams({ limit: "500" });
       if (search.trim()) params.set("q", search.trim());
@@ -94,7 +101,7 @@ export default function AdminCompaniesView() {
         </div>
         <button
           onClick={() => refetch()}
-          disabled={isFetching}
+          disabled={isFetching || isDemoMode}
           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border bg-background hover:bg-muted text-sm disabled:opacity-50"
         >
           <RefreshCw className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`} />
@@ -115,7 +122,7 @@ export default function AdminCompaniesView() {
               />
             </div>
             <div className="text-sm text-muted-foreground">
-              {data ? <><strong>{data.total}</strong> no total · <strong>{data.count}</strong> retornadas</> : "…"}
+              {data ? <><strong>{data.total}</strong> no total · <strong>{data.count}</strong> retornadas</> : isDemoMode ? "—" : "…"}
             </div>
           </div>
         </CardHeader>
@@ -169,7 +176,12 @@ export default function AdminCompaniesView() {
               </table>
             </div>
           )}
-          {data && data.companies.length === 0 && (
+          {isDemoMode && (
+            <p className="text-sm text-muted-foreground py-8 text-center">
+              Esta visão usa os dados da sua conta. Crie uma conta para listar as empresas das suas organizações.
+            </p>
+          )}
+          {!isDemoMode && data && data.companies.length === 0 && (
             <p className="text-sm text-muted-foreground py-8 text-center">Nenhuma company encontrada.</p>
           )}
         </CardContent>

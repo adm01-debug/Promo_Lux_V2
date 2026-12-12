@@ -2,6 +2,10 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
 import {
+  buildLushaLinhaDeUso,
+  logLushaCreditUsage,
+} from "../_shared/lusha-credit-log.ts";
+import {
   budgetRefusalMessage,
   budgetRefusalStatus,
   checkOrgCreditBudget,
@@ -9,6 +13,11 @@ import {
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_API_URL = "https://api.lusha.com/v3/contacts/decision-makers";
+// Registro de consumo: valores aceitos por `lusha_credit_usage_log`
+// (CHECK `lusha_credit_usage_log_operation_check` permite `decision_makers`).
+const LUSHA_DM_ENDPOINT = "/v3/contacts/decision-makers";
+const LUSHA_DM_OPERATION = "decision_makers";
+const LUSHA_DM_API_VERSION = "v3";
 const FUNCTION_NAME = "lusha-decision-makers";
 
 // ── CORS restrito às origens conhecidas ──────────────────────────────────
@@ -279,6 +288,14 @@ serve(async (req) => {
     organizationId = membership.organization_id;
   }
 
+  // `organizationId` permanece `string | null` para o compilador porque é
+  // atribuído dentro dos blocos acima; ambos já devolvem 403 sem organização.
+  // Guarda explícita para propagar o narrowing ao `try` abaixo.
+  const orgId = organizationId;
+  if (!orgId) {
+    return errorResponse(correlationId, 403, "no_organization", "Usuário não pertence a nenhuma organização");
+  }
+
   let body: Record<string, unknown> | null;
   try {
     try {
@@ -475,7 +492,7 @@ serve(async (req) => {
       // porque o custo e real.
       const orcamento = await checkOrgCreditBudget(
         admin,
-        { organizationId, provider: "lusha", units: pendingDomains.length },
+        { organizationId: orgId, provider: "lusha", units: pendingDomains.length },
         (code, detail) =>
           log("warn", correlationId, "credit_budget_check_failed", { code, detail }),
       );
@@ -787,6 +804,33 @@ serve(async (req) => {
     }
 
     const durationMs = Date.now() - startedAt;
+
+    // ── 5. Consumo de crédito (lusha_credit_usage_log) ──
+    // Antes desta gravação o Oráculo chamava a API paga e devolvia
+    // `creditsCharged: 0` fixo: o teto por organização
+    // (`checkOrgCreditBudget`, acima) lê esta tabela, então o gasto do
+    // decision-makers era invisível para o orçamento. A unidade cobrada é o
+    // domínio consultado — mesma unidade usada na checagem do teto
+    // (`units: pendingDomains.length`). Domínio servido pelo cache não grava
+    // linha, porque não houve chamada paga.
+    const linhaDeUso = buildLushaLinhaDeUso({
+      organizationId: orgId,
+      userId,
+      endpoint: LUSHA_DM_ENDPOINT,
+      operation: LUSHA_DM_OPERATION,
+      apiVersion: LUSHA_DM_API_VERSION,
+      bitrixCardId,
+      success: true,
+      creditsCharged: pendingDomains.length,
+      recordsReturned: totalDMs,
+      requestId: str(data?.requestId),
+    });
+    if (linhaDeUso.credits_charged) {
+      await logLushaCreditUsage(admin, linhaDeUso, (msg, detail) =>
+        log("warn", correlationId, msg, { detail })
+      );
+    }
+
     log("info", correlationId, "request_completed", {
       duration_ms: durationMs,
       total_decision_makers: totalDMs,
@@ -798,7 +842,7 @@ serve(async (req) => {
       JSON.stringify({
         correlation_id: correlationId,
         requestId: str(data?.requestId),
-        creditsCharged: 0,
+        creditsCharged: linhaDeUso.credits_charged ?? pendingDomains.length,
         duration_ms: durationMs,
         results,
         totalDecisionMakers: totalDMs,

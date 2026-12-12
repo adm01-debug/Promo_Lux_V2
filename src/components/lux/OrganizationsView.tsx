@@ -231,8 +231,9 @@ export const OrganizationsView = () => {
       // Generate a fresh invite with the same role
       const created = await createInvite.mutateAsync({ role: inv.role });
       // Revoke the previous one if it was still pending (not accepted, not already revoked)
+      let anteriorRevogado = true;
       if (!inv.revoked && !inv.accepted_at) {
-        try { await revokeInvite.mutateAsync(inv.id); } catch { /* non-blocking */ }
+        try { await revokeInvite.mutateAsync(inv.id); } catch { anteriorRevogado = false; }
       }
       // Registrar no histórico local de reenvios (chaveado pelo token original).
       recordResend(inv.token, created.token);
@@ -240,12 +241,14 @@ export const OrganizationsView = () => {
       await navigator.clipboard.writeText(url);
       toast({
         title: "Convite reenviado",
-        description: "Novo link gerado e copiado para a área de transferência.",
+        description: anteriorRevogado
+          ? "Novo link gerado e copiado para a área de transferência."
+          : "Novo link copiado, mas o convite anterior NÃO foi revogado (sem permissão) — cancele-o manualmente.",
       });
       pushActivity({
         icon: "resend",
         title: "Convite reenviado",
-        detail: `Novo link ${ROLE_LABEL[inv.role]} gerado (anterior revogado).`,
+        detail: `Novo link ${ROLE_LABEL[inv.role]} gerado (${anteriorRevogado ? "anterior revogado" : "anterior segue válido"}).`,
       });
     } catch (e) {
       toast({ title: "Erro ao reenviar", description: (e as Error).message, variant: "destructive" });
