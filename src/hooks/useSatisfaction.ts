@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "@/hooks/use-toast";
 
@@ -74,8 +75,9 @@ export function useToggleSurvey() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, active }: { id: string; active: boolean }) => {
-      const { error } = await db.from("satisfaction_surveys").update({ active }).eq("id", id);
+      const { data, error } = await db.from("satisfaction_surveys").update({ active }).eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para alterar esta pesquisa.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["satisfaction-stats"] }),
     onError: (e: Error) => toast({ title: "Erro", description: e.message, variant: "destructive" }),
@@ -86,8 +88,9 @@ export function useDeleteSurvey() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("satisfaction_surveys").delete().eq("id", id);
+      const { data, error } = await db.from("satisfaction_surveys").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para excluir esta pesquisa.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["satisfaction-stats"] });
