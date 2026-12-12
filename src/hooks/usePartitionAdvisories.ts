@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 /**
  * Estratégia de particionamento orientada a threshold.
@@ -100,11 +101,13 @@ export function useAcknowledgeAdvisory() {
       // Erro ignorado de proposito: `acknowledged_by` e so a assinatura de quem
       // reconheceu; sem ele o update continua valido (a RLS garante o resto).
       const { data: userRes } = await supabase.auth.getUser();
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("partition_advisories")
         .update({ acknowledged_at: new Date().toISOString(), acknowledged_by: userRes.user?.id ?? null })
-        .eq("id", id);
+        .eq("id", id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para reconhecer esta recomendação.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ADVISORIES_KEY });
