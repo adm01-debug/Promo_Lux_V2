@@ -6,7 +6,7 @@
  *
  * Acesso: apenas admins (gate feito por `usePermissions` no caller).
  */
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Bell, Save, Zap, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";

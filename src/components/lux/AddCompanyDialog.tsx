@@ -9,7 +9,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { db } from "@/integrations/supabase/withOrg";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
-import { useAuth } from "@/contexts/auth-context";
 import { validateCompany } from "@/lib/schemas/company";
 import { useCnpjEnrich } from "@/hooks/useCnpjEnrich";
 import { useCnpjAutoEnrichSetting } from "@/hooks/useCnpjAutoEnrichSetting";
@@ -17,7 +16,6 @@ import { useCnpjAutoEnrichSetting } from "@/hooks/useCnpjAutoEnrichSetting";
 type GeoStatus = "idle" | "checking" | "found" | "not_found";
 
 export const AddCompanyDialog = () => {
-  const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);

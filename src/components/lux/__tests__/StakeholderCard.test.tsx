@@ -78,6 +78,12 @@ describe("StakeholderCard", () => {
     expect(screen.getByText("LinkedIn")).toBeInTheDocument();
   });
 
+  it("expande o contato quando isExpanded e verdadeiro", () => {
+    const { container } = render(<StakeholderCard {...defaultProps} isExpanded />);
+    expect(container.querySelector(".ring-1")).not.toBeNull();
+    expect(container.querySelector(".break-all")).not.toBeNull();
+  });
+
   it("shows 'Sem dados de contato' when no email/linkedin", () => {
     render(<StakeholderCard {...defaultProps} stakeholder={{ ...stakeholder, email: null, linkedin_url: null }} />);
     expect(screen.getByText("Sem dados de contato")).toBeInTheDocument();

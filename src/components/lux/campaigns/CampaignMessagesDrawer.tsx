@@ -56,7 +56,7 @@ function rotuloDaEtapa(sequence: unknown, stepIndex: number): string | null {
   return typeof rotulo === "string" && rotulo.trim() ? rotulo : null;
 }
 
-function csv(linhas: CampaignMessageRow[], sequence: unknown): string {
+function csv(linhas: CampaignMessageRow[]): string {
   const cabecalho = ["Status", "Etapa", "Assunto", "Destinatario", "E-mail", "Enviado em", "Erro", "Provedor"];
   const celula = (v: string) => `"${v.replace(/"/g, '""')}"`;
   const corpo = linhas.map((m) =>
@@ -117,7 +117,7 @@ export function CampaignMessagesDrawer({ campaign, onClose }: CampaignMessagesDr
   }, [mensagens, filtro, busca]);
 
   const baixar = () => {
-    const conteudo = csv(visiveis, campaign?.sequence);
+    const conteudo = csv(visiveis);
     const blob = new Blob([conteudo], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");

@@ -155,7 +155,6 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
                         </td>
                       );
                     }
-                    const allowed = PERMISSION_MATRIX[e][a];
                     return (
                       <td key={a} className="px-3 py-2">
                         <div className="flex items-center justify-center gap-1">

@@ -532,12 +532,13 @@ export const StakeholderFinderView = () => {
         stakeholder={emEdicao}
         open={edicaoAberta}
         onOpenChange={(aberto) => { setEdicaoAberta(aberto); if (!aberto) setEmEdicao(null); }}
+        onSalvo={() => { refreshScores.mutate(); }}
       />
       <StakeholderEditDialog
         stakeholder={null}
         open={criacaoAberta}
         onOpenChange={setCriacaoAberta}
-        onSalvo={() => { setCurrentPage(1); }}
+        onSalvo={() => { setCurrentPage(1); refreshScores.mutate(); }}
       />
     </div>
   );

@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { ACTIVE_ORG_STORAGE_KEY } from "@/integrations/supabase/withOrg";
 
-const { mockInvalidate, mockSetActiveOrgId, mockSetItem } = vi.hoisted(() => ({
+const { mockInvalidate, mockSetActiveOrgId } = vi.hoisted(() => ({
   mockInvalidate: vi.fn(),
   mockSetActiveOrgId: vi.fn(),
   mockSetItem: vi.fn(),
