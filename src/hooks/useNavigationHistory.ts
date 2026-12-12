@@ -151,7 +151,20 @@ export function useNavigationHistory() {
     if (idx < ALL_VIEWS.length - 1) prefetchView(ALL_VIEWS[idx + 1]);
   }, [activeView, historyIndex, goBack]);
 
+  // Avançar: só existe depois de voltar e enquanto não houver navegação nova
+  // (navigate() trunca a pilha em historyIndex + 1). É o par do browser e do
+  // botão "Voltar".
+  const goForward = useCallback(() => {
+    if (historyIndex < history.length - 1) {
+      setDirection("forward");
+      const newIndex = historyIndex + 1;
+      setHistoryIndex(newIndex);
+      setActiveView(history[newIndex]);
+    }
+  }, [history, historyIndex]);
+
   const canGoBack = historyIndex > 0;
+  const canGoForward = historyIndex < history.length - 1;
 
   const breadcrumbs = [
     { label: "LUX IA", view: "dashboard" as View },
@@ -167,7 +180,9 @@ export function useNavigationHistory() {
     activeView,
     navigate,
     goBack,
+    goForward,
     canGoBack,
+    canGoForward,
     breadcrumbs,
     currentLabel: VIEW_LABELS[activeView],
     currentSection: VIEW_SECTIONS[activeView],
