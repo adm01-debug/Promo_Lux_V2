@@ -11,6 +11,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import { resolverConfigLlm } from "../_shared/llm-config.ts";
 import { corsPara } from "../_shared/cors.ts";
 import {
   checkFunctionRateLimit,
@@ -30,7 +31,7 @@ import {
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY")!;
+const LLM = resolverConfigLlm();
 
 // Teto por hora: a chamada ao gateway de IA e paga e cada requisicao gera ate
 // LIMITE_POR_LOTE textos, entao o limite e menor que o do chat unitario.
@@ -116,15 +117,15 @@ async function gerarUm(
 ): Promise<{ subject: string; body: string } | null> {
   const resolvida = baseResolvida(base, destinatario);
   const resposta = await fetchComPrazo(
-    "https://ai.gateway.lovable.dev/v1/chat/completions",
+    LLM.endpoint,
     {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${LLM.chave}`,
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: LLM.modelo,
         messages: [
           { role: "system", content: PROMPT_SISTEMA },
           {
