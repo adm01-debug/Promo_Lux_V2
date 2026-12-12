@@ -19,6 +19,7 @@ import { useCnpjEnrich } from "@/hooks/useCnpjEnrich";
 import { useCompanyLifecycle } from "@/hooks/useCompanyLifecycle";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { sanitizeUrl } from "@/lib/sanitize";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { CopyButton } from "@/components/lux/company-detail/CopyButton";
 import { SignalsTab } from "@/components/lux/company-detail/tabs/SignalsTab";
 import { ContactsTab } from "@/components/lux/company-detail/tabs/ContactsTab";
@@ -139,15 +140,20 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
       // UPDATE acerta 0 linhas em vez de sobrescrever o trabalho dele.
       // Sem `version` conhecida o withOrg nao aplica o `.eq("version", ...)`,
       // entao ela so vai quando ha valor.
-      const { error } = await db
+      const { data: gravado, error } = await db
         .from("companies")
         .update({
           ...patch,
           enriched: true,
           ...(typeof company.version === "number" ? { version: company.version } : {}),
         })
-        .eq("id", company.id);
+        .eq("id", company.id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(
+        gravado,
+        "Os dados do CNPJ não foram gravados: sem permissão para alterar esta empresa ou ela foi modificada por outra pessoa.",
+      );
 
       // Confere se o UPDATE realmente pegou: com version divergente ele acerta 0
       // linhas em silencio, e sem esta checagem a tela diria "enriquecida"

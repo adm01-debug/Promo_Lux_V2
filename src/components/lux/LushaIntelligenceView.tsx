@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Switch } from "@/components/ui/switch";
 import { AlertTriangle, Bell, Building2, CheckCircle2, Clock, Coins, Copy, Download, ExternalLink, Globe, History, Keyboard, Link2, Loader2, Mail, MapPin, Phone, RotateCw, Search, Settings2, Sparkles, Trash2, Users2, X, XCircle } from "lucide-react";
 import { downloadCSV } from "@/lib/exportCSV";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { filterHistory, formatDurationMs, findRecentDuplicate, buildHistoryCsvRows, type DMHistoryEntry as DMHistoryEntryShared } from "@/components/lux/lusha/historyUtils";
 import { LushaCookieHealthBanner } from "@/components/lux/lusha/LushaCookieHealthBanner";
@@ -250,12 +251,14 @@ export const LushaIntelligenceView = () => {
       const { data: userRes } = await supabase.auth.getUser();
       const uid = userRes?.user?.id;
       if (!uid) return;
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("lusha_dm_search_history")
         .delete()
         .eq("id", id)
-        .eq("user_id", uid); // defesa em profundidade além do RLS
+        .eq("user_id", uid) // defesa em profundidade além do RLS
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "A entrada não foi encontrada no seu histórico.");
       queryClient.invalidateQueries({ queryKey: ["lusha-dm-history"] });
       toast({ title: "Item removido", description: "A entrada foi removida do histórico." });
     } catch (err) {
@@ -1037,15 +1040,17 @@ export const LushaIntelligenceView = () => {
     if (entry.emailAddresses?.length) update.raw_leadcontact_email = entry.emailAddresses;
     if (entry.phoneNumbers?.length) update.raw_leadcontact_phone = entry.phoneNumbers;
 
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from("lusha_contacts")
       .update(update)
-      .eq("linkedin_url", dm.linkedin);
-    if (error) {
-      console.warn("[lusha-reveal] falha ao persistir contato", error.message);
+      .eq("linkedin_url", dm.linkedin)
+      .select("id");
+    if (error || !data?.length) {
+      const motivo = error?.message ?? "o banco não confirmou a gravação (sem permissão para este contato)";
+      console.warn("[lusha-reveal] falha ao persistir contato", motivo);
       toast({
         title: "Dados revelados, mas não salvos",
-        description: `O contato foi revelado na tela, mas falhou ao gravar no banco: ${error.message}`,
+        description: `O contato foi revelado na tela, mas falhou ao gravar no banco: ${motivo}`,
         variant: "destructive",
       });
     }
