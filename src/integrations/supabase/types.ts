@@ -6130,12 +6130,14 @@ export type Database = {
           user_id: string
           won_deals: number
           won_value: number
+          won_value_by_currency: Json
         }
         Relationships: []
       }
       sales_goal_progress: {
         Row: {
           achieved: number
+          achieved_by_currency: Json
           goal_id: string
           metric: string
           organization_id: string
@@ -6150,6 +6152,7 @@ export type Database = {
       sales_goals_detailed: {
         Row: {
           achieved: number
+          achieved_by_currency: Json
           created_at: string
           goal_id: string
           metric: string

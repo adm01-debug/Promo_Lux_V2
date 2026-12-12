@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Target, Plus, Trash2, Pencil, Users } from "lucide-react";
+import { formatCurrencyTotals, formatMoney, parseCurrencyTotals, type CurrencyTotal } from "@/lib/money";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useOrgMembers } from "@/hooks/useOrganizations";
 import {
@@ -28,8 +29,16 @@ import {
 const formatCurrency = (v: number, currency = "BRL") =>
   v.toLocaleString("pt-BR", { style: "currency", currency, maximumFractionDigits: 0 });
 
-const fmtValue = (metric: GoalMetric, v: number) =>
-  metric === "won_value" ? formatCurrency(v) : v.toLocaleString("pt-BR");
+const fmtValue = (
+  metric: GoalMetric,
+  v: number,
+  byCurrency?: readonly CurrencyTotal[],
+) => {
+  if (metric !== "won_value") return v.toLocaleString("pt-BR");
+  if (byCurrency && byCurrency.length > 1) return formatCurrencyTotals(byCurrency);
+  if (byCurrency && byCurrency.length === 1) return formatMoney(v, byCurrency[0].currency);
+  return formatCurrency(v);
+};
 
 const GoalCard = ({
   goal,
@@ -44,6 +53,10 @@ const GoalCard = ({
 }) => {
   const pct = Math.min(Math.round(goal.pct), 100);
   const hit = goal.pct >= 100;
+  const byCurrency = parseCurrencyTotals(goal.achieved_by_currency);
+  // Receita em mais de uma moeda: o percentual do banco soma moedas diferentes,
+  // entao a tela mostra a quebra e nao afirma um progresso unico.
+  const moedasMisturadas = goal.metric === "won_value" && byCurrency.length > 1;
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -58,7 +71,7 @@ const GoalCard = ({
             </CardDescription>
           </div>
           <Badge variant={hit ? "default" : "secondary"} className="shrink-0 text-xs">
-            {goal.pct.toFixed(0)}%
+            {moedasMisturadas ? "multi-moeda" : `${goal.pct.toFixed(0)}%`}
           </Badge>
         </div>
       </CardHeader>
@@ -66,7 +79,7 @@ const GoalCard = ({
         <Progress value={pct} className="h-2" />
         <div className="flex items-baseline justify-between text-xs">
           <span className="font-semibold text-base">
-            {fmtValue(goal.metric, Number(goal.achieved))}
+            {fmtValue(goal.metric, Number(goal.achieved), byCurrency)}
           </span>
           <span className="text-muted-foreground">
             de {fmtValue(goal.metric, Number(goal.target))}
