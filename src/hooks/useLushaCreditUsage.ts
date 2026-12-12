@@ -7,7 +7,8 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
  * Consumo de crédito da Lusha (public.lusha_credit_usage_log).
  *
  * A tabela é alimentada pela edge function `lusha-reveal` com o custo que a
- * própria API devolve; aqui ela é lida por membro da organização (RLS
+ * própria API devolve e por `lusha-decision-makers` (um crédito por domínio
+ * consultado no Oráculo); aqui ela é lida por membro da organização (RLS
  * "org_members_view_credit_usage") e resumida por usuário e por operação.
  * Leitura via `supabase.from` cru + `.eq("organization_id")` porque a tabela
  * está classificada em ORG_UNSCOPED_TABLES em withOrg.ts.
