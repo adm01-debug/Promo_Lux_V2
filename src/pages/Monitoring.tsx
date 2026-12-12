@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { History, Terminal, CheckCircle2, XCircle, Clock, Search, Filter, ExternalLink, ShieldCheck, Calendar, Building2, RefreshCw, MoreVertical, Download, Bell, Mail, Settings2, Database, AlertTriangle } from "lucide-react";
@@ -90,9 +90,8 @@ const AutomationMonitoring = () => {
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const { toast } = useToast();
-  const { user, loading: authLoading } = useAuth();
+  const { user } = useAuth();
   const { activeOrgId } = useActiveOrganization();
-  const queryClient = useQueryClient();
 
   // Enable realtime updates for scrape jobs
   useRealtimeScrapeJobs();
