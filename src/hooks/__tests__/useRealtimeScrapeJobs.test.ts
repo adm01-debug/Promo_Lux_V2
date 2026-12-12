@@ -46,7 +46,7 @@ vi.mock("@/integrations/supabase/client", () => ({
 // Mock withOrg and db to prevent MissingOrgContextError in tests
 vi.mock("@/integrations/supabase/withOrg", () => ({
   db: {
-    from: (table: string) => ({
+    from: (_table: string) => ({
       insert: mockInsert,
       select: vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ data: [], error: null }) }),
     }),
