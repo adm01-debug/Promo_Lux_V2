@@ -216,7 +216,7 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
   const handleRetryStep = async (stepId: string) => {
     try {
       // Garantir isolamento multi-tenant enviando o organization_id (obtido do job ou do contexto)
-      const { data, error } = await supabase.functions.invoke('workflow-engine?action=retry-step', {
+      const { error } = await supabase.functions.invoke('workflow-engine?action=retry-step', {
         body: { 
           step_id: stepId,
           job_id: jobId,
@@ -300,10 +300,10 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
                 </div>
               </div>
               <div className="flex gap-2">
-                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={() => window.print()} title="Imprimir / Exportar PDF">
+                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={() => window.print()} title="Imprimir / Exportar PDF" aria-label="Imprimir ou exportar PDF">
                   <FileText className="h-4 w-4" />
                 </Button>
-                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={exportCSV} disabled={!results?.length} title="Exportar CSV">
+                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={exportCSV} disabled={!results?.length} title="Exportar CSV" aria-label="Exportar CSV">
                   <Download className="h-4 w-4" />
                 </Button>
                 <Button aria-label="Excluir" variant="ghost" size="icon" className="h-9 w-9 rounded-full text-destructive hover:bg-destructive/10" onClick={() => handleAction('delete')}>
