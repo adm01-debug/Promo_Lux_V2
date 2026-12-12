@@ -2,13 +2,19 @@ import { useState, useEffect } from "react";
 import { WifiOff, RefreshCw, RadioTower } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useActiveOrganization } from "@/contexts/active-org-context";
+import { useDemo } from "@/contexts/demo-context";
 
 export function ConnectionStatus() {
   const [online, setOnline] = useState(navigator.onLine);
   // Realtime caído com internet funcionando é o caso que `navigator.onLine`
   // nunca pega: o app parece conectado, mas nada chega em tempo real (F29).
-  const { realtimeStatus } = useActiveOrganization();
-  const realtimeOffline = online && realtimeStatus === "desconectado";
+  const { activeOrgId, realtimeStatus } = useActiveOrganization();
+  const { isDemoMode } = useDemo();
+  // Sem organização ativa (inclusive na demonstração) não existe canal Realtime
+  // para cair: o provider marca "desconectado" nesse estado e o aviso aparecia
+  // sem nada estar quebrado. Só alerta com organização real conectada.
+  const realtimeOffline =
+    online && !isDemoMode && Boolean(activeOrgId) && realtimeStatus === "desconectado";
   const [showReconnected, setShowReconnected] = useState(false);
 
   useEffect(() => {
@@ -57,7 +63,7 @@ export function ConnectionStatus() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -40, opacity: 0 }}
           transition={{ type: "spring", stiffness: 400, damping: 30 }}
-          className="fixed top-0 inset-x-0 z-[100] bg-warning/95 backdrop-blur-md text-warning-foreground text-center py-2 text-xs font-medium flex items-center justify-center gap-2"
+          className="fixed top-0 inset-x-0 z-[100] bg-warning/95 backdrop-blur-md text-warning-foreground text-center py-2 px-3 text-xs font-medium flex flex-wrap items-center justify-center gap-2"
           role="alert"
         >
           <RadioTower className="h-3.5 w-3.5" />

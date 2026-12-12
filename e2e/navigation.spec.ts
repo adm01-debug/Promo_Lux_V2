@@ -162,10 +162,17 @@ test.describe("Demo Mode — Navigation", () => {
     });
   });
 
-  test("navigates to Configurar IPC", async ({ page }) => {
+  test("Configurar IPC mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
     // "Configurar IPC" também é o card de ação rápida do dashboard.
     await page.getByRole("button", { name: /Configurar IPC/ }).first().click();
-    await expect(page.getByText("Perfil de Cliente Ideal")).toBeVisible({ timeout: 5000 });
+    // Antes este caso esperava "Perfil de Cliente Ideal", texto que só existe no
+    // subtítulo do card do dashboard ("Defina seu perfil de cliente ideal"): a
+    // asserção passava durante a animação de saída da view anterior e nunca
+    // verificava a tela de IPC. `icp` está em DEMO_UNSUPPORTED_VIEWS
+    // (src/lib/demoViews.ts), então o comportamento real é o aviso.
+    await expect(page.getByText(/não está disponível na demonstração/).first()).toBeVisible({
+      timeout: 15000,
+    });
   });
 
   test("navigates to Stakeholders", async ({ page }) => {
