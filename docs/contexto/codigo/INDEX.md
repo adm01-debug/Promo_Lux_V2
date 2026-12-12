@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f1df499f989ba59666bcd93724eac651baf82afb` (2026-12-12T18:42:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `239b4b36d4600b9f8f089492843ac0323cf2fb25` (2026-12-12T18:49:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (961), SQL (417), Markdown (111), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (962), SQL (417), Markdown (111), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1627 |
-| arquivos_codigo | 995 |
-| linhas_codigo | 164444 |
+| arquivos_total | 1628 |
+| arquivos_codigo | 996 |
+| linhas_codigo | 164484 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 136 |
 | migrations | 404 |
 | cron_jobs | 55 |
-| testes | 297 |
+| testes | 298 |
 | workflows | 12 |
 | scripts | 76 |
 | docs_md | 111 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (269), src/pages (12), src/contexts (3)
 - hooks: src/hooks (103), src/components (4), src/contexts (3)
 - servicos_logica: src/lib (64), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (237), co-localizado (*.test) (26), e2e/ (20)
+- testes: co-localizado (__tests__) (238), co-localizado (*.test) (26), e2e/ (20)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (11), scripts/ci (5), scripts/inventario (4)
@@ -261,7 +261,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): APIFY_API_KEY, APIFY_TOKEN, APOLLO_API_KEY, BITRIX_WEBHOOK_BASE, BRIGHTDATA_API_TOKEN, CNPJA_API_KEY, DP_SECRET_KEY, GMAPS_OMKAR_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, HIKER_API_KEY, LOVABLE_API_KEY, LUSHA_API_KEY, MCP_SECRET, MS_OAUTH_CLIENT_ID, MS_OAUTH_CLIENT_SECRET, QA_INGEST_TOKEN, SINGU_SECRET_KEY, TRACKING_SIGNING_SECRET
 
 ## Permissões / papéis
-- papéis no código: admin (19), alert (14), status (13), user (7), system (5), button (4), dialog (4), viewer (4), main (3), CEO (2), CTO (2), group (2), owner (2), presentation (2), CFO (1), agent (1), img (1), link (1), listitem (1), log (1), member (1), menu (1), navigation (1), progressbar (1), region (1), sdr (1), separator (1)
+- papéis no código: admin (19), alert (14), status (13), user (7), system (5), button (4), dialog (4), viewer (4), main (3), CEO (2), CTO (2), group (2), owner (2), presentation (2), CFO (1), Diretora (1), agent (1), img (1), link (1), listitem (1), log (1), member (1), menu (1), navigation (1), progressbar (1), region (1), sdr (1), separator (1)
 - enums de papel: app_role: admin|sdr|viewer
 - guards: nenhum · rotas protegidas: 5 · públicas: /*, /invite/:token, /login, /privacidade, /reset-password, /status, /survey/:token
 - feature flags: oracle_v2
@@ -284,8 +284,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10099 nós · 22188 arestas · 922 comunidades · grafo do commit `f1df499f`
-- comunidades maiores: Monitoring.tsx (201), button.tsx (171), corsPara (160), cn (149), workflow-engine/index.ts (124), lucide-react (123), DealDetailDrawer.tsx (106), react (100), ref_node_fs (91), vitest (89), gerar.mjs (79), useDemo (78)
+- 10100 nós · 22194 arestas · 917 comunidades · grafo do commit `239b4b36`
+- comunidades maiores: lucide-react (176), button.tsx (164), cn (127), react (106), snapshot.py (101), useActiveOrganization (99), workflow-engine/index.ts (98), ref_node_fs (98), Index.tsx (97), corsPara (95), @tanstack/react-query (93), ref_https (82)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), exigirLinhaGravada() (src/lib/write-guard.ts), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -415,6 +415,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-12 `239b4b3` fix(a11y): nome acessivel nos botoes de icone restantes (F2) (#587)
 - 2026-12-12 `f1df499` chore(rls): guarda de sincronia entre os registries RLS front e edge (#582)
 - 2026-12-12 `996f3c5` feat(ux): avançar na navegação, aviso de tempo real caído e erro isolado por tela (#588)
 - 2026-12-12 `0523074` infra(ci): uma lane de concurrency por branch para a fila nao travar (#589)
@@ -429,7 +430,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `fd387fb` fix(build): tira o leaflet do carregamento inicial (#549)
 - 2026-12-12 `a03a3bb` fix(lusha): oraculo passa a gravar consumo de credito (#539)
 - 2026-12-12 `3613b37` fix(hooks): escrita barrada pela RLS deixa de anunciar sucesso (#570)
-- 2026-12-12 `9714506` fix(deals): escrita barrada pela RLS deixa de anunciar sucesso (#560)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

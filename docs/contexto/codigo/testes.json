@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 297,
+ "total": 298,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 273
+  "unit": 274
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 237
+   "arquivos": 238
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -788,6 +788,15 @@
     "src/components/lux/company-detail/strength.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/components/lux/company-detail/tabs/ContactsTab.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/lux/company-detail/timeline.test.tsx",
@@ -2811,6 +2820,7 @@
   "src/components/lux/companies/lifecycle-funnel-utils.ts": 1,
   "src/components/lux/company-detail/CopyButton.tsx": 1,
   "src/components/lux/company-detail/strength.ts": 1,
+  "src/components/lux/company-detail/tabs/ContactsTab.tsx": 1,
   "src/components/lux/company-detail/timeline.tsx": 1,
   "src/components/lux/company-filters-utils.ts": 3,
   "src/components/lux/deals/AcoesDoDiaPanel.tsx": 1,

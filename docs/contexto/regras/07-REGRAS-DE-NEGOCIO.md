@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1df499f98` · branch `main` · 2026-12-12 22:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `239b4b36d4` · branch `main` · 2026-12-12 22:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2824,7 +2824,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2484 testes em 279 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2487 testes em 280 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3082,6 +3082,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx` | 3 | ScheduledReportsTab — teto de destinatários · avisa e bloqueia o agendamento com mais de 20 destinatários · libera o agendamento com 20 destinatários |
 | `src/components/lux/company-detail/CopyButton.test.tsx` | 3 | CopyButton · copia o texto e troca o rotulo para Copiado · volta ao rotulo normal depois de 1,5s |
 | `src/components/lux/company-detail/timeline.test.tsx` | 3 | timeline · todo tipo com icone tem cor · cobre os sete tipos que o banco emite |
+| `src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx` | 3 | ContactsTab acessibilidade dos botoes de icone · botao de e-mail tem nome acessivel com o endereco do contato · botao de LinkedIn tem nome acessivel |
 | `src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx` | 3 | AuditLogExportPanel — aviso de mascaramento · avisa que o arquivo sai mascarado quando ha regra ligada · nao avisa nada quando nenhuma regra esta ligada |
 | `src/contexts/__tests__/DemoContext.test.tsx` | 3 | DemoProvider · clears the query cache when entering demo mode so real data never shows as demo · clears the query cache when leaving demo mode so sample data never leaks to a real session |
 | `src/hooks/__tests__/useAutomationsMonitor.test.ts` | 3 | useAutomationsMonitor — canal em tempo real · abre o canal com a organização ativa · recria o canal com a organização nova quando ela muda |

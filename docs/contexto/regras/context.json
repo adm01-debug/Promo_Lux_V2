@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f1df499f989ba59666bcd93724eac651baf82afb",
+  "sha": "239b4b36d4600b9f8f089492843ac0323cf2fb25",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 22:37 UTC",
-  "files_total": 1650,
-  "code_files": 1416,
-  "code_lines": 200209
+  "generated_at": "2026-12-12 22:48 UTC",
+  "files_total": 1651,
+  "code_files": 1417,
+  "code_lines": 200249
  },
  "version": "1.3.2",
- "facts_hash": "9515290c47ef9cce",
+ "facts_hash": "e52c8b19961a1c65",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -265,7 +265,7 @@
   "languages": {
    ".ts": 598,
    ".sql": 417,
-   ".tsx": 363,
+   ".tsx": 364,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -40815,7 +40815,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 381,
+  "components_count": 382,
   "hooks": [
    {
     "name": "useContacts",
@@ -41960,8 +41960,8 @@
   },
   {
    "module": "src/components",
-   "files": 381,
-   "lines": 62115,
+   "files": 382,
+   "lines": 62155,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -68086,6 +68086,18 @@
    {
     "file": "src/components/lux/company-detail/timeline.test.tsx",
     "name": "cobre os sete tipos que o banco emite"
+   },
+   {
+    "file": "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx",
+    "name": "ContactsTab acessibilidade dos botoes de icone"
+   },
+   {
+    "file": "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx",
+    "name": "botao de e-mail tem nome acessivel com o endereco do contato"
+   },
+   {
+    "file": "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx",
+    "name": "botao de LinkedIn tem nome acessivel"
    },
    {
     "file": "src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx",
@@ -106881,7 +106893,7 @@
   },
   "src/components/lux/LushaIntelligenceView.tsx": {
    "path": "src/components/lux/LushaIntelligenceView.tsx",
-   "lines": 2298,
+   "lines": 2300,
    "exports": [
     "const LushaIntelligenceView"
    ],
@@ -109851,6 +109863,16 @@
     "transition={{ delay: i * 0.04 }}"
    ]
   },
+  "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx": {
+   "path": "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "ContactsTab acessibilidade dos botoes de icone",
+    "botao de e-mail tem nome acessivel com o endereco do contato",
+    "botao de LinkedIn tem nome acessivel"
+   ]
+  },
   "src/components/lux/dashboard/PerformanceChart.tsx": {
    "path": "src/components/lux/dashboard/PerformanceChart.tsx",
    "lines": 142,
@@ -109961,7 +109983,7 @@
   },
   "src/components/lux/deals/LostReasonsDialog.tsx": {
    "path": "src/components/lux/deals/LostReasonsDialog.tsx",
-   "lines": 175,
+   "lines": 176,
    "exports": [
     "function LostReasonsDialog"
    ]
@@ -112730,7 +112752,7 @@
   },
   "src/components/lux/organizations/MembershipAuditLog.tsx": {
    "path": "src/components/lux/organizations/MembershipAuditLog.tsx",
-   "lines": 299,
+   "lines": 300,
    "exports": [
     "const MembershipAuditLog"
    ],
@@ -136190,10 +136212,25 @@
   }
  },
  "git": {
-  "sha": "f1df499f989ba59666bcd93724eac651baf82afb",
+  "sha": "239b4b36d4600b9f8f089492843ac0323cf2fb25",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "239b4b3",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): nome acessivel nos botoes de icone restantes (F2) (#587)",
+    "files": [
+     "src/components/lux/LushaIntelligenceView.tsx",
+     "src/components/lux/company-detail/tabs/ContactsTab.tsx",
+     "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx",
+     "src/components/lux/deals/LostReasonsDialog.tsx",
+     "src/components/lux/integrations/WebhooksPanel.tsx",
+     "src/components/lux/monitoring/JobDetailsSheet.tsx",
+     "src/components/lux/organizations/MembershipAuditLog.tsx"
+    ]
+   },
    {
     "sha": "f1df499",
     "date": "2026-12-12",
@@ -136601,15 +136638,6 @@
      "src/components/lux/EditCompanyDialog.tsx",
      "src/components/lux/LushaIntelligenceView.tsx"
     ]
-   },
-   {
-    "sha": "3580227",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore: remove toggle-variants.ts orfao (sem componente Toggle associado) (#525)",
-    "files": [
-     "src/components/ui/toggle-variants.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -136618,12 +136646,28 @@
     6
    ],
    [
+    "src/components/lux/LushaIntelligenceView.tsx",
+    3
+   ],
+   [
     "src/components/lux/CompanyDetailModal.tsx",
     3
    ],
    [
     "docs/auditoria-planejado/03-qa-plano-001-147.md",
     3
+   ],
+   [
+    "src/components/lux/company-detail/tabs/ContactsTab.tsx",
+    2
+   ],
+   [
+    "src/components/lux/deals/LostReasonsDialog.tsx",
+    2
+   ],
+   [
+    "src/components/lux/monitoring/JobDetailsSheet.tsx",
+    2
    ],
    [
     "src/hooks/useNavigationHistory.ts",
@@ -136639,10 +136683,6 @@
    ],
    [
     "src/components/lux/ErrorBoundary.tsx",
-    2
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
     2
    ],
    [
@@ -136674,23 +136714,11 @@
     2
    ],
    [
-    "src/lib/__tests__/rlsRegistrySync.test.ts",
+    "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx",
     1
    ],
    [
-    "src/lib/rlsRegistry.ts",
-    1
-   ],
-   [
-    "e2e/navigation.spec.ts",
-    1
-   ],
-   [
-    "src/components/lux/AppBreadcrumbs.tsx",
-    1
-   ],
-   [
-    "src/components/lux/ConnectionStatus.tsx",
+    "src/components/lux/integrations/WebhooksPanel.tsx",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f1df499f989ba59666bcd93724eac651baf82afb",
+  "commit": "239b4b36d4600b9f8f089492843ac0323cf2fb25",
   "branch": "main",
-  "data_commit": "2026-12-12T18:42:16-03:00",
+  "data_commit": "2026-12-12T18:49:57-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "239b4b3",
+    "data": "2026-12-12",
+    "assunto": "fix(a11y): nome acessivel nos botoes de icone restantes (F2) (#587)"
+   },
    {
     "sha": "f1df499",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "90c93cb",
     "data": "2026-12-11",
     "assunto": "fix(rls): registry do harness passa a cobrir as 6 tabelas que so existiam no frontend (#537)"
-   },
-   {
-    "sha": "1757692",
-    "data": "2026-12-11",
-    "assunto": "docs(auditoria): medicao real de producao substitui 'NAO VERIFICADO' (#529)"
    }
   ],
-  "arquivos_mudados_7d": 486,
+  "arquivos_mudados_7d": 489,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 736
+    "mudancas": 743
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -258,6 +258,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 11
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 10
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1627,
-  "arquivos_codigo": 995,
-  "linhas_codigo": 164444,
+  "arquivos_total": 1628,
+  "arquivos_codigo": 996,
+  "linhas_codigo": 164484,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 404,
   "cron_jobs": 55,
-  "testes": 297,
+  "testes": 298,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 111
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 381,
-   "linhas": 62115
+   "arquivos": 382,
+   "linhas": 62155
   },
   "src/contexts": {
    "arquivos": 10,
@@ -622,7 +622,7 @@
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 2298
+   "linhas": 2300
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

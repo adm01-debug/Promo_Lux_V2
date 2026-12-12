@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (961)",
+   "TypeScript (962)",
    "SQL (417)",
    "Markdown (111)",
    "JSON (40)",
@@ -884,7 +884,7 @@
    },
    {
     "host": "linkedin.com",
-    "arquivos": 12
+    "arquivos": 13
    },
    {
     "host": "exemplo.com",
@@ -1544,6 +1544,10 @@
    },
    {
     "papel": "CFO",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "Diretora",
     "ocorrencias": 1
    },
    {

@@ -1327,7 +1327,7 @@
     "LostReasonsDialog"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 176,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCan",
@@ -2115,7 +2115,7 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2298,
+   "linhas": 2300,
    "dominio": "components/lux",
    "hooks_locais": [
     "useFeatureFlag",
@@ -3192,7 +3192,7 @@
     "MembershipAuditLog"
    ],
    "export_default": null,
-   "linhas": 299,
+   "linhas": 300,
    "dominio": "components/lux",
    "hooks_locais": [
     "useMembershipAuditLogPaged"
