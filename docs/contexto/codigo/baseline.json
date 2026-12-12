@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "996f3c54a70f23a0f9b85ed9b3bd0644a180a859",
+  "commit": "f1df499f989ba59666bcd93724eac651baf82afb",
   "branch": "main",
-  "data_commit": "2026-12-12T18:13:58-03:00",
+  "data_commit": "2026-12-12T18:42:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f1df499",
+    "data": "2026-12-12",
+    "assunto": "chore(rls): guarda de sincronia entre os registries RLS front e edge (#582)"
+   },
    {
     "sha": "996f3c5",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "1757692",
     "data": "2026-12-11",
     "assunto": "docs(auditoria): medicao real de producao substitui 'NAO VERIFICADO' (#529)"
-   },
-   {
-    "sha": "9c9028e",
-    "data": "2026-12-11",
-    "assunto": "fix(lgpd): politica de privacidade deixa de publicar canal no dominio morto lux-ai.com.br (#538)"
    }
   ],
-  "arquivos_mudados_7d": 485,
+  "arquivos_mudados_7d": 486,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -294,7 +294,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
+    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1626,
-  "arquivos_codigo": 994,
-  "linhas_codigo": 164363,
+  "arquivos_total": 1627,
+  "arquivos_codigo": 995,
+  "linhas_codigo": 164444,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 404,
   "cron_jobs": 55,
-  "testes": 296,
+  "testes": 297,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 111
@@ -579,8 +579,8 @@
    "linhas": 10027
   },
   "src/lib": {
-   "arquivos": 102,
-   "linhas": 9519
+   "arquivos": 103,
+   "linhas": 9600
   },
   "src/main.tsx": {
    "arquivos": 1,

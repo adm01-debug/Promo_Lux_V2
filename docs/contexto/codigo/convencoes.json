@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (236)",
+   "co-localizado (__tests__) (237)",
    "co-localizado (*.test) (26)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(rls): guarda de sincronia entre os registries RLS front e edge (#582)",
    "feat(ux): avançar na navegação, aviso de tempo real caído e erro isolado por tela (#588)",
    "infra(ci): uma lane de concurrency por branch para a fila nao travar (#589)",
    "docs(sc20): inventario de validacao das 72 edge functions (#546)",
-   "chore(ts): liga noUnusedLocals/noUnusedParameters e conclui os simbolos orfaos (consolida #543 e #583) (#586)",
-   "docs(qa): recontagem dos itens 001-147 contra o banco de produção (#555)"
+   "chore(ts): liga noUnusedLocals/noUnusedParameters e conclui os simbolos orfaos (consolida #543 e #583) (#586)"
   ]
  },
  "pr_template": null,

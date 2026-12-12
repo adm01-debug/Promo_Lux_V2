@@ -1896,7 +1896,7 @@
     "RLS_REGISTRY_TABLES"
    ],
    "export_default": null,
-   "linhas": 101,
+   "linhas": 103,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1909,7 +1909,7 @@
    "usado_por_modulos": [
     "components/lux"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
