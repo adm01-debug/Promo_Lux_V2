@@ -43,7 +43,9 @@ export function useLeaderboard(months = 1) {
         .eq("organization_id", activeOrgId!)
         .order("month_start", { ascending: false });
       if (error) throw error;
-      const rows = (data ?? []) as LeaderboardRow[];
+      // `won_value_by_currency` chega como Json do Postgres; `parseCurrencyTotals`
+      // valida o formato em tempo de execução, então a conversão passa por unknown.
+      const rows = (data ?? []) as unknown as LeaderboardRow[];
 
       // Agrega os ultimos N meses por membro.
       const cutoff = new Date();
