@@ -4,11 +4,12 @@ import { dataDeInicioParaIso, dataDeInicioParaCampo, situacaoDeInicio } from "@/
 import { useDemo } from "@/contexts/demo-context";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { DEMO_CAMPAIGNS } from "@/lib/demoData";
-import { Mail, Plus, Play, Pause, BarChart3, Users, Clock, Trash2, Loader2, CheckCircle2, Pencil, Activity, FileText, Wand2 } from "lucide-react";
+import { Mail, Plus, Play, Pause, BarChart3, Users, Clock, Trash2, Loader2, CheckCircle2, Pencil, Activity, FileText, Wand2, Inbox } from "lucide-react";
 import { CampaignTrackingDrawer } from "@/components/lux/campaigns/CampaignTrackingDrawer";
 import { CampaignRecipientsDrawer } from "@/components/lux/campaigns/CampaignRecipientsDrawer";
 import { EmailTemplatesTab } from "@/components/lux/campaigns/EmailTemplatesTab";
 import { BulkEmailWriter } from "@/components/lux/campaigns/BulkEmailWriter";
+import { CampaignMessagesDrawer } from "@/components/lux/campaigns/CampaignMessagesDrawer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -21,6 +22,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/auth-context";
+import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useCan } from "@/hooks/usePermissions";
 import type { Tables } from "@/integrations/supabase/types";
 import { motion } from "framer-motion";
@@ -62,6 +64,7 @@ function mensagemDeTransicao(mensagem: string): string {
 
 export const CampaignsView = () => {
   const { isDemoMode } = useDemo();
+  const { activeOrgId } = useActiveOrganization();
   const { user } = useAuth();
   const canCreate = useCan("campaigns", "create");
   const canEdit = useCan("campaigns", "edit");
@@ -74,6 +77,7 @@ export const CampaignsView = () => {
   const [trackingCampaign, setTrackingCampaign] = useState<Tables<"campaigns"> | null>(null);
   const [writerCampaign, setWriterCampaign] = useState<Tables<"campaigns"> | null>(null);
   const [recipientsCampaign, setRecipientsCampaign] = useState<Tables<"campaigns"> | null>(null);
+  const [messagesCampaign, setMessagesCampaign] = useState<Tables<"campaigns"> | null>(null);
 
   const [formName, setFormName] = useState("");
   const [formStartDate, setFormStartDate] = useState("");
@@ -119,8 +123,10 @@ export const CampaignsView = () => {
     if (!next) { setEditingCampaign(null); resetForm(); }
   };
 
+  // A chave leva a organização: sem ela, trocar de org mostrava a lista da org
+  // anterior até o cache expirar (G1-2).
   const { data: campaigns = [], isLoading, error: campaignsError, refetch } = useQuery({
-    queryKey: ["campaigns", isDemoMode],
+    queryKey: ["campaigns", isDemoMode, activeOrgId],
     queryFn: isDemoMode
       ? () => DEMO_CAMPAIGNS as unknown as Tables<"campaigns">[]
       : async () => {
@@ -161,7 +167,7 @@ export const CampaignsView = () => {
 
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
       toast({ title: "Campanha criada!" });
       setDirty(false);
       setCreateOpen(false);
@@ -190,7 +196,7 @@ export const CampaignsView = () => {
 
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
       toast({ title: "Campanha atualizada!" });
       setDirty(false);
       setEditOpen(false);
@@ -216,7 +222,7 @@ export const CampaignsView = () => {
       if (error) throw new Error(mensagemDeTransicao(error.message));
     },
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
       const action = variables.status === "active" ? "pausada" : "ativada";
       toast({ title: `Campanha ${action}` });
     },
@@ -229,7 +235,7 @@ export const CampaignsView = () => {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
       toast({ title: "Campanha removida" });
     },
     onError: (err: Error) => toast({ title: "Erro ao remover a campanha", description: err.message, variant: "destructive" }),
@@ -244,7 +250,7 @@ export const CampaignsView = () => {
       return data as { results?: Array<{ sent?: number; failed?: number; reason?: string }> };
     },
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
       const r = data?.results?.[0];
       if (r?.reason && !r.sent) {
         toast({ title: "Nada enviado", description: r.reason === "no active email account for organization" ? "Conecte uma conta de e-mail nas Integrações." : "Sem destinatários pendentes." });
@@ -463,6 +469,14 @@ export const CampaignsView = () => {
                       onClick={() => setTrackingCampaign(campaign)}
                     >
                       <Activity className="h-3 w-3" /> Tracking
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="gap-1 text-xs h-8"
+                      onClick={() => setMessagesCampaign(campaign)}
+                    >
+                      <Inbox className="h-3 w-3" /> Mensagens
                     </Button>                    {canEdit && !isDemoMode && (
                       <Button
                         size="sm"
@@ -550,7 +564,14 @@ export const CampaignsView = () => {
         campaign={recipientsCampaign}
         canEdit={canEdit}
         onClose={() => setRecipientsCampaign(null)}
-      />      <BulkEmailWriter
+      />
+
+      <CampaignMessagesDrawer
+        campaign={messagesCampaign}
+        onClose={() => setMessagesCampaign(null)}
+      />
+
+      <BulkEmailWriter
         campaignId={writerCampaign?.id ?? ""}
         campaignName={writerCampaign?.name ?? ""}
         open={!!writerCampaign}

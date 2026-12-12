@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { resolverConfigLlm, urlDeSonda } from "../_shared/llm-config.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -120,7 +121,8 @@ serve(async (req) => {
   // Check AI Gateway (simple reachability)
   const aiStart = performance.now();
   try {
-    const res = await fetch("https://ai.gateway.lovable.dev/health", { signal: AbortSignal.timeout(3000) });
+    const sondaIa = urlDeSonda(resolverConfigLlm().endpoint);
+    const res = await fetch(sondaIa, { signal: AbortSignal.timeout(3000) });
     results.checks.ai_gateway = { 
       status: res.ok ? "healthy" : "unhealthy", 
       latency_ms: Math.round(performance.now() - aiStart) 
