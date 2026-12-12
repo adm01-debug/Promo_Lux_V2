@@ -22960,7 +22960,7 @@
   {
    "nome": "record_places_api_call",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "record_vault_cookie_snapshots",

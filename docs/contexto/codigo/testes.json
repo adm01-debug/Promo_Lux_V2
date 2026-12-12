@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 290,
+ "total": 291,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 266
+  "unit": 267
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 230
+   "arquivos": 231
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2335,12 +2335,21 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/places-fallback.test.ts",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 191,
    "testa": [
     "supabase/functions/_shared/gmaps-mapper.ts",
     "supabase/functions/_shared/places-fallback.ts"
    ],
-   "casos": 7
+   "casos": 9
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/places-usage.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "supabase/functions/_shared/places-usage.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/qa-run-key.test.ts",
@@ -2930,6 +2939,7 @@
   "supabase/functions/_shared/org-function-rate-limit.ts": 1,
   "supabase/functions/_shared/phone-br.ts": 1,
   "supabase/functions/_shared/places-fallback.ts": 1,
+  "supabase/functions/_shared/places-usage.ts": 1,
   "supabase/functions/_shared/qa-run-key.ts": 1,
   "supabase/functions/_shared/retry-classification.ts": 1,
   "supabase/functions/_shared/scim-core.ts": 1,

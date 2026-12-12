@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4cd9fd029048f1eed25a8245c7c1a0d66b2cb624",
+  "commit": "6ab9d2f6f515b2bd1526514a8b72e19ec8f28f1b",
   "branch": "main",
-  "data_commit": "2026-12-12T09:21:14-03:00",
+  "data_commit": "2026-12-12T10:06:45-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6ab9d2f",
+    "data": "2026-12-12",
+    "assunto": "fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)"
+   },
    {
     "sha": "4cd9fd0",
     "data": "2026-12-12",
@@ -126,22 +131,17 @@
     "sha": "237b090",
     "data": "2026-12-11",
     "assunto": "fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)"
-   },
-   {
-    "sha": "3c29297",
-    "data": "2026-12-11",
-    "assunto": "feat(empresas): timeline recupera historico de score, NPS e ciclo de vida (#518)"
    }
   ],
-  "arquivos_mudados_7d": 455,
+  "arquivos_mudados_7d": 459,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 687
+    "mudancas": 686
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 168
+    "mudancas": 172
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1605,
-  "arquivos_codigo": 975,
-  "linhas_codigo": 162976,
+  "arquivos_total": 1607,
+  "arquivos_codigo": 977,
+  "linhas_codigo": 163195,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 404,
   "cron_jobs": 55,
-  "testes": 290,
+  "testes": 291,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -599,8 +599,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 235,
-   "linhas": 41647
+   "arquivos": 237,
+   "linhas": 41865
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -612,7 +612,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 85
+   "linhas": 86
   }
  },
  "maiores_arquivos": [
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1354
+   "linhas": 1361
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -646,7 +646,7 @@
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 1159
+   "linhas": 1164
   },
   {
    "arquivo": "supabase/functions/campaign-dispatch/index.ts",

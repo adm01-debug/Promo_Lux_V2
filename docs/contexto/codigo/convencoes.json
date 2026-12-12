@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (230)",
+   "co-localizado (__tests__) (231)",
    "co-localizado (*.test) (26)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)",
    "fix: relatorios agendados recuperam o periodo perdido e respeitam o teto de destinatarios (#561)",
    "fix(espelho): sync do Singu pede spa_data em vez da coluna raw_data inexistente (#572)",
    "fix(cache): lista de campanhas e saude da DLQ por organizacao; barra mobile nao finge zero (#573)",
-   "fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)",
-   "feat(campanhas): tela de e-mails enviados por campanha (#547)"
+   "fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)"
   ]
  },
  "pr_template": null,

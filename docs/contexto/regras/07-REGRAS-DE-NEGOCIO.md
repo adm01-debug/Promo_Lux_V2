@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4cd9fd0290` · branch `main` · 2026-12-12 12:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ab9d2f6f5` · branch `main` · 2026-12-12 13:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1402,6 +1402,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | NotificationPrefKey | email_notifs \| signal_notifs \| scrape_notifs \| weekly_report | `supabase/functions/_shared/notification-preferences.ts` |
 | OmkarReviewsSort | newest \| most_relevant \| highest_rating \| lowest_rating | `supabase/functions/_shared/omkar-gmaps-config.ts` |
 | LogLevel | info \| warn \| error | `supabase/functions/_shared/oracle-logger.ts` |
+| TierPlaces | essentials \| pro \| enterprise | `supabase/functions/_shared/places-usage.ts` |
 | AppEnv | dev \| staging \| prod | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | ResultadoSmtp | entregavel \| inexistente \| catch_all \| indefinido | `supabase/functions/_shared/smtp-check.ts` |
 | PORTAS_SMTP | 25, 587 | `supabase/functions/_shared/smtp-check.ts` |
@@ -2803,7 +2804,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2428 testes em 272 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2434 testes em 273 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2905,6 +2906,7 @@ _nenhum item encontrado_
 | `src/lib/resilience/simulator.test.ts` | 9 | simulator - backoff · cresce exponencialmente e respeita o cap · simulator - cenários · erro permanente (4xx) sempre vai para DLQ quando falha … |
 | `supabase/functions/_shared/__tests__/dns-guard.test.ts` | 9 | isBlockedLookupDomain · permite %s · MX nulo (RFC 7505) · reconhece  … |
 | `supabase/functions/_shared/__tests__/log-estruturado.test.ts` | 9 | log estruturado das edges · emite uma unica linha JSON com funcao, nivel, mensagem e horario · usa o console do nivel pedido · carimba o trace_id do traceparent do front … |
+| `supabase/functions/_shared/__tests__/places-fallback.test.ts` | 9 | placeToRow maps Places API place to gosom-compatible row · placeToRow tolerates places with only required fields · fetchPlacesResults returns null when API key is absent · fetchPlacesResults returns null when every keyword call fails … |
 | `supabase/functions/_shared/__tests__/qa-run-key.test.ts` | 9 | qa-run-key (etapa 166) · usa a chave pronta quando o CI manda run_key · monta a chave a partir do run_id do metadata · aceita run_id numerico … |
 | `supabase/functions/_shared/__tests__/send-window.test.ts` | 9 | janela de envio (C6) · libera sempre quando a campanha nao tem janela configurada · bloqueia fora do horario comercial e reagenda para a abertura do proximo dia util · reagenda para a manha seguinte quando o expediente do dia ja fechou … |
 | `supabase/functions/_shared/__tests__/webhook-backoff.test.ts` | 9 | webhookRetryDelayMs · segue exatamente 1min / 5min / 15min / 1h / 6h · nunca devolve undefined fora da faixa · e monotonicamente crescente … |
@@ -2954,7 +2956,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/chaos.stress.test.ts` | 7 | Chaos determinístico — stress · A1: Determinismo em 1.000 amostras · A2: Distribuição rate=0.01 em 20.000 tasks dentro de [0.005, 0.020] · A3: Bordas rate=0 e rate=1 em 500 tasks … |
 | `supabase/functions/_shared/__tests__/companies-upsert.test.ts` | 7 | upsertCompanies: usa place_id quando o banco aceita · upsertCompanies: cai para name_source quando place_id da 42P10 · upsertCompanies: sem constraint, insere quando a empresa ainda nao existe · upsertCompanies: sem constraint, atualiza quando a empresa ja existe … |
 | `supabase/functions/_shared/__tests__/lista-destinatarios.test.ts` | 7 | emailValido · recusa vazio, sem @ e sem dominio · montarDestinatarios · inclui contato ativo com email valido e empresa ativa … |
-| `supabase/functions/_shared/__tests__/places-fallback.test.ts` | 7 | placeToRow maps Places API place to gosom-compatible row · placeToRow tolerates places with only required fields · fetchPlacesResults returns null when API key is absent · fetchPlacesResults returns null when every keyword call fails … |
 | `supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts` | 7 | reviews da raspagem do Google Maps · normaliza o formato aninhado do provedor · aceita a grafia user_reviews, autor em texto e epoch em segundos · descarta avaliacao sem nota e sem texto … |
 | `supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts` | 7 | corpo do lusha-reveal · valida por esquema em vez de ler campo a campo · corpo que nao e JSON vira 400 e nao 500 · recusa antes de chamar a Lusha (nao gasta credito com corpo invalido) … |
 | `supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts` | 7 | public-api: erro de banco nao vaza para o cliente · nenhuma resposta devolve error.message no corpo · usa o helper que troca o detalhe por texto seguro · o corpo do cliente vem do formato unico de erro … |
@@ -3039,6 +3040,7 @@ _nenhum item encontrado_
 | `src/lib/helpLinks.test.ts` | 4 | HELP_DESTINATIONS · nao aponta para o dominio morto lux-ai.com.br · usa o site institucional que responde e o e-mail da Promo · aponta a documentacao da API para o OpenAPI da public-api |
 | `src/tests/fuzzing-validation.test.ts` | 4 | Fuzzing & Validation: Webhooks and Edge Functions · should reject malformed JSON payloads · should reject missing required fields (e.g., event_type) · should handle invalid UUIDs gracefully |
 | `src/tests/multi-tenant.test.ts` | 4 | Multi-Tenant Isolation (SafeOrg) · should automatically inject organization_id into SELECT queries · should fail closed on SELECT when no organization is active · should block cross-tenant injection attempts in values |
+| `supabase/functions/_shared/__tests__/places-usage.test.ts` | 4 | registrarUsoPlaces envia org, tier e a quantidade de requisicoes · registrarUsoPlaces nao chama o banco sem organizacao ou sem chamada · registrarUsoPlaces engole falha do banco e da excecao · criadorDeRegistroDeUso conta uma requisicao por keyword |
 | `supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts` | 4 | relatorio agendado respeita a preferencia do dono · semanal bloqueia quando o dono desligou weekly_report · semanal passa quando o dono ligou weekly_report · relatorio diario e mensal seguem email_notifs |
 | `supabase/functions/_shared/__tests__/reviews-na-gravacao.test.ts` | 4 | gravacao da raspagem com reviews · empresa e resultados seguem gravados e as reviews entram na companhia certa · raspagem sem reviews nao toca a tabela · falha ao gravar review nao derruba a empresa nem o resultado |
 | `supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts` | 4 | gmaps-proxy: sync-results nao paga duas vezes pela mesma busca · confere o que ja esta gravado antes de chamar o provedor · conta sem baixar as linhas · devolve o sync reconciliado, sem inventar empresas criadas |
@@ -3391,6 +3393,7 @@ _nenhum item encontrado_
 | * Créditos que a chamada deve consumir. Default 1. */ | `supabase/functions/_shared/org-credit-budget.ts` |
 | * `_shared/api-rate-limit.ts` resolve o caso da API publica, onde a contagem | `supabase/functions/_shared/org-function-rate-limit.ts` |
 | * Regra de falha, igual a da etapa 038: FECHADO. Sem decisao da RPC a chamada | `supabase/functions/_shared/org-function-rate-limit.ts` |
+| usa isto para alimentar `places_api_usage`. Erro aqui nao pode parar a | `supabase/functions/_shared/places-fallback.ts` |
 | um forjar o IP (e furar allowlist, rate limit por IP e registro de auditoria). | `supabase/functions/_shared/request-ip.ts` |
 | * A regra ? a mesma usada pelo worker de raspagem: erro de rede/timeout e | `supabase/functions/_shared/retry-classification.ts` |
 | (cedo demais) e 429 (limite de requisi??es), que s?o transit?rios e, no | `supabase/functions/_shared/retry-classification.ts` |
@@ -3457,5 +3460,4 @@ _nenhum item encontrado_
 | avaliacao apenas nao encontra historico suficiente e nao dispara. | `supabase/functions/dlq-alerts/index.ts` |
 | DELETE abaixo E a validacao: linha nenhuma de volta significa nonce | `supabase/functions/email-oauth-callback/index.ts` |
 | Validação básica de redirect_uri | `supabase/functions/email-oauth-connect/index.ts` |
-| prazo de 10 minutos; o callback exige que exista, seja do usuario | `supabase/functions/email-oauth-connect/index.ts` |
-| … +116 linhas — lista completa em `context.json` | |
+| … +117 linhas — lista completa em `context.json` | |

@@ -80,6 +80,7 @@
   "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
   "supabase/functions/_shared/__tests__/phone-br.test.ts",
   "supabase/functions/_shared/__tests__/places-fallback.test.ts",
+  "supabase/functions/_shared/__tests__/places-usage.test.ts",
   "supabase/functions/_shared/__tests__/qa-run-key.test.ts",
   "supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts",
   "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts",
@@ -148,6 +149,7 @@
   "supabase/functions/_shared/org-membership.ts",
   "supabase/functions/_shared/phone-br.ts",
   "supabase/functions/_shared/places-fallback.ts",
+  "supabase/functions/_shared/places-usage.ts",
   "supabase/functions/_shared/qa-run-key.ts",
   "supabase/functions/_shared/request-ip.ts",
   "supabase/functions/_shared/retry-classification.ts",
@@ -1095,7 +1097,7 @@
    "nome": "gmaps-proxy",
    "entrada": "supabase/functions/gmaps-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 1159,
+   "linhas": 1164,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -1130,6 +1132,7 @@
     "notification-preferences.ts",
     "org-membership.ts",
     "places-fallback.ts",
+    "places-usage.ts",
     "schemas.ts",
     "scrape-results-save.ts",
     "tracing.ts"
@@ -2281,7 +2284,7 @@
    "nome": "scrape-queue-worker",
    "entrada": "supabase/functions/scrape-queue-worker/index.ts",
    "arquivos": 1,
-   "linhas": 545,
+   "linhas": 552,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2317,6 +2320,7 @@
     "cron-auth.ts",
     "omkar-gmaps-config.ts",
     "places-fallback.ts",
+    "places-usage.ts",
     "retry-classification.ts",
     "scrape-job-machine.ts",
     "scrape-results-save.ts"
@@ -2933,7 +2937,7 @@
    "nome": "workflow-engine",
    "entrada": "supabase/functions/workflow-engine/index.ts",
    "arquivos": 3,
-   "linhas": 2247,
+   "linhas": 2254,
    "verify_jwt": true,
    "metodos": [
     "DELETE",
@@ -2986,6 +2990,7 @@
     "cron-auth.ts",
     "erro-resposta.ts",
     "places-fallback.ts",
+    "places-usage.ts",
     "scoring.ts",
     "scrape-results-save.ts",
     "site-email.ts",

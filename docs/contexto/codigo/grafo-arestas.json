@@ -3087,6 +3087,7 @@
    "supabase/functions/_shared/notification-preferences.ts",
    "supabase/functions/_shared/org-membership.ts",
    "supabase/functions/_shared/places-fallback.ts",
+   "supabase/functions/_shared/places-usage.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/scrape-results-save.ts",
    "supabase/functions/_shared/tracing.ts"
@@ -3258,6 +3259,7 @@
    "supabase/functions/_shared/domain/scrape-job-machine.ts",
    "supabase/functions/_shared/omkar-gmaps-config.ts",
    "supabase/functions/_shared/places-fallback.ts",
+   "supabase/functions/_shared/places-usage.ts",
    "supabase/functions/_shared/retry-classification.ts",
    "supabase/functions/_shared/scrape-results-save.ts"
   ],
@@ -3353,6 +3355,7 @@
    "supabase/functions/_shared/companies-upsert.ts",
    "supabase/functions/_shared/domain/ipc/scoring.ts",
    "supabase/functions/_shared/places-fallback.ts",
+   "supabase/functions/_shared/places-usage.ts",
    "supabase/functions/_shared/scrape-results-save.ts",
    "supabase/functions/_shared/site-email.ts",
    "supabase/functions/_shared/ssrf-guard.ts",

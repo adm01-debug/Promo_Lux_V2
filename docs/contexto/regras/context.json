@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4cd9fd029048f1eed25a8245c7c1a0d66b2cb624",
+  "sha": "6ab9d2f6f515b2bd1526514a8b72e19ec8f28f1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 12:29 UTC",
-  "files_total": 1628,
-  "code_files": 1396,
-  "code_lines": 198741
+  "generated_at": "2026-12-12 13:16 UTC",
+  "files_total": 1630,
+  "code_files": 1398,
+  "code_lines": 198960
  },
  "version": "1.3.2",
- "facts_hash": "6e76cacd10125902",
+ "facts_hash": "84100ddb3ba6a5ee",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 591,
+   ".ts": 593,
    ".sql": 417,
    ".tsx": 350,
    ".mjs": 28,
@@ -41630,7 +41630,7 @@
   {
    "module": "(raiz)",
    "files": 7,
-   "lines": 373,
+   "lines": 374,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -42788,8 +42788,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 235,
-   "lines": 41647,
+   "files": 237,
+   "lines": 41865,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -42973,6 +42973,7 @@
     "supabase/functions/_shared/org-membership.ts",
     "supabase/functions/_shared/phone-br.ts",
     "supabase/functions/_shared/places-fallback.ts",
+    "supabase/functions/_shared/places-usage.ts",
     "supabase/functions/_shared/qa-run-key.ts",
     "supabase/functions/_shared/request-ip.ts",
     "supabase/functions/_shared/retry-classification.ts",
@@ -43007,8 +43008,7 @@
     "supabase/functions/_shared/__tests__/crm-empresa.test.ts",
     "supabase/functions/_shared/__tests__/crm-sync.test.ts",
     "supabase/functions/_shared/__tests__/cron-auth.test.ts",
-    "supabase/functions/_shared/__tests__/descadastro.test.ts",
-    "supabase/functions/_shared/__tests__/discover.test.ts"
+    "supabase/functions/_shared/__tests__/descadastro.test.ts"
    ]
   },
   {
@@ -46699,6 +46699,7 @@
     "src/lib/orgErrorHandler.ts"
    ],
    "record_places_api_call": [
+    "supabase/functions/_shared/places-usage.ts",
     "supabase/functions/gmaps-places-search/index.ts"
    ],
    "record_vault_cookie_snapshots": [
@@ -48169,6 +48170,11 @@
     "file": "supabase/functions/_shared/oracle-logger.ts",
     "name": "LogLevel",
     "values": "info | warn | error"
+   },
+   {
+    "file": "supabase/functions/_shared/places-usage.ts",
+    "name": "TierPlaces",
+    "values": "essentials | pro | enterprise"
    },
    {
     "file": "supabase/functions/_shared/rlsTableRegistry.ts",
@@ -50976,6 +50982,10 @@
    {
     "file": "supabase/functions/_shared/org-function-rate-limit.ts",
     "text": "* Regra de falha, igual a da etapa 038: FECHADO. Sem decisao da RPC a chamada"
+   },
+   {
+    "file": "supabase/functions/_shared/places-fallback.ts",
+    "text": "usa isto para alimentar `places_api_usage`. Erro aqui nao pode parar a"
    },
    {
     "file": "supabase/functions/_shared/request-ip.ts",
@@ -74245,7 +74255,31 @@
    },
    {
     "file": "supabase/functions/_shared/__tests__/places-fallback.test.ts",
+    "name": "fetchPlacesResults reports each successful keyword exactly once for billing"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-fallback.test.ts",
+    "name": "fetchPlacesResults survives a billing callback that throws"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-fallback.test.ts",
     "name": "checkPlacesApi reports unhealthy without key and healthy on 200"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-usage.test.ts",
+    "name": "registrarUsoPlaces envia org, tier e a quantidade de requisicoes"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-usage.test.ts",
+    "name": "registrarUsoPlaces nao chama o banco sem organizacao ou sem chamada"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-usage.test.ts",
+    "name": "registrarUsoPlaces engole falha do banco e da excecao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-usage.test.ts",
+    "name": "criadorDeRegistroDeUso conta uma requisicao por keyword"
    },
    {
     "file": "supabase/functions/_shared/__tests__/qa-run-key.test.ts",
@@ -103013,7 +103047,7 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 85,
+   "lines": 86,
    "exports": [
     "default defineConfig"
    ],
@@ -123331,7 +123365,7 @@
   },
   "supabase/functions/_shared/places-fallback.ts": {
    "path": "supabase/functions/_shared/places-fallback.ts",
-   "lines": 144,
+   "lines": 158,
    "exports": [
     "function placeToRow",
     "function fetchPlacesResults",
@@ -123367,7 +123401,30 @@
      "kind": "escreve"
     }
    ],
+   "rule_comments": [
+    "usa isto para alimentar `places_api_usage`. Erro aqui nao pode parar a"
+   ],
    "doc": "Fallback de extracao Google Maps via Places API (New). O backend `gmaps.atomicabr.com.br` (scraper gosom/omkar) pode estar fora do ar. Quando isso acontece o fluxo historico criava o job, nunca recebia `external_id` e a extracao ficava inerte — `gmaps-proxy` respondia `api_online: false` e nenhuma e …"
+  },
+  "supabase/functions/_shared/places-usage.ts": {
+   "path": "supabase/functions/_shared/places-usage.ts",
+   "lines": 69,
+   "exports": [
+    "type TierPlaces",
+    "interface ParametrosUsoPlaces",
+    "function registrarUsoPlaces",
+    "function criadorDeRegistroDeUso"
+   ],
+   "rpc": [
+    "record_places_api_call"
+   ],
+   "enums": [
+    {
+     "name": "TierPlaces",
+     "values": "essentials | pro | enterprise"
+    }
+   ],
+   "doc": "Contabilidade de uso da Places API (New). `places_api_usage` so era alimentada pela edge `gmaps-places-search`, que nunca teve chamador. O caminho que de fato consome a Places API e o fallback de raspagem (`_shared/places-fallback.ts`, usado por `gmaps-proxy`, `scrape-queue-worker` e `workflow-engin …"
   },
   "supabase/functions/_shared/qa-run-key.ts": {
    "path": "supabase/functions/_shared/qa-run-key.ts",
@@ -124999,10 +125056,13 @@
   },
   "supabase/functions/_shared/__tests__/places-fallback.test.ts": {
    "path": "supabase/functions/_shared/__tests__/places-fallback.test.ts",
-   "lines": 142,
+   "lines": 191,
    "is_test": true,
    "env": [
     "GOOGLE_MAPS_API_KEY"
+   ],
+   "errors": [
+    "contabilidade fora do ar"
    ],
    "tests": [
     "placeToRow maps Places API place to gosom-compatible row",
@@ -125011,7 +125071,20 @@
     "fetchPlacesResults returns null when every keyword call fails",
     "fetchPlacesResults flattens results from all keywords and caps page size",
     "fetchPlacesResults keeps going when one keyword fails",
+    "fetchPlacesResults reports each successful keyword exactly once for billing",
+    "fetchPlacesResults survives a billing callback that throws",
     "checkPlacesApi reports unhealthy without key and healthy on 200"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/places-usage.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/places-usage.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "tests": [
+    "registrarUsoPlaces envia org, tier e a quantidade de requisicoes",
+    "registrarUsoPlaces nao chama o banco sem organizacao ou sem chamada",
+    "registrarUsoPlaces engole falha do banco e da excecao",
+    "criadorDeRegistroDeUso conta uma requisicao por keyword"
    ]
   },
   "supabase/functions/_shared/__tests__/qa-run-key.test.ts": {
@@ -127527,7 +127600,7 @@
   },
   "supabase/functions/gmaps-proxy/index.ts": {
    "path": "supabase/functions/gmaps-proxy/index.ts",
-   "lines": 1159,
+   "lines": 1164,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -131098,7 +131171,7 @@
   },
   "supabase/functions/scrape-queue-worker/index.ts": {
    "path": "supabase/functions/scrape-queue-worker/index.ts",
-   "lines": 545,
+   "lines": 552,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -132605,7 +132678,7 @@
   },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
-   "lines": 1354,
+   "lines": 1361,
    "exports": [
     "type ResultadoDaExecucao",
     "type DependenciasDoMotor",
@@ -135480,10 +135553,27 @@
   }
  },
  "git": {
-  "sha": "4cd9fd029048f1eed25a8245c7c1a0d66b2cb624",
+  "sha": "6ab9d2f6f515b2bd1526514a8b72e19ec8f28f1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "6ab9d2f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)",
+    "files": [
+     "docs/auditoria-planejado/06-backend-banco.md",
+     "supabase/functions/_shared/__tests__/places-fallback.test.ts",
+     "supabase/functions/_shared/__tests__/places-usage.test.ts",
+     "supabase/functions/_shared/places-fallback.ts",
+     "supabase/functions/_shared/places-usage.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/scrape-queue-worker/index.ts",
+     "supabase/functions/workflow-engine/execucao.ts",
+     "vitest.config.ts"
+    ]
+   },
    {
     "sha": "4cd9fd0",
     "date": "2026-12-12",
@@ -135844,29 +135934,12 @@
      "src/lib/__tests__/dashboard-layout.test.ts",
      "src/lib/dashboard-layout.ts"
     ]
-   },
-   {
-    "sha": "6b1c606",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(empresas): funil e historico do ciclo de vida do lead (#504)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "src/components/lux/CompaniesView.tsx",
-     "src/components/lux/CompanyDetailModal.tsx",
-     "src/components/lux/companies/LifecycleFunnel.tsx",
-     "src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts",
-     "src/components/lux/companies/lifecycle-funnel-utils.ts",
-     "src/components/lux/company-detail/LifecycleSection.tsx",
-     "src/hooks/useCompanyLifecycle.ts",
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    13
+    12
    ],
    [
     "src/components/lux/CampaignsView.tsx",
@@ -135877,15 +135950,19 @@
     4
    ],
    [
-    "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
     "supabase/functions/campaign-dispatch/index.ts",
     4
    ],
    [
     "docs/auditoria-planejado/06-backend-banco.md",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "vitest.config.ts",
     2
    ],
    [
@@ -135893,12 +135970,36 @@
     2
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
+    "src/components/lux/campaigns/CampaignFormFields.tsx",
     2
    ],
    [
-    "src/components/lux/campaigns/CampaignFormFields.tsx",
-    2
+    "supabase/functions/_shared/__tests__/places-fallback.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/__tests__/places-usage.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/places-fallback.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/places-usage.ts",
+    1
+   ],
+   [
+    "supabase/functions/gmaps-proxy/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/scrape-queue-worker/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/workflow-engine/execucao.ts",
+    1
    ],
    [
     "docs/auditoria-planejado/03-qa-plano-001-147.md",
@@ -135914,34 +136015,6 @@
    ],
    [
     "src/hooks/__tests__/useScheduledReports.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useScheduledReports.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-scheduled-reports/__tests__/agenda.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-scheduled-reports/agenda.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-scheduled-reports/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/sync-espelho/index.ts",
-    1
-   ],
-   [
-    "src/App.tsx",
     1
    ]
   ]

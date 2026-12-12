@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4cd9fd0290` · branch `main` · 2026-12-12 12:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ab9d2f6f5` · branch `main` · 2026-12-12 13:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -241,6 +241,7 @@
 | `NotificationPrefKey` (TS) | email_notifs \| signal_notifs \| scrape_notifs \| weekly_report |  | `supabase/functions/_shared/notification-preferences.ts` |
 | `OmkarReviewsSort` (TS) | newest \| most_relevant \| highest_rating \| lowest_rating |  | `supabase/functions/_shared/omkar-gmaps-config.ts` |
 | `LogLevel` (TS) | info \| warn \| error |  | `supabase/functions/_shared/oracle-logger.ts` |
+| `TierPlaces` (TS) | essentials \| pro \| enterprise |  | `supabase/functions/_shared/places-usage.ts` |
 | `AppEnv` (TS) | dev \| staging \| prod |  | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | `ResultadoSmtp` (TS) | entregavel \| inexistente \| catch_all \| indefinido |  | `supabase/functions/_shared/smtp-check.ts` |
 | `PORTAS_SMTP` (TS) | 25, 587 |  | `supabase/functions/_shared/smtp-check.ts` |
