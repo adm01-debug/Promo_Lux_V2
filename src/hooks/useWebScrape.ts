@@ -203,8 +203,11 @@ export function useReplayWebDlq() {
 
 /** Métricas de saúde da DLQ web. */
 export function useWebDlqHealth() {
+  // Metrica e por organizacao: chave sem org mostrava o numero da org
+  // anterior depois de trocar de workspace.
+  const { activeOrgId } = useActiveOrganization();
   return useQuery({
-    queryKey: ["web-dlq-health"],
+    queryKey: ["web-dlq-health", activeOrgId],
     queryFn: async () => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data, error } = await (supabase.rpc as any)("web_dlq_health_metrics");

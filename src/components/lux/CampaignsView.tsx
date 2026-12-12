@@ -21,6 +21,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/auth-context";
+import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useCan } from "@/hooks/usePermissions";
 import type { Tables } from "@/integrations/supabase/types";
 import { motion } from "framer-motion";
@@ -63,6 +64,9 @@ function mensagemDeTransicao(mensagem: string): string {
 export const CampaignsView = () => {
   const { isDemoMode } = useDemo();
   const { user } = useAuth();
+  // A lista de campanhas e por organizacao: sem a org na chave, trocar de
+  // workspace reaproveitava o cache da org anterior ate o staleTime vencer.
+  const { activeOrgId } = useActiveOrganization();
   const canCreate = useCan("campaigns", "create");
   const canEdit = useCan("campaigns", "edit");
   const canDelete = useCan("campaigns", "delete");
@@ -120,7 +124,7 @@ export const CampaignsView = () => {
   };
 
   const { data: campaigns = [], isLoading, error: campaignsError, refetch } = useQuery({
-    queryKey: ["campaigns", isDemoMode],
+    queryKey: ["campaigns", activeOrgId, isDemoMode],
     queryFn: isDemoMode
       ? () => DEMO_CAMPAIGNS as unknown as Tables<"campaigns">[]
       : async () => {
@@ -161,7 +165,7 @@ export const CampaignsView = () => {
 
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", activeOrgId, isDemoMode] });
       toast({ title: "Campanha criada!" });
       setDirty(false);
       setCreateOpen(false);
@@ -190,7 +194,7 @@ export const CampaignsView = () => {
 
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", activeOrgId, isDemoMode] });
       toast({ title: "Campanha atualizada!" });
       setDirty(false);
       setEditOpen(false);
@@ -216,7 +220,7 @@ export const CampaignsView = () => {
       if (error) throw new Error(mensagemDeTransicao(error.message));
     },
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", activeOrgId, isDemoMode] });
       const action = variables.status === "active" ? "pausada" : "ativada";
       toast({ title: `Campanha ${action}` });
     },
@@ -229,7 +233,7 @@ export const CampaignsView = () => {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", activeOrgId, isDemoMode] });
       toast({ title: "Campanha removida" });
     },
     onError: (err: Error) => toast({ title: "Erro ao remover a campanha", description: err.message, variant: "destructive" }),
@@ -244,7 +248,7 @@ export const CampaignsView = () => {
       return data as { results?: Array<{ sent?: number; failed?: number; reason?: string }> };
     },
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", activeOrgId, isDemoMode] });
       const r = data?.results?.[0];
       if (r?.reason && !r.sent) {
         toast({ title: "Nada enviado", description: r.reason === "no active email account for organization" ? "Conecte uma conta de e-mail nas Integrações." : "Sem destinatários pendentes." });
