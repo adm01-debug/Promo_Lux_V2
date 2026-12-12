@@ -5,6 +5,9 @@ import {
   parseUserNameFilter,
   SCIM_USER_SCHEMA,
   toScimUser,
+  validarAtualizacaoUsuarioScim,
+  validarCriacaoUsuarioScim,
+  validarOperacoesPatch,
   type MemberRow,
 } from "../scim-core.ts";
 
@@ -91,4 +94,79 @@ Deno.test("toScimUser falls back to user_id when email missing and omits externa
   assert(!("externalId" in out));
   assertEquals(out.emails, []);
   assert(!("name" in out));
+});
+
+Deno.test("validarCriacaoUsuarioScim aceita payload do Okta (emails com primary/type)", () => {
+  const r = validarCriacaoUsuarioScim({
+    schemas: ["urn:ietf:params:scim:schemas:core:2.0:User"],
+    userName: "ana@empresa.com",
+    name: { givenName: "Ana", familyName: "Silva", formatted: "Ana Silva" },
+    emails: [{ value: "ana@empresa.com", type: "work", primary: true }],
+    active: true,
+    externalId: "okta-42",
+  });
+  assert(r.ok);
+  if (!r.ok) return;
+  assertEquals(r.valor.email, "ana@empresa.com");
+  assertEquals(r.valor.displayName, "Ana Silva");
+  assertEquals(r.valor.externalId, "okta-42");
+  assertEquals(r.valor.active, true);
+});
+
+Deno.test("validarCriacaoUsuarioScim recusa active nao booleano (era lido como true)", () => {
+  const r = validarCriacaoUsuarioScim({ userName: "ana@empresa.com", active: "false" });
+  assertEquals(r.ok, false);
+  if (r.ok) return;
+  assertEquals(r.detalhe, "active deve ser booleano");
+});
+
+Deno.test("validarCriacaoUsuarioScim recusa emails que nao sao lista", () => {
+  const r = validarCriacaoUsuarioScim({ userName: "ana@empresa.com", emails: "ana@empresa.com" });
+  assertEquals(r.ok, false);
+});
+
+Deno.test("validarCriacaoUsuarioScim recusa corpo sem e-mail", () => {
+  const r = validarCriacaoUsuarioScim({ name: { formatted: "Sem Email" } });
+  assertEquals(r.ok, false);
+  if (r.ok) return;
+  assertEquals(r.detalhe, "emails[0].value ou userName obrigatorio");
+});
+
+Deno.test("validarCriacaoUsuarioScim recusa valor que nao e e-mail", () => {
+  const r = validarCriacaoUsuarioScim({ userName: "nao-e-email" });
+  assertEquals(r.ok, false);
+});
+
+Deno.test("validarCriacaoUsuarioScim cai para userName quando emails vem vazio", () => {
+  const r = validarCriacaoUsuarioScim({ userName: "ana@empresa.com", emails: [] });
+  assert(r.ok);
+  if (!r.ok) return;
+  assertEquals(r.valor.email, "ana@empresa.com");
+  assertEquals(r.valor.displayName, "ana@empresa.com");
+  assertEquals(r.valor.active, true);
+});
+
+Deno.test("validarAtualizacaoUsuarioScim ignora campo de tipo errado que antes sumia calado", () => {
+  const r = validarAtualizacaoUsuarioScim({ active: "true" });
+  assertEquals(r.ok, false);
+});
+
+Deno.test("validarOperacoesPatch aceita replace de active", () => {
+  const r = validarOperacoesPatch({ Operations: [{ op: "replace", path: "active", value: false }] });
+  assert(r.ok);
+});
+
+Deno.test("validarOperacoesPatch recusa Operations que nao e lista", () => {
+  const r = validarOperacoesPatch({ Operations: { op: "replace" } });
+  assertEquals(r.ok, false);
+});
+
+Deno.test("validarOperacoesPatch recusa op desconhecida", () => {
+  const r = validarOperacoesPatch({ Operations: [{ op: "delete", path: "active", value: true }] });
+  assertEquals(r.ok, false);
+});
+
+Deno.test("validarOperacoesPatch recusa value nao booleano em path active", () => {
+  const r = validarOperacoesPatch({ Operations: [{ op: "replace", path: "active", value: "false" }] });
+  assertEquals(r.ok, false);
 });
