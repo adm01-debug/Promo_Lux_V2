@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9e591f1885` · branch `main` · 2026-12-12 15:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `936c3cd883` · branch `main` · 2026-12-12 16:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1901,6 +1901,18 @@ _nenhum item encontrado_
   ```
   const bad = en.filter((d) => !LUSHA_DEPARTMENTS.includes(d)); if (bad.length > 0) { throw new Error( `departamento inválido para a Lusha: ${bad.join(", ")}. ` + `Válidos: ${LUSHA_DEPARTMENTS.join(", ")}`, ); }
   ```
+- **validarCriacaoUsuarioScim(body: unknown)** — `supabase/functions/_shared/scim-core.ts`
+  ```
+  const raiz = objetoJson(body); if (!raiz) return { ok: false, detalhe: "Payload deve ser um objeto JSON" }; if (raiz.emails !== undefined) { if (!Array.isArray(raiz.emails)) return { ok: false, detalhe: "emails deve ser uma lista" }; for (const item of raiz.emails) { const email = objetoJson(item); if (!email) return { ok: false, detalhe: "emails[i] deve ser um objeto" }; if (email.value !== undefined && typeof email.value !== "string") { return { ok: false, detalhe: "emails[i].value deve ser te …
+  ```
+- **validarAtualizacaoUsuarioScim(body: unknown,)** — `supabase/functions/_shared/scim-core.ts`
+  ```
+  const raiz = objetoJson(body); if (!raiz) return { ok: false, detalhe: "Payload deve ser um objeto JSON" }; if (raiz.active !== undefined && typeof raiz.active !== "boolean") { return { ok: false, detalhe: "active deve ser booleano" }; } if (raiz.externalId !== undefined && typeof raiz.externalId !== "string") { return { ok: false, detalhe: "externalId deve ser texto" }; } const valor: AtualizacaoUsuarioScim = {}; if (typeof raiz.active === "boolean") valor.active = raiz.active; if (typeof raiz. …
+  ```
+- **validarOperacoesPatch(body: unknown)** — `supabase/functions/_shared/scim-core.ts`
+  ```
+  const raiz = objetoJson(body); if (!raiz) return { ok: false, detalhe: "Payload deve ser um objeto JSON" }; if (raiz.Operations === undefined) return { ok: false, detalhe: "Operations obrigatorio" }; if (!Array.isArray(raiz.Operations)) { return { ok: false, detalhe: "Operations deve ser uma lista" }; } for (const item of raiz.Operations) { const op = objetoJson(item); if (!op) return { ok: false, detalhe: "Operations[i] deve ser um objeto" }; if (op.op !== undefined) { if (typeof op.op !== "str …
+  ```
 - **fusoValido(timeZone: string | null | undefined)** — `supabase/functions/_shared/send-window.ts`
   ```
   if (!timeZone) return FUSO_PADRAO; try { new Intl.DateTimeFormat("en-US", { timeZone }).format(new Date()); return timeZone; } catch { return FUSO_PADRAO; }
@@ -2808,7 +2820,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2454 testes em 275 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2465 testes em 275 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2823,6 +2835,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/lead-identity.test.ts` | 24 | normalizePersonName · remove acento, caixa e espaço extra · remove título de tratamento e sufixo geracional · remove pronomes/siglas entre parênteses e e-mail colado … |
 | `src/hooks/__tests__/useInstagramResults.test.ts` | 21 | flattenInstagramResult · achata o contato que vive dentro do JSONB normalized · aceita normalized serializado como texto JSON · não inventa dado quando normalized vem nulo ou inválido … |
 | `supabase/functions/_shared/__tests__/phone-br.test.ts` | 21 | normalizePhoneBR · normaliza celular BR 11 dígitos · normaliza fixo BR 10 dígitos · aceita já com +55 … |
+| `supabase/functions/_shared/__tests__/scim-core.test.ts` | 21 | normalizeScimPath strips gateway prefix · normalizeScimPath strips bare /scim mount · normalizeScimPath keeps /v2 paths and normalizes leading slash · parseUserNameFilter extracts quoted value … |
 | `supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts` | 20 | normalizarCriterios · traduz a lista da tela para sectors/locations · mantem o objeto legado como veio · devolve undefined quando nao ha configuracao … |
 | `supabase/functions/_shared/domain/ipc/__tests__/ponderacao.test.ts` | 20 | etapa 095 — uma formula para os dois caminhos · da a mesma nota para a empresa vinda do motor de fluxos e da raspagem · organizacao sem perfil configurado mantem a linha de base de 50 · nao da ponto de consolacao para empresa fora do perfil … |
 | `supabase/functions/_shared/__tests__/forma-resposta.test.ts` | 19 | resumoSeguro — só tipo e chaves, nunca valores · não expõe valores do fornecedor · descreve lista, nulo e primitivo · corta a lista de chaves longa … |
@@ -2889,7 +2902,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/oracleV2Helpers.test.ts` | 10 | computeBitrixReadiness · marca pronto quando company_id e user_id numérico estão preenchidos · bloqueia quando company_id vazio · bloqueia quando user_id vazio … |
 | `src/hooks/__tests__/usePersistedFilters.test.ts` | 10 | usePersistedFilters · returns default state on first render · persists state updates to localStorage · restores state from localStorage … |
 | `supabase/functions/_shared/__tests__/llm-config.test.ts` | 10 | resolverConfigLlm · sem ambiente usa o gateway e o modelo da Lovable · permite modelo local (Ollama) por ambiente · AI_API_KEY tem precedencia sobre LOVABLE_API_KEY … |
-| `supabase/functions/_shared/__tests__/scim-core.test.ts` | 10 | normalizeScimPath strips gateway prefix · normalizeScimPath strips bare /scim mount · normalizeScimPath keeps /v2 paths and normalizes leading slash · parseUserNameFilter extracts quoted value … |
 | `supabase/functions/_shared/__tests__/tracking-links.test.ts` | 10 | tracking-links · abre pixel com parâmetros assinados que o track-open aceita · gera link de click assinado para a URL destino · aplica pixel e reescreve links no corpo, preservando o texto original … |
 | `supabase/functions/email-oauth-callback/__tests__/nonce.test.ts` | 10 | email-oauth-connect: o nonce e guardado · grava o nonce com dono, provedor e escopo · nao inicia o fluxo quando o nonce nao pode ser guardado · o modo dry_run devolve antes de gastar nonce … |
 | `supabase/functions/hubspot-sync/__tests__/negocios-sem-duplicar.test.ts` | 10 | sincronizacao de negocios · usa o id guardado em hubspot_id para atualizar em vez de criar · procura por dealname antes de criar quando ainda nao tem id · salva o id devolvido pelo HubSpot no negocio local … |
@@ -3410,6 +3422,8 @@ _nenhum item encontrado_
 | - `excludeFromAnon`: pula o teste de "anon não pode ler/inserir" (ex.: tabelas | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | somente service_role como webhook_deliveries). | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | * Ambientes nos quais esta tabela ainda não existe ou deve ser ignorada no teste de isolamento. | `supabase/functions/_shared/rlsTableRegistry.ts` |
+| * Resultado de validação: ou o valor tipado, ou o detalhe para o erro SCIM. */ | `supabase/functions/_shared/scim-core.ts` |
+| a validação olha só o tipo do que é usado — corpo malformado vira 400 | `supabase/functions/_shared/scim-core.ts` |
 | empresa raspada e gravada com `organization_id`, e o banco garante no maximo | `supabase/functions/_shared/scrape-results-save.ts` |
 | Nota ausente nao pode virar 0: `Number("")` e `Number(null)` dao 0 e a | `supabase/functions/_shared/scrape-results-save.ts` |
 | Regra explicita (nao e' modelo): a campanha diz em que horas locais e em que | `supabase/functions/_shared/send-window.ts` |
@@ -3464,6 +3478,4 @@ _nenhum item encontrado_
 | 3. Reserva slot no rate-limit atômico (`cnpj_reserve_rate_slot`). | `supabase/functions/cnpj-enrich/index.ts` |
 | 2. Rate-limit reserve | `supabase/functions/cnpj-enrich/index.ts` |
 | rate-limit compartilhado e aplica backoff exponencial em falhas transitórias. | `supabase/functions/cnpj-enrich-worker/index.ts` |
-| Rate-limit por chamada — se estourar, retorna para pending | `supabase/functions/cnpj-enrich-worker/index.ts` |
-| limite/minuto vigente e métricas resumidas de cache/fila. | `supabase/functions/cnpj-settings-status/index.ts` |
-| … +120 linhas — lista completa em `context.json` | |
+| … +122 linhas — lista completa em `context.json` | |

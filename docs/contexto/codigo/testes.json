@@ -2409,11 +2409,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/scim-core.test.ts",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 173,
    "testa": [
     "supabase/functions/_shared/scim-core.ts"
    ],
-   "casos": 10
+   "casos": 21
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/scrape-job-machine.test.ts",

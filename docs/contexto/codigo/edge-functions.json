@@ -2239,7 +2239,7 @@
    "nome": "scim",
    "entrada": "supabase/functions/scim/index.ts",
    "arquivos": 1,
-   "linhas": 282,
+   "linhas": 286,
    "verify_jwt": false,
    "metodos": [
     "DELETE",

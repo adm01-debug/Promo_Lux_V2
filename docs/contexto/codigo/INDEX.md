@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9e591f18857ab7e5d4f8d9ffc69ac856fa03b6b8` (2026-12-12T12:21:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `936c3cd883d2b20ba97b2286a84aaef90036852e` (2026-12-12T12:44:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1620 |
 | arquivos_codigo | 990 |
-| linhas_codigo | 163827 |
+| linhas_codigo | 164051 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -284,18 +284,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10063 nós · 22128 arestas · 898 comunidades · grafo do commit `9e591f18`
-- comunidades maiores: lucide-react (199), button.tsx (180), ref_https (155), cn (137), CampaignsView.tsx (131), Itens IMPLEMENTADO (prova de cobertura) (128), useAuth (110), badge.tsx (110), snapshot.py (101), ref_node_fs (94), gmaps-proxy/index.ts (90), @tanstack/react-query (88)
+- 10071 nós · 22145 arestas · 908 comunidades · grafo do commit `936c3cd8`
+- comunidades maiores: react (262), Monitoring.tsx (241), vitest (167), cn (164), Index.tsx (150), useActiveOrganization (144), ref_node_fs (108), snapshot.py (101), useAuth (99), useDemo (94), LushaIntelligenceView.tsx (82), gerar.mjs (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), exigirLinhaGravada() (src/lib/write-guard.ts), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (81)
-- package.json (23)
 - docs/auditoria-planejado/02-gaps-enterprise.md (22)
+- package.json (22)
 - src/integrations/supabase/types.ts (19)
 - package-lock.json (18)
-- scripts/automation.config.json (15)
+- scripts/automation.config.json (14)
 - src/components/lux/CampaignsView.tsx (14)
 - supabase/functions/campaign-dispatch/index.ts (14)
 - src/components/lux/CompanyDetailModal.tsx (13)
@@ -414,6 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-12 `936c3cd` fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)
 - 2026-12-12 `9e591f1` feat(demo): aviso de demonstração nas três rotas de página própria (#554)
 - 2026-12-12 `a9d7d34` chore(company-detail): extrai as 6 abas do modal de empresa (#553)
 - 2026-12-12 `fd387fb` fix(build): tira o leaflet do carregamento inicial (#549)
@@ -428,7 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `97ed4c7` fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)
 - 2026-12-12 `aa9b982` feat(campanhas): tela de e-mails enviados por campanha (#547)
 - 2026-12-11 `21bf3be` fix(test): roda o teste de tipos DecisionMakersGrid.test-d.ts na suite (#542)
-- 2026-12-11 `90c93cb` fix(rls): registry do harness passa a cobrir as 6 tabelas que so existiam no frontend (#537)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

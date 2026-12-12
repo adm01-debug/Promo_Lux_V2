@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9e591f18857ab7e5d4f8d9ffc69ac856fa03b6b8",
+  "commit": "936c3cd883d2b20ba97b2286a84aaef90036852e",
   "branch": "main",
-  "data_commit": "2026-12-12T12:21:17-03:00",
+  "data_commit": "2026-12-12T12:44:28-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "936c3cd",
+    "data": "2026-12-12",
+    "assunto": "fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)"
+   },
    {
     "sha": "9e591f1",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "e9312fa",
     "data": "2026-12-11",
     "assunto": "feat(campanhas): janela de envio por fuso do destinatario (#503)"
-   },
-   {
-    "sha": "c01fd19",
-    "data": "2026-12-11",
-    "assunto": "feat(sinais): feed agrupado por empresa (gap F8) (#520)"
    }
   ],
-  "arquivos_mudados_7d": 486,
+  "arquivos_mudados_7d": 488,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 176
+    "mudancas": 178
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -164,11 +164,11 @@
     "mudancas": 33
    },
    {
-    "pasta": "package.json",
-    "mudancas": 23
+    "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "mudancas": 22
    },
    {
-    "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "pasta": "package.json",
     "mudancas": 22
    },
    {
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "scripts/automation.config.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "pasta": "supabase/functions/campaign-dispatch",
@@ -202,11 +202,11 @@
     "mudancas": 81
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 23
+    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "mudancas": 22
    },
    {
-    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "arquivo": "package.json",
     "mudancas": 22
    },
    {
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1620,
   "arquivos_codigo": 990,
-  "linhas_codigo": 163827,
+  "linhas_codigo": 164051,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 239,
-   "linhas": 42125
+   "linhas": 42349
   },
   "tailwind.config.ts": {
    "arquivos": 1,

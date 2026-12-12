@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9e591f18857ab7e5d4f8d9ffc69ac856fa03b6b8",
+  "sha": "936c3cd883d2b20ba97b2286a84aaef90036852e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 15:38 UTC",
+  "generated_at": "2026-12-12 16:59 UTC",
   "files_total": 1643,
   "code_files": 1411,
-  "code_lines": 199592
+  "code_lines": 199816
  },
  "version": "1.3.2",
- "facts_hash": "4ac654debc88930c",
+ "facts_hash": "03530a5f63fd5968",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42785,7 +42785,7 @@
   {
    "module": "supabase/functions",
    "files": 239,
-   "lines": 42125,
+   "lines": 42349,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -51030,6 +51030,14 @@
    {
     "file": "supabase/functions/_shared/rlsTableRegistry.ts",
     "text": "* Ambientes nos quais esta tabela ainda não existe ou deve ser ignorada no teste de isolamento."
+   },
+   {
+    "file": "supabase/functions/_shared/scim-core.ts",
+    "text": "* Resultado de validação: ou o valor tipado, ou o detalhe para o erro SCIM. */"
+   },
+   {
+    "file": "supabase/functions/_shared/scim-core.ts",
+    "text": "a validação olha só o tipo do que é usado — corpo malformado vira 400"
    },
    {
     "file": "supabase/functions/_shared/scrape-results-save.ts",
@@ -65261,6 +65269,24 @@
     "body": "const bad = en.filter((d) => !LUSHA_DEPARTMENTS.includes(d)); if (bad.length > 0) { throw new Error( `departamento inválido para a Lusha: ${bad.join(\", \")}. ` + `Válidos: ${LUSHA_DEPARTMENTS.join(\", \")}`, ); }"
    },
    {
+    "file": "supabase/functions/_shared/scim-core.ts",
+    "name": "validarCriacaoUsuarioScim",
+    "params": "body: unknown",
+    "body": "const raiz = objetoJson(body); if (!raiz) return { ok: false, detalhe: \"Payload deve ser um objeto JSON\" }; if (raiz.emails !== undefined) { if (!Array.isArray(raiz.emails)) return { ok: false, detalhe: \"emails deve ser uma lista\" }; for (const item of raiz.emails) { const email = objetoJson(item); if (!email) return { ok: false, detalhe: \"emails[i] deve ser um objeto\" }; if (email.value !== undefined && typeof email.value !== \"string\") { return { ok: false, detalhe: \"emails[i].value deve ser te …"
+   },
+   {
+    "file": "supabase/functions/_shared/scim-core.ts",
+    "name": "validarAtualizacaoUsuarioScim",
+    "params": "body: unknown,",
+    "body": "const raiz = objetoJson(body); if (!raiz) return { ok: false, detalhe: \"Payload deve ser um objeto JSON\" }; if (raiz.active !== undefined && typeof raiz.active !== \"boolean\") { return { ok: false, detalhe: \"active deve ser booleano\" }; } if (raiz.externalId !== undefined && typeof raiz.externalId !== \"string\") { return { ok: false, detalhe: \"externalId deve ser texto\" }; } const valor: AtualizacaoUsuarioScim = {}; if (typeof raiz.active === \"boolean\") valor.active = raiz.active; if (typeof raiz. …"
+   },
+   {
+    "file": "supabase/functions/_shared/scim-core.ts",
+    "name": "validarOperacoesPatch",
+    "params": "body: unknown",
+    "body": "const raiz = objetoJson(body); if (!raiz) return { ok: false, detalhe: \"Payload deve ser um objeto JSON\" }; if (raiz.Operations === undefined) return { ok: false, detalhe: \"Operations obrigatorio\" }; if (!Array.isArray(raiz.Operations)) { return { ok: false, detalhe: \"Operations deve ser uma lista\" }; } for (const item of raiz.Operations) { const op = objetoJson(item); if (!op) return { ok: false, detalhe: \"Operations[i] deve ser um objeto\" }; if (op.op !== undefined) { if (typeof op.op !== \"str …"
+   },
+   {
     "file": "supabase/functions/_shared/send-window.ts",
     "name": "fusoValido",
     "params": "timeZone: string | null | undefined",
@@ -74531,6 +74557,50 @@
    {
     "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
     "name": "toScimUser falls back to user_id when email missing and omits externalId"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    "name": "validarCriacaoUsuarioScim aceita payload do Okta (emails com primary/type)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    "name": "validarCriacaoUsuarioScim recusa active nao booleano (era lido como true)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    "name": "validarCriacaoUsuarioScim recusa emails que nao sao lista"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    "name": "validarCriacaoUsuarioScim recusa corpo sem e-mail"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    "name": "validarCriacaoUsuarioScim recusa valor que nao e e-mail"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    "name": "validarCriacaoUsuarioScim cai para userName quando emails vem vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    "name": "validarAtualizacaoUsuarioScim ignora campo de tipo errado que antes sumia calado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    "name": "validarOperacoesPatch aceita replace de active"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    "name": "validarOperacoesPatch recusa Operations que nao e lista"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    "name": "validarOperacoesPatch recusa op desconhecida"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    "name": "validarOperacoesPatch recusa value nao booleano em path active"
    },
    {
     "file": "supabase/functions/_shared/__tests__/scrape-job-machine.test.ts",
@@ -123821,12 +123891,18 @@
   },
   "supabase/functions/_shared/scim-core.ts": {
    "path": "supabase/functions/_shared/scim-core.ts",
-   "lines": 82,
+   "lines": 224,
    "exports": [
     "const SCIM_USER_SCHEMA",
     "const SCIM_LIST_SCHEMA",
     "interface MemberRow",
     "interface AuthUserInfo",
+    "type ResultadoScim",
+    "interface CriacaoUsuarioScim",
+    "interface AtualizacaoUsuarioScim",
+    "function validarCriacaoUsuarioScim",
+    "function validarAtualizacaoUsuarioScim",
+    "function validarOperacoesPatch",
     "function normalizeScimPath",
     "function parseUserNameFilter",
     "function parsePatchOperations",
@@ -123842,7 +123918,28 @@
      "value": "\"urn:ietf:params:scim:api:messages:2.0:ListResponse\""
     }
    ],
-   "doc": "Pure helpers do endpoint SCIM 2.0 (sem I/O), extraídos para teste unitário. Mantidos aqui para que a função scim/index.ts fique testável via deno test."
+   "rule_comments": [
+    "* Resultado de validação: ou o valor tipado, ou o detalhe para o erro SCIM. */",
+    "a validação olha só o tipo do que é usado — corpo malformado vira 400"
+   ],
+   "doc": "Pure helpers do endpoint SCIM 2.0 (sem I/O), extraídos para teste unitário. Mantidos aqui para que a função scim/index.ts fique testável via deno test.",
+   "calc_fns": [
+    {
+     "name": "validarCriacaoUsuarioScim",
+     "params": "body: unknown",
+     "body": "const raiz = objetoJson(body); if (!raiz) return { ok: false, detalhe: \"Payload deve ser um objeto JSON\" }; if (raiz.emails !== undefined) { if (!Array.isArray(raiz.emails)) return { ok: false, detalhe: \"emails deve ser uma lista\" }; for (const item of raiz.emails) { const email = objetoJson(item); if (!email) return { ok: false, detalhe: \"emails[i] deve ser um objeto\" }; if (email.value !== undefined && typeof email.value !== \"string\") { return { ok: false, detalhe: \"emails[i].value deve ser te …"
+    },
+    {
+     "name": "validarAtualizacaoUsuarioScim",
+     "params": "body: unknown,",
+     "body": "const raiz = objetoJson(body); if (!raiz) return { ok: false, detalhe: \"Payload deve ser um objeto JSON\" }; if (raiz.active !== undefined && typeof raiz.active !== \"boolean\") { return { ok: false, detalhe: \"active deve ser booleano\" }; } if (raiz.externalId !== undefined && typeof raiz.externalId !== \"string\") { return { ok: false, detalhe: \"externalId deve ser texto\" }; } const valor: AtualizacaoUsuarioScim = {}; if (typeof raiz.active === \"boolean\") valor.active = raiz.active; if (typeof raiz. …"
+    },
+    {
+     "name": "validarOperacoesPatch",
+     "params": "body: unknown",
+     "body": "const raiz = objetoJson(body); if (!raiz) return { ok: false, detalhe: \"Payload deve ser um objeto JSON\" }; if (raiz.Operations === undefined) return { ok: false, detalhe: \"Operations obrigatorio\" }; if (!Array.isArray(raiz.Operations)) { return { ok: false, detalhe: \"Operations deve ser uma lista\" }; } for (const item of raiz.Operations) { const op = objetoJson(item); if (!op) return { ok: false, detalhe: \"Operations[i] deve ser um objeto\" }; if (op.op !== undefined) { if (typeof op.op !== \"str …"
+    }
+   ]
   },
   "supabase/functions/_shared/scrape-results-save.ts": {
    "path": "supabase/functions/_shared/scrape-results-save.ts",
@@ -125413,7 +125510,7 @@
   },
   "supabase/functions/_shared/__tests__/scim-core.test.ts": {
    "path": "supabase/functions/_shared/__tests__/scim-core.test.ts",
-   "lines": 95,
+   "lines": 173,
    "is_test": true,
    "tests": [
     "normalizeScimPath strips gateway prefix",
@@ -125425,7 +125522,18 @@
     "parsePatchOperations reads externalId and ignores unrelated ops",
     "parsePatchOperations reads no-path object form",
     "toScimUser serializes identity from auth user info",
-    "toScimUser falls back to user_id when email missing and omits externalId"
+    "toScimUser falls back to user_id when email missing and omits externalId",
+    "validarCriacaoUsuarioScim aceita payload do Okta (emails com primary/type)",
+    "validarCriacaoUsuarioScim recusa active nao booleano (era lido como true)",
+    "validarCriacaoUsuarioScim recusa emails que nao sao lista",
+    "validarCriacaoUsuarioScim recusa corpo sem e-mail",
+    "validarCriacaoUsuarioScim recusa valor que nao e e-mail",
+    "validarCriacaoUsuarioScim cai para userName quando emails vem vazio",
+    "validarAtualizacaoUsuarioScim ignora campo de tipo errado que antes sumia calado",
+    "validarOperacoesPatch aceita replace de active",
+    "validarOperacoesPatch recusa Operations que nao e lista",
+    "validarOperacoesPatch recusa op desconhecida",
+    "validarOperacoesPatch recusa value nao booleano em path active"
    ]
   },
   "supabase/functions/_shared/__tests__/scrape-job-machine.test.ts": {
@@ -131376,7 +131484,7 @@
   },
   "supabase/functions/scim/index.ts": {
    "path": "supabase/functions/scim/index.ts",
-   "lines": 282,
+   "lines": 286,
    "tables": [
     {
      "table": "organization_members",
@@ -135820,10 +135928,21 @@
   }
  },
  "git": {
-  "sha": "9e591f18857ab7e5d4f8d9ffc69ac856fa03b6b8",
+  "sha": "936c3cd883d2b20ba97b2286a84aaef90036852e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "936c3cd",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)",
+    "files": [
+     "supabase/functions/_shared/__tests__/scim-core.test.ts",
+     "supabase/functions/_shared/scim-core.ts",
+     "supabase/functions/scim/index.ts"
+    ]
+   },
    {
     "sha": "9e591f1",
     "date": "2026-12-12",
@@ -136205,22 +136324,12 @@
      "src/hooks/useOrganizations.ts",
      "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
     ]
-   },
-   {
-    "sha": "91579be",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(enriquecimento): refresh automatico de CNPJ vencido (#509)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    7
+    6
    ],
    [
     "docs/auditoria-planejado/06-backend-banco.md",
@@ -136279,23 +136388,23 @@
     2
    ],
    [
+    "supabase/functions/_shared/__tests__/scim-core.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/scim-core.ts",
+    1
+   ],
+   [
+    "supabase/functions/scim/index.ts",
+    1
+   ],
+   [
     "docs/qa/DECISAO-092-modo-demonstracao.md",
     1
    ],
    [
     "src/components/lux/DemoRouteBanner.tsx",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
-    1
-   ],
-   [
-    "src/lib/demoRotas.ts",
-    1
-   ],
-   [
-    "src/components/lux/company-detail/tabs/ContactsTab.tsx",
     1
    ]
   ]
