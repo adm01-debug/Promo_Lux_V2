@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (956)",
    "SQL (417)",
-   "Markdown (110)",
+   "Markdown (111)",
    "JSON (40)",
    "JavaScript (28)",
    "Shell (24)",
@@ -694,6 +694,11 @@
    "arquivo": "docs/schema-tabelas-principais.md",
    "titulo": "Schema das Tabelas Principais — LUX IA",
    "linhas": 1189
+  },
+  {
+   "arquivo": "docs/validation-inventory.md",
+   "titulo": "Inventário de validação de payload das edge functions (SC20)",
+   "linhas": 152
   },
   {
    "arquivo": "docs/webhooks.md",

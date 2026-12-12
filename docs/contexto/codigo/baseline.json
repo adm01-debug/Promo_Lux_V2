@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d803605eba616cbfe56cf2b9c5e9820d31372cfe",
+  "commit": "052307445994d6788d5054e1a305fc43388475f8",
   "branch": "main",
-  "data_commit": "2026-12-12T15:37:36-03:00",
+  "data_commit": "2026-12-12T17:52:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "0523074",
+    "data": "2026-12-12",
+    "assunto": "infra(ci): uma lane de concurrency por branch para a fila nao travar (#589)"
+   },
+   {
+    "sha": "e7ef4cf",
+    "data": "2026-12-12",
+    "assunto": "docs(sc20): inventario de validacao das 72 edge functions (#546)"
+   },
    {
     "sha": "d803605",
     "data": "2026-12-12",
@@ -121,23 +131,13 @@
     "sha": "1bff15a",
     "data": "2026-12-11",
     "assunto": "fix(ui): atalhos de ajuda deixam de apontar para o dominio morto lux-ai.com.br (#532)"
-   },
-   {
-    "sha": "4133381",
-    "data": "2026-12-11",
-    "assunto": "fix(types): elimina os 19 any explicitos restantes em scripts e edge functions (#527)"
-   },
-   {
-    "sha": "2afc2f5",
-    "data": "2026-12-11",
-    "assunto": "fix(react-hooks): sana os 6 warnings de exhaustive-deps e trava regressao (#526)"
    }
   ],
-  "arquivos_mudados_7d": 475,
+  "arquivos_mudados_7d": 476,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 732
+    "mudancas": 729
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -192,7 +192,7 @@
     "mudancas": 14
    },
    {
-    "pasta": "src/components/automation",
+    "pasta": ".github/workflows/ci.yml",
     "mudancas": 13
    }
   ],
@@ -234,16 +234,16 @@
     "mudancas": 14
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/public-api/index.ts",
     "mudancas": 13
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
    },
    {
     "arquivo": "src/components/lux/CompaniesView.tsx",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1621,
+  "arquivos_total": 1622,
   "arquivos_codigo": 990,
   "linhas_codigo": 164074,
   "rotas": 14,
@@ -327,7 +327,7 @@
   "testes": 293,
   "workflows": 12,
   "scripts": 76,
-  "docs_md": 110
+  "docs_md": 111
  },
  "por_pasta": {
   "commitlint.config.cjs": {

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "d803605eba616cbfe56cf2b9c5e9820d31372cfe",
+  "sha": "052307445994d6788d5054e1a305fc43388475f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 19:40 UTC",
-  "files_total": 1644,
+  "generated_at": "2026-12-12 21:05 UTC",
+  "files_total": 1645,
   "code_files": 1411,
   "code_lines": 199839
  },
@@ -135943,10 +135943,29 @@
   }
  },
  "git": {
-  "sha": "d803605eba616cbfe56cf2b9c5e9820d31372cfe",
+  "sha": "052307445994d6788d5054e1a305fc43388475f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "0523074",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "infra(ci): uma lane de concurrency por branch para a fila nao travar (#589)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
+   {
+    "sha": "e7ef4cf",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(sc20): inventario de validacao das 72 edge functions (#546)",
+    "files": [
+     "docs/auditoria-planejado/06-backend-banco.md",
+     "docs/validation-inventory.md"
+    ]
+   },
    {
     "sha": "d803605",
     "date": "2026-12-12",
@@ -136332,40 +136351,12 @@
     "files": [
      ".github/workflows/edge-functions-deploy.yml"
     ]
-   },
-   {
-    "sha": "e9312fa",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(campanhas): janela de envio por fuso do destinatario (#503)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "src/components/lux/CampaignsView.tsx",
-     "src/components/lux/campaigns/CampaignFormFields.tsx",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/_shared/__tests__/send-window.test.ts",
-     "supabase/functions/_shared/send-window.ts",
-     "supabase/functions/campaign-dispatch/index.ts",
-     "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql"
-    ]
-   },
-   {
-    "sha": "c01fd19",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(sinais): feed agrupado por empresa (gap F8) (#520)",
-    "files": [
-     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-     "src/components/lux/IntentSignalsView.tsx",
-     "src/lib/__tests__/signal-groups.test.ts",
-     "src/lib/signal-groups.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/06-backend-banco.md",
-    4
+    5
    ],
    [
     "src/components/lux/CompanyDetailModal.tsx",
@@ -136373,10 +136364,6 @@
    ],
    [
     "docs/auditoria-planejado/03-qa-plano-001-147.md",
-    3
-   ],
-   [
-    "src/components/lux/CampaignsView.tsx",
     3
    ],
    [
@@ -136412,16 +136399,20 @@
     2
    ],
    [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    2
-   ],
-   [
-    "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "src/components/lux/CampaignsView.tsx",
     2
    ],
    [
     "scripts/ci/eslint-baseline.json",
     2
+   ],
+   [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "docs/validation-inventory.md",
+    1
    ],
    [
     "src/components/lux/AddCompanyDialog.tsx",
