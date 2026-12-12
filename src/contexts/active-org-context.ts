@@ -11,7 +11,16 @@ export interface ActiveOrgContextValue {
    * em vez de mostrar telas vazias sem explicação (etapa 258).
    */
   isResolvingOrg: boolean;
+  /**
+   * SaÃºde do canal Realtime (WebSocket) da organizaÃ§Ã£o ativa. `navigator.onLine`
+   * sÃ³ diz se existe rede local; aqui o sinal vem do prÃ³prio canal â€” se ele cai
+   * (`CHANNEL_ERROR`/`TIMED_OUT`/`CLOSED`) o app para de receber empresas e
+   * jobs novos em tempo real mesmo com internet boa (etapa F29).
+   */
+  realtimeStatus: RealtimeStatus;
 }
+
+export type RealtimeStatus = "conectado" | "conectando" | "desconectado";
 
 // Valor-padrão seguro (mesma convenção de auth-context.ts) em vez de lançar
 // quando não há <ActiveOrgProvider> — cobre componentes renderizados fora
@@ -24,6 +33,7 @@ const DEFAULT_VALUE: ActiveOrgContextValue = {
   activeOrg: null,
   setActive: () => {},
   isResolvingOrg: false,
+  realtimeStatus: "conectando",
 };
 
 export const ActiveOrgContext = createContext<ActiveOrgContextValue>(DEFAULT_VALUE);

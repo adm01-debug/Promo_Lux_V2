@@ -1,4 +1,4 @@
-/**
+﻿/**
  * `useActiveOrganization` era estado local por instância (`useState` dentro
  * do próprio hook) — cada componente que o chamava tinha sua PRÓPRIA cópia
  * de `activeId`. `setActive` atualizava só a instância que o chamou (mais
@@ -19,7 +19,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/auth-context";
 import { setActiveOrgId, ACTIVE_ORG_STORAGE_KEY } from "@/integrations/supabase/withOrg";
 import { useMyOrganizations } from "@/hooks/useOrganizations";
-import { ActiveOrgContext } from "./active-org-context";
+import { supabase } from "@/integrations/supabase/client";
+import { ActiveOrgContext, type RealtimeStatus } from "./active-org-context";
 
 /** Evento sintético de troca de organização carrega a aba de origem. */
 type OrgStorageEvent = StorageEvent & { __originTab?: string };
@@ -102,9 +103,30 @@ export function ActiveOrgProvider({ children }: { children: ReactNode }) {
   // "carregando sua organiza????o" em vez de deixar o usu??rio sem explica????o.
   const isResolvingOrg = !!user && !activeIdResolvido && (orgsPending || (orgs ?? []).length > 0);
 
+  // Etapa F29: saÃºde do canal Realtime. Uma sÃ³ assinatura por organizaÃ§Ã£o ativa
+  // (a mais estÃ¡vel da tela, mantida pelo provider) reporta o estado do
+  // WebSocket. `navigator.onLine` sÃ³ detecta falta de rede local â€” com o canal
+  // caÃ­do o app continua "online" e para de receber empresas/jobs novos.
+  const [realtimeStatusCanal, setRealtimeStatusCanal] = useState<RealtimeStatus>("conectando");
+  const realtimeStatus: RealtimeStatus = activeIdResolvido ? realtimeStatusCanal : "desconectado";
+
+  useEffect(() => {
+    if (!activeIdResolvido) return;
+    const canal = supabase.channel(`org:${activeIdResolvido}:realtime-health`);
+    canal.subscribe((status) => {
+      if (status === "SUBSCRIBED") setRealtimeStatusCanal("conectado");
+      else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+        setRealtimeStatusCanal("desconectado");
+      }
+    });
+    return () => {
+      supabase.removeChannel(canal);
+    };
+  }, [activeIdResolvido]);
+
   const value = useMemo(
-    () => ({ activeOrgId: activeIdResolvido, activeOrg: active, setActive, isResolvingOrg }),
-    [activeIdResolvido, active, setActive, isResolvingOrg]
+    () => ({ activeOrgId: activeIdResolvido, activeOrg: active, setActive, isResolvingOrg, realtimeStatus }),
+    [activeIdResolvido, active, setActive, isResolvingOrg, realtimeStatus]
   );
 
   return <ActiveOrgContext.Provider value={value}>{children}</ActiveOrgContext.Provider>;
