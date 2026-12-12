@@ -308,7 +308,8 @@ export const SettingsView = () => {
                   <PiiMaskingPanel />
 
                   <Separator className="bg-border/30" />
-                  <WarmupPanel />
+                  {/* `warmup_profiles` e admin-only na RLS: operador salvaria no vazio. */}
+                  {isAdmin && <WarmupPanel />}
 
                   <Separator className="bg-border/30" />
                   <NextBestActionPanel />
