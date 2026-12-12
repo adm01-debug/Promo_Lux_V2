@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `97ed4c75492293b91cc1a95e0670998e4f8209cd` (2026-12-12T02:56:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cd594bd2ec81819763c05e1bf9aa606945c20929` (2026-12-12T08:22:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1602 |
 | arquivos_codigo | 972 |
-| linhas_codigo | 162711 |
+| linhas_codigo | 162734 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -284,7 +284,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9992 nós · 21890 arestas · 900 comunidades · grafo do commit `97ed4c75`
+- 9992 nós · 21894 arestas · 901 comunidades · grafo do commit `cd594bd2`
 - comunidades maiores: lucide-react (179), CampaignsView.tsx (137), @tanstack/react-query (129), useActiveOrganization (116), useDemo (108), react (108), cn (106), badge.tsx (103), sonner (100), CompanyDetailModal.tsx (98), useAuth (96), CompaniesView.tsx (94)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -297,7 +297,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (18)
 - docs/GAPS-ENTERPRISE.md (15)
 - scripts/automation.config.json (15)
-- src/components/lux/CampaignsView.tsx (14)
+- src/components/lux/CampaignsView.tsx (15)
 - supabase/functions/campaign-dispatch/index.ts (14)
 - src/pages/Monitoring.tsx (13)
 - supabase/config.toml (13)
@@ -414,6 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-12 `cd594bd` fix(cache): lista de campanhas e saude da DLQ por organizacao; barra mobile nao finge zero (#573)
 - 2026-12-12 `97ed4c7` fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)
 - 2026-12-12 `aa9b982` feat(campanhas): tela de e-mails enviados por campanha (#547)
 - 2026-12-11 `21bf3be` fix(test): roda o teste de tipos DecisionMakersGrid.test-d.ts na suite (#542)
@@ -428,7 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `a9ae5ad` fix(ci): cancela deploy preso em waiting ao chegar push mais novo (#523)
 - 2026-12-11 `e9312fa` feat(campanhas): janela de envio por fuso do destinatario (#503)
 - 2026-12-11 `c01fd19` feat(sinais): feed agrupado por empresa (gap F8) (#520)
-- 2026-12-11 `c3f3374` feat(analytics): atribuicao multi-toque de receita por campanha (gap F5) (#519)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -589,6 +589,7 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
+    "AdminRoute",
     "PageTransition"
    ],
    "pai": null,

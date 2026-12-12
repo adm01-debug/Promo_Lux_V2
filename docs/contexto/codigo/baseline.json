@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "97ed4c75492293b91cc1a95e0670998e4f8209cd",
+  "commit": "cd594bd2ec81819763c05e1bf9aa606945c20929",
   "branch": "main",
-  "data_commit": "2026-12-12T02:56:13-03:00",
+  "data_commit": "2026-12-12T08:22:57-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "cd594bd",
+    "data": "2026-12-12",
+    "assunto": "fix(cache): lista de campanhas e saude da DLQ por organizacao; barra mobile nao finge zero (#573)"
+   },
    {
     "sha": "97ed4c7",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "a6c5da6",
     "data": "2026-12-11",
     "assunto": "feat(analytics): cohort analysis na aba de conversao (#511)"
-   },
-   {
-    "sha": "ed73b31",
-    "data": "2026-12-11",
-    "assunto": "feat(tracking): utm nos links rastreados das campanhas (#502)"
    }
   ],
   "arquivos_mudados_7d": 449,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 684
+    "mudancas": 686
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
@@ -262,15 +262,19 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 12
-   },
-   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 10
    },
    {
@@ -287,10 +291,6 @@
    },
    {
     "arquivo": "docs/agentes/lovable-deploy.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 9
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1602,
   "arquivos_codigo": 972,
-  "linhas_codigo": 162711,
+  "linhas_codigo": 162734,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -556,7 +556,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 382
+   "linhas": 384
   },
   "src/__tests__": {
    "arquivos": 1,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 367,
-   "linhas": 61542
+   "linhas": 61559
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16558
+   "linhas": 16562
   },
   "src/integrations": {
    "arquivos": 19,

@@ -194,6 +194,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/contexts/demo-context.ts",
    "src/hooks/unsaved-changes-context.ts",

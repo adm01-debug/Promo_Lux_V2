@@ -16,7 +16,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 382,
+   "linhas": 384,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -763,9 +763,10 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 578,
+   "linhas": 582,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useActiveOrganization",
     "useAuth",
     "useCan",
     "useDemo",
@@ -1775,7 +1776,7 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 171,
+   "linhas": 184,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [

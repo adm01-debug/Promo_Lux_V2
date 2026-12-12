@@ -4,19 +4,19 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "97ed4c75492293b91cc1a95e0670998e4f8209cd",
+ "commit_do_grafo": "cd594bd2ec81819763c05e1bf9aa606945c20929",
  "grafo_atual": true,
  "nos": 9992,
- "arestas": 21890,
- "comunidades_total": 900,
+ "arestas": 21894,
+ "comunidades_total": 901,
  "relacoes": {
-  "calls": 2838,
+  "calls": 2840,
   "cites": 28,
   "contains": 7425,
   "defines": 19,
   "dynamic_import": 70,
-  "imports": 4830,
-  "imports_from": 4359,
+  "imports": 4831,
+  "imports_from": 4360,
   "indexes": 416,
   "indirect_call": 201,
   "inherits": 11,
@@ -28,7 +28,7 @@
   "triggers": 142
  },
  "origem": {
-  "EXTRACTED": 20835,
+  "EXTRACTED": 20839,
   "INFERRED": 1055
  },
  "comunidades": [
@@ -898,23 +898,6 @@
   },
   {
    "id": 57,
-   "nome": "useWebScrape.ts",
-   "nos": 38,
-   "callables": 27,
-   "arquivos": 12,
-   "exemplos_arquivos": [
-    "docs/AUDITORIA_FIRECRAWL.md",
-    "docs/auditoria-planejado/05-integracoes-lgpd.md",
-    "docs/qa/04-PLANO.md",
-    "src/components/lux/monitoring/DlqTriageView.tsx",
-    "src/components/lux/monitoring/OrgRateLimitsView.tsx",
-    "src/components/lux/monitoring/ScrapeLatencyPanel.tsx",
-    "src/components/lux/monitoring/WebScrapeView.tsx",
-    "src/hooks/useDlqItems.ts"
-   ]
-  },
-  {
-   "id": 58,
    "nome": "App.tsx",
    "nos": 37,
    "callables": 19,
@@ -931,7 +914,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 58,
    "nome": "InviteSection.tsx",
    "nos": 37,
    "callables": 23,
@@ -948,7 +931,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 59,
    "nome": "public-api/index.ts",
    "nos": 37,
    "callables": 20,
@@ -963,7 +946,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 60,
    "nome": "ONDA 4 — Funcionalidades incompletas (143–180)",
    "nos": 36,
    "callables": 0,
@@ -973,7 +956,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 61,
    "nome": ".metadata",
    "nos": 36,
    "callables": 35,
@@ -983,7 +966,7 @@
    ]
   },
   {
-   "id": 63,
+   "id": 62,
    "nome": "oracle-search-decisors/index.ts",
    "nos": 35,
    "callables": 22,
@@ -1000,7 +983,7 @@
    ]
   },
   {
-   "id": 64,
+   "id": 63,
    "nome": "workflow-engine/index.ts",
    "nos": 35,
    "callables": 21,
@@ -1014,7 +997,7 @@
    ]
   },
   {
-   "id": 65,
+   "id": 64,
    "nome": "useOracleV2.ts",
    "nos": 35,
    "callables": 27,
@@ -1031,7 +1014,7 @@
    ]
   },
   {
-   "id": 66,
+   "id": 65,
    "nome": "apify-gateway.ts",
    "nos": 34,
    "callables": 22,
@@ -1043,7 +1026,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 66,
    "nome": "CompanyFilters.tsx",
    "nos": 34,
    "callables": 19,
@@ -1060,7 +1043,7 @@
    ]
   },
   {
-   "id": 68,
+   "id": 67,
    "nome": "PermissionsMatrix.tsx",
    "nos": 34,
    "callables": 11,
@@ -1074,7 +1057,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 68,
    "nome": "WorkflowsView.tsx",
    "nos": 33,
    "callables": 15,
@@ -1090,7 +1073,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 69,
    "nome": "bitrix-client.ts",
    "nos": 33,
    "callables": 22,
@@ -1102,7 +1085,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 70,
    "nome": "salesforce.ts",
    "nos": 33,
    "callables": 22,
@@ -1118,7 +1101,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 71,
    "nome": "execucao.ts",
    "nos": 33,
    "callables": 26,
@@ -1130,7 +1113,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 72,
    "nome": "useInstagramResults.ts",
    "nos": 32,
    "callables": 23,
@@ -1142,7 +1125,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 73,
    "nome": "devDependencies",
    "nos": 31,
    "callables": 0,
@@ -1152,7 +1135,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 74,
    "nome": "aggregations.ts",
    "nos": 31,
    "callables": 28,
@@ -1164,7 +1147,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 75,
    "nome": "send-scheduled-reports/index.ts",
    "nos": 31,
    "callables": 24,
@@ -1177,7 +1160,7 @@
    ]
   },
   {
-   "id": 77,
+   "id": 76,
    "nome": "20260403184048_3c59e2f7-1cf4-45f9-8c02-cd5b6bddadee.sql",
    "nos": 31,
    "callables": 0,
@@ -1187,7 +1170,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 77,
    "nome": "webhook-dispatcher/index.ts",
    "nos": 30,
    "callables": 17,
@@ -1204,7 +1187,7 @@
    ]
   },
   {
-   "id": 79,
+   "id": 78,
    "nome": "Login.tsx",
    "nos": 30,
    "callables": 16,
@@ -1218,6 +1201,16 @@
     "src/hooks/__tests__/useRateLimit.test.ts",
     "src/hooks/useLoginForm.ts",
     "src/hooks/useRateLimit.ts"
+   ]
+  },
+  {
+   "id": 79,
+   "nome": "campaign-dispatch/index.ts",
+   "nos": 30,
+   "callables": 27,
+   "arquivos": 1,
+   "exemplos_arquivos": [
+    "supabase/functions/campaign-dispatch/index.ts"
    ]
   }
  ],
@@ -1251,18 +1244,18 @@
    "comunidade": "lucide-react"
   },
   {
+   "id": "src_contexts_active_org_context_useactiveorganization",
+   "rotulo": "useActiveOrganization()",
+   "arquivo": "src/contexts/active-org-context.ts",
+   "grau": 185,
+   "comunidade": "useActiveOrganization"
+  },
+  {
    "id": "ref_tanstack_react_query",
    "rotulo": "@tanstack/react-query",
    "arquivo": "package.json",
    "grau": 182,
    "comunidade": "@tanstack/react-query"
-  },
-  {
-   "id": "src_contexts_active_org_context_useactiveorganization",
-   "rotulo": "useActiveOrganization()",
-   "arquivo": "src/contexts/active-org-context.ts",
-   "grau": 182,
-   "comunidade": "useActiveOrganization"
   },
   {
    "id": "src_components_ui_button",
@@ -1412,18 +1405,18 @@
    "comunidade": "framer-motion"
   },
   {
+   "id": "src_components_lux_campaignsview",
+   "rotulo": "CampaignsView.tsx",
+   "arquivo": "src/components/lux/CampaignsView.tsx",
+   "grau": 77,
+   "comunidade": "CampaignsView.tsx"
+  },
+  {
    "id": "src_hooks_use_toast",
    "rotulo": "use-toast.ts",
    "arquivo": "src/hooks/use-toast.ts",
    "grau": 77,
    "comunidade": "Button"
-  },
-  {
-   "id": "src_components_lux_campaignsview",
-   "rotulo": "CampaignsView.tsx",
-   "arquivo": "src/components/lux/CampaignsView.tsx",
-   "grau": 75,
-   "comunidade": "CampaignsView.tsx"
   },
   {
    "id": "supabase_functions_shared_tests_cron_auth_test_req",
@@ -1496,6 +1489,13 @@
    "comunidade": "dependencies"
   },
   {
+   "id": "src_contexts_active_org_context",
+   "rotulo": "active-org-context.ts",
+   "arquivo": "src/contexts/active-org-context.ts",
+   "grau": 65,
+   "comunidade": "@tanstack/react-query"
+  },
+  {
    "id": "src_pages_index",
    "rotulo": "Index.tsx",
    "arquivo": "src/pages/Index.tsx",
@@ -1522,13 +1522,6 @@
    "arquivo": "src/components/lux/WorkflowsView.tsx",
    "grau": 64,
    "comunidade": "WorkflowsView.tsx"
-  },
-  {
-   "id": "src_contexts_active_org_context",
-   "rotulo": "active-org-context.ts",
-   "arquivo": "src/contexts/active-org-context.ts",
-   "grau": 64,
-   "comunidade": "@tanstack/react-query"
   },
   {
    "id": "src_components_ui_label",
@@ -1650,7 +1643,7 @@
   },
   {
    "simbolo": "useActiveOrganization() (src/contexts/active-org-context.ts)",
-   "chamadas": 102
+   "chamadas": 104
   },
   {
    "simbolo": "useAuth() (src/contexts/auth-context.ts)",
@@ -2068,7 +2061,7 @@
   "docs/AUDITORIA-FUNCIONALIDADES.md": "Itens IMPLEMENTADO (prova de cobertura)",
   "docs/AUDITORIA_BACKEND_SENIOR.md": "withOrg",
   "docs/AUDITORIA_FINAL_LUX_IA.md": "README.md",
-  "docs/AUDITORIA_FIRECRAWL.md": "Auditoria de Paridade — LUX IA vs Firecrawl",
+  "docs/AUDITORIA_FIRECRAWL.md": "Itens IMPLEMENTADO (prova de cobertura)",
   "docs/AUDITORIA_TECNICA_SCORECARD.md": "Fase 1 — 22 Dimensões (nota + evidências + gaps + ações)",
   "docs/AUTOMACAO_LOCAL.md": "Automação local — Promo_Lux_V2",
   "docs/ESTADO_ATUAL.md": "PermissionGate",
@@ -2123,7 +2116,7 @@
   "docs/auditoria-planejado/02-gaps-enterprise.md": "useAuth",
   "docs/auditoria-planejado/03-qa-plano-001-147.md": "auditoria-planejado/00-RESUMO.md",
   "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md": "PermissionGate",
-  "docs/auditoria-planejado/05-integracoes-lgpd.md": "auditoria-planejado/00-RESUMO.md",
+  "docs/auditoria-planejado/05-integracoes-lgpd.md": "Itens IMPLEMENTADO (prova de cobertura)",
   "docs/auditoria-planejado/06-backend-banco.md": "withOrg",
   "docs/auditoria-planejado/07-adrs-infra-pendencias.md": "auditoria-planejado/00-RESUMO.md",
   "docs/auditoria-planejado/08-reverificacao-2026-12-05.md": "auditoria-planejado/00-RESUMO.md",
@@ -2534,7 +2527,7 @@
   "src/components/lux/monitoring/DbHealthDashboard.tsx": "lucide-react",
   "src/components/lux/monitoring/DlqAlertSettingsCard.tsx": "aggregations.ts",
   "src/components/lux/monitoring/DlqHealthCard.tsx": "lucide-react",
-  "src/components/lux/monitoring/DlqTriageView.tsx": "useWebScrape.ts",
+  "src/components/lux/monitoring/DlqTriageView.tsx": "Itens IMPLEMENTADO (prova de cobertura)",
   "src/components/lux/monitoring/ErrosClientePanel.tsx": "lucide-react",
   "src/components/lux/monitoring/IncidentsPanel.tsx": "useStatusPage.ts",
   "src/components/lux/monitoring/InstagramConnectionPanel.tsx": "lucide-react",
@@ -2545,7 +2538,7 @@
   "src/components/lux/monitoring/MonitoringView.tsx": "lucide-react",
   "src/components/lux/monitoring/MonteCarloReportPanel.tsx": "lucide-react",
   "src/components/lux/monitoring/MultiQueueResilienceCard.tsx": "lucide-react",
-  "src/components/lux/monitoring/OrgRateLimitsView.tsx": "useWebScrape.ts",
+  "src/components/lux/monitoring/OrgRateLimitsView.tsx": "Itens IMPLEMENTADO (prova de cobertura)",
   "src/components/lux/monitoring/PainelComEstado.tsx": "react",
   "src/components/lux/monitoring/PartitionAdvisoryPanel.tsx": "lucide-react",
   "src/components/lux/monitoring/QaHistoryPanel.tsx": "badge.tsx",
@@ -2555,7 +2548,7 @@
   "src/components/lux/monitoring/ResilienceSimulatorPanel.tsx": "lucide-react",
   "src/components/lux/monitoring/RetryAutoTunerCard.tsx": "lucide-react",
   "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx": "CompaniesView.tsx",
-  "src/components/lux/monitoring/ScrapeLatencyPanel.tsx": "useWebScrape.ts",
+  "src/components/lux/monitoring/ScrapeLatencyPanel.tsx": "Itens IMPLEMENTADO (prova de cobertura)",
   "src/components/lux/monitoring/ScrapeQueuePanel.tsx": "lucide-react",
   "src/components/lux/monitoring/SlaAlertSettingsCard.tsx": "react",
   "src/components/lux/monitoring/SlaAutoTuneBlockedCard.tsx": "lucide-react",
@@ -2772,7 +2765,7 @@
   "src/hooks/useOracleV2.ts": "useOracleV2.ts",
   "src/hooks/useOrgCreditBudget.ts": "useOrgCreditBudget.ts",
   "src/hooks/useOrgProxies.ts": "CompaniesView.tsx",
-  "src/hooks/useOrgRateLimit.ts": "useWebScrape.ts",
+  "src/hooks/useOrgRateLimit.ts": "Itens IMPLEMENTADO (prova de cobertura)",
   "src/hooks/useOrganizations.ts": "CampaignsView.tsx",
   "src/hooks/usePartitionAdvisories.ts": "@tanstack/react-query",
   "src/hooks/usePermissions.ts": "useAuth",
@@ -2872,9 +2865,9 @@
   "src/lib/demoData.ts": "useDemo",
   "src/lib/demoViews.ts": "useNavigationHistory.ts",
   "src/lib/dlq/__tests__/aggregations.test.ts": "aggregations.ts",
-  "src/lib/dlq/__tests__/classify.test.ts": "useWebScrape.ts",
+  "src/lib/dlq/__tests__/classify.test.ts": "Itens IMPLEMENTADO (prova de cobertura)",
   "src/lib/dlq/aggregations.ts": "aggregations.ts",
-  "src/lib/dlq/classify.ts": "@tanstack/react-query",
+  "src/lib/dlq/classify.ts": "Itens IMPLEMENTADO (prova de cobertura)",
   "src/lib/dsar.ts": "Itens IMPLEMENTADO (prova de cobertura)",
   "src/lib/emailErrorMessages.ts": "emailErrorMessages.ts",
   "src/lib/encarregado-dados.ts": "PrivacyPolicy.tsx",
