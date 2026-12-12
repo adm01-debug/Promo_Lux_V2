@@ -6,9 +6,11 @@
 `service_role`-only (sem policy, nega tudo para `anon`/`authenticated`:
 `cron_http_archive`, `cron_job_esperado`, `health_checks`, `oauth_state_nonces`,
 `qa_ingest_tokens`, `cnpj_enrich_cache`, `cnpj_enrich_rate_state`). Além das
-tabelas existem 5 **views** de leitura (`deal_lost_reason_stats`,
-`email_template_stats`, `org_leaderboard`, `sales_goals_detailed`,
-`satisfaction_stats`).
+tabelas existem **11 views** de leitura (5 de negócio +
+6 de saúde/segurança: `oracle_v2_health`, `sales_goal_progress`,
+`v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`,
+`v_sec_definer_anon_grants`). Políticas: **345** policies em `public`; cron:
+**51 jobs ativos**.
 
 Este documento responde **"onde está o dado de negócio X?"**. Colunas, tipos, PK
 e FK de cada tabela vivem em [schema-tabelas-principais.md](./schema-tabelas-principais.md);
@@ -178,6 +180,12 @@ consumido só por edge function, cron ou RPC.
 | `deal_lost_reason_stats` | Distribuição de motivos de perda. |
 | `satisfaction_stats` | Agregação de NPS/satisfação. |
 | `email_template_stats` | Desempenho por template (enviados, abertos, respostas). |
+| `sales_goal_progress` | Progresso de meta (realizado vs alvo) por período. |
+| `oracle_v2_health` | Saúde do Oráculo v2: cache, filas e taxa de acerto. |
+| `v_lusha_cache_stats` | Aproveitamento do cache Lusha por período. |
+| `v_lux_enrichment_health` | Saúde do enriquecimento (origem/falhas por provedor). |
+| `v_extensions_audit` | Auditoria de extensões: quais estão fora do schema `extensions`. |
+| `v_sec_definer_anon_grants` | Guarda de segurança: funções `SECURITY DEFINER` executáveis por `anon`. |
 
 ## 11. Funções de saúde usadas no diagnóstico
 
