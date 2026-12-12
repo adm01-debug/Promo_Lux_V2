@@ -1,4 +1,4 @@
-import { Mail, ExternalLink, Star, Check, Pencil } from "lucide-react";
+import { Mail, ExternalLink, Star, Check, Pencil, ChevronDown } from "lucide-react";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
@@ -123,6 +123,10 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
           }`}>
             {score}
           </div>
+          <ChevronDown
+            className={cn("h-4 w-4 text-muted-foreground transition-transform", isExpanded && "rotate-180")}
+            aria-hidden
+          />
         </div>
       </div>
 

@@ -236,7 +236,7 @@ export const GmapsScraperView = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-foreground">Modo rápido</p>
-                    <p className="text-[10px] text-muted-foreground">Paginação menor por consulta; conclui antes</p>
+                    <p className="text-[10px] text-muted-foreground">Busca mais ampla e mais rápida, com menos resultados por empresa</p>
                   </div>
                   <Switch checked={fastMode} onCheckedChange={setFastMode} />
                 </div>
