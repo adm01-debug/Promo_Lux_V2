@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/hooks/useOrganizations";
 import { toast } from "sonner";
 import { ENTITIES, ROLES, type AppRole, type Entity } from "@/lib/permissions";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export interface RolePermissionRow {
   id: string;
@@ -61,13 +62,17 @@ export function useRolePermissions() {
     mutationFn: async (input: {
       resource: Entity; role: AppRole; flag: PermissionFlag; value: boolean;
     }) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("role_permissions")
         .update({ [input.flag]: input.value } as never)
         .eq("organization_id", activeOrgId!)
         .eq("resource", input.resource)
-        .eq("role", input.role);
+        .eq("role", input.role)
+        .select("resource");
       if (error) throw error;
+      // 0 linhas = a RLS recusou: sem isto o otimismo do onMutate deixaria a
+      // grade mostrando uma permissao que o banco nao gravou.
+      exigirLinhaGravada(data, "Só administradores podem alterar a matriz de permissões.");
     },
     onMutate: async (input) => {
       await qc.cancelQueries({ queryKey: key });
