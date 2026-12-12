@@ -116,7 +116,7 @@ ignora RLS). Todos têm gate explícito; a coluna "conferido" aponta o trecho li
 | `campaign-dispatch` | `campaign_id` só aceito se casar `/^[0-9a-f-]{36}$/i` | JWT + `has_org_role(..., 'sdr')` na organização da campanha; sem `campaign_id` devolve 403 para usuário (só o cron dispara em lote) | `campaign-dispatch/index.ts:173-175`, `:191-201` |
 | `campaign-enqueue-recipients` | `campaign_id` via `UUID.test`, corpo inválido cai em `400 campaign_id_required` | JWT + `has_org_role('sdr')` na org da campanha | `campaign-enqueue-recipients/index.ts:51-53`, `:71-77` |
 | `public-api` | `validatePayload(table, body)` — validador próprio por tabela, devolve `400` com lista de erros | API key validada por `authenticate_api_key` + rate limit por chave (`check_api_key_rate_limit`) | `public-api/index.ts:679-686`, `:162-208` |
-| `scim` | casts diretos (`body.emails`, `body.userName`, `body.name`) — **sem schema** | `Authorization: Bearer <scim_token>` validado por RPC `verify_scim_token` + header `X-Org-Id` | `scim/index.ts:176-186`, `:73-80` |
+| `scim` | validadores puros `validarCriacaoUsuarioScim`/`validarAtualizacaoUsuarioScim`/`validarOperacoesPatch` em `_shared/scim-core.ts`; payload inválido → `400 scimType: invalidValue` com o campo culpado | `Authorization: Bearer <scim_token>` validado por RPC `verify_scim_token` + header `X-Org-Id` | `scim/index.ts:184-188`, `:236-247`, `_shared/scim-core.ts:53-162` |
 | `sync-espelho` | `origem` só `singu`/`dp`/`todas`; qualquer outro valor cai em `ErroDaOrigem` | `autorizar(req)` | `sync-espelho/index.ts:441-449` |
 | `send-scheduled-reports` | `report_id` só `typeof string` | JWT + dono do agendamento (`user_id === authedUserId`); sem `report_id` devolve 400 para usuário | `send-scheduled-reports/index.ts:474-476`, `:491-500` |
 | `qa-ingest-run` (revoke) | `id` só `typeof string` | `user_roles.role = 'admin'` global (a tabela `user_roles` e `qa_ingest_tokens` não têm `organization_id`) | `qa-ingest-run/index.ts:151-156`, `:118-124` |
@@ -128,9 +128,12 @@ individualmente: são cron/health, chamados por `pg_cron`/`pg_net`, sem payload 
 
 ## 5. Lacunas reais encontradas
 
-1. **`scim` não valida schema.** Um IdP envia `POST /Users` com estrutura SCIM 2.0
-   (RFC 7643); o edge faz `as` em cada campo e grava o que aparecer. Não há gate de tipo, nem
-   `400` com `scimType: invalidValue`. É o único edge mutante sem contrato declarado.
+1. ~~**`scim` não valida schema.**~~ **Resolvido** (PR #548). Um IdP envia `POST /Users` com
+   estrutura SCIM 2.0 (RFC 7643) e o edge fazia `as` em cada campo, gravando o que aparecesse —
+   inclusive `active: "false"` (texto) virava `true`, criando membro ativo contra a vontade do IdP.
+   Agora `validarCriacaoUsuarioScim`/`validarAtualizacaoUsuarioScim`/`validarOperacoesPatch` em
+   `_shared/scim-core.ts` respondem `400` com `scimType: invalidValue` e o campo culpado, antes de
+   tocar em `auth.admin.createUser` ou no banco. 21 testes `deno test` passando.
 2. **Duas versões de Zod convivem.** `mcp` usa `npm:zod@^4.6.7`; as outras 20 usam
    `esm.sh/zod@3.23.8`. Um helper compartilhado precisa fixar uma versão só.
 3. **`public-api` tem validador próprio** (`validatePayload`), não Zod. Funciona e é testado;
@@ -140,9 +143,10 @@ individualmente: são cron/health, chamados por `pg_cron`/`pg_net`, sem payload 
 
 ## 6. Ações recomendadas (não aplicadas nesta PR)
 
-1. **SCIM com Zod** — schema `ScimUserSchema` em `_shared/`, respondendo `400` com
-   `schemas: ["urn:ietf:params:scim:api:messages:2.0:Error"]` e `scimType: "invalidValue"`.
-   É o único item de segurança real da lista.
+1. ~~**SCIM com Zod**~~ — **Resolvido sem Zod** (PR #548). Validadores puros em
+   `_shared/scim-core.ts` (testáveis por `deno test`, sem arrastar o problema das duas versões de
+   Zod); a resposta de erro já usa `schemas: ["urn:ietf:params:scim:api:messages:2.0:Error"]` e
+   `scimType: "invalidValue"`.
 2. **Helper `_shared/validate.ts`** com `parseJson(req, schema)` → `{ ok, data } | { ok:false, response }`,
    para que edges **novas** nasçam com contrato único; retrofit só onde houver bug.
 3. **Padronizar a versão do Zod** em `_shared/schemas.ts` (`npm:zod` fixo) e alinhar `mcp`.
