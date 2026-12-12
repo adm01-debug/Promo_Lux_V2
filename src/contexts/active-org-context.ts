@@ -12,8 +12,8 @@ export interface ActiveOrgContextValue {
    */
   isResolvingOrg: boolean;
   /**
-   * SaÃºde do canal Realtime (WebSocket) da organizaÃ§Ã£o ativa. `navigator.onLine`
-   * sÃ³ diz se existe rede local; aqui o sinal vem do prÃ³prio canal â€” se ele cai
+   * Saúde do canal Realtime (WebSocket) da organização ativa. `navigator.onLine`
+   * só diz se existe rede local; aqui o sinal vem do próprio canal — se ele cai
    * (`CHANNEL_ERROR`/`TIMED_OUT`/`CLOSED`) o app para de receber empresas e
    * jobs novos em tempo real mesmo com internet boa (etapa F29).
    */

@@ -8,10 +8,10 @@ interface FalhaDaTelaProps {
 /**
  * Fallback do boundary que envolve cada tela do Index (F32).
  *
- * O `ErrorBoundary` geral do `App.tsx` mostra a pÃ¡gina inteira de erro e
- * recarrega tudo â€” o que joga fora tambÃ©m o menu. Quando o erro vem de UMA
- * tela (ex.: um dado inesperado numa lista), sÃ³ ela precisa cair: aqui o
- * usuÃ¡rio segue navegando e a prÃ³xima tela tenta renderizar do zero.
+ * O `ErrorBoundary` geral do `App.tsx` mostra a página inteira de erro e
+ * recarrega tudo — o que joga fora também o menu. Quando o erro vem de UMA
+ * tela (ex.: um dado inesperado numa lista), só ela precisa cair: aqui o
+ * usuário segue navegando e a próxima tela tenta renderizar do zero.
  */
 export function FalhaDaTela({ onVoltar }: FalhaDaTelaProps) {
   return (
@@ -23,9 +23,9 @@ export function FalhaDaTela({ onVoltar }: FalhaDaTelaProps) {
         <AlertTriangle className="h-7 w-7 text-destructive" aria-hidden="true" />
       </div>
       <div className="space-y-1">
-        <h2 className="text-lg font-semibold text-foreground">Esta tela nÃ£o carregou</h2>
+        <h2 className="text-lg font-semibold text-foreground">Esta tela não carregou</h2>
         <p className="max-w-sm text-sm text-muted-foreground">
-          O erro foi registrado e o restante do sistema continua funcionando. Volte ao inÃ­cio ou escolha
+          O erro foi registrado e o restante do sistema continua funcionando. Volte ao início ou escolha
           outra tela no menu.
         </p>
       </div>

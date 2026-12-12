@@ -103,10 +103,10 @@ export function ActiveOrgProvider({ children }: { children: ReactNode }) {
   // "carregando sua organiza????o" em vez de deixar o usu??rio sem explica????o.
   const isResolvingOrg = !!user && !activeIdResolvido && (orgsPending || (orgs ?? []).length > 0);
 
-  // Etapa F29: saÃºde do canal Realtime. Uma sÃ³ assinatura por organizaÃ§Ã£o ativa
-  // (a mais estÃ¡vel da tela, mantida pelo provider) reporta o estado do
-  // WebSocket. `navigator.onLine` sÃ³ detecta falta de rede local â€” com o canal
-  // caÃ­do o app continua "online" e para de receber empresas/jobs novos.
+  // Etapa F29: saúde do canal Realtime. Uma só assinatura por organização ativa
+  // (a mais estável da tela, mantida pelo provider) reporta o estado do
+  // WebSocket. `navigator.onLine` só detecta falta de rede local — com o canal
+  // caído o app continua "online" e para de receber empresas/jobs novos.
   const [realtimeStatusCanal, setRealtimeStatusCanal] = useState<RealtimeStatus>("conectando");
   const realtimeStatus: RealtimeStatus = activeIdResolvido ? realtimeStatusCanal : "desconectado";
 

@@ -17,13 +17,13 @@ function renderBc(extra: Record<string, unknown> = {}) {
   );
 }
 
-describe("AppBreadcrumbs - avanÃ§ar (F30)", () => {
-  it("sem histÃ³rico para frente nÃ£o mostra o botÃ£o AvanÃ§ar", () => {
+describe("AppBreadcrumbs - avançar (F30)", () => {
+  it("sem histórico para frente não mostra o botão Avançar", () => {
     renderBc({ canGoBack: true });
     expect(screen.queryByRole("button", { name: /Avançar para próxima tela/ })).toBeNull();
   });
 
-  it("com histÃ³rico para frente mostra o botÃ£o e dispara onGoForward", () => {
+  it("com histórico para frente mostra o botão e dispara onGoForward", () => {
     const onGoForward = vi.fn();
     renderBc({ canGoForward: true, onGoForward });
     const botao = screen.getByRole("button", { name: /Avançar para próxima tela/ });
