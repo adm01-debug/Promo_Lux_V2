@@ -457,14 +457,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/lux",
     "hooks",
     "integrations/supabase",
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -502,7 +502,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "usado_por_modulos": [
     "components/lux",
     "contexts",

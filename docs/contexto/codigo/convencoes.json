@@ -7,12 +7,12 @@
    "src/pages (12)"
   ],
   "componentes": [
-   "src/components (259)",
+   "src/components (260)",
    "src/pages (12)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (102)",
+   "src/hooks (103)",
    "src/components (4)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (226)",
+   "co-localizado (__tests__) (227)",
    "co-localizado (*.test) (26)",
    "e2e/ (20)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (277)"
+  ".tsx (278)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(campanhas): tela de e-mails enviados por campanha (#547)",
    "fix(test): roda o teste de tipos DecisionMakersGrid.test-d.ts na suite (#542)",
    "fix(rls): registry do harness passa a cobrir as 6 tabelas que so existiam no frontend (#537)",
    "docs(auditoria): medicao real de producao substitui 'NAO VERIFICADO' (#529)",
-   "fix(lgpd): politica de privacidade deixa de publicar canal no dominio morto lux-ai.com.br (#538)",
-   "fix(ui): atalhos de ajuda deixam de apontar para o dominio morto lux-ai.com.br (#532)"
+   "fix(lgpd): politica de privacidade deixa de publicar canal no dominio morto lux-ai.com.br (#538)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "21bf3be456a4c137376d4acffb8b647ebdfb8134",
+  "commit": "aa9b982f31a9a54dfa860648ad349b8dee0afc44",
   "branch": "main",
-  "data_commit": "2026-12-11T22:55:03-03:00",
+  "data_commit": "2026-12-12T01:13:01-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "aa9b982",
+    "data": "2026-12-12",
+    "assunto": "feat(campanhas): tela de e-mails enviados por campanha (#547)"
+   },
    {
     "sha": "21bf3be",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "a9a84fd",
     "data": "2026-12-11",
     "assunto": "feat(dashboard): mostrar e ocultar widgets com layout por usuario (#507)"
-   },
-   {
-    "sha": "6b1c606",
-    "data": "2026-12-11",
-    "assunto": "feat(empresas): funil e historico do ciclo de vida do lead (#504)"
    }
   ],
-  "arquivos_mudados_7d": 445,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 681
+    "mudancas": 684
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -226,12 +226,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 13
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 14
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1598,
-  "arquivos_codigo": 968,
-  "linhas_codigo": 162246,
+  "arquivos_total": 1601,
+  "arquivos_codigo": 971,
+  "linhas_codigo": 162645,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 23,
-  "componentes": 277,
-  "hooks": 109,
+  "componentes": 278,
+  "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
   "migrations": 404,
   "cron_jobs": 55,
-  "testes": 286,
+  "testes": 287,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -563,16 +563,16 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 365,
-   "linhas": 61188
+   "arquivos": 367,
+   "linhas": 61542
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 683
   },
   "src/hooks": {
-   "arquivos": 138,
-   "linhas": 16513
+   "arquivos": 139,
+   "linhas": 16558
   },
   "src/integrations": {
    "arquivos": 19,

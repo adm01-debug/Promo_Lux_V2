@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "21bf3be456a4c137376d4acffb8b647ebdfb8134",
+  "sha": "aa9b982f31a9a54dfa860648ad349b8dee0afc44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 04:03 UTC",
-  "files_total": 1621,
-  "code_files": 1389,
-  "code_lines": 198011
+  "generated_at": "2026-12-12 04:24 UTC",
+  "files_total": 1624,
+  "code_files": 1392,
+  "code_lines": 198410
  },
  "version": "1.3.2",
- "facts_hash": "9047952a289b4c6d",
+ "facts_hash": "dc9ef0007e958bc0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 588,
+   ".ts": 589,
    ".sql": 417,
-   ".tsx": 346,
+   ".tsx": 348,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -40819,7 +40819,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 365,
+  "components_count": 367,
   "hooks": [
    {
     "name": "useContacts",
@@ -40924,6 +40924,10 @@
    {
     "name": "useBottomNavSwipe",
     "file": "src/hooks/useBottomNavSwipe.ts"
+   },
+   {
+    "name": "useCampaignMessages",
+    "file": "src/hooks/useCampaignMessages.ts"
    },
    {
     "name": "useChangelog",
@@ -41956,8 +41960,8 @@
   },
   {
    "module": "src/components",
-   "files": 365,
-   "lines": 61188,
+   "files": 367,
+   "lines": 61542,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42213,8 +42217,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 138,
-   "lines": 16513,
+   "files": 139,
+   "lines": 16558,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -42222,6 +42226,7 @@
     "audit_logs",
     "automation_execution_logs",
     "campaign_events",
+    "campaign_messages",
     "campaign_recipients",
     "campaigns",
     "changelog_entries",
@@ -42313,6 +42318,7 @@
     "useAutomationLogs.ts: AutomationExecutionLog, AutomationLogFilters, useAutomationLogs",
     "useAutomationsMonitor.ts: CompanyAutomationRow, QueueRow, EventRow, DeadLetterRow, AutomationStage, StageStatus",
     "useBottomNavSwipe.ts: useBottomNavSwipe",
+    "useCampaignMessages.ts: DeliveryStatus, CampaignMessageRow, CAMPAIGN_MESSAGES_LIMIT, useCampaignMessages",
     "useChangelog.ts: ChangelogEntry, CATEGORY_LABEL, markChangelogSeen, useChangelog",
     "useChecklistPrimeirosPassos.ts: PassoDoChecklist, useChecklistPrimeirosPassos",
     "useCircuitBreakerAlerts.ts: CircuitBreakerAlertSettings, CB_ALERT_DEFAULTS, useCircuitBreakerAlertSettings, useSaveCircuitBreakerAlertSettings, CircuitBreakerAlertHistoryItem, useCircuitBreakerAlertHistory",
@@ -42336,8 +42342,7 @@
     "useDryRunLogs.ts: DryRunLogEntry, useDryRunLogs",
     "useDsar.ts: DsarRequestType, DsarStatus, DsarRequest, DsarSlaAlert, useDsar",
     "useEmailAccountAuditLog.ts: EmailAccountAuditAction, EmailAccountAuditEntry, EmailAccountAuditPage, useEmailAccountAuditLog",
-    "useEmailSuppressions.ts: SuppressionReason, EmailSuppression, SUPPRESSION_REASON_LABELS, useEmailSuppressions",
-    "useEmailSyncLog.ts: EmailSyncStatus, EmailSyncLogEntry, useEmailSyncLog"
+    "useEmailSuppressions.ts: SuppressionReason, EmailSuppression, SUPPRESSION_REASON_LABELS, useEmailSuppressions"
    ],
    "docs": [
     "oracleV2Helpers.ts: Helpers puros de UI/formatação do Oracle v2. Extraídos para permitir testes unitários sem montar contexto de React/Query.",
@@ -42380,6 +42385,7 @@
     "src/hooks/useAutomationLogs.ts",
     "src/hooks/useAutomationsMonitor.ts",
     "src/hooks/useBottomNavSwipe.ts",
+    "src/hooks/useCampaignMessages.ts",
     "src/hooks/useChangelog.ts",
     "src/hooks/useChecklistPrimeirosPassos.ts",
     "src/hooks/useCircuitBreakerAlerts.ts",
@@ -42443,8 +42449,7 @@
     "src/hooks/useRealtimeCompanies.ts",
     "src/hooks/useRealtimeJobDetails.ts",
     "src/hooks/useRealtimeScrapeJobs.ts",
-    "src/hooks/useReaperAlertSettings.ts",
-    "src/hooks/useReaperAlerts.ts"
+    "src/hooks/useReaperAlertSettings.ts"
    ]
   },
   {
@@ -43244,6 +43249,7 @@
    "campaign_messages": {
     "select": [
      "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+     "src/hooks/useCampaignMessages.ts",
      "supabase/functions/campaign-dispatch/index.ts"
     ],
     "insert": [
@@ -44812,11 +44818,14 @@
     "campaign_id",
     "delivery_status",
     "id",
+    "provider",
     "recipient_id",
     "rfc822_message_id",
     "send_error",
     "sending_started_at",
+    "sent_at",
     "step_index",
+    "subject",
     "thread_id"
    ],
    "campaign_recipients": [
@@ -47815,6 +47824,11 @@
     "file": "src/hooks/useAutomationsMonitor.ts",
     "name": "StageStatus",
     "values": "done | pending"
+   },
+   {
+    "file": "src/hooks/useCampaignMessages.ts",
+    "name": "DeliveryStatus",
+    "values": "sending | sent | failed"
    },
    {
     "file": "src/hooks/useCircuitBreakers.ts",
@@ -58272,6 +58286,11 @@
     "value": "200"
    },
    {
+    "file": "src/hooks/useCampaignMessages.ts",
+    "name": "CAMPAIGN_MESSAGES_LIMIT",
+    "value": "500"
+   },
+   {
     "file": "src/hooks/useCnpjAutoEnrichSetting.ts",
     "name": "EVENT",
     "value": "\"lux:cnpj-auto-enrich-changed\""
@@ -67740,6 +67759,22 @@
    {
     "file": "src/components/lux/__tests__/companyListFilters.favoritos.test.ts",
     "name": "estado antigo sem a chave continua valido (nao filtra)"
+   },
+   {
+    "file": "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
+    "name": "CampaignMessagesDrawer"
+   },
+   {
+    "file": "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
+    "name": "mostra estado vazio quando a campanha nunca disparou"
+   },
+   {
+    "file": "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
+    "name": "lista destinatario, etapa com o rotulo da sequencia e o erro da falha"
+   },
+   {
+    "file": "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
+    "name": "filtro de falhas esconde o que foi enviado"
    },
    {
     "file": "src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts",
@@ -105544,7 +105579,7 @@
   },
   "src/components/lux/CampaignsView.tsx": {
    "path": "src/components/lux/CampaignsView.tsx",
-   "lines": 561,
+   "lines": 578,
    "exports": [
     "const CampaignsView"
    ],
@@ -108719,6 +108754,13 @@
     "Variantes A/B — apenas na primeira etapa de e-mail. */}"
    ]
   },
+  "src/components/lux/campaigns/CampaignMessagesDrawer.tsx": {
+   "path": "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
+   "lines": 239,
+   "exports": [
+    "function CampaignMessagesDrawer"
+   ]
+  },
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": {
    "path": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
    "lines": 151,
@@ -108930,6 +108972,17 @@
    "lines": 302,
    "exports": [
     "function EmailTemplatesTab"
+   ]
+  },
+  "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx": {
+   "path": "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "tests": [
+    "CampaignMessagesDrawer",
+    "mostra estado vazio quando a campanha nunca disparou",
+    "lista destinatario, etapa com o rotulo da sequencia e o erro da falha",
+    "filtro de falhas esconde o que foi enviado"
    ]
   },
   "src/components/lux/command-palette/commandPaletteData.ts": {
@@ -113454,6 +113507,51 @@
    ],
    "hooks": [
     "useBottomNavSwipe"
+   ]
+  },
+  "src/hooks/useCampaignMessages.ts": {
+   "path": "src/hooks/useCampaignMessages.ts",
+   "lines": 45,
+   "exports": [
+    "type DeliveryStatus",
+    "interface CampaignMessageRow",
+    "const CAMPAIGN_MESSAGES_LIMIT",
+    "function useCampaignMessages"
+   ],
+   "tables": [
+    {
+     "table": "campaign_messages",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "campaign_messages": [
+     "campaign_id",
+     "delivery_status",
+     "id",
+     "provider",
+     "recipient_id",
+     "send_error",
+     "sending_started_at",
+     "sent_at",
+     "step_index",
+     "subject"
+    ]
+   },
+   "enums": [
+    {
+     "name": "DeliveryStatus",
+     "values": "sending | sent | failed"
+    }
+   ],
+   "params": [
+    {
+     "name": "CAMPAIGN_MESSAGES_LIMIT",
+     "value": "500"
+    }
+   ],
+   "hooks": [
+    "useCampaignMessages"
    ]
   },
   "src/hooks/useChangelog.ts": {
@@ -135174,10 +135272,23 @@
   }
  },
  "git": {
-  "sha": "21bf3be456a4c137376d4acffb8b647ebdfb8134",
+  "sha": "aa9b982f31a9a54dfa860648ad349b8dee0afc44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "aa9b982",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(campanhas): tela de e-mails enviados por campanha (#547)",
+    "files": [
+     "docs/auditoria-planejado/06-backend-banco.md",
+     "src/components/lux/CampaignsView.tsx",
+     "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
+     "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
+     "src/hooks/useCampaignMessages.ts"
+    ]
+   },
    {
     "sha": "21bf3be",
     "date": "2026-12-11",
@@ -135538,26 +135649,16 @@
     "files": [
      "docs/auditoria-planejado/02-gaps-enterprise.md"
     ]
-   },
-   {
-    "sha": "e363deb",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(analytics): funil por etapa do negocio na aba de conversao (#508)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "src/components/lux/analytics/ConversionTab.tsx",
-     "src/components/lux/analytics/PipelineFunnelCard.tsx",
-     "src/components/lux/analytics/usePipelineFunnel.ts",
-     "src/lib/__tests__/pipeline-funnel.test.ts",
-     "src/lib/pipeline-funnel.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    18
+    17
+   ],
+   [
+    "src/components/lux/CampaignsView.tsx",
+    4
    ],
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -135572,8 +135673,8 @@
     4
    ],
    [
-    "src/components/lux/CampaignsView.tsx",
-    3
+    "docs/auditoria-planejado/06-backend-banco.md",
+    2
    ],
    [
     "scripts/ci/eslint-baseline.json",
@@ -135588,8 +135689,16 @@
     2
    ],
    [
-    "src/components/lux/analytics/ConversionTab.tsx",
-    2
+    "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
+    1
+   ],
+   [
+    "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCampaignMessages.ts",
+    1
    ],
    [
     "vitest.config.ts",
@@ -135608,10 +135717,6 @@
     1
    ],
    [
-    "docs/auditoria-planejado/06-backend-banco.md",
-    1
-   ],
-   [
     "docs/LGPD.md",
     1
    ],
@@ -135625,14 +135730,6 @@
    ],
    [
     "src/components/lux/ErrorBoundary.tsx",
-    1
-   ],
-   [
-    "src/components/lux/command-palette/commandPaletteData.ts",
-    1
-   ],
-   [
-    "src/lib/helpLinks.test.ts",
     1
    ]
   ]

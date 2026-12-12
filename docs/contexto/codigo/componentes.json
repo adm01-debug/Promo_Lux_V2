@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 277,
+ "total": 278,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -668,6 +668,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
+   "exports": [
+    "CampaignMessagesDrawer"
+   ],
+   "export_default": null,
+   "linhas": 239,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useCampaignMessages"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
    "exports": [
     "CampaignRecipientsDrawer"
@@ -747,7 +763,7 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 561,
+   "linhas": 578,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -1081,7 +1097,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -1319,7 +1335,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -3930,7 +3946,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 125,
+   "usado_por": 126,
    "orfao": false
   },
   {
@@ -3965,7 +3981,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 155,
+   "usado_por": 156,
    "orfao": false
   },
   {
@@ -4102,7 +4118,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 69,
+   "usado_por": 70,
    "orfao": false
   },
   {
@@ -4221,7 +4237,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "orfao": false
   },
   {
@@ -4235,7 +4251,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "orfao": false
   },
   {

@@ -41,6 +41,7 @@
     "useBitrixPull",
     "useBottomNavSwipe",
     "useCallback",
+    "useCampaignMessages",
     "useCan",
     "useChangelog",
     "useChecklistPrimeirosPassos",
@@ -199,6 +200,7 @@
     "useAutomationsMonitor",
     "useBitrixPull",
     "useBottomNavSwipe",
+    "useCampaignMessages",
     "useCan",
     "useChangelog",
     "useChecklistPrimeirosPassos",
@@ -524,7 +526,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 337
+   "arquivos_puxados": 339
   },
   {
    "protegida": true,
@@ -1591,6 +1593,7 @@
    "hooks": [
     "useActiveOrganization",
     "useAuth",
+    "useCampaignMessages",
     "useCan",
     "useContext",
     "useCreateInvite",
@@ -1626,6 +1629,7 @@
    "hooks_locais": [
     "useActiveOrganization",
     "useAuth",
+    "useCampaignMessages",
     "useCan",
     "useCreateInvite",
     "useCreateOrganization",
@@ -1696,7 +1700,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 44
   },
   {
    "id": "companies",
@@ -1851,6 +1855,7 @@
     "useAutomationsMonitor",
     "useBitrixPull",
     "useCallback",
+    "useCampaignMessages",
     "useCan",
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
@@ -1995,6 +2000,7 @@
     "useAuth",
     "useAutomationsMonitor",
     "useBitrixPull",
+    "useCampaignMessages",
     "useCan",
     "useCnpjAutoEnrichSetting",
     "useCnpjEnrich",
@@ -2297,7 +2303,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 295
+   "arquivos_puxados": 297
   },
   {
    "id": "deals",

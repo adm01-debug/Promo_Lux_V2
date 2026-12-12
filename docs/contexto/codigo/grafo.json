@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 683,
- "arestas": 2361,
+ "nos": 685,
+ "arestas": 2372,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 155
+   "importado_por": 156
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 125
+   "importado_por": 126
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,11 +22,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 90
+   "importado_por": 91
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 69
+   "importado_por": 70
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 33
+   "importado_por": 34
   },
   {
    "arquivo": "supabase/functions/_shared/cron-auth.ts",
@@ -77,16 +77,16 @@
    "importado_por": 30
   },
   {
+   "arquivo": "src/components/lux/EmptyState.tsx",
+   "importado_por": 27
+  },
+  {
    "arquivo": "src/hooks/useOrganizations.ts",
    "importado_por": 27
   },
   {
-   "arquivo": "src/components/lux/EmptyState.tsx",
-   "importado_por": 26
-  },
-  {
    "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 25
+   "importado_por": 26
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -101,6 +101,10 @@
    "importado_por": 22
   },
   {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 21
+  },
+  {
    "arquivo": "src/hooks/usePermissions.ts",
    "importado_por": 20
   },
@@ -110,10 +114,6 @@
   },
   {
    "arquivo": "src/hooks/useNavigationHistory.ts",
-   "importado_por": 19
-  },
-  {
-   "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 19
   },
   {

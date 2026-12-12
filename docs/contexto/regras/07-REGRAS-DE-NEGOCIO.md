@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `21bf3be456` · branch `main` · 2026-12-12 04:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa9b982f31` · branch `main` · 2026-12-12 04:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1334,6 +1334,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AUTOMATION_TABLES | "scrape_jobs", "workflow_runs", "workflows", "automation_steps", | `src/hooks/useAuditTrail.ts` |
 | AutomationStage | scraping \| enrichment \| localization | `src/hooks/useAutomationsMonitor.ts` |
 | StageStatus | done \| pending | `src/hooks/useAutomationsMonitor.ts` |
+| DeliveryStatus | sending \| sent \| failed | `src/hooks/useCampaignMessages.ts` |
 | CircuitBreakerState | closed \| open \| half-open | `src/hooks/useCircuitBreakers.ts` |
 | CnpjEnrichStatus | idle \| loading \| queued \| success \| not_found \| invalid \| error | `src/hooks/useCnpjEnrich.ts` |
 | AlertSeverity | critical \| warning \| ok | `src/hooks/useDbHealth.ts` |
@@ -2073,6 +2074,7 @@ _nenhum item encontrado_
 | `DELETION_CONFIRMATION_PHRASE` | `"EXCLUIR MINHA CONTA"` | `src/hooks/useAccountDeletion.ts` |
 | `PAGE` | `1000` | `src/hooks/useAuditLogExport.ts` |
 | `MAX_PAGES` | `200` | `src/hooks/useAuditLogExport.ts` |
+| `CAMPAIGN_MESSAGES_LIMIT` | `500` | `src/hooks/useCampaignMessages.ts` |
 | `EVENT` | `"lux:cnpj-auto-enrich-changed"` | `src/hooks/useCnpjAutoEnrichSetting.ts` |
 | `POLL_INTERVAL_MS` | `2500` | `src/hooks/useCnpjEnrich.ts` |
 | `POLL_TIMEOUT_MS` | `90` | `src/hooks/useCnpjEnrich.ts` |
@@ -2799,7 +2801,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2399 testes em 268 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2403 testes em 269 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3014,6 +3016,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/StakeholderCriacao.test.tsx` | 4 | StakeholderEditDialog — criação (item 51) · sem empresa em contexto pede a empresa antes de deixar criar · com empresa em contexto não pede empresa e cria vinculado · criar sem empresa escolhida fica bloqueado no botão |
 | `src/components/lux/__tests__/WorkflowsView.test.tsx` | 4 | WorkflowsView · renders heading · renders create button · shows workflow cards when data loads |
 | `src/components/lux/__tests__/companyListFilters.favoritos.test.ts` | 4 | filtro de favoritos (item 52) · sem a opcao marcada nao filtra por favorito · marcada, exige starred = true · estado antigo sem a chave continua valido (nao filtra) |
+| `src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx` | 4 | CampaignMessagesDrawer · mostra estado vazio quando a campanha nunca disparou · lista destinatario, etapa com o rotulo da sequencia e o erro da falha · filtro de falhas esconde o que foi enviado |
 | `src/components/lux/map/__tests__/popupEscape.test.ts` | 4 | popup do mapa · escapa nome setor e local · descarta href javascript: · mantem link https valido |
 | `src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx` | 4 | ActiveOrgProvider - aviso de organizacao carregando (etapa 258) · sinaliza enquanto a lista de vinculos ainda esta carregando · nao sinaliza quando a organizacao ja esta ativa · nao sinaliza carregamento para quem nao esta logado |
 | `src/contexts/__tests__/ActiveOrgContext.test.tsx` | 4 | ActiveOrgProvider · invalida o cache uma única vez por troca de organização · continua aplicando a troca vinda de outra aba · ignora eventos de outras chaves |

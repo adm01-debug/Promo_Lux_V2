@@ -185,6 +185,7 @@
    "src/components/lux/EmptyState.tsx",
    "src/components/lux/campaigns/BulkEmailWriter.tsx",
    "src/components/lux/campaigns/CampaignFormFields.tsx",
+   "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
    "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
    "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
    "src/components/lux/campaigns/EmailTemplatesTab.tsx",
@@ -958,6 +959,17 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx"
+  ],
+  "src/components/lux/campaigns/CampaignMessagesDrawer.tsx": [
+   "src/components/lux/DataError.tsx",
+   "src/components/lux/EmptyState.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/sheet.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useCampaignMessages.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": [
    "src/components/lux/DataError.tsx",
@@ -2263,6 +2275,9 @@
   "src/hooks/useBottomNavSwipe.ts": [
    "src/hooks/useNavigationHistory.ts",
    "src/hooks/useSwipeGesture.ts"
+  ],
+  "src/hooks/useCampaignMessages.ts": [
+   "src/integrations/supabase/withOrg.ts"
   ],
   "src/hooks/useChangelog.ts": [
    "src/contexts/auth-context.ts",

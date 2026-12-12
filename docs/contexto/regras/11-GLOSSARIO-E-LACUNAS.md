@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `21bf3be456` · branch `main` · 2026-12-12 04:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa9b982f31` · branch `main` · 2026-12-12 04:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -173,6 +173,7 @@
 | `AUTOMATION_TABLES` (TS) | "scrape_jobs", "workflow_runs", "workflows", "automation_steps", |  | `src/hooks/useAuditTrail.ts` |
 | `AutomationStage` (TS) | scraping \| enrichment \| localization |  | `src/hooks/useAutomationsMonitor.ts` |
 | `StageStatus` (TS) | done \| pending |  | `src/hooks/useAutomationsMonitor.ts` |
+| `DeliveryStatus` (TS) | sending \| sent \| failed |  | `src/hooks/useCampaignMessages.ts` |
 | `CircuitBreakerState` (TS) | closed \| open \| half-open |  | `src/hooks/useCircuitBreakers.ts` |
 | `CnpjEnrichStatus` (TS) | idle \| loading \| queued \| success \| not_found \| invalid \| error |  | `src/hooks/useCnpjEnrich.ts` |
 | `AlertSeverity` (TS) | critical \| warning \| ok |  | `src/hooks/useDbHealth.ts` |
