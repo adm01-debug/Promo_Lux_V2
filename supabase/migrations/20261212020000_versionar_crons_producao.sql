@@ -377,7 +377,7 @@ select net.http_post(
       headers := jsonb_build_object(
         'Content-Type', 'application/json',
         -- `apikey` e `Authorization` juntos: e o padrao dos outros 47 crons do
-        -- repo. SÃ³ o Bearer faz o gateway recusar antes de chegar na function.
+        -- repo. Só o Bearer faz o gateway recusar antes de chegar na function.
         'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),
         'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')
       ),
