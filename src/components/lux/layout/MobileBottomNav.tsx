@@ -30,7 +30,7 @@ const triggerHaptic = (style: "light" | "medium" | "heavy" = "light") => {
 
 export function MobileBottomNav({ activeView, onNavigate, onOpenMenu }: MobileBottomNavProps) {
   // Reutiliza mesma queryKey do Header para deduplicar a request (index-only scan).
-  const { data: unreadCount } = useQuery({
+  const { data: unreadCount, isError: contagemComErro } = useQuery({
     queryKey: ["notifications-count", false],
     queryFn: async () => {
       const MAX_UNREAD = 99;
@@ -78,7 +78,14 @@ export function MobileBottomNav({ activeView, onNavigate, onOpenMenu }: MobileBo
       <div className="flex items-center justify-around h-16 px-1">
         {BOTTOM_NAV_TABS.map(({ id, label, icon: Icon }) => {
           const active = activeView === id;
+          // Etapa 256: quando a contagem falha o badge nao aparece (nao afirma
+          // "zero novas" para quem tem notificacoes) e o rotulo diz que a
+          // contagem esta indisponivel.
           const showBadge = id === "dashboard" && (unreadCount ?? 0) > 0;
+          const rotuloAcessivel =
+            id === "dashboard" && contagemComErro
+              ? `${label} (contagem de notificacoes indisponivel)`
+              : label;
 
           return (
             <motion.button
@@ -91,6 +98,7 @@ export function MobileBottomNav({ activeView, onNavigate, onOpenMenu }: MobileBo
                 "relative flex flex-col items-center justify-center gap-0.5 flex-1 h-full transition-colors duration-200 outline-none",
                 active ? "text-primary" : "text-muted-foreground"
               )}
+              aria-label={rotuloAcessivel}
               aria-current={active ? "page" : undefined}
             >
               {/* Active background pill */}
