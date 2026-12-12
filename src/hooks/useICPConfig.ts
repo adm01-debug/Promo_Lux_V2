@@ -3,6 +3,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { toast } from "@/hooks/use-toast";
 import type { Json } from "@/integrations/supabase/types";
 import { useActiveOrganization } from "@/hooks/useOrganizations";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export type ICPValue = string | string[] | number[];
 
@@ -62,11 +63,13 @@ export function useICPConfig() {
   const saveMutation = useMutation({
     mutationFn: async ({ id, name, criteria, is_active = true }: { id?: string; name: string; criteria: ICPCriterion[]; is_active?: boolean }) => {
       if (id) {
-        const { error } = await db
+        const { data, error } = await db
           .from("ipc_config")
           .update({ criteria: criteria as unknown as Json, name, is_active, updated_at: new Date().toISOString() })
-          .eq("id", id);
+          .eq("id", id)
+          .select("id");
         if (error) throw error;
+        exigirLinhaGravada(data, "Você não tem permissão para alterar este IPC.");
       } else {
         const { error } = await db
           .from("ipc_config")
@@ -92,8 +95,9 @@ export function useICPConfig() {
       // `trg_ipc_config_unico_ativo` desativa os outros da organizacao na mesma
       // instrucao, e o indice unico parcial `ipc_config_um_ativo_por_org`
       // recusa um segundo ativo (20261202064000_ipc_config_unico_ativo.sql).
-      const { error } = await db.from("ipc_config").update({ is_active: true }).eq("id", id);
+      const { data, error } = await db.from("ipc_config").update({ is_active: true }).eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para ativar este IPC.");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["ipc-configs"] });
@@ -106,8 +110,9 @@ export function useICPConfig() {
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("ipc_config").delete().eq("id", id);
+      const { data, error } = await db.from("ipc_config").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem remover um IPC.");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["ipc-configs"] });

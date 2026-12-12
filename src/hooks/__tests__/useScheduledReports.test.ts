@@ -18,8 +18,11 @@ import { createElement } from "react";
 
 type Chamada = { tabela: string; op: string; metodo: string; args: unknown[] };
 
-const { dbMock, invokeMock, chamadas, toastMock } = vi.hoisted(() => {
+const { dbMock, invokeMock, chamadas, toastMock, linhasGravadas } = vi.hoisted(() => {
   const chamadas: Chamada[] = [];
+  // Linhas devolvidas pelo `.select("id")` da escrita: vazio simula a RLS
+  // barrando o UPDATE (o PostgREST responde sucesso com zero linhas).
+  const linhasGravadas: Array<{ id: string }> = [];
   const dbMock = {
     from: (tabela: string) => {
       let op = "";
@@ -32,8 +35,10 @@ const { dbMock, invokeMock, chamadas, toastMock } = vi.hoisted(() => {
       for (const m of ["update", "insert", "select", "eq", "is", "order", "limit"]) {
         b[m] = registra(m);
       }
+      // `.select("id")` acompanha toda escrita: o hook confere a contagem para
+      // nao anunciar sucesso quando a RLS barra o UPDATE.
       b.then = (ok: (v: unknown) => unknown, fail?: (e: unknown) => unknown) =>
-        Promise.resolve({ data: [], error: null }).then(ok, fail);
+        Promise.resolve({ data: linhasGravadas, error: null }).then(ok, fail);
       return b;
     },
   };
@@ -41,6 +46,7 @@ const { dbMock, invokeMock, chamadas, toastMock } = vi.hoisted(() => {
     dbMock,
     invokeMock: vi.fn(),
     chamadas,
+    linhasGravadas,
     toastMock: { success: vi.fn(), error: vi.fn(), info: vi.fn() },
   };
 });
@@ -69,6 +75,8 @@ const argsDe = (op: string, metodo: string) =>
 
 beforeEach(() => {
   chamadas.length = 0;
+  linhasGravadas.length = 0;
+  linhasGravadas.push({ id: "rel-1" });
   invokeMock.mockReset();
   toastMock.success.mockReset();
   toastMock.error.mockReset();
@@ -121,6 +129,27 @@ describe("useScheduledReports.sendNow", () => {
 });
 
 describe("useScheduledReports.update", () => {
+  it("escrita barrada pelo banco vira erro na tela, nao 'salvo'", async () => {
+    linhasGravadas.length = 0;
+    const { result } = renderHook(() => useScheduledReports(), { wrapper });
+
+    await expect(
+      result.current.update.mutateAsync({
+        id: "rel-1",
+        name: "Resumo",
+        metric: "conversion",
+        frequency: "weekly",
+        day_of_week: 1,
+        day_of_month: null,
+        hour_utc: 9,
+        recipients: ["a@b.com"],
+        active: false,
+      }),
+    ).rejects.toThrow("O agendamento não foi atualizado.");
+    expect(toastMock.success).not.toHaveBeenCalled();
+    expect(toastMock.error).toHaveBeenCalled();
+  });
+
   it("preserva o active recebido e nao reativa relatorio pausado", async () => {
     const { result } = renderHook(() => useScheduledReports(), { wrapper });
 
