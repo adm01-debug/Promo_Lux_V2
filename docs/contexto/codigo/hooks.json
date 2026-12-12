@@ -225,13 +225,14 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AutomationsList.tsx",
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/CompaniesView.tsx",
     "src/components/lux/DashboardView.tsx",
+    "src/components/lux/DemoRouteBanner.tsx",
     "src/components/lux/EnrichmentFunnel.tsx",
     "src/components/lux/IntentSignalsView.tsx",
     "src/components/lux/NotificationsPanel.tsx",

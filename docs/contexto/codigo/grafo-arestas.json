@@ -48,6 +48,7 @@
   ],
   "src/App.tsx": [
    "src/components/lux/AutoTopProgressBar.tsx",
+   "src/components/lux/DemoRouteBanner.tsx",
    "src/components/lux/ErrorBoundary.tsx",
    "src/components/lux/OrgErrorBanner.tsx",
    "src/components/lux/PageTransition.tsx",
@@ -366,6 +367,11 @@
   ],
   "src/components/lux/DemoNotice.tsx": [
    "src/components/ui/button.tsx"
+  ],
+  "src/components/lux/DemoRouteBanner.tsx": [
+   "src/components/ui/button.tsx",
+   "src/contexts/demo-context.ts",
+   "src/lib/demoRotas.ts"
   ],
   "src/components/lux/EditCompanyDialog.tsx": [
    "src/components/lux/FieldError.tsx",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 285,
+ "total": 286,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -16,7 +16,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 384,
+   "linhas": 386,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -1385,6 +1385,22 @@
    "linhas": 65,
    "dominio": "components/lux",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/DemoRouteBanner.tsx",
+   "exports": [
+    "DemoRouteBanner"
+   ],
+   "export_default": null,
+   "linhas": 55,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useDemo"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4083,7 +4099,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 157,
+   "usado_por": 158,
    "orfao": false
   },
   {

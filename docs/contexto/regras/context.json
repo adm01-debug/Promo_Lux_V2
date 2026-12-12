@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a9d7d340870fb66a841cbdb95fddfc1313cc6f0c",
+  "sha": "9e591f18857ab7e5d4f8d9ffc69ac856fa03b6b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 15:15 UTC",
-  "files_total": 1640,
-  "code_files": 1408,
-  "code_lines": 199456
+  "generated_at": "2026-12-12 15:38 UTC",
+  "files_total": 1643,
+  "code_files": 1411,
+  "code_lines": 199592
  },
  "version": "1.3.2",
- "facts_hash": "97b202e2271a274a",
+ "facts_hash": "4ac654debc88930c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 596,
+   ".ts": 597,
    ".sql": 417,
-   ".tsx": 357,
+   ".tsx": 359,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -40815,7 +40815,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 375,
+  "components_count": 377,
   "hooks": [
    {
     "name": "useContacts",
@@ -41908,7 +41908,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 445,
+   "lines": 447,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -41960,8 +41960,8 @@
   },
   {
    "module": "src/components",
-   "files": 375,
-   "lines": 61751,
+   "files": 377,
+   "lines": 61867,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42035,6 +42035,7 @@
     "DataError.tsx: DataError",
     "DealsView.tsx: DealsView",
     "DemoNotice.tsx: DemoNotice",
+    "DemoRouteBanner.tsx: DemoRouteBanner",
     "EditCompanyDialog.tsx: EditCompanyDialog",
     "EmailSuppressionsView.tsx: EmailSuppressionsView",
     "EmptyState.tsx: EmptyState",
@@ -42046,8 +42047,7 @@
     "GradientAvatar.tsx: GradientAvatar",
     "ICPConfigView.tsx: ICPConfigView",
     "IntegrationsView.tsx: IntegrationsView",
-    "IntentSignalsView.tsx: IntentSignalsView",
-    "KeyboardShortcutsDialog.tsx: KeyboardShortcutsDialog"
+    "IntentSignalsView.tsx: IntentSignalsView"
    ],
    "docs": [
     "FieldError.tsx: Mensagem de erro de campo de formulario. Existe como componente de modulo (e nao dentro do componente pai) porque um componente criado no corpo do pai e uma entidade nova a cada render: o React desmonta e remonta a subarvore, perdendo foco e estado do input.",
@@ -42124,6 +42124,7 @@
     "src/components/lux/DataError.tsx",
     "src/components/lux/DealsView.tsx",
     "src/components/lux/DemoNotice.tsx",
+    "src/components/lux/DemoRouteBanner.tsx",
     "src/components/lux/EditCompanyDialog.tsx",
     "src/components/lux/EmailSuppressionsView.tsx",
     "src/components/lux/EmptyState.tsx",
@@ -42172,8 +42173,7 @@
     "src/components/lux/__tests__/AutomationsList.test.tsx",
     "src/components/lux/__tests__/BotoesIconeComRotulo.test.ts",
     "src/components/lux/__tests__/CampaignsView.test.tsx",
-    "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
-    "src/components/lux/__tests__/CompaniesView.colunas.test.tsx"
+    "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx"
    ]
   },
   {
@@ -42514,8 +42514,8 @@
   },
   {
    "module": "src/lib",
-   "files": 101,
-   "lines": 9501,
+   "files": 102,
+   "lines": 9519,
    "tables": [
     "campaigns",
     "companies",
@@ -42536,6 +42536,7 @@
     "deal-stages.ts: StageType, StageLike, isClosedStageType, TransitionCheck, checkStageTransition",
     "deepLink.ts: navigateToPath",
     "demoData.ts: DEMO_STATS, DEMO_PERFORMANCE, DEMO_COMPANIES, DEMO_ACTIVITY, DEMO_WORKFLOWS, DEMO_FUNNEL",
+    "demoRotas.ts: DEMO_ROUTES_SEM_DADOS, precisaDeAvisoDemo",
     "demoViews.ts: DEMO_UNSUPPORTED_VIEWS, shouldShowDemoNotice",
     "dsar.ts: diasDeAtraso, listaDeTexto",
     "emailErrorMessages.ts: EmailErrorKind, EmailErrorSeverity, EmailErrorInfo, describeEmailError, isAuthErrorMessage",
@@ -42562,8 +42563,7 @@
     "tracingBrowser.ts: TRACEPARENT_HEADER, mesmaOrigem, ehChamadaDeEdgeFunction, InstrumentarOpcoes, instrumentarFetchComTraceparent",
     "utils.ts: cn, generateTraceId, generateSpanId, createTraceparent, parseTraceparent",
     "validarEnv.ts: EnvLike, VARIAVEIS_OBRIGATORIAS, VariavelObrigatoria, variaveisAusentes, mensagemConfiguracaoAusente, validarEnvNaInicializacao",
-    "viewRegistry.ts: prefetchView, VIEW_MAP",
-    "write-guard.ts: exigirLinhaGravada"
+    "viewRegistry.ts: prefetchView, VIEW_MAP"
    ],
    "docs": [
     "attribution.ts: Atribuicao multi-toque: distribui a receita dos negocios ganhos entre as campanhas que tocaram a empresa antes do fechamento. Um \"toque\" e uma linha de `campaign_recipients` (uma campanha alcancou uma empresa). Negocios cuja empresa nunca foi tocada ficam em `receitaSemAtribuicao` - sem isso o relat …",
@@ -42605,6 +42605,7 @@
     "src/lib/deal-stages.ts",
     "src/lib/deepLink.ts",
     "src/lib/demoData.ts",
+    "src/lib/demoRotas.ts",
     "src/lib/demoViews.ts",
     "src/lib/dsar.ts",
     "src/lib/emailErrorMessages.ts",
@@ -42671,8 +42672,7 @@
     "src/lib/dlq/__tests__/classify.test.ts",
     "src/lib/lusha/departmentMap.data.ts",
     "src/lib/lusha/departmentMap.ts",
-    "src/lib/lusha/__tests__/departmentMap.test.ts",
-    "src/lib/mcp/index.ts"
+    "src/lib/lusha/__tests__/departmentMap.test.ts"
    ]
   },
   {
@@ -67267,6 +67267,30 @@
    {
     "file": "src/components/lux/__tests__/DemoNotice.test.tsx",
     "name": "oferece voltar ao painel quando o layout passa a navegação"
+   },
+   {
+    "file": "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
+    "name": "DemoRouteBanner"
+   },
+   {
+    "file": "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
+    "name": "aparece nas rotas de página própria sem dados de exemplo"
+   },
+   {
+    "file": "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
+    "name": "ignora barra final na comparação da rota"
+   },
+   {
+    "file": "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
+    "name": "não aparece fora da demonstração nem em rotas cobertas por dados de exemplo"
+   },
+   {
+    "file": "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
+    "name": "sair da demonstração desliga o modo"
+   },
+   {
+    "file": "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
+    "name": "compara rota e modo em precisaDeAvisoDemo"
    },
    {
     "file": "src/components/lux/__tests__/EmptyState.test.tsx",
@@ -105281,7 +105305,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 384,
+   "lines": 386,
    "exports": [
     "default App"
    ],
@@ -106276,6 +106300,16 @@
    "lines": 65,
    "exports": [
     "const DemoNotice"
+   ]
+  },
+  "src/components/lux/DemoRouteBanner.tsx": {
+   "path": "src/components/lux/DemoRouteBanner.tsx",
+   "lines": 55,
+   "exports": [
+    "const DemoRouteBanner"
+   ],
+   "navigates": [
+    "/login"
    ]
   },
   "src/components/lux/EditCompanyDialog.tsx": {
@@ -108046,6 +108080,19 @@
     "DemoNotice",
     "explica qual área não tem demonstração e leva para criar conta",
     "oferece voltar ao painel quando o layout passa a navegação"
+   ]
+  },
+  "src/components/lux/__tests__/DemoRouteBanner.test.tsx": {
+   "path": "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "DemoRouteBanner",
+    "aparece nas rotas de página própria sem dados de exemplo",
+    "ignora barra final na comparação da rota",
+    "não aparece fora da demonstração nem em rotas cobertas por dados de exemplo",
+    "sair da demonstração desliga o modo",
+    "compara rota e modo em precisaDeAvisoDemo"
    ]
   },
   "src/components/lux/__tests__/EmptyState.test.tsx": {
@@ -119692,6 +119739,15 @@
      "kind": "escreve"
     }
    ]
+  },
+  "src/lib/demoRotas.ts": {
+   "path": "src/lib/demoRotas.ts",
+   "lines": 18,
+   "exports": [
+    "const DEMO_ROUTES_SEM_DADOS",
+    "const precisaDeAvisoDemo"
+   ],
+   "doc": "Rotas de página própria que existem em modo demonstração mas não têm dados de exemplo — `src/lib/demoViews.ts` só cobre as views de dentro de `/`. A decisão de manter essas rotas abertas na demonstração está em `docs/qa/DECISAO-092-modo-demonstracao.md`; o que faltava era o aviso (ver `DemoRouteBann …"
   },
   "src/lib/demoViews.ts": {
    "path": "src/lib/demoViews.ts",
@@ -135764,10 +135820,24 @@
   }
  },
  "git": {
-  "sha": "a9d7d340870fb66a841cbdb95fddfc1313cc6f0c",
+  "sha": "9e591f18857ab7e5d4f8d9ffc69ac856fa03b6b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "9e591f1",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(demo): aviso de demonstração nas três rotas de página própria (#554)",
+    "files": [
+     "docs/auditoria-planejado/03-qa-plano-001-147.md",
+     "docs/qa/DECISAO-092-modo-demonstracao.md",
+     "src/App.tsx",
+     "src/components/lux/DemoRouteBanner.tsx",
+     "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
+     "src/lib/demoRotas.ts"
+    ]
+   },
    {
     "sha": "a9d7d34",
     "date": "2026-12-12",
@@ -136145,20 +136215,6 @@
      "docs/auditoria-planejado/02-gaps-enterprise.md",
      "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql"
     ]
-   },
-   {
-    "sha": "57d2a4a",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)",
-    "files": [
-     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-     "src/components/lux/CampaignsView.tsx",
-     "src/components/lux/campaigns/CampaignFormFields.tsx",
-     "src/lib/__tests__/campaign-start.test.ts",
-     "src/lib/campaign-start.ts",
-     "supabase/functions/campaign-dispatch/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -136167,24 +136223,24 @@
     7
    ],
    [
-    "src/components/lux/CampaignsView.tsx",
-    5
-   ],
-   [
     "docs/auditoria-planejado/06-backend-banco.md",
     4
    ],
    [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    3
+    "src/components/lux/CampaignsView.tsx",
+    4
    ],
    [
     "src/integrations/supabase/types.ts",
     3
    ],
    [
-    "supabase/functions/campaign-dispatch/index.ts",
-    3
+    "docs/auditoria-planejado/03-qa-plano-001-147.md",
+    2
+   ],
+   [
+    "src/App.tsx",
+    2
    ],
    [
     "src/components/lux/CompanyDetailModal.tsx",
@@ -136211,35 +136267,35 @@
     2
    ],
    [
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    2
+   ],
+   [
     "scripts/ci/eslint-baseline.json",
     2
    ],
    [
-    "src/components/lux/campaigns/CampaignFormFields.tsx",
+    "supabase/functions/campaign-dispatch/index.ts",
     2
    ],
    [
+    "docs/qa/DECISAO-092-modo-demonstracao.md",
+    1
+   ],
+   [
+    "src/components/lux/DemoRouteBanner.tsx",
+    1
+   ],
+   [
+    "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
+    1
+   ],
+   [
+    "src/lib/demoRotas.ts",
+    1
+   ],
+   [
     "src/components/lux/company-detail/tabs/ContactsTab.tsx",
-    1
-   ],
-   [
-    "src/components/lux/company-detail/tabs/EmptyTab.tsx",
-    1
-   ],
-   [
-    "src/components/lux/company-detail/tabs/GoogleTab.tsx",
-    1
-   ],
-   [
-    "src/components/lux/company-detail/tabs/LifecycleTab.tsx",
-    1
-   ],
-   [
-    "src/components/lux/company-detail/tabs/SignalsTab.tsx",
-    1
-   ],
-   [
-    "src/components/lux/company-detail/tabs/TechStackTab.tsx",
     1
    ]
   ]

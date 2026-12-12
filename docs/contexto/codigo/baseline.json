@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9d7d340870fb66a841cbdb95fddfc1313cc6f0c",
+  "commit": "9e591f18857ab7e5d4f8d9ffc69ac856fa03b6b8",
   "branch": "main",
-  "data_commit": "2026-12-12T12:13:33-03:00",
+  "data_commit": "2026-12-12T12:21:17-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "9e591f1",
+    "data": "2026-12-12",
+    "assunto": "feat(demo): aviso de demonstração nas três rotas de página própria (#554)"
+   },
    {
     "sha": "a9d7d34",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "c01fd19",
     "data": "2026-12-11",
     "assunto": "feat(sinais): feed agrupado por empresa (gap F8) (#520)"
-   },
-   {
-    "sha": "c3f3374",
-    "data": "2026-12-11",
-    "assunto": "feat(analytics): atribuicao multi-toque de receita por campanha (gap F5) (#519)"
    }
   ],
   "arquivos_mudados_7d": 486,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 695
+    "mudancas": 697
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -274,6 +274,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".github/workflows/edge-functions-deploy.yml",
     "mudancas": 9
    },
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "docs/agentes/lovable-deploy.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 9
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1617,
-  "arquivos_codigo": 987,
-  "linhas_codigo": 163691,
+  "arquivos_total": 1620,
+  "arquivos_codigo": 990,
+  "linhas_codigo": 163827,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 24,
-  "componentes": 285,
+  "componentes": 286,
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
   "migrations": 404,
   "cron_jobs": 55,
-  "testes": 292,
+  "testes": 293,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -556,15 +556,15 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 384
+   "linhas": 386
   },
   "src/__tests__": {
    "arquivos": 1,
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 375,
-   "linhas": 61751
+   "arquivos": 377,
+   "linhas": 61867
   },
   "src/contexts": {
    "arquivos": 10,
@@ -579,8 +579,8 @@
    "linhas": 10027
   },
   "src/lib": {
-   "arquivos": 101,
-   "linhas": 9501
+   "arquivos": 102,
+   "linhas": 9519
   },
   "src/main.tsx": {
    "arquivos": 1,

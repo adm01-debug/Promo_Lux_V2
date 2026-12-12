@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 75,
+ "total": 76,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 63,
+  "lib": 64,
   "python": 5
  },
  "arquivos": [
@@ -366,7 +366,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -900,6 +900,30 @@
     "hooks"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/demoRotas.ts",
+   "camada": "lib",
+   "exports": [
+    "DEMO_ROUTES_SEM_DADOS",
+    "precisaDeAvisoDemo"
+   ],
+   "export_default": null,
+   "linhas": 18,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
