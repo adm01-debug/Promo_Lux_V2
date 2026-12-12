@@ -267,9 +267,11 @@ function AnimatedRoutes() {
           path="/admin/companies"
           element={
             <ProtectedRoute>
-              <PageTransition>
-                <AdminCompanies />
-              </PageTransition>
+              <AdminRoute>
+                <PageTransition>
+                  <AdminCompanies />
+                </PageTransition>
+              </AdminRoute>
             </ProtectedRoute>
           }
         />

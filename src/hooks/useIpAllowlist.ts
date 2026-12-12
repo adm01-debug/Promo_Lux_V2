@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "@/hooks/use-toast";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export interface IpRule {
   id: string;
@@ -103,8 +104,9 @@ export function useIpAllowlist() {
 
   const removeRule = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("ip_allowlist").delete().eq("id", id);
+      const { data, error } = await db.from("ip_allowlist").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem remover regras de IP.");
     },
     onSuccess: () => {
       invalidate();
@@ -116,11 +118,13 @@ export function useIpAllowlist() {
   const setEnabled = useMutation({
     mutationFn: async (enabled: boolean) => {
       if (!orgId) throw new Error("Organização não selecionada");
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("organizations")
         .update({ ip_allowlist_enabled: enabled })
-        .eq("id", orgId);
+        .eq("id", orgId)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem alterar o bloqueio de IP.");
     },
     onSuccess: (_d, enabled) => {
       invalidate();
