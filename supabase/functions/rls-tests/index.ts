@@ -319,6 +319,10 @@ Deno.serve(async (req) => {
     // Garante que toda nova tabela multi-tenant adicionada ao registry
     // ganha automaticamente o teste de leitura cross-org.
     const ctx: Record<string, string> = {};
+    // Empresa da orgB criada acima: `company_reviews` (e qualquer tabela do
+    // registry com `requires: ["companies"]`) precisa de um company_id real,
+    // e a spec de `companies` não roda neste laço (tem teste próprio em 10a–10e).
+    if (orgBCompany?.id) ctx.companies = orgBCompany.id;
     const createdRows: Array<{ table: string; id: string; idColumn: string }> = [];
     for (const spec of RLS_TABLES) {
       // Pula tabelas isentas no ambiente atual

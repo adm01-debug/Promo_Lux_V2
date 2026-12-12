@@ -65,6 +65,7 @@ export async function fetchPlacesResults(
   maxResults = 20,
   lang = "pt-BR",
   region = "br",
+  onConsulta?: (keyword: string) => void | Promise<void>,
 ): Promise<RawGmapsRow[] | null> {
   const apiKey = Deno.env.get("GOOGLE_MAPS_API_KEY");
   if (!apiKey) return null;
@@ -108,6 +109,19 @@ export async function fetchPlacesResults(
       const data = await res.json();
       const places = Array.isArray(data.places) ? data.places : [];
       for (const place of places) rows.push(placeToRow(place as Record<string, unknown>));
+      // Uma requisicao cobrada por keyword consultada com sucesso: o chamador
+      // usa isto para alimentar `places_api_usage`. Erro aqui nao pode parar a
+      // extracao — o registro e otimo-esforco.
+      try {
+        await onConsulta?.(keyword);
+      } catch (err) {
+        console.warn(JSON.stringify({
+          level: "warn",
+          msg: "places_usage_callback_failed",
+          keyword,
+          error: (err as Error).message,
+        }));
+      }
     } catch (err) {
       console.error(JSON.stringify({
         function: "gmaps-proxy",
