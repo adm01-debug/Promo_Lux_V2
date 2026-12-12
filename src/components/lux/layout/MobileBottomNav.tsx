@@ -84,6 +84,13 @@ export function MobileBottomNav({ activeView, onNavigate, onOpenMenu }: MobileBo
         {BOTTOM_NAV_TABS.map(({ id, label, icon: Icon }) => {
           const active = activeView === id;
           const showBadge = id === "dashboard" && !isError && (unreadCount ?? 0) > 0;
+          // Etapa 256: quando a contagem falha o badge nao aparece (nao afirma
+          // "zero novas" para quem tem notificacoes) e o rotulo diz que a
+          // contagem esta indisponivel.
+          const rotuloAcessivel =
+            id === "dashboard" && isError
+              ? `${label} (contagem de notificacoes indisponivel)`
+              : label;
 
           return (
             <motion.button
@@ -96,6 +103,7 @@ export function MobileBottomNav({ activeView, onNavigate, onOpenMenu }: MobileBo
                 "relative flex flex-col items-center justify-center gap-0.5 flex-1 h-full transition-colors duration-200 outline-none",
                 active ? "text-primary" : "text-muted-foreground"
               )}
+              aria-label={rotuloAcessivel}
               aria-current={active ? "page" : undefined}
             >
               {/* Active background pill */}
