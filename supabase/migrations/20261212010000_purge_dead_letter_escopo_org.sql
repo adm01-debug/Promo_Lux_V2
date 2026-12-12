@@ -3,7 +3,7 @@
 -- ============================================================
 -- Defeito corrigido: a funcao e SECURITY DEFINER, esta liberada para
 -- `authenticated` e apagava `scrape_dead_letter` de TODAS as organizacoes.
--- O unico controle era `PERFORM public.assert_service_or_admin()`, que e
+-- O unico controle era `PERFORM public.assert_service_or_admin()`, que era
 -- INEFETIVO: aquela guarda e SECURITY DEFINER owned by postgres e decide por
 -- `current_user`, que dentro dela e sempre 'postgres' -> retorna sem negar.
 -- Efeito: qualquer usuario autenticado de qualquer tenant purgava dados de
@@ -11,12 +11,16 @@
 --
 -- Correcao: o DELETE passa a ser limitado as organizacoes do chamador.
 -- Cron/service_role continuam purgando globalmente (rodam como postgres ou
--- com claim service_role). Assinatura preservada; idempotente.
+-- com claim service_role).
+--
+-- Assinatura preservada, inclusive os DEFAULTS da versao em producao
+-- (30/90): `create or replace function` recusa remover default de argumento
+-- existente, entao o corpo novo repete os mesmos valores.
 -- ============================================================
 
 CREATE OR REPLACE FUNCTION public.purge_dead_letter(
-  _replayed_retention_days integer,
-  _stale_retention_days   integer
+  _replayed_retention_days integer DEFAULT 30,
+  _stale_retention_days   integer DEFAULT 90
 )
 RETURNS integer
 LANGUAGE plpgsql
