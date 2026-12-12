@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/contexts/active-org-context";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export interface OrgProxy {
   id: string;
@@ -78,8 +79,9 @@ export const useDeleteProxy = () => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("org_proxies").delete().eq("id", id);
+      const { data, error } = await supabase.from("org_proxies").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem remover proxies.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["org-proxies"] }),
   });

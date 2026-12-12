@@ -23,6 +23,7 @@ import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { isDue, periodStart } from "./agenda.ts";
 
 interface EmailAccount {
   id: string;
@@ -61,39 +62,6 @@ function json(req: Request, body: unknown, status = 200): Response {
   });
 }
 
-/** Inicio do periodo corrente conforme a frequencia, em UTC. */
-function periodStart(now: Date, frequency: string): Date {
-  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  if (frequency === "weekly") {
-    // Semana ISO comecando na segunda-feira.
-    const dow = (d.getUTCDay() + 6) % 7;
-    d.setUTCDate(d.getUTCDate() - dow);
-  } else if (frequency === "monthly") {
-    d.setUTCDate(1);
-  }
-  return d;
-}
-
-/**
- * Decide se o relatorio deve rodar agora.
- * Regra: passou do horario configurado, o dia bate com a frequencia e ainda
- * nao houve envio no periodo corrente.
- */
-function isDue(r: ScheduledReport, now: Date): boolean {
-  if (now.getUTCHours() < r.hour_utc) return false;
-
-  if (r.frequency === "weekly") {
-    const target = r.day_of_week ?? 1;
-    if (now.getUTCDay() !== target) return false;
-  } else if (r.frequency === "monthly") {
-    const target = r.day_of_month ?? 1;
-    if (now.getUTCDate() !== target) return false;
-  }
-
-  const start = periodStart(now, r.frequency);
-  if (r.last_sent_at && new Date(r.last_sent_at) >= start) return false;
-  return true;
-}
 
 function fmt(n: number): string {
   return new Intl.NumberFormat("pt-BR").format(n);
