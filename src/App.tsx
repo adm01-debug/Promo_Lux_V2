@@ -26,6 +26,7 @@ import { ConfirmProvider } from "@/hooks/useConfirm";
 import { ErrorBoundary } from "@/components/lux/ErrorBoundary";
 import { PageTransition } from "@/components/lux/PageTransition";
 import { OrgErrorBanner } from "@/components/lux/OrgErrorBanner";
+import { DemoRouteBanner } from "@/components/lux/DemoRouteBanner";
 import { useIpBlockedNotice } from "@/hooks/useIpBlockedNotice";
 import { AutoTopProgressBar } from "@/components/lux/AutoTopProgressBar";
 import { UnsavedChangesDialog } from "@/components/lux/UnsavedChangesDialog";
@@ -347,6 +348,7 @@ const App = () => (
                   <Sonner />
                   <BrowserRouter>
                     <DeepLinkBridge />
+                    <DemoRouteBanner />
                     <UnsavedChangesProvider>
                       <Suspense fallback={<PageLoader />}>
                         <AnimatedRoutes />
