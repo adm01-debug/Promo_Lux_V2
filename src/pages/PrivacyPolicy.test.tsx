@@ -13,9 +13,23 @@ describe("PrivacyPolicy", () => {
     );
 
     expect(screen.getByText(ENCARREGADO.nome)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: new RegExp(ENCARREGADO.email) })).toHaveAttribute(
-      "href",
-      expect.stringContaining(`mailto:${ENCARREGADO.email}`),
+    // O canal de contato e o e-mail do DPO passaram a ser o mesmo endereco
+    // (o antigo `suporte@lux-ai.com.br` nao resolve), entao a pagina renderiza
+    // dois links para a mesma caixa.
+    const links = screen.getAllByRole("link", { name: new RegExp(ENCARREGADO.email) });
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", expect.stringContaining(`mailto:${ENCARREGADO.email}`));
+    }
+  });
+
+  it("nao publica canal de contato no dominio morto lux-ai.com.br", () => {
+    expect(ENCARREGADO.canalPublico).not.toContain("lux-ai.com.br");
+    render(
+      <MemoryRouter>
+        <PrivacyPolicy />
+      </MemoryRouter>,
     );
+    expect(screen.queryByText(/lux-ai\.com\.br/)).toBeNull();
   });
 });

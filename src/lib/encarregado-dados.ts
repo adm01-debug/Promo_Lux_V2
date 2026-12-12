@@ -5,5 +5,8 @@
 export const ENCARREGADO = {
   nome: "Abner",
   email: "ti@promobrindes.com.br",
-  canalPublico: "suporte@lux-ai.com.br",
+  // O dominio lux-ai.com.br nao resolve (mesmo motivo documentado em
+  // `src/lib/helpLinks.ts`): a politica de privacidade publicava um canal de
+  // contato que nao entrega. Usa o mesmo endereco do e-mail do DPO.
+  canalPublico: "ti@promobrindes.com.br",
 } as const;
