@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { supabase } from "@/integrations/supabase/client";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -198,18 +199,37 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
   const handleAction = async (action: 'cancel' | 'retry' | 'delete') => {
     if (!jobId) return;
     try {
+      const mensagem = `Sem permissão para ${action === 'delete' ? 'excluir' : 'alterar'} esta execução.`;
       if (action === 'cancel') {
-        await db.from("scrape_jobs").update({ status: 'failed', error_message: 'Cancelado pelo usuário' }).eq("id", jobId);
+        const { data, error } = await db
+          .from("scrape_jobs")
+          .update({ status: 'failed', error_message: 'Cancelado pelo usuário' })
+          .eq("id", jobId)
+          .select("id");
+        if (error) throw error;
+        exigirLinhaGravada(data, mensagem);
       } else if (action === 'retry') {
-        await db.from("scrape_jobs").update({ status: 'pending', error_message: null, started_at: null, completed_at: null }).eq("id", jobId);
+        const { data, error } = await db
+          .from("scrape_jobs")
+          .update({ status: 'pending', error_message: null, started_at: null, completed_at: null })
+          .eq("id", jobId)
+          .select("id");
+        if (error) throw error;
+        exigirLinhaGravada(data, mensagem);
       } else if (action === 'delete') {
-        await db.from("scrape_jobs").delete().eq("id", jobId);
+        const { data, error } = await db.from("scrape_jobs").delete().eq("id", jobId).select("id");
+        if (error) throw error;
+        exigirLinhaGravada(data, mensagem);
         onOpenChange(false);
       }
       refetchJob();
       toast({ title: "Sucesso", description: `Ação ${action} executada.` });
     } catch (error) {
-      toast({ title: "Erro", description: "Falha ao executar ação.", variant: "destructive" });
+      toast({
+        title: "Erro",
+        description: error instanceof Error ? error.message : "Falha ao executar ação.",
+        variant: "destructive",
+      });
     }
   };
 

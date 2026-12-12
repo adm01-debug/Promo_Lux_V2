@@ -20,6 +20,7 @@ import { DataError } from "@/components/lux/DataError";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
@@ -179,7 +180,7 @@ export const CampaignsView = () => {
   const updateMutation = useMutation({
     mutationFn: async () => {
       if (!editingCampaign) return;
-      const { error } = await db.from("campaigns").update({
+      const { data, error } = await db.from("campaigns").update({
         name: formName.trim(),
         prospects: parseInt(formProspects) || 50,
         start_date: dataDeInicioParaIso(formStartDate),
@@ -191,8 +192,9 @@ export const CampaignsView = () => {
         send_window_start: formJanela.startHour,
         send_window_end: formJanela.endHour,
         send_window_days: formJanela.days,
-      }).eq("id", editingCampaign.id);
+      }).eq("id", editingCampaign.id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para editar esta campanha.");
 
     },
     onSuccess: () => {
@@ -218,8 +220,13 @@ export const CampaignsView = () => {
         const ativacao = checkCampaignActivation(sequence);
         if (!ativacao.allowed) throw new Error(ativacao.reason);
       }
-      const { error } = await db.from("campaigns").update({ status: action.next }).eq("id", id);
+      const { data, error } = await db
+        .from("campaigns")
+        .update({ status: action.next })
+        .eq("id", id)
+        .select("id");
       if (error) throw new Error(mensagemDeTransicao(error.message));
+      exigirLinhaGravada(data, "Você não tem permissão para mudar o status desta campanha.");
     },
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
@@ -231,8 +238,9 @@ export const CampaignsView = () => {
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("campaigns").delete().eq("id", id);
+      const { data, error } = await db.from("campaigns").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para excluir esta campanha.");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });

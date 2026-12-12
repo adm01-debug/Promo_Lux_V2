@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import type { Json } from "@/integrations/supabase/types";
 import type { SequenceStep } from "@/components/lux/campaigns/CampaignFormFields";
 import { useActiveOrganization } from "@/contexts/active-org-context";
@@ -116,8 +117,9 @@ export function useSaveEmailTemplate() {
         tags: input.tags ?? [],
       };
       if (id) {
-        const { error } = await db.from("email_templates").update(payload).eq("id", id);
+        const { data, error } = await db.from("email_templates").update(payload).eq("id", id).select("id");
         if (error) throw error;
+        exigirLinhaGravada(data, "Você não tem permissão para alterar este modelo.");
         return id;
       }
       const { data, error } = await db
@@ -141,11 +143,13 @@ export function useDeleteEmailTemplate() {
   return useMutation({
     mutationFn: async (id: string) => {
       // soft delete: o historico de uso continua auditavel
-      const { error } = await db
+      const { data, error } = await db
         .from("email_templates")
         .update({ deleted_at: new Date().toISOString() })
-        .eq("id", id);
+        .eq("id", id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para excluir este modelo.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["email-templates"] });

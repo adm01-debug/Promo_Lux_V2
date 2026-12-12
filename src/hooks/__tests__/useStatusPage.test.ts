@@ -35,8 +35,10 @@ const { dbMock, supabaseMock, chamadas } = vi.hoisted(() => {
     };
     for (const m of ["update", "insert", "select", "eq", "is", "order"]) b[m] = registra(m);
     b.single = () => Promise.resolve({ data: { id: "inc-1" }, error: null });
+    // Escritas que pedem o retorno (item 137) recebem a linha afetada; leituras
+    // continuam devolvendo lista vazia.
     b.then = (ok: (v: unknown) => unknown, fail?: (e: unknown) => unknown) =>
-      Promise.resolve({ data: [], error: null }).then(ok, fail);
+      Promise.resolve({ data: op === "update" ? [{ id: "inc-1" }] : [], error: null }).then(ok, fail);
     return b;
   };
   return {
