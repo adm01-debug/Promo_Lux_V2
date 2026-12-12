@@ -190,7 +190,7 @@ Verificação por tabela: `CREATE TABLE` em `supabase/migrations/` + referência
 | ST2 | `company_reviews` | :150 | PARCIAL (sem escritor) | CREATE 20260721165045_*.sql:3; só leitura em src/hooks/useCompanyReviews.ts:24 | Nenhum código insere reviews; UI CompanyReviewsList sempre vazia. |
 | ST3 | `places_api_usage` | :417 | IMPLEMENTADO | RPC `record_places_api_call` (20260721173318_*.sql:34). Escrita no **caminho real**: `_shared/places-usage.ts` (`registrarUsoPlaces`/`criadorDeRegistroDeUso`) é invocada por `_shared/places-fallback.ts` a cada keyword consultada com sucesso, e os 5 chamadores do fallback passam a organização (`gmaps-proxy` ×2, `scrape-queue-worker`, `workflow-engine` ×2). A edge avulsa `gmaps-places-search` continua órfã (D2-14) | — |
 | ST4 | `api_latency_snapshots` | :1127 | IMPLEMENTADO (via SQL) | INSERT em 20261124010000_cron_snapshot_org_guard.sql:106 e 20261124150000_*.sql:30; leitura via RPC `api_latency_stats/trend` (comentário src/integrations/supabase/withOrg.ts:180) | — |
-| ST5 | `campaign_messages` | :667 | IMPLEMENTADO (só edge) | edge campaign-dispatch escreve; src=0 (nenhuma tela lê mensagens individuais) | Sem UI de mensagens enviadas (só agregados). |
+| ST5 | `campaign_messages` | :667 | IMPLEMENTADO | edge campaign-dispatch escreve; tela src/components/lux/campaigns/CampaignMessagesDrawer.tsx + hook src/hooks/useCampaignMessages.ts (lista por campanha, filtro por status, busca, CSV) | — |
 | ST6 | `api_request_logs`, `idempotency_keys`, `health_checks` | :987, :1009, :1094 | IMPLEMENTADO (só edge) | public-api, gmaps-proxy (index.ts:358), health/index.ts:132 | Sem UI (src=0) — ok para log. |
 | ST7 | `user_roles` | :75 | IMPLEMENTADO (via edges/SQL `has_role`) | edges=5; src=0 | — |
 
