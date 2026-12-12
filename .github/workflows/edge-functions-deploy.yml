@@ -63,7 +63,16 @@ concurrency:
   # ainda não começou a executar (só está esperando aprovação), não há deploy
   # em andamento para interromper, então não recria o risco de versões
   # intercaladas que o comentário original queria evitar.
-  group: edge-fn-deploy-${{ github.event_name == 'pull_request' && 'staging' || (inputs.environment || 'Production') }}
+  #
+  # PR tem lane própria (`pr-<número>`). Com todos os PRs no mesmo grupo, o push
+  # de um PR cancelava o `Lint das functions`/`Plano contra staging` de outro PR
+  # em execução -- o job aparecia como `fail` com a anotação "Canceling since a
+  # higher priority waiting request for edge-fn-deploy-staging exists" mesmo com
+  # o código do PR correto (visto em #536/#537/#539, 2026-12-12). PR não publica
+  # nada neste workflow (só lint e plano read-only), então não precisa disputar o
+  # grupo de deploy. Push em `main` e dispatch continuam serializando por
+  # ambiente, que é o que protege as functions de `_shared`.
+  group: edge-fn-deploy-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || (inputs.environment || 'Production') }}
   cancel-in-progress: true
 
 jobs:
