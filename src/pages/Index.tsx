@@ -91,7 +91,7 @@ const Index = () => {
     onBack: goBack,
   });
 
-  // Scroll to top em cada troca de view
+  // Track view transitions for progress bar + scroll to top + dynamic title
   useEffect(() => {
     if (activeView !== prevView.current) {
       prevView.current = activeView;

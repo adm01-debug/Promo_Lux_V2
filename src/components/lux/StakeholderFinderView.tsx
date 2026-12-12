@@ -212,7 +212,7 @@ export const StakeholderFinderView = () => {
   );
 
   // Scores de lead (cargo + canais + engajamento) vêm materializados do banco.
-  const { byId: leadScoreById } = useLeadScores();
+  const { byId: leadScoreById, refresh: refreshScores } = useLeadScores();
   const qc = useQueryClient();
 
   const aiScoreAllMutation = useMutation({
@@ -532,12 +532,13 @@ export const StakeholderFinderView = () => {
         stakeholder={emEdicao}
         open={edicaoAberta}
         onOpenChange={(aberto) => { setEdicaoAberta(aberto); if (!aberto) setEmEdicao(null); }}
+        onSalvo={() => { refreshScores.mutate(); }}
       />
       <StakeholderEditDialog
         stakeholder={null}
         open={criacaoAberta}
         onOpenChange={setCriacaoAberta}
-        onSalvo={() => { setCurrentPage(1); }}
+        onSalvo={() => { setCurrentPage(1); refreshScores.mutate(); }}
       />
     </div>
   );

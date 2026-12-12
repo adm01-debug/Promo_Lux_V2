@@ -32,6 +32,7 @@ import { InviteSection } from "./organizations/InviteSection";
 import { ActivityHistory } from "./organizations/ActivityHistory";
 
 const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", sdr: "SDR", viewer: "Viewer" };
+
 export const OrganizationsView = () => {
   const { user } = useAuth();
   const { data: orgs, isLoading, error, refetch } = useMyOrganizations();

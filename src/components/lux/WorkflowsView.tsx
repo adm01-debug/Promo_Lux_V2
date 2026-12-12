@@ -85,7 +85,7 @@ export const WorkflowsView = () => {
       : async () => {
           try { return await workflowApi.list(); } catch (err) {
             console.warn("[WorkflowsView] list via engine falhou, usando fallback direto:", err);
-            const { data, error } = await db.from("workflows").select("*, workflow_runs(id, status, started_at, completed_at, results)").order("created_at", { ascending: false });
+                const { data, error } = await db.from("workflows").select("*, workflow_runs(id, status, started_at, completed_at, results)").order("created_at", { ascending: false });
             if (error) throw error;
             return (data ?? []) as unknown as Workflow[];
           }

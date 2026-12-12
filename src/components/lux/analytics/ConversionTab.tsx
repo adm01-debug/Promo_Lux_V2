@@ -25,7 +25,7 @@ interface ConversionTabProps {
   conversionRate: string;
 }
 
-export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspects, conversionRate }: ConversionTabProps) => (
+export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspects, totalMeetings, conversionRate }: ConversionTabProps) => (
   <div className="space-y-6">
     {/* F4: coortes de entrada x negocios abertos */}
     <CohortCard />
@@ -59,7 +59,9 @@ export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspect
           Funil de Conversão
         </h3>
         <p className="text-xs text-muted-foreground mb-4">
-          De prospects a reuniões — taxa geral: <span className="font-mono font-bold text-primary">{conversionRate}%</span>
+          De prospects a reuniões — <span className="font-mono">{totalMeetings}</span> de{" "}
+          <span className="font-mono">{totalProspects}</span> · taxa geral:{" "}
+          <span className="font-mono font-bold text-primary">{conversionRate}%</span>
         </p>
         <div className="h-[280px]">
           {funnelData.some((s) => s.value > 0) ? (
