@@ -140,9 +140,11 @@ export function DealsView() {
             <RefreshCw className={cn("h-3.5 w-3.5", refreshScores.isPending && "animate-spin")} />
             Recalcular previsões
           </Button>
-          <Button variant="outline" onClick={() => setStagesOpen(true)}>
-            <SettingsIcon className="h-4 w-4 mr-1.5" /> Estágios
-          </Button>
+          <PermissionGate entity="deals" action="manage">
+            <Button variant="outline" onClick={() => setStagesOpen(true)}>
+              <SettingsIcon className="h-4 w-4 mr-1.5" /> Estágios
+            </Button>
+          </PermissionGate>
           <Button variant="outline" onClick={() => setLostOpen(true)}>
             <TrendingDown className="h-4 w-4 mr-1.5" /> Perdas
           </Button>
