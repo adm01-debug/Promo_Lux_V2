@@ -2974,6 +2974,7 @@
   ],
   "supabase/functions/ai-agent/index.ts": [
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/llm-config.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts"
   ],
   "supabase/functions/auth-rate-limit/index.ts": [
@@ -3018,7 +3019,8 @@
   ],
   "supabase/functions/conversation-intel/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/fetch-timeout.ts"
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/llm-config.ts"
   ],
   "supabase/functions/deliverability-check/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -3065,6 +3067,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/email-writer.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/llm-config.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts"
   ],
   "supabase/functions/error-report/index.ts": [
@@ -3094,6 +3097,7 @@
   ],
   "supabase/functions/health/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/llm-config.ts",
    "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/hubspot-sync/index.ts": [
@@ -3128,7 +3132,8 @@
   ],
   "supabase/functions/lead-score-ai/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/fetch-timeout.ts"
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/llm-config.ts"
   ],
   "supabase/functions/lusha-decision-makers/index.ts": [
    "supabase/functions/_shared/fetch-timeout.ts",
@@ -3326,6 +3331,7 @@
   "supabase/functions/web-scrape-extract/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/llm-config.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts"
   ],
   "supabase/functions/web-scrape-status/index.ts": [

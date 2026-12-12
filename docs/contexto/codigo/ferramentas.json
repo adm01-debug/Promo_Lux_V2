@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (943)",
+   "TypeScript (945)",
    "SQL (417)",
    "Markdown (109)",
    "JSON (40)",
@@ -882,10 +882,6 @@
     "arquivos": 12
    },
    {
-    "host": "ai.gateway.lovable.dev",
-    "arquivos": 6
-   },
-   {
     "host": "exemplo.com",
     "arquivos": 6
    },
@@ -963,6 +959,10 @@
    },
    {
     "host": "a.com",
+    "arquivos": 2
+   },
+   {
+    "host": "ai.gateway.lovable.dev",
     "arquivos": 2
    },
    {

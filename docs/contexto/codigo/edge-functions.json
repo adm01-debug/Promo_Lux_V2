@@ -71,6 +71,7 @@
   "supabase/functions/_shared/__tests__/leadcontact-client.test.ts",
   "supabase/functions/_shared/__tests__/linkedin-url.test.ts",
   "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
+  "supabase/functions/_shared/__tests__/llm-config.test.ts",
   "supabase/functions/_shared/__tests__/log-estruturado.test.ts",
   "supabase/functions/_shared/__tests__/lusha-client.test.ts",
   "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
@@ -137,6 +138,7 @@
   "supabase/functions/_shared/leadcontact-client.ts",
   "supabase/functions/_shared/linkedin-url.ts",
   "supabase/functions/_shared/lista-destinatarios.ts",
+  "supabase/functions/_shared/llm-config.ts",
   "supabase/functions/_shared/log-estruturado.ts",
   "supabase/functions/_shared/lusha-client.ts",
   "supabase/functions/_shared/lusha-credit-log.ts",
@@ -216,7 +218,7 @@
    "nome": "ai-agent",
    "entrada": "supabase/functions/ai-agent/index.ts",
    "arquivos": 1,
-   "linhas": 283,
+   "linhas": 285,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -231,7 +233,6 @@
     "get_sector_summary"
    ],
    "env": [
-    "LOVABLE_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -239,11 +240,11 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev",
     "promo-lux-v2.vercel.app"
    ],
    "usa_shared": [
     "fetch-timeout.ts",
+    "llm-config.ts",
     "org-function-rate-limit.ts"
    ],
    "chamada_pelo_front": [
@@ -589,7 +590,7 @@
    "nome": "conversation-intel",
    "entrada": "supabase/functions/conversation-intel/index.ts",
    "arquivos": 1,
-   "linhas": 158,
+   "linhas": 159,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -602,19 +603,17 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "ai.gateway.lovable.dev"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
-    "fetch-timeout.ts"
+    "fetch-timeout.ts",
+    "llm-config.ts"
    ],
    "chamada_pelo_front": [
     "src/components/lux/deals/DealDetailDrawer.tsx"
@@ -944,7 +943,7 @@
    "nome": "email-writer-bulk",
    "entrada": "supabase/functions/email-writer-bulk/index.ts",
    "arquivos": 1,
-   "linhas": 340,
+   "linhas": 341,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -959,20 +958,18 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "ai.gateway.lovable.dev"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
     "email-writer.ts",
     "fetch-timeout.ts",
+    "llm-config.ts",
     "org-function-rate-limit.ts"
    ],
    "chamada_pelo_front": [
@@ -1149,7 +1146,7 @@
    "nome": "health",
    "entrada": "supabase/functions/health/index.ts",
    "arquivos": 1,
-   "linhas": 161,
+   "linhas": 163,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1168,13 +1165,13 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev",
     "gmaps.atomicabr.com.br",
     "places.googleapis.com",
     "promo-lux-v2.vercel.app"
    ],
    "usa_shared": [
     "cron-auth.ts",
+    "llm-config.ts",
     "log-estruturado.ts"
    ],
    "chamada_pelo_front": [],
@@ -1408,7 +1405,7 @@
    "nome": "lead-score-ai",
    "entrada": "supabase/functions/lead-score-ai/index.ts",
    "arquivos": 1,
-   "linhas": 181,
+   "linhas": 182,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1422,19 +1419,17 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "ai.gateway.lovable.dev"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
-    "fetch-timeout.ts"
+    "fetch-timeout.ts",
+    "llm-config.ts"
    ],
    "chamada_pelo_front": [
     "src/components/lux/StakeholderFinderView.tsx"
@@ -2779,7 +2774,7 @@
    "nome": "web-scrape-extract",
    "entrada": "supabase/functions/web-scrape-extract/index.ts",
    "arquivos": 1,
-   "linhas": 137,
+   "linhas": 138,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2792,19 +2787,17 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "ai.gateway.lovable.dev"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
     "fetch-timeout.ts",
+    "llm-config.ts",
     "org-function-rate-limit.ts"
    ],
    "chamada_pelo_front": [],

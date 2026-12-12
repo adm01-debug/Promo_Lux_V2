@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 291,
+ "total": 292,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 267
+  "unit": 268
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 231
+   "arquivos": 232
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2259,6 +2259,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "supabase/functions/_shared/llm-config.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/log-estruturado.test.ts",
    "tipo": "unit",
    "linhas": 100,
@@ -2929,6 +2938,7 @@
   "supabase/functions/_shared/leadcontact-client.ts": 1,
   "supabase/functions/_shared/linkedin-url.ts": 2,
   "supabase/functions/_shared/lista-destinatarios.ts": 1,
+  "supabase/functions/_shared/llm-config.ts": 1,
   "supabase/functions/_shared/log-estruturado.ts": 1,
   "supabase/functions/_shared/lusha-client.ts": 1,
   "supabase/functions/_shared/lusha-credit-log.ts": 1,

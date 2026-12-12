@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6ab9d2f6f515b2bd1526514a8b72e19ec8f28f1b",
+  "sha": "564a1f3b341e5f129daff143de7010dd1af5a6f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 13:16 UTC",
-  "files_total": 1630,
-  "code_files": 1398,
-  "code_lines": 198960
+  "generated_at": "2026-12-12 13:39 UTC",
+  "files_total": 1632,
+  "code_files": 1400,
+  "code_lines": 199086
  },
  "version": "1.3.2",
- "facts_hash": "84100ddb3ba6a5ee",
+ "facts_hash": "a3c7d59342d3f72d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 593,
+   ".ts": 595,
    ".sql": 417,
    ".tsx": 350,
    ".mjs": 28,
@@ -38472,7 +38472,6 @@
      "workflows"
     ],
     "env": [
-     "LOVABLE_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -38481,7 +38480,8 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "AI API error: ${aiResponse.status}"
+     "AI API error: ${aiResponse.status}",
+     "AI_API_KEY/LOVABLE_API_KEY ausente"
     ],
     "side_effects": [
      "enqueue("
@@ -38725,7 +38725,6 @@
      "organization_members"
     ],
     "env": [
-     "LOVABLE_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -38962,7 +38961,6 @@
      "organization_members"
     ],
     "env": [
-     "LOVABLE_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -39108,7 +39106,6 @@
      "TRACKING_SIGNING_SECRET"
     ],
     "external": [
-     "https://ai.gateway.lovable.dev/health",
      "https://gmaps.atomicabr.com.br/api/v1/…",
      "https://places.googleapis.com/v1/…"
     ],
@@ -39289,7 +39286,6 @@
      "stakeholders"
     ],
     "env": [
-     "LOVABLE_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -40245,7 +40241,6 @@
      "web_scrape_results"
     ],
     "env": [
-     "LOVABLE_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -42788,8 +42783,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 237,
-   "lines": 41865,
+   "files": 239,
+   "lines": 41991,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -42898,6 +42893,7 @@
     "leadcontact-client.ts: LeadContactError, assertLeadContactOk, FoundEmail, findEmailAll, FoundPhone, findPhone",
     "linkedin-url.ts: publicIdFromLinkedInUrl",
     "lista-destinatarios.ts: ContatoElegivel, EmpresaElegivel, NovoDestinatario, ResultadoMontagem, emailValido, montarDestinatarios",
+    "llm-config.ts: LLM_ENDPOINT_PADRAO, LLM_MODELO_PADRAO, LerEnv, ConfigLlm, resolverConfigLlm, urlDeSonda",
     "log-estruturado.ts: LogLevel, traceIdDaRequisicao, logEstruturado, logInfo, logWarn, logErro",
     "lusha-client.ts: LushaError, makeLushaError, normalizeLushaCookie, LushaTokenInfo, inspectLushaToken, assertLushaSessionToken",
     "lusha-credit-log.ts: LushaCreditUsageRow, LUSHA_REVEAL_ENDPOINT, LUSHA_REVEAL_OPERATION, LUSHA_REVEAL_API_VERSION, LushaRevealUsageInput, toCreditCount",
@@ -42905,8 +42901,7 @@
     "notification-preferences.ts: NotificationPrefKey, NotificationPrefs, NOTIFICATION_PREFS_DEFAULT, notificacaoPermitida, filtrarPorPreferencia",
     "omkar-gmaps-config.ts: LuxScrapeConfig, OmkarReviewsSort, OmkarTaskInput, OmkarMapResult, normalizeLang, MapOptions",
     "oracle-logger.ts: OracleLoggerInit, LogLevel, LogEntry, OracleLogger",
-    "org-credit-budget.ts: OrgCreditBudgetDecision, parseOrgCreditBudgetDecision, OrgCreditBudgetClient, OrgCreditBudgetCheck, checkOrgCreditBudget, budgetRefusalMessage",
-    "org-function-rate-limit.ts: RpcCapableClient, FunctionRateLimitInput, FunctionRateLimitDecision, checkFunctionRateLimit, rateLimitResponseBody"
+    "org-credit-budget.ts: OrgCreditBudgetDecision, parseOrgCreditBudgetDecision, OrgCreditBudgetClient, OrgCreditBudgetCheck, checkOrgCreditBudget, budgetRefusalMessage"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -42961,6 +42956,7 @@
     "supabase/functions/_shared/leadcontact-client.ts",
     "supabase/functions/_shared/linkedin-url.ts",
     "supabase/functions/_shared/lista-destinatarios.ts",
+    "supabase/functions/_shared/llm-config.ts",
     "supabase/functions/_shared/log-estruturado.ts",
     "supabase/functions/_shared/lusha-client.ts",
     "supabase/functions/_shared/lusha-credit-log.ts",
@@ -43007,8 +43003,7 @@
     "supabase/functions/_shared/__tests__/cors.test.ts",
     "supabase/functions/_shared/__tests__/crm-empresa.test.ts",
     "supabase/functions/_shared/__tests__/crm-sync.test.ts",
-    "supabase/functions/_shared/__tests__/cron-auth.test.ts",
-    "supabase/functions/_shared/__tests__/descadastro.test.ts"
+    "supabase/functions/_shared/__tests__/cron-auth.test.ts"
    ]
   },
   {
@@ -45920,12 +45915,7 @@
    "LOVABLE_API_KEY": [
     "supabase/functions/_shared/apify-gateway.ts",
     "supabase/functions/_shared/apollo-client.ts",
-    "supabase/functions/ai-agent/index.ts",
-    "supabase/functions/conversation-intel/index.ts",
-    "supabase/functions/email-writer-bulk/index.ts",
-    "supabase/functions/gmaps-places-search/index.ts",
-    "supabase/functions/lead-score-ai/index.ts",
-    "supabase/functions/web-scrape-extract/index.ts"
+    "supabase/functions/gmaps-places-search/index.ts"
    ],
    "LUSHA_API_KEY": [
     "supabase/functions/lusha-decision-makers/index.ts",
@@ -46927,9 +46917,6 @@
   "external": {
    "http://192.0.2.1:9": [
     "scripts/maintenance/maintenance.unit.mjs"
-   ],
-   "https://ai.gateway.lovable.dev": [
-    "supabase/functions/health/index.ts"
    ],
    "https://api.apify.com": [
     "supabase/functions/instagram-connection-status/index.ts"
@@ -49620,6 +49607,10 @@
     "msg": "linkedin_url sem publicId utilizável"
    },
    {
+    "file": "supabase/functions/_shared/llm-config.ts",
+    "msg": "AI_BASE_URL invalida (precisa ser http/https): ${endpoint}"
+   },
+   {
     "file": "supabase/functions/_shared/lusha-departments.ts",
     "msg": "departamento inválido para a Lusha: ${bad.join("
    },
@@ -49642,6 +49633,10 @@
    {
     "file": "supabase/functions/ai-agent/index.ts",
     "msg": "AI API error: ${aiResponse.status}"
+   },
+   {
+    "file": "supabase/functions/ai-agent/index.ts",
+    "msg": "AI_API_KEY/LOVABLE_API_KEY ausente"
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
@@ -58547,6 +58542,11 @@
     "file": "supabase/functions/_shared/leadcontact-client.ts",
     "name": "EXT_ORIGIN",
     "value": "\"chrome-extension://imhlnhlbiencamnbpigopiibddajimep\""
+   },
+   {
+    "file": "supabase/functions/_shared/llm-config.ts",
+    "name": "LLM_MODELO_PADRAO",
+    "value": "\"google/gemini-2.5-flash\""
    },
    {
     "file": "supabase/functions/_shared/lusha-credit-log.ts",
@@ -73532,6 +73532,46 @@
    {
     "file": "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
     "name": "usa o email como nome quando o contato nao tem nome"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+    "name": "resolverConfigLlm"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+    "name": "sem ambiente usa o gateway e o modelo da Lovable"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+    "name": "permite modelo local (Ollama) por ambiente"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+    "name": "AI_API_KEY tem precedencia sobre LOVABLE_API_KEY"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+    "name": "cai para LOVABLE_API_KEY quando AI_API_KEY nao existe"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+    "name": "recusa endpoint que nao e http(s)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+    "name": "ignora valor em branco e volta ao padrao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+    "name": "urlDeSonda"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+    "name": "usa /health no gateway da Lovable"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+    "name": "sonda a raiz em provedor proprio"
    },
    {
     "file": "supabase/functions/_shared/__tests__/log-estruturado.test.ts",
@@ -123070,6 +123110,27 @@
     }
    ]
   },
+  "supabase/functions/_shared/llm-config.ts": {
+   "path": "supabase/functions/_shared/llm-config.ts",
+   "lines": 60,
+   "exports": [
+    "const LLM_ENDPOINT_PADRAO",
+    "const LLM_MODELO_PADRAO",
+    "type LerEnv",
+    "interface ConfigLlm",
+    "function resolverConfigLlm",
+    "function urlDeSonda"
+   ],
+   "errors": [
+    "AI_BASE_URL invalida (precisa ser http/https): ${endpoint}"
+   ],
+   "params": [
+    {
+     "name": "LLM_MODELO_PADRAO",
+     "value": "\"google/gemini-2.5-flash\""
+    }
+   ]
+  },
   "supabase/functions/_shared/log-estruturado.ts": {
    "path": "supabase/functions/_shared/log-estruturado.ts",
    "lines": 84,
@@ -124792,6 +124853,23 @@
     "usa o email como nome quando o contato nao tem nome"
    ]
   },
+  "supabase/functions/_shared/__tests__/llm-config.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/llm-config.test.ts",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "resolverConfigLlm",
+    "sem ambiente usa o gateway e o modelo da Lovable",
+    "permite modelo local (Ollama) por ambiente",
+    "AI_API_KEY tem precedencia sobre LOVABLE_API_KEY",
+    "cai para LOVABLE_API_KEY quando AI_API_KEY nao existe",
+    "recusa endpoint que nao e http(s)",
+    "ignora valor em branco e volta ao padrao",
+    "urlDeSonda",
+    "usa /health no gateway da Lovable",
+    "sonda a raiz em provedor proprio"
+   ]
+  },
   "supabase/functions/_shared/__tests__/log-estruturado.test.ts": {
    "path": "supabase/functions/_shared/__tests__/log-estruturado.test.ts",
    "lines": 100,
@@ -125790,7 +125868,7 @@
   },
   "supabase/functions/ai-agent/index.ts": {
    "path": "supabase/functions/ai-agent/index.ts",
-   "lines": 283,
+   "lines": 285,
    "tables": [
     {
      "table": "companies",
@@ -125852,13 +125930,13 @@
     "get_sector_summary"
    ],
    "env": [
-    "LOVABLE_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
-    "AI API error: ${aiResponse.status}"
+    "AI API error: ${aiResponse.status}",
+    "AI_API_KEY/LOVABLE_API_KEY ausente"
    ],
    "zod": [
     {
@@ -126665,7 +126743,7 @@
   },
   "supabase/functions/conversation-intel/index.ts": {
    "path": "supabase/functions/conversation-intel/index.ts",
-   "lines": 158,
+   "lines": 159,
    "tables": [
     {
      "table": "organization_members",
@@ -126704,7 +126782,6 @@
     ]
    },
    "env": [
-    "LOVABLE_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -127234,7 +127311,7 @@
   },
   "supabase/functions/email-writer-bulk/index.ts": {
    "path": "supabase/functions/email-writer-bulk/index.ts",
-   "lines": 340,
+   "lines": 341,
    "tables": [
     {
      "table": "email_templates",
@@ -127307,7 +127384,6 @@
     ]
    },
    "env": [
-    "LOVABLE_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -127916,7 +127992,7 @@
   },
   "supabase/functions/health/index.ts": {
    "path": "supabase/functions/health/index.ts",
-   "lines": 161,
+   "lines": 163,
    "tables": [
     {
      "table": "organizations",
@@ -127933,7 +128009,6 @@
     ]
    },
    "external_urls": [
-    "https://ai.gateway.lovable.dev/health",
     "https://gmaps.atomicabr.com.br/api/v1/…",
     "https://places.googleapis.com/v1/…"
    ],
@@ -128388,7 +128463,7 @@
   },
   "supabase/functions/lead-score-ai/index.ts": {
    "path": "supabase/functions/lead-score-ai/index.ts",
-   "lines": 181,
+   "lines": 182,
    "tables": [
     {
      "table": "organization_members",
@@ -128439,7 +128514,6 @@
     ]
    },
    "env": [
-    "LOVABLE_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -132174,7 +132248,7 @@
   },
   "supabase/functions/web-scrape-extract/index.ts": {
    "path": "supabase/functions/web-scrape-extract/index.ts",
-   "lines": 137,
+   "lines": 138,
    "tables": [
     {
      "table": "feature_flags",
@@ -132210,7 +132284,6 @@
     ]
    },
    "env": [
-    "LOVABLE_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -135553,10 +135626,26 @@
   }
  },
  "git": {
-  "sha": "6ab9d2f6f515b2bd1526514a8b72e19ec8f28f1b",
+  "sha": "564a1f3b341e5f129daff143de7010dd1af5a6f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "564a1f3",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(ia): provedor de LLM passa a ser configuracao de ambiente (#536)",
+    "files": [
+     "supabase/functions/_shared/__tests__/llm-config.test.ts",
+     "supabase/functions/_shared/llm-config.ts",
+     "supabase/functions/ai-agent/index.ts",
+     "supabase/functions/conversation-intel/index.ts",
+     "supabase/functions/email-writer-bulk/index.ts",
+     "supabase/functions/health/index.ts",
+     "supabase/functions/lead-score-ai/index.ts",
+     "supabase/functions/web-scrape-extract/index.ts"
+    ]
+   },
    {
     "sha": "6ab9d2f",
     "date": "2026-12-12",
@@ -135921,25 +136010,12 @@
      "supabase/functions/_shared/tracking-links.ts",
      "supabase/functions/campaign-dispatch/index.ts"
     ]
-   },
-   {
-    "sha": "a9a84fd",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): mostrar e ocultar widgets com layout por usuario (#507)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "src/components/lux/DashboardView.tsx",
-     "src/hooks/useDashboardLayout.ts",
-     "src/lib/__tests__/dashboard-layout.test.ts",
-     "src/lib/dashboard-layout.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    12
+    11
    ],
    [
     "src/components/lux/CampaignsView.tsx",
@@ -135962,6 +136038,10 @@
     3
    ],
    [
+    "supabase/functions/email-writer-bulk/index.ts",
+    2
+   ],
+   [
     "vitest.config.ts",
     2
    ],
@@ -135974,6 +136054,34 @@
     2
    ],
    [
+    "supabase/functions/_shared/__tests__/llm-config.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/llm-config.ts",
+    1
+   ],
+   [
+    "supabase/functions/ai-agent/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/conversation-intel/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/health/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/lead-score-ai/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/web-scrape-extract/index.ts",
+    1
+   ],
+   [
     "supabase/functions/_shared/__tests__/places-fallback.test.ts",
     1
    ],
@@ -135983,38 +136091,6 @@
    ],
    [
     "supabase/functions/_shared/places-fallback.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/places-usage.ts",
-    1
-   ],
-   [
-    "supabase/functions/gmaps-proxy/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/scrape-queue-worker/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/workflow-engine/execucao.ts",
-    1
-   ],
-   [
-    "docs/auditoria-planejado/03-qa-plano-001-147.md",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/analytics/ScheduledReportsTab.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useScheduledReports.test.ts",
     1
    ]
   ]

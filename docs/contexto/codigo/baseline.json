@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6ab9d2f6f515b2bd1526514a8b72e19ec8f28f1b",
+  "commit": "564a1f3b341e5f129daff143de7010dd1af5a6f4",
   "branch": "main",
-  "data_commit": "2026-12-12T10:06:45-03:00",
+  "data_commit": "2026-12-12T10:26:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "564a1f3",
+    "data": "2026-12-12",
+    "assunto": "feat(ia): provedor de LLM passa a ser configuracao de ambiente (#536)"
+   },
    {
     "sha": "6ab9d2f",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "57d2a4a",
     "data": "2026-12-11",
     "assunto": "feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)"
-   },
-   {
-    "sha": "237b090",
-    "data": "2026-12-11",
-    "assunto": "fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)"
    }
   ],
   "arquivos_mudados_7d": 459,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 172
+    "mudancas": 174
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1607,
-  "arquivos_codigo": 977,
-  "linhas_codigo": 163195,
+  "arquivos_total": 1609,
+  "arquivos_codigo": 979,
+  "linhas_codigo": 163321,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 404,
   "cron_jobs": 55,
-  "testes": 291,
+  "testes": 292,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -599,8 +599,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 237,
-   "linhas": 41865
+   "arquivos": 239,
+   "linhas": 41991
   },
   "tailwind.config.ts": {
    "arquivos": 1,
