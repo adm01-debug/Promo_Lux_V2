@@ -77,7 +77,6 @@ export function useNavigationHistory() {
   const [historyIndex, setHistoryIndex] = useState(0);
   const [direction, setDirection] = useState<NavigationDirection>("forward");
   const isPopState = useRef(false);
-  const prevViewRef = useRef<View>(initialView);
 
   // Sync URL → state on popstate (browser back/forward)
   useEffect(() => {

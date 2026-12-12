@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef, Suspense } from "react";
+import { useCallback, useEffect, useRef, Suspense } from "react";
 import { useNavigationHistory, View } from "@/hooks/useNavigationHistory";
 import { useBottomNavSwipe } from "@/hooks/useBottomNavSwipe";
 import { useRecentViews } from "@/hooks/useRecentViews";
@@ -66,11 +66,10 @@ const Index = () => {
   const { isDemoMode, exitDemo } = useDemo();
   const { isResolvingOrg } = useActiveOrganization();
   const routerNavigate = useNavigate();
-  const { confirmNavigation, showConfirmDialog, handleConfirm, handleCancel } = useUnsavedChanges();
+  const { confirmNavigation } = useUnsavedChanges();
   useRealtimeCompanies();
   useRealtimeScrapeJobs();
 
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const prevView = useRef(activeView);
 
   // Keyboard shortcuts (Ctrl+B, Alt+1-9)
@@ -97,13 +96,10 @@ const Index = () => {
   // Track view transitions for progress bar + scroll to top + dynamic title
   useEffect(() => {
     if (activeView !== prevView.current) {
-      setIsTransitioning(true);
       prevView.current = activeView;
       const main = document.getElementById("main-content");
       if (main) main.scrollTo({ top: 0, behavior: "instant" });
       window.scrollTo({ top: 0, behavior: "instant" });
-      const timer = setTimeout(() => setIsTransitioning(false), 350);
-      return () => clearTimeout(timer);
     }
   }, [activeView]);
 
@@ -128,7 +124,6 @@ const Index = () => {
 
       <ConnectionStatus />
       {/* AutoTopProgressBar está no App.tsx para escopo global, o local trata apenas navegação suave se necessário */}
-      {/* <TopProgressBar isAnimating={isTransitioning} /> */}
       <CommandPalette onNavigate={handleNav} recentViews={recentViews} />
       <KeyboardShortcutsDialog />
       <OnboardingTour />
