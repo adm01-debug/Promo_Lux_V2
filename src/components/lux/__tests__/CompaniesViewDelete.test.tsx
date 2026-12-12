@@ -38,18 +38,23 @@ vi.mock("@/hooks/usePersistedFilters", () => ({
 // resolve com o resultado definido em `state`.
 function chainable(): unknown {
   const target = () => undefined;
+  // Uma cadeia que ja escreveu continua sendo escrita mesmo pedindo o retorno
+  // com `.select(...)` depois do `delete`/`update`.
+  let wrote = false;
   const proxy: unknown = new Proxy(target, {
     get(_t, prop) {
       if (prop === "then") {
         return (resolve: (v: unknown) => void) =>
           Promise.resolve(
-            state.mode === "select"
+            !wrote && state.mode === "select"
               ? { data: state.rows, error: null, count: state.rows.length }
-              : { data: null, error: state.writeError },
+              // Escrita bem-sucedida devolve a linha afetada (item 137): sem ela
+              // o guard da tela trataria o sucesso como bloqueio.
+              : { data: state.writeError ? null : [{ id: "c1" }], error: state.writeError },
           ).then(resolve);
       }
-      if (prop === "select") state.mode = "select";
-      if (prop === "delete" || prop === "update") state.mode = "write";
+      if (prop === "select" && !wrote) state.mode = "select";
+      if (prop === "delete" || prop === "update") { wrote = true; state.mode = "write"; }
       if (prop === "eq" || prop === "in" || prop === "is" || prop === "order" || prop === "range") {
         return () => proxy;
       }
