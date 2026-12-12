@@ -265,7 +265,7 @@ Base auditada: `main` = `origin/main` = `e6143c2` (2026-11-28, "marca a etapa 01
 | 146 | PARCIAL | só `instagram-worker-health/index.ts:35` resta |
 | 147 | NÃO VERIFICÁVEL | exige `cron.job` |
 
-"Achados novos" do progresso continuam abertos: `/monitoring` sem portão de admin (`App.tsx:222-226`); `create_default_deal_stages` sem org (migration); `useOnboardingState.markCompleted` sem `error`; `types.ts` sem `deleted_at` em 4 tabelas — não conferi a correção de cada um além do primeiro.
+"Achados novos" do progresso continuam abertos: `/monitoring` sem portão de admin (`App.tsx:222-226`); ~~`create_default_deal_stages` sem org (migration)~~ **FECHADO**: a função passou a ser da organização (guarda por `organization_id` + `pg_advisory_xact_lock`) no `20261212100000_etapas_do_funil_sem_duplicata.sql`, que também consolidou as 12 etapas duplicadas medidas em produção e criou o índice único `deal_stages_org_nome_uk`; `useOnboardingState.markCompleted` sem `error`; `types.ts` sem `deleted_at` em 4 tabelas — não conferi a correção de cada um além do primeiro.
 
 ---
 

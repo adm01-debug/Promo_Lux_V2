@@ -6,6 +6,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
 import { proximoVencimento, type TaskRecurrence } from "@/lib/task-recurrence";
+import { mensagemDeErroDeEtapa } from "@/lib/deal-stage-erros";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export interface DealStage {
@@ -50,7 +51,8 @@ export function useDealStages() {
       const { data, error } = await db
         .from("deal_stages")
         .select("*")
-        .order("position", { ascending: true });
+        .order("position", { ascending: true })
+        .order("name", { ascending: true });
       if (error) throw error;
       return (data ?? []) as DealStage[];
     },
@@ -82,12 +84,19 @@ export function useDealStages() {
 
   const createStage = useMutation({
     mutationFn: async (input: Partial<DealStage> & { name: string }) => {
+      // Etapa nova entra no fim do funil: maior posição + 1. Usar o tamanho da
+      // lista repetiria a posição de quem já existe quando houver lacuna
+      // (etapa removida no meio), empatando a ordem do kanban.
+      const proximaPosicao = (query.data ?? []).reduce(
+        (maior, etapa) => Math.max(maior, etapa.position),
+        -1,
+      ) + 1;
       const { data, error } = await db
         .from("deal_stages")
         .insert({
           name: input.name,
           color: input.color ?? "#D4A520",
-          position: input.position ?? (query.data?.length ?? 0),
+          position: input.position ?? proximaPosicao,
           probability: input.probability ?? 0,
           type: input.type ?? "open",
         })
@@ -100,7 +109,7 @@ export function useDealStages() {
       qc.invalidateQueries({ queryKey: ["deal_stages"] });
       toast.success("Estágio criado");
     },
-    onError: (e: Error) => toast.error("Erro ao criar estágio", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao criar estágio", { description: mensagemDeErroDeEtapa(e) }),
   });
 
   const updateStage = useMutation({
@@ -110,7 +119,7 @@ export function useDealStages() {
       exigirLinhaGravada(data, "Você não tem permissão para alterar este estágio.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["deal_stages"] }),
-    onError: (e: Error) => toast.error("Erro ao atualizar estágio", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao atualizar estágio", { description: mensagemDeErroDeEtapa(e) }),
   });
 
   const deleteStage = useMutation({
@@ -123,7 +132,7 @@ export function useDealStages() {
       qc.invalidateQueries({ queryKey: ["deal_stages"] });
       toast.success("Estágio removido");
     },
-    onError: (e: Error) => toast.error("Não foi possível remover", { description: e.message }),
+    onError: (e: Error) => toast.error("Não foi possível remover", { description: mensagemDeErroDeEtapa(e) }),
   });
 
   return { ...query, createStage, updateStage, deleteStage };
