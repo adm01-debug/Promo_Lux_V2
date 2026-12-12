@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cd594bd2ec81819763c05e1bf9aa606945c20929",
+  "commit": "7d0293e479bd775bac33925fa3baf2d5318dcc2a",
   "branch": "main",
-  "data_commit": "2026-12-12T08:22:57-03:00",
+  "data_commit": "2026-12-12T08:43:06-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7d0293e",
+    "data": "2026-12-12",
+    "assunto": "fix(espelho): sync do Singu pede spa_data em vez da coluna raw_data inexistente (#572)"
+   },
    {
     "sha": "cd594bd",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "8cde0a0",
     "data": "2026-12-11",
     "assunto": "feat(onboarding): checklist de primeiros passos medido por dados reais (#513)"
-   },
-   {
-    "sha": "a6c5da6",
-    "data": "2026-12-11",
-    "assunto": "feat(analytics): cohort analysis na aba de conversao (#511)"
    }
   ],
-  "arquivos_mudados_7d": 449,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -234,10 +234,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Monitoring.tsx",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 13
    },
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 12
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1602,
   "arquivos_codigo": 972,
-  "linhas_codigo": 162734,
+  "linhas_codigo": 162748,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 233,
-   "linhas": 41516
+   "linhas": 41530
   },
   "tailwind.config.ts": {
    "arquivos": 1,

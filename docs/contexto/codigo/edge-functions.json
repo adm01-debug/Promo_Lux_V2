@@ -2452,7 +2452,7 @@
    "nome": "sync-espelho",
    "entrada": "supabase/functions/sync-espelho/index.ts",
    "arquivos": 1,
-   "linhas": 489,
+   "linhas": 494,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

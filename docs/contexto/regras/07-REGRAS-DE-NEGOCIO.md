@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cd594bd2ec` · branch `main` · 2026-12-12 11:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7d0293e479` · branch `main` · 2026-12-12 12:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2801,7 +2801,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2406 testes em 270 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2407 testes em 270 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2924,6 +2924,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/scrape-results-save.test.ts` | 8 | saveScrapeResults: grava empresas e resultados com org e job do chamador · saveScrapeResults: linha recusada nao vira resultado nem some do log · saveScrapeResults: sem job grava a empresa e nao tenta scrape_results · saveScrapeResults: lote vazio devolve zero sem tocar no banco … |
 | `supabase/functions/_shared/__tests__/workflow-phases.test.ts` | 8 | declaredPhases · devolve vazio para steps ausente, nulo ou nao-array · ignora entradas sem phase ou com phase nao-string · coleta as fases declaradas … |
 | `supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts` | 8 | send-scheduled-reports: numeros isolados por organizacao · toda consulta de metrica filtra por organization_id · agendamento sem organizacao nao envia · a conta remetente continua presa a organizacao do agendamento … |
+| `supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts` | 8 | sync do espelho · recusa rodar sem a credencial da origem · so avanca last_synced_at quando o sync termina inteiro · nao apaga linha do espelho … |
 | `e2e/protected-navigation.spec.ts` | 7 | Navegação protegida — redirecionamento · rota protegida ${route} redireciona para /login sem sessão · rota inexistente renderiza página 404 · Navegação protegida — modo demo … |
 | `src/components/lux/__tests__/AutomationsList.test.tsx` | 7 | AutomationsList · le os workflows escopados pela organizacao ativa e sem itens na lixeira · navega para a tela de automacoes pelo botao Nova · mostra botao de criar workflow no estado vazio e navega … |
 | `src/components/lux/__tests__/CompaniesView.test.tsx` | 7 | CompaniesView — P0 Mobile Actions & P1 Score Tooltip · renders the view title · renders Score column header with HelpCircle tooltip · renders export CSV button … |
@@ -2953,7 +2954,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts` | 7 | reviews da raspagem do Google Maps · normaliza o formato aninhado do provedor · aceita a grafia user_reviews, autor em texto e epoch em segundos · descarta avaliacao sem nota e sem texto … |
 | `supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts` | 7 | corpo do lusha-reveal · valida por esquema em vez de ler campo a campo · corpo que nao e JSON vira 400 e nao 500 · recusa antes de chamar a Lusha (nao gasta credito com corpo invalido) … |
 | `supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts` | 7 | public-api: erro de banco nao vaza para o cliente · nenhuma resposta devolve error.message no corpo · usa o helper que troca o detalhe por texto seguro · o corpo do cliente vem do formato unico de erro … |
-| `supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts` | 7 | sync do espelho · recusa rodar sem a credencial da origem · so avanca last_synced_at quando o sync termina inteiro · nao apaga linha do espelho … |
 | `supabase/functions/webhook-dispatcher/payload-do-destino.test.ts` | 7 | reconhece o destino pelo host da URL · Slack recebe text obrigatorio e nao o JSON cru · Teams manda MessageCard com facts · Discord manda content … |
 | `supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts` | 7 | historico de nota ipc · o recalculo manual grava com origem recalculo · o motor grava com origem workflow · os dois guardam a nota anterior e a nova, nao so a nova … |
 | `e2e/mobile-screens.spec.ts` | 6 | Celular — telas principais · painel inicial mostra o bloco de visao geral no celular · lista de empresas cabe na largura do celular sem rolagem horizontal · lista de empresas troca os botoes por menu de acoes no celular … |

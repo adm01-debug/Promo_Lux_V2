@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cd594bd2ec81819763c05e1bf9aa606945c20929",
+  "sha": "7d0293e479bd775bac33925fa3baf2d5318dcc2a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 11:46 UTC",
+  "generated_at": "2026-12-12 12:23 UTC",
   "files_total": 1625,
   "code_files": 1393,
-  "code_lines": 198499
+  "code_lines": 198513
  },
  "version": "1.3.2",
- "facts_hash": "a8b121c583e9dcde",
+ "facts_hash": "2d4b2636068f8d04",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42789,7 +42789,7 @@
   {
    "module": "supabase/functions",
    "files": 233,
-   "lines": 41516,
+   "lines": 41530,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -75632,6 +75632,10 @@
    {
     "file": "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts",
     "name": "a tabela de espelho é somente-leitura para quem está logado"
+   },
+   {
+    "file": "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts",
+    "name": "só pede à origem coluna que a origem tem"
    },
    {
     "file": "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts",
@@ -131470,7 +131474,7 @@
   },
   "supabase/functions/sync-espelho/index.ts": {
    "path": "supabase/functions/sync-espelho/index.ts",
-   "lines": 489,
+   "lines": 494,
    "tables": [
     {
      "table": "mirror_suppliers",
@@ -131558,7 +131562,7 @@
   },
   "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts": {
    "path": "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts",
-   "lines": 70,
+   "lines": 79,
    "is_test": true,
    "rule_comments": [
     "somente-leitura. As tres coisas que nao podem regredir sem alguem notar:"
@@ -131570,6 +131574,7 @@
     "nao apaga linha do espelho",
     "só usa upsert com a chave (origem, id na origem)",
     "a tabela de espelho é somente-leitura para quem está logado",
+    "só pede à origem coluna que a origem tem",
     "exclusão na origem vira marca, não DELETE"
    ]
   },
@@ -135307,10 +135312,20 @@
   }
  },
  "git": {
-  "sha": "cd594bd2ec81819763c05e1bf9aa606945c20929",
+  "sha": "7d0293e479bd775bac33925fa3baf2d5318dcc2a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "7d0293e",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(espelho): sync do Singu pede spa_data em vez da coluna raw_data inexistente (#572)",
+    "files": [
+     "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts",
+     "supabase/functions/sync-espelho/index.ts"
+    ]
+   },
    {
     "sha": "cd594bd",
     "date": "2026-12-12",
@@ -135674,24 +135689,12 @@
      "src/components/automation/__tests__/workflow-templates.test.ts",
      "src/components/automation/workflow-templates.ts"
     ]
-   },
-   {
-    "sha": "a7c59b4",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(negocios): fila de proximas melhores acoes dentro do pipeline (#514)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "src/components/lux/DealsView.tsx",
-     "src/components/lux/deals/AcoesDoDiaPanel.tsx",
-     "src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    15
+    14
    ],
    [
     "src/components/lux/CampaignsView.tsx",
@@ -135724,6 +135727,14 @@
    [
     "src/components/lux/campaigns/CampaignFormFields.tsx",
     2
+   ],
+   [
+    "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/sync-espelho/index.ts",
+    1
    ],
    [
     "src/App.tsx",
@@ -135759,14 +135770,6 @@
    ],
    [
     "vitest.config.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/rlsTableRegistry.ts",
-    1
-   ],
-   [
-    "supabase/functions/rls-tests/index.ts",
     1
    ]
   ]

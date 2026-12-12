@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(espelho): sync do Singu pede spa_data em vez da coluna raw_data inexistente (#572)",
    "fix(cache): lista de campanhas e saude da DLQ por organizacao; barra mobile nao finge zero (#573)",
    "fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)",
    "feat(campanhas): tela de e-mails enviados por campanha (#547)",
-   "fix(test): roda o teste de tipos DecisionMakersGrid.test-d.ts na suite (#542)",
-   "fix(rls): registry do harness passa a cobrir as 6 tabelas que so existiam no frontend (#537)"
+   "fix(test): roda o teste de tipos DecisionMakersGrid.test-d.ts na suite (#542)"
   ]
  },
  "pr_template": null,

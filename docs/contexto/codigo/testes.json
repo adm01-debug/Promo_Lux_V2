@@ -2644,9 +2644,9 @@
   {
    "arquivo": "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 79,
    "testa": [],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
