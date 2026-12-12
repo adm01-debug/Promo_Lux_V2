@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c9028e640` · branch `main` · 2026-12-12 00:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `90c93cbd4b` · branch `main` · 2026-12-12 01:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1131,7 +1131,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `resolved` | compara, escreve | `src/components/lux/monitoring/IncidentsPanel.tsx`<br>`src/hooks/useStatusPage.ts`<br>`src/pages/StatusPage.tsx` |
 | `status` | `retry` | escreve | `supabase/functions/instagram-worker/index.ts` |
 | `status` | `retrying` | compara, escreve | `src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/hooks/useWebhooks.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
-| `status` | `running` | compara, escreve | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>… +8 |
+| `status` | `running` | compara, escreve | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>… +9 |
 | `status` | `sending` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `sent` | compara, escreve | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/hooks/useScheduledReports.ts`<br>`supabase/functions/send-scheduled-reports/index.ts` |
 | `status` | `sent_to_bitrix` | compara, escreve | `src/hooks/useOracleV2.ts`<br>`supabase/functions/oracle-push-bitrix/index.ts` |

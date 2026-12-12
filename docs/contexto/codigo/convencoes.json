@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(rls): registry do harness passa a cobrir as 6 tabelas que so existiam no frontend (#537)",
+   "docs(auditoria): medicao real de producao substitui 'NAO VERIFICADO' (#529)",
    "fix(lgpd): politica de privacidade deixa de publicar canal no dominio morto lux-ai.com.br (#538)",
    "fix(ui): atalhos de ajuda deixam de apontar para o dominio morto lux-ai.com.br (#532)",
-   "fix(types): elimina os 19 any explicitos restantes em scripts e edge functions (#527)",
-   "fix(react-hooks): sana os 6 warnings de exhaustive-deps e trava regressao (#526)",
-   "chore: remove toggle-variants.ts orfao (sem componente Toggle associado) (#525)"
+   "fix(types): elimina os 19 any explicitos restantes em scripts e edge functions (#527)"
   ]
  },
  "pr_template": null,

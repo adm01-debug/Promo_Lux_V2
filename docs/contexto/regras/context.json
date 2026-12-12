@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9c9028e64078b9215050d841b54d2fa98984e567",
+  "sha": "90c93cbd4b07861d72365126307b9e879e8ec092",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 00:44 UTC",
+  "generated_at": "2026-12-12 01:45 UTC",
   "files_total": 1621,
   "code_files": 1389,
-  "code_lines": 197986
+  "code_lines": 198011
  },
  "version": "1.3.2",
- "facts_hash": "eab3ba5011e7c331",
+ "facts_hash": "9047952a289b4c6d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42779,7 +42779,7 @@
   {
    "module": "supabase/functions",
    "files": 233,
-   "lines": 41491,
+   "lines": 41516,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -62293,6 +62293,12 @@
     "file": "supabase/functions/_shared/rlsTableRegistry.ts",
     "field": "status",
     "value": "queued",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/rlsTableRegistry.ts",
+    "field": "status",
+    "value": "running",
     "kind": "escreve"
    },
    {
@@ -87571,6 +87577,7 @@
       "compara:src/pages/Monitoring.tsx",
       "escreve:src/components/lux/analytics/useAnalyticsData.ts",
       "escreve:src/lib/demoData.ts",
+      "escreve:supabase/functions/_shared/rlsTableRegistry.ts",
       "escreve:supabase/functions/gmaps-proxy/index.ts",
       "escreve:supabase/functions/lusha-search/index.ts",
       "escreve:supabase/functions/oracle-search-decisors/index.ts",
@@ -123146,7 +123153,7 @@
   },
   "supabase/functions/_shared/rlsTableRegistry.ts": {
    "path": "supabase/functions/_shared/rlsTableRegistry.ts",
-   "lines": 163,
+   "lines": 184,
    "exports": [
     "type AppEnv",
     "interface RlsTableSpec",
@@ -123174,6 +123181,11 @@
     {
      "field": "status",
      "value": "queued",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "running",
      "kind": "escreve"
     }
    ],
@@ -130500,7 +130512,7 @@
   },
   "supabase/functions/rls-tests/index.ts": {
    "path": "supabase/functions/rls-tests/index.ts",
-   "lines": 478,
+   "lines": 482,
    "tables": [
     {
      "table": "audit_logs",
@@ -135162,10 +135174,32 @@
   }
  },
  "git": {
-  "sha": "9c9028e64078b9215050d841b54d2fa98984e567",
+  "sha": "90c93cbd4b07861d72365126307b9e879e8ec092",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "90c93cb",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(rls): registry do harness passa a cobrir as 6 tabelas que so existiam no frontend (#537)",
+    "files": [
+     "supabase/functions/_shared/rlsTableRegistry.ts",
+     "supabase/functions/rls-tests/index.ts"
+    ]
+   },
+   {
+    "sha": "1757692",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): medicao real de producao substitui 'NAO VERIFICADO' (#529)",
+    "files": [
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "docs/auditoria-planejado/05-integracoes-lgpd.md",
+     "docs/auditoria-planejado/06-backend-banco.md"
+    ]
+   },
    {
     "sha": "9c9028e",
     "date": "2026-12-11",
@@ -135520,35 +135554,16 @@
      "src/lib/__tests__/companyTimeline.test.ts",
      "src/lib/companyTimeline.ts"
     ]
-   },
-   {
-    "sha": "bb85f2a",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs: migrations aplicadas em producao e C9 fechado (#500)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "5c464df",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(automacao): passo de e-mail usa template da biblioteca (#499)",
-    "files": [
-     "src/components/automation/WorkflowEditor.tsx",
-     "src/components/automation/__tests__/WorkflowEditor.template.test.tsx",
-     "src/components/automation/email-step-template.ts",
-     "src/components/lux/campaigns/EmailTemplatePicker.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
     18
+   ],
+   [
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    4
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -135560,10 +135575,6 @@
    ],
    [
     "src/components/lux/CampaignsView.tsx",
-    3
-   ],
-   [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     3
    ],
    [
@@ -135595,8 +135606,20 @@
     2
    ],
    [
-    "src/components/automation/WorkflowEditor.tsx",
-    2
+    "supabase/functions/_shared/rlsTableRegistry.ts",
+    1
+   ],
+   [
+    "supabase/functions/rls-tests/index.ts",
+    1
+   ],
+   [
+    "docs/auditoria-planejado/05-integracoes-lgpd.md",
+    1
+   ],
+   [
+    "docs/auditoria-planejado/06-backend-banco.md",
+    1
    ],
    [
     "docs/LGPD.md",
@@ -135612,18 +135635,6 @@
    ],
    [
     "src/components/lux/ErrorBoundary.tsx",
-    1
-   ],
-   [
-    "src/components/lux/command-palette/commandPaletteData.ts",
-    1
-   ],
-   [
-    "src/lib/helpLinks.test.ts",
-    1
-   ],
-   [
-    "src/lib/helpLinks.ts",
     1
    ]
   ]

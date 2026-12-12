@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9c9028e64078b9215050d841b54d2fa98984e567",
+  "commit": "90c93cbd4b07861d72365126307b9e879e8ec092",
   "branch": "main",
-  "data_commit": "2026-12-11T21:19:29-03:00",
+  "data_commit": "2026-12-11T21:57:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "90c93cb",
+    "data": "2026-12-11",
+    "assunto": "fix(rls): registry do harness passa a cobrir as 6 tabelas que so existiam no frontend (#537)"
+   },
+   {
+    "sha": "1757692",
+    "data": "2026-12-11",
+    "assunto": "docs(auditoria): medicao real de producao substitui 'NAO VERIFICADO' (#529)"
+   },
    {
     "sha": "9c9028e",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "5e2d1c8",
     "data": "2026-12-11",
     "assunto": "feat(automacao): modelos prontos de workflow e aviso de passos nao executados (#506)"
-   },
-   {
-    "sha": "a7c59b4",
-    "data": "2026-12-11",
-    "assunto": "feat(negocios): fila de proximas melhores acoes dentro do pipeline (#514)"
-   },
-   {
-    "sha": "83f3503",
-    "data": "2026-12-11",
-    "assunto": "feat(seguranca): politica de divulgacao de vulnerabilidades e security.txt (#512)"
    }
   ],
-  "arquivos_mudados_7d": 453,
+  "arquivos_mudados_7d": 452,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 167
+    "mudancas": 168
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1598,
   "arquivos_codigo": 968,
-  "linhas_codigo": 162221,
+  "linhas_codigo": 162246,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 233,
-   "linhas": 41491
+   "linhas": 41516
   },
   "tailwind.config.ts": {
    "arquivos": 1,

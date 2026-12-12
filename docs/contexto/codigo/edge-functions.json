@@ -2163,7 +2163,7 @@
    "nome": "rls-tests",
    "entrada": "supabase/functions/rls-tests/index.ts",
    "arquivos": 2,
-   "linhas": 705,
+   "linhas": 709,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

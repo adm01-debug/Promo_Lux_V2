@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9c9028e64078b9215050d841b54d2fa98984e567` (2026-12-11T21:19:29-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `90c93cbd4b07861d72365126307b9e879e8ec092` (2026-12-11T21:57:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1598 |
 | arquivos_codigo | 968 |
-| linhas_codigo | 162221 |
+| linhas_codigo | 162246 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -284,15 +284,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 9967 nós · 21813 arestas · 913 comunidades · grafo do commit `9c9028e6`
-- comunidades maiores: Monitoring.tsx (186), cn (133), react (132), LushaIntelligenceView.tsx (118), use-toast.ts (118), vitest (109), useAuth (104), ref_node_fs (104), WorkflowsView.tsx (100), useActiveOrganization (96), @tanstack/react-query (95), gerar.mjs (91)
+- 9969 nós · 21818 arestas · 921 comunidades · grafo do commit `90c93cbd`
+- comunidades maiores: button.tsx (215), lucide-react (191), react (167), CompanyDetailModal.tsx (117), cn (115), LushaIntelligenceView.tsx (107), ref_node_fs (99), vitest (88), gerar.mjs (79), generate.py (75), Itens IMPLEMENTADO (prova de cobertura) (72), withOrg.ts (72)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (81)
 - package.json (23)
-- docs/auditoria-planejado/02-gaps-enterprise.md (21)
+- docs/auditoria-planejado/02-gaps-enterprise.md (22)
 - src/integrations/supabase/types.ts (20)
 - package-lock.json (18)
 - scripts/automation.config.json (16)
@@ -414,6 +414,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-11 `90c93cb` fix(rls): registry do harness passa a cobrir as 6 tabelas que so existiam no frontend (#537)
+- 2026-12-11 `1757692` docs(auditoria): medicao real de producao substitui 'NAO VERIFICADO' (#529)
 - 2026-12-11 `9c9028e` fix(lgpd): politica de privacidade deixa de publicar canal no dominio morto lux-ai.com.br (#538)
 - 2026-12-11 `1bff15a` fix(ui): atalhos de ajuda deixam de apontar para o dominio morto lux-ai.com.br (#532)
 - 2026-12-11 `4133381` fix(types): elimina os 19 any explicitos restantes em scripts e edge functions (#527)
@@ -427,8 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `f3542f8` feat(tarefas): responsavel, recorrencia, snooze e lembrete no servidor (#501)
 - 2026-12-11 `06f9bf8` feat(campanhas): e-mail personalizado por destinatario em lote (gap I4) (#517)
 - 2026-12-11 `1644c31` feat(organizacoes): transferir propriedade e reatribuir registros de membro (#510)
-- 2026-12-11 `91579be` feat(enriquecimento): refresh automatico de CNPJ vencido (#509)
-- 2026-12-11 `57d2a4a` feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
