@@ -7,7 +7,9 @@
  * mas NÃO está em nenhuma das duas listas, o painel de verificação a
  * destaca como "faltando no registry".
  *
- * ⚠️  Mantenha em sincronia com o arquivo do edge function.
+ * ⚠️  Mantenha em sincronia com o arquivo do edge function — a sincronia é
+ * verificada por `src/lib/__tests__/rlsRegistrySync.test.ts` (falha no CI se
+ * uma tabela entrar em um dos lados e não no outro).
  */
 export const RLS_REGISTRY_TABLES: string[] = [
   "companies",
