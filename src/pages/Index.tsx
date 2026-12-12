@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef, Suspense } from "react";
+import { useCallback, useEffect, useRef, Suspense } from "react";
 import { useNavigationHistory, View } from "@/hooks/useNavigationHistory";
 import { useBottomNavSwipe } from "@/hooks/useBottomNavSwipe";
 import { useRecentViews } from "@/hooks/useRecentViews";
@@ -20,6 +20,8 @@ import { Sidebar } from "@/components/lux/layout/Sidebar";
 import { Header } from "@/components/lux/layout/Header";
 import { MobileBottomNav } from "@/components/lux/layout/MobileBottomNav";
 import { ConnectionStatus } from "@/components/lux/ConnectionStatus";
+import { ErrorBoundary } from "@/components/lux/ErrorBoundary";
+import { FalhaDaTela } from "@/components/lux/FalhaDaTela";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { VIEW_MAP } from "@/lib/viewRegistry";
@@ -56,7 +58,7 @@ const slideVariants = {
 };
 
 const Index = () => {
-  const { activeView, navigate, goBack, canGoBack, breadcrumbs, currentLabel, direction } = useNavigationHistory();
+  const { activeView, navigate, goBack, goForward, canGoBack, canGoForward, breadcrumbs, currentLabel, direction } = useNavigationHistory();
   const { recentViews, trackView } = useRecentViews();
   const { collapsed, mobileOpen, toggleCollapse, openMobile, closeMobile } = useSidebarState();
   const { focusMode, toggleFocusMode } = useFocusMode();
@@ -64,11 +66,10 @@ const Index = () => {
   const { isDemoMode, exitDemo } = useDemo();
   const { isResolvingOrg } = useActiveOrganization();
   const routerNavigate = useNavigate();
-  const { confirmNavigation, showConfirmDialog, handleConfirm, handleCancel } = useUnsavedChanges();
+  const { confirmNavigation } = useUnsavedChanges();
   useRealtimeCompanies();
   useRealtimeScrapeJobs();
 
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const prevView = useRef(activeView);
 
   // Keyboard shortcuts (Ctrl+B, Alt+1-9)
@@ -95,13 +96,10 @@ const Index = () => {
   // Track view transitions for progress bar + scroll to top + dynamic title
   useEffect(() => {
     if (activeView !== prevView.current) {
-      setIsTransitioning(true);
       prevView.current = activeView;
       const main = document.getElementById("main-content");
       if (main) main.scrollTo({ top: 0, behavior: "instant" });
       window.scrollTo({ top: 0, behavior: "instant" });
-      const timer = setTimeout(() => setIsTransitioning(false), 350);
-      return () => clearTimeout(timer);
     }
   }, [activeView]);
 
@@ -126,7 +124,6 @@ const Index = () => {
 
       <ConnectionStatus />
       {/* AutoTopProgressBar está no App.tsx para escopo global, o local trata apenas navegação suave se necessário */}
-      {/* <TopProgressBar isAnimating={isTransitioning} /> */}
       <CommandPalette onNavigate={handleNav} recentViews={recentViews} />
       <KeyboardShortcutsDialog />
       <OnboardingTour />
@@ -165,10 +162,12 @@ const Index = () => {
           <Header
             breadcrumbs={breadcrumbs}
             canGoBack={canGoBack}
+            canGoForward={canGoForward}
             currentLabel={currentLabel}
             userEmail={isDemoMode ? "demo@luxia.app" : (user?.email ?? undefined)}
             userAvatarUrl={isDemoMode ? undefined : user?.user_metadata?.avatar_url}
             onGoBack={goBack}
+            onGoForward={goForward}
             onNavigate={handleNav}
             onOpenMobileSidebar={openMobile}
             onSignOut={signOut}
@@ -251,6 +250,11 @@ const Index = () => {
               <ViewSkeleton view={activeView} />
             </motion.div>
           }>
+            {/* Boundary por tela (F32): erro em uma view derrubava o app inteiro
+                pelo boundary do App.tsx; aqui só a view quebrada cai e o menu
+                continua utilizável. A `key` garante que trocar de tela limpa o
+                erro e a próxima tenta renderizar normalmente. */}
+            <ErrorBoundary key={activeView} fallback={<FalhaDaTela onVoltar={() => navigate("dashboard")} />}>
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={activeView}
@@ -278,6 +282,7 @@ const Index = () => {
                 )}
               </motion.div>
             </AnimatePresence>
+            </ErrorBoundary>
           </Suspense>
         </main>
       </div>
