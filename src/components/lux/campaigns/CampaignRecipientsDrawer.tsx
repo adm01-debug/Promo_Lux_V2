@@ -9,6 +9,7 @@ import { DataError } from "@/components/lux/DataError";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { toast } from "@/hooks/use-toast";
 import { UserPlus, Loader2, Users } from "lucide-react";
+import { situacaoDeInicio } from "@/lib/campaign-start";
 import type { Tables } from "@/integrations/supabase/types";
 
 interface CampaignRecipientsDrawerProps {
@@ -102,6 +103,12 @@ export function CampaignRecipientsDrawer({ campaign, onClose, canEdit }: Campaig
           </SheetTitle>
           <SheetDescription>{campaign?.name}</SheetDescription>
         </SheetHeader>
+
+        <div className="mt-3 text-xs text-muted-foreground">
+          {situacaoDeInicio(campaign?.start_date) === "sem-data"
+            ? "Sem data de início — dispara assim que ativada"
+            : `${situacaoDeInicio(campaign?.start_date) === "agendada" ? "Agendada para" : "Iniciada em"} ${new Date(campaign!.start_date!).toLocaleDateString("pt-BR")}`}
+        </div>
 
         <div className="mt-4 flex items-center justify-between gap-2">
           <p className="text-sm text-muted-foreground">{recipients.length} contato(s) na lista</p>
