@@ -2245,7 +2245,8 @@
   "src/hooks/useApiKeys.ts": [
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useApiLatency.ts": [
    "src/contexts/active-org-context.ts",
@@ -2413,7 +2414,8 @@
    "src/hooks/use-toast.ts",
    "src/hooks/useOrganizations.ts",
    "src/integrations/supabase/types.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useInstagramResults.ts": [
    "src/contexts/active-org-context.ts",
@@ -2423,7 +2425,8 @@
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useIpBlockedNotice.ts": [
    "src/contexts/auth-context.ts",
@@ -2482,7 +2485,8 @@
   ],
   "src/hooks/useOAuthSandboxSnapshots.ts": [
    "src/hooks/useOrganizations.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useOnboardingState.ts": [
    "src/contexts/auth-context.ts",
@@ -2500,7 +2504,8 @@
   ],
   "src/hooks/useOrgProxies.ts": [
    "src/contexts/active-org-context.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useOrgRateLimit.ts": [
    "src/contexts/active-org-context.ts",
@@ -2510,11 +2515,13 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/usePartitionAdvisories.ts": [
    "src/hooks/use-toast.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/usePermissions.ts": [
    "src/contexts/auth-context.ts",
@@ -2574,7 +2581,8 @@
   "src/hooks/useRolePermissions.ts": [
    "src/hooks/useOrganizations.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/permissions.ts"
+   "src/lib/permissions.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useSalesGoals.ts": [
    "src/contexts/active-org-context.ts",
@@ -2636,7 +2644,8 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useWeeklyPerformance.ts": [
    "src/components/lux/company-filters-utils.ts",

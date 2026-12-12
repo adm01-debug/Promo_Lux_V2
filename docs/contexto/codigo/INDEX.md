@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `97145065d03f2b446f73bbc9dcfbc51d70ab82fc` (2026-12-12T10:41:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3613b374029202962b0306bd0785b880d2f119e0` (2026-12-12T11:06:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1610 |
 | arquivos_codigo | 980 |
-| linhas_codigo | 163374 |
+| linhas_codigo | 163450 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -284,9 +284,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10030 nós · 21999 arestas · 896 comunidades · grafo do commit `97145065`
-- comunidades maiores: lucide-react (274), useActiveOrganization (228), input.tsx (180), LushaIntelligenceView.tsx (141), cn (125), ref_node_fs (94), corsPara (91), GoalsTab.tsx (88), OrganizationsView.tsx (85), react (85), CompaniesView.tsx (80), gerar.mjs (79)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts), fail() (scripts/automation.mjs)
+- 10030 nós · 22029 arestas · 895 comunidades · grafo do commit `3613b374`
+- comunidades maiores: lucide-react (186), useActiveOrganization (183), cn (170), react (139), Monitoring.tsx (118), ref_https (100), button.tsx (95), ref_node_fs (94), req (90), card.tsx (83), corsPara (83), vitest (82)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), exigirLinhaGravada() (src/lib/write-guard.ts), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -297,8 +297,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (18)
 - scripts/automation.config.json (15)
 - src/components/lux/CampaignsView.tsx (15)
-- docs/GAPS-ENTERPRISE.md (14)
 - supabase/functions/campaign-dispatch/index.ts (14)
+- docs/GAPS-ENTERPRISE.md (13)
 - supabase/config.toml (13)
 - supabase/functions/public-api/index.ts (13)
 - .github/workflows/ci.yml (12)
@@ -414,6 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-12 `3613b37` fix(hooks): escrita barrada pela RLS deixa de anunciar sucesso (#570)
 - 2026-12-12 `9714506` fix(deals): escrita barrada pela RLS deixa de anunciar sucesso (#560)
 - 2026-12-12 `564a1f3` feat(ia): provedor de LLM passa a ser configuracao de ambiente (#536)
 - 2026-12-12 `6ab9d2f` fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)
@@ -428,7 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `9c9028e` fix(lgpd): politica de privacidade deixa de publicar canal no dominio morto lux-ai.com.br (#538)
 - 2026-12-11 `1bff15a` fix(ui): atalhos de ajuda deixam de apontar para o dominio morto lux-ai.com.br (#532)
 - 2026-12-11 `4133381` fix(types): elimina os 19 any explicitos restantes em scripts e edge functions (#527)
-- 2026-12-11 `2afc2f5` fix(react-hooks): sana os 6 warnings de exhaustive-deps e trava regressao (#526)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

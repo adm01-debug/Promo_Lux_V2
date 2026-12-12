@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 689,
- "arestas": 2390,
+ "arestas": 2399,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -153,16 +153,16 @@
    "importado_por": 13
   },
   {
+   "arquivo": "src/lib/write-guard.ts",
+   "importado_por": 13
+  },
+  {
    "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 12
   },
   {
    "arquivo": "src/lib/resilience/scenarios.ts",
    "importado_por": 12
-  },
-  {
-   "arquivo": "src/components/lux/lusha/types.ts",
-   "importado_por": 11
   }
  ],
  "ciclos": {

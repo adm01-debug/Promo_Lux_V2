@@ -435,7 +435,7 @@
    "hooks_exportados": [
     "useApiKeys"
    ],
-   "linhas": 92,
+   "linhas": 95,
    "dominio": "hooks",
    "tabelas": [
     "api_keys"
@@ -1484,7 +1484,7 @@
    "hooks_exportados": [
     "useICPConfig"
    ],
-   "linhas": 135,
+   "linhas": 140,
    "dominio": "hooks",
    "tabelas": [
     "ipc_config"
@@ -1535,7 +1535,7 @@
    "hooks_exportados": [
     "useIpAllowlist"
    ],
-   "linhas": 143,
+   "linhas": 147,
    "dominio": "hooks",
    "tabelas": [
     "ip_allowlist",
@@ -1882,7 +1882,7 @@
     "useOAuthSandboxSnapshots",
     "useSaveOAuthSnapshot"
    ],
-   "linhas": 141,
+   "linhas": 143,
    "dominio": "hooks",
    "tabelas": [
     "oauth_sandbox_snapshots"
@@ -1976,7 +1976,7 @@
     "useTransferOwnership",
     "useUpdateMemberRole"
    ],
-   "linhas": 262,
+   "linhas": 269,
    "dominio": "hooks",
    "tabelas": [
     "organization_invites",
@@ -2062,7 +2062,7 @@
     "useOrgProxies",
     "useUpdateProxy"
    ],
-   "linhas": 87,
+   "linhas": 89,
    "dominio": "hooks",
    "tabelas": [
     "org_proxies"
@@ -2117,7 +2117,7 @@
     "usePartitionAdvisories",
     "usePartitionPolicies"
    ],
-   "linhas": 131,
+   "linhas": 134,
    "dominio": "hooks",
    "tabelas": [
     "partition_advisories",
@@ -2504,7 +2504,7 @@
    "hooks_exportados": [
     "useRolePermissions"
    ],
-   "linhas": 130,
+   "linhas": 135,
    "dominio": "hooks",
    "tabelas": [
     "role_permissions"
@@ -2971,7 +2971,7 @@
     "useWebhookHealth",
     "useWebhooks"
    ],
-   "linhas": 209,
+   "linhas": 216,
    "dominio": "hooks",
    "tabelas": [
     "webhook_deliveries",

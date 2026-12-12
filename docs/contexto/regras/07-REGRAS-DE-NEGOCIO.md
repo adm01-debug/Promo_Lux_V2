@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `97145065d0` · branch `main` · 2026-12-12 13:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3613b37402` · branch `main` · 2026-12-12 14:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2773,7 +2773,7 @@ _nenhum item encontrado_
 | Erro ao criar relatório | `src/hooks/useScheduledReports.ts` |
 | Erro ao enviar agora | `src/hooks/useScheduledReports.ts` |
 | Erro ao excluir | `src/hooks/useScheduledReports.ts` |
-| … +128 linhas — lista completa em `context.json` | |
+| … +130 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2805,7 +2805,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2444 testes em 274 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2445 testes em 274 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2998,6 +2998,7 @@ _nenhum item encontrado_
 | `src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts` | 5 | resumirMotivo · mantem motivo curto intacto · corta motivo longo e sinaliza com reticencias · nao vaza quebras de linha nem espacos repetidos … |
 | `src/hooks/__tests__/orgCacheKeys.test.ts` | 5 | chave de cache escopada por organizacao · $nome troca de chave ao trocar de organizacao · relatorios agendados · a lista troca de chave ao trocar de organizacao … |
 | `src/hooks/__tests__/useDlqReplay.test.ts` | 5 | useDlqReplay · invoca instagram-dlq-replay com o payload correto e retorna o result · invoca web-dlq-replay quando motor é  · extrai a mensagem de FunctionsHttpError via context.text() … |
+| `src/hooks/__tests__/useRolePermissions.test.tsx` | 5 | useRolePermissions · aplica a mudanca antes da resposta do banco · desfaz a mudanca otimista e avisa quando a gravacao falha · desfaz a mudanca e avisa quando a RLS barra sem devolver erro … |
 | `src/integrations/supabase/__tests__/withOrg.trashRpc.test.ts` | 5 | lixeira passa pelas funcoes de administrador · db.trash chama lixeira_listar com org, tabela e coluna de rotulo · db.restore chama lixeira_restaurar e nao escreve na tabela · db.hardDelete chama lixeira_excluir_definitivo … |
 | `src/lib/__tests__/demoViews.test.ts` | 5 | shouldShowDemoNotice · avisa nas views sem dados de exemplo quando a demonstração está ativa · não avisa nas views que têm dados de exemplo · não avisa fora da demonstração … |
 | `src/lib/__tests__/safe-next-path.test.ts` | 5 | safeNextPath · aceita caminho relativo same-origin · recusa destino absoluto com //, evitando open redirect · recusa URL absoluta (http) e javascript: … |
@@ -3034,7 +3035,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useOnboardingState.test.tsx` | 4 | useOnboardingState (etapa 197) · nao mostra o passo a passo quando a leitura do perfil falha · mostra quando o perfil existe e o passo a passo nao foi concluido · nao mostra e grava o cache local quando ja foi concluido |
 | `src/hooks/__tests__/useOraclePushBitrix.test.ts` | 4 | useOraclePushBitrix — contrato da edge oracle-push-bitrix · envia payload com contact_ids + destino Bitrix opcional · propaga erro da edge (bitrix_open) para onError · aceita resposta com status variados no results[] |
 | `src/hooks/__tests__/useRateLimit.test.ts` | 4 | useRateLimit · should not be locked initially · should lock after exceeding max attempts · should unlock after window windowMs |
-| `src/hooks/__tests__/useRolePermissions.test.tsx` | 4 | useRolePermissions · aplica a mudanca antes da resposta do banco · desfaz a mudanca otimista e avisa quando a gravacao falha · mantem a mudanca quando a gravacao conclui sem erro |
 | `src/integrations/supabase/withOrg.test.ts` | 4 | withOrg Multi-tenant Isolation · should block access to unclassified tables (Deny-by-Default) · should allow access to scoped tables when org is active · should block write operations without active organization |
 | `src/integrations/supabase/__tests__/realtimeChannels.test.ts` | 4 | ADR-004: canais de Realtime · encontra os canais do front · todo canal carrega o escopo no nome · a lista de canais com nome fixo continua curta e explicita |
 | `src/integrations/supabase/__tests__/realtimeRls.test.ts` | 4 | ADR-004: tabelas publicadas no Realtime · encontra as tabelas publicadas · todas tem RLS habilitada em alguma migration · todas tem ao menos uma policy |
@@ -3272,6 +3272,7 @@ _nenhum item encontrado_
 | * GAP-4: Reseta o estado de rate limit para esta chave. | `src/hooks/useRateLimit.ts` |
 | SELECT/UPDATE liberados por RLS apenas para quem tem o papel global `admin`. | `src/hooks/useReaperAlertSettings.ts` |
 | de papel/permissão usam janela curta e nova busca ao focar a janela. | `src/hooks/useRolePermissions.ts` |
+| grade mostrando uma permissao que o banco nao gravou. | `src/hooks/useRolePermissions.ts` |
 | Desfaz a alteração otimista: a matriz não pode divergir do banco. | `src/hooks/useRolePermissions.ts` |
 | tela mostra uma permissao que o banco recusou. Coberto por | `src/hooks/useRolePermissions.ts` |
 | `active` vem de quem chama: editar um relatorio pausado nao pode | `src/hooks/useScheduledReports.ts` |
@@ -3461,5 +3462,4 @@ _nenhum item encontrado_
 | Rate-limit por chamada — se estourar, retorna para pending | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | limite/minuto vigente e métricas resumidas de cache/fila. | `supabase/functions/cnpj-settings-status/index.ts` |
 | avaliacao apenas nao encontra historico suficiente e nao dispara. | `supabase/functions/dlq-alerts/index.ts` |
-| DELETE abaixo E a validacao: linha nenhuma de volta significa nonce | `supabase/functions/email-oauth-callback/index.ts` |
-| … +118 linhas — lista completa em `context.json` | |
+| … +119 linhas — lista completa em `context.json` | |

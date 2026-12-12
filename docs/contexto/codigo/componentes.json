@@ -3125,7 +3125,7 @@
     "OrganizationsView"
    ],
    "export_default": null,
-   "linhas": 605,
+   "linhas": 608,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",

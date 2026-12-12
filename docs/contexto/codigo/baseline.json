@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "97145065d03f2b446f73bbc9dcfbc51d70ab82fc",
+  "commit": "3613b374029202962b0306bd0785b880d2f119e0",
   "branch": "main",
-  "data_commit": "2026-12-12T10:41:56-03:00",
+  "data_commit": "2026-12-12T11:06:23-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3613b37",
+    "data": "2026-12-12",
+    "assunto": "fix(hooks): escrita barrada pela RLS deixa de anunciar sucesso (#570)"
+   },
    {
     "sha": "9714506",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "1644c31",
     "data": "2026-12-11",
     "assunto": "feat(organizacoes): transferir propriedade e reatribuir registros de membro (#510)"
-   },
-   {
-    "sha": "91579be",
-    "data": "2026-12-11",
-    "assunto": "feat(enriquecimento): refresh automatico de CNPJ vencido (#509)"
    }
   ],
-  "arquivos_mudados_7d": 466,
+  "arquivos_mudados_7d": 475,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 691
+    "mudancas": 692
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "src/lib/__tests__",
@@ -188,12 +188,12 @@
     "mudancas": 15
    },
    {
-    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "pasta": "supabase/functions/campaign-dispatch",
     "mudancas": 14
    },
    {
-    "pasta": "supabase/functions/campaign-dispatch",
-    "mudancas": 14
+    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 13
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -226,12 +226,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "docs/GAPS-ENTERPRISE.md",
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 14
+    "arquivo": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/config.toml",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1610,
   "arquivos_codigo": 980,
-  "linhas_codigo": 163374,
+  "linhas_codigo": 163450,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 368,
-   "linhas": 61646
+   "linhas": 61649
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16623
+   "linhas": 16696
   },
   "src/integrations": {
    "arquivos": 19,
@@ -701,12 +701,12 @@
    "linhas": 612
   },
   {
-   "arquivo": "src/lib/orgErrorHandler.ts",
-   "linhas": 607
+   "arquivo": "src/components/lux/OrganizationsView.tsx",
+   "linhas": 608
   },
   {
-   "arquivo": "src/components/lux/OrganizationsView.tsx",
-   "linhas": 605
+   "arquivo": "src/lib/orgErrorHandler.ts",
+   "linhas": 607
   },
   {
    "arquivo": "src/components/lux/integrations/EmailAccountsPanel.tsx",

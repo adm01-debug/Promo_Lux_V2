@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(hooks): escrita barrada pela RLS deixa de anunciar sucesso (#570)",
    "fix(deals): escrita barrada pela RLS deixa de anunciar sucesso (#560)",
    "feat(ia): provedor de LLM passa a ser configuracao de ambiente (#536)",
    "fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)",
-   "fix: relatorios agendados recuperam o periodo perdido e respeitam o teto de destinatarios (#561)",
-   "fix(espelho): sync do Singu pede spa_data em vez da coluna raw_data inexistente (#572)"
+   "fix: relatorios agendados recuperam o periodo perdido e respeitam o teto de destinatarios (#561)"
   ]
  },
  "pr_template": null,

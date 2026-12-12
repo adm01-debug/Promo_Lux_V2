@@ -1345,11 +1345,11 @@
   {
    "arquivo": "src/hooks/__tests__/useRolePermissions.test.tsx",
    "tipo": "unit",
-   "linhas": 141,
+   "linhas": 176,
    "testa": [
     "src/hooks/useRolePermissions.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useScheduledReports.test.ts",
