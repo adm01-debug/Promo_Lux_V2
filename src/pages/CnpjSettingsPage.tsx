@@ -10,6 +10,9 @@ import { AlertCircle, CheckCircle2, KeyRound, RefreshCw, Zap, SearchX } from "lu
 import { toast } from "sonner";
 import { useCnpjEnrichFailures } from "@/hooks/useCnpjEnrichFailures";
 import { describeEnrichFailure } from "@/lib/enrichFailureMessages";
+import { DemoNotice } from "@/components/lux/DemoNotice";
+import { useDemo } from "@/contexts/demo-context";
+
 
 interface StatusResponse {
   hasKey: boolean;
@@ -21,6 +24,7 @@ interface StatusResponse {
 }
 
 export default function CnpjSettingsPage() {
+  const { isDemoMode } = useDemo();
   const { enabled, setEnabled } = useCnpjAutoEnrichSetting();
   const [status, setStatus] = useState<StatusResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -40,6 +44,10 @@ export default function CnpjSettingsPage() {
       await load();
     })();
   }, []);
+
+  if (isDemoMode) {
+    return <DemoNotice area="Enriquecimento por CNPJ" onBack={() => window.location.assign("/")} />;
+  }
 
   return (
     <div className="mx-auto max-w-4xl p-6 space-y-6">

@@ -37,13 +37,16 @@ fechar a rota nem remover a demonstração nesta etapa.
    `/settings/cnpj`, `/admin/companies`) ficaram fora desse mecanismo — elas não
    são `View`, são rota, e nenhum aviso cobre.
 
-## O que fica registrado como pendente (não é esta etapa)
+## Pendente acionável — feito
 
-A lacuna acionável não é "fechar a rota", é **estender o aviso de demonstração
-às três páginas de rota própria**, do mesmo jeito que `shouldShowDemoNotice`
-(`src/lib/demoViews.ts:32-33`) já faz para as views. Isso tira o sintoma
-(página quebrada na demonstração) sem tocar no guarda de rota e sem mexer nas
-suítes E2E.
+A lacuna acionável não era "fechar a rota", era **estender o aviso de
+demonstração às três páginas de rota própria**, do mesmo jeito que
+`shouldShowDemoNotice` (`src/lib/demoViews.ts:32-33`) já faz para as views.
+
+Implementado: `Monitoring.tsx`, `CnpjSettingsPage.tsx` e `AdminCompanies.tsx`
+retornam `<DemoNotice>` quando `isDemoMode` é verdadeiro (com "Voltar ao painel"
+via `window.location.assign("/")`). Nenhum guarda de rota mudou, então as
+suítes E2E que entram na demonstração continuam válidas.
 
 ## Quando esta decisão tem de ser revista
 

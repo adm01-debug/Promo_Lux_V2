@@ -23,6 +23,9 @@ import { CircuitBreakerPanel } from "@/components/lux/monitoring/CircuitBreakerP
 import { AutomationLogsPanel } from "@/components/lux/monitoring/AutomationLogsPanel";
 import { AutomationStatusPanel } from "@/components/lux/monitoring/AutomationStatusPanel";
 import { AuditTrailPanel } from "@/components/lux/monitoring/AuditTrailPanel";
+import { DemoNotice } from "@/components/lux/DemoNotice";
+import { useDemo } from "@/contexts/demo-context";
+
 import { ErrosClientePanel } from "@/components/lux/monitoring/ErrosClientePanel";
 import { ApiLatencyPanel } from "@/components/lux/monitoring/ApiLatencyPanel";
 import { ApiLatencyAlertSettingsCard } from "@/components/lux/monitoring/ApiLatencyAlertSettingsCard";
@@ -93,6 +96,7 @@ const AutomationMonitoring = () => {
   const { user, loading: authLoading } = useAuth();
   const { activeOrgId } = useActiveOrganization();
   const queryClient = useQueryClient();
+  const { isDemoMode } = useDemo();
 
   // Enable realtime updates for scrape jobs
   useRealtimeScrapeJobs();
@@ -223,6 +227,10 @@ const AutomationMonitoring = () => {
   const isAlertActive = (type: string, method: string) => {
     return alertSettings?.find(a => a.event_type === type && a.delivery_method === method)?.is_active ?? false;
   };
+
+  if (isDemoMode) {
+    return <DemoNotice area="Monitoramento de Automações" onBack={() => window.location.assign("/")} />;
+  }
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
