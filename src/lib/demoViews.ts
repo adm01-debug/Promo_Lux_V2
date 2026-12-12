@@ -9,9 +9,10 @@ import type { View } from "@/hooks/useNavigationHistory";
  * dados de exemplo próprios.
  *
  * Etapa 092 (G4-2): esta lista cobre as views de dentro de `/`. As páginas com
- * rota própria (`/monitoring`, `/settings/cnpj`, `/admin/companies`) NÃO são
- * `View` e, portanto, não recebem o aviso — a demonstração continua liberando
- * essas rotas de propósito. A decisão e o motivo estão em
+ * rota própria (`/monitoring`, `/settings/cnpj`, `/admin/companies`) não são
+ * `View`: cada uma trata a demonstração por conta própria, retornando
+ * `DemoNotice` quando `isDemoMode` é verdadeiro. A demonstração continua
+ * liberando essas rotas de propósito — a decisão e o motivo estão em
  * `docs/qa/DECISAO-092-modo-demonstracao.md`; não "conserte" o guarda de rota
  * de `src/App.tsx:132-142` sem ler de lá.
  */
