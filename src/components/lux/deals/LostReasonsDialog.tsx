@@ -151,6 +151,7 @@ export function LostReasonsDialog({
                         variant="ghost" size="icon" className="h-7 w-7 shrink-0 text-muted-foreground hover:text-destructive"
                         onClick={() => deleteReason.mutate(r.id)}
                         title="Remover motivo"
+                        aria-label="Remover motivo"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
