@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a03a3bb2610ee99e0ecaac4d8fbce875982a7cdd",
+  "sha": "a9d7d340870fb66a841cbdb95fddfc1313cc6f0c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 14:55 UTC",
-  "files_total": 1633,
-  "code_files": 1401,
-  "code_lines": 199353
+  "generated_at": "2026-12-12 15:15 UTC",
+  "files_total": 1640,
+  "code_files": 1408,
+  "code_lines": 199456
  },
  "version": "1.3.2",
- "facts_hash": "03b7d1bbfe778c09",
+ "facts_hash": "97b202e2271a274a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -265,7 +265,7 @@
   "languages": {
    ".ts": 596,
    ".sql": 417,
-   ".tsx": 350,
+   ".tsx": 357,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -40815,7 +40815,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 368,
+  "components_count": 375,
   "hooks": [
    {
     "name": "useContacts",
@@ -41626,7 +41626,7 @@
   {
    "module": "(raiz)",
    "files": 7,
-   "lines": 374,
+   "lines": 378,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -41960,8 +41960,8 @@
   },
   {
    "module": "src/components",
-   "files": 368,
-   "lines": 61652,
+   "files": 375,
+   "lines": 61751,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50062,6 +50062,10 @@
    {
     "file": "playwright-fixture.ts",
     "text": "* O axe deve enxergar a página já assentada: no primeiro instante após o modo"
+   },
+   {
+    "file": "vite.config.ts",
+    "text": "sem regra própria para leaflet/react-leaflet: o rolldown junta o"
    },
    {
     "file": "vitest.config.ts",
@@ -65927,14 +65931,6 @@
     "line": "transition={{ delay: i * 0.06 }}"
    },
    {
-    "file": "src/components/lux/CompanyDetailModal.tsx",
-    "line": "transition={{ delay: i * 0.04 }}"
-   },
-   {
-    "file": "src/components/lux/CompanyDetailModal.tsx",
-    "line": "transition={{ delay: i * 0.05 }}"
-   },
-   {
     "file": "src/components/lux/CompanyFilters.tsx",
     "line": "transition={{ delay: i * 0.03, duration: 0.2 }}"
    },
@@ -66033,6 +66029,18 @@
    {
     "file": "src/components/lux/companies/CompanyTableRow.tsx",
     "line": "transition={{ delay: index * 0.02 }}"
+   },
+   {
+    "file": "src/components/lux/company-detail/tabs/ContactsTab.tsx",
+    "line": "transition={{ delay: i * 0.05 }}"
+   },
+   {
+    "file": "src/components/lux/company-detail/tabs/SignalsTab.tsx",
+    "line": "transition={{ delay: i * 0.05 }}"
+   },
+   {
+    "file": "src/components/lux/company-detail/tabs/TimelineTab.tsx",
+    "line": "transition={{ delay: i * 0.04 }}"
    },
    {
     "file": "src/components/lux/integrations/EmailAccountsAuditPanel.tsx",
@@ -103123,9 +103131,12 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 43,
+   "lines": 47,
    "exports": [
     "default defineConfig"
+   ],
+   "rule_comments": [
+    "sem regra própria para leaflet/react-leaflet: o rolldown junta o"
    ]
   },
   "vitest.config.ts": {
@@ -106109,7 +106120,7 @@
   },
   "src/components/lux/CompanyDetailModal.tsx": {
    "path": "src/components/lux/CompanyDetailModal.tsx",
-   "lines": 566,
+   "lines": 403,
    "exports": [
     "const CompanyDetailModal"
    ],
@@ -106146,10 +106157,6 @@
     "Organização não selecionada",
     "Sem e-mail",
     "Site indisponível"
-   ],
-   "percents": [
-    "transition={{ delay: i * 0.04 }}",
-    "transition={{ delay: i * 0.05 }}"
    ],
    "side_effects": [
     "sendEmail"
@@ -109449,6 +109456,65 @@
    "exports": [
     "const timelineIcons",
     "const timelineColors"
+   ]
+  },
+  "src/components/lux/company-detail/tabs/ContactsTab.tsx": {
+   "path": "src/components/lux/company-detail/tabs/ContactsTab.tsx",
+   "lines": 64,
+   "exports": [
+    "const ContactsTab"
+   ],
+   "percents": [
+    "transition={{ delay: i * 0.05 }}"
+   ]
+  },
+  "src/components/lux/company-detail/tabs/EmptyTab.tsx": {
+   "path": "src/components/lux/company-detail/tabs/EmptyTab.tsx",
+   "lines": 6,
+   "exports": [
+    "const EmptyTab"
+   ]
+  },
+  "src/components/lux/company-detail/tabs/GoogleTab.tsx": {
+   "path": "src/components/lux/company-detail/tabs/GoogleTab.tsx",
+   "lines": 38,
+   "exports": [
+    "interface GmbSnapshot",
+    "const GoogleTab"
+   ]
+  },
+  "src/components/lux/company-detail/tabs/LifecycleTab.tsx": {
+   "path": "src/components/lux/company-detail/tabs/LifecycleTab.tsx",
+   "lines": 25,
+   "exports": [
+    "const LifecycleTab"
+   ]
+  },
+  "src/components/lux/company-detail/tabs/SignalsTab.tsx": {
+   "path": "src/components/lux/company-detail/tabs/SignalsTab.tsx",
+   "lines": 47,
+   "exports": [
+    "const SignalsTab"
+   ],
+   "percents": [
+    "transition={{ delay: i * 0.05 }}"
+   ]
+  },
+  "src/components/lux/company-detail/tabs/TechStackTab.tsx": {
+   "path": "src/components/lux/company-detail/tabs/TechStackTab.tsx",
+   "lines": 41,
+   "exports": [
+    "const TechStackTab"
+   ]
+  },
+  "src/components/lux/company-detail/tabs/TimelineTab.tsx": {
+   "path": "src/components/lux/company-detail/tabs/TimelineTab.tsx",
+   "lines": 41,
+   "exports": [
+    "const TimelineTab"
+   ],
+   "percents": [
+    "transition={{ delay: i * 0.04 }}"
    ]
   },
   "src/components/lux/dashboard/PerformanceChart.tsx": {
@@ -135698,10 +135764,35 @@
   }
  },
  "git": {
-  "sha": "a03a3bb2610ee99e0ecaac4d8fbce875982a7cdd",
+  "sha": "a9d7d340870fb66a841cbdb95fddfc1313cc6f0c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a9d7d34",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(company-detail): extrai as 6 abas do modal de empresa (#553)",
+    "files": [
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/company-detail/tabs/ContactsTab.tsx",
+     "src/components/lux/company-detail/tabs/EmptyTab.tsx",
+     "src/components/lux/company-detail/tabs/GoogleTab.tsx",
+     "src/components/lux/company-detail/tabs/LifecycleTab.tsx",
+     "src/components/lux/company-detail/tabs/SignalsTab.tsx",
+     "src/components/lux/company-detail/tabs/TechStackTab.tsx",
+     "src/components/lux/company-detail/tabs/TimelineTab.tsx"
+    ]
+   },
+   {
+    "sha": "fd387fb",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(build): tira o leaflet do carregamento inicial (#549)",
+    "files": [
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "a03a3bb",
     "date": "2026-12-12",
@@ -136068,38 +136159,12 @@
      "src/lib/campaign-start.ts",
      "supabase/functions/campaign-dispatch/index.ts"
     ]
-   },
-   {
-    "sha": "237b090",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(atalhos): Alt+9 abre o Mapa de Empresas e Configuracoes ganha Alt+, (#521)",
-    "files": [
-     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-     "src/components/lux/KeyboardShortcutsDialog.tsx",
-     "src/components/lux/layout/Sidebar.tsx",
-     "src/components/lux/layout/nav-items.ts",
-     "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
-     "src/hooks/useKeyboardShortcuts.ts"
-    ]
-   },
-   {
-    "sha": "3c29297",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(empresas): timeline recupera historico de score, NPS e ciclo de vida (#518)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "src/hooks/useCompanyDetails.ts",
-     "src/lib/__tests__/companyTimeline.test.ts",
-     "src/lib/companyTimeline.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    8
+    7
    ],
    [
     "src/components/lux/CampaignsView.tsx",
@@ -136111,7 +136176,7 @@
    ],
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    4
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -136120,6 +136185,10 @@
    [
     "supabase/functions/campaign-dispatch/index.ts",
     3
+   ],
+   [
+    "src/components/lux/CompanyDetailModal.tsx",
+    2
    ],
    [
     "src/components/lux/OrganizationsView.tsx",
@@ -136150,31 +136219,27 @@
     2
    ],
    [
-    "src/components/lux/lusha/LushaCreditUsagePanel.tsx",
+    "src/components/lux/company-detail/tabs/ContactsTab.tsx",
     1
    ],
    [
-    "src/hooks/useLushaCreditUsage.ts",
+    "src/components/lux/company-detail/tabs/EmptyTab.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
+    "src/components/lux/company-detail/tabs/GoogleTab.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/lusha-credit-log.ts",
+    "src/components/lux/company-detail/tabs/LifecycleTab.tsx",
     1
    ],
    [
-    "supabase/functions/lusha-decision-makers/index.ts",
+    "src/components/lux/company-detail/tabs/SignalsTab.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useRolePermissions.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useApiKeys.ts",
+    "src/components/lux/company-detail/tabs/TechStackTab.tsx",
     1
    ]
   ]

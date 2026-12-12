@@ -871,9 +871,12 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 4,
    "usado_por_arquivos": [
-    "src/components/lux/CompanyDetailModal.tsx"
+    "src/components/lux/CompanyDetailModal.tsx",
+    "src/components/lux/company-detail/tabs/ContactsTab.tsx",
+    "src/components/lux/company-detail/tabs/SignalsTab.tsx",
+    "src/components/lux/company-detail/tabs/TimelineTab.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -892,10 +895,11 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/lux/CompanyDetailModal.tsx",
-    "src/components/lux/company-detail/LifecycleSection.tsx"
+    "src/components/lux/company-detail/LifecycleSection.tsx",
+    "src/components/lux/company-detail/tabs/LifecycleTab.tsx"
    ],
    "coberto_por_testes": 0
   },

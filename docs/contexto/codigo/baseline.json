@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a03a3bb2610ee99e0ecaac4d8fbce875982a7cdd",
+  "commit": "a9d7d340870fb66a841cbdb95fddfc1313cc6f0c",
   "branch": "main",
-  "data_commit": "2026-12-12T11:39:54-03:00",
+  "data_commit": "2026-12-12T12:13:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a9d7d34",
+    "data": "2026-12-12",
+    "assunto": "chore(company-detail): extrai as 6 abas do modal de empresa (#553)"
+   },
+   {
+    "sha": "fd387fb",
+    "data": "2026-12-12",
+    "assunto": "fix(build): tira o leaflet do carregamento inicial (#549)"
+   },
    {
     "sha": "a03a3bb",
     "data": "2026-12-12",
@@ -121,23 +131,13 @@
     "sha": "c3f3374",
     "data": "2026-12-11",
     "assunto": "feat(analytics): atribuicao multi-toque de receita por campanha (gap F5) (#519)"
-   },
-   {
-    "sha": "f3542f8",
-    "data": "2026-12-11",
-    "assunto": "feat(tarefas): responsavel, recorrencia, snooze e lembrete no servidor (#501)"
-   },
-   {
-    "sha": "06f9bf8",
-    "data": "2026-12-11",
-    "assunto": "feat(campanhas): e-mail personalizado por destinatario em lote (gap I4) (#517)"
    }
   ],
-  "arquivos_mudados_7d": 479,
+  "arquivos_mudados_7d": 486,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 693
+    "mudancas": 695
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 63
+    "mudancas": 60
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "package-lock.json",
@@ -223,11 +223,15 @@
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 14
+   },
+   {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/config.toml",
@@ -242,27 +246,23 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/GAPS-ENTERPRISE.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/Monitoring.tsx",
-    "mudancas": 12
+    "arquivo": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 11
    },
    {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 11
    },
    {
@@ -271,18 +271,6 @@
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 10
    },
    {
@@ -295,6 +283,18 @@
    },
    {
     "arquivo": "docs/agentes/lovable-deploy.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 9
    }
   ],
@@ -310,15 +310,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1610,
-  "arquivos_codigo": 980,
-  "linhas_codigo": 163588,
+  "arquivos_total": 1617,
+  "arquivos_codigo": 987,
+  "linhas_codigo": 163691,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 24,
-  "componentes": 278,
+  "componentes": 285,
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 368,
-   "linhas": 61652
+   "arquivos": 375,
+   "linhas": 61751
   },
   "src/contexts": {
    "arquivos": 10,
@@ -608,7 +608,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 43
+   "linhas": 47
   },
   "vitest.config.ts": {
    "arquivos": 1,
@@ -723,7 +723,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 7,
-  "arquivos_acima_500_linhas": 41
+  "arquivos_acima_500_linhas": 40
  },
  "todos": [
   {

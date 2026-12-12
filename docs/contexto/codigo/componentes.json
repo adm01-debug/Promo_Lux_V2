@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 278,
+ "total": 285,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -921,7 +921,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -939,12 +939,111 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/company-detail/tabs/ContactsTab.tsx",
+   "exports": [
+    "ContactsTab"
+   ],
+   "export_default": null,
+   "linhas": 64,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/company-detail/tabs/EmptyTab.tsx",
+   "exports": [
+    "EmptyTab"
+   ],
+   "export_default": null,
+   "linhas": 6,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/company-detail/tabs/GoogleTab.tsx",
+   "exports": [
+    "GmbSnapshot",
+    "GoogleTab"
+   ],
+   "export_default": null,
+   "linhas": 38,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/company-detail/tabs/LifecycleTab.tsx",
+   "exports": [
+    "LifecycleTab"
+   ],
+   "export_default": null,
+   "linhas": 25,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/company-detail/tabs/SignalsTab.tsx",
+   "exports": [
+    "SignalsTab"
+   ],
+   "export_default": null,
+   "linhas": 47,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/company-detail/tabs/TechStackTab.tsx",
+   "exports": [
+    "TechStackTab"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/company-detail/tabs/TimelineTab.tsx",
+   "exports": [
+    "TimelineTab"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
    "exports": [
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 566,
+   "linhas": 403,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -3949,7 +4048,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 126,
+   "usado_por": 128,
    "orfao": false
   },
   {
@@ -3984,7 +4083,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 156,
+   "usado_por": 157,
    "orfao": false
   },
   {
@@ -4217,7 +4316,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 689,
- "arestas": 2400,
+ "nos": 696,
+ "arestas": 2419,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 156
+   "importado_por": 157
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 126
+   "importado_por": 128
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -121,6 +121,10 @@
    "importado_por": 17
   },
   {
+   "arquivo": "src/components/lux/company-filters-utils.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/lib/resilience/simulator.ts",
    "importado_por": 16
   },
@@ -131,10 +135,6 @@
   {
    "arquivo": "supabase/functions/_shared/log-estruturado.ts",
    "importado_por": 16
-  },
-  {
-   "arquivo": "src/components/lux/company-filters-utils.ts",
-   "importado_por": 15
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",

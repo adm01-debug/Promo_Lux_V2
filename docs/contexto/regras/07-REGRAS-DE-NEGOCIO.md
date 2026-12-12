@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a03a3bb261` · branch `main` · 2026-12-12 14:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9d7d34087` · branch `main` · 2026-12-12 15:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1967,8 +1967,6 @@ _nenhum item encontrado_
 | `transition={{ delay: i * 0.08, duration: 0.3 }}` | `src/components/lux/AutomationsList.tsx` |
 | `transition={{ duration: 1, delay: 0.2 + i * 0.1, ease: "easeOut" }}` | `src/components/lux/AutomationsList.tsx` |
 | `transition={{ delay: i * 0.06 }}` | `src/components/lux/CampaignsView.tsx` |
-| `transition={{ delay: i * 0.04 }}` | `src/components/lux/CompanyDetailModal.tsx` |
-| `transition={{ delay: i * 0.05 }}` | `src/components/lux/CompanyDetailModal.tsx` |
 | `transition={{ delay: i * 0.03, duration: 0.2 }}` | `src/components/lux/CompanyFilters.tsx` |
 | `delay: i * 0.01,` | `src/components/lux/CompanyTable.tsx` |
 | `transition={{ delay: 0.15 + idx * 0.1, duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}` | `src/components/lux/DashboardView.tsx` |
@@ -1994,6 +1992,9 @@ _nenhum item encontrado_
 | `ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);` | `src/components/lux/auth/GoldConfetti.tsx` |
 | `transition={{ duration: 0.3, delay: i * 0.05, ease: "easeOut" }}` | `src/components/lux/auth/PasswordStrengthMeter.tsx` |
 | `transition={{ delay: index * 0.02 }}` | `src/components/lux/companies/CompanyTableRow.tsx` |
+| `transition={{ delay: i * 0.05 }}` | `src/components/lux/company-detail/tabs/ContactsTab.tsx` |
+| `transition={{ delay: i * 0.05 }}` | `src/components/lux/company-detail/tabs/SignalsTab.tsx` |
+| `transition={{ delay: i * 0.04 }}` | `src/components/lux/company-detail/tabs/TimelineTab.tsx` |
 | `transition={{ duration: 0.15, delay: Math.min(idx * 0.015, 0.2) }}` | `src/components/lux/integrations/EmailAccountsAuditPanel.tsx` |
 | `border-radius: 50%;` | `src/components/lux/map/MarkerClusterLayer.tsx` |
 | `Quando habilitado, o worker injeta 1% de falhas sintéticas (rate limit, unavailable, timeout)` | `src/components/lux/monitoring/ChaosEngineeringPanel.tsx` |
@@ -3166,6 +3167,7 @@ _nenhum item encontrado_
 |---|---|
 | esquecida nao pode mais passar em CI como warning). | `eslint.config.js` |
 | * O axe deve enxergar a página já assentada: no primeiro instante após o modo | `playwright-fixture.ts` |
+| sem regra própria para leaflet/react-leaflet: o rolldown junta o | `vite.config.ts` |
 | Etapa 283 do docs/qa/04-PLANO.md (achado G2-2). O limite declarado era | `vitest.config.ts` |
 | portao vermelho no primeiro push. Entao o limite virou catraca no piso | `vitest.config.ts` |
 | PGRST301/PGRST302: JWT ausente/expirado. 42501: RLS/permissão negada. | `src/App.tsx` |
@@ -3463,5 +3465,4 @@ _nenhum item encontrado_
 | rate-limit compartilhado e aplica backoff exponencial em falhas transitórias. | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | Rate-limit por chamada — se estourar, retorna para pending | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | limite/minuto vigente e métricas resumidas de cache/fila. | `supabase/functions/cnpj-settings-status/index.ts` |
-| avaliacao apenas nao encontra historico suficiente e nao dispara. | `supabase/functions/dlq-alerts/index.ts` |
-| … +119 linhas — lista completa em `context.json` | |
+| … +120 linhas — lista completa em `context.json` | |

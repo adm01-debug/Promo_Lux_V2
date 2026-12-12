@@ -270,15 +270,15 @@
    "src/lib/exportCSV.ts"
   ],
   "src/components/lux/CompanyDetailModal.tsx": [
-   "src/components/lux/CompanyOpenHours.tsx",
-   "src/components/lux/CompanyReviewsList.tsx",
    "src/components/lux/LuxImage.tsx",
    "src/components/lux/company-detail/CopyButton.tsx",
-   "src/components/lux/company-detail/LifecycleSection.tsx",
-   "src/components/lux/company-detail/strength.ts",
-   "src/components/lux/company-detail/timeline.tsx",
+   "src/components/lux/company-detail/tabs/ContactsTab.tsx",
+   "src/components/lux/company-detail/tabs/GoogleTab.tsx",
+   "src/components/lux/company-detail/tabs/LifecycleTab.tsx",
+   "src/components/lux/company-detail/tabs/SignalsTab.tsx",
+   "src/components/lux/company-detail/tabs/TechStackTab.tsx",
+   "src/components/lux/company-detail/tabs/TimelineTab.tsx",
    "src/components/lux/company-filters-utils.ts",
-   "src/components/lux/icons/LinkedinIcon.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -1047,6 +1047,37 @@
   "src/components/lux/company-detail/LifecycleSection.tsx": [
    "src/components/lux/company-filters-utils.ts",
    "src/hooks/useCompanyLifecycle.ts"
+  ],
+  "src/components/lux/company-detail/tabs/ContactsTab.tsx": [
+   "src/components/lux/company-detail/CopyButton.tsx",
+   "src/components/lux/company-detail/tabs/EmptyTab.tsx",
+   "src/components/lux/icons/LinkedinIcon.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/useCompanyDetails.ts"
+  ],
+  "src/components/lux/company-detail/tabs/GoogleTab.tsx": [
+   "src/components/lux/CompanyOpenHours.tsx",
+   "src/components/lux/CompanyReviewsList.tsx"
+  ],
+  "src/components/lux/company-detail/tabs/LifecycleTab.tsx": [
+   "src/components/lux/company-detail/LifecycleSection.tsx",
+   "src/components/lux/company-filters-utils.ts",
+   "src/hooks/useCompanyLifecycle.ts"
+  ],
+  "src/components/lux/company-detail/tabs/SignalsTab.tsx": [
+   "src/components/lux/company-detail/strength.ts",
+   "src/components/lux/company-detail/tabs/EmptyTab.tsx",
+   "src/components/ui/badge.tsx",
+   "src/hooks/useCompanyDetails.ts"
+  ],
+  "src/components/lux/company-detail/tabs/TechStackTab.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/separator.tsx"
+  ],
+  "src/components/lux/company-detail/tabs/TimelineTab.tsx": [
+   "src/components/lux/company-detail/tabs/EmptyTab.tsx",
+   "src/components/lux/company-detail/timeline.tsx",
+   "src/hooks/useCompanyDetails.ts"
   ],
   "src/components/lux/dashboard/PerformanceChart.tsx": [
    "src/hooks/useThemeColors.ts"
