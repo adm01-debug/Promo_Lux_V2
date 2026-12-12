@@ -25,6 +25,7 @@ import {
   type GoalMetric,
   type GoalPeriod,
 } from "@/hooks/useSalesGoals";
+import { useCan } from "@/hooks/usePermissions";
 
 const formatCurrency = (v: number, currency = "BRL") =>
   v.toLocaleString("pt-BR", { style: "currency", currency, maximumFractionDigits: 0 });
@@ -121,6 +122,11 @@ export const GoalsTab = () => {
   const { data: members } = useOrgMembers(activeOrgId);
   const [period, setPeriod] = useState<GoalPeriod>("month");
   const { data: goals, isLoading } = useSalesGoals(period);
+  // A RLS de `sales_goals` exige admin para editar e remover; quem nao pode
+  // criar tambem nao gerencia, e vice-versa. Criar segue `sdr+`.
+  const podeCriarMeta = useCan("deals", "create");
+  const podeRemoverMeta = useCan("deals", "delete");
+  const gerenciaMetas = podeCriarMeta && podeRemoverMeta;
   const createGoal = useCreateGoal();
   const updateGoal = useUpdateGoal();
   const deleteGoal = useDeleteGoal();
@@ -178,11 +184,13 @@ export const GoalsTab = () => {
             </SelectContent>
           </Select>
           <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-              <Button size="sm" className="h-8 gap-1 text-xs">
-                <Plus className="h-3.5 w-3.5" /> Nova meta
-              </Button>
-            </DialogTrigger>
+            {gerenciaMetas && (
+              <DialogTrigger asChild>
+                <Button size="sm" className="h-8 gap-1 text-xs">
+                  <Plus className="h-3.5 w-3.5" /> Nova meta
+                </Button>
+              </DialogTrigger>
+            )}
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Nova meta</DialogTitle>
@@ -302,7 +310,7 @@ export const GoalsTab = () => {
                   <GoalCard
                     key={g.goal_id}
                     goal={g}
-                    canManage
+                    canManage={gerenciaMetas}
                     onEdit={(id, target) => updateGoal.mutate({ id, target })}
                     onDelete={(id) => deleteGoal.mutate(id)}
                   />
@@ -320,7 +328,7 @@ export const GoalsTab = () => {
                   <GoalCard
                     key={g.goal_id}
                     goal={g}
-                    canManage
+                    canManage={gerenciaMetas}
                     onEdit={(id, target) => updateGoal.mutate({ id, target })}
                     onDelete={(id) => deleteGoal.mutate(id)}
                   />

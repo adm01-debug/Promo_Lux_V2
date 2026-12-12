@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import { resolverConfigLlm } from "../_shared/llm-config.ts";
 import {
   checkFunctionRateLimit,
   rateLimitResponseBody,
@@ -125,7 +126,8 @@ serve(async (req) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-    const lovableApiKey = Deno.env.get("LOVABLE_API_KEY")!;
+    const llm = resolverConfigLlm();
+    if (!llm.chave) throw new Error("AI_API_KEY/LOVABLE_API_KEY ausente");
 
     // Validate JWT
     const authHeader = req.headers.get("Authorization");
@@ -234,15 +236,15 @@ Você pode:
 
 Se o usuário pedir algo que requer ação (criar workflow, raspar, etc.), descreva os passos e sugira usar a interface correspondente.`;
 
-    // Call Lovable AI (Google Gemini)
-    const aiResponse = await fetchComPrazo("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    // Chama o provedor de LLM configurado (AI_BASE_URL / AI_MODEL).
+    const aiResponse = await fetchComPrazo(llm.endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${lovableApiKey}`,
+        Authorization: `Bearer ${llm.chave}`,
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: llm.modelo,
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: message },

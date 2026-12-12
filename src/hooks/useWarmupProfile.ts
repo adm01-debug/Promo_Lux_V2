@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { toast } from "sonner";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 /**
  * Aquecimento (warm-up) de dominio para envio de campanhas.
@@ -85,11 +86,13 @@ export function useWarmupProfile() {
       if (problem) throw new Error(problem);
       const existing = profileQuery.data;
       if (existing) {
-        const { error } = await db
+        const { data, error } = await db
           .from("warmup_profiles")
           .update(input as never)
-          .eq("id", existing.id);
+          .eq("id", existing.id)
+          .select("id");
         if (error) throw error;
+        exigirLinhaGravada(data, "Só administradores podem alterar o aquecimento.");
         return;
       }
       const { error } = await db.from("warmup_profiles").insert([input] as never);
@@ -104,8 +107,9 @@ export function useWarmupProfile() {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("warmup_profiles").delete().eq("id", id);
+      const { data, error } = await db.from("warmup_profiles").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem desativar o aquecimento.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["warmup-profile"] });
