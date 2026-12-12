@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(metas): receita das metas e do ranking quebrada por moeda (#569)",
    "fix(campanhas): avisa data de inicio futura ao ativar e no drawer de destinatarios (#581)",
    "fix(a11y): nome acessivel nos botoes de icone restantes (F2) (#587)",
    "chore(rls): guarda de sincronia entre os registries RLS front e edge (#582)",
-   "feat(ux): avançar na navegação, aviso de tempo real caído e erro isolado por tela (#588)",
-   "infra(ci): uma lane de concurrency por branch para a fila nao travar (#589)"
+   "feat(ux): avançar na navegação, aviso de tempo real caído e erro isolado por tela (#588)"
   ]
  },
  "pr_template": null,

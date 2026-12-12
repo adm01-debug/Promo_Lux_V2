@@ -1712,11 +1712,11 @@
   {
    "arquivo": "src/lib/__tests__/money.test.ts",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 101,
    "testa": [
     "src/lib/money.ts"
    ],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "src/lib/__tests__/orgErrorHandler.audit.test.ts",

@@ -226,7 +226,7 @@
     "GoalsTab"
    ],
    "export_default": null,
-   "linhas": 330,
+   "linhas": 343,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -248,7 +248,7 @@
     "LeaderboardTab"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 179,
    "dominio": "components/lux",
    "hooks_locais": [
     "useLeaderboard"

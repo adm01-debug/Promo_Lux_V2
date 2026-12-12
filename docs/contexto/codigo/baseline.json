@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ffce151cfd2bbe95ef9e7583a55e5613fc37e6b1",
+  "commit": "4a175bfdbcddb09a1d24e204a87b04a080c67fca",
   "branch": "main",
-  "data_commit": "2026-12-12T19:44:46-03:00",
+  "data_commit": "2026-12-12T20:00:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4a175bf",
+    "data": "2026-12-12",
+    "assunto": "fix(metas): receita das metas e do ranking quebrada por moeda (#569)"
+   },
    {
     "sha": "ffce151",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "aa9b982",
     "data": "2026-12-12",
     "assunto": "feat(campanhas): tela de e-mails enviados por campanha (#547)"
-   },
-   {
-    "sha": "21bf3be",
-    "data": "2026-12-11",
-    "assunto": "fix(test): roda o teste de tipos DecisionMakersGrid.test-d.ts na suite (#542)"
    }
   ],
-  "arquivos_mudados_7d": 490,
+  "arquivos_mudados_7d": 495,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 744
+    "mudancas": 742
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -210,11 +210,11 @@
     "mudancas": 22
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 18
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 19
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "package-lock.json",
     "mudancas": 18
    },
    {
@@ -270,15 +270,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "docs/GAPS-ENTERPRISE.md",
     "mudancas": 10
    },
    {
@@ -286,7 +278,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".github/workflows/edge-functions-deploy.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/GAPS-ENTERPRISE.md",
     "mudancas": 9
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1628,
+  "arquivos_total": 1629,
   "arquivos_codigo": 996,
-  "linhas_codigo": 164502,
+  "linhas_codigo": 164632,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 404,
+  "migrations": 405,
   "cron_jobs": 55,
   "testes": 298,
   "workflows": 12,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 382,
-   "linhas": 62173
+   "linhas": 62213
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,15 +572,15 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16718
+   "linhas": 16735
   },
   "src/integrations": {
    "arquivos": 19,
-   "linhas": 10027
+   "linhas": 10030
   },
   "src/lib": {
    "arquivos": 103,
-   "linhas": 9600
+   "linhas": 9670
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -618,7 +618,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 7920
+   "linhas": 7923
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",

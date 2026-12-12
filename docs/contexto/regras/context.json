@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ffce151cfd2bbe95ef9e7583a55e5613fc37e6b1",
+  "sha": "4a175bfdbcddb09a1d24e204a87b04a080c67fca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 22:56 UTC",
-  "files_total": 1651,
-  "code_files": 1417,
-  "code_lines": 200267
+  "generated_at": "2026-12-12 23:09 UTC",
+  "files_total": 1652,
+  "code_files": 1418,
+  "code_lines": 200553
  },
  "version": "1.3.2",
- "facts_hash": "3c3797b153aeea7c",
+ "facts_hash": "02cabc3b121db901",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 598,
-   ".sql": 417,
+   ".sql": 418,
    ".tsx": 364,
    ".mjs": 28,
    ".py": 7,
@@ -13155,6 +13155,13 @@
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "won_value_by_currency",
+      "type": "Json not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -13167,6 +13174,13 @@
      {
       "name": "achieved",
       "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "achieved_by_currency",
+      "type": "Json not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -13238,6 +13252,13 @@
      {
       "name": "achieved",
       "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "achieved_by_currency",
+      "type": "Json not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -26926,16 +26947,16 @@
     "src": "supabase/migrations/20261122160000_deal_lost_reasons.sql"
    },
    "sales_goal_progress": {
-    "body": "SELECT g.id AS goal_id, g.organization_id, g.owner_id, g.period, g.period_start, g.metric, g.target, CASE g.metric WHEN 'won_value' THEN COALESCE(w.total_value, 0) WHEN 'won_deals' THEN COALESCE(w.deal_count, 0) WHEN 'activities' THEN COALESCE(a.activity_count, 0) WHEN 'new_companies' THEN COALESCE(c.company_count, 0) ELSE 0 END AS achieved, CASE WHEN g.target > 0 THEN ROUND( (CASE g.metric WHEN 'won_value' THEN COALESCE(w.total_value, 0) WHEN 'won_deals' THEN COALESCE(w.deal_count, 0) WHEN 'activities' THEN COALESCE(a.activity_count, 0) WHEN 'new_companies' THEN COALESCE(c.company_count, 0) E …",
-    "src": "supabase/migrations/20261122170000_sales_goals.sql"
+    "body": "SELECT g.id AS goal_id, g.organization_id, g.owner_id, g.period, g.period_start, g.metric, g.target, CASE g.metric WHEN 'won_value'::text THEN COALESCE(w.total_value, (0)::numeric) WHEN 'won_deals'::text THEN COALESCE(w.deal_count, (0)::numeric) WHEN 'activities'::text THEN COALESCE(a.activity_count, (0)::numeric) WHEN 'new_companies'::text THEN COALESCE(c.company_count, (0)::numeric) ELSE (0)::numeric END AS achieved, CASE WHEN (g.target > (0)::numeric) THEN round((( CASE g.metric WHEN 'won_value'::text THEN COALESCE(w.total_value, (0)::numeric) WHEN 'won_deals'::text THEN COALESCE(w.deal_cou …",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
    },
    "sales_goals_detailed": {
-    "body": "SELECT p.*, pr.full_name AS owner_name, g.created_at, g.updated_at FROM public.sales_goal_progress p JOIN public.sales_goals g ON g.id = p.goal_id LEFT JOIN public.profiles pr ON pr.id = p.owner_id",
-    "src": "supabase/migrations/20261122170000_sales_goals.sql"
+    "body": "SELECT p.goal_id, p.organization_id, p.owner_id, p.period, p.period_start, p.metric, p.target, p.achieved, p.pct, pr.full_name AS owner_name, g.created_at, g.updated_at, p.achieved_by_currency FROM ((sales_goal_progress p JOIN sales_goals g ON ((g.id = p.goal_id))) LEFT JOIN profiles pr ON ((pr.id = p.owner_id)))",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
    },
    "org_leaderboard": {
-    "body": "WITH months AS ( SELECT DISTINCT date_trunc('month', d.closed_at)::date AS month_start, d.organization_id FROM public.deals d WHERE d.closed_at IS NOT NULL AND d.deleted_at IS NULL UNION SELECT DISTINCT date_trunc('month', ac.created_at)::date, ac.organization_id FROM public.deal_activities ac ), base AS ( SELECT m.organization_id, m.month_start, om.user_id, pr.full_name FROM months m JOIN public.organization_members om ON om.organization_id = m.organization_id LEFT JOIN public.profiles pr ON pr.id = om.user_id ) SELECT b.organization_id, b.user_id, b.full_name, b.month_start, COALESCE(w.won_d …",
-    "src": "supabase/migrations/20261122180000_org_leaderboard.sql"
+    "body": "WITH months AS ( SELECT DISTINCT (date_trunc('month'::text, d.closed_at))::date AS month_start, d.organization_id FROM deals d WHERE ((d.closed_at IS NOT NULL) AND (d.deleted_at IS NULL)) UNION SELECT DISTINCT (date_trunc('month'::text, ac_1.created_at))::date AS date_trunc, ac_1.organization_id FROM deal_activities ac_1 ), base AS ( SELECT m.organization_id, m.month_start, om.user_id, pr.full_name FROM ((months m JOIN organization_members om ON ((om.organization_id = m.organization_id))) LEFT JOIN profiles pr ON ((pr.id = om.user_id))) ) SELECT b.organization_id, b.user_id, b.full_name, b.mon …",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
    },
    "satisfaction_stats": {
     "body": "SELECT s.id AS survey_id, s.organization_id, s.name, s.kind, s.scale_max, s.active, COUNT(r.id) FILTER (WHERE r.responded_at IS NOT NULL) AS responses, ROUND(AVG(r.score) FILTER (WHERE r.responded_at IS NOT NULL)::numeric, 2) AS avg_score, COUNT(r.id) FILTER (WHERE r.responded_at IS NOT NULL AND r.score >= 9) AS promoters, COUNT(r.id) FILTER (WHERE r.responded_at IS NOT NULL AND r.score BETWEEN 7 AND 8) AS passives, COUNT(r.id) FILTER (WHERE r.responded_at IS NOT NULL AND r.score <= 6) AS detractors, COUNT(r.id) FILTER (WHERE r.responded_at IS NULL) AS pending, CASE WHEN COUNT(r.id) FILTER (WH …",
@@ -27359,6 +27380,7 @@
    "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql",
    "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql",
    "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
+   "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -36975,6 +36997,30 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sales_goal_progress",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sales_goals_detailed",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "org_leaderboard",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
    }
   ],
   "raises": [
@@ -41961,7 +42007,7 @@
   {
    "module": "src/components",
    "files": 382,
-   "lines": 62173,
+   "lines": 62213,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42218,7 +42264,7 @@
   {
    "module": "src/hooks",
    "files": 139,
-   "lines": 16718,
+   "lines": 16735,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -42455,7 +42501,7 @@
   {
    "module": "src/integrations",
    "files": 19,
-   "lines": 10027,
+   "lines": 10030,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -42515,7 +42561,7 @@
   {
    "module": "src/lib",
    "files": 103,
-   "lines": 9600,
+   "lines": 9670,
    "tables": [
     "campaigns",
     "companies",
@@ -42548,7 +42594,7 @@
     "geo.ts: Ponto, distanciaKm, dentroDoRaio",
     "helpLinks.ts: HELP_DESTINATIONS",
     "mfa-policy.ts: AdminMfaPolicy, ADMIN_MFA_POLICY_OFF, parseAdminMfaPolicy, MfaFactorLike, hasVerifiedTotpFactor, adminMfaEnrollmentRequired",
-    "money.ts: CurrencyTotal, groupByCurrency, formatMoney, formatCurrencyTotals",
+    "money.ts: CurrencyTotal, groupByCurrency, formatMoney, formatCurrencyTotals, parseCurrencyTotals, mergeCurrencyTotals",
     "orgErrorHandler.ts: registerQueryClient, viewForTable, navigateAfterOrgMismatch, runWithOrgRetry, OrgErrorBannerState, subscribeOrgErrorBanner",
     "permissions.ts: AppRole, Action, Entity, PERMISSION_MATRIX, can, ROLE_LABEL",
     "pipeline-funnel.ts: EtapaParaFunil, NegocioParaFunil, EstagioDoFunil, montarFunilDeEstagios, totaisDoFunil",
@@ -43010,8 +43056,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 404,
-   "lines": 33182,
+   "files": 405,
+   "lines": 33338,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -58003,8 +58049,18 @@
     "rule": "obrigatório"
    },
    {
+    "table": "org_leaderboard",
+    "column": "won_value_by_currency",
+    "rule": "obrigatório"
+   },
+   {
     "table": "sales_goal_progress",
     "column": "achieved",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sales_goal_progress",
+    "column": "achieved_by_currency",
     "rule": "obrigatório"
    },
    {
@@ -58045,6 +58101,11 @@
    {
     "table": "sales_goals_detailed",
     "column": "achieved",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sales_goals_detailed",
+    "column": "achieved_by_currency",
     "rule": "obrigatório"
    },
    {
@@ -71252,6 +71313,22 @@
    {
     "file": "src/lib/__tests__/money.test.ts",
     "name": "devolve lista vazia quando não há item"
+   },
+   {
+    "file": "src/lib/__tests__/money.test.ts",
+    "name": "money — quebra por moeda vinda do banco (item 120)"
+   },
+   {
+    "file": "src/lib/__tests__/money.test.ts",
+    "name": "lê o jsonb "
+   },
+   {
+    "file": "src/lib/__tests__/money.test.ts",
+    "name": "cai em lista vazia quando o banco devolve nulo ou formato inesperado"
+   },
+   {
+    "file": "src/lib/__tests__/money.test.ts",
+    "name": "acumula meses somando cada moeda separadamente"
    },
    {
     "file": "src/lib/__tests__/orgErrorHandler.audit.test.ts",
@@ -87056,16 +87133,16 @@
     "src": "supabase/migrations/20261122160000_deal_lost_reasons.sql"
    },
    "sales_goal_progress": {
-    "body": "SELECT g.id AS goal_id, g.organization_id, g.owner_id, g.period, g.period_start, g.metric, g.target, CASE g.metric WHEN 'won_value' THEN COALESCE(w.total_value, 0) WHEN 'won_deals' THEN COALESCE(w.deal_count, 0) WHEN 'activities' THEN COALESCE(a.activity_count, 0) WHEN 'new_companies' THEN COALESCE(c.company_count, 0) ELSE 0 END AS achieved, CASE WHEN g.target > 0 THEN ROUND( (CASE g.metric WHEN 'won_value' THEN COALESCE(w.total_value, 0) WHEN 'won_deals' THEN COALESCE(w.deal_count, 0) WHEN 'activities' THEN COALESCE(a.activity_count, 0) WHEN 'new_companies' THEN COALESCE(c.company_count, 0) E …",
-    "src": "supabase/migrations/20261122170000_sales_goals.sql"
+    "body": "SELECT g.id AS goal_id, g.organization_id, g.owner_id, g.period, g.period_start, g.metric, g.target, CASE g.metric WHEN 'won_value'::text THEN COALESCE(w.total_value, (0)::numeric) WHEN 'won_deals'::text THEN COALESCE(w.deal_count, (0)::numeric) WHEN 'activities'::text THEN COALESCE(a.activity_count, (0)::numeric) WHEN 'new_companies'::text THEN COALESCE(c.company_count, (0)::numeric) ELSE (0)::numeric END AS achieved, CASE WHEN (g.target > (0)::numeric) THEN round((( CASE g.metric WHEN 'won_value'::text THEN COALESCE(w.total_value, (0)::numeric) WHEN 'won_deals'::text THEN COALESCE(w.deal_cou …",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
    },
    "sales_goals_detailed": {
-    "body": "SELECT p.*, pr.full_name AS owner_name, g.created_at, g.updated_at FROM public.sales_goal_progress p JOIN public.sales_goals g ON g.id = p.goal_id LEFT JOIN public.profiles pr ON pr.id = p.owner_id",
-    "src": "supabase/migrations/20261122170000_sales_goals.sql"
+    "body": "SELECT p.goal_id, p.organization_id, p.owner_id, p.period, p.period_start, p.metric, p.target, p.achieved, p.pct, pr.full_name AS owner_name, g.created_at, g.updated_at, p.achieved_by_currency FROM ((sales_goal_progress p JOIN sales_goals g ON ((g.id = p.goal_id))) LEFT JOIN profiles pr ON ((pr.id = p.owner_id)))",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
    },
    "org_leaderboard": {
-    "body": "WITH months AS ( SELECT DISTINCT date_trunc('month', d.closed_at)::date AS month_start, d.organization_id FROM public.deals d WHERE d.closed_at IS NOT NULL AND d.deleted_at IS NULL UNION SELECT DISTINCT date_trunc('month', ac.created_at)::date, ac.organization_id FROM public.deal_activities ac ), base AS ( SELECT m.organization_id, m.month_start, om.user_id, pr.full_name FROM months m JOIN public.organization_members om ON om.organization_id = m.organization_id LEFT JOIN public.profiles pr ON pr.id = om.user_id ) SELECT b.organization_id, b.user_id, b.full_name, b.month_start, COALESCE(w.won_d …",
-    "src": "supabase/migrations/20261122180000_org_leaderboard.sql"
+    "body": "WITH months AS ( SELECT DISTINCT (date_trunc('month'::text, d.closed_at))::date AS month_start, d.organization_id FROM deals d WHERE ((d.closed_at IS NOT NULL) AND (d.deleted_at IS NULL)) UNION SELECT DISTINCT (date_trunc('month'::text, ac_1.created_at))::date AS date_trunc, ac_1.organization_id FROM deal_activities ac_1 ), base AS ( SELECT m.organization_id, m.month_start, om.user_id, pr.full_name FROM ((months m JOIN organization_members om ON ((om.organization_id = m.organization_id))) LEFT JOIN profiles pr ON ((pr.id = om.user_id))) ) SELECT b.organization_id, b.user_id, b.full_name, b.mon …",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
    },
    "satisfaction_stats": {
     "body": "SELECT s.id AS survey_id, s.organization_id, s.name, s.kind, s.scale_max, s.active, COUNT(r.id) FILTER (WHERE r.responded_at IS NOT NULL) AS responses, ROUND(AVG(r.score) FILTER (WHERE r.responded_at IS NOT NULL)::numeric, 2) AS avg_score, COUNT(r.id) FILTER (WHERE r.responded_at IS NOT NULL AND r.score >= 9) AS promoters, COUNT(r.id) FILTER (WHERE r.responded_at IS NOT NULL AND r.score BETWEEN 7 AND 8) AS passives, COUNT(r.id) FILTER (WHERE r.responded_at IS NOT NULL AND r.score <= 6) AS detractors, COUNT(r.id) FILTER (WHERE r.responded_at IS NULL) AS pending, CASE WHEN COUNT(r.id) FILTER (WH …",
@@ -101299,6 +101376,30 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sales_goal_progress",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sales_goals_detailed",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "org_leaderboard",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
    }
   ],
   "guards": [
@@ -108787,7 +108888,7 @@
   },
   "src/components/lux/analytics/GoalsTab.tsx": {
    "path": "src/components/lux/analytics/GoalsTab.tsx",
-   "lines": 330,
+   "lines": 343,
    "exports": [
     "const GoalsTab"
    ],
@@ -108804,7 +108905,7 @@
   },
   "src/components/lux/analytics/LeaderboardTab.tsx": {
    "path": "src/components/lux/analytics/LeaderboardTab.tsx",
-   "lines": 152,
+   "lines": 179,
    "exports": [
     "const LeaderboardTab"
    ]
@@ -115999,7 +116100,7 @@
   },
   "src/hooks/useLeaderboard.ts": {
    "path": "src/hooks/useLeaderboard.ts",
-   "lines": 67,
+   "lines": 81,
    "exports": [
     "type LeaderboardMetric",
     "interface LeaderboardRow",
@@ -117230,7 +117331,7 @@
   },
   "src/hooks/useSalesGoals.ts": {
    "path": "src/hooks/useSalesGoals.ts",
-   "lines": 132,
+   "lines": 135,
    "exports": [
     "type GoalPeriod",
     "type GoalMetric",
@@ -118733,7 +118834,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 7920,
+   "lines": 7923,
    "exports": [
     "type Json",
     "type Database",
@@ -120341,12 +120442,14 @@
   },
   "src/lib/money.ts": {
    "path": "src/lib/money.ts",
-   "lines": 58,
+   "lines": 87,
    "exports": [
     "interface CurrencyTotal",
     "function groupByCurrency",
     "function formatMoney",
-    "function formatCurrencyTotals"
+    "function formatCurrencyTotals",
+    "function parseCurrencyTotals",
+    "function mergeCurrencyTotals"
    ],
    "params": [
     {
@@ -121000,7 +121103,7 @@
   },
   "src/lib/__tests__/money.test.ts": {
    "path": "src/lib/__tests__/money.test.ts",
-   "lines": 60,
+   "lines": 101,
    "is_test": true,
    "tests": [
     "money — totais por moeda (etapa 120)",
@@ -121009,7 +121112,11 @@
     "formata cada total com o símbolo da própria moeda",
     "não derruba a tela quando o código da moeda é inválido",
     "junta os totais numa linha só",
-    "devolve lista vazia quando não há item"
+    "devolve lista vazia quando não há item",
+    "money — quebra por moeda vinda do banco (item 120)",
+    "lê o jsonb ",
+    "cai em lista vazia quando o banco devolve nulo ou formato inesperado",
+    "acumula meses somando cada moeda separadamente"
    ]
   },
   "src/lib/__tests__/orgErrorHandler.audit.test.ts": {
@@ -136213,6 +136320,10 @@
    "path": "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
    "lines": 27
   },
+  "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql": {
+   "path": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
+   "lines": 156
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -136223,10 +136334,26 @@
   }
  },
  "git": {
-  "sha": "ffce151cfd2bbe95ef9e7583a55e5613fc37e6b1",
+  "sha": "4a175bfdbcddb09a1d24e204a87b04a080c67fca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "4a175bf",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(metas): receita das metas e do ranking quebrada por moeda (#569)",
+    "files": [
+     "src/components/lux/analytics/GoalsTab.tsx",
+     "src/components/lux/analytics/LeaderboardTab.tsx",
+     "src/hooks/useLeaderboard.ts",
+     "src/hooks/useSalesGoals.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/__tests__/money.test.ts",
+     "src/lib/money.ts",
+     "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
+    ]
+   },
    {
     "sha": "ffce151",
     "date": "2026-12-12",
@@ -136634,18 +136761,6 @@
      "src/lib/helpLinks.test.ts",
      "src/lib/helpLinks.ts"
     ]
-   },
-   {
-    "sha": "4133381",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(types): elimina os 19 any explicitos restantes em scripts e edge functions (#527)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "scripts/gen-round18-preflight.ts",
-     "supabase/functions/_shared/hiker-client.ts",
-     "supabase/functions/instagram-worker/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -136660,6 +136775,14 @@
    [
     "docs/auditoria-planejado/03-qa-plano-001-147.md",
     3
+   ],
+   [
+    "src/components/lux/analytics/GoalsTab.tsx",
+    2
+   ],
+   [
+    "src/hooks/useSalesGoals.ts",
+    2
    ],
    [
     "src/components/lux/LushaIntelligenceView.tsx",
@@ -136714,19 +136837,11 @@
     2
    ],
    [
-    "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
+    "src/components/lux/analytics/LeaderboardTab.tsx",
     1
    ],
    [
-    "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/integrations/WebhooksPanel.tsx",
-    1
-   ],
-   [
-    "src/components/lux/organizations/MembershipAuditLog.tsx",
+    "src/hooks/useLeaderboard.ts",
     1
    ]
   ]

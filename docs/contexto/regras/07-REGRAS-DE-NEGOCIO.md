@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ffce151cfd` · branch `main` · 2026-12-12 22:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a175bfdbc` · branch `main` · 2026-12-12 23:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `email_sync_log` | `id` | PK; default gen_random_uuid() |
 | `email_sync_log` | `email_account_id` | obrigatório; FK → email_accounts.id ON DELETE CASCADE |
 | `email_sync_log` | `organization_id` | obrigatório |
-| … +977 linhas — lista completa em `context.json` | | |
+| … +980 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1654,9 +1654,9 @@ _nenhum item encontrado_
 | `v_sec_definer_anon_grants` | `SELECT n.nspname AS schema_name, p.proname AS function_name, pg_get_function_identity_arguments(p.oid) AS function_args, r.rolname AS grantee_role, 'EXECUTE' AS privilege_type, CASE WHEN r.rolname = 'anon' THEN '🔴 CRÍTICO' WHEN r.rolname = 'authenticated' AND p.prosecdef THEN '🟡 REVISAR' ELSE '🟢 OK' …` |
 | `v_extensions_audit` | `SELECT e.extname AS extension_name, n.nspname AS current_schema, e.extversion AS version, CASE n.nspname WHEN 'public' THEN '⚠️ Em public — candidata à migração para extensions' WHEN 'extensions' THEN '✅ Já no schema correto' ELSE '🔵 Outro schema — OK' END AS status, CASE e.extname WHEN 'uuid-ossp' …` |
 | `deal_lost_reason_stats` | `SELECT d.organization_id, r.id AS lost_reason_id, r.label, r.category, COUNT(*)::int AS deal_count, COALESCE(SUM(d.value), 0) AS total_value FROM public.deals d JOIN public.deal_lost_reasons r ON r.id = d.lost_reason_id JOIN public.deal_stages s ON s.id = d.stage_id AND s.type = 'lost' GROUP BY d.or …` |
-| `sales_goal_progress` | `SELECT g.id AS goal_id, g.organization_id, g.owner_id, g.period, g.period_start, g.metric, g.target, CASE g.metric WHEN 'won_value' THEN COALESCE(w.total_value, 0) WHEN 'won_deals' THEN COALESCE(w.deal_count, 0) WHEN 'activities' THEN COALESCE(a.activity_count, 0) WHEN 'new_companies' THEN COALESCE( …` |
-| `sales_goals_detailed` | `SELECT p.*, pr.full_name AS owner_name, g.created_at, g.updated_at FROM public.sales_goal_progress p JOIN public.sales_goals g ON g.id = p.goal_id LEFT JOIN public.profiles pr ON pr.id = p.owner_id` |
-| `org_leaderboard` | `WITH months AS ( SELECT DISTINCT date_trunc('month', d.closed_at)::date AS month_start, d.organization_id FROM public.deals d WHERE d.closed_at IS NOT NULL AND d.deleted_at IS NULL UNION SELECT DISTINCT date_trunc('month', ac.created_at)::date, ac.organization_id FROM public.deal_activities ac ), ba …` |
+| `sales_goal_progress` | `SELECT g.id AS goal_id, g.organization_id, g.owner_id, g.period, g.period_start, g.metric, g.target, CASE g.metric WHEN 'won_value'::text THEN COALESCE(w.total_value, (0)::numeric) WHEN 'won_deals'::text THEN COALESCE(w.deal_count, (0)::numeric) WHEN 'activities'::text THEN COALESCE(a.activity_count …` |
+| `sales_goals_detailed` | `SELECT p.goal_id, p.organization_id, p.owner_id, p.period, p.period_start, p.metric, p.target, p.achieved, p.pct, pr.full_name AS owner_name, g.created_at, g.updated_at, p.achieved_by_currency FROM ((sales_goal_progress p JOIN sales_goals g ON ((g.id = p.goal_id))) LEFT JOIN profiles pr ON ((pr.id = …` |
+| `org_leaderboard` | `WITH months AS ( SELECT DISTINCT (date_trunc('month'::text, d.closed_at))::date AS month_start, d.organization_id FROM deals d WHERE ((d.closed_at IS NOT NULL) AND (d.deleted_at IS NULL)) UNION SELECT DISTINCT (date_trunc('month'::text, ac_1.created_at))::date AS date_trunc, ac_1.organization_id FRO …` |
 | `satisfaction_stats` | `SELECT s.id AS survey_id, s.organization_id, s.name, s.kind, s.scale_max, s.active, COUNT(r.id) FILTER (WHERE r.responded_at IS NOT NULL) AS responses, ROUND(AVG(r.score) FILTER (WHERE r.responded_at IS NOT NULL)::numeric, 2) AS avg_score, COUNT(r.id) FILTER (WHERE r.responded_at IS NOT NULL AND r.s …` |
 | `email_template_stats` | `select t.organization_id, t.category, count(*)::integer as templates, count(*) filter (where t.usage_count > 0)::integer as usados, coalesce(sum(t.usage_count), 0)::integer as usos_totais, max(t.last_used_at) as ultimo_uso from public.email_templates t where t.deleted_at is null group by t.organizat …` |
 | `v_lusha_cache_stats` | `SELECT organization_id, count(*) AS total_contacts, count(*) FILTER (WHERE has_email) AS with_email, count(*) FILTER (WHERE has_phone) AS with_phone, count(*) FILTER (WHERE last_enriched_at IS NOT NULL AND last_enriched_at > (now() - ((COALESCE(data_freshness_ttl, 90) \|\| ' days'::text)::interval)) A …` |
@@ -2824,7 +2824,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2487 testes em 280 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2491 testes em 280 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2895,6 +2895,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useOrgCreditBudget.test.ts` | 11 | parseOrgCreditBudget · lê a linha da RPC (array de uma linha) · organização sem teto: consumo continua visível, teto não · resposta vazia ou inválida vira  … |
 | `src/hooks/__tests__/useRealtimeCompanies.test.ts` | 11 | useRealtimeCompanies · uses private channel name scoped to org id · applies organization_id filter in subscription config · does not subscribe when user is null … |
 | `src/lib/__tests__/geo.test.ts` | 11 | distanciaKm · é zero para o mesmo ponto · acerta São Paulo ↔ Rio de Janeiro (~357 km) · acerta São Paulo ↔ Brasília (~870 km) … |
+| `src/lib/__tests__/money.test.ts` | 11 | money — totais por moeda (etapa 120) · agrupa os valores por moeda em vez de somar tudo num número só · trata moeda ausente ou em branco como BRL e valor inválido como zero · formata cada total com o símbolo da própria moeda … |
 | `supabase/functions/_shared/__tests__/cors.test.ts` | 11 | corsPara: origem por requisicao · devolve a origem exata quando ela e legitima · cai para a origem canonica quando a origem e estranha · nunca devolve curinga … |
 | `supabase/functions/_shared/__tests__/crm-sync.test.ts` | 11 | salesforce: corpoDaConta manda o site como veio e os números arredondados · salesforce: campo opcional vazio não vira null no corpo · salesforce: acha por site OU nome e manda o Bearer · salesforce: apóstrofo no nome não quebra o SOQL (injeção) … |
 | `supabase/functions/_shared/__tests__/discover.test.ts` | 11 | descobrirPaginas · acha as paginas por grupo · nao sai do dominio da empresa · trata www como o mesmo site … |
@@ -2968,7 +2969,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useStatusPage.test.ts` | 7 | useSaveIncident / divulgacao na pagina publica · nao manda is_public quando o chamador nao decidiu (incidente nasce interno) · manda is_public = true quando o admin decide divulgar · permite tirar da pagina publica (is_public = false) num incidente existente … |
 | `src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts` | 7 | get_public_status() nao devolve incidente de outra organizacao · filtra por is_public no bloco de incidentes · continua escondendo incidente na lixeira · nao expoe a organizacao do incidente no payload publico … |
 | `src/integrations/supabase/__tests__/withOrg.readGuard.test.ts` | 7 | withOrg - leitura sem organizacao ativa · lanca MissingOrgContextError no select em tabela org-escopada · nao chega a montar a consulta no cliente · avisa o handler global antes de lancar … |
-| `src/lib/__tests__/money.test.ts` | 7 | money — totais por moeda (etapa 120) · agrupa os valores por moeda em vez de somar tudo num número só · trata moeda ausente ou em branco como BRL e valor inválido como zero · formata cada total com o símbolo da própria moeda … |
 | `src/lib/__tests__/orgErrorHandler.audit.test.ts` | 7 | recordOrgViolation — resiliência fire-and-forget · não quebra quando RLS rejeita o insert (retorno {error}) · não quebra quando o insert rejeita (rede/offline) · não quebra quando supabase.from(...).insert lança síncrono … |
 | `src/lib/__tests__/rlsRegistrySync.test.ts` | 7 | registry RLS frontend x edge · nenhuma lista tem tabela repetida · nenhuma tabela é testada e isenta ao mesmo tempo · toda tabela do registry do frontend é conhecida pelo runner … |
 | `src/lib/__tests__/signal-groups.test.ts` | 7 | agruparPorEmpresa · reune a mesma empresa e conta por forca · junta nomes iguais com caixa e espacos diferentes · ordena por sinais fortes e depois por volume … |

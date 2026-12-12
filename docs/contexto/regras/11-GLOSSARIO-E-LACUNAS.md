@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ffce151cfd` · branch `main` · 2026-12-12 22:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a175bfdbc` · branch `main` · 2026-12-12 23:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -94,7 +94,7 @@
 | `org_credit_budgets` | Etapa 151: teto mensal de credito pago por organizacao e provedor. Sem linha = sem teto. | 7 colunas | migration |
 | `org_function_rate_limits` | Etapa 232: contador de requisicoes por (funcao, escopo, hora) das edge functions pagas. Escrito e lido so pela service_role. | 8 colunas | migration |
 | `org_integrations` | Integracoes externas por org (HubSpot, Salesforce, Slack, etc.) | 8 colunas | migration |
-| `org_leaderboard` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `org_leaderboard` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | types.ts |
 | `org_proxies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `org_retry_policies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `org_scrape_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -119,9 +119,9 @@
 | `retry_policy_advisories` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `robots_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `role_permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `sales_goal_progress` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `sales_goal_progress` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | types.ts |
 | `sales_goals` | Metas e cotas por membro (GAPS-ENTERPRISE:147). | 11 colunas | migration |
-| `sales_goals_detailed` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
+| `sales_goals_detailed` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | types.ts |
 | `satisfaction_responses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `satisfaction_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | types.ts |
 | `satisfaction_surveys` | Pesquisas de NPS/CSAT por organizacao (GAPS-ENTERPRISE). | 10 colunas | migration |

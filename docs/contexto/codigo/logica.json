@@ -449,7 +449,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 7920,
+   "linhas": 7923,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1544,10 +1544,12 @@
     "CurrencyTotal",
     "formatCurrencyTotals",
     "formatMoney",
-    "groupByCurrency"
+    "groupByCurrency",
+    "mergeCurrencyTotals",
+    "parseCurrencyTotals"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 87,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1556,9 +1558,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 7,
    "usado_por_modulos": [
-    "components/lux"
+    "components/lux",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false
