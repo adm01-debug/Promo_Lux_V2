@@ -151,7 +151,7 @@
    "modulo": "components/lux",
    "arquivos": 266,
    "testes": 72,
-   "linhas": 51901,
+   "linhas": 51908,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -975,7 +975,7 @@
    "modulo": "hooks",
    "arquivos": 104,
    "testes": 1,
-   "linhas": 12003,
+   "linhas": 11999,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2533,7 +2533,7 @@
    "modulo": "pages",
    "arquivos": 12,
    "testes": 1,
-   "linhas": 2522,
+   "linhas": 2516,
    "itens_menu": [
     "Empresas (Admin)",
     "Monitoramento"

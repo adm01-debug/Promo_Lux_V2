@@ -2983,14 +2983,12 @@
     "useEffect",
     "useMap",
     "useMemo",
-    "useNow",
     "useQuery",
     "useQueryClient",
     "useState",
     "useToast"
    ],
    "hooks_locais": [
-    "useNow",
     "useToast"
    ],
    "tabelas": [
@@ -3005,7 +3003,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 21
   },
   {
    "id": "monitoring",

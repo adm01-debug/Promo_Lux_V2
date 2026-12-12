@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(ts): liga noUnusedLocals/noUnusedParameters e conclui os simbolos orfaos (consolida #543 e #583) (#586)",
+   "docs(qa): recontagem dos itens 001-147 contra o banco de produção (#555)",
+   "docs(qa): verificacao banco x front com evidencia de 2026-12-12 (#574)",
    "fix(hooks): espera a organizacao ativa em vez de consultar sem enabled (#557)",
-   "fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)",
-   "feat(demo): aviso de demonstração nas três rotas de página própria (#554)",
-   "chore(company-detail): extrai as 6 abas do modal de empresa (#553)",
-   "fix(build): tira o leaflet do carregamento inicial (#549)"
+   "fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)"
   ]
  },
  "pr_template": null,

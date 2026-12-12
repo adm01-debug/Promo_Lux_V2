@@ -656,12 +656,12 @@
   {
    "arquivo": "src/components/lux/__tests__/StakeholderCard.test.tsx",
    "tipo": "unit",
-   "linhas": 86,
+   "linhas": 92,
    "testa": [
     "src/components/lux/stakeholders/StakeholderCard.tsx",
     "src/components/lux/stakeholders/stakeholder-utils.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/components/lux/__tests__/StakeholderCriacao.test.tsx",
@@ -694,13 +694,13 @@
   {
    "arquivo": "src/components/lux/__tests__/StatsGrid.test.tsx",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 139,
    "testa": [
     "src/components/lux/StatsGrid.tsx",
     "src/components/ui/tooltip.tsx",
     "src/hooks/useDashboardData.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/components/lux/__tests__/WorkflowCard.test.tsx",
@@ -1137,7 +1137,7 @@
   {
    "arquivo": "src/hooks/__tests__/useAuditTrail.test.ts",
    "tipo": "unit",
-   "linhas": 155,
+   "linhas": 154,
    "testa": [
     "src/hooks/useAuditTrail.ts"
    ],

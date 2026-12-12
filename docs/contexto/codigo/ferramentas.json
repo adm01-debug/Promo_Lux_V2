@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (956)",
    "SQL (417)",
-   "Markdown (109)",
+   "Markdown (110)",
    "JSON (40)",
    "JavaScript (28)",
    "Shell (24)",
@@ -712,7 +712,7 @@
   },
   {
    "pasta": "docs/auditoria-planejado",
-   "arquivos_md": 9
+   "arquivos_md": 10
   },
   {
    "pasta": "docs/agentes",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7b1716891fa5e71afd04ff778661964a6816aa1d` (2026-12-12T13:49:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d803605eba616cbfe56cf2b9c5e9820d31372cfe` (2026-12-12T15:37:36-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (956), SQL (417), Markdown (109), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (956), SQL (417), Markdown (110), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1620 |
+| arquivos_total | 1621 |
 | arquivos_codigo | 990 |
-| linhas_codigo | 164062 |
+| linhas_codigo | 164074 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 293 |
 | workflows | 12 |
 | scripts | 76 |
-| docs_md | 109 |
+| docs_md | 110 |
 
 ## Onde ficam as coisas
 - telas: src/components (24), src/pages (12)
@@ -284,8 +284,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10071 nós · 22145 arestas · 908 comunidades · grafo do commit `7b171689`
-- comunidades maiores: react (262), Monitoring.tsx (241), vitest (167), cn (164), Index.tsx (150), useActiveOrganization (144), ref_node_fs (108), snapshot.py (101), useAuth (99), useDemo (94), LushaIntelligenceView.tsx (82), gerar.mjs (79)
+- 10077 nós · 22125 arestas · 921 comunidades · grafo do commit `d803605e`
+- comunidades maiores: Monitoring.tsx (196), button.tsx (142), OrgViolationsView.tsx (141), CampaignsView.tsx (111), react (110), cn (102), ref_node_fs (94), lucide-react (91), withOrg.ts (87), vitest (86), useAuth (85), corsPara (84)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), exigirLinhaGravada() (src/lib/write-guard.ts), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -297,13 +297,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (18)
 - scripts/automation.config.json (14)
 - src/components/lux/CampaignsView.tsx (14)
+- src/components/lux/CompanyDetailModal.tsx (14)
 - supabase/functions/campaign-dispatch/index.ts (14)
-- src/components/lux/CompanyDetailModal.tsx (13)
 - supabase/config.toml (13)
 - supabase/functions/public-api/index.ts (13)
 - .github/workflows/ci.yml (12)
 - src/components/lux/CompaniesView.tsx (12)
-- docs/GAPS-ENTERPRISE.md (11)
+- src/pages/Monitoring.tsx (12)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (11)
 
 ## Workflows
@@ -410,10 +410,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/prod-readiness.md` — Prod-Readiness — LUX IA (`adm01-debug/Promo_Lux_V2`) (137 linhas)
 - `docs/schema-tabelas-principais.md` — Schema das Tabelas Principais — LUX IA (1189 linhas)
 - `docs/webhooks.md` — Webhooks — Guia de Integração (115 linhas)
-- subpastas de docs/: docs/adr (29), docs/qa (13), docs/auditoria-planejado (9), docs/agentes (7), docs/estado (6), docs/runbooks (4), docs/pendencias (3), docs/contexto (1)
+- subpastas de docs/: docs/adr (29), docs/qa (13), docs/auditoria-planejado (10), docs/agentes (7), docs/estado (6), docs/runbooks (4), docs/pendencias (3), docs/contexto (1)
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-12 `d803605` chore(ts): liga noUnusedLocals/noUnusedParameters e conclui os simbolos orfaos (consolida #543 e #583) (#586)
+- 2026-12-12 `611ffd7` docs(qa): recontagem dos itens 001-147 contra o banco de produção (#555)
+- 2026-12-12 `f6b16c3` docs(qa): verificacao banco x front com evidencia de 2026-12-12 (#574)
 - 2026-12-12 `7b17168` fix(hooks): espera a organizacao ativa em vez de consultar sem enabled (#557)
 - 2026-12-12 `936c3cd` fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)
 - 2026-12-12 `9e591f1` feat(demo): aviso de demonstração nas três rotas de página própria (#554)
@@ -426,9 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `6ab9d2f` fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)
 - 2026-12-12 `4cd9fd0` fix: relatorios agendados recuperam o periodo perdido e respeitam o teto de destinatarios (#561)
 - 2026-12-12 `7d0293e` fix(espelho): sync do Singu pede spa_data em vez da coluna raw_data inexistente (#572)
-- 2026-12-12 `cd594bd` fix(cache): lista de campanhas e saude da DLQ por organizacao; barra mobile nao finge zero (#573)
-- 2026-12-12 `97ed4c7` fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)
-- 2026-12-12 `aa9b982` feat(campanhas): tela de e-mails enviados por campanha (#547)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

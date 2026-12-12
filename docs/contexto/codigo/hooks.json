@@ -176,10 +176,9 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 44,
+   "usado_por": 42,
    "usado_por_arquivos": [
     "src/App.tsx",
-    "src/components/lux/AddCompanyDialog.tsx",
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/DashboardView.tsx",
     "src/components/lux/GmapsScraperView.tsx",
@@ -205,9 +204,10 @@
     "src/hooks/useDeals.ts",
     "src/hooks/useEmailSuppressions.ts",
     "src/hooks/useEspelhoEntidades.ts",
-    "src/hooks/useICPConfig.ts",
     "src/hooks/useIpBlockedNotice.ts",
-    "src/hooks/useLeadScores.ts"
+    "src/hooks/useLeadScores.ts",
+    "src/hooks/useLostReasons.ts",
+    "src/hooks/useOnboardingState.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -680,7 +680,7 @@
    "hooks_exportados": [
     "useChangelog"
    ],
-   "linhas": 87,
+   "linhas": 86,
    "dominio": "hooks",
    "tabelas": [
     "changelog_entries"
@@ -1489,7 +1489,7 @@
    "hooks_exportados": [
     "useICPConfig"
    ],
-   "linhas": 140,
+   "linhas": 138,
    "dominio": "hooks",
    "tabelas": [
     "ipc_config"
@@ -1498,7 +1498,6 @@
    "edges": [],
    "hooks_internos": [
     "useActiveOrganization",
-    "useAuth",
     "useMutation",
     "useQuery",
     "useQueryClient"
@@ -1791,7 +1790,7 @@
    "hooks_exportados": [
     "useNavigationHistory"
    ],
-   "linhas": 177,
+   "linhas": 176,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2798,11 +2797,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 30,
+   "usado_por": 28,
    "usado_por_arquivos": [
-    "src/components/lux/AutoTopProgressBar.tsx",
     "src/components/lux/CommandPalette.tsx",
-    "src/components/lux/CompaniesMapView.tsx",
     "src/components/lux/CompaniesView.tsx",
     "src/components/lux/CompanyDetailModal.tsx",
     "src/components/lux/EditCompanyDialog.tsx",
@@ -2873,9 +2870,8 @@
     "useTheme"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/lux/DashboardView.tsx",
     "src/components/lux/dashboard/PerformanceChart.tsx"
    ],
    "coberto_por_testes": 0
