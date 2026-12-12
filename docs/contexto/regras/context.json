@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "239b4b36d4600b9f8f089492843ac0323cf2fb25",
+  "sha": "ffce151cfd2bbe95ef9e7583a55e5613fc37e6b1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 22:48 UTC",
+  "generated_at": "2026-12-12 22:56 UTC",
   "files_total": 1651,
   "code_files": 1417,
-  "code_lines": 200249
+  "code_lines": 200267
  },
  "version": "1.3.2",
- "facts_hash": "e52c8b19961a1c65",
+ "facts_hash": "3c3797b153aeea7c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41961,7 +41961,7 @@
   {
    "module": "src/components",
    "files": 382,
-   "lines": 62155,
+   "lines": 62173,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -59348,6 +59348,12 @@
     "field": "status",
     "value": "draft",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/lux/CampaignsView.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
    },
    {
     "file": "src/components/lux/CampaignsView.tsx",
@@ -106102,7 +106108,7 @@
   },
   "src/components/lux/CampaignsView.tsx": {
    "path": "src/components/lux/CampaignsView.tsx",
-   "lines": 582,
+   "lines": 593,
    "exports": [
     "const CampaignsView"
    ],
@@ -106173,6 +106179,11 @@
      "field": "status",
      "value": "draft",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -109382,7 +109393,7 @@
   },
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": {
    "path": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
-   "lines": 151,
+   "lines": 158,
    "exports": [
     "function CampaignRecipientsDrawer"
    ],
@@ -136212,10 +136223,20 @@
   }
  },
  "git": {
-  "sha": "239b4b36d4600b9f8f089492843ac0323cf2fb25",
+  "sha": "ffce151cfd2bbe95ef9e7583a55e5613fc37e6b1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ffce151",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(campanhas): avisa data de inicio futura ao ativar e no drawer de destinatarios (#581)",
+    "files": [
+     "src/components/lux/CampaignsView.tsx",
+     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx"
+    ]
+   },
    {
     "sha": "239b4b3",
     "date": "2026-12-12",
@@ -136625,19 +136646,6 @@
      "supabase/functions/_shared/hiker-client.ts",
      "supabase/functions/instagram-worker/index.ts"
     ]
-   },
-   {
-    "sha": "2afc2f5",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(react-hooks): sana os 6 warnings de exhaustive-deps e trava regressao (#526)",
-    "files": [
-     "eslint.config.js",
-     "scripts/ci/eslint-baseline.json",
-     "src/components/lux/CompanyDetailModal.tsx",
-     "src/components/lux/EditCompanyDialog.tsx",
-     "src/components/lux/LushaIntelligenceView.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -136646,16 +136654,16 @@
     6
    ],
    [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    3
-   ],
-   [
-    "src/components/lux/CompanyDetailModal.tsx",
+    "src/components/lux/CampaignsView.tsx",
     3
    ],
    [
     "docs/auditoria-planejado/03-qa-plano-001-147.md",
     3
+   ],
+   [
+    "src/components/lux/LushaIntelligenceView.tsx",
+    2
    ],
    [
     "src/components/lux/company-detail/tabs/ContactsTab.tsx",
@@ -136678,7 +136686,7 @@
     2
    ],
    [
-    "src/components/lux/EditCompanyDialog.tsx",
+    "src/components/lux/CompanyDetailModal.tsx",
     2
    ],
    [
@@ -136706,12 +136714,8 @@
     2
    ],
    [
-    "src/components/lux/CampaignsView.tsx",
-    2
-   ],
-   [
-    "scripts/ci/eslint-baseline.json",
-    2
+    "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
+    1
    ],
    [
     "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx",
@@ -136719,6 +136723,10 @@
    ],
    [
     "src/components/lux/integrations/WebhooksPanel.tsx",
+    1
+   ],
+   [
+    "src/components/lux/organizations/MembershipAuditLog.tsx",
     1
    ]
   ]

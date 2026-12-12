@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "239b4b36d4600b9f8f089492843ac0323cf2fb25",
+  "commit": "ffce151cfd2bbe95ef9e7583a55e5613fc37e6b1",
   "branch": "main",
-  "data_commit": "2026-12-12T18:49:57-03:00",
+  "data_commit": "2026-12-12T19:44:46-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ffce151",
+    "data": "2026-12-12",
+    "assunto": "fix(campanhas): avisa data de inicio futura ao ativar e no drawer de destinatarios (#581)"
+   },
    {
     "sha": "239b4b3",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "21bf3be",
     "data": "2026-12-11",
     "assunto": "fix(test): roda o teste de tipos DecisionMakersGrid.test-d.ts na suite (#542)"
-   },
-   {
-    "sha": "90c93cb",
-    "data": "2026-12-11",
-    "assunto": "fix(rls): registry do harness passa a cobrir as 6 tabelas que so existiam no frontend (#537)"
    }
   ],
-  "arquivos_mudados_7d": 489,
+  "arquivos_mudados_7d": 490,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 743
+    "mudancas": 744
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -210,19 +210,19 @@
     "mudancas": 22
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 19
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 18
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 18
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 14
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1628,
   "arquivos_codigo": 996,
-  "linhas_codigo": 164484,
+  "linhas_codigo": 164502,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 382,
-   "linhas": 62155
+   "linhas": 62173
   },
   "src/contexts": {
    "arquivos": 10,

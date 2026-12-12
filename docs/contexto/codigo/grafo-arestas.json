@@ -986,7 +986,8 @@
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/campaign-start.ts"
   ],
   "src/components/lux/campaigns/CampaignTrackingDrawer.tsx": [
    "src/components/lux/DataError.tsx",

@@ -689,7 +689,7 @@
     "CampaignRecipientsDrawer"
    ],
    "export_default": null,
-   "linhas": 151,
+   "linhas": 158,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -763,7 +763,7 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 582,
+   "linhas": 593,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
