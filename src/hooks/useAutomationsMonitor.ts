@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
+import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useAuth } from "@/contexts/auth-context";
 import type { Tables } from "@/integrations/supabase/types";
@@ -43,7 +43,6 @@ function useCompanies() {
   return useQuery({
     queryKey: ["automations", "companies", activeOrgId],
     queryFn: async (): Promise<CompanyAutomationRow[]> => {
-      if (!getActiveOrgId()) return [];
       const { data, error } = await db
         .from("companies")
         .select("id,name,source,enriched,ipc_score,lat,lng,updated_at,created_at")
@@ -53,6 +52,7 @@ function useCompanies() {
       if (error) throw error;
       return (data ?? []) as CompanyAutomationRow[];
     },
+    enabled: !!activeOrgId,
     refetchInterval: 30_000,
   });
 }
@@ -62,7 +62,6 @@ function useQueue() {
   return useQuery({
     queryKey: ["automations", "queue", activeOrgId],
     queryFn: async (): Promise<QueueRow[]> => {
-      if (!getActiveOrgId()) return [];
       const { data, error } = await db
         .from("scrape_queue")
         .select("*")
@@ -71,6 +70,7 @@ function useQueue() {
       if (error) throw error;
       return (data ?? []) as QueueRow[];
     },
+    enabled: !!activeOrgId,
     refetchInterval: 15_000,
   });
 }
@@ -80,7 +80,6 @@ function useEvents() {
   return useQuery({
     queryKey: ["automations", "events", activeOrgId],
     queryFn: async (): Promise<EventRow[]> => {
-      if (!getActiveOrgId()) return [];
       const { data, error } = await db
         .from("automation_execution_logs")
         .select("*")
@@ -89,6 +88,7 @@ function useEvents() {
       if (error) throw error;
       return (data ?? []) as EventRow[];
     },
+    enabled: !!activeOrgId,
     refetchInterval: 15_000,
   });
 }
@@ -98,7 +98,6 @@ function useDeadLetter() {
   return useQuery({
     queryKey: ["automations", "dead-letter", activeOrgId],
     queryFn: async (): Promise<DeadLetterRow[]> => {
-      if (!getActiveOrgId()) return [];
       const { data, error } = await db
         .from("scrape_dead_letter")
         .select("*")
@@ -108,6 +107,7 @@ function useDeadLetter() {
       if (error) throw error;
       return (data ?? []) as DeadLetterRow[];
     },
+    enabled: !!activeOrgId,
     refetchInterval: 30_000,
   });
 }

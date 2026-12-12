@@ -19,6 +19,7 @@ export function useWeeklyPerformance() {
 
   return useQuery({
     queryKey: ["weekly-performance", isDemoMode, activeOrgId],
+    enabled: isDemoMode || !!activeOrgId,
     queryFn: isDemoMode
       ? () => DEMO_PERFORMANCE
       : async (): Promise<DayPerformance[]> => {
