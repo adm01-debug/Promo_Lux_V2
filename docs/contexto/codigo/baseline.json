@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aa9b982f31a9a54dfa860648ad349b8dee0afc44",
+  "commit": "97ed4c75492293b91cc1a95e0670998e4f8209cd",
   "branch": "main",
-  "data_commit": "2026-12-12T01:13:01-03:00",
+  "data_commit": "2026-12-12T02:56:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "97ed4c7",
+    "data": "2026-12-12",
+    "assunto": "fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)"
+   },
    {
     "sha": "aa9b982",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "ed73b31",
     "data": "2026-12-11",
     "assunto": "feat(tracking): utm nos links rastreados das campanhas (#502)"
-   },
-   {
-    "sha": "a9a84fd",
-    "data": "2026-12-11",
-    "assunto": "feat(dashboard): mostrar e ocultar widgets com layout por usuario (#507)"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 449,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -184,11 +184,11 @@
     "mudancas": 18
    },
    {
-    "pasta": "scripts/automation.config.json",
-    "mudancas": 16
+    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 15
    },
    {
-    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "pasta": "scripts/automation.config.json",
     "mudancas": 15
    },
    {
@@ -218,11 +218,11 @@
     "mudancas": 18
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 16
+    "arquivo": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 15
    },
    {
-    "arquivo": "docs/GAPS-ENTERPRISE.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 15
    },
    {
@@ -266,12 +266,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/db-migrations.yml",
+    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 11
    },
    {
-    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 11
+    "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 10
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1601,
-  "arquivos_codigo": 971,
-  "linhas_codigo": 162645,
+  "arquivos_total": 1602,
+  "arquivos_codigo": 972,
+  "linhas_codigo": 162711,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
-  "modulos": 23,
+  "modulos": 24,
   "componentes": 278,
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
   "migrations": 404,
   "cron_jobs": 55,
-  "testes": 287,
+  "testes": 288,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -587,8 +587,8 @@
    "linhas": 49
   },
   "src/pages": {
-   "arquivos": 13,
-   "linhas": 2546
+   "arquivos": 14,
+   "linhas": 2612
   },
   "src/test": {
    "arquivos": 4,

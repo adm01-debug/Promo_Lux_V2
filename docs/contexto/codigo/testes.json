@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 287,
+ "total": 288,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 263
+  "unit": 264
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 227
+   "arquivos": 228
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1877,6 +1877,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/pages/__tests__/AdminCompanies.demo.test.tsx",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/pages/AdminCompanies.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/PrivacyPolicy.test.tsx",
    "tipo": "unit",
    "linhas": 36,
@@ -2858,6 +2867,7 @@
   "src/lib/utils.ts": 1,
   "src/lib/validarEnv.ts": 1,
   "src/lib/viewRegistry.ts": 2,
+  "src/pages/AdminCompanies.tsx": 1,
   "src/pages/Monitoring.tsx": 1,
   "src/pages/PrivacyPolicy.tsx": 1,
   "supabase/functions/_shared/api-rate-limit.ts": 2,
@@ -2932,7 +2942,6 @@
  "sem_teste": {
   "telas": [
    "src/pages/AcceptInvite.tsx",
-   "src/pages/AdminCompanies.tsx",
    "src/pages/CnpjSettingsPage.tsx",
    "src/pages/Index.tsx",
    "src/pages/Login.tsx",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa9b982f31` · branch `main` · 2026-12-12 04:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `97ed4c7549` · branch `main` · 2026-12-12 07:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2801,7 +2801,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2403 testes em 269 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2406 testes em 270 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3059,6 +3059,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts` | 3 | caminho de envio respeita a lixeira da lista de supressao · toda leitura de email_suppressions carrega deleted_at IS NULL · a consulta de supressao do lote e escopada pela organizacao da campanha |
 | `src/lib/mcp/__tests__/emissor-projeto.test.ts` | 3 | emissor de autenticacao do MCP (etapa 046) · usa o mesmo projeto do config.toml · aponta para um project ref plausivel, nunca para um projeto de teste |
 | `src/pages/PrivacyPolicy.test.tsx` | 3 | PrivacyPolicy · publica o encarregado com o mesmo nome e e-mail do módulo (art. 41, §1) · nao publica canal de contato no dominio morto lux-ai.com.br |
+| `src/pages/__tests__/AdminCompanies.demo.test.tsx` | 3 | AdminCompaniesView — modo demonstração · não chama admin-list-companies sem sessão e explica a ausência de dados · fora da demonstração consulta a function e renderiza a contagem |
 | `supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts` | 3 | CORS: origem restrita nas edge functions · encontra as edge functions · nenhuma devolve Access-Control-Allow-Origin com curinga |
 | `supabase/functions/_shared/__tests__/gmaps-mapper.test.ts` | 3 | parseCsv respects quoted commas and escapes · mapGmapsRow extracts full 36-field set from gosom CSV row · mapGmapsRow uses safe fallbacks for missing fields |
 | `supabase/functions/_shared/__tests__/linkedin-url.test.ts` | 3 | publicIdFromLinkedInUrl · extrai de ${nome} · retorna vazio para ${nome} |

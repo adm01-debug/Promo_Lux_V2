@@ -601,16 +601,20 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useContext",
+    "useDemo",
     "useState"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDemo"
+   ],
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 8
+   "arquivos_puxados": 9
   },
   {
    "protegida": false,

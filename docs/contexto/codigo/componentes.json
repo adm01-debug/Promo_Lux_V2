@@ -4497,9 +4497,11 @@
     "AdminCompaniesView"
    ],
    "export_default": "AdminCompaniesView",
-   "linhas": 180,
+   "linhas": 192,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDemo"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

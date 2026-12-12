@@ -2759,6 +2759,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/contexts/demo-context.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/CnpjSettingsPage.tsx": [

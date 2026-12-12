@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aa9b982f31a9a54dfa860648ad349b8dee0afc44",
+  "sha": "97ed4c75492293b91cc1a95e0670998e4f8209cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 04:24 UTC",
-  "files_total": 1624,
-  "code_files": 1392,
-  "code_lines": 198410
+  "generated_at": "2026-12-12 07:05 UTC",
+  "files_total": 1625,
+  "code_files": 1393,
+  "code_lines": 198476
  },
  "version": "1.3.2",
- "facts_hash": "dc9ef0007e958bc0",
+ "facts_hash": "0680e46b929e07d0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -265,7 +265,7 @@
   "languages": {
    ".ts": 589,
    ".sql": 417,
-   ".tsx": 348,
+   ".tsx": 349,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -38182,7 +38182,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 8
+    "deps_count": 9
    },
    {
     "path": "",
@@ -42677,8 +42677,8 @@
   },
   {
    "module": "src/pages",
-   "files": 13,
-   "lines": 2546,
+   "files": 14,
+   "lines": 2612,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -42729,7 +42729,8 @@
     "src/pages/PrivacyPolicy.tsx",
     "src/pages/ResetPassword.tsx",
     "src/pages/StatusPage.tsx",
-    "src/pages/SurveyResponse.tsx"
+    "src/pages/SurveyResponse.tsx",
+    "src/pages/__tests__/AdminCompanies.demo.test.tsx"
    ]
   },
   {
@@ -71915,6 +71916,18 @@
    {
     "file": "src/pages/PrivacyPolicy.test.tsx",
     "name": "nao publica canal de contato no dominio morto lux-ai.com.br"
+   },
+   {
+    "file": "src/pages/__tests__/AdminCompanies.demo.test.tsx",
+    "name": "AdminCompaniesView — modo demonstração"
+   },
+   {
+    "file": "src/pages/__tests__/AdminCompanies.demo.test.tsx",
+    "name": "não chama admin-list-companies sem sessão e explica a ausência de dados"
+   },
+   {
+    "file": "src/pages/__tests__/AdminCompanies.demo.test.tsx",
+    "name": "fora da demonstração consulta a function e renderiza a contagem"
    },
    {
     "file": "src/test/example.test.ts",
@@ -121435,7 +121448,7 @@
   },
   "src/pages/AdminCompanies.tsx": {
    "path": "src/pages/AdminCompanies.tsx",
-   "lines": 180,
+   "lines": 192,
    "exports": [
     "function AdminCompaniesView"
    ],
@@ -121644,6 +121657,19 @@
    "lines": 160,
    "exports": [
     "default SurveyResponse"
+   ]
+  },
+  "src/pages/__tests__/AdminCompanies.demo.test.tsx": {
+   "path": "src/pages/__tests__/AdminCompanies.demo.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "AdminCompaniesView — modo demonstração",
+    "não chama admin-list-companies sem sessão e explica a ausência de dados",
+    "fora da demonstração consulta a function e renderiza a contagem"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/test/example.test.ts": {
@@ -135272,10 +135298,20 @@
   }
  },
  "git": {
-  "sha": "aa9b982f31a9a54dfa860648ad349b8dee0afc44",
+  "sha": "97ed4c75492293b91cc1a95e0670998e4f8209cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "97ed4c7",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)",
+    "files": [
+     "src/pages/AdminCompanies.tsx",
+     "src/pages/__tests__/AdminCompanies.demo.test.tsx"
+    ]
+   },
    {
     "sha": "aa9b982",
     "date": "2026-12-12",
@@ -135640,21 +135676,12 @@
      "docs/auditoria-planejado/02-gaps-enterprise.md",
      "public/.well-known/security.txt"
     ]
-   },
-   {
-    "sha": "b1dd4f1",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs: reauditoria dos gaps E2, E9, C10, B3, G3 e Q6 contra producao (#516)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    17
+    16
    ],
    [
     "src/components/lux/CampaignsView.tsx",
@@ -135687,6 +135714,14 @@
    [
     "src/components/lux/campaigns/CampaignFormFields.tsx",
     2
+   ],
+   [
+    "src/pages/AdminCompanies.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/AdminCompanies.demo.test.tsx",
+    1
    ],
    [
     "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
@@ -135722,14 +135757,6 @@
    ],
    [
     "src/lib/encarregado-dados.ts",
-    1
-   ],
-   [
-    "src/pages/PrivacyPolicy.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/ErrorBoundary.tsx",
     1
    ]
   ]
