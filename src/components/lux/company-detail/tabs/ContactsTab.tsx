@@ -46,12 +46,12 @@ export const ContactsTab = ({ contacts, isLoading }: ContactsTabProps) => {
           </div>
           <div className="flex gap-1 flex-shrink-0">
             {contact.email && (
-              <Button size="icon" variant="ghost" className="h-7 w-7" title="Enviar email" asChild>
+              <Button size="icon" variant="ghost" className="h-7 w-7" title="Enviar email" aria-label={`Enviar e-mail para ${contact.email}`} asChild>
                 <a href={`mailto:${contact.email}`}><Mail className="h-3.5 w-3.5" /></a>
               </Button>
             )}
             {contact.linkedin_url && (
-              <Button size="icon" variant="ghost" className="h-7 w-7" title="Ver LinkedIn" asChild>
+              <Button size="icon" variant="ghost" className="h-7 w-7" title="Ver LinkedIn" aria-label="Abrir o LinkedIn do contato" asChild>
                 <a href={contact.linkedin_url} target="_blank" rel="noopener noreferrer"><Linkedin className="h-3.5 w-3.5" /></a>
               </Button>
             )}

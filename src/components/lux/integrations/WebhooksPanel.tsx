@@ -83,13 +83,13 @@ export function WebhooksPanel() {
               )}
             </div>
             <div className="flex gap-1">
-              <Button size="icon" variant="ghost" onClick={() => setSelected(h)} title="Entregas">
+              <Button size="icon" variant="ghost" onClick={() => setSelected(h)} title="Entregas" aria-label="Ver entregas do webhook">
                 <Eye className="h-3.5 w-3.5" />
               </Button>
-              <Button size="icon" variant="ghost" onClick={() => updateWebhook.mutate({ id: h.id, active: !h.active })} title="Ativar/desativar">
+              <Button size="icon" variant="ghost" onClick={() => updateWebhook.mutate({ id: h.id, active: !h.active })} title="Ativar/desativar" aria-label={h.active ? "Desativar webhook" : "Ativar webhook"}>
                 <Power className={cn("h-3.5 w-3.5", h.active && "text-success")} />
               </Button>
-              <Button size="icon" variant="ghost" onClick={() => deleteWebhook.mutate(h.id)} title="Excluir">
+              <Button size="icon" variant="ghost" onClick={() => deleteWebhook.mutate(h.id)} title="Excluir" aria-label="Excluir webhook">
                 <Trash2 className="h-3.5 w-3.5 text-destructive" />
               </Button>
             </div>
