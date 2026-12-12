@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "052307445994d6788d5054e1a305fc43388475f8",
+  "commit": "996f3c54a70f23a0f9b85ed9b3bd0644a180a859",
   "branch": "main",
-  "data_commit": "2026-12-12T17:52:37-03:00",
+  "data_commit": "2026-12-12T18:13:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "996f3c5",
+    "data": "2026-12-12",
+    "assunto": "feat(ux): avançar na navegação, aviso de tempo real caído e erro isolado por tela (#588)"
+   },
    {
     "sha": "0523074",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "9c9028e",
     "data": "2026-12-11",
     "assunto": "fix(lgpd): politica de privacidade deixa de publicar canal no dominio morto lux-ai.com.br (#538)"
-   },
-   {
-    "sha": "1bff15a",
-    "data": "2026-12-11",
-    "assunto": "fix(ui): atalhos de ajuda deixam de apontar para o dominio morto lux-ai.com.br (#532)"
    }
   ],
-  "arquivos_mudados_7d": 476,
+  "arquivos_mudados_7d": 485,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 729
+    "mudancas": 736
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -262,6 +262,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/pages/Index.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 11
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/Index.tsx",
     "mudancas": 10
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1622,
-  "arquivos_codigo": 990,
-  "linhas_codigo": 164074,
+  "arquivos_total": 1626,
+  "arquivos_codigo": 994,
+  "linhas_codigo": 164363,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 29,
   "modulos": 24,
-  "componentes": 286,
+  "componentes": 287,
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
   "migrations": 404,
   "cron_jobs": 55,
-  "testes": 293,
+  "testes": 296,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 111
@@ -388,7 +388,7 @@
   },
   "e2e/navigation.spec.ts": {
    "arquivos": 1,
-   "linhas": 351
+   "linhas": 358
   },
   "e2e/oracle-decisor-flow.spec.ts": {
    "arquivos": 1,
@@ -563,16 +563,16 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 377,
-   "linhas": 61890
+   "arquivos": 381,
+   "linhas": 62115
   },
   "src/contexts": {
    "arquivos": 10,
-   "linhas": 683
+   "linhas": 715
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16703
+   "linhas": 16718
   },
   "src/integrations": {
    "arquivos": 19,
@@ -588,7 +588,7 @@
   },
   "src/pages": {
    "arquivos": 14,
-   "linhas": 2606
+   "linhas": 2616
   },
   "src/test": {
    "arquivos": 4,

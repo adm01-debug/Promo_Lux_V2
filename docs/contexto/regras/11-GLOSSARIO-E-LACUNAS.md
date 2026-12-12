@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0523074459` · branch `main` · 2026-12-12 21:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `996f3c54a7` · branch `main` · 2026-12-12 21:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -168,6 +168,7 @@
 | `DetailsKind` (TS) | certifications \| courses \| awards |  | `src/components/lux/lusha/DetailsModal.tsx` |
 | `DMHistoryStatus` (TS) | done \| failed \| cancelled \| processing \| queued |  | `src/components/lux/lusha/historyUtils.ts` |
 | `InviteFilter` (TS) | all \| pending \| accepted \| revoked \| expired |  | `src/components/lux/organizations/InviteSection.tsx` |
+| `RealtimeStatus` (TS) | conectado \| conectando \| desconectado |  | `src/contexts/active-org-context.ts` |
 | `AccountDeletionStatus` (TS) | none \| pending \| cancelled \| completed |  | `src/hooks/useAccountDeletion.ts` |
 | `LatencySeverity` (TS) | critical \| warning \| ok |  | `src/hooks/useApiLatency.ts` |
 | `AUTOMATION_TABLES` (TS) | "scrape_jobs", "workflow_runs", "workflows", "automation_steps", |  | `src/hooks/useAuditTrail.ts` |
@@ -267,12 +268,14 @@ _nenhum item encontrado_
 | Tipo | Problema | Onde |
 |---|---|---|
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFAVerify.tsx`<br>`compara:src/components/lux/settings/MFASetup.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:src/lib/mfa-policy.ts` |
-| status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx` |
-| status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx` |
+| status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
+| status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/StakeholderFinderView.tsx`<br>`compara:supabase/functions/oracle-enrich-contact/index.ts` |
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
 | status | valor `expiring_soon` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
 | status | valor `crit` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/monitoring/SlaCompliancePanel.tsx` |
+| status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/contexts/ActiveOrgContext.tsx` |
+| status | valor `TIMED_OUT` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/contexts/ActiveOrgContext.tsx` |
 | status | valor `already_completed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDsar.ts` |
 | status | valor `accepting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/AcceptInvite.tsx` |
 | status | valor `masked` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/lusha-client.ts`<br>`escreve:supabase/functions/_shared/lusha-client.ts` |

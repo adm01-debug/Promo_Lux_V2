@@ -290,10 +290,11 @@
    "exports": [
     "ActiveOrgContext",
     "ActiveOrgContextValue",
+    "RealtimeStatus",
     "useActiveOrganization"
    ],
    "export_default": null,
-   "linhas": 35,
+   "linhas": 45,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -304,14 +305,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -366,14 +367,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -420,7 +421,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 133,
+   "usado_por": 134,
    "usado_por_modulos": [
     "components/lux",
     "contexts",

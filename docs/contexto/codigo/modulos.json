@@ -149,9 +149,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 266,
-   "testes": 72,
-   "linhas": 51908,
+   "arquivos": 267,
+   "testes": 75,
+   "linhas": 52016,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -208,7 +208,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 236,
+   "componentes": 237,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",
@@ -874,7 +874,7 @@
    "modulo": "contexts",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 368,
+   "linhas": 400,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -914,7 +914,9 @@
     "transferir_propriedade"
    ],
    "buckets": [],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "org:${activeIdResolvido}:realtime-health"
+   ],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -975,7 +977,7 @@
    "modulo": "hooks",
    "arquivos": 104,
    "testes": 1,
-   "linhas": 11999,
+   "linhas": 12014,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2533,7 +2535,7 @@
    "modulo": "pages",
    "arquivos": 12,
    "testes": 1,
-   "linhas": 2516,
+   "linhas": 2526,
    "itens_menu": [
     "Empresas (Admin)",
     "Monitoramento"
@@ -2761,6 +2763,7 @@
     "email-poll-replies",
     "email-verify",
     "email-writer-bulk",
+    "error-report",
     "export-scrape-job",
     "gmaps-proxy",
     "hubspot-sync",
@@ -2986,6 +2989,7 @@
    ],
    "env": [
     "DEV",
+    "PROD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],

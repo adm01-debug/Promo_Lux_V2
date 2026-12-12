@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 286,
+ "total": 287,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -332,7 +332,7 @@
     "AppBreadcrumbs"
    ],
    "export_default": null,
-   "linhas": 151,
+   "linhas": 183,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1143,9 +1143,12 @@
     "ConnectionStatus"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 100,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useActiveOrganization",
+    "useDemo"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1481,7 +1484,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1495,6 +1498,20 @@
    "hooks_locais": [
     "useEspelhoEntidades"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/FalhaDaTela.tsx",
+   "exports": [
+    "FalhaDaTela"
+   ],
+   "export_default": null,
+   "linhas": 39,
+   "dominio": "components/lux",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1875,7 +1892,7 @@
     "Header"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 304,
    "dominio": "components/lux",
    "hooks_locais": [
     "useNotificationCount"
@@ -4097,7 +4114,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 158,
+   "usado_por": 159,
    "orfao": false
   },
   {
@@ -4524,7 +4541,7 @@
     "ActiveOrgProvider"
    ],
    "export_default": null,
-   "linhas": 112,
+   "linhas": 134,
    "dominio": "contexts",
    "hooks_locais": [
     "useAuth",
@@ -4648,7 +4665,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 293,
+   "linhas": 303,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",

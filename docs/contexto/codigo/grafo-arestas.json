@@ -320,6 +320,10 @@
    "src/hooks/useVirtualization.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/lux/ConnectionStatus.tsx": [
+   "src/contexts/active-org-context.ts",
+   "src/contexts/demo-context.ts"
+  ],
   "src/components/lux/DashboardView.tsx": [
    "src/components/lux/ActivityFeed.tsx",
    "src/components/lux/AutomationsList.tsx",
@@ -414,6 +418,9 @@
    "src/components/ui/input.tsx",
    "src/hooks/useEspelhoEntidades.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/lux/FalhaDaTela.tsx": [
+   "src/components/ui/button.tsx"
   ],
   "src/components/lux/GmapsScraperView.tsx": [
    "src/components/lux/DataError.tsx",
@@ -2241,6 +2248,7 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/hooks/useOrganizations.ts",
+   "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts"
   ],
   "src/contexts/AuthContext.tsx": [
@@ -2820,6 +2828,8 @@
    "src/components/lux/CommandPalette.tsx",
    "src/components/lux/ConnectionStatus.tsx",
    "src/components/lux/DemoNotice.tsx",
+   "src/components/lux/ErrorBoundary.tsx",
+   "src/components/lux/FalhaDaTela.tsx",
    "src/components/lux/KeyboardShortcutsDialog.tsx",
    "src/components/lux/OnboardingTour.tsx",
    "src/components/lux/layout/Header.tsx",

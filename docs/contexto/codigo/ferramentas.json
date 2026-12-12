@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (956)",
+   "TypeScript (960)",
    "SQL (417)",
    "Markdown (111)",
    "JSON (40)",
@@ -1473,6 +1473,7 @@
   ],
   "realtime": [
    "job-details:${jobId}",
+   "org:${activeIdResolvido}:realtime-health",
    "org:${activeOrgId}:automations",
    "org:${activeOrgId}:companies",
    "org:${activeOrgId}:scrape-jobs",
@@ -1491,7 +1492,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 13
+    "ocorrencias": 14
    },
    {
     "papel": "status",

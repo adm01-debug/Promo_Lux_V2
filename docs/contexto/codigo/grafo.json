@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 698,
- "arestas": 2413,
+ "nos": 699,
+ "arestas": 2419,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 158
+   "importado_por": 159
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 134
+   "importado_por": 135
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
-   "importado_por": 59
+   "importado_por": 61
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
@@ -89,15 +89,15 @@
    "importado_por": 26
   },
   {
+   "arquivo": "src/contexts/demo-context.ts",
+   "importado_por": 26
+  },
+  {
    "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 25
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 24
-  },
-  {
-   "arquivo": "src/contexts/demo-context.ts",
    "importado_por": 24
   },
   {

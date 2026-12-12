@@ -471,6 +471,7 @@
     "email-poll-replies",
     "email-verify",
     "email-writer-bulk",
+    "error-report",
     "export-scrape-job",
     "gmaps-proxy",
     "hubspot-sync",
@@ -526,7 +527,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 347
+   "arquivos_puxados": 350
   },
   {
    "protegida": true,

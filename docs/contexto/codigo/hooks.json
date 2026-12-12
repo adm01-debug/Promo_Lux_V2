@@ -118,7 +118,7 @@
    "hooks_exportados": [
     "useActiveOrganization"
    ],
-   "linhas": 35,
+   "linhas": 45,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -127,12 +127,13 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "usado_por_arquivos": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
     "src/components/lux/CompanyDetailModal.tsx",
+    "src/components/lux/ConnectionStatus.tsx",
     "src/components/lux/ICPConfigView.tsx",
     "src/components/lux/StakeholderFinderView.tsx",
     "src/components/lux/WorkflowsView.tsx",
@@ -157,10 +158,9 @@
     "src/hooks/useDlqItems.ts",
     "src/hooks/useDlqReplay.ts",
     "src/hooks/useDsar.ts",
-    "src/hooks/useEmailSuppressions.ts",
-    "src/hooks/useEmailTemplates.ts"
+    "src/hooks/useEmailSuppressions.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
@@ -225,12 +225,13 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AutomationsList.tsx",
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/CompaniesView.tsx",
+    "src/components/lux/ConnectionStatus.tsx",
     "src/components/lux/DashboardView.tsx",
     "src/components/lux/DemoRouteBanner.tsx",
     "src/components/lux/EnrichmentFunnel.tsx",
@@ -251,7 +252,7 @@
     "src/pages/Index.tsx",
     "src/pages/Login.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/confirm-context.ts",
@@ -1790,7 +1791,7 @@
    "hooks_exportados": [
     "useNavigationHistory"
    ],
-   "linhas": 176,
+   "linhas": 191,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0523074459` · branch `main` · 2026-12-12 21:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `996f3c54a7` · branch `main` · 2026-12-12 21:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1081,10 +1081,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Campo | Valor | Uso | Onde |
 |---|---|---|---|
-| `status` | `CLOSED` | compara | `src/components/lux/LushaIntelligenceView.tsx` |
+| `status` | `CHANNEL_ERROR` | compara | `src/contexts/ActiveOrgContext.tsx` |
+| `status` | `CLOSED` | compara | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/contexts/ActiveOrgContext.tsx` |
 | `status` | `FAILED` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
-| `status` | `SUBSCRIBED` | compara | `src/components/lux/LushaIntelligenceView.tsx` |
+| `status` | `SUBSCRIBED` | compara | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/contexts/ActiveOrgContext.tsx` |
 | `status` | `SUCCEEDED` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
+| `status` | `TIMED_OUT` | compara | `src/contexts/ActiveOrgContext.tsx` |
 | `status` | `accepting` | compara | `src/pages/AcceptInvite.tsx` |
 | `status` | `active` | compara, escreve, filtra | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>… +5 |
 | `status` | `all` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`supabase/functions/export-scrape-job/index.ts` |
@@ -1329,6 +1331,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DetailsKind | certifications \| courses \| awards | `src/components/lux/lusha/DetailsModal.tsx` |
 | DMHistoryStatus | done \| failed \| cancelled \| processing \| queued | `src/components/lux/lusha/historyUtils.ts` |
 | InviteFilter | all \| pending \| accepted \| revoked \| expired | `src/components/lux/organizations/InviteSection.tsx` |
+| RealtimeStatus | conectado \| conectando \| desconectado | `src/contexts/active-org-context.ts` |
 | AccountDeletionStatus | none \| pending \| cancelled \| completed | `src/hooks/useAccountDeletion.ts` |
 | LatencySeverity | critical \| warning \| ok | `src/hooks/useApiLatency.ts` |
 | AUTOMATION_TABLES | "scrape_jobs", "workflow_runs", "workflows", "automation_steps", | `src/hooks/useAuditTrail.ts` |
@@ -2557,6 +2560,7 @@ _nenhum item encontrado_
 | Organização não selecionada | `src/components/lux/CompanyDetailModal.tsx` |
 | Sem e-mail | `src/components/lux/CompanyDetailModal.tsx` |
 | Site indisponível | `src/components/lux/CompanyDetailModal.tsx` |
+|          >           <RadioTower className= | `src/components/lux/ConnectionStatus.tsx` |
 |          >           <WifiOff className= | `src/components/lux/ConnectionStatus.tsx` |
 |              className= | `src/components/lux/EditCompanyDialog.tsx` |
 | Corrija os campos inválidos | `src/components/lux/EditCompanyDialog.tsx` |
@@ -2566,6 +2570,7 @@ _nenhum item encontrado_
 | Organização incompatível | `src/components/lux/EditCompanyDialog.tsx` |
 | Organização não carregada | `src/components/lux/EditCompanyDialog.tsx` |
 |              >               {/* Glow effect */}               <div className= | `src/components/lux/ErrorBoundary.tsx` |
+|        className= | `src/components/lux/FalhaDaTela.tsx` |
 | Corrija os campos | `src/components/lux/GmapsScraperView.tsx` |
 | Falha ao criar job: ${err.message} | `src/components/lux/GmapsScraperView.tsx` |
 | Falha ao deletar: ${err.message} | `src/components/lux/GmapsScraperView.tsx` |
@@ -2787,9 +2792,7 @@ _nenhum item encontrado_
 | Erro ao alterar status | `src/hooks/useScheduledReports.ts` |
 | Erro ao atualizar | `src/hooks/useScheduledReports.ts` |
 | Erro ao criar relatório | `src/hooks/useScheduledReports.ts` |
-| Erro ao enviar agora | `src/hooks/useScheduledReports.ts` |
-| Erro ao excluir | `src/hooks/useScheduledReports.ts` |
-| … +130 linhas — lista completa em `context.json` | |
+| … +132 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2821,7 +2824,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2467 testes em 275 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2477 testes em 278 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3009,6 +3012,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/AIAgentView.stream.test.ts` | 5 | lerRespostaEmStream · usa o evento done como texto final · monta o texto pelos deltas quando nao ha done · aceita resposta JSON do formato antigo … |
 | `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
 | `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
+| `src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx` | 5 | ConnectionStatus - tempo real (F29) · avisa quando o realtime caiu mesmo com internet · fica silencioso sem organiza\u00e7\u00e3o ativa (n\u00e3o h\u00e1 canal para cair) · fica silencioso na demonstra\u00e7\u00e3o … |
 | `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
 | `src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts` | 5 | contarPorEstagio · conta estagio nulo como lead · devolve os seis estagios na ordem do funil, com zero quando vazio · soma o total de linhas recebidas … |
 | `src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx` | 5 | AcoesDoDiaPanel · mostra a contagem de sugestoes fechado · usa singular para uma sugestao · abre o painel ao clicar … |
@@ -3069,6 +3073,7 @@ _nenhum item encontrado_
 | `e2e/monitoring-navigation.spec.ts` | 3 | Monitoramento — navegação · carrega a página com o título e as abas de monitoramento · troca de aba atualiza o conteúdo exibido |
 | `src/__tests__/botoes-com-manipulador.test.ts` | 3 | varredura de botões sem manipulador (etapa 080) · acusa botão oco e absolve botão com ação, gatilho asChild e link · nenhum <Button> de src/ e um controle morto |
 | `src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx` | 3 | WorkflowEditor — configuracao do passo de filtro · mostra campo, operador e valor para o passo filter · guarda no passo filter o valor digitado |
+| `src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx` | 3 | AppBreadcrumbs - avançar (F30) · sem histórico para frente não mostra o botão Avançar · com histórico para frente mostra o botão e dispara onGoForward |
 | `src/components/lux/__tests__/CompaniesView.colunas.test.tsx` | 3 | CompaniesView — volume da consulta da lista · pede so as colunas que a tabela usa, sem o bloco de dados brutos · pagina no servidor: pede contagem exata e uma faixa de linhas |
 | `src/components/lux/__tests__/DemoNotice.test.tsx` | 3 | DemoNotice · explica qual área não tem demonstração e leva para criar conta · oferece voltar ao painel quando o layout passa a navegação |
 | `src/components/lux/__tests__/PlacesApiNewToggle.test.tsx` | 3 | PlacesApiNewToggle · grava pela RPC set_places_api_new_flag, nao por UPDATE direto na tabela · mostra o erro da RPC em vez de mentir sucesso |
@@ -3094,6 +3099,7 @@ _nenhum item encontrado_
 | `e2e/oracle-v2.spec.ts` | 2 | Oracle v2 — smoke · painel resiliente: Error Boundary não derruba a aba quando preflight falha |
 | `src/components/lux/__tests__/BotoesIconeComRotulo.test.ts` | 2 | botoes de icone tem nome acessivel · todo Button com size=icon declara aria-label ou title |
 | `src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx` | 2 | CompanyPagination - rotulos acessiveis (etapa 256) · anuncia as setas e as paginas |
+| `src/components/lux/__tests__/FalhaDaTela.test.tsx` | 2 | FalhaDaTela - fallback do boundary por tela (F32) · explica o erro na tela e oferece voltar ao Dashboard |
 | `src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx` | 2 | StakeholderFinderView — paginacao no servidor · pede uma faixa de linhas, contagem exata e nenhuma coluna de dados brutos |
 | `src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx` | 2 | bloqueia quem nao e administrador · libera o administrador |
 | `src/contexts/__tests__/AuthContext.test.tsx` | 2 | AuthProvider.signOut · clears the React Query cache and the active org before calling supabase.auth.signOut |
