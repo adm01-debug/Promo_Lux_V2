@@ -44,7 +44,7 @@ export function useSkin() {
         .from("profiles")
         .update({ skin: s })
         .eq("id", user.id)
-        .then(({ error }) => {
+        .then(() => {
           // Skin save failure is non-critical; handled silently
         });
     }

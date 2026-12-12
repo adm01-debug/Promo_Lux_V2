@@ -6,6 +6,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
 import { proximoVencimento, type TaskRecurrence } from "@/lib/task-recurrence";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export interface DealStage {
   id: string;
@@ -104,8 +105,9 @@ export function useDealStages() {
 
   const updateStage = useMutation({
     mutationFn: async ({ id, ...patch }: Partial<DealStage> & { id: string }) => {
-      const { error } = await db.from("deal_stages").update(patch).eq("id", id);
+      const { data, error } = await db.from("deal_stages").update(patch).eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para alterar este estágio.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["deal_stages"] }),
     onError: (e: Error) => toast.error("Erro ao atualizar estágio", { description: e.message }),
@@ -113,8 +115,9 @@ export function useDealStages() {
 
   const deleteStage = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("deal_stages").delete().eq("id", id);
+      const { data, error } = await db.from("deal_stages").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para remover este estágio.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["deal_stages"] });
