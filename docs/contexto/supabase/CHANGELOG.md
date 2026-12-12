@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 19:44 UTC
+
+- **functions** alterado (1): `public.record_places_api_call(_organization_id uuid, _tier text, _calls integer)`
+
 ## 2026-12-12 04:00 UTC
 
 - **functions** alterado (2): `public.advance_recipient_step(_recipient_id uuid, _next_step integer, _next_action_at timestamp with time zone, _completed boolean, _error text)`, `public.notificar_tarefas_vencidas()`

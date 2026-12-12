@@ -40952,11 +40952,15 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/_shared/places-usage.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/gmaps-places-search/index.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
