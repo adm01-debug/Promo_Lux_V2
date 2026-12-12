@@ -1,4 +1,4 @@
-import React, { Component, ErrorInfo, ReactNode } from "react";
+import { Component, ErrorInfo, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { AlertCircle, RefreshCcw, Home, LifeBuoy } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
