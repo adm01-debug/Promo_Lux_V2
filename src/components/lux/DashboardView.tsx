@@ -10,7 +10,6 @@ import { QuickActions } from "@/components/lux/QuickActions";
 import { motion } from "framer-motion";
 import { TrendingUp, Calendar, Lock, Unlock, RotateCcw, GripVertical, CheckCircle2, AlertCircle, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useThemeColors } from "@/hooks/useThemeColors";
 import { useWeeklyPerformance } from "@/hooks/useWeeklyPerformance";
 import { useDashboardLayout } from "@/hooks/useDashboardLayout";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -43,7 +42,6 @@ interface DashboardViewProps {
 export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
   const { user } = useAuth();
   const { isDemoMode } = useDemo();
-  const colors = useThemeColors();
   const { data: performanceData = [], isLoading: perfLoading, error: perfError } = useWeeklyPerformance();
   const [editing, setEditing] = useState(false);
   // Layout agora vive no banco por usuário (public.dashboard_layouts); o hook
@@ -53,11 +51,6 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
   const widgetsVisiveis = visiveis(widgetOrder, ocultos);
   const [dragOver, setDragOver] = useState<number | null>(null);
   const [dragging, setDragging] = useState<number | null>(null);
-
-  const gridColor = colors.border;
-  const axisColor = colors.mutedFg;
-  const primaryStroke = colors.primary;
-  const successStroke = colors.success;
 
   const handleDragStart = useCallback((idx: number) => {
     setDragging(idx);
