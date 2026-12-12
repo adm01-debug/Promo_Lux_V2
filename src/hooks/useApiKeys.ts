@@ -3,6 +3,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export interface ApiKey {
   id: string;
@@ -66,8 +67,9 @@ export function useApiKeys() {
 
   const revokeKey = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("api_keys").update({ active: false }).eq("id", id);
+      const { data, error } = await db.from("api_keys").update({ active: false }).eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem revogar chaves.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["api_keys", user?.id] });
@@ -78,8 +80,9 @@ export function useApiKeys() {
 
   const deleteKey = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("api_keys").delete().eq("id", id);
+      const { data, error } = await db.from("api_keys").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem excluir chaves.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["api_keys", user?.id] });
