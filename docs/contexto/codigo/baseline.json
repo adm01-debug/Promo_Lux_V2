@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "90c93cbd4b07861d72365126307b9e879e8ec092",
+  "commit": "21bf3be456a4c137376d4acffb8b647ebdfb8134",
   "branch": "main",
-  "data_commit": "2026-12-11T21:57:41-03:00",
+  "data_commit": "2026-12-11T22:55:03-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "21bf3be",
+    "data": "2026-12-11",
+    "assunto": "fix(test): roda o teste de tipos DecisionMakersGrid.test-d.ts na suite (#542)"
+   },
    {
     "sha": "90c93cb",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "6b1c606",
     "data": "2026-12-11",
     "assunto": "feat(empresas): funil e historico do ciclo de vida do lead (#504)"
-   },
-   {
-    "sha": "5e2d1c8",
-    "data": "2026-12-11",
-    "assunto": "feat(automacao): modelos prontos de workflow e aviso de passos nao executados (#506)"
    }
   ],
-  "arquivos_mudados_7d": 452,
+  "arquivos_mudados_7d": 445,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",

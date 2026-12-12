@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 04:00 UTC
+
+- **functions** alterado (2): `public.advance_recipient_step(_recipient_id uuid, _next_step integer, _next_action_at timestamp with time zone, _completed boolean, _error text)`, `public.notificar_tarefas_vencidas()`
+
 ## 2026-12-11 10:58 UTC
 
 - **colunas** adicionado (12): `public.campaign_recipients.personalized_at`, `public.campaign_recipients.personalized_body`, `public.campaign_recipients.personalized_by`, `public.campaign_recipients.personalized_step`, `public.campaign_recipients.personalized_subject`, `public.campaigns.send_window_days`, `public.campaigns.send_window_enabled`, `public.campaigns.send_window_end`, `public.campaigns.send_window_start`, `public.deal_tasks.assigned_to`, `public.deal_tasks.recurrence`, `public.deal_tasks.snoozed_until`

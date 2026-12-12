@@ -32367,7 +32367,7 @@
           "code": [
             {
               "file": "supabase/functions/campaign-dispatch/index.ts",
-              "hits": 6
+              "hits": 7
             },
             {
               "file": "supabase/migrations/20260712112638_42e21fe1-53f4-4a40-98e2-d60931b3ab61.sql",
@@ -38913,8 +38913,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [
             "194:notificar-tarefas-5min"
           ],

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "90c93cbd4b07861d72365126307b9e879e8ec092",
+  "sha": "21bf3be456a4c137376d4acffb8b647ebdfb8134",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 01:45 UTC",
+  "generated_at": "2026-12-12 04:03 UTC",
   "files_total": 1621,
   "code_files": 1389,
   "code_lines": 198011
@@ -135174,10 +135174,19 @@
   }
  },
  "git": {
-  "sha": "90c93cbd4b07861d72365126307b9e879e8ec092",
+  "sha": "21bf3be456a4c137376d4acffb8b647ebdfb8134",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "21bf3be",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(test): roda o teste de tipos DecisionMakersGrid.test-d.ts na suite (#542)",
+    "files": [
+     "vitest.config.ts"
+    ]
+   },
    {
     "sha": "90c93cb",
     "date": "2026-12-11",
@@ -135543,17 +135552,6 @@
      "src/lib/__tests__/pipeline-funnel.test.ts",
      "src/lib/pipeline-funnel.ts"
     ]
-   },
-   {
-    "sha": "8032618",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(empresas): timeline unificada com negocios, tarefas e campanhas (#505)",
-    "files": [
-     "src/hooks/useCompanyDetails.ts",
-     "src/lib/__tests__/companyTimeline.test.ts",
-     "src/lib/companyTimeline.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -135590,20 +135588,12 @@
     2
    ],
    [
-    "src/hooks/useCompanyDetails.ts",
-    2
-   ],
-   [
-    "src/lib/__tests__/companyTimeline.test.ts",
-    2
-   ],
-   [
-    "src/lib/companyTimeline.ts",
-    2
-   ],
-   [
     "src/components/lux/analytics/ConversionTab.tsx",
     2
+   ],
+   [
+    "vitest.config.ts",
+    1
    ],
    [
     "supabase/functions/_shared/rlsTableRegistry.ts",
@@ -135635,6 +135625,14 @@
    ],
    [
     "src/components/lux/ErrorBoundary.tsx",
+    1
+   ],
+   [
+    "src/components/lux/command-palette/commandPaletteData.ts",
+    1
+   ],
+   [
+    "src/lib/helpLinks.test.ts",
     1
    ]
   ]
