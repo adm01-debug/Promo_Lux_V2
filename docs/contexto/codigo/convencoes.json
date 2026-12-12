@@ -17,7 +17,7 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (62)",
+   "src/lib (63)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (73%)",
+  "servicos": "camelCase (72%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(deals): escrita barrada pela RLS deixa de anunciar sucesso (#560)",
    "feat(ia): provedor de LLM passa a ser configuracao de ambiente (#536)",
    "fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)",
    "fix: relatorios agendados recuperam o periodo perdido e respeitam o teto de destinatarios (#561)",
-   "fix(espelho): sync do Singu pede spa_data em vez da coluna raw_data inexistente (#572)",
-   "fix(cache): lista de campanhas e saude da DLQ por organizacao; barra mobile nao finge zero (#573)"
+   "fix(espelho): sync do Singu pede spa_data em vez da coluna raw_data inexistente (#572)"
   ]
  },
  "pr_template": null,

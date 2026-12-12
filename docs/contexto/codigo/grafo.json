@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 688,
- "arestas": 2384,
+ "nos": 689,
+ "arestas": 2390,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -101,12 +101,12 @@
    "importado_por": 23
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 21
+   "arquivo": "src/hooks/usePermissions.ts",
+   "importado_por": 22
   },
   {
-   "arquivo": "src/hooks/usePermissions.ts",
-   "importado_por": 20
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 21
   },
   {
    "arquivo": "supabase/functions/_shared/fetch-timeout.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `564a1f3b34` · branch `main` · 2026-12-12 13:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `97145065d0` · branch `main` · 2026-12-12 13:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3193,6 +3193,7 @@ _nenhum item encontrado_
 | deve ser persistido); se o servidor ainda responder JSON puro, cai no | `src/components/lux/ai-stream.ts` |
 | negocio fechado —, entao a tela so le e filtra; nunca escreve o estagio. | `src/components/lux/company-filters-utils.ts` |
 | F4: quanto de cada coorte de entrada virou negocio 0..5 meses depois. | `src/components/lux/analytics/CohortCard.tsx` |
+| A RLS de `sales_goals` exige admin para editar e remover; quem nao pode | `src/components/lux/analytics/GoalsTab.tsx` |
 | o limite mas nao o aplicava: o excedente era cortado no envio, em silencio. | `src/components/lux/analytics/ScheduledReportsTab.tsx` |
 | `active` do registro em edicao: salvar nao pode reativar um relatorio | `src/components/lux/analytics/ScheduledReportsTab.tsx` |
 | * Funil construído a partir das etapas de negócio configuradas pela | `src/components/lux/analytics/usePipelineFunnel.ts` |
@@ -3461,5 +3462,4 @@ _nenhum item encontrado_
 | limite/minuto vigente e métricas resumidas de cache/fila. | `supabase/functions/cnpj-settings-status/index.ts` |
 | avaliacao apenas nao encontra historico suficiente e nao dispara. | `supabase/functions/dlq-alerts/index.ts` |
 | DELETE abaixo E a validacao: linha nenhuma de volta significa nonce | `supabase/functions/email-oauth-callback/index.ts` |
-| Validação básica de redirect_uri | `supabase/functions/email-oauth-connect/index.ts` |
-| … +117 linhas — lista completa em `context.json` | |
+| … +118 linhas — lista completa em `context.json` | |

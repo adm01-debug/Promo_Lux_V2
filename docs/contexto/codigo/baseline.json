@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "564a1f3b341e5f129daff143de7010dd1af5a6f4",
+  "commit": "97145065d03f2b446f73bbc9dcfbc51d70ab82fc",
   "branch": "main",
-  "data_commit": "2026-12-12T10:26:37-03:00",
+  "data_commit": "2026-12-12T10:41:56-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "9714506",
+    "data": "2026-12-12",
+    "assunto": "fix(deals): escrita barrada pela RLS deixa de anunciar sucesso (#560)"
+   },
    {
     "sha": "564a1f3",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "91579be",
     "data": "2026-12-11",
     "assunto": "feat(enriquecimento): refresh automatico de CNPJ vencido (#509)"
-   },
-   {
-    "sha": "57d2a4a",
-    "data": "2026-12-11",
-    "assunto": "feat(campanhas): data de inicio configuravel e disparo so a partir do dia marcado (#522)"
    }
   ],
-  "arquivos_mudados_7d": 459,
+  "arquivos_mudados_7d": 466,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 686
+    "mudancas": 691
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -184,12 +184,12 @@
     "mudancas": 18
    },
    {
-    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "pasta": "scripts/automation.config.json",
     "mudancas": 15
    },
    {
-    "pasta": "scripts/automation.config.json",
-    "mudancas": 15
+    "pasta": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 14
    },
    {
     "pasta": "supabase/functions/campaign-dispatch",
@@ -218,16 +218,16 @@
     "mudancas": 18
    },
    {
-    "arquivo": "docs/GAPS-ENTERPRISE.md",
-    "mudancas": 15
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 15
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 15
+   },
+   {
+    "arquivo": "docs/GAPS-ENTERPRISE.md",
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
@@ -278,6 +278,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/lux/SettingsView.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 10
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "docs/agentes/lovable-deploy.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1609,
-  "arquivos_codigo": 979,
-  "linhas_codigo": 163321,
+  "arquivos_total": 1610,
+  "arquivos_codigo": 980,
+  "linhas_codigo": 163374,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 368,
-   "linhas": 61622
+   "linhas": 61646
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,15 +572,15 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16610
+   "linhas": 16623
   },
   "src/integrations": {
    "arquivos": 19,
    "linhas": 10027
   },
   "src/lib": {
-   "arquivos": 100,
-   "linhas": 9485
+   "arquivos": 101,
+   "linhas": 9501
   },
   "src/main.tsx": {
    "arquivos": 1,

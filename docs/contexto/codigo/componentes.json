@@ -227,10 +227,11 @@
     "GoalsTab"
    ],
    "export_default": null,
-   "linhas": 322,
+   "linhas": 330,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
+    "useCan",
     "useCreateGoal",
     "useDeleteGoal",
     "useOrgMembers",
@@ -1226,9 +1227,10 @@
     "LostReasonsDialog"
    ],
    "export_default": null,
-   "linhas": 167,
+   "linhas": 175,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useCan",
     "useLostReasonSeed",
     "useLostReasonStats",
     "useLostReasons"
@@ -1261,7 +1263,7 @@
     "DealsView"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 219,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDealPredictions",
@@ -3600,7 +3602,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 446,
+   "linhas": 447,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",

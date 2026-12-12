@@ -795,6 +795,7 @@
    "src/components/ui/skeleton.tsx",
    "src/contexts/active-org-context.ts",
    "src/hooks/useOrganizations.ts",
+   "src/hooks/usePermissions.ts",
    "src/hooks/useSalesGoals.ts"
   ],
   "src/components/lux/analytics/LeaderboardTab.tsx": [
@@ -1118,6 +1119,7 @@
    "src/components/ui/select.tsx",
    "src/hooks/useDeals.ts",
    "src/hooks/useLostReasons.ts",
+   "src/hooks/usePermissions.ts",
    "src/lib/money.ts"
   ],
   "src/components/lux/deals/StagesManagerDialog.tsx": [
@@ -2351,7 +2353,8 @@
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
-   "src/lib/task-recurrence.ts"
+   "src/lib/task-recurrence.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useDlqAlertSettings.ts": [
    "src/integrations/supabase/client.ts"
@@ -2449,7 +2452,8 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useLushaCreditUsage.ts": [
    "src/contexts/active-org-context.ts",
@@ -2576,7 +2580,8 @@
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useSatisfaction.ts": [
    "src/contexts/active-org-context.ts",
@@ -2620,7 +2625,8 @@
   ],
   "src/hooks/useWarmupProfile.ts": [
    "src/contexts/auth-context.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useWebScrape.ts": [
    "src/contexts/active-org-context.ts",

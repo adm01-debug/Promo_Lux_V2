@@ -567,7 +567,7 @@
   {
    "arquivo": "src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 68,
    "testa": [
     "src/components/lux/deals/LostReasonsDialog.tsx"
    ],

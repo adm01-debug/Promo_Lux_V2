@@ -1058,7 +1058,7 @@
     "useDealTasks",
     "useDeals"
    ],
-   "linhas": 401,
+   "linhas": 404,
    "dominio": "hooks",
    "tabelas": [
     "deal_activities",
@@ -1685,7 +1685,7 @@
     "useLostReasonStats",
     "useLostReasons"
    ],
-   "linhas": 161,
+   "linhas": 164,
    "dominio": "hooks",
    "tabelas": [
     "deal_lost_reason_stats",
@@ -2160,7 +2160,7 @@
     "useRolePermissions"
    ],
    "canais_realtime": [],
-   "usado_por": 19,
+   "usado_por": 21,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AutomationsList.tsx",
@@ -2171,6 +2171,8 @@
     "src/components/lux/OrgViolationsView.tsx",
     "src/components/lux/SettingsView.tsx",
     "src/components/lux/WorkflowsView.tsx",
+    "src/components/lux/analytics/GoalsTab.tsx",
+    "src/components/lux/deals/LostReasonsDialog.tsx",
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/integrations/OAuthSandboxPanel.tsx",
     "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
@@ -2533,7 +2535,7 @@
     "useSalesGoals",
     "useUpdateGoal"
    ],
-   "linhas": 129,
+   "linhas": 132,
    "dominio": "hooks",
    "tabelas": [
     "sales_goals",
@@ -2942,7 +2944,7 @@
    "hooks_exportados": [
     "useWarmupProfile"
    ],
-   "linhas": 119,
+   "linhas": 123,
    "dominio": "hooks",
    "tabelas": [
     "warmup_profiles"

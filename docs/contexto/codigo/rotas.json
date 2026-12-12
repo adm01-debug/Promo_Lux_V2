@@ -526,7 +526,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 339
+   "arquivos_puxados": 340
   },
   {
    "protegida": true,
@@ -1395,6 +1395,7 @@
     "useAnalyticsData",
     "useAtribuicao",
     "useAuth",
+    "useCan",
     "useCohort",
     "useContext",
     "useCreateGoal",
@@ -1415,6 +1416,7 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "usePermissions",
     "usePipelineFunnel",
     "useQuery",
     "useQueryClient",
@@ -1423,6 +1425,7 @@
     "useRecentCompanies",
     "useRemoveMember",
     "useRevokeInvite",
+    "useRolePermissions",
     "useSalesGoals",
     "useScheduledReports",
     "useState",
@@ -1438,6 +1441,7 @@
     "useAnalyticsData",
     "useAtribuicao",
     "useAuth",
+    "useCan",
     "useCohort",
     "useCreateGoal",
     "useCreateInvite",
@@ -1452,12 +1456,14 @@
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
+    "usePermissions",
     "usePipelineFunnel",
     "useReassignRecords",
     "useRecentActivity",
     "useRecentCompanies",
     "useRemoveMember",
     "useRevokeInvite",
+    "useRolePermissions",
     "useSalesGoals",
     "useScheduledReports",
     "useSurveys",
@@ -1479,6 +1485,7 @@
     "organization_members",
     "organizations",
     "profiles",
+    "role_permissions",
     "sales_goals",
     "sales_goals_detailed",
     "satisfaction_responses",
@@ -1495,6 +1502,7 @@
     "company_ipc_distribution",
     "company_sector_distribution",
     "company_source_distribution",
+    "default_role_permissions",
     "get_dashboard_stats",
     "get_survey_by_token",
     "lixeira_excluir_definitivo",
@@ -1514,9 +1522,12 @@
    "papeis": [
     "CEO",
     "CFO",
-    "CTO"
+    "CTO",
+    "admin",
+    "sdr",
+    "viewer"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 56
   },
   {
    "id": "automations",
@@ -2308,7 +2319,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 297
+   "arquivos_puxados": 298
   },
   {
    "id": "deals",
@@ -2426,7 +2437,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "id": "espelho",
@@ -3553,7 +3564,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 59
   },
   {
    "id": "stakeholders",
