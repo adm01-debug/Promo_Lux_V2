@@ -51,7 +51,6 @@ beforeEach(() => {
   profilesResult = { data: [], error: null };
 });
 
-type Args = Record<string, unknown>;
 const ultima = (): RpcCall => rpcCalls[rpcCalls.length - 1];
 
 describe("fetchAuditTrail", () => {

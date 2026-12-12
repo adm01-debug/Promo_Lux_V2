@@ -212,7 +212,7 @@ export const StakeholderFinderView = () => {
   );
 
   // Scores de lead (cargo + canais + engajamento) vêm materializados do banco.
-  const { byId: leadScoreById, refresh: refreshScores } = useLeadScores();
+  const { byId: leadScoreById } = useLeadScores();
   const qc = useQueryClient();
 
   const aiScoreAllMutation = useMutation({

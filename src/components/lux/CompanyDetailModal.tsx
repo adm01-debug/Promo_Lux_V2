@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { useResetOnChange } from "@/hooks/useSyncedState";
 import {
   Building2, MapPin, Tag, Globe, Mail, Phone, Radar, ExternalLink,
-  Briefcase, DollarSign, Users, Copy, Check, Send, Loader2,
-  Eye, Clock, Zap, Database, User, History
+  Briefcase, DollarSign, Users, Loader2,
+  Clock, Zap, User, History
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getScoreTextClass, getScoreBgClass, lifecycleBadgeClass, lifecycleLabel } from "@/components/lux/company-filters-utils";
