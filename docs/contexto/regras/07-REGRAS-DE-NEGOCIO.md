@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7d0293e479` · branch `main` · 2026-12-12 12:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4cd9fd0290` · branch `main` · 2026-12-12 12:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1413,6 +1413,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | CriterioId | sector \| location \| employees \| revenue \| online_presence | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | NivelPresencaOnline | strong \| medium \| any | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | ALLOWED_TABLES | "companies", "deals", "stakeholders" | `supabase/functions/public-api/index-constants.ts` |
+| Frequencia | daily \| weekly \| monthly | `supabase/functions/send-scheduled-reports/agenda.ts` |
 | FormatoDoDestino | slack \| teams \| discord \| google_chat \| generico | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
 
 ## F. Validações de entrada
@@ -2047,6 +2048,7 @@ _nenhum item encontrado_
 | `ITENS_POR_PAGINA` | `24` | `src/components/lux/StakeholderFinderView.tsx` |
 | `TETO_AMOSTRA_RESUMO` | `5` | `src/components/lux/StakeholderFinderView.tsx` |
 | `QUALIFIED_SCORE_THRESHOLD` | `60` | `src/components/lux/company-filters-utils.ts` |
+| `MAX_DESTINATARIOS` | `20` | `src/components/lux/analytics/ScheduledReportsTab.tsx` |
 | `MESES` | `6` | `src/components/lux/analytics/useCohort.ts` |
 | `COUNT` | `35` | `src/components/lux/auth/FloatingParticles.tsx` |
 | `MOUSE_RADIUS` | `120` | `src/components/lux/auth/FloatingParticles.tsx` |
@@ -2801,7 +2803,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2407 testes em 270 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2428 testes em 272 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2825,6 +2827,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/apollo-cache.test.ts` | 18 | buildApolloCacheKey · é estável independente da ordem dos filtros · normaliza caixa do domínio e dos filtros · remove duplicatas dos filtros … |
 | `src/components/lux/__tests__/CompanyFilters.test.tsx` | 17 | CompanyFilters — P0 Mobile Collapsible · renders filter title with icon · renders all facet groups on desktop · computes sector facets correctly … |
 | `supabase/functions/_shared/__tests__/apollo-fallback.test.ts` | 17 | normalizeDomain · normaliza URLs completas · extrai domínio de e-mail corporativo · rejeita valores inválidos e provedores gratuitos … |
+| `supabase/functions/send-scheduled-reports/__tests__/agenda.test.ts` | 17 | periodStart · semanal comeca na segunda-feira · mensal comeca no dia 1 e diario no dia corrente · relatorio diario … |
 | `src/components/lux/__tests__/SidebarFooter.test.tsx` | 16 | Sidebar — P1 Dynamic Footer · renders all nav items when expanded · renders system status section when expanded · hides system status when collapsed … |
 | `src/integrations/supabase/__tests__/withOrg.batch.test.ts` | 16 | db (withOrg) — batch operations atomic rejection · INSERT em lote · falha o lote inteiro quando a última linha é de outra org · falha o lote inteiro quando a primeira linha é de outra org … |
 | `src/lib/schemas/__tests__/validation.test.ts` | 16 | validateScrapeJob · accepts valid input · rejects empty name · rejects empty keywords … |
@@ -2938,6 +2941,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDealsSeed.test.ts` | 7 | useDealStages - auto-preenchimento (etapas 195/196) · cria as etapas padrao uma unica vez mesmo com lista vazia nova a cada render · avisa o usuario e nao repete a tentativa quando a funcao do banco falha · nao semeia quando o funil ja tem etapas … |
 | `src/hooks/__tests__/useEspelhoEntidades.test.ts` | 7 | view espelho registrada em todos os pontos de navegação · está no registry de views · é reconhecida como view válida · mostra o aviso da demonstração em vez de tela vazia … |
 | `src/hooks/__tests__/useRecentViews.test.ts` | 7 | useRecentViews · starts with empty recent views · tracks a viewed page · deduplicates on revisit and moves to front … |
+| `src/hooks/__tests__/useScheduledReports.test.ts` | 7 | useScheduledReports.sendNow · dispara a edge function com o report_id e avisa o envio · nao anuncia envio quando o periodo ja foi enviado (skipped) · mostra a falha devolvida pela funcao em vez de sucesso … |
 | `src/hooks/__tests__/useStatusPage.test.ts` | 7 | useSaveIncident / divulgacao na pagina publica · nao manda is_public quando o chamador nao decidiu (incidente nasce interno) · manda is_public = true quando o admin decide divulgar · permite tirar da pagina publica (is_public = false) num incidente existente … |
 | `src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts` | 7 | get_public_status() nao devolve incidente de outra organizacao · filtra por is_public no bloco de incidentes · continua escondendo incidente na lixeira · nao expoe a organizacao do incidente no payload publico … |
 | `src/integrations/supabase/__tests__/withOrg.readGuard.test.ts` | 7 | withOrg - leitura sem organizacao ativa · lanca MissingOrgContextError no select em tabela org-escopada · nao chega a montar a consulta no cliente · avisa o handler global antes de lancar … |
@@ -2966,7 +2970,6 @@ _nenhum item encontrado_
 | `src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx` | 6 | ChecklistPrimeirosPassos · mostra o progresso e os passos pendentes · leva para a tela do passo ao clicar · some quando todos os passos estão concluídos … |
 | `src/hooks/useOracleV2.pull.test.ts` | 6 | formatPullResumo · avisa quando nenhum contato foi enviado ao CRM ainda · prioriza o erro sobre a contagem de mudancas · avisa que card sumido nao foi apagado … |
 | `src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts` | 6 | usePermissions - papel desconhecido nao e administrador · enquanto as organizacoes carregam, nao se declara admin · se a busca falhou, nao se declara admin · resolve para admin quando o escopo pessoal e confirmado … |
-| `src/hooks/__tests__/useScheduledReports.test.ts` | 6 | useScheduledReports.sendNow · dispara a edge function com o report_id e avisa o envio · nao anuncia envio quando o periodo ja foi enviado (skipped) · mostra a falha devolvida pela funcao em vez de sucesso … |
 | `src/hooks/__tests__/useScrapeQueueJobs.test.ts` | 6 | useScrapeQueueJobs · usa o prefixo que o realtime de scrape_jobs invalida · nao consulta quando nenhuma tarefa tem job ligado · deduplica e ordena os ids para a chave nao variar com a ordem da fila … |
 | `src/hooks/__tests__/useSidebarState.test.ts` | 6 | useSidebarState · starts expanded by default · toggles collapse state · persists collapsed state to localStorage … |
 | `src/lib/__tests__/campaign-start.test.ts` | 6 | data de inicio da campanha · converte AAAA-MM-DD para meio-dia UTC, sem escorregar de dia em fuso negativo · devolve null para campo vazio ou incompleto, para o banco receber null · recusa data impossivel em vez de deixar o Date normalizar … |
@@ -3049,6 +3052,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/DemoNotice.test.tsx` | 3 | DemoNotice · explica qual área não tem demonstração e leva para criar conta · oferece voltar ao painel quando o layout passa a navegação |
 | `src/components/lux/__tests__/PlacesApiNewToggle.test.tsx` | 3 | PlacesApiNewToggle · grava pela RPC set_places_api_new_flag, nao por UPDATE direto na tabela · mostra o erro da RPC em vez de mentir sucesso |
 | `src/components/lux/__tests__/ProxyFormDialog.test.tsx` | 3 | ProxyFormDialog · mostra a mensagem de validacao no submit invalido em vez de lancar · envia os valores aparados quando o formulario e valido |
+| `src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx` | 3 | ScheduledReportsTab — teto de destinatários · avisa e bloqueia o agendamento com mais de 20 destinatários · libera o agendamento com 20 destinatários |
 | `src/components/lux/company-detail/CopyButton.test.tsx` | 3 | CopyButton · copia o texto e troca o rotulo para Copiado · volta ao rotulo normal depois de 1,5s |
 | `src/components/lux/company-detail/timeline.test.tsx` | 3 | timeline · todo tipo com icone tem cor · cobre os sete tipos que o banco emite |
 | `src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx` | 3 | AuditLogExportPanel — aviso de mascaramento · avisa que o arquivo sai mascarado quando ha regra ligada · nao avisa nada quando nenhuma regra esta ligada |
@@ -3185,6 +3189,7 @@ _nenhum item encontrado_
 | deve ser persistido); se o servidor ainda responder JSON puro, cai no | `src/components/lux/ai-stream.ts` |
 | negocio fechado —, entao a tela so le e filtra; nunca escreve o estagio. | `src/components/lux/company-filters-utils.ts` |
 | F4: quanto de cada coorte de entrada virou negocio 0..5 meses depois. | `src/components/lux/analytics/CohortCard.tsx` |
+| o limite mas nao o aplicava: o excedente era cortado no envio, em silencio. | `src/components/lux/analytics/ScheduledReportsTab.tsx` |
 | `active` do registro em edicao: salvar nao pode reativar um relatorio | `src/components/lux/analytics/ScheduledReportsTab.tsx` |
 | * Funil construído a partir das etapas de negócio configuradas pela | `src/components/lux/analytics/usePipelineFunnel.ts` |
 | misturar pipelines de orgs diferentes somaria etapas de outro negócio. | `src/components/lux/analytics/usePipelineFunnel.ts` |
@@ -3453,5 +3458,4 @@ _nenhum item encontrado_
 | DELETE abaixo E a validacao: linha nenhuma de volta significa nonce | `supabase/functions/email-oauth-callback/index.ts` |
 | Validação básica de redirect_uri | `supabase/functions/email-oauth-connect/index.ts` |
 | prazo de 10 minutos; o callback exige que exista, seja do usuario | `supabase/functions/email-oauth-connect/index.ts` |
-| autenticado e esteja no prazo, e o apaga ao usar (uso unico). | `supabase/functions/email-oauth-connect/index.ts` |
-| … +114 linhas — lista completa em `context.json` | |
+| … +116 linhas — lista completa em `context.json` | |

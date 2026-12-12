@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7d0293e479` · branch `main` · 2026-12-12 12:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4cd9fd0290` · branch `main` · 2026-12-12 12:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -252,6 +252,7 @@
 | `CriterioId` (TS) | sector \| location \| employees \| revenue \| online_presence |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | `NivelPresencaOnline` (TS) | strong \| medium \| any |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | `ALLOWED_TABLES` (TS) | "companies", "deals", "stakeholders" |  | `supabase/functions/public-api/index-constants.ts` |
+| `Frequencia` (TS) | daily \| weekly \| monthly |  | `supabase/functions/send-scheduled-reports/agenda.ts` |
 | `FormatoDoDestino` (TS) | slack \| teams \| discord \| google_chat \| generico |  | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)

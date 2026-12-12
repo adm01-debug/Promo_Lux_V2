@@ -3265,7 +3265,8 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
-   "supabase/functions/_shared/notification-preferences.ts"
+   "supabase/functions/_shared/notification-preferences.ts",
+   "supabase/functions/send-scheduled-reports/agenda.ts"
   ],
   "supabase/functions/sla-alerts/index.ts": [
    "supabase/functions/_shared/cors.ts",

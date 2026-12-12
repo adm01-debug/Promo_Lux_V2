@@ -2330,8 +2330,8 @@
   {
    "nome": "send-scheduled-reports",
    "entrada": "supabase/functions/send-scheduled-reports/index.ts",
-   "arquivos": 1,
-   "linhas": 540,
+   "arquivos": 2,
+   "linhas": 566,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2375,7 +2375,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "sla-alerts",

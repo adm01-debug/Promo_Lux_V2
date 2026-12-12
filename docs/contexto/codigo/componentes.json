@@ -300,7 +300,7 @@
     "ScheduledReportsTab"
    ],
    "export_default": null,
-   "linhas": 371,
+   "linhas": 383,
    "dominio": "components/lux",
    "hooks_locais": [
     "useScheduledReports"

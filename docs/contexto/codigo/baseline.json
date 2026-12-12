@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7d0293e479bd775bac33925fa3baf2d5318dcc2a",
+  "commit": "4cd9fd029048f1eed25a8245c7c1a0d66b2cb624",
   "branch": "main",
-  "data_commit": "2026-12-12T08:43:06-03:00",
+  "data_commit": "2026-12-12T09:21:14-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4cd9fd0",
+    "data": "2026-12-12",
+    "assunto": "fix: relatorios agendados recuperam o periodo perdido e respeitam o teto de destinatarios (#561)"
+   },
    {
     "sha": "7d0293e",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "3c29297",
     "data": "2026-12-11",
     "assunto": "feat(empresas): timeline recupera historico de score, NPS e ciclo de vida (#518)"
-   },
-   {
-    "sha": "8cde0a0",
-    "data": "2026-12-11",
-    "assunto": "feat(onboarding): checklist de primeiros passos medido por dados reais (#513)"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 455,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 686
+    "mudancas": 687
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "src/lib/__tests__",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1602,
-  "arquivos_codigo": 972,
-  "linhas_codigo": 162748,
+  "arquivos_total": 1605,
+  "arquivos_codigo": 975,
+  "linhas_codigo": 162976,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 404,
   "cron_jobs": 55,
-  "testes": 288,
+  "testes": 290,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 109
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 367,
-   "linhas": 61559
+   "arquivos": 368,
+   "linhas": 61622
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16562
+   "linhas": 16610
   },
   "src/integrations": {
    "arquivos": 19,
@@ -599,8 +599,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 233,
-   "linhas": 41530
+   "arquivos": 235,
+   "linhas": 41647
   },
   "tailwind.config.ts": {
    "arquivos": 1,

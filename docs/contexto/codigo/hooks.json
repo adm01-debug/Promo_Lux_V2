@@ -2594,7 +2594,7 @@
    "hooks_exportados": [
     "useScheduledReports"
    ],
-   "linhas": 154,
+   "linhas": 173,
    "dominio": "hooks",
    "tabelas": [
     "scheduled_report_runs",
