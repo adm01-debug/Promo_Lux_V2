@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `936c3cd883d2b20ba97b2286a84aaef90036852e` (2026-12-12T12:44:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7b1716891fa5e71afd04ff778661964a6816aa1d` (2026-12-12T13:49:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1620 |
 | arquivos_codigo | 990 |
-| linhas_codigo | 164051 |
+| linhas_codigo | 164062 |
 | rotas | 14 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -284,7 +284,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10071 nós · 22145 arestas · 908 comunidades · grafo do commit `936c3cd8`
+- 10071 nós · 22145 arestas · 908 comunidades · grafo do commit `7b171689`
 - comunidades maiores: react (262), Monitoring.tsx (241), vitest (167), cn (164), Index.tsx (150), useActiveOrganization (144), ref_node_fs (108), snapshot.py (101), useAuth (99), useDemo (94), LushaIntelligenceView.tsx (82), gerar.mjs (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), exigirLinhaGravada() (src/lib/write-guard.ts), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -414,6 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-12 `7b17168` fix(hooks): espera a organizacao ativa em vez de consultar sem enabled (#557)
 - 2026-12-12 `936c3cd` fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)
 - 2026-12-12 `9e591f1` feat(demo): aviso de demonstração nas três rotas de página própria (#554)
 - 2026-12-12 `a9d7d34` chore(company-detail): extrai as 6 abas do modal de empresa (#553)
@@ -428,7 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `cd594bd` fix(cache): lista de campanhas e saude da DLQ por organizacao; barra mobile nao finge zero (#573)
 - 2026-12-12 `97ed4c7` fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)
 - 2026-12-12 `aa9b982` feat(campanhas): tela de e-mails enviados por campanha (#547)
-- 2026-12-11 `21bf3be` fix(test): roda o teste de tipos DecisionMakersGrid.test-d.ts na suite (#542)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

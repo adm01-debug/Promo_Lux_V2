@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(hooks): espera a organizacao ativa em vez de consultar sem enabled (#557)",
    "fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)",
    "feat(demo): aviso de demonstração nas três rotas de página própria (#554)",
    "chore(company-detail): extrai as 6 abas do modal de empresa (#553)",
-   "fix(build): tira o leaflet do carregamento inicial (#549)",
-   "fix(lusha): oraculo passa a gravar consumo de credito (#539)"
+   "fix(build): tira o leaflet do carregamento inicial (#549)"
   ]
  },
  "pr_template": null,

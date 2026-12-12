@@ -595,7 +595,7 @@
    "hooks_exportados": [
     "useAutomationsMonitor"
    ],
-   "linhas": 192,
+   "linhas": 200,
    "dominio": "hooks",
    "tabelas": [
     "automation_execution_logs",
@@ -3038,7 +3038,7 @@
    "hooks_exportados": [
     "useWeeklyPerformance"
    ],
-   "linhas": 72,
+   "linhas": 75,
    "dominio": "hooks",
    "tabelas": [
     "companies"

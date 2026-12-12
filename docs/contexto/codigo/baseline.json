@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "936c3cd883d2b20ba97b2286a84aaef90036852e",
+  "commit": "7b1716891fa5e71afd04ff778661964a6816aa1d",
   "branch": "main",
-  "data_commit": "2026-12-12T12:44:28-03:00",
+  "data_commit": "2026-12-12T13:49:57-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7b17168",
+    "data": "2026-12-12",
+    "assunto": "fix(hooks): espera a organizacao ativa em vez de consultar sem enabled (#557)"
+   },
    {
     "sha": "936c3cd",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "a9ae5ad",
     "data": "2026-12-11",
     "assunto": "fix(ci): cancela deploy preso em waiting ao chegar push mais novo (#523)"
-   },
-   {
-    "sha": "e9312fa",
-    "data": "2026-12-11",
-    "assunto": "feat(campanhas): janela de envio por fuso do destinatario (#503)"
    }
   ],
-  "arquivos_mudados_7d": 488,
+  "arquivos_mudados_7d": 490,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1620,
   "arquivos_codigo": 990,
-  "linhas_codigo": 164051,
+  "linhas_codigo": 164062,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16697
+   "linhas": 16708
   },
   "src/integrations": {
    "arquivos": 19,
