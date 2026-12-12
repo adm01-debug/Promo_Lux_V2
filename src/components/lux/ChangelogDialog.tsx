@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { Sparkles, Rocket, Bug, Gauge, ShieldAlert, AlertTriangle, CheckCheck } from "lucide-react";
+import {
+  Sparkles,
+  Rocket,
+  Bug,
+  Gauge,
+  ShieldAlert,
+  AlertTriangle,
+  CheckCheck,
+} from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -10,17 +18,36 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useChangelog, CATEGORY_LABEL, type ChangelogEntry } from "@/hooks/useChangelog";
+import {
+  useChangelog,
+  CATEGORY_LABEL,
+  type ChangelogEntry,
+} from "@/hooks/useChangelog";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
-const CATEGORY_STYLE: Record<ChangelogEntry["category"], { icon: React.ElementType; className: string }> = {
-  feature: { icon: Rocket, className: "bg-primary/10 text-primary border-primary/30" },
-  improvement: { icon: Gauge, className: "bg-accent/10 text-accent-foreground border-accent/30" },
+const CATEGORY_STYLE: Record<
+  ChangelogEntry["category"],
+  { icon: React.ElementType; className: string }
+> = {
+  feature: {
+    icon: Rocket,
+    className: "bg-primary/10 text-primary border-primary/30",
+  },
+  improvement: {
+    icon: Gauge,
+    className: "bg-accent/10 text-accent-foreground border-accent/30",
+  },
   fix: { icon: Bug, className: "bg-success/10 text-success border-success/30" },
-  security: { icon: ShieldAlert, className: "bg-warning/10 text-warning border-warning/30" },
-  breaking: { icon: AlertTriangle, className: "bg-destructive/10 text-destructive border-destructive/30" },
+  security: {
+    icon: ShieldAlert,
+    className: "bg-warning/10 text-warning border-warning/30",
+  },
+  breaking: {
+    icon: AlertTriangle,
+    className: "bg-destructive/10 text-destructive border-destructive/30",
+  },
 };
 
 interface Props {
@@ -56,7 +83,12 @@ export function ChangelogDialog({ open, onClose }: Props) {
         </DialogHeader>
 
         {unseenCount > 0 && (
-          <Button variant="outline" size="sm" className="self-start gap-1.5" onClick={markAllSeen}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="self-start gap-1.5"
+            onClick={markAllSeen}
+          >
             <CheckCheck className="h-3.5 w-3.5" />
             Marcar tudo como visto
           </Button>
@@ -82,20 +114,31 @@ export function ChangelogDialog({ open, onClose }: Props) {
                     <Icon className="h-2.5 w-2.5 text-muted-foreground" />
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="text-sm font-semibold text-foreground">{entry.title}</h4>
-                    <Badge variant="outline" className={cn("text-[10px]", style.className)}>
+                    <h4 className="text-sm font-semibold text-foreground">
+                      {entry.title}
+                    </h4>
+                    <Badge
+                      variant="outline"
+                      className={cn("text-[10px]", style.className)}
+                    >
                       <Icon className="mr-1 h-2.5 w-2.5" />
                       {CATEGORY_LABEL[entry.category]}
                     </Badge>
                     {entry.version && (
-                      <span className="font-mono text-[10px] text-muted-foreground">v{entry.version}</span>
+                      <span className="font-mono text-[10px] text-muted-foreground">
+                        v{entry.version}
+                      </span>
                     )}
                   </div>
                   <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-muted-foreground">
                     {entry.body}
                   </p>
                   <time className="mt-1 block text-[10px] text-muted-foreground/70">
-                    {format(new Date(entry.published_at), "d 'de' MMMM 'de' yyyy", { locale: ptBR })}
+                    {format(
+                      new Date(entry.published_at),
+                      "d 'de' MMMM 'de' yyyy",
+                      { locale: ptBR },
+                    )}
                   </time>
                 </li>
               );
@@ -119,7 +162,11 @@ export function ChangelogButton() {
         size="icon"
         className="relative h-8 w-8 text-muted-foreground hover:text-foreground"
         onClick={() => setOpen(true)}
-        aria-label={unseenCount > 0 ? `Novidades (${unseenCount} não vistas)` : "Novidades"}
+        aria-label={
+          unseenCount > 0
+            ? `Novidades (${unseenCount} não vistas)`
+            : "Novidades"
+        }
       >
         <Sparkles className="h-4 w-4" />
         {unseenCount > 0 && (

@@ -29,7 +29,10 @@ import {
 import { cn } from "@/lib/utils";
 import { EmailTemplatePicker } from "@/components/lux/campaigns/EmailTemplatePicker";
 import { configDoPassoDeEmail } from "@/components/automation/email-step-template";
-import { WORKFLOW_TEMPLATES, passosDoModelo } from "@/components/automation/workflow-templates";
+import {
+  WORKFLOW_TEMPLATES,
+  passosDoModelo,
+} from "@/components/automation/workflow-templates";
 
 export type StepType =
   | "email"
@@ -451,9 +454,9 @@ export function WorkflowEditor({
 
       {temPassoNaoExecutado && (
         <div className="rounded-md border border-warning/30 bg-warning/5 p-2 text-[10px] text-warning">
-          Passos de e-mail, espera, condição, notificação, webhook e tag ficam salvos no workflow,
-          mas o motor de execução ainda não os roda — hoje o pipeline executa só coleta,
-          enriquecimento e score.
+          Passos de e-mail, espera, condição, notificação, webhook e tag ficam
+          salvos no workflow, mas o motor de execução ainda não os roda — hoje o
+          pipeline executa só coleta, enriquecimento e score.
         </div>
       )}
 

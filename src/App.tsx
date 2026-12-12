@@ -1,5 +1,9 @@
 import { lazy, Suspense } from "react";
-import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  QueryCache,
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
 import {
   BrowserRouter,
   Route,
@@ -297,7 +301,10 @@ function AnimatedRoutes() {
           }
         />
         <Route path="/lusha" element={<Navigate to="/?view=lusha" replace />} />
-        <Route path="/espelho" element={<Navigate to="/?view=espelho" replace />} />
+        <Route
+          path="/espelho"
+          element={<Navigate to="/?view=espelho" replace />}
+        />
         <Route
           path="*"
           element={
