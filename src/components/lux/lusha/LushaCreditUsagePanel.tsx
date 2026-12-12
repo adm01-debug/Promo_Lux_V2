@@ -61,7 +61,8 @@ function Metric({
 /**
  * Painel de consumo de crédito da Lusha (etapa 150): total do mês corrente,
  * gasto por usuário e por operação. Os valores vêm do custo que a própria API
- * devolve em cada chamada, gravado por `lusha-reveal`.
+ * devolve em cada chamada (`lusha-reveal`) e do número de domínios consultados
+ * no Oráculo (`lusha-decision-makers`), que também grava nesta tabela.
  */
 export function LushaCreditUsagePanel() {
   const usage = useLushaCreditUsage();
@@ -91,10 +92,12 @@ export function LushaCreditUsagePanel() {
           </Button>
         </div>
         <CardDescription>
-          Cada revelação consome créditos pagos. O consumo é registrado pela edge function
-          <span className="font-mono"> lusha-reveal</span> com o custo informado pela própria API
-          Lusha; quando a API não informa o custo, a chamada aparece com zero crédito e conta em
-          "revelações".
+          Cada revelação e cada consulta ao Oráculo consome créditos pagos. O consumo é registrado
+          pela edge function <span className="font-mono"> lusha-reveal</span> com o custo informado
+          pela própria API Lusha, e por{" "}
+          <span className="font-mono">lusha-decision-makers</span> com um crédito por domínio
+          consultado; quando a API não informa o custo, a chamada aparece com zero crédito e conta
+          em "revelações".
         </CardDescription>
       </CardHeader>
       <CardContent>
