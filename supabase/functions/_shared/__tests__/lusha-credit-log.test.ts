@@ -3,6 +3,7 @@ import {
   LUSHA_REVEAL_API_VERSION,
   LUSHA_REVEAL_ENDPOINT,
   LUSHA_REVEAL_OPERATION,
+  buildLushaLinhaDeUso,
   buildLushaRevealUsageRow,
   logLushaCreditUsage,
   toCreditCount,
@@ -139,5 +140,49 @@ describe("logLushaCreditUsage", () => {
       "credit_log_skipped_no_service_role",
       LUSHA_REVEAL_OPERATION,
     );
+  });
+});
+
+describe("buildLushaLinhaDeUso (endpoints além do reveal)", () => {
+  it("monta a linha do decision-makers com operação aceita pelo CHECK", () => {
+    const row = buildLushaLinhaDeUso({
+      organizationId: "org-1",
+      userId: "user-1",
+      endpoint: "/v3/contacts/decision-makers",
+      operation: "decision_makers",
+      apiVersion: "v3",
+      bitrixCardId: "card-9",
+      success: true,
+      creditsCharged: "4",
+      recordsReturned: 7,
+      requestId: "req-1",
+    });
+
+    expect(row.organization_id).toBe("org-1");
+    expect(row.user_id).toBe("user-1");
+    expect(row.endpoint).toBe("/v3/contacts/decision-makers");
+    expect(row.operation).toBe("decision_makers");
+    expect(row.api_version).toBe("v3");
+    expect(row.bitrix_card_id).toBe("card-9");
+    expect(row.credits_charged).toBe(4);
+    expect(row.records_returned).toBe(7);
+    expect(row.request_id).toBe("req-1");
+    expect(row.error_code).toBeNull();
+  });
+
+  it("trata cobrança ausente ou inválida como zero", () => {
+    const row = buildLushaLinhaDeUso({
+      organizationId: "org-1",
+      endpoint: "/v3/contacts/decision-makers",
+      operation: "decision_makers",
+      creditsCharged: undefined,
+      recordsReturned: null,
+    });
+
+    expect(row.credits_charged).toBe(0);
+    expect(row.records_returned).toBe(0);
+    expect(row.user_id).toBeNull();
+    expect(row.api_version).toBeNull();
+    expect(row.success).toBe(true);
   });
 });

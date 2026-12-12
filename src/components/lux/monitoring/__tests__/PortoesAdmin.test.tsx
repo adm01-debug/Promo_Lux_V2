@@ -69,7 +69,7 @@ const paineis = [
   ["RLSDiscoveryView", () => <RLSDiscoveryView />],
 ] as const;
 
-describe.each(paineis)("%s", (nome, renderizar) => {
+describe.each(paineis)("%s", (_nome, renderizar) => {
   it("bloqueia quem nao e administrador", () => {
     acesso.permitido = false;
     montar(renderizar());

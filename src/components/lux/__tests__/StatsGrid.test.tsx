@@ -120,6 +120,16 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
     (screen.getByText("Workflows Ativos").closest("[class*=glass]") as HTMLElement)?.click();
   });
 
+  it("usa trendUp para colorir a tendencia do KPI", () => {
+    vi.mocked(useDashboardStats).mockReturnValue({
+      data: { ...mockStats, conversionRate: 5 },
+      isLoading: false,
+    } as ReturnType<typeof useDashboardStats>);
+    const { container } = render(<StatsGrid />, { wrapper });
+    // conversionRate 5 => trendUp false => tendencia em vermelho
+    expect(container.querySelector(".text-destructive")).not.toBeNull();
+  });
+
   it("renders in 5-column grid on large screens", () => {
     const { container } = render(<StatsGrid />, { wrapper });
     const grid = container.querySelector(".grid");
