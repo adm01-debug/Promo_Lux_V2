@@ -11,6 +11,14 @@ on:
   # workflow_dispatch e a excecao documentada a essa regra.
   workflow_dispatch:
 
+# Fila sem fim (medido em 2026-12-12): todo push criava um run novo de quality-gate e
+# security-scan e nada cancelava o anterior. Com 30+ runs na fila, nenhum era
+# promovido e as PRs ficaram ~2h sem runner. Uma lane por branch cancela o run
+# obsoleto da propria branch e mantem na fila so o que ainda importa.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   quality-gate:
     runs-on: ubuntu-latest

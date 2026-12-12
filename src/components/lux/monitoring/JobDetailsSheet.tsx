@@ -216,7 +216,7 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
   const handleRetryStep = async (stepId: string) => {
     try {
       // Garantir isolamento multi-tenant enviando o organization_id (obtido do job ou do contexto)
-      const { data, error } = await supabase.functions.invoke('workflow-engine?action=retry-step', {
+      const { error } = await supabase.functions.invoke('workflow-engine?action=retry-step', {
         body: { 
           step_id: stepId,
           job_id: jobId,
