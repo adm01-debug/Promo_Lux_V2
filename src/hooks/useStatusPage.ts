@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export type ComponentState = "operational" | "degraded" | "outage" | "unknown";
 
@@ -142,8 +143,9 @@ export function useSaveIncident() {
         ...(input.is_public === undefined ? {} : { is_public: input.is_public }),
       };
       if (input.id) {
-        const { error } = await db.from("incidents").update(payload).eq("id", input.id);
+        const { data, error } = await db.from("incidents").update(payload).eq("id", input.id).select("id");
         if (error) throw error;
+        exigirLinhaGravada(data, "Você não tem permissão para alterar este incidente.");
         return input.id;
       }
       const { data, error } = await db
@@ -165,11 +167,13 @@ export function useResolveIncident() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db
+      const { data, error } = await db
         .from("incidents")
         .update({ status: "resolved", resolved_at: new Date().toISOString() })
-        .eq("id", id);
+        .eq("id", id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para resolver este incidente.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["incidents"] });

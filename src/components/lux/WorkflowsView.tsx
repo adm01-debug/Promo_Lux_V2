@@ -1,4 +1,5 @@
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useState } from "react";
 import { ViewSkeleton } from "@/components/lux/ViewSkeleton";
 import { DataError } from "@/components/lux/DataError";
@@ -123,8 +124,13 @@ export const WorkflowsView = () => {
         const atual = workflows.find((w) => w.id === id)?.config ?? {};
         const config = { ...(atual as Record<string, unknown>) };
         if (minutos === null) delete config.schedule_minutes; else config.schedule_minutes = minutos;
-        const { error } = await db.from("workflows").update({ config: config as Json }).eq("id", id);
+        const { data, error } = await db
+          .from("workflows")
+          .update({ config: config as Json })
+          .eq("id", id)
+          .select("id");
         if (error) throw error;
+        exigirLinhaGravada(data, "Você não tem permissão para alterar a agenda deste workflow.");
       }
     },
     onSuccess: (_r, { minutos }) => {
@@ -152,8 +158,13 @@ export const WorkflowsView = () => {
       try { await workflowApi.toggleStatus(id, status); } catch (err) {
         console.warn("[WorkflowsView] toggle via engine falhou, usando fallback direto:", err);
         const { supabase } = await import("@/integrations/supabase/client");
-        const { error } = await db.from("workflows").update({ status: status as Tables<"workflows">["status"] }).eq("id", id);
+        const { data, error } = await db
+          .from("workflows")
+          .update({ status: status as Tables<"workflows">["status"] })
+          .eq("id", id)
+          .select("id");
         if (error) throw error;
+        exigirLinhaGravada(data, "Você não tem permissão para ligar ou desligar este fluxo.");
       }
     },
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["workflows", isDemoMode] }); },
@@ -165,8 +176,9 @@ export const WorkflowsView = () => {
       try { await workflowApi.delete(id); } catch (err) {
         console.warn("[WorkflowsView] delete via engine falhou, usando fallback direto:", err);
         const { supabase } = await import("@/integrations/supabase/client");
-        const { error } = await db.from("workflows").delete().eq("id", id);
+        const { data, error } = await db.from("workflows").delete().eq("id", id).select("id");
         if (error) throw error;
+        exigirLinhaGravada(data, "Você não tem permissão para remover este workflow.");
       }
     },
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["workflows", isDemoMode] }); toast({ title: "Workflow removido" }); },
