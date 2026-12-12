@@ -53,6 +53,7 @@ import {
 } from "../_shared/tracing.ts";
 import { parseCsv, type RawGmapsRow } from "../_shared/gmaps-mapper.ts";
 import { fetchPlacesResults } from "../_shared/places-fallback.ts";
+import { criadorDeRegistroDeUso } from "../_shared/places-usage.ts";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 import {
@@ -312,6 +313,8 @@ async function sincronizaResultadosDoJob(
         jobConfig.keywords ?? [],
         jobConfig.max_results ?? 20,
         jobConfig.lang ?? "pt-BR",
+        "br",
+        criadorDeRegistroDeUso(supabase, job.organization_id),
       )) ?? [];
       if (!results.length) throw new Error("Places API returned no results");
     } else {
@@ -847,6 +850,8 @@ serve(async (req) => {
             keywords,
             20,
             parsed.data.config.lang ?? "pt-BR",
+            "br",
+            criadorDeRegistroDeUso(supabase, userOrgId),
           );
           const { saved } = await saveScrapeResults(supabase, {
             organizationId: userOrgId,

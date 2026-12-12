@@ -68,6 +68,7 @@ export default defineConfig({
           exclude: [
             "**/gmaps-mapper.test.ts",
             "**/places-fallback.test.ts",
+            "**/places-usage.test.ts",
             "**/companies-upsert.test.ts",
             "**/hiker-normalize.test.ts",
             "**/hiker-normalize-extra.test.ts",

@@ -122,6 +122,55 @@ Deno.test("fetchPlacesResults keeps going when one keyword fails", async () => {
   });
 });
 
+Deno.test("fetchPlacesResults reports each successful keyword exactly once for billing", async () => {
+  await withEnv("fake-key", async () => {
+    let call = 0;
+    globalThis.fetch = ((_url: string, init: RequestInit) => {
+      call++;
+      if (call === 1) return Promise.resolve(new Response("boom", { status: 500 }));
+      const body = JSON.parse(String(init.body));
+      return Promise.resolve(new Response(JSON.stringify({
+        places: [{ id: `ok-${call}`, displayName: { text: body.textQuery } }],
+      }), { status: 200, headers: { "Content-Type": "application/json" } }));
+    }) as typeof fetch;
+    const consultadas: string[] = [];
+    try {
+      const rows = await fetchPlacesResults(
+        ["falha", "sucesso-a", "sucesso-b"],
+        20,
+        "pt-BR",
+        "br",
+        (keyword) => {
+          consultadas.push(keyword);
+        },
+      );
+      assert(rows !== null);
+      // A requisicao que deu 500 nao foi cobrada com sucesso: nao conta.
+      assertEquals(consultadas, ["sucesso-a", "sucesso-b"]);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
+});
+
+Deno.test("fetchPlacesResults survives a billing callback that throws", async () => {
+  await withEnv("fake-key", async () => {
+    globalThis.fetch = (() =>
+      Promise.resolve(new Response(JSON.stringify({
+        places: [{ id: "ok-1", displayName: { text: "Padaria" } }],
+      }), { status: 200, headers: { "Content-Type": "application/json" } }))) as typeof fetch;
+    try {
+      const rows = await fetchPlacesResults(["padaria"], 20, "pt-BR", "br", () => {
+        throw new Error("contabilidade fora do ar");
+      });
+      assert(rows !== null);
+      assertEquals(rows!.length, 1);
+      assertEquals(rows![0].name, "Padaria");
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
+});
 Deno.test("checkPlacesApi reports unhealthy without key and healthy on 200", async () => {
   await withEnv(undefined, async () => {
     const r = await checkPlacesApi();
