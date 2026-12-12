@@ -30,6 +30,17 @@ const FREQ_LABEL: Record<ReportFrequency, string> = {
 
 const WEEKDAYS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
 
+// Mesmo teto de `MAX_RECIPIENTS` na edge function. Antes o formulario anunciava
+// o limite mas nao o aplicava: o excedente era cortado no envio, em silencio.
+const MAX_DESTINATARIOS = 20;
+
+function separarDestinatarios(texto: string): string[] {
+  return texto
+    .split(/[,;\s]+/)
+    .map((e) => e.trim())
+    .filter((e) => e.includes("@") && e.includes("."));
+}
+
 const RUN_BADGE: Record<string, { label: string; className: string }> = {
   sent: { label: "Enviado", className: "bg-success/15 text-success" },
   failed: { label: "Falhou", className: "bg-destructive/15 text-destructive" },
@@ -102,10 +113,7 @@ export const ScheduledReportsTab = () => {
   };
 
   const handleSubmit = () => {
-    const recipients = form.recipients
-      .split(/[,;\s]+/)
-      .map((e) => e.trim())
-      .filter((e) => e.includes("@") && e.includes("."));
+    const recipients = separarDestinatarios(form.recipients);
 
     if (!form.name.trim()) return;
     if (!recipients.length) return;
@@ -127,10 +135,9 @@ export const ScheduledReportsTab = () => {
     }
   };
 
-  const recipientsValid = form.recipients.split(/[,;\s]+/).some((e) => {
-    const t = e.trim();
-    return t.includes("@") && t.includes(".");
-  });
+  const listaDestinatarios = separarDestinatarios(form.recipients);
+  const recipientsValid = listaDestinatarios.length > 0;
+  const destinatariosDemais = listaDestinatarios.length > MAX_DESTINATARIOS;
 
   if (isLoading) {
     return (
@@ -349,7 +356,12 @@ export const ScheduledReportsTab = () => {
                 onChange={(e) => setForm({ ...form, recipients: e.target.value })}
                 placeholder="financeiro@empresa.com, diretoria@empresa.com"
               />
-              <p className="text-xs text-muted-foreground">Separe por vírgula. Máximo de 20 destinatários.</p>
+              <p className={`text-xs ${destinatariosDemais ? "text-destructive" : "text-muted-foreground"}`}>
+                Separe por vírgula. Máximo de {MAX_DESTINATARIOS} destinatários
+                {destinatariosDemais
+                  ? ` — você informou ${listaDestinatarios.length}, remova ${listaDestinatarios.length - MAX_DESTINATARIOS}.`
+                  : "."}
+              </p>
             </div>
           </div>
 
@@ -357,7 +369,7 @@ export const ScheduledReportsTab = () => {
             <Button variant="ghost" onClick={() => setOpen(false)}>Cancelar</Button>
             <Button
               onClick={handleSubmit}
-              disabled={!form.name.trim() || !recipientsValid || create.isPending || update.isPending}
+              disabled={!form.name.trim() || !recipientsValid || destinatariosDemais || create.isPending || update.isPending}
               className="gap-2"
             >
               {(create.isPending || update.isPending) && <Loader2 className="h-4 w-4 animate-spin" />}

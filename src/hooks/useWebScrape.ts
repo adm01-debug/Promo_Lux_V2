@@ -203,8 +203,12 @@ export function useReplayWebDlq() {
 
 /** Métricas de saúde da DLQ web. */
 export function useWebDlqHealth() {
+  const { activeOrgId } = useActiveOrganization();
+  // A RPC já filtra por organização no banco, mas o cache do cliente não: sem
+  // `activeOrgId` na chave a tela mostraria a pendência da org anterior (G1-2).
   return useQuery({
-    queryKey: ["web-dlq-health"],
+    queryKey: ["web-dlq-health", activeOrgId],
+    enabled: Boolean(activeOrgId),
     queryFn: async () => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data, error } = await (supabase.rpc as any)("web_dlq_health_metrics");
