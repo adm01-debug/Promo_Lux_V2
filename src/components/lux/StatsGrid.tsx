@@ -2,6 +2,7 @@ import { Activity, Zap, Building2, TrendingUp, ArrowUpRight, DollarSign } from "
 import { motion, useMotionValue, animate } from "framer-motion";
 import { useDashboardStats } from "@/hooks/useDashboardData";
 import { cn } from "@/lib/utils";
+import { formatCurrencyTotals, formatMoney } from "@/lib/money";
 import { useEffect, useRef, useMemo, memo } from "react";
 
 /* ── Animated number counter ── */
@@ -273,6 +274,16 @@ interface StatsGridProps {
   onNavigate?: (view: string) => void;
 }
 
+/**
+ * Receita em pipeline com o rótulo da moeda real. A RPC devolve a quebra por
+ * moeda; sem ela (RPC antiga) o total é apresentado em reais como antes.
+ */
+function receitaPipeline(s: { dealsValue: number; dealsValueByCurrency?: { currency: string; total: number }[] }) {
+  const totais = s.dealsValueByCurrency;
+  if (totais && totais.length > 0) return formatCurrencyTotals(totais);
+  return formatMoney(s.dealsValue, "BRL");
+}
+
 export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
   const { data, isLoading } = useDashboardStats();
 
@@ -303,7 +314,7 @@ export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
     },
     {
       title: "Receita em Pipeline",
-      value: s.dealsValue.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }),
+      value: receitaPipeline(s),
       subtitle: `${s.totalDeals} negócios ativos`,
       icon: <DollarSign className="h-5 w-5" />,
       trend: s.totalDeals > 0 ? `${s.totalDeals} deals` : undefined,
