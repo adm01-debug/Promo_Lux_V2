@@ -20,6 +20,11 @@ vi.mock("@/hooks/useLostReasons", () => ({
   CATEGORY_LABEL: { price: "Preco" },
 }));
 
+vi.mock("@/hooks/usePermissions", () => ({
+  useCan: () => true,
+  usePermissions: () => ({ can: () => true, isAdmin: true, papelConhecido: true }),
+}));
+
 const { LostReasonsDialog } = await import("../deals/LostReasonsDialog");
 
 const normaliza = (s: string) => s.replace(/\u00a0/g, " ");
