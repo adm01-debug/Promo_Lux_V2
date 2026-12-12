@@ -72,8 +72,52 @@ export function buildLushaRevealUsageRow(
   };
 }
 
-/** Cliente mínimo necessário: só o insert é usado (feito com service_role). */
-export interface LushaCreditLogClient {
+/**
+ * Construtor genérico para endpoints da Lusha além do reveal (ex.: o
+ * `decision-makers` do Oráculo). Existe porque `lusha_credit_usage_log`
+ * aceita `operation = 'decision_makers'` no CHECK desde a criação da tabela,
+ * mas nenhuma função gravava essas linhas: o consumo ficava invisível para o
+ * teto por organização (`checkOrgCreditBudget`).
+ */
+export interface LushaLinhaDeUsoInput {
+  organizationId: string;
+  userId?: string | null;
+  endpoint: string;
+  operation: string;
+  apiVersion?: string | null;
+  sessionId?: string | null;
+  bitrixCardId?: string | null;
+  companyName?: string | null;
+  domain?: string | null;
+  success?: boolean;
+  creditsCharged?: number | string | null;
+  recordsReturned?: number | string | null;
+  requestId?: string | null;
+  errorCode?: string | null;
+}
+
+export function buildLushaLinhaDeUso(
+  input: LushaLinhaDeUsoInput,
+): LushaCreditUsageRow {
+  return {
+    organization_id: input.organizationId,
+    user_id: input.userId ?? null,
+    endpoint: input.endpoint,
+    operation: input.operation,
+    api_version: input.apiVersion ?? null,
+    session_id: input.sessionId ?? null,
+    bitrix_card_id: input.bitrixCardId ?? null,
+    company_name: input.companyName ?? null,
+    domain: input.domain ?? null,
+    success: input.success ?? true,
+    credits_charged: toCreditCount(input.creditsCharged),
+    records_returned: toCreditCount(input.recordsReturned),
+    request_id: input.requestId ?? null,
+    error_code: input.errorCode ?? null,
+  };
+}
+
+/** Cliente mínimo necessário: só o insert é usado (feito com service_role). */export interface LushaCreditLogClient {
   from: (table: string) => {
     insert: (
       row: LushaCreditUsageRow,

@@ -11,6 +11,7 @@ import {
 } from "@/hooks/useLostReasons";
 import type { Deal } from "@/hooks/useDeals";
 import { groupByCurrency, formatCurrencyTotals, type CurrencyTotal } from "@/lib/money";
+import { useCan } from "@/hooks/usePermissions";
 
 const CATEGORIES = Object.keys(CATEGORY_LABEL) as LostReasonCategory[];
 
@@ -31,6 +32,9 @@ export function LostReasonsDialog({
   const { reasons, isLoading, createReason, updateReason, deleteReason } = useLostReasons();
   const { data: stats = [], isLoading: statsLoading } = useLostReasonStats();
   useLostReasonSeed();
+  // Catálogo de motivos: `sdr+` cria, só admin remove (RLS em produção).
+  const podeCriar = useCan("deals", "create");
+  const podeRemover = useCan("deals", "delete");
 
   const [label, setLabel] = useState("");
   const [category, setCategory] = useState<LostReasonCategory>("price");
@@ -87,6 +91,7 @@ export function LostReasonsDialog({
         </DialogHeader>
 
         <div className="space-y-4">
+          {podeCriar && (
           <div className="flex gap-2 items-end">
             <div className="flex-1">
               <label className="text-[10px] uppercase tracking-wider text-muted-foreground">Novo motivo</label>
@@ -110,6 +115,7 @@ export function LostReasonsDialog({
               <Plus className="h-4 w-4" />
             </Button>
           </div>
+          )}
 
           {isLoading ? (
             <p className="text-sm text-muted-foreground">Carregando motivos…</p>
@@ -140,13 +146,15 @@ export function LostReasonsDialog({
                     >
                       {r.active ? "Ativo" : "Inativo"}
                     </Button>
-                    <Button
-                      variant="ghost" size="icon" className="h-7 w-7 shrink-0 text-muted-foreground hover:text-destructive"
-                      onClick={() => deleteReason.mutate(r.id)}
-                      title="Remover motivo"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </Button>
+                    {podeRemover && (
+                      <Button
+                        variant="ghost" size="icon" className="h-7 w-7 shrink-0 text-muted-foreground hover:text-destructive"
+                        onClick={() => deleteReason.mutate(r.id)}
+                        title="Remover motivo"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    )}
                   </div>
                 );
               })}

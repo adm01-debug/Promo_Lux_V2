@@ -14,12 +14,13 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import { resolverConfigLlm } from "../_shared/llm-config.ts";
 import { corsPara } from "../_shared/cors.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY")!;
+const LLM = resolverConfigLlm();
 
 function json(status: number, body: unknown) {
   return new Response(JSON.stringify(body), {
@@ -99,14 +100,14 @@ Deno.serve(async (req) => {
   // Chama LLM
   let analysis: Record<string, unknown>;
   try {
-    const llmResp = await fetchComPrazo("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const llmResp = await fetchComPrazo(LLM.endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${LOVABLE_API_KEY}`,
+        "Authorization": `Bearer ${LLM.chave}`,
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: LLM.modelo,
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           {
