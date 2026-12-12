@@ -30,15 +30,20 @@ const triggerHaptic = (style: "light" | "medium" | "heavy" = "light") => {
 
 export function MobileBottomNav({ activeView, onNavigate, onOpenMenu }: MobileBottomNavProps) {
   // Reutiliza mesma queryKey do Header para deduplicar a request (index-only scan).
-  const { data: unreadCount } = useQuery({
+  // `isError` sem `retry: false` deixaria a contagem em 0 por 4 tentativas, como
+  // se não houvesse notificação — o badge prefere não existir a mentir (G27-1).
+  const { data: unreadCount, isError } = useQuery({
     queryKey: ["notifications-count", false],
     queryFn: async () => {
       const MAX_UNREAD = 99;
-      const { data } = await db
+      const { data, error } = await db
         .from("notifications")
         .select("id")
         .eq("read", false)
         .limit(MAX_UNREAD + 1);
+      // Devolver 0 num erro desenhava "sem notificações" para quem falhou a
+      // leitura. Quem falha agora é `isError`, e a barra não mostra contagem.
+      if (error) throw error;
       return data?.length ?? 0;
     },
     staleTime: 30_000,
@@ -78,7 +83,7 @@ export function MobileBottomNav({ activeView, onNavigate, onOpenMenu }: MobileBo
       <div className="flex items-center justify-around h-16 px-1">
         {BOTTOM_NAV_TABS.map(({ id, label, icon: Icon }) => {
           const active = activeView === id;
-          const showBadge = id === "dashboard" && (unreadCount ?? 0) > 0;
+          const showBadge = id === "dashboard" && !isError && (unreadCount ?? 0) > 0;
 
           return (
             <motion.button
