@@ -19,6 +19,11 @@
 //  - nada e apagado do espelho por omissao: linha que sumiu da pagina nao e
 //    marcada como removida, porque "nao veio nesta pagina" nao e "nao existe".
 //    A marca so acontece quando a origem diz que a linha nao existe mais.
+//  - o select so pede coluna que a origem tem. Em 2026-12-12 o `suppliers` e o
+//    `carriers` do Singu nao tem `raw_data` (o JSON deles e `spa_data`), e pedir
+//    a coluna errada derrubava o sync inteiro com 42703. O lote bruto gravado no
+//    espelho continua sendo o objeto inteiro da origem (`raw_data: l`), com as
+//    colunas que vieram do select mais o `spa_data`.
 
 import {
   createClient,
@@ -210,7 +215,7 @@ async function sincronizarSingu(db: Db): Promise<Resumo[]> {
   {
     const linhas = await paginar<Linha>(
       (de, ate) =>
-        `${url}/rest/v1/suppliers?select=id,company_id,categoria,tipo_fornecedor,homologado,data_homologacao,score_geral,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento,tem_integracao,raw_data,updated_at&order=id.asc&limit=${ate - de + 1}&offset=${de}`,
+        `${url}/rest/v1/suppliers?select=id,company_id,categoria,tipo_fornecedor,homologado,data_homologacao,score_geral,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento,tem_integracao,spa_data,updated_at&order=id.asc&limit=${ate - de + 1}&offset=${de}`,
       key,
       "suppliers",
     );
@@ -248,7 +253,7 @@ async function sincronizarSingu(db: Db): Promise<Resumo[]> {
   {
     const linhas = await paginar<Linha>(
       (de, ate) =>
-        `${url}/rest/v1/carriers?select=id,company_id,tipo_transporte,estados_atendidos,cidades_atendidas,prazo_por_trecho,tipo_frete,transportadora_validada,data_validacao,homologado,score_geral,observacoes,raw_data,updated_at&order=id.asc&limit=${ate - de + 1}&offset=${de}`,
+        `${url}/rest/v1/carriers?select=id,company_id,tipo_transporte,estados_atendidos,cidades_atendidas,prazo_por_trecho,tipo_frete,transportadora_validada,data_validacao,homologado,score_geral,observacoes,spa_data,updated_at&order=id.asc&limit=${ate - de + 1}&offset=${de}`,
       key,
       "carriers",
     );

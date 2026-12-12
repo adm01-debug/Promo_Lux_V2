@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import type { Database } from "@/integrations/supabase/types";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export type AppRole = Database["public"]["Enums"]["app_role"];
 export interface OrgMembership {
@@ -170,11 +171,13 @@ export function useRevokeInvite(orgId: string | null) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("organization_invites")
         .update({ revoked: true })
-        .eq("id", id);
+        .eq("id", id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem revogar convites.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["org-invites", orgId] }),
   });
@@ -184,11 +187,13 @@ export function useUpdateMemberRole(orgId: string | null) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, role }: { id: string; role: AppRole }) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("organization_members")
         .update({ role })
-        .eq("id", id);
+        .eq("id", id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem alterar papéis.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["org-members", orgId] }),
   });
@@ -250,11 +255,13 @@ export function useRemoveMember(orgId: string | null) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("organization_members")
         .delete()
-        .eq("id", id);
+        .eq("id", id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem remover membros.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["org-members", orgId] }),
   });

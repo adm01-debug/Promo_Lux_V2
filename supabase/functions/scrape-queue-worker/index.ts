@@ -12,6 +12,7 @@ import {
   type LuxScrapeConfig,
 } from "../_shared/omkar-gmaps-config.ts";
 import { fetchPlacesResults } from "../_shared/places-fallback.ts";
+import { criadorDeRegistroDeUso } from "../_shared/places-usage.ts";
 import { podeGravar, type ScrapeJobStatus } from "../_shared/domain/scrape-job-machine.ts";
 import { corsPara } from "../_shared/cors.ts";
 import {
@@ -113,7 +114,13 @@ async function completeWithPlacesFallback(
   const keywords = Array.isArray(cfg.keywords) ? (cfg.keywords as string[]) : [];
   if (!keywords.length) return false;
 
-  const rows = await fetchPlacesResults(keywords, 20, (cfg.lang as string) ?? "pt-BR");
+  const rows = await fetchPlacesResults(
+    keywords,
+    20,
+    (cfg.lang as string) ?? "pt-BR",
+    "br",
+    criadorDeRegistroDeUso(supabase, task.organization_id),
+  );
   if (!rows?.length) return false;
 
   // G16-1: a contingencia tem de GRAVAR o que obteve. Antes o job era concluido
