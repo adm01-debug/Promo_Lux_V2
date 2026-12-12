@@ -37,7 +37,7 @@ fechar a rota nem remover a demonstração nesta etapa.
    `/settings/cnpj`, `/admin/companies`) ficaram fora desse mecanismo — elas não
    são `View`, são rota, e nenhum aviso cobre.
 
-## O que fica registrado como pendente (não é esta etapa)
+## Pendência original (resolvida)
 
 A lacuna acionável não é "fechar a rota", é **estender o aviso de demonstração
 às três páginas de rota própria**, do mesmo jeito que `shouldShowDemoNotice`
@@ -61,3 +61,10 @@ Com `lux-demo-mode` ligado e sem sessão: `/` funciona com os dados de exemplo e
 `/monitoring` abre a casca sem dado de cliente — é o comportamento mantido de
 propósito, não um defeito pendente. Sem a chave, `e2e/protected-navigation.spec.ts`
 confirma que `/` e `/monitoring` redirecionam para `/login`.
+
+## Resolução
+
+O aviso foi estendido às três rotas por `src/components/lux/DemoRouteBanner.tsx`
+(montado em `App.tsx`) + a lista em `src/lib/demoRotas.ts`; coberto por
+`src/components/lux/__tests__/DemoRouteBanner.test.tsx`. O guarda de rota
+continua como decidido acima.

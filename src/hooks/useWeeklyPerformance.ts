@@ -19,6 +19,9 @@ export function useWeeklyPerformance() {
 
   return useQuery({
     queryKey: ["weekly-performance", isDemoMode, activeOrgId],
+    // Item 016: `db` e fail-closed sem organizacao ativa; sem `enabled` a query
+    // disparava antes da org carregar e estourava MissingOrgContextError.
+    enabled: isDemoMode || !!activeOrgId,
     queryFn: isDemoMode
       ? () => DEMO_PERFORMANCE
       : async (): Promise<DayPerformance[]> => {
