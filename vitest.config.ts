@@ -51,7 +51,7 @@ export default defineConfig({
           environment: "jsdom",
           globals: true,
           setupFiles: ["./src/test/setup.ts"],
-          include: ["src/**/*.{test,spec}.{ts,tsx}"],
+          include: ["src/**/*.{test,spec}.{ts,tsx}", "src/**/*.test-d.ts"],
         },
       },
       {
@@ -68,6 +68,7 @@ export default defineConfig({
           exclude: [
             "**/gmaps-mapper.test.ts",
             "**/places-fallback.test.ts",
+            "**/places-usage.test.ts",
             "**/companies-upsert.test.ts",
             "**/hiker-normalize.test.ts",
             "**/hiker-normalize-extra.test.ts",

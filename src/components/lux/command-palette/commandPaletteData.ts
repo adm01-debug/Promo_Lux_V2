@@ -4,6 +4,7 @@ import {
   HelpCircle, Keyboard, LifeBuoy, FileText, Radio, Truck,
 } from "lucide-react";
 import type { View } from "@/hooks/useNavigationHistory";
+import { HELP_DESTINATIONS } from "@/lib/helpLinks";
 
 export const VIEW_ICONS: Record<View, React.ElementType> = {
   dashboard: LayoutDashboard,
@@ -60,10 +61,10 @@ export const VIEW_LABELS: Record<View, string> = {
 };
 
 export const helpItems = [
-  { id: "help-center", label: "Central de Ajuda", icon: HelpCircle, action: () => window.open("https://docs.lux-ai.com.br") },
+  { id: "help-center", label: "Central de Ajuda", icon: HelpCircle, action: () => window.open(HELP_DESTINATIONS.site) },
   { id: "shortcuts", label: "Ver Atalhos de Teclado", icon: Keyboard, action: () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "?" })) },
-  { id: "support", label: "Falar com Suporte", icon: LifeBuoy, action: () => window.open("mailto:suporte@lux-ai.com.br") },
-  { id: "api-docs", label: "Documentação da API", icon: FileText, action: () => window.open("https://api-docs.lux-ai.com.br") },
+  { id: "support", label: "Falar com Suporte", icon: LifeBuoy, action: () => window.open(HELP_DESTINATIONS.supportEmail) },
+  { id: "api-docs", label: "Documentação da API", icon: FileText, action: () => window.open(HELP_DESTINATIONS.apiDocs) },
 ];
 
 export const sections = [

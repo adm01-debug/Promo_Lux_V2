@@ -26,6 +26,9 @@ import {
   parseUserNameFilter,
   SCIM_LIST_SCHEMA,
   toScimUser,
+  validarAtualizacaoUsuarioScim,
+  validarCriacaoUsuarioScim,
+  validarOperacoesPatch,
 } from "../_shared/scim-core.ts";
 
 const SCIM_ERROR_SCHEMA = "urn:ietf:params:scim:api:messages:2.0:Error";
@@ -171,21 +174,17 @@ Deno.serve(async (req: Request) => {
 
   // ── Create User ──────────────────────────────────────────────────────────
   if (path === "/v2/Users" && req.method === "POST") {
-    let body: Record<string, unknown>;
+    let body: unknown;
     try {
       body = await req.json();
     } catch {
       return scimError(req, "JSON invalido", 400, "invalidSyntax");
     }
 
-    const emails = body.emails as Array<{ value?: string }> | undefined;
-    const email = (emails?.[0]?.value ?? body.userName) as string | undefined;
-    const nameObj = body.name as Record<string, unknown> | undefined;
-    const displayName = (nameObj?.formatted ?? body.displayName ?? email) as string | undefined;
-    const externalId = body.externalId as string | undefined;
-    const active = body.active === undefined ? true : !!body.active;
+    const validacao = validarCriacaoUsuarioScim(body);
+    if (!validacao.ok) return scimError(req, validacao.detalhe, 400, "invalidValue");
 
-    if (!email) return scimError(req, "emails[0].value ou userName obrigatorio", 400, "invalidValue");
+    const { email, displayName, externalId, active } = validacao.valor;
 
     const { data: created, error: createErr } = await admin.auth.admin.createUser({
       email,
@@ -221,9 +220,10 @@ Deno.serve(async (req: Request) => {
   }
 
   // ── Update (PUT) / Patch (PATCH) ─────────────────────────────────────────
+
   if (userMatch && (req.method === "PUT" || req.method === "PATCH")) {
     const userId = userMatch[1];
-    let body: Record<string, unknown>;
+    let body: unknown;
     try {
       body = await req.json();
     } catch {
@@ -234,12 +234,16 @@ Deno.serve(async (req: Request) => {
     let externalId: string | undefined;
 
     if (req.method === "PATCH") {
-      const parsed = parsePatchOperations(body);
+      const operacoes = validarOperacoesPatch(body);
+      if (!operacoes.ok) return scimError(req, operacoes.detalhe, 400, "invalidValue");
+      const parsed = parsePatchOperations(body as Record<string, unknown>);
       active = parsed.active;
       externalId = parsed.externalId;
     } else {
-      if (typeof body.active === "boolean") active = body.active;
-      if (typeof body.externalId === "string") externalId = body.externalId;
+      const validacao = validarAtualizacaoUsuarioScim(body);
+      if (!validacao.ok) return scimError(req, validacao.detalhe, 400, "invalidValue");
+      active = validacao.valor.active;
+      externalId = validacao.valor.externalId;
     }
 
     const updateData: Record<string, unknown> = {};

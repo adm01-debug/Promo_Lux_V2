@@ -16,8 +16,9 @@ Este documento descreve as práticas de tratamento de dados pessoais na platafor
   página pública de privacidade, `https://promo-lux-v2.vercel.app/privacidade` (`src/pages/PrivacyPolicy.tsx`,
   rota `/privacidade` em `src/App.tsx`, alcançável pelo aviso de aceite do login —
   `src/components/lux/auth/LoginCard.tsx`). O canal geral de atendimento continua em
-  `suporte@lux-ai.com.br` (`src/components/lux/ErrorBoundary.tsx:102`,
-  `src/components/lux/command-palette/commandPaletteData.ts:63`).
+  `ti@promobrindes.com.br` (`src/components/lux/ErrorBoundary.tsx:102`,
+  `src/components/lux/command-palette/commandPaletteData.ts:63`), endereço centralizado em
+  `src/lib/helpLinks.ts` desde a PR #532 — o domínio `lux-ai.com.br` não resolve.
   **Art. 41, §1 da LGPD:** com o nome do encarregado publicado, o requisito de identidade *e* contato está
   cumprido. O endereço `dpo@lux-ia.com.br` do rascunho original **segue fora do documento**: não há
   evidência de que a caixa exista; o contato divulgado é o que o controlador informou.

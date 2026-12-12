@@ -103,6 +103,27 @@ export const RLS_TABLES: RlsTableSpec[] = [
   // roda neste loop — não há como este harness (baseado em `requires` entre
   // specs do próprio RLS_TABLES) satisfazer essa FK. Continua coberta pela
   // whitelist do frontend (src/lib/rlsRegistry.ts), que é só informativa.
+
+  // Adicionadas ao comparar este registry com a whitelist do frontend
+  // (src/lib/rlsRegistry.ts): as 6 tinham RLS ativo em produção e já constavam
+  // no frontend, mas nunca foram registradas aqui — o teste de cobertura
+  // (`rls_coverage_complete`) as sinalizava como "faltando no registry" e o
+  // isolamento cross-org delas nunca era exercitado.
+  {
+    table: "company_reviews",
+    requires: ["companies"],
+    payload: (org, _uid, ctx) => ({
+      organization_id: org, company_id: ctx.companies,
+      external_id: `rls-${Date.now()}`, author_name: "RLS", rating: 5,
+    }),
+  },
+  // operation respeita o CHECK `lusha_credit_usage_log_operation_check`.
+  { table: "lusha_credit_usage_log", payload: (org, uid) => ({ organization_id: org, user_id: uid, operation: "search_contacts", endpoint: "/v1/rls-test", credits_charged: 1 }) },
+  // search_type/status respeitam os CHECKs da tabela.
+  { table: "lusha_search_sessions", payload: (org, uid) => ({ organization_id: org, user_id: uid, company_name: "RLS Co", search_type: "department_search", status: "running" }) },
+  { table: "org_proxies", payload: (org) => ({ organization_id: org, label: "RLS proxy", url: "http://127.0.0.1:8080" }) },
+  { table: "org_retry_policies", idColumn: "organization_id", payload: (org) => ({ organization_id: org, policy: { max_attempts: 3 } }) },
+  { table: "org_scrape_rate_limits", idColumn: "organization_id", payload: (org) => ({ organization_id: org }) },
 ];
 
 /**

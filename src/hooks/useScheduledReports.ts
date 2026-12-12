@@ -43,6 +43,13 @@ export interface ReportInput {
 
 const SELECT = "id,name,metric,frequency,day_of_week,day_of_month,hour_utc,recipients,active,last_sent_at,created_at";
 
+// O PostgREST devolve sucesso com zero linhas quando a RLS (ou o filtro de
+// organizacao do `withOrg`) barra o UPDATE. Sem conferir a contagem, a tela
+// anunciava "salvo" para um agendamento que continuava igual.
+function exigirLinhaGravada(linhas: { id: string }[] | null, mensagem: string): void {
+  if (!linhas?.length) throw new Error(mensagem);
+}
+
 export function useScheduledReports() {
   const { user } = useAuth();
   const { activeOrgId } = useActiveOrganization();
@@ -94,8 +101,13 @@ export function useScheduledReports() {
     // reativa-lo sem o usuario pedir (o formulario mandava `active: true` fixo).
     mutationFn: async (input: ReportInput & { id: string; active: boolean }) => {
       const { id, ...rest } = input;
-      const { error } = await db.from("scheduled_reports").update(rest as never).eq("id", id);
+      const { data, error } = await db
+        .from("scheduled_reports")
+        .update(rest as never)
+        .eq("id", id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data as { id: string }[] | null, "O agendamento não foi atualizado.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: key });
@@ -106,8 +118,13 @@ export function useScheduledReports() {
 
   const toggleActive = useMutation({
     mutationFn: async ({ id, active }: { id: string; active: boolean }) => {
-      const { error } = await db.from("scheduled_reports").update({ active }).eq("id", id);
+      const { data, error } = await db
+        .from("scheduled_reports")
+        .update({ active })
+        .eq("id", id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data as { id: string }[] | null, "O agendamento não foi alterado.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: key }),
     onError: (e: Error) => toast.error("Erro ao alterar status", { description: e.message }),
@@ -116,11 +133,13 @@ export function useScheduledReports() {
   const remove = useMutation({
     mutationFn: async (id: string) => {
       // Soft delete: preserva o histórico de envios para auditoria.
-      const { error } = await db
+      const { data, error } = await db
         .from("scheduled_reports")
         .update({ deleted_at: new Date().toISOString(), active: false })
-        .eq("id", id);
+        .eq("id", id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data as { id: string }[] | null, "O agendamento não foi excluído.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: key });

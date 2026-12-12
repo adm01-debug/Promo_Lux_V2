@@ -1,11 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useResetOnChange } from "@/hooks/useSyncedState";
 import { Building2, Plus, Users, Shield, Loader2, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogDescription,
@@ -14,7 +13,6 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/auth-context";
 import {
@@ -28,18 +26,12 @@ import { PermissionsMatrix } from "@/components/lux/permissions/PermissionsMatri
 import { MembershipAuditLog } from "@/components/lux/organizations/MembershipAuditLog";
 import { MemberRow } from "@/components/lux/organizations/MemberRow";
 import { TransferRecordsDialog } from "@/components/lux/organizations/TransferRecordsDialog";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { downloadCSV } from "@/lib/exportCSV";
 import { WorkspaceSelector } from "./organizations/WorkspaceSelector";
 import { InviteSection } from "./organizations/InviteSection";
 import { ActivityHistory } from "./organizations/ActivityHistory";
 
 const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", sdr: "SDR", viewer: "Viewer" };
-const ROLE_COLOR: Record<AppRole, string> = {
-  admin: "bg-primary/15 text-primary border-primary/30",
-  sdr: "bg-info/15 text-info border-info/30",
-  viewer: "bg-muted/30 text-muted-foreground border-border/40",
-};
 
 export const OrganizationsView = () => {
   const { user } = useAuth();
@@ -231,8 +223,9 @@ export const OrganizationsView = () => {
       // Generate a fresh invite with the same role
       const created = await createInvite.mutateAsync({ role: inv.role });
       // Revoke the previous one if it was still pending (not accepted, not already revoked)
+      let anteriorRevogado = true;
       if (!inv.revoked && !inv.accepted_at) {
-        try { await revokeInvite.mutateAsync(inv.id); } catch { /* non-blocking */ }
+        try { await revokeInvite.mutateAsync(inv.id); } catch { anteriorRevogado = false; }
       }
       // Registrar no histórico local de reenvios (chaveado pelo token original).
       recordResend(inv.token, created.token);
@@ -240,12 +233,14 @@ export const OrganizationsView = () => {
       await navigator.clipboard.writeText(url);
       toast({
         title: "Convite reenviado",
-        description: "Novo link gerado e copiado para a área de transferência.",
+        description: anteriorRevogado
+          ? "Novo link gerado e copiado para a área de transferência."
+          : "Novo link copiado, mas o convite anterior NÃO foi revogado (sem permissão) — cancele-o manualmente.",
       });
       pushActivity({
         icon: "resend",
         title: "Convite reenviado",
-        detail: `Novo link ${ROLE_LABEL[inv.role]} gerado (anterior revogado).`,
+        detail: `Novo link ${ROLE_LABEL[inv.role]} gerado (${anteriorRevogado ? "anterior revogado" : "anterior segue válido"}).`,
       });
     } catch (e) {
       toast({ title: "Erro ao reenviar", description: (e as Error).message, variant: "destructive" });
