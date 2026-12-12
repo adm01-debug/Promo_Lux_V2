@@ -17,7 +17,7 @@ export function mockFramerMotion() {
   const handler = {
     get: (_target: unknown, prop: string) => {
       if (SVG_ELEMENTS.has(prop)) {
-        return (props: Record<string, unknown>) => React.createElement(prop);
+        return (_props: Record<string, unknown>) => React.createElement(prop);
       }
       if (TABLE_ELEMENTS.has(prop)) {
         return ({ children, className }: { children?: React.ReactNode; className?: string }) =>

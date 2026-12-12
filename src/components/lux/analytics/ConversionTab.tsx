@@ -25,7 +25,7 @@ interface ConversionTabProps {
   conversionRate: string;
 }
 
-export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspects, totalMeetings, conversionRate }: ConversionTabProps) => (
+export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspects, conversionRate }: ConversionTabProps) => (
   <div className="space-y-6">
     {/* F4: coortes de entrada x negocios abertos */}
     <CohortCard />

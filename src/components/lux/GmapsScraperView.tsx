@@ -233,6 +233,13 @@ export const GmapsScraperView = () => {
                   </div>
                   <Switch checked={autoSync} onCheckedChange={setAutoSync} />
                 </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-foreground">Modo rápido</p>
+                    <p className="text-[10px] text-muted-foreground">Busca mais ampla e mais rápida, com menos resultados por empresa</p>
+                  </div>
+                  <Switch checked={fastMode} onCheckedChange={setFastMode} />
+                </div>
                 <Button onClick={handleCreate} disabled={createMutation.isPending || !jobName.trim() || !keywords.trim()} className="w-full gap-2">
                   {createMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
                   {createMutation.isPending ? "Criando..." : "Iniciar Raspagem"}

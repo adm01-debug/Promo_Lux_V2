@@ -1,4 +1,4 @@
-import { Mail, ExternalLink, Star, Check, Pencil } from "lucide-react";
+import { Mail, ExternalLink, Star, Check, Pencil, ChevronDown } from "lucide-react";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
@@ -55,7 +55,7 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ delay: index * 0.03 }}
-      className="glass rounded-xl p-4 hover:border-primary/30 transition-all group cursor-pointer relative overflow-hidden"
+      className={`glass rounded-xl p-4 hover:border-primary/30 transition-all group cursor-pointer relative overflow-hidden${isExpanded ? " border-primary/40" : ""}`}
       onClick={onToggleExpand}
     >
       {/* Score bar at top */}
@@ -118,6 +118,10 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
           }`}>
             {score}
           </div>
+          <ChevronDown
+            className={`h-4 w-4 text-muted-foreground transition-transform${isExpanded ? " rotate-180" : ""}`}
+            aria-hidden
+          />
         </div>
       </div>
 

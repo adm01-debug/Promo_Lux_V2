@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useResetOnChange } from "@/hooks/useSyncedState";
 import { Loader2, ShieldCheck, TriangleAlert, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";

@@ -1,4 +1,4 @@
-import { Activity, Zap, Building2, TrendingUp, ArrowUpRight, DollarSign } from "lucide-react";
+import { Activity, Zap, Building2, TrendingUp, ArrowUpRight, ArrowDownRight, DollarSign } from "lucide-react";
 import { motion, useMotionValue, animate } from "framer-motion";
 import { useDashboardStats } from "@/hooks/useDashboardData";
 import { cn } from "@/lib/utils";
@@ -224,9 +224,12 @@ const StatCard = ({ title, value, rawNumber, subtitle, icon, trend, trendUp = tr
               initial={{ opacity: 0, x: -4 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.8 }}
-              className="text-xs font-medium flex items-center gap-0.5 text-success"
+              className={cn(
+                "text-xs font-medium flex items-center gap-0.5",
+                trendUp ? "text-success" : "text-destructive",
+              )}
             >
-              <ArrowUpRight className="h-3 w-3" />
+              {trendUp ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
               {trend}
             </motion.span>
           )}

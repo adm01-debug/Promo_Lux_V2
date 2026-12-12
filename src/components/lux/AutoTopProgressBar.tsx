@@ -1,6 +1,5 @@
 import { useIsFetching, useIsMutating } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { useResetOnChange } from "@/hooks/useSyncedState";
 import { TopProgressBar } from "./TopProgressBar";
 
 /**
