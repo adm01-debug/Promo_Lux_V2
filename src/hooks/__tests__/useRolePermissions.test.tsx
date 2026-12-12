@@ -14,8 +14,14 @@ vi.mock("sonner", () => ({
   },
 }));
 
-/** Erro devolvido pela gravacao; cada caso troca o valor antes de chamar o toggle. */
-const gravacao: { error: { message: string } | null } = { error: null };
+/**
+ * Resposta da gravacao: `error` simula o PostgREST recusando, `linhas` simula a
+ * RLS barrando em silencio (sucesso com zero linhas afetadas).
+ */
+const gravacao: {
+  error: { message: string } | null;
+  linhas: Array<{ resource: string }> | null;
+} = { error: null, linhas: [{ resource: "companies" }] };
 
 /**
  * Builder encadeavel do PostgREST. O `order` sempre falha de proposito: assim o
@@ -27,8 +33,11 @@ vi.mock("@/integrations/supabase/client", () => ({
     from: () => {
       const afterUpdate = {
         eq: () => afterUpdate,
-        then: (resolve: (value: { data: null; error: unknown }) => unknown) =>
-          Promise.resolve({ data: null, error: gravacao.error }).then(resolve),
+        // `.select("resource")` fecha a escrita: e por ele que o hook confere
+        // quantas linhas o PostgREST realmente afetou.
+        select: () => afterUpdate,
+        then: (resolve: (value: { data: unknown; error: unknown }) => unknown) =>
+          Promise.resolve({ data: gravacao.linhas, error: gravacao.error }).then(resolve),
       };
       const builder = {
         select: () => builder,
@@ -81,6 +90,7 @@ describe("useRolePermissions", () => {
   beforeEach(() => {
     toastError.mockClear();
     gravacao.error = null;
+    gravacao.linhas = [{ resource: "companies" }];
   });
 
   it("aplica a mudanca antes da resposta do banco", async () => {
@@ -121,6 +131,31 @@ describe("useRolePermissions", () => {
       expect.stringContaining("Erro ao salvar"),
       expect.objectContaining({
         description: "permission denied for table role_permissions",
+      }),
+    );
+  });
+
+  it("desfaz a mudanca e avisa quando a RLS barra sem devolver erro", async () => {
+    // PostgREST responde 200 com zero linhas quando nenhuma linha passa na RLS.
+    gravacao.linhas = [];
+    const { qc, result } = montar();
+
+    await expect(
+      result.current.toggle.mutateAsync({
+        resource: "companies",
+        role: "admin",
+        flag: "can_delete",
+        value: true,
+      }),
+    ).rejects.toThrow(/administradores/);
+
+    expect(qc.getQueryData<RolePermissionRow[]>(CHAVE)?.[0].can_delete).toBe(
+      false,
+    );
+    expect(toastError).toHaveBeenCalledWith(
+      expect.stringContaining("Erro ao salvar"),
+      expect.objectContaining({
+        description: expect.stringContaining("administradores"),
       }),
     );
   });
