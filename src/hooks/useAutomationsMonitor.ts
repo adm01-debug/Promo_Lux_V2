@@ -42,6 +42,8 @@ function useCompanies() {
   const { activeOrgId } = useActiveOrganization();
   return useQuery({
     queryKey: ["automations", "companies", activeOrgId],
+    // Item 016: espera a organizacao ativa em vez de cachear [] no primeiro render.
+    enabled: !!activeOrgId,
     queryFn: async (): Promise<CompanyAutomationRow[]> => {
       if (!getActiveOrgId()) return [];
       const { data, error } = await db
@@ -61,6 +63,8 @@ function useQueue() {
   const { activeOrgId } = useActiveOrganization();
   return useQuery({
     queryKey: ["automations", "queue", activeOrgId],
+    // Item 016: espera a organizacao ativa em vez de cachear [] no primeiro render.
+    enabled: !!activeOrgId,
     queryFn: async (): Promise<QueueRow[]> => {
       if (!getActiveOrgId()) return [];
       const { data, error } = await db
@@ -79,6 +83,8 @@ function useEvents() {
   const { activeOrgId } = useActiveOrganization();
   return useQuery({
     queryKey: ["automations", "events", activeOrgId],
+    // Item 016: espera a organizacao ativa em vez de cachear [] no primeiro render.
+    enabled: !!activeOrgId,
     queryFn: async (): Promise<EventRow[]> => {
       if (!getActiveOrgId()) return [];
       const { data, error } = await db
@@ -97,6 +103,8 @@ function useDeadLetter() {
   const { activeOrgId } = useActiveOrganization();
   return useQuery({
     queryKey: ["automations", "dead-letter", activeOrgId],
+    // Item 016: espera a organizacao ativa em vez de cachear [] no primeiro render.
+    enabled: !!activeOrgId,
     queryFn: async (): Promise<DeadLetterRow[]> => {
       if (!getActiveOrgId()) return [];
       const { data, error } = await db
