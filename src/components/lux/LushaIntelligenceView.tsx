@@ -1847,6 +1847,7 @@ export const LushaIntelligenceView = () => {
                               size="icon"
                               className="h-7 w-7 text-muted-foreground hover:text-foreground"
                               title="Copiar deep-link deste resultado"
+                              aria-label="Copiar o link direto deste resultado"
                               onClick={async () => {
                                 const url = `${window.location.origin}/?view=lusha&tab=history&historyId=${encodeURIComponent(h.id)}`;
                                 try {
@@ -1865,6 +1866,7 @@ export const LushaIntelligenceView = () => {
                               size="icon"
                               className="h-7 w-7 text-muted-foreground hover:text-destructive"
                               title="Excluir esta entrada do histórico"
+                              aria-label="Excluir esta entrada do histórico"
                               onClick={() => setConfirmDeleteId(h.id)}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
