@@ -1877,7 +1877,7 @@
     "LushaCreditUsagePanel"
    ],
    "export_default": null,
-   "linhas": 259,
+   "linhas": 262,
    "dominio": "components/lux",
    "hooks_locais": [
     "useLushaCreditUsage"

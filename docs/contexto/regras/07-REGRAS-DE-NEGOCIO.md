@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3613b37402` · branch `main` · 2026-12-12 14:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a03a3bb261` · branch `main` · 2026-12-12 14:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2167,6 +2167,8 @@ _nenhum item encontrado_
 | `CB_RESET_TIMEOUT` | `60000` | `supabase/functions/gmaps-proxy/index.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/gmaps-proxy/index.ts` |
 | `HUBSPOT_API` | `"https://api.hubapi.com"` | `supabase/functions/hubspot-sync/index.ts` |
+| `LUSHA_DM_OPERATION` | `"decision_makers"` | `supabase/functions/lusha-decision-makers/index.ts` |
+| `LUSHA_DM_API_VERSION` | `"v3"` | `supabase/functions/lusha-decision-makers/index.ts` |
 | `REVEAL_RATE_LIMIT_PER_HOUR` | `50` | `supabase/functions/lusha-reveal/index.ts` |
 | `ESCOPO` | `"mcp-query"` | `supabase/functions/mcp-query/index.ts` |
 | `ALERT_EVENT` | `"security.org_violation_threshold"` | `supabase/functions/org-violation-alerts/index.ts` |
@@ -2805,7 +2807,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2445 testes em 274 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2448 testes em 274 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2829,6 +2831,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/apollo-cache.test.ts` | 18 | buildApolloCacheKey · é estável independente da ordem dos filtros · normaliza caixa do domínio e dos filtros · remove duplicatas dos filtros … |
 | `src/components/lux/__tests__/CompanyFilters.test.tsx` | 17 | CompanyFilters — P0 Mobile Collapsible · renders filter title with icon · renders all facet groups on desktop · computes sector facets correctly … |
 | `supabase/functions/_shared/__tests__/apollo-fallback.test.ts` | 17 | normalizeDomain · normaliza URLs completas · extrai domínio de e-mail corporativo · rejeita valores inválidos e provedores gratuitos … |
+| `supabase/functions/_shared/__tests__/lusha-credit-log.test.ts` | 17 | toCreditCount · trata ausência de valor como zero · aceita número em texto como a API devolve · descarta negativo, NaN e texto não numérico … |
 | `supabase/functions/send-scheduled-reports/__tests__/agenda.test.ts` | 17 | periodStart · semanal comeca na segunda-feira · mensal comeca no dia 1 e diario no dia corrente · relatorio diario … |
 | `src/components/lux/__tests__/SidebarFooter.test.tsx` | 16 | Sidebar — P1 Dynamic Footer · renders all nav items when expanded · renders system status section when expanded · hides system status when collapsed … |
 | `src/integrations/supabase/__tests__/withOrg.batch.test.ts` | 16 | db (withOrg) — batch operations atomic rejection · INSERT em lote · falha o lote inteiro quando a última linha é de outra org · falha o lote inteiro quando a primeira linha é de outra org … |
@@ -2852,7 +2855,6 @@ _nenhum item encontrado_
 | `src/components/lux/lusha/SessionsPanel.test.tsx` | 14 | SessionsPanel (R36 server-side) · estado vazio original quando o backend retorna zero sem filtros · renderiza uma linha por sessão retornada pelo servidor · mostra badge  … |
 | `src/lib/sourceQualityReport.test.ts` | 14 | totalsForSource · soma linhas e recalcula taxas sobre os totais · retorna taxas nulas sem amostra · ignora linhas de outra fonte … |
 | `src/lib/__tests__/orgErrorHandler.test.ts` | 14 | handleOrgError → toast · dispara toast específico para INSERT sem org · dispara toast específico para UPDATE sem org · dispara toast específico para DELETE sem org … |
-| `supabase/functions/_shared/__tests__/lusha-credit-log.test.ts` | 14 | toCreditCount · trata ausência de valor como zero · aceita número em texto como a API devolve · descarta negativo, NaN e texto não numérico … |
 | `src/hooks/__tests__/useLushaCreditUsage.test.ts` | 13 | monthStartIso · devolve o primeiro dia do mês em UTC · não recua de mês no último instante do mês · summarizeLushaCreditUsage … |
 | `src/hooks/__tests__/useRealtimeScrapeJobs.test.ts` | 13 | useRealtimeScrapeJobs · uses private channel name scoped to org id · applies organization_id filter for UPDATE events only · does not subscribe when user is null … |
 | `src/lib/__tests__/campaigns.test.ts` | 13 | checkCampaignTransition (etapa 108) · campanha concluida nao volta a ativa · campanha concluida nao vai para pausada nem rascunho · rascunho vira ativa e pausada volta a ativa … |
@@ -3385,7 +3387,7 @@ _nenhum item encontrado_
 | * Aceita apenas endereco com formato plausivel (mesma regra da tela de supressoes). */ | `supabase/functions/_shared/lista-destinatarios.ts` |
 | Erro de negócio com HTTP 200 — a armadilha-mãe deste projeto | `supabase/functions/_shared/lusha-client.ts` |
 | // Regra de ouro: a gravação acontece DEPOIS da resposta da API e nunca derruba | `supabase/functions/_shared/lusha-credit-log.ts` |
-| * Cliente mínimo necessário: só o insert é usado (feito com service_role). */ | `supabase/functions/_shared/lusha-credit-log.ts` |
+| * Cliente mínimo necessário: só o insert é usado (feito com service_role). */export interface LushaCreditLogClient { | `supabase/functions/_shared/lusha-credit-log.ts` |
 | "Business Development" (27 na Lactalis) e perdia "Sales" (1421). | `supabase/functions/_shared/lusha-departments.ts` |
 | ── Sales / Business Development | `supabase/functions/_shared/lusha-departments.ts` |
 | "vendas"  -> ["Sales", "Business Development"] | `supabase/functions/_shared/lusha-departments.ts` |

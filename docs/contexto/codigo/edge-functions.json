@@ -1476,7 +1476,7 @@
    "nome": "lusha-decision-makers",
    "entrada": "supabase/functions/lusha-decision-makers/index.ts",
    "arquivos": 1,
-   "linhas": 828,
+   "linhas": 872,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1500,6 +1500,7 @@
    ],
    "usa_shared": [
     "fetch-timeout.ts",
+    "lusha-credit-log.ts",
     "org-credit-budget.ts"
    ],
    "chamada_pelo_front": [

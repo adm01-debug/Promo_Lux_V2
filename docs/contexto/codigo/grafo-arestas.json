@@ -3152,6 +3152,7 @@
   ],
   "supabase/functions/lusha-decision-makers/index.ts": [
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/lusha-credit-log.ts",
    "supabase/functions/_shared/org-credit-budget.ts"
   ],
   "supabase/functions/lusha-reveal/index.ts": [

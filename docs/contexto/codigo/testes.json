@@ -2289,11 +2289,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
    "tipo": "unit",
-   "linhas": 143,
+   "linhas": 189,
    "testa": [
     "supabase/functions/_shared/lusha-credit-log.ts"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/notification-preferences.test.ts",

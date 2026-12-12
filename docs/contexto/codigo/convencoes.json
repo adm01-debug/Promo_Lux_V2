@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(lusha): oraculo passa a gravar consumo de credito (#539)",
    "fix(hooks): escrita barrada pela RLS deixa de anunciar sucesso (#570)",
    "fix(deals): escrita barrada pela RLS deixa de anunciar sucesso (#560)",
    "feat(ia): provedor de LLM passa a ser configuracao de ambiente (#536)",
-   "fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)",
-   "fix: relatorios agendados recuperam o periodo perdido e respeitam o teto de destinatarios (#561)"
+   "fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)"
   ]
  },
  "pr_template": null,
