@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useSyncedState } from "@/hooks/useSyncedState";
 import { BellRing, Save, Undo2 } from "lucide-react";
 import { toast } from "sonner";

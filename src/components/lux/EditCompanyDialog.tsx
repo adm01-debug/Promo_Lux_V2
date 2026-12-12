@@ -121,7 +121,7 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
   // Snapshot da organização do registro carregado (hidden field). Usado
   // para validar no submit que a org ativa não mudou enquanto o usuário
   // editava — bloqueia salvar registro de outra org.
-  const [recordOrgId, setRecordOrgId] = useResetOnChange<string | null>(chaveFormulario, null);
+  const [recordOrgId] = useResetOnChange<string | null>(chaveFormulario, () => company?.organization_id ?? null);
   const markDirty = useCallback(() => setDirty(true), [setDirty]);
 
   // Re-renderiza quando a org ativa muda (evento global emitido pelo

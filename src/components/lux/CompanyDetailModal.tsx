@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { useResetOnChange } from "@/hooks/useSyncedState";
 import {
   Building2, MapPin, Tag, Globe, Mail, Phone, Radar, ExternalLink,
-  Briefcase, DollarSign, Users, Star, Copy, Check, Send, Loader2,
-  Eye, Clock, Zap, Database, User, Shield, History
+  Briefcase, DollarSign, Users, Star, Loader2,
+  Clock, Zap, User, Shield, History
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";

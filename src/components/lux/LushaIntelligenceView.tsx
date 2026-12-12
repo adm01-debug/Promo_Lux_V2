@@ -3,7 +3,7 @@ import { useResetOnChange } from "@/hooks/useSyncedState";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Switch } from "@/components/ui/switch";
-import { AlertTriangle, Bell, Building2, CheckCircle2, Clock, Coins, Copy, Download, ExternalLink, Globe, History, Keyboard, Link2, Loader2, Mail, MapPin, Phone, RotateCw, Search, Settings2, Sparkles, Trash2, Users2, X, XCircle } from "lucide-react";
+import { AlertTriangle, Bell, Building2, CheckCircle2, Clock, Coins, Download, ExternalLink, Globe, History, Keyboard, Link2, Loader2, RotateCw, Search, Settings2, Sparkles, Trash2, Users2, X, XCircle } from "lucide-react";
 import { downloadCSV } from "@/lib/exportCSV";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { filterHistory, formatDurationMs, findRecentDuplicate, buildHistoryCsvRows, type DMHistoryEntry as DMHistoryEntryShared } from "@/components/lux/lusha/historyUtils";
@@ -25,7 +25,6 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -83,7 +82,6 @@ export const LushaIntelligenceView = () => {
   const searchStartedAtRef = useRef<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const [rateLimitCountdown, setRateLimitCountdown] = useState<number | null>(null);
-  const [copiedLinkedin, setCopiedLinkedin] = useState(false);
 
   // ── Histórico de buscas por domínio (sincronizado no Supabase) ──
   type DMHistoryEntry = DMHistoryEntryShared;
