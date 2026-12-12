@@ -62,6 +62,15 @@ describe("sync do espelho", () => {
     );
   });
 
+  it("só pede à origem coluna que a origem tem", () => {
+    // Em 2026-12-12 o sync falhou inteiro com 42703: `suppliers`/`carriers` do
+    // Singu não têm `raw_data`. O JSON deles é `spa_data`.
+    expect(fonte).not.toMatch(/rest\/v1\/suppliers\?select=[^`]*raw_data/);
+    expect(fonte).not.toMatch(/rest\/v1\/carriers\?select=[^`]*raw_data/);
+    expect(fonte).toMatch(/rest\/v1\/suppliers\?select=[^`]*spa_data/);
+    expect(fonte).toMatch(/rest\/v1\/carriers\?select=[^`]*spa_data/);
+  });
+
   it("exclusão na origem vira marca, não DELETE", () => {
     expect(migration).toContain("removed_at");
     expect(migration).not.toMatch(/on delete cascade/i);

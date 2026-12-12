@@ -18,6 +18,7 @@ import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { fetchPlacesResults } from "../_shared/places-fallback.ts";
+import { criadorDeRegistroDeUso } from "../_shared/places-usage.ts";
 import { preencherEmailsPorSite } from "../_shared/site-email.ts";
 import {
   loadIpcCriteria,
@@ -475,9 +476,13 @@ export async function executarWorkflow(
       // o enrich nao encontrava nada e o run terminava com 0 empresas.
       let viaPlaces = false;
       if (!externalId && scrapeJobId) {
-        const lugares = await fetchPlacesResults(keywords, 20, lang).catch(
-          () => null,
-        );
+        const lugares = await fetchPlacesResults(
+          keywords,
+          20,
+          lang,
+          "br",
+          criadorDeRegistroDeUso(supabase, workflow.organization_id),
+        ).catch(() => null);
         if (lugares?.length) {
           externalId = `places:${scrapeJobId}`;
           viaPlaces = true;
@@ -611,6 +616,8 @@ export async function executarWorkflow(
               cfgDoJob.keywords ?? [],
               20,
               cfgDoJob.lang ?? "pt-BR",
+              "br",
+              criadorDeRegistroDeUso(supabase, workflowOrgId),
             ).catch(() => null);
             if (!lugares?.length) continue;
 
