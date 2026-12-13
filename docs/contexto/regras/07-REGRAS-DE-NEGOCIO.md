@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ef062c5706` · branch `main` · 2026-12-13 03:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2d01d19f6` · branch `main` · 2026-12-13 04:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1780,6 +1780,10 @@ _nenhum item encontrado_
   ```
   if (!Number.isInteger(input.start_per_day) || input.start_per_day < 1) return "Envios no dia 1 deve ser >= 1."; if (!Number.isInteger(input.daily_increment) || input.daily_increment < 0) return "Incremento diário inválido."; if (!Number.isInteger(input.max_per_day) || input.max_per_day < input.start_per_day) return "Teto diário deve ser >= envios do dia 1."; if (!Number.isInteger(input.ramp_days) || input.ramp_days < 1) return "Duração do ramp-up deve ser >= 1 dia."; if (input.allowed_weekdays.l …
   ```
+- **calcularConsumoDaChave(janelas: readonly JanelaDeRateLimit[], agora: Date,)** — `src/lib/apiRateLimit.ts`
+  ```
+  const inicioDaHora = new Date(agora); inicioDaHora.setUTCMinutes(0, 0, 0); let requisicoesNaHora = 0; let picoAnterior = 0; for (const janela of janelas) { const inicio = new Date(janela.window_start); if (Number.isNaN(inicio.getTime())) continue; if (inicio.getTime() === inicioDaHora.getTime()) { requisicoesNaHora += janela.count; } else if (inicio.getTime() < inicioDaHora.getTime()) { picoAnterior = Math.max(picoAnterior, janela.count); } } const reiniciaEm = new Date(inicioDaHora); reiniciaEm …
+  ```
 - **calcularAtribuicao(toques: ToqueDeCampanha[], negocios: NegocioFechado[], modelo: ModeloAtribuicao = "ultimo",)** — `src/lib/attribution.ts`
   ```
   const toquesPorEmpresa = new Map<string, ToqueDeCampanha[]>(); const totalDeToques = new Map<string, number>(); const nomeDaCampanha = new Map<string, string>(); for (const t of toques) { if (!t.companyId || !t.campaignId) continue; if (emMilissegundos(t.em) === null) continue; const lista = toquesPorEmpresa.get(t.companyId); if (lista) lista.push(t); else toquesPorEmpresa.set(t.companyId, [t]); totalDeToques.set(t.campaignId, (totalDeToques.get(t.campaignId) ?? 0) + 1); if (t.campanha) nomeDaCa …
@@ -2116,6 +2120,8 @@ _nenhum item encontrado_
 | `MAX_UNREAD` | `99` | `src/hooks/useNotificationCount.ts` |
 | `GOOGLE_MONTHLY_CREDIT_USD` | `200` | `src/hooks/usePlacesApiUsage.ts` |
 | `MAX_RECENT` | `5` | `src/hooks/useRecentViews.ts` |
+| `LIMITE_REQUISICOES_POR_HORA` | `600` | `src/lib/apiRateLimit.ts` |
+| `PERCENTUAL_DE_ATENCAO` | `80` | `src/lib/apiRateLimit.ts` |
 | `RAIO_DA_TERRA_KM` | `6371` | `src/lib/geo.ts` |
 | `FALLBACK_CURRENCY` | `"BRL"` | `src/lib/money.ts` |
 | `THROTTLE_MS` | `1500` | `src/lib/orgErrorHandler.ts` |
@@ -2832,7 +2838,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2501 testes em 282 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2509 testes em 283 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2950,6 +2956,7 @@ _nenhum item encontrado_
 | `src/components/lux/monitoring/__tests__/DlqHealthCard.test.tsx` | 8 | DlqHealthCard · renderiza título e severidade  · mostra severidade  · exibe o valor de itens pendentes … |
 | `src/hooks/__tests__/usePiiRules.test.ts` | 8 | regrasAtivasPii · devolve lista vazia quando o hook ainda nao carregou · descarta regra desligada: so ela nao muda o arquivo exportado · resumoMascaramentoPii … |
 | `src/integrations/supabase/__tests__/withOrg.registry.test.ts` | 8 | withOrg registry ↔ banco (sincronia multi-tenant) · classifica TODA tabela com organization_id em exatamente um conjunto · não classifica a mesma tabela em mais de um conjunto · toda tabela ESCOPADA realmente possui organization_id no banco … |
+| `src/lib/__tests__/apiRateLimit.test.ts` | 8 | calcularConsumoDaChave · soma apenas as linhas da hora corrente · converte a contagem em percentual do limite, arredondado · limita o percentual a 100 quando a cota estoura … |
 | `src/lib/__tests__/orgErrorHandler.e2e.test.ts` | 8 | orgErrorHandler — E2E switching de org durante edição · mostra toast quando UPDATE falha após troca de org no meio da edição · ação  · handler global captura unhandledrejection com OrgMismatchError e mostra toast … |
 | `src/lib/__tests__/reportarErro.test.ts` | 8 | reportarErro (etapa 291) · origem de consulta do React Query e aceita e chega no corpo · extrai mensagem e stack de um Error · aceita string, objeto com message e valor primitivo … |
 | `src/lib/resilience/autotune.test.ts` | 8 | autotune - score · recompensa sucesso e penaliza DLQ/SLA · autotune - enumeração · descarta políticas com cap menor que base … |
@@ -3273,6 +3280,7 @@ _nenhum item encontrado_
 | (comparação sem diferenciar maiúsculas) e no máximo 20. | `src/components/lux/stakeholders/stakeholder-form-utils.ts` |
 | Regras: company_id não vazio; user_id somente dígitos. | `src/hooks/oracleV2Helpers.ts` |
 | apaga nada — inicia o prazo legal de 30 dias e espelha um pedido DSAR de | `src/hooks/useAccountDeletion.ts` |
+| organização. A RLS entrega apenas as linhas das chaves do usuário logado. | `src/hooks/useApiKeys.ts` |
 | * Preenchido apenas quando o disparo veio da taxa de erro 5xx. */ | `src/hooks/useApiLatencyAlertSettings.ts` |
 | `new_data` e `metadata` — mesmo motor usado no arquivo exportado. Sem regra | `src/hooks/useAuditTrail.ts` |
 | * Configuração global (singleton) dos alertas de disjuntor. Somente admins | `src/hooks/useCircuitBreakerAlerts.ts` |
@@ -3316,6 +3324,9 @@ _nenhum item encontrado_
 | * Limite do dia para um dia do ramp-up: start + incremento*(dia-1), truncado em max. */ | `src/hooks/useWarmupProfile.ts` |
 | `any`, modelamos apenas o contrato realmente usado pelo wrapper e a cadeia de | `src/integrations/supabase/withOrg.ts` |
 | ou apenas por edge functions / admin). Ficam sob RLS específica e NÃO | `src/integrations/supabase/withOrg.ts` |
+| painel de chaves mostrava apenas "último uso". Este módulo transforma as | `src/lib/apiRateLimit.ts` |
+| * Limite de requisições por hora da API pública. */ | `src/lib/apiRateLimit.ts` |
+| * Percentual do limite já consumido (0–100, arredondado). */ | `src/lib/apiRateLimit.ts` |
 | campanha uma unica vez por negocio. | `src/lib/attribution.ts` |
 | * Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o | `src/lib/campaigns.ts` |
 | * Utilitários de CNPJ — normalização e validação dos dígitos verificadores. | `src/lib/cnpj.ts` |
@@ -3493,8 +3504,4 @@ _nenhum item encontrado_
 | Fallback: continua enviando apenas texto simples (sem HTML/tracking). | `supabase/functions/campaign-dispatch/index.ts` |
 | // A regra de quem pode receber fica em _shared/lista-destinatarios.ts (testada). | `supabase/functions/campaign-enqueue-recipients/index.ts` |
 | * Pagina de 1000 em 1000 (limite padrao do PostgREST). */ | `supabase/functions/campaign-enqueue-recipients/index.ts` |
-| apenas orquestra e retorna contadores agregados (sem PII). | `supabase/functions/circuit-breaker-alerts/index.ts` |
-| 3. Reserva slot no rate-limit atômico (`cnpj_reserve_rate_slot`). | `supabase/functions/cnpj-enrich/index.ts` |
-| 2. Rate-limit reserve | `supabase/functions/cnpj-enrich/index.ts` |
-| rate-limit compartilhado e aplica backoff exponencial em falhas transitórias. | `supabase/functions/cnpj-enrich-worker/index.ts` |
-| … +122 linhas — lista completa em `context.json` | |
+| … +126 linhas — lista completa em `context.json` | |

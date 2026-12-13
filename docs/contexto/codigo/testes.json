@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 300,
+ "total": 301,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 276
+  "unit": 277
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 240
+   "arquivos": 241
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1593,6 +1593,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/__tests__/apiRateLimit.test.ts",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/lib/apiRateLimit.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/lib/__tests__/attribution.test.ts",
    "tipo": "unit",
    "linhas": 111,
@@ -2946,6 +2955,7 @@
   "src/integrations/supabase/types.ts": 1,
   "src/integrations/supabase/withOrg.ts": 22,
   "src/lib/api/workflows.ts": 1,
+  "src/lib/apiRateLimit.ts": 1,
   "src/lib/attribution.ts": 1,
   "src/lib/campaign-start.ts": 1,
   "src/lib/campaigns.ts": 1,

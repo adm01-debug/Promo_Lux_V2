@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 76,
+ "total": 77,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 64,
+  "lib": 65,
   "python": 5
  },
  "arquivos": [
@@ -421,7 +421,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 134,
+   "usado_por": 135,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -574,6 +574,35 @@
    "usado_por": 4,
    "usado_por_modulos": [
     "components/lux"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/apiRateLimit.ts",
+   "camada": "lib",
+   "exports": [
+    "ConsumoDaChave",
+    "JanelaDeRateLimit",
+    "LIMITE_REQUISICOES_POR_HORA",
+    "PERCENTUAL_DE_ATENCAO",
+    "calcularConsumoDaChave",
+    "consumoEmAtencao"
+   ],
+   "export_default": null,
+   "linhas": 82,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/lux",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false

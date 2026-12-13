@@ -436,18 +436,21 @@
   {
    "arquivo": "src/hooks/useApiKeys.ts",
    "hooks_exportados": [
+    "useApiKeyRateUsage",
     "useApiKeys"
    ],
-   "linhas": 95,
+   "linhas": 144,
    "dominio": "hooks",
    "tabelas": [
-    "api_keys"
+    "api_keys",
+    "api_rate_limits"
    ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useActiveOrganization",
     "useAuth",
+    "useMemo",
     "useMutation",
     "useQuery",
     "useQueryClient"

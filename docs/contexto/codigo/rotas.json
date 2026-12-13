@@ -29,6 +29,7 @@
     "useActiveOrganization",
     "useActiveSessions",
     "useAnalyticsData",
+    "useApiKeyRateUsage",
     "useApiKeys",
     "useApiLatency",
     "useApiLatencyTrend",
@@ -190,6 +191,7 @@
     "useActiveOrganization",
     "useActiveSessions",
     "useAnalyticsData",
+    "useApiKeyRateUsage",
     "useApiKeys",
     "useApiLatency",
     "useApiLatencyTrend",
@@ -323,6 +325,7 @@
    "tabelas": [
     "agent_chat_messages",
     "api_keys",
+    "api_rate_limits",
     "audit_logs",
     "automation_execution_logs",
     "automation_steps",
@@ -529,7 +532,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 350
+   "arquivos_puxados": 351
   },
   {
    "protegida": true,
@@ -1865,6 +1868,7 @@
     "useActiveOrganization",
     "useActiveSessions",
     "useAnalyticsData",
+    "useApiKeyRateUsage",
     "useApiKeys",
     "useApiLatency",
     "useApiLatencyTrend",
@@ -2012,6 +2016,7 @@
     "useActiveOrganization",
     "useActiveSessions",
     "useAnalyticsData",
+    "useApiKeyRateUsage",
     "useApiKeys",
     "useApiLatency",
     "useApiLatencyTrend",
@@ -2132,6 +2137,7 @@
    "tabelas": [
     "agent_chat_messages",
     "api_keys",
+    "api_rate_limits",
     "audit_logs",
     "automation_execution_logs",
     "automation_steps",
@@ -2326,7 +2332,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 305
+   "arquivos_puxados": 306
   },
   {
    "id": "deals",
@@ -2665,6 +2671,7 @@
    "registrada_em": "src/lib/viewRegistry.ts",
    "hooks": [
     "useActiveOrganization",
+    "useApiKeyRateUsage",
     "useApiKeys",
     "useAuth",
     "useCallback",
@@ -2705,6 +2712,7 @@
    ],
    "hooks_locais": [
     "useActiveOrganization",
+    "useApiKeyRateUsage",
     "useApiKeys",
     "useAuth",
     "useCan",
@@ -2737,6 +2745,7 @@
    ],
    "tabelas": [
     "api_keys",
+    "api_rate_limits",
     "audit_logs",
     "email_accounts",
     "email_sync_log",
@@ -2774,7 +2783,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 58
   },
   {
    "id": "intent",

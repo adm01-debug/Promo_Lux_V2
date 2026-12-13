@@ -1621,9 +1621,10 @@
     "ApiKeysPanel"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 180,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useApiKeyRateUsage",
     "useApiKeys"
    ],
    "tabelas": [],

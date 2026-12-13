@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ef062c570674180b718c58ef83d04d4094b3f088",
+  "commit": "e2d01d19f69ca212f4af34d4e9ab15d8390260b0",
   "branch": "main",
-  "data_commit": "2026-12-13T00:09:10-03:00",
+  "data_commit": "2026-12-13T00:27:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e2d01d1",
+    "data": "2026-12-13",
+    "assunto": "fix(lux): consumo de cota da API key com tabela api_rate_limits (#601)"
+   },
    {
     "sha": "ef062c5",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "a9d7d34",
     "data": "2026-12-12",
     "assunto": "chore(company-detail): extrai as 6 abas do modal de empresa (#553)"
-   },
-   {
-    "sha": "fd387fb",
-    "data": "2026-12-12",
-    "assunto": "fix(build): tira o leaflet do carregamento inicial (#549)"
    }
   ],
-  "arquivos_mudados_7d": 518,
+  "arquivos_mudados_7d": 521,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -242,10 +242,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 12
-   },
-   {
     "arquivo": "supabase/functions/public-api/index.ts",
     "mudancas": 12
    },
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 11
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1638,
-  "arquivos_codigo": 998,
-  "linhas_codigo": 165969,
+  "arquivos_total": 1640,
+  "arquivos_codigo": 1000,
+  "linhas_codigo": 166224,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 407,
   "cron_jobs": 55,
-  "testes": 300,
+  "testes": 301,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 116
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 383,
-   "linhas": 62624
+   "linhas": 62662
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,15 +572,15 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16841
+   "linhas": 16890
   },
   "src/integrations": {
    "arquivos": 19,
    "linhas": 10822
   },
   "src/lib": {
-   "arquivos": 104,
-   "linhas": 9698
+   "arquivos": 106,
+   "linhas": 9866
   },
   "src/main.tsx": {
    "arquivos": 1,

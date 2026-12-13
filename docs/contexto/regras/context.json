@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ef062c570674180b718c58ef83d04d4094b3f088",
+  "sha": "e2d01d19f69ca212f4af34d4e9ab15d8390260b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 03:32 UTC",
-  "files_total": 1661,
-  "code_files": 1422,
-  "code_lines": 201972
+  "generated_at": "2026-12-13 04:20 UTC",
+  "files_total": 1663,
+  "code_files": 1424,
+  "code_lines": 202227
  },
  "version": "1.3.2",
- "facts_hash": "2ce93c19540f19c5",
+ "facts_hash": "1bb9b5c592bf4fad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 599,
+   ".ts": 601,
    ".sql": 420,
    ".tsx": 365,
    ".mjs": 28,
@@ -40935,6 +40935,10 @@
     "file": "src/hooks/useApiKeys.ts"
    },
    {
+    "name": "useApiKeyRateUsage",
+    "file": "src/hooks/useApiKeys.ts"
+   },
+   {
     "name": "useApiLatency",
     "file": "src/hooks/useApiLatency.ts"
    },
@@ -42022,7 +42026,7 @@
   {
    "module": "src/components",
    "files": 383,
-   "lines": 62624,
+   "lines": 62662,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42279,11 +42283,12 @@
   {
    "module": "src/hooks",
    "files": 139,
-   "lines": 16841,
+   "lines": 16890,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
     "api_latency_alert_settings",
+    "api_rate_limits",
     "audit_logs",
     "automation_execution_logs",
     "campaign_events",
@@ -42371,7 +42376,7 @@
     "use-toast.ts: reducer",
     "useAccountDeletion.ts: DELETION_CONFIRMATION_PHRASE, AccountDeletionStatus, AccountDeletionRequest, parseAccountDeletionRequest, useAccountDeletion, DeletionDsarStatus",
     "useActiveSessions.ts: ActiveSession, useActiveSessions, describeUserAgent",
-    "useApiKeys.ts: ApiKey, useApiKeys",
+    "useApiKeys.ts: ApiKey, useApiKeys, useApiKeyRateUsage",
     "useApiLatency.ts: ApiLatencyStat, LatencySeverity, LATENCY_THRESHOLDS, latencySeverity, useApiLatency, ApiLatencyTrendPoint",
     "useApiLatencyAlertSettings.ts: ApiLatencyAlertSettings, API_LATENCY_ALERT_DEFAULTS, useApiLatencyAlertSettings, useSaveApiLatencyAlertSettings, ApiLatencyAlertHistoryItem, useApiLatencyAlertHistory",
     "useAuditLogExport.ts: AuditLogRow, AuditFilters, useAuditLogExport",
@@ -42575,8 +42580,8 @@
   },
   {
    "module": "src/lib",
-   "files": 104,
-   "lines": 9698,
+   "files": 106,
+   "lines": 9866,
    "tables": [
     "campaigns",
     "companies",
@@ -42585,6 +42590,7 @@
     "workflows"
    ],
    "exports": [
+    "apiRateLimit.ts: LIMITE_REQUISICOES_POR_HORA, PERCENTUAL_DE_ATENCAO, JanelaDeRateLimit, ConsumoDaChave, calcularConsumoDaChave, consumoEmAtencao",
     "attribution.ts: ModeloAtribuicao, ToqueDeCampanha, NegocioFechado, CampanhaAtribuida, Atribuicao, calcularAtribuicao",
     "campaign-start.ts: dataDeInicioParaIso, dataDeInicioParaCampo, SituacaoDeInicio, situacaoDeInicio",
     "campaigns.ts: CampaignStatus, isCampaignStatus, CampaignTransitionResult, checkCampaignTransition, campaignToggleAction, campaignHasEmailStep",
@@ -42623,16 +42629,15 @@
     "task-recurrence.ts: TaskRecurrence, TASK_RECURRENCE_LABEL, proximoVencimento",
     "tracingBrowser.ts: TRACEPARENT_HEADER, mesmaOrigem, ehChamadaDeEdgeFunction, InstrumentarOpcoes, instrumentarFetchComTraceparent",
     "utils.ts: cn, generateTraceId, generateSpanId, createTraceparent, parseTraceparent",
-    "validarEnv.ts: EnvLike, VARIAVEIS_OBRIGATORIAS, VariavelObrigatoria, variaveisAusentes, mensagemConfiguracaoAusente, validarEnvNaInicializacao",
-    "viewRegistry.ts: prefetchView, VIEW_MAP"
+    "validarEnv.ts: EnvLike, VARIAVEIS_OBRIGATORIAS, VariavelObrigatoria, variaveisAusentes, mensagemConfiguracaoAusente, validarEnvNaInicializacao"
    ],
    "docs": [
+    "apiRateLimit.ts: Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
     "attribution.ts: Atribuicao multi-toque: distribui a receita dos negocios ganhos entre as campanhas que tocaram a empresa antes do fechamento. Um \"toque\" e uma linha de `campaign_recipients` (uma campanha alcancou uma empresa). Negocios cuja empresa nunca foi tocada ficam em `receitaSemAtribuicao` - sem isso o relat …",
     "campaign-start.ts: Data de inicio da campanha: o valor do `<input type=\"date\">` e \"AAAA-MM-DD\" no fuso do navegador, e o banco guarda `timestamp with time zone`. Converter ao meio-dia UTC evita que a campanha \"comece\" no dia anterior em fuso negativo - o navegador do usuario no Brasil (UTC-3) mostraria a data certa, m …",
     "campaigns.ts: Etapa 108 (achado G29-2): transicoes validas de campanha num unico lugar. O botao da tela era uma alternancia de dois estados (\"active\" <-> qualquer outra coisa) numa entidade que tem quatro. Consequencia: rascunho virava ativa por um clique e, pior, campanha CONCLUIDA voltava a ativa e recomecava a …",
     "cnpj.ts: Utilitários de CNPJ — normalização e validação dos dígitos verificadores. Espelha a lógica usada na edge function `cnpj-enrich`.",
-    "cohort.ts: F4 — cohort analysis (gap do docs/auditoria-planejado/02-gaps-enterprise.md). Coorte = empresas criadas no mesmo mes. Para cada coorte contamos quantas empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos a entrada. E a leitura que responde \"o lead que entra em marco converte …",
-    "companyTimeline.ts: Timeline unificada da empresa (B3 do `docs/auditoria-planejado/02-gaps-enterprise.md`). Antes a aba \"Timeline\" do modal só mostrava a criação da empresa, o enriquecimento e os sinais de intenção — negócios, atividades do CRM, tarefas e o que aconteceu nas campanhas (enviado/aberto/clicado/respondido …"
+    "cohort.ts: F4 — cohort analysis (gap do docs/auditoria-planejado/02-gaps-enterprise.md). Coorte = empresas criadas no mesmo mes. Para cada coorte contamos quantas empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos a entrada. E a leitura que responde \"o lead que entra em marco converte …"
    ],
    "deps": [
     "@lovable.dev/mcp-js",
@@ -42655,6 +42660,7 @@
     "supabase/functions"
    ],
    "file_list": [
+    "src/lib/apiRateLimit.ts",
     "src/lib/attribution.ts",
     "src/lib/campaign-start.ts",
     "src/lib/campaigns.ts",
@@ -42698,6 +42704,7 @@
     "src/lib/validarEnv.ts",
     "src/lib/viewRegistry.ts",
     "src/lib/write-guard.ts",
+    "src/lib/__tests__/apiRateLimit.test.ts",
     "src/lib/__tests__/attribution.test.ts",
     "src/lib/__tests__/campaign-start.test.ts",
     "src/lib/__tests__/campaigns.test.ts",
@@ -42732,9 +42739,7 @@
     "src/lib/api/workflows.ts",
     "src/lib/dlq/aggregations.ts",
     "src/lib/dlq/classify.ts",
-    "src/lib/dlq/__tests__/aggregations.test.ts",
-    "src/lib/dlq/__tests__/classify.test.ts",
-    "src/lib/lusha/departmentMap.data.ts"
+    "src/lib/dlq/__tests__/aggregations.test.ts"
    ]
   },
   {
@@ -43219,6 +43224,11 @@
     ],
     "upsert": [
      "src/hooks/useApiLatencyAlertSettings.ts"
+    ]
+   },
+   "api_rate_limits": {
+    "select": [
+     "src/hooks/useApiKeys.ts"
     ]
    },
    "api_request_logs": {
@@ -44828,6 +44838,11 @@
     "error_rate_critical_pct",
     "organization_id",
     "p95_critical_ms"
+   ],
+   "api_rate_limits": [
+    "api_key_id",
+    "count",
+    "window_start"
    ],
    "audit_logs": [
     "action",
@@ -47261,7 +47276,6 @@
    "account_deletion_requests",
    "api_latency_snapshots",
    "api_org_rate_limits",
-   "api_rate_limits",
    "apollo_rate_state",
    "apollo_search_cache",
    "auth_rate_limits",
@@ -50448,6 +50462,10 @@
     "text": "apaga nada — inicia o prazo legal de 30 dias e espelha um pedido DSAR de"
    },
    {
+    "file": "src/hooks/useApiKeys.ts",
+    "text": "organização. A RLS entrega apenas as linhas das chaves do usuário logado."
+   },
+   {
     "file": "src/hooks/useApiLatencyAlertSettings.ts",
     "text": "* Preenchido apenas quando o disparo veio da taxa de erro 5xx. */"
    },
@@ -50618,6 +50636,18 @@
    {
     "file": "src/integrations/supabase/withOrg.ts",
     "text": "ou apenas por edge functions / admin). Ficam sob RLS específica e NÃO"
+   },
+   {
+    "file": "src/lib/apiRateLimit.ts",
+    "text": "painel de chaves mostrava apenas \"último uso\". Este módulo transforma as"
+   },
+   {
+    "file": "src/lib/apiRateLimit.ts",
+    "text": "* Limite de requisições por hora da API pública. */"
+   },
+   {
+    "file": "src/lib/apiRateLimit.ts",
+    "text": "* Percentual do limite já consumido (0–100, arredondado). */"
    },
    {
     "file": "src/lib/attribution.ts",
@@ -58531,6 +58561,16 @@
     "value": "5"
    },
    {
+    "file": "src/lib/apiRateLimit.ts",
+    "name": "LIMITE_REQUISICOES_POR_HORA",
+    "value": "600"
+   },
+   {
+    "file": "src/lib/apiRateLimit.ts",
+    "name": "PERCENTUAL_DE_ATENCAO",
+    "value": "80"
+   },
+   {
     "file": "src/lib/geo.ts",
     "name": "RAIO_DA_TERRA_KM",
     "value": "6371"
@@ -65238,6 +65278,12 @@
     "body": "if (!Number.isInteger(input.start_per_day) || input.start_per_day < 1) return \"Envios no dia 1 deve ser >= 1.\"; if (!Number.isInteger(input.daily_increment) || input.daily_increment < 0) return \"Incremento diário inválido.\"; if (!Number.isInteger(input.max_per_day) || input.max_per_day < input.start_per_day) return \"Teto diário deve ser >= envios do dia 1.\"; if (!Number.isInteger(input.ramp_days) || input.ramp_days < 1) return \"Duração do ramp-up deve ser >= 1 dia.\"; if (input.allowed_weekdays.l …"
    },
    {
+    "file": "src/lib/apiRateLimit.ts",
+    "name": "calcularConsumoDaChave",
+    "params": "janelas: readonly JanelaDeRateLimit[], agora: Date,",
+    "body": "const inicioDaHora = new Date(agora); inicioDaHora.setUTCMinutes(0, 0, 0); let requisicoesNaHora = 0; let picoAnterior = 0; for (const janela of janelas) { const inicio = new Date(janela.window_start); if (Number.isNaN(inicio.getTime())) continue; if (inicio.getTime() === inicioDaHora.getTime()) { requisicoesNaHora += janela.count; } else if (inicio.getTime() < inicioDaHora.getTime()) { picoAnterior = Math.max(picoAnterior, janela.count); } } const reiniciaEm = new Date(inicioDaHora); reiniciaEm …"
+   },
+   {
     "file": "src/lib/attribution.ts",
     "name": "calcularAtribuicao",
     "params": "toques: ToqueDeCampanha[], negocios: NegocioFechado[], modelo: ModeloAtribuicao = \"ultimo\",",
@@ -70848,6 +70894,38 @@
    {
     "file": "src/lib/sourceQualityReport.test.ts",
     "name": "escapa valores com separador"
+   },
+   {
+    "file": "src/lib/__tests__/apiRateLimit.test.ts",
+    "name": "calcularConsumoDaChave"
+   },
+   {
+    "file": "src/lib/__tests__/apiRateLimit.test.ts",
+    "name": "soma apenas as linhas da hora corrente"
+   },
+   {
+    "file": "src/lib/__tests__/apiRateLimit.test.ts",
+    "name": "converte a contagem em percentual do limite, arredondado"
+   },
+   {
+    "file": "src/lib/__tests__/apiRateLimit.test.ts",
+    "name": "limita o percentual a 100 quando a cota estoura"
+   },
+   {
+    "file": "src/lib/__tests__/apiRateLimit.test.ts",
+    "name": "avisa no ponto de atenção"
+   },
+   {
+    "file": "src/lib/__tests__/apiRateLimit.test.ts",
+    "name": "zera sempre na hora cheia seguinte"
+   },
+   {
+    "file": "src/lib/__tests__/apiRateLimit.test.ts",
+    "name": "trata chave sem uso registrado como consumo zero"
+   },
+   {
+    "file": "src/lib/__tests__/apiRateLimit.test.ts",
+    "name": "ignora janelas com data inválida e horas futuras"
    },
    {
     "file": "src/lib/__tests__/attribution.test.ts",
@@ -110236,7 +110314,7 @@
   },
   "src/components/lux/integrations/ApiKeysPanel.tsx": {
    "path": "src/components/lux/integrations/ApiKeysPanel.tsx",
-   "lines": 142,
+   "lines": 180,
    "exports": [
     "function ApiKeysPanel"
    ],
@@ -114085,10 +114163,11 @@
   },
   "src/hooks/useApiKeys.ts": {
    "path": "src/hooks/useApiKeys.ts",
-   "lines": 95,
+   "lines": 144,
    "exports": [
     "interface ApiKey",
-    "function useApiKeys"
+    "function useApiKeys",
+    "function useApiKeyRateUsage"
    ],
    "tables": [
     {
@@ -114106,6 +114185,10 @@
     {
      "table": "api_keys",
      "op": "delete,select"
+    },
+    {
+     "table": "api_rate_limits",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -114118,6 +114201,11 @@
      "name",
      "prefix",
      "scopes"
+    ],
+    "api_rate_limits": [
+     "api_key_id",
+     "count",
+     "window_start"
     ]
    },
    "errors": [
@@ -114125,8 +114213,12 @@
     "Não foi possível excluir a chave",
     "Não foi possível revogar a chave"
    ],
+   "rule_comments": [
+    "organização. A RLS entrega apenas as linhas das chaves do usuário logado."
+   ],
    "hooks": [
-    "useApiKeys"
+    "useApiKeys",
+    "useApiKeyRateUsage"
    ],
    "calc_fns": [
     {
@@ -119633,6 +119725,41 @@
     "sem organizacao ativa nenhuma das tres sai"
    ]
   },
+  "src/lib/apiRateLimit.ts": {
+   "path": "src/lib/apiRateLimit.ts",
+   "lines": 82,
+   "exports": [
+    "const LIMITE_REQUISICOES_POR_HORA",
+    "const PERCENTUAL_DE_ATENCAO",
+    "interface JanelaDeRateLimit",
+    "interface ConsumoDaChave",
+    "function calcularConsumoDaChave",
+    "function consumoEmAtencao"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_REQUISICOES_POR_HORA",
+     "value": "600"
+    },
+    {
+     "name": "PERCENTUAL_DE_ATENCAO",
+     "value": "80"
+    }
+   ],
+   "rule_comments": [
+    "painel de chaves mostrava apenas \"último uso\". Este módulo transforma as",
+    "* Limite de requisições por hora da API pública. */",
+    "* Percentual do limite já consumido (0–100, arredondado). */"
+   ],
+   "doc": "Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
+   "calc_fns": [
+    {
+     "name": "calcularConsumoDaChave",
+     "params": "janelas: readonly JanelaDeRateLimit[], agora: Date,",
+     "body": "const inicioDaHora = new Date(agora); inicioDaHora.setUTCMinutes(0, 0, 0); let requisicoesNaHora = 0; let picoAnterior = 0; for (const janela of janelas) { const inicio = new Date(janela.window_start); if (Number.isNaN(inicio.getTime())) continue; if (inicio.getTime() === inicioDaHora.getTime()) { requisicoesNaHora += janela.count; } else if (inicio.getTime() < inicioDaHora.getTime()) { picoAnterior = Math.max(picoAnterior, janela.count); } } const reiniciaEm = new Date(inicioDaHora); reiniciaEm …"
+    }
+   ]
+  },
   "src/lib/attribution.ts": {
    "path": "src/lib/attribution.ts",
    "lines": 144,
@@ -121002,6 +121129,27 @@
     "function exigirLinhaGravada"
    ],
    "doc": "O PostgREST não devolve erro quando a RLS barra uma escrita: a resposta é sucesso com zero linhas afetadas. Sem conferir a contagem, a tela anuncia \"salvo\" enquanto o dado continua o anterior (item 137 da auditoria QA). Use em toda escrita escopada: `.update(...).eq(...).select(\"id\")` e passe o `dat …"
+  },
+  "src/lib/__tests__/apiRateLimit.test.ts": {
+   "path": "src/lib/__tests__/apiRateLimit.test.ts",
+   "lines": 86,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "\"11111111-1111-1111-1111-111111111111\""
+    }
+   ],
+   "tests": [
+    "calcularConsumoDaChave",
+    "soma apenas as linhas da hora corrente",
+    "converte a contagem em percentual do limite, arredondado",
+    "limita o percentual a 100 quando a cota estoura",
+    "avisa no ponto de atenção",
+    "zera sempre na hora cheia seguinte",
+    "trata chave sem uso registrado como consumo zero",
+    "ignora janelas com data inválida e horas futuras"
+   ]
   },
   "src/lib/__tests__/attribution.test.ts": {
    "path": "src/lib/__tests__/attribution.test.ts",
@@ -136483,10 +136631,22 @@
   }
  },
  "git": {
-  "sha": "ef062c570674180b718c58ef83d04d4094b3f088",
+  "sha": "e2d01d19f69ca212f4af34d4e9ab15d8390260b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e2d01d1",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(lux): consumo de cota da API key com tabela api_rate_limits (#601)",
+    "files": [
+     "src/components/lux/integrations/ApiKeysPanel.tsx",
+     "src/hooks/useApiKeys.ts",
+     "src/lib/__tests__/apiRateLimit.test.ts",
+     "src/lib/apiRateLimit.ts"
+    ]
+   },
    {
     "sha": "ef062c5",
     "date": "2026-12-13",
@@ -136903,29 +137063,12 @@
      "supabase/functions/lead-score-ai/index.ts",
      "supabase/functions/web-scrape-extract/index.ts"
     ]
-   },
-   {
-    "sha": "6ab9d2f",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)",
-    "files": [
-     "docs/auditoria-planejado/06-backend-banco.md",
-     "supabase/functions/_shared/__tests__/places-fallback.test.ts",
-     "supabase/functions/_shared/__tests__/places-usage.test.ts",
-     "supabase/functions/_shared/places-fallback.ts",
-     "supabase/functions/_shared/places-usage.ts",
-     "supabase/functions/gmaps-proxy/index.ts",
-     "supabase/functions/scrape-queue-worker/index.ts",
-     "supabase/functions/workflow-engine/execucao.ts",
-     "vitest.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/06-backend-banco.md",
-    6
+    5
    ],
    [
     "src/components/lux/CompanyDetailModal.tsx",
@@ -136942,6 +137085,10 @@
    [
     "docs/auditoria-planejado/03-qa-plano-001-147.md",
     3
+   ],
+   [
+    "src/hooks/useApiKeys.ts",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -136997,10 +137144,6 @@
    ],
    [
     "src/pages/Index.tsx",
-    2
-   ],
-   [
-    "src/components/lux/OrganizationsView.tsx",
     2
    ]
   ]
