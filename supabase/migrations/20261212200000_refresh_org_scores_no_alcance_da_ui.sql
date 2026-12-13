@@ -88,7 +88,7 @@ end;
 $function$;
 
 COMMENT ON FUNCTION public.refresh_org_scores(uuid) IS
-  'Recalcula score de lead e predicao de deal da organizacao alvo. Exige vinculo com a
+  'Recalcula score de lead e predicao de deal da organizacao alvo. Exige vinculo com a '
   'organizacao ou service_role (cron/edge); qualquer outro chamador recebe 42501.';
 
 GRANT EXECUTE ON FUNCTION public.refresh_org_scores(uuid) TO authenticated, service_role;
