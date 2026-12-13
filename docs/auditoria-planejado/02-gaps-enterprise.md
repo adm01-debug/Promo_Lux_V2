@@ -8,13 +8,13 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 63 |
-| PARCIAL | 51 |
+| IMPLEMENTADO | 65 |
+| PARCIAL | 49 |
 | AUSENTE | 29 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
 
-**Matriz §3 (50 linhas) revalidada:** 30 IMPLEMENTADO · 13 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
+**Matriz §3 (50 linhas) revalidada:** 31 IMPLEMENTADO · 12 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
 
 ### Inconsistências internas do próprio doc
 - Linhas 290–305: "45/50 completos", depois "Ausentes de verdade (4)" e logo abaixo "Ausentes de verdade (5)", com `scim` contado como ausente e também como ✅ (#5). A linha 305 diz que "#43 a11y é parcial", mas a linha 281 marca #43 ✅.
@@ -126,7 +126,7 @@
 ### GAPS-ENTERPRISE.md (§2.9 IA & ML)
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
-| I2 | Lead scoring por ML "Modelo treinado em dados históricos do tenant" (matriz #28 ✅) | GAPS:201, GAPS:266 | PARCIAL | Score heurístico em SQL (`refresh_lead_score`, cron `refresh-scores-daily` em `20261121193000_*.sql:451`) + LLM por prompt (`lead-score-ai/index.ts:32,135`, Gemini 2.5 Flash), chamado em `StakeholderFinderView.tsx:71` | Modelo treinado no histórico de ganhos/perdas do tenant |
+| I2 | Lead scoring por ML "Modelo treinado em dados históricos do tenant" (matriz #28 ✅) | GAPS:201, GAPS:266 | IMPLEMENTADO (2026-12-13, PR #621) | Modelo logistico treinado nos deals ganhos/perdidos do tenant (`lead_score_models` + `treinar_lead_score_modelo`, migration `20261213200000_*.sql`), com `lead_score_modelo_ativo`/`lead_score_com_modelo` e `model_version` em `lead_scores`; heuristica mantida como fallback. Painel "Modelo de lead score" em Configuracoes (admin). Provado em Postgres descartavel: decisor 100/hot vs analista 0/cold, bloqueio de SDR e cross-org | — (entregue) |
 | I3 | Next best action por contato | GAPS:202, GAPS:287 | IMPLEMENTADO (PR nova) | As RPCs (`list_next_best_actions`/`refresh_next_best_actions`/`dismiss_next_best_action`) e o painel seguem iguais em Configuracoes. **Novo:** `deals/AcoesDoDiaPanel` coloca a fila dentro do Pipeline de Vendas, recolhida, com a contagem do cache do proprio painel; ao abrir renderiza o `NextBestActionPanel` completo (contato clicavel no canal, recalcular, dispensar). 4 testes de componente. A RPC e por organizacao, entao nao ha mais dependencia de ser admin para ver a sugestao | Nada |
 | I4 | Email writer em massa (matriz #30 ✅ "ai-agent") | GAPS:203, GAPS:268 | IMPLEMENTADO | `email-writer-bulk/index.ts` gera assunto+corpo por destinatário (até 25 por lote, concorrência 3, `tone`/`instructions`), grava em `campaign_recipients.personalized_*` (`20261211120000_email_personalizado_por_destinatario.sql`); `campaign-dispatch` usa o texto quando `personalized_step` bate com o passo (`_shared/email-writer.ts`, `textoDoEnvio`); UI `BulkEmailWriter.tsx` aberta por "E-mails em lote" em `CampaignsView.tsx` | Migration `20261211120000` aplicada (5 colunas `personalized_*` em produção; `email-writer-bulk` v1 `ACTIVE`). Restam: transcrição do resultado no histórico do destinatário e reescrita individual — `personalized_body` ainda tem 0 linhas porque nenhuma campanha real rodou |
 | I5 | Conversation intelligence "Transcrever calls, summary, sentiment, talk ratio" (matriz #29 ✅) | GAPS:204, GAPS:267 | IMPLEMENTADO | `conversation-intel` aceita `audio_base64`+`audio_mime` (wav/mp3/ogg/webm/mp4/aac/flac, limite 15 MB de inline) e transcreve, diariza e mede talk ratio na mesma chamada (PR #620); sem audio, o `text` continua obrigatorio com minimo 10 chars e o `talk_ratio` vem do texto quando ele separa quem falou — caso contrario fica `null`, nunca inventado. Nucleo puro em `_shared/conversation-intel-core.ts` (`validarAudio`, prompts por modalidade, `normalizarAnalise` tolerante a "Positivo"/score fora de faixa/estagio invalido, `calcularTalkRatio` somando 100). Persiste `transcript`, `talk_ratio` e `audio{format,bytes}` em `deal_activities.metadata`. Tela: upload de ligacao no `DealDetailDrawer`, barra de talk ratio, transcricao colapsavel e badge de talk ratio no historico. Fora do escopo: audio > 15 MB (exigiria storage + chunking) | Chamada real com audio nao exercitada (precisa de deploy + arquivo de ligacao) |
@@ -158,7 +158,7 @@
 | 21 | HubSpot/Salesforce | 🟡 | PARCIAL | HubSpot bidirecional com cron diario (#619); Salesforce one-way |
 | 22 | Slack | ✅ | IMPLEMENTADO | Adaptador de payload por provedor (Slack Block Kit/Teams/Discord) — G7 |
 | 24 | Mobile native | ✅ | PARCIAL | Só PWA, sem push (G11) |
-| 28 | Lead scoring ML | ✅ | PARCIAL | Heurística + LLM, sem modelo treinado (I2) |
+| 28 | Lead scoring ML | ✅ | IMPLEMENTADO | Modelo logistico treinado nos deals fechados (`lead_score_models`, `treinar_lead_score_modelo`, `lead_score_com_modelo`) — I2, PR #621 |
 | 29 | Conversation intel | ✅ | IMPLEMENTADO | Transcrição de áudio, sentiment e talk ratio (`conversation-intel` + `conversation-intel-core.ts`, #620) |
 | 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário + lote por destinatário (I4 implementado); falta reescrita individual no drawer |
 | 31 | Workflow visual editor | ✅ | PARCIAL | 6 de 9 tipos não executam (E1) |
@@ -191,7 +191,7 @@
 | R4.3 | IP allowlist + session management UI | GAPS:364 | **IMPLEMENTADO** | Sessões: `list_my_sessions`/`revoke_my_session`/`revoke_other_sessions` existem em produção e `ActiveSessionsPanel.tsx` está montado em `SettingsView.tsx:334` (lista dispositivo, IP e última atividade, marca "esta sessão", encerra uma ou todas as outras). Allowlist: `IpAllowlistPanel.tsx` montado em `SettingsView.tsx:421`, com o enforcement provado em H4 | Nada pendente |
 | R4.4 | Auditoria SOC 2 Type II (Vanta/Drata) | GAPS:365 | NÃO VERIFICÁVEL | Externo | — |
 | R4.5 | DPA, Privacy Policy, ROPA, DPIA documentados | GAPS:366 | IMPLEMENTADO (2026-12-07) | Descoberto na varredura de 2026-12-13: **os 4 documentos ja existiam** e o gap estava desatualizado. `docs/LGPD-DPA.md` (63 linhas, 10 operadores com `arquivo:linha` do que e enviado e as 8 clausulas do art. 39), `docs/LGPD-ROPA.md` (58 linhas, 11 operacoes com titular/dado/finalidade/base legal/tabela/retencao/operador, inventario medido em `pttzwlbidamibjssqiqb`), `docs/LGPD-DPIA.md` (66 linhas, 10 riscos com probabilidade x impacto e controle real), politica publica `src/pages/PrivacyPolicy.tsx` montada em `src/App.tsx:298`. `docs/LGPD.md:31-33` liga os tres e a linha 167 registra a publicacao; `docs/auditoria-planejado/08-reverificacao-2026-12-05.md:158` (item 48) fecha o achado | Fechado |
-| R4.6 | Lead scoring por ML treinado | GAPS:367 | PARCIAL | Ver I2 | Modelo treinado |
+| R4.6 | Lead scoring por ML treinado | GAPS:367 | IMPLEMENTADO | `lead_score_models` + `treinar_lead_score_modelo` + painel de Configuracoes (I2, PR #621) | — |
 | R4.7 | Email writer IA em massa | GAPS:368 | IMPLEMENTADO | Ver I4 | Reescrita individual |
 | R4.8 | Conversation intelligence "transcrição + sentiment via Gemini Pro" | GAPS:369 | IMPLEMENTADO | Sentiment, transcrição com diarização e talk ratio no `conversation-intel` (#620); o modelo segue configurável por `AI_MODEL` (padrão Gemini Flash) | Nada pendente |
 | R4.9 | Dashboards customizáveis (drag-and-drop widgets) | GAPS:370 | PARCIAL | Ver F1 | Adicionar/remover/redimensionar |
