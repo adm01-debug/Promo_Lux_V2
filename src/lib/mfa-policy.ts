@@ -61,3 +61,42 @@ export function adminMfaEnrollmentRequired(input: {
 }): boolean {
   return input.policy.enforced && input.policy.isAdmin && !input.hasVerifiedFactor;
 }
+
+/**
+ * H3 — política de segundo fator POR ORGANIZAÇÃO.
+ *
+ * A política global (`require_admin_mfa`) só alcança quem tem papel de admin.
+ * O cliente enterprise quer decidir sozinho que *todos* os membros da sua
+ * organização precisam de TOTP. A decisão vive em `organizations.mfa_required`
+ * e chega pelo RPC `org_mfa_policy`, sempre desligada por padrão.
+ */
+export interface OrgMfaPolicy {
+  /** A organização ligou a exigência de segundo fator. */
+  enforced: boolean;
+  /** O usuário é membro da organização consultada. */
+  isMember: boolean;
+}
+
+export const ORG_MFA_POLICY_OFF: OrgMfaPolicy = { enforced: false, isMember: false };
+
+export function parseOrgMfaPolicy(payload: unknown): OrgMfaPolicy {
+  if (!payload || typeof payload !== "object") return ORG_MFA_POLICY_OFF;
+  const o = payload as Record<string, unknown>;
+  return {
+    enforced: o.enforced === true,
+    isMember: o.is_member === true,
+  };
+}
+
+/**
+ * Exige o cadastro do fator para qualquer membro da organização que ligou a
+ * política. Mesmo critério tolerante do modo admin: resposta ausente ou em
+ * formato inesperado libera o acesso, porque trancar o cliente fora por um
+ * soluço de rede é pior do que uma sessão sem segundo fator.
+ */
+export function orgMfaEnrollmentRequired(input: {
+  policy: OrgMfaPolicy;
+  hasVerifiedFactor: boolean;
+}): boolean {
+  return input.policy.enforced && input.policy.isMember && !input.hasVerifiedFactor;
+}
