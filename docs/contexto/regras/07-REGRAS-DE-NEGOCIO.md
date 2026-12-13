@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `364fc7b47c` · branch `main` · 2026-12-13 05:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `69d59023b3` · branch `main` · 2026-12-13 05:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3506,4 +3506,4 @@ _nenhum item encontrado_
 | Fallback: continua enviando apenas texto simples (sem HTML/tracking). | `supabase/functions/campaign-dispatch/index.ts` |
 | // A regra de quem pode receber fica em _shared/lista-destinatarios.ts (testada). | `supabase/functions/campaign-enqueue-recipients/index.ts` |
 | * Pagina de 1000 em 1000 (limite padrao do PostgREST). */ | `supabase/functions/campaign-enqueue-recipients/index.ts` |
-| … +126 linhas — lista completa em `context.json` | |
+| … +127 linhas — lista completa em `context.json` | |

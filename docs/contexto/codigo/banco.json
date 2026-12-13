@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 409,
+ "migrations": 410,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -1583,12 +1583,14 @@
   {
    "nome": "evaluate-api-latency-15min",
    "agenda": "5,20,35,50 * * * *",
-   "migration": "20261124125500_cron_evaluate_api_latency_15min.sql"
+   "migration": "20261124125500_cron_evaluate_api_latency_15min.sql",
+   "chama_edge": "instagram-worker"
   },
   {
    "nome": "evaluate-partition-policies-daily",
    "agenda": "17 3 * * *",
-   "migration": "20260712184705_499e82f4-33c4-443a-82b6-21735caafc4b.sql"
+   "migration": "20260712184705_499e82f4-33c4-443a-82b6-21735caafc4b.sql",
+   "chama_edge": "instagram-worker"
   },
   {
    "nome": "instagram-worker-1min",
@@ -1664,7 +1666,8 @@
   {
    "nome": "prune-qa-reaper-runs-daily",
    "agenda": "47 3 * * *",
-   "migration": "20261121210000_retencao_cron_runs_e_qa_reaper.sql"
+   "migration": "20261121210000_retencao_cron_runs_e_qa_reaper.sql",
+   "chama_edge": "public-api"
   },
   {
    "nome": "prune-scheduled-report-runs-monthly",
@@ -1730,7 +1733,8 @@
   {
    "nome": "round18-capture-dlq-snapshots-10m",
    "agenda": "*/10 * * * *",
-   "migration": "20261124010000_cron_snapshot_org_guard.sql"
+   "migration": "20261124010000_cron_snapshot_org_guard.sql",
+   "chama_edge": "send-scheduled-reports"
   },
   {
    "nome": "round18-dlq-alerts-15m",
@@ -1741,7 +1745,8 @@
   {
    "nome": "round19-web-scrape-regression-1h",
    "agenda": "7 * * * *",
-   "migration": "20261124010000_cron_snapshot_org_guard.sql"
+   "migration": "20261124010000_cron_snapshot_org_guard.sql",
+   "chama_edge": "send-scheduled-reports"
   },
   {
    "nome": "send-scheduled-reports-hourly",
@@ -1764,7 +1769,8 @@
   {
    "nome": "sla-snapshot-daily",
    "agenda": "0 3 * * *",
-   "migration": "20261124010000_cron_snapshot_org_guard.sql"
+   "migration": "20261124010000_cron_snapshot_org_guard.sql",
+   "chama_edge": "sync-espelho"
   },
   {
    "nome": "sync-espelho-6h",

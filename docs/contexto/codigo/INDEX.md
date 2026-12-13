@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `364fc7b47c4686291fcfb64700bb3fef37da5607` (2026-12-13T01:52:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `69d59023b3657a3edccf3563f23c7889ee69685f` (2026-12-13T02:16:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (966), SQL (422), Markdown (116), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (966), SQL (423), Markdown (116), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1642 |
+| arquivos_total | 1643 |
 | arquivos_codigo | 1000 |
 | linhas_codigo | 166224 |
 | rotas | 14 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 110 |
 | edge_functions | 72 |
 | tabelas | 136 |
-| migrations | 409 |
+| migrations | 410 |
 | cron_jobs | 55 |
 | testes | 301 |
 | workflows | 12 |
@@ -213,8 +213,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `daily-rate-limit-retention` 33 3 * * * (20261207120000_retencao_das_janelas_de_limite.sql)
 - `dlq-alerts-15min` */15 * * * * → edge dlq-alerts (20261207213000_agenda_das_automacoes.sql)
 - `email-poll-replies-5min` */5 * * * * → edge email-poll-replies (20261207213000_agenda_das_automacoes.sql)
-- `evaluate-api-latency-15min` 5,20,35,50 * * * * (20261124125500_cron_evaluate_api_latency_15min.sql)
-- `evaluate-partition-policies-daily` 17 3 * * * (20260712184705_499e82f4-33c4-443a-82b6-21735caafc4b.sql)
+- `evaluate-api-latency-15min` 5,20,35,50 * * * * → edge instagram-worker (20261124125500_cron_evaluate_api_latency_15min.sql)
+- `evaluate-partition-policies-daily` 17 3 * * * → edge instagram-worker (20260712184705_499e82f4-33c4-443a-82b6-21735caafc4b.sql)
 - `instagram-worker-1min` * * * * * → edge instagram-worker (20261207213000_agenda_das_automacoes.sql)
 - `job-exports-retencao-diaria` 20 4 * * * → edge prune-job-exports (20261207213000_agenda_das_automacoes.sql)
 - `latency-alerts-15min` */15 * * * * → edge latency-alerts (20261121190000_version_crons_with_vault_key.sql)
@@ -228,7 +228,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `prune-cron-job-run-details-daily` 41 3 * * * (20261121210000_retencao_cron_runs_e_qa_reaper.sql)
 - `prune-db-health-snapshots-daily` 10 3 * * * (20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql)
 - `prune-dlq-health-snapshots-daily` 23 3 * * * (20261124010000_cron_snapshot_org_guard.sql)
-- `prune-qa-reaper-runs-daily` 47 3 * * * (20261121210000_retencao_cron_runs_e_qa_reaper.sql)
+- `prune-qa-reaper-runs-daily` 47 3 * * * → edge public-api (20261121210000_retencao_cron_runs_e_qa_reaper.sql)
 - `prune-scheduled-report-runs-monthly` 53 3 1 * * → edge send-scheduled-reports (20261121230000_scheduled_reports_bulk_imports_role_permissions.sql)
 - `public-api-smoke-15min` 2,17,32,47 * * * * → edge public-api (20261124190000_public_api_smoke_cron.sql)
 - `public-api-warmup-15min` 1,16,31,46 * * * * → edge public-api (20261124210000_public_api_warmup_cron.sql)
@@ -240,13 +240,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `reenfileirar-enriquecimento-diario` 32 4 * * * (20261210120000_refresh_automatico_enriquecimento.sql)
 - `refresh-scores-daily` 23 5 * * * (20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql)
 - `retry-policy-tuner-daily` 0 3 * * * → edge retry-policy-tuner (20261207213000_agenda_das_automacoes.sql)
-- `round18-capture-dlq-snapshots-10m` */10 * * * * (20261124010000_cron_snapshot_org_guard.sql)
+- `round18-capture-dlq-snapshots-10m` */10 * * * * → edge send-scheduled-reports (20261124010000_cron_snapshot_org_guard.sql)
 - `round18-dlq-alerts-15m` */15 * * * * → edge dlq-alerts (20261121190000_version_crons_with_vault_key.sql)
-- `round19-web-scrape-regression-1h` 7 * * * * (20261124010000_cron_snapshot_org_guard.sql)
+- `round19-web-scrape-regression-1h` 7 * * * * → edge send-scheduled-reports (20261124010000_cron_snapshot_org_guard.sql)
 - `send-scheduled-reports-hourly` 7 * * * * → edge send-scheduled-reports (20261207213000_agenda_das_automacoes.sql)
 - `sla-alerts-hourly` 7 * * * * → edge sla-alerts (20261207213000_agenda_das_automacoes.sql)
 - `sla-auto-tune-daily` 20 4 * * * → edge sla-auto-tune (20261207213000_agenda_das_automacoes.sql)
-- `sla-snapshot-daily` 0 3 * * * (20261124010000_cron_snapshot_org_guard.sql)
+- `sla-snapshot-daily` 0 3 * * * → edge sync-espelho (20261124010000_cron_snapshot_org_guard.sql)
 - `sync-espelho-6h` 17 */6 * * * → edge sync-espelho (20261207270000_cron_sync_espelho.sql)
 - `sync-gmaps-jobs` * * * * * → edge gmaps-proxy (20261121190000_version_crons_with_vault_key.sql)
 - `vault-cookie-health-daily` 0 9 * * * → edge vault-cookie-health (20261207213000_agenda_das_automacoes.sql)
@@ -284,7 +284,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10210 nós · 22491 arestas · 933 comunidades · grafo do commit `364fc7b4`
+- 10211 nós · 22491 arestas · 934 comunidades · grafo do commit `69d59023`
 - comunidades maiores: @tanstack/react-query (188), react (175), lucide-react (170), cn (127), button.tsx (111), vitest (102), ref_node_fs (93), ref_https (91), tooltip.tsx (91), CompaniesView.tsx (90), useActiveOrganization (84), withOrg.ts (81)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -418,6 +418,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-13 `69d5902` infra(cron): versiona os 35 jobs que só existiam no banco de produção (#531)
 - 2026-12-13 `364fc7b` fix(seguranca): purge_dead_letter com escopo por organizacao (#530)
 - 2026-12-13 `65546ba` fix(db): verificar_crons_parados em uma passada (de 5,6 s para ms) (#528)
 - 2026-12-13 `e2d01d1` fix(lux): consumo de cota da API key com tabela api_rate_limits (#601)
@@ -432,7 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `b6c50f3` fix(db): vinculo da organizacao no coletor de erros do navegador (#577)
 - 2026-12-12 `1cf091a` fix(dashboard): jobs de hoje desde meia-noite de Brasilia, receita por moeda e qualificado >= 60 (#576)
 - 2026-12-12 `4a175bf` fix(metas): receita das metas e do ranking quebrada por moeda (#569)
-- 2026-12-12 `ffce151` fix(campanhas): avisa data de inicio futura ao ativar e no drawer de destinatarios (#581)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

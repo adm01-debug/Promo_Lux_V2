@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "364fc7b47c4686291fcfb64700bb3fef37da5607",
+  "commit": "69d59023b3657a3edccf3563f23c7889ee69685f",
   "branch": "main",
-  "data_commit": "2026-12-13T01:52:04-03:00",
+  "data_commit": "2026-12-13T02:16:29-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "69d5902",
+    "data": "2026-12-13",
+    "assunto": "infra(cron): versiona os 35 jobs que só existiam no banco de produção (#531)"
+   },
    {
     "sha": "364fc7b",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "7b17168",
     "data": "2026-12-12",
     "assunto": "fix(hooks): espera a organizacao ativa em vez de consultar sem enabled (#557)"
-   },
-   {
-    "sha": "936c3cd",
-    "data": "2026-12-12",
-    "assunto": "fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)"
    }
   ],
-  "arquivos_mudados_7d": 523,
+  "arquivos_mudados_7d": 524,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -262,10 +262,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/Monitoring.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 11
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 10
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1642,
+  "arquivos_total": 1643,
   "arquivos_codigo": 1000,
   "linhas_codigo": 166224,
   "rotas": 14,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 409,
+  "migrations": 410,
   "cron_jobs": 55,
   "testes": 301,
   "workflows": 12,
