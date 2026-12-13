@@ -8351,6 +8351,42 @@ export type Database = {
         Args: { _stakeholder_id: string }
         Returns: Database["public"]["Tables"]["lead_scores"]["Row"]
       }
+      lead_score_modelo_ativo: {
+        Args: { _org_id: string }
+        Returns: {
+          acuracia: number | null
+          amostra_n: number
+          ativo: boolean
+          criado_por: string | null
+          escala: Json | null
+          id: string
+          limiar: number
+          negativos: number
+          organization_id: string
+          pesos: Json
+          positivos: number
+          treinado_em: string
+          versao: string
+        } | null
+      }
+      treinar_lead_score_modelo: {
+        Args: { _org_id: string }
+        Returns: {
+          acuracia: number | null
+          amostra_n: number
+          ativo: boolean
+          criado_por: string | null
+          escala: Json | null
+          id: string
+          limiar: number
+          negativos: number
+          organization_id: string
+          pesos: Json
+          positivos: number
+          treinado_em: string
+          versao: string
+        } | null
+      }
       refresh_org_scores: {
         Args: { _org_id: string }
         Returns: {

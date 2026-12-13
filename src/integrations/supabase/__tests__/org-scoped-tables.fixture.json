@@ -49,6 +49,7 @@
     "ip_allowlist",
     "ipc_config",
     "job_exports",
+    "lead_score_models",
     "lead_scores",
     "lusha_contacts",
     "lusha_credit_usage_log",
