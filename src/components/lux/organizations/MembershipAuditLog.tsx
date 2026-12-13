@@ -157,6 +157,7 @@ export const MembershipAuditLog = memo(({ orgId, currentUserId }: Props) => {
             onClick={() => refetch()}
             disabled={isFetching}
             title="Atualizar"
+            aria-label="Atualizar o histórico de membros"
           >
             {isFetching
               ? <Loader2 className="h-3.5 w-3.5 animate-spin" />

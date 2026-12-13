@@ -20,6 +20,7 @@ import { DataError } from "@/components/lux/DataError";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
@@ -179,7 +180,7 @@ export const CampaignsView = () => {
   const updateMutation = useMutation({
     mutationFn: async () => {
       if (!editingCampaign) return;
-      const { error } = await db.from("campaigns").update({
+      const { data, error } = await db.from("campaigns").update({
         name: formName.trim(),
         prospects: parseInt(formProspects) || 50,
         start_date: dataDeInicioParaIso(formStartDate),
@@ -191,8 +192,9 @@ export const CampaignsView = () => {
         send_window_start: formJanela.startHour,
         send_window_end: formJanela.endHour,
         send_window_days: formJanela.days,
-      }).eq("id", editingCampaign.id);
+      }).eq("id", editingCampaign.id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para editar esta campanha.");
 
     },
     onSuccess: () => {
@@ -207,7 +209,7 @@ export const CampaignsView = () => {
   });
 
   const toggleMutation = useMutation({
-    mutationFn: async ({ id, status, sequence }: { id: string; status: string; sequence: unknown }) => {
+    mutationFn: async ({ id, status, sequence }: { id: string; status: string; sequence: unknown; start_date: string | null }) => {
       const action = campaignToggleAction(status);
       if (!action) {
         throw new Error("Campanha concluida nao volta a ativa. Para disparar de novo, duplique a campanha.");
@@ -218,21 +220,38 @@ export const CampaignsView = () => {
         const ativacao = checkCampaignActivation(sequence);
         if (!ativacao.allowed) throw new Error(ativacao.reason);
       }
-      const { error } = await db.from("campaigns").update({ status: action.next }).eq("id", id);
+      const { data, error } = await db
+        .from("campaigns")
+        .update({ status: action.next })
+        .eq("id", id)
+        .select("id");
       if (error) throw new Error(mensagemDeTransicao(error.message));
+      exigirLinhaGravada(data, "Você não tem permissão para mudar o status desta campanha.");
     },
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
       const action = variables.status === "active" ? "pausada" : "ativada";
-      toast({ title: `Campanha ${action}` });
+      // Campanha com data de inicio futura fica ativa mas so dispara naquele dia
+      // (filtro `start_date` em campaign-dispatch). Sem o aviso, "ativada" parecia
+      // dizer que o envio ja tinha comecado.
+      const agendada = variables.status !== "active" && situacaoDeInicio(variables.start_date) === "agendada";
+      toast({
+        title: `Campanha ${action}`,
+        ...(agendada
+          ? {
+              description: `Agendada para ${new Date(variables.start_date!).toLocaleDateString("pt-BR")} — o disparo começa nessa data.`,
+            }
+          : {}),
+      });
     },
     onError: (err: Error) => toast({ title: "Erro ao alternar status", description: err.message, variant: "destructive" }),
   });
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("campaigns").delete().eq("id", id);
+      const { data, error } = await db.from("campaigns").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para excluir esta campanha.");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
@@ -434,14 +453,14 @@ export const CampaignsView = () => {
                         {status.icon} {status.label}
                       </Badge>
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <div className="text-xs text-muted-foreground">
                       {campaign.prospects} prospects · Criada em {new Date(campaign.created_at).toLocaleDateString("pt-BR")}
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        {situacaoDeInicio(campaign.start_date) === "sem-data"
-                          ? "Sem data de início"
-                          : `${situacaoDeInicio(campaign.start_date) === "agendada" ? "Agendada para" : "Iniciada em"} ${new Date(campaign.start_date!).toLocaleDateString("pt-BR")}`}
-                      </p>
-                    </p>
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      {situacaoDeInicio(campaign.start_date) === "sem-data"
+                        ? "Sem data de início"
+                        : `${situacaoDeInicio(campaign.start_date) === "agendada" ? "Agendada para" : "Iniciada em"} ${new Date(campaign.start_date!).toLocaleDateString("pt-BR")}`}
+                    </div>
                   </div>
                   <div className="flex gap-2">
                     {canEdit && (
@@ -491,7 +510,7 @@ export const CampaignsView = () => {
                       size="sm"
                       variant="outline"
                       className="gap-1 text-xs h-8"
-                      onClick={() => toggleMutation.mutate({ id: campaign.id, status: campaign.status, sequence: campaign.sequence })}
+                      onClick={() => toggleMutation.mutate({ id: campaign.id, status: campaign.status, sequence: campaign.sequence, start_date: campaign.start_date })}
                     >
                       {campaign.status === "active" ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                       {campaign.status === "active" ? "Pausar" : "Ativar"}
