@@ -8,8 +8,8 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 53 |
-| PARCIAL | 59 |
+| IMPLEMENTADO | 54 |
+| PARCIAL | 58 |
 | AUSENTE | 31 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
@@ -115,13 +115,13 @@
 | H4 | IP allowlist por org com CIDR (matriz #46 ✅) | GAPS:179, GAPS:284 | PARCIAL | Tabela, toggle, `is_ip_allowed` e `get_my_ip_status` existem (`20261122220000_ip_allowlist.sql:37,96,121`); a UI é `IpAllowlistPanel`. **Nada aplica a regra:** `is_ip_allowed` só aparece na própria migration (`rg -l "is_ip_allowed" supabase src` → 1 arquivo). Nenhuma policy, edge ou gate no front bloqueia | Enforcement: policy RLS, middleware de edge e/ou bloqueio no front com base em `is_ip_allowed` | **Enforce aplicado e provado 2026-12-07:** `20261204190000` poe o gate em `has_org_role`/`is_org_member`, que **198 policies** de `public` usam; em producao as duas funcoes estao COM gate. Medido em transacao revertida: `1.1.1.1` fora da lista -> `false`, `203.0.113.7` dentro -> `true`, `NULL` (sem header) -> `false`. Nenhuma org tem a allowlist ligada hoje, entao o gate libera todo mundo -- ligar a feature e decisao de configuracao por org, nao falta de enforcement.
 | H6 | SOC 2 Type II | GAPS:181, GAPS:246 | NÃO VERIFICÁVEL | Processo externo; nada no repo | Auditoria (Vanta/Drata) |
 | H7 | ISO 27001 | GAPS:182 | NÃO VERIFICÁVEL | Idem | SGSI e certificação |
-| H8 | GDPR/LGPD docs: "DPA, Privacy Policy, ROPA, DPIA" (matriz #8 ✅) | GAPS:183, GAPS:247 | PARCIAL | Só existe `docs/LGPD.md`, com placeholder `[NOME DO DPO/CONTATO]` (linha 8). A linha 28 promete "Função 'Excluir Conta'…", mas `rg -i "excluir conta\|delete_my_account"` → 0. `find docs -iname "*privac*\|*dpa*\|*ropa*\|*dpia*"` → 0. A matriz usa DSAR/PII como evidência de "docs" | DPA, Política de Privacidade pública, ROPA e DPIA; nome do DPO; implementar "Excluir conta" ou corrigir o doc |
+| H8 | GDPR/LGPD docs: "DPA, Privacy Policy, ROPA, DPIA" (matriz #8 ✅) | GAPS:183, GAPS:247 | IMPLEMENTADO (2026-12-13) | `docs/LGPD-DPA.md` (63 linhas), `docs/LGPD-DPIA.md` (66), `docs/LGPD-ROPA.md` (58), `docs/LGPD.md` (167; DPO = Abner, `ti@promobrindes.com.br`, linha 15). Política pública em `src/pages/PrivacyPolicy.tsx`, montada em `src/App.tsx:298` com teste `PrivacyPolicy.test.tsx`. "Excluir conta" implementado: `src/hooks/useAccountDeletion.ts` + `src/components/lux/settings/AccountDeletionPanel.tsx` montado em `src/components/lux/SettingsView.tsx:266`, migration `20261202084000_direito_eliminacao_conta.sql`. DSAR em `data_subject_requests` com `legal_basis` (migrations `20261122250000`, `20261126240000`, `20261205171000`, `20261206230000`) | Fechado |
 | H9 | Data residency por org | GAPS:184 | NÃO VERIFICÁVEL | Região fixa do projeto Supabase; depende do painel | Multi-região |
 | H10 | Audit log exportável: "Immutable, retention 5 anos, export SIEM" | GAPS:185 | PARCIAL | Export, contagem e facetas: `export_audit_logs`/`count_audit_logs`/`audit_log_facets` (front RPCs). Retenção de 5 anos: `prune_audit_logs(1827)` (`20261125150000_auditoria_retencao_5_anos.sql:28`). Imutabilidade: nenhum trigger ou `REVOKE UPDATE/DELETE` encontrado (`rg` → 0) | Tornar `audit_logs` append-only e criar export/stream para SIEM |
 | H12 | BYOK (KMS do cliente) | GAPS:187 | AUSENTE | Nada no repo | Tudo |
 | H14 | Pen test report anual | GAPS:189 | AUSENTE | Nada no repo | Contratar e publicar o pentest |
 | H15 | Vulnerability disclosure / bug bounty | GAPS:190 | IMPLEMENTADO (PR #512) | `SECURITY.md` (contato `ti@promobrindes.com.br`, escopo, prazos, salvo-conduto) e `public/.well-known/security.txt` (RFC 9116, `Expires` 2027-12-11). Conferido no build: `dist/.well-known/security.txt` existe, logo a rota responde no deploy. O Security Advisory do GitHub passa a ter politica para ler. Sem programa de recompensa: o documento diz isso explicitamente | Nada: recompensa financeira e decisao de negocio |
-| H16 | (posicionamento LGPD §6) Consentimento/base legal por lead | GAPS:411 | AUSENTE | Não há tabelas `consents`/`consent_records` (0 `CREATE TABLE`); sem opt-out no e-mail (C10) | Registro de base legal/consentimento por titular e link de descadastro |
+| H16 | (posicionamento LGPD §6) Consentimento/base legal por lead | GAPS:411 | PARCIAL (2026-12-13) | Opt-out de e-mail completo: `supabase/functions/_shared/descadastro.ts` (link assinado HMAC, validade 180 dias, rodapé texto e HTML), edge `supabase/functions/email-unsubscribe/index.ts`, tabela `email_suppressions` em produção, testes `descadastro.test.ts` e `supressaoAtivaNoEnvio.test.ts`. Base legal registrada por solicitação em `data_subject_requests.legal_basis` e declarada na ROPA (`docs/LGPD-ROPA.md:24`: "Legítimo interesse B2B; consentimento quando exigido pelo cliente"). Introspecção de produção (2026-12-13): nenhuma tabela `consents`/`consent_records`; `email_suppressions` com 0 linhas | Registro de consentimento por titular (granular por finalidade) |
 
 ### GAPS-ENTERPRISE.md (§2.9 IA & ML)
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
