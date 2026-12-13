@@ -3,8 +3,9 @@ import { useResetOnChange } from "@/hooks/useSyncedState";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Switch } from "@/components/ui/switch";
-import { AlertTriangle, Bell, Building2, CheckCircle2, Clock, Coins, Copy, Download, ExternalLink, Globe, History, Keyboard, Link2, Loader2, Mail, MapPin, Phone, RotateCw, Search, Settings2, Sparkles, Trash2, Users2, X, XCircle } from "lucide-react";
+import { AlertTriangle, Bell, Building2, CheckCircle2, Clock, Coins, Copy, Download, ExternalLink, Globe, History, Keyboard, Link2, Loader2, RotateCw, Search, Settings2, Sparkles, Trash2, Users2, X, XCircle } from "lucide-react";
 import { downloadCSV } from "@/lib/exportCSV";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { filterHistory, formatDurationMs, findRecentDuplicate, buildHistoryCsvRows, type DMHistoryEntry as DMHistoryEntryShared } from "@/components/lux/lusha/historyUtils";
 import { LushaCookieHealthBanner } from "@/components/lux/lusha/LushaCookieHealthBanner";
@@ -25,7 +26,6 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -250,12 +250,14 @@ export const LushaIntelligenceView = () => {
       const { data: userRes } = await supabase.auth.getUser();
       const uid = userRes?.user?.id;
       if (!uid) return;
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("lusha_dm_search_history")
         .delete()
         .eq("id", id)
-        .eq("user_id", uid); // defesa em profundidade além do RLS
+        .eq("user_id", uid) // defesa em profundidade além do RLS
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "A entrada não foi encontrada no seu histórico.");
       queryClient.invalidateQueries({ queryKey: ["lusha-dm-history"] });
       toast({ title: "Item removido", description: "A entrada foi removida do histórico." });
     } catch (err) {
@@ -1037,15 +1039,17 @@ export const LushaIntelligenceView = () => {
     if (entry.emailAddresses?.length) update.raw_leadcontact_email = entry.emailAddresses;
     if (entry.phoneNumbers?.length) update.raw_leadcontact_phone = entry.phoneNumbers;
 
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from("lusha_contacts")
       .update(update)
-      .eq("linkedin_url", dm.linkedin);
-    if (error) {
-      console.warn("[lusha-reveal] falha ao persistir contato", error.message);
+      .eq("linkedin_url", dm.linkedin)
+      .select("id");
+    if (error || !data?.length) {
+      const motivo = error?.message ?? "o banco não confirmou a gravação (sem permissão para este contato)";
+      console.warn("[lusha-reveal] falha ao persistir contato", motivo);
       toast({
         title: "Dados revelados, mas não salvos",
-        description: `O contato foi revelado na tela, mas falhou ao gravar no banco: ${error.message}`,
+        description: `O contato foi revelado na tela, mas falhou ao gravar no banco: ${motivo}`,
         variant: "destructive",
       });
     }
@@ -1409,20 +1413,43 @@ export const LushaIntelligenceView = () => {
                   const isValid = !!value && !error;
                   const fullUrl = isValid ? `https://${value}` : "";
                   return (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="default"
-                      disabled={!isValid}
-                      onClick={() => {
-                        if (isValid) window.open(fullUrl, "_blank", "noopener,noreferrer");
-                      }}
-                      title={isValid ? "Abrir página no LinkedIn" : "Informe uma URL válida do LinkedIn"}
-                      className="shrink-0"
-                    >
-                      <ExternalLink className="h-4 w-4 mr-1" />
-                      Abrir LinkedIn
-                    </Button>
+                    <>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        disabled={!isValid}
+                        onClick={async () => {
+                          if (!isValid) return;
+                          try {
+                            await navigator.clipboard.writeText(fullUrl);
+                            setCopiedLinkedin(true);
+                            toast({ title: "Link copiado", description: fullUrl });
+                            setTimeout(() => setCopiedLinkedin(false), 1500);
+                          } catch {
+                            toast({ title: "Falha ao copiar", description: "Copie manualmente.", variant: "destructive" });
+                          }
+                        }}
+                        title={isValid ? "Copiar link do LinkedIn" : "Informe uma URL válida do LinkedIn"}
+                        className="shrink-0"
+                      >
+                        {copiedLinkedin ? <CheckCircle2 className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="default"
+                        disabled={!isValid}
+                        onClick={() => {
+                          if (isValid) window.open(fullUrl, "_blank", "noopener,noreferrer");
+                        }}
+                        title={isValid ? "Abrir página no LinkedIn" : "Informe uma URL válida do LinkedIn"}
+                        className="shrink-0"
+                      >
+                        <ExternalLink className="h-4 w-4 mr-1" />
+                        Abrir LinkedIn
+                      </Button>
+                    </>
                   );
                 })()}
               </div>
@@ -1825,6 +1852,7 @@ export const LushaIntelligenceView = () => {
                               size="icon"
                               className="h-7 w-7 text-muted-foreground hover:text-foreground"
                               title="Copiar deep-link deste resultado"
+                              aria-label="Copiar o link direto deste resultado"
                               onClick={async () => {
                                 const url = `${window.location.origin}/?view=lusha&tab=history&historyId=${encodeURIComponent(h.id)}`;
                                 try {
@@ -1843,6 +1871,7 @@ export const LushaIntelligenceView = () => {
                               size="icon"
                               className="h-7 w-7 text-muted-foreground hover:text-destructive"
                               title="Excluir esta entrada do histórico"
+                              aria-label="Excluir esta entrada do histórico"
                               onClick={() => setConfirmDeleteId(h.id)}
                             >
                               <Trash2 className="h-3.5 w-3.5" />

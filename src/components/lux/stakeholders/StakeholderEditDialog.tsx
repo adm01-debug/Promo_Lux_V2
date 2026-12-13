@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { useResetOnChange } from "@/hooks/useSyncedState";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Plus, X } from "lucide-react";
@@ -15,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import {
   Select,
   SelectContent,
@@ -140,11 +140,13 @@ export function StakeholderEditDialog({
         tags: normalizarTags(dados.tags),
       };
       if (stakeholder) {
-        const { error } = await db
+        const { data, error } = await db
           .from("stakeholders")
           .update(campos)
-          .eq("id", stakeholder.id);
+          .eq("id", stakeholder.id)
+          .select("id");
         if (error) throw error;
+        exigirLinhaGravada(data, "Você não tem permissão para editar este contato.");
         return stakeholder.id;
       }
       const destino = companyId ?? (empresaEscolhida || null);

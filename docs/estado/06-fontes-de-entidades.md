@@ -217,7 +217,8 @@ e **nenhum preço é copiado** para o LUX.
 4. **Tela** — **em produção**. View `espelho` (merge #459, `main` `58281c1b0`):
    abas de fornecedor, transportadora e contato, busca e o horário da última
    sincronização por origem. Somente leitura e restrita a administrador, como a
-   RLS. Enquanto a migration não for aplicada, a tela mostra "espelho ainda não
+   RLS (reforçada em `20261212050000_espelho_leitura_so_admin.sql`: a migration
+   original criou as políticas como `using (true)`, abertas a todo login). Enquanto a migration não for aplicada, a tela mostra "espelho ainda não
    criado" em vez de lista vazia — comportamento coberto por
    `src/hooks/__tests__/useEspelhoEntidades.test.ts`.
 

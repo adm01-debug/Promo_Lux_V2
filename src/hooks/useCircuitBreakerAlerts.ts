@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { toast } from "sonner";
 
 /**
@@ -39,10 +40,12 @@ export function useSaveCircuitBreakerAlertSettings() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (settings: CircuitBreakerAlertSettings) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("circuit_breaker_alert_settings")
-        .upsert({ id: true, ...settings }, { onConflict: "id" });
+        .upsert({ id: true, ...settings }, { onConflict: "id" })
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para alterar esta configuração.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["cb-alert-settings"] });

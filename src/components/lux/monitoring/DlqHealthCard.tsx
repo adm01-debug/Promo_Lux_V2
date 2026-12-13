@@ -13,7 +13,7 @@ import { usePersistedFilters } from "@/hooks/usePersistedFilters";
 import { computePeriodDelta, computeAlertDots, correlateSpikesWithLogs } from "@/lib/dlq/aggregations";
 import { useAutomationLogs } from "@/hooks/useAutomationLogs";
 import { AlertTriangle } from "lucide-react";
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 import { useNow } from "@/hooks/useSyncedState";
 
 const sevStyles: Record<DlqHealthSeverity, string> = {
