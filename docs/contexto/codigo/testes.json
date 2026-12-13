@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 306,
+ "total": 307,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 282
+  "unit": 283
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 246
+   "arquivos": 247
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1064,6 +1064,15 @@
    "testa": [
     "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
     "src/hooks/useChecklistPrimeirosPassos.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "src/components/lux/organizations/MemberRow.tsx"
    ],
    "casos": 5
   },
@@ -2931,6 +2940,7 @@
   "src/components/lux/monitoring/slaHistoryChartData.ts": 1,
   "src/components/lux/monitoring/slaRiskAnalysis.ts": 1,
   "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx": 1,
+  "src/components/lux/organizations/MemberRow.tsx": 1,
   "src/components/lux/settings/AuditLogExportPanel.tsx": 1,
   "src/components/lux/settings/RLSDiscoveryView.tsx": 1,
   "src/components/lux/stakeholders/StakeholderCard.tsx": 1,

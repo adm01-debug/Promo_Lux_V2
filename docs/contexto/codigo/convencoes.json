@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (246)",
+   "co-localizado (__tests__) (247)",
    "co-localizado (*.test) (26)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(organizacoes): membro desprovisionado por SCIM perde acesso (#628)",
+   "docs(auditoria): reconferencia de LGPD, item 32, H4, R4.3 e D2 contra codigo e producao (#613)",
    "feat(tarefas): tarefa vira evento de calendario (.ics) (#610)",
    "feat(workflows): gatilhos por evento no motor (E3) (#612)",
-   "docs(auditoria): reconferencia de H8 (LGPD) e H16 (consentimento) contra producao (#611)",
-   "docs(auditoria): doc 09 reconferido contra produção — 5 pendências fechadas (#605)",
-   "fix(db): refresh_org_scores com escopo por organizacao (#602)"
+   "docs(auditoria): reconferencia de H8 (LGPD) e H16 (consentimento) contra producao (#611)"
   ]
  },
  "pr_template": null,

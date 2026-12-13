@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2fe6859f8ab45dc3fbdf409cf9f156675c8617a9",
+  "sha": "3349d327761b11050a258afb81737633de159062",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 14:51 UTC",
-  "files_total": 1685,
-  "code_files": 1446,
-  "code_lines": 204857
+  "generated_at": "2026-12-13 21:28 UTC",
+  "files_total": 1687,
+  "code_files": 1448,
+  "code_lines": 205081
  },
  "version": "1.3.2",
- "facts_hash": "8d7ced0b0dda3d72",
+ "facts_hash": "279437c3131b1832",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,8 +264,8 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 609,
-   ".sql": 433,
-   ".tsx": 366,
+   ".sql": 434,
+   ".tsx": 367,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -19048,26 +19048,28 @@
     "args": "_org_id uuid, _user_id uuid, _min_role app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS( SELECT 1 FROM public.organization_members m WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ((_min_role = 'viewer'::app_role) OR (_min_role = 'sdr'::app_role AND m.role IN ('sdr','admin')) OR (_min_role = 'admin'::app_role AND m.role = 'admin')) );",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS ( SELECT 1 FROM public.organization_members m JOIN public.organizations o ON o.id = m.organization_id WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ( (m.deleted_at IS NULL AND m.scim_active) OR o.owner_id = _user_id ) AND ( _min_role = 'viewer'::app_role OR (_min_role = 'sdr'::app_role AND m.role IN ('sdr', 'admin')) OR (_min_role = 'admin'::app_role AND m.role = 'admin') ) );",
     "raises": [],
     "tables": [
-     "organization_members"
+     "organization_members",
+     "organizations"
     ]
    },
    "is_org_member": {
     "args": "_org_id uuid, _user_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS( SELECT 1 FROM public.organization_members WHERE organization_id = _org_id AND user_id = _user_id );",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS ( SELECT 1 FROM public.organization_members m JOIN public.organizations o ON o.id = m.organization_id WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ( (m.deleted_at IS NULL AND m.scim_active) OR o.owner_id = _user_id ) );",
     "raises": [],
     "tables": [
-     "organization_members"
+     "organization_members",
+     "organizations"
     ]
    },
    "accept_org_invite": {
@@ -27531,6 +27533,7 @@
    "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
    "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
    "supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql",
+   "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -37243,6 +37246,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "is_org_member",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "has_org_role",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_org_member",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_org_role",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
    }
   ],
   "raises": [
@@ -38402,7 +38437,7 @@
    "table:satisfaction_surveys": "Pesquisas de NPS/CSAT por organizacao (GAPS-ENTERPRISE).",
    "column:organizations.ip_allowlist_enabled": "Quando true, apenas IPs em ip_allowlist (ou de orgs sem regra) acessam dados. Default false.",
    "column:organization_members.scim_external_id": "ID externo do usuario no IdP (Okta, Azure AD, etc.) — preenchido pelo SCIM endpoint",
-   "column:organization_members.scim_active": "Status de provisionamento SCIM; false = usuario desprovisionado pelo IdP",
+   "column:organization_members.scim_active": "Status de provisionamento SCIM; false = usuario desprovisionado pelo IdP. Vinculo inativo deixa de passar em is_org_member/has_org_role (exceto o dono da organizacao).",
    "column:organizations.scim_token_hash": "SHA-256 do bearer token SCIM da org; comparado pelo edge function scim",
    "table:org_integrations": "Integracoes externas por org (HubSpot, Salesforce, Slack, etc.)",
    "table:qa_ingest_tokens": "Tokens de ingestao do pipeline de QA (somente hash SHA-256). Sem policies de RLS: acesso exclusivo da edge function qa-ingest-run via service_role.",
@@ -41108,7 +41143,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 384,
+  "components_count": 385,
   "hooks": [
    {
     "name": "useContacts",
@@ -41600,6 +41635,10 @@
    },
    {
     "name": "useUpdateMemberRole",
+    "file": "src/hooks/useOrganizations.ts"
+   },
+   {
+    "name": "useSetMemberActive",
     "file": "src/hooks/useOrganizations.ts"
    },
    {
@@ -42261,8 +42300,8 @@
   },
   {
    "module": "src/components",
-   "files": 384,
-   "lines": 62903,
+   "files": 385,
+   "lines": 63027,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42519,7 +42558,7 @@
   {
    "module": "src/hooks",
    "files": 139,
-   "lines": 16928,
+   "lines": 16948,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -43312,8 +43351,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 420,
-   "lines": 34807,
+   "files": 421,
+   "lines": 34887,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -45736,6 +45775,7 @@
     "id",
     "organization_id",
     "role",
+    "scim_active",
     "user_id"
    ],
    "organizations": [
@@ -50703,6 +50743,10 @@
    {
     "file": "src/components/lux/monitoring/slaRiskAnalysis.ts",
     "text": "inatingível, não uma meta ambiciosa. Isolamos a regra aqui para permitir"
+   },
+   {
+    "file": "src/components/lux/organizations/MemberRow.tsx",
+    "text": "* Suspender/reativar vinculo. Ausente = sem permissao de escrita. */"
    },
    {
     "file": "src/components/lux/permissions/PermissionGate.tsx",
@@ -69406,6 +69450,30 @@
     "name": "não renderiza enquanto carrega ou em erro"
    },
    {
+    "file": "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
+    "name": "MemberRow — suspensao de vinculo"
+   },
+   {
+    "file": "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
+    "name": "mostra o selo Suspenso quando scim_active = false"
+   },
+   {
+    "file": "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
+    "name": "nao mostra o selo Suspenso com vinculo ativo"
+   },
+   {
+    "file": "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
+    "name": "pede suspensao (ativo=false) ao clicar com vinculo ativo"
+   },
+   {
+    "file": "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
+    "name": "pede reativacao (ativo=true) ao clicar com vinculo suspenso"
+   },
+   {
+    "file": "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
+    "name": "nao oferece a acao quando o observador nao pode escrever"
+   },
+   {
     "file": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
     "name": "AuditLogExportPanel — aviso de mascaramento"
    },
@@ -82481,26 +82549,28 @@
     "args": "_org_id uuid, _user_id uuid, _min_role app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS( SELECT 1 FROM public.organization_members m WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ((_min_role = 'viewer'::app_role) OR (_min_role = 'sdr'::app_role AND m.role IN ('sdr','admin')) OR (_min_role = 'admin'::app_role AND m.role = 'admin')) );",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS ( SELECT 1 FROM public.organization_members m JOIN public.organizations o ON o.id = m.organization_id WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ( (m.deleted_at IS NULL AND m.scim_active) OR o.owner_id = _user_id ) AND ( _min_role = 'viewer'::app_role OR (_min_role = 'sdr'::app_role AND m.role IN ('sdr', 'admin')) OR (_min_role = 'admin'::app_role AND m.role = 'admin') ) );",
     "raises": [],
     "tables": [
-     "organization_members"
+     "organization_members",
+     "organizations"
     ]
    },
    "is_org_member": {
     "args": "_org_id uuid, _user_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261204190000_enforce_ip_allowlist.sql",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS( SELECT 1 FROM public.organization_members WHERE organization_id = _org_id AND user_id = _user_id );",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS ( SELECT 1 FROM public.organization_members m JOIN public.organizations o ON o.id = m.organization_id WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ( (m.deleted_at IS NULL AND m.scim_active) OR o.owner_id = _user_id ) );",
     "raises": [],
     "tables": [
-     "organization_members"
+     "organization_members",
+     "organizations"
     ]
    },
    "accept_org_invite": {
@@ -92477,7 +92547,8 @@
    "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql",
    "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql",
    "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
-   "supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql"
+   "supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql",
+   "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -102317,6 +102388,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "is_org_member",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "has_org_role",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_org_member",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_org_role",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
    }
   ],
   "guards": [
@@ -108371,7 +108474,7 @@
   },
   "src/components/lux/OrganizationsView.tsx": {
    "path": "src/components/lux/OrganizationsView.tsx",
-   "lines": 600,
+   "lines": 632,
    "exports": [
     "const OrganizationsView"
    ],
@@ -113765,7 +113868,7 @@
   },
   "src/components/lux/organizations/ActivityHistory.tsx": {
    "path": "src/components/lux/organizations/ActivityHistory.tsx",
-   "lines": 73,
+   "lines": 75,
    "exports": [
     "const ActivityHistory"
    ]
@@ -113787,10 +113890,13 @@
   },
   "src/components/lux/organizations/MemberRow.tsx": {
    "path": "src/components/lux/organizations/MemberRow.tsx",
-   "lines": 151,
+   "lines": 183,
    "exports": [
     "interface OrgMember",
     "const MemberRow"
+   ],
+   "rule_comments": [
+    "* Suspender/reativar vinculo. Ausente = sem permissao de escrita. */"
    ],
    "percents": [
     "transition={{ delay: index * 0.03 }}"
@@ -113842,6 +113948,19 @@
    "lines": 68,
    "exports": [
     "const WorkspaceSwitcher"
+   ]
+  },
+  "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx": {
+   "path": "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "MemberRow — suspensao de vinculo",
+    "mostra o selo Suspenso quando scim_active = false",
+    "nao mostra o selo Suspenso com vinculo ativo",
+    "pede suspensao (ativo=false) ao clicar com vinculo ativo",
+    "pede reativacao (ativo=true) ao clicar com vinculo suspenso",
+    "nao oferece a acao quando o observador nao pode escrever"
    ]
   },
   "src/components/lux/permissions/PermissionGate.tsx": {
@@ -117701,7 +117820,7 @@
   },
   "src/hooks/useOrganizations.ts": {
    "path": "src/hooks/useOrganizations.ts",
-   "lines": 269,
+   "lines": 289,
    "exports": [
     "type AppRole",
     "interface OrgMembership",
@@ -117714,6 +117833,7 @@
     "function useCreateInvite",
     "function useRevokeInvite",
     "function useUpdateMemberRole",
+    "function useSetMemberActive",
     "interface ResultadoReatribuicao",
     "function useReassignRecords",
     "function useTransferOwnership",
@@ -117758,6 +117878,10 @@
     },
     {
      "table": "organization_members",
+     "op": "select,update"
+    },
+    {
+     "table": "organization_members",
      "op": "delete,select"
     }
    ],
@@ -117767,6 +117891,7 @@
      "id",
      "organization_id",
      "role",
+     "scim_active",
      "user_id"
     ],
     "profiles": [
@@ -117812,6 +117937,7 @@
     "useCreateInvite",
     "useRevokeInvite",
     "useUpdateMemberRole",
+    "useSetMemberActive",
     "useReassignRecords",
     "useTransferOwnership",
     "useRemoveMember"
@@ -137695,6 +137821,11 @@
    "lines": 95,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql": {
+   "path": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
+   "lines": 80,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -137705,10 +137836,33 @@
   }
  },
  "git": {
-  "sha": "2fe6859f8ab45dc3fbdf409cf9f156675c8617a9",
+  "sha": "3349d327761b11050a258afb81737633de159062",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "3349d32",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(organizacoes): membro desprovisionado por SCIM perde acesso (#628)",
+    "files": [
+     "src/components/lux/OrganizationsView.tsx",
+     "src/components/lux/organizations/ActivityHistory.tsx",
+     "src/components/lux/organizations/MemberRow.tsx",
+     "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
+     "src/hooks/useOrganizations.ts",
+     "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
+    ]
+   },
+   {
+    "sha": "1291819",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): reconferencia de LGPD, item 32, H4, R4.3 e D2 contra codigo e producao (#613)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md"
+    ]
+   },
    {
     "sha": "2fe6859",
     "date": "2026-12-13",
@@ -138026,38 +138180,12 @@
     "files": [
      "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql"
     ]
-   },
-   {
-    "sha": "4a175bf",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(metas): receita das metas e do ranking quebrada por moeda (#569)",
-    "files": [
-     "src/components/lux/analytics/GoalsTab.tsx",
-     "src/components/lux/analytics/LeaderboardTab.tsx",
-     "src/hooks/useLeaderboard.ts",
-     "src/hooks/useSalesGoals.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/__tests__/money.test.ts",
-     "src/lib/money.ts",
-     "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql"
-    ]
-   },
-   {
-    "sha": "ffce151",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(campanhas): avisa data de inicio futura ao ativar e no drawer de destinatarios (#581)",
-    "files": [
-     "src/components/lux/CampaignsView.tsx",
-     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    3
+    4
    ],
    [
     "src/components/lux/IntentSignalsView.tsx",
@@ -138080,16 +138208,32 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
     "docs/auditoria-planejado/06-backend-banco.md",
     2
    ],
    [
-    "src/components/lux/CampaignsView.tsx",
-    2
+    "src/components/lux/OrganizationsView.tsx",
+    1
+   ],
+   [
+    "src/components/lux/organizations/ActivityHistory.tsx",
+    1
+   ],
+   [
+    "src/components/lux/organizations/MemberRow.tsx",
+    1
+   ],
+   [
+    "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useOrganizations.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
+    1
    ],
    [
     "src/components/lux/deals/DealTasksPanel.tsx",
@@ -138117,22 +138261,6 @@
    ],
    [
     "src/lib/api/workflows.ts",
-    1
-   ],
-   [
-    "src/lib/workflows/__tests__/eventos.test.ts",
-    1
-   ],
-   [
-    "src/lib/workflows/eventos.ts",
-    1
-   ],
-   [
-    "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/workflow-engine/eventos.ts",
     1
    ]
   ]

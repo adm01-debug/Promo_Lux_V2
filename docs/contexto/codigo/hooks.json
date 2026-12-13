@@ -1985,10 +1985,11 @@
     "useReassignRecords",
     "useRemoveMember",
     "useRevokeInvite",
+    "useSetMemberActive",
     "useTransferOwnership",
     "useUpdateMemberRole"
    ],
-   "linhas": 269,
+   "linhas": 289,
    "dominio": "hooks",
    "tabelas": [
     "organization_invites",

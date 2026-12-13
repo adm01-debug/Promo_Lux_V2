@@ -3135,7 +3135,7 @@
     "ActivityHistory"
    ],
    "export_default": null,
-   "linhas": 73,
+   "linhas": 75,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3168,7 +3168,7 @@
     "OrgMember"
    ],
    "export_default": null,
-   "linhas": 151,
+   "linhas": 183,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3259,7 +3259,7 @@
     "OrganizationsView"
    ],
    "export_default": null,
-   "linhas": 600,
+   "linhas": 632,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -3271,6 +3271,7 @@
     "useOrgMembers",
     "useRemoveMember",
     "useRevokeInvite",
+    "useSetMemberActive",
     "useTransferOwnership",
     "useUpdateMemberRole"
    ],
