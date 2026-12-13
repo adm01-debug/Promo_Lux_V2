@@ -13,6 +13,7 @@
 // ============================================================================
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { getCookie, CookieVaultUnavailable, CookieNotReady } from "../_shared/cookies.ts";
 import { findEmailAll, findPhone, LeadContactError, type FoundEmail, type FoundPhone } from "../_shared/leadcontact-client.ts";
@@ -21,6 +22,13 @@ import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/ci
 import { OracleLogger } from "../_shared/oracle-logger.ts";
 import { updateContact } from "../_shared/safe-update.ts";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
+import {
+  executarWaterfall,
+  linhaDeCusto,
+  type ExecutorDeProvider,
+  type PassoDoWaterfall,
+  type TabelaDePrecos,
+} from "../_shared/enrichment-waterfall.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -82,8 +90,64 @@ function pickBestPhone(phones: FoundPhone[]): FoundPhone | null {
   return br ?? phones[0];
 }
 
+/**
+ * D7: preco vigente de cada provider/capacidade da organizacao. Erro aqui nao
+ * pode impedir o enriquecimento -- sem preco, o custo da tentativa fica 0 e o
+ * provider continua sendo chamado.
+ */
+async function lerPrecosDeEnriquecimento(
+  admin: SupabaseClient,
+  organizationId: string,
+  logger: OracleLogger,
+): Promise<TabelaDePrecos[]> {
+  const { data, error } = await admin
+    .from("enrichment_provider_pricing")
+    .select("provider, capability, unit_cost_usd")
+    .eq("organization_id", organizationId);
+  if (error) {
+    await logger.log({
+      step: "read_pricing", status: "degraded", level: "warn",
+      message: "tabela de precos de enriquecimento indisponivel",
+      errorDetail: error.message, metadata: { organization_id: organizationId },
+    });
+    return [];
+  }
+  return (data ?? []).map((row) => ({
+    provider: String(row.provider),
+    capability: row.capability as TabelaDePrecos["capability"],
+    unit_cost_usd: Number(row.unit_cost_usd ?? 0),
+  }));
+}
+
+/**
+ * D7: grava uma linha por tentativa de provider. Best effort de proposito --
+ * o dado do contato ja foi salvo; perder a trilha de custo nao pode desfazer
+ * o enriquecimento nem derrubar o lote.
+ */
+async function registrarCustoDaTentativa(
+  admin: SupabaseClient,
+  logger: OracleLogger,
+  contact: ContactRow,
+  attemptId: string,
+  passos: PassoDoWaterfall[],
+): Promise<void> {
+  if (passos.length === 0) return;
+  const linhas = passos.map((passo) =>
+    linhaDeCusto(contact.organization_id, contact.id, attemptId, passo)
+  );
+  const { error } = await admin.from("enrichment_provider_runs").insert(linhas);
+  if (error) {
+    await logger.log({
+      step: "record_enrichment_cost", status: "degraded", level: "warn",
+      message: "nao foi possivel registrar custo do enriquecimento",
+      errorDetail: error.message, metadata: { contact_id: contact.id, attempt_id: attemptId },
+    });
+  }
+}
+
+
 async function enrichOne(
-  admin: ReturnType<typeof createClient>,
+  admin: SupabaseClient,
   contact: ContactRow,
   logger: OracleLogger,
 ): Promise<EnrichResult> {
@@ -96,51 +160,99 @@ async function enrichOne(
     return { contact_id: contact.id, status: "not_found", error: "sem linkedin_url" };
   }
 
-  // Executa email e phone em paralelo, mas tratados individualmente
-  const [emailRes, phoneRes] = await Promise.allSettled([
-    findEmailAll(contact.linkedin_url),
-    findPhone(contact.linkedin_url),
+  // D7: dois waterfalls independentes (email e phone). Hoje cada um tem um
+  // provider com credencial ativa (LeadContact); o engine aceita mais na ordem
+  // e cada tentativa vai para `enrichment_provider_runs` com o custo vigente.
+  const attemptId = crypto.randomUUID();
+  const precos = await lerPrecosDeEnriquecimento(admin, contact.organization_id, logger);
+
+  const coletado: {
+    email: FoundEmail | null;
+    rawEmail: unknown;
+    phone: FoundPhone | null;
+    rawPhone: unknown;
+  } = { email: null, rawEmail: null, phone: null, rawPhone: null };
+
+  const executorEmail: ExecutorDeProvider = {
+    provider: "leadcontact",
+    execution: async () => {
+      try {
+        const r = await findEmailAll(contact.linkedin_url!);
+        coletado.rawEmail = r.raw;
+        coletado.email = pickBestEmail(r.emails);
+        await reportSuccess(admin, "leadcontact_email");
+        return coletado.email
+          ? { status: "hit" as const, campos: ["email"] }
+          : { status: "miss" as const, campos: [] };
+      } catch (err) {
+        const status = err instanceof LeadContactError ? err.status : undefined;
+        await reportFailure(admin, "leadcontact_email");
+        await logger.log({
+          step: "enrich_email", status: "error", level: "error",
+          message: "leadcontact email falhou", errorDetail: (err as Error).message,
+          httpStatus: status, metadata: { contact_id: contact.id },
+        });
+        return {
+          status: "error" as const,
+          campos: [],
+          httpStatus: status,
+          erro: (err as Error).message,
+        };
+      }
+    },
+  };
+
+  const executorPhone: ExecutorDeProvider = {
+    provider: "leadcontact",
+    execution: async () => {
+      try {
+        const r = await findPhone(contact.linkedin_url!);
+        coletado.rawPhone = r.raw;
+        coletado.phone = pickBestPhone(r.phones);
+        await reportSuccess(admin, "leadcontact_phone");
+        return coletado.phone
+          ? { status: "hit" as const, campos: ["phone"] }
+          : { status: "miss" as const, campos: [] };
+      } catch (err) {
+        const status = err instanceof LeadContactError ? err.status : undefined;
+        await reportFailure(admin, "leadcontact_phone");
+        await logger.log({
+          step: "enrich_phone", status: "error", level: "error",
+          message: "leadcontact phone falhou", errorDetail: (err as Error).message,
+          httpStatus: status, metadata: { contact_id: contact.id },
+        });
+        return {
+          status: "error" as const,
+          campos: [],
+          httpStatus: status,
+          erro: (err as Error).message,
+        };
+      }
+    },
+  };
+
+  const [passosEmail, passosPhone] = await Promise.all([
+    executarWaterfall([executorEmail], "email", precos),
+    executarWaterfall([executorPhone], "phone", precos),
   ]);
 
-  let bestEmail: FoundEmail | null = null;
-  let rawEmail: unknown = null;
-  let emailStatus: "ok" | "auth" | "rate" | "other" | "empty";
-  if (emailRes.status === "fulfilled") {
-    bestEmail = pickBestEmail(emailRes.value.emails);
-    rawEmail = emailRes.value.raw;
-    emailStatus = bestEmail ? "ok" : "empty";
-    await reportSuccess(admin, "leadcontact_email");
-  } else {
-    const err = emailRes.reason;
-    const status = err instanceof LeadContactError ? err.status : undefined;
-    emailStatus = status === 401 || status === 403 ? "auth" : status === 429 ? "rate" : "other";
-    await reportFailure(admin, "leadcontact_email");
-    await logger.log({
-      step: "enrich_email", status: "error", level: "error",
-      message: "leadcontact email falhou", errorDetail: (err as Error).message,
-      httpStatus: status, metadata: { contact_id: contact.id },
-    });
-  }
+  await registrarCustoDaTentativa(
+    admin, logger, contact, attemptId, [...passosEmail, ...passosPhone],
+  );
 
-  let bestPhone: FoundPhone | null = null;
-  let rawPhone: unknown = null;
-  let phoneStatus: "ok" | "auth" | "rate" | "other" | "empty";
-  if (phoneRes.status === "fulfilled") {
-    bestPhone = pickBestPhone(phoneRes.value.phones);
-    rawPhone = phoneRes.value.raw;
-    phoneStatus = bestPhone ? "ok" : "empty";
-    await reportSuccess(admin, "leadcontact_phone");
-  } else {
-    const err = phoneRes.reason;
-    const status = err instanceof LeadContactError ? err.status : undefined;
-    phoneStatus = status === 401 || status === 403 ? "auth" : status === 429 ? "rate" : "other";
-    await reportFailure(admin, "leadcontact_phone");
-    await logger.log({
-      step: "enrich_phone", status: "error", level: "error",
-      message: "leadcontact phone falhou", errorDetail: (err as Error).message,
-      httpStatus: status, metadata: { contact_id: contact.id },
-    });
-  }
+  const statusDaCapacidade = (
+    passos: PassoDoWaterfall[],
+  ): "ok" | "auth" | "rate" | "other" | "empty" => {
+    const ultimo = passos[passos.length - 1];
+    if (!ultimo || ultimo.status === "miss") return "empty";
+    if (ultimo.status === "hit") return "ok";
+    const http = ultimo.http_status;
+    if (http === 401 || http === 403) return "auth";
+    if (http === 429) return "rate";
+    return "other";
+  };
+  const emailStatus = statusDaCapacidade(passosEmail);
+  const phoneStatus = statusDaCapacidade(passosPhone);
 
   // Decide status final
   let finalStatus: EnrichResult["status"];
@@ -154,7 +266,7 @@ async function enrichOne(
   } else if (emailStatus === "other" && phoneStatus === "other") {
     finalStatus = "error_other";
     errMsg = "falhas em email e phone";
-  } else if (!bestEmail && !bestPhone) {
+  } else if (!coletado.email && !coletado.phone) {
     finalStatus = "not_found";
   } else {
     finalStatus = "enriched";
@@ -166,16 +278,16 @@ async function enrichOne(
     last_enriched_at: new Date().toISOString(),
     last_error: errMsg,
     enrichment_attempts: 1,
-    raw_leadcontact_email: rawEmail,
-    raw_leadcontact_phone: rawPhone,
+    raw_leadcontact_email: coletado.rawEmail,
+    raw_leadcontact_phone: coletado.rawPhone,
   };
-  if (bestEmail && !contact.email) {
-    updates.email = bestEmail.email;
+  if (coletado.email && !contact.email) {
+    updates.email = coletado.email.email;
     updates.email_source = "leadcontact";
   }
-  if (bestPhone && !contact.phone_formatted) {
-    updates.phone_raw = bestPhone.raw;
-    updates.phone_formatted = formatPhoneBitrix(bestPhone.normalized) ?? bestPhone.raw;
+  if (coletado.phone && !contact.phone_formatted) {
+    updates.phone_raw = coletado.phone.raw;
+    updates.phone_formatted = formatPhoneBitrix(coletado.phone.normalized) ?? coletado.phone.raw;
     updates.phone_source = "leadcontact";
   }
 
@@ -185,8 +297,8 @@ async function enrichOne(
   return {
     contact_id: contact.id,
     status: finalStatus,
-    email: bestEmail?.email ?? null,
-    phone: bestPhone?.normalized.e164 ?? bestPhone?.raw ?? null,
+    email: coletado.email?.email ?? null,
+    phone: coletado.phone?.normalized.e164 ?? coletado.phone?.raw ?? null,
     error: errMsg ?? undefined,
   };
 }
