@@ -10,6 +10,14 @@ import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { executarWorkflow, limiarQualificadoDoBanco, type DependenciasDoMotor } from "./execucao.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { workflowsProntosParaAgenda } from "./agenda.ts";
+import {
+  EVENTOS_DE_WORKFLOW,
+  MAX_DISPAROS_POR_EVENTO,
+  MAX_GATILHOS,
+  workflowsGatilhados,
+  type EventoDeWorkflow,
+  type LeitorDeWorkflows,
+} from "./eventos.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -182,11 +190,29 @@ const UpdateScheduleSchema = z.object({
     .nullable(),
 });
 
+const GatilhoEventoSchema = z.object({
+  event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]),
+  filtro: z.record(z.string(), z.string()).optional(),
+});
+
+const UpdateTriggersSchema = z.object({
+  workflow_id: z.string().uuid("Invalid workflow_id"),
+  triggers: z.array(GatilhoEventoSchema).max(MAX_GATILHOS),
+});
+
+const EmitirEventoSchema = z.object({
+  event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]),
+  organization_id: z.string().uuid("Invalid organization_id").nullish(),
+  contexto: z
+    .record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()]))
+    .optional(),
+});
+
 const RecalculateSchema = z.object({
   organization_id: z.string().uuid("Invalid organization_id"),
 });
 
-const ActionSchema = z.enum(["list", "create", "run", "run-scheduled", "retry-step", "toggle-status", "update-schedule", "delete", "recalculate-scores"]);
+const ActionSchema = z.enum(["list", "create", "run", "run-scheduled", "retry-step", "toggle-status", "update-schedule", "update-triggers", "emitir-evento", "delete", "recalculate-scores"]);
 
 serve(async (req) => {
   const requestId = crypto.randomUUID();
@@ -206,7 +232,12 @@ serve(async (req) => {
   // A action agendada roda pelo cron (pg_cron + net.http_post), que nao tem
   // JWT de usuario: o gate e a credencial de servico. Ler em qualquer ordem.
   const urlDaExecucao = new URL(req.url);
-  const ehAgendada = urlDaExecucao.searchParams.get("action") === "run-scheduled";
+  const acaoDaUrl = urlDaExecucao.searchParams.get("action");
+  const ehAgendada = acaoDaUrl === "run-scheduled";
+  // `emitir-evento` chega por dois caminhos: trigger de banco (net.http_post
+  // com credencial de servico, sem JWT) e front (JWT do usuario). Aceita os
+  // dois; o handler revalida a organizacao quando ha usuario.
+  const ehEventoInterno = acaoDaUrl === "emitir-evento" && isCronAuthorized(req);
   if (ehAgendada && !isCronAuthorized(req)) {
     log.warn("cron_auth_invalid");
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
@@ -227,8 +258,9 @@ serve(async (req) => {
   const anonClient = createClient(supabaseUrl, anonKey, {
     global: { headers: { Authorization: authHeader } },
   });
-  const { data: { user }, error: userError } = ehAgendada ? { data: { user: null }, error: null } : await anonClient.auth.getUser();
-  if (!ehAgendada && (userError || !user)) {
+  const semUsuario = ehAgendada || ehEventoInterno;
+  const { data: { user }, error: userError } = semUsuario ? { data: { user: null }, error: null } : await anonClient.auth.getUser();
+  if (!semUsuario && (userError || !user)) {
     log.warn("auth_invalid", { error: userError?.message });
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
@@ -267,7 +299,7 @@ serve(async (req) => {
 
   const actionParsed = ActionSchema.safeParse(actionRaw);
   if (!actionParsed.success) {
-    return badRequest(corsHeaders, { action: "Must be one of: list, create, run, toggle-status, update-schedule, delete" });
+    return badRequest(corsHeaders, { action: "Must be one of: list, create, run, toggle-status, update-schedule, update-triggers, emitir-evento, delete" });
   }
   const action = actionParsed.data;
 
@@ -589,6 +621,131 @@ serve(async (req) => {
 
       log.info("run_scheduled_done", { candidatos: prontos.length, executados: executados.length });
       return new Response(JSON.stringify({ candidatos: prontos.length, executados }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // EMITIR EVENTO (gatilhos por evento — item E3)
+    // Quem chama: trigger de banco (deals/intent_signals/companies via
+    // net.http_post) ou o front logo apos a acao que gera o evento.
+    if (action === "emitir-evento" && req.method === "POST") {
+      const parsed = EmitirEventoSchema.safeParse(await req.json());
+      if (!parsed.success) {
+        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
+      }
+      const { event } = parsed.data;
+      const contexto = (parsed.data.contexto ?? {}) as Record<string, unknown>;
+
+      let organizationId = parsed.data.organization_id ?? null;
+      if (userId) {
+        const orgs = await listCallerOrgs(supabase, userId);
+        if (!organizationId) organizationId = orgs[0]?.organization_id ?? null;
+        if (!organizationId) return forbidden(corsHeaders, "User has no organization");
+        const membro = orgs.find((o) => o.organization_id === organizationId);
+        if (!membro || !hasMinRole(membro.role ?? null, "sdr")) {
+          return forbidden(corsHeaders, "Requires sdr or admin role in the organization");
+        }
+      }
+      if (!organizationId) {
+        return badRequest(corsHeaders, { organization_id: "Required for internal dispatch" });
+      }
+
+      const leitor = supabase as unknown as LeitorDeWorkflows;
+      const workflows = await workflowsGatilhados(leitor, organizationId, event, contexto);
+      const executados: Array<{ workflow_id: string; run_id?: string; erro?: string }> = [];
+
+      for (const wf of workflows) {
+        try {
+          userId = wf.user_id as string;
+          runLease = null;
+          runContext = null;
+          const resultado = await executarWorkflow({
+            ...helpersDoMotor(),
+            supabase, corsHeaders, requestId, log,
+            userId: wf.user_id as string,
+            jwtDoUsuario: null,
+            setRunLease: (l) => { runLease = l as Lease | null; },
+            obterRunLease: () => runLease,
+            setRunContexto: (c) => { runContext = c; },
+            workflow_id: wf.id,
+            recalculate: false,
+            start: performance.now(),
+          });
+          if (resultado instanceof Response) {
+            const corpo = await resultado.clone().json().catch(() => ({}));
+            executados.push({
+              workflow_id: wf.id,
+              erro: (corpo as { error?: string }).error ?? `http_${resultado.status}`,
+            });
+          } else {
+            executados.push({ workflow_id: wf.id, run_id: resultado.run_id });
+          }
+        } catch (err) {
+          log.error("evento_workflow_failed", {
+            workflow_id: wf.id,
+            event,
+            error: (err as Error).message,
+          });
+          executados.push({ workflow_id: wf.id, erro: (err as Error).message });
+        }
+      }
+
+      log.info("evento_dispatch_done", {
+        event,
+        organization_id: organizationId,
+        candidatos: workflows.length,
+        teto: MAX_DISPAROS_POR_EVENTO,
+      });
+      return new Response(
+        JSON.stringify({ event, workflows: workflows.length, executados }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
+    // UPDATE TRIGGERS (gatilhos por evento — item E3)
+    if (action === "update-triggers" && req.method === "POST") {
+      const parsed = UpdateTriggersSchema.safeParse(await req.json());
+      if (!parsed.success) {
+        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
+      }
+      const { workflow_id, triggers } = parsed.data;
+
+      const { data: wf, error: wfLookupError } = await supabase
+        .from("workflows")
+        .select("id, organization_id, config")
+        .eq("id", workflow_id)
+        .is("deleted_at", null)
+        .maybeSingle();
+      if (wfLookupError) throw wfLookupError;
+      if (!wf) return notFound(corsHeaders);
+
+      const role = await callerRoleIn(supabase, userId, wf.organization_id);
+      if (!hasMinRole(role, "sdr")) {
+        return forbidden(corsHeaders, "Requires sdr or admin role in the workflow organization");
+      }
+
+      const config = { ...((wf.config ?? {}) as Record<string, unknown>) };
+      if (triggers.length === 0) {
+        delete config.triggers;
+      } else {
+        // Sempre grava `filtro` (mesmo vazio): `normalizarGatilhos` e a UI
+        // dependem da mesma forma do objeto.
+        config.triggers = triggers.map((g) => ({ event: g.event, filtro: g.filtro ?? {} }));
+      }
+
+      const { error } = await supabase
+        .from("workflows")
+        .update({ config })
+        .eq("id", workflow_id);
+      if (error) throw error;
+
+      log.info("request_complete", {
+        action,
+        workflow_id,
+        triggers: triggers.length,
+        duration_ms: Math.round(performance.now() - start),
+      });
+      return new Response(JSON.stringify({ success: true, triggers: triggers.length }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

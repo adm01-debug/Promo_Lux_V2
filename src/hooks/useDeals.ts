@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { workflowApi } from "@/lib/api/workflows";
 import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
@@ -210,6 +211,17 @@ export function useDeals() {
         const stale = new Error("STALE_WRITE") as Error & { code: string };
         stale.code = "STALE_WRITE";
         throw stale;
+      }
+      // Item E3: mudança de estágio é um dos gatilhos de workflow. Vai como
+      // fire-and-forget — o salvamento do negócio não pode depender do motor.
+      if (patch.stage_id) {
+        const etapas = qc.getQueryData<DealStage[]>(["deal_stages", user?.id, activeOrgId]) ?? [];
+        const etapa = etapas.find((st) => st.id === patch.stage_id);
+        void workflowApi.emitirEvento("negocio_mudou_estagio", {
+          deal_id: id,
+          stage_id: patch.stage_id,
+          stage_kind: etapa?.type ?? null,
+        }).catch(() => undefined);
       }
     },
     onMutate: async ({ id, version: _v, ...patch }) => {

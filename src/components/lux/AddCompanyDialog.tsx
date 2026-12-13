@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { db } from "@/integrations/supabase/withOrg";
+import { workflowApi } from "@/lib/api/workflows";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { validateCompany } from "@/lib/schemas/company";
@@ -165,6 +166,9 @@ export const AddCompanyDialog = () => {
         lng: geoCoords?.lng ?? null,
       }]);
       if (error) throw error;
+
+      // Item E3: empresa nova criada pela UI dispara o gatilho "lead_criado".
+      void workflowApi.emitirEvento("lead_criado", { nome: name.trim(), origem: "manual" }).catch(() => undefined);
 
       const geoMsg = geoCoords ? " Coordenadas detectadas automaticamente." : location ? " Não foi possível geocodificar a localização." : "";
       toast({ title: "Empresa adicionada!", description: `"${name}" foi criada com sucesso.${geoMsg}` });

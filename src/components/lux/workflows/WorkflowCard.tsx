@@ -1,4 +1,4 @@
-import { Play, Pause, Trash2, Loader2, ArrowRight, Globe, ChevronRight, Activity, Database, Filter, Mail, Clock, GitBranch, Bell, Webhook, Tag, CalendarClock } from "lucide-react";
+import { Play, Pause, Trash2, Loader2, ArrowRight, Globe, ChevronRight, Activity, Database, Filter, Mail, Clock, GitBranch, Bell, Webhook, Tag, CalendarClock, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -6,6 +6,17 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { AGENDA_OPCOES, agendaDoWorkflow, rotuloDaAgenda } from "@/lib/workflows/agenda";
 import type { Workflow } from "@/lib/api/workflows";
+import {
+  EVENTOS_DE_WORKFLOW,
+  FILTROS_DE_EVENTO,
+  ROTULOS_DE_EVENTO,
+  TODOS_OS_VALORES,
+  alternarGatilhoNaLista,
+  aplicarFiltroNoGatilho,
+  gatilhosDoWorkflow,
+  type EventoDeWorkflow,
+  type GatilhoDeWorkflow,
+} from "@/lib/workflows/eventos";
 
 const statusConfig: Record<string, { label: string; color: string; icon: React.ReactNode }> = {
   active: { label: "Ativo", color: "bg-success/20 text-success border-success/30", icon: <Play className="h-3 w-3" /> },
@@ -53,6 +64,8 @@ interface WorkflowCardProps {
   onToggleStatus: (id: string, status: string) => void;
   /** `minutos`: 0 = manual; null = volta ao padrao do motor. */
   onUpdateSchedule?: (id: string, minutos: number | null) => void;
+  /** Gatilhos por evento (item E3). */
+  onUpdateTriggers?: (id: string, gatilhos: GatilhoDeWorkflow[]) => void;
   onDelete: (id: string) => void;
   onViewRun?: (runId: string) => void;
   canDelete?: boolean;
@@ -66,11 +79,20 @@ const defaultSteps = [
   { id: "s4", type: "action" as const, label: "Salvar no Banco", provider: "Lovable Cloud" },
 ];
 
-export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onToggleExpand, onRun, onToggleStatus, onUpdateSchedule, onDelete, onViewRun, canDelete = true, canEdit = true }: WorkflowCardProps) => {
+export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onToggleExpand, onRun, onToggleStatus, onUpdateSchedule, onUpdateTriggers, onDelete, onViewRun, canDelete = true, canEdit = true }: WorkflowCardProps) => {
   const config = statusConfig[wf.status] || statusConfig.draft;
   const steps = (wf.steps || defaultSteps) as typeof defaultSteps;
   const lastRun = wf.workflow_runs?.[0];
   const agenda = agendaDoWorkflow(wf.config);
+  const gatilhos = gatilhosDoWorkflow(wf.config);
+
+  const alternarGatilho = (evento: EventoDeWorkflow) => {
+    onUpdateTriggers?.(wf.id, alternarGatilhoNaLista(gatilhos, evento));
+  };
+
+  const trocarFiltro = (evento: EventoDeWorkflow, valor: string) => {
+    onUpdateTriggers?.(wf.id, aplicarFiltroNoGatilho(gatilhos, evento, valor));
+  };
 
   return (
     <motion.div
@@ -172,6 +194,58 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
                   <span className="text-[11px] text-warning">Ativo, mas só roda no clique de "Executar Agora".</span>
                 )}
               </div>
+
+              {/* Gatilhos por evento (item E3) */}
+              {canEdit && onUpdateTriggers && (
+                <div className="glass rounded-lg p-3 space-y-2">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Zap className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-muted-foreground">Disparar quando:</span>
+                    {gatilhos.length === 0 && (
+                      <span className="text-[11px] text-muted-foreground">nenhum evento (só agenda ou clique)</span>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {EVENTOS_DE_WORKFLOW.map((evento) => {
+                      const ativo = gatilhos.some((g) => g.event === evento);
+                      return (
+                        <Button
+                          key={evento}
+                          size="sm"
+                          variant={ativo ? "default" : "outline"}
+                          className="text-xs gap-1"
+                          aria-pressed={ativo}
+                          onClick={(e) => { e.stopPropagation(); alternarGatilho(evento); }}
+                        >
+                          {ROTULOS_DE_EVENTO[evento].titulo}
+                        </Button>
+                      );
+                    })}
+                  </div>
+                  {EVENTOS_DE_WORKFLOW.map((evento) => {
+                    const filtroDoEvento = FILTROS_DE_EVENTO[evento];
+                    const gatilho = gatilhos.find((g) => g.event === evento);
+                    if (!filtroDoEvento || !gatilho) return null;
+                    return (
+                      <Select
+                        key={evento}
+                        value={gatilho.filtro[filtroDoEvento.chave] ?? TODOS_OS_VALORES}
+                        onValueChange={(valor) => trocarFiltro(evento, valor)}
+                      >
+                        <SelectTrigger className="h-8 w-[260px] text-xs" aria-label={`Filtro do gatilho ${ROTULOS_DE_EVENTO[evento].titulo}`}>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value={TODOS_OS_VALORES}>Qualquer estágio</SelectItem>
+                          {filtroDoEvento.opcoes.map((opcao) => (
+                            <SelectItem key={opcao.valor} value={opcao.valor}>{opcao.label}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Last run results */}
               {lastRun?.results && Object.keys(lastRun.results).length > 0 && (
