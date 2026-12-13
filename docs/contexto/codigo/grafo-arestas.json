@@ -2419,6 +2419,7 @@
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/deal-stage-erros.ts",
    "src/lib/task-recurrence.ts",
    "src/lib/write-guard.ts"
   ],

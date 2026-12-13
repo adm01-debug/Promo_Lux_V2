@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `afcdad8659` · branch `main` · 2026-12-13 08:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9873aa6df` · branch `main` · 2026-12-13 09:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1009,6 +1009,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transferir_propriedade` | o novo dono precisa ser membro da organizacao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 | `purge_dead_letter` | Proibido: purge_dead_letter requer vinculo com organizacao ou service_role | `supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql` |
 | `assert_service_or_admin` | Proibido: requer service_role ou papel admin (login=%, jwt.role=%, uid=%) | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
+| `create_default_deal_stages` | Acesso negado: só é permitido criar etapas para o próprio usuário | `supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql` |
+| `create_default_deal_stages` | Organização não encontrada para o usuário % | `supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql` |
 | `get_dashboard_stats` | Acesso negado a organizacao | `supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql` |
 
 ## E. Estados, máquinas de estado e transições
@@ -2841,7 +2843,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2509 testes em 283 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2514 testes em 284 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3041,6 +3043,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDlqReplay.test.ts` | 5 | useDlqReplay · invoca instagram-dlq-replay com o payload correto e retorna o result · invoca web-dlq-replay quando motor é  · extrai a mensagem de FunctionsHttpError via context.text() … |
 | `src/hooks/__tests__/useRolePermissions.test.tsx` | 5 | useRolePermissions · aplica a mudanca antes da resposta do banco · desfaz a mudanca otimista e avisa quando a gravacao falha · desfaz a mudanca e avisa quando a RLS barra sem devolver erro … |
 | `src/integrations/supabase/__tests__/withOrg.trashRpc.test.ts` | 5 | lixeira passa pelas funcoes de administrador · db.trash chama lixeira_listar com org, tabela e coluna de rotulo · db.restore chama lixeira_restaurar e nao escreve na tabela · db.hardDelete chama lixeira_excluir_definitivo … |
+| `src/lib/__tests__/deal-stage-erros.test.ts` | 5 | mensagemDeErroDeEtapa · traduz a violacao do indice unico de nome em mensagem de negocio · mantem a mensagem original para qualquer outra falha · explica a recusa de remover estagio que ainda tem negocios … |
 | `src/lib/__tests__/demoViews.test.ts` | 5 | shouldShowDemoNotice · avisa nas views sem dados de exemplo quando a demonstração está ativa · não avisa nas views que têm dados de exemplo · não avisa fora da demonstração … |
 | `src/lib/__tests__/safe-next-path.test.ts` | 5 | safeNextPath · aceita caminho relativo same-origin · recusa destino absoluto com //, evitando open redirect · recusa URL absoluta (http) e javascript: … |
 | `src/lib/__tests__/ta[REDACTED].test.ts` | 5 | proximoVencimento · nao repete quando recurrence e none · avanca um dia, uma semana e um mes · mensal em dia 31 nao transborda para o mes seguinte … |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "afcdad8659ab6a562f76822015d64a38fa3a2aa4",
+  "commit": "a9873aa6df6e79d2ff8e7fe6dadb476e34b261ea",
   "branch": "main",
-  "data_commit": "2026-12-13T05:05:35-03:00",
+  "data_commit": "2026-12-13T05:36:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a9873aa",
+    "data": "2026-12-13",
+    "assunto": "fix(funil): consolidar etapas duplicadas e semear por organizacao (#552)"
+   },
    {
     "sha": "afcdad8",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "f1df499",
     "data": "2026-12-12",
     "assunto": "chore(rls): guarda de sincronia entre os registries RLS front e edge (#582)"
-   },
-   {
-    "sha": "996f3c5",
-    "data": "2026-12-12",
-    "assunto": "feat(ux): avançar na navegação, aviso de tempo real caído e erro isolado por tela (#588)"
    }
   ],
-  "arquivos_mudados_7d": 531,
+  "arquivos_mudados_7d": 534,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "pasta": "package-lock.json",
@@ -286,15 +286,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/edge-functions-deploy.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/lux/StakeholderFinderView.tsx",
     "mudancas": 8
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1649,
-  "arquivos_codigo": 1000,
-  "linhas_codigo": 166252,
+  "arquivos_total": 1652,
+  "arquivos_codigo": 1002,
+  "linhas_codigo": 166304,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -322,9 +322,9 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 416,
+  "migrations": 417,
   "cron_jobs": 55,
-  "testes": 301,
+  "testes": 302,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 116
@@ -572,15 +572,15 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16907
+   "linhas": 16916
   },
   "src/integrations": {
    "arquivos": 19,
    "linhas": 10822
   },
   "src/lib": {
-   "arquivos": 106,
-   "linhas": 9866
+   "arquivos": 108,
+   "linhas": 9909
   },
   "src/main.tsx": {
    "arquivos": 1,

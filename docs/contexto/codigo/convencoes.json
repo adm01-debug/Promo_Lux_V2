@@ -17,12 +17,12 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (65)",
+   "src/lib (66)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (241)",
+   "co-localizado (__tests__) (242)",
    "co-localizado (*.test) (26)",
    "e2e/ (20)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (89%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (73%)",
+  "servicos": "camelCase (72%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(funil): consolidar etapas duplicadas e semear por organizacao (#552)",
    "fix(sql): relatorio de qualidade ignora descadastro excluido (#558)",
    "fix(dashboard): receita em pipeline rotulada na moeda real (#559)",
    "fix(rls): leitura do espelho de entidades restrita a administrador (#556)",
-   "fix(db): guard centralizado passa a negar de fato quem nao e admin (#535)",
-   "chore(db): versiona as 9 policies de SELECT de admin que so existiam no banco (#534)"
+   "fix(db): guard centralizado passa a negar de fato quem nao e admin (#535)"
   ]
  },
  "pr_template": null,

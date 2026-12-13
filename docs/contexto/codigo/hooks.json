@@ -1071,7 +1071,7 @@
     "useDealTasks",
     "useDeals"
    ],
-   "linhas": 404,
+   "linhas": 413,
    "dominio": "hooks",
    "tabelas": [
     "deal_activities",

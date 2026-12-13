@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 416,
+ "migrations": 417,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -8706,6 +8706,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "deal_stages_org_nome_uk",
+     "colunas": "organization_id, lower(btrim(name",
+     "unico": true
+    },
     {
      "nome": "idx_deal_stages_org",
      "colunas": "organization_id",
