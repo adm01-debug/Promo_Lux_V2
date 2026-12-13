@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { supabase } from "@/integrations/supabase/client";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -198,25 +199,44 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
   const handleAction = async (action: 'cancel' | 'retry' | 'delete') => {
     if (!jobId) return;
     try {
+      const mensagem = `Sem permissão para ${action === 'delete' ? 'excluir' : 'alterar'} esta execução.`;
       if (action === 'cancel') {
-        await db.from("scrape_jobs").update({ status: 'failed', error_message: 'Cancelado pelo usuário' }).eq("id", jobId);
+        const { data, error } = await db
+          .from("scrape_jobs")
+          .update({ status: 'failed', error_message: 'Cancelado pelo usuário' })
+          .eq("id", jobId)
+          .select("id");
+        if (error) throw error;
+        exigirLinhaGravada(data, mensagem);
       } else if (action === 'retry') {
-        await db.from("scrape_jobs").update({ status: 'pending', error_message: null, started_at: null, completed_at: null }).eq("id", jobId);
+        const { data, error } = await db
+          .from("scrape_jobs")
+          .update({ status: 'pending', error_message: null, started_at: null, completed_at: null })
+          .eq("id", jobId)
+          .select("id");
+        if (error) throw error;
+        exigirLinhaGravada(data, mensagem);
       } else if (action === 'delete') {
-        await db.from("scrape_jobs").delete().eq("id", jobId);
+        const { data, error } = await db.from("scrape_jobs").delete().eq("id", jobId).select("id");
+        if (error) throw error;
+        exigirLinhaGravada(data, mensagem);
         onOpenChange(false);
       }
       refetchJob();
       toast({ title: "Sucesso", description: `Ação ${action} executada.` });
     } catch (error) {
-      toast({ title: "Erro", description: "Falha ao executar ação.", variant: "destructive" });
+      toast({
+        title: "Erro",
+        description: error instanceof Error ? error.message : "Falha ao executar ação.",
+        variant: "destructive",
+      });
     }
   };
 
   const handleRetryStep = async (stepId: string) => {
     try {
       // Garantir isolamento multi-tenant enviando o organization_id (obtido do job ou do contexto)
-      const { data, error } = await supabase.functions.invoke('workflow-engine?action=retry-step', {
+      const { error } = await supabase.functions.invoke('workflow-engine?action=retry-step', {
         body: { 
           step_id: stepId,
           job_id: jobId,
@@ -300,10 +320,10 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
                 </div>
               </div>
               <div className="flex gap-2">
-                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={() => window.print()} title="Imprimir / Exportar PDF">
+                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={() => window.print()} title="Imprimir / Exportar PDF" aria-label="Imprimir ou exportar PDF">
                   <FileText className="h-4 w-4" />
                 </Button>
-                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={exportCSV} disabled={!results?.length} title="Exportar CSV">
+                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={exportCSV} disabled={!results?.length} title="Exportar CSV" aria-label="Exportar CSV">
                   <Download className="h-4 w-4" />
                 </Button>
                 <Button aria-label="Excluir" variant="ghost" size="icon" className="h-9 w-9 rounded-full text-destructive hover:bg-destructive/10" onClick={() => handleAction('delete')}>

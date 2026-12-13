@@ -4,8 +4,8 @@ export type ScoreRange = "all" | "90+" | "75-89" | "60-74" | "<60";
  * Nota mínima de "lead qualificado" — fonte única do front (etapa 099).
  * Antes deste módulo o número estava solto em três lugares e divergia
  * (`>= 60` no desempenho semanal e no mapa, `>= 75` na tabela de automações).
- * O lado do banco continua com o número escrito nas funções SQL; alinhar os
- * dois exige migration e é a segunda metade da etapa 099.
+ * O lado do banco foi alinhado em `20261212130000_qualificado_60_no_dashboard.sql`
+ * (`get_dashboard_stats`); era o único ponto em SQL que ainda usava 75.
  */
 export const QUALIFIED_SCORE_THRESHOLD = 60;
 

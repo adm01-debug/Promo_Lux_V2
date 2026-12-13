@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { useResetOnChange } from "@/hooks/useSyncedState";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import { getActiveOrgId } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { toast } from "sonner";
 
 const LAYOUT_KEY = "lux-dashboard-widget-order";
@@ -113,7 +114,7 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
   const persist = useMutation({
     mutationFn: async (next: { ids: T[]; ocultos: T[] }) => {
       if (!user) return;
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("dashboard_layouts")
         .upsert(
           {
@@ -126,8 +127,10 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
             })) as unknown as never,
           },
           { onConflict: "user_id,organization_id,dashboard_key" },
-        );
+        )
+        .select("user_id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para salvar o layout nesta organização.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["dashboard_layout", user?.id, orgId, DASHBOARD_KEY] });
