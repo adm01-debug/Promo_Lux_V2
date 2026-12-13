@@ -5,6 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { motion } from "framer-motion";
 import { SafeHTML } from "@/components/lux/SafeHTML";
+import { EmailVerifyBadge } from "@/components/lux/lusha/EmailVerifyBadge";
 import { getScoreTextClass, getScoreBgClass, lifecycleLabel, lifecycleBadgeClass, type LifecycleStage } from "@/components/lux/company-filters-utils";
 
 interface Company {
@@ -85,12 +86,15 @@ export const CompanyTableRow = ({ company, index, isSelected, searchQuery, onSel
             )}
           </span>
           {company.email && (
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-[10px] text-muted-foreground flex items-center gap-1">
               {searchQuery.length >= 2 ? (
                 <HighlightText text={company.email} query={searchQuery} />
               ) : (
                 <SafeHTML as="span" content={company.email} />
               )}
+              <span onClick={(e) => e.stopPropagation()}>
+                <EmailVerifyBadge email={company.email} />
+              </span>
             </p>
           )}
         </div>
