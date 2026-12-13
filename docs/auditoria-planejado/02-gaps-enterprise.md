@@ -8,13 +8,13 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 61 |
-| PARCIAL | 53 |
+| IMPLEMENTADO | 62 |
+| PARCIAL | 52 |
 | AUSENTE | 29 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
 
-**Matriz §3 (50 linhas) revalidada:** 25 IMPLEMENTADO · 18 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
+**Matriz §3 (50 linhas) revalidada:** 26 IMPLEMENTADO · 17 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
 
 ### Inconsistências internas do próprio doc
 - Linhas 290–305: "45/50 completos", depois "Ausentes de verdade (4)" e logo abaixo "Ausentes de verdade (5)", com `scim` contado como ausente e também como ✅ (#5). A linha 305 diz que "#43 a11y é parcial", mas a linha 281 marca #43 ✅.
@@ -111,7 +111,7 @@
 |---|---|---|---|---|---|
 | H1 | SSO/SAML (Okta, Azure AD, Google Workspace) | GAPS:176, GAPS:243 | AUSENTE | `rg -il "saml\|signInWithSSO\|sso_provider" src supabase` → 0 | Tudo (decisão de custo/produto) |
 | H2 | SCIM (doc §2.8 diz "Inexistente"; matriz #5 diz ✅) | GAPS:177, GAPS:244 | IMPLEMENTADO | `scim/index.ts` cobre ServiceProviderConfig, Users (GET/POST/PUT/PATCH/DELETE) com `verify_scim_token` e, desde a **PR #617 (2026-12-13)**, também **Groups**: `GET/POST/PUT/PATCH /v2/Groups` publicam um grupo por papel (`lux-admin`, `lux-sdr`, `lux-viewer` e qualquer papel presente na org, como `manager`) e o PATCH de membros troca `organization_members.role`. O mapeamento aceita o nome que o IdP usa (`LUX Admins`, `Administradores`, `Gerentes`, `Sales Team`, `Somente Leitura`) via `papelDoNomeDeGrupo`; `planejarPapeis` rebaixa para `viewer` em vez de remover, recusa id que não é membro e recusa operação que zeraria os administradores (409). `ScimPanel` mostra a seção “Grupos → papéis” com os ids para copiar. 10 testes novos em `_shared/__tests__/scim-core.test.ts` (32 no arquivo) + 2 em `ScimPanel.test.tsx`; `deno check` e `tsc` limpos | Login por senha depois do provisionamento é o achado **A5 (SSO/SAML)**, não H2. A rota ainda não foi exercitada contra o banco real: a edge function só sobe pelo deploy, que está com a fila de runners parada |
-| H3 | MFA/2FA "TOTP obrigatório por org" | GAPS:178 | PARCIAL | TOTP opt-in (`MFASetup.tsx`, `MFAVerify` em `LoginCard`, elevação para AAL2 em `AuthContext.tsx:9-42`). `rg "require_mfa\|mfa_required\|enforce_mfa"` → 0 | Política "MFA obrigatório" por organização |
+| H3 | MFA/2FA "TOTP obrigatório por org" | GAPS:178 | IMPLEMENTADO | Enforcement em dois níveis: global `feature_flags.require_admin_mfa` + `admin_mfa_policy()` (admin da plataforma, gate em `App.tsx:146-156`) e **por organização** `organizations.mfa_required` + `org_mfa_policy()`/`set_org_mfa_required()` (PR #618): `useOrgMfaPolicy`, `MfaEnrollmentGate origem="org"`, interruptor em Configurações → Segurança. TOTP opt-in em `MFASetup.tsx`, `MFAVerify` no `LoginCard`, elevação AAL2 em `AuthContext.tsx` | — |
 | H4 | IP allowlist por org com CIDR (matriz #46 ✅) | GAPS:179, GAPS:284 | **IMPLEMENTADO** | Tabela, toggle e RPCs (`20261122220000_ip_allowlist.sql`), UI em `IpAllowlistPanel.tsx` montada em `SettingsView.tsx:421` (cadastrar/remover faixa CIDR com rótulo, ligar/desligar a restrição e mostrar o IP atual via `get_my_ip_status`). **O gate está aplicado e provado:** `20261204190000` põe a checagem em `has_org_role`/`is_org_member`, usadas por 198 policies de `public`; medido em produção em transação revertida (`1.1.1.1` fora → `false`, `203.0.113.7` dentro → `true`, sem IP → `false`). Em produção existem `get_my_ip_access`, `get_my_ip_status`, `touch_last_known_ip`, `ip_in_cidr` e `is_ip_allowed`; nenhuma org tem a restrição ligada hoje — ligar é configuração por organização | Nada pendente: só falta uma organização decidir ligar a restrição |
 | H6 | SOC 2 Type II | GAPS:181, GAPS:246 | NÃO VERIFICÁVEL | Processo externo; nada no repo | Auditoria (Vanta/Drata) |
 | H7 | ISO 27001 | GAPS:182 | NÃO VERIFICÁVEL | Idem | SGSI e certificação |
@@ -147,7 +147,7 @@
 | # | Capacidade | Doc | Real | Evidência / o que falta |
 |---|---|---|---|---|
 | 5 | SCIM | ✅ | PARCIAL | Sem `/Groups` (H2) |
-| 6 | MFA/2FA | ✅ | PARCIAL | Sem enforcement por org (H3) |
+| 6 | MFA/2FA | ✅ | IMPLEMENTADO | Enforcement global + por organização (H3, PR #618) |
 | 7 | SOC 2 | 🟡 | NÃO VERIFICÁVEL | Processo externo |
 | 8 | GDPR/LGPD docs | ✅ | IMPLEMENTADO | `docs/LGPD-DPA.md`, `docs/LGPD-ROPA.md`, `docs/LGPD-DPIA.md`, `docs/LGPD.md` e `src/pages/PrivacyPolicy.tsx` (H8, R4.5) |
 | 10 | Activities timeline | ✅ | PARCIAL | Só por deal (B3) |
