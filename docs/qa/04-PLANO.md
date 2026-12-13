@@ -1877,7 +1877,13 @@ Estas três não são etapas de código: são decisões do dono, e cada minuto c
 **Risco e como reverter:** migration inversa.
 **Precisa de aprovação humana antes do merge:** **sim** (migration em produção).
 **Como verificar:** inserir empresa com CNPJ `12.345.678/0001-90` (com pontuação) → recusado; com 14 dígitos → aceito.
-**Checklist:** [ ] só os arquivos listados · [ ] typecheck/lint/testes dos tocados · [ ] verificação executada e evidência anotada · [ ] deploy confirmado (quando se aplica) · [ ] marcada no progresso
+
+> **Executada em 2026-12-13.** Em produção, `companies_cnpj_formato` está aplicada
+> (`CHECK (cnpj IS NULL OR cnpj ~ '^[0-9]{14}$')`) e o levantamento da etapa 117
+> devolveu **0** empresas fora do padrão — a ordem 117 → 116 já não era
+> necessária e a restrição não precisou derrubar nenhum dado.
+
+**Checklist:** [x] só os arquivos listados · [x] typecheck/lint/testes dos tocados · [x] verificação executada e evidência anotada · [x] deploy confirmado (quando se aplica) · [ ] marcada no progresso
 
 ### Etapa 117 — Normalizar os CNPJ já gravados fora do padrão
 

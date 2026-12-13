@@ -65,6 +65,8 @@ Consequência: nenhuma tela está quebrada por função que não existe.
 
 ## 4. Pendências reais confirmadas (não são ruído documental)
 
+> Status atualizado em 2026-12-13 — ver seção 6 ao final do documento.
+
 | Item | O que falta | Onde |
 |---|---|---|
 | G33-1 residual | `v_today timestamptz := (now() AT TIME ZONE 'America/Sao_Paulo')::date` — o cast assume fuso da sessão (UTC) e volta 3 h. Correto: `v_today date` | `20261130000000_dashboard_stats_lixeira_fuso.sql:26` |
@@ -86,3 +88,47 @@ grep -rhoP '\.rpc\(\s*"\K[a-z0-9_]+' src | sort -u   # comparar com pg_proc em p
 ```
 
 Banco: Management API (`POST /v1/projects/pttzwlbidamibjssqiqb/database/query`), uma instrução por chamada.
+
+## 6. Reconferência 2026-12-13 — status de cada pendência da seção 4
+
+Reconferido contra produção (`pttzwlbidamibjssqiqb`, 420/420 migrations aplicadas) e contra `main`. Cinco dos sete itens estão fechados; os dois restantes não são correção de código.
+
+| Item | Status | Evidência |
+|---|---|---|
+| G33-1 residual `v_today timestamptz` | **FECHADO** | `20261212160000_dashboard_stats_fuso_moeda_qualificado.sql:25-26` — `v_today date` + `v_day_start timestamptz`; nenhuma função em produção contém `v_today timestamptz` |
+| G20-2 status sem CHECK | **FECHADO — criar CHECK seria regressão** | `campaigns.status` é o enum `campaign_status` (inclui `archived`), `scrape_jobs.status` é `scrape_job_status`, `workflows.status` é `workflow_status`. Um CHECK com a lista de valores do front **removeria `archived`**. A validação de transição já existe em `campaigns_status_transicao_valida()` (`trg_campaigns_status_transicao`) |
+| AB2 / D3-4 guard inerte | **FECHADO** | O guard em produção lê `session_user`, `request.jwt.claims ->> 'role'` e admin de organização antes de liberar; **4** funções o chamam (`evaluate_partition_policies`, `pg_catalog_rls_tables`, `pg_columns_for_insert`, `pg_net_health`) |
+| E1–E4 doc contra código | **FECHADO** | `docs/edge-functions.md:7-23` traz a cobertura medida e declara explicitamente que é parcial. Números reconferidos em 2026-12-13 nos 72 `index.ts`: 47 com `auth.getUser()`, 31 com segredo de cron, 51 com `corsPara(req)`, 2 ainda com `*`, 20 com Zod, 10 com `request_id` |
+| SC9 job de RLS no diário | **CORRIGIDO — PR #604** | `if:` passa a aceitar `schedule` além de `workflow_dispatch`; `actionlint` exit 0; `act` não instalado → dry-run **não executado** |
+| D2-3 web scrape desligado | **INTENCIONAL — não é lacuna** | As 3 flags (`web_scrape_enabled`, `web_scrape_extract_enabled`, `chaos_web_enabled`) são seedadas `false` em `20260721223228_*.sql:313-316`. São kill-switches lidos em runtime: `web-scrape-worker/index.ts:380-382` responde `{processed:0, disabled:true}`, `web-scrape-extract/index.ts:51-53` responde 403 `extract_disabled`. A feature está inteira (6 edges `web-scrape-*` + `scrape-queue-worker` + `web_scrape_queue`/`web_scrape_results`); ligar é decisão de negócio (custo de scraping) |
+| AU12 SSO/SAML e billing por seat | **ABERTO — decisão de negócio** | `docs/auditoria-planejado/02-gaps-enterprise.md` |
+
+### 6.1 Objetos de banco sem menção no front — classificação final
+
+Sete tabelas e seis views não aparecem em `src/` (fora de `types.ts`). Nenhuma delas é funcionalidade sem tela:
+
+| Objeto | Consumidor real |
+|---|---|
+| `account_deletion_requests` | Lido indiretamente por `useAccountDeletion.ts` (RPCs `request_account_deletion`, `cancel_account_deletion`, `my_account_deletion_request`, `my_deletion_dsar_status`) |
+| `apollo_rate_state` | `apollo_rate_consume`, `apollo_rate_disable` |
+| `apollo_search_cache` | `apollo_cache_get`, `apollo_cache_put` |
+| `cron_http_archive` | `archive_cron_http_results` (pg_cron) |
+| `cron_job_esperado` | `verificar_crons_parados` (pg_cron) |
+| `org_function_rate_limits` | `check_org_function_rate_limit` (edges) |
+| `scrape_worker_state` | `worker_should_run`, `worker_report_batch` |
+| `sales_goal_progress` (view) | `sales_goals_detailed` (view) → `useSalesGoals.ts:59` |
+| `oracle_v2_health`, `v_extensions_audit`, `v_sec_definer_anon_grants`, `v_lusha_cache_stats`, `v_lux_enrichment_health` | Views de diagnóstico/auditoria do banco; sem tela dedicada. Não são lacuna de UI — são consulta de operação |
+
+As ~110 funções sem menção no front são triggers, jobs de pg_cron e RPCs chamadas por outras funções (`pii_*`, `prune_*`, `tg_*`, `trg_*`, `validate_*`), não funcionalidades órfãs.
+
+`web_scrape_results` (0 linhas hoje, feature desligada) não é órfã: `erase_subject_data` e `export_subject_data` a cobrem no fluxo LGPD/DSAR.
+
+### 6.2 Branches arquivadas reconferidas
+
+Todas preservadas como tag `arquivo/...` antes de sair do repositório; nada foi apagado sem cópia.
+
+| Tag de arquivo | Veredito | Evidência |
+|---|---|---|
+| `arquivo/2026-12-04/importado-local-hermes-workspaces__run-h489700-*` e `.../branches-fix-hermes-h489700-next-themes-react19` | **superada** | Histórico não relacionado com `main` (import de 2026-10-29); a segunda tem diff vazio contra a `main`. Os 35 caminhos exclusivos do hermes têm equivalente mais novo na `main` (`MFAEnroll`, `useFeatureFlag`, `audit-logs-prune`, `latency-alerts`, `api-latency-alerts`, `check-function-grants`) ou são componentes shadcn nunca usados |
+| `arquivo/2026-12-04/claude-chore-manutencao-261120-0905-f7e0989d-*` | **superada** | Branch de base antiga (~1000 arquivos de diferença). A parte "faltante" é prettier/reordenação de imports; além disso a branch **remove** `ChevronRight` e `isNavLink` de `AppBreadcrumbs`, que a `main` usa — aplicar regrediria |
+| `arquivo/2026-12-04/branches-claude-recuperado-manutencao-local-261110-14e07e` e `...-bba53f98` | **superada** | `main` tem `scripts/maintenance` mais novo (`run.sh` + `config.example.json` + `lib.mjs`); a branch traz o `run.mjs` antigo |

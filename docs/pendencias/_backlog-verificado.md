@@ -64,7 +64,13 @@ ja estao implementadas e em uso.
 
 1. [RESOLVIDO] smoke CORS no `production-smoke.yml` — presente e cobrindo 17 functions
    (`production-smoke.yml:53-64`, checa `Access-Control-Allow-Origin` com origem Vercel).
-2. [DDL] ampliar soft-delete padrao p/ tabelas de negocio (regra 8; APROVADO do dono)
+2. [RESOLVIDO 2026-12-13] ampliar soft-delete padrao p/ tabelas de negocio — reconferido
+   em producao: **13** tabelas de `public` tem `deleted_at`, incluindo todas as citadas
+   neste item (`suppressions` = `email_suppressions` ✅, `email_accounts` ✅, `api_keys` ✅,
+   `webhooks` ✅) mais `campaigns`, `companies`, `deals`, `email_templates`, `incidents`,
+   `organization_members`, `scheduled_reports`, `stakeholders`, `workflows`. O
+   comportamento de exclusao ficou restrito a administrador em
+   `20261212140000_soft_delete_apenas_admin.sql`.
 3. [DONO] desligar Lovable legacy no painel (acao manual) - URL serve bundle defasado
 
 ## 6. Reconciliacao de migrations (2026-11-22)
