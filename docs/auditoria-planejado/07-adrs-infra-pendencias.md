@@ -153,7 +153,7 @@ Obs.: "PARCIAL (doc defasado)" = o doc afirma algo que o código já mudou/corri
 | 47 | Split dos modais (`detailsModal`, AlertDialog de exclusão, Dialog de preferências) | 025:47-49; 026:52-54 | AUSENTE | Ainda no pai: `LushaIntelligenceView.tsx:70` (`detailsModal`), `:2100` (AlertDialog) | Extrair componentes |
 | 48 | Interação de UI (cliques Buscar/Revelar) na R34 | 027:33-34,46-47 | AUSENTE | `grep -c "\.click(" e2e/lusha-flows.spec.ts e2e/lusha-smoke.spec.ts` → 0/0; a R34 fez só testes de primitivas | Specs com clique |
 | 49 | `lusha-flows.spec.ts` (11 casos) roda em CI ("zero créditos em CI") | 027:36-42 | PARCIAL | 11 `test(` presentes, mocks em `e2e/helpers/lushaMocks.ts:34-268`; sem runner | Job Playwright |
-| 50 | Testes de contrato da edge `lusha-reveal` | 027:53 | AUSENTE | `ls supabase/functions/lusha-reveal` → só `index.ts`; sem teste | (declarado fora de escopo) |
+| 50 | Testes de contrato da edge `lusha-reveal` | 027:53 | IMPLEMENTADO (2026-12-12) | `supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts` | — |
 | 51 | Preflights R31–R34 | 025–028 | AUSENTE | Nenhum script/relatório (só R35: `scripts/mc-r35-preflight.ts`) | — |
 
 ### Runbook `disaster-recovery.md`
@@ -194,7 +194,7 @@ Obs.: "PARCIAL (doc defasado)" = o doc afirma algo que o código já mudou/corri
 | 68 | Item 3: rotação `ADMIN_LIST_TOKEN` (`VITE_ADMIN_LIST_TOKEN` no Vercel) | estado:12-16 | PARCIAL | Superado: `admin-list-companies/index.ts:29-31,39` agora JWT + papel admin; nada em `src/` lê `VITE_ADMIN_LIST_TOKEN`. Mas a env `VITE_ADMIN_LIST_TOKEN` (pública por ser `VITE_*`) e o secret `ADMIN_LIST_TOKEN` podem continuar nos painéis | Dono remover as duas envs nos painéis (NÃO VERIFICÁVEL daqui) |
 | 69 | Desligar Lovable legacy (ação do dono) | base:33; backlog:54 | NÃO VERIFICÁVEL | Sem rede (curl → 000); AGENTS.md diz que ainda responde 200 | Dono |
 | 70 | Gaps "não executar": SSO/SAML, BYOK, SOC2, mobile | backlog:10-14 | AUSENTE | SAML: nada em migrations/functions/src. Obs.: **SCIM já existe** (`supabase/functions/scim/index.ts`, `ScimPanel.tsx`) — doc defasado nesse ponto | Decisão de negócio |
-| 71 | Tabela `suppressions` | backlog:37-38 | AUSENTE | Só existe `email_suppressions` (`20260711175945`) | Provavelmente nome errado no doc |
+| 71 | Tabela `suppressions` | backlog:37-38 | IMPLEMENTADO (nome diferente) (2026-12-12) | Produção (`information_schema.tables`) só tem `email_suppressions` — o doc usava nome errado. UI: `EmailSuppressionsView.tsx` + `useEmailSuppressions.ts` | Nome do doc estava errado, não a implementação. |
 | 72 | `role_permissions`: `PermissionGate` em 13 componentes | backlog:34 | PARCIAL | 12 arquivos usam `PermissionGate`/`usePermissions(` (5 com `PermissionGate`) | Ajuste de número |
 | 73 | Dependency Review (Advanced Security desligada) | backlog:45-46 | PARCIAL (aceito) | `dependency-review.yml:36` `continue-on-error: true` → o check nunca barra CVE | Decisão de custo (AS) |
 | 74 | Smoke CORS "cobrindo 17 functions" | backlog:51-52 | PARCIAL (número) | `production-smoke.yml:60` lista 15; runs `success` 24–28/11 | Ajustar doc |
@@ -215,7 +215,7 @@ Obs.: "PARCIAL (doc defasado)" = o doc afirma algo que o código já mudou/corri
 |---|---|---|---|---|---|
 | 82 | Guards de banco verdes com variável vazia | 05:66-76 | PARCIAL (persiste) | Mesmo padrão nos 5 scripts; e o secret não existe (fatos transversais) | Falhar sem DB_URL em push; criar secret |
 | 83 | `check-anon-grants-view.sh` "em push sem DB_URL: FALHA" (comentário do próprio script) | script:9 | PARCIAL | Comentário diz FALHA, código faz `exit 0` (`:17-20`) e também `exit 0` se a view não existir (`:29-31`) | Alinhar código ao contrato |
-| 84 | Suíte E2E sem runner (20 specs) | 05:117-119 | AUSENTE (persiste) | Nenhum workflow chama `playwright`/`test:e2e` | Job Playwright (secrets E2E_TEST_* já existem no repo) |
+| 84 | Suíte E2E sem runner (20 specs) | 05:117-119 | IMPLEMENTADO (2026-12-12) | `.github/workflows/ci.yml` roda Playwright: `npx playwright install --with-deps chromium` (:124) + `npx playwright test` (:136); job `E2E (Playwright)` é check obrigatório no ruleset 27261319 | — |
 | 85 | Gate de cobertura em CI | 05:138 | **FECHADO** | `quality-gate` roda `npm run test:coverage` com catraca em `vitest.config.ts` | — |
 | 86 | `build` engole falha do PDF (`\|\| echo`) | 05:137 | PARCIAL (persiste) | `package.json` build: `vite build && (npm run generate-audit-pdf \|\| echo …)` | Decidir se o PDF importa |
 | 87 | Husky + commitlint duplicado, sem `commit-msg` | 05:136 | PARCIAL (persiste) | `commitlint.config.cjs` e `.js`; `.husky/` só `pre-commit` (lint-staged) | Remover duplicata / hook commit-msg |
