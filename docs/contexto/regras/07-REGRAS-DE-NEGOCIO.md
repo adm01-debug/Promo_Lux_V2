@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8393e73d74` · branch `main` · 2026-12-13 09:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ea0b01fe1` · branch `main` · 2026-12-13 09:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1013,6 +1013,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_default_deal_stages` | Organização não encontrada para o usuário % | `supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql` |
 | `guard_soft_delete_apenas_admin` | somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %) | `supabase/migrations/20261212140000_soft_delete_apenas_admin.sql` |
 | `get_dashboard_stats` | Acesso negado a organizacao | `supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql` |
+| `refresh_org_scores` | Proibido: refresh_org_scores exige vinculo com a organizacao ou service_role | `supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql` |
 
 ## E. Estados, máquinas de estado e transições
 

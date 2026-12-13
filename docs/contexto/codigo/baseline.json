@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8393e73d74f0908af927700886a525d9c81f6a57",
+  "commit": "3ea0b01fe1395cb3009075367db5b9d3bb75664c",
   "branch": "main",
-  "data_commit": "2026-12-13T06:28:02-03:00",
+  "data_commit": "2026-12-13T06:49:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3ea0b01",
+    "data": "2026-12-13",
+    "assunto": "fix(db): refresh_org_scores com escopo por organizacao (#602)"
+   },
    {
     "sha": "8393e73",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "4a175bf",
     "data": "2026-12-12",
     "assunto": "fix(metas): receita das metas e do ranking quebrada por moeda (#569)"
-   },
-   {
-    "sha": "ffce151",
-    "data": "2026-12-12",
-    "assunto": "fix(campanhas): avisa data de inicio futura ao ativar e no drawer de destinatarios (#581)"
    }
   ],
-  "arquivos_mudados_7d": 536,
+  "arquivos_mudados_7d": 537,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/functions/public-api",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "pasta": ".github/workflows/ci.yml",
@@ -262,10 +262,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/public-api/index.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 10
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/public-api/index.ts",
     "mudancas": 10
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1654,
+  "arquivos_total": 1655,
   "arquivos_codigo": 1002,
   "linhas_codigo": 166304,
   "rotas": 14,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 419,
+  "migrations": 420,
   "cron_jobs": 55,
   "testes": 302,
   "workflows": 12,
