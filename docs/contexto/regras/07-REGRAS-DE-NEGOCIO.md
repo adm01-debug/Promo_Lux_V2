@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6c50f3848` · branch `main` · 2026-12-13 00:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `64efbc19b5` · branch `main` · 2026-12-13 01:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1748,6 +1748,14 @@ _nenhum item encontrado_
   ```
   
   ```
+- **validarEntrada(input: CompanyReviewInput)** — `src/hooks/useCompanyReviews.ts`
+  ```
+  const rating = input.rating; if (rating != null && (!Number.isFinite(rating) || rating < 1 || rating > 5)) { throw new Error("A nota precisa estar entre 1 e 5 estrelas."); } return { author_name: input.author_name?.trim() || null, rating: rating == null ? null : Math.round(rating * 10) / 10, comment: input.comment?.trim() || null, };
+  ```
+- **invalidar()** — `src/hooks/useCompanyReviews.ts`
+  ```
+  qc.invalidateQueries({ queryKey: ["company-reviews"] });
+  ```
 - **computeAlerts(snapshots: DbHealthSnapshot[])** — `src/hooks/useDbHealth.ts`
   ```
   if (snapshots.length === 0) return []; const latest = snapshots[0]; const history = snapshots.slice(1); // baseline exclui o ponto atual const alerts: HealthAlert[] = []; // --- Saturação de conexões --- const connBaseline = history.map((s) => s.connection_pct); const connMean = mean(connBaseline); const connSd = stddev(connBaseline); const connThreshold = Math.max(connMean + 2 * connSd, 80); alerts.push({ key: "connections", label: "Conexões", value: `${latest.connection_pct}% (${latest.active_ …
@@ -2718,6 +2726,8 @@ _nenhum item encontrado_
 | Organização não selecionada | `src/hooks/useAuditLogExport.ts` |
 | Organização não selecionada | `src/hooks/useAuditTrail.ts` |
 | Falha ao reiniciar disjuntor: ${err.message} | `src/hooks/useCircuitBreakers.ts` |
+| A nota precisa estar entre 1 e 5 estrelas. | `src/hooks/useCompanyReviews.ts` |
+| Empresa não selecionada. | `src/hooks/useCompanyReviews.ts` |
 | Não foi possível salvar o layout no servidor | `src/hooks/useDashboardLayout.ts` |
 | Erro ao atualizar estágio | `src/hooks/useDeals.ts` |
 | Erro ao criar estágio | `src/hooks/useDeals.ts` |
@@ -2790,9 +2800,7 @@ _nenhum item encontrado_
 | Erro ao gerar link | `src/hooks/useSatisfaction.ts` |
 | Erro ao remover | `src/hooks/useSatisfaction.ts` |
 | Erro ao alterar status | `src/hooks/useScheduledReports.ts` |
-| Erro ao atualizar | `src/hooks/useScheduledReports.ts` |
-| Erro ao criar relatório | `src/hooks/useScheduledReports.ts` |
-| … +132 linhas — lista completa em `context.json` | |
+| … +134 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2824,7 +2832,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2491 testes em 280 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2496 testes em 281 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3012,6 +3020,7 @@ _nenhum item encontrado_
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
 | `src/components/lux/__tests__/AIAgentView.stream.test.ts` | 5 | lerRespostaEmStream · usa o evento done como texto final · monta o texto pelos deltas quando nao ha done · aceita resposta JSON do formato antigo … |
 | `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
+| `src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx` | 5 | CompanyReviewsList — escrita de avaliações (ST2) · registra uma avaliação nova com autor, nota e comentário · edita a avaliação existente levando o id junto · só remove depois da confirmação … |
 | `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
 | `src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx` | 5 | ConnectionStatus - tempo real (F29) · avisa quando o realtime caiu mesmo com internet · fica silencioso sem organiza\u00e7\u00e3o ativa (n\u00e3o h\u00e1 canal para cair) · fica silencioso na demonstra\u00e7\u00e3o … |
 | `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |

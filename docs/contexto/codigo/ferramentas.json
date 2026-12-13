@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (962)",
+   "TypeScript (963)",
    "SQL (420)",
-   "Markdown (111)",
+   "Markdown (112)",
    "JSON (40)",
    "JavaScript (28)",
    "Shell (24)",
@@ -673,7 +673,7 @@
   {
    "arquivo": "docs/edge-functions.md",
    "titulo": "Edge Functions — Documentação",
-   "linhas": 235
+   "linhas": 248
   },
   {
    "arquivo": "docs/erd.md",
@@ -717,7 +717,7 @@
   },
   {
    "pasta": "docs/auditoria-planejado",
-   "arquivos_md": 10
+   "arquivos_md": 11
   },
   {
    "pasta": "docs/agentes",

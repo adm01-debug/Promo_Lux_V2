@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b6c50f3848f27206e63367b3749d662061f877d9",
+  "commit": "64efbc19b51f16644beb3021a3dac66ac31edc54",
   "branch": "main",
-  "data_commit": "2026-12-12T20:35:16-03:00",
+  "data_commit": "2026-12-12T21:45:28-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "64efbc1",
+    "data": "2026-12-12",
+    "assunto": "feat(empresas): registrar, editar e excluir avaliacoes da empresa (#550)"
+   },
+   {
+    "sha": "7dd999b",
+    "data": "2026-12-12",
+    "assunto": "docs(edge): corrige cobertura real dos padroes comuns das edge functions (#579)"
+   },
+   {
+    "sha": "3df568c",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): situacao real dos achados de 2026-12-12 e aviso no retrato defasado (#578)"
+   },
    {
     "sha": "b6c50f3",
     "data": "2026-12-12",
@@ -116,28 +131,13 @@
     "sha": "6ab9d2f",
     "data": "2026-12-12",
     "assunto": "fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)"
-   },
-   {
-    "sha": "4cd9fd0",
-    "data": "2026-12-12",
-    "assunto": "fix: relatorios agendados recuperam o periodo perdido e respeitam o teto de destinatarios (#561)"
-   },
-   {
-    "sha": "7d0293e",
-    "data": "2026-12-12",
-    "assunto": "fix(espelho): sync do Singu pede spa_data em vez da coluna raw_data inexistente (#572)"
-   },
-   {
-    "sha": "cd594bd",
-    "data": "2026-12-12",
-    "assunto": "fix(cache): lista de campanhas e saude da DLQ por organizacao; barra mobile nao finge zero (#573)"
    }
   ],
-  "arquivos_mudados_7d": 497,
+  "arquivos_mudados_7d": 504,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 738
+    "mudancas": 740
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -246,10 +246,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Monitoring.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "supabase/functions/public-api/index.ts",
     "mudancas": 12
    },
@@ -270,7 +266,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/db-migrations.yml",
+    "arquivo": "src/pages/Monitoring.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 10
    },
    {
@@ -282,7 +282,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/edge-functions-deploy.yml",
+    "arquivo": ".github/workflows/db-migrations.yml",
     "mudancas": 9
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1631,
-  "arquivos_codigo": 996,
-  "linhas_codigo": 164632,
+  "arquivos_total": 1633,
+  "arquivos_codigo": 997,
+  "linhas_codigo": 164997,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,10 +324,10 @@
   "tabelas": 136,
   "migrations": 407,
   "cron_jobs": 55,
-  "testes": 298,
+  "testes": 299,
   "workflows": 12,
   "scripts": 76,
-  "docs_md": 111
+  "docs_md": 112
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 382,
-   "linhas": 62213
+   "arquivos": 383,
+   "linhas": 62495
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16735
+   "linhas": 16818
   },
   "src/integrations": {
    "arquivos": 19,

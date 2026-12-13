@@ -51,6 +51,7 @@
     "useCompanies",
     "useCompanyDetails",
     "useCompanyLifecycle",
+    "useCompanyReviewMutations",
     "useCompanyReviews",
     "useConfirm",
     "useContext",
@@ -209,6 +210,7 @@
     "useCohort",
     "useCompanyDetails",
     "useCompanyLifecycle",
+    "useCompanyReviewMutations",
     "useCompanyReviews",
     "useConfirm",
     "useCreateGoal",
@@ -1733,6 +1735,7 @@
     "useCnpjEnrich",
     "useCompanyDetails",
     "useCompanyLifecycle",
+    "useCompanyReviewMutations",
     "useCompanyReviews",
     "useConfirm",
     "useContext",
@@ -1774,6 +1777,7 @@
     "useCnpjEnrich",
     "useCompanyDetails",
     "useCompanyLifecycle",
+    "useCompanyReviewMutations",
     "useCompanyReviews",
     "useConfirm",
     "useCreateInvite",
@@ -1849,7 +1853,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 82
   },
   {
    "id": "dashboard",
@@ -1880,6 +1884,7 @@
     "useCompanies",
     "useCompanyDetails",
     "useCompanyLifecycle",
+    "useCompanyReviewMutations",
     "useCompanyReviews",
     "useConfirm",
     "useContext",
@@ -2024,6 +2029,7 @@
     "useCohort",
     "useCompanyDetails",
     "useCompanyLifecycle",
+    "useCompanyReviewMutations",
     "useCompanyReviews",
     "useConfirm",
     "useCreateGoal",

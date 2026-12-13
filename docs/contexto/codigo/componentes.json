@@ -1110,10 +1110,13 @@
     "CompanyReviewsList"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 299,
    "dominio": "components/lux",
    "hooks_locais": [
-    "useCompanyReviews"
+    "useCompanyReviewMutations",
+    "useCompanyReviews",
+    "useConfirm",
+    "usePermissions"
    ],
    "tabelas": [],
    "edges": [],
@@ -4192,7 +4195,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -4251,7 +4254,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 70,
+   "usado_por": 71,
    "orfao": false
   },
   {
@@ -4479,7 +4482,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "orfao": false
   },
   {

@@ -308,7 +308,13 @@
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/hooks/useCompanyReviews.ts"
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/confirm-context.ts",
+   "src/hooks/useCompanyReviews.ts",
+   "src/hooks/usePermissions.ts",
+   "src/lib/utils.ts"
   ],
   "src/components/lux/CompanyTable.tsx": [
    "src/components/lux/EmptyState.tsx",
@@ -2358,7 +2364,8 @@
    "src/integrations/supabase/withOrg.ts"
   ],
   "src/hooks/useCompanyReviews.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts"
   ],
   "src/hooks/useConfirm.tsx": [
    "src/components/ui/alert-dialog.tsx",

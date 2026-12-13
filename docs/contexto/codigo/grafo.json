@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 699,
- "arestas": 2424,
+ "arestas": 2431,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,15 +18,15 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 96
+   "importado_por": 97
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 91
+   "importado_por": 92
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 70
+   "importado_por": 71
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 38
+   "importado_por": 39
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -102,7 +102,7 @@
   },
   {
    "arquivo": "src/hooks/usePermissions.ts",
-   "importado_por": 22
+   "importado_por": 23
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
@@ -146,7 +146,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 13
+   "importado_por": 14
   },
   {
    "arquivo": "src/lib/demoData.ts",

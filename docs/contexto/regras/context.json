@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b6c50f3848f27206e63367b3749d662061f877d9",
+  "sha": "64efbc19b51f16644beb3021a3dac66ac31edc54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 00:12 UTC",
-  "files_total": 1654,
-  "code_files": 1420,
-  "code_lines": 200635
+  "generated_at": "2026-12-13 01:12 UTC",
+  "files_total": 1656,
+  "code_files": 1421,
+  "code_lines": 201000
  },
  "version": "1.3.2",
- "facts_hash": "1d7632486947ac10",
+ "facts_hash": "90fb13c91761b455",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -265,7 +265,7 @@
   "languages": {
    ".ts": 598,
    ".sql": 420,
-   ".tsx": 364,
+   ".tsx": 365,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -40872,7 +40872,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 382,
+  "components_count": 383,
   "hooks": [
    {
     "name": "useContacts",
@@ -41036,6 +41036,10 @@
    },
    {
     "name": "useCompanyReviews",
+    "file": "src/hooks/useCompanyReviews.ts"
+   },
+   {
+    "name": "useCompanyReviewMutations",
     "file": "src/hooks/useCompanyReviews.ts"
    },
    {
@@ -42017,8 +42021,8 @@
   },
   {
    "module": "src/components",
-   "files": 382,
-   "lines": 62213,
+   "files": 383,
+   "lines": 62495,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42275,7 +42279,7 @@
   {
    "module": "src/hooks",
    "files": 139,
-   "lines": 16735,
+   "lines": 16818,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -42385,7 +42389,7 @@
     "useCnpjEnrichFailures.ts: CnpjEnrichFailure, useCnpjEnrichFailures",
     "useCompanyDetails.ts: CompanyStakeholder, CompanySignal, CompanyDetails, useCompanyDetails",
     "useCompanyLifecycle.ts: LifecycleTransition, CompanyLifecycle, useCompanyLifecycle",
-    "useCompanyReviews.ts: CompanyReview, useCompanyReviews",
+    "useCompanyReviews.ts: CompanyReview, useCompanyReviews, CompanyReviewInput, useCompanyReviewMutations",
     "useConfirm.tsx: ConfirmProvider",
     "useDashboardData.ts: DashboardStats, useDashboardStats, RecentCompany, useRecentCompanies, ActivityItem, useRecentActivity",
     "useDashboardLayout.ts: DashboardWidget, useDashboardLayout",
@@ -43538,6 +43542,15 @@
    },
    "company_reviews": {
     "select": [
+     "src/hooks/useCompanyReviews.ts"
+    ],
+    "insert": [
+     "src/hooks/useCompanyReviews.ts"
+    ],
+    "update": [
+     "src/hooks/useCompanyReviews.ts"
+    ],
+    "delete": [
      "src/hooks/useCompanyReviews.ts"
     ],
     "upsert": [
@@ -45057,7 +45070,8 @@
     "to_stage"
    ],
    "company_reviews": [
-    "company_id"
+    "company_id",
+    "id"
    ],
    "company_score_history": [
     "company_id",
@@ -49200,6 +49214,14 @@
    {
     "file": "src/hooks/useCircuitBreakers.ts",
     "msg": "Falha ao reiniciar disjuntor: ${err.message}"
+   },
+   {
+    "file": "src/hooks/useCompanyReviews.ts",
+    "msg": "A nota precisa estar entre 1 e 5 estrelas."
+   },
+   {
+    "file": "src/hooks/useCompanyReviews.ts",
+    "msg": "Empresa não selecionada."
    },
    {
     "file": "src/hooks/useDashboardLayout.ts",
@@ -65176,6 +65198,18 @@
     "body": ""
    },
    {
+    "file": "src/hooks/useCompanyReviews.ts",
+    "name": "validarEntrada",
+    "params": "input: CompanyReviewInput",
+    "body": "const rating = input.rating; if (rating != null && (!Number.isFinite(rating) || rating < 1 || rating > 5)) { throw new Error(\"A nota precisa estar entre 1 e 5 estrelas.\"); } return { author_name: input.author_name?.trim() || null, rating: rating == null ? null : Math.round(rating * 10) / 10, comment: input.comment?.trim() || null, };"
+   },
+   {
+    "file": "src/hooks/useCompanyReviews.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "qc.invalidateQueries({ queryKey: [\"company-reviews\"] });"
+   },
+   {
     "file": "src/hooks/useDbHealth.ts",
     "name": "computeAlerts",
     "params": "snapshots: DbHealthSnapshot[]",
@@ -67262,6 +67296,26 @@
    {
     "file": "src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx",
     "name": "anuncia as setas e as paginas"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx",
+    "name": "CompanyReviewsList — escrita de avaliações (ST2)"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx",
+    "name": "registra uma avaliação nova com autor, nota e comentário"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx",
+    "name": "edita a avaliação existente levando o id junto"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx",
+    "name": "só remove depois da confirmação"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx",
+    "name": "esconde criação, edição e exclusão para quem não tem permissão"
    },
    {
     "file": "src/components/lux/__tests__/CompanyTable.integration.test.tsx",
@@ -106589,7 +106643,7 @@
   },
   "src/components/lux/CompanyReviewsList.tsx": {
    "path": "src/components/lux/CompanyReviewsList.tsx",
-   "lines": 127,
+   "lines": 299,
    "exports": [
     "const CompanyReviewsList"
    ]
@@ -108368,6 +108422,18 @@
    "tests": [
     "CompanyPagination - rotulos acessiveis (etapa 256)",
     "anuncia as setas e as paginas"
+   ]
+  },
+  "src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx": {
+   "path": "src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx",
+   "lines": 110,
+   "is_test": true,
+   "tests": [
+    "CompanyReviewsList — escrita de avaliações (ST2)",
+    "registra uma avaliação nova com autor, nota e comentário",
+    "edita a avaliação existente levando o id junto",
+    "só remove depois da confirmação",
+    "esconde criação, edição e exclusão para quem não tem permissão"
    ]
   },
   "src/components/lux/__tests__/CompanyTable.integration.test.tsx": {
@@ -114921,24 +114987,56 @@
   },
   "src/hooks/useCompanyReviews.ts": {
    "path": "src/hooks/useCompanyReviews.ts",
-   "lines": 34,
+   "lines": 117,
    "exports": [
     "interface CompanyReview",
-    "const useCompanyReviews"
+    "const useCompanyReviews",
+    "interface CompanyReviewInput",
+    "function useCompanyReviewMutations"
    ],
    "tables": [
     {
      "table": "company_reviews",
      "op": "select"
+    },
+    {
+     "table": "company_reviews",
+     "op": "insert,select"
+    },
+    {
+     "table": "company_reviews",
+     "op": "update"
+    },
+    {
+     "table": "company_reviews",
+     "op": "delete"
     }
    ],
    "table_cols": {
     "company_reviews": [
-     "company_id"
+     "company_id",
+     "id"
     ]
    },
+   "errors": [
+    "A nota precisa estar entre 1 e 5 estrelas.",
+    "Empresa não selecionada."
+   ],
    "hooks": [
-    "useCompanyReviews"
+    "useCompanyReviews",
+    "useCompanyReviewMutations"
+   ],
+   "calc_fns": [
+    {
+     "name": "validarEntrada",
+     "params": "input: CompanyReviewInput",
+     "body": "const rating = input.rating; if (rating != null && (!Number.isFinite(rating) || rating < 1 || rating > 5)) { throw new Error(\"A nota precisa estar entre 1 e 5 estrelas.\"); } return { author_name: input.author_name?.trim() || null, rating: rating == null ? null : Math.round(rating * 10) / 10, comment: input.comment?.trim() || null, };"
+    },
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "qc.invalidateQueries({ queryKey: [\"company-reviews\"] });"
+    }
    ]
   },
   "src/hooks/useConfirm.tsx": {
@@ -136363,10 +136461,42 @@
   }
  },
  "git": {
-  "sha": "b6c50f3848f27206e63367b3749d662061f877d9",
+  "sha": "64efbc19b51f16644beb3021a3dac66ac31edc54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "64efbc1",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(empresas): registrar, editar e excluir avaliacoes da empresa (#550)",
+    "files": [
+     "docs/auditoria-planejado/00-RESUMO.md",
+     "docs/auditoria-planejado/06-backend-banco.md",
+     "src/components/lux/CompanyReviewsList.tsx",
+     "src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx",
+     "src/hooks/useCompanyReviews.ts"
+    ]
+   },
+   {
+    "sha": "7dd999b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(edge): corrige cobertura real dos padroes comuns das edge functions (#579)",
+    "files": [
+     "docs/edge-functions.md"
+    ]
+   },
+   {
+    "sha": "3df568c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(qa): situacao real dos achados de 2026-12-12 e aviso no retrato defasado (#578)",
+    "files": [
+     "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md",
+     "docs/auditoria-planejado/10-situacao-real-dos-achados-2026-12-12.md"
+    ]
+   },
    {
     "sha": "b6c50f3",
     "date": "2026-12-12",
@@ -136754,37 +136884,6 @@
      "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
      "src/hooks/useCampaignMessages.ts"
     ]
-   },
-   {
-    "sha": "21bf3be",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(test): roda o teste de tipos DecisionMakersGrid.test-d.ts na suite (#542)",
-    "files": [
-     "vitest.config.ts"
-    ]
-   },
-   {
-    "sha": "90c93cb",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(rls): registry do harness passa a cobrir as 6 tabelas que so existiam no frontend (#537)",
-    "files": [
-     "supabase/functions/_shared/rlsTableRegistry.ts",
-     "supabase/functions/rls-tests/index.ts"
-    ]
-   },
-   {
-    "sha": "1757692",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): medicao real de producao substitui 'NAO VERIFICADO' (#529)",
-    "files": [
-     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "docs/auditoria-planejado/05-integracoes-lgpd.md",
-     "docs/auditoria-planejado/06-backend-banco.md"
-    ]
    }
   ],
   "hot_files": [
@@ -136853,19 +136952,19 @@
     2
    ],
    [
-    "vitest.config.ts",
-    2
-   ],
-   [
-    "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
+    "docs/auditoria-planejado/00-RESUMO.md",
     1
    ],
    [
-    "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
+    "src/components/lux/CompanyReviewsList.tsx",
     1
    ],
    [
-    "src/components/lux/analytics/LeaderboardTab.tsx",
+    "src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCompanyReviews.ts",
     1
    ]
   ]

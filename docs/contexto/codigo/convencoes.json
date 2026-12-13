@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (238)",
+   "co-localizado (__tests__) (239)",
    "co-localizado (*.test) (26)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(empresas): registrar, editar e excluir avaliacoes da empresa (#550)",
+   "docs(edge): corrige cobertura real dos padroes comuns das edge functions (#579)",
+   "docs(qa): situacao real dos achados de 2026-12-12 e aviso no retrato defasado (#578)",
    "fix(db): vinculo da organizacao no coletor de erros do navegador (#577)",
-   "fix(dashboard): jobs de hoje desde meia-noite de Brasilia, receita por moeda e qualificado >= 60 (#576)",
-   "fix(metas): receita das metas e do ranking quebrada por moeda (#569)",
-   "fix(campanhas): avisa data de inicio futura ao ativar e no drawer de destinatarios (#581)",
-   "fix(a11y): nome acessivel nos botoes de icone restantes (F2) (#587)"
+   "fix(dashboard): jobs de hoje desde meia-noite de Brasilia, receita por moeda e qualificado >= 60 (#576)"
   ]
  },
  "pr_template": null,
