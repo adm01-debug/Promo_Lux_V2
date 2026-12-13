@@ -4,11 +4,12 @@ import { dataDeInicioParaIso, dataDeInicioParaCampo, situacaoDeInicio } from "@/
 import { useDemo } from "@/contexts/demo-context";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { DEMO_CAMPAIGNS } from "@/lib/demoData";
-import { Mail, Plus, Play, Pause, BarChart3, Users, Clock, Trash2, Loader2, CheckCircle2, Pencil, Activity, FileText, Wand2 } from "lucide-react";
+import { Mail, Plus, Play, Pause, BarChart3, Users, Clock, Trash2, Loader2, CheckCircle2, Pencil, Activity, FileText, Wand2, Inbox } from "lucide-react";
 import { CampaignTrackingDrawer } from "@/components/lux/campaigns/CampaignTrackingDrawer";
 import { CampaignRecipientsDrawer } from "@/components/lux/campaigns/CampaignRecipientsDrawer";
 import { EmailTemplatesTab } from "@/components/lux/campaigns/EmailTemplatesTab";
 import { BulkEmailWriter } from "@/components/lux/campaigns/BulkEmailWriter";
+import { CampaignMessagesDrawer } from "@/components/lux/campaigns/CampaignMessagesDrawer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -21,6 +22,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/auth-context";
+import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useCan } from "@/hooks/usePermissions";
 import type { Tables } from "@/integrations/supabase/types";
 import { motion } from "framer-motion";
@@ -62,6 +64,7 @@ function mensagemDeTransicao(mensagem: string): string {
 
 export const CampaignsView = () => {
   const { isDemoMode } = useDemo();
+  const { activeOrgId } = useActiveOrganization();
   const { user } = useAuth();
   const canCreate = useCan("campaigns", "create");
   const canEdit = useCan("campaigns", "edit");
@@ -74,6 +77,7 @@ export const CampaignsView = () => {
   const [trackingCampaign, setTrackingCampaign] = useState<Tables<"campaigns"> | null>(null);
   const [writerCampaign, setWriterCampaign] = useState<Tables<"campaigns"> | null>(null);
   const [recipientsCampaign, setRecipientsCampaign] = useState<Tables<"campaigns"> | null>(null);
+  const [messagesCampaign, setMessagesCampaign] = useState<Tables<"campaigns"> | null>(null);
 
   const [formName, setFormName] = useState("");
   const [formStartDate, setFormStartDate] = useState("");
@@ -119,8 +123,10 @@ export const CampaignsView = () => {
     if (!next) { setEditingCampaign(null); resetForm(); }
   };
 
+  // A chave leva a organização: sem ela, trocar de org mostrava a lista da org
+  // anterior até o cache expirar (G1-2).
   const { data: campaigns = [], isLoading, error: campaignsError, refetch } = useQuery({
-    queryKey: ["campaigns", isDemoMode],
+    queryKey: ["campaigns", isDemoMode, activeOrgId],
     queryFn: isDemoMode
       ? () => DEMO_CAMPAIGNS as unknown as Tables<"campaigns">[]
       : async () => {
@@ -161,7 +167,7 @@ export const CampaignsView = () => {
 
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
       toast({ title: "Campanha criada!" });
       setDirty(false);
       setCreateOpen(false);
@@ -190,7 +196,7 @@ export const CampaignsView = () => {
 
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
       toast({ title: "Campanha atualizada!" });
       setDirty(false);
       setEditOpen(false);
@@ -201,7 +207,7 @@ export const CampaignsView = () => {
   });
 
   const toggleMutation = useMutation({
-    mutationFn: async ({ id, status, sequence }: { id: string; status: string; sequence: unknown }) => {
+    mutationFn: async ({ id, status, sequence }: { id: string; status: string; sequence: unknown; start_date: string | null }) => {
       const action = campaignToggleAction(status);
       if (!action) {
         throw new Error("Campanha concluida nao volta a ativa. Para disparar de novo, duplique a campanha.");
@@ -216,9 +222,20 @@ export const CampaignsView = () => {
       if (error) throw new Error(mensagemDeTransicao(error.message));
     },
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
       const action = variables.status === "active" ? "pausada" : "ativada";
-      toast({ title: `Campanha ${action}` });
+      // Campanha com data de inicio futura fica ativa mas so dispara naquele dia
+      // (filtro `start_date` em campaign-dispatch). Sem o aviso, "ativada" parecia
+      // dizer que o envio ja tinha comecado.
+      const agendada = variables.status !== "active" && situacaoDeInicio(variables.start_date) === "agendada";
+      toast({
+        title: `Campanha ${action}`,
+        ...(agendada
+          ? {
+              description: `Agendada para ${new Date(variables.start_date!).toLocaleDateString("pt-BR")} — o disparo começa nessa data.`,
+            }
+          : {}),
+      });
     },
     onError: (err: Error) => toast({ title: "Erro ao alternar status", description: err.message, variant: "destructive" }),
   });
@@ -229,7 +246,7 @@ export const CampaignsView = () => {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
       toast({ title: "Campanha removida" });
     },
     onError: (err: Error) => toast({ title: "Erro ao remover a campanha", description: err.message, variant: "destructive" }),
@@ -244,7 +261,7 @@ export const CampaignsView = () => {
       return data as { results?: Array<{ sent?: number; failed?: number; reason?: string }> };
     },
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode] });
+      queryClient.invalidateQueries({ queryKey: ["campaigns", isDemoMode, activeOrgId] });
       const r = data?.results?.[0];
       if (r?.reason && !r.sent) {
         toast({ title: "Nada enviado", description: r.reason === "no active email account for organization" ? "Conecte uma conta de e-mail nas Integrações." : "Sem destinatários pendentes." });
@@ -428,14 +445,14 @@ export const CampaignsView = () => {
                         {status.icon} {status.label}
                       </Badge>
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <div className="text-xs text-muted-foreground">
                       {campaign.prospects} prospects · Criada em {new Date(campaign.created_at).toLocaleDateString("pt-BR")}
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        {situacaoDeInicio(campaign.start_date) === "sem-data"
-                          ? "Sem data de início"
-                          : `${situacaoDeInicio(campaign.start_date) === "agendada" ? "Agendada para" : "Iniciada em"} ${new Date(campaign.start_date!).toLocaleDateString("pt-BR")}`}
-                      </p>
-                    </p>
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      {situacaoDeInicio(campaign.start_date) === "sem-data"
+                        ? "Sem data de início"
+                        : `${situacaoDeInicio(campaign.start_date) === "agendada" ? "Agendada para" : "Iniciada em"} ${new Date(campaign.start_date!).toLocaleDateString("pt-BR")}`}
+                    </div>
                   </div>
                   <div className="flex gap-2">
                     {canEdit && (
@@ -463,6 +480,14 @@ export const CampaignsView = () => {
                       onClick={() => setTrackingCampaign(campaign)}
                     >
                       <Activity className="h-3 w-3" /> Tracking
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="gap-1 text-xs h-8"
+                      onClick={() => setMessagesCampaign(campaign)}
+                    >
+                      <Inbox className="h-3 w-3" /> Mensagens
                     </Button>                    {canEdit && !isDemoMode && (
                       <Button
                         size="sm"
@@ -477,7 +502,7 @@ export const CampaignsView = () => {
                       size="sm"
                       variant="outline"
                       className="gap-1 text-xs h-8"
-                      onClick={() => toggleMutation.mutate({ id: campaign.id, status: campaign.status, sequence: campaign.sequence })}
+                      onClick={() => toggleMutation.mutate({ id: campaign.id, status: campaign.status, sequence: campaign.sequence, start_date: campaign.start_date })}
                     >
                       {campaign.status === "active" ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                       {campaign.status === "active" ? "Pausar" : "Ativar"}
@@ -550,7 +575,14 @@ export const CampaignsView = () => {
         campaign={recipientsCampaign}
         canEdit={canEdit}
         onClose={() => setRecipientsCampaign(null)}
-      />      <BulkEmailWriter
+      />
+
+      <CampaignMessagesDrawer
+        campaign={messagesCampaign}
+        onClose={() => setMessagesCampaign(null)}
+      />
+
+      <BulkEmailWriter
         campaignId={writerCampaign?.id ?? ""}
         campaignName={writerCampaign?.name ?? ""}
         open={!!writerCampaign}

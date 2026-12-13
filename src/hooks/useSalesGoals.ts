@@ -3,6 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "@/hooks/use-toast";
+import type { CurrencyTotal } from "@/lib/money";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export type GoalPeriod = "month" | "quarter" | "year";
 export type GoalMetric = "won_value" | "won_deals" | "activities" | "new_companies";
@@ -18,6 +20,8 @@ export interface GoalProgress {
   target: number;
   achieved: number;
   pct: number;
+  /** Quebra da receita ganha por moeda (metric `won_value`); vazio nas demais. */
+  achieved_by_currency?: CurrencyTotal[] | null;
 }
 
 export const METRIC_LABEL: Record<GoalMetric, string> = {
@@ -102,8 +106,9 @@ export function useUpdateGoal() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, target }: { id: string; target: number }) => {
-      const { error } = await db.from("sales_goals").update({ target }).eq("id", id);
+      const { data, error } = await db.from("sales_goals").update({ target }).eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem editar metas.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["sales-goals"] });
@@ -117,8 +122,9 @@ export function useDeleteGoal() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("sales_goals").delete().eq("id", id);
+      const { data, error } = await db.from("sales_goals").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem remover metas.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["sales-goals"] });

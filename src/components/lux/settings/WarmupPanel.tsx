@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useSyncedState } from "@/hooks/useSyncedState";
 import { Flame, Loader2, Save, Trash2, Gauge } from "lucide-react";
 import { Button } from "@/components/ui/button";

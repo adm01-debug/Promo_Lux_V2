@@ -5,6 +5,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export type LostReasonCategory =
   | "price" | "competitor" | "timing" | "no_budget"
@@ -74,8 +75,9 @@ export function useLostReasons() {
 
   const updateReason = useMutation({
     mutationFn: async ({ id, ...patch }: Partial<LostReason> & { id: string }) => {
-      const { error } = await db.from("deal_lost_reasons").update(patch).eq("id", id);
+      const { data, error } = await db.from("deal_lost_reasons").update(patch).eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para alterar este motivo.");
     },
     onSuccess: invalidate,
     onError: (e: Error) => toast.error("Erro ao atualizar motivo", { description: e.message }),
@@ -83,8 +85,9 @@ export function useLostReasons() {
 
   const deleteReason = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("deal_lost_reasons").delete().eq("id", id);
+      const { data, error } = await db.from("deal_lost_reasons").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem remover um motivo de perda.");
     },
     onSuccess: () => { invalidate(); toast.success("Motivo removido"); },
     onError: (e: Error) => toast.error("Erro ao remover motivo", { description: e.message }),
