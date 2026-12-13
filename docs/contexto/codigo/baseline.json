@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5cd0929a498db8c29077e12537cf7ef979a99a18",
+  "commit": "afcdad8659ab6a562f76822015d64a38fa3a2aa4",
   "branch": "main",
-  "data_commit": "2026-12-13T04:51:49-03:00",
+  "data_commit": "2026-12-13T05:05:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "afcdad8",
+    "data": "2026-12-13",
+    "assunto": "fix(sql): relatorio de qualidade ignora descadastro excluido (#558)"
+   },
    {
     "sha": "5cd0929",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "996f3c5",
     "data": "2026-12-12",
     "assunto": "feat(ux): avançar na navegação, aviso de tempo real caído e erro isolado por tela (#588)"
-   },
-   {
-    "sha": "0523074",
-    "data": "2026-12-12",
-    "assunto": "infra(ci): uma lane de concurrency por branch para a fila nao travar (#589)"
    }
   ],
-  "arquivos_mudados_7d": 530,
+  "arquivos_mudados_7d": 531,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -176,11 +176,11 @@
     "mudancas": 19
    },
    {
-    "pasta": "supabase/functions/public-api",
-    "mudancas": 18
+    "pasta": "package-lock.json",
+    "mudancas": 17
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": "supabase/functions/public-api",
     "mudancas": 17
    },
    {
@@ -242,10 +242,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/public-api/index.ts",
-    "mudancas": 12
-   },
-   {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 11
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/public-api/index.ts",
     "mudancas": 11
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1648,
+  "arquivos_total": 1649,
   "arquivos_codigo": 1000,
   "linhas_codigo": 166252,
   "rotas": 14,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 415,
+  "migrations": 416,
   "cron_jobs": 55,
   "testes": 301,
   "workflows": 12,

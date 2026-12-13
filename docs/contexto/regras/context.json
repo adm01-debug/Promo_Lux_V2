@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5cd0929a498db8c29077e12537cf7ef979a99a18",
+  "sha": "afcdad8659ab6a562f76822015d64a38fa3a2aa4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 08:23 UTC",
-  "files_total": 1671,
-  "code_files": 1432,
-  "code_lines": 203213
+  "generated_at": "2026-12-13 08:34 UTC",
+  "files_total": 1672,
+  "code_files": 1433,
+  "code_lines": 203306
  },
  "version": "1.3.2",
- "facts_hash": "cd0c5ce69d08c5ad",
+ "facts_hash": "22d5142497d8347e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 601,
-   ".sql": 428,
+   ".sql": 429,
    ".tsx": 365,
    ".mjs": 28,
    ".py": 7,
@@ -20788,7 +20788,7 @@
     "args": "p_start timestamptz, p_end timestamptz, p_bucket text DEFAULT 'day', p_queue text DEFAULT NULL",
     "returns": "TABLE (\n  bucket_start timestamptz,\n  queue text,\n  source text,\n  total bigint,\n  with_email bigint,\n  email_rate numeric,\n  br_count bigint,\n  br_rate numeric,\n  suppressed bigint,\n  suppression_rate numeric\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20260726202849_3000bff4-27a1-4b89-b9b9-cd8a1ab17dbc.sql",
+    "src": "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql",
     "security_definer": false,
     "search_path": true,
     "body": "WITH base AS ( SELECT date_trunc( CASE lower(coalesce(p_bucket, 'day')) WHEN 'hour' THEN 'hour' WHEN 'week' THEN 'week' WHEN 'month' THEN 'month' ELSE 'day' END, c.created_at ) AS bucket_start, coalesce(nullif(trim(c.department_pt), ''), 'Sem fila') AS queue, lower(coalesce(nullif(trim(c.contact_source), ''), 'lusha')) AS source, (c.email IS NOT NULL AND c.email <> '') AS has_confirmed_email, ( coalesce(c.phone_formatted, '') LIKE '+55%' OR coalesce(c.company_email_domain, '') ILIKE '%.br' OR coalesce(c.company_locations::text, '') ~* '(brasil|brazil|, br\\y)' ) AS is_br, ( c.email IS NOT NULL AND c.email <> '' AND EXISTS ( SELECT 1 FROM public.email_suppressions s WHERE lower(s.email) = lowe …",
@@ -27490,6 +27490,7 @@
    "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql",
    "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
    "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql",
+   "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql",
    "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql",
    "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
@@ -37144,6 +37145,30 @@
     "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "source_quality_report",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "source_quality_report",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "source_quality_report",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "sales_goal_progress",
@@ -43215,8 +43240,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 415,
-   "lines": 34378,
+   "files": 416,
+   "lines": 34471,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -83854,7 +83879,7 @@
     "args": "p_start timestamptz, p_end timestamptz, p_bucket text DEFAULT 'day', p_queue text DEFAULT NULL",
     "returns": "TABLE (\n  bucket_start timestamptz,\n  queue text,\n  source text,\n  total bigint,\n  with_email bigint,\n  email_rate numeric,\n  br_count bigint,\n  br_rate numeric,\n  suppressed bigint,\n  suppression_rate numeric\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20260726202849_3000bff4-27a1-4b89-b9b9-cd8a1ab17dbc.sql",
+    "src": "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql",
     "security_definer": false,
     "search_path": true,
     "body": "WITH base AS ( SELECT date_trunc( CASE lower(coalesce(p_bucket, 'day')) WHEN 'hour' THEN 'hour' WHEN 'week' THEN 'week' WHEN 'month' THEN 'month' ELSE 'day' END, c.created_at ) AS bucket_start, coalesce(nullif(trim(c.department_pt), ''), 'Sem fila') AS queue, lower(coalesce(nullif(trim(c.contact_source), ''), 'lusha')) AS source, (c.email IS NOT NULL AND c.email <> '') AS has_confirmed_email, ( coalesce(c.phone_formatted, '') LIKE '+55%' OR coalesce(c.company_email_domain, '') ILIKE '%.br' OR coalesce(c.company_locations::text, '') ~* '(brasil|brazil|, br\\y)' ) AS is_br, ( c.email IS NOT NULL AND c.email <> '' AND EXISTS ( SELECT 1 FROM public.email_suppressions s WHERE lower(s.email) = lowe …",
@@ -92061,7 +92086,8 @@
    "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
    "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql",
    "supabase/migrations/20261212020000_versionar_crons_producao.sql",
-   "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql"
+   "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
+   "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -101836,6 +101862,30 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "source_quality_report",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "source_quality_report",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "source_quality_report",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql"
    },
    {
     "kind": "grant",
@@ -136945,6 +136995,11 @@
    "path": "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql",
    "lines": 31
   },
+  "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql": {
+   "path": "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql",
+   "lines": 93,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql": {
    "path": "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql",
    "lines": 59
@@ -136971,10 +137026,19 @@
   }
  },
  "git": {
-  "sha": "5cd0929a498db8c29077e12537cf7ef979a99a18",
+  "sha": "afcdad8659ab6a562f76822015d64a38fa3a2aa4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "afcdad8",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(sql): relatorio de qualidade ignora descadastro excluido (#558)",
+    "files": [
+     "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql"
+    ]
+   },
    {
     "sha": "5cd0929",
     "date": "2026-12-13",
@@ -137351,16 +137415,6 @@
     "files": [
      "docs/auditoria-planejado/09-verificacao-banco-front-2026-12-12.md"
     ]
-   },
-   {
-    "sha": "7b17168",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(hooks): espera a organizacao ativa em vez de consultar sem enabled (#557)",
-    "files": [
-     "src/hooks/useAutomationsMonitor.ts",
-     "src/hooks/useWeeklyPerformance.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -137421,6 +137475,10 @@
     2
    ],
    [
+    "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql",
+    1
+   ],
+   [
     "src/hooks/useDashboardData.ts",
     1
    ],
@@ -137438,10 +137496,6 @@
    ],
    [
     "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql",
     1
    ]
   ]

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 415,
+ "migrations": 416,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
