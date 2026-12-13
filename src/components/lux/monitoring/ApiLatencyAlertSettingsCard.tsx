@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useSyncedState } from "@/hooks/useSyncedState";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";

@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -160,8 +161,18 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
 
   const dismiss = useCallback(
     async (id: string) => {
-      await db.from("notifications").delete().eq("id", id);
-      invalidateAll();
+      try {
+        const { data, error } = await db.from("notifications").delete().eq("id", id).select("id");
+        if (error) throw error;
+        exigirLinhaGravada(data, "Sem permissão para remover esta notificação.");
+        invalidateAll();
+      } catch (err) {
+        toast({
+          title: "Não foi possível remover a notificação",
+          description: (err as Error).message,
+          variant: "destructive",
+        });
+      }
     },
     [invalidateAll]
   );

@@ -8,11 +8,17 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { useApiKeys } from "@/hooks/useApiKeys";
+import { useApiKeys, useApiKeyRateUsage } from "@/hooks/useApiKeys";
+import {
+  LIMITE_REQUISICOES_POR_HORA,
+  consumoEmAtencao,
+  type ConsumoDaChave,
+} from "@/lib/apiRateLimit";
 import { toast } from "sonner";
 
 export function ApiKeysPanel() {
   const { data: keys = [], createKey, revokeKey, deleteKey } = useApiKeys();
+  const { data: consumoPorChave } = useApiKeyRateUsage(keys.map((k) => k.id));
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [scopes, setScopes] = useState<string[]>(["read"]);
@@ -71,6 +77,7 @@ export function ApiKeysPanel() {
                 Criada {format(new Date(k.created_at), "dd MMM yyyy", { locale: ptBR })}
                 {k.last_used_at && <> · Último uso {format(new Date(k.last_used_at), "dd MMM HH:mm", { locale: ptBR })}</>}
               </p>
+              <ConsumoDaLinha consumo={consumoPorChave?.get(k.id)} ativa={k.active} />
             </div>
             <div className="flex gap-1">
               {k.active && (
@@ -137,6 +144,37 @@ export function ApiKeysPanel() {
           )}
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+/**
+ * Consumo da hora corrente da chave. Sem linha em `api_rate_limits` a chave
+ * ainda não foi usada nesta janela, então o componente não aparece — mostrar
+ * "0 requisições" para toda chave recém-criada só polui a lista.
+ */
+function ConsumoDaLinha({ consumo, ativa }: { consumo?: ConsumoDaChave; ativa: boolean }) {
+  if (!consumo || !ativa) return null;
+
+  const emAtencao = consumoEmAtencao(consumo);
+
+  return (
+    <div className="mt-1 flex flex-wrap items-center gap-2">
+      <Badge
+        variant={emAtencao ? "destructive" : "outline"}
+        className="text-[9px]"
+        title={`Limite de ${LIMITE_REQUISICOES_POR_HORA} requisições por hora`}
+      >
+        {consumo.requisicoesNaHora}/{LIMITE_REQUISICOES_POR_HORA} na hora
+      </Badge>
+      {consumo.picoAnterior > 0 && (
+        <span className="text-[10px] text-muted-foreground">
+          pico 24 h: {consumo.picoAnterior}
+        </span>
+      )}
+      <span className="text-[10px] text-muted-foreground">
+        zera às {format(consumo.reiniciaEm, "HH:mm", { locale: ptBR })}
+      </span>
     </div>
   );
 }

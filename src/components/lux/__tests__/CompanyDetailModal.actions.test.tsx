@@ -14,10 +14,17 @@ const { invokeMock, updateMock, toastMock } = vi.hoisted(() => ({
   updateMock: vi.fn(() => {
     const cadeia: Record<string, unknown> = {};
     cadeia.eq = vi.fn(() => cadeia);
+    // A escrita devolve a linha afetada: sem ela o guard `exigirLinhaGravada`
+    // interpreta sucesso com zero linhas como bloqueio da RLS.
+    cadeia.select = vi.fn(() => cadeia);
     cadeia.then = (
-      onFulfilled?: (v: { error: null }) => unknown,
+      onFulfilled?: (v: { data: { id: string }[]; error: null }) => unknown,
       onRejected?: (r: unknown) => unknown,
-    ) => Promise.resolve({ error: null }).then(onFulfilled, onRejected);
+    ) =>
+      Promise.resolve({ data: [{ id: "comp-1" }], error: null }).then(
+        onFulfilled,
+        onRejected,
+      );
     return cadeia;
   }),
   toastMock: vi.fn(),
