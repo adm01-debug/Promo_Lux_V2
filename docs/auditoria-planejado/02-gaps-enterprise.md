@@ -8,8 +8,8 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 58 |
-| PARCIAL | 56 |
+| IMPLEMENTADO | 59 |
+| PARCIAL | 55 |
 | AUSENTE | 29 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
@@ -64,7 +64,7 @@
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
 | D1 | Fontes: "Apollo, ZoomInfo, Clearbit, Hunter, Snov, Lusha, Cognism" | GAPS:111 | PARCIAL | O doc está defasado ("Apenas Google Maps"). Há `gmaps-*`, `lusha-*`, `cnpj-enrich*`, `oracle-*`, `instagram-*` (Apify/Hiker) e `web-scrape-*` (`ls supabase/functions`) | Apollo, ZoomInfo, Clearbit, Hunter, Snov e Cognism ausentes |
-| D2 | Email verification: "SMTP ping + catch-all + role detection" (doc: ✅) | GAPS:112 | PARCIAL | **SMTP e catch-all existem:** `_shared/smtp-check.ts` faz EHLO/MAIL FROM/RCPT TO, interpreta 250/251 como entregável e 550/551/553 como caixa inexistente, e prova catch-all sondando um endereço aleatório do domínio (`decidirComSondagens`), com testes em `_shared/__tests__/smtp-check.test.ts`; `email-verify` usa com `check_smtp: true` e ainda faz formato, conta de função, domínio descartável, domínio, MX e permutação nome+domínio. Badge: `EmailVerifyBadge` no painel Lusha (`OracleV2Panel`) e, desde a PR #616, em cada destinatário com e-mail em `CampaignRecipientsDrawer` (3 testes) | Falta o badge na tabela de empresas (`CompanyTableRow`), onde o e-mail da company não passa por verificação |
+| D2 | Email verification: "SMTP ping + catch-all + role detection" (doc: ✅) | GAPS:112 | IMPLEMENTADO | **SMTP e catch-all existem:** `_shared/smtp-check.ts` faz EHLO/MAIL FROM/RCPT TO, interpreta 250/251 como entregável e 550/551/553 como caixa inexistente, e prova catch-all sondando um endereço aleatório do domínio (`decidirComSondagens`), com testes em `_shared/__tests__/smtp-check.test.ts`; `email-verify` usa com `check_smtp: true` e ainda faz formato, conta de função, domínio descartável, domínio, MX e permutação nome+domínio. Badge: `EmailVerifyBadge` no painel Lusha (`OracleV2Panel`) e, desde a PR #616, em cada destinatário com e-mail em `CampaignRecipientsDrawer` (3 testes) 
 | D4 | Firmographics completos: "Funding, headcount growth, NAICS/CNAE, parent company" | GAPS:114 | PARCIAL | Há CNAE (`cnpj-enrich/index.ts:100-104` `cnae_code`/`cnae_text`) | Funding, crescimento de headcount, empresa-mãe/grupo |
 | D5 | News & triggers: "Funding rounds, hiring, layoffs, exec changes" | GAPS:115 | PARCIAL | Os tipos `hiring`/`funding` existem em `IntentSignalsView.tsx:24-29`, mas a entrada é **manual**. A única fonte automática é a technographics (`tech_adoption`) | Fonte automática de notícias/vagas/rodadas e um cron de coleta |
 | D6 | Social signals: "Posts recentes, sentiment, engagement" | GAPS:116 | PARCIAL | `instagram-worker/index.ts:36,48` coleta perfil e posts; a UI fica só nos painéis de Monitoring (`InstagramEnqueuePanel`) | Ligar os sinais sociais à empresa/lead, com sentimento e engajamento na ficha |
