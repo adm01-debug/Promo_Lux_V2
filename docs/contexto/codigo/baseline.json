@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3349d327761b11050a258afb81737633de159062",
+  "commit": "1292d431feca8d2116602cd994f4289262dfd962",
   "branch": "main",
-  "data_commit": "2026-12-13T18:23:40-03:00",
+  "data_commit": "2026-12-13T19:24:31-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1292d43",
+    "data": "2026-12-13",
+    "assunto": "feat(ajuda): central de ajuda nativa em /ajuda (#626)"
+   },
    {
     "sha": "3349d32",
     "data": "2026-12-13",
@@ -126,18 +131,13 @@
     "sha": "397f1b7",
     "data": "2026-12-12",
     "assunto": "fix: endurece gravacao (exigirLinhaGravada) em 19 arquivos e cobre item 137 do QA (#597)"
-   },
-   {
-    "sha": "a54a844",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): fecha itens 129, 146 e 147 do plano de auditoria (#596)"
    }
   ],
-  "arquivos_mudados_7d": 544,
+  "arquivos_mudados_7d": 363,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 759
+    "mudancas": 761
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/functions/public-api",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "pasta": ".github/workflows/ci.yml",
@@ -250,6 +250,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 11
    },
@@ -260,10 +264,6 @@
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/lux/WorkflowsView.tsx",
@@ -286,15 +286,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/public-api/index.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/edge-functions-deploy.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/lux/IntentSignalsView.tsx",
     "mudancas": 8
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1664,
-  "arquivos_codigo": 1010,
-  "linhas_codigo": 167611,
-  "rotas": 14,
+  "arquivos_total": 1667,
+  "arquivos_codigo": 1013,
+  "linhas_codigo": 168190,
+  "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
-  "itens_menu": 29,
+  "itens_menu": 30,
   "modulos": 24,
-  "componentes": 287,
+  "componentes": 288,
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
   "migrations": 421,
   "cron_jobs": 55,
-  "testes": 307,
+  "testes": 308,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 116
@@ -556,7 +556,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 386
+   "linhas": 395
   },
   "src/__tests__": {
    "arquivos": 1,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 385,
-   "linhas": 63027
+   "linhas": 63029
   },
   "src/contexts": {
    "arquivos": 10,
@@ -579,16 +579,16 @@
    "linhas": 10822
   },
   "src/lib": {
-   "arquivos": 112,
-   "linhas": 10391
+   "arquivos": 114,
+   "linhas": 10798
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 49
   },
   "src/pages": {
-   "arquivos": 14,
-   "linhas": 2616
+   "arquivos": 15,
+   "linhas": 2777
   },
   "src/test": {
    "arquivos": 4,

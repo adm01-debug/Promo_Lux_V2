@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3349d32776` · branch `main` · 2026-12-13 21:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1292d431fe` · branch `main` · 2026-12-13 23:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1385,6 +1385,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EmailErrorKind | auth \| sync | `src/lib/emailErrorMessages.ts` |
 | EmailErrorSeverity | warning \| error \| fatal | `src/lib/emailErrorMessages.ts` |
 | EnrichFailureSeverity | warning \| error | `src/lib/enrichFailureMessages.ts` |
+| HelpCategoryId | primeiros-passos \| prospeccao \| automacao \| vendas \| dados-lgpd \| api \| conta | `src/lib/helpContent.ts` |
 | AppRole | admin \| sdr \| viewer | `src/lib/permissions.ts` |
 | Action | view \| create \| edit \| delete \| manage | `src/lib/permissions.ts` |
 | Entity | companies \| stakeholders \| deals \| campaigns \| workflows \| scrape_jobs \| integrations \| members \| invites \| audit_logs | `src/lib/permissions.ts` |
@@ -2872,7 +2873,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2555 testes em 289 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2564 testes em 290 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2968,6 +2969,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 9 | useKeyboardShortcuts — layout do teclado · Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito · Alt+1 navega no macOS, onde Option+1 chega como e.key  · Alt+9 abre o Mapa de Empresas, como promete o doc de funcionalidades … |
 | `src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts` | 9 | db (withOrg) — bulk DELETE scope guards · injeta organization_id ANTES de filtros adicionais (.in) · soft delete: em companies, DELETE vira UPDATE deleted_at mantendo escopo de org · soft delete cobre TODAS as tabelas da lixeira — nenhuma delas emite DELETE real … |
 | `src/integrations/supabase/__tests__/withOrg.switching.test.ts` | 9 | withOrg — E2E switching de organização ativa · fluxo completo: opera em Org A, troca para Org B, e o filtro de leitura acompanha · bloqueia leitura cross-org: estando em Org A, cliente NÃO consegue forçar SELECT em Org B · bloqueia escrita cross-org após switch: tentar inserir com org antiga é interceptado … |
+| `src/lib/helpContent.test.ts` | 9 | central de ajuda · todo artigo tem titulo, resumo, categoria valida e pelo menos um passo · nao publica o dominio morto lux-ai.com.br · termo vazio devolve todos os artigos … |
 | `src/lib/__tests__/attribution.test.ts` | 9 | calcularAtribuicao · primeiro toque credita a campanha mais antiga antes do fechamento · ultimo toque credita a campanha mais recente antes do fechamento · toque posterior ao fechamento nao conta … |
 | `src/lib/__tests__/deal-stages.test.ts` | 9 | checkStageTransition · permite andar entre etapas abertas, inclusive voltando · permite fechar a partir de etapa aberta · recusa reabrir negocio ganho e explica o motivo … |
 | `src/lib/__tests__/dsar.test.ts` | 9 | diasDeAtraso (etapa 142) · pedido vencido ha 15 dias mostra 15 · vencido no mesmo dia conta 1 dia quando ja passou do horario · prazo no futuro nao vira atraso negativo … |

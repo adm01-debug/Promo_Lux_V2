@@ -2019,6 +2019,7 @@
    ],
    "chamada_pelo_front": [
     "src/components/lux/integrations/ApiDocsCard.tsx",
+    "src/lib/helpContent.ts",
     "src/lib/helpLinks.ts"
    ],
    "chamada_por_edges": [],

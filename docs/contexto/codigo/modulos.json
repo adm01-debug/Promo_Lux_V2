@@ -152,7 +152,7 @@
    "modulo": "components/lux",
    "arquivos": 267,
    "testes": 79,
-   "linhas": 52628,
+   "linhas": 52630,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -1894,9 +1894,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 44,
-   "testes": 2,
-   "linhas": 4243,
+   "arquivos": 45,
+   "testes": 3,
+   "linhas": 4592,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2555,10 +2555,11 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 12,
+   "arquivos": 13,
    "testes": 1,
-   "linhas": 2526,
+   "linhas": 2687,
    "itens_menu": [
+    "Central de Ajuda",
     "Empresas (Admin)",
     "Monitoramento"
    ],
@@ -2567,6 +2568,7 @@
     "/.lovable/oauth/consent",
     "/*",
     "/admin/companies",
+    "/ajuda",
     "/invite/:token",
     "/login",
     "/monitoring",
@@ -2577,7 +2579,7 @@
     "/survey/:token"
    ],
    "rotas_http": [],
-   "componentes": 12,
+   "componentes": 13,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 287,
+ "total": 288,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -16,7 +16,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 386,
+   "linhas": 395,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -4119,7 +4119,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 159,
+   "usado_por": 160,
    "orfao": false
   },
   {
@@ -4256,7 +4256,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 71,
+   "usado_por": 72,
    "orfao": false
   },
   {
@@ -4661,6 +4661,20 @@
    "edges": [
     "cnpj-settings-status"
    ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/HelpCenter.tsx",
+   "exports": [
+    "HelpCenter"
+   ],
+   "export_default": "HelpCenter",
+   "linhas": 161,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },

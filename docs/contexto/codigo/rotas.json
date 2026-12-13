@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 14,
+  "urls": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
-  "itens_menu": 29,
-  "lazy": 13
+  "itens_menu": 30,
+  "lazy": 14
  },
  "urls": [
   {
@@ -624,6 +624,37 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 9
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "PageTransition"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/ajuda",
+   "componente": "HelpCenter",
+   "arquivo": "src/pages/HelpCenter.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useMemo",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "public-api"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "group"
+   ],
+   "arquivos_puxados": 6
   },
   {
    "protegida": false,
@@ -3947,6 +3978,15 @@
    "resolve_para": "src/components/lux/CampaignsView.tsx"
   },
   {
+   "rotulo": "Central de Ajuda",
+   "destino": "/ajuda",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/lux/layout/nav-items.ts",
+   "resolve_para": "src/pages/HelpCenter.tsx"
+  },
+  {
    "rotulo": "Configurações",
    "destino": "settings",
    "grupo": null,
@@ -4167,6 +4207,7 @@
   "AcceptInvite": "src/pages/AcceptInvite.tsx",
   "AdminCompanies": "src/pages/AdminCompanies.tsx",
   "CnpjSettingsPage": "src/pages/CnpjSettingsPage.tsx",
+  "HelpCenter": "src/pages/HelpCenter.tsx",
   "Index": "src/pages/Index.tsx",
   "Login": "src/pages/Login.tsx",
   "Monitoring": "src/pages/Monitoring.tsx",

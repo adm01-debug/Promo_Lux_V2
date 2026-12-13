@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (976)",
+   "TypeScript (979)",
    "SQL (434)",
    "Markdown (116)",
    "JSON (40)",
@@ -1534,6 +1534,10 @@
     "ocorrencias": 4
    },
    {
+    "papel": "group",
+    "ocorrencias": 3
+   },
+   {
     "papel": "main",
     "ocorrencias": 3
    },
@@ -1543,10 +1547,6 @@
    },
    {
     "papel": "CTO",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "group",
     "ocorrencias": 2
    },
    {
@@ -1638,6 +1638,7 @@
   "rotas_protegidas": 5,
   "rotas_publicas": [
    "/*",
+   "/ajuda",
    "/invite/:token",
    "/login",
    "/privacidade",

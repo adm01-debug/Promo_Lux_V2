@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 307,
+ "total": 308,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 283
+  "unit": 284
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 26
+   "arquivos": 27
   },
   {
    "padrao": "e2e/",
@@ -1932,6 +1932,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/lib/helpContent.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "src/lib/helpContent.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/lib/helpLinks.test.ts",
    "tipo": "unit",
    "linhas": 20,
@@ -3030,6 +3039,7 @@
   "src/lib/enrichFailureMessages.ts": 1,
   "src/lib/exportCSV.ts": 1,
   "src/lib/geo.ts": 1,
+  "src/lib/helpContent.ts": 1,
   "src/lib/helpLinks.ts": 1,
   "src/lib/ical.ts": 1,
   "src/lib/lusha/departmentMap.data.ts": 1,
@@ -3139,6 +3149,7 @@
   "telas": [
    "src/pages/AcceptInvite.tsx",
    "src/pages/CnpjSettingsPage.tsx",
+   "src/pages/HelpCenter.tsx",
    "src/pages/Index.tsx",
    "src/pages/Login.tsx",
    "src/pages/NotFound.tsx",

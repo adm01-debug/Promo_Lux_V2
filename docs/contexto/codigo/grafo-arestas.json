@@ -73,6 +73,7 @@
    "src/pages/AcceptInvite.tsx",
    "src/pages/AdminCompanies.tsx",
    "src/pages/CnpjSettingsPage.tsx",
+   "src/pages/HelpCenter.tsx",
    "src/pages/Index.tsx",
    "src/pages/Login.tsx",
    "src/pages/Monitoring.tsx",
@@ -2866,6 +2867,12 @@
    "src/hooks/useCnpjEnrichFailures.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/enrichFailureMessages.ts"
+  ],
+  "src/pages/HelpCenter.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/lib/helpContent.ts",
+   "src/lib/helpLinks.ts"
   ],
   "src/pages/Index.tsx": [
    "src/components/lux/CommandPalette.tsx",

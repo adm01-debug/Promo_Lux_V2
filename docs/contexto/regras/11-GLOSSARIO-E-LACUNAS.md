@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3349d32776` · branch `main` · 2026-12-13 21:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1292d431fe` · branch `main` · 2026-12-13 23:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -217,6 +217,7 @@
 | `EmailErrorKind` (TS) | auth \| sync |  | `src/lib/emailErrorMessages.ts` |
 | `EmailErrorSeverity` (TS) | warning \| error \| fatal |  | `src/lib/emailErrorMessages.ts` |
 | `EnrichFailureSeverity` (TS) | warning \| error |  | `src/lib/enrichFailureMessages.ts` |
+| `HelpCategoryId` (TS) | primeiros-passos \| prospeccao \| automacao \| vendas \| dados-lgpd \| api \| conta |  | `src/lib/helpContent.ts` |
 | `AppRole` (TS) | admin \| sdr \| viewer |  | `src/lib/permissions.ts` |
 | `Action` (TS) | view \| create \| edit \| delete \| manage |  | `src/lib/permissions.ts` |
 | `Entity` (TS) | companies \| stakeholders \| deals \| campaigns \| workflows \| scrape_jobs \| integrations \| members \| invites \| audit_logs |  | `src/lib/permissions.ts` |

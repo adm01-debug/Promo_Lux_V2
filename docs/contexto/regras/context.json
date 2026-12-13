@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3349d327761b11050a258afb81737633de159062",
+  "sha": "1292d431feca8d2116602cd994f4289262dfd962",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 21:28 UTC",
-  "files_total": 1687,
-  "code_files": 1448,
-  "code_lines": 205081
+  "generated_at": "2026-12-13 23:24 UTC",
+  "files_total": 1690,
+  "code_files": 1451,
+  "code_lines": 205660
  },
  "version": "1.3.2",
- "facts_hash": "279437c3131b1832",
+ "facts_hash": "7d28ca94ac65d997",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 609,
+   ".ts": 611,
    ".sql": 434,
-   ".tsx": 367,
+   ".tsx": 368,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -38536,6 +38536,15 @@
    },
    {
     "path": "",
+    "file": "src/pages/HelpCenter.tsx",
+    "component": "HelpCenter",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 6
+   },
+   {
+    "path": "",
     "file": "src/pages/Index.tsx",
     "component": "Index",
     "tables_transitive": [
@@ -40865,6 +40874,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/ajuda",
+    "component": "PageTransition",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "/app",
     "component": "Shell",
     "guard": "ProtectedRoute",
@@ -42248,7 +42264,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 447,
+   "lines": 456,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -42301,7 +42317,7 @@
   {
    "module": "src/components",
    "files": 385,
-   "lines": 63027,
+   "lines": 63029,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42855,8 +42871,8 @@
   },
   {
    "module": "src/lib",
-   "files": 112,
-   "lines": 10391,
+   "files": 114,
+   "lines": 10798,
    "tables": [
     "campaigns",
     "companies",
@@ -42889,6 +42905,7 @@
     "exportCSV.ts: DANGEROUS_PREFIXES, sanitizeCell, downloadCSV",
     "exportRLSReport.ts: exportReportCSV, exportHistoryCSV, exportReportPDF, exportHistoryEntryPDF",
     "geo.ts: Ponto, distanciaKm, dentroDoRaio",
+    "helpContent.ts: HelpCategoryId, HelpCategory, HelpArticle, HELP_CATEGORIES, HELP_ARTICLES, normalizarTermo",
     "helpLinks.ts: HELP_DESTINATIONS",
     "ical.ts: EventoIcal, escaparTextoIcal, dataIcal, dobrarLinhaIcal, montarIcs, nomeArquivoIcs",
     "mfa-policy.ts: AdminMfaPolicy, ADMIN_MFA_POLICY_OFF, parseAdminMfaPolicy, MfaFactorLike, hasVerifiedTotpFactor, adminMfaEnrollmentRequired",
@@ -42903,8 +42920,7 @@
     "sanitize.ts: escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail",
     "signal-groups.ts: SinalAgrupavel, GrupoDeSinais, agruparPorEmpresa",
     "sourceQualityReport.ts: ContactSource, SourceQualityRow, SourceTotals, SourceDelta, totalsForSource, compareSources",
-    "task-recurrence.ts: TaskRecurrence, TASK_RECURRENCE_LABEL, proximoVencimento",
-    "tracingBrowser.ts: TRACEPARENT_HEADER, mesmaOrigem, ehChamadaDeEdgeFunction, InstrumentarOpcoes, instrumentarFetchComTraceparent"
+    "task-recurrence.ts: TaskRecurrence, TASK_RECURRENCE_LABEL, proximoVencimento"
    ],
    "docs": [
     "apiRateLimit.ts: Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
@@ -42959,6 +42975,8 @@
     "src/lib/exportCSV.ts",
     "src/lib/exportRLSReport.ts",
     "src/lib/geo.ts",
+    "src/lib/helpContent.test.ts",
+    "src/lib/helpContent.ts",
     "src/lib/helpLinks.test.ts",
     "src/lib/helpLinks.ts",
     "src/lib/ical.ts",
@@ -43012,15 +43030,13 @@
     "src/lib/__tests__/task-recurrence.test.ts",
     "src/lib/__tests__/tracingBrowser.test.ts",
     "src/lib/__tests__/utils.test.ts",
-    "src/lib/__tests__/validarEnv.test.ts",
-    "src/lib/__tests__/write-guard.test.ts",
-    "src/lib/api/gmaps.ts"
+    "src/lib/__tests__/validarEnv.test.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 14,
-   "lines": 2616,
+   "files": 15,
+   "lines": 2777,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -43029,6 +43045,7 @@
     "AcceptInvite.tsx: AcceptInvite",
     "AdminCompanies.tsx: AdminCompaniesView",
     "CnpjSettingsPage.tsx: CnpjSettingsPage",
+    "HelpCenter.tsx: HelpCenter",
     "Index.tsx: Index",
     "Login.tsx: LoginPage",
     "Monitoring.tsx: AutomationMonitoring",
@@ -43062,6 +43079,7 @@
     "src/pages/AcceptInvite.tsx",
     "src/pages/AdminCompanies.tsx",
     "src/pages/CnpjSettingsPage.tsx",
+    "src/pages/HelpCenter.tsx",
     "src/pages/Index.tsx",
     "src/pages/Login.tsx",
     "src/pages/Monitoring.tsx",
@@ -48428,6 +48446,11 @@
     "file": "src/lib/enrichFailureMessages.ts",
     "name": "EnrichFailureSeverity",
     "values": "warning | error"
+   },
+   {
+    "file": "src/lib/helpContent.ts",
+    "name": "HelpCategoryId",
+    "values": "primeiros-passos | prospeccao | automacao | vendas | dados-lgpd | api | conta"
    },
    {
     "file": "src/lib/permissions.ts",
@@ -71268,6 +71291,42 @@
    {
     "file": "src/integrations/supabase/__tests__/withOrg.trashRpc.test.ts",
     "name": "sem organizacao ativa nenhuma das tres sai"
+   },
+   {
+    "file": "src/lib/helpContent.test.ts",
+    "name": "central de ajuda"
+   },
+   {
+    "file": "src/lib/helpContent.test.ts",
+    "name": "todo artigo tem titulo, resumo, categoria valida e pelo menos um passo"
+   },
+   {
+    "file": "src/lib/helpContent.test.ts",
+    "name": "nao publica o dominio morto lux-ai.com.br"
+   },
+   {
+    "file": "src/lib/helpContent.test.ts",
+    "name": "termo vazio devolve todos os artigos"
+   },
+   {
+    "file": "src/lib/helpContent.test.ts",
+    "name": "busca ignora acento e caixa"
+   },
+   {
+    "file": "src/lib/helpContent.test.ts",
+    "name": "busca encontra artigo pelo texto de um passo"
+   },
+   {
+    "file": "src/lib/helpContent.test.ts",
+    "name": "filtra por categoria"
+   },
+   {
+    "file": "src/lib/helpContent.test.ts",
+    "name": "termo sem correspondencia devolve lista vazia"
+   },
+   {
+    "file": "src/lib/helpContent.test.ts",
+    "name": "todas as categorias listadas possuem ao menos um artigo"
    },
    {
     "file": "src/lib/helpLinks.test.ts",
@@ -106670,7 +106729,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 386,
+   "lines": 395,
    "exports": [
     "default App"
    ],
@@ -106731,6 +106790,12 @@
     },
     {
      "path": "/status",
+     "component": "PageTransition",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/ajuda",
      "component": "PageTransition",
      "guard": "",
      "roles": []
@@ -111600,7 +111665,7 @@
   },
   "src/components/lux/layout/nav-items.ts": {
    "path": "src/components/lux/layout/nav-items.ts",
-   "lines": 120,
+   "lines": 122,
    "exports": [
     "interface NavViewItem",
     "interface NavLinkItem",
@@ -121554,6 +121619,43 @@
     "* da esfera perfeita é de ~0,3%, desprezível para o caso."
    ]
   },
+  "src/lib/helpContent.test.ts": {
+   "path": "src/lib/helpContent.test.ts",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "central de ajuda",
+    "todo artigo tem titulo, resumo, categoria valida e pelo menos um passo",
+    "nao publica o dominio morto lux-ai.com.br",
+    "termo vazio devolve todos os artigos",
+    "busca ignora acento e caixa",
+    "busca encontra artigo pelo texto de um passo",
+    "filtra por categoria",
+    "termo sem correspondencia devolve lista vazia",
+    "todas as categorias listadas possuem ao menos um artigo"
+   ]
+  },
+  "src/lib/helpContent.ts": {
+   "path": "src/lib/helpContent.ts",
+   "lines": 349,
+   "exports": [
+    "type HelpCategoryId",
+    "interface HelpCategory",
+    "interface HelpArticle",
+    "const HELP_CATEGORIES",
+    "const HELP_ARTICLES",
+    "function normalizarTermo",
+    "function buscarArtigos",
+    "function categoriasComArtigos"
+   ],
+   "enums": [
+    {
+     "name": "HelpCategoryId",
+     "values": "primeiros-passos | prospeccao | automacao | vendas | dados-lgpd | api | conta"
+    }
+   ],
+   "doc": "Conteudo da Central de Ajuda (`/ajuda`). Cada artigo descreve um recurso que existe de fato no produto — o texto e escrito a partir do comportamento medido no codigo, nao de promessa de roadmap. Ao adicionar um recurso, acrescente o artigo aqui; ao remover, remova o artigo (o teste garante que nenhu …"
+  },
   "src/lib/helpLinks.test.ts": {
    "path": "src/lib/helpLinks.test.ts",
    "lines": 20,
@@ -123630,6 +123732,18 @@
    "lines": 274,
    "exports": [
     "function CnpjSettingsPage"
+   ]
+  },
+  "src/pages/HelpCenter.tsx": {
+   "path": "src/pages/HelpCenter.tsx",
+   "lines": 161,
+   "exports": [
+    "function HelpCenter"
+   ],
+   "navigates": [
+    "/",
+    "/privacidade",
+    "/status"
    ]
   },
   "src/pages/Index.tsx": {
@@ -137836,10 +137950,24 @@
   }
  },
  "git": {
-  "sha": "3349d327761b11050a258afb81737633de159062",
+  "sha": "1292d431feca8d2116602cd994f4289262dfd962",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "1292d43",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(ajuda): central de ajuda nativa em /ajuda (#626)",
+    "files": [
+     "src/App.tsx",
+     "src/components/lux/command-palette/commandPaletteData.ts",
+     "src/components/lux/layout/nav-items.ts",
+     "src/lib/helpContent.test.ts",
+     "src/lib/helpContent.ts",
+     "src/pages/HelpCenter.tsx"
+    ]
+   },
    {
     "sha": "3349d32",
     "date": "2026-12-13",
@@ -138171,15 +138299,6 @@
     "files": [
      "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql"
     ]
-   },
-   {
-    "sha": "1cf091a",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): jobs de hoje desde meia-noite de Brasilia, receita por moeda e qualificado >= 60 (#576)",
-    "files": [
-     "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -138212,6 +138331,30 @@
     2
    ],
    [
+    "src/App.tsx",
+    1
+   ],
+   [
+    "src/components/lux/command-palette/commandPaletteData.ts",
+    1
+   ],
+   [
+    "src/components/lux/layout/nav-items.ts",
+    1
+   ],
+   [
+    "src/lib/helpContent.test.ts",
+    1
+   ],
+   [
+    "src/lib/helpContent.ts",
+    1
+   ],
+   [
+    "src/pages/HelpCenter.tsx",
+    1
+   ],
+   [
     "src/components/lux/OrganizationsView.tsx",
     1
    ],
@@ -138237,30 +138380,6 @@
    ],
    [
     "src/components/lux/deals/DealTasksPanel.tsx",
-    1
-   ],
-   [
-    "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/ical.test.ts",
-    1
-   ],
-   [
-    "src/lib/ical.ts",
-    1
-   ],
-   [
-    "src/components/lux/AddCompanyDialog.tsx",
-    1
-   ],
-   [
-    "src/components/lux/workflows/WorkflowCard.tsx",
-    1
-   ],
-   [
-    "src/lib/api/workflows.ts",
     1
    ]
   ]
