@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_deletion_requests: {
+        Row: {
+          id: string
+          user_id: string
+          subject_email: string
+          status: string
+          reason: string | null
+          requested_at: string
+          due_at: string
+          cancelled_at: string | null
+          completed_at: string | null
+          dsar_request_ids: string[]
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          subject_email: string
+          status?: string
+          reason?: string | null
+          requested_at?: string
+          due_at: string
+          cancelled_at?: string | null
+          completed_at?: string | null
+          dsar_request_ids?: string[]
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          subject_email?: string
+          status?: string
+          reason?: string | null
+          requested_at?: string
+          due_at?: string
+          cancelled_at?: string | null
+          completed_at?: string | null
+          dsar_request_ids?: string[]
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       agent_chat_messages: {
         Row: {
           content: string
@@ -214,6 +259,76 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      api_org_rate_limits: {
+        Row: {
+          id: string
+          organization_id: string
+          window_start: string
+          count: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          organization_id: string
+          window_start?: string
+          count?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          organization_id?: string
+          window_start?: string
+          count?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_org_rate_limits_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      api_rate_limits: {
+        Row: {
+          api_key_id: string
+          count: number
+          created_at: string
+          id: string
+          updated_at: string
+          window_start: string
+        }
+        Insert: {
+          api_key_id: string
+          count?: number
+          created_at?: string
+          id?: string
+          updated_at?: string
+          window_start?: string
+        }
+        Update: {
+          api_key_id?: string
+          count?: number
+          created_at?: string
+          id?: string
+          updated_at?: string
+          window_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_rate_limits_api_key_id_fkey"
+            columns: ["api_key_id"]
+            isOneToOne: false
+            referencedRelation: "api_keys"
             referencedColumns: ["id"]
           },
         ]
@@ -711,6 +826,62 @@ export type Database = {
             columns: ["recipient_id"]
             isOneToOne: false
             referencedRelation: "campaign_recipients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaign_meetings: {
+        Row: {
+          id: string
+          organization_id: string
+          campaign_id: string
+          company_id: string
+          deal_id: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          organization_id: string
+          campaign_id: string
+          company_id: string
+          deal_id?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          organization_id?: string
+          campaign_id?: string
+          company_id?: string
+          deal_id?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_meetings_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_meetings_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_meetings_deal_id_fkey"
+            columns: ["deal_id"]
+            isOneToOne: false
+            referencedRelation: "deals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_meetings_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
@@ -1280,6 +1451,51 @@ export type Database = {
         }
         Relationships: []
       }
+      client_error_reports: {
+        Row: {
+          id: string
+          message: string
+          stack: string | null
+          origem: string
+          url: string | null
+          user_agent: string | null
+          organization_id: string | null
+          actor_id: string | null
+          ip: string | null
+          fingerprint: string | null
+          ocorrido_em: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          message: string
+          stack?: string | null
+          origem: string
+          url?: string | null
+          user_agent?: string | null
+          organization_id?: string | null
+          actor_id?: string | null
+          ip?: string | null
+          fingerprint?: string | null
+          ocorrido_em?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          message?: string
+          stack?: string | null
+          origem?: string
+          url?: string | null
+          user_agent?: string | null
+          organization_id?: string | null
+          actor_id?: string | null
+          ip?: string | null
+          fingerprint?: string | null
+          ocorrido_em?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       cnpj_enrich_cache: {
         Row: {
           cnpj: string
@@ -1724,6 +1940,63 @@ export type Database = {
           },
         ]
       }
+      cron_http_archive: {
+        Row: {
+          response_id: number
+          jobid: number | null
+          jobname: string | null
+          status_code: number | null
+          timed_out: boolean
+          error_msg: string | null
+          response_created: string
+          archived_at: string
+        }
+        Insert: {
+          response_id: number
+          jobid?: number | null
+          jobname?: string | null
+          status_code?: number | null
+          timed_out?: boolean
+          error_msg?: string | null
+          response_created: string
+          archived_at?: string
+        }
+        Update: {
+          response_id?: number
+          jobid?: number | null
+          jobname?: string | null
+          status_code?: number | null
+          timed_out?: boolean
+          error_msg?: string | null
+          response_created?: string
+          archived_at?: string
+        }
+        Relationships: []
+      }
+      cron_job_esperado: {
+        Row: {
+          jobname: string
+          intervalo_minutos: number
+          tolerancia_minutos: number
+          ativo: boolean
+          criado_em: string
+        }
+        Insert: {
+          jobname: string
+          intervalo_minutos: number
+          tolerancia_minutos?: number
+          ativo?: boolean
+          criado_em?: string
+        }
+        Update: {
+          jobname?: string
+          intervalo_minutos?: number
+          tolerancia_minutos?: number
+          ativo?: boolean
+          criado_em?: string
+        }
+        Relationships: []
+      }
       db_health_snapshots: {
         Row: {
           active_connections: number
@@ -1876,6 +2149,487 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      mirror_carriers: {
+        Row: {
+          id: string
+          origin_key: string
+          external_id: string
+          company_id: string
+          name: string
+          trade_name: string | null
+          cnpj: string | null
+          email: string | null
+          phone: string | null
+          website: string | null
+          sector: string | null
+          tipo_transporte: string | null
+          estados_atendidos: string | null
+          cidades_atendidas: string | null
+          prazo_por_trecho: string | null
+          tipo_frete: string | null
+          transportadora_validada: boolean
+          data_validacao: string | null
+          homologado: boolean
+          score_geral: number | null
+          observacoes: string | null
+          raw_data: Json | null
+          origin_updated_at: string | null
+          synced_at: string
+          removed_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          origin_key?: string
+          external_id: string
+          company_id: string
+          name: string
+          trade_name?: string | null
+          cnpj?: string | null
+          email?: string | null
+          phone?: string | null
+          website?: string | null
+          sector?: string | null
+          tipo_transporte?: string | null
+          estados_atendidos?: string | null
+          cidades_atendidas?: string | null
+          prazo_por_trecho?: string | null
+          tipo_frete?: string | null
+          transportadora_validada?: boolean
+          data_validacao?: string | null
+          homologado?: boolean
+          score_geral?: number | null
+          observacoes?: string | null
+          raw_data?: Json | null
+          origin_updated_at?: string | null
+          synced_at?: string
+          removed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          origin_key?: string
+          external_id?: string
+          company_id?: string
+          name?: string
+          trade_name?: string | null
+          cnpj?: string | null
+          email?: string | null
+          phone?: string | null
+          website?: string | null
+          sector?: string | null
+          tipo_transporte?: string | null
+          estados_atendidos?: string | null
+          cidades_atendidas?: string | null
+          prazo_por_trecho?: string | null
+          tipo_frete?: string | null
+          transportadora_validada?: boolean
+          data_validacao?: string | null
+          homologado?: boolean
+          score_geral?: number | null
+          observacoes?: string | null
+          raw_data?: Json | null
+          origin_updated_at?: string | null
+          synced_at?: string
+          removed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mirror_carriers_origin_key_fkey"
+            columns: ["origin_key"]
+            isOneToOne: false
+            referencedRelation: "mirror_origins"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
+      mirror_contacts: {
+        Row: {
+          id: string
+          origin_key: string
+          external_id: string
+          company_id: string
+          full_name: string
+          email: string | null
+          phone: string | null
+          cargo: string | null
+          departamento: string | null
+          entity_kind: string | null
+          source: string | null
+          raw_data: Json | null
+          origin_updated_at: string | null
+          synced_at: string
+          removed_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          origin_key?: string
+          external_id: string
+          company_id: string
+          full_name: string
+          email?: string | null
+          phone?: string | null
+          cargo?: string | null
+          departamento?: string | null
+          entity_kind?: string | null
+          source?: string | null
+          raw_data?: Json | null
+          origin_updated_at?: string | null
+          synced_at?: string
+          removed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          origin_key?: string
+          external_id?: string
+          company_id?: string
+          full_name?: string
+          email?: string | null
+          phone?: string | null
+          cargo?: string | null
+          departamento?: string | null
+          entity_kind?: string | null
+          source?: string | null
+          raw_data?: Json | null
+          origin_updated_at?: string | null
+          synced_at?: string
+          removed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mirror_contacts_origin_key_fkey"
+            columns: ["origin_key"]
+            isOneToOne: false
+            referencedRelation: "mirror_origins"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
+      mirror_employees: {
+        Row: {
+          id: string
+          origin_key: string
+          external_id: string
+          full_name: string
+          email: string | null
+          cargo: string | null
+          cargo_id: string | null
+          departamento: string | null
+          status: string | null
+          data_admissao: string | null
+          raw_data: Json | null
+          origin_updated_at: string | null
+          synced_at: string
+          removed_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          origin_key?: string
+          external_id: string
+          full_name: string
+          email?: string | null
+          cargo?: string | null
+          cargo_id?: string | null
+          departamento?: string | null
+          status?: string | null
+          data_admissao?: string | null
+          raw_data?: Json | null
+          origin_updated_at?: string | null
+          synced_at?: string
+          removed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          origin_key?: string
+          external_id?: string
+          full_name?: string
+          email?: string | null
+          cargo?: string | null
+          cargo_id?: string | null
+          departamento?: string | null
+          status?: string | null
+          data_admissao?: string | null
+          raw_data?: Json | null
+          origin_updated_at?: string | null
+          synced_at?: string
+          removed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mirror_employees_origin_key_fkey"
+            columns: ["origin_key"]
+            isOneToOne: false
+            referencedRelation: "mirror_origins"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
+      mirror_origins: {
+        Row: {
+          key: string
+          label: string
+          project_ref: string
+          last_synced_at: string | null
+          last_status: string | null
+          last_message: string | null
+          last_rows: number | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          key: string
+          label: string
+          project_ref: string
+          last_synced_at?: string | null
+          last_status?: string | null
+          last_message?: string | null
+          last_rows?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          key?: string
+          label?: string
+          project_ref?: string
+          last_synced_at?: string | null
+          last_status?: string | null
+          last_message?: string | null
+          last_rows?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mirror_suppliers: {
+        Row: {
+          id: string
+          origin_key: string
+          external_id: string
+          company_id: string
+          name: string
+          trade_name: string | null
+          cnpj: string | null
+          email: string | null
+          phone: string | null
+          website: string | null
+          sector: string | null
+          categoria: string | null
+          tipo_fornecedor: string | null
+          homologado: boolean
+          data_homologacao: string | null
+          score_geral: number | null
+          prazo_entrega_medio: string | null
+          pedido_minimo: string | null
+          forma_pagamento: string | null
+          prazo_pagamento: string | null
+          tem_integracao: boolean
+          raw_data: Json | null
+          origin_updated_at: string | null
+          synced_at: string
+          removed_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          origin_key?: string
+          external_id: string
+          company_id: string
+          name: string
+          trade_name?: string | null
+          cnpj?: string | null
+          email?: string | null
+          phone?: string | null
+          website?: string | null
+          sector?: string | null
+          categoria?: string | null
+          tipo_fornecedor?: string | null
+          homologado?: boolean
+          data_homologacao?: string | null
+          score_geral?: number | null
+          prazo_entrega_medio?: string | null
+          pedido_minimo?: string | null
+          forma_pagamento?: string | null
+          prazo_pagamento?: string | null
+          tem_integracao?: boolean
+          raw_data?: Json | null
+          origin_updated_at?: string | null
+          synced_at?: string
+          removed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          origin_key?: string
+          external_id?: string
+          company_id?: string
+          name?: string
+          trade_name?: string | null
+          cnpj?: string | null
+          email?: string | null
+          phone?: string | null
+          website?: string | null
+          sector?: string | null
+          categoria?: string | null
+          tipo_fornecedor?: string | null
+          homologado?: boolean
+          data_homologacao?: string | null
+          score_geral?: number | null
+          prazo_entrega_medio?: string | null
+          pedido_minimo?: string | null
+          forma_pagamento?: string | null
+          prazo_pagamento?: string | null
+          tem_integracao?: boolean
+          raw_data?: Json | null
+          origin_updated_at?: string | null
+          synced_at?: string
+          removed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mirror_suppliers_origin_key_fkey"
+            columns: ["origin_key"]
+            isOneToOne: false
+            referencedRelation: "mirror_origins"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
+      oauth_state_nonces: {
+        Row: {
+          nonce: string
+          user_id: string
+          provider: string
+          scope_type: string
+          organization_id: string | null
+          created_at: string
+          expires_at: string
+        }
+        Insert: {
+          nonce: string
+          user_id: string
+          provider: string
+          scope_type: string
+          organization_id?: string | null
+          created_at?: string
+          expires_at?: string
+        }
+        Update: {
+          nonce?: string
+          user_id?: string
+          provider?: string
+          scope_type?: string
+          organization_id?: string | null
+          created_at?: string
+          expires_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "oauth_state_nonces_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oauth_state_nonces_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_credit_budgets: {
+        Row: {
+          id: string
+          organization_id: string
+          provider: string
+          monthly_credit_limit: number
+          updated_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          organization_id: string
+          provider: string
+          monthly_credit_limit: number
+          updated_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          organization_id?: string
+          provider?: string
+          monthly_credit_limit?: number
+          updated_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_credit_budgets_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_function_rate_limits: {
+        Row: {
+          id: string
+          function_name: string
+          scope_kind: string
+          scope_id: string
+          window_start: string
+          count: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          function_name: string
+          scope_kind: string
+          scope_id: string
+          window_start?: string
+          count?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          function_name?: string
+          scope_kind?: string
+          scope_id?: string
+          window_start?: string
+          count?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       pii_redaction_rules: {
         Row: {
@@ -4380,6 +5134,44 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      qa_ingest_tokens: {
+        Row: {
+          id: string
+          label: string
+          token_hash: string
+          created_by: string | null
+          created_at: string
+          last_used_at: string | null
+          revoked_at: string | null
+        }
+        Insert: {
+          id?: string
+          label?: string
+          token_hash: string
+          created_by?: string | null
+          created_at?: string
+          last_used_at?: string | null
+          revoked_at?: string | null
+        }
+        Update: {
+          id?: string
+          label?: string
+          token_hash?: string
+          created_by?: string | null
+          created_at?: string
+          last_used_at?: string | null
+          revoked_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "qa_ingest_tokens_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       qa_reaper_runs: {
         Row: {
