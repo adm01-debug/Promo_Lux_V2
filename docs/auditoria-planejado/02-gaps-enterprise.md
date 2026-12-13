@@ -8,8 +8,8 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 59 |
-| PARCIAL | 55 |
+| IMPLEMENTADO | 60 |
+| PARCIAL | 54 |
 | AUSENTE | 29 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
@@ -95,7 +95,7 @@
 ### GAPS-ENTERPRISE.md (§2.7 Integrações & API)
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
-| G1 | API pública "REST + GraphQL com OpenAPI spec" | GAPS:156 | PARCIAL | O REST funciona (`public-api/index.ts:4-12`: companies CRUD, deals, stakeholders, `/events`). `docs/openapi.ts` só cobre `gmaps-proxy` e afins: `rg "public-api\|/companies\|/events" docs/openapi.ts` → 0 | Spec OpenAPI da `public-api` publicada; GraphQL ausente |
+| G1 | API pública "REST + GraphQL com OpenAPI spec" | GAPS:156 | PARCIAL | O REST funciona (`public-api/index.ts`: companies CRUD, deals, stakeholders, `/events`) e a **spec OpenAPI da própria `public-api` já existe e é servida**: `public-api/openapi.ts` (244 linhas; `buildPaths()` gera `/events` e `/{tabela}` + `/{tabela}/{id}`) e `public-api/index.ts:233` responde `GET openapi.json` / `public-api.json`; coberta por `publicApiSpec.test.ts` (6 casos, incluindo stakeholders somente leitura e exigência de idempotência). Conferido em produção em 2026-12-13: `select extname from pg_extension` traz pg_cron, pg_net, pg_stat_statements, pg_trgm, pgcrypto, plpgsql, supabase_vault, uuid-ossp | GraphQL: a única via real seria `pg_graphql`, que **não está instalado em produção**. Habilitar expõe o schema `public` inteiro por GraphQL — exige DDL, grants e revisão de RLS por tabela: decisão de arquitetura (regra 8), não ajuste de código |
 | G3 | Webhooks de saída (matriz #19 ✅) | GAPS:158, GAPS:258 | IMPLEMENTADO | Enfileiramento por trigger em companies/deals/stakeholders (`20260422203255_*.sql:92-125`), dispatcher HMAC com retry (`webhook-dispatcher/index.ts:132-224`) e o cron que faltava agora versionado: `20261126170000_cron_webhook_dispatcher.sql` agenda `webhook-dispatcher-1min`, que em producao esta `active=true` e sem execucao com falha. | — |
 | G4 | Rate limiting "Server-side por org/key com quotas" | GAPS:159 | PARCIAL | O doc está defasado ("Apenas client-side"). Server-side existe: `check_api_key_rate_limit` (`public-api/index.ts:172`), edge `auth-rate-limit` (`useRateLimit.ts:99`), `org_scrape_rate_limits` | Quotas por plano (depende de billing, A5) |
 | G5 | Zapier/Make/n8n "App publicado em marketplaces" (matriz #20 ✅) | GAPS:160, GAPS:259 | PARCIAL | Só `GET /events` (polling) em `public-api/index.ts:12` | App publicado no Zapier/Make e n8n node | **OpenAPI fechado 2026-12-07:** a unica spec existente (`docs/openapi.ts`) descrevia `/gmaps-proxy` e `/ai-agent`, nao a API publica. `public-api/openapi.ts` gera a spec a partir de `index-constants.ts` e a serve em `/public-api/openapi.json`; `publicApiSpec.test.ts` impede divergencia. **OpenAPI fechado 2026-12-07:** a unica spec existente (`docs/openapi.ts`) descrevia `/gmaps-proxy` e `/ai-agent`, nao a API publica. `public-api/openapi.ts` gera a spec do mesmo roteador e a serve em `/public-api/openapi.json`; `publicApiSpec.test.ts` impede divergencia.
