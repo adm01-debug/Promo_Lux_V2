@@ -21,6 +21,11 @@
 
 REVOKE ALL ON public.audit_logs FROM anon;
 REVOKE UPDATE, DELETE ON public.audit_logs FROM authenticated;
+-- No Supabase o role anon herda os grants de PUBLIC; sem este REVOKE o
+-- `REVOKE ... FROM anon` acima nao muda nada (o replay da CI pegava a
+-- divergencia). Os grants de PUBLIC usados pelo PostgREST/Supabase ficam como
+-- estao -- so audit_logs sai.
+REVOKE ALL ON public.audit_logs FROM PUBLIC;
 
 -- append-only de verdade: o freio passa a ser do banco, nao da policy.
 -- O escape e um GUC de transacao que so `prune_audit_logs` seta.
