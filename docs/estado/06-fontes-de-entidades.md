@@ -198,29 +198,47 @@ e **nenhum preço é copiado** para o LUX.
 
 ### O que ainda falta
 
-1. **Aplicar a migration em produção** — é DDL, decisão do dono (regra 8). Até
-   lá as tabelas `mirror_*` não existem e a function falha ao gravar.
-2. **Cadastrar os secrets** `SINGU_SECRET_KEY` e `DP_SECRET_KEY` no projeto do
-   LUX. Sem eles a rotina se recusa a rodar (falha alto, em vez de copiar zero
-   linha e fingir que a origem está vazia).
-3. **Agendar a chamada** — **escrito** em
-   `supabase/migrations/20261207270000_cron_sync_espelho.sql`: job
-   `sync-espelho-6h`, `17 */6 * * *`. Ele **só se agenda quando as quatro peças
-   existem** (`pg_cron`, schema `vault`, tabelas `mirror_*`, secret
-   `CRON_SERVICE_KEY`) — no replay do zero falta tudo, e sem os guards o job
-   nasceria chamando uma function inexistente e tomando `401` a cada 6 horas.
-   A chave é resolvida em tempo de execução em `vault.decrypted_secrets`, nunca
-   gravada no comando. Provado em Postgres limpo
-   (`supabase/postgres:15.8.1.085`): sem as peças → apenas `NOTICE`, sem job;
-   com as quatro → job agendado; segunda rodada **não duplica** (1 job);
-   `position('abc' in command) = 0`, isto é, a chave não vaza em claro.
-4. **Tela** — **em produção**. View `espelho` (merge #459, `main` `58281c1b0`):
+**Reconferido em 2026-12-13, contra a produção.** Os três primeiros itens estão
+fechados:
+
+1. ✅ **Migration aplicada.** As cinco tabelas `mirror_*` existem em produção
+   (`mirror_carriers`, `mirror_contacts`, `mirror_employees`, `mirror_origins`,
+   `mirror_suppliers`) e a RLS restrita a administrador entrou em
+   `20261212050000_espelho_leitura_so_admin.sql`.
+2. ✅ **Secrets cadastrados** — `SINGU_SECRET_KEY` e `DP_SECRET_KEY` estão entre
+   os 16 secrets do projeto (conferido por **nome**, sem ler valor). Sem eles a
+   rotina se recusa a rodar (falha alto, em vez de copiar zero linha e fingir
+   que a origem está vazia).
+3. ✅ **Job agendado e rodando** — `supabase/migrations/20261207270000_cron_sync_espelho.sql`
+   criou `sync-espelho-6h` (`17 */6 * * *`), que só se agenda quando as quatro
+   peças existem (`pg_cron`, schema `vault`, tabelas `mirror_*`, secret
+   `CRON_SERVICE_KEY`). Em produção: `cron.job_run_details` mostra a execução de
+   **2026-12-13 06:17 com `succeeded`**. A chave é resolvida em tempo de execução
+   em `vault.decrypted_secrets`, nunca gravada no comando.
+4. ✅ **Tela** — em produção. View `espelho` (merge #459, `main` `58281c1b0`):
    abas de fornecedor, transportadora e contato, busca e o horário da última
-   sincronização por origem. Somente leitura e restrita a administrador, como a
-   RLS (reforçada em `20261212050000_espelho_leitura_so_admin.sql`: a migration
-   original criou as políticas como `using (true)`, abertas a todo login). Enquanto a migration não for aplicada, a tela mostra "espelho ainda não
-   criado" em vez de lista vazia — comportamento coberto por
+   sincronização por origem. Somente leitura e restrita a administrador. Enquanto
+   a migration não estiver aplicada, a tela mostra "espelho ainda não criado" em
+   vez de lista vazia — comportamento coberto por
    `src/hooks/__tests__/useEspelhoEntidades.test.ts`.
+
+**Achado aberto em 2026-12-13 (bug silencioso, corrigido no código):** o job
+aparecia `succeeded` no pg_cron, mas o HTTP devolvia **502** e
+`mirror_suppliers`/`mirror_carriers` seguiam com **0 linhas**. A causa estava no
+estado gravado pela própria função, em `mirror_origins.last_message`:
+
+> `suppliers [0-499]: HTTP 400 {"code":"42703","hint":"Perhaps you meant to
+> reference the column \"suppliers.spa_data\".","message":"column
+> suppliers.raw_data does not exist"}`
+
+O Singu não tem `suppliers.raw_data` (o JSON deles é `spa_data`). O código na
+`main` já pede `spa_data` (`sync-espelho/index.ts:23-25`, comentário de método) —
+o que estava em produção era a versão anterior, presa no gate de aprovação do
+ambiente `Production`. O deploy foi aprovado em 2026-12-13 (`main` `936c3cd88`).
+Lição: `cron.job_run_details` verde **não** prova que a integração funcionou —
+o corpo de resposta do `net.http_post` e o estado em `mirror_origins` é que
+provam.
+
 
 ## Como acessar cada origem hoje (medido em 2026-12-07)
 
