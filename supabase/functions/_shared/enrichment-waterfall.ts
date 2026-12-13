@@ -7,7 +7,7 @@
 // (`oracle-enrich-contact`) so injeta os executores.
 //
 // Persistencia: cada tentativa vira uma linha em `enrichment_provider_runs`
-// (migration 20261213140000_enrichment_provider_cost_d7.sql), com
+// (migration 20261214170000_enrichment_provider_cost_d7.sql), com
 // `attempt_order` = posicao no waterfall e `cost_estimated` vindo de
 // `enrichment_provider_pricing`.
 
