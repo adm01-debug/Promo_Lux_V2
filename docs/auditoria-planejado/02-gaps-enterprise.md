@@ -8,8 +8,8 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 62 |
-| PARCIAL | 52 |
+| IMPLEMENTADO | 63 |
+| PARCIAL | 51 |
 | AUSENTE | 29 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
@@ -129,7 +129,7 @@
 | I2 | Lead scoring por ML "Modelo treinado em dados históricos do tenant" (matriz #28 ✅) | GAPS:201, GAPS:266 | PARCIAL | Score heurístico em SQL (`refresh_lead_score`, cron `refresh-scores-daily` em `20261121193000_*.sql:451`) + LLM por prompt (`lead-score-ai/index.ts:32,135`, Gemini 2.5 Flash), chamado em `StakeholderFinderView.tsx:71` | Modelo treinado no histórico de ganhos/perdas do tenant |
 | I3 | Next best action por contato | GAPS:202, GAPS:287 | IMPLEMENTADO (PR nova) | As RPCs (`list_next_best_actions`/`refresh_next_best_actions`/`dismiss_next_best_action`) e o painel seguem iguais em Configuracoes. **Novo:** `deals/AcoesDoDiaPanel` coloca a fila dentro do Pipeline de Vendas, recolhida, com a contagem do cache do proprio painel; ao abrir renderiza o `NextBestActionPanel` completo (contato clicavel no canal, recalcular, dispensar). 4 testes de componente. A RPC e por organizacao, entao nao ha mais dependencia de ser admin para ver a sugestao | Nada |
 | I4 | Email writer em massa (matriz #30 ✅ "ai-agent") | GAPS:203, GAPS:268 | IMPLEMENTADO | `email-writer-bulk/index.ts` gera assunto+corpo por destinatário (até 25 por lote, concorrência 3, `tone`/`instructions`), grava em `campaign_recipients.personalized_*` (`20261211120000_email_personalizado_por_destinatario.sql`); `campaign-dispatch` usa o texto quando `personalized_step` bate com o passo (`_shared/email-writer.ts`, `textoDoEnvio`); UI `BulkEmailWriter.tsx` aberta por "E-mails em lote" em `CampaignsView.tsx` | Migration `20261211120000` aplicada (5 colunas `personalized_*` em produção; `email-writer-bulk` v1 `ACTIVE`). Restam: transcrição do resultado no histórico do destinatário e reescrita individual — `personalized_body` ainda tem 0 linhas porque nenhuma campanha real rodou |
-| I5 | Conversation intelligence "Transcrever calls, summary, sentiment, talk ratio" (matriz #29 ✅) | GAPS:204, GAPS:267 | PARCIAL | `conversation-intel/index.ts:3,38,101` analisa texto colado (sentimento, sinais de compra, próximos passos); chamado em `DealDetailDrawer.tsx:47` | Transcrição de áudio e talk ratio |
+| I5 | Conversation intelligence "Transcrever calls, summary, sentiment, talk ratio" (matriz #29 ✅) | GAPS:204, GAPS:267 | IMPLEMENTADO | `conversation-intel` aceita `audio_base64`+`audio_mime` (wav/mp3/ogg/webm/mp4/aac/flac, limite 15 MB de inline) e transcreve, diariza e mede talk ratio na mesma chamada (PR #620); sem audio, o `text` continua obrigatorio com minimo 10 chars e o `talk_ratio` vem do texto quando ele separa quem falou — caso contrario fica `null`, nunca inventado. Nucleo puro em `_shared/conversation-intel-core.ts` (`validarAudio`, prompts por modalidade, `normalizarAnalise` tolerante a "Positivo"/score fora de faixa/estagio invalido, `calcularTalkRatio` somando 100). Persiste `transcript`, `talk_ratio` e `audio{format,bytes}` em `deal_activities.metadata`. Tela: upload de ligacao no `DealDetailDrawer`, barra de talk ratio, transcricao colapsavel e badge de talk ratio no historico. Fora do escopo: audio > 15 MB (exigiria storage + chunking) | Chamada real com audio nao exercitada (precisa de deploy + arquivo de ligacao) |
 | I7 | Buyer intent agregado (Bombora, G2) | GAPS:206 | AUSENTE | Só sinais manuais + technographics | Provedor externo de intent |
 | I8 | Content recommendation | GAPS:207 | AUSENTE | Nada | Tudo |
 | I9 | Voice agent | GAPS:208 | AUSENTE | Nada | Tudo |
