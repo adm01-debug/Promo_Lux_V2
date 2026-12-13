@@ -1,19 +1,37 @@
 import { test, expect } from "../playwright-fixture";
-import { enterDemoMode } from "./helpers/auth";
+import { enterDemoMode, loginOrDemo } from "./helpers/auth";
 
 /**
  * Smoke test da página de Monitoramento (/monitoring).
  *
- * Substitui tests/e2e/basic-flow.spec.ts ("Freight Quest E2E Flow" — nome e
- * asserções de outro app, fora do testDir configurado em
- * playwright.config.ts, então nunca rodava). O original assumia uma
- * `<table>` visível direto na página e um diálogo "Job Details" ao clicar
- * numa linha — a página real é uma interface com 14 abas (Tempo Real,
- * Execuções, Saúde do Banco, Disjuntores, etc.), sem essa estrutura.
+ * O modo demonstração não tem dados de monitoramento: a página devolve o
+ * `DemoNotice` (mesmo contrato das outras telas sem dado de exemplo), então o
+ * teste de navegação por abas só roda com credenciais reais
+ * (`E2E_TEST_EMAIL` / `E2E_TEST_PASSWORD`).
  */
-test.describe("Monitoramento — navegação", () => {
-  test.beforeEach(async ({ page }) => {
+test.describe("Monitoramento — demonstração", () => {
+  test("explica a ausência de dados em vez de mostrar tela vazia", async ({ page }) => {
     await enterDemoMode(page);
+    await page.goto("/monitoring");
+
+    await expect(
+      page.getByRole("heading", {
+        name: "Monitoramento de Automações não está disponível na demonstração",
+      }),
+    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Criar conta gratuita" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Voltar ao painel" })).toBeVisible();
+  });
+});
+
+test.describe("Monitoramento — navegação", () => {
+  test.skip(
+    !process.env.E2E_TEST_EMAIL || !process.env.E2E_TEST_PASSWORD,
+    "navegação por abas exige sessão real (E2E_TEST_EMAIL/E2E_TEST_PASSWORD)",
+  );
+
+  test.beforeEach(async ({ page }) => {
+    await loginOrDemo(page);
   });
 
   test("carrega a página com o título e as abas de monitoramento", async ({ page }) => {
