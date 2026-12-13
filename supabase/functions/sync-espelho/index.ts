@@ -184,7 +184,7 @@ async function sincronizarSingu(db: Db): Promise<Resumo[]> {
       const filtro = `in.(${bloco.join(",")})`;
       const linhas = await paginar<Linha>(
         (de, ate) =>
-          `${url}/rest/v1/companies?select=id,nome_crm,razao_social,nome_fantasia,cnpj,website,ramo_atividade,email,phone,status,deleted_at,updated_at&id=${filtro}&order=id.asc&limit=${ate - de + 1}&offset=${de}`,
+          `${url}/rest/v1/companies?select=id,nome_crm,razao_social,nome_fantasia,cnpj,website,ramo_atividade,status,deleted_at,updated_at&id=${filtro}&order=id.asc&limit=${ate - de + 1}&offset=${de}`,
         key,
         "companies",
       );
@@ -204,8 +204,10 @@ async function sincronizarSingu(db: Db): Promise<Resumo[]> {
       cnpj: cnpjLimpo(raw.cnpj),
       website: texto(raw.website),
       sector: texto(raw.ramo_atividade),
-      email: texto(raw.email),
-      phone: texto(raw.phone),
+      // `companies` do Singu nao tem e-mail nem telefone: esses campos vivem em
+      // `contacts`, copiados em mirror_contacts. Pedi-los aqui devolvia 42703.
+      email: null,
+      phone: null,
       origin_updated_at: texto(raw.updated_at),
       removed_at: raw.deleted_at ? String(raw.deleted_at) : null,
     };
@@ -308,7 +310,7 @@ async function sincronizarSingu(db: Db): Promise<Resumo[]> {
       const bloco = ids.slice(i, i + 100);
       const parte = await paginar<Linha>(
         (de, ate) =>
-          `${url}/rest/v1/contacts?select=id,company_id,first_name,last_name,cargo,departamento,source,updated_at&company_id=in.(${bloco.join(",")})&order=id.asc&limit=${ate - de + 1}&offset=${de}`,
+          `${url}/rest/v1/contacts?select=id,company_id,first_name,last_name,cargo,departamento,source,email,phone,updated_at&company_id=in.(${bloco.join(",")})&order=id.asc&limit=${ate - de + 1}&offset=${de}`,
         key,
         "contacts",
       );
@@ -319,8 +321,8 @@ async function sincronizarSingu(db: Db): Promise<Resumo[]> {
       external_id: c.id,
       company_id: c.company_id,
       full_name: nomeDoContato(c),
-      email: null,
-      phone: null,
+      email: texto(c.email),
+      phone: texto(c.phone),
       cargo: texto(c.cargo),
       departamento: texto(c.departamento),
       entity_kind: vinculos.get(String(c.company_id)) ?? null,
