@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (239)",
+   "co-localizado (__tests__) (240)",
    "co-localizado (*.test) (26)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: endurece gravacao (exigirLinhaGravada) em 19 arquivos e cobre item 137 do QA (#597)",
+   "docs(qa): fecha itens 129, 146 e 147 do plano de auditoria (#596)",
    "feat(empresas): registrar, editar e excluir avaliacoes da empresa (#550)",
    "docs(edge): corrige cobertura real dos padroes comuns das edge functions (#579)",
-   "docs(qa): situacao real dos achados de 2026-12-12 e aviso no retrato defasado (#578)",
-   "fix(db): vinculo da organizacao no coletor de erros do navegador (#577)",
-   "fix(dashboard): jobs de hoje desde meia-noite de Brasilia, receita por moeda e qualificado >= 60 (#576)"
+   "docs(qa): situacao real dos achados de 2026-12-12 e aviso no retrato defasado (#578)"
   ]
  },
  "pr_template": null,

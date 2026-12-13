@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 299,
+ "total": 300,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 275
+  "unit": 276
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 239
+   "arquivos": 240
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -402,7 +402,7 @@
   {
    "arquivo": "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
    "tipo": "unit",
-   "linhas": 169,
+   "linhas": 174,
    "testa": [
     "src/components/lux/CompaniesView.tsx",
     "src/components/ui/tooltip.tsx",
@@ -422,7 +422,7 @@
   {
    "arquivo": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
    "tipo": "unit",
-   "linhas": 322,
+   "linhas": 329,
    "testa": [
     "src/components/lux/CompanyDetailModal.tsx",
     "src/integrations/supabase/withOrg.ts"
@@ -1439,7 +1439,7 @@
   {
    "arquivo": "src/hooks/__tests__/useStatusPage.test.ts",
    "tipo": "unit",
-   "linhas": 132,
+   "linhas": 134,
    "testa": [
     "src/hooks/useStatusPage.ts"
    ],
@@ -1858,6 +1858,15 @@
     "src/lib/validarEnv.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/lib/__tests__/write-guard.test.ts",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [
+    "src/lib/write-guard.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/dlq/__tests__/aggregations.test.ts",
@@ -2979,6 +2988,7 @@
   "src/lib/utils.ts": 1,
   "src/lib/validarEnv.ts": 1,
   "src/lib/viewRegistry.ts": 2,
+  "src/lib/write-guard.ts": 1,
   "src/pages/AdminCompanies.tsx": 1,
   "src/pages/Monitoring.tsx": 1,
   "src/pages/PrivacyPolicy.tsx": 1,

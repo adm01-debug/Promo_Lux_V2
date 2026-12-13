@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 699,
- "arestas": 2431,
+ "arestas": 2449,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -67,6 +67,10 @@
   {
    "arquivo": "supabase/functions/_shared/cron-auth.ts",
    "importado_por": 33
+  },
+  {
+   "arquivo": "src/lib/write-guard.ts",
+   "importado_por": 32
   },
   {
    "arquivo": "src/hooks/useSyncedState.ts",
@@ -150,10 +154,6 @@
   },
   {
    "arquivo": "src/lib/demoData.ts",
-   "importado_por": 13
-  },
-  {
-   "arquivo": "src/lib/write-guard.ts",
    "importado_por": 13
   },
   {

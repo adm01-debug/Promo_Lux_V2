@@ -205,7 +205,8 @@
    "src/lib/campaign-start.ts",
    "src/lib/campaigns.ts",
    "src/lib/demoData.ts",
-   "src/lib/schemas/campaign.ts"
+   "src/lib/schemas/campaign.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/ChangelogDialog.tsx": [
    "src/components/ui/badge.tsx",
@@ -265,7 +266,8 @@
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/demoData.ts",
-   "src/lib/exportCSV.ts"
+   "src/lib/exportCSV.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/CompanyDetailModal.tsx": [
    "src/components/lux/LuxImage.tsx",
@@ -290,7 +292,8 @@
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
-   "src/lib/sanitize.ts"
+   "src/lib/sanitize.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/CompanyFilters.tsx": [
    "src/components/lux/company-filters-utils.ts",
@@ -494,7 +497,8 @@
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/demoData.ts",
-   "src/lib/signal-groups.ts"
+   "src/lib/signal-groups.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/KeyboardShortcutsDialog.tsx": [
    "src/components/ui/dialog.tsx"
@@ -533,7 +537,8 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
-   "src/lib/exportCSV.ts"
+   "src/lib/exportCSV.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/LuxImage.tsx": [
    "src/hooks/useSyncedState.ts",
@@ -553,7 +558,8 @@
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/demoData.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/OnboardingTour.tsx": [
    "src/components/lux/onboarding/ConfettiEffect.tsx",
@@ -670,7 +676,8 @@
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/SettingsView.tsx": [
    "src/components/lux/StickySaveBar.tsx",
@@ -699,7 +706,8 @@
    "src/hooks/use-toast.ts",
    "src/hooks/usePermissions.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/deepLink.ts"
+   "src/lib/deepLink.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/StakeholderFinderView.tsx": [
    "src/components/lux/DataError.tsx",
@@ -761,7 +769,8 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/api/workflows.ts",
    "src/lib/demoData.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/analytics/AnimatedDonut.tsx": [
    "src/components/lux/analytics/AnimatedCounter.tsx"
@@ -1235,7 +1244,8 @@
    "src/hooks/usePermissions.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
-   "src/lib/emailErrorMessages.ts"
+   "src/lib/emailErrorMessages.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/integrations/EmailSyncHistorySheet.tsx": [
    "src/components/ui/badge.tsx",
@@ -1663,7 +1673,8 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/monitoring/LatencySparkline.tsx": [
    "src/hooks/useApiLatency.ts",
@@ -2140,7 +2151,8 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/use-toast.ts",
    "src/hooks/useSyncedState.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/stakeholders/StakeholderListRow.tsx": [
    "src/components/lux/icons/LinkedinIcon.tsx",
@@ -2341,7 +2353,8 @@
    "src/lib/demoData.ts"
   ],
   "src/hooks/useCircuitBreakerAlerts.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useCircuitBreakers.ts": [
    "src/integrations/supabase/client.ts"
@@ -2385,7 +2398,8 @@
    "src/contexts/auth-context.ts",
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useDbHealth.ts": [
    "src/integrations/supabase/client.ts"
@@ -2429,7 +2443,8 @@
   "src/hooks/useEmailSuppressions.ts": [
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useEmailSyncLog.ts": [
    "src/integrations/supabase/client.ts"
@@ -2439,7 +2454,8 @@
    "src/contexts/active-org-context.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useErrosCliente.ts": [
    "src/integrations/supabase/client.ts",
@@ -2642,7 +2658,8 @@
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useScheduledReports.ts": [
    "src/contexts/active-org-context.ts",
@@ -2665,7 +2682,8 @@
   ],
   "src/hooks/useStatusPage.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useTaskReminders.ts": [
    "src/contexts/auth-context.ts",

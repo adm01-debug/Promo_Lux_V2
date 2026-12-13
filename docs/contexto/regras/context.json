@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "64efbc19b51f16644beb3021a3dac66ac31edc54",
+  "sha": "397f1b7265188e12a99f2b6acd726f9c49cded71",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 01:12 UTC",
-  "files_total": 1656,
-  "code_files": 1421,
-  "code_lines": 201000
+  "generated_at": "2026-12-13 02:19 UTC",
+  "files_total": 1657,
+  "code_files": 1422,
+  "code_lines": 201180
  },
  "version": "1.3.2",
- "facts_hash": "90fb13c91761b455",
+ "facts_hash": "8a334e92ccb5fd98",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 598,
+   ".ts": 599,
    ".sql": 420,
    ".tsx": 365,
    ".mjs": 28,
@@ -38448,7 +38448,7 @@
      "lixeira_listar",
      "lixeira_restaurar"
     ],
-    "deps_count": 4
+    "deps_count": 5
    },
    {
     "path": "",
@@ -42022,7 +42022,7 @@
   {
    "module": "src/components",
    "files": 383,
-   "lines": 62495,
+   "lines": 62624,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42279,7 +42279,7 @@
   {
    "module": "src/hooks",
    "files": 139,
-   "lines": 16818,
+   "lines": 16841,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -42575,8 +42575,8 @@
   },
   {
    "module": "src/lib",
-   "files": 103,
-   "lines": 9670,
+   "files": 104,
+   "lines": 9698,
    "tables": [
     "campaigns",
     "companies",
@@ -42727,14 +42727,14 @@
     "src/lib/__tests__/tracingBrowser.test.ts",
     "src/lib/__tests__/utils.test.ts",
     "src/lib/__tests__/validarEnv.test.ts",
+    "src/lib/__tests__/write-guard.test.ts",
     "src/lib/api/gmaps.ts",
     "src/lib/api/workflows.ts",
     "src/lib/dlq/aggregations.ts",
     "src/lib/dlq/classify.ts",
     "src/lib/dlq/__tests__/aggregations.test.ts",
     "src/lib/dlq/__tests__/classify.test.ts",
-    "src/lib/lusha/departmentMap.data.ts",
-    "src/lib/lusha/departmentMap.ts"
+    "src/lib/lusha/departmentMap.data.ts"
    ]
   },
   {
@@ -48517,15 +48517,7 @@
    },
    {
     "file": "src/components/lux/CompaniesView.tsx",
-    "msg": "Conflito detectado"
-   },
-   {
-    "file": "src/components/lux/CompaniesView.tsx",
     "msg": "Erro ao enriquecer"
-   },
-   {
-    "file": "src/components/lux/CompaniesView.tsx",
-    "msg": "Erro ao favoritar"
    },
    {
     "file": "src/components/lux/CompaniesView.tsx",
@@ -48598,10 +48590,6 @@
    {
     "file": "src/components/lux/EditCompanyDialog.tsx",
     "msg": "Corrija os campos inválidos"
-   },
-   {
-    "file": "src/components/lux/EditCompanyDialog.tsx",
-    "msg": "Empresa foi atualizada por outra pessoa"
    },
    {
     "file": "src/components/lux/EditCompanyDialog.tsx",
@@ -48697,7 +48685,7 @@
    },
    {
     "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "msg": "O contato foi revelado na tela, mas falhou ao gravar no banco: ${error.message}"
+    "msg": "O contato foi revelado na tela, mas falhou ao gravar no banco: ${motivo}"
    },
    {
     "file": "src/components/lux/LushaIntelligenceView.tsx",
@@ -48714,6 +48702,10 @@
    {
     "file": "src/components/lux/NotificationsPanel.tsx",
     "msg": "Não foi possível apagar as notificações"
+   },
+   {
+    "file": "src/components/lux/NotificationsPanel.tsx",
+    "msg": "Não foi possível remover a notificação"
    },
    {
     "file": "src/components/lux/OrgErrorBanner.tsx",
@@ -48806,6 +48798,10 @@
    {
     "file": "src/components/lux/SettingsView.tsx",
     "msg": "Erro ao salvar"
+   },
+   {
+    "file": "src/components/lux/SettingsView.tsx",
+    "msg": "Não foi possível reiniciar o tour"
    },
    {
     "file": "src/components/lux/StakeholderFinderView.tsx",
@@ -49006,10 +49002,6 @@
    {
     "file": "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
     "msg": "Informe o alvo da coleta."
-   },
-   {
-    "file": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-    "msg": "Falha ao executar ação."
    },
    {
     "file": "src/components/lux/monitoring/JobDetailsSheet.tsx",
@@ -71928,6 +71920,26 @@
    {
     "file": "src/lib/__tests__/validarEnv.test.ts",
     "name": "mostra o alerta na raiz quando falta configuracao"
+   },
+   {
+    "file": "src/lib/__tests__/write-guard.test.ts",
+    "name": "exigirLinhaGravada"
+   },
+   {
+    "file": "src/lib/__tests__/write-guard.test.ts",
+    "name": "nao reclama quando o banco devolveu a linha alterada"
+   },
+   {
+    "file": "src/lib/__tests__/write-guard.test.ts",
+    "name": "falha quando a escrita afetou zero linhas (RLS barrou em silencio)"
+   },
+   {
+    "file": "src/lib/__tests__/write-guard.test.ts",
+    "name": "falha tambem quando a resposta veio sem representacao"
+   },
+   {
+    "file": "src/lib/__tests__/write-guard.test.ts",
+    "name": "usa a mensagem especifica do fluxo quando informada"
    },
    {
     "file": "src/lib/dlq/__tests__/aggregations.test.ts",
@@ -106284,7 +106296,7 @@
   },
   "src/components/lux/CampaignsView.tsx": {
    "path": "src/components/lux/CampaignsView.tsx",
-   "lines": 593,
+   "lines": 601,
    "exports": [
     "const CampaignsView"
    ],
@@ -106299,15 +106311,15 @@
     },
     {
      "table": "campaigns",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "campaigns",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "campaigns",
-     "op": "delete"
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -106501,7 +106513,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 618,
+   "lines": 637,
    "exports": [
     "const CompaniesView"
    ],
@@ -106520,19 +106532,19 @@
     },
     {
      "table": "companies",
-     "op": "delete"
+     "op": "delete,select"
     },
     {
      "table": "companies",
-     "op": "delete"
-    },
-    {
-     "table": "companies",
-     "op": "update"
+     "op": "delete,select"
     },
     {
      "table": "companies",
      "op": "update"
+    },
+    {
+     "table": "companies",
+     "op": "select,update"
     }
    ],
    "table_cols": {
@@ -106541,9 +106553,7 @@
     ]
    },
    "errors": [
-    "Conflito detectado",
     "Erro ao enriquecer",
-    "Erro ao favoritar",
     "Erro ao remover",
     "Erro na exportação",
     "Nada para exportar",
@@ -106574,7 +106584,7 @@
   },
   "src/components/lux/CompanyDetailModal.tsx": {
    "path": "src/components/lux/CompanyDetailModal.tsx",
-   "lines": 403,
+   "lines": 409,
    "exports": [
     "const CompanyDetailModal"
    ],
@@ -106585,7 +106595,7 @@
     },
     {
      "table": "companies",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "companies",
@@ -106750,7 +106760,7 @@
   },
   "src/components/lux/EditCompanyDialog.tsx": {
    "path": "src/components/lux/EditCompanyDialog.tsx",
-   "lines": 442,
+   "lines": 446,
    "exports": [
     "const EditCompanyDialog"
    ],
@@ -106771,7 +106781,6 @@
    "errors": [
     "\n            className=",
     "Corrija os campos inválidos",
-    "Empresa foi atualizada por outra pessoa",
     "Erro ao atualizar",
     "Organização ativa alterada",
     "Organização incompatível",
@@ -107023,7 +107032,7 @@
   },
   "src/components/lux/IntentSignalsView.tsx": {
    "path": "src/components/lux/IntentSignalsView.tsx",
-   "lines": 508,
+   "lines": 511,
    "exports": [
     "const IntentSignalsView"
    ],
@@ -107038,11 +107047,11 @@
     },
     {
      "table": "intent_signals",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "intent_signals",
-     "op": "delete"
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -107080,7 +107089,7 @@
   },
   "src/components/lux/LushaIntelligenceView.tsx": {
    "path": "src/components/lux/LushaIntelligenceView.tsx",
-   "lines": 2300,
+   "lines": 2305,
    "exports": [
     "const LushaIntelligenceView"
    ],
@@ -107123,7 +107132,7 @@
     },
     {
      "table": "lusha_contacts",
-     "op": "update"
+     "op": "select,update"
     }
    ],
    "table_cols": {
@@ -107175,7 +107184,7 @@
     "Falha ao copiar",
     "Falha ao remover",
     "Notificações indisponíveis",
-    "O contato foi revelado na tela, mas falhou ao gravar no banco: ${error.message}",
+    "O contato foi revelado na tela, mas falhou ao gravar no banco: ${motivo}",
     "Sessão de busca não encontrada",
     "Sessão expirada. Faça login novamente.",
     "no_data_returned"
@@ -107422,7 +107431,7 @@
   },
   "src/components/lux/NotificationsPanel.tsx": {
    "path": "src/components/lux/NotificationsPanel.tsx",
-   "lines": 335,
+   "lines": 346,
    "exports": [
     "const NotificationsPanel"
    ],
@@ -107441,7 +107450,7 @@
     },
     {
      "table": "notifications",
-     "op": "delete"
+     "op": "delete,select"
     },
     {
      "table": "notifications",
@@ -107457,7 +107466,8 @@
     "private:${user.id}:notifications"
    ],
    "errors": [
-    "Não foi possível apagar as notificações"
+    "Não foi possível apagar as notificações",
+    "Não foi possível remover a notificação"
    ],
    "pagination": [
     "50"
@@ -107677,7 +107687,7 @@
   },
   "src/components/lux/ScrapeResultsView.tsx": {
    "path": "src/components/lux/ScrapeResultsView.tsx",
-   "lines": 547,
+   "lines": 553,
    "exports": [
     "const ScrapeResultsView"
    ],
@@ -107692,11 +107702,11 @@
     },
     {
      "table": "scrape_results",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "scrape_results",
-     "op": "delete"
+     "op": "delete,select"
     },
     {
      "table": "companies",
@@ -107704,7 +107714,7 @@
     },
     {
      "table": "scrape_results",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "job_exports",
@@ -107779,7 +107789,7 @@
   },
   "src/components/lux/SettingsView.tsx": {
    "path": "src/components/lux/SettingsView.tsx",
-   "lines": 447,
+   "lines": 461,
    "exports": [
     "const SettingsView"
    ],
@@ -107790,15 +107800,15 @@
     },
     {
      "table": "profiles",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "profiles",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "profiles",
-     "op": "update"
+     "op": "select,update"
     }
    ],
    "table_cols": {
@@ -107815,7 +107825,8 @@
    "errors": [
     "A senha deve ter pelo menos 8 caracteres.",
     "As senhas não coincidem.",
-    "Erro ao salvar"
+    "Erro ao salvar",
+    "Não foi possível reiniciar o tour"
    ],
    "html_constraints": [
     {
@@ -108024,7 +108035,7 @@
   },
   "src/components/lux/WorkflowsView.tsx": {
    "path": "src/components/lux/WorkflowsView.tsx",
-   "lines": 318,
+   "lines": 330,
    "exports": [
     "const WorkflowsView"
    ],
@@ -108039,15 +108050,15 @@
     },
     {
      "table": "workflows",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "workflows",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "workflows",
-     "op": "delete"
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -108348,7 +108359,7 @@
   },
   "src/components/lux/__tests__/CompaniesViewDelete.test.tsx": {
    "path": "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
-   "lines": 169,
+   "lines": 174,
    "is_test": true,
    "calc_fns": [
     {
@@ -108366,7 +108377,7 @@
   },
   "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx": {
    "path": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
-   "lines": 322,
+   "lines": 329,
    "is_test": true,
    "params": [
     {
@@ -110304,7 +110315,7 @@
   },
   "src/components/lux/integrations/EmailAccountsPanel.tsx": {
    "path": "src/components/lux/integrations/EmailAccountsPanel.tsx",
-   "lines": 604,
+   "lines": 610,
    "exports": [
     "function EmailAccountsPanel"
    ],
@@ -110315,7 +110326,7 @@
     },
     {
      "table": "email_accounts",
-     "op": "update"
+     "op": "select,update"
     }
    ],
    "table_cols": {
@@ -111734,7 +111745,7 @@
   },
   "src/components/lux/monitoring/JobDetailsSheet.tsx": {
    "path": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-   "lines": 685,
+   "lines": 705,
    "exports": [
     "const JobDetailsSheet"
    ],
@@ -111757,15 +111768,15 @@
     },
     {
      "table": "scrape_jobs",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "scrape_jobs",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "scrape_jobs",
-     "op": "delete"
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -111780,7 +111791,6 @@
     ]
    },
    "errors": [
-    "Falha ao executar ação.",
     "Falha ao reiniciar etapa."
    ],
    "status_values": [
@@ -113452,7 +113462,7 @@
   },
   "src/components/lux/stakeholders/StakeholderEditDialog.tsx": {
    "path": "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
-   "lines": 361,
+   "lines": 364,
    "exports": [
     "interface StakeholderEditavel",
     "function StakeholderEditDialog"
@@ -113464,7 +113474,7 @@
     },
     {
      "table": "stakeholders",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "stakeholders",
@@ -114520,7 +114530,7 @@
   },
   "src/hooks/useCircuitBreakerAlerts.ts": {
    "path": "src/hooks/useCircuitBreakerAlerts.ts",
-   "lines": 118,
+   "lines": 121,
    "exports": [
     "interface CircuitBreakerAlertSettings",
     "const CB_ALERT_DEFAULTS",
@@ -114538,7 +114548,7 @@
     },
     {
      "table": "circuit_breaker_alert_settings",
-     "op": "upsert"
+     "op": "select,upsert"
     },
     {
      "table": "circuit_breaker_alert_history",
@@ -115106,7 +115116,7 @@
   },
   "src/hooks/useDashboardLayout.ts": {
    "path": "src/hooks/useDashboardLayout.ts",
-   "lines": 181,
+   "lines": 184,
    "exports": [
     "interface DashboardWidget",
     "function useDashboardLayout"
@@ -115635,7 +115645,7 @@
   },
   "src/hooks/useEmailSuppressions.ts": {
    "path": "src/hooks/useEmailSuppressions.ts",
-   "lines": 101,
+   "lines": 103,
    "exports": [
     "type SuppressionReason",
     "interface EmailSuppression",
@@ -115657,7 +115667,7 @@
     },
     {
      "table": "email_suppressions",
-     "op": "delete"
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -115727,7 +115737,7 @@
   },
   "src/hooks/useEmailTemplates.ts": {
    "path": "src/hooks/useEmailTemplates.ts",
-   "lines": 180,
+   "lines": 184,
    "exports": [
     "type EmailTemplate",
     "type EmailTemplateInput",
@@ -115752,7 +115762,7 @@
     },
     {
      "table": "email_templates",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "email_templates",
@@ -115760,7 +115770,7 @@
     },
     {
      "table": "email_templates",
-     "op": "update"
+     "op": "select,update"
     }
    ],
    "table_cols": {
@@ -117392,7 +117402,7 @@
   },
   "src/hooks/useRolePermissions.ts": {
    "path": "src/hooks/useRolePermissions.ts",
-   "lines": 135,
+   "lines": 137,
    "exports": [
     "interface RolePermissionRow",
     "type PermissionFlag",
@@ -117515,7 +117525,7 @@
   },
   "src/hooks/useSatisfaction.ts": {
    "path": "src/hooks/useSatisfaction.ts",
-   "lines": 154,
+   "lines": 157,
    "exports": [
     "type SurveyKind",
     "interface SurveyStats",
@@ -117540,11 +117550,11 @@
     },
     {
      "table": "satisfaction_surveys",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "satisfaction_surveys",
-     "op": "delete"
+     "op": "delete,select"
     },
     {
      "table": "satisfaction_responses",
@@ -117808,7 +117818,7 @@
   },
   "src/hooks/useStatusPage.ts": {
    "path": "src/hooks/useStatusPage.ts",
-   "lines": 179,
+   "lines": 183,
    "exports": [
     "type ComponentState",
     "type StatusComponent",
@@ -117832,7 +117842,7 @@
     },
     {
      "table": "incidents",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "incidents",
@@ -117840,7 +117850,7 @@
     },
     {
      "table": "incidents",
-     "op": "update"
+     "op": "select,update"
     }
    ],
    "table_cols": {
@@ -118897,7 +118907,7 @@
   },
   "src/hooks/__tests__/useStatusPage.test.ts": {
    "path": "src/hooks/__tests__/useStatusPage.test.ts",
-   "lines": 132,
+   "lines": 134,
    "is_test": true,
    "errors": [
     "incidents nao pode usar supabase.from cru (etapa 300)"
@@ -121535,6 +121545,18 @@
     "validarEnvNaInicializacao",
     "nao mexe na tela quando a configuracao esta completa",
     "mostra o alerta na raiz quando falta configuracao"
+   ]
+  },
+  "src/lib/__tests__/write-guard.test.ts": {
+   "path": "src/lib/__tests__/write-guard.test.ts",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "exigirLinhaGravada",
+    "nao reclama quando o banco devolveu a linha alterada",
+    "falha quando a escrita afetou zero linhas (RLS barrou em silencio)",
+    "falha tambem quando a resposta veio sem representacao",
+    "usa a mensagem especifica do fluxo quando informada"
    ]
   },
   "src/lib/api/gmaps.ts": {
@@ -136461,10 +136483,52 @@
   }
  },
  "git": {
-  "sha": "64efbc19b51f16644beb3021a3dac66ac31edc54",
+  "sha": "397f1b7265188e12a99f2b6acd726f9c49cded71",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "397f1b7",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix: endurece gravacao (exigirLinhaGravada) em 19 arquivos e cobre item 137 do QA (#597)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/lux/CampaignsView.tsx",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/EditCompanyDialog.tsx",
+     "src/components/lux/IntentSignalsView.tsx",
+     "src/components/lux/LushaIntelligenceView.tsx",
+     "src/components/lux/NotificationsPanel.tsx",
+     "src/components/lux/ScrapeResultsView.tsx",
+     "src/components/lux/SettingsView.tsx",
+     "src/components/lux/WorkflowsView.tsx",
+     "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
+     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
+     "src/components/lux/integrations/EmailAccountsPanel.tsx",
+     "src/components/lux/monitoring/JobDetailsSheet.tsx",
+     "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
+     "src/hooks/__tests__/useStatusPage.test.ts",
+     "src/hooks/useCircuitBreakerAlerts.ts",
+     "src/hooks/useDashboardLayout.ts",
+     "src/hooks/useEmailSuppressions.ts",
+     "src/hooks/useEmailTemplates.ts",
+     "src/hooks/useRolePermissions.ts",
+     "src/hooks/useSatisfaction.ts",
+     "src/hooks/useStatusPage.ts",
+     "src/lib/__tests__/write-guard.test.ts"
+    ]
+   },
+   {
+    "sha": "a54a844",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(qa): fecha itens 129, 146 e 147 do plano de auditoria (#596)",
+    "files": [
+     "docs/auditoria-planejado/03-qa-plano-001-147.md"
+    ]
+   },
    {
     "sha": "64efbc1",
     "date": "2026-12-12",
@@ -136861,43 +136925,56 @@
      "src/components/lux/layout/MobileBottomNav.tsx",
      "src/hooks/useWebScrape.ts"
     ]
-   },
-   {
-    "sha": "97ed4c7",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)",
-    "files": [
-     "src/pages/AdminCompanies.tsx",
-     "src/pages/__tests__/AdminCompanies.demo.test.tsx"
-    ]
-   },
-   {
-    "sha": "aa9b982",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(campanhas): tela de e-mails enviados por campanha (#547)",
-    "files": [
-     "docs/auditoria-planejado/06-backend-banco.md",
-     "src/components/lux/CampaignsView.tsx",
-     "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
-     "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
-     "src/hooks/useCampaignMessages.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/06-backend-banco.md",
-    6
+    5
+   ],
+   [
+    "docs/auditoria-planejado/03-qa-plano-001-147.md",
+    4
    ],
    [
     "src/components/lux/CampaignsView.tsx",
     3
    ],
    [
-    "docs/auditoria-planejado/03-qa-plano-001-147.md",
+    "src/components/lux/CompanyDetailModal.tsx",
     3
+   ],
+   [
+    "src/components/lux/LushaIntelligenceView.tsx",
+    3
+   ],
+   [
+    "src/components/lux/monitoring/JobDetailsSheet.tsx",
+    3
+   ],
+   [
+    "src/components/lux/EditCompanyDialog.tsx",
+    2
+   ],
+   [
+    "src/components/lux/SettingsView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/WorkflowsView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
+    2
+   ],
+   [
+    "src/hooks/useDashboardLayout.ts",
+    2
+   ],
+   [
+    "src/hooks/useRolePermissions.ts",
+    2
    ],
    [
     "src/components/lux/analytics/GoalsTab.tsx",
@@ -136905,10 +136982,6 @@
    ],
    [
     "src/hooks/useSalesGoals.ts",
-    2
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
     2
    ],
    [
@@ -136920,10 +136993,6 @@
     2
    ],
    [
-    "src/components/lux/monitoring/JobDetailsSheet.tsx",
-    2
-   ],
-   [
     "src/hooks/useNavigationHistory.ts",
     2
    ],
@@ -136932,40 +137001,12 @@
     2
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
-    2
-   ],
-   [
     "src/components/lux/OrganizationsView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
     2
    ],
    [
     "src/hooks/useICPConfig.ts",
     2
-   ],
-   [
-    "src/App.tsx",
-    2
-   ],
-   [
-    "docs/auditoria-planejado/00-RESUMO.md",
-    1
-   ],
-   [
-    "src/components/lux/CompanyReviewsList.tsx",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCompanyReviews.ts",
-    1
    ]
   ]
  }

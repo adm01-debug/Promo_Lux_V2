@@ -763,7 +763,7 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 593,
+   "linhas": 601,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -892,7 +892,7 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 618,
+   "linhas": 637,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -1042,7 +1042,7 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 403,
+   "linhas": 409,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -1416,7 +1416,7 @@
     "EditCompanyDialog"
    ],
    "export_default": null,
-   "linhas": 442,
+   "linhas": 446,
    "dominio": "components/lux",
    "hooks_locais": [
     "useResetOnChange",
@@ -1717,7 +1717,7 @@
     "EmailAccountsPanel"
    ],
    "export_default": null,
-   "linhas": 604,
+   "linhas": 610,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -1860,7 +1860,7 @@
     "IntentSignalsView"
    ],
    "export_default": null,
-   "linhas": 508,
+   "linhas": 511,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -2118,7 +2118,7 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2300,
+   "linhas": 2305,
    "dominio": "components/lux",
    "hooks_locais": [
     "useFeatureFlag",
@@ -2509,7 +2509,7 @@
     "JobDetailsSheet"
    ],
    "export_default": null,
-   "linhas": 685,
+   "linhas": 705,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -3040,7 +3040,7 @@
     "NotificationsPanel"
    ],
    "export_default": null,
-   "linhas": 335,
+   "linhas": 346,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -3459,7 +3459,7 @@
     "ScrapeResultsView"
    ],
    "export_default": null,
-   "linhas": 547,
+   "linhas": 553,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth"
@@ -3735,7 +3735,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 447,
+   "linhas": 461,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -3848,7 +3848,7 @@
     "StakeholderEditavel"
    ],
    "export_default": null,
-   "linhas": 361,
+   "linhas": 364,
    "dominio": "components/lux",
    "hooks_locais": [
     "useResetOnChange"
@@ -4000,7 +4000,7 @@
     "WorkflowsView"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 330,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",

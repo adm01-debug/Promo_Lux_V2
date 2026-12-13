@@ -731,7 +731,7 @@
     "useCircuitBreakerSnapshots",
     "useSaveCircuitBreakerAlertSettings"
    ],
-   "linhas": 118,
+   "linhas": 121,
    "dominio": "hooks",
    "tabelas": [
     "circuit_breaker_alert_history",
@@ -992,7 +992,7 @@
    "hooks_exportados": [
     "useDashboardLayout"
    ],
-   "linhas": 181,
+   "linhas": 184,
    "dominio": "hooks",
    "tabelas": [
     "dashboard_layouts"
@@ -1291,7 +1291,7 @@
    "hooks_exportados": [
     "useEmailSuppressions"
    ],
-   "linhas": 101,
+   "linhas": 103,
    "dominio": "hooks",
    "tabelas": [
     "email_suppressions"
@@ -1343,7 +1343,7 @@
     "useEmailTemplates",
     "useSaveEmailTemplate"
    ],
-   "linhas": 180,
+   "linhas": 184,
    "dominio": "hooks",
    "tabelas": [
     "email_template_stats",
@@ -2514,7 +2514,7 @@
    "hooks_exportados": [
     "useRolePermissions"
    ],
-   "linhas": 135,
+   "linhas": 137,
    "dominio": "hooks",
    "tabelas": [
     "role_permissions"
@@ -2575,7 +2575,7 @@
     "useSurveys",
     "useToggleSurvey"
    ],
-   "linhas": 154,
+   "linhas": 157,
    "dominio": "hooks",
    "tabelas": [
     "satisfaction_responses",
@@ -2741,7 +2741,7 @@
     "useResolveIncident",
     "useSaveIncident"
    ],
-   "linhas": 179,
+   "linhas": 183,
    "dominio": "hooks",
    "tabelas": [
     "incidents"

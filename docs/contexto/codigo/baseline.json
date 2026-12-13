@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "64efbc19b51f16644beb3021a3dac66ac31edc54",
+  "commit": "397f1b7265188e12a99f2b6acd726f9c49cded71",
   "branch": "main",
-  "data_commit": "2026-12-12T21:45:28-03:00",
+  "data_commit": "2026-12-12T23:07:50-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "397f1b7",
+    "data": "2026-12-12",
+    "assunto": "fix: endurece gravacao (exigirLinhaGravada) em 19 arquivos e cobre item 137 do QA (#597)"
+   },
+   {
+    "sha": "a54a844",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): fecha itens 129, 146 e 147 do plano de auditoria (#596)"
+   },
    {
     "sha": "64efbc1",
     "data": "2026-12-12",
@@ -121,23 +131,13 @@
     "sha": "9714506",
     "data": "2026-12-12",
     "assunto": "fix(deals): escrita barrada pela RLS deixa de anunciar sucesso (#560)"
-   },
-   {
-    "sha": "564a1f3",
-    "data": "2026-12-12",
-    "assunto": "feat(ia): provedor de LLM passa a ser configuracao de ambiente (#536)"
-   },
-   {
-    "sha": "6ab9d2f",
-    "data": "2026-12-12",
-    "assunto": "fix(places): registrar consumo da Places API no fallback de raspagem (ST3) (#551)"
    }
   ],
-  "arquivos_mudados_7d": 504,
+  "arquivos_mudados_7d": 514,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 740
+    "mudancas": 752
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "pasta": "src/components/ui",
@@ -153,15 +153,15 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -210,23 +210,23 @@
     "mudancas": 21
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 19
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 18
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 18
+   },
+   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 15
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 14
    },
    {
@@ -238,11 +238,15 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 12
    },
    {
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 11
    },
    {
@@ -278,6 +278,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/lux/SettingsView.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 10
    },
@@ -290,11 +294,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "arquivo": "src/components/lux/WorkflowsView.tsx",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1633,
-  "arquivos_codigo": 997,
-  "linhas_codigo": 164997,
+  "arquivos_total": 1634,
+  "arquivos_codigo": 998,
+  "linhas_codigo": 165177,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 407,
   "cron_jobs": 55,
-  "testes": 299,
+  "testes": 300,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 112
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 383,
-   "linhas": 62495
+   "linhas": 62624
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,15 +572,15 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16818
+   "linhas": 16841
   },
   "src/integrations": {
    "arquivos": 19,
    "linhas": 10030
   },
   "src/lib": {
-   "arquivos": 103,
-   "linhas": 9670
+   "arquivos": 104,
+   "linhas": 9698
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -622,7 +622,7 @@
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 2300
+   "linhas": 2305
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -686,7 +686,7 @@
   },
   {
    "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-   "linhas": 685
+   "linhas": 705
   },
   {
    "arquivo": "scripts/ci/lint-ratchet.mjs",
@@ -694,27 +694,27 @@
   },
   {
    "arquivo": "src/components/lux/CompaniesView.tsx",
-   "linhas": 618
+   "linhas": 637
   },
   {
    "arquivo": "supabase/functions/lusha-search/index.ts",
    "linhas": 612
   },
   {
-   "arquivo": "src/lib/orgErrorHandler.ts",
-   "linhas": 607
+   "arquivo": "src/components/lux/integrations/EmailAccountsPanel.tsx",
+   "linhas": 610
   },
   {
-   "arquivo": "src/components/lux/integrations/EmailAccountsPanel.tsx",
-   "linhas": 604
+   "arquivo": "src/lib/orgErrorHandler.ts",
+   "linhas": 607
   },
   {
    "arquivo": "src/components/automation/WorkflowEditor.tsx",
    "linhas": 601
   },
   {
-   "arquivo": "src/components/lux/OrganizationsView.tsx",
-   "linhas": 600
+   "arquivo": "src/components/lux/CampaignsView.tsx",
+   "linhas": 601
   }
  ],
  "qualidade": {

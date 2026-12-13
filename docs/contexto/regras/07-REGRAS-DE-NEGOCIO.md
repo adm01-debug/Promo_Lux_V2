@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `64efbc19b5` · branch `main` · 2026-12-13 01:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `397f1b7265` · branch `main` · 2026-12-13 02:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2551,9 +2551,7 @@ _nenhum item encontrado_
 | Erro ao atualizar | `src/components/lux/CampaignsView.tsx` |
 | Erro ao remover a campanha | `src/components/lux/CampaignsView.tsx` |
 | Erro no envio | `src/components/lux/CampaignsView.tsx` |
-| Conflito detectado | `src/components/lux/CompaniesView.tsx` |
 | Erro ao enriquecer | `src/components/lux/CompaniesView.tsx` |
-| Erro ao favoritar | `src/components/lux/CompaniesView.tsx` |
 | Erro ao remover | `src/components/lux/CompaniesView.tsx` |
 | Erro na exportação | `src/components/lux/CompaniesView.tsx` |
 | Nada para exportar | `src/components/lux/CompaniesView.tsx` |
@@ -2572,7 +2570,6 @@ _nenhum item encontrado_
 |          >           <WifiOff className= | `src/components/lux/ConnectionStatus.tsx` |
 |              className= | `src/components/lux/EditCompanyDialog.tsx` |
 | Corrija os campos inválidos | `src/components/lux/EditCompanyDialog.tsx` |
-| Empresa foi atualizada por outra pessoa | `src/components/lux/EditCompanyDialog.tsx` |
 | Erro ao atualizar | `src/components/lux/EditCompanyDialog.tsx` |
 | Organização ativa alterada | `src/components/lux/EditCompanyDialog.tsx` |
 | Organização incompatível | `src/components/lux/EditCompanyDialog.tsx` |
@@ -2596,11 +2593,12 @@ _nenhum item encontrado_
 | Falha ao copiar | `src/components/lux/LushaIntelligenceView.tsx` |
 | Falha ao remover | `src/components/lux/LushaIntelligenceView.tsx` |
 | Notificações indisponíveis | `src/components/lux/LushaIntelligenceView.tsx` |
-| O contato foi revelado na tela, mas falhou ao gravar no banco: ${error.message} | `src/components/lux/LushaIntelligenceView.tsx` |
+| O contato foi revelado na tela, mas falhou ao gravar no banco: ${motivo} | `src/components/lux/LushaIntelligenceView.tsx` |
 | Sessão de busca não encontrada | `src/components/lux/LushaIntelligenceView.tsx` |
 | Sessão expirada. Faça login novamente. | `src/components/lux/LushaIntelligenceView.tsx` |
 | no_data_returned | `src/components/lux/LushaIntelligenceView.tsx` |
 | Não foi possível apagar as notificações | `src/components/lux/NotificationsPanel.tsx` |
+| Não foi possível remover a notificação | `src/components/lux/NotificationsPanel.tsx` |
 |              aria-live= | `src/components/lux/OrgErrorBanner.tsx` |
 | Falha ao excluir: ${err instanceof Error ? err.message :  | `src/components/lux/OrgProxiesView.tsx` |
 | Falha: ${err instanceof Error ? err.message :  | `src/components/lux/OrgProxiesView.tsx` |
@@ -2624,6 +2622,7 @@ _nenhum item encontrado_
 | A senha deve ter pelo menos 8 caracteres. | `src/components/lux/SettingsView.tsx` |
 | As senhas não coincidem. | `src/components/lux/SettingsView.tsx` |
 | Erro ao salvar | `src/components/lux/SettingsView.tsx` |
+| Não foi possível reiniciar o tour | `src/components/lux/SettingsView.tsx` |
 | Erro ao abrir stakeholder | `src/components/lux/StakeholderFinderView.tsx` |
 | Erro no score IA | `src/components/lux/StakeholderFinderView.tsx` |
 | Erro ao executar | `src/components/lux/WorkflowsView.tsx` |
@@ -2674,7 +2673,6 @@ _nenhum item encontrado_
 | ; import {   Camera,   CheckCircle2,   XCircle,   AlertTriangle,   RefreshCw,   Key,   ExternalLink,   Loader2,   Info, } from  | `src/components/lux/monitoring/InstagramConnectionPanel.tsx` |
 | ; import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from  | `src/components/lux/monitoring/InstagramEnqueuePanel.tsx` |
 | Informe o alvo da coleta. | `src/components/lux/monitoring/InstagramEnqueuePanel.tsx` |
-| Falha ao executar ação. | `src/components/lux/monitoring/JobDetailsSheet.tsx` |
 | Falha ao reiniciar etapa. | `src/components/lux/monitoring/JobDetailsSheet.tsx` |
 | Falha ao salvar: ${e instanceof Error ? e.message :  | `src/components/lux/monitoring/OrgRateLimitsView.tsx` |
 |          className= | `src/components/lux/monitoring/PainelComEstado.tsx` |
@@ -2800,7 +2798,9 @@ _nenhum item encontrado_
 | Erro ao gerar link | `src/hooks/useSatisfaction.ts` |
 | Erro ao remover | `src/hooks/useSatisfaction.ts` |
 | Erro ao alterar status | `src/hooks/useScheduledReports.ts` |
-| … +134 linhas — lista completa em `context.json` | |
+| Erro ao atualizar | `src/hooks/useScheduledReports.ts` |
+| Erro ao criar relatório | `src/hooks/useScheduledReports.ts` |
+| … +132 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2832,7 +2832,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 
-## K. Testes como especificação (2496 testes em 281 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2501 testes em 282 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3034,6 +3034,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/demoViews.test.ts` | 5 | shouldShowDemoNotice · avisa nas views sem dados de exemplo quando a demonstração está ativa · não avisa nas views que têm dados de exemplo · não avisa fora da demonstração … |
 | `src/lib/__tests__/safe-next-path.test.ts` | 5 | safeNextPath · aceita caminho relativo same-origin · recusa destino absoluto com //, evitando open redirect · recusa URL absoluta (http) e javascript: … |
 | `src/lib/__tests__/ta[REDACTED].test.ts` | 5 | proximoVencimento · nao repete quando recurrence e none · avanca um dia, uma semana e um mes · mensal em dia 31 nao transborda para o mes seguinte … |
+| `src/lib/__tests__/write-guard.test.ts` | 5 | exigirLinhaGravada · nao reclama quando o banco devolveu a linha alterada · falha quando a escrita afetou zero linhas (RLS barrou em silencio) · falha tambem quando a resposta veio sem representacao … |
 | `src/lib/resilience/__tests__/compareReport.test.ts` | 5 | buildComparison · classifies improvement, regression and stability · marks new and removed scenarios · computes aggregate deltas and top lists … |
 | `supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts` | 5 | HikerClient — teto de espera por invocação · não dorme os 300s do Retry-After: devolve erro retryable para a fila reagendar · ainda tenta de novo quando o recuo cabe no teto, e soma as esperas · para de tentar quando a soma das esperas ultrapassaria o teto informado … |
 | `supabase/functions/_shared/__tests__/hiker-normalize.test.ts` | 5 | normalize(profile) — business + creator sem undefined · normalize(posts) — image, reel, carousel, sponsored sem undefined · normalize(hashtag) — inclui tag e cobre reel/carousel · normalize(comments) — root + reply sem undefined … |

@@ -151,7 +151,7 @@
    "modulo": "components/lux",
    "arquivos": 267,
    "testes": 77,
-   "linhas": 52250,
+   "linhas": 52367,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -978,7 +978,7 @@
    "modulo": "hooks",
    "arquivos": 104,
    "testes": 1,
-   "linhas": 12114,
+   "linhas": 12135,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2257,7 +2257,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 29,
+   "testes": 30,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
