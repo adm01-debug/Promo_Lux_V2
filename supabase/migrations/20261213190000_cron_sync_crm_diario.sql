@@ -6,41 +6,61 @@
 -- envelhecia em silencio no dia seguinte. A matriz do doc chamava isso de
 -- "cron + manual" — o cron nunca existiu.
 --
--- Este job roda 1x por dia, fora do horario comercial, e percorre as
+-- Este job roda a cada 6 horas, fora do horario comercial, e percorre as
 -- organizacoes com a integracao habilitada em `org_integrations`. Cada
 -- chamada autentica com a service role do Vault (mesmo padrao dos outros
 -- crons do repo) e usa `action: "both"` quando a function suporta o pull
 -- (hoje, HubSpot): empurra o LUX e traz o que o time mudou no CRM.
 --
--- Idempotente pelo nome do job. Todos os pre-requisitos sao checados antes de
--- agendar: sem pg_cron, sem Vault ou sem as tabelas, o job NAO nasce quebrado.
+-- Cadencia (consolidacao da PR #606): o job da #606 (`hubspot-sync-6h`,
+-- `25 */6 * * *`) foi absorvido aqui — agendar os dois faria o HubSpot rodar
+-- 5x por dia. 4 varreduras/dia mantem o CRM proximo sem estourar a cota de
+-- chamadas do plano do HubSpot, e o push e idempotente (pareia por
+-- `domain`/`dealname`).
+--
+-- Idempotente por COMANDO, nao so por nome: remove qualquer job de `cron.job`
+-- cujo comando cite o nome da funcao alvo deste cron antes de agendar o nome
+-- canonico. Todos os pre-requisitos sao checados antes de agendar: sem
+-- pg_cron, pg_net, Vault ou as tabelas, o job NAO nasce quebrado.
 
 do $$
 declare
   v_job bigint;
+  r record;
 begin
   if not exists (select 1 from pg_extension where extname = 'pg_cron') then
-    raise notice 'pg_cron ausente: crm-sync-diario nao agendado';
+    raise notice 'pg_cron ausente: crm-sync-6h nao agendado';
+    return;
+  end if;
+
+  if not exists (select 1 from pg_extension where extname = 'pg_net') then
+    raise notice 'pg_net ausente: crm-sync-6h nao agendado';
     return;
   end if;
 
   if not exists (select 1 from pg_namespace where nspname = 'vault') then
-    raise notice 'schema vault ausente: crm-sync-diario nao agendado';
+    raise notice 'schema vault ausente: crm-sync-6h nao agendado';
     return;
   end if;
 
   if to_regclass('public.org_integrations') is null then
-    raise notice 'org_integrations ausente: crm-sync-diario nao agendado';
+    raise notice 'org_integrations ausente: crm-sync-6h nao agendado';
     return;
   end if;
 
   if not exists (
     select 1 from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'
   ) then
-    raise notice 'secret SUPABASE_SERVICE_ROLE_KEY ausente: crm-sync-diario nao agendado';
+    raise notice 'secret SUPABASE_SERVICE_ROLE_KEY ausente: crm-sync-6h nao agendado';
     return;
   end if;
 
+  -- Remove o job anterior deste cron e qualquer job que tenha absorvido as
+  -- funcoes das PRs #606 (hubspot-sync-6h / enfileirar_sync_hubspot).
+  for r in select jobid from cron.job where jobname in ('crm-sync-diario', 'hubspot-sync-6h')
+           or command ilike '%enfileirar_sync_hubspot%' loop
+    perform cron.unschedule(r.jobid);
+  end loop;
   begin
     perform cron.unschedule('crm-sync-diario');
   exception
@@ -49,8 +69,8 @@ begin
   end;
 
   v_job := cron.schedule(
-    'crm-sync-diario',
-    '40 6 * * *',
+    'crm-sync-6h',
+    '40 */6 * * *',
     $cron$
     with orgs as (
       select distinct organization_id, provider
@@ -83,6 +103,6 @@ begin
     $cron$
   );
 
-  raise notice 'crm-sync-diario agendado (job %)', v_job;
+  raise notice 'crm-sync-6h agendado (job %)', v_job;
 end
 $$;
