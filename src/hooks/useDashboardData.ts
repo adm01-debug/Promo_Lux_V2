@@ -6,6 +6,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/hooks/useOrganizations";
 import { DEMO_STATS, DEMO_COMPANIES, DEMO_ACTIVITY } from "@/lib/demoData";
+import type { CurrencyTotal } from "@/lib/money";
 
 export interface DashboardStats {
   activeWorkflows: number;
@@ -21,15 +22,30 @@ export interface DashboardStats {
   completedScrapeJobs: number;
   totalDeals: number;
   dealsValue: number;
+  /** Receita em pipeline separada por moeda (item 120); ausente em RPC antiga. */
+  dealsValueByCurrency?: CurrencyTotal[];
   totalApiKeys: number;
   totalWebhooks: number;
+}
+
+function parseCurrencyTotals(raw: unknown): CurrencyTotal[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const totais: CurrencyTotal[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const { currency, total } = item as { currency?: unknown; total?: unknown };
+    const valor = Number(total ?? 0);
+    if (typeof currency !== "string" || !Number.isFinite(valor)) continue;
+    totais.push({ currency, total: valor });
+  }
+  return totais.length > 0 ? totais : undefined;
 }
 
 async function fetchDashboardStats(orgId: string): Promise<DashboardStats> {
   const { data, error } = await supabase.rpc("get_dashboard_stats", { p_org_id: orgId });
   if (error) throw error;
   
-  const stats = data as Record<string, number>;
+  const stats = data as Record<string, number> & { dealsValueByCurrency?: unknown };
   return {
     activeWorkflows: stats.activeWorkflows ?? 0,
     runningWorkflows: stats.runningWorkflows ?? 0,
@@ -44,6 +60,7 @@ async function fetchDashboardStats(orgId: string): Promise<DashboardStats> {
     completedScrapeJobs: stats.completedScrapeJobs ?? 0,
     totalDeals: stats.totalDeals ?? 0,
     dealsValue: stats.dealsValue ?? 0,
+    dealsValueByCurrency: parseCurrencyTotals(stats.dealsValueByCurrency),
     totalApiKeys: stats.totalApiKeys ?? 0,
     totalWebhooks: stats.totalWebhooks ?? 0,
   };

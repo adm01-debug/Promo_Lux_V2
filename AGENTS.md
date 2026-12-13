@@ -156,7 +156,7 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
 - Antes de qualquer tarefa: `git show origin/contexto:docs/contexto/00-INDEX.md` (contexto gerado, ver
   seção abaixo), `docs/ESTADO_ATUAL.md` (índice executivo) e o anexo da dimensão em
   `docs/estado/`. São a fonte de verdade sobre o que está vivo; o `README.md` está defasado (fala de 12
-  tabelas; são 95).
+  tabelas; em produção há **135** (medido 2026-12-12), e o `docs/estado/` descreve 95).
 
 ## Grafo de código (graphify)
 Grafo em `graphify-out/` (`npm run graph:setup`; ver `scripts/graphify/README.md`). Quando
