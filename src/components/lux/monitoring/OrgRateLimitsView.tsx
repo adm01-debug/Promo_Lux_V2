@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useSyncedState } from "@/hooks/useSyncedState";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
