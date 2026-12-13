@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 410,
+ "migrations": 412,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "39 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "40 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -5985,6 +5985,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "circuit_breaker_snapshots_admin_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "Service role gerencia snapshots",
      "comando": "all",
@@ -12719,11 +12725,6 @@
      "unico": false
     },
     {
-     "nome": "lusha_contacts_org_linkedin_uk",
-     "colunas": "organization_id, linkedin_public_id",
-     "unico": true
-    },
-    {
      "nome": "lusha_contacts_org_name_title_no_li_uk",
      "colunas": "organization_id, lower(trim(full_name",
      "unico": true
@@ -17319,6 +17320,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "qa_reaper_runs_admin_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "service_role manages reaper runs",
      "comando": "all",
      "para": "service_role",
@@ -17482,6 +17489,12 @@
      "nome": "qa_runs_service_role_all",
      "comando": "all",
      "para": "service_role",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "qa_test_runs_admin_select",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -17804,6 +17817,12 @@
    "policies": [
     {
      "nome": "authenticated read reaper history",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "reaper_alert_history_admin_select",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -18218,6 +18237,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "robots_cache_admin_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "robots_cache_read_all",
      "comando": "select",
@@ -20004,6 +20029,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "scrape_worker_state_admin_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "worker state readable by authenticated",
      "comando": "select",
      "para": "authenticated",
@@ -20438,6 +20469,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "sla_snapshots_admin_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "sla_snapshots_auth_select",
      "comando": "select",
@@ -20881,6 +20918,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "vault_cookie_alert_history_admin_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -20980,6 +21023,12 @@
    "policies": [
     {
      "nome": "Authenticated can read vault snapshots",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "vault_cookie_snapshots_admin_select",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "69d59023b3657a3edccf3563f23c7889ee69685f",
+  "sha": "c8dd499ec23d0ac86e3de9400f89fe9919a45bf4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 05:49 UTC",
-  "files_total": 1666,
-  "code_files": 1427,
-  "code_lines": 202868
+  "generated_at": "2026-12-13 06:08 UTC",
+  "files_total": 1668,
+  "code_files": 1429,
+  "code_lines": 203005
  },
  "version": "1.3.2",
- "facts_hash": "511fb29a4c65582d",
+ "facts_hash": "12294e43a5e27e6d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 601,
-   ".sql": 423,
+   ".sql": 425,
    ".tsx": 365,
    ".mjs": 28,
    ".py": 7,
@@ -17438,6 +17438,96 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
+   },
+   {
+    "name": "circuit_breaker_snapshots_admin_select",
+    "table": "circuit_breaker_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "qa_reaper_runs_admin_select",
+    "table": "qa_reaper_runs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "qa_test_runs_admin_select",
+    "table": "qa_test_runs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "reaper_alert_history_admin_select",
+    "table": "reaper_alert_history",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "robots_cache_admin_select",
+    "table": "robots_cache",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "scrape_worker_state_admin_select",
+    "table": "scrape_worker_state",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "sla_snapshots_admin_select",
+    "table": "sla_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "vault_cookie_alert_history_admin_select",
+    "table": "vault_cookie_alert_history",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "vault_cookie_snapshots_admin_select",
+    "table": "vault_cookie_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
    }
   ],
   "triggers": [
@@ -27396,6 +27486,8 @@
    "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
    "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql",
    "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+   "supabase/migrations/20261212030000_indice_lusha_total_no_replay.sql",
+   "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql",
    "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
    "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
@@ -43120,8 +43212,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 410,
-   "lines": 34061,
+   "files": 412,
+   "lines": 34198,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -80405,6 +80497,96 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
+   },
+   {
+    "name": "circuit_breaker_snapshots_admin_select",
+    "table": "circuit_breaker_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "qa_reaper_runs_admin_select",
+    "table": "qa_reaper_runs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "qa_test_runs_admin_select",
+    "table": "qa_test_runs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "reaper_alert_history_admin_select",
+    "table": "reaper_alert_history",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "robots_cache_admin_select",
+    "table": "robots_cache",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "scrape_worker_state_admin_select",
+    "table": "scrape_worker_state",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "sla_snapshots_admin_select",
+    "table": "sla_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "vault_cookie_alert_history_admin_select",
+    "table": "vault_cookie_alert_history",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "vault_cookie_snapshots_admin_select",
+    "table": "vault_cookie_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
    }
   ],
   "db_triggers": [
@@ -89951,7 +90133,8 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: true",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [
      "service_role: true"
@@ -90971,7 +91154,8 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: true",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [
      "service_role: true"
@@ -90987,7 +91171,8 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: true",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [
      "service_role: true"
@@ -91027,7 +91212,8 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: true",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [
      "service_role: true"
@@ -91068,7 +91254,8 @@
    "robots_cache": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: true",
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -91251,7 +91438,8 @@
    "scrape_worker_state": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: true",
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -91293,7 +91481,8 @@
    "sla_snapshots": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: true",
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -91351,7 +91540,8 @@
    "vault_cookie_alert_history": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: true",
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -91360,7 +91550,8 @@
    "vault_cookie_snapshots": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: true",
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -136726,6 +136917,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261212030000_indice_lusha_total_no_replay.sql": {
+   "path": "supabase/migrations/20261212030000_indice_lusha_total_no_replay.sql",
+   "lines": 65
+  },
+  "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql": {
+   "path": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql",
+   "lines": 72
+  },
   "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql": {
    "path": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "lines": 156
@@ -136748,10 +136947,28 @@
   }
  },
  "git": {
-  "sha": "69d59023b3657a3edccf3563f23c7889ee69685f",
+  "sha": "c8dd499ec23d0ac86e3de9400f89fe9919a45bf4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "c8dd499",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(db): versiona as 9 policies de SELECT de admin que so existiam no banco (#534)",
+    "files": [
+     "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+    ]
+   },
+   {
+    "sha": "e06f9a9",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(db): indice unico do Oracle sobrevive ao replay (O2) (#533)",
+    "files": [
+     "supabase/migrations/20261212030000_indice_lusha_total_no_replay.sql"
+    ]
+   },
    {
     "sha": "69d5902",
     "date": "2026-12-13",
@@ -137131,35 +137348,12 @@
      "src/components/lux/company-detail/tabs/TechStackTab.tsx",
      "src/components/lux/company-detail/tabs/TimelineTab.tsx"
     ]
-   },
-   {
-    "sha": "fd387fb",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(build): tira o leaflet do carregamento inicial (#549)",
-    "files": [
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "a03a3bb",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(lusha): oraculo passa a gravar consumo de credito (#539)",
-    "files": [
-     "docs/auditoria-planejado/06-backend-banco.md",
-     "src/components/lux/lusha/LushaCreditUsagePanel.tsx",
-     "src/hooks/useLushaCreditUsage.ts",
-     "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
-     "supabase/functions/_shared/lusha-credit-log.ts",
-     "supabase/functions/lusha-decision-makers/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/06-backend-banco.md",
-    5
+    4
    ],
    [
     "src/components/lux/CompanyDetailModal.tsx",
@@ -137214,6 +137408,14 @@
     2
    ],
    [
+    "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261212030000_indice_lusha_total_no_replay.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261212020000_versionar_crons_producao.sql",
     1
    ],
@@ -137227,14 +137429,6 @@
    ],
    [
     "src/components/lux/integrations/ApiKeysPanel.tsx",
-    1
-   ],
-   [
-    "src/hooks/useApiKeys.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/apiRateLimit.test.ts",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `69d59023b3` · branch `main` · 2026-12-13 05:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8dd499ec2` · branch `main` · 2026-12-13 06:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -43,7 +43,7 @@
 | `changelog_entries` | enabled | authenticated: true<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `circuit_breaker_alert_history` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `circuit_breaker_alert_settings` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true |
-| `circuit_breaker_snapshots` | enabled | authenticated: true<br>service_role: true | service_role: true | service_role: true | service_role: true |
+| `circuit_breaker_snapshots` | enabled | authenticated: true<br>service_role: true<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | service_role: true | service_role: true | service_role: true |
 | `circuit_breakers` | enabled | public: auth.role() = 'authenticated' | — | — | — |
 | `client_error_reports` | enabled | service_role: true | service_role: true | service_role: true | service_role: true |
 | `cnpj_enrich_cache` | enabled | — | — | — | — |
@@ -119,14 +119,14 @@
 | `places_api_usage` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | — | — | — |
 | `profiles` | enabled | authenticated: auth.uid() = id | authenticated: auth.uid() = id | authenticated: auth.uid() = id | authenticated: id = auth.uid() |
 | `qa_ingest_tokens` | enabled | — | — | — | — |
-| `qa_reaper_runs` | enabled | authenticated: true<br>service_role: true | service_role: true | service_role: true | service_role: true |
-| `qa_test_runs` | enabled | authenticated: true<br>service_role: true | service_role: true | service_role: true | service_role: true |
+| `qa_reaper_runs` | enabled | authenticated: true<br>service_role: true<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | service_role: true | service_role: true | service_role: true |
+| `qa_test_runs` | enabled | authenticated: true<br>service_role: true<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | service_role: true | service_role: true | service_role: true |
 | `queue_sla_defaults` | enabled | authenticated: true | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `queue_sla_history` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | — | — | — |
-| `reaper_alert_history` | enabled | authenticated: true<br>service_role: true | service_role: true | service_role: true | service_role: true |
+| `reaper_alert_history` | enabled | authenticated: true<br>service_role: true<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | service_role: true | service_role: true | service_role: true |
 | `reaper_alert_settings` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | service_role: true |
 | `retry_policy_advisories` | enabled | authenticated: (organization_id IS NULL AND public.has_role(auth.uid(), 'admin'::app_role)) OR (organization_id IS NOT NULL AND public.has_o | — | — | — |
-| `robots_cache` | enabled | authenticated: true | — | — | — |
+| `robots_cache` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | — | — | — |
 | `role_permissions` | enabled | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>service_role: true |
 | `sales_goal_progress` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `sales_goals` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
@@ -140,17 +140,17 @@
 | `scrape_jobs` | enabled | service_role: true<br>authenticated: public.is_org_member(organization_id, auth.uid()) | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `scrape_queue` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | — | — | — |
 | `scrape_results` | enabled | service_role: true<br>authenticated: public.is_org_member(organization_id, auth.uid()) | service_role: true<br>authenticated: public.is_org_member(organization_id, auth.uid()) | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>authenticated: user_id = auth.uid() |
-| `scrape_worker_state` | enabled | authenticated: true | — | — | — |
+| `scrape_worker_state` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | — | — | — |
 | `sla_alert_history` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | — | — | — |
 | `sla_alert_settings` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `sla_autotune_runs` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | — | — | — |
-| `sla_snapshots` | enabled | authenticated: true | — | — | — |
+| `sla_snapshots` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | — | — | — |
 | `stakeholders` | enabled | service_role: true<br>authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr') | service_role: true<br>authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') |
 | `user_roles` | enabled | authenticated: auth.uid() = user_id<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `v_lusha_cache_stats` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `v_lux_enrichment_health` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
-| `vault_cookie_alert_history` | enabled | authenticated: true | — | — | — |
-| `vault_cookie_snapshots` | enabled | authenticated: true | — | — | — |
+| `vault_cookie_alert_history` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | — | — | — |
+| `vault_cookie_snapshots` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | — | — | — |
 | `warmup_profiles` | enabled | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>service_role: true | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>service_role: true |
 | `web_scrape_dead_letter` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | — | — | — |
 | `web_scrape_queue` | enabled | authenticated: public.is_org_member(organization_id, auth.uid()) | — | — | — |

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `69d59023b3` · branch `main` · 2026-12-13 05:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8dd499ec2` · branch `main` · 2026-12-13 06:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pii_redaction_rules` | pii_rules_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
 | `pii_redaction_rules` | pii_rules_write_admin | ALL | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `next_best_actions` | Members view next_best_actions | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| … +63 linhas — lista completa em `context.json` | | | | | | |
+| … +72 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 

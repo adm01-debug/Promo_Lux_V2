@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "69d59023b3657a3edccf3563f23c7889ee69685f",
+  "commit": "c8dd499ec23d0ac86e3de9400f89fe9919a45bf4",
   "branch": "main",
-  "data_commit": "2026-12-13T02:16:29-03:00",
+  "data_commit": "2026-12-13T02:54:40-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "c8dd499",
+    "data": "2026-12-13",
+    "assunto": "chore(db): versiona as 9 policies de SELECT de admin que so existiam no banco (#534)"
+   },
+   {
+    "sha": "e06f9a9",
+    "data": "2026-12-13",
+    "assunto": "fix(db): indice unico do Oracle sobrevive ao replay (O2) (#533)"
+   },
    {
     "sha": "69d5902",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "611ffd7",
     "data": "2026-12-12",
     "assunto": "docs(qa): recontagem dos itens 001-147 contra o banco de produção (#555)"
-   },
-   {
-    "sha": "f6b16c3",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): verificacao banco x front com evidencia de 2026-12-12 (#574)"
-   },
-   {
-    "sha": "7b17168",
-    "data": "2026-12-12",
-    "assunto": "fix(hooks): espera a organizacao ativa em vez de consultar sem enabled (#557)"
    }
   ],
-  "arquivos_mudados_7d": 524,
+  "arquivos_mudados_7d": 526,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -184,11 +184,11 @@
     "mudancas": 17
    },
    {
-    "pasta": "scripts/automation.config.json",
-    "mudancas": 14
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
-    "pasta": ".github/workflows/ci.yml",
+    "pasta": "scripts/automation.config.json",
     "mudancas": 13
    },
    {
@@ -226,11 +226,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 13
    },
    {
@@ -278,10 +278,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/LGPD.md",
     "mudancas": 9
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1643,
+  "arquivos_total": 1645,
   "arquivos_codigo": 1000,
   "linhas_codigo": 166224,
   "rotas": 14,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 410,
+  "migrations": 412,
   "cron_jobs": 55,
   "testes": 301,
   "workflows": 12,
