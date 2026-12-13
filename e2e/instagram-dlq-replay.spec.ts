@@ -205,6 +205,13 @@ test.describe("Instagram motor — enqueue → resultados → DLQ replay", () =>
 });
 
 test.describe("Monitoring → aba Instagram (UI)", () => {
+  // Em modo demonstração /monitoring devolve o DemoNotice (sem abas); a aba
+  // Instagram só existe com sessão real.
+  test.skip(
+    !process.env.E2E_TEST_EMAIL || !process.env.E2E_TEST_PASSWORD,
+    "aba Instagram exige sessão real (E2E_TEST_EMAIL/E2E_TEST_PASSWORD)",
+  );
+
   test("renderiza painel de conexão e expõe ação de testar credenciais", async ({ page }: { page: Page }) => {
     await loginOrDemo(page);
 
