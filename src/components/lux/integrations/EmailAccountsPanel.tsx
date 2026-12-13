@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useAuth } from "@/contexts/auth-context";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -204,8 +205,13 @@ export function EmailAccountsPanel() {
       // Quando vira pessoal, o owner passa a ser o admin que está fazendo a conversão.
       const patch: { scope_type: "user" | "organization"; user_id?: string } =
         target === "user" ? { scope_type: "user", user_id: user.id } : { scope_type: "organization" };
-      const { error } = await db.from("email_accounts").update(patch).eq("id", acc.id);
+      const { data, error } = await db
+        .from("email_accounts")
+        .update(patch)
+        .eq("id", acc.id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para converter esta caixa.");
       return target;
     },
     onSuccess: (target, acc) => {
