@@ -483,32 +483,43 @@ Deno.serve(async (req: Request) => {
     return json(req, { org_id: orgId, pull: pullResults, synced_at: new Date().toISOString() });
   }
 
-  let companiesQuery = supabase
-    .from("companies")
-    .select("id, name, website, phone, location, sector, description, employees, revenue, raw_data, hubspot_id")
-    .eq("organization_id", orgId)
-    .is("deleted_at", null)
-    .limit(100);
+  const COLUNAS_EMPRESA =
+    "id, name, website, phone, location, sector, description, employees, revenue, raw_data, hubspot_id";
+  // O modo cron roda sozinho: sem paginar, a rodada relia sempre as mesmas 100
+  // empresas e o resto da base nunca chegava ao CRM.
+  const PAGINA = 100;
+  const TETO_EMPRESAS = 1000;
+  const companies: Array<Record<string, unknown>> = [];
+  let compErr: { message: string } | null = null;
 
-  if (companyId) {
-    companiesQuery = supabase
+  for (let offset = 0; offset < TETO_EMPRESAS; offset += PAGINA) {
+    let pagina = supabase
       .from("companies")
-      .select("id, name, website, phone, location, sector, description, employees, revenue, raw_data, hubspot_id")
+      .select(COLUNAS_EMPRESA)
       .eq("organization_id", orgId)
-      .eq("id", companyId)
-      .is("deleted_at", null);
+      .is("deleted_at", null)
+      .order("id", { ascending: true })
+      .range(offset, offset + PAGINA - 1);
+    if (companyId) pagina = pagina.eq("id", companyId);
+
+    const { data, error } = await pagina;
+    if (error) {
+      compErr = error;
+      break;
+    }
+    companies.push(...((data ?? []) as unknown as Array<Record<string, unknown>>));
+    if (companyId || !data || data.length < PAGINA) break;
   }
 
-  const { data: companies, error: compErr } = await companiesQuery;
   if (compErr) return json(req, { error: compErr.message }, 500);
 
   const results = { created: 0, updated: 0, failed: 0, errors: [] as string[] };
   // Negocio local -> id da empresa no HubSpot, para ligar os dois la.
   const hsPorEmpresa = new Map<string, string>();
 
-  for (const company of (companies ?? [])) {
+  for (const company of companies) {
     try {
-      const { hs_id, action } = await upsertHubSpotCompany(apiKey, company as Record<string, unknown>);
+      const { hs_id, action } = await upsertHubSpotCompany(apiKey, company);
       hsPorEmpresa.set(company.id as string, hs_id);
       if (action === "created") results.created++;
       else results.updated++;
@@ -531,18 +542,31 @@ Deno.serve(async (req: Request) => {
   };
 
   const dealCols = "id, title, description, value, expected_close_date, company_id, hubspot_id";
-  const { data: deals, error: dealsErr } = await supabase
-    .from("deals")
-    .select(dealCols)
-    .eq("organization_id", orgId)
-    .is("deleted_at", null)
-    .limit(200);
-  if (dealsErr) dealsResults.errors.push(`leitura de negocios: ${dealsErr.message}`);
+  // Mesmo motivo das empresas: sem paginar, so os 200 primeiros negocios
+  // chegavam ao CRM e o resto envelhecia em silencio.
+  const PAGINA_NEGOCIOS = 200;
+  const TETO_NEGOCIOS = 2000;
+  const deals: Array<Record<string, unknown>> = [];
+  for (let offset = 0; offset < TETO_NEGOCIOS; offset += PAGINA_NEGOCIOS) {
+    const { data: pagina, error: pagErr } = await supabase
+      .from("deals")
+      .select(dealCols)
+      .eq("organization_id", orgId)
+      .is("deleted_at", null)
+      .order("id", { ascending: true })
+      .range(offset, offset + PAGINA_NEGOCIOS - 1);
+    if (pagErr) {
+      dealsResults.errors.push(`leitura de negocios: ${pagErr.message}`);
+      break;
+    }
+    deals.push(...((pagina ?? []) as unknown as Array<Record<string, unknown>>));
+    if (!pagina || pagina.length < PAGINA_NEGOCIOS) break;
+  }
 
   const nomesEmpresas = new Map<string, string>();
-  for (const c of (companies ?? [])) nomesEmpresas.set(c.id as string, c.name as string);
+  for (const c of companies) nomesEmpresas.set(c.id as string, c.name as string);
 
-  for (const deal of (deals ?? [])) {
+  for (const deal of deals) {
     const dono = deal.company_id as string | null;
     // Empresa fora do lote (ou negocio sem empresa numa sync pontual) fica
     // para o proximo ciclo: assim o vinculo com a conta nunca se perde.
@@ -592,12 +616,16 @@ Deno.serve(async (req: Request) => {
     errors: [] as string[],
   };
 
+  // Contatos tambem precisam paginar: com 200 fixos os contatos alem do lote
+  // nunca chegavam ao HubSpot.
+  const PAGINA_STAKEHOLDERS = 200;
   let stakeholdersQuery = supabase
     .from("stakeholders")
     .select("id, company_id, full_name, email, phone, role, linkedin_url, hubspot_id")
     .eq("organization_id", orgId)
     .is("deleted_at", null)
-    .limit(200);
+    .order("id", { ascending: true })
+    .range(0, PAGINA_STAKEHOLDERS - 1);
   if (companyId) stakeholdersQuery = stakeholdersQuery.eq("company_id", companyId);
 
   const { data: stakeholders, error: stErr } = await stakeholdersQuery;
