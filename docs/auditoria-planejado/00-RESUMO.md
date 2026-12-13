@@ -78,7 +78,7 @@ Cada item aponta o bloco onde está a evidência completa (`arquivo:linha`). Sta
 42. **A** — Nenhuma das ~25 chamadas a serviços externos tem timeout (etapas 181–190). [04]
 43. **P** — Mock Apify é código morto (o worker usa HikerAPI, `instagram-worker/index.ts:19`, e grava `raw: null`); `instagram-enqueue` não tem chamador no front. [05]
 44. **P** — Índice único total `(organization_id, linkedin_public_id)`: no repo só existe a versão parcial (`20260715164721_*.sql:21-23`); um replay das migrations devolve o erro 42P10 no `onConflict` do Oracle e da `lusha-search`. [05]
-45. **P** — `gmaps-places-search` não tem chamador → `places_api_usage` vazio pelo caminho real; `company_reviews` sem escritor. [06]
+45. **P** — `gmaps-places-search` não tem chamador → `places_api_usage` vazio pelo caminho real. `company_reviews` **resolvida**: escritor automático na raspagem (`_shared/scrape-results-save.ts`, item 45 de 08-reverificacao) e escrita manual (criar/editar/excluir) na aba de avaliações da empresa. [06]
 46. **NV** — Login Google depende do broker OAuth da Lovable, declarada morta. [01]
 
 ### 2.6 LGPD e compliance
