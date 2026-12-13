@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 406,
+ "migrations": 407,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -6161,9 +6161,16 @@
      "nome": "client_error_reports_ocorrido_em_idx",
      "colunas": "ocorrido_em DESC",
      "unico": false
+    },
+    {
+     "nome": "client_error_reports_organization_id_idx",
+     "colunas": "organization_id, ocorrido_em DESC",
+     "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
    "criada_em": "20261203200100_monitoramento_erro_navegador.sql",
    "usada_no_front": 0,
    "usada_em_edges": [

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1cf091a7e2` · branch `main` · 2026-12-12 23:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6c50f3848` · branch `main` · 2026-12-13 00:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `email_sync_log` | `id` | PK; default gen_random_uuid() |
 | `email_sync_log` | `email_account_id` | obrigatório; FK → email_accounts.id ON DELETE CASCADE |
 | `email_sync_log` | `organization_id` | obrigatório |
-| … +980 linhas — lista completa em `context.json` | | |
+| … +982 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 

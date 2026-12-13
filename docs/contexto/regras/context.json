@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1cf091a7e2ea8cf44105b9e36ce661a9d658b6c1",
+  "sha": "b6c50f3848f27206e63367b3749d662061f877d9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-12 23:46 UTC",
-  "files_total": 1653,
-  "code_files": 1419,
-  "code_lines": 200619
+  "generated_at": "2026-12-13 00:12 UTC",
+  "files_total": 1654,
+  "code_files": 1420,
+  "code_lines": 200635
  },
  "version": "1.3.2",
- "facts_hash": "d240d91dbd8a8611",
+ "facts_hash": "1d7632486947ac10",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 598,
-   ".sql": 419,
+   ".sql": 420,
    ".tsx": 364,
    ".mjs": 28,
    ".py": 7,
@@ -12099,7 +12099,7 @@
      {
       "name": "organization_id",
       "type": "uuid",
-      "fk": "",
+      "fk": "organizations.id ON DELETE SET NULL",
       "generated": "",
       "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
      },
@@ -12140,7 +12140,8 @@
      }
     ],
     "constraints": [
-     "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query'))"
+     "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query'))",
+     "constraint client_error_reports_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE SET NULL NOT VALID"
     ],
     "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
     "comment": "Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role.",
@@ -26883,6 +26884,14 @@
     "unique": false,
     "where": "WHERE personalized_body IS NULL",
     "src": "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql"
+   },
+   {
+    "name": "client_error_reports_organization_id_idx",
+    "table": "client_error_reports",
+    "columns": "organization_id, ocorrido_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql"
    }
   ],
   "cron_jobs": [
@@ -27382,6 +27391,7 @@
    "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
    "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
+   "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -43057,8 +43067,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 406,
-   "lines": 33404,
+   "files": 407,
+   "lines": 33420,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57661,6 +57671,11 @@
    },
    {
     "table": "client_error_reports",
+    "column": "organization_id",
+    "rule": "FK → organizations.id ON DELETE SET NULL"
+   },
+   {
+    "table": "client_error_reports",
     "column": "ocorrido_em",
     "rule": "default now()"
    },
@@ -57673,6 +57688,11 @@
     "table": "client_error_reports",
     "column": "(tabela)",
     "rule": "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query'))"
+   },
+   {
+    "table": "client_error_reports",
+    "column": "(tabela)",
+    "rule": "constraint client_error_reports_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE SET NULL NOT VALID"
    },
    {
     "table": "company_score_history",
@@ -136329,6 +136349,10 @@
    "path": "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
    "lines": 66
   },
+  "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql": {
+   "path": "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
+   "lines": 16
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -136339,10 +136363,19 @@
   }
  },
  "git": {
-  "sha": "1cf091a7e2ea8cf44105b9e36ce661a9d658b6c1",
+  "sha": "b6c50f3848f27206e63367b3749d662061f877d9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "b6c50f3",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(db): vinculo da organizacao no coletor de erros do navegador (#577)",
+    "files": [
+     "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql"
+    ]
+   },
    {
     "sha": "1cf091a",
     "date": "2026-12-12",
@@ -136752,17 +136785,6 @@
      "docs/auditoria-planejado/05-integracoes-lgpd.md",
      "docs/auditoria-planejado/06-backend-banco.md"
     ]
-   },
-   {
-    "sha": "9c9028e",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(lgpd): politica de privacidade deixa de publicar canal no dominio morto lux-ai.com.br (#538)",
-    "files": [
-     "docs/LGPD.md",
-     "src/lib/encarregado-dados.ts",
-     "src/pages/PrivacyPolicy.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -136835,15 +136857,15 @@
     2
    ],
    [
+    "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
     1
    ],
    [
     "src/components/lux/analytics/LeaderboardTab.tsx",
-    1
-   ],
-   [
-    "src/hooks/useLeaderboard.ts",
     1
    ]
   ]

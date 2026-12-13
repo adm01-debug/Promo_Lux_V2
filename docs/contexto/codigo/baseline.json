@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1cf091a7e2ea8cf44105b9e36ce661a9d658b6c1",
+  "commit": "b6c50f3848f27206e63367b3749d662061f877d9",
   "branch": "main",
-  "data_commit": "2026-12-12T20:13:52-03:00",
+  "data_commit": "2026-12-12T20:35:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "b6c50f3",
+    "data": "2026-12-12",
+    "assunto": "fix(db): vinculo da organizacao no coletor de erros do navegador (#577)"
+   },
    {
     "sha": "1cf091a",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "cd594bd",
     "data": "2026-12-12",
     "assunto": "fix(cache): lista de campanhas e saude da DLQ por organizacao; barra mobile nao finge zero (#573)"
-   },
-   {
-    "sha": "97ed4c7",
-    "data": "2026-12-12",
-    "assunto": "fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)"
    }
   ],
-  "arquivos_mudados_7d": 496,
+  "arquivos_mudados_7d": 497,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1630,
+  "arquivos_total": 1631,
   "arquivos_codigo": 996,
   "linhas_codigo": 164632,
   "rotas": 14,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 406,
+  "migrations": 407,
   "cron_jobs": 55,
   "testes": 298,
   "workflows": 12,
