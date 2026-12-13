@@ -8,13 +8,13 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 55 |
+| IMPLEMENTADO | 56 |
 | PARCIAL | 58 |
-| AUSENTE | 30 |
+| AUSENTE | 29 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
 
-**Matriz §3 (50 linhas) revalidada:** 24 IMPLEMENTADO · 19 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
+**Matriz §3 (50 linhas) revalidada:** 25 IMPLEMENTADO · 18 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
 
 ### Inconsistências internas do próprio doc
 - Linhas 290–305: "45/50 completos", depois "Ausentes de verdade (4)" e logo abaixo "Ausentes de verdade (5)", com `scim` contado como ausente e também como ✅ (#5). A linha 305 diz que "#43 a11y é parcial", mas a linha 281 marca #43 ✅.
@@ -149,7 +149,7 @@
 | 5 | SCIM | ✅ | PARCIAL | Sem `/Groups` (H2) |
 | 6 | MFA/2FA | ✅ | PARCIAL | Sem enforcement por org (H3) |
 | 7 | SOC 2 | 🟡 | NÃO VERIFICÁVEL | Processo externo |
-| 8 | GDPR/LGPD docs | ✅ | PARCIAL | Faltam DPA, Política de Privacidade, ROPA e DPIA (H8) |
+| 8 | GDPR/LGPD docs | ✅ | IMPLEMENTADO | `docs/LGPD-DPA.md`, `docs/LGPD-ROPA.md`, `docs/LGPD-DPIA.md`, `docs/LGPD.md` e `src/pages/PrivacyPolicy.tsx` (H8, R4.5) |
 | 10 | Activities timeline | ✅ | PARCIAL | Só por deal (B3) |
 | 11 | Tasks & reminders | ✅ | IMPLEMENTADO no código | Assignee, recorrência e snooze em `deal_tasks`; lembrete server-side por cron (B4) |
 | 16 | LinkedIn touches | ✅ | AUSENTE | `lusha-*`/`StakeholderFinderView` fazem **enriquecimento**; não há toque/outreach no LinkedIn (C8) |
@@ -162,7 +162,7 @@
 | 29 | Conversation intel | ✅ | PARCIAL | Sem transcrição (I5) |
 | 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário + lote por destinatário (I4 implementado); falta reescrita individual no drawer |
 | 31 | Workflow visual editor | ✅ | PARCIAL | 6 de 9 tipos não executam (E1) |
-| 32 | Workflow scheduling | ✅ | AUSENTE | Nenhum cron chama `workflow-engine` (E2) |
+| 32 | Workflow scheduling | ✅ | IMPLEMENTADO (2026-12-13) | E2 entregue: cron `workflow-engine-scheduled-30min` **ativo em producao** (`cron.job`, `13,43 * * * *`, `POST /functions/v1/workflow-engine?action=run-scheduled&limit=5`), lido via Management API em 2026-12-13; engine com `run-scheduled` em `supabase/functions/workflow-engine/index.ts`. Complemento E3 (gatilhos por evento, PR #612) dispara o mesmo engine fora do horario | Fechado |
 | 33 | Custom dashboards | ✅ | PARCIAL | Só reordenar (F1) |
 | 41 | RLS por tenant | ✅ | NÃO VERIFICÁVEL | Sem snapshot do banco (1.1) |
 | 43 | a11y WCAG AA | ✅ | PARCIAL | O próprio doc diz "44 de 50 critérios" (GAPS:305); existe `e2e/accessibility.spec.ts` |
@@ -190,7 +190,7 @@
 | R4.2 | SCIM 2.0 | GAPS:363 | PARCIAL | Ver H2 | `/Groups` |
 | R4.3 | IP allowlist + session management UI | GAPS:364 | PARCIAL | Sessões OK (`list_my_sessions`/`revoke_my_session`, `ActiveSessionsPanel`); allowlist sem enforcement (H4) | Enforcement |
 | R4.4 | Auditoria SOC 2 Type II (Vanta/Drata) | GAPS:365 | NÃO VERIFICÁVEL | Externo | — |
-| R4.5 | DPA, Privacy Policy, ROPA, DPIA documentados | GAPS:366 | AUSENTE | Ver H8 (só `LGPD.md`) | Os 4 documentos |
+| R4.5 | DPA, Privacy Policy, ROPA, DPIA documentados | GAPS:366 | IMPLEMENTADO (2026-12-07) | Descoberto na varredura de 2026-12-13: **os 4 documentos ja existiam** e o gap estava desatualizado. `docs/LGPD-DPA.md` (63 linhas, 10 operadores com `arquivo:linha` do que e enviado e as 8 clausulas do art. 39), `docs/LGPD-ROPA.md` (58 linhas, 11 operacoes com titular/dado/finalidade/base legal/tabela/retencao/operador, inventario medido em `pttzwlbidamibjssqiqb`), `docs/LGPD-DPIA.md` (66 linhas, 10 riscos com probabilidade x impacto e controle real), politica publica `src/pages/PrivacyPolicy.tsx` montada em `src/App.tsx:298`. `docs/LGPD.md:31-33` liga os tres e a linha 167 registra a publicacao; `docs/auditoria-planejado/08-reverificacao-2026-12-05.md:158` (item 48) fecha o achado | Fechado |
 | R4.6 | Lead scoring por ML treinado | GAPS:367 | PARCIAL | Ver I2 | Modelo treinado |
 | R4.7 | Email writer IA em massa | GAPS:368 | IMPLEMENTADO | Ver I4 | Reescrita individual |
 | R4.8 | Conversation intelligence "transcrição + sentiment via Gemini Pro" | GAPS:369 | PARCIAL | Sentimento com Gemini **Flash**, sem transcrição (I5) | Transcrição |
