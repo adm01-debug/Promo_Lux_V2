@@ -8,8 +8,8 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 72 |
-| PARCIAL | 42 |
+| IMPLEMENTADO | 73 |
+| PARCIAL | 41 |
 | AUSENTE | 29 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
@@ -137,7 +137,7 @@
 ### GAPS-ENTERPRISE.md (§2.10 Operações & DevEx)
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
-| J4 | Help center (artigos, vídeos, chat) | GAPS:219 | PARCIAL | Só um link externo, "Central de Ajuda" → `https://docs.lux-ai.com.br` (`command-palette/commandPaletteData.ts:61`). **Medido 2026-12-12:** `https://docs.lux-ai.com.br` **não resolve** (NXDOMAIN) — o item "Central de Ajuda" do command palette abre link morto em produção | Conteúdo de ajuda real e chat de suporte |
+| J4 | Help center (artigos, vídeos, chat) | GAPS:219 | IMPLEMENTADO (2026-12-13) | Central de ajuda nativa em rota publica `/ajuda` (`src/pages/HelpCenter.tsx`) com conteudo em `src/lib/helpContent.ts` (7 categorias, 20 artigos escritos a partir do comportamento real do produto, busca que ignora acento/caixa e tambem casa o rotulo da categoria). O item "Central de Ajuda" do menu (`layout/nav-items.ts`) e da command palette (`commandPaletteData.ts:63`) deixou de abrir `docs.lux-ai.com.br`, dominio que nao resolve (NXDOMAIN medido em 2026-12-12), e passa a cair em `/ajuda`; suporte por e-mail e OpenAPI vem de `src/lib/helpLinks.ts`; 8 testes em `src/lib/helpContent.test.ts`. PR #626 | Videos e chat ao vivo seguem fora: video exige hospedagem de midia e chat exige provedor de mensageria |
 | J6 | Observabilidade "Sentry, Datadog, New Relic front+back" | GAPS:221 | PARCIAL | Só logs estruturados. `rg '"@sentry' package.json` → 0 | APM/erro de front e back |
 | J7 | Backup PITR + DR runbook | GAPS:222 | PARCIAL | O runbook existe (`docs/runbooks/disaster-recovery.md:4`, RPO ≤15 min/RTO ≤30 min). Se o PITR está ativo é config de painel (NÃO VERIFICÁVEL) | Confirmar PITR no plano Supabase e testar o restore |
 | J8 | Sandbox/staging "Ambiente cliente para testes" | GAPS:223 | PARCIAL | Existe o Environment `staging` só para o deploy de edge (`.github/workflows/edge-functions-deploy.yml:49`) | Sandbox por cliente/org |
