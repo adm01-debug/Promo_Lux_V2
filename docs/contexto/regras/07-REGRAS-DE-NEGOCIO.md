@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65546ba8d9` · branch `main` · 2026-12-13 04:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `364fc7b47c` · branch `main` · 2026-12-13 05:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1008,6 +1008,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transferir_propriedade` | somente o dono atual pode transferir a propriedade | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 | `transferir_propriedade` | o destino ja e o dono | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 | `transferir_propriedade` | o novo dono precisa ser membro da organizacao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
+| `purge_dead_letter` | Proibido: purge_dead_letter requer vinculo com organizacao ou service_role | `supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql` |
 | `get_dashboard_stats` | Acesso negado a organizacao | `supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql` |
 
 ## E. Estados, máquinas de estado e transições

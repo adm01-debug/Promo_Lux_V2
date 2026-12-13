@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "65546ba8d965ba3ad5415fb830897098db259a4a",
+  "commit": "364fc7b47c4686291fcfb64700bb3fef37da5607",
   "branch": "main",
-  "data_commit": "2026-12-13T01:17:00-03:00",
+  "data_commit": "2026-12-13T01:52:04-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "364fc7b",
+    "data": "2026-12-13",
+    "assunto": "fix(seguranca): purge_dead_letter com escopo por organizacao (#530)"
+   },
    {
     "sha": "65546ba",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "936c3cd",
     "data": "2026-12-12",
     "assunto": "fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)"
-   },
-   {
-    "sha": "9e591f1",
-    "data": "2026-12-12",
-    "assunto": "feat(demo): aviso de demonstração nas três rotas de página própria (#554)"
    }
   ],
-  "arquivos_mudados_7d": 522,
+  "arquivos_mudados_7d": 523,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1641,
+  "arquivos_total": 1642,
   "arquivos_codigo": 1000,
   "linhas_codigo": 166224,
   "rotas": 14,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 408,
+  "migrations": 409,
   "cron_jobs": 55,
   "testes": 301,
   "workflows": 12,

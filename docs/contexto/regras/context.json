@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "65546ba8d965ba3ad5415fb830897098db259a4a",
+  "sha": "364fc7b47c4686291fcfb64700bb3fef37da5607",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 04:38 UTC",
-  "files_total": 1664,
-  "code_files": 1425,
-  "code_lines": 202357
+  "generated_at": "2026-12-13 05:10 UTC",
+  "files_total": 1665,
+  "code_files": 1426,
+  "code_lines": 202439
  },
  "version": "1.3.2",
- "facts_hash": "57a7bf81d27cfb31",
+ "facts_hash": "267167f553678a42",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 601,
-   ".sql": 421,
+   ".sql": 422,
    ".tsx": 365,
    ".mjs": 28,
    ".py": 7,
@@ -19577,14 +19577,18 @@
     "args": "_replayed_retention_days integer DEFAULT 30, _stale_retention_days integer DEFAULT 90",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
+    "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_replayed integer := 0; v_stale integer := 0; BEGIN PERFORM public.assert_service_or_admin(); WITH del AS (DELETE FROM public.scrape_dead_letter WHERE replayed_at IS NOT NULL AND replayed_at < now() - make_interval(days => GREATEST(_replayed_retention_days, 1)) RETURNING 1) SELECT count(*) INTO v_replayed FROM del; WITH del AS (DELETE FROM public.scrape_dead_letter WHERE replayed_at IS NULL AND failed_at < now() - make_interval(days => GREATEST(_stale_retention_days, 1)) RETURNING 1) SELECT count(*) INTO v_stale FROM del; RETURN v_replayed + v_stale; END;",
-    "raises": [],
+    "body": "DECLARE v_replayed integer := 0; v_stale integer := 0; v_is_privileged boolean := false; v_orgs uuid[]; BEGIN v_is_privileged := coalesce(current_setting('request.jwt.claims', true)::jsonb ->> 'role', '') = 'service_role' OR coalesce(current_setting('request.jwt.role', true), '') = 'service_role' OR session_user IN ('postgres', 'supabase_admin', 'supabase_auth_admin', 'supabase_storage_admin', 'supabase_realtime_admin'); IF NOT v_is_privileged THEN SELECT array_agg(om.organization_id) INTO v_orgs FROM public.organization_members om WHERE om.user_id = auth.uid() AND om.deleted_at IS NULL; IF v_orgs IS NULL THEN RAISE EXCEPTION 'Proibido: purge_dead_letter requer vinculo com organizacao ou ser …",
+    "raises": [
+     "Proibido: purge_dead_letter requer vinculo com organizacao ou service_role"
+    ],
     "tables": [
      "del",
+     "organization_members",
      "scrape_dead_letter",
+     "v_orgs",
      "v_replayed",
      "v_stale"
     ]
@@ -27390,6 +27394,7 @@
    "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql",
    "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
    "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
+   "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql",
    "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
    "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
@@ -37027,6 +37032,22 @@
     "src": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "purge_dead_letter",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purge_dead_letter",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "sales_goal_progress",
@@ -38156,6 +38177,11 @@
     "function": "transferir_propriedade",
     "msg": "o novo dono precisa ser membro da organizacao",
     "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
+   },
+   {
+    "function": "purge_dead_letter",
+    "msg": "Proibido: purge_dead_letter requer vinculo com organizacao ou service_role",
+    "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
    },
    {
     "function": "get_dashboard_stats",
@@ -43093,8 +43119,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 408,
-   "lines": 33550,
+   "files": 409,
+   "lines": 33632,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -82513,14 +82539,18 @@
     "args": "_replayed_retention_days integer DEFAULT 30, _stale_retention_days integer DEFAULT 90",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
+    "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_replayed integer := 0; v_stale integer := 0; BEGIN PERFORM public.assert_service_or_admin(); WITH del AS (DELETE FROM public.scrape_dead_letter WHERE replayed_at IS NOT NULL AND replayed_at < now() - make_interval(days => GREATEST(_replayed_retention_days, 1)) RETURNING 1) SELECT count(*) INTO v_replayed FROM del; WITH del AS (DELETE FROM public.scrape_dead_letter WHERE replayed_at IS NULL AND failed_at < now() - make_interval(days => GREATEST(_stale_retention_days, 1)) RETURNING 1) SELECT count(*) INTO v_stale FROM del; RETURN v_replayed + v_stale; END;",
-    "raises": [],
+    "body": "DECLARE v_replayed integer := 0; v_stale integer := 0; v_is_privileged boolean := false; v_orgs uuid[]; BEGIN v_is_privileged := coalesce(current_setting('request.jwt.claims', true)::jsonb ->> 'role', '') = 'service_role' OR coalesce(current_setting('request.jwt.role', true), '') = 'service_role' OR session_user IN ('postgres', 'supabase_admin', 'supabase_auth_admin', 'supabase_storage_admin', 'supabase_realtime_admin'); IF NOT v_is_privileged THEN SELECT array_agg(om.organization_id) INTO v_orgs FROM public.organization_members om WHERE om.user_id = auth.uid() AND om.deleted_at IS NULL; IF v_orgs IS NULL THEN RAISE EXCEPTION 'Proibido: purge_dead_letter requer vinculo com organizacao ou ser …",
+    "raises": [
+     "Proibido: purge_dead_letter requer vinculo com organizacao ou service_role"
+    ],
     "tables": [
      "del",
+     "organization_members",
      "scrape_dead_letter",
+     "v_orgs",
      "v_replayed",
      "v_stale"
     ]
@@ -87295,6 +87325,11 @@
     "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
    },
    {
+    "function": "purge_dead_letter",
+    "msg": "Proibido: purge_dead_letter requer vinculo com organizacao ou service_role",
+    "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
+   },
+   {
     "function": "get_dashboard_stats",
     "msg": "Acesso negado a organizacao",
     "src": "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql"
@@ -91820,7 +91855,8 @@
    "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
    "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
    "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql",
-   "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql"
+   "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
+   "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -101579,6 +101615,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "purge_dead_letter",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purge_dead_letter",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
    },
    {
     "kind": "grant",
@@ -136655,6 +136707,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql": {
+   "path": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql",
+   "lines": 82,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql": {
    "path": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "lines": 156
@@ -136677,10 +136734,19 @@
   }
  },
  "git": {
-  "sha": "65546ba8d965ba3ad5415fb830897098db259a4a",
+  "sha": "364fc7b47c4686291fcfb64700bb3fef37da5607",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "364fc7b",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): purge_dead_letter com escopo por organizacao (#530)",
+    "files": [
+     "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
+    ]
+   },
    {
     "sha": "65546ba",
     "date": "2026-12-13",
@@ -137084,24 +137150,6 @@
      "src/hooks/useRolePermissions.ts",
      "src/hooks/useWebhooks.ts"
     ]
-   },
-   {
-    "sha": "9714506",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(deals): escrita barrada pela RLS deixa de anunciar sucesso (#560)",
-    "files": [
-     "src/components/lux/DealsView.tsx",
-     "src/components/lux/SettingsView.tsx",
-     "src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx",
-     "src/components/lux/analytics/GoalsTab.tsx",
-     "src/components/lux/deals/LostReasonsDialog.tsx",
-     "src/hooks/useDeals.ts",
-     "src/hooks/useLostReasons.ts",
-     "src/hooks/useSalesGoals.ts",
-     "src/hooks/useWarmupProfile.ts",
-     "src/lib/write-guard.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -137142,10 +137190,6 @@
     2
    ],
    [
-    "src/components/lux/SettingsView.tsx",
-    2
-   ],
-   [
     "src/components/lux/WorkflowsView.tsx",
     2
    ],
@@ -137162,19 +137206,7 @@
     2
    ],
    [
-    "src/components/lux/analytics/GoalsTab.tsx",
-    2
-   ],
-   [
-    "src/hooks/useSalesGoals.ts",
-    2
-   ],
-   [
     "src/components/lux/company-detail/tabs/ContactsTab.tsx",
-    2
-   ],
-   [
-    "src/components/lux/deals/LostReasonsDialog.tsx",
     2
    ],
    [
@@ -137184,6 +137216,22 @@
    [
     "src/pages/Index.tsx",
     2
+   ],
+   [
+    "src/components/lux/OrganizationsView.tsx",
+    2
+   ],
+   [
+    "src/hooks/useICPConfig.ts",
+    2
+   ],
+   [
+    "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
+    1
    ]
   ]
  }
