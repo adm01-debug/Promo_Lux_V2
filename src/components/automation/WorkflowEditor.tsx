@@ -234,6 +234,10 @@ function ConfigFields({
             </SelectContent>
           </Select>
         </div>
+        <p className="col-span-2 text-[10px] text-muted-foreground">
+          O run pausa neste passo e retoma sozinho depois do prazo — os passos
+          seguintes só rodam na volta.
+        </p>
       </div>
     );
   }
@@ -339,6 +343,44 @@ function ConfigFields({
   return null;
 }
 
+const RAMO_LABEL: Record<string, string> = {
+  herdar: "Seguir a última condição",
+  sempre: "Sempre (ignora a condição)",
+  se_verdadeiro: "Só se a condição foi atendida",
+  se_falso: "Só se a condição NÃO foi atendida (else)",
+};
+
+function RamoDoPasso({
+  ramo,
+  onChange,
+}: {
+  ramo: string;
+  onChange: (ramo: string) => void;
+}) {
+  return (
+    <div className="space-y-1">
+      <Label className="text-[10px] text-muted-foreground">
+        Quando este passo roda
+      </Label>
+      <Select value={ramo} onValueChange={onChange}>
+        <SelectTrigger className="h-7 text-xs">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {Object.entries(RAMO_LABEL).map(([valor, rotulo]) => (
+            <SelectItem key={valor} value={valor} className="text-xs">
+              {rotulo}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <p className="text-[10px] text-muted-foreground">
+        Use junto com um passo de Condição para montar o caminho "se / senão".
+      </p>
+    </div>
+  );
+}
+
 function defaultConfig(type: StepType): Record<string, unknown> {
   switch (type) {
     case "scrape":
@@ -420,7 +462,6 @@ export function WorkflowEditor({
     });
   }, []);
 
-  const temPassoNaoExecutado = steps.some((s) => !STEP_META[s.type]?.phase);
 
   return (
     <div className={cn("space-y-3", className)}>
@@ -446,14 +487,6 @@ export function WorkflowEditor({
               ))}
             </SelectContent>
           </Select>
-        </div>
-      )}
-
-      {temPassoNaoExecutado && (
-        <div className="rounded-md border border-warning/30 bg-warning/5 p-2 text-[10px] text-warning">
-          Passos de e-mail, espera, condição, notificação, webhook e tag ficam salvos no workflow,
-          mas o motor de execução ainda não os roda — hoje o pipeline executa só coleta,
-          enriquecimento e score.
         </div>
       )}
 
@@ -494,14 +527,6 @@ export function WorkflowEditor({
                   disabled={readOnly}
                   className="h-7 text-xs flex-1 bg-background/60"
                 />
-                {!STEP_META[step.type]?.phase && (
-                  <span
-                    className="rounded px-1 py-0.5 text-[9px] font-medium border border-warning/40 bg-warning/10 text-warning shrink-0"
-                    title="O motor executa só as fases de coleta, enriquecimento e score. Este passo é salvo mas não roda."
-                  >
-                    não executa
-                  </span>
-                )}
                 {!readOnly && (
                   <div className="flex gap-1 shrink-0">
                     <Button
@@ -544,11 +569,17 @@ export function WorkflowEditor({
                 )}
               </div>
               {isExpanded && !readOnly && (
-                <div className="mt-2 pl-1">
+                <div className="mt-2 space-y-2 pl-1">
                   <ConfigFields
                     step={step}
                     onChange={(patch) => updateConfig(step.id, patch)}
                   />
+                  {!STEP_META[step.type]?.phase && (
+                    <RamoDoPasso
+                      ramo={(step.config.ramo as string) ?? "herdar"}
+                      onChange={(ramo) => updateConfig(step.id, { ramo })}
+                    />
+                  )}
                 </div>
               )}
             </div>
