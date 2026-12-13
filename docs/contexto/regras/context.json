@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b18c47228837a1fa54b77d3f57eb598d395dcd87",
+  "sha": "8393e73d74f0908af927700886a525d9c81f6a57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 09:21 UTC",
-  "files_total": 1676,
-  "code_files": 1437,
-  "code_lines": 203505
+  "generated_at": "2026-12-13 09:37 UTC",
+  "files_total": 1677,
+  "code_files": 1438,
+  "code_lines": 203599
  },
  "version": "1.3.2",
- "facts_hash": "d96f4c7e40cb8d92",
+ "facts_hash": "23908da33dd7dd14",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 603,
-   ".sql": 431,
+   ".sql": 432,
    ".tsx": 365,
    ".mjs": 28,
    ".py": 7,
@@ -23228,6 +23228,21 @@
      "notifications"
     ]
    },
+   "guard_soft_delete_apenas_admin": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP <> 'UPDATE' THEN RETURN NEW; END IF; IF NEW.deleted_at IS NOT DISTINCT FROM OLD.deleted_at THEN RETURN NEW; END IF; IF OLD.deleted_at IS NULL THEN RETURN NEW; END IF; IF auth.uid() IS NULL THEN RETURN NEW; END IF; IF NOT public.has_org_role(NEW.organization_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)', TG_TABLE_NAME USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "raises": [
+     "somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -27508,6 +27523,7 @@
    "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql",
    "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql",
    "supabase/migrations/20261212130000_qualificado_60_no_dashboard.sql",
+   "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
    "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
    "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
@@ -37185,6 +37201,14 @@
     "src": "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_soft_delete_apenas_admin",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "sales_goal_progress",
@@ -38329,6 +38353,11 @@
     "function": "create_default_deal_stages",
     "msg": "Organização não encontrada para o usuário %",
     "src": "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql"
+   },
+   {
+    "function": "guard_soft_delete_apenas_admin",
+    "msg": "somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)",
+    "src": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql"
    },
    {
     "function": "get_dashboard_stats",
@@ -43266,8 +43295,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 418,
-   "lines": 34618,
+   "files": 419,
+   "lines": 34712,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -86365,6 +86394,21 @@
      "notifications"
     ]
    },
+   "guard_soft_delete_apenas_admin": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP <> 'UPDATE' THEN RETURN NEW; END IF; IF NEW.deleted_at IS NOT DISTINCT FROM OLD.deleted_at THEN RETURN NEW; END IF; IF OLD.deleted_at IS NULL THEN RETURN NEW; END IF; IF auth.uid() IS NULL THEN RETURN NEW; END IF; IF NOT public.has_org_role(NEW.organization_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)', TG_TABLE_NAME USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "raises": [
+     "somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -87609,6 +87653,11 @@
     "function": "create_default_deal_stages",
     "msg": "Organização não encontrada para o usuário %",
     "src": "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql"
+   },
+   {
+    "function": "guard_soft_delete_apenas_admin",
+    "msg": "somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)",
+    "src": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql"
    },
    {
     "function": "get_dashboard_stats",
@@ -92150,7 +92199,8 @@
    "supabase/migrations/20261212020000_versionar_crons_producao.sql",
    "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
    "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql",
-   "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql"
+   "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql",
+   "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -92259,6 +92309,7 @@
    "get_sector_summary",
    "get_survey_by_token",
    "get_warmup_slot",
+   "guard_soft_delete_apenas_admin",
    "handle_new_organization",
    "handle_new_user",
    "has_org_role",
@@ -101949,6 +102000,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_soft_delete_apenas_admin",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql"
    },
    {
     "kind": "grant",
@@ -137096,6 +137155,11 @@
    "path": "supabase/migrations/20261212130000_qualificado_60_no_dashboard.sql",
    "lines": 43
   },
+  "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql": {
+   "path": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
+   "lines": 94,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql": {
    "path": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "lines": 156
@@ -137118,10 +137182,19 @@
   }
  },
  "git": {
-  "sha": "b18c47228837a1fa54b77d3f57eb598d395dcd87",
+  "sha": "8393e73d74f0908af927700886a525d9c81f6a57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "8393e73",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(banco): so admin restaura registro da lixeira (item 129) (#566)",
+    "files": [
+     "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql"
+    ]
+   },
    {
     "sha": "b18c472",
     "date": "2026-12-13",
@@ -137456,62 +137529,6 @@
      "docs/auditoria-planejado/06-backend-banco.md",
      "docs/validation-inventory.md"
     ]
-   },
-   {
-    "sha": "d803605",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(ts): liga noUnusedLocals/noUnusedParameters e conclui os simbolos orfaos (consolida #543 e #583) (#586)",
-    "files": [
-     "src/components/lux/AddCompanyDialog.tsx",
-     "src/components/lux/AutoTopProgressBar.tsx",
-     "src/components/lux/CompaniesMapView.tsx",
-     "src/components/lux/CompanyDetailModal.tsx",
-     "src/components/lux/CompanyTable.tsx",
-     "src/components/lux/DashboardView.tsx",
-     "src/components/lux/EditCompanyDialog.tsx",
-     "src/components/lux/ErrorBoundary.tsx",
-     "src/components/lux/GmapsScraperView.tsx",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/LuxImage.tsx",
-     "src/components/lux/OrganizationsView.tsx",
-     "src/components/lux/StakeholderFinderView.tsx",
-     "src/components/lux/StatsGrid.tsx",
-     "src/components/lux/WorkflowsView.tsx",
-     "src/components/lux/__tests__/StakeholderCard.test.tsx",
-     "src/components/lux/__tests__/StatsGrid.test.tsx",
-     "src/components/lux/analytics/ConversionTab.tsx",
-     "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
-     "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
-     "src/components/lux/lusha/SessionsPanel.tsx",
-     "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx",
-     "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx",
-     "src/components/lux/monitoring/DlqHealthCard.tsx",
-     "src/components/lux/monitoring/JobDetailsSheet.tsx",
-     "src/components/lux/monitoring/OrgRateLimitsView.tsx",
-     "src/components/lux/monitoring/ReaperAlertSettingsCard.tsx",
-     "src/components/lux/monitoring/SlaAlertSettingsCard.tsx",
-     "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
-     "src/components/lux/onboarding/ConfettiEffect.tsx",
-     "src/components/lux/permissions/PermissionsMatrix.tsx",
-     "src/components/lux/security/OrgViolationAlertsPanel.tsx",
-     "src/components/lux/settings/WarmupPanel.tsx",
-     "src/components/lux/stakeholders/StakeholderCard.tsx",
-     "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
-     "src/contexts/__tests__/ActiveOrgContext.test.tsx",
-     "src/hooks/__tests__/useAuditTrail.test.ts",
-     "src/hooks/__tests__/useRealtimeCompanies.test.ts",
-     "src/hooks/__tests__/useRealtimeScrapeJobs.test.ts",
-     "src/hooks/useChangelog.ts",
-     "src/hooks/useDashboardLayout.ts",
-     "src/hooks/useICPConfig.ts",
-     "src/hooks/useNavigationHistory.ts",
-     "src/hooks/useSkin.ts",
-     "src/pages/Index.tsx",
-     "src/pages/Monitoring.tsx",
-     "src/test/mockFramerMotion.ts",
-     "tsconfig.app.json"
-    ]
    }
   ],
   "hot_files": [
@@ -137520,19 +137537,7 @@
     4
    ],
    [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    3
-   ],
-   [
-    "src/components/lux/monitoring/JobDetailsSheet.tsx",
-    3
-   ],
-   [
     "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md",
-    2
-   ],
-   [
-    "src/components/lux/StatsGrid.tsx",
     2
    ],
    [
@@ -137544,32 +137549,16 @@
     2
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
+    "src/components/lux/LushaIntelligenceView.tsx",
     2
    ],
    [
-    "src/components/lux/EditCompanyDialog.tsx",
+    "src/components/lux/monitoring/JobDetailsSheet.tsx",
     2
    ],
    [
-    "src/components/lux/WorkflowsView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
-    2
-   ],
-   [
-    "src/hooks/useDashboardLayout.ts",
-    2
-   ],
-   [
-    "src/hooks/useNavigationHistory.ts",
-    2
-   ],
-   [
-    "src/pages/Index.tsx",
-    2
+    "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
+    1
    ],
    [
     "src/components/lux/company-filters-utils.ts",
@@ -137593,6 +137582,34 @@
    ],
    [
     "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql",
+    1
+   ],
+   [
+    "src/components/lux/StatsGrid.tsx",
+    1
+   ],
+   [
+    "src/hooks/useDashboardData.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql",
+    1
+   ],
+   [
+    "docs/estado/06-fontes-de-entidades.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
     1
    ]
   ]

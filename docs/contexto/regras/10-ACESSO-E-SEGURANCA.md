@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b18c472288` · branch `main` · 2026-12-13 09:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8393e73d74` · branch `main` · 2026-12-13 09:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -163,7 +163,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 304 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 305 arquivo(s)
 
 - `e2e/dlq-web-smoke.spec.ts`
 - `e2e/instagram-dlq-replay.spec.ts`
@@ -315,7 +315,7 @@
 - `supabase/migrations/20260715170326_8df3cb34-aee7-4980-903a-e98875f35c75.sql`
 - `supabase/migrations/20260715170411_d78dbcae-7de5-419d-8e89-a88f64ad3211.sql`
 - `supabase/migrations/20260715170429_60ef5195-eadf-4adc-843a-f23012c9aa3a.sql`
-- … +154 (lista completa em `context.json`)
+- … +155 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -425,6 +425,7 @@
 - `get_sector_summary`
 - `get_survey_by_token`
 - `get_warmup_slot`
+- `guard_soft_delete_apenas_admin`
 - `handle_new_organization`
 - `handle_new_user`
 - `has_org_role`
@@ -624,7 +625,7 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role | execute | `pg_catalog_rls_tables`, `get_sector_summary`, `purge_soft_deleted`, `advance_recipient_step`, `advance_recipient_step`, `campaign_ab_stats`, `decide_ab_winner`, `enqueue_webhook_event`, `evaluate_org_violation_alerts`, `advance_recipient_step`, `count_recent_org_violations`, `create_default_deal_stages`, `pg_catalog_rls_tables`, `pg_columns_for_insert`, `prune_auth_rate_limits` … +143 |
 | grant | service_role | select | `oracle_v2_health`, `deal_lost_reason_stats`, `sales_goal_progress`, `sales_goals_detailed`, `org_leaderboard`, `satisfaction_stats`, `email_template_stats`, `cron_http_archive`, `cron_job_esperado` |
 | grant | service_role | select, insert, update, delete | `auth_rate_limits` |
-| revoke | PUBLIC | all | `capture_db_health_snapshot`, `enqueue_scrape_task`, `claim_scrape_tasks`, `complete_scrape_task`, `fail_scrape_task`, `replay_dead_letter`, `evaluate_partition_policies`, `log_automation_event`, `reset_circuit_breaker`, `capture_circuit_breaker_snapshots`, `evaluate_circuit_breaker_alerts`, `record_vault_cookie_snapshots`, `evaluate_vault_cookie_alerts`, `claim_instagram_tasks`, `replay_instagram_dead_letter_batch` … +20 |
+| revoke | PUBLIC | all | `capture_db_health_snapshot`, `enqueue_scrape_task`, `claim_scrape_tasks`, `complete_scrape_task`, `fail_scrape_task`, `replay_dead_letter`, `evaluate_partition_policies`, `log_automation_event`, `reset_circuit_breaker`, `capture_circuit_breaker_snapshots`, `evaluate_circuit_breaker_alerts`, `record_vault_cookie_snapshots`, `evaluate_vault_cookie_alerts`, `claim_instagram_tasks`, `replay_instagram_dead_letter_batch` … +21 |
 | revoke | PUBLIC | execute | `get_sector_summary`, `get_dashboard_stats`, `enqueue_webhook_event`, `handle_new_organization`, `handle_new_user`, `log_audit_event`, `log_deal_stage_change`, `notify_on_enrichment`, `notify_on_workflow_complete`, `prevent_user_id_change`, `process_audit_log`, `sync_suppression_from_recipient`, `advance_recipient_step`, `count_recent_org_violations`, `create_default_deal_stages` … +23 |
 | revoke | PUBLIC, anon | all | `replay_dead_letter_batch`, `purge_dead_letter`, `dlq_health_metrics`, `api_latency_trend`, `capture_api_latency_snapshots`, `evaluate_api_latency_alerts`, `prune_api_latency_snapshots`, `worker_should_run`, `worker_report_batch`, `dlq_top_reasons`, `api_latency_percentiles`, `apply_retry_advisory`, `rollback_retry_advisory`, `enrichment_funnel_counts`, `sla_deadline` … +22 |
 | revoke | PUBLIC, anon | execute | `get_sector_summary`, `campaign_ab_stats`, `record_org_violation`, `handle_new_user`, `handle_new_organization`, `log_audit_event`, `log_audit_event_safe`, `log_deal_stage_change`, `log_queue_sla_change`, `notify_on_enrichment`, `notify_on_workflow_complete`, `prevent_user_id_change`, `require_lost_reason_on_loss`, `set_deal_closed_at`, `set_deal_closed_at_insert` … +18 |

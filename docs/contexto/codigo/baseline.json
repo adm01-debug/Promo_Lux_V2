@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b18c47228837a1fa54b77d3f57eb598d395dcd87",
+  "commit": "8393e73d74f0908af927700886a525d9c81f6a57",
   "branch": "main",
-  "data_commit": "2026-12-13T06:15:45-03:00",
+  "data_commit": "2026-12-13T06:28:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "8393e73",
+    "data": "2026-12-13",
+    "assunto": "fix(banco): so admin restaura registro da lixeira (item 129) (#566)"
+   },
    {
     "sha": "b18c472",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "ffce151",
     "data": "2026-12-12",
     "assunto": "fix(campanhas): avisa data de inicio futura ao ativar e no drawer de destinatarios (#581)"
-   },
-   {
-    "sha": "239b4b3",
-    "data": "2026-12-12",
-    "assunto": "fix(a11y): nome acessivel nos botoes de icone restantes (F2) (#587)"
    }
   ],
-  "arquivos_mudados_7d": 535,
+  "arquivos_mudados_7d": 536,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1653,
+  "arquivos_total": 1654,
   "arquivos_codigo": 1002,
   "linhas_codigo": 166304,
   "rotas": 14,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 418,
+  "migrations": 419,
   "cron_jobs": 55,
   "testes": 302,
   "workflows": 12,

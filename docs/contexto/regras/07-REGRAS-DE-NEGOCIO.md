@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b18c472288` · branch `main` · 2026-12-13 09:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8393e73d74` · branch `main` · 2026-12-13 09:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1011,6 +1011,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `assert_service_or_admin` | Proibido: requer service_role ou papel admin (login=%, jwt.role=%, uid=%) | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 | `create_default_deal_stages` | Acesso negado: só é permitido criar etapas para o próprio usuário | `supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql` |
 | `create_default_deal_stages` | Organização não encontrada para o usuário % | `supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql` |
+| `guard_soft_delete_apenas_admin` | somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %) | `supabase/migrations/20261212140000_soft_delete_apenas_admin.sql` |
 | `get_dashboard_stats` | Acesso negado a organizacao | `supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql` |
 
 ## E. Estados, máquinas de estado e transições

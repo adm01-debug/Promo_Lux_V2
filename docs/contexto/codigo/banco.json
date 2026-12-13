@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 418,
+ "migrations": 419,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "40 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "41 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -211,6 +211,7 @@
   "get_sector_summary",
   "get_survey_by_token",
   "get_warmup_slot",
+  "guard_soft_delete_apenas_admin",
   "handle_new_organization",
   "handle_new_user",
   "handle_updated_at",
@@ -1167,6 +1168,13 @@
    "evento": "update",
    "tabela": "profiles",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "guard_soft_delete_apenas_admin",
+   "quando": "before",
+   "evento": "update of deleted_at",
+   "tabela": "public",
+   "funcao": "guard_soft_delete_apenas_admin"
   },
   {
    "nome": "trg_log_queue_sla_change",

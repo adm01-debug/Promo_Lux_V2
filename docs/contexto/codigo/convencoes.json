@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): so admin restaura registro da lixeira (item 129) (#566)",
    "fix: dashboard conta lead qualificado com a mesma nota da lista (#563)",
    "fix(funil): consolidar etapas duplicadas e semear por organizacao (#552)",
    "fix(sql): relatorio de qualidade ignora descadastro excluido (#558)",
-   "fix(dashboard): receita em pipeline rotulada na moeda real (#559)",
-   "fix(rls): leitura do espelho de entidades restrita a administrador (#556)"
+   "fix(dashboard): receita em pipeline rotulada na moeda real (#559)"
   ]
  },
  "pr_template": null,
