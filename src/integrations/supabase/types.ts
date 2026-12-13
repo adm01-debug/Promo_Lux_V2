@@ -218,6 +218,41 @@ export type Database = {
           },
         ]
       }
+      api_rate_limits: {
+        Row: {
+          api_key_id: string
+          count: number
+          created_at: string
+          id: string
+          updated_at: string
+          window_start: string
+        }
+        Insert: {
+          api_key_id: string
+          count?: number
+          created_at?: string
+          id?: string
+          updated_at?: string
+          window_start?: string
+        }
+        Update: {
+          api_key_id?: string
+          count?: number
+          created_at?: string
+          id?: string
+          updated_at?: string
+          window_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_rate_limits_api_key_id_fkey"
+            columns: ["api_key_id"]
+            isOneToOne: false
+            referencedRelation: "api_keys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       api_request_logs: {
         Row: {
           api_key_id: string | null
