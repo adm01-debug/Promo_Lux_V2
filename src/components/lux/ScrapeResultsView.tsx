@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useAuth } from "@/contexts/auth-context";
 import { toast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
@@ -131,11 +132,13 @@ export const ScrapeResultsView = () => {
 
   const reprocessMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("scrape_results")
         .update({ processed: false, company_id: null })
-        .eq("id", id);
+        .eq("id", id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Sem permissão para reprocessar este resultado.");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["scrape-results"] });
@@ -146,8 +149,9 @@ export const ScrapeResultsView = () => {
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("scrape_results").delete().eq("id", id);
+      const { data, error } = await db.from("scrape_results").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Sem permissão para excluir este resultado.");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["scrape-results"] });
@@ -181,11 +185,13 @@ export const ScrapeResultsView = () => {
         .single();
       if (cErr) throw cErr;
 
-      const { error: uErr } = await supabase
+      const { data: marcado, error: uErr } = await supabase
         .from("scrape_results")
         .update({ processed: true, company_id: company.id })
-        .eq("id", row.id);
+        .eq("id", row.id)
+        .select("id");
       if (uErr) throw uErr;
+      exigirLinhaGravada(marcado, "A empresa foi criada, mas o resultado não pôde ser marcado como convertido.");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["scrape-results"] });

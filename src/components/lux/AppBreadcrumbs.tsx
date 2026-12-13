@@ -1,5 +1,5 @@
 import React, { forwardRef } from "react";
-import { ChevronLeft, Home } from "lucide-react";
+import { ChevronLeft, ChevronRight, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Breadcrumb,
@@ -29,6 +29,8 @@ interface AppBreadcrumbsProps {
   breadcrumbs: BreadcrumbEntry[];
   canGoBack: boolean;
   onGoBack: () => void;
+  canGoForward?: boolean;
+  onGoForward?: () => void;
   onNavigate: (view: View) => void;
   currentLabel: string;
 }
@@ -43,7 +45,7 @@ function getViewIcon(view?: View) {
 }
 
 export const AppBreadcrumbs = forwardRef<HTMLDivElement, AppBreadcrumbsProps>(
-  ({ breadcrumbs, canGoBack, onGoBack, onNavigate }, ref) => {
+  ({ breadcrumbs, canGoBack, onGoBack, onNavigate, canGoForward, onGoForward }, ref) => {
     return (
       <div ref={ref} className="flex items-center gap-2 lg:gap-3 overflow-hidden select-none">
         <AnimatePresence mode="popLayout">
@@ -70,6 +72,36 @@ export const AppBreadcrumbs = forwardRef<HTMLDivElement, AppBreadcrumbsProps>(
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="bottom" className="text-[10px] font-medium">Voltar (Esc)</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence mode="popLayout">
+          {canGoForward && onGoForward && (
+            <motion.div
+              key="forward-button"
+              initial={{ opacity: 0, x: -10, scale: 0.8 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: -10, scale: 0.8 }}
+              transition={{ type: "spring", stiffness: 400, damping: 25 }}
+              className="flex-shrink-0"
+            >
+              <TooltipProvider delayDuration={400}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-8 w-8 rounded-lg bg-background/50 border-border/40 text-muted-foreground hover:text-foreground hover:bg-secondary/80 hover:border-border/80 transition-all duration-200 active:scale-90 shadow-sm"
+                      onClick={onGoForward}
+                      aria-label="Avançar para próxima tela"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom" className="text-[10px] font-medium">Avançar (Alt+→)</TooltipContent>
                 </Tooltip>
               </TooltipProvider>
             </motion.div>

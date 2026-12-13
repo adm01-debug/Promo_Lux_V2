@@ -4,6 +4,7 @@ import { usePersistedFilters } from "@/hooks/usePersistedFilters";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DEMO_COMPANIES_FULL } from "@/lib/demoData";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { AddCompanyDialog } from "@/components/lux/AddCompanyDialog";
 import { ImportCompaniesDialog } from "@/components/lux/companies/ImportCompaniesDialog";
 import { EditCompanyDialog } from "@/components/lux/EditCompanyDialog";
@@ -359,8 +360,13 @@ export const CompaniesView = () => {
     if (!deleteTarget) return;
     setIsDeleting(true);
     try {
-      const { error } = await db.from("companies").delete().eq("id", deleteTarget.id);
+      const { data, error } = await db
+        .from("companies")
+        .delete()
+        .eq("id", deleteTarget.id)
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Sem permissão para excluir esta empresa.");
       toast({ title: "Empresa removida", description: `"${deleteTarget.name}" foi removida.` });
       queryClient.invalidateQueries({ queryKey: ["companies-list"] });
       queryClient.invalidateQueries({ queryKey: ["companies-facets"] });
@@ -397,8 +403,13 @@ export const CompaniesView = () => {
     if (!ok) return;
     setIsBulkDeleting(true);
     try {
-      const { error } = await db.from("companies").delete().in("id", Array.from(selectedIds));
+      const { data, error } = await db
+        .from("companies")
+        .delete()
+        .in("id", Array.from(selectedIds))
+        .select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Sem permissão para excluir as empresas selecionadas.");
       toast({ title: "Empresas removidas", description: `${selectedIds.size} removida(s).` });
       setSelectedIds(new Set());
       queryClient.invalidateQueries({ queryKey: ["companies-list"] });
@@ -428,13 +439,21 @@ export const CompaniesView = () => {
     queryClient.setQueryData<PaginaEmpresas>(chaveLista, (old) =>
       old ? { ...old, linhas: old.linhas.map((c) => (c.id === id ? { ...c, starred } : c)) } : old);
     toast({ title: starred ? "⭐ Empresa favoritada" : "Favorito removido", description: `"${company.name}"` });
-    const { error } = await db.from("companies").update({ starred, version: company.version }).eq("id", id);
-    if (error) {
-      if (error.code === "PGRST116" || error.message?.includes("0 rows")) {
-        toast({ title: "Conflito detectado", description: "O registro foi alterado por outro usuário. Recarregando...", variant: "destructive" });
-      } else {
-        toast({ title: "Erro ao favoritar", variant: "destructive" });
-      }
+    const { data, error } = await db
+      .from("companies")
+      .update({ starred, version: company.version })
+      .eq("id", id)
+      .select("id");
+    if (error || !data?.length) {
+      // Zero linhas sem erro tambem e conflito: a versao enviada nao casou com a do banco.
+      const conflito = !error || error.code === "PGRST116" || error.message?.includes("0 rows");
+      toast({
+        title: conflito ? "Conflito detectado" : "Erro ao favoritar",
+        description: conflito
+          ? "O registro foi alterado por outro usuário. Recarregando..."
+          : "Não foi possível salvar o favorito agora. Tente novamente.",
+        variant: "destructive",
+      });
       queryClient.invalidateQueries({ queryKey: ["companies-list"] });
     }
   }, [paginatedItems, chaveLista, queryClient, toast]);
