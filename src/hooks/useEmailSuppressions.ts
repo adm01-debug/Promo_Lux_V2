@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
@@ -86,8 +87,9 @@ export function useEmailSuppressions() {
 
   const removeSuppression = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("email_suppressions").delete().eq("id", id);
+      const { data, error } = await db.from("email_suppressions").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para remover esta supressão.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["email-suppressions"] });
