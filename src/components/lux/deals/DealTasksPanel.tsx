@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Trash2, Plus, Bell, Calendar as CalIcon, Repeat, User, AlarmClock } from "lucide-react";
+import { Trash2, Plus, Bell, Calendar as CalIcon, Repeat, User, AlarmClock, CalendarPlus } from "lucide-react";
 import { format, isPast, isToday } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useDealTasks } from "@/hooks/useDeals";
@@ -17,6 +17,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useConfirm } from "@/hooks/confirm-context";
 import { cn } from "@/lib/utils";
 import { TASK_RECURRENCE_LABEL, type TaskRecurrence } from "@/lib/task-recurrence";
+import { baixarIcs } from "@/lib/ical";
 
 interface Props { dealId?: string | null; }
 
@@ -178,6 +179,30 @@ export function DealTasksPanel({ dealId }: Props) {
                     )}
                   </DropdownMenuContent>
                 </DropdownMenu>
+              )}
+              {t.due_at && !t.completed && (
+                <Button
+                  size="icon" variant="ghost"
+                  aria-label={`Adicionar ao calendário: ${t.title}`}
+                  title="Adicionar ao calendário (.ics)"
+                  onClick={() => baixarIcs({
+                    uid: `deal-task-${t.id}`,
+                    inicio: new Date(t.due_at as string),
+                    titulo: t.title,
+                    descricao: t.description ?? null,
+                    alarmeMinutosAntes: t.remind_at
+                      ? Math.max(
+                          1,
+                          Math.round(
+                            (new Date(t.due_at as string).getTime() - new Date(t.remind_at).getTime()) / 60000,
+                          ),
+                        )
+                      : null,
+                  })}
+                  className="h-6 w-6"
+                >
+                  <CalendarPlus className="h-3 w-3" />
+                </Button>
               )}
               <Button
                 size="icon" variant="ghost"
