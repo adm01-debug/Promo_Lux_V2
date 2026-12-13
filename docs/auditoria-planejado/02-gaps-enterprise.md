@@ -8,13 +8,13 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 69 |
-| PARCIAL | 45 |
+| IMPLEMENTADO | 70 |
+| PARCIAL | 44 |
 | AUSENTE | 29 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
 
-**Matriz §3 (50 linhas) revalidada:** 32 IMPLEMENTADO · 11 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
+**Matriz §3 (50 linhas) revalidada:** 35 IMPLEMENTADO · 8 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
 
 ### Inconsistências internas do próprio doc
 - Linhas 290–305: "45/50 completos", depois "Ausentes de verdade (4)" e logo abaixo "Ausentes de verdade (5)", com `scim` contado como ausente e também como ✅ (#5). A linha 305 diz que "#43 a11y é parcial", mas a linha 281 marca #43 ✅.
@@ -153,7 +153,7 @@
 | 10 | Activities timeline | ✅ | PARCIAL | Só por deal (B3) |
 | 11 | Tasks & reminders | ✅ | IMPLEMENTADO no código | Assignee, recorrência e snooze em `deal_tasks`; lembrete server-side por cron (B4) |
 | 16 | LinkedIn touches | ✅ | AUSENTE | `lusha-*`/`StakeholderFinderView` fazem **enriquecimento**; não há toque/outreach no LinkedIn (C8) |
-| 19 | Webhooks de saída | ✅ | PARCIAL | Sem cron versionado do dispatcher (G3) |
+| 19 | Webhooks de saída | ✅ | IMPLEMENTADO (2026-12-13) | Cron versionado em `20261126170000_cron_webhook_dispatcher.sql:51` (`webhook-dispatcher-1min`, ativo em producao); o trigger `enqueue_webhook_event` nao enfileira webhook na lixeira (`20261207170000_webhook_na_lixeira_nao_dispara.sql:38`) e o dispatcher recusa entrega quando `deleted_at` esta preenchido (`supabase/functions/webhook-dispatcher/index.ts:174-175`) | — |
 | 20 | Zapier/Make app | ✅ | PARCIAL | Só polling `/events` (G5) |
 | 21 | HubSpot/Salesforce | 🟡 | PARCIAL | HubSpot bidirecional com cron diario (#619); Salesforce one-way |
 | 22 | Slack | ✅ | IMPLEMENTADO | Adaptador de payload por provedor (Slack Block Kit/Teams/Discord) — G7 |
@@ -161,14 +161,14 @@
 | 28 | Lead scoring ML | ✅ | IMPLEMENTADO | Modelo logistico treinado nos deals fechados (`lead_score_models`, `treinar_lead_score_modelo`, `lead_score_com_modelo`) — I2, PR #621 |
 | 29 | Conversation intel | ✅ | IMPLEMENTADO | Transcrição de áudio, sentiment e talk ratio (`conversation-intel` + `conversation-intel-core.ts`, #620) |
 | 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário + lote por destinatário (I4 implementado); falta reescrita individual no drawer |
-| 31 | Workflow visual editor | ✅ | PARCIAL | 6 de 9 tipos não executam (E1) |
+| 31 | Workflow visual editor | ✅ | IMPLEMENTADO (2026-12-13) | Os 9 tipos de passo do motor executam: `scrape`/`enrich` (`workflow-steps.ts:242`), `condition` (261), `filter` (279), `wait` (295, com pausa real desde a PR #622), `notify` (308), `webhook` (323), `tag` (346), `email` (363); o editor lista os mesmos tipos (`TIPOS_DE_PASSO_DE_ACAO`/`TIPOS_DE_FASE`) | — |
 | 32 | Workflow scheduling | ✅ | IMPLEMENTADO (2026-12-13) | E2 entregue: cron `workflow-engine-scheduled-30min` **ativo em producao** (`cron.job`, `13,43 * * * *`, `POST /functions/v1/workflow-engine?action=run-scheduled&limit=5`), lido via Management API em 2026-12-13; engine com `run-scheduled` em `supabase/functions/workflow-engine/index.ts`. Complemento E3 (gatilhos por evento, PR #612) dispara o mesmo engine fora do horario | Fechado |
 | 33 | Custom dashboards | ✅ | PARCIAL | Só reordenar (F1) |
 | 41 | RLS por tenant | ✅ | NÃO VERIFICÁVEL | Sem snapshot do banco (1.1) |
 | 43 | a11y WCAG AA | ✅ | PARCIAL | O próprio doc diz "44 de 50 critérios" (GAPS:305); existe `e2e/accessibility.spec.ts` |
 | 46 | IP allowlist | ✅ | IMPLEMENTADO | Enforcement aplicado em `has_org_role`/`is_org_member` (198 policies) e provado em produção (H4) | **Enforce aplicado e provado 2026-12-07:** `20261204190000` poe o gate em `has_org_role`/`is_org_member`, que **198 policies** de `public` usam; em producao as duas funcoes estao COM gate. Medido em transacao revertida: `1.1.1.1` fora da lista -> `false`, `203.0.113.7` dentro -> `true`, `NULL` (sem header) -> `false`. Nenhuma org tem a allowlist ligada hoje, entao o gate libera todo mundo -- ligar a feature e decisao de configuracao por org, nao falta de enforcement.
 | 48 | Email templates por org | ✅ | IMPLEMENTADO | Variáveis renderizadas no envio (`_shared/template-campanha.ts`, #432) e a biblioteca agora alimenta o passo de e-mail do workflow (#499) |
-| 49 | Next best action | ✅ | PARCIAL | Só no painel admin de Configurações (I3) |
+| 49 | Next best action | ✅ | IMPLEMENTADO (2026-12-13) | `AcoesDoDiaPanel` usa `useNextBestActions` e aparece no topo do funil de negocios (`DealsView.tsx:23,160`); `NextBestActionPanel` continua em Configuracoes (`SettingsView.tsx:27,329`) e ha teste que fixa o painel (`AcoesDoDiaPanel.test.tsx`) | — |
 | 4, 17, 23 | SSO/SAML, dialer, Chrome Ext. | ❌ | AUSENTE | Confirmado: 0 código |
 
 ### GAPS-ENTERPRISE.md (§4 Roadmap — itens não concluídos)
@@ -183,7 +183,7 @@
 | R3.2 | Tabela `activities` + timeline unificada | GAPS:347 | PARCIAL | Ver B3 | Timeline por empresa/contato |
 | R3.3 | Tabela `tasks` com assignee e recurrence | GAPS:348 | IMPLEMENTADO no código | Ver B4: `deal_tasks.assigned_to` + `deal_tasks.recurrence` | Aplicar a migration em produção |
 | R3.4 | API REST "com OpenAPI spec + rate limiting server-side por API key" | GAPS:349 | PARCIAL | Rate limit OK (`public-api:172`); OpenAPI ausente (G1) | Spec da `public-api` | **OpenAPI fechado 2026-12-07:** a spec 3.1 e servida por `GET /public-api/openapi.json`, gerada do mesmo roteador (ver G5). **OpenAPI fechado 2026-12-07:** servida em `GET /public-api/openapi.json`.
-| R3.5 | Tabela `webhooks` + worker | GAPS:350 | PARCIAL | Ver G3 | Cron do worker |
+| R3.5 | Tabela `webhooks` + worker | GAPS:350 | IMPLEMENTADO (2026-12-13) | Ver G3: cron versionado (`20261126170000_cron_webhook_dispatcher.sql:51`, `webhook-dispatcher-1min` ativo em producao), entrega com retry, DLQ e replay; webhook na lixeira nao dispara | — |
 | R3.6 | Conectores HubSpot, Salesforce (bi), Slack, Google Calendar | GAPS:351 | PARCIAL | HubSpot bidirecional com cron diario (#619); Salesforce e Pipedrive one-way; Slack e Calendar ausentes | Salesforce bidirecional, Slack nativo, Calendar |
 | R3.7 | Chrome Extension | GAPS:352 | AUSENTE | Ver G10 | Tudo |
 | R4.1 | SSO/SAML via `configure_saml_sso` | GAPS:362 | AUSENTE | Ver H1 | Tudo |
@@ -205,7 +205,7 @@
 ### GAPS-ENTERPRISE.md (§6 Ameaças / posicionamento)
 | # | Item | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
-| P1 | "Foco em LGPD" | GAPS:411 | PARCIAL | DSAR e PII existem; consentimento e opt-out em e-mail não (C10, H16) | Base legal/consentimento + descadastro |
+| P1 | "Foco em LGPD" | GAPS:411 | PARCIAL | DSAR, PII e opt-out de e-mail existem: `_shared/descadastro.ts` (link assinado HMAC, 180 dias), edge `email-unsubscribe`, tabela `email_suppressions` em producao, `EmailSuppressionsView`; base legal por solicitacao em `data_subject_requests.legal_basis` (ROPA) | Registro de consentimento granular por titular (= H16) |
 | P3 | "Integrações locais (RD Station, Pipedrive BR)" | GAPS:411 | PARCIAL | Pipedrive entregue (`pipedrive-sync`); RD Station ausente por depender de token por conta (G6) | RD Station |
 
 ### GAPS-ENTERPRISE.md (Resumo Final)
