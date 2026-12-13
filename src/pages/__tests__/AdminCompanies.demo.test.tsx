@@ -35,7 +35,7 @@ describe("AdminCompaniesView — modo demonstração", () => {
     renderizar();
 
     expect(invoke).not.toHaveBeenCalled();
-    expect(screen.getByText(/esta visão usa os dados da sua conta/i)).toBeTruthy();
+    expect(screen.getByText(/trabalha com os dados da sua conta/i)).toBeTruthy();
     expect(screen.queryByText(/nenhuma company encontrada/i)).toBeNull();
   });
 
