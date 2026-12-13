@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "397f1b7265188e12a99f2b6acd726f9c49cded71",
+  "commit": "ef062c570674180b718c58ef83d04d4094b3f088",
   "branch": "main",
-  "data_commit": "2026-12-12T23:07:50-03:00",
+  "data_commit": "2026-12-13T00:09:10-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ef062c5",
+    "data": "2026-12-13",
+    "assunto": "fix(tipos): types.ts completo — 16 tabelas de produção sem tipo (#600)"
+   },
+   {
+    "sha": "043e13f",
+    "data": "2026-12-12",
+    "assunto": "docs(sc14): ciclo de vida de lead, negocio e campanha (rebuild sobre main) (#599)"
+   },
+   {
+    "sha": "829fbc5",
+    "data": "2026-12-12",
+    "assunto": "docs: runbook de incidente e dicionário de dados (SC11 + SC13) (#541)"
+   },
    {
     "sha": "397f1b7",
     "data": "2026-12-12",
@@ -116,28 +131,13 @@
     "sha": "fd387fb",
     "data": "2026-12-12",
     "assunto": "fix(build): tira o leaflet do carregamento inicial (#549)"
-   },
-   {
-    "sha": "a03a3bb",
-    "data": "2026-12-12",
-    "assunto": "fix(lusha): oraculo passa a gravar consumo de credito (#539)"
-   },
-   {
-    "sha": "3613b37",
-    "data": "2026-12-12",
-    "assunto": "fix(hooks): escrita barrada pela RLS deixa de anunciar sucesso (#570)"
-   },
-   {
-    "sha": "9714506",
-    "data": "2026-12-12",
-    "assunto": "fix(deals): escrita barrada pela RLS deixa de anunciar sucesso (#560)"
    }
   ],
-  "arquivos_mudados_7d": 514,
+  "arquivos_mudados_7d": 518,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 752
+    "mudancas": 747
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 59
+    "mudancas": 54
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,30 +169,30 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 21
-   },
-   {
-    "pasta": "supabase/functions/workflow-engine",
     "mudancas": 20
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 18
+    "pasta": "supabase/functions/workflow-engine",
+    "mudancas": 19
    },
    {
     "pasta": "supabase/functions/public-api",
     "mudancas": 18
    },
    {
+    "pasta": "package-lock.json",
+    "mudancas": 17
+   },
+   {
     "pasta": "scripts/automation.config.json",
     "mudancas": 14
    },
    {
-    "pasta": "supabase/functions/campaign-dispatch",
-    "mudancas": 14
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
-    "pasta": ".github/workflows/ci.yml",
+    "pasta": "supabase/functions/campaign-dispatch",
     "mudancas": 13
    }
   ],
@@ -207,15 +207,15 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
@@ -230,10 +230,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 14
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 13
    },
@@ -242,11 +238,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "arquivo": "supabase/config.toml",
     "mudancas": 12
    },
    {
@@ -254,11 +250,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 11
    },
    {
@@ -270,19 +270,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 10
    },
    {
@@ -295,6 +287,14 @@
    },
    {
     "arquivo": "src/components/lux/WorkflowsView.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1634,
+  "arquivos_total": 1638,
   "arquivos_codigo": 998,
-  "linhas_codigo": 165177,
+  "linhas_codigo": 165969,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -327,7 +327,7 @@
   "testes": 300,
   "workflows": 12,
   "scripts": 76,
-  "docs_md": 112
+  "docs_md": 116
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -576,7 +576,7 @@
   },
   "src/integrations": {
    "arquivos": 19,
-   "linhas": 10030
+   "linhas": 10822
   },
   "src/lib": {
    "arquivos": 104,
@@ -618,7 +618,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 7923
+   "linhas": 8715
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -797,6 +797,7 @@
    "feature_flags",
    "idempotency_keys",
    "lusha_contacts",
+   "mirror_origins",
    "qa_test_runs",
    "reaper_alert_history",
    "sales_goals",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "397f1b7265188e12a99f2b6acd726f9c49cded71",
+  "sha": "ef062c570674180b718c58ef83d04d4094b3f088",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 02:19 UTC",
-  "files_total": 1657,
+  "generated_at": "2026-12-13 03:32 UTC",
+  "files_total": 1661,
   "code_files": 1422,
-  "code_lines": 201180
+  "code_lines": 201972
  },
  "version": "1.3.2",
- "facts_hash": "8a334e92ccb5fd98",
+ "facts_hash": "2ce93c19540f19c5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42516,7 +42516,7 @@
   {
    "module": "src/integrations",
    "files": 19,
-   "lines": 10030,
+   "lines": 10822,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -118963,7 +118963,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 7923,
+   "lines": 8715,
    "exports": [
     "type Json",
     "type Database",
@@ -136483,10 +136483,43 @@
   }
  },
  "git": {
-  "sha": "397f1b7265188e12a99f2b6acd726f9c49cded71",
+  "sha": "ef062c570674180b718c58ef83d04d4094b3f088",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ef062c5",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(tipos): types.ts completo — 16 tabelas de produção sem tipo (#600)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
+   {
+    "sha": "043e13f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(sc14): ciclo de vida de lead, negocio e campanha (rebuild sobre main) (#599)",
+    "files": [
+     "docs/performance.md",
+     "docs/state-machines.md"
+    ]
+   },
+   {
+    "sha": "829fbc5",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs: runbook de incidente e dicionário de dados (SC11 + SC13) (#541)",
+    "files": [
+     "AGENTS.md",
+     "docs/DATA_DICTIONARY.md",
+     "docs/auditoria-planejado/05-integracoes-lgpd.md",
+     "docs/auditoria-planejado/06-backend-banco.md",
+     "docs/auditoria-planejado/07-adrs-infra-pendencias.md",
+     "docs/runbooks/INCIDENTE.md"
+    ]
+   },
    {
     "sha": "397f1b7",
     "date": "2026-12-12",
@@ -136887,58 +136920,12 @@
      "supabase/functions/workflow-engine/execucao.ts",
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "4cd9fd0",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix: relatorios agendados recuperam o periodo perdido e respeitam o teto de destinatarios (#561)",
-    "files": [
-     "docs/auditoria-planejado/03-qa-plano-001-147.md",
-     "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx",
-     "src/components/lux/analytics/ScheduledReportsTab.tsx",
-     "src/hooks/__tests__/useScheduledReports.test.ts",
-     "src/hooks/useScheduledReports.ts",
-     "supabase/functions/send-scheduled-reports/__tests__/agenda.test.ts",
-     "supabase/functions/send-scheduled-reports/agenda.ts",
-     "supabase/functions/send-scheduled-reports/index.ts"
-    ]
-   },
-   {
-    "sha": "7d0293e",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(espelho): sync do Singu pede spa_data em vez da coluna raw_data inexistente (#572)",
-    "files": [
-     "supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts",
-     "supabase/functions/sync-espelho/index.ts"
-    ]
-   },
-   {
-    "sha": "cd594bd",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(cache): lista de campanhas e saude da DLQ por organizacao; barra mobile nao finge zero (#573)",
-    "files": [
-     "src/App.tsx",
-     "src/components/lux/CampaignsView.tsx",
-     "src/components/lux/layout/MobileBottomNav.tsx",
-     "src/hooks/useWebScrape.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/06-backend-banco.md",
-    5
-   ],
-   [
-    "docs/auditoria-planejado/03-qa-plano-001-147.md",
-    4
-   ],
-   [
-    "src/components/lux/CampaignsView.tsx",
-    3
+    6
    ],
    [
     "src/components/lux/CompanyDetailModal.tsx",
@@ -136951,6 +136938,18 @@
    [
     "src/components/lux/monitoring/JobDetailsSheet.tsx",
     3
+   ],
+   [
+    "docs/auditoria-planejado/03-qa-plano-001-147.md",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "src/components/lux/CampaignsView.tsx",
+    2
    ],
    [
     "src/components/lux/EditCompanyDialog.tsx",
@@ -137002,10 +137001,6 @@
    ],
    [
     "src/components/lux/OrganizationsView.tsx",
-    2
-   ],
-   [
-    "src/hooks/useICPConfig.ts",
     2
    ]
   ]

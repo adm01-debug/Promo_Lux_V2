@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (964)",
    "SQL (420)",
-   "Markdown (112)",
+   "Markdown (116)",
    "JSON (40)",
    "JavaScript (28)",
    "Shell (24)",
@@ -611,6 +611,11 @@
    "linhas": 124
   },
   {
+   "arquivo": "docs/DATA_DICTIONARY.md",
+   "titulo": "Dicionário de Dados — negócio → tabela",
+   "linhas": 216
+  },
+  {
    "arquivo": "docs/ESTADO_ATUAL.md",
    "titulo": "ESTADO ATUAL DO SISTEMA — LUX IA",
    "linhas": 203
@@ -681,6 +686,11 @@
    "linhas": 87
   },
   {
+   "arquivo": "docs/performance.md",
+   "titulo": "Performance — baseline, orçamento e como medir",
+   "linhas": 196
+  },
+  {
    "arquivo": "docs/pesquisa-oss-linkedin-enrichment.md",
    "titulo": "Levantamento OSS — Descoberta de Email/Telefone a partir do LinkedIn",
    "linhas": 184
@@ -694,6 +704,11 @@
    "arquivo": "docs/schema-tabelas-principais.md",
    "titulo": "Schema das Tabelas Principais — LUX IA",
    "linhas": 1189
+  },
+  {
+   "arquivo": "docs/state-machines.md",
+   "titulo": "Ciclo de vida: lead, negócio e campanha",
+   "linhas": 196
   },
   {
    "arquivo": "docs/validation-inventory.md",
@@ -729,7 +744,7 @@
   },
   {
    "pasta": "docs/runbooks",
-   "arquivos_md": 4
+   "arquivos_md": 5
   },
   {
    "pasta": "docs/pendencias",

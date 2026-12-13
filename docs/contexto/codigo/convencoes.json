@@ -34,7 +34,7 @@
    "scripts/inventario (4)"
   ],
   "docs": [
-   "docs (25)",
+   "docs (28)",
    "(raiz) (6)"
   ]
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(tipos): types.ts completo — 16 tabelas de produção sem tipo (#600)",
+   "docs(sc14): ciclo de vida de lead, negocio e campanha (rebuild sobre main) (#599)",
+   "docs: runbook de incidente e dicionário de dados (SC11 + SC13) (#541)",
    "fix: endurece gravacao (exigirLinhaGravada) em 19 arquivos e cobre item 137 do QA (#597)",
-   "docs(qa): fecha itens 129, 146 e 147 do plano de auditoria (#596)",
-   "feat(empresas): registrar, editar e excluir avaliacoes da empresa (#550)",
-   "docs(edge): corrige cobertura real dos padroes comuns das edge functions (#579)",
-   "docs(qa): situacao real dos achados de 2026-12-12 e aviso no retrato defasado (#578)"
+   "docs(qa): fecha itens 129, 146 e 147 do plano de auditoria (#596)"
   ]
  },
  "pr_template": null,
