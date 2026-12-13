@@ -76,6 +76,7 @@ export function usePermissions() {
     papelConhecido,
     isOwner,
     isAdmin: papelConhecido && role === "admin",
+    isManager: papelConhecido && (role === "admin" || role === "manager"),
     isSDR: papelConhecido && role === "sdr",
     isViewer: papelConhecido && role === "viewer",
     can: canDo,

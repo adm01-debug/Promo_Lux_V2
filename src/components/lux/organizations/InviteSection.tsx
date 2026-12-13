@@ -16,9 +16,10 @@ export interface ResendEntry {
   newToken: string;
 }
 
-const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", sdr: "SDR", viewer: "Viewer" };
+const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", manager: "Gerente", sdr: "SDR", viewer: "Viewer" };
 const ROLE_COLOR: Record<AppRole, string> = {
   admin: "bg-primary/15 text-primary border-primary/30",
+  manager: "bg-success/15 text-success border-success/30",
   sdr: "bg-info/15 text-info border-info/30",
   viewer: "bg-muted/30 text-muted-foreground border-border/40",
 };
@@ -87,6 +88,7 @@ export const InviteSection = ({
             <SelectTrigger className="h-8 w-[120px] text-xs"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="admin">Admin</SelectItem>
+              <SelectItem value="manager">Gerente</SelectItem>
               <SelectItem value="sdr">SDR</SelectItem>
               <SelectItem value="viewer">Viewer</SelectItem>
             </SelectContent>

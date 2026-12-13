@@ -10,6 +10,7 @@ import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { executarWorkflow, limiarQualificadoDoBanco, type DependenciasDoMotor } from "./execucao.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { workflowsProntosParaAgenda } from "./agenda.ts";
+import { hasMinRole } from "../_shared/role-rank.ts";
 import {
   EVENTOS_DE_WORKFLOW,
   MAX_DISPAROS_POR_EVENTO,
@@ -72,7 +73,8 @@ function badRequest(corsHeaders: Record<string, string>, details: unknown) {
 // outro membro da mesma organização. A autorização real é: o chamador precisa
 // ser membro da organização dona da linha, e o papel dele na organização define
 // o que pode fazer (mesmas regras das policies de workflows.
-const ROLE_RANK: Record<string, number> = { viewer: 0, sdr: 1, admin: 2 };
+// Hierarquia do enum app_role: viewer < sdr < manager < admin (ver
+// ../_shared/role-rank.ts). Papel desconhecido tem de falhar (?? -1).
 
 interface CallerOrg {
   organization_id: string;
@@ -127,11 +129,6 @@ const IPC_SCORE_COLUMNS =
 
 const IPC_SCORE_BATCH = 500;
 const IPC_RECALC_MAX_BATCHES = 20;
-
-function hasMinRole(role: string | null, minRole: string): boolean {
-  if (!role) return false;
-  return (ROLE_RANK[role] ?? -1) >= (ROLE_RANK[minRole] ?? 99);
-}
 
 function forbidden(corsHeaders: Record<string, string>, message: string) {
   return new Response(JSON.stringify({ error: message }), {

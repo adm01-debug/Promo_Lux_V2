@@ -8516,7 +8516,7 @@ export type Database = {
       worker_should_run: { Args: { _worker: string }; Returns: boolean }
     }
     Enums: {
-      app_role: "admin" | "sdr" | "viewer"
+      app_role: "admin" | "manager" | "sdr" | "viewer"
       audit_action: "create" | "update" | "delete" | "execute"
       automation_status:
         | "pending"
@@ -8674,7 +8674,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "sdr", "viewer"],
+      app_role: ["admin", "manager", "sdr", "viewer"],
       audit_action: ["create", "update", "delete", "execute"],
       automation_status: [
         "pending",
