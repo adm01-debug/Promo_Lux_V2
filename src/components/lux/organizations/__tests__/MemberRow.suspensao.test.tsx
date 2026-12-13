@@ -1,6 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { MemberRow, type OrgMember } from "@/components/lux/organizations/MemberRow";
 
 const base: OrgMember = {
@@ -38,17 +37,17 @@ describe("MemberRow — suspensao de vinculo", () => {
     expect(screen.queryByText("Suspenso")).not.toBeInTheDocument();
   });
 
-  it("pede suspensao (ativo=false) ao clicar com vinculo ativo", async () => {
+  it("pede suspensao (ativo=false) ao clicar com vinculo ativo", () => {
     const onSetActive = vi.fn();
     renderRow(base, onSetActive);
-    await userEvent.click(screen.getByLabelText("Suspender Maria Silva da organizacao"));
+    fireEvent.click(screen.getByLabelText("Suspender Maria Silva da organizacao"));
     expect(onSetActive).toHaveBeenCalledWith(expect.objectContaining({ id: "m-1" }), false);
   });
 
-  it("pede reativacao (ativo=true) ao clicar com vinculo suspenso", async () => {
+  it("pede reativacao (ativo=true) ao clicar com vinculo suspenso", () => {
     const onSetActive = vi.fn();
     renderRow({ ...base, scim_active: false }, onSetActive);
-    await userEvent.click(screen.getByLabelText("Reativar Maria Silva na organizacao"));
+    fireEvent.click(screen.getByLabelText("Reativar Maria Silva na organizacao"));
     expect(onSetActive).toHaveBeenCalledWith(expect.objectContaining({ id: "m-1" }), true);
   });
 
