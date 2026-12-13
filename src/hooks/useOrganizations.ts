@@ -15,6 +15,8 @@ export interface Member {
   user_id: string;
   role: AppRole;
   created_at: string;
+  /** false = desprovisionado pelo IdP (SCIM). Desde 20261214160000 nao passa em is_org_member/has_org_role. */
+  scim_active?: boolean | null;
   profile?: { full_name: string | null; avatar_url: string | null } | null;
 }
 export interface Invite {
@@ -65,7 +67,7 @@ export function useOrgMembers(orgId: string | null) {
     queryFn: async (): Promise<Member[]> => {
       const { data, error } = await supabase
         .from("organization_members")
-        .select("id, user_id, role, created_at")
+        .select("id, user_id, role, created_at, scim_active")
         .eq("organization_id", orgId!)
         .order("created_at", { ascending: true });
       if (error) throw error;
@@ -194,6 +196,24 @@ export function useUpdateMemberRole(orgId: string | null) {
         .select("id");
       if (error) throw error;
       exigirLinhaGravada(data, "Só administradores podem alterar papéis.");
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["org-members", orgId] }),
+  });
+}
+
+// Suspender/reativar um membro sem remove-lo: escreve `scim_active`, a mesma
+// coluna que o IdP desprovisiona. A RLS de UPDATE ja exige admin de org.
+export function useSetMemberActive(orgId: string | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, ativo }: { id: string; ativo: boolean }) => {
+      const { data, error } = await supabase
+        .from("organization_members")
+        .update({ scim_active: ativo })
+        .eq("id", id)
+        .select("id");
+      if (error) throw error;
+      exigirLinhaGravada(data, "Só administradores podem suspender membros.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["org-members", orgId] }),
   });

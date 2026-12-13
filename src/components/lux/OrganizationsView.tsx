@@ -18,7 +18,7 @@ import { useAuth } from "@/contexts/auth-context";
 import {
   useMyOrganizations, useActiveOrganization, useOrgMembers, useOrgInvites,
   useCreateOrganization, useCreateInvite, useRevokeInvite,
-  useUpdateMemberRole, useRemoveMember, useTransferOwnership, type AppRole,
+  useUpdateMemberRole, useRemoveMember, useSetMemberActive, useTransferOwnership, type AppRole,
 } from "@/hooks/useOrganizations";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { DataError } from "@/components/lux/DataError";
@@ -45,6 +45,7 @@ export const OrganizationsView = () => {
   const revokeInvite = useRevokeInvite(activeOrgId);
   const updateRole = useUpdateMemberRole(activeOrgId);
   const removeMember = useRemoveMember(activeOrgId);
+  const setMemberActive = useSetMemberActive(activeOrgId);
   const transferOwnership = useTransferOwnership(activeOrgId);
 
   const [newOrgName, setNewOrgName] = useState("");
@@ -92,7 +93,7 @@ export const OrganizationsView = () => {
   type ActivityEntry = {
     id: string;
     at: number;
-    icon: "role" | "revoke" | "resend" | "remove" | "create";
+    icon: "role" | "revoke" | "resend" | "remove" | "create" | "suspend" | "reactivate";
     title: string;
     detail: string;
   };
@@ -129,10 +130,11 @@ export const OrganizationsView = () => {
   const isAdmin = myMembership?.role === "admin";
   const myRole = (myMembership?.role as AppRole | undefined) ?? null;
 
-  const filteredMembers = (members ?? []).filter(() => {
-    // All current members are "active" — placeholder for future suspended state.
-    return memberFilter === "all" || memberFilter === "active";
+  const filteredMembers = (members ?? []).filter((m) => {
+    if (memberFilter === "all") return true;
+    return m.scim_active !== false;
   });
+  const activeMembersCount = (members ?? []).filter((m) => m.scim_active !== false).length;
 
   const now = new Date();
   const inviteCounts = (invites ?? []).reduce(
@@ -318,6 +320,35 @@ export const OrganizationsView = () => {
     }
   };
 
+  const handleSetActive = async (
+    member: { id: string; scim_active?: boolean | null; user_id: string; profile?: { full_name: string | null } | null },
+    ativo: boolean
+  ) => {
+    const label = member.user_id === user?.id
+      ? "Você"
+      : member.profile?.full_name?.trim() || `${member.user_id.slice(0, 8)}…`;
+    try {
+      await setMemberActive.mutateAsync({ id: member.id, ativo });
+      toast({
+        title: ativo ? "Acesso reativado" : "Acesso suspenso",
+        description: ativo
+          ? `${label} voltou a acessar os dados desta organização.`
+          : `${label} perdeu o acesso aos dados desta organização.`,
+      });
+      pushActivity({
+        icon: ativo ? "reactivate" : "suspend",
+        title: ativo ? "Membro reativado" : "Membro suspenso",
+        detail: label,
+      });
+    } catch (e) {
+      toast({
+        title: ativo ? "Falha ao reativar membro" : "Falha ao suspender membro",
+        description: (e as Error).message,
+        variant: "destructive",
+      });
+    }
+  };
+
   const handleRevokeInvite = async (inv: { id: string; role: AppRole; token: string }) => {
     setRevokingId(inv.id);
     try {
@@ -420,7 +451,7 @@ export const OrganizationsView = () => {
                   <Tabs value={memberFilter} onValueChange={(v) => setMemberFilter(v as typeof memberFilter)}>
                     <TabsList className="h-8">
                       <TabsTrigger value="all" className="text-xs h-6 px-2.5">Todos ({members?.length ?? 0})</TabsTrigger>
-                      <TabsTrigger value="active" className="text-xs h-6 px-2.5">Ativos ({members?.length ?? 0})</TabsTrigger>
+                      <TabsTrigger value="active" className="text-xs h-6 px-2.5">Ativos ({activeMembersCount})</TabsTrigger>
                     </TabsList>
                   </Tabs>
                 </div>
@@ -437,6 +468,7 @@ export const OrganizationsView = () => {
                         highlightedMemberId={highlightedMemberId}
                         index={i}
                         onRoleChange={handleRoleChange}
+                        onSetActive={isAdmin ? handleSetActive : undefined}
                         onRemove={(member) => setRemoveTarget({ id: member.id, label: member.user_id === user?.id ? "Você" : member.profile?.full_name?.trim() || `${member.user_id.slice(0, 8)}…`, isMe: member.user_id === user?.id })}
                         isCurrentUserOwner={activeOrg.organizations.owner_id === user?.id}
                         onTransferRecords={(member) => setRecordsTarget({ user_id: member.user_id, nome: nomeDoMembro(member) })}
