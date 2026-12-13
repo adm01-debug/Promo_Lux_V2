@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { History, UserCog, X, RefreshCw, Trash2, Activity } from "lucide-react";
+import { History, UserCog, X, RefreshCw, Trash2, Activity, Ban, UserCheck } from "lucide-react";
 
 interface ActivityEntry {
   id: string;
   at: number;
-  icon: "role" | "revoke" | "resend" | "remove" | "create";
+  icon: "role" | "revoke" | "resend" | "remove" | "create" | "suspend" | "reactivate";
   title: string;
   detail: string;
 }
@@ -38,9 +38,11 @@ export const ActivityHistory = ({ activity, onClear }: ActivityHistoryProps) => 
             : a.icon === "revoke" ? X
             : a.icon === "resend" ? RefreshCw
             : a.icon === "remove" ? Trash2
+            : a.icon === "suspend" ? Ban
+            : a.icon === "reactivate" ? UserCheck
             : Activity;
           const tone =
-            a.icon === "revoke" || a.icon === "remove" ? "text-destructive bg-destructive/10"
+            a.icon === "revoke" || a.icon === "remove" || a.icon === "suspend" ? "text-destructive bg-destructive/10"
             : a.icon === "role" ? "text-info bg-info/10"
             : "text-primary bg-primary/10";
           return (

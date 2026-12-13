@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { UserCog, Shield, Trash2, ArrowRightLeft, Crown } from "lucide-react";
+import { UserCog, Shield, Trash2, ArrowRightLeft, Crown, Ban, UserCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { motion } from "framer-motion";
@@ -18,6 +18,8 @@ export interface OrgMember {
   role: AppRole;
   user_id: string;
   created_at: string;
+  /** false = desprovisionado pelo IdP (SCIM) ou suspenso por um admin. */
+  scim_active?: boolean | null;
   profile?: { full_name: string | null; avatar_url: string | null } | null;
 }
 
@@ -34,6 +36,8 @@ interface MemberRowProps {
   isCurrentUserOwner?: boolean;
   onTransferOwnership?: (member: OrgMember) => void;
   onTransferRecords?: (member: OrgMember) => void;
+  /** Suspender/reativar vinculo. Ausente = sem permissao de escrita. */
+  onSetActive?: (member: OrgMember, ativo: boolean) => void;
 }
 
 export const MemberRow = ({
@@ -48,6 +52,7 @@ export const MemberRow = ({
   isCurrentUserOwner = false,
   onTransferOwnership,
   onTransferRecords,
+  onSetActive,
 }: MemberRowProps) => {
   const displayName = isMe
     ? "Você"
@@ -85,6 +90,16 @@ export const MemberRow = ({
         {isOwner && (
           <Badge variant="outline" className="text-[10px] gap-1 bg-primary/15 border-primary/30 text-primary">
             <Shield className="h-3 w-3" /> Owner
+          </Badge>
+        )}
+
+        {member.scim_active === false && (
+          <Badge
+            variant="outline"
+            className="text-[10px] gap-1 bg-destructive/10 border-destructive/30 text-destructive"
+            title="Vinculo inativo: sem acesso aos dados da organizacao"
+          >
+            <Ban className="h-3 w-3" /> Suspenso
           </Badge>
         )}
         
@@ -129,6 +144,23 @@ export const MemberRow = ({
             onClick={() => onTransferOwnership(member)}
           >
             <Crown className="h-3.5 w-3.5" />
+          </Button>
+        )}
+
+        {onSetActive && !isMe && (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 text-muted-foreground hover:text-primary hover:bg-primary/10"
+            aria-label={
+              member.scim_active === false
+                ? `Reativar ${member.profile?.full_name ?? "membro"} na organizacao`
+                : `Suspender ${member.profile?.full_name ?? "membro"} da organizacao`
+            }
+            title={member.scim_active === false ? "Reativar acesso" : "Suspender acesso"}
+            onClick={() => onSetActive(member, member.scim_active === false)}
+          >
+            {member.scim_active === false ? <UserCheck className="h-3.5 w-3.5" /> : <Ban className="h-3.5 w-3.5" />}
           </Button>
         )}
 
