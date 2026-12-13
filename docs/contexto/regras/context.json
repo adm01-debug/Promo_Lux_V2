@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a9873aa6df6e79d2ff8e7fe6dadb476e34b261ea",
+  "sha": "b18c47228837a1fa54b77d3f57eb598d395dcd87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 09:07 UTC",
-  "files_total": 1675,
-  "code_files": 1436,
-  "code_lines": 203462
+  "generated_at": "2026-12-13 09:21 UTC",
+  "files_total": 1676,
+  "code_files": 1437,
+  "code_lines": 203505
  },
  "version": "1.3.2",
- "facts_hash": "463a5b619d7ce762",
+ "facts_hash": "d96f4c7e40cb8d92",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 603,
-   ".sql": 430,
+   ".sql": 431,
    ".tsx": 365,
    ".mjs": 28,
    ".py": 7,
@@ -27507,6 +27507,7 @@
    "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql",
    "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql",
    "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql",
+   "supabase/migrations/20261212130000_qualificado_60_no_dashboard.sql",
    "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
    "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
@@ -43265,8 +43266,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 417,
-   "lines": 34575,
+   "files": 418,
+   "lines": 34618,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -137091,6 +137092,10 @@
    "lines": 104,
    "uses_service_role": true
   },
+  "supabase/migrations/20261212130000_qualificado_60_no_dashboard.sql": {
+   "path": "supabase/migrations/20261212130000_qualificado_60_no_dashboard.sql",
+   "lines": 43
+  },
   "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql": {
    "path": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "lines": 156
@@ -137113,10 +137118,20 @@
   }
  },
  "git": {
-  "sha": "a9873aa6df6e79d2ff8e7fe6dadb476e34b261ea",
+  "sha": "b18c47228837a1fa54b77d3f57eb598d395dcd87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "b18c472",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix: dashboard conta lead qualificado com a mesma nota da lista (#563)",
+    "files": [
+     "src/components/lux/company-filters-utils.ts",
+     "supabase/migrations/20261212130000_qualificado_60_no_dashboard.sql"
+    ]
+   },
    {
     "sha": "a9873aa",
     "date": "2026-12-13",
@@ -137497,15 +137512,6 @@
      "src/test/mockFramerMotion.ts",
      "tsconfig.app.json"
     ]
-   },
-   {
-    "sha": "611ffd7",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(qa): recontagem dos itens 001-147 contra o banco de produção (#555)",
-    "files": [
-     "docs/auditoria-planejado/03-qa-plano-001-147.md"
-    ]
    }
   ],
   "hot_files": [
@@ -137558,16 +137564,20 @@
     2
    ],
    [
-    "docs/auditoria-planejado/03-qa-plano-001-147.md",
-    2
-   ],
-   [
     "src/hooks/useNavigationHistory.ts",
     2
    ],
    [
     "src/pages/Index.tsx",
     2
+   ],
+   [
+    "src/components/lux/company-filters-utils.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261212130000_qualificado_60_no_dashboard.sql",
+    1
    ],
    [
     "src/hooks/useDeals.ts",
@@ -137583,10 +137593,6 @@
    ],
    [
     "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql",
     1
    ]
   ]

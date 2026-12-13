@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9873aa6df6e79d2ff8e7fe6dadb476e34b261ea` (2026-12-13T05:36:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b18c47228837a1fa54b77d3f57eb598d395dcd87` (2026-12-13T06:15:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (968), SQL (430), Markdown (116), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (968), SQL (431), Markdown (116), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1652 |
+| arquivos_total | 1653 |
 | arquivos_codigo | 1002 |
 | linhas_codigo | 166304 |
 | rotas | 14 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 110 |
 | edge_functions | 72 |
 | tabelas | 136 |
-| migrations | 417 |
+| migrations | 418 |
 | cron_jobs | 55 |
 | testes | 302 |
 | workflows | 12 |
@@ -284,8 +284,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10242 nós · 22520 arestas · 940 comunidades · grafo do commit `a9873aa6`
-- comunidades maiores: cn (252), react (172), lucide-react (143), useAuth (104), corsPara (104), DlqAlertSettingsCard.tsx (104), gmaps-proxy/index.ts (98), Itens IMPLEMENTADO (prova de cobertura) (97), badge.tsx (93), ref_node_fs (93), campaign-dispatch/index.ts (89), framer-motion (83)
+- 10244 nós · 22521 arestas · 950 comunidades · grafo do commit `b18c4722`
+- comunidades maiores: react (223), client.ts (198), cn (129), useAuth (108), withOrg.ts (106), vitest (106), ref_https (104), snapshot.py (102), ref_node_fs (100), badge.tsx (94), CompaniesView.tsx (88), App.tsx (87)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -418,6 +418,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-13 `b18c472` fix: dashboard conta lead qualificado com a mesma nota da lista (#563)
 - 2026-12-13 `a9873aa` fix(funil): consolidar etapas duplicadas e semear por organizacao (#552)
 - 2026-12-13 `afcdad8` fix(sql): relatorio de qualidade ignora descadastro excluido (#558)
 - 2026-12-13 `5cd0929` fix(dashboard): receita em pipeline rotulada na moeda real (#559)
@@ -432,7 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `ef062c5` fix(tipos): types.ts completo — 16 tabelas de produção sem tipo (#600)
 - 2026-12-12 `043e13f` docs(sc14): ciclo de vida de lead, negocio e campanha (rebuild sobre main) (#599)
 - 2026-12-12 `829fbc5` docs: runbook de incidente e dicionário de dados (SC11 + SC13) (#541)
-- 2026-12-12 `397f1b7` fix: endurece gravacao (exigirLinhaGravada) em 19 arquivos e cobre item 137 do QA (#597)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
