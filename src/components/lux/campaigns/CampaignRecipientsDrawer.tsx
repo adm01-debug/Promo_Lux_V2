@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DataError } from "@/components/lux/DataError";
 import { EmptyState } from "@/components/lux/EmptyState";
+import { EmailVerifyBadge } from "@/components/lux/lusha/EmailVerifyBadge";
 import { toast } from "@/hooks/use-toast";
 import { UserPlus, Loader2, Users } from "lucide-react";
 import { situacaoDeInicio } from "@/lib/campaign-start";
@@ -140,7 +141,10 @@ export function CampaignRecipientsDrawer({ campaign, onClose, canEdit }: Campaig
                 <li key={r.id} className="flex items-center justify-between gap-2 px-3 py-2">
                   <div className="min-w-0">
                     <p className="truncate text-sm text-foreground">{r.full_name || r.email}</p>
-                    <p className="truncate text-xs text-muted-foreground">{r.email}</p>
+                    <p className="truncate text-xs text-muted-foreground flex items-center gap-1">
+                      <span className="truncate">{r.email}</span>
+                      {r.email ? <EmailVerifyBadge email={r.email} /> : null}
+                    </p>
                   </div>
                   <Badge variant="outline" className="shrink-0 text-[10px]">
                     {statusLabel[r.status] ?? r.status}
