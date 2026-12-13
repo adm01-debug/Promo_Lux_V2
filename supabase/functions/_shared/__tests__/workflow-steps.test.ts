@@ -6,6 +6,7 @@ import {
   normalizarKeywords,
   executarPassosDeAcao,
   passosDeAcao,
+  passoDoRamo,
   resolverTemplate,
   type ExecutorDePassos,
 } from "../workflow-steps.ts";
@@ -297,5 +298,135 @@ describe("executarPassosDeAcao", () => {
       exec,
     );
     expect(r[0].status).toBe("skipped");
+  });
+});
+
+describe("E5 — espera real entre passos", () => {
+  it("pausa o run no passo wait e deixa o resto para a retomada", async () => {
+    const exec = executorEspiao();
+    const c = ctx();
+    const r = await executarPassosDeAcao(
+      [
+        { id: "e1", type: "email", config: { subject: "Oi", body: "Corpo" } },
+        { id: "w", type: "wait", config: { amount: 3, unit: "days" } },
+        { id: "e2", type: "email", config: { subject: "De novo", body: "Corpo" } },
+      ],
+      c,
+      exec,
+    );
+
+    expect(c.pausadoEm).toMatchObject({ indice: 1, aguardar_ms: 3 * 86_400_000 });
+    expect(r[1].detail).toMatchObject({ retomada_agendada: true });
+    expect(r[2].status).toBe("skipped");
+    expect(r[2].message).toBe("Aguardando retomada agendada");
+    // So o primeiro e-mail sai agora: o segundo espera a retomada.
+    expect(exec.emails).toHaveLength(1);
+  });
+
+  it("o indice da pausa aponta para o passo wait na lista de passos", async () => {
+    const exec = executorEspiao();
+    const c = ctx();
+    const passos = [
+      { id: "s", type: "scrape" },
+      { id: "e1", type: "email", config: { subject: "a", body: "b" } },
+      { id: "w", type: "wait", config: { amount: 2, unit: "hours" } },
+      { id: "t", type: "tag", config: { tag: "x" } },
+    ];
+    await executarPassosDeAcao(passos, c, exec);
+    const indice = c.pausadoEm?.indice ?? -1;
+    expect(passos[indice].type).toBe("wait");
+    // O que o motor persiste como restante comeca depois do wait.
+    expect(passos.slice(indice + 1).map((p) => p.id)).toEqual(["t"]);
+  });
+
+  it("wait no ultimo passo nao pausa o run (nada a retomar)", async () => {
+    const exec = executorEspiao();
+    const c = ctx();
+    const r = await executarPassosDeAcao(
+      [{ id: "w", type: "wait", config: { amount: 1, unit: "days" } }],
+      c,
+      exec,
+    );
+    expect(c.pausadoEm ?? null).toBeNull();
+    expect(r[0].status).toBe("completed");
+  });
+
+  it("duracao invalida cai em 1 dia em vez de pausar zero", () => {
+    expect(duracaoEmMs("abc", "days")).toBe(86_400_000);
+    expect(duracaoEmMs(2, "weeks")).toBe(14 * 86_400_000);
+  });
+});
+
+describe("E4 — ramos (if / else) nos passos", () => {
+  it("passo do ramo else roda quando a condicao falha", async () => {
+    const exec = executorEspiao();
+    const c = ctx();
+    const r = await executarPassosDeAcao(
+      [
+        {
+          id: "if",
+          type: "condition",
+          config: { field: "ipc_score", operator: "gte", value: "95" },
+        },
+        {
+          id: "then",
+          type: "tag",
+          config: { tag: "quente", ramo: "se_verdadeiro" },
+        },
+        {
+          id: "else",
+          type: "notify",
+          config: { message: "Frio", ramo: "se_falso" },
+        },
+      ],
+      c,
+      exec,
+    );
+    expect(r[1].status).toBe("skipped");
+    expect(r[2].status).toBe("completed");
+    expect(exec.notificacoes).toHaveLength(1);
+  });
+
+  it("passo sempre roda mesmo com condicao falsa", async () => {
+    const exec = executorEspiao();
+    const r = await executarPassosDeAcao(
+      [
+        {
+          id: "if",
+          type: "condition",
+          config: { field: "ipc_score", operator: "gte", value: "95" },
+        },
+        { id: "log", type: "tag", config: { tag: "auditado", ramo: "sempre" } },
+      ],
+      ctx(),
+      exec,
+    );
+    expect(r[1].status).toBe("completed");
+  });
+
+  it("passo sem ramo continua herdando a condicao (sem regressao)", async () => {
+    const exec = executorEspiao();
+    const r = await executarPassosDeAcao(
+      [
+        {
+          id: "if",
+          type: "condition",
+          config: { field: "ipc_score", operator: "gte", value: "95" },
+        },
+        { id: "t", type: "tag", config: { tag: "x" } },
+      ],
+      ctx(),
+      exec,
+    );
+    expect(r[1].status).toBe("skipped");
+  });
+
+  it("passoDoRamo mapeia os quatro valores", () => {
+    expect(passoDoRamo("herdar", false)).toBe(true);
+    expect(passoDoRamo("herdar", true)).toBe(false);
+    expect(passoDoRamo("sempre", true)).toBe(true);
+    expect(passoDoRamo("se_verdadeiro", true)).toBe(false);
+    expect(passoDoRamo("se_falso", true)).toBe(true);
+    expect(passoDoRamo("se_falso", false)).toBe(false);
   });
 });

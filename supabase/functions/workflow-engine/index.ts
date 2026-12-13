@@ -7,7 +7,12 @@ import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
-import { executarWorkflow, limiarQualificadoDoBanco, type DependenciasDoMotor } from "./execucao.ts";
+import {
+  executarWorkflow,
+  limiarQualificadoDoBanco,
+  retomarRunsPausados,
+  type DependenciasDoMotor,
+} from "./execucao.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { workflowsProntosParaAgenda } from "./agenda.ts";
 import {
@@ -212,7 +217,7 @@ const RecalculateSchema = z.object({
   organization_id: z.string().uuid("Invalid organization_id"),
 });
 
-const ActionSchema = z.enum(["list", "create", "run", "run-scheduled", "retry-step", "toggle-status", "update-schedule", "update-triggers", "emitir-evento", "delete", "recalculate-scores"]);
+const ActionSchema = z.enum(["list", "create", "run", "run-scheduled", "resume", "retry-step", "toggle-status", "update-schedule", "update-triggers", "emitir-evento", "delete", "recalculate-scores"]);
 
 serve(async (req) => {
   const requestId = crypto.randomUUID();
@@ -233,7 +238,7 @@ serve(async (req) => {
   // JWT de usuario: o gate e a credencial de servico. Ler em qualquer ordem.
   const urlDaExecucao = new URL(req.url);
   const acaoDaUrl = urlDaExecucao.searchParams.get("action");
-  const ehAgendada = acaoDaUrl === "run-scheduled";
+  const ehAgendada = acaoDaUrl === "run-scheduled" || acaoDaUrl === "resume";
   // `emitir-evento` chega por dois caminhos: trigger de banco (net.http_post
   // com credencial de servico, sem JWT) e front (JWT do usuario). Aceita os
   // dois; o handler revalida a organizacao quando ha usuario.
@@ -317,7 +322,7 @@ serve(async (req) => {
 
       const { data, error } = await supabase
         .from("workflows")
-        .select("*, workflow_runs(id, status, started_at, completed_at, results)")
+        .select("*, workflow_runs(id, status, started_at, completed_at, waiting_until, results)")
         .in("organization_id", orgs.map((o) => o.organization_id))
         .is("deleted_at", null)
         .order("created_at", { ascending: false });
@@ -621,6 +626,27 @@ serve(async (req) => {
 
       log.info("run_scheduled_done", { candidatos: prontos.length, executados: executados.length });
       return new Response(JSON.stringify({ candidatos: prontos.length, executados }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // RETOMAR RUNS PAUSADOS (E5 — espera real entre passos)
+    // Quem chama: cron `workflow-engine-1min`, sempre com service_role. O run
+    // pausado volta na hora marcada pelo passo `wait`; nao existe segundo run
+    // (o indice unico `uq_workflow_runs_one_active` impede).
+    if (action === "resume" && req.method === "POST") {
+      const limite = Math.min(
+        Math.max(Number(urlDaExecucao.searchParams.get("limit")) || 10, 1),
+        50,
+      );
+      const retomada = await retomarRunsPausados(
+        supabase,
+        helpersDoMotor(),
+        log,
+        limite,
+      );
+      log.info("workflow_resume_done", { ...retomada });
+      return new Response(JSON.stringify(retomada), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
