@@ -13,6 +13,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { buildContactProps, normalizarAcao } from "./mapeamento.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -215,6 +216,203 @@ async function ligaDealAEmpresa(apiKey: string, dealId: string, companyId: strin
   return r.ok;
 }
 
+// --- Contatos (stakeholders) ----------------------------------------------
+// O mapa pedia "deals/contatos no HubSpot". Negocios ja entravam; contatos nao.
+// HubSpot aceita contato sem empresa, mas nao aceita dois contatos com o mesmo
+// e-mail, entao a chave e sempre o e-mail: contato sem e-mail fica de fora do
+// envio (nao da para criar e nao da para casar).
+
+
+async function upsertHubSpotContact(
+  apiKey: string,
+  stakeholder: Record<string, unknown>,
+): Promise<{ hs_id: string; action: "created" | "updated" }> {
+  const headers = { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" };
+  const props = buildContactProps(stakeholder);
+  const existente = stakeholder.hubspot_id as string | null | undefined;
+
+  if (existente) {
+    const patch = await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/contacts/${existente}`, {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ properties: props }),
+    }, { prazoMs: PRAZOS_MS.oauth });
+    if (patch.ok) return { hs_id: existente, action: "updated" };
+  }
+
+  if (props.email) {
+    const procura = await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/contacts/search`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        filterGroups: [{ filters: [{ propertyName: "email", operator: "EQ", value: props.email }] }],
+        properties: ["email"],
+        limit: 1,
+      }),
+    }, { prazoMs: PRAZOS_MS.oauth });
+    if (procura.ok) {
+      const achado = (await procura.json()) as { results?: { id: string }[] };
+      const hs_id = achado.results?.[0]?.id;
+      if (hs_id) {
+        const patch = await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/contacts/${hs_id}`, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify({ properties: props }),
+        }, { prazoMs: PRAZOS_MS.oauth });
+        if (!patch.ok) throw new Error(`HubSpot contact patch failed: ${await patch.text()}`);
+        return { hs_id, action: "updated" };
+      }
+    }
+  }
+
+  const cria = await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/contacts`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ properties: props }),
+  }, { prazoMs: PRAZOS_MS.oauth });
+  if (!cria.ok) throw new Error(`HubSpot contact create failed: ${await cria.text()}`);
+  const criado = (await cria.json()) as { id: string };
+  return { hs_id: criado.id, action: "created" };
+}
+
+/** Liga o contato a empresa no HubSpot. Falha aqui nao invalida o contato. */
+async function ligaContatoAEmpresa(apiKey: string, contactId: string, companyId: string): Promise<boolean> {
+  const r = await fetchComPrazo(
+    `${HUBSPOT_API}/crm/v3/objects/contacts/${contactId}/associations/companies/${companyId}/contact_to_company`,
+    {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    },
+    { prazoMs: PRAZOS_MS.oauth },
+  );
+  return r.ok;
+}
+
+// --- Pull (bidirecional) --------------------------------------------------
+// Ate aqui a sincronizacao era mao unica (LUX -> HubSpot). O pull le o que o
+// time comercial mudou *no HubSpot* desde `last_synced_at` e atualiza o LUX.
+// Casar por `hubspot_id` e o unico vinculo confiavel: registro local sem esse
+// id veio do LUX (ou e novo) e sera empurrado no proximo push, nunca
+// sobrescrito por um homonimo do CRM.
+//
+// `dealstage` do HubSpot nao e escrito em `deals.status`: os dois vocabularios
+// sao diferentes por desenho (o LUX usa etapa interna), e traduzir por palpite
+// moveria negocio de etapa sem o vendedor pedir.
+
+interface PullResult {
+  companies_atualizadas: number;
+  deals_atualizados: number;
+  failed: number;
+  errors: string[];
+}
+
+async function searchNoHubSpot(
+  apiKey: string,
+  objeto: "companies" | "deals",
+  propriedades: string[],
+  desde: string,
+): Promise<Record<string, unknown>[]> {
+  const r = await fetchComPrazo(`${HUBSPOT_API}/crm/v3/objects/${objeto}/search`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      filterGroups: [{
+        filters: [{ propertyName: "hs_lastmodifieddate", operator: "GT", value: desde }],
+      }],
+      sorts: [{ propertyName: "hs_lastmodifieddate", direction: "ASCENDING" }],
+      properties: propriedades,
+      limit: 100,
+    }),
+  }, { prazoMs: PRAZOS_MS.oauth });
+  if (!r.ok) throw new Error(`HubSpot ${objeto} search failed: ${await r.text()}`);
+  const corpo = (await r.json()) as { results?: Record<string, unknown>[] };
+  return corpo.results ?? [];
+}
+
+/**
+ * O client do Deno nao carrega os tipos gerados do banco, entao aqui basta o
+ * recorte que o pull usa: `from(tabela).update().eq().eq().is()`. Tipar o
+ * recorte (em vez de `any`) mantem `deno check` honesto e o lint sem excecao.
+ */
+interface ResultadoDeEscrita {
+  error: { message: string } | null;
+}
+interface ConsultaDeAtualizacao {
+  eq(coluna: string, valor: string): ConsultaDeAtualizacao;
+  is(coluna: string, valor: null): PromiseLike<ResultadoDeEscrita>;
+}
+interface TabelaDoPull {
+  update(valores: Record<string, unknown>): ConsultaDeAtualizacao;
+}
+interface ClienteDoPull {
+  from(tabela: "companies" | "deals"): TabelaDoPull;
+}
+
+async function puxarDoHubSpot(
+  apiKey: string,
+  supabase: ClienteDoPull,
+  orgId: string,
+  desde: string,
+): Promise<PullResult> {
+  const out: PullResult = { companies_atualizadas: 0, deals_atualizados: 0, failed: 0, errors: [] };
+
+  try {
+    const empresas = await searchNoHubSpot(apiKey, "companies", ["name", "domain", "phone", "city", "industry"], desde);
+    for (const empresa of empresas) {
+      const props = (empresa.properties ?? {}) as Record<string, unknown>;
+      const { error } = await supabase
+        .from("companies")
+        .update({
+          name: (props.name as string | undefined) ?? undefined,
+          phone: (props.phone as string | undefined) ?? undefined,
+          location: (props.city as string | undefined) ?? undefined,
+          sector: (props.industry as string | undefined) ?? undefined,
+        })
+        .eq("organization_id", orgId)
+        .eq("hubspot_id", String(empresa.id))
+        .is("deleted_at", null);
+      if (error) {
+        out.failed++;
+        out.errors.push(`empresa ${empresa.id}: ${error.message}`);
+      } else {
+        out.companies_atualizadas++;
+      }
+    }
+  } catch (err) {
+    out.failed++;
+    out.errors.push(`leitura de empresas: ${(err as Error).message}`);
+  }
+
+  try {
+    const negocios = await searchNoHubSpot(apiKey, "deals", ["dealname", "amount", "closedate"], desde);
+    for (const negocio of negocios) {
+      const props = (negocio.properties ?? {}) as Record<string, unknown>;
+      const valor = props.amount != null && props.amount !== "" ? Number(props.amount) : undefined;
+      const { error } = await supabase
+        .from("deals")
+        .update({
+          title: (props.dealname as string | undefined) ?? undefined,
+          value: Number.isFinite(valor) ? valor : undefined,
+          expected_close_date: (props.closedate as string | undefined)?.slice(0, 10) ?? undefined,
+        })
+        .eq("organization_id", orgId)
+        .eq("hubspot_id", String(negocio.id))
+        .is("deleted_at", null);
+      if (error) {
+        out.failed++;
+        out.errors.push(`negocio ${negocio.id}: ${error.message}`);
+      } else {
+        out.deals_atualizados++;
+      }
+    }
+  } catch (err) {
+    out.failed++;
+    out.errors.push(`leitura de negocios: ${(err as Error).message}`);
+  }
+
+  return out;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
 
@@ -226,6 +424,9 @@ Deno.serve(async (req: Request) => {
   const isCron = isCronAuthorized(req);
   let orgId: string | undefined;
   let companyId: string | undefined;
+  // "push" (padrao) empurra o LUX para o CRM; "pull" traz o que mudou la;
+  // "both" faz os dois na mesma chamada (e o modo do cron).
+  let acao: "push" | "pull" | "both";
 
   if (!isCron) {
     const authHeader = req.headers.get("authorization") ?? "";
@@ -233,9 +434,10 @@ Deno.serve(async (req: Request) => {
     const { data: { user }, error } = await supabase.auth.getUser(token);
     if (error || !user) return json(req, { error: "unauthorized" }, 401);
 
-    const body = (await req.json().catch(() => ({}))) as { org_id?: string; company_id?: string };
+    const body = (await req.json().catch(() => ({}))) as { org_id?: string; company_id?: string; action?: string };
     orgId = body.org_id;
     companyId = body.company_id;
+    acao = normalizarAcao(body.action);
     if (!orgId) return json(req, { error: "org_id obrigatorio" }, 400);
 
     const { data: member } = await supabase
@@ -248,14 +450,15 @@ Deno.serve(async (req: Request) => {
       return json(req, { error: "apenas administradores podem sincronizar" }, 403);
     }
   } else {
-    const body = (await req.json().catch(() => ({}))) as { org_id?: string };
+    const body = (await req.json().catch(() => ({}))) as { org_id?: string; action?: string };
     orgId = body.org_id;
     if (!orgId) return json(req, { error: "org_id obrigatorio em modo cron" }, 400);
+    acao = normalizarAcao(body.action);
   }
 
   const { data: orgData } = await supabase
     .from("org_integrations")
-    .select("config")
+    .select("config, last_synced_at")
     .eq("organization_id", orgId)
     .eq("provider", "hubspot")
     .eq("enabled", true)
@@ -263,6 +466,22 @@ Deno.serve(async (req: Request) => {
 
   const apiKey = (orgData?.config as { api_key?: string } | null)?.api_key;
   if (!apiKey) return json(req, { error: "HubSpot nao configurado para esta org" }, 400);
+
+  // Janela do pull: desde a ultima sincronizacao; sem historico, 7 dias.
+  const desde = (orgData?.last_synced_at as string | null) ??
+    new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const pullResults = acao === "pull" || acao === "both"
+    ? await puxarDoHubSpot(apiKey, supabase, orgId!, desde)
+    : null;
+
+  if (acao === "pull") {
+    await supabase
+      .from("org_integrations")
+      .update({ last_synced_at: new Date().toISOString() })
+      .eq("organization_id", orgId)
+      .eq("provider", "hubspot");
+    return json(req, { org_id: orgId, pull: pullResults, synced_at: new Date().toISOString() });
+  }
 
   let companiesQuery = supabase
     .from("companies")
@@ -361,6 +580,58 @@ Deno.serve(async (req: Request) => {
     }
   }
 
+  // --- Contatos (stakeholders) --------------------------------------------
+  // Contato sem e-mail nao entra: o HubSpot recusa duplicar e-mail e nao da
+  // para casar contato sem essa chave.
+  const contactResults = {
+    created: 0,
+    updated: 0,
+    failed: 0,
+    associados: 0,
+    sem_email: 0,
+    errors: [] as string[],
+  };
+
+  let stakeholdersQuery = supabase
+    .from("stakeholders")
+    .select("id, company_id, full_name, email, phone, role, linkedin_url, hubspot_id")
+    .eq("organization_id", orgId)
+    .is("deleted_at", null)
+    .limit(200);
+  if (companyId) stakeholdersQuery = stakeholdersQuery.eq("company_id", companyId);
+
+  const { data: stakeholders, error: stErr } = await stakeholdersQuery;
+  if (stErr) contactResults.errors.push(`leitura de contatos: ${stErr.message}`);
+
+  for (const st of (stakeholders ?? [])) {
+    if (!((st.email as string | null | undefined) ?? "").trim()) {
+      contactResults.sem_email++;
+      continue;
+    }
+    try {
+      const { hs_id, action } = await upsertHubSpotContact(apiKey, st as Record<string, unknown>);
+      if (action === "created") contactResults.created++;
+      else contactResults.updated++;
+
+      const empresaHs = st.company_id ? hsPorEmpresa.get(st.company_id as string) ?? null : null;
+      if (empresaHs && (await ligaContatoAEmpresa(apiKey, hs_id, empresaHs))) {
+        contactResults.associados++;
+      }
+
+      if (st.hubspot_id !== hs_id) {
+        const { error: saveErr } = await supabase
+          .from("stakeholders")
+          .update({ hubspot_id: hs_id })
+          .eq("id", st.id as string)
+          .eq("organization_id", orgId);
+        if (saveErr) contactResults.errors.push(`${st.full_name}: ${saveErr.message}`);
+      }
+    } catch (err) {
+      contactResults.failed++;
+      contactResults.errors.push(`${st.full_name}: ${(err as Error).message}`);
+    }
+  }
+
   await supabase
     .from("org_integrations")
     .update({ last_synced_at: new Date().toISOString() })
@@ -371,6 +642,8 @@ Deno.serve(async (req: Request) => {
     org_id: orgId,
     companies_synced: (companies ?? []).length,
     deals: dealsResults,
+    contacts: contactResults,
+    pull: pullResults,
     ...results,
     synced_at: new Date().toISOString(),
   });
