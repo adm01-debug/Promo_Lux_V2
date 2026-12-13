@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 304,
+ "total": 306,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 280
+  "unit": 282
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 244
+   "arquivos": 246
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -823,6 +823,15 @@
    "linhas": 51,
    "testa": [
     "src/components/lux/deals/AcoesDoDiaPanel.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [
+    "src/components/lux/deals/DealTasksPanel.tsx"
    ],
    "casos": 4
   },
@@ -1727,6 +1736,15 @@
     "src/lib/geo.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/lib/__tests__/ical.test.ts",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/lib/ical.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/lib/__tests__/mfa-policy.test.ts",
@@ -2880,6 +2898,7 @@
   "src/components/lux/company-detail/timeline.tsx": 1,
   "src/components/lux/company-filters-utils.ts": 3,
   "src/components/lux/deals/AcoesDoDiaPanel.tsx": 1,
+  "src/components/lux/deals/DealTasksPanel.tsx": 1,
   "src/components/lux/deals/LostReasonsDialog.tsx": 1,
   "src/components/lux/layout/Header.tsx": 1,
   "src/components/lux/layout/Sidebar.tsx": 2,
@@ -3002,6 +3021,7 @@
   "src/lib/exportCSV.ts": 1,
   "src/lib/geo.ts": 1,
   "src/lib/helpLinks.ts": 1,
+  "src/lib/ical.ts": 1,
   "src/lib/lusha/departmentMap.data.ts": 1,
   "src/lib/mfa-policy.ts": 1,
   "src/lib/money.ts": 1,

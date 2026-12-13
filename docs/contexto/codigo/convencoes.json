@@ -17,12 +17,12 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (67)",
+   "src/lib (68)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (244)",
+   "co-localizado (__tests__) (246)",
    "co-localizado (*.test) (26)",
    "e2e/ (20)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (89%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (72%)",
+  "servicos": "camelCase (73%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(tarefas): tarefa vira evento de calendario (.ics) (#610)",
    "feat(workflows): gatilhos por evento no motor (E3) (#612)",
    "docs(auditoria): reconferencia de H8 (LGPD) e H16 (consentimento) contra producao (#611)",
    "docs(auditoria): doc 09 reconferido contra produção — 5 pendências fechadas (#605)",
-   "fix(db): refresh_org_scores com escopo por organizacao (#602)",
-   "fix(banco): so admin restaura registro da lixeira (item 129) (#566)"
+   "fix(db): refresh_org_scores com escopo por organizacao (#602)"
   ]
  },
  "pr_template": null,

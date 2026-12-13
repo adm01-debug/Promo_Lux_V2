@@ -532,7 +532,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 353
+   "arquivos_puxados": 354
   },
   {
    "protegida": true,
@@ -2333,7 +2333,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 308
+   "arquivos_puxados": 309
   },
   {
    "id": "deals",
@@ -2452,7 +2452,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "id": "espelho",

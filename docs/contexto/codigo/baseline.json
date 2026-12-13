@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "529516bde9c90818c2ccd885178b3fca162d038e",
+  "commit": "2fe6859f8ab45dc3fbdf409cf9f156675c8617a9",
   "branch": "main",
-  "data_commit": "2026-12-13T09:26:46-03:00",
+  "data_commit": "2026-12-13T10:33:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "2fe6859",
+    "data": "2026-12-13",
+    "assunto": "feat(tarefas): tarefa vira evento de calendario (.ics) (#610)"
+   },
    {
     "sha": "529516b",
     "data": "2026-12-13",
@@ -126,18 +131,13 @@
     "sha": "7dd999b",
     "data": "2026-12-12",
     "assunto": "docs(edge): corrige cobertura real dos padroes comuns das edge functions (#579)"
-   },
-   {
-    "sha": "3df568c",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): situacao real dos achados de 2026-12-12 e aviso no retrato defasado (#578)"
    }
   ],
-  "arquivos_mudados_7d": 542,
+  "arquivos_mudados_7d": 545,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 753
+    "mudancas": 755
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "package.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1659,
-  "arquivos_codigo": 1006,
-  "linhas_codigo": 167119,
+  "arquivos_total": 1662,
+  "arquivos_codigo": 1009,
+  "linhas_codigo": 167467,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 420,
   "cron_jobs": 55,
-  "testes": 304,
+  "testes": 306,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 116
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 383,
-   "linhas": 62794
+   "arquivos": 384,
+   "linhas": 62903
   },
   "src/contexts": {
    "arquivos": 10,
@@ -579,8 +579,8 @@
    "linhas": 10822
   },
   "src/lib": {
-   "arquivos": 110,
-   "linhas": 10152
+   "arquivos": 112,
+   "linhas": 10391
   },
   "src/main.tsx": {
    "arquivos": 1,

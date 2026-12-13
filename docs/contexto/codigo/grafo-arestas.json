@@ -1158,6 +1158,7 @@
    "src/hooks/confirm-context.ts",
    "src/hooks/useDeals.ts",
    "src/hooks/useOrganizations.ts",
+   "src/lib/ical.ts",
    "src/lib/task-recurrence.ts",
    "src/lib/utils.ts"
   ],

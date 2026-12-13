@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `529516bde9` · branch `main` · 2026-12-13 13:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2fe6859f8a` · branch `main` · 2026-12-13 14:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2150,6 +2150,8 @@ _nenhum item encontrado_
 | `LIMITE_REQUISICOES_POR_HORA` | `600` | `src/lib/apiRateLimit.ts` |
 | `PERCENTUAL_DE_ATENCAO` | `80` | `src/lib/apiRateLimit.ts` |
 | `RAIO_DA_TERRA_KM` | `6371` | `src/lib/geo.ts` |
+| `CRLF` | `"\r\n"` | `src/lib/ical.ts` |
+| `DURACAO_PADRAO_MINUTOS` | `30` | `src/lib/ical.ts` |
 | `FALLBACK_CURRENCY` | `"BRL"` | `src/lib/money.ts` |
 | `THROTTLE_MS` | `1500` | `src/lib/orgErrorHandler.ts` |
 | `CORRELATION_WINDOW_MS` | `5` | `src/lib/orgErrorHandler.ts` |
@@ -2870,7 +2872,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2536 testes em 286 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2549 testes em 288 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2990,6 +2992,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePiiRules.test.ts` | 8 | regrasAtivasPii · devolve lista vazia quando o hook ainda nao carregou · descarta regra desligada: so ela nao muda o arquivo exportado · resumoMascaramentoPii … |
 | `src/integrations/supabase/__tests__/withOrg.registry.test.ts` | 8 | withOrg registry ↔ banco (sincronia multi-tenant) · classifica TODA tabela com organization_id em exatamente um conjunto · não classifica a mesma tabela em mais de um conjunto · toda tabela ESCOPADA realmente possui organization_id no banco … |
 | `src/lib/__tests__/apiRateLimit.test.ts` | 8 | calcularConsumoDaChave · soma apenas as linhas da hora corrente · converte a contagem em percentual do limite, arredondado · limita o percentual a 100 quando a cota estoura … |
+| `src/lib/__tests__/ical.test.ts` | 8 | ical · escapa os caracteres reservados e quebra de linha · formata data em UTC sem milissegundos · monta calendario com inicio, fim padrao de 30 minutos e CRLF … |
 | `src/lib/__tests__/orgErrorHandler.e2e.test.ts` | 8 | orgErrorHandler — E2E switching de org durante edição · mostra toast quando UPDATE falha após troca de org no meio da edição · ação  · handler global captura unhandledrejection com OrgMismatchError e mostra toast … |
 | `src/lib/__tests__/reportarErro.test.ts` | 8 | reportarErro (etapa 291) · origem de consulta do React Query e aceita e chega no corpo · extrai mensagem e stack de um Error · aceita string, objeto com message e valor primitivo … |
 | `src/lib/resilience/autotune.test.ts` | 8 | autotune - score · recompensa sucesso e penaliza DLQ/SLA · autotune - enumeração · descarta políticas com cap menor que base … |
@@ -3067,6 +3070,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
 | `src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts` | 5 | contarPorEstagio · conta estagio nulo como lead · devolve os seis estagios na ordem do funil, com zero quando vazio · soma o total de linhas recebidas … |
 | `src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx` | 5 | AcoesDoDiaPanel · mostra a contagem de sugestoes fechado · usa singular para uma sugestao · abre o painel ao clicar … |
+| `src/components/lux/deals/__tests__/DealTasksPanel.test.tsx` | 5 | DealTasksPanel · oferece adicionar ao calendario a tarefa com vencimento · nao oferece calendario para tarefa concluida · nao oferece calendario para tarefa sem vencimento … |
 | `src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts` | 5 | resumirMotivo · mantem motivo curto intacto · corta motivo longo e sinaliza com reticencias · nao vaza quebras de linha nem espacos repetidos … |
 | `src/hooks/__tests__/orgCacheKeys.test.ts` | 5 | chave de cache escopada por organizacao · $nome troca de chave ao trocar de organizacao · relatorios agendados · a lista troca de chave ao trocar de organizacao … |
 | `src/hooks/__tests__/useDlqReplay.test.ts` | 5 | useDlqReplay · invoca instagram-dlq-replay com o payload correto e retorna o result · invoca web-dlq-replay quando motor é  · extrai a mensagem de FunctionsHttpError via context.text() … |
@@ -3380,6 +3384,7 @@ _nenhum item encontrado_
 | prazo legal. O atraso e calculado aqui a partir de `due_at`, que ja vem no | `src/lib/dsar.ts` |
 | oferece). O calculo do prazo em si, no banco, nao foi tocado. | `src/lib/dsar.ts` |
 | * Causa provável, em linguagem de negócio. */ | `src/lib/enrichFailureMessages.ts` |
+| * Momento do compromisso (o vencimento da tarefa). */ | `src/lib/ical.ts` |
 | 20261202082000) e a regra de bloqueio é esta função pura. A política entra | `src/lib/mfa-policy.ts` |
 | Também limpa o banner. Se a tabela não tiver mapeamento, apenas | `src/lib/orgErrorHandler.ts` |
 | pistas concretas do que o usuário deve fazer. | `src/lib/orgErrorHandler.ts` |
@@ -3538,5 +3543,4 @@ _nenhum item encontrado_
 | segredo está configurado. Senão, envia apenas texto simples (sem | `supabase/functions/campaign-dispatch/index.ts` |
 | Evento "sent" apenas na primeira mensagem da sequência (métrica de envio). | `supabase/functions/campaign-dispatch/index.ts` |
 | O destinatario nao entra na linha: e-mail e dado pessoal e nao pode ir para o log. | `supabase/functions/campaign-dispatch/index.ts` |
-| * Duração de uma etapa de espera em milissegundos (mínimo 1 minuto). */ | `supabase/functions/campaign-dispatch/index.ts` |
-| … +133 linhas — lista completa em `context.json` | |
+| … +134 linhas — lista completa em `context.json` | |

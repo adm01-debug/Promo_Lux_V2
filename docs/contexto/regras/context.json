@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "529516bde9c90818c2ccd885178b3fca162d038e",
+  "sha": "2fe6859f8ab45dc3fbdf409cf9f156675c8617a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 13:02 UTC",
-  "files_total": 1682,
-  "code_files": 1443,
-  "code_lines": 204509
+  "generated_at": "2026-12-13 14:51 UTC",
+  "files_total": 1685,
+  "code_files": 1446,
+  "code_lines": 204857
  },
  "version": "1.3.2",
- "facts_hash": "229241e7d850a75c",
+ "facts_hash": "8d7ced0b0dda3d72",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 607,
+   ".ts": 609,
    ".sql": 433,
-   ".tsx": 365,
+   ".tsx": 366,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -41108,7 +41108,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 383,
+  "components_count": 384,
   "hooks": [
    {
     "name": "useContacts",
@@ -42261,8 +42261,8 @@
   },
   {
    "module": "src/components",
-   "files": 383,
-   "lines": 62794,
+   "files": 384,
+   "lines": 62903,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42816,8 +42816,8 @@
   },
   {
    "module": "src/lib",
-   "files": 110,
-   "lines": 10152,
+   "files": 112,
+   "lines": 10391,
    "tables": [
     "campaigns",
     "companies",
@@ -42851,6 +42851,7 @@
     "exportRLSReport.ts: exportReportCSV, exportHistoryCSV, exportReportPDF, exportHistoryEntryPDF",
     "geo.ts: Ponto, distanciaKm, dentroDoRaio",
     "helpLinks.ts: HELP_DESTINATIONS",
+    "ical.ts: EventoIcal, escaparTextoIcal, dataIcal, dobrarLinhaIcal, montarIcs, nomeArquivoIcs",
     "mfa-policy.ts: AdminMfaPolicy, ADMIN_MFA_POLICY_OFF, parseAdminMfaPolicy, MfaFactorLike, hasVerifiedTotpFactor, adminMfaEnrollmentRequired",
     "money.ts: CurrencyTotal, groupByCurrency, formatMoney, formatCurrencyTotals, parseCurrencyTotals, mergeCurrencyTotals",
     "orgErrorHandler.ts: registerQueryClient, viewForTable, navigateAfterOrgMismatch, runWithOrgRetry, OrgErrorBannerState, subscribeOrgErrorBanner",
@@ -42864,8 +42865,7 @@
     "signal-groups.ts: SinalAgrupavel, GrupoDeSinais, agruparPorEmpresa",
     "sourceQualityReport.ts: ContactSource, SourceQualityRow, SourceTotals, SourceDelta, totalsForSource, compareSources",
     "task-recurrence.ts: TaskRecurrence, TASK_RECURRENCE_LABEL, proximoVencimento",
-    "tracingBrowser.ts: TRACEPARENT_HEADER, mesmaOrigem, ehChamadaDeEdgeFunction, InstrumentarOpcoes, instrumentarFetchComTraceparent",
-    "utils.ts: cn, generateTraceId, generateSpanId, createTraceparent, parseTraceparent"
+    "tracingBrowser.ts: TRACEPARENT_HEADER, mesmaOrigem, ehChamadaDeEdgeFunction, InstrumentarOpcoes, instrumentarFetchComTraceparent"
    ],
    "docs": [
     "apiRateLimit.ts: Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
@@ -42922,6 +42922,7 @@
     "src/lib/geo.ts",
     "src/lib/helpLinks.test.ts",
     "src/lib/helpLinks.ts",
+    "src/lib/ical.ts",
     "src/lib/mfa-policy.ts",
     "src/lib/money.ts",
     "src/lib/orgErrorHandler.ts",
@@ -42956,6 +42957,7 @@
     "src/lib/__tests__/enrichFailureMessages.test.ts",
     "src/lib/__tests__/exportCSV.test.ts",
     "src/lib/__tests__/geo.test.ts",
+    "src/lib/__tests__/ical.test.ts",
     "src/lib/__tests__/mfa-policy.test.ts",
     "src/lib/__tests__/money.test.ts",
     "src/lib/__tests__/orgErrorHandler.audit.test.ts",
@@ -42973,9 +42975,7 @@
     "src/lib/__tests__/utils.test.ts",
     "src/lib/__tests__/validarEnv.test.ts",
     "src/lib/__tests__/write-guard.test.ts",
-    "src/lib/api/gmaps.ts",
-    "src/lib/api/workflows.ts",
-    "src/lib/dlq/aggregations.ts"
+    "src/lib/api/gmaps.ts"
    ]
   },
   {
@@ -51001,6 +51001,10 @@
     "text": "* Causa provável, em linguagem de negócio. */"
    },
    {
+    "file": "src/lib/ical.ts",
+    "text": "* Momento do compromisso (o vencimento da tarefa). */"
+   },
+   {
     "file": "src/lib/mfa-policy.ts",
     "text": "20261202082000) e a regra de bloqueio é esta função pura. A política entra"
    },
@@ -58881,6 +58885,16 @@
     "file": "src/lib/geo.ts",
     "name": "RAIO_DA_TERRA_KM",
     "value": "6371"
+   },
+   {
+    "file": "src/lib/ical.ts",
+    "name": "CRLF",
+    "value": "\"\\r\\n\""
+   },
+   {
+    "file": "src/lib/ical.ts",
+    "name": "DURACAO_PADRAO_MINUTOS",
+    "value": "30"
    },
    {
     "file": "src/lib/money.ts",
@@ -68644,6 +68658,26 @@
     "name": "diz que nada esta pendente quando a fila esta vazia"
    },
    {
+    "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+    "name": "DealTasksPanel"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+    "name": "oferece adicionar ao calendario a tarefa com vencimento"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+    "name": "nao oferece calendario para tarefa concluida"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+    "name": "nao oferece calendario para tarefa sem vencimento"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+    "name": "converte o lembrete em alarme antes do vencimento"
+   },
+   {
     "file": "src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts",
     "name": "resumirMotivo"
    },
@@ -71746,6 +71780,38 @@
    {
     "file": "src/lib/__tests__/geo.test.ts",
     "name": "é inclusivo na borda"
+   },
+   {
+    "file": "src/lib/__tests__/ical.test.ts",
+    "name": "ical"
+   },
+   {
+    "file": "src/lib/__tests__/ical.test.ts",
+    "name": "escapa os caracteres reservados e quebra de linha"
+   },
+   {
+    "file": "src/lib/__tests__/ical.test.ts",
+    "name": "formata data em UTC sem milissegundos"
+   },
+   {
+    "file": "src/lib/__tests__/ical.test.ts",
+    "name": "monta calendario com inicio, fim padrao de 30 minutos e CRLF"
+   },
+   {
+    "file": "src/lib/__tests__/ical.test.ts",
+    "name": "respeita duracao propria e cria alarme quando pedido"
+   },
+   {
+    "file": "src/lib/__tests__/ical.test.ts",
+    "name": "dobra linhas longas em 75 octetos sem cortar acento"
+   },
+   {
+    "file": "src/lib/__tests__/ical.test.ts",
+    "name": "dobrarLinhaIcal nao parte caractere multibyte"
+   },
+   {
+    "file": "src/lib/__tests__/ical.test.ts",
+    "name": "nome do arquivo e seguro e identificavel"
    },
    {
     "file": "src/lib/__tests__/mfa-policy.test.ts",
@@ -110941,7 +111007,7 @@
   },
   "src/components/lux/deals/DealTasksPanel.tsx": {
    "path": "src/components/lux/deals/DealTasksPanel.tsx",
-   "lines": 208,
+   "lines": 233,
    "exports": [
     "function DealTasksPanel"
    ],
@@ -110984,6 +111050,18 @@
     "usa singular para uma sugestao",
     "abre o painel ao clicar",
     "diz que nada esta pendente quando a fila esta vazia"
+   ]
+  },
+  "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx": {
+   "path": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "DealTasksPanel",
+    "oferece adicionar ao calendario a tarefa com vencimento",
+    "nao oferece calendario para tarefa concluida",
+    "nao oferece calendario para tarefa sem vencimento",
+    "converte o lembrete em alarme antes do vencimento"
    ]
   },
   "src/components/lux/icons/LinkedinIcon.tsx": {
@@ -121371,6 +121449,33 @@
     "VITE_SUPABASE_URL"
    ]
   },
+  "src/lib/ical.ts": {
+   "path": "src/lib/ical.ts",
+   "lines": 152,
+   "exports": [
+    "interface EventoIcal",
+    "function escaparTextoIcal",
+    "function dataIcal",
+    "function dobrarLinhaIcal",
+    "function montarIcs",
+    "function nomeArquivoIcs",
+    "function baixarIcs"
+   ],
+   "params": [
+    {
+     "name": "CRLF",
+     "value": "\"\\r\\n\""
+    },
+    {
+     "name": "DURACAO_PADRAO_MINUTOS",
+     "value": "30"
+    }
+   ],
+   "rule_comments": [
+    "* Momento do compromisso (o vencimento da tarefa). */"
+   ],
+   "doc": "Interoperabilidade de calendario (RFC 5545): gera um arquivo .ics com um compromisso, que Google Calendar, Outlook, Apple Calendar e Thunderbird importam com um clique. E o caminho para o item G8 de `docs/auditoria-planejado/02-gaps-enterprise.md` que nao depende de OAuth por conta: nenhum provedor …"
+  },
   "src/lib/mfa-policy.ts": {
    "path": "src/lib/mfa-policy.ts",
    "lines": 64,
@@ -122069,6 +122174,21 @@
     "recusa ponto fora do raio",
     "filtro desligado (raio nulo ou zero) aceita tudo",
     "é inclusivo na borda"
+   ]
+  },
+  "src/lib/__tests__/ical.test.ts": {
+   "path": "src/lib/__tests__/ical.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "tests": [
+    "ical",
+    "escapa os caracteres reservados e quebra de linha",
+    "formata data em UTC sem milissegundos",
+    "monta calendario com inicio, fim padrao de 30 minutos e CRLF",
+    "respeita duracao propria e cria alarme quando pedido",
+    "dobra linhas longas em 75 octetos sem cortar acento",
+    "dobrarLinhaIcal nao parte caractere multibyte",
+    "nome do arquivo e seguro e identificavel"
    ]
   },
   "src/lib/__tests__/mfa-policy.test.ts": {
@@ -137585,10 +137705,23 @@
   }
  },
  "git": {
-  "sha": "529516bde9c90818c2ccd885178b3fca162d038e",
+  "sha": "2fe6859f8ab45dc3fbdf409cf9f156675c8617a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "2fe6859",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(tarefas): tarefa vira evento de calendario (.ics) (#610)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/deals/DealTasksPanel.tsx",
+     "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+     "src/lib/__tests__/ical.test.ts",
+     "src/lib/ical.ts"
+    ]
+   },
    {
     "sha": "529516b",
     "date": "2026-12-13",
@@ -137919,27 +138052,12 @@
      "src/components/lux/CampaignsView.tsx",
      "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx"
     ]
-   },
-   {
-    "sha": "239b4b3",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): nome acessivel nos botoes de icone restantes (F2) (#587)",
-    "files": [
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/company-detail/tabs/ContactsTab.tsx",
-     "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx",
-     "src/components/lux/deals/LostReasonsDialog.tsx",
-     "src/components/lux/integrations/WebhooksPanel.tsx",
-     "src/components/lux/monitoring/JobDetailsSheet.tsx",
-     "src/components/lux/organizations/MembershipAuditLog.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    2
+    3
    ],
    [
     "src/components/lux/IntentSignalsView.tsx",
@@ -137974,12 +138092,20 @@
     2
    ],
    [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    2
+    "src/components/lux/deals/DealTasksPanel.tsx",
+    1
    ],
    [
-    "src/components/lux/monitoring/JobDetailsSheet.tsx",
-    2
+    "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/ical.test.ts",
+    1
+   ],
+   [
+    "src/lib/ical.ts",
+    1
    ],
    [
     "src/components/lux/AddCompanyDialog.tsx",
@@ -138007,14 +138133,6 @@
    ],
    [
     "supabase/functions/workflow-engine/eventos.ts",
-    1
-   ],
-   [
-    "supabase/functions/workflow-engine/index.ts",
-    1
-   ],
-   [
-    "docs/LGPD-ROPA.md",
     1
    ]
   ]
