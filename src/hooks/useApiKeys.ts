@@ -1,9 +1,16 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMemo } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import {
+  calcularConsumoDaChave,
+  type ConsumoDaChave,
+  type JanelaDeRateLimit,
+} from "@/lib/apiRateLimit";
 
 export interface ApiKey {
   id: string;
@@ -92,4 +99,46 @@ export function useApiKeys() {
   });
 
   return { ...query, createKey, revokeKey, deleteKey };
+}
+
+/**
+ * Consumo da API pública por chave nas últimas 24 h.
+ *
+ * `api_rate_limits` não tem `organization_id` (o escopo é a própria chave), por
+ * isso a leitura vai direto no cliente Supabase em vez do `db` com escopo de
+ * organização. A RLS entrega apenas as linhas das chaves do usuário logado.
+ */
+export function useApiKeyRateUsage(keyIds: string[]) {
+  const desde = useMemo(() => {
+    const d = new Date();
+    d.setHours(d.getHours() - 24);
+    return d;
+  }, []);
+
+  return useQuery({
+    queryKey: ["api_key_rate_usage", keyIds.join(","), desde.toISOString()],
+    enabled: keyIds.length > 0,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("api_rate_limits")
+        .select("api_key_id,window_start,count")
+        .in("api_key_id", keyIds)
+        .gte("window_start", desde.toISOString());
+      if (error) throw error;
+
+      const porChave = new Map<string, JanelaDeRateLimit[]>();
+      for (const linha of (data ?? []) as JanelaDeRateLimit[]) {
+        const lista = porChave.get(linha.api_key_id) ?? [];
+        lista.push(linha);
+        porChave.set(linha.api_key_id, lista);
+      }
+
+      const agora = new Date();
+      const consumo = new Map<string, ConsumoDaChave>();
+      for (const [id, janelas] of porChave) {
+        consumo.set(id, calcularConsumoDaChave(janelas, agora));
+      }
+      return consumo;
+    },
+  });
 }

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useAuth } from "@/contexts/auth-context";
 import { toast } from "@/hooks/use-toast";
 import { useCan } from "@/hooks/usePermissions";
@@ -116,11 +117,13 @@ export const SettingsView = () => {
     setSaving(true);
     try {
       if (activeTab === "account") {
-        const { error } = await supabase
+        const { data, error } = await supabase
           .from("profiles")
           .update({ full_name: fullName })
-          .eq("id", user.id);
+          .eq("id", user.id)
+          .select("id");
         if (error) throw error;
+        exigirLinhaGravada(data, "Seu perfil não foi atualizado — verifique suas permissões.");
         setInitialFullName(fullName);
 
         if (newPassword) {
@@ -132,11 +135,13 @@ export const SettingsView = () => {
           setConfirmPassword("");
         }
       } else if (activeTab === "notifications") {
-        const { error } = await supabase
+        const { data, error } = await supabase
           .from("profiles")
           .update({ notification_prefs: notifPrefs as unknown as Record<string, boolean> })
-          .eq("id", user.id);
+          .eq("id", user.id)
+          .select("id");
         if (error) throw error;
+        exigirLinhaGravada(data, "Suas preferências não foram salvas — verifique suas permissões.");
         setInitialNotifPrefs(notifPrefs);
       }
       
@@ -281,7 +286,16 @@ export const SettingsView = () => {
                         .from("profiles")
                         .update({ onboarding_completed: false })
                         .eq("id", user.id)
-                        .then(() => {
+                        .select("id")
+                        .then(({ data, error }) => {
+                          if (error || !data?.length) {
+                            toast({
+                              title: "Não foi possível reiniciar o tour",
+                              description: error?.message ?? "Seu perfil não foi atualizado.",
+                              variant: "destructive",
+                            });
+                            return;
+                          }
                           toast({ title: "Tour reiniciado!", description: "Recarregue a página para iniciar o tour." });
                           setTimeout(() => window.location.reload(), 1000);
                         });

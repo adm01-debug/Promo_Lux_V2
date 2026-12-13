@@ -1,5 +1,18 @@
 # C2 — QA (segunda metade do plano + achados + cenários + progresso)
 
+> ## ⚠️ Documento histórico — não use como ordem de execução
+>
+> Este é um **retrato de 2026-11-28** (`main` = `e6143c2`). As colunas `AUSENTE` abaixo descrevem o que
+> faltava **naquele dia**, não o estado atual. Vários itens já fechados continuam marcados `AUSENTE`
+> aqui (ex.: G7-1, G7-2, G7-3, G20-1, G20-2, G20-4, G22-6, G34-1).
+>
+> **Antes de executar qualquer etapa deste plano, leia:**
+> 1. `docs/auditoria-planejado/10-situacao-real-dos-achados-2026-12-12.md` — achados reclassificados com
+>    evidência conferida **em produção**.
+> 2. `docs/qa/05-PROGRESSO.md` — status vivo (hoje: 300 de 300 etapas concluídas).
+>
+> Em caso de divergência, vale o que estiver verificado em produção.
+
 Base auditada: `main` = `origin/main` = `e6143c2` (2026-11-28, "marca a etapa 018 como concluida (#281)"). Somente leitura.
 
 **Documentos cobertos:** `docs/qa/03-ACHADOS.md` (105 achados + 1 informativo, inteiro) · `docs/qa/04-PLANO.md` linhas 2351–4677 (etapas 148–300 + backlog) · `docs/qa/02-CENARIOS.md` (138 linhas de cenário extraídas; o doc diz 139) · `docs/qa/05-PROGRESSO.md` (300 etapas: 114 `[x]`, 186 `[ ]`; registro de divergências e achados novos).
@@ -265,7 +278,7 @@ Base auditada: `main` = `origin/main` = `e6143c2` (2026-11-28, "marca a etapa 01
 | 146 | PARCIAL | só `instagram-worker-health/index.ts:35` resta |
 | 147 | NÃO VERIFICÁVEL | exige `cron.job` |
 
-"Achados novos" do progresso continuam abertos: `/monitoring` sem portão de admin (`App.tsx:222-226`); `create_default_deal_stages` sem org (migration); `useOnboardingState.markCompleted` sem `error`; `types.ts` sem `deleted_at` em 4 tabelas — não conferi a correção de cada um além do primeiro.
+"Achados novos" do progresso continuam abertos: `/monitoring` sem portão de admin (`App.tsx:222-226`); ~~`create_default_deal_stages` sem org (migration)~~ **FECHADO**: a função passou a ser da organização (guarda por `organization_id` + `pg_advisory_xact_lock`) no `20261212100000_etapas_do_funil_sem_duplicata.sql`, que também consolidou as 12 etapas duplicadas medidas em produção e criou o índice único `deal_stages_org_nome_uk`; `useOnboardingState.markCompleted` sem `error`; `types.ts` sem `deleted_at` em 4 tabelas — não conferi a correção de cada um além do primeiro.
 
 ---
 

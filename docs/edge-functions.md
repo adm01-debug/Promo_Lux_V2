@@ -2,13 +2,26 @@
 
 ## Visão Geral
 
-As edge functions rodam no Deno runtime via Lovable Cloud. Todas compartilham padrões comuns:
+As edge functions rodam no Deno runtime via Lovable Cloud.
 
-- **Autenticação**: JWT validado em código via `auth.getClaims()`
-- **CORS**: Whitelist dinâmico de origins (produção + preview)
-- **Validação**: Schemas Zod para todo input
-- **Logging**: Structured JSON logs com `request_id`
-- **Erros**: Respostas tipadas com status codes corretos (400, 401, 500)
+> **Cobertura real dos padrões comuns.** Os números abaixo foram medidos nos 72
+> `supabase/functions/*/index.ts` em 2026-12-12 (achado BS8 da auditoria). A versão
+> anterior deste documento afirmava cobertura total nos cinco itens; a cobertura é
+> parcial e cada item diz onde ela para.
+
+- **Autenticação**: 47 funções validam o JWT do usuário com `auth.getUser()`; 31 são
+  cron/worker e exigem segredo de cron (`isCronAuthorized`); `public-api` usa
+  `X-API-Key`. **`auth.getClaims()` não é usado em nenhuma função** — a afirmação
+  anterior era falsa.
+- **CORS**: helper central `_shared/cors.ts`. `corsPara(req)` devolve a origem exata
+  quando ela está em `ORIGENS_PERMITIDAS` (produção + `localhost`) e cai para a origem
+  canônica quando não está — usado em 51 funções. Outras 13 ainda usam o `corsHeaders`
+  fixo com `*`; 3 (`purge-soft-deleted`, `prune-job-exports`, `mcp`) não montam CORS.
+- **Validação**: 20 das 72 declaram schema Zod no próprio `index.ts`
+  (`safeParse`/`z.object`); as demais validam campo a campo. **Não há schema Zod para
+  todo input.**
+- **Logging**: 14 funções emitem log estruturado; `request_id` aparece em 10.
+- **Erros**: respostas tipadas com status codes corretos (400, 401, 500) na maioria.
 
 ---
 
