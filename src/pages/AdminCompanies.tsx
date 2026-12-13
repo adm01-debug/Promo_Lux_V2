@@ -181,12 +181,7 @@ export default function AdminCompaniesView() {
               </table>
             </div>
           )}
-          {isDemoMode && (
-            <p className="text-sm text-muted-foreground py-8 text-center">
-              Esta visão usa os dados da sua conta. Crie uma conta para listar as empresas das suas organizações.
-            </p>
-          )}
-          {!isDemoMode && data && data.companies.length === 0 && (
+          {data && data.companies.length === 0 && (
             <p className="text-sm text-muted-foreground py-8 text-center">Nenhuma company encontrada.</p>
           )}
         </CardContent>
