@@ -14,6 +14,7 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { toast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import {
   useMyOrganizations, useActiveOrganization, useOrgMembers, useOrgInvites,
@@ -51,6 +52,8 @@ export const OrganizationsView = () => {
   const [newOrgName, setNewOrgName] = useState("");
   const [newOrgOpen, setNewOrgOpen] = useState(false);
   const [inviteRole, setInviteRole] = useState<AppRole>("viewer");
+  // A2/R1.3: e-mail de quem vai receber o convite (vazio = so copiar o link).
+  const [inviteEmail, setInviteEmail] = useState("");
   const [removeTarget, setRemoveTarget] = useState<{ id: string; label: string; isMe: boolean } | null>(null);
   // A7: reatribuicao de registros e transferencia de propriedade
   const [recordsTarget, setRecordsTarget] = useState<{ user_id: string; nome: string } | null>(null);
@@ -211,6 +214,51 @@ export const OrganizationsView = () => {
       toast({ title: "Link copiado", description: "Convite gerado e link copiado para a área de transferência." });
     } catch (e) {
       toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
+    }
+  };
+
+  /**
+   * A2/R1.3: gera o convite e entrega o MESMO link pela conta de e-mail
+   * conectada de quem convida (acao `invite-org` do campaign-dispatch).
+   * Se o envio falhar, o link continua copiado para o admin mandar a mao.
+   */
+  const handleInvitePorEmail = async () => {
+    const destinatario = inviteEmail.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(destinatario)) {
+      toast({ title: "E-mail invalido", description: "Informe o e-mail de quem vai receber o convite.", variant: "destructive" });
+      return;
+    }
+    let url = "";
+    try {
+      const created = await createInvite.mutateAsync({ role: inviteRole });
+      url = `${window.location.origin}/invite/${created.token}`;
+      const { data, error } = await supabase.functions.invoke("campaign-dispatch", {
+        body: { action: "invite-org", invite_token: created.token, email: destinatario, invite_url: url },
+      });
+      if (error) throw error;
+      const resposta = data as { ok?: boolean; error?: string; hint?: string; from?: string };
+      if (!resposta?.ok) throw new Error(resposta?.hint || resposta?.error || "Falha ao enviar");
+      setInviteEmail("");
+      toast({
+        title: "Convite enviado",
+        description: `E-mail enviado para ${destinatario} por ${resposta.from ?? "sua conta conectada"}.`,
+      });
+      pushActivity({
+        icon: "role",
+        title: "Convite enviado por e-mail",
+        detail: `${destinatario} · papel ${ROLE_LABEL[inviteRole]}.`,
+      });
+    } catch (e) {
+      if (url) {
+        try { await navigator.clipboard.writeText(url); } catch { /* clipboard bloqueado */ }
+      }
+      toast({
+        title: "Nao foi possivel enviar por e-mail",
+        description: url
+          ? `${(e as Error).message} — o link do convite foi copiado para voce enviar manualmente.`
+          : (e as Error).message,
+        variant: "destructive",
+      });
     }
   };
 
@@ -484,6 +532,9 @@ export const OrganizationsView = () => {
                   invites={invites ?? []}
                   inviteRole={inviteRole}
                   setInviteRole={setInviteRole}
+                  inviteEmail={inviteEmail}
+                  setInviteEmail={setInviteEmail}
+                  handleInvitePorEmail={handleInvitePorEmail}
                   inviteFilter={inviteFilter}
                   setInviteFilter={setInviteFilter}
                   handleCreateInvite={handleCreateInvite}
