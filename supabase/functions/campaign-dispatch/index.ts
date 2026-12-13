@@ -168,14 +168,24 @@ Deno.serve(async (req) => {
 
   // Trigger manual: { campaign_id }
   let campaignFilter: string | null = null;
+  let corpoDaRequisicao: Record<string, unknown> = {};
   try {
     if (req.method === "POST") {
       const body = await req.json().catch(() => ({}));
+      corpoDaRequisicao = (body && typeof body === "object") ? body as Record<string, unknown> : {};
       if (typeof body?.campaign_id === "string" && /^[0-9a-f-]{36}$/i.test(body.campaign_id)) {
         campaignFilter = body.campaign_id;
       }
     }
   } catch { /* ignore */ }
+
+  // Convite de organizacao por e-mail (A2/R1.3): acao transacional, nao e
+  // disparo de campanha. Exige JWT de usuario (nunca a credencial de cron) e
+  // sai pela conta de e-mail conectada de quem convida.
+  if (req.method === "POST" && corpoDaRequisicao.action === "invite-org") {
+    if (isServiceRole) return json(req, { ok: false, error: "user_token_required" }, 400);
+    return await enviarConvitePorEmail(admin, authedUserId!, corpoDaRequisicao, req);
+  }
 
   // Etapa 031 (G12-1): o gate acima so provava que existe JWT. O client de
   // service_role abaixo ignora RLS, entao um membro de qualquer organizacao
@@ -242,6 +252,116 @@ Deno.serve(async (req) => {
 
   return json(req, { processed_campaigns: results.length, results });
 });
+
+/**
+ * Convite de organizacao por e-mail (A2/R1.3).
+ *
+ * `organization_invites` guarda so o token — o link e o que vale. Ate aqui o
+ * admin precisava copiar o link e mandar por fora. Esta acao entrega o MESMO
+ * link pela conta de e-mail ja conectada de quem convida (Gmail/Outlook OAuth),
+ * sem criar tabela, coluna ou provedor novo.
+ */
+async function enviarConvitePorEmail(
+  admin: SupabaseClient,
+  authedUserId: string,
+  body: Record<string, unknown>,
+  req: Request,
+): Promise<Response> {
+  const token = typeof body.invite_token === "string" ? body.invite_token.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  const inviteUrl = typeof body.invite_url === "string" ? body.invite_url.trim() : "";
+  const emailValido = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+  if (!token || !emailValido || !/^https:\/\/.+/i.test(inviteUrl)) {
+    return json(req, { ok: false, error: "invalid_payload" }, 400);
+  }
+
+  const { data: convite, error: conviteErr } = await admin
+    .from("organization_invites")
+    .select("id, organization_id, role, expires_at, revoked, accepted_at")
+    .eq("token", token)
+    .maybeSingle();
+  if (conviteErr) return json(req, { error: conviteErr.message }, 500);
+  if (!convite) return json(req, { ok: false, error: "invite_not_found" }, 404);
+
+  const inv = convite as {
+    id: string;
+    organization_id: string;
+    role: string;
+    expires_at: string;
+    revoked: boolean;
+    accepted_at: string | null;
+  };
+  if (inv.revoked || inv.accepted_at) return json(req, { ok: false, error: "invite_inactive" }, 409);
+  if (new Date(inv.expires_at).getTime() < Date.now()) {
+    return json(req, { ok: false, error: "invite_expired" }, 409);
+  }
+
+  // Mesmo papel que a policy de convite exige: admin da organizacao.
+  const { data: autorizado, error: permErr } = await admin.rpc("has_org_role", {
+    _org_id: inv.organization_id,
+    _user_id: authedUserId,
+    _min_role: "admin",
+  });
+  if (permErr) return json(req, { error: permErr.message }, 500);
+  if (!autorizado) return json(req, { ok: false, error: "forbidden_organization" }, 403);
+
+  const { data: org } = await admin
+    .from("organizations")
+    .select("name")
+    .eq("id", inv.organization_id)
+    .maybeSingle();
+  const nomeDaOrg = (org as { name?: string } | null)?.name?.trim() || "sua organizacao";
+
+  const { data: contas, error: contasErr } = await admin
+    .from("email_accounts")
+    .select("id, user_id, provider, email, display_name, access_token, refresh_token, expires_at, organization_id, scope_type, reconnect_required")
+    .eq("user_id", authedUserId)
+    .eq("active", true)
+    .is("deleted_at", null)
+    .order("created_at", { ascending: false });
+  if (contasErr) return json(req, { error: contasErr.message }, 500);
+  const conta = ((contas ?? []) as EmailAccount[])
+    .find((c) => !c.reconnect_required && (c.access_token || c.refresh_token)) ?? null;
+  if (!conta) {
+    return json(req, {
+      ok: false,
+      error: "no_email_account",
+      hint: "Conecte uma conta de e-mail em Configuracoes para enviar convites por e-mail.",
+    }, 409);
+  }
+
+  const assunto = `Convite para ${nomeDaOrg} no LUX`;
+  const texto = [
+    `Voce foi convidado para a organizacao ${nomeDaOrg} no LUX com o papel ${inv.role}.`,
+    "",
+    "Aceite o convite neste link:",
+    inviteUrl,
+    "",
+    `O link expira em ${new Date(inv.expires_at).toLocaleDateString("pt-BR")}.`,
+  ].join("\n");
+  const html = [
+    `<p>Voce foi convidado para a organizacao <strong>${nomeDaOrg}</strong> no LUX com o papel <strong>${inv.role}</strong>.</p>`,
+    `<p><a href="${inviteUrl}">Aceitar o convite</a></p>`,
+    `<p>O link expira em ${new Date(inv.expires_at).toLocaleDateString("pt-BR")}.</p>`,
+  ].join("\n");
+
+  try {
+    const fresca = await ensureFreshToken(admin, conta);
+    const meta = fresca.provider === "gmail"
+      ? await sendGmail(fresca, email, assunto, texto, null, html, null, null)
+      : await sendOutlook(fresca, email, assunto, texto, html, null);
+    return json(req, {
+      ok: true,
+      provider: fresca.provider,
+      from: fresca.email,
+      provider_message_id: meta.providerMessageId,
+    });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    logErro("campaign-dispatch", "falha ao enviar convite por e-mail", { invite_id: inv.id, error: msg }, req);
+    return json(req, { ok: false, error: "send_failed", detail: msg.slice(0, 300) }, 502);
+  }
+}
 
 function checkCampaignCanRun(campaign: Campaign): { ok: true } | { ok: false; reason: string } {
   if (campaign.status === "completed") {
