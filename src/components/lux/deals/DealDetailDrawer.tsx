@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Trash2, Phone, Mail as MailIcon, Calendar as CalIcon, FileText, Activity, Brain, Loader2 } from "lucide-react";
+import { Trash2, Phone, Mail as MailIcon, Calendar as CalIcon, FileText, Activity, Brain, Loader2, Mic, X, ChevronDown } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useDeals, useDealActivities, useDealStages, type Deal, type DealActivity } from "@/hooks/useDeals";
@@ -17,6 +17,13 @@ import { toast } from "sonner";
 import { DealTasksPanel } from "./DealTasksPanel";
 import { useMutation } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  ACCEPT_DE_AUDIO,
+  arrayBufferParaBase64,
+  lerTalkRatio,
+  lerTranscricao,
+  validarArquivoDeAudio,
+} from "@/lib/audio-ligacao";
 
 interface Props {
   deal: Deal | null;
@@ -42,12 +49,35 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
   const [actType, setActType] = useState<DealActivity["type"]>("note");
   const [actText, setActText] = useState("");
   const [intelResult, setIntelResult] = useState<Record<string, unknown> | null>(null);
+  const [audioLigacao, setAudioLigacao] = useState<{ nome: string; mime: string; base64: string } | null>(null);
+  const [transcricaoAberta, setTranscricaoAberta] = useState(false);
+  const inputAudioRef = useRef<HTMLInputElement>(null);
+
+  const escolherAudio = async (arquivo: File | undefined) => {
+    if (!arquivo) return;
+    const v = validarArquivoDeAudio(arquivo);
+    if (!v.ok) {
+      toast.error(v.erro);
+      return;
+    }
+    try {
+      const base64 = arrayBufferParaBase64(await arquivo.arrayBuffer());
+      setAudioLigacao({ nome: arquivo.name, mime: v.mime, base64 });
+    } catch {
+      toast.error("Não foi possível ler o arquivo de áudio");
+    }
+  };
 
   const intelMutation = useMutation({
     mutationFn: async () => {
-      if (!actText.trim()) throw new Error("Escreva o texto antes de analisar");
+      if (!actText.trim() && !audioLigacao) throw new Error("Escreva o texto ou anexe o áudio da ligação");
       const { data, error } = await supabase.functions.invoke("conversation-intel", {
-        body: { deal_id: deal!.id, text: actText.trim(), text_type: actType },
+        body: {
+          deal_id: deal!.id,
+          text: actText.trim(),
+          text_type: audioLigacao ? "call" : actType,
+          ...(audioLigacao ? { audio_base64: audioLigacao.base64, audio_mime: audioLigacao.mime } : {}),
+        },
       });
       if (error) throw error;
       return data as { analysis: Record<string, unknown>; activity_id: string };
@@ -200,14 +230,46 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
                 >Add</Button>
                 <Button
                   size="sm" variant="outline"
-                  disabled={!actText.trim() || intelMutation.isPending}
+                  disabled={(!actText.trim() && !audioLigacao) || intelMutation.isPending}
                   onClick={() => intelMutation.mutate()}
-                  title="Analisar com IA"
+                  title={audioLigacao ? "Transcrever e analisar a ligação" : "Analisar com IA"}
                 >
                   {intelMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Brain className="h-3.5 w-3.5" />}
                 </Button>
+                <Button
+                  size="sm" variant="ghost"
+                  onClick={() => inputAudioRef.current?.click()}
+                  title="Anexar áudio da ligação (wav, mp3, ogg, m4a)"
+                >
+                  <Mic className="h-3.5 w-3.5" />
+                </Button>
+                <input
+                  ref={inputAudioRef}
+                  type="file"
+                  accept={ACCEPT_DE_AUDIO}
+                  className="hidden"
+                  onChange={(e) => {
+                    void escolherAudio(e.target.files?.[0]);
+                    e.target.value = "";
+                  }}
+                />
               </div>
             </div>
+
+            {audioLigacao && (
+              <div className="flex items-center gap-2 text-xs rounded-md border border-border/40 bg-muted/30 px-2 py-1">
+                <Mic className="h-3 w-3 text-primary" />
+                <span className="truncate flex-1">{audioLigacao.nome}</span>
+                <span className="text-muted-foreground">transcrever + talk ratio</span>
+                <Button
+                  size="icon" variant="ghost" className="h-5 w-5"
+                  onClick={() => { setAudioLigacao(null); setTranscricaoAberta(false); }}
+                  title="Remover áudio"
+                >
+                  <X className="h-3 w-3" />
+                </Button>
+              </div>
+            )}
 
             {intelResult && (
               <div className="p-3 rounded-lg border border-primary/30 glass space-y-2 text-xs">
@@ -230,6 +292,47 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
                 {Array.isArray(intelResult.next_steps) && intelResult.next_steps.length > 0 && (
                   <div><span className="font-medium">Próximos passos:</span> {(intelResult.next_steps as string[]).join("; ")}</div>
                 )}
+                {(() => {
+                  const ratio = lerTalkRatio(intelResult.talk_ratio);
+                  if (!ratio) return null;
+                  return (
+                    <div className="space-y-1">
+                      <span className="font-medium">Talk ratio:</span> <span className="text-muted-foreground">{ratio.rotulo}</span>
+                      <div className="flex h-1.5 rounded-full overflow-hidden bg-muted" role="img" aria-label={ratio.rotulo}>
+                        <div className="bg-primary" style={{ width: `${ratio.vendedor}%` }} />
+                        <div className="bg-primary/30 flex-1" />
+                      </div>
+                    </div>
+                  );
+                })()}
+                {(() => {
+                  const transcricao = lerTranscricao(intelResult.transcript);
+                  if (transcricao.length === 0) return null;
+                  return (
+                    <div>
+                      <button
+                        type="button"
+                        className="flex items-center gap-1 font-medium"
+                        onClick={() => setTranscricaoAberta((v) => !v)}
+                      >
+                        <ChevronDown className={`h-3 w-3 transition-transform ${transcricaoAberta ? "" : "-rotate-90"}`} />
+                        Transcrição ({transcricao.length} falas)
+                      </button>
+                      {transcricaoAberta && (
+                        <div className="mt-1 max-h-56 overflow-y-auto space-y-1 text-muted-foreground">
+                          {transcricao.map((seg, i) => (
+                            <p key={i}>
+                              <span className="font-medium text-foreground">
+                                {seg.speaker === "vendedor" ? "Vendedor" : seg.speaker === "cliente" ? "Cliente" : "—"}:
+                              </span>{" "}
+                              {seg.text}
+                            </p>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             )}
 
@@ -253,6 +356,10 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
                           return <>
                             <Badge variant={(SENTIMENT_COLORS[analysis.sentiment as string] ?? "secondary") as Parameters<typeof Badge>[0]["variant"]} className="text-[10px]">{analysis.sentiment as string}</Badge>
                             {!!analysis.urgency && <Badge variant="outline" className="text-[10px]">{analysis.urgency as string}</Badge>}
+                            {(() => {
+                              const ratio = lerTalkRatio(analysis.talk_ratio);
+                              return ratio ? <Badge variant="secondary" className="text-[10px]">{ratio.rotulo}</Badge> : null;
+                            })()}
                           </>;
                         })()}
                       </div>
