@@ -14,7 +14,7 @@
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
 
-**Matriz §3 (50 linhas) revalidada:** 26 IMPLEMENTADO · 17 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
+**Matriz §3 (50 linhas) revalidada:** 30 IMPLEMENTADO · 13 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
 
 ### Inconsistências internas do próprio doc
 - Linhas 290–305: "45/50 completos", depois "Ausentes de verdade (4)" e logo abaixo "Ausentes de verdade (5)", com `scim` contado como ausente e também como ✅ (#5). A linha 305 diz que "#43 a11y é parcial", mas a linha 281 marca #43 ✅.
@@ -146,7 +146,7 @@
 ### GAPS-ENTERPRISE.md (§3 Matriz Comparativa — linhas que divergem do ✅ do doc)
 | # | Capacidade | Doc | Real | Evidência / o que falta |
 |---|---|---|---|---|
-| 5 | SCIM | ✅ | PARCIAL | Sem `/Groups` (H2) |
+| 5 | SCIM | ✅ | IMPLEMENTADO | ServiceProviderConfig, Users e **Groups** (`scim/index.ts`, `_shared/scim-core.ts`, #617) |
 | 6 | MFA/2FA | ✅ | IMPLEMENTADO | Enforcement global + por organização (H3, PR #618) |
 | 7 | SOC 2 | 🟡 | NÃO VERIFICÁVEL | Processo externo |
 | 8 | GDPR/LGPD docs | ✅ | IMPLEMENTADO | `docs/LGPD-DPA.md`, `docs/LGPD-ROPA.md`, `docs/LGPD-DPIA.md`, `docs/LGPD.md` e `src/pages/PrivacyPolicy.tsx` (H8, R4.5) |
@@ -156,17 +156,17 @@
 | 19 | Webhooks de saída | ✅ | PARCIAL | Sem cron versionado do dispatcher (G3) |
 | 20 | Zapier/Make app | ✅ | PARCIAL | Só polling `/events` (G5) |
 | 21 | HubSpot/Salesforce | 🟡 | PARCIAL | HubSpot bidirecional com cron diario (#619); Salesforce one-way |
-| 22 | Slack | ✅ | PARCIAL | Payload genérico sem adaptador (G7) |
+| 22 | Slack | ✅ | IMPLEMENTADO | Adaptador de payload por provedor (Slack Block Kit/Teams/Discord) — G7 |
 | 24 | Mobile native | ✅ | PARCIAL | Só PWA, sem push (G11) |
 | 28 | Lead scoring ML | ✅ | PARCIAL | Heurística + LLM, sem modelo treinado (I2) |
-| 29 | Conversation intel | ✅ | PARCIAL | Sem transcrição (I5) |
+| 29 | Conversation intel | ✅ | IMPLEMENTADO | Transcrição de áudio, sentiment e talk ratio (`conversation-intel` + `conversation-intel-core.ts`, #620) |
 | 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário + lote por destinatário (I4 implementado); falta reescrita individual no drawer |
 | 31 | Workflow visual editor | ✅ | PARCIAL | 6 de 9 tipos não executam (E1) |
 | 32 | Workflow scheduling | ✅ | IMPLEMENTADO (2026-12-13) | E2 entregue: cron `workflow-engine-scheduled-30min` **ativo em producao** (`cron.job`, `13,43 * * * *`, `POST /functions/v1/workflow-engine?action=run-scheduled&limit=5`), lido via Management API em 2026-12-13; engine com `run-scheduled` em `supabase/functions/workflow-engine/index.ts`. Complemento E3 (gatilhos por evento, PR #612) dispara o mesmo engine fora do horario | Fechado |
 | 33 | Custom dashboards | ✅ | PARCIAL | Só reordenar (F1) |
 | 41 | RLS por tenant | ✅ | NÃO VERIFICÁVEL | Sem snapshot do banco (1.1) |
 | 43 | a11y WCAG AA | ✅ | PARCIAL | O próprio doc diz "44 de 50 critérios" (GAPS:305); existe `e2e/accessibility.spec.ts` |
-| 46 | IP allowlist | ✅ | PARCIAL | Sem enforcement (H4) | **Enforce aplicado e provado 2026-12-07:** `20261204190000` poe o gate em `has_org_role`/`is_org_member`, que **198 policies** de `public` usam; em producao as duas funcoes estao COM gate. Medido em transacao revertida: `1.1.1.1` fora da lista -> `false`, `203.0.113.7` dentro -> `true`, `NULL` (sem header) -> `false`. Nenhuma org tem a allowlist ligada hoje, entao o gate libera todo mundo -- ligar a feature e decisao de configuracao por org, nao falta de enforcement.
+| 46 | IP allowlist | ✅ | IMPLEMENTADO | Enforcement aplicado em `has_org_role`/`is_org_member` (198 policies) e provado em produção (H4) | **Enforce aplicado e provado 2026-12-07:** `20261204190000` poe o gate em `has_org_role`/`is_org_member`, que **198 policies** de `public` usam; em producao as duas funcoes estao COM gate. Medido em transacao revertida: `1.1.1.1` fora da lista -> `false`, `203.0.113.7` dentro -> `true`, `NULL` (sem header) -> `false`. Nenhuma org tem a allowlist ligada hoje, entao o gate libera todo mundo -- ligar a feature e decisao de configuracao por org, nao falta de enforcement.
 | 48 | Email templates por org | ✅ | IMPLEMENTADO | Variáveis renderizadas no envio (`_shared/template-campanha.ts`, #432) e a biblioteca agora alimenta o passo de e-mail do workflow (#499) |
 | 49 | Next best action | ✅ | PARCIAL | Só no painel admin de Configurações (I3) |
 | 4, 17, 23 | SSO/SAML, dialer, Chrome Ext. | ❌ | AUSENTE | Confirmado: 0 código |
@@ -193,7 +193,7 @@
 | R4.5 | DPA, Privacy Policy, ROPA, DPIA documentados | GAPS:366 | IMPLEMENTADO (2026-12-07) | Descoberto na varredura de 2026-12-13: **os 4 documentos ja existiam** e o gap estava desatualizado. `docs/LGPD-DPA.md` (63 linhas, 10 operadores com `arquivo:linha` do que e enviado e as 8 clausulas do art. 39), `docs/LGPD-ROPA.md` (58 linhas, 11 operacoes com titular/dado/finalidade/base legal/tabela/retencao/operador, inventario medido em `pttzwlbidamibjssqiqb`), `docs/LGPD-DPIA.md` (66 linhas, 10 riscos com probabilidade x impacto e controle real), politica publica `src/pages/PrivacyPolicy.tsx` montada em `src/App.tsx:298`. `docs/LGPD.md:31-33` liga os tres e a linha 167 registra a publicacao; `docs/auditoria-planejado/08-reverificacao-2026-12-05.md:158` (item 48) fecha o achado | Fechado |
 | R4.6 | Lead scoring por ML treinado | GAPS:367 | PARCIAL | Ver I2 | Modelo treinado |
 | R4.7 | Email writer IA em massa | GAPS:368 | IMPLEMENTADO | Ver I4 | Reescrita individual |
-| R4.8 | Conversation intelligence "transcrição + sentiment via Gemini Pro" | GAPS:369 | PARCIAL | Sentimento com Gemini **Flash**, sem transcrição (I5) | Transcrição |
+| R4.8 | Conversation intelligence "transcrição + sentiment via Gemini Pro" | GAPS:369 | IMPLEMENTADO | Sentiment, transcrição com diarização e talk ratio no `conversation-intel` (#620); o modelo segue configurável por `AI_MODEL` (padrão Gemini Flash) | Nada pendente |
 | R4.9 | Dashboards customizáveis (drag-and-drop widgets) | GAPS:370 | PARCIAL | Ver F1 | Adicionar/remover/redimensionar |
 
 ### GAPS-ENTERPRISE.md (§5 Quick Wins — não concluídos)
