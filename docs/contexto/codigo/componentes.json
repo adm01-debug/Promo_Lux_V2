@@ -3882,7 +3882,7 @@
     "StatsGrid"
    ],
    "export_default": null,
-   "linhas": 366,
+   "linhas": 377,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDashboardStats"

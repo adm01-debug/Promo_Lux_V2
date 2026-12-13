@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(dashboard): receita em pipeline rotulada na moeda real (#559)",
+   "fix(rls): leitura do espelho de entidades restrita a administrador (#556)",
    "fix(db): guard centralizado passa a negar de fato quem nao e admin (#535)",
    "chore(db): versiona as 9 policies de SELECT de admin que so existiam no banco (#534)",
-   "fix(db): indice unico do Oracle sobrevive ao replay (O2) (#533)",
-   "infra(cron): versiona os 35 jobs que só existiam no banco de produção (#531)",
-   "fix(seguranca): purge_dead_letter com escopo por organizacao (#530)"
+   "fix(db): indice unico do Oracle sobrevive ao replay (O2) (#533)"
   ]
  },
  "pr_template": null,

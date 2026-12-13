@@ -729,6 +729,7 @@
   ],
   "src/components/lux/StatsGrid.tsx": [
    "src/hooks/useDashboardData.ts",
+   "src/lib/money.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/StickySaveBar.tsx": [
@@ -2395,7 +2396,8 @@
    "src/hooks/useOrganizations.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
-   "src/lib/demoData.ts"
+   "src/lib/demoData.ts",
+   "src/lib/money.ts"
   ],
   "src/hooks/useDashboardLayout.ts": [
    "src/contexts/auth-context.ts",

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `47259ca42f` · branch `main` · 2026-12-13 06:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5cd0929a49` · branch `main` · 2026-12-13 08:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -89,11 +89,11 @@
 | `lusha_credit_usage_log` | enabled | authenticated: organization_id IS NOT NULL AND public.is_org_member(organization_id, auth.uid())<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `lusha_dm_search_history` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
 | `lusha_search_sessions` | enabled | public: organization_id = public.default_org_for_current_user()<br>service_role: true | public: user_id = auth.uid() AND organization_id = public.default_org_for_current_user()<br>service_role: true | public: organization_id = public.default_org_for_current_user()<br>service_role: true | public: organization_id = public.default_org_for_current_user()<br>service_role: true |
-| `mirror_carriers` | enabled | authenticated: true | — | — | — |
-| `mirror_contacts` | enabled | authenticated: true | — | — | — |
-| `mirror_employees` | enabled | authenticated: true | — | — | — |
+| `mirror_carriers` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | — | — | — |
+| `mirror_contacts` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | — | — | — |
+| `mirror_employees` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | — | — | — |
 | `mirror_origins` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | — | — | — |
-| `mirror_suppliers` | enabled | authenticated: true | — | — | — |
+| `mirror_suppliers` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | — | — | — |
 | `next_best_actions` | enabled | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.is_org_member(organization_id, auth.uid())<br>service_role: true | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')<br>service_role: true |
 | `notifications` | enabled | authenticated: user_id = auth.uid()<br>service_role: true | authenticated: user_id = auth.uid()<br>service_role: true | authenticated: user_id = auth.uid()<br>service_role: true | authenticated: user_id = auth.uid()<br>service_role: true |
 | `oauth_sandbox_snapshots` | enabled | authenticated: public.is_org_member(organization_id, auth.uid())<br>public: organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() )<br>public: organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() AND role = 'admin' ) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND user_id = auth.uid()<br>public: organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() AND role = 'admin' ) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)<br>public: organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() AND role = 'admin' ) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)<br>public: organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() AND role = 'admin' ) |

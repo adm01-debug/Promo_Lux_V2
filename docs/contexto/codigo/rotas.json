@@ -1722,7 +1722,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "id": "companies",
@@ -1856,7 +1856,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 82
+   "arquivos_puxados": 83
   },
   {
    "id": "dashboard",
@@ -2863,7 +2863,7 @@
     "CFO",
     "CTO"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "id": "lusha",
@@ -3668,7 +3668,7 @@
     "CTO",
     "status"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 36
   },
   {
    "id": "suppressions",
@@ -3844,7 +3844,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 49
   }
  ],
  "menu": [

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "47259ca42fce53279c616f3453fc02e7609be659",
+  "sha": "5cd0929a498db8c29077e12537cf7ef979a99a18",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 06:26 UTC",
-  "files_total": 1669,
-  "code_files": 1430,
-  "code_lines": 203095
+  "generated_at": "2026-12-13 08:23 UTC",
+  "files_total": 1671,
+  "code_files": 1432,
+  "code_lines": 203213
  },
  "version": "1.3.2",
- "facts_hash": "419996dfa24c59a4",
+ "facts_hash": "cd0c5ce69d08c5ad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 601,
-   ".sql": 426,
+   ".sql": 428,
    ".tsx": 365,
    ".mjs": 28,
    ".py": 7,
@@ -17400,46 +17400,6 @@
     "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
    },
    {
-    "name": "mirror_suppliers_read",
-    "table": "mirror_suppliers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
-   },
-   {
-    "name": "mirror_carriers_read",
-    "table": "mirror_carriers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
-   },
-   {
-    "name": "mirror_contacts_read",
-    "table": "mirror_contacts",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
-   },
-   {
-    "name": "mirror_employees_read",
-    "table": "mirror_employees",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
-   },
-   {
     "name": "circuit_breaker_snapshots_admin_select",
     "table": "circuit_breaker_snapshots",
     "cmd": "SELECT",
@@ -17528,6 +17488,46 @@
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "mirror_suppliers_read",
+    "table": "mirror_suppliers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql"
+   },
+   {
+    "name": "mirror_carriers_read",
+    "table": "mirror_carriers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql"
+   },
+   {
+    "name": "mirror_contacts_read",
+    "table": "mirror_contacts",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql"
+   },
+   {
+    "name": "mirror_employees_read",
+    "table": "mirror_employees",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql"
    }
   ],
   "triggers": [
@@ -27489,6 +27489,8 @@
    "supabase/migrations/20261212030000_indice_lusha_total_no_replay.sql",
    "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql",
    "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
+   "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql",
+   "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql",
    "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
    "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
@@ -42163,7 +42165,7 @@
   {
    "module": "src/components",
    "files": 383,
-   "lines": 62662,
+   "lines": 62673,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42420,7 +42422,7 @@
   {
    "module": "src/hooks",
    "files": 139,
-   "lines": 16890,
+   "lines": 16907,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -43213,8 +43215,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 413,
-   "lines": 34288,
+   "files": 415,
+   "lines": 34378,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -80464,46 +80466,6 @@
     "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
    },
    {
-    "name": "mirror_suppliers_read",
-    "table": "mirror_suppliers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
-   },
-   {
-    "name": "mirror_carriers_read",
-    "table": "mirror_carriers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
-   },
-   {
-    "name": "mirror_contacts_read",
-    "table": "mirror_contacts",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
-   },
-   {
-    "name": "mirror_employees_read",
-    "table": "mirror_employees",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
-   },
-   {
     "name": "circuit_breaker_snapshots_admin_select",
     "table": "circuit_breaker_snapshots",
     "cmd": "SELECT",
@@ -80592,6 +80554,46 @@
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
+   },
+   {
+    "name": "mirror_suppliers_read",
+    "table": "mirror_suppliers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql"
+   },
+   {
+    "name": "mirror_carriers_read",
+    "table": "mirror_carriers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql"
+   },
+   {
+    "name": "mirror_contacts_read",
+    "table": "mirror_contacts",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql"
+   },
+   {
+    "name": "mirror_employees_read",
+    "table": "mirror_employees",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql"
    }
   ],
   "db_triggers": [
@@ -90781,7 +90783,7 @@
    "mirror_carriers": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -90790,7 +90792,7 @@
    "mirror_contacts": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -90799,7 +90801,7 @@
    "mirror_employees": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -90817,7 +90819,7 @@
    "mirror_suppliers": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -108318,7 +108320,7 @@
   },
   "src/components/lux/StatsGrid.tsx": {
    "path": "src/components/lux/StatsGrid.tsx",
-   "lines": 366,
+   "lines": 377,
    "exports": [
     "const StatsGrid"
    ],
@@ -115443,7 +115445,7 @@
   },
   "src/hooks/useDashboardData.ts": {
    "path": "src/hooks/useDashboardData.ts",
-   "lines": 193,
+   "lines": 210,
    "exports": [
     "interface DashboardStats",
     "function useDashboardStats",
@@ -136939,6 +136941,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql": {
+   "path": "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql",
+   "lines": 31
+  },
+  "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql": {
+   "path": "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql",
+   "lines": 59
+  },
   "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql": {
    "path": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "lines": 156
@@ -136961,10 +136971,31 @@
   }
  },
  "git": {
-  "sha": "47259ca42fce53279c616f3453fc02e7609be659",
+  "sha": "5cd0929a498db8c29077e12537cf7ef979a99a18",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "5cd0929",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): receita em pipeline rotulada na moeda real (#559)",
+    "files": [
+     "src/components/lux/StatsGrid.tsx",
+     "src/hooks/useDashboardData.ts",
+     "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql"
+    ]
+   },
+   {
+    "sha": "07e96ca",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(rls): leitura do espelho de entidades restrita a administrador (#556)",
+    "files": [
+     "docs/estado/06-fontes-de-entidades.md",
+     "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql"
+    ]
+   },
    {
     "sha": "47259ca",
     "date": "2026-12-13",
@@ -137330,31 +137361,6 @@
      "src/hooks/useAutomationsMonitor.ts",
      "src/hooks/useWeeklyPerformance.ts"
     ]
-   },
-   {
-    "sha": "936c3cd",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)",
-    "files": [
-     "supabase/functions/_shared/__tests__/scim-core.test.ts",
-     "supabase/functions/_shared/scim-core.ts",
-     "supabase/functions/scim/index.ts"
-    ]
-   },
-   {
-    "sha": "9e591f1",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(demo): aviso de demonstração nas três rotas de página própria (#554)",
-    "files": [
-     "docs/auditoria-planejado/03-qa-plano-001-147.md",
-     "docs/qa/DECISAO-092-modo-demonstracao.md",
-     "src/App.tsx",
-     "src/components/lux/DemoRouteBanner.tsx",
-     "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
-     "src/lib/demoRotas.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -137371,8 +137377,8 @@
     3
    ],
    [
-    "docs/auditoria-planejado/03-qa-plano-001-147.md",
-    3
+    "src/components/lux/StatsGrid.tsx",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -137403,6 +137409,10 @@
     2
    ],
    [
+    "docs/auditoria-planejado/03-qa-plano-001-147.md",
+    2
+   ],
+   [
     "src/hooks/useNavigationHistory.ts",
     2
    ],
@@ -137411,31 +137421,27 @@
     2
    ],
    [
+    "src/hooks/useDashboardData.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql",
+    1
+   ],
+   [
+    "docs/estado/06-fontes-de-entidades.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
     1
    ],
    [
     "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261212030000_indice_lusha_total_no_replay.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261212020000_versionar_crons_producao.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
-    1
-   ],
-   [
-    "src/components/lux/integrations/ApiKeysPanel.tsx",
     1
    ]
   ]

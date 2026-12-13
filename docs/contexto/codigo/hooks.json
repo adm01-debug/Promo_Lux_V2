@@ -961,7 +961,7 @@
     "useRecentActivity",
     "useRecentCompanies"
    ],
-   "linhas": 193,
+   "linhas": 210,
    "dominio": "hooks",
    "tabelas": [
     "companies",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "47259ca42fce53279c616f3453fc02e7609be659",
+  "commit": "5cd0929a498db8c29077e12537cf7ef979a99a18",
   "branch": "main",
-  "data_commit": "2026-12-13T03:13:56-03:00",
+  "data_commit": "2026-12-13T04:51:49-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5cd0929",
+    "data": "2026-12-13",
+    "assunto": "fix(dashboard): receita em pipeline rotulada na moeda real (#559)"
+   },
+   {
+    "sha": "07e96ca",
+    "data": "2026-12-13",
+    "assunto": "fix(rls): leitura do espelho de entidades restrita a administrador (#556)"
+   },
    {
     "sha": "47259ca",
     "data": "2026-12-13",
@@ -121,23 +131,13 @@
     "sha": "0523074",
     "data": "2026-12-12",
     "assunto": "infra(ci): uma lane de concurrency por branch para a fila nao travar (#589)"
-   },
-   {
-    "sha": "e7ef4cf",
-    "data": "2026-12-12",
-    "assunto": "docs(sc20): inventario de validacao das 72 edge functions (#546)"
-   },
-   {
-    "sha": "d803605",
-    "data": "2026-12-12",
-    "assunto": "chore(ts): liga noUnusedLocals/noUnusedParameters e conclui os simbolos orfaos (consolida #543 e #583) (#586)"
    }
   ],
-  "arquivos_mudados_7d": 527,
+  "arquivos_mudados_7d": 530,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 747
+    "mudancas": 748
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1646,
+  "arquivos_total": 1648,
   "arquivos_codigo": 1000,
-  "linhas_codigo": 166224,
+  "linhas_codigo": 166252,
   "rotas": 14,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 413,
+  "migrations": 415,
   "cron_jobs": 55,
   "testes": 301,
   "workflows": 12,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 383,
-   "linhas": 62662
+   "linhas": 62673
   },
   "src/contexts": {
    "arquivos": 10,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16890
+   "linhas": 16907
   },
   "src/integrations": {
    "arquivos": 19,
