@@ -14,6 +14,7 @@ import { DataError } from "@/components/lux/DataError";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { exigirLinhaGravada } from "@/lib/write-guard";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/auth-context";
 import type { Tables } from "@/integrations/supabase/types";
@@ -172,14 +173,15 @@ export const IntentSignalsView = () => {
   const updateMutation = useMutation({
     mutationFn: async () => {
       if (!editingSignal) return;
-      const { error } = await db.from("intent_signals").update({
+      const { data, error } = await db.from("intent_signals").update({
         company_name: companyName.trim(),
         type,
         signal: signal.trim(),
         strength,
         details: details.trim() || null,
-      }).eq("id", editingSignal.id);
+      }).eq("id", editingSignal.id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para editar este sinal.");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["intent-signals", isDemoMode] });
@@ -193,8 +195,9 @@ export const IntentSignalsView = () => {
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db.from("intent_signals").delete().eq("id", id);
+      const { data, error } = await db.from("intent_signals").delete().eq("id", id).select("id");
       if (error) throw error;
+      exigirLinhaGravada(data, "Você não tem permissão para excluir este sinal.");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["intent-signals", isDemoMode] });
