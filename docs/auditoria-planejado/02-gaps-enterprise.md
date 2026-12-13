@@ -8,8 +8,8 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 56 |
-| PARCIAL | 58 |
+| IMPLEMENTADO | 58 |
+| PARCIAL | 56 |
 | AUSENTE | 29 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
@@ -112,7 +112,7 @@
 | H1 | SSO/SAML (Okta, Azure AD, Google Workspace) | GAPS:176, GAPS:243 | AUSENTE | `rg -il "saml\|signInWithSSO\|sso_provider" src supabase` → 0 | Tudo (decisão de custo/produto) |
 | H2 | SCIM (doc §2.8 diz "Inexistente"; matriz #5 diz ✅) | GAPS:177, GAPS:244 | PARCIAL | `scim/index.ts:7-13` cobre ServiceProviderConfig e Users (GET/POST/PUT/PATCH/DELETE), com `verify_scim_token` (linha 79); `ScimPanel` montado (`SettingsView.tsx:394`) chama `generate_scim_token` | Endpoint `/Groups` (mapear grupo→papel). Sem SSO, o usuário provisionado ainda entra por senha |
 | H3 | MFA/2FA "TOTP obrigatório por org" | GAPS:178 | PARCIAL | TOTP opt-in (`MFASetup.tsx`, `MFAVerify` em `LoginCard`, elevação para AAL2 em `AuthContext.tsx:9-42`). `rg "require_mfa\|mfa_required\|enforce_mfa"` → 0 | Política "MFA obrigatório" por organização |
-| H4 | IP allowlist por org com CIDR (matriz #46 ✅) | GAPS:179, GAPS:284 | PARCIAL | Tabela, toggle, `is_ip_allowed` e `get_my_ip_status` existem (`20261122220000_ip_allowlist.sql:37,96,121`); a UI é `IpAllowlistPanel`. **Nada aplica a regra:** `is_ip_allowed` só aparece na própria migration (`rg -l "is_ip_allowed" supabase src` → 1 arquivo). Nenhuma policy, edge ou gate no front bloqueia | Enforcement: policy RLS, middleware de edge e/ou bloqueio no front com base em `is_ip_allowed` | **Enforce aplicado e provado 2026-12-07:** `20261204190000` poe o gate em `has_org_role`/`is_org_member`, que **198 policies** de `public` usam; em producao as duas funcoes estao COM gate. Medido em transacao revertida: `1.1.1.1` fora da lista -> `false`, `203.0.113.7` dentro -> `true`, `NULL` (sem header) -> `false`. Nenhuma org tem a allowlist ligada hoje, entao o gate libera todo mundo -- ligar a feature e decisao de configuracao por org, nao falta de enforcement.
+| H4 | IP allowlist por org com CIDR (matriz #46 ✅) | GAPS:179, GAPS:284 | **IMPLEMENTADO** | Tabela, toggle e RPCs (`20261122220000_ip_allowlist.sql`), UI em `IpAllowlistPanel.tsx` montada em `SettingsView.tsx:421` (cadastrar/remover faixa CIDR com rótulo, ligar/desligar a restrição e mostrar o IP atual via `get_my_ip_status`). **O gate está aplicado e provado:** `20261204190000` põe a checagem em `has_org_role`/`is_org_member`, usadas por 198 policies de `public`; medido em produção em transação revertida (`1.1.1.1` fora → `false`, `203.0.113.7` dentro → `true`, sem IP → `false`). Em produção existem `get_my_ip_access`, `get_my_ip_status`, `touch_last_known_ip`, `ip_in_cidr` e `is_ip_allowed`; nenhuma org tem a restrição ligada hoje — ligar é configuração por organização | Nada pendente: só falta uma organização decidir ligar a restrição |
 | H6 | SOC 2 Type II | GAPS:181, GAPS:246 | NÃO VERIFICÁVEL | Processo externo; nada no repo | Auditoria (Vanta/Drata) |
 | H7 | ISO 27001 | GAPS:182 | NÃO VERIFICÁVEL | Idem | SGSI e certificação |
 | H8 | GDPR/LGPD docs: "DPA, Privacy Policy, ROPA, DPIA" (matriz #8 ✅) | GAPS:183, GAPS:247 | IMPLEMENTADO (2026-12-13) | `docs/LGPD-DPA.md` (63 linhas), `docs/LGPD-DPIA.md` (66), `docs/LGPD-ROPA.md` (58), `docs/LGPD.md` (167; DPO = Abner, `ti@promobrindes.com.br`, linha 15). Política pública em `src/pages/PrivacyPolicy.tsx`, montada em `src/App.tsx:298` com teste `PrivacyPolicy.test.tsx`. "Excluir conta" implementado: `src/hooks/useAccountDeletion.ts` + `src/components/lux/settings/AccountDeletionPanel.tsx` montado em `src/components/lux/SettingsView.tsx:266`, migration `20261202084000_direito_eliminacao_conta.sql`. DSAR em `data_subject_requests` com `legal_basis` (migrations `20261122250000`, `20261126240000`, `20261205171000`, `20261206230000`) | Fechado |
@@ -188,7 +188,7 @@
 | R3.7 | Chrome Extension | GAPS:352 | AUSENTE | Ver G10 | Tudo |
 | R4.1 | SSO/SAML via `configure_saml_sso` | GAPS:362 | AUSENTE | Ver H1 | Tudo |
 | R4.2 | SCIM 2.0 | GAPS:363 | PARCIAL | Ver H2 | `/Groups` |
-| R4.3 | IP allowlist + session management UI | GAPS:364 | PARCIAL | Sessões OK (`list_my_sessions`/`revoke_my_session`, `ActiveSessionsPanel`); allowlist sem enforcement (H4) | Enforcement |
+| R4.3 | IP allowlist + session management UI | GAPS:364 | **IMPLEMENTADO** | Sessões: `list_my_sessions`/`revoke_my_session`/`revoke_other_sessions` existem em produção e `ActiveSessionsPanel.tsx` está montado em `SettingsView.tsx:334` (lista dispositivo, IP e última atividade, marca "esta sessão", encerra uma ou todas as outras). Allowlist: `IpAllowlistPanel.tsx` montado em `SettingsView.tsx:421`, com o enforcement provado em H4 | Nada pendente |
 | R4.4 | Auditoria SOC 2 Type II (Vanta/Drata) | GAPS:365 | NÃO VERIFICÁVEL | Externo | — |
 | R4.5 | DPA, Privacy Policy, ROPA, DPIA documentados | GAPS:366 | IMPLEMENTADO (2026-12-07) | Descoberto na varredura de 2026-12-13: **os 4 documentos ja existiam** e o gap estava desatualizado. `docs/LGPD-DPA.md` (63 linhas, 10 operadores com `arquivo:linha` do que e enviado e as 8 clausulas do art. 39), `docs/LGPD-ROPA.md` (58 linhas, 11 operacoes com titular/dado/finalidade/base legal/tabela/retencao/operador, inventario medido em `pttzwlbidamibjssqiqb`), `docs/LGPD-DPIA.md` (66 linhas, 10 riscos com probabilidade x impacto e controle real), politica publica `src/pages/PrivacyPolicy.tsx` montada em `src/App.tsx:298`. `docs/LGPD.md:31-33` liga os tres e a linha 167 registra a publicacao; `docs/auditoria-planejado/08-reverificacao-2026-12-05.md:158` (item 48) fecha o achado | Fechado |
 | R4.6 | Lead scoring por ML treinado | GAPS:367 | PARCIAL | Ver I2 | Modelo treinado |
