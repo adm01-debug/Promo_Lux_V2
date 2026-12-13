@@ -532,7 +532,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 352
+   "arquivos_puxados": 353
   },
   {
    "protegida": true,
@@ -1840,7 +1840,8 @@
    ],
    "edges": [
     "cnpj-enrich",
-    "hubspot-sync"
+    "hubspot-sync",
+    "workflow-engine"
    ],
    "canais_realtime": [
     "private:${user.id}:${activeOrgId}:dashboard"
@@ -1856,7 +1857,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 85
   },
   {
    "id": "dashboard",
@@ -2332,7 +2333,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 307
+   "arquivos_puxados": 308
   },
   {
    "id": "deals",
@@ -2441,7 +2442,8 @@
     "transferir_propriedade"
    ],
    "edges": [
-    "conversation-intel"
+    "conversation-intel",
+    "workflow-engine"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -2450,7 +2452,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 49
   },
   {
    "id": "espelho",
@@ -2662,7 +2664,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "id": "integrations",
@@ -2852,7 +2854,8 @@
     "transferir_propriedade"
    ],
    "edges": [
-    "technographics-detect"
+    "technographics-detect",
+    "workflow-engine"
    ],
    "canais_realtime": [
     "private:${user.id}:${activeOrgId}:dashboard"
@@ -2863,7 +2866,7 @@
     "CFO",
     "CTO"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "id": "lusha",
@@ -3844,7 +3847,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   }
  ],
  "menu": [

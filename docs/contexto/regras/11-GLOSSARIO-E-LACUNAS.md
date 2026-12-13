@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ea0b01fe1` · branch `main` · 2026-12-13 09:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `529516bde9` · branch `main` · 2026-12-13 13:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -230,6 +230,7 @@
 | `Classification` (TS) | improved \| regressed \| stable \| new \| removed |  | `src/lib/resilience/compareReport.ts` |
 | `GapSeverity` (TS) | critical \| warning \| info |  | `src/lib/resilience/report.ts` |
 | `FaultType` (TS) | timeout \| rate_limit \| server_5xx \| client_4xx \| unavailable |  | `src/lib/resilience/simulator.ts` |
+| `EVENTOS_DE_WORKFLOW` (TS) | "lead_criado", "negocio_mudou_estagio", "sinal_de_intencao", |  | `src/lib/workflows/eventos.ts` |
 | `FaultKind` (TS) | rate_limit_429 \| timeout \| actor_run_failed \| empty_dataset |  | `supabase/functions/_shared/apify-gateway.ts` |
 | `ApifyRunStatus` (TS) | READY \| RUNNING \| SUCCEEDED \| FAILED \| TIMING-OUT \| TIMED-OUT \| ABORTING \| ABORTED |  | `supabase/functions/_shared/apify-gateway.ts` |
 | `ApolloRateReason` (TS) | ok \| cooldown \| minute_limit \| daily_limit \| unavailable |  | `supabase/functions/_shared/apollo-cache.ts` |
@@ -256,6 +257,7 @@
 | `ALLOWED_TABLES` (TS) | "companies", "deals", "stakeholders" |  | `supabase/functions/public-api/index-constants.ts` |
 | `Frequencia` (TS) | daily \| weekly \| monthly |  | `supabase/functions/send-scheduled-reports/agenda.ts` |
 | `FormatoDoDestino` (TS) | slack \| teams \| discord \| google_chat \| generico |  | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
+| `EVENTOS_DE_WORKFLOW` (TS) | "lead_criado", "negocio_mudou_estagio", "sinal_de_intencao", |  | `supabase/functions/workflow-engine/eventos.ts` |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

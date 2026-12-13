@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ea0b01fe1` · branch `main` · 2026-12-13 09:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `529516bde9` · branch `main` · 2026-12-13 13:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1093,7 +1093,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `SUCCEEDED` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
 | `status` | `TIMED_OUT` | compara | `src/contexts/ActiveOrgContext.tsx` |
 | `status` | `accepting` | compara | `src/pages/AcceptInvite.tsx` |
-| `status` | `active` | compara, escreve, filtra | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>… +5 |
+| `status` | `active` | compara, escreve, filtra | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>… +6 |
 | `status` | `all` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`supabase/functions/export-scrape-job/index.ts` |
 | `status` | `already_completed` | compara | `src/hooks/useDsar.ts` |
 | `status` | `bitrix_duplicate` | compara, escreve | `supabase/functions/oracle-push-bitrix/index.ts` |
@@ -1398,6 +1398,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Classification | improved \| regressed \| stable \| new \| removed | `src/lib/resilience/compareReport.ts` |
 | GapSeverity | critical \| warning \| info | `src/lib/resilience/report.ts` |
 | FaultType | timeout \| rate_limit \| server_5xx \| client_4xx \| unavailable | `src/lib/resilience/simulator.ts` |
+| EVENTOS_DE_WORKFLOW | "lead_criado", "negocio_mudou_estagio", "sinal_de_intencao", | `src/lib/workflows/eventos.ts` |
 | FaultKind | rate_limit_429 \| timeout \| actor_run_failed \| empty_dataset | `supabase/functions/_shared/apify-gateway.ts` |
 | ApifyRunStatus | READY \| RUNNING \| SUCCEEDED \| FAILED \| TIMING-OUT \| TIMED-OUT \| ABORTING \| ABORTED | `supabase/functions/_shared/apify-gateway.ts` |
 | ApolloRateReason | ok \| cooldown \| minute_limit \| daily_limit \| unavailable | `supabase/functions/_shared/apollo-cache.ts` |
@@ -1424,6 +1425,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ALLOWED_TABLES | "companies", "deals", "stakeholders" | `supabase/functions/public-api/index-constants.ts` |
 | Frequencia | daily \| weekly \| monthly | `supabase/functions/send-scheduled-reports/agenda.ts` |
 | FormatoDoDestino | slack \| teams \| discord \| google_chat \| generico | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
+| EVENTOS_DE_WORKFLOW | "lead_criado", "negocio_mudou_estagio", "sinal_de_intencao", | `supabase/functions/workflow-engine/eventos.ts` |
 
 ## F. Validações de entrada
 
@@ -1592,13 +1594,25 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   { workflow_id: z.string().uuid("Invalid workflow_id"), /** `0` = so pelo botao; `null` = volta ao padrao do motor (360 min). */ schedule_minutes: z .number() .int() .min(0) .max(10080) .refine((m) => m === 0 || m >= 15, { message: "Use 0 (manual) ou pelo menos 15 minutos" }) .nullable(), }
   ```
   - Regras cruzadas (refine): “Use 0 (manual) ou pelo menos 15 minutos”
+- **GatilhoEventoSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+  ```ts
+  { event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]), filtro: z.record(z.string(), z.string()).optional(), }
+  ```
+- **UpdateTriggersSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+  ```ts
+  { workflow_id: z.string().uuid("Invalid workflow_id"), triggers: z.array(GatilhoEventoSchema).max(MAX_GATILHOS), }
+  ```
+- **EmitirEventoSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+  ```ts
+  { event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]), organization_id: z.string().uuid("Invalid organization_id").nullish(), contexto: z .record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])) .optional(), }
+  ```
 - **RecalculateSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
   ```ts
   { organization_id: z.string().uuid("Invalid organization_id"), }
   ```
 - **ActionSchema** (`supabase/functions/workflow-engine/index.ts`, z.enum):
   ```ts
-  ["list", "create", "run", "run-scheduled", "retry-step", "toggle-status", "update-schedule", "delete", "recalculate-scores"]
+  ["list", "create", "run", "run-scheduled", "retry-step", "toggle-status", "update-schedule", "update-triggers", "emitir-evento", "delete", "recalculate-scores"]
   ```
 
 ### F.2 react-hook-form (register/rules)
@@ -1873,6 +1887,10 @@ _nenhum item encontrado_
   ```
   const result = scrapeJobSchema.safeParse(data); if (result.success) return { success: true as const, data: result.data }; const errors: Record<string, string> = {}; for (const issue of result.error.issues) { const key = issue.path[0]; if (typeof key === "string" && !errors[key]) errors[key] = issue.message; } return { success: false as const, errors };
   ```
+- **aplicarFiltroNoGatilho(gatilhos: GatilhoDeWorkflow[], evento: EventoDeWorkflow, valor: string,)** — `src/lib/workflows/eventos.ts`
+  ```
+  const opcoes = FILTROS_DE_EVENTO[evento]; if (!opcoes) return gatilhos; return gatilhos.map((g) => { if (g.event !== evento) return g; const filtro = { ...g.filtro }; if (valor === TODOS_OS_VALORES) delete filtro[opcoes.chave]; else filtro[opcoes.chave] = valor; return { ...g, filtro }; });
+  ```
 - **validarApifyRun(bruto: unknown, operacao: string)** — `supabase/functions/_shared/apify-gateway.ts`
   ```
   const envelope = exigirObjeto(bruto, "apify-gateway", operacao); const run = exigirObjeto(envelope.data, "apify-gateway", `${operacao}.data`); return { id: exigirTexto(run, "id", "apify-gateway", operacao), actId: exigirTexto(run, "actId", "apify-gateway", operacao), status: exigirUmDe(run, "status", APIFY_STATUS, "apify-gateway", operacao), defaultDatasetId: exigirTexto(run, "defaultDatasetId", "apify-gateway", operacao), startedAt: exigirTexto(run, "startedAt", "apify-gateway", operacao), fini …
@@ -1984,6 +2002,10 @@ _nenhum item encontrado_
 - **validate(p: unknown)** — `supabase/functions/qa-ingest-run/index.ts`
   ```
   if (!p || typeof p !== "object") return false; const r = p as Record<string, unknown>; const kinds = ["unit", "edge", "e2e", "integration", "lint", "typecheck"]; if (typeof r.kind !== "string" || !kinds.includes(r.kind)) return false; const nums = ["tests_total", "tests_passed", "tests_failed", "duration_ms"]; for (const k of nums) { if (typeof r[k] !== "number" || !Number.isFinite(r[k] as number) || (r[k] as number) < 0) return false; } if (r.tests_skipped !== undefined && typeof r.tests_skippe …
+  ```
+- **filtroValido(valor: unknown)** — `supabase/functions/workflow-engine/eventos.ts`
+  ```
+  if (!valor || typeof valor !== "object" || Array.isArray(valor)) return {}; const filtro: Record<string, string> = {}; for (const [chave, bruto] of Object.entries(valor as Record<string, unknown>)) { if (!chave) continue; if (typeof bruto !== "string" && typeof bruto !== "number" && typeof bruto !== "boolean") continue; filtro[chave] = String(bruto); } return filtro;
   ```
 
 ### G.4 Percentuais e multiplicadores no código
@@ -2141,6 +2163,7 @@ _nenhum item encontrado_
 | `IMPROVE_SUCCESS_DELTA` | `0.02` | `src/lib/resilience/compareReport.ts` |
 | `IMPROVE_P95_PCT` | `0.05` | `src/lib/resilience/compareReport.ts` |
 | `JANELA_PADRAO_MINUTOS` | `360` | `src/lib/workflows/agenda.ts` |
+| `TODOS_OS_VALORES` | `"todos"` | `src/lib/workflows/eventos.ts` |
 | `FAIL_OPEN_TOLERANCE_MS` | `60` | `supabase/functions/_shared/api-rate-limit.ts` |
 | `APOLLO_CACHE_TTL_HIT_SECONDS` | `7` | `supabase/functions/_shared/apollo-cache.ts` |
 | `APOLLO_CACHE_TTL_EMPTY_SECONDS` | `24` | `supabase/functions/_shared/apollo-cache.ts` |
@@ -2247,6 +2270,8 @@ _nenhum item encontrado_
 | `JANELA_PADRAO_MINUTOS` | `360` | `supabase/functions/workflow-engine/agenda.ts` |
 | `TAMANHO_DA_PAGINA` | `200` | `supabase/functions/workflow-engine/agenda.ts` |
 | `MAX_PAGINAS` | `20` | `supabase/functions/workflow-engine/agenda.ts` |
+| `MAX_GATILHOS` | `10` | `supabase/functions/workflow-engine/eventos.ts` |
+| `MAX_DISPAROS_POR_EVENTO` | `10` | `supabase/functions/workflow-engine/eventos.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/execucao.ts` |
 | `LIMIAR_QUALIFICADO_PADRAO` | `60` | `supabase/functions/workflow-engine/execucao.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/index.ts` |
@@ -2641,6 +2666,7 @@ _nenhum item encontrado_
 | Erro ao ligar ou desligar o fluxo | `src/components/lux/WorkflowsView.tsx` |
 | Erro ao remover o workflow | `src/components/lux/WorkflowsView.tsx` |
 | Erro ao salvar a agenda | `src/components/lux/WorkflowsView.tsx` |
+| Erro ao salvar os gatilhos | `src/components/lux/WorkflowsView.tsx` |
 | Organizacao ativa nao definida | `src/components/lux/analytics/useAnalyticsData.ts` |
 | Organizacao ativa nao definida | `src/components/lux/analytics/useAtribuicao.ts` |
 | Organizacao ativa nao definida | `src/components/lux/analytics/usePipelineFunnel.ts` |
@@ -2811,8 +2837,7 @@ _nenhum item encontrado_
 | Erro ao remover | `src/hooks/useSatisfaction.ts` |
 | Erro ao alterar status | `src/hooks/useScheduledReports.ts` |
 | Erro ao atualizar | `src/hooks/useScheduledReports.ts` |
-| Erro ao criar relatório | `src/hooks/useScheduledReports.ts` |
-| … +132 linhas — lista completa em `context.json` | |
+| … +133 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2845,7 +2870,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2514 testes em 284 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2536 testes em 286 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2875,6 +2900,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/SidebarFooter.test.tsx` | 16 | Sidebar — P1 Dynamic Footer · renders all nav items when expanded · renders system status section when expanded · hides system status when collapsed … |
 | `src/integrations/supabase/__tests__/withOrg.batch.test.ts` | 16 | db (withOrg) — batch operations atomic rejection · INSERT em lote · falha o lote inteiro quando a última linha é de outra org · falha o lote inteiro quando a primeira linha é de outra org … |
 | `src/lib/schemas/__tests__/validation.test.ts` | 16 | validateScrapeJob · accepts valid input · rejects empty name · rejects empty keywords … |
+| `src/lib/workflows/__tests__/eventos.test.ts` | 16 | gatilhosDoWorkflow · devolve vazio quando o config não tem triggers · ignora evento desconhecido e normaliza filtro para texto · mantém a ordem configurada … |
 | `supabase/functions/_shared/__tests__/descadastro.test.ts` | 16 | unsubscribeUrl · monta link assinado com o destinatario e a data · assinatura vale para o link emitido · verifyUnsubscribe … |
 | `supabase/functions/_shared/__tests__/email-permutator.test.ts` | 16 | normalizarDominio · aceita as formas em que o dominio aparece na pratica · recusa o que nao e dominio valido · separarNome … |
 | `supabase/functions/_shared/__tests__/erro-resposta.test.ts` | 16 | respostaDeErro — formato único (etapa 179) · devolve sempre error + code + correlation_id · preserva os cabeçalhos de CORS que a função passou · repete a correlação no cabeçalho, para rastrear sem ler o corpo … |
@@ -3032,6 +3058,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/tests/retry-classification.test.ts` | 6 | rede ou timeout sem status continua sendo tentado · erro do servidor do destino (5xx) continua sendo tentado · 4xx de requisicao errada nao e tentado de novo · 408, 425 e 429 sao transitorios … |
 | `supabase/functions/public-api/publicApiSpec.test.ts` | 6 | spec lista um caminho de busca e um por id para cada recurso de escrita · stakeholders e somente leitura na spec · rotas de identidade e polling existem · toda operacao declara resposta de credencial recusada e de quota … |
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
+| `supabase/functions/workflow-engine/__tests__/eventos.test.ts` | 6 | normalizarGatilhos devolve vazio sem triggers no config · normalizarGatilhos descarta evento desconhecido e filtro malformado vira {} · normalizarGatilhos deduplica e respeita o teto · gatilhoCasa: filtro vazio casa, filtro com chave exige valor igual … |
 | `src/components/lux/__tests__/AIAgentView.stream.test.ts` | 5 | lerRespostaEmStream · usa o evento done como texto final · monta o texto pelos deltas quando nao ha done · aceita resposta JSON do formato antigo … |
 | `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
 | `src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx` | 5 | CompanyReviewsList — escrita de avaliações (ST2) · registra uma avaliação nova com autor, nota e comentário · edita a avaliação existente levando o id junto · só remove depois da confirmação … |
@@ -3296,6 +3323,7 @@ _nenhum item encontrado_
 | Nome da campanha de cada evento: sem isso a timeline dizia apenas "Campanha de | `src/hooks/useCompanyDetails.ts` |
 | Auto-seed default stages. Roda no máximo uma vez por montagem e por | `src/hooks/useDeals.ts` |
 | negocio na errada. | `src/hooks/useDeals.ts` |
+| fire-and-forget — o salvamento do negócio não pode depender do motor. | `src/hooks/useDeals.ts` |
 | * Incrementa usage_count. Best-effort: falhar aqui nao deve travar o envio. */ | `src/hooks/useEmailTemplates.ts` |
 | apenas copia. Por isso a tela é somente leitura — nada aqui escreve no | `src/hooks/useEspelhoEntidades.ts` |
 | Only if not in a modal or menu (those handle Esc themselves) | `src/hooks/useKeyboardShortcuts.ts` |
@@ -3365,6 +3393,8 @@ _nenhum item encontrado_
 | * Validacao das variaveis de ambiente exigidas na inicializacao do site. | `src/lib/validarEnv.ts` |
 | * Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores | `src/lib/validarEnv.ts` |
 | A regra mora em `@/lib/workflows/agenda`. | `src/lib/api/workflows.ts` |
+| gatilho correspondente passam a rodar. Deve ser "fire and forget": a ação | `src/lib/api/workflows.ts` |
+| que gerou o evento não pode falhar porque o disparo falhou. | `src/lib/api/workflows.ts` |
 | * Item mínimo do histórico de alertas necessário para as agregações. */ | `src/lib/dlq/aggregations.ts` |
 | * Ponto mínimo de tendência necessário para o comparativo período-a-período. */ | `src/lib/dlq/aggregations.ts` |
 | janela; usamos isso — em vez de um limite absoluto — para que a detecção se | `src/lib/dlq/aggregations.ts` |
@@ -3509,7 +3539,4 @@ _nenhum item encontrado_
 | Evento "sent" apenas na primeira mensagem da sequência (métrica de envio). | `supabase/functions/campaign-dispatch/index.ts` |
 | O destinatario nao entra na linha: e-mail e dado pessoal e nao pode ir para o log. | `supabase/functions/campaign-dispatch/index.ts` |
 | * Duração de uma etapa de espera em milissegundos (mínimo 1 minuto). */ | `supabase/functions/campaign-dispatch/index.ts` |
-| Fallback: continua enviando apenas texto simples (sem HTML/tracking). | `supabase/functions/campaign-dispatch/index.ts` |
-| // A regra de quem pode receber fica em _shared/lista-destinatarios.ts (testada). | `supabase/functions/campaign-enqueue-recipients/index.ts` |
-| * Pagina de 1000 em 1000 (limite padrao do PostgREST). */ | `supabase/functions/campaign-enqueue-recipients/index.ts` |
-| … +127 linhas — lista completa em `context.json` | |
+| … +133 linhas — lista completa em `context.json` | |

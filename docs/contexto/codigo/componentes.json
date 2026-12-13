@@ -84,7 +84,7 @@
     "AddCompanyDialog"
    ],
    "export_default": null,
-   "linhas": 366,
+   "linhas": 370,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCnpjAutoEnrichSetting",
@@ -1861,7 +1861,7 @@
     "IntentSignalsView"
    ],
    "export_default": null,
-   "linhas": 511,
+   "linhas": 518,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -3987,7 +3987,7 @@
     "WorkflowCard"
    ],
    "export_default": null,
-   "linhas": 230,
+   "linhas": 304,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4001,7 +4001,7 @@
     "WorkflowsView"
    ],
    "export_default": null,
-   "linhas": 330,
+   "linhas": 366,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",

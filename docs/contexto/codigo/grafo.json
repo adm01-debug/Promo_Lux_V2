@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 701,
- "arestas": 2455,
+ "nos": 703,
+ "arestas": 2462,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -247,7 +247,7 @@
   },
   {
    "modulo": "hooks",
-   "depende_de": 8,
+   "depende_de": 9,
    "importado_por": 7
   },
   {
@@ -281,6 +281,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "lib/api",
+   "depende_de": 2,
+   "importado_por": 2
+  },
+  {
    "modulo": "lib/schemas",
    "depende_de": 1,
    "importado_por": 3
@@ -288,11 +293,6 @@
   {
    "modulo": "components/auth",
    "depende_de": 2,
-   "importado_por": 1
-  },
-  {
-   "modulo": "lib/api",
-   "depende_de": 1,
    "importado_por": 1
   },
   {
@@ -306,17 +306,17 @@
    "importado_por": 2
   },
   {
+   "modulo": "lib/workflows",
+   "depende_de": 0,
+   "importado_por": 2
+  },
+  {
    "modulo": "integrations/lovable",
    "depende_de": 1,
    "importado_por": 0
   },
   {
    "modulo": "lib/lusha",
-   "depende_de": 0,
-   "importado_por": 1
-  },
-  {
-   "modulo": "lib/workflows",
    "depende_de": 0,
    "importado_por": 1
   },

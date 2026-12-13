@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3ea0b01fe1395cb3009075367db5b9d3bb75664c",
+  "sha": "529516bde9c90818c2ccd885178b3fca162d038e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 09:53 UTC",
-  "files_total": 1678,
-  "code_files": 1439,
-  "code_lines": 203694
+  "generated_at": "2026-12-13 13:02 UTC",
+  "files_total": 1682,
+  "code_files": 1443,
+  "code_lines": 204509
  },
  "version": "1.3.2",
- "facts_hash": "31493f307ef04167",
+ "facts_hash": "229241e7d850a75c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 603,
+   ".ts": 607,
    ".sql": 433,
    ".tsx": 365,
    ".mjs": 28,
@@ -42262,7 +42262,7 @@
   {
    "module": "src/components",
    "files": 383,
-   "lines": 62673,
+   "lines": 62794,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42519,7 +42519,7 @@
   {
    "module": "src/hooks",
    "files": 139,
-   "lines": 16916,
+   "lines": 16928,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -42816,8 +42816,8 @@
   },
   {
    "module": "src/lib",
-   "files": 108,
-   "lines": 9909,
+   "files": 110,
+   "lines": 10152,
    "tables": [
     "campaigns",
     "companies",
@@ -43087,8 +43087,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 239,
-   "lines": 42349,
+   "files": 241,
+   "lines": 42788,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -45017,6 +45017,7 @@
      "supabase/functions/ai-agent/index.ts",
      "supabase/functions/rls-tests/index.ts",
      "supabase/functions/workflow-engine/agenda.ts",
+     "supabase/functions/workflow-engine/eventos.ts",
      "supabase/functions/workflow-engine/execucao.ts",
      "supabase/functions/workflow-engine/index.ts"
     ],
@@ -47880,6 +47881,30 @@
    },
    {
     "file": "supabase/functions/workflow-engine/index.ts",
+    "name": "GatilhoEventoSchema",
+    "kind": "object",
+    "body": "{ event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]), filtro: z.record(z.string(), z.string()).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
+    "name": "UpdateTriggersSchema",
+    "kind": "object",
+    "body": "{ workflow_id: z.string().uuid(\"Invalid workflow_id\"), triggers: z.array(GatilhoEventoSchema).max(MAX_GATILHOS), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
+    "name": "EmitirEventoSchema",
+    "kind": "object",
+    "body": "{ event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]), organization_id: z.string().uuid(\"Invalid organization_id\").nullish(), contexto: z .record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])) .optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
     "name": "RecalculateSchema",
     "kind": "object",
     "body": "{ organization_id: z.string().uuid(\"Invalid organization_id\"), }",
@@ -47890,7 +47915,7 @@
     "file": "supabase/functions/workflow-engine/index.ts",
     "name": "ActionSchema",
     "kind": "enum",
-    "body": "[\"list\", \"create\", \"run\", \"run-scheduled\", \"retry-step\", \"toggle-status\", \"update-schedule\", \"delete\", \"recalculate-scores\"]",
+    "body": "[\"list\", \"create\", \"run\", \"run-scheduled\", \"retry-step\", \"toggle-status\", \"update-schedule\", \"update-triggers\", \"emitir-evento\", \"delete\", \"recalculate-scores\"]",
     "refines": [],
     "chain": []
    }
@@ -48430,6 +48455,11 @@
     "values": "timeout | rate_limit | server_5xx | client_4xx | unavailable"
    },
    {
+    "file": "src/lib/workflows/eventos.ts",
+    "name": "EVENTOS_DE_WORKFLOW",
+    "values": "\"lead_criado\", \"negocio_mudou_estagio\", \"sinal_de_intencao\","
+   },
+   {
     "file": "supabase/functions/_shared/apify-gateway.ts",
     "name": "FaultKind",
     "values": "rate_limit_429 | timeout | actor_run_failed | empty_dataset"
@@ -48558,6 +48588,11 @@
     "file": "supabase/functions/webhook-dispatcher/payload-do-destino.ts",
     "name": "FormatoDoDestino",
     "values": "slack | teams | discord | google_chat | generico"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/eventos.ts",
+    "name": "EVENTOS_DE_WORKFLOW",
+    "values": "\"lead_criado\", \"negocio_mudou_estagio\", \"sinal_de_intencao\","
    }
   ],
   "error_messages": [
@@ -49076,6 +49111,10 @@
    {
     "file": "src/components/lux/WorkflowsView.tsx",
     "msg": "Erro ao salvar a agenda"
+   },
+   {
+    "file": "src/components/lux/WorkflowsView.tsx",
+    "msg": "Erro ao salvar os gatilhos"
    },
    {
     "file": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -50734,6 +50773,10 @@
     "text": "negocio na errada."
    },
    {
+    "file": "src/hooks/useDeals.ts",
+    "text": "fire-and-forget — o salvamento do negócio não pode depender do motor."
+   },
+   {
     "file": "src/hooks/useEmailTemplates.ts",
     "text": "* Incrementa usage_count. Best-effort: falhar aqui nao deve travar o envio. */"
    },
@@ -51008,6 +51051,14 @@
    {
     "file": "src/lib/api/workflows.ts",
     "text": "A regra mora em `@/lib/workflows/agenda`."
+   },
+   {
+    "file": "src/lib/api/workflows.ts",
+    "text": "gatilho correspondente passam a rodar. Deve ser \"fire and forget\": a ação"
+   },
+   {
+    "file": "src/lib/api/workflows.ts",
+    "text": "que gerou o evento não pode falhar porque o disparo falhou."
    },
    {
     "file": "src/lib/dlq/aggregations.ts",
@@ -52012,6 +52063,18 @@
    {
     "file": "supabase/functions/workflow-engine/agenda.ts",
     "text": "negocio do agendador, nao detalhe de infraestrutura."
+   },
+   {
+    "file": "supabase/functions/workflow-engine/eventos.ts",
+    "text": "rodar quando algo acontece (lead criado, negócio mudou de estágio, sinal de"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/eventos.ts",
+    "text": "* A regra mora aqui, fora do `index.ts`, para ser testável sem subir o servidor."
+   },
+   {
+    "file": "supabase/functions/workflow-engine/eventos.ts",
+    "text": "* Cliente mínimo que a regra precisa: só leitura encadeável de `workflows`."
    },
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
@@ -58885,6 +58948,11 @@
     "value": "360"
    },
    {
+    "file": "src/lib/workflows/eventos.ts",
+    "name": "TODOS_OS_VALORES",
+    "value": "\"todos\""
+   },
+   {
     "file": "supabase/functions/_shared/api-rate-limit.ts",
     "name": "FAIL_OPEN_TOLERANCE_MS",
     "value": "60"
@@ -59413,6 +59481,16 @@
     "file": "supabase/functions/workflow-engine/agenda.ts",
     "name": "MAX_PAGINAS",
     "value": "20"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/eventos.ts",
+    "name": "MAX_GATILHOS",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/eventos.ts",
+    "name": "MAX_DISPAROS_POR_EVENTO",
+    "value": "10"
    },
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
@@ -65118,6 +65196,12 @@
     "kind": "filtra"
    },
    {
+    "file": "supabase/functions/workflow-engine/eventos.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "filtra"
+   },
+   {
     "file": "supabase/functions/workflow-engine/execucao.ts",
     "field": "status",
     "value": "pending",
@@ -65654,6 +65738,12 @@
     "body": "const result = scrapeJobSchema.safeParse(data); if (result.success) return { success: true as const, data: result.data }; const errors: Record<string, string> = {}; for (const issue of result.error.issues) { const key = issue.path[0]; if (typeof key === \"string\" && !errors[key]) errors[key] = issue.message; } return { success: false as const, errors };"
    },
    {
+    "file": "src/lib/workflows/eventos.ts",
+    "name": "aplicarFiltroNoGatilho",
+    "params": "gatilhos: GatilhoDeWorkflow[], evento: EventoDeWorkflow, valor: string,",
+    "body": "const opcoes = FILTROS_DE_EVENTO[evento]; if (!opcoes) return gatilhos; return gatilhos.map((g) => { if (g.event !== evento) return g; const filtro = { ...g.filtro }; if (valor === TODOS_OS_VALORES) delete filtro[opcoes.chave]; else filtro[opcoes.chave] = valor; return { ...g, filtro }; });"
+   },
+   {
     "file": "supabase/functions/_shared/apify-gateway.ts",
     "name": "validarApifyRun",
     "params": "bruto: unknown, operacao: string",
@@ -65820,6 +65910,12 @@
     "name": "validate",
     "params": "p: unknown",
     "body": "if (!p || typeof p !== \"object\") return false; const r = p as Record<string, unknown>; const kinds = [\"unit\", \"edge\", \"e2e\", \"integration\", \"lint\", \"typecheck\"]; if (typeof r.kind !== \"string\" || !kinds.includes(r.kind)) return false; const nums = [\"tests_total\", \"tests_passed\", \"tests_failed\", \"duration_ms\"]; for (const k of nums) { if (typeof r[k] !== \"number\" || !Number.isFinite(r[k] as number) || (r[k] as number) < 0) return false; } if (r.tests_skipped !== undefined && typeof r.tests_skippe …"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/eventos.ts",
+    "name": "filtroValido",
+    "params": "valor: unknown",
+    "body": "if (!valor || typeof valor !== \"object\" || Array.isArray(valor)) return {}; const filtro: Record<string, string> = {}; for (const [chave, bruto] of Object.entries(valor as Record<string, unknown>)) { if (!chave) continue; if (typeof bruto !== \"string\" && typeof bruto !== \"number\" && typeof bruto !== \"boolean\") continue; filtro[chave] = String(bruto); } return filtro;"
    }
   ],
   "temporal": [
@@ -72704,6 +72800,70 @@
     "name": "accepts empty optional fields"
    },
    {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "gatilhosDoWorkflow"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "devolve vazio quando o config não tem triggers"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "ignora evento desconhecido e normaliza filtro para texto"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "mantém a ordem configurada"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "rotuloDoGatilho"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "usa o título do evento quando não há filtro"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "mostra o filtro de estágio quando configurado"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "mostra chave=valor para filtro sem opção conhecida"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "tabelas de eventos"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "cobre todos os eventos com rótulo"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "só oferece filtro para eventos que têm chave conhecida"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "alternarGatilhoNaLista"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "liga o evento com filtro vazio e desliga sem tocar nos demais"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "aplicarFiltroNoGatilho"
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "grava o filtro do evento e volta a casar tudo em "
+   },
+   {
+    "file": "src/lib/workflows/__tests__/eventos.test.ts",
+    "name": "não altera evento que não tem filtro na UI"
+   },
+   {
     "file": "src/pages/PrivacyPolicy.test.tsx",
     "name": "PrivacyPolicy"
    },
@@ -76698,6 +76858,30 @@
    {
     "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
     "name": "ultima pagina parcial encerra a leitura"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
+    "name": "normalizarGatilhos devolve vazio sem triggers no config"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
+    "name": "normalizarGatilhos descarta evento desconhecido e filtro malformado vira {}"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
+    "name": "normalizarGatilhos deduplica e respeita o teto"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
+    "name": "gatilhoCasa: filtro vazio casa, filtro com chave exige valor igual"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
+    "name": "workflowsGatilhados seleciona apenas workflows ativos com gatilho do evento"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
+    "name": "EVENTOS_DE_WORKFLOW cobre os tres eventos combinados com a UI"
    },
    {
     "file": "supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts",
@@ -88777,7 +88961,8 @@
       "escreve:supabase/functions/workflow-engine/index.ts",
       "filtra:src/components/lux/layout/Sidebar.tsx",
       "filtra:supabase/functions/campaign-dispatch/index.ts",
-      "filtra:supabase/functions/workflow-engine/agenda.ts"
+      "filtra:supabase/functions/workflow-engine/agenda.ts",
+      "filtra:supabase/functions/workflow-engine/eventos.ts"
      ],
      "paused": [
       "compara:src/components/lux/AutomationsList.tsx",
@@ -106765,7 +106950,7 @@
   },
   "src/components/lux/AddCompanyDialog.tsx": {
    "path": "src/components/lux/AddCompanyDialog.tsx",
-   "lines": 366,
+   "lines": 370,
    "exports": [
     "const AddCompanyDialog"
    ],
@@ -107611,7 +107796,7 @@
   },
   "src/components/lux/IntentSignalsView.tsx": {
    "path": "src/components/lux/IntentSignalsView.tsx",
-   "lines": 511,
+   "lines": 518,
    "exports": [
     "const IntentSignalsView"
    ],
@@ -108614,7 +108799,7 @@
   },
   "src/components/lux/WorkflowsView.tsx": {
    "path": "src/components/lux/WorkflowsView.tsx",
-   "lines": 330,
+   "lines": 366,
    "exports": [
     "const WorkflowsView"
    ],
@@ -108626,6 +108811,10 @@
     {
      "table": "workflows",
      "op": "insert,select"
+    },
+    {
+     "table": "workflows",
+     "op": "select,update"
     },
     {
      "table": "workflows",
@@ -108649,7 +108838,8 @@
     "Erro ao executar",
     "Erro ao ligar ou desligar o fluxo",
     "Erro ao remover o workflow",
-    "Erro ao salvar a agenda"
+    "Erro ao salvar a agenda",
+    "Erro ao salvar os gatilhos"
    ],
    "status_values": [
     {
@@ -114118,7 +114308,7 @@
   },
   "src/components/lux/workflows/WorkflowCard.tsx": {
    "path": "src/components/lux/workflows/WorkflowCard.tsx",
-   "lines": 230,
+   "lines": 304,
    "exports": [
     "const WorkflowCard"
    ],
@@ -115807,7 +115997,7 @@
   },
   "src/hooks/useDeals.ts": {
    "path": "src/hooks/useDeals.ts",
-   "lines": 413,
+   "lines": 425,
    "exports": [
     "interface DealStage",
     "interface Deal",
@@ -115928,7 +116118,8 @@
    ],
    "rule_comments": [
     "Auto-seed default stages. Roda no máximo uma vez por montagem e por",
-    "negocio na errada."
+    "negocio na errada.",
+    "fire-and-forget — o salvamento do negócio não pode depender do motor."
    ],
    "hooks": [
     "useDealStages",
@@ -122247,7 +122438,7 @@
   },
   "src/lib/api/workflows.ts": {
    "path": "src/lib/api/workflows.ts",
-   "lines": 130,
+   "lines": 158,
    "exports": [
     "type WorkflowPhase",
     "interface WorkflowStep",
@@ -122284,7 +122475,9 @@
     }
    ],
    "rule_comments": [
-    "A regra mora em `@/lib/workflows/agenda`."
+    "A regra mora em `@/lib/workflows/agenda`.",
+    "gatilho correspondente passam a rodar. Deve ser \"fire and forget\": a ação",
+    "que gerou o evento não pode falhar porque o disparo falhou."
    ],
    "uses_service_role": true
   },
@@ -123069,6 +123262,66 @@
     "usarem a mesma regra que o motor aplica em `supabase/functions/workflow-engine/agenda.ts`."
    ],
    "doc": "Agenda do agendador de workflows (`run-scheduled`). Modulo proprio (sem puxar o client Supabase) para o card da tela e os testes usarem a mesma regra que o motor aplica em `supabase/functions/workflow-engine/agenda.ts`."
+  },
+  "src/lib/workflows/eventos.ts": {
+   "path": "src/lib/workflows/eventos.ts",
+   "lines": 112,
+   "exports": [
+    "const EVENTOS_DE_WORKFLOW",
+    "type EventoDeWorkflow",
+    "type GatilhoDeWorkflow",
+    "const ROTULOS_DE_EVENTO",
+    "const FILTROS_DE_EVENTO",
+    "function ehEventoDeWorkflow",
+    "const TODOS_OS_VALORES",
+    "function gatilhosDoWorkflow",
+    "function alternarGatilhoNaLista",
+    "function aplicarFiltroNoGatilho",
+    "function rotuloDoGatilho"
+   ],
+   "enums": [
+    {
+     "name": "EVENTOS_DE_WORKFLOW",
+     "values": "\"lead_criado\", \"negocio_mudou_estagio\", \"sinal_de_intencao\","
+    }
+   ],
+   "params": [
+    {
+     "name": "TODOS_OS_VALORES",
+     "value": "\"todos\""
+    }
+   ],
+   "doc": "Gatilhos por evento do workflow (item E3 do `02-gaps-enterprise.md`). A lista de eventos é a mesma do engine (`supabase/functions/workflow-engine/ eventos.ts`); aqui ficam só os rótulos da UI e a leitura do config.",
+   "calc_fns": [
+    {
+     "name": "aplicarFiltroNoGatilho",
+     "params": "gatilhos: GatilhoDeWorkflow[], evento: EventoDeWorkflow, valor: string,",
+     "body": "const opcoes = FILTROS_DE_EVENTO[evento]; if (!opcoes) return gatilhos; return gatilhos.map((g) => { if (g.event !== evento) return g; const filtro = { ...g.filtro }; if (valor === TODOS_OS_VALORES) delete filtro[opcoes.chave]; else filtro[opcoes.chave] = valor; return { ...g, filtro }; });"
+    }
+   ]
+  },
+  "src/lib/workflows/__tests__/eventos.test.ts": {
+   "path": "src/lib/workflows/__tests__/eventos.test.ts",
+   "lines": 103,
+   "is_test": true,
+   "tests": [
+    "gatilhosDoWorkflow",
+    "devolve vazio quando o config não tem triggers",
+    "ignora evento desconhecido e normaliza filtro para texto",
+    "mantém a ordem configurada",
+    "rotuloDoGatilho",
+    "usa o título do evento quando não há filtro",
+    "mostra o filtro de estágio quando configurado",
+    "mostra chave=valor para filtro sem opção conhecida",
+    "tabelas de eventos",
+    "cobre todos os eventos com rótulo",
+    "só oferece filtro para eventos que têm chave conhecida",
+    "alternarGatilhoNaLista",
+    "liga o evento com filtro vazio e desliga sem tocar nos demais",
+    "aplicarFiltroNoGatilho",
+    "grava o filtro do evento e volta a casar tudo em ",
+    "não altera evento que não tem filtro na UI"
+   ]
   },
   "src/pages/AcceptInvite.tsx": {
    "path": "src/pages/AcceptInvite.tsx",
@@ -134263,6 +134516,75 @@
    ],
    "doc": "Quem o cron `run-scheduled` deve executar agora. Fica fora do `index.ts` para poder ser testado sem subir o servidor: a janela de espera (`config.schedule_minutes`) e a paginacao sao a regra de negocio do agendador, nao detalhe de infraestrutura."
   },
+  "supabase/functions/workflow-engine/eventos.ts": {
+   "path": "supabase/functions/workflow-engine/eventos.ts",
+   "lines": 146,
+   "exports": [
+    "type LeitorDeWorkflows",
+    "const EVENTOS_DE_WORKFLOW",
+    "type EventoDeWorkflow",
+    "const MAX_GATILHOS",
+    "const MAX_DISPAROS_POR_EVENTO",
+    "type GatilhoDeWorkflow",
+    "type WorkflowComGatilho",
+    "function normalizarGatilhos",
+    "function gatilhoCasa",
+    "function workflowsGatilhados"
+   ],
+   "tables": [
+    {
+     "table": "workflows",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "workflows": [
+     "config",
+     "deleted_at",
+     "id",
+     "name",
+     "organization_id",
+     "status",
+     "user_id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "EVENTOS_DE_WORKFLOW",
+     "values": "\"lead_criado\", \"negocio_mudou_estagio\", \"sinal_de_intencao\","
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_GATILHOS",
+     "value": "10"
+    },
+    {
+     "name": "MAX_DISPAROS_POR_EVENTO",
+     "value": "10"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "rodar quando algo acontece (lead criado, negócio mudou de estágio, sinal de",
+    "* A regra mora aqui, fora do `index.ts`, para ser testável sem subir o servidor.",
+    "* Cliente mínimo que a regra precisa: só leitura encadeável de `workflows`."
+   ],
+   "doc": "Gatilhos por evento: o workflow deixa de rodar só pela agenda e passa a rodar quando algo acontece (lead criado, negócio mudou de estágio, sinal de intenção registrado). A regra mora aqui, fora do `index.ts`, para ser testável sem subir o servidor. A configuração vive em `workflows.config.triggers` …",
+   "calc_fns": [
+    {
+     "name": "filtroValido",
+     "params": "valor: unknown",
+     "body": "if (!valor || typeof valor !== \"object\" || Array.isArray(valor)) return {}; const filtro: Record<string, string> = {}; for (const [chave, bruto] of Object.entries(valor as Record<string, unknown>)) { if (!chave) continue; if (typeof bruto !== \"string\" && typeof bruto !== \"number\" && typeof bruto !== \"boolean\") continue; filtro[chave] = String(bruto); } return filtro;"
+    }
+   ]
+  },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
    "lines": 1361,
@@ -134697,7 +135019,7 @@
   },
   "supabase/functions/workflow-engine/index.ts": {
    "path": "supabase/functions/workflow-engine/index.ts",
-   "lines": 810,
+   "lines": 967,
    "tables": [
     {
      "table": "organization_members",
@@ -134758,6 +135080,14 @@
     {
      "table": "audit_logs",
      "op": "insert"
+    },
+    {
+     "table": "workflows",
+     "op": "select"
+    },
+    {
+     "table": "workflows",
+     "op": "update"
     },
     {
      "table": "workflows",
@@ -134875,6 +135205,27 @@
      "chain": []
     },
     {
+     "name": "GatilhoEventoSchema",
+     "kind": "object",
+     "body": "{ event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]), filtro: z.record(z.string(), z.string()).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "UpdateTriggersSchema",
+     "kind": "object",
+     "body": "{ workflow_id: z.string().uuid(\"Invalid workflow_id\"), triggers: z.array(GatilhoEventoSchema).max(MAX_GATILHOS), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "EmitirEventoSchema",
+     "kind": "object",
+     "body": "{ event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]), organization_id: z.string().uuid(\"Invalid organization_id\").nullish(), contexto: z .record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])) .optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
      "name": "RecalculateSchema",
      "kind": "object",
      "body": "{ organization_id: z.string().uuid(\"Invalid organization_id\"), }",
@@ -134884,7 +135235,7 @@
     {
      "name": "ActionSchema",
      "kind": "enum",
-     "body": "[\"list\", \"create\", \"run\", \"run-scheduled\", \"retry-step\", \"toggle-status\", \"update-schedule\", \"delete\", \"recalculate-scores\"]",
+     "body": "[\"list\", \"create\", \"run\", \"run-scheduled\", \"retry-step\", \"toggle-status\", \"update-schedule\", \"update-triggers\", \"emitir-evento\", \"delete\", \"recalculate-scores\"]",
      "refines": [],
      "chain": []
     }
@@ -134980,6 +135331,19 @@
     "para de ler quando encontrou o limite de prontos",
     "nao para na primeira pagina: workflow vencido atras de manuais ainda roda",
     "ultima pagina parcial encerra a leitura"
+   ]
+  },
+  "supabase/functions/workflow-engine/__tests__/eventos.test.ts": {
+   "path": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
+   "lines": 136,
+   "is_test": true,
+   "tests": [
+    "normalizarGatilhos devolve vazio sem triggers no config",
+    "normalizarGatilhos descarta evento desconhecido e filtro malformado vira {}",
+    "normalizarGatilhos deduplica e respeita o teto",
+    "gatilhoCasa: filtro vazio casa, filtro com chave exige valor igual",
+    "workflowsGatilhados seleciona apenas workflows ativos com gatilho do evento",
+    "EVENTOS_DE_WORKFLOW cobre os tres eventos combinados com a UI"
    ]
   },
   "supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts": {
@@ -137221,10 +137585,53 @@
   }
  },
  "git": {
-  "sha": "3ea0b01fe1395cb3009075367db5b9d3bb75664c",
+  "sha": "529516bde9c90818c2ccd885178b3fca162d038e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "529516b",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(workflows): gatilhos por evento no motor (E3) (#612)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/AddCompanyDialog.tsx",
+     "src/components/lux/IntentSignalsView.tsx",
+     "src/components/lux/WorkflowsView.tsx",
+     "src/components/lux/workflows/WorkflowCard.tsx",
+     "src/hooks/useDeals.ts",
+     "src/lib/api/workflows.ts",
+     "src/lib/workflows/__tests__/eventos.test.ts",
+     "src/lib/workflows/eventos.ts",
+     "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
+     "supabase/functions/workflow-engine/eventos.ts",
+     "supabase/functions/workflow-engine/index.ts"
+    ]
+   },
+   {
+    "sha": "de6ada6",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): reconferencia de H8 (LGPD) e H16 (consentimento) contra producao (#611)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md"
+    ]
+   },
+   {
+    "sha": "88c0876",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): doc 09 reconferido contra produção — 5 pendências fechadas (#605)",
+    "files": [
+     "docs/LGPD-ROPA.md",
+     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+     "docs/auditoria-planejado/09-verificacao-banco-front-2026-12-12.md",
+     "docs/estado/06-fontes-de-entidades.md",
+     "docs/pendencias/_backlog-verificado.md",
+     "docs/qa/04-PLANO.md"
+    ]
+   },
    {
     "sha": "3ea0b01",
     "date": "2026-12-13",
@@ -137527,52 +137934,28 @@
      "src/components/lux/monitoring/JobDetailsSheet.tsx",
      "src/components/lux/organizations/MembershipAuditLog.tsx"
     ]
-   },
-   {
-    "sha": "f1df499",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(rls): guarda de sincronia entre os registries RLS front e edge (#582)",
-    "files": [
-     "docs/auditoria-planejado/06-backend-banco.md",
-     "src/lib/__tests__/rlsRegistrySync.test.ts",
-     "src/lib/rlsRegistry.ts"
-    ]
-   },
-   {
-    "sha": "996f3c5",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(ux): avançar na navegação, aviso de tempo real caído e erro isolado por tela (#588)",
-    "files": [
-     "e2e/navigation.spec.ts",
-     "src/components/lux/AppBreadcrumbs.tsx",
-     "src/components/lux/ConnectionStatus.tsx",
-     "src/components/lux/FalhaDaTela.tsx",
-     "src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx",
-     "src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx",
-     "src/components/lux/__tests__/FalhaDaTela.test.tsx",
-     "src/components/lux/layout/Header.tsx",
-     "src/contexts/ActiveOrgContext.tsx",
-     "src/contexts/active-org-context.ts",
-     "src/hooks/useNavigationHistory.ts",
-     "src/pages/Index.tsx"
-    ]
-   },
-   {
-    "sha": "0523074",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "infra(ci): uma lane de concurrency por branch para a fila nao travar (#589)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/auditoria-planejado/06-backend-banco.md",
-    3
+    "docs/auditoria-planejado/02-gaps-enterprise.md",
+    2
+   ],
+   [
+    "src/components/lux/IntentSignalsView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/WorkflowsView.tsx",
+    2
+   ],
+   [
+    "src/hooks/useDeals.ts",
+    2
+   ],
+   [
+    "docs/estado/06-fontes-de-entidades.md",
+    2
    ],
    [
     "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md",
@@ -137580,6 +137963,10 @@
    ],
    [
     "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "docs/auditoria-planejado/06-backend-banco.md",
     2
    ],
    [
@@ -137595,59 +137982,39 @@
     2
    ],
    [
-    "supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql",
+    "src/components/lux/AddCompanyDialog.tsx",
     1
    ],
    [
-    "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
+    "src/components/lux/workflows/WorkflowCard.tsx",
     1
    ],
    [
-    "src/components/lux/company-filters-utils.ts",
+    "src/lib/api/workflows.ts",
     1
    ],
    [
-    "supabase/migrations/20261212130000_qualificado_60_no_dashboard.sql",
+    "src/lib/workflows/__tests__/eventos.test.ts",
     1
    ],
    [
-    "src/hooks/useDeals.ts",
+    "src/lib/workflows/eventos.ts",
     1
    ],
    [
-    "src/lib/__tests__/deal-stage-erros.test.ts",
+    "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
     1
    ],
    [
-    "src/lib/deal-stage-erros.ts",
+    "supabase/functions/workflow-engine/eventos.ts",
     1
    ],
    [
-    "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql",
+    "supabase/functions/workflow-engine/index.ts",
     1
    ],
    [
-    "supabase/migrations/20261212060000_qualidade_origem_ignora_descadastro_excluido.sql",
-    1
-   ],
-   [
-    "src/components/lux/StatsGrid.tsx",
-    1
-   ],
-   [
-    "src/hooks/useDashboardData.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql",
-    1
-   ],
-   [
-    "docs/estado/06-fontes-de-entidades.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql",
+    "docs/LGPD-ROPA.md",
     1
    ]
   ]

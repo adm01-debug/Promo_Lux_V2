@@ -151,7 +151,7 @@
    "modulo": "components/lux",
    "arquivos": 267,
    "testes": 77,
-   "linhas": 52416,
+   "linhas": 52537,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -980,7 +980,7 @@
    "modulo": "hooks",
    "arquivos": 104,
    "testes": 1,
-   "linhas": 12210,
+   "linhas": 12222,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1762,6 +1762,7 @@
     "contexts",
     "integrations/supabase",
     "lib",
+    "lib/api",
     "lib/dlq",
     "lib/resilience",
     "lib/schemas"
@@ -2294,7 +2295,7 @@
    "modulo": "lib/api",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 268,
+   "linhas": 296,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2328,10 +2329,12 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "components/lux"
+    "components/lux",
+    "hooks"
    ],
    "depende_de_modulos": [
-    "integrations/supabase"
+    "integrations/supabase",
+    "lib/workflows"
    ],
    "pacotes_externos": []
   },
@@ -2515,9 +2518,9 @@
   },
   {
    "modulo": "lib/workflows",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 37,
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 149,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2538,7 +2541,8 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "components/lux"
+    "components/lux",
+    "lib/api"
    ],
    "depende_de_modulos": [],
    "pacotes_externos": []

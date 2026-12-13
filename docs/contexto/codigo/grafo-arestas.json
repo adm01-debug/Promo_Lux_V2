@@ -136,6 +136,7 @@
    "src/hooks/useCnpjAutoEnrichSetting.ts",
    "src/hooks/useCnpjEnrich.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/api/workflows.ts",
    "src/lib/schemas/company.ts"
   ],
   "src/components/lux/AnalyticsView.tsx": [
@@ -496,6 +497,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/api/workflows.ts",
    "src/lib/demoData.ts",
    "src/lib/signal-groups.ts",
    "src/lib/write-guard.ts"
@@ -771,6 +773,7 @@
    "src/lib/api/workflows.ts",
    "src/lib/demoData.ts",
    "src/lib/utils.ts",
+   "src/lib/workflows/eventos.ts",
    "src/lib/write-guard.ts"
   ],
   "src/components/lux/analytics/AnimatedDonut.tsx": [
@@ -2173,7 +2176,8 @@
    "src/components/ui/select.tsx",
    "src/lib/api/workflows.ts",
    "src/lib/utils.ts",
-   "src/lib/workflows/agenda.ts"
+   "src/lib/workflows/agenda.ts",
+   "src/lib/workflows/eventos.ts"
   ],
   "src/components/ui/alert-dialog.tsx": [
    "src/components/ui/button-variants.ts",
@@ -2419,6 +2423,7 @@
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/api/workflows.ts",
    "src/lib/deal-stage-erros.ts",
    "src/lib/task-recurrence.ts",
    "src/lib/write-guard.ts"
@@ -2740,7 +2745,8 @@
   ],
   "src/lib/api/workflows.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/workflows/eventos.ts"
   ],
   "src/lib/csv.ts": [
    "src/lib/exportCSV.ts"
@@ -3465,6 +3471,7 @@
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/_shared/workflow-phases.ts",
    "supabase/functions/workflow-engine/agenda.ts",
+   "supabase/functions/workflow-engine/eventos.ts",
    "supabase/functions/workflow-engine/execucao.ts"
   ]
  }

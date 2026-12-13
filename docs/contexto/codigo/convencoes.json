@@ -17,12 +17,12 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (66)",
+   "src/lib (67)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (242)",
+   "co-localizado (__tests__) (244)",
    "co-localizado (*.test) (26)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(workflows): gatilhos por evento no motor (E3) (#612)",
+   "docs(auditoria): reconferencia de H8 (LGPD) e H16 (consentimento) contra producao (#611)",
+   "docs(auditoria): doc 09 reconferido contra produção — 5 pendências fechadas (#605)",
    "fix(db): refresh_org_scores com escopo por organizacao (#602)",
-   "fix(banco): so admin restaura registro da lixeira (item 129) (#566)",
-   "fix: dashboard conta lead qualificado com a mesma nota da lista (#563)",
-   "fix(funil): consolidar etapas duplicadas e semear por organizacao (#552)",
-   "fix(sql): relatorio de qualidade ignora descadastro excluido (#558)"
+   "fix(banco): so admin restaura registro da lixeira (item 129) (#566)"
   ]
  },
  "pr_template": null,

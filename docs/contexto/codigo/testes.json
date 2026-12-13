@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 302,
+ "total": 304,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 278
+  "unit": 280
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 242
+   "arquivos": 244
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1981,6 +1981,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/lib/workflows/__tests__/eventos.test.ts",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "src/lib/workflows/eventos.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/pages/__tests__/AdminCompanies.demo.test.tsx",
    "tipo": "unit",
    "linhas": 54,
@@ -2798,6 +2807,15 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
+   "tipo": "unit",
+   "linhas": 136,
+   "testa": [
+    "supabase/functions/workflow-engine/eventos.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts",
    "tipo": "unit",
    "linhas": 51,
@@ -3008,6 +3026,7 @@
   "src/lib/utils.ts": 1,
   "src/lib/validarEnv.ts": 1,
   "src/lib/viewRegistry.ts": 2,
+  "src/lib/workflows/eventos.ts": 1,
   "src/lib/write-guard.ts": 1,
   "src/pages/AdminCompanies.tsx": 1,
   "src/pages/Monitoring.tsx": 1,
@@ -3083,7 +3102,8 @@
   "supabase/functions/salesforce-sync/salesforce.ts": 1,
   "supabase/functions/send-scheduled-reports/agenda.ts": 1,
   "supabase/functions/webhook-dispatcher/payload-do-destino.ts": 1,
-  "supabase/functions/workflow-engine/agenda.ts": 1
+  "supabase/functions/workflow-engine/agenda.ts": 1,
+  "supabase/functions/workflow-engine/eventos.ts": 1
  },
  "sem_teste": {
   "telas": [
