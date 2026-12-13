@@ -31,6 +31,7 @@ import { useIpBlockedNotice } from "@/hooks/useIpBlockedNotice";
 import { AutoTopProgressBar } from "@/components/lux/AutoTopProgressBar";
 import { UnsavedChangesDialog } from "@/components/lux/UnsavedChangesDialog";
 import { MfaEnrollmentGate } from "@/components/lux/auth/MfaEnrollmentGate";
+import { useOrgMfaPolicy } from "@/hooks/useOrgMfaPolicy";
 import { useEffect } from "react";
 import {
   registerQueryClient,
@@ -145,6 +146,7 @@ function PageLoader() {
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading, mfaRequired, mfaEnrollmentRequired } = useAuth();
   const { isDemoMode } = useDemo();
+  const orgMfa = useOrgMfaPolicy();
   if (isDemoMode) return <>{children}</>;
   if (loading) return <PageLoader />;
   if (!user) return <Navigate to="/login" replace />;
@@ -154,6 +156,11 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   // Etapa 153: admin com a politica de MFA ligada e sem fator cadastrado —
   // cadastra aqui antes de usar o sistema.
   if (mfaEnrollmentRequired) return <MfaEnrollmentGate />;
+  // H3: a organizacao ativa exige segundo fator de todos os membros e este
+  // membro ainda nao cadastrou nenhum.
+  if (orgMfa.data?.enrollmentRequired) {
+    return <MfaEnrollmentGate origem="org" onRecheck={() => orgMfa.refetch()} />;
+  }
   return <>{children}</>;
 }
 
