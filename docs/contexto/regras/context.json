@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e2d01d19f69ca212f4af34d4e9ab15d8390260b0",
+  "sha": "65546ba8d965ba3ad5415fb830897098db259a4a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 04:20 UTC",
-  "files_total": 1663,
-  "code_files": 1424,
-  "code_lines": 202227
+  "generated_at": "2026-12-13 04:38 UTC",
+  "files_total": 1664,
+  "code_files": 1425,
+  "code_lines": 202357
  },
  "version": "1.3.2",
- "facts_hash": "1bb9b5c592bf4fad",
+ "facts_hash": "57a7bf81d27cfb31",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 601,
-   ".sql": 420,
+   ".sql": 421,
    ".tsx": 365,
    ".mjs": 28,
    ".py": 7,
@@ -22233,10 +22233,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql",
+    "src": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_job record; v_ultima timestamptz; v_limite integer; v_org uuid; v_admin uuid; v_avisos integer := 0; begin if not exists (select 1 from pg_extension where extname = 'pg_cron') then return 0; end if; for v_job in select j.jobid, j.jobname, j.schedule, e.intervalo_minutos, e.tolerancia_minutos from cron.job j left join public.cron_job_esperado e on e.jobname = j.jobname and e.ativo where j.jobname is distinct from 'crons-parados-horario' loop v_limite := greatest( coalesce(v_job.intervalo_minutos * 3, 0), coalesce(v_job.tolerancia_minutos, 120), 120 ); select max(d.start_time) into v_ultima from cron.job_run_details d where d.jobid = v_job.jobid; if v_ultima is not null and now() - v …",
+    "body": "declare v_job record; v_ultima timestamptz; v_ultimas jsonb; v_limite integer; v_org uuid; v_admin uuid; v_avisos integer := 0; begin if not exists (select 1 from pg_extension where extname = 'pg_cron') then return 0; end if; select coalesce(jsonb_object_agg(d.jobid::text, d.ultima), jsonb_build_object()) into v_ultimas from ( select jobid, max(start_time) as ultima from cron.job_run_details group by jobid ) d; for v_job in select j.jobid, j.jobname, j.schedule, e.intervalo_minutos, e.tolerancia_minutos from cron.job j left join public.cron_job_esperado e on e.jobname = j.jobname and e.ativo where j.jobname is distinct from 'crons-parados-horario' loop v_limite := greatest( coalesce(v_job.in …",
     "raises": [],
     "tables": [
      "api_latency_alert_settings",
@@ -22245,7 +22245,7 @@
      "notifications",
      "organization_members",
      "pg_extension",
-     "v_ultima"
+     "v_ultimas"
     ]
    },
    "capture_instagram_dlq_health_snapshots": {
@@ -27389,6 +27389,7 @@
    "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql",
    "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql",
    "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
+   "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
    "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
    "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
@@ -37010,6 +37011,22 @@
     "src": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "sales_goal_progress",
@@ -43076,8 +43093,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 407,
-   "lines": 33420,
+   "files": 408,
+   "lines": 33550,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66134,6 +66151,10 @@
    {
     "file": "supabase/migrations/20261207160000_chave_excluida_nao_autentica.sql",
     "line": "(v_window + interval '1 hour');"
+   },
+   {
+    "file": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
+    "line": "and n.created_at > now() - interval '12 hours'"
    }
   ],
   "percents": [
@@ -85148,10 +85169,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261130100000_alerta_cron_parado.sql",
+    "src": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_job record; v_ultima timestamptz; v_limite integer; v_org uuid; v_admin uuid; v_avisos integer := 0; begin if not exists (select 1 from pg_extension where extname = 'pg_cron') then return 0; end if; for v_job in select j.jobid, j.jobname, j.schedule, e.intervalo_minutos, e.tolerancia_minutos from cron.job j left join public.cron_job_esperado e on e.jobname = j.jobname and e.ativo where j.jobname is distinct from 'crons-parados-horario' loop v_limite := greatest( coalesce(v_job.intervalo_minutos * 3, 0), coalesce(v_job.tolerancia_minutos, 120), 120 ); select max(d.start_time) into v_ultima from cron.job_run_details d where d.jobid = v_job.jobid; if v_ultima is not null and now() - v …",
+    "body": "declare v_job record; v_ultima timestamptz; v_ultimas jsonb; v_limite integer; v_org uuid; v_admin uuid; v_avisos integer := 0; begin if not exists (select 1 from pg_extension where extname = 'pg_cron') then return 0; end if; select coalesce(jsonb_object_agg(d.jobid::text, d.ultima), jsonb_build_object()) into v_ultimas from ( select jobid, max(start_time) as ultima from cron.job_run_details group by jobid ) d; for v_job in select j.jobid, j.jobname, j.schedule, e.intervalo_minutos, e.tolerancia_minutos from cron.job j left join public.cron_job_esperado e on e.jobname = j.jobname and e.ativo where j.jobname is distinct from 'crons-parados-horario' loop v_limite := greatest( coalesce(v_job.in …",
     "raises": [],
     "tables": [
      "api_latency_alert_settings",
@@ -85160,7 +85181,7 @@
      "notifications",
      "organization_members",
      "pg_extension",
-     "v_ultima"
+     "v_ultimas"
     ]
    },
    "capture_instagram_dlq_health_snapshots": {
@@ -91798,7 +91819,8 @@
    "supabase/migrations/20261207270000_cron_sync_espelho.sql",
    "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
    "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
-   "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql"
+   "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql",
+   "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -101541,6 +101563,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql"
    },
    {
     "kind": "grant",
@@ -136609,6 +136647,14 @@
    "path": "supabase/migrations/20261211120000_email_personalizado_por_destinatario.sql",
    "lines": 27
   },
+  "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql": {
+   "path": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
+   "lines": 130,
+   "temporal": [
+    "and n.created_at > now() - interval '12 hours'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql": {
    "path": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "lines": 156
@@ -136631,10 +136677,19 @@
   }
  },
  "git": {
-  "sha": "e2d01d19f69ca212f4af34d4e9ab15d8390260b0",
+  "sha": "65546ba8d965ba3ad5415fb830897098db259a4a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "65546ba",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(db): verificar_crons_parados em uma passada (de 5,6 s para ms) (#528)",
+    "files": [
+     "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql"
+    ]
+   },
    {
     "sha": "e2d01d1",
     "date": "2026-12-13",
@@ -137046,22 +137101,6 @@
      "src/hooks/useSalesGoals.ts",
      "src/hooks/useWarmupProfile.ts",
      "src/lib/write-guard.ts"
-    ]
-   },
-   {
-    "sha": "564a1f3",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(ia): provedor de LLM passa a ser configuracao de ambiente (#536)",
-    "files": [
-     "supabase/functions/_shared/__tests__/llm-config.test.ts",
-     "supabase/functions/_shared/llm-config.ts",
-     "supabase/functions/ai-agent/index.ts",
-     "supabase/functions/conversation-intel/index.ts",
-     "supabase/functions/email-writer-bulk/index.ts",
-     "supabase/functions/health/index.ts",
-     "supabase/functions/lead-score-ai/index.ts",
-     "supabase/functions/web-scrape-extract/index.ts"
     ]
    }
   ],

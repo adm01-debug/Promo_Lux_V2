@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e2d01d19f69ca212f4af34d4e9ab15d8390260b0",
+  "commit": "65546ba8d965ba3ad5415fb830897098db259a4a",
   "branch": "main",
-  "data_commit": "2026-12-13T00:27:35-03:00",
+  "data_commit": "2026-12-13T01:17:00-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "65546ba",
+    "data": "2026-12-13",
+    "assunto": "fix(db): verificar_crons_parados em uma passada (de 5,6 s para ms) (#528)"
+   },
    {
     "sha": "e2d01d1",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "9e591f1",
     "data": "2026-12-12",
     "assunto": "feat(demo): aviso de demonstração nas três rotas de página própria (#554)"
-   },
-   {
-    "sha": "a9d7d34",
-    "data": "2026-12-12",
-    "assunto": "chore(company-detail): extrai as 6 abas do modal de empresa (#553)"
    }
   ],
-  "arquivos_mudados_7d": 521,
+  "arquivos_mudados_7d": 522,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1640,
+  "arquivos_total": 1641,
   "arquivos_codigo": 1000,
   "linhas_codigo": 166224,
   "rotas": 14,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 407,
+  "migrations": 408,
   "cron_jobs": 55,
   "testes": 301,
   "workflows": 12,

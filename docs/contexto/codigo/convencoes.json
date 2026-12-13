@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): verificar_crons_parados em uma passada (de 5,6 s para ms) (#528)",
    "fix(lux): consumo de cota da API key com tabela api_rate_limits (#601)",
    "fix(tipos): types.ts completo — 16 tabelas de produção sem tipo (#600)",
    "docs(sc14): ciclo de vida de lead, negocio e campanha (rebuild sobre main) (#599)",
-   "docs: runbook de incidente e dicionário de dados (SC11 + SC13) (#541)",
-   "fix: endurece gravacao (exigirLinhaGravada) em 19 arquivos e cobre item 137 do QA (#597)"
+   "docs: runbook de incidente e dicionário de dados (SC11 + SC13) (#541)"
   ]
  },
  "pr_template": null,

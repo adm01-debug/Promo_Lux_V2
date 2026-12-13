@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2d01d19f6` · branch `main` · 2026-12-13 04:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65546ba8d9` · branch `main` · 2026-12-13 04:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2391,6 +2391,7 @@ _nenhum item encontrado_
 | `ceil(extract(epoch FROM (COALESCE(d.due_at, d.created_at + interval '30 days') - now())) / 86400)::integer,` | `supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql` |
 | `_subject_user_id, _legal_basis, _notes, now() + interval '30 days',` | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
 | `(v_window + interval '1 hour');` | `supabase/migrations/20261207160000_chave_excluida_nao_autentica.sql` |
+| `and n.created_at > now() - interval '12 hours'` | `supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql` |
 
 ### H.3 Limites de paginação
 
