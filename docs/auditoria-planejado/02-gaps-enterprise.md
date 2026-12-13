@@ -8,8 +8,8 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 60 |
-| PARCIAL | 54 |
+| IMPLEMENTADO | 61 |
+| PARCIAL | 53 |
 | AUSENTE | 29 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
@@ -110,7 +110,7 @@
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
 | H1 | SSO/SAML (Okta, Azure AD, Google Workspace) | GAPS:176, GAPS:243 | AUSENTE | `rg -il "saml\|signInWithSSO\|sso_provider" src supabase` → 0 | Tudo (decisão de custo/produto) |
-| H2 | SCIM (doc §2.8 diz "Inexistente"; matriz #5 diz ✅) | GAPS:177, GAPS:244 | PARCIAL | `scim/index.ts:7-13` cobre ServiceProviderConfig e Users (GET/POST/PUT/PATCH/DELETE), com `verify_scim_token` (linha 79); `ScimPanel` montado (`SettingsView.tsx:394`) chama `generate_scim_token` | Endpoint `/Groups` (mapear grupo→papel). Sem SSO, o usuário provisionado ainda entra por senha |
+| H2 | SCIM (doc §2.8 diz "Inexistente"; matriz #5 diz ✅) | GAPS:177, GAPS:244 | IMPLEMENTADO | `scim/index.ts` cobre ServiceProviderConfig, Users (GET/POST/PUT/PATCH/DELETE) com `verify_scim_token` e, desde a **PR #617 (2026-12-13)**, também **Groups**: `GET/POST/PUT/PATCH /v2/Groups` publicam um grupo por papel (`lux-admin`, `lux-sdr`, `lux-viewer` e qualquer papel presente na org, como `manager`) e o PATCH de membros troca `organization_members.role`. O mapeamento aceita o nome que o IdP usa (`LUX Admins`, `Administradores`, `Gerentes`, `Sales Team`, `Somente Leitura`) via `papelDoNomeDeGrupo`; `planejarPapeis` rebaixa para `viewer` em vez de remover, recusa id que não é membro e recusa operação que zeraria os administradores (409). `ScimPanel` mostra a seção “Grupos → papéis” com os ids para copiar. 10 testes novos em `_shared/__tests__/scim-core.test.ts` (32 no arquivo) + 2 em `ScimPanel.test.tsx`; `deno check` e `tsc` limpos | Login por senha depois do provisionamento é o achado **A5 (SSO/SAML)**, não H2. A rota ainda não foi exercitada contra o banco real: a edge function só sobe pelo deploy, que está com a fila de runners parada |
 | H3 | MFA/2FA "TOTP obrigatório por org" | GAPS:178 | PARCIAL | TOTP opt-in (`MFASetup.tsx`, `MFAVerify` em `LoginCard`, elevação para AAL2 em `AuthContext.tsx:9-42`). `rg "require_mfa\|mfa_required\|enforce_mfa"` → 0 | Política "MFA obrigatório" por organização |
 | H4 | IP allowlist por org com CIDR (matriz #46 ✅) | GAPS:179, GAPS:284 | **IMPLEMENTADO** | Tabela, toggle e RPCs (`20261122220000_ip_allowlist.sql`), UI em `IpAllowlistPanel.tsx` montada em `SettingsView.tsx:421` (cadastrar/remover faixa CIDR com rótulo, ligar/desligar a restrição e mostrar o IP atual via `get_my_ip_status`). **O gate está aplicado e provado:** `20261204190000` põe a checagem em `has_org_role`/`is_org_member`, usadas por 198 policies de `public`; medido em produção em transação revertida (`1.1.1.1` fora → `false`, `203.0.113.7` dentro → `true`, sem IP → `false`). Em produção existem `get_my_ip_access`, `get_my_ip_status`, `touch_last_known_ip`, `ip_in_cidr` e `is_ip_allowed`; nenhuma org tem a restrição ligada hoje — ligar é configuração por organização | Nada pendente: só falta uma organização decidir ligar a restrição |
 | H6 | SOC 2 Type II | GAPS:181, GAPS:246 | NÃO VERIFICÁVEL | Processo externo; nada no repo | Auditoria (Vanta/Drata) |
