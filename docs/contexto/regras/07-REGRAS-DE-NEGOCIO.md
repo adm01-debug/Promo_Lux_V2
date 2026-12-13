@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8dd499ec2` · branch `main` · 2026-12-13 06:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `47259ca42f` · branch `main` · 2026-12-13 06:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -822,7 +822,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `capture_circuit_breaker_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20260715190111_34d421ca-d6a1-4754-ad88-4566225925c9.sql` |
 | `evaluate_circuit_breaker_alerts` | Acesso negado: requer papel de administrador | `supabase/migrations/20260715190111_34d421ca-d6a1-4754-ad88-4566225925c9.sql` |
 | `get_sector_summary` | Acesso negado à organização | `supabase/migrations/20260718141000_c3f2e4d5-0a7b-4c8d-9e3f-2b4a6c8d0e1f.sql` |
-| `assert_service_or_admin` | Proibido: requer service_role ou papel admin na organização (jwt.role=%, db_user=%, uid=%) | `supabase/migrations/20260721083823_A1-assert-service-or-admin-guard.sql` |
 | `validate_company_rating` | rating must be between 0 and 5, got % | `supabase/migrations/20260721164832_429da0f9-d40e-4b2e-868f-e93baeea477a.sql` |
 | `validate_company_rating` | review_count must be >= 0, got % | `supabase/migrations/20260721164832_429da0f9-d40e-4b2e-868f-e93baeea477a.sql` |
 | `record_places_api_call` | params inválidos | `supabase/migrations/20260721173318_793c82ac-697e-441f-8ec6-774c564bcad5.sql` |
@@ -1009,6 +1008,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transferir_propriedade` | o destino ja e o dono | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 | `transferir_propriedade` | o novo dono precisa ser membro da organizacao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 | `purge_dead_letter` | Proibido: purge_dead_letter requer vinculo com organizacao ou service_role | `supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql` |
+| `assert_service_or_admin` | Proibido: requer service_role ou papel admin (login=%, jwt.role=%, uid=%) | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 | `get_dashboard_stats` | Acesso negado a organizacao | `supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql` |
 
 ## E. Estados, máquinas de estado e transições
@@ -2839,6 +2839,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
 | `admin` | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
+| `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
 ## K. Testes como especificação (2509 testes em 283 arquivos — nomes completos em `context.json`)
 

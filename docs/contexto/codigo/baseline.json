@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c8dd499ec23d0ac86e3de9400f89fe9919a45bf4",
+  "commit": "47259ca42fce53279c616f3453fc02e7609be659",
   "branch": "main",
-  "data_commit": "2026-12-13T02:54:40-03:00",
+  "data_commit": "2026-12-13T03:13:56-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "47259ca",
+    "data": "2026-12-13",
+    "assunto": "fix(db): guard centralizado passa a negar de fato quem nao e admin (#535)"
+   },
    {
     "sha": "c8dd499",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "d803605",
     "data": "2026-12-12",
     "assunto": "chore(ts): liga noUnusedLocals/noUnusedParameters e conclui os simbolos orfaos (consolida #543 e #583) (#586)"
-   },
-   {
-    "sha": "611ffd7",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): recontagem dos itens 001-147 contra o banco de produção (#555)"
    }
   ],
-  "arquivos_mudados_7d": 526,
+  "arquivos_mudados_7d": 527,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1645,
+  "arquivos_total": 1646,
   "arquivos_codigo": 1000,
   "linhas_codigo": 166224,
   "rotas": 14,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 412,
+  "migrations": 413,
   "cron_jobs": 55,
   "testes": 301,
   "workflows": 12,

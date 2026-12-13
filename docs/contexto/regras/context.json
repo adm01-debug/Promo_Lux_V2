@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c8dd499ec23d0ac86e3de9400f89fe9919a45bf4",
+  "sha": "47259ca42fce53279c616f3453fc02e7609be659",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 06:08 UTC",
-  "files_total": 1668,
-  "code_files": 1429,
-  "code_lines": 203005
+  "generated_at": "2026-12-13 06:26 UTC",
+  "files_total": 1669,
+  "code_files": 1430,
+  "code_lines": 203095
  },
  "version": "1.3.2",
- "facts_hash": "12294e43a5e27e6d",
+ "facts_hash": "419996dfa24c59a4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -264,7 +264,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 601,
-   ".sql": 425,
+   ".sql": 426,
    ".tsx": 365,
    ".mjs": 28,
    ".py": 7,
@@ -20001,12 +20001,12 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260721083823_A1-assert-service-or-admin-guard.sql",
+    "src": "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE _jwt_role text; _db_user text; _caller_id uuid; BEGIN _jwt_role := current_setting('request.jwt.role', true); _db_user := current_user; _caller_id := auth.uid(); IF _db_user IN ('postgres', 'supabase_admin', 'supabase_auth_admin', 'supabase_storage_admin', 'supabase_realtime_admin') THEN RETURN; END IF; IF _jwt_role = 'service_role' THEN RETURN; END IF; IF _caller_id IS NOT NULL THEN IF EXISTS ( SELECT 1 FROM public.organization_members om WHERE om.user_id = _caller_id AND om.role::text = 'admin' AND om.deleted_at IS NULL ) THEN RETURN; END IF; END IF; RAISE EXCEPTION 'Proibido: requer service_role ou papel admin na organização (jwt.role=%, db_user=%, uid=%)', COALESCE(_jwt_role, 'NU …",
+    "body": "DECLARE _login text := session_user; _raw text; _claims jsonb; _jwt_role text; _caller_id uuid := auth.uid(); BEGIN IF _login IN ('postgres', 'supabase_admin', 'supabase_auth_admin', 'supabase_storage_admin', 'supabase_realtime_admin', 'service_role') THEN RETURN; END IF; _raw := nullif(current_setting('request.jwt.claims', true), ''); IF _raw IS NOT NULL THEN BEGIN _claims := _raw::jsonb; EXCEPTION WHEN others THEN _claims := NULL; END; END IF; _jwt_role := coalesce(_claims ->> 'role', nullif(current_setting('request.jwt.role', true), '')); IF _jwt_role = 'service_role' THEN RETURN; END IF; IF _caller_id IS NOT NULL THEN IF public.has_role(_caller_id, 'admin'::public.app_role) THEN RETURN; …",
     "raises": [
-     "Proibido: requer service_role ou papel admin na organização (jwt.role=%, db_user=%, uid=%)"
+     "Proibido: requer service_role ou papel admin (login=%, jwt.role=%, uid=%)"
     ],
     "tables": [
      "organization_members"
@@ -27488,6 +27488,7 @@
    "supabase/migrations/20261212020000_versionar_crons_producao.sql",
    "supabase/migrations/20261212030000_indice_lusha_total_no_replay.sql",
    "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql",
+   "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
    "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql",
    "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql",
@@ -37342,11 +37343,6 @@
     "src": "supabase/migrations/20260718141000_c3f2e4d5-0a7b-4c8d-9e3f-2b4a6c8d0e1f.sql"
    },
    {
-    "function": "assert_service_or_admin",
-    "msg": "Proibido: requer service_role ou papel admin na organização (jwt.role=%, db_user=%, uid=%)",
-    "src": "supabase/migrations/20260721083823_A1-assert-service-or-admin-guard.sql"
-   },
-   {
     "function": "validate_company_rating",
     "msg": "rating must be between 0 and 5, got %",
     "src": "supabase/migrations/20260721164832_429da0f9-d40e-4b2e-868f-e93baeea477a.sql"
@@ -38275,6 +38271,11 @@
     "function": "purge_dead_letter",
     "msg": "Proibido: purge_dead_letter requer vinculo com organizacao ou service_role",
     "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
+   },
+   {
+    "function": "assert_service_or_admin",
+    "msg": "Proibido: requer service_role ou papel admin (login=%, jwt.role=%, uid=%)",
+    "src": "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql"
    },
    {
     "function": "get_dashboard_stats",
@@ -43212,8 +43213,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 412,
-   "lines": 34198,
+   "files": 413,
+   "lines": 34288,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -50289,6 +50290,10 @@
    },
    {
     "file": "supabase/migrations/20261206120000_guard_centralizado_aplicado.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
     "value": "admin"
    }
   ],
@@ -83060,12 +83065,12 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260721083823_A1-assert-service-or-admin-guard.sql",
+    "src": "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE _jwt_role text; _db_user text; _caller_id uuid; BEGIN _jwt_role := current_setting('request.jwt.role', true); _db_user := current_user; _caller_id := auth.uid(); IF _db_user IN ('postgres', 'supabase_admin', 'supabase_auth_admin', 'supabase_storage_admin', 'supabase_realtime_admin') THEN RETURN; END IF; IF _jwt_role = 'service_role' THEN RETURN; END IF; IF _caller_id IS NOT NULL THEN IF EXISTS ( SELECT 1 FROM public.organization_members om WHERE om.user_id = _caller_id AND om.role::text = 'admin' AND om.deleted_at IS NULL ) THEN RETURN; END IF; END IF; RAISE EXCEPTION 'Proibido: requer service_role ou papel admin na organização (jwt.role=%, db_user=%, uid=%)', COALESCE(_jwt_role, 'NU …",
+    "body": "DECLARE _login text := session_user; _raw text; _claims jsonb; _jwt_role text; _caller_id uuid := auth.uid(); BEGIN IF _login IN ('postgres', 'supabase_admin', 'supabase_auth_admin', 'supabase_storage_admin', 'supabase_realtime_admin', 'service_role') THEN RETURN; END IF; _raw := nullif(current_setting('request.jwt.claims', true), ''); IF _raw IS NOT NULL THEN BEGIN _claims := _raw::jsonb; EXCEPTION WHEN others THEN _claims := NULL; END; END IF; _jwt_role := coalesce(_claims ->> 'role', nullif(current_setting('request.jwt.role', true), '')); IF _jwt_role = 'service_role' THEN RETURN; END IF; IF _caller_id IS NOT NULL THEN IF public.has_role(_caller_id, 'admin'::public.app_role) THEN RETURN; …",
     "raises": [
-     "Proibido: requer service_role ou papel admin na organização (jwt.role=%, db_user=%, uid=%)"
+     "Proibido: requer service_role ou papel admin (login=%, jwt.role=%, uid=%)"
     ],
     "tables": [
      "organization_members"
@@ -86582,11 +86587,6 @@
     "src": "supabase/migrations/20260718141000_c3f2e4d5-0a7b-4c8d-9e3f-2b4a6c8d0e1f.sql"
    },
    {
-    "function": "assert_service_or_admin",
-    "msg": "Proibido: requer service_role ou papel admin na organização (jwt.role=%, db_user=%, uid=%)",
-    "src": "supabase/migrations/20260721083823_A1-assert-service-or-admin-guard.sql"
-   },
-   {
     "function": "validate_company_rating",
     "msg": "rating must be between 0 and 5, got %",
     "src": "supabase/migrations/20260721164832_429da0f9-d40e-4b2e-868f-e93baeea477a.sql"
@@ -87515,6 +87515,11 @@
     "function": "purge_dead_letter",
     "msg": "Proibido: purge_dead_letter requer vinculo com organizacao ou service_role",
     "src": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
+   },
+   {
+    "function": "assert_service_or_admin",
+    "msg": "Proibido: requer service_role ou papel admin (login=%, jwt.role=%, uid=%)",
+    "src": "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql"
    },
    {
     "function": "get_dashboard_stats",
@@ -92053,7 +92058,8 @@
    "supabase/migrations/20261210201000_lembretes_de_tarefa_servidor.sql",
    "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
    "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql",
-   "supabase/migrations/20261212020000_versionar_crons_producao.sql"
+   "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+   "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -136925,6 +136931,14 @@
    "path": "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql",
    "lines": 72
   },
+  "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql": {
+   "path": "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
+   "lines": 90,
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql": {
    "path": "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql",
    "lines": 156
@@ -136947,10 +136961,19 @@
   }
  },
  "git": {
-  "sha": "c8dd499ec23d0ac86e3de9400f89fe9919a45bf4",
+  "sha": "47259ca42fce53279c616f3453fc02e7609be659",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "47259ca",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(db): guard centralizado passa a negar de fato quem nao e admin (#535)",
+    "files": [
+     "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql"
+    ]
+   },
    {
     "sha": "c8dd499",
     "date": "2026-12-13",
@@ -137332,32 +137355,12 @@
      "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
      "src/lib/demoRotas.ts"
     ]
-   },
-   {
-    "sha": "a9d7d34",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(company-detail): extrai as 6 abas do modal de empresa (#553)",
-    "files": [
-     "src/components/lux/CompanyDetailModal.tsx",
-     "src/components/lux/company-detail/tabs/ContactsTab.tsx",
-     "src/components/lux/company-detail/tabs/EmptyTab.tsx",
-     "src/components/lux/company-detail/tabs/GoogleTab.tsx",
-     "src/components/lux/company-detail/tabs/LifecycleTab.tsx",
-     "src/components/lux/company-detail/tabs/SignalsTab.tsx",
-     "src/components/lux/company-detail/tabs/TechStackTab.tsx",
-     "src/components/lux/company-detail/tabs/TimelineTab.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/06-backend-banco.md",
     4
-   ],
-   [
-    "src/components/lux/CompanyDetailModal.tsx",
-    3
    ],
    [
     "src/components/lux/LushaIntelligenceView.tsx",
@@ -137380,6 +137383,10 @@
     2
    ],
    [
+    "src/components/lux/CompanyDetailModal.tsx",
+    2
+   ],
+   [
     "src/components/lux/EditCompanyDialog.tsx",
     2
    ],
@@ -137396,16 +137403,16 @@
     2
    ],
    [
-    "src/components/lux/company-detail/tabs/ContactsTab.tsx",
-    2
-   ],
-   [
     "src/hooks/useNavigationHistory.ts",
     2
    ],
    [
     "src/pages/Index.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
+    1
    ],
    [
     "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql",
