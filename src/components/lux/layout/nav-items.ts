@@ -24,6 +24,7 @@ import {
   Gauge,
   Building,
   Truck,
+  LifeBuoy,
 } from "lucide-react";
 import { View } from "@/hooks/useNavigationHistory";
 import type { Action, Entity } from "@/lib/permissions";
@@ -116,4 +117,5 @@ export const NAV_ITEMS: NavItem[] = [
   { path: "/monitoring", label: "Monitoramento", icon: Gauge, adminOnly: true },
   { id: "settings", label: "Configurações", icon: Settings },
   { id: "recycle-bin", label: "Lixeira", icon: Trash2 },
+  { path: "/ajuda", label: "Central de Ajuda", icon: LifeBuoy },
 ];

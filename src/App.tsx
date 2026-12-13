@@ -51,6 +51,7 @@ const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 const AdminCompanies = lazy(() => import("./pages/AdminCompanies"));
 const StatusPage = lazy(() => import("./pages/StatusPage"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const HelpCenter = lazy(() => import("./pages/HelpCenter"));
 
 const queryClient = new QueryClient({
   // Erro de consulta nao passa pelo listener global de `main.tsx` nem pelo
@@ -288,6 +289,14 @@ function AnimatedRoutes() {
           element={
             <PageTransition>
               <StatusPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/ajuda"
+          element={
+            <PageTransition>
+              <HelpCenter />
             </PageTransition>
           }
         />
