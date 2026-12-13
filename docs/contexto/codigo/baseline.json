@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a175bfdbcddb09a1d24e204a87b04a080c67fca",
+  "commit": "1cf091a7e2ea8cf44105b9e36ce661a9d658b6c1",
   "branch": "main",
-  "data_commit": "2026-12-12T20:00:05-03:00",
+  "data_commit": "2026-12-12T20:13:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1cf091a",
+    "data": "2026-12-12",
+    "assunto": "fix(dashboard): jobs de hoje desde meia-noite de Brasilia, receita por moeda e qualificado >= 60 (#576)"
+   },
    {
     "sha": "4a175bf",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "97ed4c7",
     "data": "2026-12-12",
     "assunto": "fix(admin): /admin/companies para de chamar a function sem sessao na demonstracao (#571)"
-   },
-   {
-    "sha": "aa9b982",
-    "data": "2026-12-12",
-    "assunto": "feat(campanhas): tela de e-mails enviados por campanha (#547)"
    }
   ],
-  "arquivos_mudados_7d": 495,
+  "arquivos_mudados_7d": 496,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 742
+    "mudancas": 738
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 80
+    "mudancas": 77
    },
    {
     "pasta": "src/integrations/supabase",
@@ -176,11 +176,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "supabase/functions/public-api",
-    "mudancas": 19
+    "pasta": "package-lock.json",
+    "mudancas": 18
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": "supabase/functions/public-api",
     "mudancas": 18
    },
    {
@@ -242,15 +242,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/public-api/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 12
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/public-api/index.ts",
     "mudancas": 12
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/GAPS-ENTERPRISE.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/LGPD.md",
     "mudancas": 9
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 9
    }
   ],
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1629,
+  "arquivos_total": 1630,
   "arquivos_codigo": 996,
   "linhas_codigo": 164632,
   "rotas": 14,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 405,
+  "migrations": 406,
   "cron_jobs": 55,
   "testes": 298,
   "workflows": 12,

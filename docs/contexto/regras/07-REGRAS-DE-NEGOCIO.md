@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a175bfdbc` · branch `main` · 2026-12-12 23:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1cf091a7e2` · branch `main` · 2026-12-12 23:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -915,7 +915,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `validate_deal_stage_transition` | nao e possivel trocar diretamente entre ganho e perdido (% -> %) | `supabase/migrations/20261128220000_deals_transicao_etapa_valida.sql` |
 | `require_lost_reason_on_loss` | escolha o motivo da perda para mover o negocio para uma etapa de perda | `supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql` |
 | `require_lost_reason_on_loss` | motivo da perda % nao pertence a organizacao do negocio | `supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql` |
-| `get_dashboard_stats` | Acesso negado a organizacao | `supabase/migrations/20261130000000_dashboard_stats_lixeira_fuso.sql` |
 | `record_org_violation` | violacao de organizacao so pode ser registrada por usuario autenticado | `supabase/migrations/20261130003000_record_org_violation.sql` |
 | `enforce_soft_delete_admin_only` | Somente administrador da organizacao pode excluir registros de % | `supabase/migrations/20261130010000_soft_delete_somente_admin.sql` |
 | `enforce_soft_delete_admin_only` | Somente administrador da organizacao pode restaurar registros de % | `supabase/migrations/20261130010000_soft_delete_somente_admin.sql` |
@@ -1009,6 +1008,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transferir_propriedade` | somente o dono atual pode transferir a propriedade | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 | `transferir_propriedade` | o destino ja e o dono | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 | `transferir_propriedade` | o novo dono precisa ser membro da organizacao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
+| `get_dashboard_stats` | Acesso negado a organizacao | `supabase/migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql` |
 
 ## E. Estados, máquinas de estado e transições
 

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4a175bfdbcddb09a1d24e204a87b04a080c67fca` (2026-12-12T20:00:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1cf091a7e2ea8cf44105b9e36ce661a9d658b6c1` (2026-12-12T20:13:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (962), SQL (418), Markdown (111), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (962), SQL (419), Markdown (111), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1629 |
+| arquivos_total | 1630 |
 | arquivos_codigo | 996 |
 | linhas_codigo | 164632 |
 | rotas | 14 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 110 |
 | edge_functions | 72 |
 | tabelas | 136 |
-| migrations | 405 |
+| migrations | 406 |
 | cron_jobs | 55 |
 | testes | 298 |
 | workflows | 12 |
@@ -284,8 +284,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10108 nós · 22236 arestas · 914 comunidades · grafo do commit `4a175bfd`
-- comunidades maiores: lucide-react (222), react (185), CampaignsView.tsx (163), button.tsx (162), vitest (112), corsPara (109), LushaIntelligenceView.tsx (101), ref_node_fs (101), OrgViolationsView.tsx (90), NotificationsPanel.tsx (88), withOrg.ts (87), OrganizationsView.tsx (81)
+- 10113 nós · 22240 arestas · 919 comunidades · grafo do commit `1cf091a7`
+- comunidades maiores: react (235), @tanstack/react-query (191), badge.tsx (155), lucide-react (152), button.tsx (148), CampaignsView.tsx (135), ref_node_fs (107), cn (101), ref_https (98), vitest (97), gerar.mjs (79), tooltip.tsx (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), exigirLinhaGravada() (src/lib/write-guard.ts), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -301,9 +301,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/campaign-dispatch/index.ts (14)
 - .github/workflows/ci.yml (13)
 - supabase/config.toml (13)
-- supabase/functions/public-api/index.ts (13)
 - src/components/lux/CompaniesView.tsx (12)
 - src/pages/Monitoring.tsx (12)
+- supabase/functions/public-api/index.ts (12)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (11)
 
 ## Workflows
@@ -415,6 +415,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-12 `1cf091a` fix(dashboard): jobs de hoje desde meia-noite de Brasilia, receita por moeda e qualificado >= 60 (#576)
 - 2026-12-12 `4a175bf` fix(metas): receita das metas e do ranking quebrada por moeda (#569)
 - 2026-12-12 `ffce151` fix(campanhas): avisa data de inicio futura ao ativar e no drawer de destinatarios (#581)
 - 2026-12-12 `239b4b3` fix(a11y): nome acessivel nos botoes de icone restantes (F2) (#587)
@@ -429,7 +430,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `936c3cd` fix(scim): valida payload de criacao/atualizacao de usuario antes de aplicar (#548)
 - 2026-12-12 `9e591f1` feat(demo): aviso de demonstração nas três rotas de página própria (#554)
 - 2026-12-12 `a9d7d34` chore(company-detail): extrai as 6 abas do modal de empresa (#553)
-- 2026-12-12 `fd387fb` fix(build): tira o leaflet do carregamento inicial (#549)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
