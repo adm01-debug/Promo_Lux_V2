@@ -7,6 +7,12 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Trophy, Medal, Award, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
+  formatCurrencyTotals,
+  formatMoney,
+  mergeCurrencyTotals,
+  type CurrencyTotal,
+} from "@/lib/money";
+import {
   METRICS,
   METRIC_LABEL,
   rankBy,
@@ -14,9 +20,14 @@ import {
   type LeaderboardMetric,
 } from "@/hooks/useLeaderboard";
 
-const formatValue = (metric: LeaderboardMetric, v: number) => {
+const formatValue = (
+  metric: LeaderboardMetric,
+  v: number,
+  totals?: readonly CurrencyTotal[],
+) => {
   if (metric === "won_value") {
-    return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    if (totals && totals.length > 1) return formatCurrencyTotals(totals);
+    return formatMoney(v, totals?.[0]?.currency);
   }
   return v.toLocaleString("pt-BR");
 };
@@ -47,6 +58,21 @@ export const LeaderboardTab = () => {
     () => ranked.reduce((s, r) => s + Number(r[metric]), 0),
     [ranked, metric],
   );
+  // Receita da equipe por moeda: com mais de uma moeda o percentual de
+  // participacao nao faz sentido sobre a soma crua, entao ele sai da tela.
+  const teamTotals = useMemo(
+    () =>
+      mergeCurrencyTotals(
+        [],
+        ranked.flatMap((r) => r.won_value_by_currency ?? []),
+      ),
+    [ranked],
+  );
+  const shareOfTeam = (value: number): number | null => {
+    if (metric === "won_value" && teamTotals.length > 1) return null;
+    if (total <= 0) return null;
+    return (value / total) * 100;
+  };
 
   return (
     <div className="space-y-5">
@@ -105,8 +131,9 @@ export const LeaderboardTab = () => {
                     {top.full_name ?? "Membro"} lidera em {METRIC_LABEL[metric].toLowerCase()}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {formatValue(metric, Number(top[metric]))}
-                    {total > 0 && ` · ${((Number(top[metric]) / total) * 100).toFixed(0)}% do total da equipe`}
+                    {formatValue(metric, Number(top[metric]), top.won_value_by_currency)}
+                    {shareOfTeam(Number(top[metric])) !== null &&
+                      ` · ${shareOfTeam(Number(top[metric]))!.toFixed(0)}% do total da equipe`}
                   </p>
                 </div>
               </CardContent>
@@ -138,7 +165,7 @@ export const LeaderboardTab = () => {
                       </p>
                     </div>
                     <Badge variant={idx === 0 ? "default" : "secondary"} className="shrink-0 tabular-nums">
-                      {formatValue(metric, Number(row[metric]))}
+                      {formatValue(metric, Number(row[metric]), row.won_value_by_currency)}
                     </Badge>
                   </CardContent>
                 </Card>
