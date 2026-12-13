@@ -8,9 +8,9 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 54 |
+| IMPLEMENTADO | 55 |
 | PARCIAL | 58 |
-| AUSENTE | 31 |
+| AUSENTE | 30 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
 
@@ -76,7 +76,7 @@
 |---|---|---|---|---|---|
 | E1 | Editor visual drag-and-drop (doc §2.5: "sem UI"; matriz #31: ✅ "9 tipos") | GAPS:126, GAPS:269 | PARCIAL | `WorkflowEditor.tsx:11-19` oferece 9 tipos e salva em `workflows.steps` (`WorkflowsView.tsx:111`). **O motor ignora 6 dos 9:** `workflow-engine/index.ts:504,596,719` só executa as fases `scrape`/`enrich`/`ipc_score` via `phaseEnabled` (`_shared/workflow-phases.ts:19-23`), e só `scrape`, `enrich` e `filter` têm `phase` (`WorkflowEditor.tsx:38-40`). Os steps `email`/`wait`/`condition`/`notify`/`webhook`/`tag` são descartados em silêncio. **Exposto ao usuário (PR #506):** o editor agora marca cada passo com selo "não executa" e mostra um aviso no topo; nada mais é salvo achando que roda | Executor para os 6 tipos restantes. Enquanto o motor não roda os passos, a UI não promete o que não entrega |
 | E2|Agendamento (cron, recurring, time-based); matriz #32 ✅|GAPS:127, GAPS:270|IMPLEMENTADO e rodando em producao|`supabase/migrations/20261206010000_cron_workflow_agendado.sql` agenda `workflow-engine-scheduled-30min` (13,43 * * * *) chamando `workflow-engine?action=run-scheduled`; a action reusa `executarWorkflow` com claim/lease. Em producao: 48 jobs em `cron.job`, `workflow-engine-scheduled-30min` active=true, ultimas execucoes `succeeded` (00:13, 00:43, 01:13 de 11/12) e `workflow_runs` reais dos 2 workflows ativos (ex.: `ad5af55d` completed em 10/12 21:30).|—|
-| E3 | Triggers por evento (novo lead, mudança de status, signal) | GAPS:128 | AUSENTE | `rg -i "on_new_lead\|trigger_event\|event_trigger"` → 0 | Gatilhos por trigger de banco/webhook ligados aos workflows |
+| E3 | Triggers por evento (novo lead, mudança de status, signal) | GAPS:128 | IMPLEMENTADO | Gatilhos em `workflows.config.triggers` (JSONB, sem DDL): `supabase/functions/workflow-engine/eventos.ts` (`EVENTOS_DE_WORKFLOW`: `lead_criado`, `negocio_mudou_estagio`, `sinal_de_intencao`; `normalizarGatilhos`/`gatilhoCasa`/`workflowsGatilhados`, teto de 10 gatilhos e 10 disparos). Actions novas no motor: `update-triggers` e `emitir-evento` (`index.ts:214,630,704`) — o dispatch aceita credencial de serviço (crons/trigger de banco) ou JWT e revalida a organização. UI: `WorkflowCard.tsx` tem a seção "Disparar quando:" com toggle por evento e filtro de estágio (`stage_kind` won/lost, `FILTROS_DE_EVENTO`), persistida por `WorkflowsView.tsx` (`triggersMutation`, com fallback direto na config). Emissores já ligados: empresa criada (`AddCompanyDialog.tsx`, `lead_criado`), mudança de estágio (`useDeals.ts` `updateDeal`, `negocio_mudou_estagio`) e sinal de intenção (`IntentSignalsView.tsx`, `sinal_de_intencao`) — todos fire-and-forget para não acoplar o save ao motor. Testes: `workflow-engine/__tests__/eventos.test.ts` (6) e `src/lib/workflows/__tests__/eventos.test.ts` (11). | — |
 | E4 | Branching condicional (if/else) | GAPS:129 | PARCIAL | Só na UI (`WorkflowEditor.tsx:102` `condition`); o motor ignora (ver E1). As campanhas também não têm branch | Avaliação de condição no motor |
 | E5 | Delays entre etapas | GAPS:130 | PARCIAL | No workflow, o `wait` fica só na UI (`WorkflowEditor.tsx:80`) e o motor ignora. Nas **campanhas** o delay funciona (`campaign-dispatch:332-341`) | Delay no motor de workflow (execução durável com retomada) |
 | E6 | Webhooks externos (chamar HubSpot/Slack/Zapier) a partir do fluxo | GAPS:131 | PARCIAL | O step `webhook` fica só na UI (`WorkflowEditor.tsx:137`) e o motor ignora. Os webhooks de saída de sistema existem (ver G3) | Executor do step webhook |

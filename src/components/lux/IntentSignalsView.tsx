@@ -14,6 +14,7 @@ import { DataError } from "@/components/lux/DataError";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { workflowApi } from "@/lib/api/workflows";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/auth-context";
@@ -160,6 +161,12 @@ export const IntentSignalsView = () => {
         details: details.trim() || null,
       });
       if (error) throw error;
+      // Item E3: sinal de intenção é gatilho de workflow. Fire-and-forget.
+      void workflowApi.emitirEvento("sinal_de_intencao", {
+        tipo: type,
+        forca: strength,
+        empresa: companyName.trim(),
+      }).catch(() => undefined);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["intent-signals", isDemoMode] });

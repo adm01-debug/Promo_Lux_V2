@@ -23,6 +23,7 @@ import { DEMO_WORKFLOWS } from "@/lib/demoData";
 import { toast } from "@/hooks/use-toast";
 import { WorkflowCard } from "./workflows/WorkflowCard";
 import { useCan } from "@/hooks/usePermissions";
+import type { GatilhoDeWorkflow } from "@/lib/workflows/eventos";
 
 const stepColors: Record<string, string> = {
   source: "bg-blue-500/20 text-blue-400 border-blue-500/30",
@@ -142,6 +143,40 @@ export const WorkflowsView = () => {
       });
     },
     onError: (err: Error) => toast({ title: "Erro ao salvar a agenda", description: err.message, variant: "destructive" }),
+  });
+
+  /** Gatilhos por evento (item E3). O engine grava no config e o card relê. */
+  const triggersMutation = useMutation({
+    mutationFn: async ({ id, gatilhos }: { id: string; gatilhos: GatilhoDeWorkflow[] }) => {
+      try {
+        await workflowApi.updateTriggers(id, gatilhos);
+      } catch (err) {
+        // Mesmo motivo do fallback da agenda: indisponibilidade do engine não
+        // pode impedir de salvar um gatilho já configurado pelo usuário.
+        console.warn("[WorkflowsView] gatilhos via engine falhou, gravando direto na config:", err);
+        const atual = workflows.find((w) => w.id === id)?.config ?? {};
+        const config = { ...(atual as Record<string, unknown>) };
+        if (gatilhos.length === 0) delete config.triggers;
+        else config.triggers = gatilhos;
+        const { data, error } = await db
+          .from("workflows")
+          .update({ config: config as Json })
+          .eq("id", id)
+          .select("id");
+        if (error) throw error;
+        exigirLinhaGravada(data, "Você não tem permissão para alterar os gatilhos deste workflow.");
+      }
+    },
+    onSuccess: (_r, { gatilhos }) => {
+      queryClient.invalidateQueries({ queryKey: ["workflows", isDemoMode] });
+      toast({
+        title: "Gatilhos atualizados",
+        description: gatilhos.length === 0
+          ? "O workflow voltou a rodar só pela agenda ou pelo clique."
+          : `O workflow agora roda em ${gatilhos.length} evento(s).`,
+      });
+    },
+    onError: (err: Error) => toast({ title: "Erro ao salvar os gatilhos", description: err.message, variant: "destructive" }),
   });
 
   const runMutation = useMutation({
@@ -310,6 +345,7 @@ export const WorkflowsView = () => {
               onRun={(id) => runMutation.mutate(id)}
               onToggleStatus={(id, status) => toggleMutation.mutate({ id, status })}
               onUpdateSchedule={(id, minutos) => scheduleMutation.mutate({ id, minutos })}
+              onUpdateTriggers={(id, gatilhos) => triggersMutation.mutate({ id, gatilhos })}
               onDelete={(id) => deleteMutation.mutate(id)}
               onViewRun={(runId) => { setSelectedRunId(runId); setRunDetailsOpen(true); }}
               canEdit={canEdit}

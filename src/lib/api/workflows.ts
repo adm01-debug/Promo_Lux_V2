@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { getActiveOrgId } from "@/integrations/supabase/withOrg";
+import type { EventoDeWorkflow, GatilhoDeWorkflow } from "@/lib/workflows/eventos";
 
 const FUNCTIONS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/workflow-engine`;
 
@@ -120,6 +121,33 @@ export const workflowApi = {
     await callWorkflowApi("update-schedule", {
       method: "POST",
       body: JSON.stringify({ workflow_id: workflowId, schedule_minutes: scheduleMinutes }),
+    });
+  },
+
+  /**
+   * Gatilhos por evento do workflow (item E3). Array vazio remove todos e
+   * devolve o workflow ao disparo só por agenda/clique.
+   */
+  async updateTriggers(workflowId: string, triggers: GatilhoDeWorkflow[]): Promise<void> {
+    await callWorkflowApi("update-triggers", {
+      method: "POST",
+      body: JSON.stringify({ workflow_id: workflowId, triggers }),
+    });
+  },
+
+  /**
+   * Avisa o motor que um evento aconteceu. Os workflows da organização com
+   * gatilho correspondente passam a rodar. Deve ser "fire and forget": a ação
+   * que gerou o evento não pode falhar porque o disparo falhou.
+   */
+  async emitirEvento(
+    event: EventoDeWorkflow,
+    contexto: Record<string, string | number | boolean | null> = {},
+    organizationId?: string,
+  ): Promise<{ event: string; workflows: number; executados: { workflow_id: string; run_id?: string; erro?: string }[] }> {
+    return callWorkflowApi("emitir-evento", {
+      method: "POST",
+      body: JSON.stringify({ event, contexto, organization_id: organizationId ?? getActiveOrgId() ?? undefined }),
     });
   },
 
