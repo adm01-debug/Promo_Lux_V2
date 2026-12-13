@@ -112,13 +112,15 @@ export function useRolePermissions() {
       }>;
       if (!defaults.length) throw new Error("Padrão indisponível");
 
-      const { error } = await supabase
+      const { data: gravadas, error } = await supabase
         .from("role_permissions")
         .upsert(
           defaults.map((d) => ({ ...d, organization_id: activeOrgId! })) as never,
           { onConflict: "organization_id,role,resource" },
-        );
+        )
+        .select("resource");
       if (error) throw error;
+      exigirLinhaGravada(gravadas, "Você não tem permissão para alterar as permissões desta organização.");
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: key });

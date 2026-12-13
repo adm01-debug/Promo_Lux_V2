@@ -304,10 +304,14 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
       if (currentVersion !== undefined) q = q.eq("version", currentVersion);
       const { data: updated, error } = await q.select("id").maybeSingle();
       if (error) throw error;
-      if (currentVersion !== undefined && !updated) {
+      if (!updated) {
         toast({
-          title: "Empresa foi atualizada por outra pessoa",
-          description: "Recarregando os dados mais recentes…",
+          title: currentVersion !== undefined
+            ? "Empresa foi atualizada por outra pessoa"
+            : "Empresa não foi atualizada",
+          description: currentVersion !== undefined
+            ? "Recarregando os dados mais recentes…"
+            : "Sem permissão para alterar esta empresa, ou o registro não está mais disponível.",
           variant: "destructive",
         });
         queryClient.invalidateQueries({ queryKey: ["companies-list"] });
