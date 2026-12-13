@@ -1,4 +1,4 @@
-import { BarChart3, TrendingUp, Building2, Target, FileDown, Loader2, Filter, CalendarClock, Gauge, Trophy, MessageSquareHeart, GitBranch } from "lucide-react";
+import { BarChart3, TrendingUp, Building2, Target, FileDown, FileSpreadsheet, Loader2, Filter, CalendarClock, Gauge, Trophy, MessageSquareHeart, GitBranch } from "lucide-react";
 import { DataError } from "@/components/lux/DataError";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -24,6 +24,7 @@ const cardVariants = {
 export const AnalyticsView = () => {
   const { data, isLoading, error, refetch } = useAnalyticsData();
   const [exporting, setExporting] = useState(false);
+  const [exportingExcel, setExportingExcel] = useState(false);
 
   const handleExport = async () => {
     setExporting(true);
@@ -37,6 +38,19 @@ export const AnalyticsView = () => {
       toast({ title: "Erro ao exportar", variant: "destructive" });
     } finally {
       setExporting(false);
+    }
+  };
+
+  const handleExportExcel = async () => {
+    setExportingExcel(true);
+    try {
+      const { exportAnalyticsXLSX } = await import("@/lib/exportAnalyticsXLSX");
+      await exportAnalyticsXLSX();
+      toast({ title: "Planilha exportada", description: "O arquivo .xlsx foi baixado com todas as abas." });
+    } catch {
+      toast({ title: "Erro ao exportar planilha", variant: "destructive" });
+    } finally {
+      setExportingExcel(false);
     }
   };
 
@@ -78,10 +92,16 @@ export const AnalyticsView = () => {
           </h2>
           <p className="text-sm text-muted-foreground mt-1">Métricas de desempenho de raspagem, enriquecimento e conversão</p>
         </div>
-        <Button variant="outline" size="sm" className="gap-1.5" onClick={handleExport} disabled={exporting}>
-          {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />}
-          Exportar Relatório
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" className="gap-1.5" onClick={handleExportExcel} disabled={exportingExcel}>
+            {exportingExcel ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileSpreadsheet className="h-4 w-4" />}
+            Excel (multi-aba)
+          </Button>
+          <Button variant="outline" size="sm" className="gap-1.5" onClick={handleExport} disabled={exporting}>
+            {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />}
+            Exportar Relatório
+          </Button>
+        </div>
       </div>
 
       {/* Summary cards */}
