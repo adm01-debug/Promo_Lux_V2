@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "@/hooks/use-toast";
+import type { CurrencyTotal } from "@/lib/money";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 
 export type GoalPeriod = "month" | "quarter" | "year";
@@ -19,6 +20,8 @@ export interface GoalProgress {
   target: number;
   achieved: number;
   pct: number;
+  /** Quebra da receita ganha por moeda (metric `won_value`); vazio nas demais. */
+  achieved_by_currency?: CurrencyTotal[] | null;
 }
 
 export const METRIC_LABEL: Record<GoalMetric, string> = {

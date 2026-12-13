@@ -1,5 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { groupByCurrency, formatMoney, formatCurrencyTotals } from "@/lib/money";
+import {
+  groupByCurrency,
+  formatMoney,
+  formatCurrencyTotals,
+  mergeCurrencyTotals,
+  parseCurrencyTotals,
+} from "@/lib/money";
 
 /** O Intl usa espaço não separável depois do símbolo; normaliza para comparar. */
 const semNbsp = (s: string) => s.replace(/\u00a0/g, " ");
@@ -56,5 +62,40 @@ describe("money — totais por moeda (etapa 120)", () => {
 
   it("devolve lista vazia quando não há item", () => {
     expect(groupByCurrency([], (d: { value: number }) => d.value, () => "BRL")).toEqual([]);
+  });
+});
+
+describe("money — quebra por moeda vinda do banco (item 120)", () => {
+  it("lê o jsonb `achieved_by_currency`/`won_value_by_currency` e normaliza a moeda", () => {
+    expect(
+      parseCurrencyTotals([
+        { total: 1300, currency: "BRL" },
+        { total: "500", currency: " usd " },
+      ]),
+    ).toEqual([
+      { currency: "BRL", total: 1300 },
+      { currency: "USD", total: 500 },
+    ]);
+  });
+
+  it("cai em lista vazia quando o banco devolve nulo ou formato inesperado", () => {
+    expect(parseCurrencyTotals(null)).toEqual([]);
+    expect(parseCurrencyTotals("BRL")).toEqual([]);
+    expect(parseCurrencyTotals([{ currency: "BRL", total: "abc" }])).toEqual([]);
+  });
+
+  it("acumula meses somando cada moeda separadamente", () => {
+    expect(
+      mergeCurrencyTotals(
+        [{ currency: "BRL", total: 100 }],
+        [
+          { currency: "BRL", total: 50 },
+          { currency: "USD", total: 70 },
+        ],
+      ),
+    ).toEqual([
+      { currency: "BRL", total: 150 },
+      { currency: "USD", total: 70 },
+    ]);
   });
 });
