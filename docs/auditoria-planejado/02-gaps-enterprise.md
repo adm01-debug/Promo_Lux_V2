@@ -8,13 +8,13 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 69 |
-| PARCIAL | 45 |
-| AUSENTE | 29 |
+| IMPLEMENTADO | 73 |
+| PARCIAL | 42 |
+| AUSENTE | 28 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
 
-**Matriz §3 (50 linhas) revalidada:** 32 IMPLEMENTADO · 11 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
+**Matriz §3 (50 linhas) revalidada:** 37 IMPLEMENTADO · 6 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
 
 ### Inconsistências internas do próprio doc
 - Linhas 290–305: "45/50 completos", depois "Ausentes de verdade (4)" e logo abaixo "Ausentes de verdade (5)", com `scim` contado como ausente e também como ✅ (#5). A linha 305 diz que "#43 a11y é parcial", mas a linha 281 marca #43 ✅.
@@ -101,7 +101,7 @@
 | G5 | Zapier/Make/n8n "App publicado em marketplaces" (matriz #20 ✅) | GAPS:160, GAPS:259 | PARCIAL | Só `GET /events` (polling) em `public-api/index.ts:12` | App publicado no Zapier/Make e n8n node | **OpenAPI fechado 2026-12-07:** a unica spec existente (`docs/openapi.ts`) descrevia `/gmaps-proxy` e `/ai-agent`, nao a API publica. `public-api/openapi.ts` gera a spec a partir de `index-constants.ts` e a serve em `/public-api/openapi.json`; `publicApiSpec.test.ts` impede divergencia. **OpenAPI fechado 2026-12-07:** a unica spec existente (`docs/openapi.ts`) descrevia `/gmaps-proxy` e `/ai-agent`, nao a API publica. `public-api/openapi.ts` gera a spec do mesmo roteador e a serve em `/public-api/openapi.json`; `publicApiSpec.test.ts` impede divergencia.
 | G6 | CRM nativo "HubSpot, Salesforce, Pipedrive bidirecional" | GAPS:161 | PARCIAL | HubSpot **bidirecional** (PR #619): `acao` no body (`push`/`pull`/`both`, desconhecida cai em `push`), pull de empresas e deals alterados desde `last_synced_at` casando **so** por `hubspot_id` (registro sem id veio do LUX e nunca e sobrescrito por homonimo), contatos viram `stakeholders.hubspot_id` ligados a empresa via `contact_to_company` (`mapeamento.ts` + 13 testes novos). **Cron `crm-sync-diario` (06:40)** percorre `org_integrations` dos 3 providers com a service role do Vault, `action: both` so no HubSpot. A migration da coluna e a do cron estao na #619 e **nao rodaram em producao** (DDL). Salesforce e Pipedrive seguem one-way (cron so empurra). Bitrix: push one-way por `oracle-push-bitrix` (`useOracleV2.ts`). RD Station fica de fora: a conversao da Lead Lovers exige token de integracao por conta, que so existe depois do contrato | Salesforce/Pipedrive bidirecional; `dealstage` -> `status` (vocabularios divergentes) |
 | G7 | Comunicação: Slack, Teams, Discord (matriz #22 ✅ "webhook genérico") | GAPS:162, GAPS:261 | IMPLEMENTADO | O dispatcher manda o JSON cru `{event,data,timestamp}` (`20260422203255_*.sql:103-106`; `webhook-dispatcher/index.ts:206-212`). `rg -i "slack\|teams\|discord" webhook-dispatcher` → 0 | Reconferido 2026-12-13: `adaptarPayload` substituiu o corpo em `webhook-dispatcher/index.ts:186` e `payload-do-destino.test.ts` cobre Slack, Teams, Discord, Google Chat e o destino generico (JSON cru preservado). Sem pendencia | **Adaptador entregue 2026-12-07:** `payload-do-destino.ts` traduz o evento para Slack (`text`+`blocks`), Teams (`MessageCard`), Discord (`content`+`embeds`) e Google Chat, detectando o destino pelo host da URL — vale para webhooks ja cadastrados. Destino desconhecido recebe o JSON cru. A assinatura HMAC passou a cobrir o corpo enviado. 7/7.
-| G8 | Calendário (Google Calendar, Outlook, Calendly) | GAPS:163 | AUSENTE | `rg -il "google calendar\|calendar.google\|calendly"` → só falso positivo em technographics | Tudo |
+| G8 | Calendário (Google Calendar, Outlook, Calendly) | GAPS:163 | PARCIAL (2026-12-13) | O caminho sem OAuth por conta foi entregue: `src/lib/ical.ts` monta VCALENDAR/VEVENT (RFC 5545, com escape e folding) e `DealTasksPanel.tsx:20` usa `baixarIcs`, entao a tarefa vira arquivo .ics que abre em Google Calendar, Outlook, Apple Calendar e Thunderbird; 5 testes em `src/lib/ical.test.ts`. Nao ha `google calendar`, `calendar.google` nem `calendly` no codigo (rg → 0) | Sincronizacao bidirecional via OAuth (Google/Outlook) e agendamento publico tipo Calendly |
 | G9 | Mensageria (WhatsApp Business, Twilio SMS) | GAPS:164 | AUSENTE | `rg -il "twilio\|whatsapp" src/components supabase/functions` → 0 | Tudo |
 | G10 | Chrome Extension (LinkedIn → LUX) | GAPS:165 | AUSENTE | `rg -il "chrome.runtime\|manifest_version"` → 0 | Tudo (app separado) |
 | G11 | Mobile nativo "iOS/Android com push" (matriz #24 ✅ "PWA completo") | GAPS:166, GAPS:262 | PARCIAL | Só PWA: `public/manifest.json` + `public/sw.js` registrado (`src/main.tsx:31`). `rg "push\|notificationclick" public/sw.js` → 0 | App nativo e push notifications (nem o PWA trata push) |
@@ -137,7 +137,7 @@
 ### GAPS-ENTERPRISE.md (§2.10 Operações & DevEx)
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
-| J4 | Help center (artigos, vídeos, chat) | GAPS:219 | PARCIAL | Só um link externo, "Central de Ajuda" → `https://docs.lux-ai.com.br` (`command-palette/commandPaletteData.ts:61`). **Medido 2026-12-12:** `https://docs.lux-ai.com.br` **não resolve** (NXDOMAIN) — o item "Central de Ajuda" do command palette abre link morto em produção | Conteúdo de ajuda real e chat de suporte |
+| J4 | Help center (artigos, vídeos, chat) | GAPS:219 | IMPLEMENTADO (2026-12-13) | Central de ajuda nativa em rota publica `/ajuda` (`src/pages/HelpCenter.tsx`) com conteudo em `src/lib/helpContent.ts` (7 categorias, 20 artigos escritos a partir do comportamento real do produto, busca que ignora acento/caixa e tambem casa o rotulo da categoria). O item "Central de Ajuda" do menu (`layout/nav-items.ts`) e da command palette (`commandPaletteData.ts:63`) deixou de abrir `docs.lux-ai.com.br`, dominio que nao resolve (NXDOMAIN medido em 2026-12-12), e passa a cair em `/ajuda`; suporte por e-mail e OpenAPI vem de `src/lib/helpLinks.ts`; 8 testes em `src/lib/helpContent.test.ts`. PR #626 | Videos e chat ao vivo seguem fora: video exige hospedagem de midia e chat exige provedor de mensageria |
 | J6 | Observabilidade "Sentry, Datadog, New Relic front+back" | GAPS:221 | PARCIAL | Só logs estruturados. `rg '"@sentry' package.json` → 0 | APM/erro de front e back |
 | J7 | Backup PITR + DR runbook | GAPS:222 | PARCIAL | O runbook existe (`docs/runbooks/disaster-recovery.md:4`, RPO ≤15 min/RTO ≤30 min). Se o PITR está ativo é config de painel (NÃO VERIFICÁVEL) | Confirmar PITR no plano Supabase e testar o restore |
 | J8 | Sandbox/staging "Ambiente cliente para testes" | GAPS:223 | PARCIAL | Existe o Environment `staging` só para o deploy de edge (`.github/workflows/edge-functions-deploy.yml:49`) | Sandbox por cliente/org |
@@ -150,10 +150,10 @@
 | 6 | MFA/2FA | ✅ | IMPLEMENTADO | Enforcement global + por organização (H3, PR #618) |
 | 7 | SOC 2 | 🟡 | NÃO VERIFICÁVEL | Processo externo |
 | 8 | GDPR/LGPD docs | ✅ | IMPLEMENTADO | `docs/LGPD-DPA.md`, `docs/LGPD-ROPA.md`, `docs/LGPD-DPIA.md`, `docs/LGPD.md` e `src/pages/PrivacyPolicy.tsx` (H8, R4.5) |
-| 10 | Activities timeline | ✅ | PARCIAL | Só por deal (B3) |
+| 10 | Activities timeline | ✅ | IMPLEMENTADO (2026-12-13) | Timeline unificada: `useCompanyDetails.ts:3` monta `montarTimeline` (`src/lib/companyTimeline.ts:125-137`) e a aba `company-detail/tabs/TimelineTab.tsx:2` renderiza `CompanyTimelineEntry`; o deal mantem a timeline propria (B3) |
 | 11 | Tasks & reminders | ✅ | IMPLEMENTADO no código | Assignee, recorrência e snooze em `deal_tasks`; lembrete server-side por cron (B4) |
 | 16 | LinkedIn touches | ✅ | AUSENTE | `lusha-*`/`StakeholderFinderView` fazem **enriquecimento**; não há toque/outreach no LinkedIn (C8) |
-| 19 | Webhooks de saída | ✅ | PARCIAL | Sem cron versionado do dispatcher (G3) |
+| 19 | Webhooks de saída | ✅ | IMPLEMENTADO (2026-12-13) | Cron versionado em `20261126170000_cron_webhook_dispatcher.sql:51` (`webhook-dispatcher-1min`, ativo em producao); o trigger `enqueue_webhook_event` nao enfileira webhook na lixeira (`20261207170000_webhook_na_lixeira_nao_dispara.sql:38`) e o dispatcher recusa entrega quando `deleted_at` esta preenchido (`supabase/functions/webhook-dispatcher/index.ts:174-175`) | — |
 | 20 | Zapier/Make app | ✅ | PARCIAL | Só polling `/events` (G5) |
 | 21 | HubSpot/Salesforce | 🟡 | PARCIAL | HubSpot bidirecional com cron diario (#619); Salesforce one-way |
 | 22 | Slack | ✅ | IMPLEMENTADO | Adaptador de payload por provedor (Slack Block Kit/Teams/Discord) — G7 |
@@ -161,14 +161,14 @@
 | 28 | Lead scoring ML | ✅ | IMPLEMENTADO | Modelo logistico treinado nos deals fechados (`lead_score_models`, `treinar_lead_score_modelo`, `lead_score_com_modelo`) — I2, PR #621 |
 | 29 | Conversation intel | ✅ | IMPLEMENTADO | Transcrição de áudio, sentiment e talk ratio (`conversation-intel` + `conversation-intel-core.ts`, #620) |
 | 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário + lote por destinatário (I4 implementado); falta reescrita individual no drawer |
-| 31 | Workflow visual editor | ✅ | PARCIAL | 6 de 9 tipos não executam (E1) |
+| 31 | Workflow visual editor | ✅ | IMPLEMENTADO (2026-12-13) | Os 9 tipos de passo do motor executam: `scrape`/`enrich` (`workflow-steps.ts:242`), `condition` (261), `filter` (279), `wait` (295, com pausa real desde a PR #622), `notify` (308), `webhook` (323), `tag` (346), `email` (363); o editor lista os mesmos tipos (`TIPOS_DE_PASSO_DE_ACAO`/`TIPOS_DE_FASE`) | — |
 | 32 | Workflow scheduling | ✅ | IMPLEMENTADO (2026-12-13) | E2 entregue: cron `workflow-engine-scheduled-30min` **ativo em producao** (`cron.job`, `13,43 * * * *`, `POST /functions/v1/workflow-engine?action=run-scheduled&limit=5`), lido via Management API em 2026-12-13; engine com `run-scheduled` em `supabase/functions/workflow-engine/index.ts`. Complemento E3 (gatilhos por evento, PR #612) dispara o mesmo engine fora do horario | Fechado |
-| 33 | Custom dashboards | ✅ | PARCIAL | Só reordenar (F1) |
+| 33 | Custom dashboards | ✅ | IMPLEMENTADO (PR #507) | Ver F1: reordenar por drag e mostrar/ocultar widgets, layout por usuario em `dashboard_layouts.widgets` (`src/lib/dashboard-layout.ts`, 5 testes) | Falta redimensionar e criar widget proprio |
 | 41 | RLS por tenant | ✅ | NÃO VERIFICÁVEL | Sem snapshot do banco (1.1) |
 | 43 | a11y WCAG AA | ✅ | PARCIAL | O próprio doc diz "44 de 50 critérios" (GAPS:305); existe `e2e/accessibility.spec.ts` |
 | 46 | IP allowlist | ✅ | IMPLEMENTADO | Enforcement aplicado em `has_org_role`/`is_org_member` (198 policies) e provado em produção (H4) | **Enforce aplicado e provado 2026-12-07:** `20261204190000` poe o gate em `has_org_role`/`is_org_member`, que **198 policies** de `public` usam; em producao as duas funcoes estao COM gate. Medido em transacao revertida: `1.1.1.1` fora da lista -> `false`, `203.0.113.7` dentro -> `true`, `NULL` (sem header) -> `false`. Nenhuma org tem a allowlist ligada hoje, entao o gate libera todo mundo -- ligar a feature e decisao de configuracao por org, nao falta de enforcement.
 | 48 | Email templates por org | ✅ | IMPLEMENTADO | Variáveis renderizadas no envio (`_shared/template-campanha.ts`, #432) e a biblioteca agora alimenta o passo de e-mail do workflow (#499) |
-| 49 | Next best action | ✅ | PARCIAL | Só no painel admin de Configurações (I3) |
+| 49 | Next best action | ✅ | IMPLEMENTADO (2026-12-13) | `AcoesDoDiaPanel` usa `useNextBestActions` e aparece no topo do funil de negocios (`DealsView.tsx:23,160`); `NextBestActionPanel` continua em Configuracoes (`SettingsView.tsx:27,329`) e ha teste que fixa o painel (`AcoesDoDiaPanel.test.tsx`) | — |
 | 4, 17, 23 | SSO/SAML, dialer, Chrome Ext. | ❌ | AUSENTE | Confirmado: 0 código |
 
 ### GAPS-ENTERPRISE.md (§4 Roadmap — itens não concluídos)
@@ -177,13 +177,13 @@
 | R1.2 | `has_role` SECURITY DEFINER + "atualização de **todas** as RLS para incluir organization_id" | GAPS:315 | NÃO VERIFICÁVEL | `has_role`/`has_org_role` existem (`20260713105447_*.sql:31-32`); "todas" exige o banco | Snapshot do banco |
 | R1.3 | Convite por email + onboarding de membros | GAPS:316 | PARCIAL | Envio por e-mail implementado na PR #623 (ver A2). Onboarding por organizacao nao existe | Passos de onboarding pos-aceite |
 | R1.5 | Soft delete + recycle bin "em todas as tabelas" | GAPS:318 | PARCIAL | `purge_soft_deleted` cobre 11 tabelas desde a PR #624 (companies, deals, campaigns, workflows, email_suppressions, email_accounts, api_keys, webhooks, stakeholders, email_templates, scheduled_reports); `RecycleBinView` esta no menu (`nav-items.ts`). Producao tem 13 tabelas com `deleted_at`: ficam fora de proposito `organization_members` (historico de vinculo) e `incidents` (auditoria) | Demais tabelas de dominio (deal_tasks, templates de workflow) nao tem coluna `deleted_at`, entao exclusao e dura |
-| R1.6 | Audit log "via trigger genérico em todas as tabelas" | GAPS:319 | PARCIAL | Cerca de 13 tabelas com trigger (8 medidas em produção + 5 de `20261125160000_auditoria_tabelas_criticas.sql:1-8`) | Cobertura total ou uma lista explícita do que fica fora |
+| R1.6 | Audit log "via trigger genérico em todas as tabelas" | GAPS:319 | PARCIAL | **Medido em produção 2026-12-13:** 19 tabelas de `public` com trigger de auditoria (`pg_trigger`, nao-interno): account_deletion_requests, api_keys, campaigns, companies, deal_lost_reasons, deals, email_accounts, ip_allowlist, lusha_contacts, org_credit_budgets, organization_members, organizations, role_permissions, scheduled_reports, scrape_jobs, stakeholders, user_roles, workflow_runs, workflows — as 8 anteriores + as 5 de `20261125160000_auditoria_tabelas_criticas.sql:1-8` + 6 novas | As outras 116 tabelas de `public` ficam sem trigger; falta decidir se a cobertura vira total ou se existe lista explicita do que fica fora |
 | R2.5 | Editor visual de sequência "com delay/branch" | GAPS:334 | **IMPLEMENTADO** (PR #622) | `CampaignFormFields.tsx` oferece `email` e `wait` na sequência da campanha e o `campaign-dispatch` respeita o delay; no workflow, `WorkflowEditor.tsx` tem os 9 tipos, espera real (run pausado e retomado pelo cron) e ramo por passo (`config.ramo`). Branch de campanha por abertura/clique continua não existindo — o branch é do motor de workflow | Branch por evento de campanha (abriu/não abriu) exigiria tabela de jornada; não é o mesmo item |
 | R2.6 | Templates "com variáveis `{{first_name}}`, `{{company}}`" | GAPS:335 | IMPLEMENTADO | `_shared/template-campanha.ts` cobre `{{nome}}`, `{{contato}}`, `{{email}}`, `{{empresa}}`, `{{segmento}}`, `{{cidade}}`, `{{cargo}}` e `{{remetente}}` (#432) | Nada pendente neste item |
-| R3.2 | Tabela `activities` + timeline unificada | GAPS:347 | PARCIAL | Ver B3 | Timeline por empresa/contato |
+| R3.2 | Tabela `activities` + timeline unificada | GAPS:347 | IMPLEMENTADO (2026-12-13) | `activities` alimenta as duas timelines: `src/lib/companyTimeline.ts:125-137` agrega negocio, atividade e sinal (score/NPS) e `src/hooks/useCompanyDetails.ts:115-135` inclui a campanha; render em `company-detail/tabs/TimelineTab.tsx` | — |
 | R3.3 | Tabela `tasks` com assignee e recurrence | GAPS:348 | IMPLEMENTADO no código | Ver B4: `deal_tasks.assigned_to` + `deal_tasks.recurrence` | Aplicar a migration em produção |
-| R3.4 | API REST "com OpenAPI spec + rate limiting server-side por API key" | GAPS:349 | PARCIAL | Rate limit OK (`public-api:172`); OpenAPI ausente (G1) | Spec da `public-api` | **OpenAPI fechado 2026-12-07:** a spec 3.1 e servida por `GET /public-api/openapi.json`, gerada do mesmo roteador (ver G5). **OpenAPI fechado 2026-12-07:** servida em `GET /public-api/openapi.json`.
-| R3.5 | Tabela `webhooks` + worker | GAPS:350 | PARCIAL | Ver G3 | Cron do worker |
+| R3.4 | API REST "com OpenAPI spec + rate limiting server-side por API key" | GAPS:349 | IMPLEMENTADO (2026-12-13) | Rate limit server-side em `public-api/index.ts:172` (`check_api_key_rate_limit`) e a spec 3.1 e gerada do mesmo roteador (`public-api/openapi.ts`, importado em `index.ts:31`) e servida em `index.ts:233` como `GET openapi.json` (alias `public-api.json`) | — |
+| R3.5 | Tabela `webhooks` + worker | GAPS:350 | IMPLEMENTADO (2026-12-13) | Ver G3: cron versionado (`20261126170000_cron_webhook_dispatcher.sql:51`, `webhook-dispatcher-1min` ativo em producao), entrega com retry, DLQ e replay; webhook na lixeira nao dispara | — |
 | R3.6 | Conectores HubSpot, Salesforce (bi), Slack, Google Calendar | GAPS:351 | PARCIAL | HubSpot bidirecional com cron diario (#619); Salesforce e Pipedrive one-way; Slack e Calendar ausentes | Salesforce bidirecional, Slack nativo, Calendar |
 | R3.7 | Chrome Extension | GAPS:352 | AUSENTE | Ver G10 | Tudo |
 | R4.1 | SSO/SAML via `configure_saml_sso` | GAPS:362 | AUSENTE | Ver H1 | Tudo |
@@ -199,13 +199,13 @@
 ### GAPS-ENTERPRISE.md (§5 Quick Wins — não concluídos)
 | # | Quick Win | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
-| Q1 | Soft delete "em todas as tabelas" | GAPS:382 | PARCIAL | 8 tabelas (ver R1.5) | Demais tabelas |
+| Q1 | Soft delete "em todas as tabelas" | GAPS:382 | PARCIAL | `purge_soft_deleted` cobre 11 tabelas desde a PR #624 (ver R1.5); producao tem 13 tabelas com `deleted_at` | Demais tabelas |
 | Q6 | Webhooks de saída (tabela + trigger emitter) | GAPS:387 | IMPLEMENTADO | Tabela + emitter por trigger existem e o cron do dispatcher foi versionado (`20261126170000_cron_webhook_dispatcher.sql`); job `webhook-dispatcher-1min` `active=true` em `cron.job`. | — |
 
 ### GAPS-ENTERPRISE.md (§6 Ameaças / posicionamento)
 | # | Item | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
-| P1 | "Foco em LGPD" | GAPS:411 | PARCIAL | DSAR e PII existem; consentimento e opt-out em e-mail não (C10, H16) | Base legal/consentimento + descadastro |
+| P1 | "Foco em LGPD" | GAPS:411 | PARCIAL | DSAR, PII e opt-out de e-mail existem: `_shared/descadastro.ts` (link assinado HMAC, 180 dias), edge `email-unsubscribe`, tabela `email_suppressions` em producao, `EmailSuppressionsView`; base legal por solicitacao em `data_subject_requests.legal_basis` (ROPA) | Registro de consentimento granular por titular (= H16) |
 | P3 | "Integrações locais (RD Station, Pipedrive BR)" | GAPS:411 | PARCIAL | Pipedrive entregue (`pipedrive-sync`); RD Station ausente por depender de token por conta (G6) | RD Station |
 
 ### GAPS-ENTERPRISE.md (Resumo Final)
