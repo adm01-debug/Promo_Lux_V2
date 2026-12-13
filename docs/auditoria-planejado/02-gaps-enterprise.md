@@ -8,13 +8,13 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 70 |
-| PARCIAL | 44 |
+| IMPLEMENTADO | 72 |
+| PARCIAL | 42 |
 | AUSENTE | 29 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
 
-**Matriz §3 (50 linhas) revalidada:** 35 IMPLEMENTADO · 8 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
+**Matriz §3 (50 linhas) revalidada:** 36 IMPLEMENTADO · 7 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
 
 ### Inconsistências internas do próprio doc
 - Linhas 290–305: "45/50 completos", depois "Ausentes de verdade (4)" e logo abaixo "Ausentes de verdade (5)", com `scim` contado como ausente e também como ✅ (#5). A linha 305 diz que "#43 a11y é parcial", mas a linha 281 marca #43 ✅.
@@ -150,7 +150,7 @@
 | 6 | MFA/2FA | ✅ | IMPLEMENTADO | Enforcement global + por organização (H3, PR #618) |
 | 7 | SOC 2 | 🟡 | NÃO VERIFICÁVEL | Processo externo |
 | 8 | GDPR/LGPD docs | ✅ | IMPLEMENTADO | `docs/LGPD-DPA.md`, `docs/LGPD-ROPA.md`, `docs/LGPD-DPIA.md`, `docs/LGPD.md` e `src/pages/PrivacyPolicy.tsx` (H8, R4.5) |
-| 10 | Activities timeline | ✅ | PARCIAL | Só por deal (B3) |
+| 10 | Activities timeline | ✅ | IMPLEMENTADO (2026-12-13) | Timeline unificada: `useCompanyDetails.ts:3` monta `montarTimeline` (`src/lib/companyTimeline.ts:125-137`) e a aba `company-detail/tabs/TimelineTab.tsx:2` renderiza `CompanyTimelineEntry`; o deal mantem a timeline propria (B3) |
 | 11 | Tasks & reminders | ✅ | IMPLEMENTADO no código | Assignee, recorrência e snooze em `deal_tasks`; lembrete server-side por cron (B4) |
 | 16 | LinkedIn touches | ✅ | AUSENTE | `lusha-*`/`StakeholderFinderView` fazem **enriquecimento**; não há toque/outreach no LinkedIn (C8) |
 | 19 | Webhooks de saída | ✅ | IMPLEMENTADO (2026-12-13) | Cron versionado em `20261126170000_cron_webhook_dispatcher.sql:51` (`webhook-dispatcher-1min`, ativo em producao); o trigger `enqueue_webhook_event` nao enfileira webhook na lixeira (`20261207170000_webhook_na_lixeira_nao_dispara.sql:38`) e o dispatcher recusa entrega quando `deleted_at` esta preenchido (`supabase/functions/webhook-dispatcher/index.ts:174-175`) | — |
@@ -177,12 +177,12 @@
 | R1.2 | `has_role` SECURITY DEFINER + "atualização de **todas** as RLS para incluir organization_id" | GAPS:315 | NÃO VERIFICÁVEL | `has_role`/`has_org_role` existem (`20260713105447_*.sql:31-32`); "todas" exige o banco | Snapshot do banco |
 | R1.3 | Convite por email + onboarding de membros | GAPS:316 | PARCIAL | Envio por e-mail implementado na PR #623 (ver A2). Onboarding por organizacao nao existe | Passos de onboarding pos-aceite |
 | R1.5 | Soft delete + recycle bin "em todas as tabelas" | GAPS:318 | PARCIAL | `purge_soft_deleted` cobre 11 tabelas desde a PR #624 (companies, deals, campaigns, workflows, email_suppressions, email_accounts, api_keys, webhooks, stakeholders, email_templates, scheduled_reports); `RecycleBinView` esta no menu (`nav-items.ts`). Producao tem 13 tabelas com `deleted_at`: ficam fora de proposito `organization_members` (historico de vinculo) e `incidents` (auditoria) | Demais tabelas de dominio (deal_tasks, templates de workflow) nao tem coluna `deleted_at`, entao exclusao e dura |
-| R1.6 | Audit log "via trigger genérico em todas as tabelas" | GAPS:319 | PARCIAL | Cerca de 13 tabelas com trigger (8 medidas em produção + 5 de `20261125160000_auditoria_tabelas_criticas.sql:1-8`) | Cobertura total ou uma lista explícita do que fica fora |
+| R1.6 | Audit log "via trigger genérico em todas as tabelas" | GAPS:319 | PARCIAL | **Medido em produção 2026-12-13:** 19 tabelas de `public` com trigger de auditoria (`pg_trigger`, nao-interno): account_deletion_requests, api_keys, campaigns, companies, deal_lost_reasons, deals, email_accounts, ip_allowlist, lusha_contacts, org_credit_budgets, organization_members, organizations, role_permissions, scheduled_reports, scrape_jobs, stakeholders, user_roles, workflow_runs, workflows — as 8 anteriores + as 5 de `20261125160000_auditoria_tabelas_criticas.sql:1-8` + 6 novas | As outras 116 tabelas de `public` ficam sem trigger; falta decidir se a cobertura vira total ou se existe lista explicita do que fica fora |
 | R2.5 | Editor visual de sequência "com delay/branch" | GAPS:334 | **IMPLEMENTADO** (PR #622) | `CampaignFormFields.tsx` oferece `email` e `wait` na sequência da campanha e o `campaign-dispatch` respeita o delay; no workflow, `WorkflowEditor.tsx` tem os 9 tipos, espera real (run pausado e retomado pelo cron) e ramo por passo (`config.ramo`). Branch de campanha por abertura/clique continua não existindo — o branch é do motor de workflow | Branch por evento de campanha (abriu/não abriu) exigiria tabela de jornada; não é o mesmo item |
 | R2.6 | Templates "com variáveis `{{first_name}}`, `{{company}}`" | GAPS:335 | IMPLEMENTADO | `_shared/template-campanha.ts` cobre `{{nome}}`, `{{contato}}`, `{{email}}`, `{{empresa}}`, `{{segmento}}`, `{{cidade}}`, `{{cargo}}` e `{{remetente}}` (#432) | Nada pendente neste item |
-| R3.2 | Tabela `activities` + timeline unificada | GAPS:347 | PARCIAL | Ver B3 | Timeline por empresa/contato |
+| R3.2 | Tabela `activities` + timeline unificada | GAPS:347 | IMPLEMENTADO (2026-12-13) | `activities` alimenta as duas timelines: `src/lib/companyTimeline.ts:125-137` agrega negocio, atividade e sinal (score/NPS) e `src/hooks/useCompanyDetails.ts:115-135` inclui a campanha; render em `company-detail/tabs/TimelineTab.tsx` | — |
 | R3.3 | Tabela `tasks` com assignee e recurrence | GAPS:348 | IMPLEMENTADO no código | Ver B4: `deal_tasks.assigned_to` + `deal_tasks.recurrence` | Aplicar a migration em produção |
-| R3.4 | API REST "com OpenAPI spec + rate limiting server-side por API key" | GAPS:349 | PARCIAL | Rate limit OK (`public-api:172`); OpenAPI ausente (G1) | Spec da `public-api` | **OpenAPI fechado 2026-12-07:** a spec 3.1 e servida por `GET /public-api/openapi.json`, gerada do mesmo roteador (ver G5). **OpenAPI fechado 2026-12-07:** servida em `GET /public-api/openapi.json`.
+| R3.4 | API REST "com OpenAPI spec + rate limiting server-side por API key" | GAPS:349 | IMPLEMENTADO (2026-12-13) | Rate limit server-side em `public-api/index.ts:172` (`check_api_key_rate_limit`) e a spec 3.1 e gerada do mesmo roteador (`public-api/openapi.ts`, importado em `index.ts:31`) e servida em `index.ts:233` como `GET openapi.json` (alias `public-api.json`) | — |
 | R3.5 | Tabela `webhooks` + worker | GAPS:350 | IMPLEMENTADO (2026-12-13) | Ver G3: cron versionado (`20261126170000_cron_webhook_dispatcher.sql:51`, `webhook-dispatcher-1min` ativo em producao), entrega com retry, DLQ e replay; webhook na lixeira nao dispara | — |
 | R3.6 | Conectores HubSpot, Salesforce (bi), Slack, Google Calendar | GAPS:351 | PARCIAL | HubSpot bidirecional com cron diario (#619); Salesforce e Pipedrive one-way; Slack e Calendar ausentes | Salesforce bidirecional, Slack nativo, Calendar |
 | R3.7 | Chrome Extension | GAPS:352 | AUSENTE | Ver G10 | Tudo |
@@ -199,7 +199,7 @@
 ### GAPS-ENTERPRISE.md (§5 Quick Wins — não concluídos)
 | # | Quick Win | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
-| Q1 | Soft delete "em todas as tabelas" | GAPS:382 | PARCIAL | 8 tabelas (ver R1.5) | Demais tabelas |
+| Q1 | Soft delete "em todas as tabelas" | GAPS:382 | PARCIAL | `purge_soft_deleted` cobre 11 tabelas desde a PR #624 (ver R1.5); producao tem 13 tabelas com `deleted_at` | Demais tabelas |
 | Q6 | Webhooks de saída (tabela + trigger emitter) | GAPS:387 | IMPLEMENTADO | Tabela + emitter por trigger existem e o cron do dispatcher foi versionado (`20261126170000_cron_webhook_dispatcher.sql`); job `webhook-dispatcher-1min` `active=true` em `cron.job`. | — |
 
 ### GAPS-ENTERPRISE.md (§6 Ameaças / posicionamento)
