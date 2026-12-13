@@ -61,7 +61,7 @@ export const VIEW_LABELS: Record<View, string> = {
 };
 
 export const helpItems = [
-  { id: "help-center", label: "Central de Ajuda", icon: HelpCircle, action: () => window.open(HELP_DESTINATIONS.site) },
+  { id: "help-center", label: "Central de Ajuda", icon: HelpCircle, action: () => { window.location.href = "/ajuda"; } },
   { id: "shortcuts", label: "Ver Atalhos de Teclado", icon: Keyboard, action: () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "?" })) },
   { id: "support", label: "Falar com Suporte", icon: LifeBuoy, action: () => window.open(HELP_DESTINATIONS.supportEmail) },
   { id: "api-docs", label: "Documentação da API", icon: FileText, action: () => window.open(HELP_DESTINATIONS.apiDocs) },
