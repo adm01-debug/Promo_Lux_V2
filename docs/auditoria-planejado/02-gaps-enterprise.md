@@ -8,8 +8,8 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 73 |
-| PARCIAL | 42 |
+| IMPLEMENTADO | 74 |
+| PARCIAL | 41 |
 | AUSENTE | 28 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
