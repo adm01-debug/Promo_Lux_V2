@@ -29,10 +29,12 @@ interface BreadcrumbItem {
 interface HeaderProps {
   breadcrumbs: BreadcrumbItem[];
   canGoBack: boolean;
+  canGoForward?: boolean;
   currentLabel: string;
   userEmail?: string;
   userAvatarUrl?: string;
   onGoBack: () => void;
+  onGoForward?: () => void;
   onNavigate: (view: View) => void;
   onOpenMobileSidebar: () => void;
   onSignOut: () => void;
@@ -42,10 +44,12 @@ interface HeaderProps {
 export const Header = memo(({
   breadcrumbs,
   canGoBack,
+  canGoForward,
   currentLabel,
   userEmail,
   userAvatarUrl,
   onGoBack,
+  onGoForward,
   onNavigate,
   onOpenMobileSidebar,
   onSignOut,
@@ -100,6 +104,8 @@ export const Header = memo(({
             breadcrumbs={breadcrumbs}
             canGoBack={canGoBack}
             onGoBack={onGoBack}
+            onGoForward={onGoForward}
+            canGoForward={canGoForward}
             onNavigate={onNavigate}
             currentLabel={currentLabel}
           />
