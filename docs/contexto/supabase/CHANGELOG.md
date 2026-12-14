@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 05:42 UTC
+
+- **functions** adicionado (1): `public.garante_org_existente_no_log()`
+- **functions** removido (1): `public.audit_logs_org_existente()`
+- **grants de funcoes** adicionado (1): `public.garante_org_existente_no_log():service_role`
+- **grants de funcoes** removido (1): `public.audit_logs_org_existente():service_role`
+- **triggers** adicionado (1): `public.audit_logs.garante_org_existente_no_log`
+- **triggers** removido (1): `public.audit_logs.audit_logs_org_existente`
+
 ## 2026-12-14 05:24 UTC
 
 - **functions** alterado (2): `public.audit_logs_append_only()`, `public.audit_logs_org_existente()`

@@ -588,7 +588,6 @@ _nenhum_
 | public.audit_log_facets(_org_id uuid) | authenticated | EXECUTE |
 | public.audit_log_facets(_org_id uuid) | service_role | EXECUTE |
 | public.audit_logs_append_only() | service_role | EXECUTE |
-| public.audit_logs_org_existente() | service_role | EXECUTE |
 | public.auditar_contato_lusha() | service_role | EXECUTE |
 | public.authenticate_api_key(_key_hash text, _limit integer) | service_role | EXECUTE |
 | public.auto_tune_queue_slas(p_hours integer, p_min_drift_pct numeric) | service_role | EXECUTE |
@@ -724,6 +723,7 @@ _nenhum_
 | public.fn_web_scrape_regression_check(_threshold numeric) | service_role | EXECUTE |
 | public.fulfill_dsar_request(_org_id uuid, _request_id uuid, _notes text) | authenticated | EXECUTE |
 | public.fulfill_dsar_request(_org_id uuid, _request_id uuid, _notes text) | service_role | EXECUTE |
+| public.garante_org_existente_no_log() | service_role | EXECUTE |
 | public.generate_scim_token(p_org_id uuid) | authenticated | EXECUTE |
 | public.generate_scim_token(p_org_id uuid) | service_role | EXECUTE |
 | public.get_dashboard_stats(p_org_id uuid) | authenticated | EXECUTE |

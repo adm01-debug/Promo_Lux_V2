@@ -33398,43 +33398,6 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [
-            "public.audit_logs.audit_logs_org_existente"
-          ],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_temp"
-        ],
-        "definition": null,
-        "definition_sha": "090f7fe54c134263",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": true,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "audit_logs_org_existente",
-        "owner": "postgres",
-        "returns": "trigger",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
               "file": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql",
               "hits": 1
             }
@@ -37115,6 +37078,38 @@
         "name": "fulfill_dsar_request",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.audit_logs.garante_org_existente_no_log"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "8fda60ff691b2166",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "garante_org_existente_no_log",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -44958,13 +44953,6 @@
         },
         {
           "arguments": "",
-          "function_name": "audit_logs_org_existente",
-          "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "",
           "function_name": "auditar_contato_lusha",
           "grantee": "service_role",
           "privileges": "EXECUTE",
@@ -45904,6 +45892,13 @@
         {
           "arguments": "_org_id uuid, _request_id uuid, _notes text",
           "function_name": "fulfill_dsar_request",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "garante_org_existente_no_log",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -70127,11 +70122,11 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER audit_logs_org_existente BEFORE INSERT ON audit_logs FOR EACH ROW EXECUTE FUNCTION audit_logs_org_existente()",
+        "definition": "CREATE TRIGGER garante_org_existente_no_log BEFORE INSERT ON audit_logs FOR EACH ROW EXECUTE FUNCTION garante_org_existente_no_log()",
         "events": "INSERT",
-        "function": "public.audit_logs_org_existente",
+        "function": "public.garante_org_existente_no_log",
         "level": "ROW",
-        "name": "audit_logs_org_existente",
+        "name": "garante_org_existente_no_log",
         "schema": "public",
         "status": "enabled",
         "table": "audit_logs",

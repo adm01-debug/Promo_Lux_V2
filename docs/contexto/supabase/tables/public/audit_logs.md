@@ -98,7 +98,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | audit_logs_append_only | BEFORE | DELETE OR UPDATE | ROW | enabled | public.audit_logs_append_only |
-| audit_logs_org_existente | BEFORE | INSERT | ROW | enabled | public.audit_logs_org_existente |
+| garante_org_existente_no_log | BEFORE | INSERT | ROW | enabled | public.garante_org_existente_no_log |
 
 
 ## Grants

@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.audit_logs_org_existente()
+CREATE OR REPLACE FUNCTION public.garante_org_existente_no_log()
  RETURNS trigger
  LANGUAGE plpgsql
  SECURITY DEFINER
