@@ -1273,6 +1273,7 @@ export type Database = {
           status: Database["public"]["Enums"]["campaign_status"]
           updated_at: string
           user_id: string
+          visibility: string
         }
         Insert: {
           ab_min_confidence?: number
@@ -1305,6 +1306,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["campaign_status"]
           updated_at?: string
           user_id?: string
+          visibility?: string
         }
         Update: {
           ab_min_confidence?: number
@@ -1337,6 +1339,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["campaign_status"]
           updated_at?: string
           user_id?: string
+          visibility?: string
         }
         Relationships: []
       }
@@ -1656,6 +1659,7 @@ export type Database = {
           funding_total_usd: number | null
           headcount: number | null
           headcount_growth_pct: number | null
+          visibility: string
           last_funding_at: string | null
           parent_company: string | null
           employees: string | null
@@ -1716,6 +1720,7 @@ export type Database = {
           funding_total_usd?: number | null
           headcount?: number | null
           headcount_growth_pct?: number | null
+          visibility?: string
           last_funding_at?: string | null
           parent_company?: string | null
           employees?: string | null
@@ -1776,6 +1781,7 @@ export type Database = {
           funding_total_usd?: number | null
           headcount?: number | null
           headcount_growth_pct?: number | null
+          visibility?: string
           last_funding_at?: string | null
           parent_company?: string | null
           employees?: string | null
@@ -6531,6 +6537,81 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+
+      team_members: {
+        Row: {
+          added_at: string
+          added_by: string
+          organization_id: string
+          team_id: string
+          user_id: string
+        }
+        Insert: {
+          added_at?: string
+          added_by?: string
+          organization_id?: string
+          team_id: string
+          user_id: string
+        }
+        Update: {
+          added_at?: string
+          added_by?: string
+          organization_id?: string
+          team_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_members_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_members_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teams: {
+        Row: {
+          created_at: string
+          created_by: string
+          deleted_at: string | null
+          id: string
+          name: string
+          organization_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string
+          deleted_at?: string | null
+          id?: string
+          name: string
+          organization_id?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          deleted_at?: string | null
+          id?: string
+          name?: string
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teams_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]

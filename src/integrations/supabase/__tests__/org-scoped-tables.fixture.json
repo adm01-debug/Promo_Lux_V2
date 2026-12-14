@@ -86,6 +86,8 @@
     "scrape_queue",
     "scrape_results",
     "stakeholders",
+    "team_members",
+    "teams",
     "warmup_profiles",
     "web_scrape_dead_letter",
     "web_scrape_queue",

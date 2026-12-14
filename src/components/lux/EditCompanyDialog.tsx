@@ -14,6 +14,8 @@ import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { OrgMismatchError } from "@/integrations/supabase/withOrg";
 import { handleOrgError } from "@/lib/orgErrorHandler";
 import type { TablesUpdate } from "@/integrations/supabase/types";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { DESCRICAO_VISIBILIDADE, VISIBILIDADES, normalizarVisibilidade, ROTULO_VISIBILIDADE } from "@/lib/visibility";
 
 type GeoStatus = "idle" | "checking" | "found" | "not_found";
 
@@ -34,6 +36,7 @@ interface EditCompanyDialogProps {
     description?: string;
     version?: number;
     organization_id?: string | null;
+    visibility?: string | null;
   } | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -52,6 +55,7 @@ type CamposEmpresa = {
   employees: string;
   revenue: string;
   description: string;
+  visibility: string;
 };
 
 const CAMPOS_VAZIOS: CamposEmpresa = {
@@ -67,6 +71,7 @@ const CAMPOS_VAZIOS: CamposEmpresa = {
   employees: "",
   revenue: "",
   description: "",
+  visibility: "org",
 };
 
 export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDialogProps) => {
@@ -93,10 +98,11 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
           employees: company.employees === "—" ? "" : company.employees,
           revenue: company.revenue === "—" ? "" : company.revenue,
           description: company.description ?? "",
+          visibility: normalizarVisibilidade(company.visibility),
         }
       : CAMPOS_VAZIOS,
   );
-  const { name, cnpj, sector, location, email, phone, website, linkedinUrl, instagramUrl, employees, revenue, description } =
+  const { name, cnpj, sector, location, email, phone, website, linkedinUrl, instagramUrl, employees, revenue, description, visibility } =
     campos ?? CAMPOS_VAZIOS;
   const atualizar = (campo: keyof CamposEmpresa) => (valor: string) =>
     setCampos((atual) => ({ ...(atual ?? CAMPOS_VAZIOS), [campo]: valor }));
@@ -112,6 +118,7 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
   const setEmployees = atualizar("employees");
   const setRevenue = atualizar("revenue");
   const setDescription = atualizar("description");
+  const setVisibility = atualizar("visibility");
 
   const [geoStatus, setGeoStatus] = useResetOnChange<GeoStatus>(chaveFormulario, "idle");
   const [geoCoords, setGeoCoords] = useResetOnChange<{ lat: number; lng: number } | null>(chaveFormulario, null);
@@ -286,6 +293,7 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
         // (comportamento já em produção); texto inválido é rejeitado pelo banco.
         revenue: (revenue || null) as TablesUpdate<"companies">["revenue"],
         description: description || null,
+        visibility: (visibility || "org") as TablesUpdate<"companies">["visibility"],
       };
 
       if (geoCoords) {
@@ -428,6 +436,22 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
             <Label>Faturamento</Label>
             <Input disabled={locked} value={revenue} onChange={(e) => { setRevenue(e.target.value); markDirty(); clearError("revenue"); }} className={`mt-1 ${fieldErrors.revenue ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.revenue} />
+          </div>
+          <div className="col-span-2">
+            <Label>Visibilidade</Label>
+            <Select disabled={locked} value={visibility} onValueChange={(v) => { setVisibility(v); markDirty(); }}>
+              <SelectTrigger className="mt-1 h-9 text-sm">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {VISIBILIDADES.map((v) => (
+                  <SelectItem key={v} value={v}>{ROTULO_VISIBILIDADE[v]}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-[11px] text-muted-foreground mt-1">
+              {DESCRICAO_VISIBILIDADE[normalizarVisibilidade(visibility)]}
+            </p>
           </div>
           <div className="col-span-2">
             <Label>Descrição</Label>
