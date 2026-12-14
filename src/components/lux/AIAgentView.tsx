@@ -10,6 +10,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/hooks/use-toast";
 import { lerRespostaEmStream } from "./ai-stream";
+import { useActiveOrganization } from "@/contexts/active-org-context";
 
 interface AgentMessage {
   id: string;
@@ -89,6 +90,9 @@ function MessageBubble({ msg }: { msg: AgentMessage }) {
 export const AIAgentView = () => {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  // O contexto do agente é da organização ativa: sem enviar o id, a function
+  // cairia na org padrão e o agente veria dados de outra conta.
+  const { activeOrgId } = useActiveOrganization();
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
@@ -157,7 +161,7 @@ export const AIAgentView = () => {
           apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
           Authorization: `Bearer ${session.access_token}`,
         },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({ message: text, organization_id: activeOrgId ?? undefined }),
       });
 
       if (!res.ok) {
