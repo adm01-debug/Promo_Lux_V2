@@ -3403,10 +3403,12 @@
    "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/request-ip.ts",
    "supabase/functions/public-api/index-constants.ts",
-   "supabase/functions/public-api/openapi.ts"
+   "supabase/functions/public-api/openapi.ts",
+   "supabase/functions/public-api/reports.ts"
   ],
   "supabase/functions/public-api/openapi.ts": [
-   "supabase/functions/public-api/index-constants.ts"
+   "supabase/functions/public-api/index-constants.ts",
+   "supabase/functions/public-api/reports.ts"
   ],
   "supabase/functions/purge-soft-deleted/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",

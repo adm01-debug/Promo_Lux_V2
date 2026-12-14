@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1014)",
+   "TypeScript (1016)",
    "SQL (446)",
    "Markdown (119)",
    "JSON (40)",
@@ -678,7 +678,7 @@
   {
    "arquivo": "docs/edge-functions.md",
    "titulo": "Edge Functions — Documentação",
-   "linhas": 248
+   "linhas": 278
   },
   {
    "arquivo": "docs/erd.md",

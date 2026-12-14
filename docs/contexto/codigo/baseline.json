@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7a2aaf1956f130828c4ec1bf0e2ea5f045373f8b",
+  "commit": "e921256e28fb4b0d1b37f363b12b227d65b77b5f",
   "branch": "main",
-  "data_commit": "2026-12-14T02:57:14-03:00",
+  "data_commit": "2026-12-14T03:37:36-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e921256",
+    "data": "2026-12-14",
+    "assunto": "feat(api): endpoint de relatorios agregados na API publica (F8) (#644)"
+   },
    {
     "sha": "7a2aaf1",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "b18c472",
     "data": "2026-12-13",
     "assunto": "fix: dashboard conta lead qualificado com a mesma nota da lista (#563)"
-   },
-   {
-    "sha": "a9873aa",
-    "data": "2026-12-13",
-    "assunto": "fix(funil): consolidar etapas duplicadas e semear por organizacao (#552)"
    }
   ],
-  "arquivos_mudados_7d": 434,
+  "arquivos_mudados_7d": 439,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -173,6 +173,10 @@
    },
    {
     "pasta": "package.json",
+    "mudancas": 18
+   },
+   {
+    "pasta": "supabase/functions/public-api",
     "mudancas": 18
    },
    {
@@ -188,10 +192,6 @@
     "mudancas": 13
    },
    {
-    "pasta": "supabase/functions/public-api",
-    "mudancas": 13
-   },
-   {
     "pasta": ".github/workflows/ci.yml",
     "mudancas": 12
    }
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "package.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1718,
-  "arquivos_codigo": 1048,
-  "linhas_codigo": 174516,
+  "arquivos_total": 1720,
+  "arquivos_codigo": 1050,
+  "linhas_codigo": 175026,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 139,
   "migrations": 433,
   "cron_jobs": 57,
-  "testes": 326,
+  "testes": 327,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 119
@@ -599,8 +599,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 250,
-   "linhas": 45510
+   "arquivos": 252,
+   "linhas": 46020
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -673,12 +673,12 @@
    "linhas": 872
   },
   {
-   "arquivo": "src/pages/Monitoring.tsx",
-   "linhas": 771
+   "arquivo": "supabase/functions/public-api/index.ts",
+   "linhas": 798
   },
   {
-   "arquivo": "supabase/functions/public-api/index.ts",
-   "linhas": 768
+   "arquivo": "src/pages/Monitoring.tsx",
+   "linhas": 771
   },
   {
    "arquivo": "supabase/functions/oracle-search-decisors/index.ts",

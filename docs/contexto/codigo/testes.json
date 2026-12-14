@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 326,
+ "total": 327,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 302
+  "unit": 303
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 28
+   "arquivos": 29
   },
   {
    "padrao": "e2e/",
@@ -2946,12 +2946,22 @@
   {
    "arquivo": "supabase/functions/public-api/publicApiSpec.test.ts",
    "tipo": "unit",
-   "linhas": 83,
+   "linhas": 97,
    "testa": [
     "supabase/functions/public-api/index-constants.ts",
-    "supabase/functions/public-api/openapi.ts"
+    "supabase/functions/public-api/openapi.ts",
+    "supabase/functions/public-api/reports.ts"
    ],
-   "casos": 6
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/public-api/reports.test.ts",
+   "tipo": "unit",
+   "linhas": 168,
+   "testa": [
+    "supabase/functions/public-api/reports.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts",
@@ -3327,6 +3337,7 @@
   "supabase/functions/prune-job-exports/regras.ts": 1,
   "supabase/functions/public-api/index-constants.ts": 1,
   "supabase/functions/public-api/openapi.ts": 1,
+  "supabase/functions/public-api/reports.ts": 2,
   "supabase/functions/rls-tests/_fixtures.ts": 1,
   "supabase/functions/salesforce-sync/salesforce.ts": 1,
   "supabase/functions/send-scheduled-reports/agenda.ts": 1,

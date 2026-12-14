@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7a2aaf1956f130828c4ec1bf0e2ea5f045373f8b",
+  "sha": "e921256e28fb4b0d1b37f363b12b227d65b77b5f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 05:58 UTC",
-  "files_total": 1741,
-  "code_files": 1498,
-  "code_lines": 213363
+  "generated_at": "2026-12-14 06:53 UTC",
+  "files_total": 1743,
+  "code_files": 1500,
+  "code_lines": 213873
  },
  "version": "1.3.2",
- "facts_hash": "915d361bf8684dff",
+ "facts_hash": "897ef5684c89196d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 634,
+   ".ts": 636,
    ".sql": 446,
    ".tsx": 380,
    ".mjs": 28,
@@ -44208,8 +44208,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 250,
-   "lines": 45510,
+   "files": 252,
+   "lines": 46020,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -48523,6 +48523,10 @@
     "count": 5
    },
    {
+    "file": "supabase/functions/public-api/reports.ts",
+    "count": 1
+   },
+   {
     "file": "supabase/functions/rls-tests/index.ts",
     "count": 5
    },
@@ -49801,6 +49805,11 @@
     "file": "supabase/functions/public-api/index-constants.ts",
     "name": "ALLOWED_TABLES",
     "values": "\"companies\", \"deals\", \"stakeholders\""
+   },
+   {
+    "file": "supabase/functions/public-api/reports.ts",
+    "name": "RELATORIOS",
+    "values": "\"summary\", \"funnel\", \"sectors\", \"sources\", \"campaigns\", \"scrapes\", \"workflows\","
    },
    {
     "file": "supabase/functions/send-scheduled-reports/agenda.ts",
@@ -53310,6 +53319,14 @@
    {
     "file": "supabase/functions/public-api/openapi.ts",
     "text": "Stakeholders e somente leitura na API publica: o roteador so aceita"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.ts",
+    "text": "* leitura paginada: o PostgREST devolve no maximo 1000 linhas por request,"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.ts",
+    "text": "* nenhuma escrita: relatorio e somente leitura, o rate limit da chave ja"
    },
    {
     "file": "supabase/functions/qa-ingest-run/index.ts",
@@ -60942,6 +60959,16 @@
     "value": "600"
    },
    {
+    "file": "supabase/functions/public-api/reports.ts",
+    "name": "PASSO",
+    "value": "1000"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.ts",
+    "name": "LIMITE_LINHAS",
+    "value": "200"
+   },
+   {
     "file": "supabase/functions/purge-soft-deleted/index.ts",
     "name": "ESCOPO",
     "value": "\"purge-soft-deleted\""
@@ -66533,6 +66560,12 @@
    {
     "file": "supabase/functions/public-api/openapi.ts",
     "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
     "value": "object",
     "kind": "escreve"
    },
@@ -66553,6 +66586,12 @@
     "field": "type",
     "value": "integer",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/qa-ingest-run/index.ts",
@@ -67755,6 +67794,18 @@
     "name": "validationError",
     "params": "erros: string[]",
     "body": "return new Response( JSON.stringify({ error: \"Payload invalido\", details: erros }), { status: 400, headers: { ...corsHeaders, \"Content-Type\": \"application/json\" } }, );"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.ts",
+    "name": "taxa",
+    "params": "parte: number, todo: number",
+    "body": "if (todo <= 0) return 0; return Math.round((parte / todo) * 1000) / 10;"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.ts",
+    "name": "gerarRelatorio",
+    "params": "client: SupabaseClient, nome: Relatorio, orgColuna: \"organization_id\" | \"user_id\", orgValor: string,",
+    "body": "const empresas = nome === \"sectors\" || nome === \"sources\" || nome === \"summary\" ? await lerTudo(client, \"companies\", COLUNAS.companies, orgColuna, orgValor) : { linhas: [] as Linha[], erro: null }; const campanhas = nome === \"funnel\" || nome === \"campaigns\" || nome === \"summary\" ? await lerTudo(client, \"campaigns\", COLUNAS.campaigns, orgColuna, orgValor) : { linhas: [] as Linha[], erro: null }; const raspagens = nome === \"scrapes\" || nome === \"summary\" ? await lerTudo(client, \"scrape_jobs\", COLU …"
    },
    {
     "file": "supabase/functions/qa-ingest-run/index.ts",
@@ -79348,6 +79399,10 @@
    },
    {
     "file": "supabase/functions/public-api/publicApiSpec.test.ts",
+    "name": "relatorios agregados estao na spec com os nomes reais"
+   },
+   {
+    "file": "supabase/functions/public-api/publicApiSpec.test.ts",
     "name": "toda operacao declara resposta de credencial recusada e de quota"
    },
    {
@@ -79357,6 +79412,34 @@
    {
     "file": "supabase/functions/public-api/publicApiSpec.test.ts",
     "name": "a spec inteira e serializavel (o endpoint devolve JSON puro)"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.test.ts",
+    "name": "relatorios declara os nomes esperados"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.test.ts",
+    "name": "summary soma empresas, raspagens, workflows e campanhas"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.test.ts",
+    "name": "funnel calcula taxas por etapa sobre os envios"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.test.ts",
+    "name": "sectors agrupa por setor e ordena por volume"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.test.ts",
+    "name": "paginacao soma alem das primeiras 1000 linhas"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.test.ts",
+    "name": "workflows agrupa por status com leads e taxa"
+   },
+   {
+    "file": "supabase/functions/public-api/reports.test.ts",
+    "name": "erro de leitura nao vira relatorio zerado"
    },
    {
     "file": "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts",
@@ -92208,6 +92291,7 @@
       "compara:supabase/functions/campaign-dispatch/index.ts",
       "compara:supabase/functions/gmaps-proxy/index.ts",
       "compara:supabase/functions/oracle-search-decisors/index.ts",
+      "compara:supabase/functions/public-api/reports.ts",
       "compara:supabase/functions/workflow-engine/execucao.ts",
       "escreve:src/components/lux/analytics/useAnalyticsData.ts",
       "escreve:src/hooks/useCnpjEnrich.ts",
@@ -107942,6 +108026,13 @@
     "msg": "5 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/public-api/index.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "supabase/functions/public-api/reports.ts"
     ]
    },
    {
@@ -136946,7 +137037,7 @@
   },
   "supabase/functions/public-api/index.ts": {
    "path": "supabase/functions/public-api/index.ts",
-   "lines": 768,
+   "lines": 798,
    "tables": [
     {
      "table": "api_keys",
@@ -137035,7 +137126,7 @@
   },
   "supabase/functions/public-api/openapi.ts": {
    "path": "supabase/functions/public-api/openapi.ts",
-   "lines": 245,
+   "lines": 269,
    "exports": [
     "const PUBLIC_API_SPEC"
    ],
@@ -137127,6 +137218,11 @@
     },
     {
      "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
      "value": "object",
      "kind": "escreve"
     },
@@ -137153,16 +137249,87 @@
   },
   "supabase/functions/public-api/publicApiSpec.test.ts": {
    "path": "supabase/functions/public-api/publicApiSpec.test.ts",
-   "lines": 83,
+   "lines": 97,
    "is_test": true,
    "doc": "A especificacao OpenAPI tem de descrever exatamente o que o roteador de `public-api` aceita. Sem esta guarda, uma rota nova passa a existir no codigo e continua invisivel para quem integra pelo `openapi.json`.",
    "tests": [
     "spec lista um caminho de busca e um por id para cada recurso de escrita",
     "stakeholders e somente leitura na spec",
     "rotas de identidade e polling existem",
+    "relatorios agregados estao na spec com os nomes reais",
     "toda operacao declara resposta de credencial recusada e de quota",
     "gravacao exige o cabecalho de idempotencia",
     "a spec inteira e serializavel (o endpoint devolve JSON puro)"
+   ]
+  },
+  "supabase/functions/public-api/reports.test.ts": {
+   "path": "supabase/functions/public-api/reports.test.ts",
+   "lines": 168,
+   "is_test": true,
+   "rule_comments": [
+    "e somar apenas a primeira pagina do PostgREST (1000 linhas) daria total",
+    "paginacao ser exercitada e nao apenas descrita."
+   ],
+   "doc": "Relatorios agregados: os numeros precisam sair iguais aos do export do app, e somar apenas a primeira pagina do PostgREST (1000 linhas) daria total errado em base grande. Aqui o client e um stub com `range` de verdade, para a paginacao ser exercitada e nao apenas descrita.",
+   "tests": [
+    "relatorios declara os nomes esperados",
+    "summary soma empresas, raspagens, workflows e campanhas",
+    "funnel calcula taxas por etapa sobre os envios",
+    "sectors agrupa por setor e ordena por volume",
+    "paginacao soma alem das primeiras 1000 linhas",
+    "workflows agrupa por status com leads e taxa",
+    "erro de leitura nao vira relatorio zerado"
+   ]
+  },
+  "supabase/functions/public-api/reports.ts": {
+   "path": "supabase/functions/public-api/reports.ts",
+   "lines": 274,
+   "exports": [
+    "const RELATORIOS",
+    "type Relatorio",
+    "interface ResultadoRelatorio",
+    "function gerarRelatorio"
+   ],
+   "dyn_from": 1,
+   "enums": [
+    {
+     "name": "RELATORIOS",
+     "values": "\"summary\", \"funnel\", \"sectors\", \"sources\", \"campaigns\", \"scrapes\", \"workflows\","
+    }
+   ],
+   "params": [
+    {
+     "name": "PASSO",
+     "value": "1000"
+    },
+    {
+     "name": "LIMITE_LINHAS",
+     "value": "200"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* leitura paginada: o PostgREST devolve no maximo 1000 linhas por request,",
+    "* nenhuma escrita: relatorio e somente leitura, o rate limit da chave ja"
+   ],
+   "doc": "Relatorios agregados da API publica (gap F8: \"endpoint de relatorios\"). A UI ja exporta estes numeros em PDF/CSV/Excel (`src/lib/exportAnalytics*`), mas quem integra por API nao tinha como pedir o mesmo recorte sem baixar a base inteira e somar do lado dele. Aqui os relatorios saem prontos, sempre e …",
+   "calc_fns": [
+    {
+     "name": "taxa",
+     "params": "parte: number, todo: number",
+     "body": "if (todo <= 0) return 0; return Math.round((parte / todo) * 1000) / 10;"
+    },
+    {
+     "name": "gerarRelatorio",
+     "params": "client: SupabaseClient, nome: Relatorio, orgColuna: \"organization_id\" | \"user_id\", orgValor: string,",
+     "body": "const empresas = nome === \"sectors\" || nome === \"sources\" || nome === \"summary\" ? await lerTudo(client, \"companies\", COLUNAS.companies, orgColuna, orgValor) : { linhas: [] as Linha[], erro: null }; const campanhas = nome === \"funnel\" || nome === \"campaigns\" || nome === \"summary\" ? await lerTudo(client, \"campaigns\", COLUNAS.campaigns, orgColuna, orgValor) : { linhas: [] as Linha[], erro: null }; const raspagens = nome === \"scrapes\" || nome === \"summary\" ? await lerTudo(client, \"scrape_jobs\", COLU …"
+    }
    ]
   },
   "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts": {
@@ -142648,10 +142815,25 @@
   }
  },
  "git": {
-  "sha": "7a2aaf1956f130828c4ec1bf0e2ea5f045373f8b",
+  "sha": "e921256e28fb4b0d1b37f363b12b227d65b77b5f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e921256",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(api): endpoint de relatorios agregados na API publica (F8) (#644)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "docs/edge-functions.md",
+     "supabase/functions/public-api/index.ts",
+     "supabase/functions/public-api/openapi.ts",
+     "supabase/functions/public-api/publicApiSpec.test.ts",
+     "supabase/functions/public-api/reports.test.ts",
+     "supabase/functions/public-api/reports.ts"
+    ]
+   },
    {
     "sha": "7a2aaf1",
     "date": "2026-12-14",
@@ -143049,21 +143231,12 @@
     "files": [
      "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql"
     ]
-   },
-   {
-    "sha": "c8dd499",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(db): versiona as 9 policies de SELECT de admin que so existiam no banco (#534)",
-    "files": [
-     "supabase/migrations/20261212040000_policies_admin_select_versionadas.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    6
+    7
    ],
    [
     "src/components/lux/workflows/WorkflowCard.tsx",
@@ -143118,27 +143291,27 @@
     2
    ],
    [
-    "src/components/lux/__tests__/WorkflowCard.test.tsx",
+    "docs/edge-functions.md",
     1
    ],
    [
-    "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
+    "supabase/functions/public-api/index.ts",
     1
    ],
    [
-    "src/hooks/useLoginForm.ts",
+    "supabase/functions/public-api/openapi.ts",
     1
    ],
    [
-    ".github/workflows/edge-functions-deploy.yml",
+    "supabase/functions/public-api/publicApiSpec.test.ts",
     1
    ],
    [
-    ".github/workflows/edge-tests-daily.yml",
+    "supabase/functions/public-api/reports.test.ts",
     1
    ],
    [
-    "docs/qa/01-INVENTARIO.md",
+    "supabase/functions/public-api/reports.ts",
     1
    ]
   ]
