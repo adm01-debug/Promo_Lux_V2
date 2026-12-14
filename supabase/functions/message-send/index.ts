@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { logEstruturado, type LogLevel } from "../_shared/log-estruturado.ts";
 
 /**
  * G9 - envio multicanal (WhatsApp Cloud API + Twilio SMS).
@@ -79,16 +80,8 @@ interface ResultadoEnvio {
   error?: string;
 }
 
-const logEvento = (level: "info" | "warn" | "error", msg: string, detail?: unknown) =>
-  console.log(
-    JSON.stringify({
-      function: "message-send",
-      level,
-      msg,
-      detail: detail ?? null,
-      ts: new Date().toISOString(),
-    }),
-  );
+const logEvento = (level: LogLevel, msg: string, detail?: Record<string, unknown>, req?: Request | null) =>
+  logEstruturado("message-send", level, msg, detail ?? {}, req);
 
 /** Telefone em E.164: apenas digitos, com `+` opcional na frente. */
 function normalizarTelefone(bruto: string): string | null {
@@ -273,7 +266,7 @@ serve(async (req) => {
       if (resultado.ok) enviados++;
       else falhas++;
     }
-    logEvento("info", "cron concluido", { processados: fila?.length ?? 0, enviados, falhas });
+    logEvento("info", "cron concluido", { processados: fila?.length ?? 0, enviados, falhas }, req);
     return json({ ok: true, processados: fila?.length ?? 0, enviados, falhas });
   }
 
@@ -356,7 +349,7 @@ serve(async (req) => {
         .maybeSingle();
       return json({ ok: true, deduplicado: true, log: existente }, 200);
     }
-    logEvento("error", "falha ao registrar envio", { code: erroInsert.code, message: erroInsert.message });
+    logEvento("error", "falha ao registrar envio", { code: erroInsert.code, message: erroInsert.message }, req);
     return json({ error: erroInsert.message }, 500);
   }
 
@@ -366,7 +359,7 @@ serve(async (req) => {
   await fecharLog(logId, resultado);
 
   if (!resultado.ok) {
-    logEvento("warn", "falha no envio", { canal: canal.channel, erro: resultado.error });
+    logEvento("warn", "falha no envio", { canal: canal.channel, erro: resultado.error }, req);
     return json({ error: "send_failed", detail: resultado.error, log_id: logId }, 502);
   }
 
