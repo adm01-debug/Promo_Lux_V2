@@ -165,6 +165,7 @@ comment on function public.pode_ver_registro(text, uuid, uuid)
   is 'Regra de leitura por visibilidade do registro (A4): dono sempre vê; org exige membro; team exige time em comum.';
 
 revoke execute on function public.pode_ver_registro(text, uuid, uuid) from anon;
+revoke execute on function public.pode_ver_registro(text, uuid, uuid) from public;
 grant execute on function public.pode_ver_registro(text, uuid, uuid) to authenticated;
 grant execute on function public.pode_ver_registro(text, uuid, uuid) to service_role;
 
