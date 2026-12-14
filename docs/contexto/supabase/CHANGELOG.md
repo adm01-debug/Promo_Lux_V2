@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 07:52 UTC
+
+- **functions** alterado (1): `public.audit_logs_append_only()`
+
 ## 2026-12-14 07:39 UTC
 
 - **colunas** adicionado (8): `public.companies.cnae_code`, `public.companies.cnae_text`, `public.companies.funding_stage`, `public.companies.funding_total_usd`, `public.companies.headcount`, `public.companies.headcount_growth_pct`, `public.companies.last_funding_at`, `public.companies.parent_company`

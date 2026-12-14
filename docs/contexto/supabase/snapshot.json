@@ -34062,7 +34062,7 @@
           "code": [
             {
               "file": "supabase/migrations/20261213140000_audit_logs_append_only.sql",
-              "hits": 1
+              "hits": 2
             }
           ],
           "code_total_files": 1,
