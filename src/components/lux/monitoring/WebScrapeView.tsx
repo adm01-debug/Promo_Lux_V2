@@ -18,6 +18,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
 import { Globe, RotateCw, PlayCircle, Copy, CheckCircle2, XCircle, Clock, AlertTriangle, Loader2 } from "lucide-react";
 import { PainelComEstado } from "./PainelComEstado";
+import { WebScrapeExtractPanel } from "./WebScrapeExtractPanel";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
@@ -298,6 +299,13 @@ export function WebScrapeView() {
                         className="h-48 font-mono text-[11px]"
                       />
                     </div>
+                  )}
+
+                  {statusData.task.status === "succeeded" && statusData.result?.markdown && (
+                    <WebScrapeExtractPanel
+                      taskId={statusData.task.id}
+                      extraidoSalvo={statusData.result.extracted_json}
+                    />
                   )}
 
                   {statusData.result?.links && statusData.result.links.length > 0 && (
