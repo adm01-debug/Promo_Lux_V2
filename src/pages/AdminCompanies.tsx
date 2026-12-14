@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
+import { DemoNotice } from "@/components/lux/DemoNotice";
 import { useDemo } from "@/contexts/demo-context";
 
 interface AdminCompany {
@@ -38,8 +39,8 @@ function rotuloDaOrg(id: string | null, rotulos: Map<string, string>): string {
 }
 
 export default function AdminCompaniesView() {
-  const [search, setSearch] = useState("");
   const { isDemoMode } = useDemo();
+  const [search, setSearch] = useState("");
 
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery<AdminResponse>({
     queryKey: ["admin-companies", search, isDemoMode],
@@ -90,6 +91,10 @@ export default function AdminCompaniesView() {
     acc[k] = (acc[k] ?? 0) + 1;
     return acc;
   }, {});
+
+  if (isDemoMode) {
+    return <DemoNotice area="Empresas (administração)" onBack={() => window.location.assign("/")} />;
+  }
 
   return (
     <div className="p-6 space-y-4 max-w-7xl mx-auto">
@@ -176,12 +181,7 @@ export default function AdminCompaniesView() {
               </table>
             </div>
           )}
-          {isDemoMode && (
-            <p className="text-sm text-muted-foreground py-8 text-center">
-              Esta visão usa os dados da sua conta. Crie uma conta para listar as empresas das suas organizações.
-            </p>
-          )}
-          {!isDemoMode && data && data.companies.length === 0 && (
+          {data && data.companies.length === 0 && (
             <p className="text-sm text-muted-foreground py-8 text-center">Nenhuma company encontrada.</p>
           )}
         </CardContent>
