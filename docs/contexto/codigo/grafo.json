@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 748,
- "arestas": 2632,
+ "arestas": 2634,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 144
+   "importado_por": 145
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 80
+   "importado_por": 81
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
@@ -137,6 +137,10 @@
    "importado_por": 16
   },
   {
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/lib/resilience/simulator.ts",
    "importado_por": 16
   },
@@ -146,10 +150,6 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 15
   },
   {

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c938204c9` · branch `main` · 2026-12-14 13:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7db1d212d3` · branch `main` · 2026-12-14 15:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1566,7 +1566,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   - Regras cruzadas (refine): “Informe email, ou permutar=true com contact_id”
 - **BodySchema** (`supabase/functions/email-writer-bulk/index.ts`, z.object):
   ```ts
-  { campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }
+  { campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), // Reescrita individual: o drawer de destinatarios pede UM destinatario por // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao. recipient_ids: z.array(z.string().uuid()).min(1).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }
   ```
 - **BodySchema** (`supabase/functions/gmaps-places-search/index.ts`, z.object):
   ```ts
@@ -2877,6 +2877,9 @@ _nenhum item encontrado_
 | Falha ao escrever os e-mails | `src/components/lux/campaigns/BulkEmailWriter.tsx` |
 | Campanha não selecionada | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | Erro ao montar a lista | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
+| Erro ao remover | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
+| Erro ao salvar o texto | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
+| Não foi possível reescrever | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | CSV precisa de uma coluna de nome (ex:  | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | CSV vazio ou sem linhas de dados. | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | Erro na importação | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
@@ -3032,10 +3035,7 @@ _nenhum item encontrado_
 | Bitrix não configurado (secret BITRIX_WEBHOOK_BASE ausente). | `src/hooks/useOracleV2.ts` |
 | Busca de decisores falhou: ${msg} | `src/hooks/useOracleV2.ts` |
 | Conferência no Bitrix falhou: ${msg} | `src/hooks/useOracleV2.ts` |
-| Cookie LeadContact expirou. Renove no vault. | `src/hooks/useOracleV2.ts` |
-| Empresa não encontrada na Lusha. | `src/hooks/useOracleV2.ts` |
-| Enriquecimento falhou: ${err.message} | `src/hooks/useOracleV2.ts` |
-| … +170 linhas — lista completa em `context.json` | |
+| … +173 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3072,7 +3072,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2837 testes em 314 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2839 testes em 314 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3259,6 +3259,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/DemoRouteBanner.test.tsx` | 6 | DemoRouteBanner · aparece nas rotas de página própria sem dados de exemplo · ignora barra final na comparação da rota · não aparece fora da demonstração nem em rotas cobertas por dados de exemplo … |
 | `src/components/lux/__tests__/EmptyState.test.tsx` | 6 | EmptyState · renders title and description · renders action button when actionLabel and onAction provided · renders multiple action buttons … |
 | `src/components/lux/__tests__/LuxImage.test.tsx` | 6 | LuxImage · mostra fallback quando não há src · mostra o ícone de fallback (não o texto N/A) quando o consumidor passa fallbackIcon · troca para o fallback quando a imagem falha (antes ficava um buraco vazio) … |
+| `src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx` | 6 | CampaignRecipientsDrawer · mostra estado vazio quando a campanha nao tem destinatarios · mostra o badge de verificacao em cada destinatario com e-mail · nao oferece verificacao quando o destinatario nao tem e-mail … |
 | `src/components/lux/layout/__tests__/Header.test.tsx` | 6 | Header · renders user initial when no avatar · renders avatar component when url provided · calls onOpenMobileSidebar on menu click … |
 | `src/components/lux/monitoring/__tests__/MonitoringView.test.tsx` | 6 | MonitoringView com fontes reais · sem nenhuma fonte: selo fica em  · fila morta em nível crítico derruba o selo · saturação de conexões do banco derruba o selo mesmo com demais fontes saudáveis … |
 | `src/components/lux/monitoring/__tests__/slaHistoryChartData.test.ts` | 6 | buildSlaChartData · retorna vazio para entrada vazia · ordena cronologicamente mesmo com entrada fora de ordem · aplica carry-forward: fila não alterada mantém o último valor … |
@@ -3324,7 +3325,6 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/WorkflowsView.test.tsx` | 4 | WorkflowsView · renders heading · renders create button · shows workflow cards when data loads |
 | `src/components/lux/__tests__/companyListFilters.favoritos.test.ts` | 4 | filtro de favoritos (item 52) · sem a opcao marcada nao filtra por favorito · marcada, exige starred = true · estado antigo sem a chave continua valido (nao filtra) |
 | `src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx` | 4 | CampaignMessagesDrawer · mostra estado vazio quando a campanha nunca disparou · lista destinatario, etapa com o rotulo da sequencia e o erro da falha · filtro de falhas esconde o que foi enviado |
-| `src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx` | 4 | CampaignRecipientsDrawer · mostra estado vazio quando a campanha nao tem destinatarios · mostra o badge de verificacao em cada destinatario com e-mail · nao oferece verificacao quando o destinatario nao tem e-mail |
 | `src/components/lux/map/__tests__/popupEscape.test.ts` | 4 | popup do mapa · escapa nome setor e local · descarta href javascript: · mantem link https valido |
 | `src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx` | 4 | ActiveOrgProvider - aviso de organizacao carregando (etapa 258) · sinaliza enquanto a lista de vinculos ainda esta carregando · nao sinaliza quando a organizacao ja esta ativa · nao sinaliza carregamento para quem nao esta logado |
 | `src/contexts/__tests__/ActiveOrgContext.test.tsx` | 4 | ActiveOrgProvider · invalida o cache uma única vez por troca de organização · continua aplicando a troca vinda de outra aba · ignora eventos de outras chaves |

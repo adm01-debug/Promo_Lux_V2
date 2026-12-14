@@ -795,13 +795,14 @@
   {
    "arquivo": "src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 140,
    "testa": [
     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
     "src/components/ui/tooltip.tsx",
+    "src/integrations/supabase/client.ts",
     "src/integrations/supabase/types.ts"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts",
@@ -3252,7 +3253,7 @@
   "src/hooks/useWebhooks.ts": 2,
   "src/hooks/useWeeklyPerformance.ts": 2,
   "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json": 2,
-  "src/integrations/supabase/client.ts": 1,
+  "src/integrations/supabase/client.ts": 2,
   "src/integrations/supabase/types.ts": 2,
   "src/integrations/supabase/withOrg.ts": 22,
   "src/lib/api/enrichmentCost.ts": 2,

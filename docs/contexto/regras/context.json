@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4c938204c900da898a832e3384b6567a40f15e9d",
+  "sha": "7db1d212d334c8284d52e2916f0bcda243551ef3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 13:33 UTC",
+  "generated_at": "2026-12-14 15:30 UTC",
   "files_total": 1781,
   "code_files": 1534,
-  "code_lines": 221284
+  "code_lines": 221577
  },
  "version": "1.3.2",
- "facts_hash": "ab446cb0b76af2bf",
+ "facts_hash": "1bbf8c007ed154e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -44646,7 +44646,7 @@
   {
    "module": "src/components",
    "files": 408,
-   "lines": 67501,
+   "lines": 67762,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -45479,7 +45479,7 @@
   {
    "module": "supabase/functions",
    "files": 260,
-   "lines": 48114,
+   "lines": 48146,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -45978,6 +45978,7 @@
      "supabase/functions/email-writer-bulk/index.ts"
     ],
     "update": [
+     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
      "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/email-unsubscribe/index.ts",
      "supabase/functions/email-writer-bulk/index.ts"
@@ -49756,7 +49757,8 @@
     "src/components/lux/lusha/EmailVerifyBadge.tsx"
    ],
    "email-writer-bulk": [
-    "src/components/lux/campaigns/BulkEmailWriter.tsx"
+    "src/components/lux/campaigns/BulkEmailWriter.tsx",
+    "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx"
    ],
    "fixture-edge": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -50336,7 +50338,7 @@
     "file": "supabase/functions/email-writer-bulk/index.ts",
     "name": "BodySchema",
     "kind": "object",
-    "body": "{ campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }",
+    "body": "{ campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), // Reescrita individual: o drawer de destinatarios pede UM destinatario por // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao. recipient_ids: z.array(z.string().uuid()).min(1).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -51883,6 +51885,18 @@
    {
     "file": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
     "msg": "Erro ao montar a lista"
+   },
+   {
+    "file": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
+    "msg": "Erro ao remover"
+   },
+   {
+    "file": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
+    "msg": "Erro ao salvar o texto"
+   },
+   {
+    "file": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
+    "msg": "Não foi possível reescrever"
    },
    {
     "file": "src/components/lux/companies/ImportCompaniesDialog.tsx",
@@ -54694,7 +54708,7 @@
    },
    {
     "file": "supabase/functions/email-writer-bulk/index.ts",
-    "text": "// POST { campaign_id?, company_ids?, template_id?, tone?, instructions?, limit?, dry_run? }"
+    "text": "// POST { campaign_id?, company_ids?, recipient_ids?, template_id?, tone?, instructions?, limit?, dry_run? }"
    },
    {
     "file": "supabase/functions/email-writer-bulk/index.ts",
@@ -72762,6 +72776,14 @@
    {
     "file": "src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx",
     "name": "nao oferece verificacao quando o destinatario nao tem e-mail"
+   },
+   {
+    "file": "src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx",
+    "name": "mostra o e-mail individual gravado para o destinatario"
+   },
+   {
+    "file": "src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx",
+    "name": "reescreve o e-mail de UM destinatario pela IA"
    },
    {
     "file": "src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts",
@@ -117527,7 +117549,7 @@
   },
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": {
    "path": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
-   "lines": 162,
+   "lines": 374,
    "exports": [
     "function CampaignRecipientsDrawer"
    ],
@@ -117535,6 +117557,14 @@
     {
      "table": "campaign_recipients",
      "op": "select"
+    },
+    {
+     "table": "campaign_recipients",
+     "op": "update"
+    },
+    {
+     "table": "campaign_recipients",
+     "op": "update"
     }
    ],
    "table_cols": {
@@ -117545,16 +117575,23 @@
      "full_name",
      "id",
      "next_action_at",
+     "personalized_at",
+     "personalized_body",
+     "personalized_subject",
      "sequence_completed_at",
      "status"
     ]
    },
    "invokes": [
-    "campaign-enqueue-recipients"
+    "campaign-enqueue-recipients",
+    "email-writer-bulk"
    ],
    "errors": [
     "Campanha não selecionada",
-    "Erro ao montar a lista"
+    "Erro ao montar a lista",
+    "Erro ao remover",
+    "Erro ao salvar o texto",
+    "Não foi possível reescrever"
    ],
    "status_values": [
     {
@@ -117751,13 +117788,15 @@
   },
   "src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx": {
    "path": "src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx",
-   "lines": 91,
+   "lines": 140,
    "is_test": true,
    "tests": [
     "CampaignRecipientsDrawer",
     "mostra estado vazio quando a campanha nao tem destinatarios",
     "mostra o badge de verificacao em cada destinatario com e-mail",
-    "nao oferece verificacao quando o destinatario nao tem e-mail"
+    "nao oferece verificacao quando o destinatario nao tem e-mail",
+    "mostra o e-mail individual gravado para o destinatario",
+    "reescreve o e-mail de UM destinatario pela IA"
    ]
   },
   "src/components/lux/command-palette/commandPaletteData.ts": {
@@ -137800,7 +137839,7 @@
   },
   "supabase/functions/email-writer-bulk/index.ts": {
    "path": "supabase/functions/email-writer-bulk/index.ts",
-   "lines": 341,
+   "lines": 373,
    "tables": [
     {
      "table": "email_templates",
@@ -137808,6 +137847,14 @@
     },
     {
      "table": "organization_members",
+     "op": "select"
+    },
+    {
+     "table": "campaigns",
+     "op": "select"
+    },
+    {
+     "table": "campaign_recipients",
      "op": "select"
     },
     {
@@ -137884,7 +137931,7 @@
     {
      "name": "BodySchema",
      "kind": "object",
-     "body": "{ campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }",
+     "body": "{ campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), // Reescrita individual: o drawer de destinatarios pede UM destinatario por // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao. recipient_ids: z.array(z.string().uuid()).min(1).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }",
      "refines": [],
      "chain": []
     }
@@ -137932,7 +137979,7 @@
     }
    ],
    "rule_comments": [
-    "// POST { campaign_id?, company_ids?, template_id?, tone?, instructions?, limit?, dry_run? }",
+    "// POST { campaign_id?, company_ids?, recipient_ids?, template_id?, tone?, instructions?, limit?, dry_run? }",
     "LIMITE_POR_LOTE textos, entao o limite e menor que o do chat unitario.",
     "Chamadas simultaneas ao gateway: rapido sem estourar o limite do provedor."
    ],
@@ -147168,10 +147215,22 @@
   }
  },
  "git": {
-  "sha": "4c938204c900da898a832e3384b6567a40f15e9d",
+  "sha": "7db1d212d334c8284d52e2916f0bcda243551ef3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "7db1d21",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(email): reescrita individual do e-mail por destinatario no drawer da campanha (#666)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
+     "src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx",
+     "supabase/functions/email-writer-bulk/index.ts"
+    ]
+   },
    {
     "sha": "4c93820",
     "date": "2026-12-14",
@@ -147618,15 +147677,6 @@
      "src/hooks/useOrganizations.ts",
      "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
     ]
-   },
-   {
-    "sha": "1291819",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): reconferencia de LGPD, item 32, H4, R4.3 e D2 contra codigo e producao (#613)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md"
-    ]
    }
   ],
   "hot_files": [
@@ -147667,6 +147717,14 @@
     3
    ],
    [
+    "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
+    2
+   ],
+   [
+    "src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx",
+    2
+   ],
+   [
     "src/components/lux/DashboardView.tsx",
     2
    ],
@@ -147699,15 +147757,7 @@
     2
    ],
    [
-    "src/hooks/useDashboardLayout.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/dashboard-layout.test.ts",
-    1
-   ],
-   [
-    "src/lib/dashboard-layout.ts",
+    "supabase/functions/email-writer-bulk/index.ts",
     1
    ]
   ]

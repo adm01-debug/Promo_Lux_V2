@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4c938204c900da898a832e3384b6567a40f15e9d",
+  "commit": "7db1d212d334c8284d52e2916f0bcda243551ef3",
   "branch": "main",
-  "data_commit": "2026-12-14T10:14:02-03:00",
+  "data_commit": "2026-12-14T11:57:34-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7db1d21",
+    "data": "2026-12-14",
+    "assunto": "feat(email): reescrita individual do e-mail por destinatario no drawer da campanha (#666)"
+   },
    {
     "sha": "4c93820",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "0a7dd3d",
     "data": "2026-12-13",
     "assunto": "feat(intel): transcricao de audio e talk ratio no conversation-intel (#620)"
-   },
-   {
-    "sha": "2997019",
-    "data": "2026-12-13",
-    "assunto": "feat(demo): aviso de demonstracao nas tres paginas de rota propria (#629)"
    }
   ],
   "arquivos_mudados_7d": 483,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 805
+    "mudancas": 801
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 78
+    "mudancas": 77
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 78
+    "mudancas": 77
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -214,10 +214,6 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 16
    },
@@ -226,8 +222,8 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 14
+    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -240,6 +236,10 @@
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 14
+   },
+   {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -274,15 +274,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/WorkflowsView.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/components/lux/SettingsView.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/lux/WorkflowsView.tsx",
     "mudancas": 10
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1758,
   "arquivos_codigo": 1079,
-  "linhas_codigo": 181700,
+  "linhas_codigo": 181993,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 408,
-   "linhas": 67501
+   "linhas": 67762
   },
   "src/contexts": {
    "arquivos": 10,
@@ -612,7 +612,7 @@
   },
   "supabase/functions": {
    "arquivos": 260,
-   "linhas": 48114
+   "linhas": 48146
   },
   "tailwind.config.ts": {
    "arquivos": 1,

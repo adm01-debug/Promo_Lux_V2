@@ -690,14 +690,15 @@
     "CampaignRecipientsDrawer"
    ],
    "export_default": null,
-   "linhas": 162,
+   "linhas": 374,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
     "campaign_recipients"
    ],
    "edges": [
-    "campaign-enqueue-recipients"
+    "campaign-enqueue-recipients",
+    "email-writer-bulk"
    ],
    "usado_por": 1,
    "orfao": false
@@ -4483,7 +4484,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 80,
+   "usado_por": 81,
    "orfao": false
   },
   {
@@ -4711,7 +4712,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {

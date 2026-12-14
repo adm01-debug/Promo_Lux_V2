@@ -957,7 +957,7 @@
    "nome": "email-writer-bulk",
    "entrada": "supabase/functions/email-writer-bulk/index.ts",
    "arquivos": 1,
-   "linhas": 341,
+   "linhas": 373,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -987,7 +987,8 @@
     "org-function-rate-limit.ts"
    ],
    "chamada_pelo_front": [
-    "src/components/lux/campaigns/BulkEmailWriter.tsx"
+    "src/components/lux/campaigns/BulkEmailWriter.tsx",
+    "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
