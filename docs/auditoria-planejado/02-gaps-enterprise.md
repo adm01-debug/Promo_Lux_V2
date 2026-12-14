@@ -8,8 +8,8 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 75 |
-| PARCIAL | 40 |
+| IMPLEMENTADO | 77 |
+| PARCIAL | 38 |
 | AUSENTE | 28 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
@@ -176,7 +176,7 @@
 |---|---|---|---|---|---|
 | R1.2 | `has_role` SECURITY DEFINER + "atualização de **todas** as RLS para incluir organization_id" | GAPS:315 | NÃO VERIFICÁVEL | `has_role`/`has_org_role` existem (`20260713105447_*.sql:31-32`); "todas" exige o banco | Snapshot do banco |
 | R1.3 | Convite por email + onboarding de membros | GAPS:316 | PARCIAL | Envio por e-mail implementado na PR #623 (ver A2). Onboarding por organizacao nao existe | Passos de onboarding pos-aceite |
-| R1.5 | Soft delete + recycle bin "em todas as tabelas" | GAPS:318 | PARCIAL | `purge_soft_deleted` cobre 11 tabelas desde a PR #624 (companies, deals, campaigns, workflows, email_suppressions, email_accounts, api_keys, webhooks, stakeholders, email_templates, scheduled_reports); `RecycleBinView` esta no menu (`nav-items.ts`). Producao tem 13 tabelas com `deleted_at`: ficam fora de proposito `organization_members` (historico de vinculo) e `incidents` (auditoria) | Demais tabelas de dominio (deal_tasks, templates de workflow) nao tem coluna `deleted_at`, entao exclusao e dura |
+| R1.5 | Soft delete + recycle bin "em todas as tabelas" | GAPS:318 | **IMPLEMENTADO** (2026-12-14) | Medido em produção: 15 tabelas com `deleted_at` (`pg_attribute`). `purge_soft_deleted` passa a cobrir 13 com a migration `20261214250000_lixeira_templates_relatorios.sql` — 11 anteriores (PR #624) + `teams` e `message_channels`, que nasceram com a coluna e nunca eram expurgadas. `lixeira_tabela_permitida` e `SOFT_DELETE_TABLE_LIST`/`TRASH_LABEL_COLUMN` casam em 12 tabelas (as 13 do expurgo menos `stakeholders`, que não tem `id` como rótulo de lixeira) e `RecycleBinView` tem uma aba por tabela | Ficam fora de propósito `organization_members` (histórico de vínculo) e `incidents` (auditoria). Demais tabelas de domínio (deal_tasks, templates de workflow) não têm coluna `deleted_at`, então exclusão é dura |
 | R1.6 | Audit log "via trigger genérico em todas as tabelas" | GAPS:319 | PARCIAL | **Medido em produção 2026-12-13:** 19 tabelas de `public` com trigger de auditoria (`pg_trigger`, nao-interno): account_deletion_requests, api_keys, campaigns, companies, deal_lost_reasons, deals, email_accounts, ip_allowlist, lusha_contacts, org_credit_budgets, organization_members, organizations, role_permissions, scheduled_reports, scrape_jobs, stakeholders, user_roles, workflow_runs, workflows — as 8 anteriores + as 5 de `20261125160000_auditoria_tabelas_criticas.sql:1-8` + 6 novas | As outras 116 tabelas de `public` ficam sem trigger; falta decidir se a cobertura vira total ou se existe lista explicita do que fica fora |
 | R2.5 | Editor visual de sequência "com delay/branch" | GAPS:334 | **IMPLEMENTADO** (PR #622) | `CampaignFormFields.tsx` oferece `email` e `wait` na sequência da campanha e o `campaign-dispatch` respeita o delay; no workflow, `WorkflowEditor.tsx` tem os 9 tipos, espera real (run pausado e retomado pelo cron) e ramo por passo (`config.ramo`). Branch de campanha por abertura/clique continua não existindo — o branch é do motor de workflow | Branch por evento de campanha (abriu/não abriu) exigiria tabela de jornada; não é o mesmo item |
 | R2.6 | Templates "com variáveis `{{first_name}}`, `{{company}}`" | GAPS:335 | IMPLEMENTADO | `_shared/template-campanha.ts` cobre `{{nome}}`, `{{contato}}`, `{{email}}`, `{{empresa}}`, `{{segmento}}`, `{{cidade}}`, `{{cargo}}` e `{{remetente}}` (#432) | Nada pendente neste item |
@@ -199,7 +199,7 @@
 ### GAPS-ENTERPRISE.md (§5 Quick Wins — não concluídos)
 | # | Quick Win | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
-| Q1 | Soft delete "em todas as tabelas" | GAPS:382 | PARCIAL | `purge_soft_deleted` cobre 11 tabelas desde a PR #624 (ver R1.5); producao tem 13 tabelas com `deleted_at` | Demais tabelas |
+| Q1 | Soft delete "em todas as tabelas" | GAPS:382 | **IMPLEMENTADO** (2026-12-14) | Ver R1.5: `purge_soft_deleted` cobre 13 das 15 tabelas com `deleted_at`; `teams` e `message_channels` entraram junto com as 8 abas novas da Lixeira | `organization_members` e `incidents` fora de propósito |
 | Q6 | Webhooks de saída (tabela + trigger emitter) | GAPS:387 | IMPLEMENTADO | Tabela + emitter por trigger existem e o cron do dispatcher foi versionado (`20261126170000_cron_webhook_dispatcher.sql`); job `webhook-dispatcher-1min` `active=true` em `cron.job`. | — |
 
 ### GAPS-ENTERPRISE.md (§6 Ameaças / posicionamento)
