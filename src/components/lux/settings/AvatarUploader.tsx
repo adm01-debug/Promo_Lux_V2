@@ -7,13 +7,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import { toast } from "@/hooks/use-toast";
 
-/** F25: bucket e policies em supabase/migrations/20261214290000_avatar_perfil_f25.sql. */
-const BUCKET = "avatars";
+/**
+ * F25: bucket em supabase/migrations/20261214290000_avatar_perfil_f25.sql e
+ * escrita pela edge function `profile-avatar` (o bucket nao tem policy em
+ * storage.objects, entao o service_role nunca chega ao navegador).
+ */
 const MAX_BYTES = 2 * 1024 * 1024;
 const TIPOS_ACEITOS = ["image/png", "image/jpeg", "image/webp"];
-
-const extensaoDe = (mime: string): string =>
-  mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "jpg";
 
 const iniciaisDe = (nome: string, email: string): string => {
   const base = nome.trim() || email;
@@ -22,6 +22,21 @@ const iniciaisDe = (nome: string, email: string): string => {
   if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
   return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
 };
+
+const MENSAGENS: Record<string, string> = {
+  tipo_nao_suportado: "Use PNG, JPG ou WEBP.",
+  conteudo_nao_confere_com_tipo: "O arquivo não é uma imagem válida.",
+  arquivo_muito_grande: "O avatar deve ter no máximo 2 MB.",
+  perfil_nao_encontrado: "Seu perfil não foi encontrado.",
+};
+
+const emBase64 = (arquivo: File): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const leitor = new FileReader();
+    leitor.onload = () => resolve(String(leitor.result).split(",")[1] ?? "");
+    leitor.onerror = () => reject(new Error("Não foi possível ler o arquivo."));
+    leitor.readAsDataURL(arquivo);
+  });
 
 /**
  * Upload do avatar de perfil. Grava o arquivo no bucket `avatars` sob a pasta
@@ -51,28 +66,12 @@ export function AvatarUploader({ nome }: { nome?: string }) {
     };
   }, [user]);
 
-  const persistir = useCallback(
-    async (avatarUrl: string | null) => {
-      if (!user) return;
-      const { data, error } = await supabase
-        .from("profiles")
-        .update({ avatar_url: avatarUrl })
-        .eq("id", user.id)
-        .select("id");
-      if (error) throw error;
-      if (!data || data.length === 0) {
-        throw new Error("Seu perfil não foi atualizado — verifique suas permissões.");
-      }
-      // Header/Index.tsx leem `user_metadata.avatar_url`; falha aqui nao
-      // invalida o upload, o avatar de Configuracoes ja esta gravado.
-      const { error: metaError } = await supabase.auth.updateUser({
-        data: { avatar_url: avatarUrl },
-      });
-      if (metaError) console.warn("avatar_metadata_falhou:", metaError.message);
-      setUrl(avatarUrl);
-    },
-    [user],
-  );
+  const sincronizarMetadata = useCallback(async (avatarUrl: string | null) => {
+    // Header/Index.tsx leem `user_metadata.avatar_url`; falha aqui nao invalida
+    // o upload, o avatar de Configuracoes ja esta gravado.
+    const { error } = await supabase.auth.updateUser({ data: { avatar_url: avatarUrl } });
+    if (error) console.warn("avatar_metadata_falhou:", error.message);
+  }, []);
 
   const enviar = useCallback(
     async (arquivo: File) => {
@@ -88,15 +87,15 @@ export function AvatarUploader({ nome }: { nome?: string }) {
 
       setSalvando(true);
       try {
-        const caminho = `${user.id}/avatar.${extensaoDe(arquivo.type)}`;
-        const { error: uploadError } = await supabase.storage
-          .from(BUCKET)
-          .upload(caminho, arquivo, { upsert: true, contentType: arquivo.type, cacheControl: "60" });
-        if (uploadError) throw uploadError;
-
-        const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(caminho);
-        // cache-bust: o caminho e fixo (upsert), entao o CDN serviria a foto antiga.
-        await persistir(`${pub.publicUrl}?v=${Date.now()}`);
+        const base64 = await emBase64(arquivo);
+        const { data, error } = await supabase.functions.invoke("profile-avatar", {
+          body: { action: "upload", contentType: arquivo.type, base64 },
+        });
+        const codigo = (data as { error?: string } | null)?.error;
+        if (error || codigo) throw new Error(MENSAGENS[codigo ?? ""] ?? "Tente novamente em instantes.");
+        const avatarUrl = (data as { avatarUrl?: string } | null)?.avatarUrl ?? null;
+        setUrl(avatarUrl);
+        await sincronizarMetadata(avatarUrl);
         toast({ title: "Avatar atualizado" });
       } catch (erro) {
         toast({
@@ -109,29 +108,27 @@ export function AvatarUploader({ nome }: { nome?: string }) {
         if (inputRef.current) inputRef.current.value = "";
       }
     },
-    [user, persistir],
+    [user, sincronizarMetadata],
   );
 
   const remover = useCallback(async () => {
     if (!user) return;
     setSalvando(true);
     try {
-      const { data: arquivos } = await supabase.storage.from(BUCKET).list(user.id);
-      if (arquivos && arquivos.length > 0) {
-        const { error: rmError } = await supabase.storage
-          .from(BUCKET)
-          .remove(arquivos.map((a) => `${user.id}/${a.name}`));
-        // Arquivo orfao nao impede desligar o avatar: segue para o perfil.
-        if (rmError) console.warn("avatar_arquivo_nao_removido:", rmError.message);
-      }
-      await persistir(null);
+      const { data, error } = await supabase.functions.invoke("profile-avatar", {
+        body: { action: "remove" },
+      });
+      const codigo = (data as { error?: string } | null)?.error;
+      if (error || codigo) throw new Error(MENSAGENS[codigo ?? ""] ?? "Tente novamente em instantes.");
+      setUrl(null);
+      await sincronizarMetadata(null);
       toast({ title: "Avatar removido" });
     } catch (erro) {
       toast({ title: "Não foi possível remover", description: (erro as Error).message, variant: "destructive" });
     } finally {
       setSalvando(false);
     }
-  }, [user, persistir]);
+  }, [user, sincronizarMetadata]);
 
   if (!user) return null;
 

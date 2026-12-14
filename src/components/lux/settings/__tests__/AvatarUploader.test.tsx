@@ -1,12 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 
-const { upload, getPublicUrl, remove, list, atualizarPerfil, atualizarUsuario, toast } = vi.hoisted(() => ({
-  upload: vi.fn(),
-  getPublicUrl: vi.fn(),
-  remove: vi.fn(),
-  list: vi.fn(),
-  atualizarPerfil: vi.fn(),
+const { invocar, atualizarUsuario, toast } = vi.hoisted(() => ({
+  invocar: vi.fn(),
   atualizarUsuario: vi.fn(),
   toast: vi.fn(),
 }));
@@ -19,11 +15,8 @@ vi.mock("@/integrations/supabase/client", () => ({
           maybeSingle: () => Promise.resolve({ data: { avatar_url: null } }),
         }),
       }),
-      update: () => ({ eq: () => ({ select: atualizarPerfil }) }),
     }),
-    storage: {
-      from: () => ({ upload, getPublicUrl, remove, list }),
-    },
+    functions: { invoke: invocar },
     auth: { updateUser: atualizarUsuario },
   },
 }));
@@ -51,40 +44,50 @@ const arquivo = (nome: string, tipo: string, bytes: number) => {
 
 describe("AvatarUploader (F25)", () => {
   beforeEach(() => {
-    upload.mockReset().mockResolvedValue({ error: null });
-    getPublicUrl.mockReset().mockReturnValue({ data: { publicUrl: "https://cdn/avatars/u-1/avatar.png" } });
-    remove.mockReset().mockResolvedValue({ error: null });
-    list.mockReset().mockResolvedValue({ data: [{ name: "avatar.png" }], error: null });
-    atualizarPerfil.mockReset().mockResolvedValue({ data: [{ id: "u-1" }], error: null });
+    invocar.mockReset().mockResolvedValue({ data: { avatarUrl: "https://cdn/avatars/u-1/avatar.png?v=1" }, error: null });
     atualizarUsuario.mockReset().mockResolvedValue({ error: null });
     toast.mockReset();
   });
 
-  it("envia na pasta do proprio usuario e grava perfil + metadata", async () => {
+  it("manda a imagem para a edge function e grava a URL devolvida no perfil", async () => {
     renderizar();
     escolherArquivo(arquivo("foto.png", "image/png", 1024));
-    await waitFor(() => expect(upload).toHaveBeenCalledTimes(1));
-    expect(upload.mock.calls[0][0]).toBe("u-1/avatar.png");
-    expect(upload.mock.calls[0][2]).toMatchObject({ upsert: true, contentType: "image/png" });
+    await waitFor(() => expect(invocar).toHaveBeenCalledTimes(1));
+    const [nome, opcoes] = invocar.mock.calls[0];
+    expect(nome).toBe("profile-avatar");
+    expect(opcoes.body).toMatchObject({ action: "upload", contentType: "image/png" });
+    expect((opcoes.body as { base64: string }).base64.length).toBeGreaterThan(0);
     await waitFor(() =>
       expect(atualizarUsuario).toHaveBeenCalledWith({
-        data: { avatar_url: expect.stringContaining("https://cdn/avatars/u-1/avatar.png?v=") },
+        data: { avatar_url: "https://cdn/avatars/u-1/avatar.png?v=1" },
       }),
     );
+    expect(toast).toHaveBeenCalledWith(expect.objectContaining({ title: "Avatar atualizado" }));
   });
 
-  it("recusa formato fora da lista sem tocar no storage", async () => {
+  it("recusa formato fora da lista sem chamar a funcao", async () => {
     renderizar();
     escolherArquivo(arquivo("doc.pdf", "application/pdf", 1024));
     await waitFor(() => expect(toast).toHaveBeenCalledWith(expect.objectContaining({ variant: "destructive" })));
-    expect(upload).not.toHaveBeenCalled();
+    expect(invocar).not.toHaveBeenCalled();
   });
 
   it("recusa arquivo acima de 2 MB", async () => {
     renderizar();
     escolherArquivo(arquivo("grande.jpg", "image/jpeg", 3 * 1024 * 1024));
     await waitFor(() => expect(toast).toHaveBeenCalledWith(expect.objectContaining({ title: "Arquivo muito grande" })));
-    expect(upload).not.toHaveBeenCalled();
+    expect(invocar).not.toHaveBeenCalled();
+  });
+
+  it("traduz o codigo de erro da funcao para mensagem legivel", async () => {
+    invocar.mockResolvedValue({ data: { error: "tipo_nao_suportado" }, error: null });
+    renderizar();
+    escolherArquivo(arquivo("foto.png", "image/png", 1024));
+    await waitFor(() =>
+      expect(toast).toHaveBeenCalledWith(
+        expect.objectContaining({ title: "Não foi possível enviar o avatar", description: "Use PNG, JPG ou WEBP." }),
+      ),
+    );
   });
 
   it("mostra as iniciais quando ainda nao ha avatar", async () => {
