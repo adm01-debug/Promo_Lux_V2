@@ -16,23 +16,25 @@
  * Autenticação: requer service_role (rota administrativa).
  */
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { corsPara } from "../_shared/cors.ts";
 import { getMockStats } from "../_shared/apify-gateway.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
-function json(status: number, body: unknown) {
+function json(req: Request, status: number, body: unknown) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "GET") return json(405, { error: "method_not_allowed" });
+  // Item 17 do mapa: `corsPara(req)` devolve a origem exata da lista, em vez do
+  // curinga `*` do SDK, que deixava qualquer site chamar a rota administrativa.
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
+  if (req.method !== "GET") return json(req, 405, { error: "method_not_allowed" });
 
   // Etapa 146: o gate passa a ser `isCronAuthorized` (_shared/cron-auth.ts),
   // que compara em tempo constante e aceita `CRON_SERVICE_KEY`. A comparacao
@@ -41,7 +43,7 @@ Deno.serve(async (req) => {
   // chave listavel do projeto -- ou seja, a rota recusava 401 para todo mundo,
   // inclusive para o agendamento.
   if (!isCronAuthorized(req)) {
-    return json(401, { error: "unauthorized", hint: "service_role required" });
+    return json(req, 401, { error: "unauthorized", hint: "service_role required" });
   }
 
   const mock = getMockStats();
@@ -68,7 +70,7 @@ Deno.serve(async (req) => {
     .order("created_at", { ascending: false })
     .limit(10);
 
-  return json(200, {
+  return json(req, 200, {
     ok: true,
     timestamp: new Date().toISOString(),
     apify_mock_mode: mock.mock_mode,
