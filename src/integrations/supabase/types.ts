@@ -459,6 +459,134 @@ export type Database = {
         }
         Relationships: []
       }
+      audit_log_stream_deliveries: {
+        Row: {
+          created_at: string
+          duration_ms: number | null
+          error: string | null
+          http_status: number | null
+          id: string
+          organization_id: string
+          row_count: number
+          status: string
+          stream_id: string
+          window_from: string | null
+          window_to: string | null
+        }
+        Insert: {
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          http_status?: number | null
+          id?: string
+          organization_id: string
+          row_count?: number
+          status: string
+          stream_id: string
+          window_from?: string | null
+          window_to?: string | null
+        }
+        Update: {
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          http_status?: number | null
+          id?: string
+          organization_id?: string
+          row_count?: number
+          status?: string
+          stream_id?: string
+          window_from?: string | null
+          window_to?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_log_stream_deliveries_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "audit_log_stream_deliveries_stream_id_fkey"
+            columns: ["stream_id"]
+            isOneToOne: false
+            referencedRelation: "audit_log_streams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      audit_log_streams: {
+        Row: {
+          auth_ciphertext: string | null
+          auth_header_name: string
+          auth_hint: string | null
+          created_at: string
+          created_by: string | null
+          cursor_created_at: string | null
+          cursor_id: string | null
+          endpoint_url: string
+          failure_count: number
+          filters_actions: string[]
+          filters_tables: string[]
+          format: string
+          id: string
+          is_active: boolean
+          last_delivered_at: string | null
+          name: string
+          organization_id: string
+          updated_at: string
+        }
+        Insert: {
+          auth_ciphertext?: string | null
+          auth_header_name?: string
+          auth_hint?: string | null
+          created_at?: string
+          created_by?: string | null
+          cursor_created_at?: string | null
+          cursor_id?: string | null
+          endpoint_url: string
+          failure_count?: number
+          filters_actions?: string[]
+          filters_tables?: string[]
+          format?: string
+          id?: string
+          is_active?: boolean
+          last_delivered_at?: string | null
+          name: string
+          organization_id: string
+          updated_at?: string
+        }
+        Update: {
+          auth_ciphertext?: string | null
+          auth_header_name?: string
+          auth_hint?: string | null
+          created_at?: string
+          created_by?: string | null
+          cursor_created_at?: string | null
+          cursor_id?: string | null
+          endpoint_url?: string
+          failure_count?: number
+          filters_actions?: string[]
+          filters_tables?: string[]
+          format?: string
+          id?: string
+          is_active?: boolean
+          last_delivered_at?: string | null
+          name?: string
+          organization_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_log_streams_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: Database["public"]["Enums"]["audit_action"]
@@ -8003,6 +8131,27 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      audit_stream_save: {
+        Args: {
+          _auth_header_name: string
+          _auth_value: string | null
+          _endpoint_url: string
+          _filters_actions: string[]
+          _filters_tables: string[]
+          _format: string
+          _name: string
+          _stream_id: string | null
+        }
+        Returns: string
+      }
+      audit_stream_set_active: {
+        Args: { _active: boolean; _stream_id: string }
+        Returns: undefined
+      }
+      audit_stream_delete: {
+        Args: { _stream_id: string }
+        Returns: undefined
       }
       auto_tune_queue_slas: {
         Args: { p_hours?: number; p_min_drift_pct?: number }
