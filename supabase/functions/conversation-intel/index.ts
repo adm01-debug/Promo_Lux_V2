@@ -7,8 +7,14 @@
 //   • tópicos-chave (topics[])
 //   • resumo executivo (summary)
 //
-// POST { deal_id: uuid, text: string, text_type: "email"|"note"|"call"|"message" }
+// POST { deal_id: uuid, text?: string, text_type: "email"|"note"|"call"|"message",
+//        audio_base64?: string, audio_mime?: string }
 // → { analysis: ConversationAnalysis, activity_id: uuid }
+//
+// Com `audio_base64` (ligacao gravada) a funcao transcreve e diariza o audio,
+// mede o talk ratio e analisa em uma unica chamada; `text` vira contexto
+// opcional. Sem audio, o comportamento anterior e preservado, e o talk ratio
+// so aparece quando o texto deixa claro quem falou.
 //
 // O resultado é salvo como deal_activity type="conversation_intel".
 
@@ -16,6 +22,14 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
 import { corsPara } from "../_shared/cors.ts";
+import {
+  extrairJsonDaResposta,
+  formatarTranscricao,
+  montarTextoDoUsuario,
+  normalizarAnalise,
+  systemPrompt,
+  validarAudio,
+} from "../_shared/conversation-intel-core.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -28,24 +42,6 @@ function json(status: number, body: unknown) {
     headers: { "Content-Type": "application/json" },
   });
 }
-
-const SYSTEM_PROMPT = `Você é um analista especializado em vendas B2B.
-Analise o texto de uma interação de vendas e retorne um JSON com exatamente esta estrutura:
-
-{
-  "sentiment": "positive" | "neutral" | "negative",
-  "sentiment_score": number entre -1.0 e 1.0,
-  "buying_signals": string[],
-  "objections": string[],
-  "action_items": string[],
-  "next_steps": string[],
-  "topics": string[],
-  "urgency": "high" | "medium" | "low",
-  "deal_stage_hint": "prospecting" | "qualification" | "proposal" | "negotiation" | "closing" | "won" | "lost" | null,
-  "summary": string (máx 200 chars)
-}
-
-Seja específico e orientado a ação. Retorne APENAS o JSON, sem markdown.`;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
@@ -61,12 +57,28 @@ Deno.serve(async (req) => {
 
   const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-  let body: { deal_id?: string; text?: string; text_type?: string };
+  let body: {
+    deal_id?: string;
+    text?: string;
+    text_type?: string;
+    audio_base64?: string;
+    audio_mime?: string;
+  };
   try { body = await req.json(); } catch { return json(400, { error: "JSON invalido" }); }
 
-  const { deal_id, text, text_type = "note" } = body;
+  const { deal_id, text, text_type = "note", audio_base64, audio_mime } = body;
   if (!deal_id) return json(400, { error: "deal_id obrigatorio" });
-  if (!text || text.trim().length < 10) return json(400, { error: "text muito curto (min 10 chars)" });
+
+  const temAudio = typeof audio_base64 === "string" && audio_base64.trim().length > 0;
+  let audio: { format: string; bytes: number } | null = null;
+  if (temAudio) {
+    const v = validarAudio(audio_mime, audio_base64);
+    if (!v.ok) return json(400, { error: v.erro });
+    audio = { format: v.format, bytes: v.bytes };
+  }
+  if (!temAudio && (!text || text.trim().length < 10)) {
+    return json(400, { error: "text muito curto (min 10 chars) ou envie audio_base64" });
+  }
 
   // Verifica membership
   const { data: member } = await adminClient
@@ -109,13 +121,36 @@ Deno.serve(async (req) => {
       body: JSON.stringify({
         model: LLM.modelo,
         messages: [
-          { role: "system", content: SYSTEM_PROMPT },
+          { role: "system", content: systemPrompt(temAudio) },
           {
             role: "user",
-            content: `Tipo: ${text_type}\nDeal: ${deal.title ?? ""} (${companyName})\n\n---\n${text.trim().substring(0, 4000)}`,
+            content: audio
+              ? [
+                {
+                  type: "text",
+                  text: montarTextoDoUsuario({
+                    textType: text_type,
+                    dealTitle: deal.title,
+                    companyName,
+                    texto: text,
+                    temAudio: true,
+                  }),
+                },
+                {
+                  type: "input_audio",
+                  input_audio: { data: audio_base64!.trim(), format: audio.format },
+                },
+              ]
+              : montarTextoDoUsuario({
+                textType: text_type,
+                dealTitle: deal.title,
+                companyName,
+                texto: text,
+                temAudio: false,
+              }),
           },
         ],
-        max_tokens: 800,
+        max_tokens: temAudio ? 2000 : 800,
         temperature: 0.3,
       }),
     });
@@ -127,14 +162,19 @@ Deno.serve(async (req) => {
 
     const llmData = await llmResp.json();
     const rawContent = llmData.choices?.[0]?.message?.content ?? "{}";
-    // Strip possible markdown code fences
-    const cleaned = rawContent.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim();
-    analysis = JSON.parse(cleaned);
+    // O provedor pode devolver cerca de markdown ou prosa em volta do JSON, e
+    // pode omitir/renomear campos. `normalizarAnalise` garante o contrato.
+    analysis = normalizarAnalise(extrairJsonDaResposta(rawContent)) as unknown as Record<string, unknown>;
   } catch (err) {
     return json(502, { error: `Falha na analise: ${(err as Error).message}` });
   }
 
   // Salva como deal_activity
+  const normalizada = normalizarAnalise(analysis);
+  const descricao = normalizada.transcript.length > 0
+    ? formatarTranscricao(normalizada.transcript, 800)
+    : (normalizada.summary || "Analise de conversa");
+
   const { data: activity, error: insertErr } = await adminClient
     .from("deal_activities")
     .insert({
@@ -142,12 +182,15 @@ Deno.serve(async (req) => {
       user_id: user.id,
       organization_id: member.organization_id,
       type: "conversation_intel",
-      description: (analysis.summary as string) ?? "Analise de conversa",
+      description: descricao,
       metadata: {
         text_type,
-        analysis,
+        analysis: normalizada,
         analyzed_at: new Date().toISOString(),
-        char_count: text.length,
+        char_count: (text ?? "").length,
+        transcript: normalizada.transcript,
+        talk_ratio: normalizada.talk_ratio,
+        audio: audio ? { format: audio.format, bytes: audio.bytes } : null,
       },
     })
     .select("id")
