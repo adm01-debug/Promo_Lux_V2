@@ -91,7 +91,7 @@ export const EnrichmentCostPanel = () => {
           </p>
         </div>
         <Select value={String(dias)} onValueChange={(v) => setDias(Number(v))}>
-          <SelectTrigger className="w-28 h-8 text-xs">
+          <SelectTrigger className="w-28 h-8 text-xs" aria-label="Período do custo de enriquecimento">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
