@@ -218,6 +218,9 @@ export const ORG_UNSCOPED_TABLES = new Set<string>([
   "lusha_dm_search_history",   // Rodada #27: gravado por edges Oracle; leitura direta via useLusha* hooks com RLS
   "lusha_search_sessions",     // Rodada #27: escrita via oracle-search-decisors com trace/session id; leitura via LushaIntelligenceView
   "lead_scores",               // score de lead: leitura via supabase.from + RLS (useLeadScores); escrita via RPC SECURITY DEFINER
+  "enrichment_provider_pricing", // preco por provider: read/upsert via supabase.from + RLS (enrichmentCost), org_id explicito
+  "enrichment_provider_runs",    // consumo por chamada: escrita so pelo admin da edge oracle-enrich-contact; leitura por RPC
+  "lead_score_models",         // versoes do modelo: leitura e treino so por RPC SECURITY DEFINER (lead_score_modelo_ativo, treinar_lead_score_modelo)
   "oracle_rate_limits",        // Rodada #27: gerido por edges Oracle; leitura admin via supabase.from + RLS
   "org_proxies",               // Rodada #27: leitura via useOrgProxies + RLS admin-only
   "org_retry_policies",        // Rodada #27: leitura/escrita via useResilienceComparison com RLS admin-only
