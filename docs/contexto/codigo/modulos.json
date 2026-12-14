@@ -150,9 +150,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 282,
-   "testes": 87,
-   "linhas": 56517,
+   "arquivos": 283,
+   "testes": 88,
+   "linhas": 56669,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -209,7 +209,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 250,
+   "componentes": 251,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",
@@ -676,6 +676,7 @@
     "agent",
     "alert",
     "button",
+    "combobox",
     "dialog",
     "group",
     "img",
@@ -1662,6 +1663,7 @@
     "agent",
     "alert",
     "button",
+    "combobox",
     "dialog",
     "img",
     "log",
@@ -2331,6 +2333,7 @@
     "agent",
     "alert",
     "button",
+    "combobox",
     "img",
     "log",
     "manager",
@@ -3174,6 +3177,7 @@
     "agent",
     "alert",
     "button",
+    "combobox",
     "dialog",
     "group",
     "img",

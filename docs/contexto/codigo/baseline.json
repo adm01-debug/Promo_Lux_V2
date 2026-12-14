@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "57b9391a3f205d407076d0a2e77f8a89bdc4d8c1",
+  "commit": "776b4a680c9e531086ed23601d47c5b247178887",
   "branch": "main",
-  "data_commit": "2026-12-14T14:24:35-03:00",
+  "data_commit": "2026-12-14T14:55:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "776b4a6",
+    "data": "2026-12-14",
+    "assunto": "feat(sinais): seletor de empresa grava company_id no sinal (F9) (#674)"
+   },
    {
     "sha": "57b9391",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "ea38ce1",
     "data": "2026-12-14",
     "assunto": "feat(web-scrape): extracao estruturada por IA nos detalhes da tarefa (#631)"
-   },
-   {
-    "sha": "d4e0f90",
-    "data": "2026-12-14",
-    "assunto": "feat(web-scrape): liga a flag da extracao por IA (web_scrape_extract_enabled) (#634)"
    }
   ],
-  "arquivos_mudados_7d": 489,
+  "arquivos_mudados_7d": 491,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 802
+    "mudancas": 799
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,15 +149,15 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -234,14 +234,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
@@ -255,6 +247,14 @@
    },
    {
     "arquivo": "src/App.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 12
    },
    {
@@ -274,15 +274,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/Monitoring.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/lux/WorkflowsView.tsx",
+    "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 10
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/lux/OrganizationsView.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/lux/WorkflowsView.tsx",
     "mudancas": 9
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1763,
-  "arquivos_codigo": 1084,
-  "linhas_codigo": 182396,
+  "arquivos_total": 1765,
+  "arquivos_codigo": 1086,
+  "linhas_codigo": 182622,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 301,
+  "componentes": 302,
   "hooks": 116,
   "edge_functions": 76,
   "tabelas": 144,
   "migrations": 438,
   "cron_jobs": 59,
-  "testes": 335,
+  "testes": 336,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 120
@@ -575,8 +575,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 408,
-   "linhas": 67796
+   "arquivos": 410,
+   "linhas": 68022
   },
   "src/contexts": {
    "arquivos": 10,
@@ -725,8 +725,8 @@
    "linhas": 632
   },
   {
-   "arquivo": "supabase/functions/lusha-search/index.ts",
-   "linhas": 612
+   "arquivo": "src/components/lux/IntentSignalsView.tsx",
+   "linhas": 626
   }
  ],
  "qualidade": {

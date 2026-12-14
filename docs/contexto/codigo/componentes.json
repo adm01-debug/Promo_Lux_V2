@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 301,
+ "total": 302,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -1142,6 +1142,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/CompanyPicker.tsx",
+   "exports": [
+    "CompanyPicker",
+    "EmpresaEscolhida"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useActiveOrganization",
+    "useDemo"
+   ],
+   "tabelas": [
+    "companies"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/CompanyReviewsList.tsx",
    "exports": [
     "CompanyReviewsList"
@@ -1931,7 +1951,7 @@
     "IntentSignalsView"
    ],
    "export_default": null,
-   "linhas": 596,
+   "linhas": 626,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -4347,7 +4367,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -4402,7 +4422,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -4514,7 +4534,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {

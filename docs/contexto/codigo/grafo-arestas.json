@@ -317,6 +317,16 @@
   "src/components/lux/CompanyPagination.tsx": [
    "src/components/ui/button.tsx"
   ],
+  "src/components/lux/CompanyPicker.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/command.tsx",
+   "src/components/ui/popover.tsx",
+   "src/contexts/active-org-context.ts",
+   "src/contexts/demo-context.ts",
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/demoData.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/lux/CompanyReviewsList.tsx": [
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
@@ -505,6 +515,7 @@
    "src/components/ui/tabs.tsx"
   ],
   "src/components/lux/IntentSignalsView.tsx": [
+   "src/components/lux/CompanyPicker.tsx",
    "src/components/lux/DataError.tsx",
    "src/components/lux/EmptyState.tsx",
    "src/components/ui/badge.tsx",

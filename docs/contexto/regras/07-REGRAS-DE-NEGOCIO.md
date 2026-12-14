@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57b9391a3f` · branch `main` · 2026-12-14 18:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `776b4a680c` · branch `main` · 2026-12-14 18:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2632,6 +2632,7 @@ _nenhum item encontrado_
 | 100 | `src/components/lux/CommandPalette.tsx` |
 | 50 | `src/components/lux/CommandPalette.tsx` |
 | 0 | `src/components/lux/CompaniesView.tsx` |
+| 200 | `src/components/lux/CompanyPicker.tsx` |
 | 10 | `src/components/lux/ICPConfigView.tsx` |
 | 50 | `src/components/lux/IntentSignalsView.tsx` |
 | 1 | `src/components/lux/LushaIntelligenceView.tsx` |
@@ -3077,7 +3078,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2855 testes em 317 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2859 testes em 318 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3324,6 +3325,7 @@ _nenhum item encontrado_
 | `src/components/automation/__tests__/workflow-templates.test.ts` | 4 | modelos de workflow · todo modelo tem passos e nome proprio · todo passo de modelo tem fase que o motor executa · clonar troca os ids e nao compartilha o config |
 | `src/components/lux/SafeHTML.test.tsx` | 4 | SafeHTML XSS Protection · should escape script tags · should escape event handlers · should convert newlines to <br /> |
 | `src/components/lux/__tests__/CompaniesViewDelete.test.tsx` | 4 | CompaniesView — falha ao excluir empresa (etapas 204/205) · mostra um resumo e registra o detalhe quando a exclusão individual falha por permissão · não promete motivo técnico: falha genérica vira resumo neutro · invalida os indicadores do painel depois da exclusão em lote |
+| `src/components/lux/__tests__/CompanyPicker.test.tsx` | 4 | CompanyPicker (gap F9) · grava o company_id da empresa escolhida, não só o nome · mostra a empresa vinculada no gatilho · com permitirTexto oferece nome livre (company_id nulo) para empresa fora do CRM |
 | `src/components/lux/__tests__/DealsView.currency.test.tsx` | 4 | DealsView — total por moeda (etapa 120) · mostra um total rotulado por moeda, nunca a soma das duas · mostra o total ponderado tambem por moeda · mantem um total unico quando todos os negocios estao na mesma moeda |
 | `src/components/lux/__tests__/GradientAvatar.test.tsx` | 4 | GradientAvatar · usa as iniciais quando não há src · troca para as iniciais quando a imagem falha (antes ficava ícone quebrado) · renderiza a imagem quando há src válido |
 | `src/components/lux/__tests__/ICPConfigView.test.tsx` | 4 | useICPConfig (mocked) · returns activeConfig with criteria · returns isLoading false · returns save function |
@@ -3380,8 +3382,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/orgFixtureSync.test.ts` | 3 | fixture de tabelas multi-tenant é derivada das migrations · está em dia com supabase/migrations · o gerador produz uma lista não vazia e ordenada |
 | `src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts` | 3 | caminho de envio respeita a lixeira da lista de supressao · toda leitura de email_suppressions carrega deleted_at IS NULL · a consulta de supressao do lote e escopada pela organizacao da campanha |
 | `src/lib/mcp/__tests__/emissor-projeto.test.ts` | 3 | emissor de autenticacao do MCP (etapa 046) · usa o mesmo projeto do config.toml · aponta para um project ref plausivel, nunca para um projeto de teste |
-| `src/pages/PrivacyPolicy.test.tsx` | 3 | PrivacyPolicy · publica o encarregado com o mesmo nome e e-mail do módulo (art. 41, §1) · nao publica canal de contato no dominio morto lux-ai.com.br |
-| … +17 linhas — lista completa em `context.json` | | |
+| … +18 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

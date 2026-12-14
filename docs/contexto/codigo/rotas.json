@@ -558,6 +558,7 @@
     "agent",
     "alert",
     "button",
+    "combobox",
     "dialog",
     "img",
     "link",
@@ -573,7 +574,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 381
+   "arquivos_puxados": 382
   },
   {
    "protegida": true,
@@ -1238,6 +1239,7 @@
     "agent",
     "alert",
     "button",
+    "combobox",
     "img",
     "log",
     "manager",
@@ -1247,7 +1249,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 337
+   "arquivos_puxados": 340
   },
   {
    "protegida": false,
@@ -2972,6 +2974,7 @@
     "agent",
     "alert",
     "button",
+    "combobox",
     "img",
     "log",
     "manager",
@@ -2981,7 +2984,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 335
+   "arquivos_puxados": 338
   },
   {
    "id": "deals",
@@ -3471,6 +3474,7 @@
     "useDashboardStats",
     "useDemo",
     "useEffect",
+    "useMemo",
     "useMutation",
     "useMyOrganizations",
     "useOrgInvites",
@@ -3537,9 +3541,10 @@
    "papeis": [
     "CEO",
     "CFO",
-    "CTO"
+    "CTO",
+    "combobox"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 32
   },
   {
    "id": "lusha",

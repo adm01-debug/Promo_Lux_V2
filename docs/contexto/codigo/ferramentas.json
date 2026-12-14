@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1047)",
+   "TypeScript (1049)",
    "SQL (451)",
    "Markdown (120)",
    "JSON (41)",
@@ -1611,6 +1611,10 @@
    },
    {
     "papel": "agent",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "combobox",
     "ocorrencias": 1
    },
    {
