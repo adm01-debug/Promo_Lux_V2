@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): auditoria de codigo orfao em src/ (2026-12-14) (#636)",
    "feat(web-scrape): extracao estruturada por IA nos detalhes da tarefa (#631)",
    "feat(web-scrape): liga a flag da extracao por IA (web_scrape_extract_enabled) (#634)",
    "feat(monitoramento): historico dos disjuntores na aba Disjuntores (#630)",
-   "docs(auditoria): auditoria exaustiva planejado x implementado (2026-12-14) (#632)",
-   "feat(intel): transcricao de audio e talk ratio no conversation-intel (#620)"
+   "docs(auditoria): auditoria exaustiva planejado x implementado (2026-12-14) (#632)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ea38ce1d3a03f54ee7db5f307a57f50d60963b44",
+  "commit": "fdb325f32dfa4922d3e0448aab5fd26912fa799f",
   "branch": "main",
-  "data_commit": "2026-12-14T02:26:49Z",
+  "data_commit": "2026-12-14T03:13:26Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "fdb325f",
+    "data": "2026-12-14",
+    "assunto": "docs(auditoria): auditoria de codigo orfao em src/ (2026-12-14) (#636)"
+   },
    {
     "sha": "ea38ce1",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "c8dd499",
     "data": "2026-12-13",
     "assunto": "chore(db): versiona as 9 policies de SELECT de admin que so existiam no banco (#534)"
-   },
-   {
-    "sha": "e06f9a9",
-    "data": "2026-12-13",
-    "assunto": "fix(db): indice unico do Oracle sobrevive ao replay (O2) (#533)"
    }
   ],
-  "arquivos_mudados_7d": 384,
+  "arquivos_mudados_7d": 386,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1683,
+  "arquivos_total": 1685,
   "arquivos_codigo": 1026,
   "linhas_codigo": 170367,
   "rotas": 15,
@@ -327,7 +327,7 @@
   "testes": 313,
   "workflows": 12,
   "scripts": 76,
-  "docs_md": 118
+  "docs_md": 119
  },
  "por_pasta": {
   "commitlint.config.cjs": {
