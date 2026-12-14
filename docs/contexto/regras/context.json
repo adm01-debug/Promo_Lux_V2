@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1313fbb9ea2412e5f24cdd79cfe1c119cf04be29",
+  "sha": "f20de1855d89c0c88edeb34f9bf42449fe67d124",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 21:29 UTC",
+  "generated_at": "2026-12-14 21:55 UTC",
   "files_total": 1790,
   "code_files": 1543,
   "code_lines": 222542
@@ -147538,10 +147538,19 @@
   }
  },
  "git": {
-  "sha": "1313fbb9ea2412e5f24cdd79cfe1c119cf04be29",
+  "sha": "f20de1855d89c0c88edeb34f9bf42449fe67d124",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "f20de18",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fecha 7 itens ja implementados no codigo (F12 F15 F19 F43 C4 C5 QA3) (#680)",
+    "files": [
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md"
+    ]
+   },
    {
     "sha": "1313fbb",
     "date": "2026-12-14",
@@ -147983,15 +147992,6 @@
      "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
      "src/components/lux/monitoring/webScrapeExtract.ts"
     ]
-   },
-   {
-    "sha": "d4e0f90",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(web-scrape): liga a flag da extracao por IA (web_scrape_extract_enabled) (#634)",
-    "files": [
-     "supabase/migrations/20261214171000_ativa_extracao_ia_web_scrape.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -148000,12 +148000,12 @@
     11
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     6
    ],
    [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    5
+    "src/integrations/supabase/types.ts",
+    6
    ],
    [
     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",

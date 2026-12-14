@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1313fbb9ea2412e5f24cdd79cfe1c119cf04be29",
+  "commit": "f20de1855d89c0c88edeb34f9bf42449fe67d124",
   "branch": "main",
-  "data_commit": "2026-12-14T18:14:00-03:00",
+  "data_commit": "2026-12-14T18:41:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f20de18",
+    "data": "2026-12-14",
+    "assunto": "docs(auditoria): fecha 7 itens ja implementados no codigo (F12 F15 F19 F43 C4 C5 QA3) (#680)"
+   },
    {
     "sha": "1313fbb",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "cf2097b",
     "data": "2026-12-14",
     "assunto": "fix(banco): destrava aplicacao das migrations e revoga anon nas funcoes de gatilho (#642)"
-   },
-   {
-    "sha": "dfc8e57",
-    "data": "2026-12-14",
-    "assunto": "fix(banco): auditoria tolera org inexistente e destrava as migrations do trem (#639)"
    }
   ],
   "arquivos_mudados_7d": 494,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 797
+    "mudancas": 794
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 69
+    "mudancas": 68
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 69
+    "mudancas": 68
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -254,6 +254,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 11
    },
@@ -272,10 +276,6 @@
    {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/lux/SettingsView.tsx",

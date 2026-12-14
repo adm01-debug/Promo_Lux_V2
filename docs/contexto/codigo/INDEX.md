@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1313fbb9ea2412e5f24cdd79cfe1c119cf04be29` (2026-12-14T18:14:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f20de1855d89c0c88edeb34f9bf42449fe67d124` (2026-12-14T18:41:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -293,13 +293,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 11035 nós · 24497 arestas · 995 comunidades · grafo do commit `1313fbb9`
+- 11035 nós · 24497 arestas · 995 comunidades · grafo do commit `f20de185`
 - comunidades maiores: react (281), useActiveOrganization (264), badge.tsx (250), cn (243), ref_https (126), ref_node_fs (123), vitest (104), tooltip.tsx (94), withOrg.ts (90), public-api/index.ts (81), gerar.mjs (79), AttributionTab.tsx (74)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), useDemo() (src/contexts/demo-context.ts), q() (scripts/supabase_snapshot/snapshot.py), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (69)
+- docs/qa/05-PROGRESSO.md (68)
 - docs/auditoria-planejado/02-gaps-enterprise.md (38)
 - src/integrations/supabase/types.ts (22)
 - package.json (16)
@@ -313,7 +313,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/App.tsx (12)
 - src/components/lux/CompaniesView.tsx (12)
 - src/components/lux/LushaIntelligenceView.tsx (12)
-- docs/auditoria-planejado/06-backend-banco.md (11)
+- docs/auditoria-planejado/01-funcionalidades-frontend.md (11)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -427,6 +427,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-14 `f20de18` docs(auditoria): fecha 7 itens ja implementados no codigo (F12 F15 F19 F43 C4 C5 QA3) (#680)
 - 2026-12-14 `1313fbb` feat(workflows): historico completo de execucoes no card (F11) (#675)
 - 2026-12-14 `9093742` fix(a11y): ultimos 4 botoes de icone sem nome acessivel (F2) (#681)
 - 2026-12-14 `32bdcb3` fix(ai-agent): contexto do agente passa a ser da organizacao ativa (F23) (#678)
@@ -441,7 +442,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `5bcc7ff` feat(mensageria): canais WhatsApp Cloud API e Twilio SMS com credencial cifrada (G9) (#652)
 - 2026-12-14 `3301404` feat(push): notificacoes Web Push no PWA (G11) (#651)
 - 2026-12-14 `619c085` feat(org): liga runWithOrgRetry ao salvar empresa (#660)
-- 2026-12-14 `b3db975` build(vercel): nao publica previa de branches de agentes nem da contexto (#635)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

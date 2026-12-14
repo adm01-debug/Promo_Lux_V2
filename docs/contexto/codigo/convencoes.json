@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): fecha 7 itens ja implementados no codigo (F12 F15 F19 F43 C4 C5 QA3) (#680)",
    "feat(workflows): historico completo de execucoes no card (F11) (#675)",
    "fix(a11y): ultimos 4 botoes de icone sem nome acessivel (F2) (#681)",
    "fix(ai-agent): contexto do agente passa a ser da organizacao ativa (F23) (#678)",
-   "fix(edges): tempo-limite em message-send e nas chamadas internas do workflow-engine (#677)",
-   "feat(sinais): seletor de empresa grava company_id no sinal (F9) (#674)"
+   "fix(edges): tempo-limite em message-send e nas chamadas internas do workflow-engine (#677)"
   ]
  },
  "pr_template": null,
