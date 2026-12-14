@@ -253,8 +253,8 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
                 <div className="glass rounded-lg p-3 flex flex-wrap items-center gap-2 text-sm">
                   <Zap className="h-4 w-4 text-muted-foreground" />
                   <span className="text-muted-foreground">Disparar quando:</span>
-                  {gatilhos.map((g) => (
-                    <Badge key={g.event} variant="secondary" className="text-xs">{rotuloDoGatilho(g)}</Badge>
+                  {gatilhos.map((g, i) => (
+                    <Badge key={`${g.event}-${i}`} variant="secondary" className="text-xs">{rotuloDoGatilho(g)}</Badge>
                   ))}
                 </div>
               )}

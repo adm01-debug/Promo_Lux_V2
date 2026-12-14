@@ -132,6 +132,31 @@ describe("WorkflowCard", () => {
     expect(screen.getByText("Negócio mudou de estágio · Só quando ganho")).toBeInTheDocument();
   });
 
+  it("mostra dois gatilhos do mesmo evento com filtros diferentes", () => {
+    const erro = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <WorkflowCard
+        {...defaultProps}
+        workflow={{
+          ...mockWorkflow,
+          config: {
+            triggers: [
+              { event: "negocio_mudou_estagio", filtro: { stage_kind: "won" } },
+              { event: "negocio_mudou_estagio", filtro: { stage_kind: "lost" } },
+            ],
+          },
+        }}
+        isExpanded={true}
+        canEdit={false}
+      />,
+    );
+
+    expect(screen.getByText("Negócio mudou de estágio · Só quando ganho")).toBeInTheDocument();
+    expect(screen.getByText("Negócio mudou de estágio · Só quando perdido")).toBeInTheDocument();
+    expect(erro.mock.calls.some((args) => String(args[0]).includes("same key"))).toBe(false);
+    erro.mockRestore();
+  });
+
   it("não mostra o bloco de leitura quando não há gatilhos", () => {
     render(<WorkflowCard {...defaultProps} isExpanded={true} canEdit={false} />);
     expect(screen.queryByText("Disparar quando:")).not.toBeInTheDocument();
