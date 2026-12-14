@@ -39,7 +39,7 @@ const ENTRADAS = Object.entries(TRASH_LABEL_COLUMN) as [
 ][];
 
 describe("TRASH_LABEL_COLUMN ↔ types.ts", () => {
-  it("cobre as dez tabelas com soft delete", () => {
+  it("cobre as doze tabelas com soft delete", () => {
     expect(Object.keys(TRASH_LABEL_COLUMN).sort()).toEqual([
       "api_keys",
       "campaigns",
@@ -48,7 +48,9 @@ describe("TRASH_LABEL_COLUMN ↔ types.ts", () => {
       "email_accounts",
       "email_suppressions",
       "email_templates",
+      "message_channels",
       "scheduled_reports",
+      "teams",
       "webhooks",
       "workflows",
     ]);
