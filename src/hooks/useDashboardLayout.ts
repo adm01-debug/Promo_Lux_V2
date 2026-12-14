@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import { getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { normalizarLargura, LARGURA_PADRAO, type DashboardLargura } from "@/lib/dashboard-layout";
 import { toast } from "sonner";
 
 const LAYOUT_KEY = "lux-dashboard-widget-order";
@@ -13,6 +14,8 @@ const DASHBOARD_KEY = "default";
 export interface DashboardWidget {
   id: string;
   visible?: boolean;
+  /** Largura na grade; ausente nos layouts antigos = linha inteira. */
+  largura?: string;
 }
 
 /** Lê o layout legado do localStorage (usado como cache e como fallback). */
@@ -106,13 +109,35 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
     },
   );
 
+  // Largura por widget (gap R4.9/F1: redimensionar). Grava só os que diferem do
+  // padrão para o layout antigo continuar do mesmo tamanho.
+  const largurasDoBanco =
+    query.data == null
+      ? null
+      : query.data
+          .filter((w) => normalizarLargura(w.largura) !== normalizarLargura(undefined))
+          .map((w) => `${w.id}:${normalizarLargura(w.largura)}`)
+          .join(",");
+  const [larguras, setLarguras] = useResetOnChange<Partial<Record<T, DashboardLargura>>>(
+    largurasDoBanco ?? "sem-layout",
+    () => {
+      const out: Partial<Record<T, DashboardLargura>> = {};
+      if (!largurasDoBanco) return out;
+      largurasDoBanco.split(",").forEach((par) => {
+        const [id, largura] = par.split(":");
+        if ((defaultOrder as string[]).includes(id)) out[id as T] = normalizarLargura(largura);
+      });
+      return out;
+    },
+  );
+
   // Espelha a ordem exibida no cache local (o banco segue via saveOrder).
   useEffect(() => {
     writeLocal(order.map((id) => ({ id })));
   }, [order]);
 
   const persist = useMutation({
-    mutationFn: async (next: { ids: T[]; ocultos: T[] }) => {
+    mutationFn: async (next: { ids: T[]; ocultos: T[]; larguras: Partial<Record<T, DashboardLargura>> }) => {
       if (!user) return;
       const { data, error } = await supabase
         .from("dashboard_layouts")
@@ -124,6 +149,7 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
             widgets: next.ids.map((id) => ({
               id,
               visible: !next.ocultos.includes(id),
+              largura: next.larguras[id] ?? LARGURA_PADRAO,
             })) as unknown as never,
           },
           { onConflict: "user_id,organization_id,dashboard_key" },
@@ -148,9 +174,9 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
     (next: T[]) => {
       setOrder(next);
       writeLocal(next.map((id) => ({ id })));
-      persist.mutate({ ids: next, ocultos });
+      persist.mutate({ ids: next, ocultos, larguras });
     },
-    [persist, ocultos, setOrder],
+    [persist, ocultos, larguras, setOrder],
   );
 
   /** Mostra/esconde um widget, mantendo-o na ordem para quando voltar. */
@@ -160,22 +186,39 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
         ? ocultos.filter((o) => o !== id)
         : [...ocultos, id];
       setOcultos(nextOcultos);
-      persist.mutate({ ids: order, ocultos: nextOcultos });
+      persist.mutate({ ids: order, ocultos: nextOcultos, larguras });
     },
-    [ocultos, order, persist, setOcultos],
+    [ocultos, order, larguras, persist, setOcultos],
+  );
+
+  /** Alterna linha inteira ↔ meia largura (redimensionamento do widget). */
+  const alternarLargura = useCallback(
+    (id: T) => {
+      const atual = larguras[id] ?? LARGURA_PADRAO;
+      const proxima = atual === "half" ? LARGURA_PADRAO : "half";
+      setLarguras({ ...larguras, [id]: proxima });
+      persist.mutate({ ids: order, ocultos, larguras: { ...larguras, [id]: proxima } });
+    },
+    [larguras, ocultos, order, persist, setLarguras],
   );
 
   const resetOrder = useCallback(() => {
     setOcultos([]);
-    saveOrder(defaultOrder);
+    setLarguras({});
+    setOrder(defaultOrder);
+    writeLocal(defaultOrder.map((id) => ({ id })));
+    // reset tambem zera as larguras, entao persiste direto em vez de saveOrder
+    persist.mutate({ ids: defaultOrder, ocultos: [], larguras: {} });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [saveOrder]);
+  }, [persist, setOcultos, setLarguras, setOrder]);
 
   return {
     order,
     ocultos,
+    larguras,
     saveOrder,
     toggleVisible,
+    alternarLargura,
     resetOrder,
     isLoading: query.isLoading,
     isSaving: persist.isPending,
