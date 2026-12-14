@@ -58,6 +58,11 @@ CREATE TRIGGER audit_logs_org_existente
   BEFORE INSERT ON public.audit_logs
   FOR EACH ROW EXECUTE FUNCTION public.audit_logs_org_existente();
 
+-- Mesma postura das demais funcoes de gatilho (20261204180000): o PostgreSQL
+-- dispara gatilho sem exigir EXECUTE de quem fez a DML, entao expor a anon nao
+-- serve para nada e o guard de grants recusa a exposicao nova.
+REVOKE EXECUTE ON FUNCTION public.audit_logs_org_existente() FROM PUBLIC, anon;
+
 DELETE FROM public.organization_members m
  WHERE NOT EXISTS (SELECT 1 FROM public.organizations o WHERE o.id = m.organization_id)
     OR NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = m.user_id);
