@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37099ae845` · branch `main` · 2026-12-14 10:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `619c08540c` · branch `main` · 2026-12-14 11:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -419,7 +419,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `intent_signals` | `created_at` | default now() |
 | `intent_signals` | `user_id` | default auth.uid(); FK → users.id ON DELETE CASCADE |
 | `intent_signals` | `organization_id` | default public.default_org_for_current_user() |
-| `intent_signals` | `(tabela)` | constraint intent_signals_type_check CHECK (type IN ('website_visit','hiring','funding','tech_adoption','content_engagement')) |
+| `intent_signals` | `(tabela)` | constraint intent_signals_type_check CHECK (type = ANY (ARRAY[ 'website_visit'::text, 'hiring'::text, 'funding'::text, 'tech_adoption'::text, 'content_engagement'::text, 'news'::text, 'layoffs'::text, 'exec_change'::text ])) |
 | `campaigns` | `id` | PK; default gen_random_uuid() |
 | `campaigns` | `name` | obrigatório |
 | `campaigns` | `status` | default 'draft'::public.campaign_status |
@@ -1111,6 +1111,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `email` | compara, escreve | `supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-writer-bulk/index.ts` |
 | `tipo` | `empresa` | escreve | `extension/content.js` |
 | `tipo` | `engagement` | escreve | `src/lib/companyTimeline.ts` |
+| `tipo` | `exec_change` | escreve | `supabase/functions/_shared/news-signals.ts` |
+| `tipo` | `funding` | escreve | `supabase/functions/_shared/news-signals.ts` |
+| `tipo` | `hiring` | escreve | `supabase/functions/_shared/news-signals.ts` |
+| `tipo` | `layoffs` | escreve | `supabase/functions/_shared/news-signals.ts` |
+| `tipo` | `news` | compara, escreve | `supabase/functions/_shared/news-signals.ts` |
 | `tipo` | `notify` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
 | `tipo` | `open` | escreve | `src/lib/pipeline-funnel.ts` |
 | `tipo` | `outreach` | escreve | `src/lib/companyTimeline.ts` |
@@ -1444,6 +1449,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | HikerErrorClass | rate_limit \| server \| network \| client \| not_found \| auth \| timeout | `supabase/functions/_shared/hiker-client.ts` |
 | InstagramTargetType | profile \| posts \| hashtag \| comments | `supabase/functions/_shared/instagram-config-hash.ts` |
 | LogLevel | info \| warn \| error | `supabase/functions/_shared/log-estruturado.ts` |
+| TipoSinalNoticia | news \| hiring \| funding \| layoffs \| exec_change | `supabase/functions/_shared/news-signals.ts` |
 | NotificationPrefKey | email_notifs \| signal_notifs \| scrape_notifs \| weekly_report | `supabase/functions/_shared/notification-preferences.ts` |
 | OmkarReviewsSort | newest \| most_relevant \| highest_rating \| lowest_rating | `supabase/functions/_shared/omkar-gmaps-config.ts` |
 | LogLevel | info \| warn \| error | `supabase/functions/_shared/oracle-logger.ts` |
@@ -2035,6 +2041,10 @@ _nenhum item encontrado_
   ```
   const bad = en.filter((d) => !LUSHA_DEPARTMENTS.includes(d)); if (bad.length > 0) { throw new Error( `departamento inválido para a Lusha: ${bad.join(", ")}. ` + `Válidos: ${LUSHA_DEPARTMENTS.join(", ")}`, ); }
   ```
+- **urlFeedGoogleNews(consulta: string)** — `supabase/functions/_shared/news-signals.ts`
+  ```
+  const params = new URLSearchParams({ q: consulta, hl: "pt-BR", gl: "BR", ceid: "BR:pt-419", }); return `https://news.google.com/rss/search?${params.toString()}`;
+  ```
 - **validarCriacaoUsuarioScim(body: unknown)** — `supabase/functions/_shared/scim-core.ts`
   ```
   const raiz = objetoJson(body); if (!raiz) return { ok: false, detalhe: "Payload deve ser um objeto JSON" }; if (raiz.emails !== undefined) { if (!Array.isArray(raiz.emails)) return { ok: false, detalhe: "emails deve ser uma lista" }; for (const item of raiz.emails) { const email = objetoJson(item); if (!email) return { ok: false, detalhe: "emails[i] deve ser um objeto" }; if (email.value !== undefined && typeof email.value !== "string") { return { ok: false, detalhe: "emails[i].value deve ser te …
@@ -2090,6 +2100,10 @@ _nenhum item encontrado_
 - **validarPerfil(bruto: unknown)** — `supabase/functions/extension-ingest/normalize.ts`
   ```
   perfil?: PerfilLinkedIn; erros: string[];
+  ```
+- **buscarFeed(consulta: ConsultaNoticia)** — `supabase/functions/news-signals-collect/index.ts`
+  ```
+  const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), TIMEOUT_FETCH_MS); try { const resp = await fetch(urlFeedGoogleNews(consulta.consulta), { signal: ctrl.signal, headers: { "User-Agent": "Mozilla/5.0 (compatible; LUX-NewsSignals/1.0)", Accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.8", }, redirect: "follow", }); if (!resp.ok) return []; const xml = await resp.text(); return extrairSinais(xml, consulta, { janelaDias: JANELA_DIAS }); } catch { return []; …
   ```
 - **lerPrecosDeEnriquecimento(admin: SupabaseClient, organizationId: string, logger: OracleLogger,)** — `supabase/functions/oracle-enrich-contact/index.ts`
   ```
@@ -2363,6 +2377,11 @@ _nenhum item encontrado_
 | `LUSHA_DM_API_VERSION` | `"v3"` | `supabase/functions/lusha-decision-makers/index.ts` |
 | `REVEAL_RATE_LIMIT_PER_HOUR` | `50` | `supabase/functions/lusha-reveal/index.ts` |
 | `ESCOPO` | `"mcp-query"` | `supabase/functions/mcp-query/index.ts` |
+| `LOTE_PADRAO` | `3` | `supabase/functions/news-signals-collect/index.ts` |
+| `LOTE_MAX` | `10` | `supabase/functions/news-signals-collect/index.ts` |
+| `TIMEOUT_FETCH_MS` | `9` | `supabase/functions/news-signals-collect/index.ts` |
+| `JANELA_DIAS` | `30` | `supabase/functions/news-signals-collect/index.ts` |
+| `TETO_SINAIS_POR_EMPRESA` | `25` | `supabase/functions/news-signals-collect/index.ts` |
 | `ALERT_EVENT` | `"security.org_violation_threshold"` | `supabase/functions/org-violation-alerts/index.ts` |
 | `ERROR_RATE_THRESHOLD` | `5.0` | `supabase/functions/pg-net-watchdog/index.ts` |
 | `BACKLOG_THRESHOLD` | `100` | `supabase/functions/pg-net-watchdog/index.ts` |
@@ -2773,6 +2792,7 @@ _nenhum item encontrado_
 | Falha ao exportar: ${err.message} | `src/components/lux/GmapsScraperView.tsx` |
 | Falha ao importar: ${err.message} | `src/components/lux/GmapsScraperView.tsx` |
 | Erro ao atualizar | `src/components/lux/IntentSignalsView.tsx` |
+| Erro ao coletar notícias | `src/components/lux/IntentSignalsView.tsx` |
 | Erro ao detectar | `src/components/lux/IntentSignalsView.tsx` |
 | Erro ao remover o sinal | `src/components/lux/IntentSignalsView.tsx` |
 |            className= | `src/components/lux/LushaIntelligenceView.tsx` |
@@ -2987,8 +3007,7 @@ _nenhum item encontrado_
 | Cookie LeadContact expirou. Renove no vault. | `src/hooks/useOracleV2.ts` |
 | Empresa não encontrada na Lusha. | `src/hooks/useOracleV2.ts` |
 | Enriquecimento falhou: ${err.message} | `src/hooks/useOracleV2.ts` |
-| Envio ao Bitrix falhou: ${msg} | `src/hooks/useOracleV2.ts` |
-| … +160 linhas — lista completa em `context.json` | |
+| … +161 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3023,7 +3042,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2798 testes em 311 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2821 testes em 312 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3038,6 +3057,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/email-writer.test.ts` | 25 | lerTextoPersonalizado · aceita JSON puro · remove cerca de markdown · devolve null quando nao e JSON … |
 | `supabase/functions/_shared/__tests__/ssrf-guard.test.ts` | 25 | isPrivateOrReservedIPv4 · bloqueia ${nome} (${ip}) · permite ${nome} (${ip}) · isPrivateOrReservedIPv6 … |
 | `supabase/functions/_shared/__tests__/lead-identity.test.ts` | 24 | normalizePersonName · remove acento, caixa e espaço extra · remove título de tratamento e sufixo geracional · remove pronomes/siglas entre parênteses e e-mail colado … |
+| `supabase/functions/news-signals-collect/__tests__/news-signals.test.ts` | 23 | montarConsultas · cria uma consulta por tipo e ignora nome vazio · urlFeedGoogleNews · codifica a consulta e fixa pt-BR/BR … |
 | `src/hooks/__tests__/useInstagramResults.test.ts` | 21 | flattenInstagramResult · achata o contato que vive dentro do JSONB normalized · aceita normalized serializado como texto JSON · não inventa dado quando normalized vem nulo ou inválido … |
 | `supabase/functions/_shared/__tests__/phone-br.test.ts` | 21 | normalizePhoneBR · normaliza celular BR 11 dígitos · normaliza fixo BR 10 dígitos · aceita já com +55 … |
 | `src/lib/__tests__/mfa-policy.test.ts` | 20 | parseAdminMfaPolicy · lê a resposta da RPC · trata resposta ausente ou inválida como política desligada · não aceita valor que não seja booleano true … |
@@ -3326,8 +3346,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/gmaps-mapper.test.ts` | 3 | parseCsv respects quoted commas and escapes · mapGmapsRow extracts full 36-field set from gosom CSV row · mapGmapsRow uses safe fallbacks for missing fields |
 | `supabase/functions/_shared/__tests__/linkedin-url.test.ts` | 3 | publicIdFromLinkedInUrl · extrai de ${nome} · retorna vazio para ${nome} |
 | `e2e/dlq-web-smoke.spec.ts` | 2 | DLQ web — smoke · ciclo enqueue → DLQ → snapshot → replay |
-| `e2e/lusha-smoke.spec.ts` | 2 | Lusha Intelligence — smoke · carrega a view sem erros de runtime |
-| … +11 linhas — lista completa em `context.json` | | |
+| … +12 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

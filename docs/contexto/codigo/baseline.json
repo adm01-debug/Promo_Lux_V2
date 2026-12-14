@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "37099ae845dcc6f70bd1bd05ae61728ea69f40dd",
+  "commit": "619c08540c11fae7b1dfdead463a7d4a129f0783",
   "branch": "main",
-  "data_commit": "2026-12-14T07:09:44-03:00",
+  "data_commit": "2026-12-14T07:55:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "619c085",
+    "data": "2026-12-14",
+    "assunto": "feat(org): liga runWithOrgRetry ao salvar empresa (#660)"
+   },
+   {
+    "sha": "b3db975",
+    "data": "2026-12-14",
+    "assunto": "build(vercel): nao publica previa de branches de agentes nem da contexto (#635)"
+   },
+   {
+    "sha": "55f1287",
+    "data": "2026-12-14",
+    "assunto": "feat(crm): sinais de intenção automáticos por notícia (D5) (#648)"
+   },
    {
     "sha": "37099ae",
     "data": "2026-12-14",
@@ -116,32 +131,17 @@
     "sha": "3349d32",
     "data": "2026-12-13",
     "assunto": "fix(organizacoes): membro desprovisionado por SCIM perde acesso (#628)"
-   },
-   {
-    "sha": "1291819",
-    "data": "2026-12-13",
-    "assunto": "docs(auditoria): reconferencia de LGPD, item 32, H4, R4.3 e D2 contra codigo e producao (#613)"
-   },
-   {
-    "sha": "2fe6859",
-    "data": "2026-12-13",
-    "assunto": "feat(tarefas): tarefa vira evento de calendario (.ics) (#610)"
-   },
-   {
-    "sha": "529516b",
-    "data": "2026-12-13",
-    "assunto": "feat(workflows): gatilhos por evento no motor (E3) (#612)"
    }
   ],
-  "arquivos_mudados_7d": 462,
+  "arquivos_mudados_7d": 467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 806
+    "mudancas": 805
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 188
+    "mudancas": 189
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "package.json",
@@ -294,7 +294,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/hooks/useDeals.ts",
+    "arquivo": "src/components/lux/IntentSignalsView.tsx",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1741,
-  "arquivos_codigo": 1065,
-  "linhas_codigo": 178333,
+  "arquivos_total": 1745,
+  "arquivos_codigo": 1068,
+  "linhas_codigo": 179347,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -320,11 +320,11 @@
   "modulos": 24,
   "componentes": 297,
   "hooks": 114,
-  "edge_functions": 73,
+  "edge_functions": 74,
   "tabelas": 141,
-  "migrations": 435,
-  "cron_jobs": 57,
-  "testes": 329,
+  "migrations": 436,
+  "cron_jobs": 58,
+  "testes": 330,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 120
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 403,
-   "linhas": 66498
+   "linhas": 66578
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,7 +588,7 @@
   },
   "src/integrations": {
    "arquivos": 19,
-   "linhas": 11091
+   "linhas": 11094
   },
   "src/lib": {
    "arquivos": 125,
@@ -611,8 +611,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 255,
-   "linhas": 46631
+   "arquivos": 258,
+   "linhas": 47562
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -630,7 +630,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8977
+   "linhas": 8980
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",

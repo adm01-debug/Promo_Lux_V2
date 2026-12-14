@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 435,
+ "migrations": 436,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -1659,6 +1659,12 @@
    "agenda": "*/15 * * * *",
    "migration": "20261121190000_version_crons_with_vault_key.sql",
    "chama_edge": "latency-alerts"
+  },
+  {
+   "nome": "news-signals-collect-daily",
+   "agenda": "20 6 * * *",
+   "migration": "20261214182000_news_signals_d5.sql",
+   "chama_edge": "news-signals-collect"
   },
   {
    "nome": "notificar-tarefas-5min",
@@ -6786,6 +6792,13 @@
      "default": null,
      "ref": null
     },
+    "last_news_collect_at": {
+     "tipo": "timestamp with time zone",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "lat": {
      "tipo": "double precision",
      "nn": false,
@@ -7136,6 +7149,11 @@
      "unico": false
     },
     {
+     "nome": "idx_companies_last_news_collect",
+     "colunas": "last_news_collect_at NULLS FIRST",
+     "unico": false
+    },
+    {
      "nome": "idx_companies_lifecycle_stage",
      "colunas": "organization_id, lifecycle_stage",
      "unico": false
@@ -7244,6 +7262,7 @@
     "instagram_url": "string | null",
     "ipc_score": "number | null",
     "last_funding_at": "string | null",
+    "last_news_collect_at": "string | null",
     "lat": "number | null",
     "latitude": "number | null",
     "lifecycle_changed_at": "string | null",
@@ -7297,6 +7316,7 @@
     "email-writer-bulk",
     "hubspot-sync",
     "mcp",
+    "news-signals-collect",
     "oracle-search-decisors",
     "pipedrive-sync",
     "rls-tests",
@@ -12012,6 +12032,7 @@
    "usada_no_front": 3,
    "usada_em_edges": [
     "lead-score-ai",
+    "news-signals-collect",
     "technographics-detect"
    ],
    "triggers": [
@@ -16820,6 +16841,7 @@
     "lead-score-ai",
     "lusha-decision-makers",
     "mcp-query",
+    "news-signals-collect",
     "org-violation-alerts",
     "pipedrive-sync",
     "rls-tests",

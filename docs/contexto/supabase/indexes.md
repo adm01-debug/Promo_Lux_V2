@@ -424,6 +424,10 @@ Uso e tamanho em `stats.md`.
 | public.places_api_usage | places_api_usage_organization_id_month_key | btree | organization_id, month | sim | sim |  |
 | public.places_api_usage | places_api_usage_pkey | btree | id | sim | sim |  |
 | public.profiles | profiles_pkey | btree | id | sim | sim |  |
+| public.push_subscriptions | idx_push_subscriptions_org | btree | organization_id | não | sim |  |
+| public.push_subscriptions | idx_push_subscriptions_user | btree | user_id | não | sim |  |
+| public.push_subscriptions | push_subscriptions_endpoint_key | btree | endpoint | sim | sim |  |
+| public.push_subscriptions | push_subscriptions_pkey | btree | id | sim | sim |  |
 | public.qa_ingest_tokens | idx_qa_ingest_tokens_created_by | btree | created_by | não | sim |  |
 | public.qa_ingest_tokens | qa_ingest_tokens_active_idx | btree | created_at | não | sim | `(revoked_at IS NULL)` |
 | public.qa_ingest_tokens | qa_ingest_tokens_pkey | btree | id | sim | sim |  |

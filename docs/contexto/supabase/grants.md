@@ -376,6 +376,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.profiles | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.profiles | ci_guards_ro | SELECT |
 | public.profiles | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.push_subscriptions | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.push_subscriptions | ci_guards_ro | SELECT |
+| public.push_subscriptions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.qa_ingest_tokens | ci_guards_ro | SELECT |
 | public.qa_ingest_tokens | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.qa_reaper_runs | authenticated | SELECT |

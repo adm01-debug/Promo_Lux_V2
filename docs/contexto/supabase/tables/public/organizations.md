@@ -112,6 +112,7 @@
 | public.organization_members | organization_members_organization_id_fkey | organization_id | CASCADE |
 | public.pii_redaction_rules | pii_redaction_rules_organization_id_fkey | organization_id | CASCADE |
 | public.places_api_usage | places_api_usage_organization_id_fkey | organization_id | CASCADE |
+| public.push_subscriptions | push_subscriptions_organization_id_fkey | organization_id | CASCADE |
 | public.retry_policy_advisories | retry_policy_advisories_organization_id_fkey | organization_id | CASCADE |
 | public.role_permissions | role_permissions_organization_id_fkey | organization_id | CASCADE |
 | public.sales_goals | sales_goals_organization_id_fkey | organization_id | CASCADE |

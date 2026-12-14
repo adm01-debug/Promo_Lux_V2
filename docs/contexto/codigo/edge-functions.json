@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 73,
+ "total": 74,
  "verify_jwt_false": [
   "admin-list-companies",
   "bitrix-pull",
@@ -149,6 +149,7 @@
   "supabase/functions/_shared/lusha-client.ts",
   "supabase/functions/_shared/lusha-credit-log.ts",
   "supabase/functions/_shared/lusha-departments.ts",
+  "supabase/functions/_shared/news-signals.ts",
   "supabase/functions/_shared/notification-preferences.ts",
   "supabase/functions/_shared/omkar-gmaps-config.ts",
   "supabase/functions/_shared/oracle-logger.ts",
@@ -1716,6 +1717,42 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
    "testes": 0
+  },
+  {
+   "nome": "news-signals-collect",
+   "entrada": "supabase/functions/news-signals-collect/index.ts",
+   "arquivos": 1,
+   "linhas": 289,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "companies",
+    "intent_signals",
+    "organization_members"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cors.ts",
+    "cron-auth.ts",
+    "news-signals.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/lux/IntentSignalsView.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "oracle-cookies-preflight",

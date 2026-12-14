@@ -1452,7 +1452,7 @@
     "EditCompanyDialog"
    ],
    "export_default": null,
-   "linhas": 470,
+   "linhas": 472,
    "dominio": "components/lux",
    "hooks_locais": [
     "useResetOnChange",
@@ -1930,7 +1930,7 @@
     "IntentSignalsView"
    ],
    "export_default": null,
-   "linhas": 518,
+   "linhas": 596,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -1940,6 +1940,7 @@
     "intent_signals"
    ],
    "edges": [
+    "news-signals-collect",
     "technographics-detect"
    ],
    "usado_por": 1,

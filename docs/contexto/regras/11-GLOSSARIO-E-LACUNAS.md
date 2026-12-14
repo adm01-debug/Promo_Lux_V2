@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37099ae845` · branch `main` · 2026-12-14 10:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `619c08540c` · branch `main` · 2026-12-14 11:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -40,7 +40,7 @@
 | `cnpj_enrich_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `cnpj_enrich_queue` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `cnpj_enrich_rate_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 59 colunas | migration |
+| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 60 colunas | migration |
 | `company_lifecycle_history` | Uma linha por mudanca de estagio de ciclo de vida da empresa. Serve de funil e de trilha de auditoria. | 7 colunas | migration |
 | `company_reviews` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `company_score_history` | Etapa 098: uma linha por mudanca de ipc_score, para auditar e desfazer recalculo. | 8 colunas | migration |
@@ -252,6 +252,7 @@
 | `HikerErrorClass` (TS) | rate_limit \| server \| network \| client \| not_found \| auth \| timeout |  | `supabase/functions/_shared/hiker-client.ts` |
 | `InstagramTargetType` (TS) | profile \| posts \| hashtag \| comments |  | `supabase/functions/_shared/instagram-config-hash.ts` |
 | `LogLevel` (TS) | info \| warn \| error |  | `supabase/functions/_shared/log-estruturado.ts` |
+| `TipoSinalNoticia` (TS) | news \| hiring \| funding \| layoffs \| exec_change |  | `supabase/functions/_shared/news-signals.ts` |
 | `NotificationPrefKey` (TS) | email_notifs \| signal_notifs \| scrape_notifs \| weekly_report |  | `supabase/functions/_shared/notification-preferences.ts` |
 | `OmkarReviewsSort` (TS) | newest \| most_relevant \| highest_rating \| lowest_rating |  | `supabase/functions/_shared/omkar-gmaps-config.ts` |
 | `LogLevel` (TS) | info \| warn \| error |  | `supabase/functions/_shared/oracle-logger.ts` |

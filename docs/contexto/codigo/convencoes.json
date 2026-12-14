@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (265)",
+   "co-localizado (__tests__) (266)",
    "co-localizado (*.test) (30)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(org): liga runWithOrgRetry ao salvar empresa (#660)",
+   "build(vercel): nao publica previa de branches de agentes nem da contexto (#635)",
+   "feat(crm): sinais de intenção automáticos por notícia (D5) (#648)",
    "feat: visibilidade por registro (privado/time/org) - A4 (#650)",
-   "feat(integracoes): extensao Chrome LinkedIn -> LUX com ingestao por API key (#654)",
-   "fix(banco): REVOKE de audit_logs_append_only depois do CREATE (#645)",
-   "feat(crm): firmographics completos na ficha da empresa (D4) (#647)",
-   "feat(crm): aba Social na ficha da empresa com posts, sentimento e engajamento (D6) (#646)"
+   "feat(integracoes): extensao Chrome LinkedIn -> LUX com ingestao por API key (#654)"
   ]
  },
  "pr_template": null,

@@ -512,6 +512,7 @@
     "lusha-cookie-health",
     "lusha-decision-makers",
     "lusha-search",
+    "news-signals-collect",
     "oracle-cookies-preflight",
     "oracle-enrich-contact",
     "oracle-push-bitrix",
@@ -2426,6 +2427,7 @@
     "lusha-cookie-health",
     "lusha-decision-makers",
     "lusha-search",
+    "news-signals-collect",
     "oracle-cookies-preflight",
     "oracle-enrich-contact",
     "oracle-push-bitrix",
@@ -3005,6 +3007,7 @@
     "transferir_propriedade"
    ],
    "edges": [
+    "news-signals-collect",
     "technographics-detect",
     "workflow-engine"
    ],
@@ -3017,7 +3020,7 @@
     "CFO",
     "CTO"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "id": "lusha",

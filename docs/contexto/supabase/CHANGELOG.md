@@ -2,6 +2,17 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 11:26 UTC
+
+- **colunas** adicionado (9): `public.push_subscriptions.auth`, `public.push_subscriptions.created_at`, `public.push_subscriptions.endpoint`, `public.push_subscriptions.id`, `public.push_subscriptions.last_seen_at`, `public.push_subscriptions.organization_id`, `public.push_subscriptions.p256dh`, `public.push_subscriptions.user_agent`, `public.push_subscriptions.user_id`
+- **constraints** adicionado (4): `public.push_subscriptions.push_subscriptions_endpoint_key`, `public.push_subscriptions.push_subscriptions_organization_id_fkey`, `public.push_subscriptions.push_subscriptions_pkey`, `public.push_subscriptions.push_subscriptions_user_id_fkey`
+- **grants** adicionado (3): `public.push_subscriptions:authenticated`, `public.push_subscriptions:ci_guards_ro`, `public.push_subscriptions:service_role`
+- **indexes** adicionado (4): `public.idx_push_subscriptions_org`, `public.idx_push_subscriptions_user`, `public.push_subscriptions_endpoint_key`, `public.push_subscriptions_pkey`
+- **lints** adicionado (4): `policy_auth_fn_not_wrapped:public.push_subscriptions.push_subscriptions_delete_own`, `policy_auth_fn_not_wrapped:public.push_subscriptions.push_subscriptions_insert_own`, `policy_auth_fn_not_wrapped:public.push_subscriptions.push_subscriptions_select_own`, `policy_auth_fn_not_wrapped:public.push_subscriptions.push_subscriptions_update_own`
+- **migrations** adicionado (1): `20261214190000_org_push_subscriptions`
+- **policies (RLS)** adicionado (4): `public.push_subscriptions.push_subscriptions_delete_own`, `public.push_subscriptions.push_subscriptions_insert_own`, `public.push_subscriptions.push_subscriptions_select_own`, `public.push_subscriptions.push_subscriptions_update_own`
+- **tabelas** adicionado (1): `public.push_subscriptions`
+
 ## 2026-12-14 10:44 UTC
 
 - **colunas** adicionado (1): `public.companies.last_news_collect_at`

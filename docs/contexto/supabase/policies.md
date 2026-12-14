@@ -260,6 +260,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.profiles | Users can insert own profile | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = id)` |
 | public.profiles | Users can update own profile | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = id)` |  |
 | public.profiles | Users can view own profile | SELECT | PERMISSIVE | authenticated | `(auth.uid() = id)` |  |
+| public.push_subscriptions | push_subscriptions_delete_own | DELETE | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
+| public.push_subscriptions | push_subscriptions_insert_own | INSERT | PERMISSIVE | authenticated |  | `((user_id = auth.uid()) AND is_org_member(organization_id, auth.uid()))` |
+| public.push_subscriptions | push_subscriptions_select_own | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) AND is_org_member(organization_id, auth.uid()))` |  |
+| public.push_subscriptions | push_subscriptions_update_own | UPDATE | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `((user_id = auth.uid()) AND is_org_member(organization_id, auth.uid()))` |
 | public.qa_reaper_runs | qa_reaper_runs_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.qa_reaper_runs | service_role manages reaper runs | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.qa_test_runs | qa_runs_service_role_all | ALL | PERMISSIVE | service_role | `true` | `true` |

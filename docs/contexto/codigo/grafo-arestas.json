@@ -521,6 +521,7 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/api/workflows.ts",
    "src/lib/demoData.ts",
+   "src/lib/sanitize.ts",
    "src/lib/signal-groups.ts",
    "src/lib/write-guard.ts"
   ],
@@ -3404,6 +3405,11 @@
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/request-ip.ts"
+  ],
+  "supabase/functions/news-signals-collect/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/news-signals.ts"
   ],
   "supabase/functions/oracle-enrich-contact/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `37099ae845dcc6f70bd1bd05ae61728ea69f40dd` (2026-12-14T07:09:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `619c08540c11fae7b1dfdead463a7d4a129f0783` (2026-12-14T07:55:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1028), SQL (448), Markdown (120), JSON (41), JavaScript (31), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (1031), SQL (449), Markdown (120), JSON (41), JavaScript (31), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1741 |
-| arquivos_codigo | 1065 |
-| linhas_codigo | 178333 |
+| arquivos_total | 1745 |
+| arquivos_codigo | 1068 |
+| linhas_codigo | 179347 |
 | rotas | 15 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -44,11 +44,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | modulos | 24 |
 | componentes | 297 |
 | hooks | 114 |
-| edge_functions | 73 |
+| edge_functions | 74 |
 | tabelas | 141 |
-| migrations | 435 |
-| cron_jobs | 57 |
-| testes | 329 |
+| migrations | 436 |
+| cron_jobs | 58 |
+| testes | 330 |
 | workflows | 12 |
 | scripts | 76 |
 | docs_md | 120 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (278), src/pages (13), src/contexts (3)
 - hooks: src/hooks (107), src/components (4), src/contexts (3)
 - servicos_logica: src/lib (75), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (265), co-localizado (*.test) (30), e2e/ (20)
+- testes: co-localizado (__tests__) (266), co-localizado (*.test) (30), e2e/ (20)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (11), scripts/ci (5), scripts/inventario (4)
@@ -69,14 +69,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/lux | 27 | 24 | 278 | 189 | 39 | 110 |
+| components/lux | 27 | 24 | 278 | 189 | 40 | 110 |
 | components/ui | 0 | 0 | 32 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 13 | 0 | 4 |
-| hooks | 0 | 0 | 108 | 194 | 34 | 100 |
-| lib | 0 | 0 | 50 | 130 | 34 | 80 |
+| hooks | 0 | 0 | 108 | 194 | 35 | 100 |
+| lib | 0 | 0 | 50 | 130 | 35 | 80 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 3 | 13 | 13 | 199 | 41 | 111 |
+| pages | 3 | 13 | 13 | 199 | 42 | 111 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
@@ -164,6 +164,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `lusha-search` — tabelas: audit_logs, lusha_contacts, lusha_search_sessions, notifications; chamada por 2 arquivo(s) do front
 - `mcp` (verify_jwt=false) — tabelas: companies, lusha_contacts, scrape_jobs; chamada por 0 arquivo(s) do front
 - `mcp-query` — tabelas: audit_logs, organization_members; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `news-signals-collect` — tabelas: companies, intent_signals, organization_members; chamada por 1 arquivo(s) do front, por SQL/cron
 - `oracle-cookies-preflight` — tabelas: automation_execution_logs; chamada por 1 arquivo(s) do front
 - `oracle-enrich-contact` — tabelas: enrichment_provider_pricing, enrichment_provider_runs, lusha_contacts; chamada por 1 arquivo(s) do front
 - `oracle-push-bitrix` — tabelas: lusha_contacts, lusha_search_sessions; chamada por 1 arquivo(s) do front
@@ -221,6 +222,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `instagram-worker-1min` * * * * * → edge instagram-worker (20261207213000_agenda_das_automacoes.sql)
 - `job-exports-retencao-diaria` 20 4 * * * → edge prune-job-exports (20261207213000_agenda_das_automacoes.sql)
 - `latency-alerts-15min` */15 * * * * → edge latency-alerts (20261121190000_version_crons_with_vault_key.sql)
+- `news-signals-collect-daily` 20 6 * * * → edge news-signals-collect (20261214182000_news_signals_d5.sql)
 - `notificar-tarefas-5min` */5 * * * * (20261210201000_lembretes_de_tarefa_servidor.sql)
 - `org-violation-alerts-5min` 4-59/5 * * * * → edge org-violation-alerts (20261207213000_agenda_das_automacoes.sql)
 - `pg-net-snapshots-prune-weekly` 0 3 * * 0 (20260722123959_e7c39e43-b1a2-4861-a445-6343f477981a.sql)
@@ -260,7 +262,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, react-query, zod
-- hosts mais citados: promo-lux-v2.vercel.app, linkedin.com, exemplo.com, graph.microsoft.com, instagram.com, oauth2.googleapis.com, www.acme.com.br, www.linkedin.com, br.linkedin.com, gmaps.atomicabr.com.br, login.microsoftonline.com, supabase.atomicabr.com.br, empresa.com, gmail.googleapis.com, x.com
+- hosts mais citados: promo-lux-v2.vercel.app, linkedin.com, exemplo.com, graph.microsoft.com, instagram.com, oauth2.googleapis.com, www.acme.com.br, www.linkedin.com, br.linkedin.com, gmaps.atomicabr.com.br, login.microsoftonline.com, supabase.atomicabr.com.br, x.com, empresa.com, gmail.googleapis.com
 - webhooks recebidos: admin-list-companies, bitrix-pull, campaign-dispatch, campaign-enqueue-recipients, circuit-breaker-alerts, dlq-alerts, email-oauth-callback, email-poll-replies, email-unsubscribe, extension-ingest, gmaps-proxy, hubspot-sync, mcp, pg-net-watchdog, pipedrive-sync, prune-job-exports, public-api, purge-soft-deleted, qa-ingest-run, reaper-alerts, retry-policy-tuner, salesforce-sync, scim, scrape-queue-worker, send-scheduled-reports, sla-alerts, sla-auto-tune, sync-espelho, track-click, track-open, vault-cookie-health, web-scrape-discover, web-scrape-worker
 - env de integração (só nomes): APIFY_API_KEY, APIFY_TOKEN, APOLLO_API_KEY, BITRIX_WEBHOOK_BASE, BRIGHTDATA_API_TOKEN, CNPJA_API_KEY, DP_SECRET_KEY, GMAPS_OMKAR_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, HIKER_API_KEY, LOVABLE_API_KEY, LUSHA_API_KEY, MCP_SECRET, MS_OAUTH_CLIENT_ID, MS_OAUTH_CLIENT_SECRET, QA_INGEST_TOKEN, SINGU_SECRET_KEY, TRACKING_SIGNING_SECRET
 
@@ -288,15 +290,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10832 nós · 23938 arestas · 975 comunidades · grafo do commit `37099ae8`
-- comunidades maiores: Monitoring.tsx (233), button.tsx (221), react (165), ref_https (152), cn (151), use-toast.ts (138), vitest (108), ref_node_fs (94), campaign-dispatch/index.ts (93), withOrg.ts (89), Itens IMPLEMENTADO (prova de cobertura) (83), gerar.mjs (79)
+- 10873 nós · 24017 arestas · 990 comunidades · grafo do commit `619c0854`
+- comunidades maiores: button.tsx (255), Monitoring.tsx (235), react (180), utils.ts (147), cn (129), req (106), tooltip.tsx (106), ref_node_fs (106), vitest (93), Itens IMPLEMENTADO (prova de cobertura) (90), withOrg.ts (88), useActiveOrganization (84)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (82)
-- docs/auditoria-planejado/02-gaps-enterprise.md (33)
-- src/integrations/supabase/types.ts (19)
+- docs/auditoria-planejado/02-gaps-enterprise.md (34)
+- src/integrations/supabase/types.ts (20)
 - package.json (17)
 - src/components/lux/CampaignsView.tsx (17)
 - src/components/lux/CompanyDetailModal.tsx (17)
@@ -422,6 +424,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-14 `619c085` feat(org): liga runWithOrgRetry ao salvar empresa (#660)
+- 2026-12-14 `b3db975` build(vercel): nao publica previa de branches de agentes nem da contexto (#635)
+- 2026-12-14 `55f1287` feat(crm): sinais de intenção automáticos por notícia (D5) (#648)
 - 2026-12-14 `37099ae` feat: visibilidade por registro (privado/time/org) - A4 (#650)
 - 2026-12-14 `3357109` feat(integracoes): extensao Chrome LinkedIn -> LUX com ingestao por API key (#654)
 - 2026-12-14 `67b775d` fix(banco): REVOKE de audit_logs_append_only depois do CREATE (#645)
@@ -434,9 +439,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `e071b27` feat(auth): valida o e-mail em "Esqueci a senha" com resetEmailSchema (#637)
 - 2026-12-14 `05c4df9` infra(trem): integra e entrega as 17 PRs abertas num unico trem validado (#633)
 - 2026-12-14 `fdb325f` docs(auditoria): auditoria de codigo orfao em src/ (2026-12-14) (#636)
-- 2026-12-14 `ea38ce1` feat(web-scrape): extracao estruturada por IA nos detalhes da tarefa (#631)
-- 2026-12-14 `d4e0f90` feat(web-scrape): liga a flag da extracao por IA (web_scrape_extract_enabled) (#634)
-- 2026-12-14 `f6e2d6b` feat(monitoramento): historico dos disjuntores na aba Disjuntores (#630)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

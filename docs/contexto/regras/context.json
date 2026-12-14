@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "37099ae845dcc6f70bd1bd05ae61728ea69f40dd",
+  "sha": "619c08540c11fae7b1dfdead463a7d4a129f0783",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 10:21 UTC",
-  "files_total": 1764,
-  "code_files": 1517,
-  "code_lines": 217410
+  "generated_at": "2026-12-14 11:26 UTC",
+  "files_total": 1768,
+  "code_files": 1521,
+  "code_lines": 218495
  },
  "version": "1.3.2",
- "facts_hash": "1615b9c9e152a8d1",
+ "facts_hash": "8478818962260a7c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,8 +263,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 644,
-   ".sql": 448,
+   ".ts": 647,
+   ".sql": 449,
    ".tsx": 384,
    ".mjs": 28,
    ".py": 7,
@@ -494,6 +494,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261214180000_companies_firmographics.sql"
+     },
+     {
+      "name": "last_news_collect_at",
+      "type": "timestamp with time zone",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214182000_news_signals_d5.sql"
      },
      {
       "name": "visibility",
@@ -1618,7 +1625,7 @@
      }
     ],
     "constraints": [
-     "constraint intent_signals_type_check CHECK (type IN ('website_visit','hiring','funding','tech_adoption','content_engagement'))"
+     "constraint intent_signals_type_check CHECK (type = ANY (ARRAY[ 'website_visit'::text, 'hiring'::text, 'funding'::text, 'tech_adoption'::text, 'content_engagement'::text, 'news'::text, 'layoffs'::text, 'exec_change'::text ]))"
     ],
     "src": "supabase/migrations/20260403110751_e7e083e1-46e4-440e-a46f-840d9e368c64.sql",
     "comment": "",
@@ -27936,6 +27943,14 @@
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
    },
    {
+    "name": "idx_companies_last_news_collect",
+    "table": "companies",
+    "columns": "last_news_collect_at NULLS FIRST",
+    "unique": false,
+    "where": "WHERE deleted_at IS NULL",
+    "src": "supabase/migrations/20261214182000_news_signals_d5.sql"
+   },
+   {
     "name": "teams_org_nome_unico",
     "table": "teams",
     "columns": "organization_id, lower(btrim(name",
@@ -28501,6 +28516,7 @@
    "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql",
    "supabase/migrations/20261214171000_ativa_extracao_ia_web_scrape.sql",
    "supabase/migrations/20261214180000_companies_firmographics.sql",
+   "supabase/migrations/20261214182000_news_signals_d5.sql",
    "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
@@ -39910,6 +39926,7 @@
    "column:companies.headcount": "Numero de funcionarios (numerico, complementa `employees` textual)",
    "column:companies.headcount_growth_pct": "Crescimento de headcount (%), tipicamente 6 ou 12 meses",
    "column:companies.parent_company": "Empresa-mae ou grupo economico",
+   "column:companies.last_news_collect_at": "Última coleta automática de sinais de notícia (edge news-signals-collect). Usada como fila: a coleta pega as empresas com data mais antiga.",
    "table:teams": "Times dentro de uma organização; base do compartilhamento com visibilidade = team (gap A4).",
    "table:team_members": "Membros de um time (public.teams). Usado por pode_ver_registro para visibilidade = team.",
    "column:companies.visibility": "private = só o dono; team = membros de um time do dono; org = toda a organização (default).",
@@ -41240,6 +41257,31 @@
     "errors": [
      "Configura\\xE7\\xE3o do backend indispon\\xEDvel para esta ferramenta."
     ],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
+    "name": "news-signals-collect",
+    "file": "supabase/functions/news-signals-collect/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "companies",
+     "intent_signals",
+     "organization_members"
+    ],
+    "env": [
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Coleta automática de sinais de intenção a partir de notícias (gap D5). O gap D5 pedia \"funding rounds, hiring, layoffs, exec changes\" chegando sozinhos. Até aqui só `tech_adoption` era automático: `hiring` e `funding` dependiam de alguém digitar o sinal em `IntentSignalsView`. Fonte: RSS público do …",
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": true
@@ -43822,7 +43864,7 @@
   {
    "module": "src/components",
    "files": 403,
-   "lines": 66498,
+   "lines": 66578,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -44319,7 +44361,7 @@
   {
    "module": "src/integrations",
    "files": 19,
-   "lines": 11091,
+   "lines": 11094,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -44652,8 +44694,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 255,
-   "lines": 46631,
+   "files": 258,
+   "lines": 47562,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -44773,8 +44815,8 @@
     "lusha-client.ts: LushaError, makeLushaError, normalizeLushaCookie, LushaTokenInfo, inspectLushaToken, assertLushaSessionToken",
     "lusha-credit-log.ts: LushaCreditUsageRow, LUSHA_REVEAL_ENDPOINT, LUSHA_REVEAL_OPERATION, LUSHA_REVEAL_API_VERSION, LushaRevealUsageInput, toCreditCount",
     "lusha-departments.ts: LUSHA_DEPARTMENTS, DEPARTMENT_MAP, normalizeDepartmentKey, mapDepartment, DepartmentResolution, resolveDepartments",
-    "notification-preferences.ts: NotificationPrefKey, NotificationPrefs, NOTIFICATION_PREFS_DEFAULT, notificacaoPermitida, filtrarPorPreferencia",
-    "omkar-gmaps-config.ts: LuxScrapeConfig, OmkarReviewsSort, OmkarTaskInput, OmkarMapResult, normalizeLang, MapOptions"
+    "news-signals.ts: TipoSinalNoticia, ConsultaNoticia, NoticiaRss, SinalNoticia, rotuloTipo, normalizarTexto",
+    "notification-preferences.ts: NotificationPrefKey, NotificationPrefs, NOTIFICATION_PREFS_DEFAULT, notificacaoPermitida, filtrarPorPreferencia"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -44836,6 +44878,7 @@
     "supabase/functions/_shared/lusha-client.ts",
     "supabase/functions/_shared/lusha-credit-log.ts",
     "supabase/functions/_shared/lusha-departments.ts",
+    "supabase/functions/_shared/news-signals.ts",
     "supabase/functions/_shared/notification-preferences.ts",
     "supabase/functions/_shared/omkar-gmaps-config.ts",
     "supabase/functions/_shared/oracle-logger.ts",
@@ -44875,14 +44918,13 @@
     "supabase/functions/_shared/__tests__/chaos.test.ts",
     "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
     "supabase/functions/_shared/__tests__/company-validation.test.ts",
-    "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
-    "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts"
+    "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 435,
-   "lines": 36494,
+   "files": 436,
+   "lines": 36565,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -45301,6 +45343,7 @@
      "supabase/functions/email-writer-bulk/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
      "supabase/functions/mcp/index.ts",
+     "supabase/functions/news-signals-collect/index.ts",
      "supabase/functions/oracle-search-decisors/index.ts",
      "supabase/functions/pipedrive-sync/index.ts",
      "supabase/functions/rls-tests/index.ts",
@@ -45326,6 +45369,7 @@
      "src/lib/orgErrorHandler.ts",
      "supabase/functions/_shared/companies-upsert.ts",
      "supabase/functions/hubspot-sync/index.ts",
+     "supabase/functions/news-signals-collect/index.ts",
      "supabase/functions/rls-tests/index.ts",
      "supabase/functions/workflow-engine/execucao.ts",
      "supabase/functions/workflow-engine/index.ts"
@@ -45744,10 +45788,12 @@
      "src/hooks/useCompanyDetails.ts",
      "src/integrations/supabase/__tests__/withOrg.readGuard.test.ts",
      "supabase/functions/lead-score-ai/index.ts",
+     "supabase/functions/news-signals-collect/index.ts",
      "supabase/functions/technographics-detect/index.ts"
     ],
     "insert": [
      "src/components/lux/IntentSignalsView.tsx",
+     "supabase/functions/news-signals-collect/index.ts",
      "supabase/functions/technographics-detect/index.ts"
     ],
     "update": [
@@ -46063,6 +46109,7 @@
      "supabase/functions/lead-score-ai/index.ts",
      "supabase/functions/lusha-decision-makers/index.ts",
      "supabase/functions/mcp-query/index.ts",
+     "supabase/functions/news-signals-collect/index.ts",
      "supabase/functions/org-violation-alerts/index.ts",
      "supabase/functions/pipedrive-sync/index.ts",
      "supabase/functions/rls-tests/_fixtures.ts",
@@ -47177,6 +47224,7 @@
     "created_at",
     "details",
     "id",
+    "metadata",
     "organization_id",
     "signal",
     "strength",
@@ -47366,6 +47414,7 @@
    ],
    "organization_members": [
     "created_at",
+    "deleted_at",
     "id",
     "organization_id",
     "role",
@@ -48030,6 +48079,7 @@
     "supabase/functions/lusha-reveal/index.ts",
     "supabase/functions/lusha-search/index.ts",
     "supabase/functions/mcp-query/index.ts",
+    "supabase/functions/news-signals-collect/index.ts",
     "supabase/functions/oracle-cookies-preflight/index.ts",
     "supabase/functions/oracle-enrich-contact/index.ts",
     "supabase/functions/oracle-push-bitrix/index.ts",
@@ -48113,6 +48163,7 @@
     "supabase/functions/lusha-reveal/index.ts",
     "supabase/functions/lusha-search/index.ts",
     "supabase/functions/mcp-query/index.ts",
+    "supabase/functions/news-signals-collect/index.ts",
     "supabase/functions/oracle-cookies-preflight/index.ts",
     "supabase/functions/oracle-enrich-contact/index.ts",
     "supabase/functions/oracle-push-bitrix/index.ts",
@@ -48194,6 +48245,7 @@
     "supabase/functions/lusha-search/index.ts",
     "supabase/functions/mcp-query/index.ts",
     "supabase/functions/mcp/index.ts",
+    "supabase/functions/news-signals-collect/index.ts",
     "supabase/functions/oracle-cookies-preflight/index.ts",
     "supabase/functions/oracle-enrich-contact/index.ts",
     "supabase/functions/oracle-push-bitrix/index.ts",
@@ -48843,6 +48895,9 @@
    ],
    "lead-score-ai": [
     "src/components/lux/StakeholderFinderView.tsx"
+   ],
+   "news-signals-collect": [
+    "src/components/lux/IntentSignalsView.tsx"
    ],
    "org-violation-alerts": [
     "src/components/lux/security/OrgViolationAlertsPanel.tsx"
@@ -50238,6 +50293,11 @@
     "values": "info | warn | error"
    },
    {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "name": "TipoSinalNoticia",
+    "values": "news | hiring | funding | layoffs | exec_change"
+   },
+   {
     "file": "supabase/functions/_shared/notification-preferences.ts",
     "name": "NotificationPrefKey",
     "values": "email_notifs | signal_notifs | scrape_notifs | weekly_report"
@@ -50678,6 +50738,10 @@
    {
     "file": "src/components/lux/IntentSignalsView.tsx",
     "msg": "Erro ao atualizar"
+   },
+   {
+    "file": "src/components/lux/IntentSignalsView.tsx",
+    "msg": "Erro ao coletar notícias"
    },
    {
     "file": "src/components/lux/IntentSignalsView.tsx",
@@ -54650,7 +54714,7 @@
    {
     "table": "intent_signals",
     "column": "(tabela)",
-    "rule": "constraint intent_signals_type_check CHECK (type IN ('website_visit','hiring','funding','tech_adoption','content_engagement'))"
+    "rule": "constraint intent_signals_type_check CHECK (type = ANY (ARRAY[ 'website_visit'::text, 'hiring'::text, 'funding'::text, 'tech_adoption'::text, 'content_engagement'::text, 'news'::text, 'layoffs'::text, 'exec_change'::text ]))"
    },
    {
     "table": "campaigns",
@@ -61585,6 +61649,31 @@
     "value": "\"mcp-query\""
    },
    {
+    "file": "supabase/functions/news-signals-collect/index.ts",
+    "name": "LOTE_PADRAO",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/index.ts",
+    "name": "LOTE_MAX",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/index.ts",
+    "name": "TIMEOUT_FETCH_MS",
+    "value": "9"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/index.ts",
+    "name": "JANELA_DIAS",
+    "value": "30"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/index.ts",
+    "name": "TETO_SINAIS_POR_EMPRESA",
+    "value": "25"
+   },
+   {
     "file": "supabase/functions/org-violation-alerts/index.ts",
     "name": "ALERT_EVENT",
     "value": "\"security.org_violation_threshold\""
@@ -65281,6 +65370,66 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "field": "tipo",
+    "value": "funding",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "field": "tipo",
+    "value": "hiring",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "field": "tipo",
+    "value": "layoffs",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "field": "tipo",
+    "value": "exec_change",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "field": "tipo",
+    "value": "news",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "field": "tipo",
+    "value": "news",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "field": "tipo",
+    "value": "news",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "field": "tipo",
+    "value": "news",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "field": "tipo",
+    "value": "news",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "field": "tipo",
+    "value": "news",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/oracle-logger.ts",
     "field": "status",
     "value": "error",
@@ -68469,6 +68618,12 @@
     "body": "const bad = en.filter((d) => !LUSHA_DEPARTMENTS.includes(d)); if (bad.length > 0) { throw new Error( `departamento inválido para a Lusha: ${bad.join(\", \")}. ` + `Válidos: ${LUSHA_DEPARTMENTS.join(\", \")}`, ); }"
    },
    {
+    "file": "supabase/functions/_shared/news-signals.ts",
+    "name": "urlFeedGoogleNews",
+    "params": "consulta: string",
+    "body": "const params = new URLSearchParams({ q: consulta, hl: \"pt-BR\", gl: \"BR\", ceid: \"BR:pt-419\", }); return `https://news.google.com/rss/search?${params.toString()}`;"
+   },
+   {
     "file": "supabase/functions/_shared/scim-core.ts",
     "name": "validarCriacaoUsuarioScim",
     "params": "body: unknown",
@@ -68551,6 +68706,12 @@
     "name": "validarPerfil",
     "params": "bruto: unknown",
     "body": "perfil?: PerfilLinkedIn; erros: string[];"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/index.ts",
+    "name": "buscarFeed",
+    "params": "consulta: ConsultaNoticia",
+    "body": "const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), TIMEOUT_FETCH_MS); try { const resp = await fetch(urlFeedGoogleNews(consulta.consulta), { signal: ctrl.signal, headers: { \"User-Agent\": \"Mozilla/5.0 (compatible; LUX-NewsSignals/1.0)\", Accept: \"application/rss+xml, application/xml;q=0.9, */*;q=0.8\", }, redirect: \"follow\", }); if (!resp.ok) return []; const xml = await resp.text(); return extrairSinais(xml, consulta, { janelaDias: JANELA_DIAS }); } catch { return []; …"
    },
    {
     "file": "supabase/functions/oracle-enrich-contact/index.ts",
@@ -80251,6 +80412,98 @@
    {
     "file": "supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts",
     "name": "nao aceita string como booleano em revealEmails/revealPhones"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "montarConsultas"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "cria uma consulta por tipo e ignora nome vazio"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "urlFeedGoogleNews"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "codifica a consulta e fixa pt-BR/BR"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "lerRss"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "lê itens válidos, decodifica entidades e descarta item sem link"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "devolve lista vazia para feed inválido"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "classificarNoticia"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "reconhece rodada de investimento como força alta"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "reconhece vagas/contratações como hiring"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "reconhece demissões em massa como layoffs"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "reconhece troca de executivo"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "cai em news/low quando nada casa"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "usa termo de apoio isolado como força média"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "não confunde demissão com contratação"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "chaveTitulo e normalizarUrl"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "ignora acento, caixa, pontuação e sufixo do veículo"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "remove parâmetros de rastreio"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "extrairSinais"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "grava só sinais do tipo da consulta específica"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "na consulta genérica aceita os tipos classificados"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "corta notícia fora da janela"
+   },
+   {
+    "file": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+    "name": "deduplica títulos repetidos"
    },
    {
     "file": "supabase/functions/prune-job-exports/__tests__/selecao-de-orfaos.test.ts",
@@ -93246,6 +93499,22 @@
      "open": [
       "escreve:src/lib/pipeline-funnel.ts"
      ],
+     "funding": [
+      "escreve:supabase/functions/_shared/news-signals.ts"
+     ],
+     "hiring": [
+      "escreve:supabase/functions/_shared/news-signals.ts"
+     ],
+     "layoffs": [
+      "escreve:supabase/functions/_shared/news-signals.ts"
+     ],
+     "exec_change": [
+      "escreve:supabase/functions/_shared/news-signals.ts"
+     ],
+     "news": [
+      "compara:supabase/functions/_shared/news-signals.ts",
+      "escreve:supabase/functions/_shared/news-signals.ts"
+     ],
      "email": [
       "compara:supabase/functions/email-writer-bulk/index.ts",
       "escreve:supabase/functions/_shared/workflow-steps.ts"
@@ -96586,6 +96855,7 @@
    "supabase/functions/lusha-reveal/index.ts",
    "supabase/functions/lusha-search/index.ts",
    "supabase/functions/mcp-query/index.ts",
+   "supabase/functions/news-signals-collect/index.ts",
    "supabase/functions/oracle-cookies-preflight/index.ts",
    "supabase/functions/oracle-enrich-contact/index.ts",
    "supabase/functions/oracle-push-bitrix/index.ts",
@@ -96841,6 +97111,7 @@
    "supabase/migrations/20261214120000_e5_espera_real_entre_passos.sql",
    "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
    "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql",
+   "supabase/migrations/20261214182000_news_signals_d5.sql",
    "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
   ],
   "security_definer_fns": [
@@ -112535,7 +112806,7 @@
   },
   "src/components/lux/EditCompanyDialog.tsx": {
    "path": "src/components/lux/EditCompanyDialog.tsx",
-   "lines": 470,
+   "lines": 472,
    "exports": [
     "const EditCompanyDialog"
    ],
@@ -112818,7 +113089,7 @@
   },
   "src/components/lux/IntentSignalsView.tsx": {
    "path": "src/components/lux/IntentSignalsView.tsx",
-   "lines": 518,
+   "lines": 596,
    "exports": [
     "const IntentSignalsView"
    ],
@@ -112846,10 +113117,12 @@
     ]
    },
    "invokes": [
+    "news-signals-collect",
     "technographics-detect"
    ],
    "errors": [
     "Erro ao atualizar",
+    "Erro ao coletar notícias",
     "Erro ao detectar",
     "Erro ao remover o sinal"
    ],
@@ -125272,7 +125545,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8977,
+   "lines": 8980,
    "exports": [
     "type Json",
     "type Database",
@@ -131062,6 +131335,92 @@
      "name": "assertValidDepartments",
      "params": "en: readonly string[]",
      "body": "const bad = en.filter((d) => !LUSHA_DEPARTMENTS.includes(d)); if (bad.length > 0) { throw new Error( `departamento inválido para a Lusha: ${bad.join(\", \")}. ` + `Válidos: ${LUSHA_DEPARTMENTS.join(\", \")}`, ); }"
+    }
+   ]
+  },
+  "supabase/functions/_shared/news-signals.ts": {
+   "path": "supabase/functions/_shared/news-signals.ts",
+   "lines": 449,
+   "exports": [
+    "type TipoSinalNoticia",
+    "interface ConsultaNoticia",
+    "interface NoticiaRss",
+    "interface SinalNoticia",
+    "function rotuloTipo",
+    "function normalizarTexto",
+    "function montarConsultas",
+    "function urlFeedGoogleNews",
+    "function decodificarEntidades",
+    "function lerRss",
+    "function classificarNoticia",
+    "function normalizarUrl",
+    "function chaveTitulo",
+    "function extrairSinais"
+   ],
+   "enums": [
+    {
+     "name": "TipoSinalNoticia",
+     "values": "news | hiring | funding | layoffs | exec_change"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "funding",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "hiring",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "layoffs",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "exec_change",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "news",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "news",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "news",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "news",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "news",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "news",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Classificação de notícias em sinais de intenção (gap D5). O gap D5 pedia \"funding rounds, hiring, layoffs, exec changes\" alimentados automaticamente. Antes deste módulo só `tech_adoption` (technographics-detect) era automático; `hiring` e `funding` dependiam de alguém digitar o sinal. Este arquivo c …",
+   "calc_fns": [
+    {
+     "name": "urlFeedGoogleNews",
+     "params": "consulta: string",
+     "body": "const params = new URLSearchParams({ q: consulta, hl: \"pt-BR\", gl: \"BR\", ceid: \"BR:pt-419\", }); return `https://news.google.com/rss/search?${params.toString()}`;"
     }
    ]
   },
@@ -137295,6 +137654,127 @@
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/news-signals-collect/index.ts": {
+   "path": "supabase/functions/news-signals-collect/index.ts",
+   "lines": 289,
+   "tables": [
+    {
+     "table": "intent_signals",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "update"
+    },
+    {
+     "table": "intent_signals",
+     "op": "insert"
+    },
+    {
+     "table": "companies",
+     "op": "update"
+    },
+    {
+     "table": "organization_members",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "intent_signals": [
+     "company_id",
+     "created_at",
+     "metadata",
+     "signal",
+     "type"
+    ],
+    "companies": [
+     "deleted_at",
+     "id",
+     "name",
+     "organization_id",
+     "user_id"
+    ],
+    "organization_members": [
+     "deleted_at",
+     "organization_id",
+     "user_id"
+    ]
+   },
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "LOTE_PADRAO",
+     "value": "3"
+    },
+    {
+     "name": "LOTE_MAX",
+     "value": "10"
+    },
+    {
+     "name": "TIMEOUT_FETCH_MS",
+     "value": "9"
+    },
+    {
+     "name": "JANELA_DIAS",
+     "value": "30"
+    },
+    {
+     "name": "TETO_SINAIS_POR_EMPRESA",
+     "value": "25"
+    }
+   ],
+   "doc": "Coleta automática de sinais de intenção a partir de notícias (gap D5). O gap D5 pedia \"funding rounds, hiring, layoffs, exec changes\" chegando sozinhos. Até aqui só `tech_adoption` era automático: `hiring` e `funding` dependiam de alguém digitar o sinal em `IntentSignalsView`. Fonte: RSS público do …",
+   "calc_fns": [
+    {
+     "name": "buscarFeed",
+     "params": "consulta: ConsultaNoticia",
+     "body": "const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), TIMEOUT_FETCH_MS); try { const resp = await fetch(urlFeedGoogleNews(consulta.consulta), { signal: ctrl.signal, headers: { \"User-Agent\": \"Mozilla/5.0 (compatible; LUX-NewsSignals/1.0)\", Accept: \"application/rss+xml, application/xml;q=0.9, */*;q=0.8\", }, redirect: \"follow\", }); if (!resp.ok) return []; const xml = await resp.text(); return extrairSinais(xml, consulta, { janelaDias: JANELA_DIAS }); } catch { return []; …"
+    }
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts": {
+   "path": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+   "lines": 193,
+   "is_test": true,
+   "tests": [
+    "montarConsultas",
+    "cria uma consulta por tipo e ignora nome vazio",
+    "urlFeedGoogleNews",
+    "codifica a consulta e fixa pt-BR/BR",
+    "lerRss",
+    "lê itens válidos, decodifica entidades e descarta item sem link",
+    "devolve lista vazia para feed inválido",
+    "classificarNoticia",
+    "reconhece rodada de investimento como força alta",
+    "reconhece vagas/contratações como hiring",
+    "reconhece demissões em massa como layoffs",
+    "reconhece troca de executivo",
+    "cai em news/low quando nada casa",
+    "usa termo de apoio isolado como força média",
+    "não confunde demissão com contratação",
+    "chaveTitulo e normalizarUrl",
+    "ignora acento, caixa, pontuação e sufixo do veículo",
+    "remove parâmetros de rastreio",
+    "extrairSinais",
+    "grava só sinais do tipo da consulta específica",
+    "na consulta genérica aceita os tipos classificados",
+    "corta notícia fora da janela",
+    "deduplica títulos repetidos"
+   ]
   },
   "supabase/functions/oracle-cookies-preflight/index.ts": {
    "path": "supabase/functions/oracle-cookies-preflight/index.ts",
@@ -144377,6 +144857,11 @@
    "path": "supabase/migrations/20261214180000_companies_firmographics.sql",
    "lines": 34
   },
+  "supabase/migrations/20261214182000_news_signals_d5.sql": {
+   "path": "supabase/migrations/20261214182000_news_signals_d5.sql",
+   "lines": 71,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql": {
    "path": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
    "lines": 192,
@@ -144392,10 +144877,44 @@
   }
  },
  "git": {
-  "sha": "37099ae845dcc6f70bd1bd05ae61728ea69f40dd",
+  "sha": "619c08540c11fae7b1dfdead463a7d4a129f0783",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "619c085",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(org): liga runWithOrgRetry ao salvar empresa (#660)",
+    "files": [
+     "src/components/lux/EditCompanyDialog.tsx"
+    ]
+   },
+   {
+    "sha": "b3db975",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "build(vercel): nao publica previa de branches de agentes nem da contexto (#635)",
+    "files": [
+     "vercel.json"
+    ]
+   },
+   {
+    "sha": "55f1287",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(crm): sinais de intenção automáticos por notícia (D5) (#648)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/IntentSignalsView.tsx",
+     "src/integrations/supabase/types.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/news-signals.ts",
+     "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
+     "supabase/functions/news-signals-collect/index.ts",
+     "supabase/migrations/20261214182000_news_signals_d5.sql"
+    ]
+   },
    {
     "sha": "37099ae",
     "date": "2026-12-14",
@@ -144806,47 +145325,19 @@
      "docs/pendencias/_backlog-verificado.md",
      "docs/qa/04-PLANO.md"
     ]
-   },
-   {
-    "sha": "3ea0b01",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(db): refresh_org_scores com escopo por organizacao (#602)",
-    "files": [
-     "supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql"
-    ]
-   },
-   {
-    "sha": "8393e73",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(banco): so admin restaura registro da lixeira (item 129) (#566)",
-    "files": [
-     "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql"
-    ]
-   },
-   {
-    "sha": "b18c472",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix: dashboard conta lead qualificado com a mesma nota da lista (#563)",
-    "files": [
-     "src/components/lux/company-filters-utils.ts",
-     "supabase/migrations/20261212130000_qualificado_60_no_dashboard.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    11
-   ],
-   [
-    "src/components/lux/OrganizationsView.tsx",
-    3
+    12
    ],
    [
     "src/integrations/supabase/types.ts",
+    4
+   ],
+   [
+    "src/components/lux/OrganizationsView.tsx",
     3
    ],
    [
@@ -144860,6 +145351,18 @@
    [
     "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
     3
+   ],
+   [
+    "src/components/lux/EditCompanyDialog.tsx",
+    2
+   ],
+   [
+    "src/components/lux/IntentSignalsView.tsx",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    2
    ],
    [
     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
@@ -144902,19 +145405,7 @@
     2
    ],
    [
-    "src/components/lux/CampaignsView.tsx",
-    1
-   ],
-   [
-    "src/components/lux/CompaniesView.tsx",
-    1
-   ],
-   [
-    "src/components/lux/EditCompanyDialog.tsx",
-    1
-   ],
-   [
-    "src/components/lux/organizations/TeamsSection.tsx",
+    "vercel.json",
     1
    ]
   ]

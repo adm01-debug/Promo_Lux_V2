@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1028)",
-   "SQL (448)",
+   "TypeScript (1031)",
+   "SQL (449)",
    "Markdown (120)",
    "JSON (41)",
    "JavaScript (31)",
@@ -946,15 +946,15 @@
     "arquivos": 5
    },
    {
+    "host": "x.com",
+    "arquivos": 5
+   },
+   {
     "host": "empresa.com",
     "arquivos": 4
    },
    {
     "host": "gmail.googleapis.com",
-    "arquivos": 4
-   },
-   {
-    "host": "x.com",
     "arquivos": 4
    },
    {
@@ -1015,6 +1015,10 @@
    },
    {
     "host": "maps.google.com",
+    "arquivos": 2
+   },
+   {
+    "host": "news.google.com",
     "arquivos": 2
    },
    {
@@ -1203,6 +1207,10 @@
    },
    {
     "host": "entra.microsoft.com",
+    "arquivos": 1
+   },
+   {
+    "host": "exame.com",
     "arquivos": 1
    },
    {
@@ -1423,6 +1431,10 @@
    },
    {
     "host": "time.webhook.office.com",
+    "arquivos": 1
+   },
+   {
+    "host": "valor.globo.com",
     "arquivos": 1
    },
    {

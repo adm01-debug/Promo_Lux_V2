@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37099ae845` · branch `main` · 2026-12-14 10:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `619c08540c` · branch `main` · 2026-12-14 11:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -168,7 +168,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 316 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 318 arquivo(s)
 
 - `e2e/dlq-web-smoke.spec.ts`
 - `e2e/instagram-dlq-replay.spec.ts`
@@ -230,6 +230,7 @@
 - `supabase/functions/lusha-reveal/index.ts`
 - `supabase/functions/lusha-search/index.ts`
 - `supabase/functions/mcp-query/index.ts`
+- `supabase/functions/news-signals-collect/index.ts`
 - `supabase/functions/oracle-cookies-preflight/index.ts`
 - `supabase/functions/oracle-enrich-contact/index.ts`
 - `supabase/functions/oracle-push-bitrix/index.ts`
@@ -319,8 +320,7 @@
 - `supabase/migrations/20260715150000_lusha_credit_usage_log_redeclara.sql`
 - `supabase/migrations/20260715164000_search_sessions_redeclara.sql`
 - `supabase/migrations/20260715170247_637d3fdc-8e6d-4d53-adc7-3921479e5413.sql`
-- `supabase/migrations/20260715170326_8df3cb34-aee7-4980-903a-e98875f35c75.sql`
-- … +166 (lista completa em `context.json`)
+- … +168 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

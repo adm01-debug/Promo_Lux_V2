@@ -439,4 +439,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261214171000 | [ativa_extracao_ia_web_scrape](migrations/20261214171000_ativa_extracao_ia_web_scrape.sql) | 1 |
 | 20261214180000 | [companies_firmographics](migrations/20261214180000_companies_firmographics.sql) | 0 |
 | 20261214182000 | [news_signals_d5](migrations/20261214182000_news_signals_d5.sql) | 6 |
+| 20261214190000 | [org_push_subscriptions](migrations/20261214190000_org_push_subscriptions.sql) | 16 |
 | 20261214200000 | [visibilidade_por_registro_a4](migrations/20261214200000_visibilidade_por_registro_a4.sql) | 46 |

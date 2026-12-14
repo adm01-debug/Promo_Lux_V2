@@ -16772,6 +16772,123 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "push_subscriptions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "endpoint",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "p256dh",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "auth",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_agent",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_seen_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "qa_ingest_tokens",
         "type": "uuid"
       },
@@ -30563,6 +30680,78 @@
         "schema": "public",
         "table": "profiles",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "endpoint"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (endpoint)",
+        "name": "push_subscriptions_endpoint_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "push_subscriptions_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "push_subscriptions_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "push_subscriptions_user_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "push_subscriptions",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -51304,6 +51493,24 @@
           "table": "profiles"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "push_subscriptions"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "push_subscriptions"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "push_subscriptions"
+        },
+        {
           "grantee": "ci_guards_ro",
           "privileges": "SELECT",
           "schema": "public",
@@ -58399,6 +58606,62 @@
       },
       {
         "columns": [
+          "organization_id"
+        ],
+        "definition": "CREATE INDEX idx_push_subscriptions_org ON public.push_subscriptions USING btree (organization_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_push_subscriptions_org",
+        "predicate": null,
+        "schema": "public",
+        "table": "push_subscriptions"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "definition": "CREATE INDEX idx_push_subscriptions_user ON public.push_subscriptions USING btree (user_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_push_subscriptions_user",
+        "predicate": null,
+        "schema": "public",
+        "table": "push_subscriptions"
+      },
+      {
+        "columns": [
+          "endpoint"
+        ],
+        "definition": "CREATE UNIQUE INDEX push_subscriptions_endpoint_key ON public.push_subscriptions USING btree (endpoint)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "push_subscriptions_endpoint_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "push_subscriptions"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX push_subscriptions_pkey ON public.push_subscriptions USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "push_subscriptions_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "push_subscriptions"
+      },
+      {
+        "columns": [
           "created_by"
         ],
         "definition": "CREATE INDEX idx_qa_ingest_tokens_created_by ON public.qa_ingest_tokens USING btree (created_by)",
@@ -62046,6 +62309,30 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.push_subscriptions.push_subscriptions_delete_own",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.push_subscriptions.push_subscriptions_insert_own",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.push_subscriptions.push_subscriptions_select_own",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.push_subscriptions.push_subscriptions_update_own",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.qa_reaper_runs.qa_reaper_runs_admin_select",
         "severity": "BAIXA"
       },
@@ -64969,6 +65256,12 @@
         "statements": 6,
         "statements_sha": "51c44e7742d32021",
         "version": "20261214182000"
+      },
+      {
+        "name": "org_push_subscriptions",
+        "statements": 16,
+        "statements_sha": "b39afe85614f9299",
+        "version": "20261214190000"
       },
       {
         "name": "visibilidade_por_registro_a4",
@@ -68037,6 +68330,54 @@
         "table": "profiles",
         "using": "(auth.uid() = id)",
         "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "push_subscriptions_delete_own",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "push_subscriptions",
+        "using": "(user_id = auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "push_subscriptions_insert_own",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "push_subscriptions",
+        "using": null,
+        "with_check": "((user_id = auth.uid()) AND is_org_member(organization_id, auth.uid()))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "push_subscriptions_select_own",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "push_subscriptions",
+        "using": "((user_id = auth.uid()) AND is_org_member(organization_id, auth.uid()))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "push_subscriptions_update_own",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "push_subscriptions",
+        "using": "(user_id = auth.uid())",
+        "with_check": "((user_id = auth.uid()) AND is_org_member(organization_id, auth.uid()))"
       },
       {
         "cmd": "SELECT",
@@ -71220,6 +71561,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "profiles",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Assinaturas Web Push (PWA) por navegador e usuario. Escrita so pelo proprio dono da assinatura; envio pela edge push-send com service_role.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "push_subscriptions",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

@@ -107,6 +107,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.pii_redaction_rules](tables/public/pii_redaction_rules.md) | table | sim | 1 | 7 | não |  |
 | [public.places_api_usage](tables/public/places_api_usage.md) | table | sim | 1 | 10 | não |  |
 | [public.profiles](tables/public/profiles.md) | table | sim | 4 | 8 | não |  |
+| [public.push_subscriptions](tables/public/push_subscriptions.md) | table | sim | 4 | 9 | não | Assinaturas Web Push (PWA) por navegador e usuario. Escrita so pelo proprio dono da assinatura; envio pela edge push-send com service_role. |
 | [public.qa_ingest_tokens](tables/public/qa_ingest_tokens.md) | table | sim | 0 | 7 | não | Tokens de ingestao do pipeline de QA (somente hash SHA-256). Sem policies de RLS: acesso exclusivo da edge function qa-ingest-run via service_role. |
 | [public.qa_reaper_runs](tables/public/qa_reaper_runs.md) | table | sim | 2 | 14 | não |  |
 | [public.qa_test_runs](tables/public/qa_test_runs.md) | table | sim | 2 | 15 | não |  |

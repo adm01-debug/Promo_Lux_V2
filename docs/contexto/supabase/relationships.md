@@ -137,6 +137,8 @@
 | public.pii_redaction_rules | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.places_api_usage | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.profiles | id | auth.users | id | CASCADE | NO ACTION |
+| public.push_subscriptions | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.push_subscriptions | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.qa_ingest_tokens | created_by | auth.users | id | SET NULL | NO ACTION |
 | public.retry_policy_advisories | applied_by | auth.users | id | NO ACTION | NO ACTION |
 | public.retry_policy_advisories | organization_id | public.organizations | id | CASCADE | NO ACTION |
