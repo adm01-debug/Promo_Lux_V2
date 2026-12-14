@@ -77,6 +77,8 @@
 | public.email_sync_log | email_account_id | public.email_accounts | id | CASCADE | NO ACTION |
 | public.email_sync_log | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.email_templates | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.enrichment_provider_pricing | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.enrichment_provider_runs | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.feature_flags | organization_id | public.organizations | id | RESTRICT | NO ACTION |
 | public.idempotency_keys | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.incidents | organization_id | public.organizations | id | CASCADE | NO ACTION |

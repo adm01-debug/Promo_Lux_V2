@@ -9003,6 +9003,292 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "capability",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "unit_cost_usd",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "type": "numeric(12,6)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notes",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "attempt_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "capability",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "attempt_order",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fields_found",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cost_estimated",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "numeric(12,6)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cost_actual",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "numeric(12,6)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "latency_ms",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "http_status",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error_message",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -22912,6 +23198,97 @@
         "type": "integer"
       },
       {
+        "comment": "E5: instante em que o run pausado num passo `wait` pode ser retomado; null = nao pausado.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "waiting_until",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "workflow_runs",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "E5: indice (em results.steps) do passo `wait` que pausou o run.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "paused_step_index",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "workflow_runs",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "paused_reason",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "workflow_runs",
+        "type": "text"
+      },
+      {
+        "comment": "E5: passos ainda nao executados, ja com as variaveis resolvidas, para a retomada nao depender de recalcular.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "remaining_steps",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "workflow_runs",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "paused_company_ids",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "workflow_runs",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "paused_condition_false",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "workflow_runs",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "paused_variables",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "workflow_runs",
+        "type": "jsonb"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -26579,6 +26956,216 @@
         "schema": "public",
         "table": "email_templates",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "capability"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (capability = ANY (ARRAY['email'::text, 'phone'::text, 'both'::text]))",
+        "name": "enrichment_provider_pricing_capability_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "enrichment_provider_pricing_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id",
+          "provider",
+          "capability"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (organization_id, provider, capability)",
+        "name": "enrichment_provider_pricing_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "unit_cost_usd"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (unit_cost_usd >= 0::numeric)",
+        "name": "enrichment_provider_pricing_unit_cost_usd_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "attempt_order"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (attempt_order > 0)",
+        "name": "enrichment_provider_runs_attempt_order_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "capability"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (capability = ANY (ARRAY['email'::text, 'phone'::text]))",
+        "name": "enrichment_provider_runs_capability_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "cost_actual"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (cost_actual IS NULL OR cost_actual >= 0::numeric)",
+        "name": "enrichment_provider_runs_cost_actual_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "cost_estimated"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (cost_estimated >= 0::numeric)",
+        "name": "enrichment_provider_runs_cost_estimated_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "latency_ms"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (latency_ms IS NULL OR latency_ms >= 0)",
+        "name": "enrichment_provider_runs_latency_ms_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "enrichment_provider_runs_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "enrichment_provider_runs_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['hit'::text, 'miss'::text, 'error'::text, 'skipped'::text]))",
+        "name": "enrichment_provider_runs_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -31800,7 +32387,7 @@
           "event_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (event_type = ANY (ARRAY['run_claimed'::text, 'step_started'::text, 'step_completed'::text, 'step_failed'::text, 'run_completed'::text, 'run_failed'::text]))",
+        "definition": "CHECK (event_type = ANY (ARRAY['run_claimed'::text, 'step_started'::text, 'step_completed'::text, 'step_failed'::text, 'run_completed'::text, 'run_failed'::text, 'run_paused'::text, 'run_resumed'::text]))",
         "name": "workflow_run_events_type_check",
         "on_delete": null,
         "on_update": null,
@@ -31853,7 +32440,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'queued'::text, 'running'::text, 'completed'::text, 'failed'::text, 'cancelled'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'queued'::text, 'running'::text, 'paused'::text, 'completed'::text, 'failed'::text, 'cancelled'::text]))",
         "name": "workflow_runs_status_check",
         "on_delete": null,
         "on_update": null,
@@ -32428,6 +33015,15 @@
           "jobid": 266,
           "jobname": "crm-sync-6h",
           "schedule": "40 */6 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/workflow-engine?action=resume&limit=10',\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('trigger', 'cron-resume', 'at', now()),\n        timeout_milliseconds := 120000\n      );\n    ",
+          "database": "postgres",
+          "jobid": 267,
+          "jobname": "workflow-engine-1min",
+          "schedule": "* * * * *",
           "username": "postgres"
         }
       ]
@@ -34353,6 +34949,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "_worker_id text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/workflow-engine/execucao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "386caf2d08210963",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "claim_paused_workflow_run",
+        "owner": "postgres",
+        "returns": "TABLE(run_id uuid, workflow_id uuid, organization_id uuid, user_id uuid, paused_step_index integer, remaining_steps jsonb, paused_company_ids jsonb, paused_condition_false boolean, paused_variables jsonb, results jsonb)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_limit integer, _worker text",
         "callers": {
           "code": [
@@ -36124,6 +36755,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "_days integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/api/enrichmentCost.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "b10718c399f3c6c3",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "enrichment_cost_summary",
+        "owner": "postgres",
+        "returns": "TABLE(provider text, capability text, runs bigint, hits bigint, misses bigint, errors bigint, hit_rate numeric, cost_estimated numeric, cost_actual numeric, avg_latency_ms numeric, last_run_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -37086,8 +37752,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -38596,7 +39267,8 @@
             "public.replay_dead_letter",
             "public.replay_dead_letter_batch",
             "public.seed_default_lost_reasons",
-            "public.web_dlq_health_metrics"
+            "public.web_dlq_health_metrics",
+            "public.workflow_run_aguardando"
           ],
           "triggers": [],
           "views": []
@@ -41450,12 +42122,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Apaga definitivamente registros com deleted_at mais antigo que 30 dias. Cobre 11 tabelas: companies, deals, campaigns, workflows, email_suppressions, email_accounts, api_keys, webhooks, stakeholders, email_templates, scheduled_reports. organization_members e incidents ficam fora por serem historico/auditoria.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "cb23fdc7e5dff791",
+        "definition_sha": "9cd72fd75dbbc99c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -43998,6 +44670,7 @@
             "public.email_accounts.trg_email_accounts_updated",
             "public.email_suppressions.update_email_suppressions_updated_at",
             "public.email_templates.trg_email_templates_updated",
+            "public.enrichment_provider_pricing.trg_enrichment_provider_pricing_updated",
             "public.feature_flags.update_feature_flags_updated_at",
             "public.incidents.trg_incidents_updated",
             "public.instagram_scrape_queue.trg_ig_queue_updated_at",
@@ -44482,6 +45155,36 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "_run_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d2b099d4a4cf043d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "workflow_run_aguardando",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       }
     ],
     "grants": {
@@ -45169,6 +45872,13 @@
           "schema": "public"
         },
         {
+          "arguments": "_worker_id text",
+          "function_name": "claim_paused_workflow_run",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "_limit integer, _worker text",
           "function_name": "claim_scrape_tasks",
           "grantee": "service_role",
@@ -45661,6 +46371,20 @@
         {
           "arguments": "",
           "function_name": "enqueue_webhook_event",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_days integer",
+          "function_name": "enrichment_cost_summary",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_days integer",
+          "function_name": "enrichment_cost_summary",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -47855,6 +48579,20 @@
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
+        },
+        {
+          "arguments": "_run_id uuid",
+          "function_name": "workflow_run_aguardando",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_run_id uuid",
+          "function_name": "workflow_run_aguardando",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
         }
       ],
       "sequences": [],
@@ -49070,6 +49808,42 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "email_templates"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "enrichment_provider_pricing"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "enrichment_provider_pricing"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "enrichment_provider_pricing"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "enrichment_provider_runs"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "enrichment_provider_runs"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "enrichment_provider_runs"
         },
         {
           "grantee": "anon",
@@ -54529,6 +55303,81 @@
       },
       {
         "columns": [
+          "organization_id",
+          "provider",
+          "capability"
+        ],
+        "definition": "CREATE UNIQUE INDEX enrichment_provider_pricing_pkey ON public.enrichment_provider_pricing USING btree (organization_id, provider, capability)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "enrichment_provider_pricing_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "enrichment_provider_pricing"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX enrichment_provider_runs_pkey ON public.enrichment_provider_runs USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "enrichment_provider_runs_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "enrichment_provider_runs"
+      },
+      {
+        "columns": [
+          "attempt_id",
+          "attempt_order"
+        ],
+        "definition": "CREATE INDEX idx_enrichment_provider_runs_attempt ON public.enrichment_provider_runs USING btree (attempt_id, attempt_order)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_enrichment_provider_runs_attempt",
+        "predicate": null,
+        "schema": "public",
+        "table": "enrichment_provider_runs"
+      },
+      {
+        "columns": [
+          "contact_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_enrichment_provider_runs_contact ON public.enrichment_provider_runs USING btree (contact_id, created_at DESC) WHERE (contact_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_enrichment_provider_runs_contact",
+        "predicate": "(contact_id IS NOT NULL)",
+        "schema": "public",
+        "table": "enrichment_provider_runs"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_enrichment_provider_runs_org_created ON public.enrichment_provider_runs USING btree (organization_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_enrichment_provider_runs_org_created",
+        "predicate": null,
+        "schema": "public",
+        "table": "enrichment_provider_runs"
+      },
+      {
+        "columns": [
           "flag_key"
         ],
         "definition": "CREATE UNIQUE INDEX feature_flags_flag_key_uk ON public.feature_flags USING btree (flag_key)",
@@ -59010,6 +59859,20 @@
       },
       {
         "columns": [
+          "waiting_until"
+        ],
+        "definition": "CREATE INDEX idx_workflow_runs_waiting_until ON public.workflow_runs USING btree (waiting_until) WHERE ((status = 'paused'::text) AND (waiting_until IS NOT NULL))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_workflow_runs_waiting_until",
+        "predicate": "((status = 'paused'::text) AND (waiting_until IS NOT NULL))",
+        "schema": "public",
+        "table": "workflow_runs"
+      },
+      {
+        "columns": [
           "workflow_id"
         ],
         "definition": "CREATE INDEX idx_workflow_runs_workflow_id ON public.workflow_runs USING btree (workflow_id)",
@@ -59917,6 +60780,24 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.email_templates.Members view email_templates",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.enrichment_provider_pricing.Admins manage enrichment_provider_pricing",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.enrichment_provider_pricing.Members view enrichment_provider_pricing",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.enrichment_provider_runs.Members view enrichment_provider_runs",
         "severity": "BAIXA"
       },
       {
@@ -63365,9 +64246,27 @@
         "version": "20261213200000"
       },
       {
+        "name": "e5_espera_real_entre_passos",
+        "statements": 16,
+        "statements_sha": "68114c176e1eb521",
+        "version": "20261214120000"
+      },
+      {
+        "name": "purge_ampliado_r1_5",
+        "statements": 2,
+        "statements_sha": "c447770ea248d280",
+        "version": "20261214130000"
+      },
+      {
         "name": "membro_desprovisionado_sem_acesso",
         "statements": null,
         "version": "20261214160000"
+      },
+      {
+        "name": "enrichment_provider_cost_d7",
+        "statements": 23,
+        "statements_sha": "6e658bef65c5637d",
+        "version": "20261214170000"
       },
       {
         "name": "ativa_extracao_ia_web_scrape",
@@ -65018,6 +65917,66 @@
         ],
         "schema": "public",
         "table": "email_templates",
+        "using": "true",
+        "with_check": "true"
+      },
+      {
+        "cmd": "ALL",
+        "name": "Admins manage enrichment_provider_pricing",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "with_check": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Members view enrichment_provider_pricing",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "using": "is_org_member(organization_id, auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "Service manage enrichment_provider_pricing",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "using": "true",
+        "with_check": "true"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Members view enrichment_provider_runs",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "enrichment_provider_runs",
+        "using": "is_org_member(organization_id, auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "Service manage enrichment_provider_runs",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "enrichment_provider_runs",
         "using": "true",
         "with_check": "true"
       },
@@ -68795,6 +69754,36 @@
         "schema": "public"
       },
       {
+        "comment": "D7: preco por chamada de cada provider/capacidade, por organizacao. Base do cost_estimated em enrichment_provider_runs.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "enrichment_provider_pricing",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "D7: uma linha por tentativa de provider (hit/miss/error) com custo, latencia e ordem no waterfall.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "enrichment_provider_runs",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -70702,6 +71691,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "email_templates",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_enrichment_provider_pricing_updated BEFORE UPDATE ON enrichment_provider_pricing FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "trg_enrichment_provider_pricing_updated",
+        "schema": "public",
+        "status": "enabled",
+        "table": "enrichment_provider_pricing",
         "timing": "BEFORE"
       },
       {

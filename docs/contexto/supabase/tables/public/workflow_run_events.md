@@ -33,7 +33,7 @@
 | workflow_run_events_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | workflow_run_events_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | workflow_run_events_run_id_fkey | FOREIGN KEY | `FOREIGN KEY (run_id) REFERENCES workflow_runs(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| workflow_run_events_type_check | CHECK | `CHECK (event_type = ANY (ARRAY['run_claimed'::text, 'step_started'::text, 'step_completed'::text, 'step_failed'::text, 'run_completed'::text, 'run_failed'::text]))` |  |  | sim |
+| workflow_run_events_type_check | CHECK | `CHECK (event_type = ANY (ARRAY['run_claimed'::text, 'step_started'::text, 'step_completed'::text, 'step_failed'::text, 'run_completed'::text, 'run_failed'::text, 'run_paused'::text, 'run_resumed'::text]))` |  |  | sim |
 
 
 ## Índices

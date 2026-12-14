@@ -209,6 +209,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.email_templates | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.email_templates | ci_guards_ro | SELECT |
 | public.email_templates | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.enrichment_provider_pricing | authenticated | SELECT |
+| public.enrichment_provider_pricing | ci_guards_ro | SELECT |
+| public.enrichment_provider_pricing | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.enrichment_provider_runs | authenticated | SELECT |
+| public.enrichment_provider_runs | ci_guards_ro | SELECT |
+| public.enrichment_provider_runs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.feature_flags | anon | SELECT |
 | public.feature_flags | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.feature_flags | ci_guards_ro | SELECT |
@@ -619,6 +625,7 @@ _nenhum_
 | public.circuit_breaker_settings_touch() | service_role | EXECUTE |
 | public.claim_instagram_job(p_worker_id text, p_batch_size integer) | service_role | EXECUTE |
 | public.claim_instagram_tasks(_organization_id uuid, _limit integer, _worker text) | service_role | EXECUTE |
+| public.claim_paused_workflow_run(_worker_id text) | service_role | EXECUTE |
 | public.claim_scrape_tasks(_limit integer, _worker text) | service_role | EXECUTE |
 | public.claim_web_scrape_tasks(_limit integer, _worker text) | service_role | EXECUTE |
 | public.claim_workflow_run(_worker_id text, _lease_seconds integer, _workflow_id uuid, _run_id uuid) | service_role | EXECUTE |
@@ -690,6 +697,8 @@ _nenhum_
 | public.enqueue_scrape_task(_scrape_job_id uuid, _source text, _payload jsonb, _max_attempts integer, _priority integer) | authenticated | EXECUTE |
 | public.enqueue_scrape_task(_scrape_job_id uuid, _source text, _payload jsonb, _max_attempts integer, _priority integer) | service_role | EXECUTE |
 | public.enqueue_webhook_event() | service_role | EXECUTE |
+| public.enrichment_cost_summary(_days integer) | authenticated | EXECUTE |
+| public.enrichment_cost_summary(_days integer) | service_role | EXECUTE |
 | public.enrichment_funnel_counts() | authenticated | EXECUTE |
 | public.enrichment_funnel_counts() | service_role | EXECUTE |
 | public.erase_subject_data(_org_id uuid, _subject_email text, _subject_user_id uuid, _reason text, _subject_handles text[], _subject_urls text[]) | authenticated | EXECUTE |
@@ -1003,6 +1012,8 @@ _nenhum_
 | public.web_dlq_health_metrics() | service_role | EXECUTE |
 | public.worker_report_batch(_worker text, _size integer) | service_role | EXECUTE |
 | public.worker_should_run(_worker text) | service_role | EXECUTE |
+| public.workflow_run_aguardando(_run_id uuid) | authenticated | EXECUTE |
+| public.workflow_run_aguardando(_run_id uuid) | service_role | EXECUTE |
 
 
 ## Default privileges (aplicam-se a objetos NOVOS)

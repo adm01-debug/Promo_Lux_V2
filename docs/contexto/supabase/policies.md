@@ -142,6 +142,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.email_templates | Members update email_templates | UPDATE | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` | `is_org_member(organization_id, auth.uid())` |
 | public.email_templates | Members view email_templates | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |  |
 | public.email_templates | Service manage email_templates | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.enrichment_provider_pricing | Admins manage enrichment_provider_pricing | ALL | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| public.enrichment_provider_pricing | Members view enrichment_provider_pricing | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.enrichment_provider_pricing | Service manage enrichment_provider_pricing | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.enrichment_provider_runs | Members view enrichment_provider_runs | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.enrichment_provider_runs | Service manage enrichment_provider_runs | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.feature_flags | Admins insert feature flags | INSERT | PERMISSIVE | authenticated |  | `(has_role(auth.uid(), 'admin'::app_role) AND COALESCE(((auth.jwt() ->> 'aal'::text) = 'aal2'::text), false))` |
 | public.feature_flags | Admins update feature flags | UPDATE | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND COALESCE(((auth.jwt() ->> 'aal'::text) = 'aal2'::text), false))` | `(has_role(auth.uid(), 'admin'::app_role) AND COALESCE(((auth.jwt() ->> 'aal'::text) = 'aal2'::text), false))` |
 | public.feature_flags | Authenticated users view global feature flags | SELECT | PERMISSIVE | authenticated | `(organization_id IS NULL)` |  |

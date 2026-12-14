@@ -246,6 +246,11 @@ Uso e tamanho em `stats.md`.
 | public.email_templates | email_templates_organization_id_name_key | btree | organization_id, name | sim | sim |  |
 | public.email_templates | email_templates_pkey | btree | id | sim | sim |  |
 | public.email_templates | idx_email_templates_org | btree | organization_id, updated_at | não | sim | `(deleted_at IS NULL)` |
+| public.enrichment_provider_pricing | enrichment_provider_pricing_pkey | btree | organization_id, provider, capability | sim | sim |  |
+| public.enrichment_provider_runs | enrichment_provider_runs_pkey | btree | id | sim | sim |  |
+| public.enrichment_provider_runs | idx_enrichment_provider_runs_attempt | btree | attempt_id, attempt_order | não | sim |  |
+| public.enrichment_provider_runs | idx_enrichment_provider_runs_contact | btree | contact_id, created_at | não | sim | `(contact_id IS NOT NULL)` |
+| public.enrichment_provider_runs | idx_enrichment_provider_runs_org_created | btree | organization_id, created_at | não | sim |  |
 | public.feature_flags | feature_flags_flag_key_uk | btree | flag_key | sim | sim |  |
 | public.feature_flags | feature_flags_pkey | btree | id | sim | sim |  |
 | public.health_checks | health_checks_pkey | btree | id | sim | sim |  |
@@ -557,6 +562,7 @@ Uso e tamanho em `stats.md`.
 | public.workflow_runs | idx_workflow_runs_running | btree | workflow_id, started_at | não | sim | `(status = 'running'::text)` |
 | public.workflow_runs | idx_workflow_runs_status | btree | status | não | sim |  |
 | public.workflow_runs | idx_workflow_runs_user_id | btree | user_id | não | sim |  |
+| public.workflow_runs | idx_workflow_runs_waiting_until | btree | waiting_until | não | sim | `((status = 'paused'::text) AND (waiting_until IS NOT NULL))` |
 | public.workflow_runs | idx_workflow_runs_workflow_id | btree | workflow_id | não | sim |  |
 | public.workflow_runs | uq_workflow_runs_one_active | btree | workflow_id | sim | sim | `(status = ANY (ARRAY['pending'::text, 'queued'::text, 'running'::text]))` |
 | public.workflow_runs | workflow_runs_pkey | btree | id | sim | sim |  |

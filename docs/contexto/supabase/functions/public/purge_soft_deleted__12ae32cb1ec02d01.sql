@@ -4,14 +4,17 @@ CREATE OR REPLACE FUNCTION public.purge_soft_deleted()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-BEGIN
-  DELETE FROM public.companies          WHERE deleted_at IS NOT NULL AND deleted_at < now() - interval '30 days';
-  DELETE FROM public.deals              WHERE deleted_at IS NOT NULL AND deleted_at < now() - interval '30 days';
-  DELETE FROM public.campaigns          WHERE deleted_at IS NOT NULL AND deleted_at < now() - interval '30 days';
-  DELETE FROM public.workflows          WHERE deleted_at IS NOT NULL AND deleted_at < now() - interval '30 days';
-  DELETE FROM public.email_suppressions WHERE deleted_at IS NOT NULL AND deleted_at < now() - interval '30 days';
-  DELETE FROM public.email_accounts     WHERE deleted_at IS NOT NULL AND deleted_at < now() - interval '30 days';
-  DELETE FROM public.api_keys           WHERE deleted_at IS NOT NULL AND deleted_at < now() - interval '30 days';
-  DELETE FROM public.webhooks           WHERE deleted_at IS NOT NULL AND deleted_at < now() - interval '30 days';
-END;
+begin
+  delete from public.companies          where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.deals              where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.campaigns          where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.workflows          where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.email_suppressions where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.email_accounts     where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.api_keys           where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.webhooks           where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.stakeholders       where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.email_templates    where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.scheduled_reports  where deleted_at is not null and deleted_at < now() - interval '30 days';
+end;
 $function$

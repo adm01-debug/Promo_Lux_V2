@@ -61,6 +61,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.email_suppressions](tables/public/email_suppressions.md) | table | sim | 4 | 10 | não |  |
 | [public.email_sync_log](tables/public/email_sync_log.md) | table | sim | 2 | 17 | não |  |
 | [public.email_templates](tables/public/email_templates.md) | table | sim | 5 | 17 | não |  |
+| [public.enrichment_provider_pricing](tables/public/enrichment_provider_pricing.md) | table | sim | 3 | 7 | não | D7: preco por chamada de cada provider/capacidade, por organizacao. Base do cost_estimated em enrichment_provider_runs. |
+| [public.enrichment_provider_runs](tables/public/enrichment_provider_runs.md) | table | sim | 2 | 15 | não | D7: uma linha por tentativa de provider (hit/miss/error) com custo, latencia e ordem no waterfall. |
 | [public.feature_flags](tables/public/feature_flags.md) | table | sim | 4 | 8 | não |  |
 | [public.health_checks](tables/public/health_checks.md) | table | sim | 0 | 6 | não | Historico de health check do sistema. Escrita: edge function health (service_role). Leitura: apenas usuario autenticado — o papel anon perdeu SELECT na etapa 285 (issue #402); a pagina publica /status usa get_public_status()/get_public_uptime(). |
 | [public.idempotency_keys](tables/public/idempotency_keys.md) | table | sim | 2 | 6 | não | Resposta guardada por (user_id, key) para reenvio de gravacao. Usada por public-api (etapa 165) e gmaps-proxy. Sem rotina de expurgo ativa: a funcao cleanup_old_idempotency_keys nao esta ligada a trigger nem a cron. |
@@ -140,5 +142,5 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.webhook_deliveries](tables/public/webhook_deliveries.md) | table | sim | 3 | 14 | não |  |
 | [public.webhooks](tables/public/webhooks.md) | table | sim | 5 | 14 | não |  |
 | [public.workflow_run_events](tables/public/workflow_run_events.md) | table | sim | 2 | 8 | não |  |
-| [public.workflow_runs](tables/public/workflow_runs.md) | table | sim | 6 | 15 | não |  |
+| [public.workflow_runs](tables/public/workflow_runs.md) | table | sim | 6 | 22 | não |  |
 | [public.workflows](tables/public/workflows.md) | table | sim | 5 | 15 | não |  |

@@ -31,6 +31,13 @@
 | 13 | `locked_until` | `timestamp with time zone` | sim |  |  |  |
 | 14 | `heartbeat_at` | `timestamp with time zone` | sim |  |  |  |
 | 15 | `attempt` | `integer` | não | `0` |  |  |
+| 16 | `waiting_until` | `timestamp with time zone` | sim |  |  | E5: instante em que o run pausado num passo `wait` pode ser retomado; null = nao pausado. |
+| 17 | `paused_step_index` | `integer` | sim |  |  | E5: indice (em results.steps) do passo `wait` que pausou o run. |
+| 18 | `paused_reason` | `text` | sim |  |  |  |
+| 19 | `remaining_steps` | `jsonb` | sim |  |  | E5: passos ainda nao executados, ja com as variaveis resolvidas, para a retomada nao depender de recalcular. |
+| 20 | `paused_company_ids` | `jsonb` | sim |  |  |  |
+| 21 | `paused_condition_false` | `boolean` | sim | `false` |  |  |
+| 22 | `paused_variables` | `jsonb` | sim | `'{}'::jsonb` |  |  |
 
 
 ## Constraints
@@ -39,7 +46,7 @@
 |---|---|---|---|---|---|
 | workflow_runs_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE NOT VALID` | CASCADE | NO ACTION | não |
 | workflow_runs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| workflow_runs_status_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'queued'::text, 'running'::text, 'completed'::text, 'failed'::text, 'cancelled'::text]))` |  |  | sim |
+| workflow_runs_status_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'queued'::text, 'running'::text, 'paused'::text, 'completed'::text, 'failed'::text, 'cancelled'::text]))` |  |  | sim |
 | workflow_runs_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | workflow_runs_workflow_id_fkey | FOREIGN KEY | `FOREIGN KEY (workflow_id) REFERENCES workflows(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 
@@ -62,6 +69,7 @@
 | idx_workflow_runs_running | btree | workflow_id, started_at | não | sim | `(status = 'running'::text)` | `CREATE INDEX idx_workflow_runs_running ON public.workflow_runs USING btree (workflow_id, started_at DESC) WHERE (status = 'running'::text)` |
 | idx_workflow_runs_status | btree | status | não | sim |  | `CREATE INDEX idx_workflow_runs_status ON public.workflow_runs USING btree (status)` |
 | idx_workflow_runs_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_workflow_runs_user_id ON public.workflow_runs USING btree (user_id)` |
+| idx_workflow_runs_waiting_until | btree | waiting_until | não | sim | `((status = 'paused'::text) AND (waiting_until IS NOT NULL))` | `CREATE INDEX idx_workflow_runs_waiting_until ON public.workflow_runs USING btree (waiting_until) WHERE ((status = 'paused'::text) AND (waiting_until IS NOT NULL))` |
 | idx_workflow_runs_workflow_id | btree | workflow_id | não | sim |  | `CREATE INDEX idx_workflow_runs_workflow_id ON public.workflow_runs USING btree (workflow_id)` |
 | uq_workflow_runs_one_active | btree | workflow_id | sim | sim | `(status = ANY (ARRAY['pending'::text, 'queued'::text, 'running'::text]))` | `CREATE UNIQUE INDEX uq_workflow_runs_one_active ON public.workflow_runs USING btree (workflow_id) WHERE (status = ANY (ARRAY['pending'::text, 'queued'::text, 'running'::text]))` |
 | workflow_runs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX workflow_runs_pkey ON public.workflow_runs USING btree (id)` |

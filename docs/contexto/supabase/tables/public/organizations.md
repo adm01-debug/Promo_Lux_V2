@@ -79,6 +79,8 @@
 | public.email_suppressions | email_suppressions_organization_id_fkey | organization_id | CASCADE |
 | public.email_sync_log | email_sync_log_organization_id_fkey | organization_id | CASCADE |
 | public.email_templates | email_templates_organization_id_fkey | organization_id | CASCADE |
+| public.enrichment_provider_pricing | enrichment_provider_pricing_organization_id_fkey | organization_id | CASCADE |
+| public.enrichment_provider_runs | enrichment_provider_runs_organization_id_fkey | organization_id | CASCADE |
 | public.feature_flags | feature_flags_organization_id_fkey | organization_id | RESTRICT |
 | public.incidents | incidents_organization_id_fkey | organization_id | CASCADE |
 | public.instagram_scrape_dead_letter | instagram_scrape_dead_letter_organization_id_fkey | organization_id | CASCADE |

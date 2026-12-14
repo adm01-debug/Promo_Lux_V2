@@ -432,5 +432,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261213183000 | [stakeholders_mapeados_ao_hubspot](migrations/20261213183000_stakeholders_mapeados_ao_hubspot.sql) | 3 |
 | 20261213190000 | [cron_sync_crm_diario](migrations/20261213190000_cron_sync_crm_diario.sql) | 1 |
 | 20261213200000 | [lead_score_modelo_treinado_i2](migrations/20261213200000_lead_score_modelo_treinado_i2.sql) | 34 |
+| 20261214120000 | [e5_espera_real_entre_passos](migrations/20261214120000_e5_espera_real_entre_passos.sql) | 16 |
+| 20261214130000 | [purge_ampliado_r1_5](migrations/20261214130000_purge_ampliado_r1_5.sql) | 2 |
 | 20261214160000 | [membro_desprovisionado_sem_acesso](migrations/20261214160000_membro_desprovisionado_sem_acesso.sql) | 0 |
+| 20261214170000 | [enrichment_provider_cost_d7](migrations/20261214170000_enrichment_provider_cost_d7.sql) | 23 |
 | 20261214171000 | [ativa_extracao_ia_web_scrape](migrations/20261214171000_ativa_extracao_ia_web_scrape.sql) | 1 |
