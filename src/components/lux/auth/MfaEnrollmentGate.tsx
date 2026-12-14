@@ -8,16 +8,25 @@ import { useAuth } from "@/contexts/auth-context";
  * Etapa 153 (achado G7-2): portão de cadastro de segundo fator para quem tem
  * papel de administrador, quando a política `require_admin_mfa` está ligada.
  *
- * Só aparece para administrador sem fator cadastrado — quem já tem continua
- * entrando pelo fluxo normal (`mfaRequired` → código do autenticador), e nenhum
- * usuário é interrompido no meio do trabalho: a verificação acontece ao
- * estabelecer a sessão.
+ * H3: o mesmo portão serve a política por organização (`organizations.mfa_required`),
+ * que alcança qualquer membro — a prop `origem` troca só o texto, o fluxo é o mesmo.
+ *
+ * Só aparece para quem não tem fator cadastrado — quem já tem continua entrando
+ * pelo fluxo normal (`mfaRequired` → código do autenticador), e nenhum usuário é
+ * interrompido no meio do trabalho: a verificação acontece ao estabelecer a
+ * sessão.
  *
  * Caminho de recuperação, exigido pelo plano antes de ligar a obrigatoriedade:
- * o dono desliga a política no banco (`set_require_admin_mfa_flag(false)`) e o
- * acesso volta na próxima carga. Daqui, "Sair" sempre funciona.
+ * o administrador desliga a política (banco ou painel de segurança) e o acesso
+ * volta na próxima carga. Daqui, "Sair" sempre funciona.
  */
-export function MfaEnrollmentGate() {
+export function MfaEnrollmentGate({
+  origem = "admin",
+  onRecheck,
+}: {
+  origem?: "admin" | "org";
+  onRecheck?: () => Promise<unknown> | unknown;
+} = {}) {
   const { refreshMfaEnrollment, signOut } = useAuth();
   const [checking, setChecking] = useState(false);
 
@@ -25,6 +34,7 @@ export function MfaEnrollmentGate() {
     setChecking(true);
     try {
       await refreshMfaEnrollment();
+      await onRecheck?.();
     } finally {
       setChecking(false);
     }
@@ -39,9 +49,9 @@ export function MfaEnrollmentGate() {
             Cadastre o segundo fator
           </h1>
           <p className="text-sm text-muted-foreground">
-            Sua conta tem papel de administrador. A política de segurança da
-            organização exige autenticação em duas etapas antes de liberar o
-            sistema. Cadastre um aplicativo autenticador para continuar.
+            {origem === "org"
+              ? "A organização à qual você pertence exige autenticação em duas etapas para todos os membros. Cadastre um aplicativo autenticador para continuar."
+              : "Sua conta tem papel de administrador. A política de segurança da organização exige autenticação em duas etapas antes de liberar o sistema. Cadastre um aplicativo autenticador para continuar."}
           </p>
         </div>
 
@@ -61,8 +71,10 @@ export function MfaEnrollmentGate() {
         </div>
 
         <p className="text-xs text-muted-foreground">
-          Perdeu o aparelho com o autenticador? Fale com o dono da plataforma: a
-          exigência pode ser desligada no banco para devolver o seu acesso.
+          Perdeu o aparelho com o autenticador?{" "}
+          {origem === "org"
+            ? "Fale com o administrador da sua organização: ele pode desligar a exigência enquanto você recupera o acesso."
+            : "Fale com o dono da plataforma: a exigência pode ser desligada no banco para devolver o seu acesso."}
         </p>
       </div>
     </div>

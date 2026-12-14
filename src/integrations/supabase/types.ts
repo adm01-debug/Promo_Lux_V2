@@ -4953,6 +4953,7 @@ export type Database = {
           id: string
           ip_allowlist_enabled: boolean
           last_known_ip: string | null
+          mfa_required: boolean
           name: string
           owner_id: string
           scim_token_hash: string | null
@@ -4964,6 +4965,7 @@ export type Database = {
           id?: string
           ip_allowlist_enabled?: boolean
           last_known_ip?: string | null
+          mfa_required?: boolean
           name: string
           owner_id: string
           scim_token_hash?: string | null
@@ -4975,6 +4977,7 @@ export type Database = {
           id?: string
           ip_allowlist_enabled?: boolean
           last_known_ip?: string | null
+          mfa_required?: boolean
           name?: string
           owner_id?: string
           scim_token_hash?: string | null
@@ -7436,6 +7439,8 @@ export type Database = {
       }
       dsar_token: { Args: { _value: string }; Returns: string }
       admin_mfa_policy: { Args: never; Returns: Json }
+      org_mfa_policy: { Args: { p_org_id: string }; Returns: Json }
+      set_org_mfa_required: { Args: { p_org_id: string; p_required: boolean }; Returns: Json }
       cancel_account_deletion: { Args: never; Returns: Json }
       my_account_deletion_request: { Args: never; Returns: Json }
       org_credit_budget_status: {
