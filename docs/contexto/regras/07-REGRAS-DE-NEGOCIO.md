@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfa7970de3` · branch `main` · 2026-12-14 17:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57b9391a3f` · branch `main` · 2026-12-14 18:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3077,7 +3077,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2849 testes em 316 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2855 testes em 317 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3275,6 +3275,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useScrapeQueueJobs.test.ts` | 6 | useScrapeQueueJobs · usa o prefixo que o realtime de scrape_jobs invalida · nao consulta quando nenhuma tarefa tem job ligado · deduplica e ordena os ids para a chave nao variar com a ordem da fila … |
 | `src/hooks/__tests__/useSidebarState.test.ts` | 6 | useSidebarState · starts expanded by default · toggles collapse state · persists collapsed state to localStorage … |
 | `src/lib/graficosParaPDF.test.ts` | 6 | snapshot dos gráficos no PDF (F4) · usa o <h3> do card como título do gráfico · cai no título posicional quando o card não tem <h3> · serializa com xmlns e tamanho explícito … |
+| `src/lib/taxaPorEtapa.test.ts` | 6 | conversao entre etapas do funil (F21) · calcula a taxa de cada transicao, nao o acumulado · arredonda para uma casa decimal · devolve null quando a etapa anterior esta zerada … |
 | `src/lib/__tests__/campaign-start.test.ts` | 6 | data de inicio da campanha · converte AAAA-MM-DD para meio-dia UTC, sem escorregar de dia em fuso negativo · devolve null para campo vazio ou incompleto, para o banco receber null · recusa data impossivel em vez de deixar o Date normalizar … |
 | `src/lib/__tests__/cohort.test.ts` | 6 | cohort · extrai o mes em UTC · conta diferenca em meses atravessando o ano · monta coortes contando empresas distintas e ignorando eventos fora da janela … |
 | `src/lib/__tests__/csv.test.ts` | 6 | buildCsv · prepends a UTF-8 BOM for Excel/PT-BR compatibility · quotes cells containing comma, quote, newline or semicolon · neutralizes formula injection (CSV injection) … |
@@ -3380,8 +3381,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts` | 3 | caminho de envio respeita a lixeira da lista de supressao · toda leitura de email_suppressions carrega deleted_at IS NULL · a consulta de supressao do lote e escopada pela organizacao da campanha |
 | `src/lib/mcp/__tests__/emissor-projeto.test.ts` | 3 | emissor de autenticacao do MCP (etapa 046) · usa o mesmo projeto do config.toml · aponta para um project ref plausivel, nunca para um projeto de teste |
 | `src/pages/PrivacyPolicy.test.tsx` | 3 | PrivacyPolicy · publica o encarregado com o mesmo nome e e-mail do módulo (art. 41, §1) · nao publica canal de contato no dominio morto lux-ai.com.br |
-| `src/pages/__tests__/AdminCompanies.demo.test.tsx` | 3 | AdminCompaniesView — modo demonstração · não chama admin-list-companies sem sessão e explica a ausência de dados · fora da demonstração consulta a function e renderiza a contagem |
-| … +16 linhas — lista completa em `context.json` | | |
+| … +17 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

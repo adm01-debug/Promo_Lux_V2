@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dfa7970de30464976a799aa2d273f86417e2823d",
+  "commit": "57b9391a3f205d407076d0a2e77f8a89bdc4d8c1",
   "branch": "main",
-  "data_commit": "2026-12-14T13:59:48-03:00",
+  "data_commit": "2026-12-14T14:24:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "57b9391",
+    "data": "2026-12-14",
+    "assunto": "feat(analytics): taxa de conversao entre etapas do funil (F21) (#672)"
+   },
    {
     "sha": "dfa7970",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "d4e0f90",
     "data": "2026-12-14",
     "assunto": "feat(web-scrape): liga a flag da extracao por IA (web_scrape_extract_enabled) (#634)"
-   },
-   {
-    "sha": "f6e2d6b",
-    "data": "2026-12-14",
-    "assunto": "feat(monitoramento): historico dos disjuntores na aba Disjuntores (#630)"
    }
   ],
-  "arquivos_mudados_7d": 487,
+  "arquivos_mudados_7d": 489,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 801
+    "mudancas": 802
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 75
+    "mudancas": 74
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 67
+    "mudancas": 64
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 75
+    "mudancas": 74
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -226,10 +226,6 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
-    "mudancas": 14
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 14
    },
@@ -239,6 +235,10 @@
    },
    {
     "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 13
    },
    {
@@ -258,15 +258,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 11
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 11
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1761,
-  "arquivos_codigo": 1082,
-  "linhas_codigo": 182280,
+  "arquivos_total": 1763,
+  "arquivos_codigo": 1084,
+  "linhas_codigo": 182396,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 144,
   "migrations": 438,
   "cron_jobs": 59,
-  "testes": 334,
+  "testes": 335,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 120
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 408,
-   "linhas": 67767
+   "linhas": 67796
   },
   "src/contexts": {
    "arquivos": 10,
@@ -591,8 +591,8 @@
    "linhas": 11307
   },
   "src/lib": {
-   "arquivos": 130,
-   "linhas": 12852
+   "arquivos": 132,
+   "linhas": 12939
   },
   "src/main.tsx": {
    "arquivos": 1,

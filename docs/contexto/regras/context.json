@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dfa7970de30464976a799aa2d273f86417e2823d",
+  "sha": "57b9391a3f205d407076d0a2e77f8a89bdc4d8c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 17:19 UTC",
-  "files_total": 1784,
-  "code_files": 1537,
-  "code_lines": 221864
+  "generated_at": "2026-12-14 18:02 UTC",
+  "files_total": 1786,
+  "code_files": 1539,
+  "code_lines": 221980
  },
  "version": "1.3.2",
- "facts_hash": "b7584938f75934fb",
+ "facts_hash": "b7fca8ccbd41d26f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 656,
+   ".ts": 658,
    ".sql": 451,
    ".tsx": 389,
    ".mjs": 28,
@@ -44646,7 +44646,7 @@
   {
    "module": "src/components",
    "files": 408,
-   "lines": 67767,
+   "lines": 67796,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -45204,8 +45204,8 @@
   },
   {
    "module": "src/lib",
-   "files": 130,
-   "lines": 12852,
+   "files": 132,
+   "lines": 12939,
    "tables": [
     "campaigns",
     "companies",
@@ -45337,6 +45337,8 @@
     "src/lib/sourceQualityReport.test.ts",
     "src/lib/sourceQualityReport.ts",
     "src/lib/task-recurrence.ts",
+    "src/lib/taxaPorEtapa.test.ts",
+    "src/lib/taxaPorEtapa.ts",
     "src/lib/tracingBrowser.ts",
     "src/lib/utils.ts",
     "src/lib/validarEnv.ts",
@@ -45362,9 +45364,7 @@
     "src/lib/__tests__/enrichmentCost.test.ts",
     "src/lib/__tests__/exportCSV.test.ts",
     "src/lib/__tests__/geo.test.ts",
-    "src/lib/__tests__/ical.test.ts",
-    "src/lib/__tests__/mfa-policy.test.ts",
-    "src/lib/__tests__/money.test.ts"
+    "src/lib/__tests__/ical.test.ts"
    ]
   },
   {
@@ -75889,6 +75889,30 @@
    {
     "file": "src/lib/sourceQualityReport.test.ts",
     "name": "escapa valores com separador"
+   },
+   {
+    "file": "src/lib/taxaPorEtapa.test.ts",
+    "name": "conversao entre etapas do funil (F21)"
+   },
+   {
+    "file": "src/lib/taxaPorEtapa.test.ts",
+    "name": "calcula a taxa de cada transicao, nao o acumulado"
+   },
+   {
+    "file": "src/lib/taxaPorEtapa.test.ts",
+    "name": "arredonda para uma casa decimal"
+   },
+   {
+    "file": "src/lib/taxaPorEtapa.test.ts",
+    "name": "devolve null quando a etapa anterior esta zerada"
+   },
+   {
+    "file": "src/lib/taxaPorEtapa.test.ts",
+    "name": "nao inventa transicao com uma etapa so"
+   },
+   {
+    "file": "src/lib/taxaPorEtapa.test.ts",
+    "name": "formata com virgula e travessao"
    },
    {
     "file": "src/lib/xlsx.test.ts",
@@ -116998,7 +117022,7 @@
   },
   "src/components/lux/analytics/ConversionTab.tsx": {
    "path": "src/components/lux/analytics/ConversionTab.tsx",
-   "lines": 165,
+   "lines": 194,
    "exports": [
     "const ConversionTab"
    ]
@@ -130018,6 +130042,30 @@
    "rule_comments": [
     "* Proximo vencimento de uma tarefa recorrente a partir da data de referencia."
    ]
+  },
+  "src/lib/taxaPorEtapa.test.ts": {
+   "path": "src/lib/taxaPorEtapa.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "conversao entre etapas do funil (F21)",
+    "calcula a taxa de cada transicao, nao o acumulado",
+    "arredonda para uma casa decimal",
+    "devolve null quando a etapa anterior esta zerada",
+    "nao inventa transicao com uma etapa so",
+    "formata com virgula e travessao"
+   ]
+  },
+  "src/lib/taxaPorEtapa.ts": {
+   "path": "src/lib/taxaPorEtapa.ts",
+   "lines": 42,
+   "exports": [
+    "interface EtapaFunil",
+    "interface ConversaoEtapa",
+    "function conversaoPorEtapa",
+    "function formatarTaxaEtapa"
+   ],
+   "doc": "Conversão etapa a etapa do funil (gap F21). O funil já mostrava o acumulado de cada etapa; o que faltava era a taxa entre uma etapa e a seguinte (enviado→aberto, aberto→respondido…), que é o número que aponta onde o funil vaza."
   },
   "src/lib/tracingBrowser.ts": {
    "path": "src/lib/tracingBrowser.ts",
@@ -147347,10 +147395,22 @@
   }
  },
  "git": {
-  "sha": "dfa7970de30464976a799aa2d273f86417e2823d",
+  "sha": "57b9391a3f205d407076d0a2e77f8a89bdc4d8c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "57b9391",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(analytics): taxa de conversao entre etapas do funil (F21) (#672)",
+    "files": [
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+     "src/components/lux/analytics/ConversionTab.tsx",
+     "src/lib/taxaPorEtapa.test.ts",
+     "src/lib/taxaPorEtapa.ts"
+    ]
+   },
    {
     "sha": "dfa7970",
     "date": "2026-12-14",
@@ -147792,18 +147852,6 @@
      "docs/auditoria-planejado/02-gaps-enterprise.md",
      "docs/auditoria-planejado/11-auditoria-descartes-2026-12-13.md"
     ]
-   },
-   {
-    "sha": "b65e5ad",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(analytics): exportar relatorio em Excel com varias abas (#627)",
-    "files": [
-     "src/components/lux/AnalyticsView.tsx",
-     "src/lib/exportAnalyticsXLSX.ts",
-     "src/lib/xlsx.test.ts",
-     "src/lib/xlsx.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -147840,7 +147888,7 @@
     3
    ],
    [
-    "src/components/lux/AnalyticsView.tsx",
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     2
    ],
    [
@@ -147880,11 +147928,11 @@
     2
    ],
    [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "src/components/lux/analytics/ConversionTab.tsx",
     1
    ],
    [
-    "src/lib/exportAnalyticsPDF.graficos.test.ts",
+    "src/lib/taxaPorEtapa.test.ts",
     1
    ]
   ]

@@ -837,7 +837,8 @@
    "src/components/lux/analytics/AnimatedDonut.tsx",
    "src/components/lux/analytics/CohortCard.tsx",
    "src/components/lux/analytics/PipelineFunnelCard.tsx",
-   "src/components/lux/analytics/useAnalyticsData.ts"
+   "src/components/lux/analytics/useAnalyticsData.ts",
+   "src/lib/taxaPorEtapa.ts"
   ],
   "src/components/lux/analytics/DataEnrichmentTab.tsx": [
    "src/components/lux/analytics/AnalyticsChartTooltip.tsx",

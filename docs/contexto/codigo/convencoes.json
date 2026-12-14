@@ -17,13 +17,13 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (77)",
+   "src/lib (78)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
    "co-localizado (__tests__) (267)",
-   "co-localizado (*.test) (33)",
+   "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(analytics): taxa de conversao entre etapas do funil (F21) (#672)",
    "feat(analytics): PDF leva snapshot dos graficos e doc de gaps reflete o main (F4 + 11 itens) (#670)",
    "docs(gaps): A2, R1.3 e R4.9 fechados - status do doc estava defasado (#668)",
    "feat(email): reescrita individual do e-mail por destinatario no drawer da campanha (#666)",
-   "feat(dashboard): redimensionar widgets da grade entre meia e linha inteira (F1/R4.9) (#664)",
-   "feat(onboarding): guia pos-aceite de convite para novos membros (#661)"
+   "feat(dashboard): redimensionar widgets da grade entre meia e linha inteira (F1/R4.9) (#664)"
   ]
  },
  "pr_template": null,

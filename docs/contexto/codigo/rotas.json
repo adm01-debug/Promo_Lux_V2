@@ -573,7 +573,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 380
+   "arquivos_puxados": 381
   },
   {
    "protegida": true,
@@ -1247,7 +1247,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 336
+   "arquivos_puxados": 337
   },
   {
    "protegida": false,
@@ -2120,7 +2120,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "id": "automations",
@@ -2981,7 +2981,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 334
+   "arquivos_puxados": 335
   },
   {
    "id": "deals",
