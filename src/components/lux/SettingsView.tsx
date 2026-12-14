@@ -34,6 +34,7 @@ import { WarmupPanel } from "@/components/lux/settings/WarmupPanel";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { navigateToPath } from "@/lib/deepLink";
 import { StickySaveBar } from "./StickySaveBar";
+import { AvatarUploader } from "./settings/AvatarUploader";
 
 type SettingsTab = "account" | "notifications" | "integrations" | "security" | "api";
 
@@ -206,6 +207,7 @@ export const SettingsView = () => {
           {activeTab === "account" && (
             <div className="glass rounded-lg p-6 space-y-6">
               <h3 className="text-lg font-semibold text-foreground">Informações da Conta</h3>
+              <AvatarUploader nome={fullName} />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="settings-full-name" className="text-xs text-muted-foreground">Nome</Label>
