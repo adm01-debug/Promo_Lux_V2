@@ -294,9 +294,9 @@ Não há acesso SQL ao banco de produção: o estado de produção fica como **N
 Contagem feita sobre as tabelas acima. Itens com status composto contam pelo status principal. "Doc defasado/caminho errado" conta como IMPLEMENTADO.
 
 - **AUSENTE: 5**: AF2, AF14, AFL6, AFL8, EA6
-- **PARCIAL: 38**: F1, F11, F12, F14, F15, F19, F23, F25, F31, F36, F37, F38, F39, F43, F44, AF4, AF7, AF12, AFL3, AFL9, AFL10, AFL11, AFL12, EA1, EA2, EA8, EA10, FE3, QA2, QA3, QA4, R1, R2, C1, C2, C3, C4, C5
+- **PARCIAL: 37**: AF4, AF7, AF12, AFL3, AFL9, AFL10, AFL11, AFL12, C1, C2, C3, C4, C5, EA1, EA2, EA8, EA10, F1, F11, F12, F15, F19, F23, F25, F31, F36, F37, F38, F39, F43, F44, FE3, QA2, QA3, QA4, R1, R2
 - **NÃO VERIFICÁVEL: 17**: F24, F33, F34, F35, F42, AF13, AFL4, AFL13, AFL14, EA7, EA9, FE4, FE6, FE7, QA1, R3, R4
-- **IMPLEMENTADO: 87 linhas**: 42 na tabela §9 (I1–I42) e 45 nas tabelas por doc (F2, F3, F4, F5, F6, F7, F8, F9, F10, F13, F16, F17, F18, F20, F21, F22, F26, F27, F28, F29, F30, F32, F40, F41, F45, F46, AF1, AF3, AF5, AF6, AF8, AF9, AF10, AF11, AFL1, AFL2, AFL5, AFL7, EA3, EA4, EA5, FE1, FE2, FE5, C6).
+- **IMPLEMENTADO: 88 linhas**: 42 na tabela §9 (I1–I42) e 46 nas tabelas por doc (AF1, AF3, AF5, AF6, AF8, AF9, AF10, AF11, AFL1, AFL2, AFL5, AFL7, C6, EA3, EA4, EA5, F2, F3, F4, F5, F6, F7, F8, F9, F10, F13, F14, F16, F17, F18, F20, F21, F22, F26, F27, F28, F29, F30, F32, F40, F41, F45, F46, FE1, FE2, FE5).
 - A contagem acima é **derivada das linhas de tabela** deste arquivo (script de recontagem, 2026-12-14); itens que aparecem apenas nas listas compactas de AF/AFL/C não entram nesta soma.
 
 Gaps únicos (removendo duplicatas entre docs): cerca de 45 PARCIAL/AUSENTE distintos.
