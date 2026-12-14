@@ -62297,6 +62297,12 @@
         "name": "membro_desprovisionado_sem_acesso",
         "statements": null,
         "version": "20261214160000"
+      },
+      {
+        "name": "ativa_extracao_ia_web_scrape",
+        "statements": 1,
+        "statements_sha": "5cef59fe7de47216",
+        "version": "20261214171000"
       }
     ],
     "policies": [

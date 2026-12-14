@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b060de631c` · branch `main` · 2026-12-14 01:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6e2d6bb40` · branch `main` · 2026-12-14 02:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1254,10 +1254,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `delivery_status` | `needs_review` | filtra | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | `delivery_status` | `sending` | escreve, filtra | `supabase/functions/campaign-dispatch/index.ts` |
 | `delivery_status` | `sent` | escreve | `supabase/functions/campaign-dispatch/index.ts` |
-| `state` | `closed` | compara, escreve | `src/components/lux/monitoring/CircuitBreakerPanel.tsx`<br>`supabase/functions/_shared/circuit-breaker.ts` |
+| `state` | `closed` | compara, escreve | `src/components/lux/monitoring/CircuitBreakerPanel.tsx`<br>`src/components/lux/monitoring/circuitBreakerHistory.ts`<br>`supabase/functions/_shared/circuit-breaker.ts` |
 | `state` | `degraded` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
 | `state` | `half-open` | compara, escreve, filtra | `supabase/functions/_shared/circuit-breaker.ts` |
-| `state` | `open` | compara, filtra | `src/components/lux/monitoring/CircuitBreakerPanel.tsx`<br>`supabase/functions/_shared/circuit-breaker.ts` |
+| `state` | `open` | compara, filtra | `src/components/lux/monitoring/CircuitBreakerPanel.tsx`<br>`src/components/lux/monitoring/circuitBreakerHistory.ts`<br>`supabase/functions/_shared/circuit-breaker.ts` |
 | `state` | `operational` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
 | `state` | `outage` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
 | `state` | `string` | compara | `supabase/functions/email-oauth-callback/index.ts` |
@@ -2142,6 +2142,7 @@ _nenhum item encontrado_
 | `DUPLICATE_WINDOW_MS` | `24` | `src/components/lux/lusha/historyUtils.ts` |
 | `REFETCH_MS` | `15` | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
 | `WINDOW_HOURS` | `24` | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
+| `LIMITE_DE_LINHAS` | `1000` | `src/components/lux/monitoring/CircuitBreakerHistoryCard.tsx` |
 | `DEFAULT_PAGE_SIZE` | `5` | `src/components/lux/monitoring/DlqAlertSettingsCard.tsx` |
 | `VISIBLE_LIMIT` | `50` | `src/components/lux/monitoring/ScrapeQueuePanel.tsx` |
 | `ALERT_THRESHOLD` | `3` | `src/components/lux/monitoring/SlaAutoTuneBlockedCard.tsx` |
@@ -2903,7 +2904,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2625 testes em 293 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2633 testes em 294 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3023,6 +3024,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/companyListFilters.cicloDeVida.test.ts` | 8 | filtro de ciclo de vida (item 29) · sem estagio marcado nao filtra · estagio especifico vira igualdade · marcar lead inclui a empresa sem estagio gravado … |
 | `src/components/lux/company-detail/strength.test.ts` | 8 | normalizeStrength · trata %s como alta · trata %s como baixa · texto desconhecido, vazio e nulo caem no meio … |
 | `src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts` | 8 | R35 fuzz — historyUtils robusto contra payloads adversos · filterHistory nunca lança e retorna subconjunto válido · filterHistory com janelas inválidas não estoura · formatDurationMs blindado contra NaN/negativos/infinito … |
+| `src/components/lux/monitoring/__tests__/CircuitBreakerHistoryCard.test.tsx` | 8 | circuitBreakerHistory · resume tempo degradado, aberturas e pico por serviço · agrupa capturas do mesmo minuto num ponto da série · informa o período realmente coberto … |
 | `src/components/lux/monitoring/__tests__/DlqHealthCard.test.tsx` | 8 | DlqHealthCard · renderiza título e severidade  · mostra severidade  · exibe o valor de itens pendentes … |
 | `src/hooks/__tests__/usePiiRules.test.ts` | 8 | regrasAtivasPii · devolve lista vazia quando o hook ainda nao carregou · descarta regra desligada: so ela nao muda o arquivo exportado · resumoMascaramentoPii … |
 | `src/integrations/supabase/__tests__/withOrg.registry.test.ts` | 8 | withOrg registry ↔ banco (sincronia multi-tenant) · classifica TODA tabela com organization_id em exatamente um conjunto · não classifica a mesma tabela em mais de um conjunto · toda tabela ESCOPADA realmente possui organization_id no banco … |
@@ -3343,6 +3345,7 @@ _nenhum item encontrado_
 | RLS restringe SELECT/UPDATE a admins globais — para não-admins, o botão apenas | `src/components/lux/monitoring/SlaAlertSettingsCard.tsx` |
 | sem permissão ou sem row | `src/components/lux/monitoring/SlaAlertSettingsCard.tsx` |
 | * Limite de execuções consecutivas bloqueadas antes de tratar como alerta. */ | `src/components/lux/monitoring/SlaAutoTuneBlockedCard.tsx` |
+| * Janela realmente coberta pelos dados (o limite de linhas pode cortar o início). */ | `src/components/lux/monitoring/circuitBreakerHistory.ts` |
 | * true quando a idade passou do limite — job provavelmente morto. */ | `src/components/lux/monitoring/cronFreshness.ts` |
 | definição, mais de 5% dos itens da fila estouram o prazo — é um alvo | `src/components/lux/monitoring/slaRiskAnalysis.ts` |
 | inatingível, não uma meta ambiciosa. Isolamos a regra aqui para permitir | `src/components/lux/monitoring/slaRiskAnalysis.ts` |
@@ -3578,5 +3581,4 @@ _nenhum item encontrado_
 | limite defensivo por ciclo para respeitar rate limits do provedor | `supabase/functions/campaign-dispatch/index.ts` |
 | Gate de auth (gap R27-CRIT-01): aceita apenas | `supabase/functions/campaign-dispatch/index.ts` |
 | podem mais ser contatados. Consulta apenas os e-mails do batch corrente. | `supabase/functions/campaign-dispatch/index.ts` |
-| Regra: só o descadastro ATIVO bloqueia envio. Registro na lixeira | `supabase/functions/campaign-dispatch/index.ts` |
-| … +141 linhas — lista completa em `context.json` | |
+| … +142 linhas — lista completa em `context.json` | |

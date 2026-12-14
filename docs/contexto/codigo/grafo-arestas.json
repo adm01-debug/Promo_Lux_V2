@@ -1540,6 +1540,15 @@
    "src/hooks/useOrganizations.ts",
    "src/hooks/useSyncedState.ts"
   ],
+  "src/components/lux/monitoring/CircuitBreakerHistoryCard.tsx": [
+   "src/components/lux/monitoring/PainelComEstado.tsx",
+   "src/components/lux/monitoring/circuitBreakerHistory.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useCircuitBreakerAlerts.ts"
+  ],
   "src/components/lux/monitoring/CircuitBreakerPanel.tsx": [
    "src/components/lux/monitoring/PainelComEstado.tsx",
    "src/components/ui/badge.tsx",
@@ -1927,6 +1936,9 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useWebScrape.ts"
+  ],
+  "src/components/lux/monitoring/circuitBreakerHistory.ts": [
+   "src/hooks/useCircuitBreakerAlerts.ts"
   ],
   "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx": [
    "src/components/ui/button.tsx",
@@ -2934,6 +2946,7 @@
    "src/components/lux/monitoring/AutomationStatusPanel.tsx",
    "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
    "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx",
+   "src/components/lux/monitoring/CircuitBreakerHistoryCard.tsx",
    "src/components/lux/monitoring/CircuitBreakerPanel.tsx",
    "src/components/lux/monitoring/DLQReplayPanel.tsx",
    "src/components/lux/monitoring/DbHealthDashboard.tsx",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 288,
+ "total": 289,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -2305,6 +2305,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/monitoring/CircuitBreakerHistoryCard.tsx",
+   "exports": [
+    "CircuitBreakerHistoryCard"
+   ],
+   "export_default": null,
+   "linhas": 223,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useCircuitBreakerSnapshots"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/monitoring/CircuitBreakerPanel.tsx",
    "exports": [
     "CircuitBreakerPanel"
@@ -2626,7 +2642,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -4084,7 +4100,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 128,
+   "usado_por": 129,
    "orfao": false
   },
   {
@@ -4119,7 +4135,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 160,
+   "usado_por": 161,
    "orfao": false
   },
   {
@@ -4138,7 +4154,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 65,
+   "usado_por": 66,
    "orfao": false
   },
   {
@@ -4338,7 +4354,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "orfao": false
   },
   {
@@ -4729,7 +4745,7 @@
     "AutomationMonitoring"
    ],
    "export_default": "AutomationMonitoring",
-   "linhas": 769,
+   "linhas": 771,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 02:23 UTC
+
+- **migrations** adicionado (1): `20261214171000_ativa_extracao_ia_web_scrape`
+
 ## 2026-12-14 01:45 UTC
 
 - **colunas** adicionado (3): `public.org_leaderboard.won_value_by_currency`, `public.sales_goal_progress.achieved_by_currency`, `public.sales_goals_detailed.achieved_by_currency`

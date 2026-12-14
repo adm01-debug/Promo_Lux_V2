@@ -425,3 +425,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261212170000 | [fk_org_do_coletor_de_erros](migrations/20261212170000_fk_org_do_coletor_de_erros.sql) | 0 |
 | 20261212200000 | [refresh_org_scores_no_alcance_da_ui](migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql) | 0 |
 | 20261214160000 | [membro_desprovisionado_sem_acesso](migrations/20261214160000_membro_desprovisionado_sem_acesso.sql) | 0 |
+| 20261214171000 | [ativa_extracao_ia_web_scrape](migrations/20261214171000_ativa_extracao_ia_web_scrape.sql) | 1 |

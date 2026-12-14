@@ -751,11 +751,13 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx"
+    "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx",
+    "src/components/lux/monitoring/CircuitBreakerHistoryCard.tsx",
+    "src/components/lux/monitoring/circuitBreakerHistory.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCircuitBreakers.ts",

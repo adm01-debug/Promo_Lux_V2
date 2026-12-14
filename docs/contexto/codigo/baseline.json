@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b060de631c736a4e4846829588011c7a9300f850",
+  "commit": "f6e2d6bb4023da8ce58216bdb9ed6ae77cc85136",
   "branch": "main",
-  "data_commit": "2026-12-14T01:21:39Z",
+  "data_commit": "2026-12-14T01:43:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f6e2d6b",
+    "data": "2026-12-14",
+    "assunto": "feat(monitoramento): historico dos disjuntores na aba Disjuntores (#630)"
+   },
    {
     "sha": "b060de6",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "364fc7b",
     "data": "2026-12-13",
     "assunto": "fix(seguranca): purge_dead_letter com escopo por organizacao (#530)"
-   },
-   {
-    "sha": "65546ba",
-    "data": "2026-12-13",
-    "assunto": "fix(db): verificar_crons_parados em uma passada (de 5,6 s para ms) (#528)"
    }
   ],
-  "arquivos_mudados_7d": 376,
+  "arquivos_mudados_7d": 379,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 762
+    "mudancas": 765
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -180,10 +180,6 @@
     "mudancas": 16
    },
    {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
     "pasta": "scripts/automation.config.json",
     "mudancas": 13
    },
@@ -194,6 +190,10 @@
    {
     "pasta": "supabase/functions/public-api",
     "mudancas": 13
+   },
+   {
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 12
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -226,10 +226,6 @@
     "mudancas": 15
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 13
    },
@@ -242,7 +238,15 @@
     "mudancas": 13
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 12
    },
    {
@@ -259,10 +263,6 @@
    },
    {
     "arquivo": "src/pages/Index.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 11
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1676,
-  "arquivos_codigo": 1020,
-  "linhas_codigo": 169594,
+  "arquivos_total": 1679,
+  "arquivos_codigo": 1023,
+  "linhas_codigo": 170055,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 288,
+  "componentes": 289,
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
   "migrations": 421,
   "cron_jobs": 55,
-  "testes": 311,
+  "testes": 312,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 118
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 385,
-   "linhas": 63156
+   "arquivos": 388,
+   "linhas": 63615
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,7 +588,7 @@
   },
   "src/pages": {
    "arquivos": 15,
-   "linhas": 2793
+   "linhas": 2795
   },
   "src/test": {
    "arquivos": 4,
@@ -674,7 +674,7 @@
   },
   {
    "arquivo": "src/pages/Monitoring.tsx",
-   "linhas": 769
+   "linhas": 771
   },
   {
    "arquivo": "supabase/functions/public-api/index.ts",
