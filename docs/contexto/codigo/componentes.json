@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 294,
+ "total": 295,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -925,6 +925,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/company-detail/FirmographicsPanel.tsx",
+   "exports": [
+    "FirmographicsPanel"
+   ],
+   "export_default": null,
+   "linhas": 454,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useCnpjEnrich",
+    "useCompanyFirmographics",
+    "useSalvarFirmographics"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/company-detail/LifecycleSection.tsx",
    "exports": [
     "LifecycleSection"
@@ -1060,7 +1078,7 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 418,
+   "linhas": 421,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -4190,7 +4208,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 132,
+   "usado_por": 133,
    "orfao": false
   },
   {
@@ -4225,7 +4243,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 165,
+   "usado_por": 166,
    "orfao": false
   },
   {
@@ -4303,7 +4321,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "orfao": false
   },
   {
@@ -4362,7 +4380,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 75,
+   "usado_por": 76,
    "orfao": false
   },
   {
@@ -4376,7 +4394,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 56,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -4444,7 +4462,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "orfao": false
   },
   {

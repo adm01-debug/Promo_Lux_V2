@@ -449,7 +449,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 8872,
+   "linhas": 8896,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -503,7 +503,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 72,
+   "usado_por": 73,
    "usado_por_modulos": [
     "components/lux",
     "contexts",

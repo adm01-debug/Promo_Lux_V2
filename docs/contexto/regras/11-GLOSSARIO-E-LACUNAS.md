@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ba9bb82f9` · branch `main` · 2026-12-14 07:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a9133f573` · branch `main` · 2026-12-14 07:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -40,7 +40,7 @@
 | `cnpj_enrich_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `cnpj_enrich_queue` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `cnpj_enrich_rate_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 50 colunas | migration |
+| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 58 colunas | migration |
 | `company_lifecycle_history` | Uma linha por mudanca de estagio de ciclo de vida da empresa. Serve de funil e de trilha de auditoria. | 7 colunas | migration |
 | `company_reviews` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `company_score_history` | Etapa 098: uma linha por mudanca de ipc_score, para auditar e desfazer recalculo. | 8 colunas | migration |
@@ -447,6 +447,7 @@ _nenhum item encontrado_
 
 - Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.
 - `companies.business_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `companies.funding_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_runs.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `campaign_recipients.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `campaign_recipients.last_step_error` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.

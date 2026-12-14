@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7ba9bb82f9d35e03248de9d5e44594bc990d5525",
+  "commit": "7a9133f573f288a80c4758eefb08b3a2a46b9f6c",
   "branch": "main",
-  "data_commit": "2026-12-14T04:01:25-03:00",
+  "data_commit": "2026-12-14T04:17:31-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7a9133f",
+    "data": "2026-12-14",
+    "assunto": "feat(crm): firmographics completos na ficha da empresa (D4) (#647)"
+   },
    {
     "sha": "7ba9bb8",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "3ea0b01",
     "data": "2026-12-13",
     "assunto": "fix(db): refresh_org_scores com escopo por organizacao (#602)"
-   },
-   {
-    "sha": "8393e73",
-    "data": "2026-12-13",
-    "assunto": "fix(banco): so admin restaura registro da lixeira (item 129) (#566)"
    }
   ],
-  "arquivos_mudados_7d": 443,
+  "arquivos_mudados_7d": 446,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 797
+    "mudancas": 799
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "package.json",
@@ -211,6 +211,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 17
    },
    {
@@ -219,10 +223,6 @@
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 16
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/LGPD.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "src/hooks/useDeals.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 9
    }
   ],
@@ -310,19 +310,19 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1724,
-  "arquivos_codigo": 1054,
-  "linhas_codigo": 176040,
+  "arquivos_total": 1727,
+  "arquivos_codigo": 1056,
+  "linhas_codigo": 176612,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 294,
-  "hooks": 113,
+  "componentes": 295,
+  "hooks": 114,
   "edge_functions": 72,
   "tabelas": 139,
-  "migrations": 433,
+  "migrations": 434,
   "cron_jobs": 57,
   "testes": 328,
   "workflows": 12,
@@ -563,20 +563,20 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 400,
-   "linhas": 65401
+   "arquivos": 401,
+   "linhas": 65858
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 144,
-   "linhas": 17416
+   "arquivos": 145,
+   "linhas": 17507
   },
   "src/integrations": {
    "arquivos": 19,
-   "linhas": 10982
+   "linhas": 11006
   },
   "src/lib": {
    "arquivos": 124,
@@ -618,7 +618,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8872
+   "linhas": 8896
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",

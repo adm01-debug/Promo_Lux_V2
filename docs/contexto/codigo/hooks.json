@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 113,
+ "total": 114,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -344,7 +344,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -369,13 +369,13 @@
     "src/components/lux/campaigns/BulkEmailWriter.tsx",
     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
     "src/components/lux/companies/ImportCompaniesDialog.tsx",
+    "src/components/lux/company-detail/FirmographicsPanel.tsx",
     "src/components/lux/company-detail/tabs/SocialTab.tsx",
     "src/components/lux/integrations/AuthUrlConfirmDialog.tsx",
     "src/components/lux/integrations/DisconnectAccountDialog.tsx",
     "src/components/lux/integrations/DryRunLogsPanel.tsx",
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
-    "src/components/lux/integrations/EnvProfilesPanel.tsx",
-    "src/components/lux/integrations/OAuthSandboxPanel.tsx"
+    "src/components/lux/integrations/EnvProfilesPanel.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -826,10 +826,11 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/lux/AddCompanyDialog.tsx",
-    "src/components/lux/CompanyDetailModal.tsx"
+    "src/components/lux/CompanyDetailModal.tsx",
+    "src/components/lux/company-detail/FirmographicsPanel.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -887,6 +888,29 @@
     "src/components/lux/company-detail/tabs/ContactsTab.tsx",
     "src/components/lux/company-detail/tabs/SignalsTab.tsx",
     "src/components/lux/company-detail/tabs/TimelineTab.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCompanyFirmographics.ts",
+   "hooks_exportados": [
+    "useCompanyFirmographics",
+    "useSalvarFirmographics"
+   ],
+   "linhas": 91,
+   "dominio": "hooks",
+   "tabelas": [
+    "companies"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/company-detail/FirmographicsPanel.tsx"
    ],
    "coberto_por_testes": 0
   },

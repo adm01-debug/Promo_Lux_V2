@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7ba9bb82f9d35e03248de9d5e44594bc990d5525",
+  "sha": "7a9133f573f288a80c4758eefb08b3a2a46b9f6c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 07:19 UTC",
-  "files_total": 1747,
-  "code_files": 1504,
-  "code_lines": 214887
+  "generated_at": "2026-12-14 07:38 UTC",
+  "files_total": 1750,
+  "code_files": 1507,
+  "code_lines": 215493
  },
  "version": "1.3.2",
- "facts_hash": "15fd8695ffcee9d7",
+ "facts_hash": "08f61cebb942f47b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 639,
-   ".sql": 446,
-   ".tsx": 381,
+   ".ts": 640,
+   ".sql": 447,
+   ".tsx": 382,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -488,6 +488,13 @@
       "src": "supabase/migrations/20261206180000_ciclo_de_vida_do_lead.sql"
      },
      {
+      "name": "cnae_code",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214180000_companies_firmographics.sql"
+     },
+     {
       "name": "business_status",
       "type": "string | null",
       "fk": "",
@@ -502,6 +509,13 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "cnae_text",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "description",
       "type": "string | null",
       "fk": "",
@@ -510,6 +524,48 @@
      },
      {
       "name": "descriptions",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "funding_stage",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "funding_total_usd",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "headcount",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "headcount_growth_pct",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "last_funding_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "parent_company",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -28209,6 +28265,7 @@
    "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
    "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql",
    "supabase/migrations/20261214171000_ativa_extracao_ia_web_scrape.sql",
+   "supabase/migrations/20261214180000_companies_firmographics.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -39526,7 +39583,15 @@
    "column:workflow_runs.paused_step_index": "E5: indice (em results.steps) do passo `wait` que pausou o run.",
    "column:workflow_runs.remaining_steps": "E5: passos ainda nao executados, ja com as variaveis resolvidas, para a retomada nao depender de recalcular.",
    "table:enrichment_provider_runs": "D7: uma linha por tentativa de provider (hit/miss/error) com custo, latencia e ordem no waterfall.",
-   "table:enrichment_provider_pricing": "D7: preco por chamada de cada provider/capacidade, por organizacao. Base do cost_estimated em enrichment_provider_runs."
+   "table:enrichment_provider_pricing": "D7: preco por chamada de cada provider/capacidade, por organizacao. Base do cost_estimated em enrichment_provider_runs.",
+   "column:companies.cnae_code": "CNAE principal (codigo) vindo do cnpj-enrich",
+   "column:companies.cnae_text": "Descricao do CNAE principal",
+   "column:companies.funding_stage": "Estagio da ultima rodada (bootstrap, seed, series_a, ...)",
+   "column:companies.funding_total_usd": "Total captado em rodadas, em dolar",
+   "column:companies.last_funding_at": "Data da ultima rodada de investimento",
+   "column:companies.headcount": "Numero de funcionarios (numerico, complementa `employees` textual)",
+   "column:companies.headcount_growth_pct": "Crescimento de headcount (%), tipicamente 6 ou 12 meses",
+   "column:companies.parent_company": "Empresa-mae ou grupo economico"
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -42206,7 +42271,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 400,
+  "components_count": 401,
   "hooks": [
    {
     "name": "useContacts",
@@ -42367,6 +42432,14 @@
    {
     "name": "useCompanyDetails",
     "file": "src/hooks/useCompanyDetails.ts"
+   },
+   {
+    "name": "useCompanyFirmographics",
+    "file": "src/hooks/useCompanyFirmographics.ts"
+   },
+   {
+    "name": "useSalvarFirmographics",
+    "file": "src/hooks/useCompanyFirmographics.ts"
    },
    {
     "name": "useCompanyLifecycle",
@@ -43387,8 +43460,8 @@
   },
   {
    "module": "src/components",
-   "files": 400,
-   "lines": 65401,
+   "files": 401,
+   "lines": 65858,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -43644,8 +43717,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 144,
-   "lines": 17416,
+   "files": 145,
+   "lines": 17507,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -43755,6 +43828,7 @@
     "useCnpjEnrich.ts: CnpjPartner, CnpjActivity, CnpjEnrichData, CnpjEnrichStatus, useCnpjEnrich",
     "useCnpjEnrichFailures.ts: CnpjEnrichFailure, useCnpjEnrichFailures",
     "useCompanyDetails.ts: CompanyStakeholder, CompanySignal, CompanyDetails, useCompanyDetails",
+    "useCompanyFirmographics.ts: CompanyFirmographics, useCompanyFirmographics, FirmographicsPatch, useSalvarFirmographics",
     "useCompanyLifecycle.ts: LifecycleTransition, CompanyLifecycle, useCompanyLifecycle",
     "useCompanyReviews.ts: CompanyReview, useCompanyReviews, CompanyReviewInput, useCompanyReviewMutations",
     "useCompanySocialSignals.ts: SocialSignals, useCompanySocialSignals, useColetarSinaisSociais",
@@ -43769,8 +43843,7 @@
     "useDlqItems.ts: DlqItem, useDlqItems, useReplayDlqBatch",
     "useDlqReplay.ts: DlqMotor, DlqReplayResult, DlqReplayInput, DlqReplayItem, useDlqReplayList, useDlqReplay",
     "useDryRunLogs.ts: DryRunLogEntry, useDryRunLogs",
-    "useDsar.ts: DsarRequestType, DsarStatus, DsarRequest, DsarSlaAlert, useDsar",
-    "useEmailAccountAuditLog.ts: EmailAccountAuditAction, EmailAccountAuditEntry, EmailAccountAuditPage, useEmailAccountAuditLog"
+    "useDsar.ts: DsarRequestType, DsarStatus, DsarRequest, DsarSlaAlert, useDsar"
    ],
    "docs": [
     "oracleV2Helpers.ts: Helpers puros de UI/formatação do Oracle v2. Extraídos para permitir testes unitários sem montar contexto de React/Query.",
@@ -43822,6 +43895,7 @@
     "src/hooks/useCnpjEnrich.ts",
     "src/hooks/useCnpjEnrichFailures.ts",
     "src/hooks/useCompanyDetails.ts",
+    "src/hooks/useCompanyFirmographics.ts",
     "src/hooks/useCompanyLifecycle.ts",
     "src/hooks/useCompanyReviews.ts",
     "src/hooks/useCompanySocialSignals.ts",
@@ -43876,14 +43950,13 @@
     "src/hooks/usePersistedFilters.ts",
     "src/hooks/usePiiRules.ts",
     "src/hooks/usePlacesApiUsage.ts",
-    "src/hooks/useRateLimit.ts",
-    "src/hooks/useRealtimeCompanies.ts"
+    "src/hooks/useRateLimit.ts"
    ]
   },
   {
    "module": "src/integrations",
    "files": 19,
-   "lines": 10982,
+   "lines": 11006,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -44445,8 +44518,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 433,
-   "lines": 36264,
+   "files": 434,
+   "lines": 36298,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -44841,6 +44914,7 @@
      "src/hooks/useAutomationsMonitor.ts",
      "src/hooks/useCnpjEnrichFailures.ts",
      "src/hooks/useCompanyDetails.ts",
+     "src/hooks/useCompanyFirmographics.ts",
      "src/hooks/useCompanyLifecycle.ts",
      "src/hooks/useDashboardData.ts",
      "src/hooks/useVirtualCompanies.ts",
@@ -44881,6 +44955,7 @@
      "src/components/lux/CompaniesView.tsx",
      "src/components/lux/CompanyDetailModal.tsx",
      "src/components/lux/EditCompanyDialog.tsx",
+     "src/hooks/useCompanyFirmographics.ts",
      "src/integrations/supabase/__tests__/withOrg.batch.test.ts",
      "src/integrations/supabase/__tests__/withOrg.maliciousFilters.test.ts",
      "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
@@ -50428,6 +50503,22 @@
     "msg": "Nenhuma organização ativa."
    },
    {
+    "file": "src/components/lux/company-detail/FirmographicsPanel.tsx",
+    "msg": "Empresa foi atualizada por outra pessoa"
+   },
+   {
+    "file": "src/components/lux/company-detail/FirmographicsPanel.tsx",
+    "msg": "Falha ao salvar firmographics"
+   },
+   {
+    "file": "src/components/lux/company-detail/FirmographicsPanel.tsx",
+    "msg": "Nao foi possivel consultar o CNPJ"
+   },
+   {
+    "file": "src/components/lux/company-detail/FirmographicsPanel.tsx",
+    "msg": "Sem CNPJ cadastrado"
+   },
+   {
     "file": "src/components/lux/company-detail/tabs/SocialTab.tsx",
     "msg": "Nao foi possivel enfileirar a coleta"
    },
@@ -50778,6 +50869,10 @@
    {
     "file": "src/hooks/useCircuitBreakers.ts",
     "msg": "Falha ao reiniciar disjuntor: ${err.message}"
+   },
+   {
+    "file": "src/hooks/useCompanyFirmographics.ts",
+    "msg": "Empresa nao selecionada"
    },
    {
     "file": "src/hooks/useCompanyReviews.ts",
@@ -91742,6 +91837,14 @@
      "type": "string | null"
     },
     {
+     "table": "companies",
+     "column": "funding_stage",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "string | null"
+    },
+    {
      "table": "scrape_jobs",
      "column": "status",
      "enum": "scrape_job_status",
@@ -108157,6 +108260,7 @@
   "gaps": [
    "Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.",
    "`companies.business_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`companies.funding_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_runs.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`campaign_recipients.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`campaign_recipients.last_step_error` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -111238,7 +111342,7 @@
   },
   "src/components/lux/CompanyDetailModal.tsx": {
    "path": "src/components/lux/CompanyDetailModal.tsx",
-   "lines": 418,
+   "lines": 421,
    "exports": [
     "const CompanyDetailModal"
    ],
@@ -114667,6 +114771,19 @@
    ],
    "temporal": [
     "setTimeout(() => setCopied(false), 1500);"
+   ]
+  },
+  "src/components/lux/company-detail/FirmographicsPanel.tsx": {
+   "path": "src/components/lux/company-detail/FirmographicsPanel.tsx",
+   "lines": 454,
+   "exports": [
+    "const FirmographicsPanel"
+   ],
+   "errors": [
+    "Empresa foi atualizada por outra pessoa",
+    "Falha ao salvar firmographics",
+    "Nao foi possivel consultar o CNPJ",
+    "Sem CNPJ cadastrado"
    ]
   },
   "src/components/lux/company-detail/LifecycleSection.tsx": {
@@ -119884,6 +120001,43 @@
     "60"
    ]
   },
+  "src/hooks/useCompanyFirmographics.ts": {
+   "path": "src/hooks/useCompanyFirmographics.ts",
+   "lines": 91,
+   "exports": [
+    "interface CompanyFirmographics",
+    "function useCompanyFirmographics",
+    "type FirmographicsPatch",
+    "function useSalvarFirmographics"
+   ],
+   "tables": [
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "companies": [
+     "id",
+     "version"
+    ]
+   },
+   "errors": [
+    "Empresa nao selecionada"
+   ],
+   "hooks": [
+    "useCompanyFirmographics",
+    "useSalvarFirmographics"
+   ]
+  },
   "src/hooks/useCompanyLifecycle.ts": {
    "path": "src/hooks/useCompanyLifecycle.ts",
    "lines": 45,
@@ -124013,7 +124167,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8872,
+   "lines": 8896,
    "exports": [
     "type Json",
     "type Database",
@@ -143005,6 +143159,10 @@
    "path": "supabase/migrations/20261214171000_ativa_extracao_ia_web_scrape.sql",
    "lines": 14
   },
+  "supabase/migrations/20261214180000_companies_firmographics.sql": {
+   "path": "supabase/migrations/20261214180000_companies_firmographics.sql",
+   "lines": 34
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -143015,10 +143173,24 @@
   }
  },
  "git": {
-  "sha": "7ba9bb82f9d35e03248de9d5e44594bc990d5525",
+  "sha": "7a9133f573f288a80c4758eefb08b3a2a46b9f6c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "7a9133f",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(crm): firmographics completos na ficha da empresa (D4) (#647)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/company-detail/FirmographicsPanel.tsx",
+     "src/hooks/useCompanyFirmographics.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261214180000_companies_firmographics.sql"
+    ]
+   },
    {
     "sha": "7ba9bb8",
     "date": "2026-12-14",
@@ -143426,22 +143598,12 @@
      "src/hooks/useDashboardData.ts",
      "supabase/migrations/20261212070000_dashboard_receita_por_moeda.sql"
     ]
-   },
-   {
-    "sha": "07e96ca",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(rls): leitura do espelho de entidades restrita a administrador (#556)",
-    "files": [
-     "docs/estado/06-fontes-de-entidades.md",
-     "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    8
+    9
    ],
    [
     "src/components/lux/workflows/WorkflowCard.tsx",
@@ -143450,6 +143612,14 @@
    [
     "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
     3
+   ],
+   [
+    "src/components/lux/CompanyDetailModal.tsx",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "supabase/migrations/20261213140000_audit_logs_append_only.sql",
@@ -143492,11 +143662,15 @@
     2
    ],
    [
-    "docs/estado/06-fontes-de-entidades.md",
-    2
+    "src/components/lux/company-detail/FirmographicsPanel.tsx",
+    1
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
+    "src/hooks/useCompanyFirmographics.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261214180000_companies_firmographics.sql",
     1
    ],
    [
@@ -143505,18 +143679,6 @@
    ],
    [
     "src/hooks/useCompanySocialSignals.ts",
-    1
-   ],
-   [
-    "src/lib/social-signals.test.ts",
-    1
-   ],
-   [
-    "src/lib/social-signals.ts",
-    1
-   ],
-   [
-    "docs/edge-functions.md",
     1
    ]
   ]

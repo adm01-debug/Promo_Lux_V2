@@ -3386,6 +3386,7 @@
    "src/hooks/useCnpjAutoEnrichSetting.ts",
    "src/hooks/useCnpjEnrich.ts",
    "src/hooks/useCompanyDetails.ts",
+   "src/hooks/useCompanyFirmographics.ts",
    "src/hooks/useCompanyLifecycle.ts",
    "src/hooks/useCompanyReviews.ts",
    "src/hooks/useCompanySocialSignals.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ba9bb82f9` · branch `main` · 2026-12-14 07:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a9133f573` · branch `main` · 2026-12-14 07:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1037,6 +1037,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 |---|---|---|---|
 | `companies` | `lifecycle_stage` | `churn`, `cliente`, `lead`, `mql`, `oportunidade`, `sql` |  |
 | `companies` | `business_status` | **livre (sem enum/CHECK)** |  |
+| `companies` | `funding_stage` | **livre (sem enum/CHECK)** |  |
 | `scrape_jobs` | `status` | `pending`, `running`, `working`, `completed`, `failed`, `cancelled` | `pending` |
 | `workflows` | `status` | `draft`, `active`, `paused`, `completed`, `failed`, `running`, `archived` | `draft` |
 | `workflow_runs` | `status` | `cancelled`, `completed`, `failed`, `paused`, `pending`, `queued`, `running` | `pending` |
@@ -2805,6 +2806,10 @@ _nenhum item encontrado_
 | CSV vazio ou sem linhas de dados. | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | Erro na importação | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | Nenhuma organização ativa. | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
+| Empresa foi atualizada por outra pessoa | `src/components/lux/company-detail/FirmographicsPanel.tsx` |
+| Falha ao salvar firmographics | `src/components/lux/company-detail/FirmographicsPanel.tsx` |
+| Nao foi possivel consultar o CNPJ | `src/components/lux/company-detail/FirmographicsPanel.tsx` |
+| Sem CNPJ cadastrado | `src/components/lux/company-detail/FirmographicsPanel.tsx` |
 | Nao foi possivel enfileirar a coleta | `src/components/lux/company-detail/tabs/SocialTab.tsx` |
 | Escreva o texto ou anexe o áudio da ligação | `src/components/lux/deals/DealDetailDrawer.tsx` |
 | Não foi possível ler o arquivo de áudio | `src/components/lux/deals/DealDetailDrawer.tsx` |
@@ -2893,6 +2898,7 @@ _nenhum item encontrado_
 | Organização não selecionada | `src/hooks/useAuditLogExport.ts` |
 | Organização não selecionada | `src/hooks/useAuditTrail.ts` |
 | Falha ao reiniciar disjuntor: ${err.message} | `src/hooks/useCircuitBreakers.ts` |
+| Empresa nao selecionada | `src/hooks/useCompanyFirmographics.ts` |
 | A nota precisa estar entre 1 e 5 estrelas. | `src/hooks/useCompanyReviews.ts` |
 | Empresa não selecionada. | `src/hooks/useCompanyReviews.ts` |
 | A empresa nao tem perfil do Instagram cadastrado. | `src/hooks/useCompanySocialSignals.ts` |
@@ -2955,12 +2961,7 @@ _nenhum item encontrado_
 | Rate limit atingido. ${enriched} enriquecidos, ${error_rate_limit} pendentes. | `src/hooks/useOracleV2.ts` |
 | Falha ao salvar o teto | `src/hooks/useOrgCreditBudget.ts` |
 | Organização não selecionada | `src/hooks/useOrgCreditBudget.ts` |
-| Organização não selecionada | `src/hooks/useOrgProxies.ts` |
-| Organização não selecionada | `src/hooks/useOrgRateLimit.ts` |
-| Não autenticado | `src/hooks/useOrganizations.ts` |
-| Org ou usuário ausente | `src/hooks/useOrganizations.ts` |
-| Erro ao salvar regra | `src/hooks/usePiiRules.ts` |
-| … +149 linhas — lista completa em `context.json` | |
+| … +154 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

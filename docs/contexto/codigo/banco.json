@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 433,
+ "migrations": 434,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -6637,6 +6637,20 @@
      "default": null,
      "ref": null
     },
+    "cnae_code": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cnae_text": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "cnpj": {
      "tipo": "text",
      "nn": false,
@@ -6693,8 +6707,36 @@
      "default": "false",
      "ref": null
     },
+    "funding_stage": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "funding_total_usd": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "google_maps_url": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "headcount": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "headcount_growth_pct": {
+     "tipo": "numeric",
      "nn": false,
      "pk": false,
      "default": null,
@@ -6726,6 +6768,13 @@
      "nn": false,
      "pk": false,
      "default": "0",
+     "ref": null
+    },
+    "last_funding_at": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "lat": {
@@ -6828,6 +6877,13 @@
     },
     "owner_claimed": {
      "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "parent_company": {
+     "tipo": "text",
      "nn": false,
      "pk": false,
      "default": null,
@@ -7147,6 +7203,8 @@
    "colunas_types": {
     "business_status": "string | null",
     "cid": "string | null",
+    "cnae_code": "string | null",
+    "cnae_text": "string | null",
     "cnpj": "string | null",
     "created_at": "string",
     "deleted_at": "string | null",
@@ -7155,11 +7213,16 @@
     "email": "string | null",
     "employees": "string | null",
     "enriched": "boolean | null",
+    "funding_stage": "string | null",
+    "funding_total_usd": "number | null",
     "google_maps_url": "string | null",
+    "headcount": "number | null",
+    "headcount_growth_pct": "number | null",
     "id": "string",
     "images": "string[] | null",
     "instagram_url": "string | null",
     "ipc_score": "number | null",
+    "last_funding_at": "string | null",
     "lat": "number | null",
     "latitude": "number | null",
     "lifecycle_changed_at": "string | null",
@@ -7175,6 +7238,7 @@
     "order_online_url": "string | null",
     "organization_id": "string",
     "owner_claimed": "boolean | null",
+    "parent_company": "string | null",
     "phone": "string | null",
     "place_id": "string | null",
     "plus_code": "string | null",
@@ -7200,7 +7264,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 21,
+   "usada_no_front": 22,
    "usada_em_edges": [
     "_shared",
     "admin-list-companies",
