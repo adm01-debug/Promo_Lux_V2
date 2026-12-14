@@ -7,23 +7,23 @@
    "src/pages (13)"
   ],
   "componentes": [
-   "src/components (278)",
+   "src/components (279)",
    "src/pages (13)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (107)",
+   "src/hooks (108)",
    "src/components (4)",
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (75)",
+   "src/lib (76)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
    "co-localizado (__tests__) (266)",
-   "co-localizado (*.test) (30)",
+   "co-localizado (*.test) (31)",
    "e2e/ (20)"
   ],
   "edge_functions": "supabase/functions",
@@ -43,11 +43,11 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (72%)",
   "edge_functions": "kebab-case (96%)",
-  "tabelas": "snake_case (91%)"
+  "tabelas": "snake_case (92%)"
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (297)"
+  ".tsx (298)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(push): notificacoes Web Push no PWA (G11) (#651)",
    "feat(org): liga runWithOrgRetry ao salvar empresa (#660)",
    "build(vercel): nao publica previa de branches de agentes nem da contexto (#635)",
    "feat(crm): sinais de intenção automáticos por notícia (D5) (#648)",
-   "feat: visibilidade por registro (privado/time/org) - A4 (#650)",
-   "feat(integracoes): extensao Chrome LinkedIn -> LUX com ingestao por API key (#654)"
+   "feat: visibilidade por registro (privado/time/org) - A4 (#650)"
   ]
  },
  "pr_template": null,

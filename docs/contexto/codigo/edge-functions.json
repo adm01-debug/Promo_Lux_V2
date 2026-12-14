@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 74,
+ "total": 75,
  "verify_jwt_false": [
   "admin-list-companies",
   "bitrix-pull",
@@ -22,6 +22,7 @@
   "prune-job-exports",
   "public-api",
   "purge-soft-deleted",
+  "push-send",
   "qa-ingest-run",
   "reaper-alerts",
   "retry-policy-tuner",
@@ -2143,6 +2144,43 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "push-send",
+   "entrada": "supabase/functions/push-send/index.ts",
+   "arquivos": 1,
+   "linhas": 180,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "organization_members",
+    "push_subscriptions"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "VAPID_PRIVATE_KEY",
+    "VAPID_PUBLIC_KEY",
+    "VAPID_SUBJECT"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cors.ts",
+    "cron-auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/usePushSubscription.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
   },

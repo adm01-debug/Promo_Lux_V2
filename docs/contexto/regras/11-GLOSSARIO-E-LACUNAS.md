@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `619c08540c` · branch `main` · 2026-12-14 11:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `330140438a` · branch `main` · 2026-12-14 11:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -112,6 +112,7 @@
 | `pii_redaction_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `places_api_usage` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `push_subscriptions` | Assinaturas Web Push (PWA) por navegador e usuario. Escrita so pelo proprio dono da assinatura; envio pela edge push-send com service_role. | 9 colunas | migration |
 | `qa_ingest_tokens` | Tokens de ingestao do pipeline de QA (somente hash SHA-256). Sem policies de RLS: acesso exclusivo da edge function qa-ingest-run via service_role. | 7 colunas | migration |
 | `qa_reaper_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `qa_test_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -309,6 +310,9 @@ _nenhum item encontrado_
 | status | valor `getDatasetItems` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/apify-gateway.ts` |
 | status | valor `needs_review` para `delivery_status` usado no código não existe em nenhum enum do banco/TS | `filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | status | valor `string` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/email-oauth-callback/index.ts` |
+| status | valor `ligado` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/settings/PushNotificationsPanel.tsx`<br>`compara:src/hooks/usePushSubscription.ts` |
+| status | valor `negado` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/settings/PushNotificationsPanel.tsx`<br>`compara:src/hooks/usePushSubscription.ts` |
+| status | valor `indisponivel` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/usePushSubscription.ts` |
 | status | valor `object` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/campaigns.ts` |
 | status | valor `email_intro` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/lib/demoData.ts` |
 | status | valor `follow_up_1` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/lib/demoData.ts` |
@@ -470,7 +474,7 @@ _nenhum item encontrado_
 - `mirror_employees.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `enrichment_provider_runs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 119/149 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
+- 119/150 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `619c08540c11fae7b1dfdead463a7d4a129f0783` (2026-12-14T07:55:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `330140438ae9c6a0626e0afe7d59c3b3f00e9924` (2026-12-14T08:25:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1031), SQL (449), Markdown (120), JSON (41), JavaScript (31), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (1036), SQL (450), Markdown (120), JSON (41), JavaScript (31), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,49 +34,49 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1745 |
-| arquivos_codigo | 1068 |
-| linhas_codigo | 179347 |
+| arquivos_total | 1751 |
+| arquivos_codigo | 1073 |
+| linhas_codigo | 180151 |
 | rotas | 15 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
 | itens_menu | 30 |
 | modulos | 24 |
-| componentes | 297 |
-| hooks | 114 |
-| edge_functions | 74 |
-| tabelas | 141 |
-| migrations | 436 |
+| componentes | 298 |
+| hooks | 115 |
+| edge_functions | 75 |
+| tabelas | 142 |
+| migrations | 437 |
 | cron_jobs | 58 |
-| testes | 330 |
+| testes | 331 |
 | workflows | 12 |
 | scripts | 76 |
 | docs_md | 120 |
 
 ## Onde ficam as coisas
 - telas: src/components (24), src/pages (13)
-- componentes: src/components (278), src/pages (13), src/contexts (3)
-- hooks: src/hooks (107), src/components (4), src/contexts (3)
-- servicos_logica: src/lib (75), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (266), co-localizado (*.test) (30), e2e/ (20)
+- componentes: src/components (279), src/pages (13), src/contexts (3)
+- hooks: src/hooks (108), src/components (4), src/contexts (3)
+- servicos_logica: src/lib (76), src/integrations (4), src/contexts (3)
+- testes: co-localizado (__tests__) (266), co-localizado (*.test) (31), e2e/ (20)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (11), scripts/ci (5), scripts/inventario (4)
 - docs: docs (28), (raiz) (6)
-- nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (72%)","edge_functions":"kebab-case (96%)","tabelas":"snake_case (91%)"}
+- nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (72%)","edge_functions":"kebab-case (96%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/lux | 27 | 24 | 278 | 189 | 40 | 110 |
+| components/lux | 27 | 24 | 279 | 190 | 41 | 111 |
 | components/ui | 0 | 0 | 32 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 13 | 0 | 4 |
-| hooks | 0 | 0 | 108 | 194 | 35 | 100 |
-| lib | 0 | 0 | 50 | 130 | 35 | 80 |
+| hooks | 0 | 0 | 109 | 195 | 36 | 101 |
+| lib | 0 | 0 | 51 | 131 | 36 | 81 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 3 | 13 | 13 | 199 | 42 | 111 |
+| pages | 3 | 13 | 13 | 200 | 43 | 112 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
@@ -175,6 +175,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `prune-job-exports` (verify_jwt=false) — tabelas: job_exports; chamada por 0 arquivo(s) do front, por SQL/cron
 - `public-api` (verify_jwt=false) — tabelas: api_keys, api_request_logs, idempotency_keys; chamada por 3 arquivo(s) do front, por SQL/cron
 - `purge-soft-deleted` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
+- `push-send` (verify_jwt=false) — tabelas: organization_members, push_subscriptions; chamada por 1 arquivo(s) do front
 - `qa-ingest-run` (verify_jwt=false) — tabelas: qa_ingest_tokens, qa_test_runs, user_roles; chamada por 1 arquivo(s) do front
 - `reaper-alerts` (verify_jwt=false) — tabelas: notifications, qa_reaper_runs, reaper_alert_history, reaper_alert_settings, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `retry-policy-tuner` (verify_jwt=false) — tabelas: automation_execution_logs, retry_policy_advisories, web_scrape_queue; chamada por 0 arquivo(s) do front, por SQL/cron
@@ -263,7 +264,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: Supabase, react-query, zod
 - hosts mais citados: promo-lux-v2.vercel.app, linkedin.com, exemplo.com, graph.microsoft.com, instagram.com, oauth2.googleapis.com, www.acme.com.br, www.linkedin.com, br.linkedin.com, gmaps.atomicabr.com.br, login.microsoftonline.com, supabase.atomicabr.com.br, x.com, empresa.com, gmail.googleapis.com
-- webhooks recebidos: admin-list-companies, bitrix-pull, campaign-dispatch, campaign-enqueue-recipients, circuit-breaker-alerts, dlq-alerts, email-oauth-callback, email-poll-replies, email-unsubscribe, extension-ingest, gmaps-proxy, hubspot-sync, mcp, pg-net-watchdog, pipedrive-sync, prune-job-exports, public-api, purge-soft-deleted, qa-ingest-run, reaper-alerts, retry-policy-tuner, salesforce-sync, scim, scrape-queue-worker, send-scheduled-reports, sla-alerts, sla-auto-tune, sync-espelho, track-click, track-open, vault-cookie-health, web-scrape-discover, web-scrape-worker
+- webhooks recebidos: admin-list-companies, bitrix-pull, campaign-dispatch, campaign-enqueue-recipients, circuit-breaker-alerts, dlq-alerts, email-oauth-callback, email-poll-replies, email-unsubscribe, extension-ingest, gmaps-proxy, hubspot-sync, mcp, pg-net-watchdog, pipedrive-sync, prune-job-exports, public-api, purge-soft-deleted, push-send, qa-ingest-run, reaper-alerts, retry-policy-tuner, salesforce-sync, scim, scrape-queue-worker, send-scheduled-reports, sla-alerts, sla-auto-tune, sync-espelho, track-click, track-open, vault-cookie-health, web-scrape-discover, web-scrape-worker
 - env de integração (só nomes): APIFY_API_KEY, APIFY_TOKEN, APOLLO_API_KEY, BITRIX_WEBHOOK_BASE, BRIGHTDATA_API_TOKEN, CNPJA_API_KEY, DP_SECRET_KEY, GMAPS_OMKAR_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, HIKER_API_KEY, LOVABLE_API_KEY, LUSHA_API_KEY, MCP_SECRET, MS_OAUTH_CLIENT_ID, MS_OAUTH_CLIENT_SECRET, QA_INGEST_TOKEN, SINGU_SECRET_KEY, TRACKING_SIGNING_SECRET
 
 ## Permissões / papéis
@@ -285,32 +286,32 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 1 — ex.: Toaster
 - scripts_orfaos: 3 — ex.: scripts/sql/check-audit-trail-readers.sql, scripts/sql/check-chave-hubspot.sql, scripts/sql/check-dsar-erasure.sql
-- env_usadas_nao_declaradas: 7 — ex.: DEV, PROD, SUPABASE_PUBLISHABLE_KEY
+- env_usadas_nao_declaradas: 8 — ex.: DEV, PROD, SUPABASE_PUBLISHABLE_KEY
 - ciclos_de_import: 8
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10873 nós · 24017 arestas · 990 comunidades · grafo do commit `619c0854`
-- comunidades maiores: button.tsx (255), Monitoring.tsx (235), react (180), utils.ts (147), cn (129), req (106), tooltip.tsx (106), ref_node_fs (106), vitest (93), Itens IMPLEMENTADO (prova de cobertura) (90), withOrg.ts (88), useActiveOrganization (84)
+- 10903 nós · 24102 arestas · 1005 comunidades · grafo do commit `33014043`
+- comunidades maiores: button.tsx (243), lucide-react (195), ref_https (148), vitest (141), react (119), cn (99), ref_node_fs (94), withOrg.ts (90), NotificationsPanel.tsx (90), campaign-dispatch/index.ts (89), LushaIntelligenceView.tsx (86), useActiveOrganization (82)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (82)
-- docs/auditoria-planejado/02-gaps-enterprise.md (34)
-- src/integrations/supabase/types.ts (20)
+- docs/qa/05-PROGRESSO.md (81)
+- docs/auditoria-planejado/02-gaps-enterprise.md (35)
+- src/integrations/supabase/types.ts (21)
 - package.json (17)
 - src/components/lux/CampaignsView.tsx (17)
-- src/components/lux/CompanyDetailModal.tsx (17)
+- src/components/lux/CompanyDetailModal.tsx (16)
 - package-lock.json (15)
 - src/components/lux/CompaniesView.tsx (14)
 - supabase/functions/campaign-dispatch/index.ts (14)
+- src/integrations/supabase/withOrg.ts (13)
+- supabase/config.toml (13)
 - .github/workflows/ci.yml (12)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (12)
 - scripts/automation.config.json (12)
 - src/App.tsx (12)
-- src/integrations/supabase/withOrg.ts (12)
-- src/pages/Monitoring.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -424,6 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-14 `3301404` feat(push): notificacoes Web Push no PWA (G11) (#651)
 - 2026-12-14 `619c085` feat(org): liga runWithOrgRetry ao salvar empresa (#660)
 - 2026-12-14 `b3db975` build(vercel): nao publica previa de branches de agentes nem da contexto (#635)
 - 2026-12-14 `55f1287` feat(crm): sinais de intenção automáticos por notícia (D5) (#648)
@@ -438,7 +440,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `dfc8e57` fix(banco): auditoria tolera org inexistente e destrava as migrations do trem (#639)
 - 2026-12-14 `e071b27` feat(auth): valida o e-mail em "Esqueci a senha" com resetEmailSchema (#637)
 - 2026-12-14 `05c4df9` infra(trem): integra e entrega as 17 PRs abertas num unico trem validado (#633)
-- 2026-12-14 `fdb325f` docs(auditoria): auditoria de codigo orfao em src/ (2026-12-14) (#636)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

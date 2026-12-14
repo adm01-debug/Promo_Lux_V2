@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1031)",
-   "SQL (449)",
+   "TypeScript (1036)",
+   "SQL (450)",
    "Markdown (120)",
    "JSON (41)",
    "JavaScript (31)",
@@ -769,7 +769,8 @@
    "SUPABASE_URL",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
-   "VITE_SUPABASE_URL"
+   "VITE_SUPABASE_URL",
+   "VITE_VAPID_PUBLIC_KEY"
   ],
   "usadas_nas_edges": [
    "APIFY_API_KEY",
@@ -817,6 +818,9 @@
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
    "TRACKING_SIGNING_SECRET",
+   "VAPID_PRIVATE_KEY",
+   "VAPID_PUBLIC_KEY",
+   "VAPID_SUBJECT",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL"
   ],
@@ -846,7 +850,8 @@
    "SUPABASE_URL",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
-   "VITE_SUPABASE_URL"
+   "VITE_SUPABASE_URL",
+   "VITE_VAPID_PUBLIC_KEY"
   ],
   "secrets_em_workflows": [
    "E2E_USER_A_EMAIL",
@@ -1491,6 +1496,7 @@
    "prune-job-exports",
    "public-api",
    "purge-soft-deleted",
+   "push-send",
    "qa-ingest-run",
    "reaper-alerts",
    "retry-policy-tuner",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 297,
+ "total": 298,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -3811,6 +3811,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/settings/PushNotificationsPanel.tsx",
+   "exports": [
+    "PushNotificationsPanel"
+   ],
+   "export_default": null,
+   "linhas": 172,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "usePushSubscription"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/settings/RLSDiscoveryView.tsx",
    "exports": [
     "RLSDiscoveryView"
@@ -3898,7 +3914,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 469,
+   "linhas": 473,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -4245,7 +4261,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 134,
+   "usado_por": 135,
    "orfao": false
   },
   {
@@ -4280,7 +4296,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 168,
+   "usado_por": 169,
    "orfao": false
   },
   {
@@ -4592,7 +4608,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "orfao": false
   },
   {

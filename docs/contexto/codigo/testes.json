@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 330,
+ "total": 331,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 306
+  "unit": 307
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 30
+   "arquivos": 31
   },
   {
    "padrao": "e2e/",
@@ -2081,6 +2081,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/lib/push-notifications.test.ts",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "src/lib/push-notifications.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/resilience/__tests__/compareReport.test.ts",
    "tipo": "unit",
    "linhas": 51,
@@ -3268,6 +3277,7 @@
   "src/lib/orgErrorHandler.ts": 4,
   "src/lib/permissions.ts": 1,
   "src/lib/pipeline-funnel.ts": 1,
+  "src/lib/push-notifications.ts": 1,
   "src/lib/reportarErro.ts": 1,
   "src/lib/resilience/autotune.ts": 1,
   "src/lib/resilience/compareReport.ts": 1,
@@ -3432,6 +3442,7 @@
    "src/hooks/useOrgRateLimit.ts",
    "src/hooks/usePartitionAdvisories.ts",
    "src/hooks/usePlacesApiUsage.ts",
+   "src/hooks/usePushSubscription.ts",
    "src/hooks/useRealtimeJobDetails.ts",
    "src/hooks/useReaperAlerts.ts",
    "src/hooks/useReaperHistory.ts",
@@ -3488,6 +3499,7 @@
    "pg-net-watchdog",
    "pipedrive-sync",
    "purge-soft-deleted",
+   "push-send",
    "reaper-alerts",
    "retry-policy-tuner",
    "salesforce-sync",

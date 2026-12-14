@@ -141,6 +141,7 @@
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",
+    "usePushSubscription",
     "useQuery",
     "useQueryClient",
     "useQueue",
@@ -298,6 +299,7 @@
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",
+    "usePushSubscription",
     "useRealtimeCompanies",
     "useRealtimeJobDetails",
     "useRealtimeScrapeJobs",
@@ -402,6 +404,7 @@
     "organizations",
     "places_api_usage",
     "profiles",
+    "push_subscriptions",
     "role_permissions",
     "sales_goals",
     "sales_goals_detailed",
@@ -519,6 +522,7 @@
     "oracle-search-decisors",
     "org-violation-alerts",
     "public-api",
+    "push-send",
     "rls-tests",
     "scim",
     "send-scheduled-reports",
@@ -564,7 +568,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 372
+   "arquivos_puxados": 375
   },
   {
    "protegida": true,
@@ -2078,6 +2082,7 @@
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",
+    "usePushSubscription",
     "useQuery",
     "useQueryClient",
     "useQueue",
@@ -2222,6 +2227,7 @@
     "usePlacesApiUsage",
     "usePublicStatus",
     "usePublicUptime",
+    "usePushSubscription",
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
@@ -2319,6 +2325,7 @@
     "organizations",
     "places_api_usage",
     "profiles",
+    "push_subscriptions",
     "role_permissions",
     "sales_goals",
     "sales_goals_detailed",
@@ -2434,6 +2441,7 @@
     "oracle-search-decisors",
     "org-violation-alerts",
     "public-api",
+    "push-send",
     "rls-tests",
     "scim",
     "send-scheduled-reports",
@@ -2470,7 +2478,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 327
+   "arquivos_puxados": 330
   },
   {
    "id": "deals",
@@ -3653,6 +3661,7 @@
     "usePiiPreview",
     "usePiiRules",
     "usePiiScan",
+    "usePushSubscription",
     "useQuery",
     "useQueryClient",
     "useReassignRecords",
@@ -3694,6 +3703,7 @@
     "usePiiPreview",
     "usePiiRules",
     "usePiiScan",
+    "usePushSubscription",
     "useReassignRecords",
     "useRefreshNextBestActions",
     "useRefreshOrgScores",
@@ -3716,6 +3726,7 @@
     "organization_members",
     "organizations",
     "profiles",
+    "push_subscriptions",
     "role_permissions",
     "warmup_profiles"
    ],
@@ -3759,6 +3770,7 @@
     "treinar_lead_score_modelo"
    ],
    "edges": [
+    "push-send",
     "rls-tests",
     "scim"
    ],
@@ -3773,7 +3785,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 70
   },
   {
    "id": "stakeholders",

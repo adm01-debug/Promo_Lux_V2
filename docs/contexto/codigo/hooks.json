@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 114,
+ "total": 115,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -127,7 +127,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "usado_por_arquivos": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/CommandPalette.tsx",
@@ -344,7 +344,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -2390,6 +2390,34 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/lux/PlacesApiUsageCard.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/usePushSubscription.ts",
+   "hooks_exportados": [
+    "usePushSubscription"
+   ],
+   "linhas": 220,
+   "dominio": "hooks",
+   "tabelas": [
+    "push_subscriptions"
+   ],
+   "rpcs": [],
+   "edges": [
+    "push-send"
+   ],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useCallback",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/settings/PushNotificationsPanel.tsx"
    ],
    "coberto_por_testes": 0
   },

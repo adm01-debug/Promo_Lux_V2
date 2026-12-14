@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 436,
+ "migrations": 437,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -16844,6 +16844,7 @@
     "news-signals-collect",
     "org-violation-alerts",
     "pipedrive-sync",
+    "push-send",
     "rls-tests",
     "salesforce-sync",
     "scim",
@@ -17699,6 +17700,139 @@
     "trg_profiles_updated_at",
     "update_profiles_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "push_subscriptions": {
+   "colunas": {
+    "auth": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "endpoint": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "last_seen_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "p256dh": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_agent": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "push_subscriptions_delete_own",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "push_subscriptions_insert_own",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "push_subscriptions_select_own",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "push_subscriptions_update_own",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_push_subscriptions_org",
+     "colunas": "organization_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_push_subscriptions_user",
+     "colunas": "user_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "organization_id->organizations",
+    "user_id->auth"
+   ],
+   "criada_em": "20261214190000_org_push_subscriptions.sql",
+   "colunas_types": {
+    "auth": "string",
+    "created_at": "string",
+    "endpoint": "string",
+    "id": "string",
+    "last_seen_at": "string",
+    "organization_id": "string",
+    "p256dh": "string",
+    "user_agent": "string | null",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "push-send"
+   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },

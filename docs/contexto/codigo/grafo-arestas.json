@@ -719,6 +719,7 @@
    "src/components/lux/settings/NextBestActionPanel.tsx",
    "src/components/lux/settings/OrgMfaPolicyPanel.tsx",
    "src/components/lux/settings/PiiMaskingPanel.tsx",
+   "src/components/lux/settings/PushNotificationsPanel.tsx",
    "src/components/lux/settings/RLSRegistryCoverage.tsx",
    "src/components/lux/settings/RLSVerificationPanel.tsx",
    "src/components/lux/settings/ScimPanel.tsx",
@@ -2194,6 +2195,12 @@
    "src/components/ui/table.tsx",
    "src/hooks/usePiiRules.ts"
   ],
+  "src/components/lux/settings/PushNotificationsPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/usePushSubscription.ts"
+  ],
   "src/components/lux/settings/RLSDiscoveryView.tsx": [
    "src/components/lux/EmptyState.tsx",
    "src/components/lux/permissions/PermissionGate.tsx",
@@ -2734,6 +2741,13 @@
   "src/hooks/usePlacesApiUsage.ts": [
    "src/contexts/active-org-context.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/usePushSubscription.ts": [
+   "src/contexts/active-org-context.ts",
+   "src/hooks/use-toast.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/push-notifications.ts"
   ],
   "src/hooks/useRateLimit.ts": [
    "src/integrations/supabase/client.ts"
@@ -3483,6 +3497,10 @@
   "supabase/functions/purge-soft-deleted/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts"
+  ],
+  "supabase/functions/push-send/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/qa-ingest-run/index.ts": [
    "supabase/functions/_shared/cors.ts",

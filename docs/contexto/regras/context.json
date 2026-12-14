@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "619c08540c11fae7b1dfdead463a7d4a129f0783",
+  "sha": "330140438ae9c6a0626e0afe7d59c3b3f00e9924",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 11:26 UTC",
-  "files_total": 1768,
-  "code_files": 1521,
-  "code_lines": 218495
+  "generated_at": "2026-12-14 11:44 UTC",
+  "files_total": 1774,
+  "code_files": 1527,
+  "code_lines": 219362
  },
  "version": "1.3.2",
- "facts_hash": "8478818962260a7c",
+ "facts_hash": "d303198f90e3bf2a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 647,
-   ".sql": 449,
-   ".tsx": 384,
+   ".ts": 651,
+   ".sql": 450,
+   ".tsx": 385,
    ".mjs": 28,
    ".py": 7,
    ".js": 5,
@@ -300,6 +300,7 @@
     "pg-net-watchdog",
     "prune-job-exports",
     "purge-soft-deleted",
+    "push-send",
     "reaper-alerts",
     "retry-policy-tuner",
     "scrape-queue-worker",
@@ -13414,6 +13415,77 @@
     "comment": "D7: uma linha por tentativa de provider (hit/miss/error) com custo, latencia e ordem no waterfall.",
     "origin": "migration"
    },
+   "push_subscriptions": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE",
+      "fk": "organizations.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
+      "fk": "users.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+     },
+     {
+      "name": "endpoint",
+      "type": "text NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+     },
+     {
+      "name": "p256dh",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+     },
+     {
+      "name": "auth",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+     },
+     {
+      "name": "user_agent",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+     },
+     {
+      "name": "last_seen_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql",
+    "comment": "Assinaturas Web Push (PWA) por navegador e usuario. Escrita so pelo proprio dono da assinatura; envio pela edge push-send com service_role.",
+    "origin": "migration"
+   },
    "teams": {
     "columns": [
      {
@@ -18047,6 +18119,46 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
+   },
+   {
+    "name": "push_subscriptions_select_own",
+    "table": "push_subscriptions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() AND public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
+    "name": "push_subscriptions_insert_own",
+    "table": "push_subscriptions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid() AND public.is_org_member(organization_id, auth.uid())",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
+    "name": "push_subscriptions_update_own",
+    "table": "push_subscriptions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid()",
+    "check": "user_id = auth.uid() AND public.is_org_member(organization_id, auth.uid())",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
+    "name": "push_subscriptions_delete_own",
+    "table": "push_subscriptions",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
    },
    {
     "name": "Members view teams",
@@ -27951,6 +28063,22 @@
     "src": "supabase/migrations/20261214182000_news_signals_d5.sql"
    },
    {
+    "name": "idx_push_subscriptions_user",
+    "table": "push_subscriptions",
+    "columns": "user_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
+    "name": "idx_push_subscriptions_org",
+    "table": "push_subscriptions",
+    "columns": "organization_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
     "name": "teams_org_nome_unico",
     "table": "teams",
     "columns": "organization_id, lower(btrim(name",
@@ -28517,6 +28645,7 @@
    "supabase/migrations/20261214171000_ativa_extracao_ia_web_scrape.sql",
    "supabase/migrations/20261214180000_companies_firmographics.sql",
    "supabase/migrations/20261214182000_news_signals_d5.sql",
+   "supabase/migrations/20261214190000_org_push_subscriptions.sql",
    "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
@@ -28664,6 +28793,7 @@
    "lead_score_models": "enabled",
    "enrichment_provider_pricing": "enabled",
    "enrichment_provider_runs": "enabled",
+   "push_subscriptions": "enabled",
    "teams": "enabled",
    "team_members": "enabled"
   },
@@ -38565,6 +38695,30 @@
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "push_subscriptions",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "push_subscriptions",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "push_subscriptions",
+    "objkind": "table",
+    "roles": "anon, PUBLIC",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "teams",
@@ -39927,6 +40081,7 @@
    "column:companies.headcount_growth_pct": "Crescimento de headcount (%), tipicamente 6 ou 12 meses",
    "column:companies.parent_company": "Empresa-mae ou grupo economico",
    "column:companies.last_news_collect_at": "Última coleta automática de sinais de notícia (edge news-signals-collect). Usada como fila: a coleta pega as empresas com data mais antiga.",
+   "table:push_subscriptions": "Assinaturas Web Push (PWA) por navegador e usuario. Escrita so pelo proprio dono da assinatura; envio pela edge push-send com service_role.",
    "table:teams": "Times dentro de uma organização; base do compartilhamento com visibilidade = team (gap A4).",
    "table:team_members": "Membros de um time (public.teams). Usado por pode_ver_registro para visibilidade = team.",
    "column:companies.visibility": "private = só o dono; team = membros de um time do dono; org = toda a organização (default).",
@@ -41550,6 +41705,34 @@
     "idempotency": false
    },
    {
+    "name": "push-send",
+    "file": "supabase/functions/push-send/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "organization_members",
+     "push_subscriptions"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL",
+     "VAPID_PRIVATE_KEY",
+     "VAPID_PUBLIC_KEY",
+     "VAPID_SUBJECT"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Envio de Web Push (G11). Duas portas de entrada: 1. Interna (cron/worker): auth por `isCronAuthorized`; aceita { organization_id, user_ids?, title, body, url, tag } e entrega para as assinaturas daquela organização (ou só dos usuarios citados). 2. Usuario autenticado: so consegue enviar para SI MESM …",
+    "errors": [],
+    "side_effects": [
+     "sendNotification"
+    ],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "qa-ingest-run",
     "file": "supabase/functions/qa-ingest-run/index.ts",
     "methods": [
@@ -42655,7 +42838,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 403,
+  "components_count": 404,
   "hooks": [
    {
     "name": "useContacts",
@@ -43242,6 +43425,10 @@
     "file": "src/hooks/usePlacesApiUsage.ts"
    },
    {
+    "name": "usePushSubscription",
+    "file": "src/hooks/usePushSubscription.ts"
+   },
+   {
     "name": "useRateLimit",
     "file": "src/hooks/useRateLimit.ts"
    },
@@ -43644,7 +43831,7 @@
   {
    "module": "public",
    "files": 1,
-   "lines": 87,
+   "lines": 123,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43863,8 +44050,8 @@
   },
   {
    "module": "src/components",
-   "files": 403,
-   "lines": 66578,
+   "files": 404,
+   "lines": 66754,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -44122,8 +44309,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 145,
-   "lines": 17507,
+   "files": 146,
+   "lines": 17727,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -44187,6 +44374,7 @@
     "partition_policies",
     "places_api_usage",
     "profiles",
+    "push_subscriptions",
     "qa_reaper_runs",
     "reaper_alert_history",
     "reaper_alert_settings",
@@ -44355,13 +44543,13 @@
     "src/hooks/usePersistedFilters.ts",
     "src/hooks/usePiiRules.ts",
     "src/hooks/usePlacesApiUsage.ts",
-    "src/hooks/useRateLimit.ts"
+    "src/hooks/usePushSubscription.ts"
    ]
   },
   {
    "module": "src/integrations",
    "files": 19,
-   "lines": 11094,
+   "lines": 11146,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -44420,8 +44608,8 @@
   },
   {
    "module": "src/lib",
-   "files": 125,
-   "lines": 12395,
+   "files": 127,
+   "lines": 12535,
    "tables": [
     "campaigns",
     "companies",
@@ -44465,12 +44653,12 @@
     "orgErrorHandler.ts: registerQueryClient, viewForTable, navigateAfterOrgMismatch, runWithOrgRetry, OrgErrorBannerState, subscribeOrgErrorBanner",
     "permissions.ts: AppRole, Action, Entity, PERMISSION_MATRIX, can, ROLE_LABEL",
     "pipeline-funnel.ts: EtapaParaFunil, NegocioParaFunil, EstagioDoFunil, montarFunilDeEstagios, totaisDoFunil",
+    "push-notifications.ts: EstadoPush, chavePublica, pushSuportado, urlBase64ParaBytes, lerEstadoPush, AssinaturaPush",
     "redirectUriChecklist.ts: CheckSeverity, ChecklistItem, UriComparison, ChecklistReport, normalizeRedirectUri, buildRedirectUriChecklist",
     "reportarErro.ts: descreverErro, ReportarErroOptions, reportarErro, resetarEnvioDeErros",
     "rlsRegistry.ts: RLS_REGISTRY_TABLES, RLS_REGISTRY_EXEMPT",
     "safe-next-path.ts: safeNextPath",
-    "sanitize.ts: escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail",
-    "signal-groups.ts: SinalAgrupavel, GrupoDeSinais, agruparPorEmpresa"
+    "sanitize.ts: escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail"
    ],
    "docs": [
     "apiRateLimit.ts: Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
@@ -44537,6 +44725,8 @@
     "src/lib/orgErrorHandler.ts",
     "src/lib/permissions.ts",
     "src/lib/pipeline-funnel.ts",
+    "src/lib/push-notifications.test.ts",
+    "src/lib/push-notifications.ts",
     "src/lib/redirectUriChecklist.ts",
     "src/lib/reportarErro.ts",
     "src/lib/rlsRegistry.ts",
@@ -44578,9 +44768,7 @@
     "src/lib/__tests__/money.test.ts",
     "src/lib/__tests__/orgErrorHandler.audit.test.ts",
     "src/lib/__tests__/orgErrorHandler.e2e.test.ts",
-    "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
-    "src/lib/__tests__/orgErrorHandler.test.ts",
-    "src/lib/__tests__/permissions.test.ts"
+    "src/lib/__tests__/orgErrorHandler.mensagens.test.ts"
    ]
   },
   {
@@ -44694,8 +44882,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 258,
-   "lines": 47562,
+   "files": 259,
+   "lines": 47742,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -44752,6 +44940,7 @@
     "organizations",
     "pg_net_health_snapshots",
     "profiles",
+    "push_subscriptions",
     "qa_ingest_tokens",
     "qa_reaper_runs",
     "qa_test_runs",
@@ -44833,6 +45022,7 @@
     "node:path",
     "npm:@lovable.dev",
     "npm:@supabase",
+    "npm:web-push@3.6.7",
     "npm:zod@3.23.8",
     "npm:zod@^4.6.7",
     "vitest"
@@ -44923,8 +45113,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 436,
-   "lines": 36565,
+   "files": 437,
+   "lines": 36628,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -46112,6 +46302,7 @@
      "supabase/functions/news-signals-collect/index.ts",
      "supabase/functions/org-violation-alerts/index.ts",
      "supabase/functions/pipedrive-sync/index.ts",
+     "supabase/functions/push-send/index.ts",
      "supabase/functions/rls-tests/_fixtures.ts",
      "supabase/functions/rls-tests/index.ts",
      "supabase/functions/salesforce-sync/index.ts",
@@ -46209,6 +46400,22 @@
      "src/components/lux/SettingsView.tsx",
      "src/hooks/useOnboardingState.ts",
      "src/hooks/useSkin.ts"
+    ]
+   },
+   "push_subscriptions": {
+    "select": [
+     "src/hooks/usePushSubscription.ts",
+     "supabase/functions/push-send/index.ts"
+    ],
+    "upsert": [
+     "src/hooks/usePushSubscription.ts"
+    ],
+    "delete": [
+     "src/hooks/usePushSubscription.ts",
+     "supabase/functions/push-send/index.ts"
+    ],
+    "update": [
+     "supabase/functions/push-send/index.ts"
     ]
    },
    "qa_ingest_tokens": {
@@ -47444,6 +47651,16 @@
     "skin",
     "user_id"
    ],
+   "push_subscriptions": [
+    "auth",
+    "created_at",
+    "endpoint",
+    "id",
+    "last_seen_at",
+    "organization_id",
+    "p256dh",
+    "user_agent"
+   ],
    "qa_ingest_tokens": [
     "created_at",
     "id",
@@ -48174,6 +48391,7 @@
     "supabase/functions/prune-job-exports/index.ts",
     "supabase/functions/public-api/index.ts",
     "supabase/functions/purge-soft-deleted/index.ts",
+    "supabase/functions/push-send/index.ts",
     "supabase/functions/qa-ingest-run/index.ts",
     "supabase/functions/reaper-alerts/index.ts",
     "supabase/functions/retry-policy-tuner/index.ts",
@@ -48256,6 +48474,7 @@
     "supabase/functions/prune-job-exports/index.ts",
     "supabase/functions/public-api/index.ts",
     "supabase/functions/purge-soft-deleted/index.ts",
+    "supabase/functions/push-send/index.ts",
     "supabase/functions/qa-ingest-run/index.ts",
     "supabase/functions/reaper-alerts/index.ts",
     "supabase/functions/retry-policy-tuner/index.ts",
@@ -48288,6 +48507,15 @@
     "supabase/functions/health/index.ts",
     "supabase/functions/track-click/index.ts",
     "supabase/functions/track-open/index.ts"
+   ],
+   "VAPID_PRIVATE_KEY": [
+    "supabase/functions/push-send/index.ts"
+   ],
+   "VAPID_PUBLIC_KEY": [
+    "supabase/functions/push-send/index.ts"
+   ],
+   "VAPID_SUBJECT": [
+    "supabase/functions/push-send/index.ts"
    ],
    "VITE_A": [
     "scripts/ai-context/cenarios.mjs"
@@ -48342,6 +48570,9 @@
     "src/lib/reportarErro.ts",
     "src/main.tsx",
     "supabase/functions/rls-tests/index.test.ts"
+   ],
+   "VITE_VAPID_PUBLIC_KEY": [
+    "src/lib/push-notifications.ts"
    ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
@@ -48908,6 +49139,9 @@
    "other": [
     "scripts/ai-context/cenarios.mjs"
    ],
+   "push-send": [
+    "src/hooks/usePushSubscription.ts"
+   ],
    "qa-ingest-run": [
     "src/components/lux/monitoring/QaHistoryPanel.tsx"
    ],
@@ -49105,7 +49339,8 @@
     "user_roles",
     "automation_alerts",
     "lusha_dm_search_history",
-    "oauth_state_nonces"
+    "oauth_state_nonces",
+    "push_subscriptions"
    ],
    "scrape_jobs": [
     "scrape_results",
@@ -49184,6 +49419,7 @@
     "lead_score_models",
     "enrichment_provider_pricing",
     "enrichment_provider_runs",
+    "push_subscriptions",
     "teams",
     "team_members"
    ],
@@ -51652,6 +51888,38 @@
     "msg": "Erro ao varrer PII"
    },
    {
+    "file": "src/hooks/usePushSubscription.ts",
+    "msg": "Falha ao enviar o teste"
+   },
+   {
+    "file": "src/hooks/usePushSubscription.ts",
+    "msg": "Não foi possível ativar as notificações"
+   },
+   {
+    "file": "src/hooks/usePushSubscription.ts",
+    "msg": "Não foi possível desativar"
+   },
+   {
+    "file": "src/hooks/usePushSubscription.ts",
+    "msg": "Não foi possível remover o aparelho"
+   },
+   {
+    "file": "src/hooks/usePushSubscription.ts",
+    "msg": "Permissão negada"
+   },
+   {
+    "file": "src/hooks/usePushSubscription.ts",
+    "msg": "Push indisponível"
+   },
+   {
+    "file": "src/hooks/usePushSubscription.ts",
+    "msg": "Selecione uma organização."
+   },
+   {
+    "file": "src/hooks/usePushSubscription.ts",
+    "msg": "Sessão expirada: entre novamente para ativar."
+   },
+   {
     "file": "src/hooks/useResilienceComparison.ts",
     "msg": "Falha ao carregar ${url}: HTTP ${res.status}"
    },
@@ -51770,6 +52038,10 @@
    {
     "file": "src/lib/orgErrorHandler.ts",
     "msg": "Falha ao reexecutar"
+   },
+   {
+    "file": "src/lib/push-notifications.ts",
+    "msg": "O navegador devolveu uma assinatura incompleta."
    },
    {
     "file": "src/lib/validarEnv.ts",
@@ -52306,6 +52578,14 @@
     "value": "true"
    },
    {
+    "file": "src/lib/push-notifications.ts",
+    "value": "denied"
+   },
+   {
+    "file": "src/lib/push-notifications.ts",
+    "value": "granted"
+   },
+   {
     "file": "supabase/functions/hubspot-sync/index.ts",
     "value": "admin"
    },
@@ -52660,6 +52940,10 @@
     "text": "Merge: rotacionar só o token não pode apagar o client_id já gravado."
    },
    {
+    "file": "src/components/lux/settings/PushNotificationsPanel.tsx",
+    "text": "controla — permissao, assinatura e remocao."
+   },
+   {
     "file": "src/components/lux/stakeholders/stakeholder-form-utils.ts",
     "text": "(comparação sem diferenciar maiúsculas) e no máximo 20."
    },
@@ -52974,6 +53258,22 @@
    {
     "file": "src/lib/permissions.ts",
     "text": "Manager opera os dados de negocio por completo (inclusive excluir), mas nao"
+   },
+   {
+    "file": "src/lib/push-notifications.ts",
+    "text": "permissao/assinatura. A gravacao em `push_subscriptions` e feita pelo hook"
+   },
+   {
+    "file": "src/lib/push-notifications.ts",
+    "text": "usuario recusou a permissao"
+   },
+   {
+    "file": "src/lib/push-notifications.ts",
+    "text": "* Estado atual do push neste aparelho (sem pedir permissao). */"
+   },
+   {
+    "file": "src/lib/push-notifications.ts",
+    "text": "* Pede permissao, assina e devolve o que precisa ser gravado. Precisa ser"
    },
    {
     "file": "src/lib/reportarErro.ts",
@@ -54198,6 +54498,10 @@
    {
     "file": "supabase/migrations/20261214120000_e5_espera_real_entre_passos.sql",
     "text": "pttzwlbidamibjssqiqb.supabase.co/functions/v1/workflow-engine?action=resume&limit=10',"
+   },
+   {
+    "file": "supabase/migrations/20261214190000_org_push_subscriptions.sql",
+    "text": "cada usuario le, cria e apaga apenas as proprias assinaturas — endpoint"
    }
   ],
   "db_constraints": [
@@ -60587,6 +60891,46 @@
     "rule": "default now()"
    },
    {
+    "table": "push_subscriptions",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "push_subscriptions",
+    "column": "organization_id",
+    "rule": "obrigatório; FK → organizations.id ON DELETE CASCADE"
+   },
+   {
+    "table": "push_subscriptions",
+    "column": "user_id",
+    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
+   },
+   {
+    "table": "push_subscriptions",
+    "column": "endpoint",
+    "rule": "obrigatório; único"
+   },
+   {
+    "table": "push_subscriptions",
+    "column": "p256dh",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "push_subscriptions",
+    "column": "auth",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "push_subscriptions",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "push_subscriptions",
+    "column": "last_seen_at",
+    "rule": "default now()"
+   },
+   {
     "table": "teams",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -61995,6 +62339,12 @@
     "file": "extension/popup.js",
     "field": "tipo",
     "value": "LUX_SALVAR_CONFIG",
+    "kind": "escreve"
+   },
+   {
+    "file": "public/sw.js",
+    "field": "type",
+    "value": "window",
     "kind": "escreve"
    },
    {
@@ -63888,6 +64238,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/lux/settings/PushNotificationsPanel.tsx",
+    "field": "estado",
+    "value": "ligado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/settings/PushNotificationsPanel.tsx",
+    "field": "estado",
+    "value": "negado",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/lux/workflows/WorkflowCard.tsx",
     "field": "type",
     "value": "source",
@@ -64233,6 +64595,24 @@
     "file": "src/hooks/usePermissions.ts",
     "field": "role",
     "value": "viewer",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/usePushSubscription.ts",
+    "field": "estado",
+    "value": "ligado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/usePushSubscription.ts",
+    "field": "estado",
+    "value": "negado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/usePushSubscription.ts",
+    "field": "estado",
+    "value": "indisponivel",
     "kind": "compara"
    },
    {
@@ -74378,6 +74758,34 @@
     "name": "aponta a documentacao da API para o OpenAPI da public-api"
    },
    {
+    "file": "src/lib/push-notifications.test.ts",
+    "name": "urlBase64ParaBytes"
+   },
+   {
+    "file": "src/lib/push-notifications.test.ts",
+    "name": "converte base64url para os bytes originais"
+   },
+   {
+    "file": "src/lib/push-notifications.test.ts",
+    "name": "trata "
+   },
+   {
+    "file": "src/lib/push-notifications.test.ts",
+    "name": "aceita chave VAPID de 65 bytes (formato real do navegador)"
+   },
+   {
+    "file": "src/lib/push-notifications.test.ts",
+    "name": "configuracao do push"
+   },
+   {
+    "file": "src/lib/push-notifications.test.ts",
+    "name": "sem a chave VAPID no build, o push fica desligado"
+   },
+   {
+    "file": "src/lib/push-notifications.test.ts",
+    "name": "fora do navegador o push nao e suportado"
+   },
+   {
     "file": "src/lib/social-signals.test.ts",
     "name": "extrairHandleInstagram"
    },
@@ -81061,6 +81469,10 @@
     "call": "invoke("
    },
    {
+    "file": "src/hooks/usePushSubscription.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/hooks/useRateLimit.ts",
     "call": "invoke("
    },
@@ -81095,6 +81507,10 @@
    {
     "file": "supabase/functions/org-violation-alerts/index.ts",
     "call": "notifyRows"
+   },
+   {
+    "file": "supabase/functions/push-send/index.ts",
+    "call": "sendNotification"
    },
    {
     "file": "supabase/functions/send-scheduled-reports/index.ts",
@@ -84987,6 +85403,46 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
+   },
+   {
+    "name": "push_subscriptions_select_own",
+    "table": "push_subscriptions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() AND public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
+    "name": "push_subscriptions_insert_own",
+    "table": "push_subscriptions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid() AND public.is_org_member(organization_id, auth.uid())",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
+    "name": "push_subscriptions_update_own",
+    "table": "push_subscriptions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid()",
+    "check": "user_id = auth.uid() AND public.is_org_member(organization_id, auth.uid())",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
+    "name": "push_subscriptions_delete_own",
+    "table": "push_subscriptions",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
    },
    {
     "name": "Members view teams",
@@ -92774,6 +93230,10 @@
     "limit": "100"
    },
    {
+    "file": "supabase/functions/push-send/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/qa-ingest-run/index.ts",
     "limit": "50"
    },
@@ -93529,6 +93989,290 @@
       "escreve:supabase/functions/_shared/workflow-steps.ts"
      ]
     },
+    "type": {
+     "window": [
+      "escreve:public/sw.js"
+     ],
+     "scrape": [
+      "compara:src/components/automation/WorkflowEditor.tsx",
+      "compara:supabase/functions/_shared/workflow-steps.ts",
+      "escreve:src/hooks/useRealtimeScrapeJobs.ts",
+      "escreve:src/lib/demoData.ts",
+      "escreve:supabase/functions/gmaps-proxy/index.ts"
+     ],
+     "email": [
+      "compara:src/components/automation/WorkflowEditor.tsx",
+      "compara:src/components/lux/campaigns/CampaignFormFields.tsx",
+      "compara:supabase/functions/_shared/workflow-steps.ts",
+      "escreve:src/components/lux/CampaignsView.tsx",
+      "escreve:src/components/lux/campaigns/CampaignFormFields.tsx",
+      "escreve:src/components/lux/campaigns/EmailTemplatePicker.tsx",
+      "escreve:supabase/functions/campaign-dispatch/index.ts",
+      "escreve:supabase/functions/email-writer-bulk/index.ts",
+      "escreve:supabase/functions/workflow-engine/execucao.ts"
+     ],
+     "wait": [
+      "compara:src/components/automation/WorkflowEditor.tsx",
+      "compara:supabase/functions/_shared/workflow-steps.ts",
+      "escreve:src/components/lux/CampaignsView.tsx",
+      "escreve:src/components/lux/campaigns/CampaignFormFields.tsx"
+     ],
+     "condition": [
+      "compara:src/components/automation/WorkflowEditor.tsx",
+      "compara:supabase/functions/_shared/workflow-steps.ts"
+     ],
+     "filter": [
+      "compara:src/components/automation/WorkflowEditor.tsx",
+      "compara:supabase/functions/_shared/workflow-steps.ts",
+      "escreve:src/components/lux/WorkflowsView.tsx",
+      "escreve:src/components/lux/workflows/WorkflowCard.tsx",
+      "escreve:src/lib/demoData.ts"
+     ],
+     "webhook": [
+      "compara:src/components/automation/WorkflowEditor.tsx",
+      "compara:supabase/functions/_shared/workflow-steps.ts"
+     ],
+     "notify": [
+      "compara:src/components/automation/WorkflowEditor.tsx",
+      "compara:supabase/functions/_shared/workflow-steps.ts"
+     ],
+     "tag": [
+      "compara:src/components/automation/WorkflowEditor.tsx",
+      "compara:supabase/functions/_shared/workflow-steps.ts"
+     ],
+     "spring": [
+      "escreve:src/components/lux/ActivityFeed.tsx",
+      "escreve:src/components/lux/AnalyticsView.tsx",
+      "escreve:src/components/lux/AppBreadcrumbs.tsx",
+      "escreve:src/components/lux/CompanyTable.tsx",
+      "escreve:src/components/lux/ConnectionStatus.tsx",
+      "escreve:src/components/lux/DashboardView.tsx",
+      "escreve:src/components/lux/EnrichmentFunnel.tsx",
+      "escreve:src/components/lux/StatsGrid.tsx",
+      "escreve:src/components/lux/StickySaveBar.tsx",
+      "escreve:src/components/lux/auth/AuthLogo.tsx",
+      "escreve:src/components/lux/layout/Header.tsx",
+      "escreve:src/components/lux/layout/MobileBottomNav.tsx",
+      "escreve:src/components/lux/layout/Sidebar.tsx",
+      "escreve:src/components/lux/onboarding/TourTooltip.tsx",
+      "escreve:src/pages/Index.tsx"
+     ],
+     "deal": [
+      "compara:src/components/lux/ActivityFeed.tsx",
+      "escreve:src/components/lux/deals/DealCard.tsx"
+     ],
+     "enrichment": [
+      "compara:src/components/lux/ActivityFeed.tsx",
+      "escreve:src/lib/companyTimeline.ts",
+      "escreve:src/lib/demoData.ts"
+     ],
+     "tags": [
+      "compara:src/components/lux/ICPConfigView.tsx",
+      "escreve:src/hooks/useICPConfig.ts"
+     ],
+     "range": [
+      "compara:src/components/lux/ICPConfigView.tsx",
+      "escreve:src/hooks/useICPConfig.ts"
+     ],
+     "select": [
+      "compara:src/components/lux/ICPConfigView.tsx",
+      "escreve:src/hooks/useICPConfig.ts"
+     ],
+     "success": [
+      "compara:src/components/lux/StepProgress.tsx",
+      "escreve:src/lib/demoData.ts"
+     ],
+     "source": [
+      "escreve:src/components/lux/WorkflowsView.tsx",
+      "escreve:src/components/lux/workflows/WorkflowCard.tsx",
+      "escreve:src/lib/api/workflows.ts",
+      "escreve:src/lib/demoData.ts"
+     ],
+     "enrich": [
+      "compara:supabase/functions/_shared/workflow-steps.ts",
+      "escreve:src/components/lux/WorkflowsView.tsx",
+      "escreve:src/components/lux/workflows/WorkflowCard.tsx",
+      "escreve:src/lib/demoData.ts"
+     ],
+     "action": [
+      "escreve:src/components/lux/WorkflowsView.tsx",
+      "escreve:src/components/lux/workflows/WorkflowCard.tsx",
+      "escreve:src/lib/demoData.ts"
+     ],
+     "won": [
+      "compara:src/lib/deal-stages.ts",
+      "escreve:src/components/lux/analytics/usePipelineFunnel.ts",
+      "filtra:src/components/lux/analytics/useAtribuicao.ts"
+     ],
+     "column": [
+      "escreve:src/components/lux/deals/DealColumn.tsx"
+     ],
+     "lost": [
+      "compara:src/components/lux/deals/DealDetailDrawer.tsx"
+     ],
+     "conversation_intel": [
+      "compara:src/components/lux/deals/DealDetailDrawer.tsx",
+      "escreve:supabase/functions/conversation-intel/index.ts"
+     ],
+     "certifications": [
+      "escreve:src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
+      "escreve:src/components/lux/lusha/DecisionMakersGrid.tsx"
+     ],
+     "courses": [
+      "escreve:src/components/lux/lusha/DecisionMakersGrid.tsx"
+     ],
+     "awards": [
+      "escreve:src/components/lux/lusha/DecisionMakersGrid.tsx"
+     ],
+     "REMOVE_TOAST": [
+      "compara:src/hooks/use-toast.ts",
+      "escreve:src/hooks/use-toast.ts"
+     ],
+     "UPDATE_TOAST": [
+      "compara:src/hooks/use-toast.ts",
+      "escreve:src/hooks/use-toast.ts"
+     ],
+     "DISMISS_TOAST": [
+      "compara:src/hooks/use-toast.ts",
+      "escreve:src/hooks/use-toast.ts"
+     ],
+     "ADD_TOAST": [
+      "compara:src/hooks/use-toast.ts",
+      "escreve:src/hooks/use-toast.ts"
+     ],
+     "open": [
+      "escreve:src/hooks/useDeals.ts"
+     ],
+     "note": [
+      "escreve:src/hooks/useDeals.ts",
+      "escreve:supabase/functions/_shared/rlsTableRegistry.ts"
+     ],
+     "totp": [
+      "escreve:src/hooks/useMFA.ts"
+     ],
+     "signal": [
+      "escreve:src/lib/companyTimeline.ts",
+      "escreve:src/lib/demoData.ts",
+      "escreve:supabase/functions/lusha-search/index.ts",
+      "escreve:supabase/functions/org-violation-alerts/index.ts"
+     ],
+     "qualification": [
+      "escreve:src/lib/companyTimeline.ts"
+     ],
+     "workflow": [
+      "escreve:src/lib/companyTimeline.ts"
+     ],
+     "engagement": [
+      "escreve:src/lib/companyTimeline.ts"
+     ],
+     "discovery": [
+      "escreve:src/lib/companyTimeline.ts"
+     ],
+     "system": [
+      "escreve:src/lib/demoData.ts",
+      "escreve:supabase/functions/dlq-alerts/index.ts",
+      "escreve:supabase/functions/pg-net-watchdog/index.ts",
+      "escreve:supabase/functions/reaper-alerts/index.ts",
+      "escreve:supabase/functions/sla-alerts/index.ts",
+      "escreve:supabase/functions/sla-auto-tune/index.ts"
+     ],
+     "error": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "website_visit": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "content_download": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "job_posting": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "funding": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "technology_change": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "social_engagement": [
+      "escreve:src/lib/demoData.ts"
+     ],
+     "text": [
+      "escreve:src/lib/mcp/supabase.ts",
+      "escreve:src/lib/mcp/tools/get-company.ts",
+      "escreve:src/lib/mcp/tools/get-dashboard-stats.ts",
+      "escreve:src/lib/mcp/tools/list-companies.ts",
+      "escreve:src/lib/mcp/tools/list-decision-makers.ts",
+      "escreve:src/lib/mcp/tools/list-scrape-jobs.ts",
+      "escreve:supabase/functions/conversation-intel/index.ts",
+      "escreve:supabase/functions/mcp/index.ts"
+     ],
+     "job_completed": [
+      "escreve:src/pages/Monitoring.tsx",
+      "escreve:supabase/functions/workflow-engine/execucao.ts"
+     ],
+     "job_failed": [
+      "escreve:src/pages/Monitoring.tsx",
+      "escreve:supabase/functions/workflow-engine/index.ts"
+     ],
+     "image": [
+      "escreve:supabase/functions/_shared/apify-fixtures.ts"
+     ],
+     "Image": [
+      "escreve:supabase/functions/_shared/apify-fixtures.ts"
+     ],
+     "Video": [
+      "escreve:supabase/functions/_shared/apify-fixtures.ts"
+     ],
+     "Sidecar": [
+      "escreve:supabase/functions/_shared/apify-fixtures.ts"
+     ],
+     "string": [
+      "compara:supabase/functions/_shared/hiker-client.ts",
+      "compara:supabase/functions/_shared/leadcontact-client.ts",
+      "compara:supabase/functions/_shared/workflow-steps.ts",
+      "compara:supabase/functions/email-writer-bulk/index.ts",
+      "escreve:supabase/functions/public-api/openapi.ts"
+     ],
+     "User": [
+      "escreve:supabase/functions/_shared/scim-core.ts"
+     ],
+     "input_audio": [
+      "escreve:supabase/functions/conversation-intel/index.ts"
+     ],
+     "integer": [
+      "escreve:supabase/functions/public-api/openapi.ts"
+     ],
+     "object": [
+      "escreve:supabase/functions/public-api/openapi.ts"
+     ],
+     "array": [
+      "escreve:supabase/functions/public-api/openapi.ts"
+     ],
+     "apiKey": [
+      "escreve:supabase/functions/public-api/openapi.ts"
+     ],
+     "oauthbearertoken": [
+      "escreve:supabase/functions/scim/index.ts"
+     ],
+     "tech_adoption": [
+      "escreve:supabase/functions/technographics-detect/index.ts",
+      "filtra:supabase/functions/technographics-detect/index.ts"
+     ],
+     "json_object": [
+      "escreve:supabase/functions/web-scrape-extract/index.ts"
+     ],
+     "section": [
+      "escreve:supabase/functions/webhook-dispatcher/payload-do-destino.ts"
+     ],
+     "mrkdwn": [
+      "escreve:supabase/functions/webhook-dispatcher/payload-do-destino.ts"
+     ],
+     "automation": [
+      "escreve:supabase/functions/workflow-engine/execucao.ts",
+      "escreve:supabase/functions/workflow-engine/index.ts"
+     ]
+    },
     "status": {
      "verified": [
       "compara:src/components/auth/MFAVerify.tsx",
@@ -94008,287 +94752,6 @@
       "escreve:supabase/functions/web-scrape-worker/index.ts"
      ]
     },
-    "type": {
-     "scrape": [
-      "compara:src/components/automation/WorkflowEditor.tsx",
-      "compara:supabase/functions/_shared/workflow-steps.ts",
-      "escreve:src/hooks/useRealtimeScrapeJobs.ts",
-      "escreve:src/lib/demoData.ts",
-      "escreve:supabase/functions/gmaps-proxy/index.ts"
-     ],
-     "email": [
-      "compara:src/components/automation/WorkflowEditor.tsx",
-      "compara:src/components/lux/campaigns/CampaignFormFields.tsx",
-      "compara:supabase/functions/_shared/workflow-steps.ts",
-      "escreve:src/components/lux/CampaignsView.tsx",
-      "escreve:src/components/lux/campaigns/CampaignFormFields.tsx",
-      "escreve:src/components/lux/campaigns/EmailTemplatePicker.tsx",
-      "escreve:supabase/functions/campaign-dispatch/index.ts",
-      "escreve:supabase/functions/email-writer-bulk/index.ts",
-      "escreve:supabase/functions/workflow-engine/execucao.ts"
-     ],
-     "wait": [
-      "compara:src/components/automation/WorkflowEditor.tsx",
-      "compara:supabase/functions/_shared/workflow-steps.ts",
-      "escreve:src/components/lux/CampaignsView.tsx",
-      "escreve:src/components/lux/campaigns/CampaignFormFields.tsx"
-     ],
-     "condition": [
-      "compara:src/components/automation/WorkflowEditor.tsx",
-      "compara:supabase/functions/_shared/workflow-steps.ts"
-     ],
-     "filter": [
-      "compara:src/components/automation/WorkflowEditor.tsx",
-      "compara:supabase/functions/_shared/workflow-steps.ts",
-      "escreve:src/components/lux/WorkflowsView.tsx",
-      "escreve:src/components/lux/workflows/WorkflowCard.tsx",
-      "escreve:src/lib/demoData.ts"
-     ],
-     "webhook": [
-      "compara:src/components/automation/WorkflowEditor.tsx",
-      "compara:supabase/functions/_shared/workflow-steps.ts"
-     ],
-     "notify": [
-      "compara:src/components/automation/WorkflowEditor.tsx",
-      "compara:supabase/functions/_shared/workflow-steps.ts"
-     ],
-     "tag": [
-      "compara:src/components/automation/WorkflowEditor.tsx",
-      "compara:supabase/functions/_shared/workflow-steps.ts"
-     ],
-     "spring": [
-      "escreve:src/components/lux/ActivityFeed.tsx",
-      "escreve:src/components/lux/AnalyticsView.tsx",
-      "escreve:src/components/lux/AppBreadcrumbs.tsx",
-      "escreve:src/components/lux/CompanyTable.tsx",
-      "escreve:src/components/lux/ConnectionStatus.tsx",
-      "escreve:src/components/lux/DashboardView.tsx",
-      "escreve:src/components/lux/EnrichmentFunnel.tsx",
-      "escreve:src/components/lux/StatsGrid.tsx",
-      "escreve:src/components/lux/StickySaveBar.tsx",
-      "escreve:src/components/lux/auth/AuthLogo.tsx",
-      "escreve:src/components/lux/layout/Header.tsx",
-      "escreve:src/components/lux/layout/MobileBottomNav.tsx",
-      "escreve:src/components/lux/layout/Sidebar.tsx",
-      "escreve:src/components/lux/onboarding/TourTooltip.tsx",
-      "escreve:src/pages/Index.tsx"
-     ],
-     "deal": [
-      "compara:src/components/lux/ActivityFeed.tsx",
-      "escreve:src/components/lux/deals/DealCard.tsx"
-     ],
-     "enrichment": [
-      "compara:src/components/lux/ActivityFeed.tsx",
-      "escreve:src/lib/companyTimeline.ts",
-      "escreve:src/lib/demoData.ts"
-     ],
-     "tags": [
-      "compara:src/components/lux/ICPConfigView.tsx",
-      "escreve:src/hooks/useICPConfig.ts"
-     ],
-     "range": [
-      "compara:src/components/lux/ICPConfigView.tsx",
-      "escreve:src/hooks/useICPConfig.ts"
-     ],
-     "select": [
-      "compara:src/components/lux/ICPConfigView.tsx",
-      "escreve:src/hooks/useICPConfig.ts"
-     ],
-     "success": [
-      "compara:src/components/lux/StepProgress.tsx",
-      "escreve:src/lib/demoData.ts"
-     ],
-     "source": [
-      "escreve:src/components/lux/WorkflowsView.tsx",
-      "escreve:src/components/lux/workflows/WorkflowCard.tsx",
-      "escreve:src/lib/api/workflows.ts",
-      "escreve:src/lib/demoData.ts"
-     ],
-     "enrich": [
-      "compara:supabase/functions/_shared/workflow-steps.ts",
-      "escreve:src/components/lux/WorkflowsView.tsx",
-      "escreve:src/components/lux/workflows/WorkflowCard.tsx",
-      "escreve:src/lib/demoData.ts"
-     ],
-     "action": [
-      "escreve:src/components/lux/WorkflowsView.tsx",
-      "escreve:src/components/lux/workflows/WorkflowCard.tsx",
-      "escreve:src/lib/demoData.ts"
-     ],
-     "won": [
-      "compara:src/lib/deal-stages.ts",
-      "escreve:src/components/lux/analytics/usePipelineFunnel.ts",
-      "filtra:src/components/lux/analytics/useAtribuicao.ts"
-     ],
-     "column": [
-      "escreve:src/components/lux/deals/DealColumn.tsx"
-     ],
-     "lost": [
-      "compara:src/components/lux/deals/DealDetailDrawer.tsx"
-     ],
-     "conversation_intel": [
-      "compara:src/components/lux/deals/DealDetailDrawer.tsx",
-      "escreve:supabase/functions/conversation-intel/index.ts"
-     ],
-     "certifications": [
-      "escreve:src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
-      "escreve:src/components/lux/lusha/DecisionMakersGrid.tsx"
-     ],
-     "courses": [
-      "escreve:src/components/lux/lusha/DecisionMakersGrid.tsx"
-     ],
-     "awards": [
-      "escreve:src/components/lux/lusha/DecisionMakersGrid.tsx"
-     ],
-     "REMOVE_TOAST": [
-      "compara:src/hooks/use-toast.ts",
-      "escreve:src/hooks/use-toast.ts"
-     ],
-     "UPDATE_TOAST": [
-      "compara:src/hooks/use-toast.ts",
-      "escreve:src/hooks/use-toast.ts"
-     ],
-     "DISMISS_TOAST": [
-      "compara:src/hooks/use-toast.ts",
-      "escreve:src/hooks/use-toast.ts"
-     ],
-     "ADD_TOAST": [
-      "compara:src/hooks/use-toast.ts",
-      "escreve:src/hooks/use-toast.ts"
-     ],
-     "open": [
-      "escreve:src/hooks/useDeals.ts"
-     ],
-     "note": [
-      "escreve:src/hooks/useDeals.ts",
-      "escreve:supabase/functions/_shared/rlsTableRegistry.ts"
-     ],
-     "totp": [
-      "escreve:src/hooks/useMFA.ts"
-     ],
-     "signal": [
-      "escreve:src/lib/companyTimeline.ts",
-      "escreve:src/lib/demoData.ts",
-      "escreve:supabase/functions/lusha-search/index.ts",
-      "escreve:supabase/functions/org-violation-alerts/index.ts"
-     ],
-     "qualification": [
-      "escreve:src/lib/companyTimeline.ts"
-     ],
-     "workflow": [
-      "escreve:src/lib/companyTimeline.ts"
-     ],
-     "engagement": [
-      "escreve:src/lib/companyTimeline.ts"
-     ],
-     "discovery": [
-      "escreve:src/lib/companyTimeline.ts"
-     ],
-     "system": [
-      "escreve:src/lib/demoData.ts",
-      "escreve:supabase/functions/dlq-alerts/index.ts",
-      "escreve:supabase/functions/pg-net-watchdog/index.ts",
-      "escreve:supabase/functions/reaper-alerts/index.ts",
-      "escreve:supabase/functions/sla-alerts/index.ts",
-      "escreve:supabase/functions/sla-auto-tune/index.ts"
-     ],
-     "error": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "website_visit": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "content_download": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "job_posting": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "funding": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "technology_change": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "social_engagement": [
-      "escreve:src/lib/demoData.ts"
-     ],
-     "text": [
-      "escreve:src/lib/mcp/supabase.ts",
-      "escreve:src/lib/mcp/tools/get-company.ts",
-      "escreve:src/lib/mcp/tools/get-dashboard-stats.ts",
-      "escreve:src/lib/mcp/tools/list-companies.ts",
-      "escreve:src/lib/mcp/tools/list-decision-makers.ts",
-      "escreve:src/lib/mcp/tools/list-scrape-jobs.ts",
-      "escreve:supabase/functions/conversation-intel/index.ts",
-      "escreve:supabase/functions/mcp/index.ts"
-     ],
-     "job_completed": [
-      "escreve:src/pages/Monitoring.tsx",
-      "escreve:supabase/functions/workflow-engine/execucao.ts"
-     ],
-     "job_failed": [
-      "escreve:src/pages/Monitoring.tsx",
-      "escreve:supabase/functions/workflow-engine/index.ts"
-     ],
-     "image": [
-      "escreve:supabase/functions/_shared/apify-fixtures.ts"
-     ],
-     "Image": [
-      "escreve:supabase/functions/_shared/apify-fixtures.ts"
-     ],
-     "Video": [
-      "escreve:supabase/functions/_shared/apify-fixtures.ts"
-     ],
-     "Sidecar": [
-      "escreve:supabase/functions/_shared/apify-fixtures.ts"
-     ],
-     "string": [
-      "compara:supabase/functions/_shared/hiker-client.ts",
-      "compara:supabase/functions/_shared/leadcontact-client.ts",
-      "compara:supabase/functions/_shared/workflow-steps.ts",
-      "compara:supabase/functions/email-writer-bulk/index.ts",
-      "escreve:supabase/functions/public-api/openapi.ts"
-     ],
-     "User": [
-      "escreve:supabase/functions/_shared/scim-core.ts"
-     ],
-     "input_audio": [
-      "escreve:supabase/functions/conversation-intel/index.ts"
-     ],
-     "integer": [
-      "escreve:supabase/functions/public-api/openapi.ts"
-     ],
-     "object": [
-      "escreve:supabase/functions/public-api/openapi.ts"
-     ],
-     "array": [
-      "escreve:supabase/functions/public-api/openapi.ts"
-     ],
-     "apiKey": [
-      "escreve:supabase/functions/public-api/openapi.ts"
-     ],
-     "oauthbearertoken": [
-      "escreve:supabase/functions/scim/index.ts"
-     ],
-     "tech_adoption": [
-      "escreve:supabase/functions/technographics-detect/index.ts",
-      "filtra:supabase/functions/technographics-detect/index.ts"
-     ],
-     "json_object": [
-      "escreve:supabase/functions/web-scrape-extract/index.ts"
-     ],
-     "section": [
-      "escreve:supabase/functions/webhook-dispatcher/payload-do-destino.ts"
-     ],
-     "mrkdwn": [
-      "escreve:supabase/functions/webhook-dispatcher/payload-do-destino.ts"
-     ],
-     "automation": [
-      "escreve:supabase/functions/workflow-engine/execucao.ts",
-      "escreve:supabase/functions/workflow-engine/index.ts"
-     ]
-    },
     "role": {
      "user": [
       "compara:src/components/lux/AIAgentView.tsx",
@@ -94463,6 +94926,19 @@
      ],
      "string": [
       "compara:supabase/functions/email-oauth-callback/index.ts"
+     ]
+    },
+    "estado": {
+     "ligado": [
+      "compara:src/components/lux/settings/PushNotificationsPanel.tsx",
+      "compara:src/hooks/usePushSubscription.ts"
+     ],
+     "negado": [
+      "compara:src/components/lux/settings/PushNotificationsPanel.tsx",
+      "compara:src/hooks/usePushSubscription.ts"
+     ],
+     "indisponivel": [
+      "compara:src/hooks/usePushSubscription.ts"
      ]
     },
     "campaign_status": {
@@ -94640,6 +95116,7 @@
   "roles": [
    "admin",
    "agent",
+   "denied",
    "granted",
    "input",
    "manager",
@@ -96157,6 +96634,21 @@
      "authenticated: id = auth.uid()"
     ]
    },
+   "push_subscriptions": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: user_id = auth.uid() AND public.is_org_member(organization_id, auth.uid())"
+    ],
+    "INSERT": [
+     "authenticated: user_id = auth.uid() AND public.is_org_member(organization_id, auth.uid())"
+    ],
+    "UPDATE": [
+     "authenticated: user_id = auth.uid()"
+    ],
+    "DELETE": [
+     "authenticated: user_id = auth.uid()"
+    ]
+   },
    "qa_ingest_tokens": {
     "rls": "enabled",
     "SELECT": [],
@@ -96866,6 +97358,7 @@
    "supabase/functions/prune-job-exports/index.ts",
    "supabase/functions/public-api/index.ts",
    "supabase/functions/purge-soft-deleted/index.ts",
+   "supabase/functions/push-send/index.ts",
    "supabase/functions/qa-ingest-run/index.ts",
    "supabase/functions/reaper-alerts/index.ts",
    "supabase/functions/retry-policy-tuner/index.ts",
@@ -97112,6 +97605,7 @@
    "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
    "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql",
    "supabase/migrations/20261214182000_news_signals_d5.sql",
+   "supabase/migrations/20261214190000_org_push_subscriptions.sql",
    "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
   ],
   "security_definer_fns": [
@@ -97386,6 +97880,7 @@
    "pg-net-watchdog",
    "prune-job-exports",
    "purge-soft-deleted",
+   "push-send",
    "reaper-alerts",
    "retry-policy-tuner",
    "scrape-queue-worker",
@@ -107296,6 +107791,30 @@
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "push_subscriptions",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "push_subscriptions",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "push_subscriptions",
+    "objkind": "table",
+    "roles": "anon, PUBLIC",
+    "src": "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "teams",
@@ -107554,6 +108073,7 @@
    "lead_score_models",
    "enrichment_provider_pricing",
    "enrichment_provider_runs",
+   "push_subscriptions",
    "teams",
    "team_members",
    "deal_lost_reason_stats",
@@ -108179,6 +108699,9 @@
    "enrichment_provider_runs": [
     "created_at"
    ],
+   "push_subscriptions": [
+    "created_at"
+   ],
    "teams": [
     "created_at",
     "created_by"
@@ -108578,6 +109101,29 @@
     "msg": "valor `string` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:supabase/functions/email-oauth-callback/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `ligado` para `estado` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/lux/settings/PushNotificationsPanel.tsx",
+     "compara:src/hooks/usePushSubscription.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `negado` para `estado` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/lux/settings/PushNotificationsPanel.tsx",
+     "compara:src/hooks/usePushSubscription.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `indisponivel` para `estado` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/usePushSubscription.ts"
     ]
    },
    {
@@ -109489,7 +110035,7 @@
    "`mirror_employees.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`enrichment_provider_runs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "119/149 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
+   "119/150 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -110265,7 +110811,7 @@
   },
   "public/sw.js": {
    "path": "public/sw.js",
-   "lines": 87,
+   "lines": 123,
    "params": [
     {
      "name": "STATIC_CACHE",
@@ -110274,6 +110820,13 @@
     {
      "name": "OFFLINE_PAGE",
      "value": "\"/offline.html\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "window",
+     "kind": "escreve"
     }
    ]
   },
@@ -113855,7 +114408,7 @@
   },
   "src/components/lux/SettingsView.tsx": {
    "path": "src/components/lux/SettingsView.tsx",
-   "lines": 469,
+   "lines": 473,
    "exports": [
     "const SettingsView"
    ],
@@ -119662,6 +120215,28 @@
     "function PiiMaskingPanel"
    ]
   },
+  "src/components/lux/settings/PushNotificationsPanel.tsx": {
+   "path": "src/components/lux/settings/PushNotificationsPanel.tsx",
+   "lines": 172,
+   "exports": [
+    "function PushNotificationsPanel"
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "ligado",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "negado",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "controla — permissao, assinatura e remocao."
+   ]
+  },
   "src/components/lux/settings/RLSDiscoveryView.tsx": {
    "path": "src/components/lux/settings/RLSDiscoveryView.tsx",
    "lines": 512,
@@ -123686,6 +124261,78 @@
     "usePlacesApiUsage"
    ]
   },
+  "src/hooks/usePushSubscription.ts": {
+   "path": "src/hooks/usePushSubscription.ts",
+   "lines": 220,
+   "exports": [
+    "interface PushSubscriptionRow",
+    "function usePushSubscription"
+   ],
+   "tables": [
+    {
+     "table": "push_subscriptions",
+     "op": "select"
+    },
+    {
+     "table": "push_subscriptions",
+     "op": "upsert"
+    },
+    {
+     "table": "push_subscriptions",
+     "op": "delete"
+    },
+    {
+     "table": "push_subscriptions",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "push_subscriptions": [
+     "created_at",
+     "endpoint",
+     "id",
+     "last_seen_at",
+     "organization_id",
+     "user_agent"
+    ]
+   },
+   "invokes": [
+    "push-send"
+   ],
+   "errors": [
+    "Falha ao enviar o teste",
+    "Não foi possível ativar as notificações",
+    "Não foi possível desativar",
+    "Não foi possível remover o aparelho",
+    "Permissão negada",
+    "Push indisponível",
+    "Selecione uma organização.",
+    "Sessão expirada: entre novamente para ativar."
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "ligado",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "negado",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "indisponivel",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "usePushSubscription"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/hooks/useRateLimit.ts": {
    "path": "src/hooks/useRateLimit.ts",
    "lines": 277,
@@ -125545,7 +126192,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8980,
+   "lines": 9031,
    "exports": [
     "type Json",
     "type Database",
@@ -125592,7 +126239,7 @@
   },
   "src/integrations/supabase/withOrg.ts": {
    "path": "src/integrations/supabase/withOrg.ts",
-   "lines": 527,
+   "lines": 528,
    "exports": [
     "const ACTIVE_ORG_STORAGE_KEY",
     "function setActiveOrgId",
@@ -127541,6 +128188,51 @@
      "body": ""
     }
    ]
+  },
+  "src/lib/push-notifications.test.ts": {
+   "path": "src/lib/push-notifications.test.ts",
+   "lines": 37,
+   "is_test": true,
+   "tests": [
+    "urlBase64ParaBytes",
+    "converte base64url para os bytes originais",
+    "trata ",
+    "aceita chave VAPID de 65 bytes (formato real do navegador)",
+    "configuracao do push",
+    "sem a chave VAPID no build, o push fica desligado",
+    "fora do navegador o push nao e suportado"
+   ]
+  },
+  "src/lib/push-notifications.ts": {
+   "path": "src/lib/push-notifications.ts",
+   "lines": 103,
+   "exports": [
+    "type EstadoPush",
+    "function chavePublica",
+    "function pushSuportado",
+    "function urlBase64ParaBytes",
+    "function lerEstadoPush",
+    "interface AssinaturaPush",
+    "function assinarPush",
+    "function cancelarPush"
+   ],
+   "env": [
+    "VITE_VAPID_PUBLIC_KEY"
+   ],
+   "errors": [
+    "O navegador devolveu uma assinatura incompleta."
+   ],
+   "role_checks": [
+    "denied",
+    "granted"
+   ],
+   "rule_comments": [
+    "permissao/assinatura. A gravacao em `push_subscriptions` e feita pelo hook",
+    "usuario recusou a permissao",
+    "* Estado atual do push neste aparelho (sem pedir permissao). */",
+    "* Pede permissao, assina e devolve o que precisa ser gravado. Precisa ser"
+   ],
+   "doc": "Web Push do PWA — lado do navegador. `public/sw.js` ja trata `push`/`notificationclick`; aqui ficam os helpers de permissao/assinatura. A gravacao em `push_subscriptions` e feita pelo hook `usePushSubscription` (RLS: cada usuario so ve/grava as proprias linhas). A chave VAPID publica vem do build (` …"
   },
   "src/lib/redirectUriChecklist.ts": {
    "path": "src/lib/redirectUriChecklist.ts",
@@ -139434,6 +140126,56 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/push-send/index.ts": {
+   "path": "supabase/functions/push-send/index.ts",
+   "lines": 180,
+   "tables": [
+    {
+     "table": "organization_members",
+     "op": "select"
+    },
+    {
+     "table": "push_subscriptions",
+     "op": "select"
+    },
+    {
+     "table": "push_subscriptions",
+     "op": "update"
+    },
+    {
+     "table": "push_subscriptions",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "organization_members": [
+     "organization_id",
+     "user_id"
+    ],
+    "push_subscriptions": [
+     "auth",
+     "endpoint",
+     "id",
+     "organization_id",
+     "p256dh"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "VAPID_PRIVATE_KEY",
+    "VAPID_PUBLIC_KEY",
+    "VAPID_SUBJECT"
+   ],
+   "doc": "Envio de Web Push (G11). Duas portas de entrada: 1. Interna (cron/worker): auth por `isCronAuthorized`; aceita { organization_id, user_ids?, title, body, url, tag } e entrega para as assinaturas daquela organização (ou só dos usuarios citados). 2. Usuario autenticado: so consegue enviar para SI MESM …",
+   "side_effects": [
+    "sendNotification"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/qa-ingest-run/index.ts": {
    "path": "supabase/functions/qa-ingest-run/index.ts",
    "lines": 248,
@@ -144862,6 +145604,14 @@
    "lines": 71,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214190000_org_push_subscriptions.sql": {
+   "path": "supabase/migrations/20261214190000_org_push_subscriptions.sql",
+   "lines": 63,
+   "rule_comments": [
+    "cada usuario le, cria e apaga apenas as proprias assinaturas — endpoint"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql": {
    "path": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
    "lines": 192,
@@ -144877,10 +145627,31 @@
   }
  },
  "git": {
-  "sha": "619c08540c11fae7b1dfdead463a7d4a129f0783",
+  "sha": "330140438ae9c6a0626e0afe7d59c3b3f00e9924",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "3301404",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(push): notificacoes Web Push no PWA (G11) (#651)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "public/sw.js",
+     "src/components/lux/SettingsView.tsx",
+     "src/components/lux/settings/PushNotificationsPanel.tsx",
+     "src/hooks/usePushSubscription.ts",
+     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+     "src/integrations/supabase/types.ts",
+     "src/integrations/supabase/withOrg.ts",
+     "src/lib/push-notifications.test.ts",
+     "src/lib/push-notifications.ts",
+     "supabase/config.toml",
+     "supabase/functions/push-send/index.ts",
+     "supabase/migrations/20261214190000_org_push_subscriptions.sql"
+    ]
+   },
    {
     "sha": "619c085",
     "date": "2026-12-14",
@@ -145311,30 +146082,28 @@
     "files": [
      "docs/auditoria-planejado/02-gaps-enterprise.md"
     ]
-   },
-   {
-    "sha": "88c0876",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): doc 09 reconferido contra produção — 5 pendências fechadas (#605)",
-    "files": [
-     "docs/LGPD-ROPA.md",
-     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-     "docs/auditoria-planejado/09-verificacao-banco-front-2026-12-12.md",
-     "docs/estado/06-fontes-de-entidades.md",
-     "docs/pendencias/_backlog-verificado.md",
-     "docs/qa/04-PLANO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    12
+    13
    ],
    [
     "src/integrations/supabase/types.ts",
-    4
+    5
+   ],
+   [
+    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    3
+   ],
+   [
+    "src/integrations/supabase/withOrg.ts",
+    3
+   ],
+   [
+    "supabase/config.toml",
+    3
    ],
    [
     "src/components/lux/OrganizationsView.tsx",
@@ -145353,23 +146122,15 @@
     3
    ],
    [
+    "src/components/lux/SettingsView.tsx",
+    2
+   ],
+   [
     "src/components/lux/EditCompanyDialog.tsx",
     2
    ],
    [
     "src/components/lux/IntentSignalsView.tsx",
-    2
-   ],
-   [
-    "supabase/config.toml",
-    2
-   ],
-   [
-    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    2
-   ],
-   [
-    "src/integrations/supabase/withOrg.ts",
     2
    ],
    [
@@ -145403,10 +146164,6 @@
    [
     "src/pages/Monitoring.tsx",
     2
-   ],
-   [
-    "vercel.json",
-    1
    ]
   ]
  }

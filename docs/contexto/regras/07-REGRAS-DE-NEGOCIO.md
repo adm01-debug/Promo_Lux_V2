@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `619c08540c` · branch `main` · 2026-12-14 11:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `330140438a` · branch `main` · 2026-12-14 11:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pii_redaction_rules` | pii_rules_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
 | `pii_redaction_rules` | pii_rules_write_admin | ALL | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `next_best_actions` | Members view next_best_actions | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| … +86 linhas — lista completa em `context.json` | | | | | | |
+| … +90 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `api_request_logs` | `status_code` | obrigatório |
 | `api_request_logs` | `duration_ms` | obrigatório |
 | `api_request_logs` | `created_at` | default now() |
-| … +1029 linhas — lista completa em `context.json` | | |
+| … +1037 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1123,6 +1123,72 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `tag` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
 | `tipo` | `wait` | compara | `src/lib/campaigns.ts` |
 | `tipo` | `webhook` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
+| `type` | `ADD_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
+| `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
+| `type` | `Image` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
+| `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
+| `type` | `Sidecar` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
+| `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
+| `type` | `User` | escreve | `supabase/functions/_shared/scim-core.ts` |
+| `type` | `Video` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
+| `type` | `action` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts` |
+| `type` | `apiKey` | escreve | `supabase/functions/public-api/openapi.ts` |
+| `type` | `array` | escreve | `supabase/functions/public-api/openapi.ts` |
+| `type` | `automation` | escreve | `supabase/functions/workflow-engine/execucao.ts`<br>`supabase/functions/workflow-engine/index.ts` |
+| `type` | `awards` | escreve | `src/components/lux/lusha/DecisionMakersGrid.tsx` |
+| `type` | `certifications` | escreve | `src/components/lux/lusha/DecisionMakersGrid.test-d.ts`<br>`src/components/lux/lusha/DecisionMakersGrid.tsx` |
+| `type` | `column` | escreve | `src/components/lux/deals/DealColumn.tsx` |
+| `type` | `condition` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
+| `type` | `content_download` | escreve | `src/lib/demoData.ts` |
+| `type` | `conversation_intel` | compara, escreve | `src/components/lux/deals/DealDetailDrawer.tsx`<br>`supabase/functions/conversation-intel/index.ts` |
+| `type` | `courses` | escreve | `src/components/lux/lusha/DecisionMakersGrid.tsx` |
+| `type` | `deal` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/deals/DealCard.tsx` |
+| `type` | `discovery` | escreve | `src/lib/companyTimeline.ts` |
+| `type` | `email` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`src/components/lux/campaigns/EmailTemplatePicker.tsx`<br>`supabase/functions/_shared/workflow-steps.ts`<br>… +3 |
+| `type` | `engagement` | escreve | `src/lib/companyTimeline.ts` |
+| `type` | `enrich` | compara, escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
+| `type` | `enrichment` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/lib/companyTimeline.ts`<br>`src/lib/demoData.ts` |
+| `type` | `error` | escreve | `src/lib/demoData.ts` |
+| `type` | `filter` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
+| `type` | `funding` | escreve | `src/lib/demoData.ts` |
+| `type` | `image` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
+| `type` | `input_audio` | escreve | `supabase/functions/conversation-intel/index.ts` |
+| `type` | `integer` | escreve | `supabase/functions/public-api/openapi.ts` |
+| `type` | `job_completed` | escreve | `src/pages/Monitoring.tsx`<br>`supabase/functions/workflow-engine/execucao.ts` |
+| `type` | `job_failed` | escreve | `src/pages/Monitoring.tsx`<br>`supabase/functions/workflow-engine/index.ts` |
+| `type` | `job_posting` | escreve | `src/lib/demoData.ts` |
+| `type` | `json_object` | escreve | `supabase/functions/web-scrape-extract/index.ts` |
+| `type` | `lost` | compara | `src/components/lux/deals/DealDetailDrawer.tsx` |
+| `type` | `mrkdwn` | escreve | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
+| `type` | `note` | escreve | `src/hooks/useDeals.ts`<br>`supabase/functions/_shared/rlsTableRegistry.ts` |
+| `type` | `notify` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
+| `type` | `oauthbearertoken` | escreve | `supabase/functions/scim/index.ts` |
+| `type` | `object` | escreve | `supabase/functions/public-api/openapi.ts` |
+| `type` | `open` | escreve | `src/hooks/useDeals.ts` |
+| `type` | `qualification` | escreve | `src/lib/companyTimeline.ts` |
+| `type` | `range` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
+| `type` | `scrape` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/hooks/useRealtimeScrapeJobs.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/gmaps-proxy/index.ts` |
+| `type` | `section` | escreve | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
+| `type` | `select` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
+| `type` | `signal` | escreve | `src/lib/companyTimeline.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/lusha-search/index.ts`<br>`supabase/functions/org-violation-alerts/index.ts` |
+| `type` | `social_engagement` | escreve | `src/lib/demoData.ts` |
+| `type` | `source` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/api/workflows.ts`<br>`src/lib/demoData.ts` |
+| `type` | `spring` | escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/AnalyticsView.tsx`<br>`src/components/lux/AppBreadcrumbs.tsx`<br>`src/components/lux/CompanyTable.tsx`<br>`src/components/lux/ConnectionStatus.tsx`<br>… +10 |
+| `type` | `string` | compara, escreve | `supabase/functions/_shared/hiker-client.ts`<br>`supabase/functions/_shared/leadcontact-client.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/public-api/openapi.ts` |
+| `type` | `success` | compara, escreve | `src/components/lux/StepProgress.tsx`<br>`src/lib/demoData.ts` |
+| `type` | `system` | escreve | `src/lib/demoData.ts`<br>`supabase/functions/dlq-alerts/index.ts`<br>`supabase/functions/pg-net-watchdog/index.ts`<br>`supabase/functions/reaper-alerts/index.ts`<br>`supabase/functions/sla-alerts/index.ts`<br>… +1 |
+| `type` | `tag` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
+| `type` | `tags` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
+| `type` | `tech_adoption` | escreve, filtra | `supabase/functions/technographics-detect/index.ts` |
+| `type` | `technology_change` | escreve | `src/lib/demoData.ts` |
+| `type` | `text` | escreve | `src/lib/mcp/supabase.ts`<br>`src/lib/mcp/tools/get-company.ts`<br>`src/lib/mcp/tools/get-dashboard-stats.ts`<br>`src/lib/mcp/tools/list-companies.ts`<br>`src/lib/mcp/tools/list-decision-makers.ts`<br>… +3 |
+| `type` | `totp` | escreve | `src/hooks/useMFA.ts` |
+| `type` | `wait` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
+| `type` | `webhook` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
+| `type` | `website_visit` | escreve | `src/lib/demoData.ts` |
+| `type` | `window` | escreve | `public/sw.js` |
+| `type` | `won` | compara, escreve, filtra | `src/components/lux/analytics/useAtribuicao.ts`<br>`src/components/lux/analytics/usePipelineFunnel.ts`<br>`src/lib/deal-stages.ts` |
+| `type` | `workflow` | escreve | `src/lib/companyTimeline.ts` |
 | `status` | `CHANNEL_ERROR` | compara | `src/contexts/ActiveOrgContext.tsx` |
 | `status` | `CLOSED` | compara | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/contexts/ActiveOrgContext.tsx` |
 | `status` | `FAILED` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
@@ -1200,71 +1266,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `phase` | `ipc_score` | escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/WorkflowsView.tsx` |
 | `phase` | `preflight` | escreve | `supabase/functions/oracle-cookies-preflight/index.ts` |
 | `phase` | `scrape` | escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`supabase/functions/_shared/workflow-phases.ts` |
-| `type` | `ADD_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
-| `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
-| `type` | `Image` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
-| `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
-| `type` | `Sidecar` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
-| `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
-| `type` | `User` | escreve | `supabase/functions/_shared/scim-core.ts` |
-| `type` | `Video` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
-| `type` | `action` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts` |
-| `type` | `apiKey` | escreve | `supabase/functions/public-api/openapi.ts` |
-| `type` | `array` | escreve | `supabase/functions/public-api/openapi.ts` |
-| `type` | `automation` | escreve | `supabase/functions/workflow-engine/execucao.ts`<br>`supabase/functions/workflow-engine/index.ts` |
-| `type` | `awards` | escreve | `src/components/lux/lusha/DecisionMakersGrid.tsx` |
-| `type` | `certifications` | escreve | `src/components/lux/lusha/DecisionMakersGrid.test-d.ts`<br>`src/components/lux/lusha/DecisionMakersGrid.tsx` |
-| `type` | `column` | escreve | `src/components/lux/deals/DealColumn.tsx` |
-| `type` | `condition` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
-| `type` | `content_download` | escreve | `src/lib/demoData.ts` |
-| `type` | `conversation_intel` | compara, escreve | `src/components/lux/deals/DealDetailDrawer.tsx`<br>`supabase/functions/conversation-intel/index.ts` |
-| `type` | `courses` | escreve | `src/components/lux/lusha/DecisionMakersGrid.tsx` |
-| `type` | `deal` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/deals/DealCard.tsx` |
-| `type` | `discovery` | escreve | `src/lib/companyTimeline.ts` |
-| `type` | `email` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`src/components/lux/campaigns/EmailTemplatePicker.tsx`<br>`supabase/functions/_shared/workflow-steps.ts`<br>… +3 |
-| `type` | `engagement` | escreve | `src/lib/companyTimeline.ts` |
-| `type` | `enrich` | compara, escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
-| `type` | `enrichment` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/lib/companyTimeline.ts`<br>`src/lib/demoData.ts` |
-| `type` | `error` | escreve | `src/lib/demoData.ts` |
-| `type` | `filter` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
-| `type` | `funding` | escreve | `src/lib/demoData.ts` |
-| `type` | `image` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
-| `type` | `input_audio` | escreve | `supabase/functions/conversation-intel/index.ts` |
-| `type` | `integer` | escreve | `supabase/functions/public-api/openapi.ts` |
-| `type` | `job_completed` | escreve | `src/pages/Monitoring.tsx`<br>`supabase/functions/workflow-engine/execucao.ts` |
-| `type` | `job_failed` | escreve | `src/pages/Monitoring.tsx`<br>`supabase/functions/workflow-engine/index.ts` |
-| `type` | `job_posting` | escreve | `src/lib/demoData.ts` |
-| `type` | `json_object` | escreve | `supabase/functions/web-scrape-extract/index.ts` |
-| `type` | `lost` | compara | `src/components/lux/deals/DealDetailDrawer.tsx` |
-| `type` | `mrkdwn` | escreve | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
-| `type` | `note` | escreve | `src/hooks/useDeals.ts`<br>`supabase/functions/_shared/rlsTableRegistry.ts` |
-| `type` | `notify` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
-| `type` | `oauthbearertoken` | escreve | `supabase/functions/scim/index.ts` |
-| `type` | `object` | escreve | `supabase/functions/public-api/openapi.ts` |
-| `type` | `open` | escreve | `src/hooks/useDeals.ts` |
-| `type` | `qualification` | escreve | `src/lib/companyTimeline.ts` |
-| `type` | `range` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
-| `type` | `scrape` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/hooks/useRealtimeScrapeJobs.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/gmaps-proxy/index.ts` |
-| `type` | `section` | escreve | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
-| `type` | `select` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
-| `type` | `signal` | escreve | `src/lib/companyTimeline.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/lusha-search/index.ts`<br>`supabase/functions/org-violation-alerts/index.ts` |
-| `type` | `social_engagement` | escreve | `src/lib/demoData.ts` |
-| `type` | `source` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/api/workflows.ts`<br>`src/lib/demoData.ts` |
-| `type` | `spring` | escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/AnalyticsView.tsx`<br>`src/components/lux/AppBreadcrumbs.tsx`<br>`src/components/lux/CompanyTable.tsx`<br>`src/components/lux/ConnectionStatus.tsx`<br>… +10 |
-| `type` | `string` | compara, escreve | `supabase/functions/_shared/hiker-client.ts`<br>`supabase/functions/_shared/leadcontact-client.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/public-api/openapi.ts` |
-| `type` | `success` | compara, escreve | `src/components/lux/StepProgress.tsx`<br>`src/lib/demoData.ts` |
-| `type` | `system` | escreve | `src/lib/demoData.ts`<br>`supabase/functions/dlq-alerts/index.ts`<br>`supabase/functions/pg-net-watchdog/index.ts`<br>`supabase/functions/reaper-alerts/index.ts`<br>`supabase/functions/sla-alerts/index.ts`<br>… +1 |
-| `type` | `tag` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
-| `type` | `tags` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
-| `type` | `tech_adoption` | escreve, filtra | `supabase/functions/technographics-detect/index.ts` |
-| `type` | `technology_change` | escreve | `src/lib/demoData.ts` |
-| `type` | `text` | escreve | `src/lib/mcp/supabase.ts`<br>`src/lib/mcp/tools/get-company.ts`<br>`src/lib/mcp/tools/get-dashboard-stats.ts`<br>`src/lib/mcp/tools/list-companies.ts`<br>`src/lib/mcp/tools/list-decision-makers.ts`<br>… +3 |
-| `type` | `totp` | escreve | `src/hooks/useMFA.ts` |
-| `type` | `wait` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
-| `type` | `webhook` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
-| `type` | `website_visit` | escreve | `src/lib/demoData.ts` |
-| `type` | `won` | compara, escreve, filtra | `src/components/lux/analytics/useAtribuicao.ts`<br>`src/components/lux/analytics/usePipelineFunnel.ts`<br>`src/lib/deal-stages.ts` |
-| `type` | `workflow` | escreve | `src/lib/companyTimeline.ts` |
 | `role` | `CEO` | escreve | `src/lib/demoData.ts` |
 | `role` | `CFO` | escreve | `src/lib/demoData.ts` |
 | `role` | `CTO` | escreve | `src/lib/demoData.ts` |
@@ -1301,6 +1302,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `operational` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
 | `state` | `outage` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
 | `state` | `string` | compara | `supabase/functions/email-oauth-callback/index.ts` |
+| `estado` | `indisponivel` | compara | `src/hooks/usePushSubscription.ts` |
+| `estado` | `ligado` | compara | `src/components/lux/settings/PushNotificationsPanel.tsx`<br>`src/hooks/usePushSubscription.ts` |
+| `estado` | `negado` | compara | `src/components/lux/settings/PushNotificationsPanel.tsx`<br>`src/hooks/usePushSubscription.ts` |
 | `campaign_status` | `draft` | escreve | `src/integrations/supabase/types.ts` |
 | `scrape_queue_status` | `queued` | escreve | `src/integrations/supabase/types.ts` |
 | `step` | `batch_done` | escreve | `supabase/functions/oracle-enrich-contact/index.ts`<br>`supabase/functions/oracle-push-bitrix/index.ts` |
@@ -2683,6 +2687,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/mcp-query/index.ts` |
 | 2000 | `supabase/functions/oracle-search-decisors/index.ts` |
 | 100 | `supabase/functions/pipedrive-sync/index.ts` |
+| 1 | `supabase/functions/push-send/index.ts` |
 | 50 | `supabase/functions/qa-ingest-run/index.ts` |
 | 1 | `supabase/functions/reaper-alerts/index.ts` |
 | 5000 | `supabase/functions/retry-policy-tuner/index.ts` |
@@ -3007,7 +3012,7 @@ _nenhum item encontrado_
 | Cookie LeadContact expirou. Renove no vault. | `src/hooks/useOracleV2.ts` |
 | Empresa não encontrada na Lusha. | `src/hooks/useOracleV2.ts` |
 | Enriquecimento falhou: ${err.message} | `src/hooks/useOracleV2.ts` |
-| … +161 linhas — lista completa em `context.json` | |
+| … +170 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3028,6 +3033,8 @@ _nenhum item encontrado_
 | `viewer` | `src/hooks/usePermissions.ts` |
 | `input` | `src/hooks/useRolePermissions.ts` |
 | `true` | `src/lib/mfa-policy.ts` |
+| `denied` | `src/lib/push-notifications.ts` |
+| `granted` | `src/lib/push-notifications.ts` |
 | `admin` | `supabase/functions/hubspot-sync/index.ts` |
 | `admin` | `supabase/functions/pipedrive-sync/index.ts` |
 | `admin` | `supabase/functions/qa-ingest-run/index.ts` |
@@ -3042,7 +3049,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2821 testes em 312 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2828 testes em 313 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3202,6 +3209,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useStatusPage.test.ts` | 7 | useSaveIncident / divulgacao na pagina publica · nao manda is_public quando o chamador nao decidiu (incidente nasce interno) · manda is_public = true quando o admin decide divulgar · permite tirar da pagina publica (is_public = false) num incidente existente … |
 | `src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts` | 7 | get_public_status() nao devolve incidente de outra organizacao · filtra por is_public no bloco de incidentes · continua escondendo incidente na lixeira · nao expoe a organizacao do incidente no payload publico … |
 | `src/integrations/supabase/__tests__/withOrg.readGuard.test.ts` | 7 | withOrg - leitura sem organizacao ativa · lanca MissingOrgContextError no select em tabela org-escopada · nao chega a montar a consulta no cliente · avisa o handler global antes de lancar … |
+| `src/lib/push-notifications.test.ts` | 7 | urlBase64ParaBytes · converte base64url para os bytes originais · trata  · aceita chave VAPID de 65 bytes (formato real do navegador) … |
 | `src/lib/__tests__/enrichmentCost.test.ts` | 7 | enrichmentCost · usa o nome comercial do provider e devolve o slug desconhecido · mostra 4 casas abaixo de um centavo para nao exibir custo zero · substitui valor invalido por zero em vez de quebrar a tela … |
 | `src/lib/__tests__/orgErrorHandler.audit.test.ts` | 7 | recordOrgViolation — resiliência fire-and-forget · não quebra quando RLS rejeita o insert (retorno {error}) · não quebra quando o insert rejeita (rede/offline) · não quebra quando supabase.from(...).insert lança síncrono … |
 | `src/lib/__tests__/permissions.test.ts` | 7 | matriz de permissoes · cobre todos os papeis e recursos sem buraco · gerente opera os dados de negocio, inclusive excluir · gerente nao administra o workspace … |
@@ -3345,8 +3353,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts` | 3 | CORS: origem restrita nas edge functions · encontra as edge functions · nenhuma devolve Access-Control-Allow-Origin com curinga |
 | `supabase/functions/_shared/__tests__/gmaps-mapper.test.ts` | 3 | parseCsv respects quoted commas and escapes · mapGmapsRow extracts full 36-field set from gosom CSV row · mapGmapsRow uses safe fallbacks for missing fields |
 | `supabase/functions/_shared/__tests__/linkedin-url.test.ts` | 3 | publicIdFromLinkedInUrl · extrai de ${nome} · retorna vazio para ${nome} |
-| `e2e/dlq-web-smoke.spec.ts` | 2 | DLQ web — smoke · ciclo enqueue → DLQ → snapshot → replay |
-| … +12 linhas — lista completa em `context.json` | | |
+| … +13 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3383,6 +3390,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/components/lux/settings/CrmPanel.tsx` |
 | `notify` | `src/components/lux/workflows/WorkflowCard.tsx` |
 | `invoke(` | `src/hooks/useDlqReplay.ts` |
+| `invoke(` | `src/hooks/usePushSubscription.ts` |
 | `invoke(` | `src/hooks/useRateLimit.ts` |
 | `notify` | `src/hooks/useRealtimeScrapeJobs.ts` |
 | `invoke(` | `src/hooks/useScheduledReports.ts` |
@@ -3392,6 +3400,7 @@ _nenhum item encontrado_
 | `enqueue(` | `supabase/functions/ai-agent/index.ts` |
 | `sendMail` | `supabase/functions/campaign-dispatch/index.ts` |
 | `notifyRows` | `supabase/functions/org-violation-alerts/index.ts` |
+| `sendNotification` | `supabase/functions/push-send/index.ts` |
 | `sendMail` | `supabase/functions/send-scheduled-reports/index.ts` |
 | `mercadopago` | `supabase/functions/technographics-detect/index.ts` |
 | `slack.com` | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
@@ -3502,6 +3511,7 @@ _nenhum item encontrado_
 | * Acesso: apenas admins (gate feito por `usePermissions` no caller). | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | * Abrir o pedido não apaga nada: inicia o prazo legal de 30 dias e registra um | `src/components/lux/settings/AccountDeletionPanel.tsx` |
 | Merge: rotacionar só o token não pode apagar o client_id já gravado. | `src/components/lux/settings/CrmPanel.tsx` |
+| controla — permissao, assinatura e remocao. | `src/components/lux/settings/PushNotificationsPanel.tsx` |
 | (comparação sem diferenciar maiúsculas) e no máximo 20. | `src/components/lux/stakeholders/stakeholder-form-utils.ts` |
 | Regras: company_id não vazio; user_id somente dígitos. | `src/hooks/oracleV2Helpers.ts` |
 | apaga nada — inicia o prazo legal de 30 dias e espelha um pedido DSAR de | `src/hooks/useAccountDeletion.ts` |
@@ -3581,6 +3591,10 @@ _nenhum item encontrado_
 | - manager : runs the operation — full business data (incl. delete), no workspace administration | `src/lib/permissions.ts` |
 | - sdr     : day-to-day operator — can create/edit business data, cannot delete or manage workspace | `src/lib/permissions.ts` |
 | Manager opera os dados de negocio por completo (inclusive excluir), mas nao | `src/lib/permissions.ts` |
+| permissao/assinatura. A gravacao em `push_subscriptions` e feita pelo hook | `src/lib/push-notifications.ts` |
+| usuario recusou a permissao | `src/lib/push-notifications.ts` |
+| * Estado atual do push neste aparelho (sem pedir permissao). */ | `src/lib/push-notifications.ts` |
+| * Pede permissao, assina e devolve o que precisa ser gravado. Precisa ser | `src/lib/push-notifications.ts` |
 | - no maximo 5 envios por carregamento e 1 por segundo, para erro em laco; | `src/lib/reportarErro.ts` |
 | * Sanitize user input: trim, strip tags, limit length */ | `src/lib/sanitize.ts` |
 | Aqui ficam apenas transformações determinísticas — nada de I/O — para que | `src/lib/sourceQualityReport.ts` |
@@ -3722,9 +3736,4 @@ _nenhum item encontrado_
 | * Links cortados pelo limite. */ | `supabase/functions/_shared/web-scrape/discover.ts` |
 | o limite de paginas ja contem o risco. | `supabase/functions/_shared/web-scrape/discover.ts` |
 | * SPA sem SSR: shell HTML mínimo, texto visível curto e scripts pesados. | `supabase/functions/_shared/web-scrape/heuristics.ts` |
-| Conversor mínimo HTML → Markdown sem dependências (para não depender de | `supabase/functions/_shared/web-scrape/html-to-markdown.ts` |
-| Parser mínimo de robots.txt (User-agent + Disallow/Allow) com cache em banco. | `supabase/functions/_shared/web-scrape/robots.ts` |
-| * Segundos entre requests (Crawl-delay). Não aplicado aqui — apenas exposto. */ | `supabase/functions/_shared/web-scrape/robots.ts` |
-| * Parse muito enxuto: usa apenas grupos User-agent: * e User-agent: lux-web-scraper. */ | `supabase/functions/_shared/web-scrape/robots.ts` |
-| Precedência: o rule com prefixo mais específico vence (comprimento). | `supabase/functions/_shared/web-scrape/robots.ts` |
-| … +160 linhas — lista completa em `context.json` | |
+| … +166 linhas — lista completa em `context.json` | |

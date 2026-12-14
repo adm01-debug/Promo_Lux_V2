@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 11:41 UTC
+
+- **functions** alterado (1): `public.is_org_member(_org_id uuid, _user_id uuid)`
+
 ## 2026-12-14 11:26 UTC
 
 - **colunas** adicionado (9): `public.push_subscriptions.auth`, `public.push_subscriptions.created_at`, `public.push_subscriptions.endpoint`, `public.push_subscriptions.id`, `public.push_subscriptions.last_seen_at`, `public.push_subscriptions.organization_id`, `public.push_subscriptions.p256dh`, `public.push_subscriptions.user_agent`, `public.push_subscriptions.user_id`
