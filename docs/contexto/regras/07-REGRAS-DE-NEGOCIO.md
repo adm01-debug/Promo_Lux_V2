@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1292d431fe` · branch `main` · 2026-12-13 23:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b65e5ad90a` · branch `main` · 2026-12-14 00:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1101,7 +1101,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `bounced` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | `status` | `cancelled` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/settings/AccountDeletionPanel.tsx` |
 | `status` | `circuit_open` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
-| `status` | `completed` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>… +19 |
+| `status` | `completed` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>… +20 |
 | `status` | `connected` | escreve | `src/components/lux/SettingsView.tsx` |
 | `status` | `crit` | compara | `src/components/lux/monitoring/SlaCompliancePanel.tsx` |
 | `status` | `dead` | compara, escreve | `src/components/lux/monitoring/InstagramEnqueuePanel.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>`supabase/functions/instagram-worker/index.ts`<br>`supabase/functions/retry-policy-tuner/index.ts` |
@@ -1816,6 +1816,10 @@ _nenhum item encontrado_
   ```
   
   ```
+- **taxa(valor: number, base: number)** — `src/lib/exportAnalyticsXLSX.ts`
+  ```
+  (base > 0 ? `${Math.round((valor / base) * 100)}%` : "0%");
+  ```
 - **formatMoney(value: number, currency: string | null | undefined)** — `src/lib/money.ts`
   ```
   const code = normalizeCurrency(currency); const amount = Number.isFinite(value) ? value : 0; try { return amount.toLocaleString("pt-BR", { style: "currency", currency: code, maximumFractionDigits: 0, }); } catch { return `${code} ${amount.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}`; }
@@ -1847,6 +1851,14 @@ _nenhum item encontrado_
 - **validarEnvNaInicializacao(env: EnvLike)** — `src/lib/validarEnv.ts`
   ```
   const ausentes = variaveisAusentes(env); if (ausentes.length === 0) return ausentes; const mensagem = mensagemConfiguracaoAusente(ausentes); console.error("[Configuracao] " + mensagem); const raiz = typeof document !== "undefined" ? document.getElementById("root") : null; if (raiz) { raiz.innerHTML = ""; const caixa = document.createElement("div"); caixa.setAttribute("role", "alert"); caixa.style.cssText = "max-width:44rem;margin:4rem auto;padding:1.5rem;border:1px solid #f0a;" + "border-radius: …
+  ```
+- **gerarXlsxBytes(abas: XlsxSheet[])** — `src/lib/xlsx.ts`
+  ```
+  const nomes: string[] = []; const usados = new Set<string>(); for (const [indice, aba] of abas.entries()) { let nome = nomeAbaValido(aba.nome, indice); let sufixo = 2; while (usados.has(nome.toLowerCase())) { const marca = ` (${sufixo++})`; nome = `${nome.slice(0, 31 - marca.length)}${marca}`; } usados.add(nome.toLowerCase()); nomes.push(nome); } const entradas: Entrada[] = []; const total = abas.length; const overrides = abas .map( (_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml …
+  ```
+- **gerarXlsx(abas: XlsxSheet[])** — `src/lib/xlsx.ts`
+  ```
+  const bytes = gerarXlsxBytes(abas); const buffer = new ArrayBuffer(bytes.length); new Uint8Array(buffer).set(bytes); return new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", });
   ```
 - **computePeriodStats(rows: AlertHistoryPoint[])** — `src/lib/dlq/aggregations.ts`
   ```
@@ -2586,6 +2598,7 @@ _nenhum item encontrado_
 | Corrija os campos inválidos | `src/components/lux/AddCompanyDialog.tsx` |
 | Erro ao criar empresa | `src/components/lux/AddCompanyDialog.tsx` |
 | Erro ao exportar | `src/components/lux/AnalyticsView.tsx` |
+| Erro ao exportar planilha | `src/components/lux/AnalyticsView.tsx` |
 | Campanha concluida nao volta a ativa. Para disparar de novo, duplique a campanha. | `src/components/lux/CampaignsView.tsx` |
 | Erro ao alternar status | `src/components/lux/CampaignsView.tsx` |
 | Erro ao atualizar | `src/components/lux/CampaignsView.tsx` |
@@ -2839,8 +2852,7 @@ _nenhum item encontrado_
 | Erro ao gerar link | `src/hooks/useSatisfaction.ts` |
 | Erro ao remover | `src/hooks/useSatisfaction.ts` |
 | Erro ao alterar status | `src/hooks/useScheduledReports.ts` |
-| Erro ao atualizar | `src/hooks/useScheduledReports.ts` |
-| … +133 linhas — lista completa em `context.json` | |
+| … +134 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2873,7 +2885,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2564 testes em 290 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2579 testes em 291 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2911,6 +2923,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts` | 16 | calculateIPCScore · returns baseline 50 with no criteria and no enrichment signals · matches sector case-insensitively (substring) · matches sector as a substring, not just exact … |
 | `e2e/lusha-flows.spec.ts` | 15 | Lusha Intelligence — fluxos ampliados (R33) · A · Busca · 1) sucesso rápido devolve SearchResponse mínimo · 2) resposta lenta (2s) resolve sem erro … |
 | `src/hooks/__tests__/useReaperAlertSettings.test.ts` | 15 | validarAjustesReaper · aceita os valores padrão e valores no limite das faixas · recusa execuções consecutivas fora de 1–20 · recusa tarefas mortas negativas e aceita zero … |
+| `src/lib/xlsx.test.ts` | 15 | gerador de xlsx · calcula CRC-32 do vetor de teste conhecido · produz um ZIP valido com assinaturas de inicio e fim · registra todas as abas no workbook … |
 | `src/lib/lusha/__tests__/departmentMap.test.ts` | 15 | departmentMap — fonte de verdade compartilhada · congela DEPT_MAP e sugestões (imutabilidade) · mantém pelo menos 12 sugestões PT sem duplicatas · mapeia todas as sugestões PT canônicas para um enum EN válido … |
 | `supabase/functions/_shared/__tests__/bitrix-client.test.ts` | 15 | resolveDeptEnum · resolve Compras · resolve Marketing · resolve Recursos Humanos … |
 | `supabase/functions/_shared/__tests__/bitrix-pull.test.ts` | 15 | nomeCompleto · junta nome e sobrenome sem espaco duplo · usa o que existe quando falta um dos lados · devolve null quando nao ha nome utilizavel … |
@@ -3401,6 +3414,7 @@ _nenhum item encontrado_
 | * Compara apenas origem, ignorando caixa e barra final. */ | `src/lib/tracingBrowser.ts` |
 | * Validacao das variaveis de ambiente exigidas na inicializacao do site. | `src/lib/validarEnv.ts` |
 | * Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores | `src/lib/validarEnv.ts` |
+| * Gerador mínimo de XLSX (Office Open XML) sem dependência externa. | `src/lib/xlsx.ts` |
 | A regra mora em `@/lib/workflows/agenda`. | `src/lib/api/workflows.ts` |
 | gatilho correspondente passam a rodar. Deve ser "fire and forget": a ação | `src/lib/api/workflows.ts` |
 | que gerou o evento não pode falhar porque o disparo falhou. | `src/lib/api/workflows.ts` |
@@ -3545,5 +3559,4 @@ _nenhum item encontrado_
 | Etapa de e-mail: validação defensiva do endereço. | `supabase/functions/campaign-dispatch/index.ts` |
 | Seleção de variante A/B: apenas a etapa 0 decide (etapas seguintes | `supabase/functions/campaign-dispatch/index.ts` |
 | segredo está configurado. Senão, envia apenas texto simples (sem | `supabase/functions/campaign-dispatch/index.ts` |
-| Evento "sent" apenas na primeira mensagem da sequência (métrica de envio). | `supabase/functions/campaign-dispatch/index.ts` |
-| … +135 linhas — lista completa em `context.json` | |
+| … +136 linhas — lista completa em `context.json` | |

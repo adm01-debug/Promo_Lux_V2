@@ -316,7 +316,7 @@
     "AnalyticsView"
    ],
    "export_default": null,
-   "linhas": 177,
+   "linhas": 197,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAnalyticsData"

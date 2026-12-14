@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 308,
+ "total": 309,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 284
+  "unit": 285
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 27
+   "arquivos": 28
   },
   {
    "padrao": "e2e/",
@@ -2026,6 +2026,16 @@
    "casos": 11
   },
   {
+   "arquivo": "src/lib/xlsx.test.ts",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "src/lib/exportAnalyticsXLSX.ts",
+    "src/lib/xlsx.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "src/pages/__tests__/AdminCompanies.demo.test.tsx",
    "tipo": "unit",
    "linhas": 54,
@@ -3037,6 +3047,7 @@
   "src/lib/dsar.ts": 1,
   "src/lib/encarregado-dados.ts": 1,
   "src/lib/enrichFailureMessages.ts": 1,
+  "src/lib/exportAnalyticsXLSX.ts": 1,
   "src/lib/exportCSV.ts": 1,
   "src/lib/geo.ts": 1,
   "src/lib/helpContent.ts": 1,
@@ -3068,6 +3079,7 @@
   "src/lib/viewRegistry.ts": 2,
   "src/lib/workflows/eventos.ts": 1,
   "src/lib/write-guard.ts": 1,
+  "src/lib/xlsx.ts": 1,
   "src/pages/AdminCompanies.tsx": 1,
   "src/pages/Monitoring.tsx": 1,
   "src/pages/PrivacyPolicy.tsx": 1,

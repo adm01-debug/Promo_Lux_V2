@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (979)",
+   "TypeScript (982)",
    "SQL (434)",
    "Markdown (116)",
    "JSON (40)",
@@ -1379,6 +1379,10 @@
    },
    {
     "host": "saudetech.pro",
+    "arquivos": 1
+   },
+   {
+    "host": "schemas.openxmlformats.org",
     "arquivos": 1
    },
    {

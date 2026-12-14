@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1292d431feca8d2116602cd994f4289262dfd962",
+  "sha": "b65e5ad90a369b7d832c9a8717b8df3f3317458f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-13 23:24 UTC",
-  "files_total": 1690,
-  "code_files": 1451,
-  "code_lines": 205660
+  "generated_at": "2026-12-14 00:24 UTC",
+  "files_total": 1693,
+  "code_files": 1454,
+  "code_lines": 206202
  },
  "version": "1.3.2",
- "facts_hash": "7d28ca94ac65d997",
+ "facts_hash": "a4c8dcd64923db0c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 611,
+   ".ts": 614,
    ".sql": 434,
    ".tsx": 368,
    ".mjs": 28,
@@ -42317,7 +42317,7 @@
   {
    "module": "src/components",
    "files": 385,
-   "lines": 63029,
+   "lines": 63049,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42871,8 +42871,8 @@
   },
   {
    "module": "src/lib",
-   "files": 114,
-   "lines": 10798,
+   "files": 117,
+   "lines": 11320,
    "tables": [
     "campaigns",
     "companies",
@@ -42902,6 +42902,7 @@
     "encarregado-dados.ts: ENCARREGADO",
     "enrichFailureMessages.ts: EnrichFailureSeverity, EnrichFailureInfo, describeEnrichFailure",
     "exportAnalyticsPDF.ts: exportAnalyticsPDF",
+    "exportAnalyticsXLSX.ts: soma, agruparPorSoma, porSetor, nomeArquivoAnalytics, exportAnalyticsXLSX",
     "exportCSV.ts: DANGEROUS_PREFIXES, sanitizeCell, downloadCSV",
     "exportRLSReport.ts: exportReportCSV, exportHistoryCSV, exportReportPDF, exportHistoryEntryPDF",
     "geo.ts: Ponto, distanciaKm, dentroDoRaio",
@@ -42919,8 +42920,7 @@
     "safe-next-path.ts: safeNextPath",
     "sanitize.ts: escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail",
     "signal-groups.ts: SinalAgrupavel, GrupoDeSinais, agruparPorEmpresa",
-    "sourceQualityReport.ts: ContactSource, SourceQualityRow, SourceTotals, SourceDelta, totalsForSource, compareSources",
-    "task-recurrence.ts: TaskRecurrence, TASK_RECURRENCE_LABEL, proximoVencimento"
+    "sourceQualityReport.ts: ContactSource, SourceQualityRow, SourceTotals, SourceDelta, totalsForSource, compareSources"
    ],
    "docs": [
     "apiRateLimit.ts: Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
@@ -42972,6 +42972,7 @@
     "src/lib/encarregado-dados.ts",
     "src/lib/enrichFailureMessages.ts",
     "src/lib/exportAnalyticsPDF.ts",
+    "src/lib/exportAnalyticsXLSX.ts",
     "src/lib/exportCSV.ts",
     "src/lib/exportRLSReport.ts",
     "src/lib/geo.ts",
@@ -42999,6 +43000,8 @@
     "src/lib/validarEnv.ts",
     "src/lib/viewRegistry.ts",
     "src/lib/write-guard.ts",
+    "src/lib/xlsx.test.ts",
+    "src/lib/xlsx.ts",
     "src/lib/__tests__/apiRateLimit.test.ts",
     "src/lib/__tests__/attribution.test.ts",
     "src/lib/__tests__/campaign-start.test.ts",
@@ -43027,10 +43030,7 @@
     "src/lib/__tests__/safe-next-path.test.ts",
     "src/lib/__tests__/sanitize.test.ts",
     "src/lib/__tests__/signal-groups.test.ts",
-    "src/lib/__tests__/task-recurrence.test.ts",
-    "src/lib/__tests__/tracingBrowser.test.ts",
-    "src/lib/__tests__/utils.test.ts",
-    "src/lib/__tests__/validarEnv.test.ts"
+    "src/lib/__tests__/task-recurrence.test.ts"
    ]
   },
   {
@@ -43661,6 +43661,7 @@
      "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
      "src/hooks/useCompanyDetails.ts",
      "src/lib/exportAnalyticsPDF.ts",
+     "src/lib/exportAnalyticsXLSX.ts",
      "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/campaign-enqueue-recipients/index.ts",
      "supabase/functions/email-writer-bulk/index.ts",
@@ -43774,6 +43775,7 @@
      "src/integrations/supabase/withOrg.test.ts",
      "src/integrations/supabase/withOrg.ts",
      "src/lib/exportAnalyticsPDF.ts",
+     "src/lib/exportAnalyticsXLSX.ts",
      "src/lib/mcp/tools/get-company.ts",
      "src/lib/mcp/tools/list-companies.ts",
      "src/tests/multi-tenant.test.ts",
@@ -44813,6 +44815,7 @@
      "src/components/lux/monitoring/JobDetailsSheet.tsx",
      "src/hooks/useScrapeQueueJobs.ts",
      "src/lib/exportAnalyticsPDF.ts",
+     "src/lib/exportAnalyticsXLSX.ts",
      "src/lib/mcp/tools/list-scrape-jobs.ts",
      "src/pages/Monitoring.tsx",
      "supabase/functions/ai-agent/index.ts",
@@ -45071,6 +45074,7 @@
      "src/components/lux/layout/Sidebar.tsx",
      "src/integrations/supabase/__tests__/withOrg.readGuard.test.ts",
      "src/lib/exportAnalyticsPDF.ts",
+     "src/lib/exportAnalyticsXLSX.ts",
      "supabase/functions/ai-agent/index.ts",
      "supabase/functions/rls-tests/index.ts",
      "supabase/functions/workflow-engine/agenda.ts",
@@ -48844,6 +48848,10 @@
     "msg": "Erro ao exportar"
    },
    {
+    "file": "src/components/lux/AnalyticsView.tsx",
+    "msg": "Erro ao exportar planilha"
+   },
+   {
     "file": "src/components/lux/CampaignsView.tsx",
     "msg": "Campanha concluida nao volta a ativa. Para disparar de novo, duplique a campanha."
    },
@@ -51118,6 +51126,10 @@
    {
     "file": "src/lib/validarEnv.ts",
     "text": "* Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores"
+   },
+   {
+    "file": "src/lib/xlsx.ts",
+    "text": "* Gerador mínimo de XLSX (Office Open XML) sem dependência externa."
    },
    {
     "file": "src/lib/api/workflows.ts",
@@ -62505,6 +62517,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/exportAnalyticsXLSX.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/mfa-policy.ts",
     "field": "status",
     "value": "verified",
@@ -65711,6 +65729,12 @@
     "body": ""
    },
    {
+    "file": "src/lib/exportAnalyticsXLSX.ts",
+    "name": "taxa",
+    "params": "valor: number, base: number",
+    "body": "(base > 0 ? `${Math.round((valor / base) * 100)}%` : \"0%\");"
+   },
+   {
     "file": "src/lib/money.ts",
     "name": "formatMoney",
     "params": "value: number, currency: string | null | undefined",
@@ -65757,6 +65781,18 @@
     "name": "validarEnvNaInicializacao",
     "params": "env: EnvLike",
     "body": "const ausentes = variaveisAusentes(env); if (ausentes.length === 0) return ausentes; const mensagem = mensagemConfiguracaoAusente(ausentes); console.error(\"[Configuracao] \" + mensagem); const raiz = typeof document !== \"undefined\" ? document.getElementById(\"root\") : null; if (raiz) { raiz.innerHTML = \"\"; const caixa = document.createElement(\"div\"); caixa.setAttribute(\"role\", \"alert\"); caixa.style.cssText = \"max-width:44rem;margin:4rem auto;padding:1.5rem;border:1px solid #f0a;\" + \"border-radius: …"
+   },
+   {
+    "file": "src/lib/xlsx.ts",
+    "name": "gerarXlsxBytes",
+    "params": "abas: XlsxSheet[]",
+    "body": "const nomes: string[] = []; const usados = new Set<string>(); for (const [indice, aba] of abas.entries()) { let nome = nomeAbaValido(aba.nome, indice); let sufixo = 2; while (usados.has(nome.toLowerCase())) { const marca = ` (${sufixo++})`; nome = `${nome.slice(0, 31 - marca.length)}${marca}`; } usados.add(nome.toLowerCase()); nomes.push(nome); } const entradas: Entrada[] = []; const total = abas.length; const overrides = abas .map( (_, i) => `<Override PartName=\"/xl/worksheets/sheet${i + 1}.xml …"
+   },
+   {
+    "file": "src/lib/xlsx.ts",
+    "name": "gerarXlsx",
+    "params": "abas: XlsxSheet[]",
+    "body": "const bytes = gerarXlsxBytes(abas); const buffer = new ArrayBuffer(bytes.length); new Uint8Array(buffer).set(bytes); return new Blob([buffer], { type: \"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\", });"
    },
    {
     "file": "src/lib/dlq/aggregations.ts",
@@ -71399,6 +71435,66 @@
    {
     "file": "src/lib/sourceQualityReport.test.ts",
     "name": "escapa valores com separador"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "gerador de xlsx"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "calcula CRC-32 do vetor de teste conhecido"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "produz um ZIP valido com assinaturas de inicio e fim"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "registra todas as abas no workbook"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "grava numero como valor e texto como inlineStr escapado"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "desambigua abas com o mesmo nome"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "devolve Blob com o mime type do Excel"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "nome de aba"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "remove caracteres proibidos e corta em 31"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "usa nome padrao quando sobra vazio"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "agregacoes do relatorio"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "soma ignorando nulos"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "agrupa por chave somando o campo"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "agrupa empresas por setor com score medio"
+   },
+   {
+    "file": "src/lib/xlsx.test.ts",
+    "name": "nomeia o arquivo com a data ISO"
    },
    {
     "file": "src/lib/__tests__/apiRateLimit.test.ts",
@@ -89182,6 +89278,7 @@
       "compara:src/hooks/useDsar.ts",
       "compara:src/hooks/useRealtimeScrapeJobs.ts",
       "compara:src/lib/exportAnalyticsPDF.ts",
+      "compara:src/lib/exportAnalyticsXLSX.ts",
       "compara:src/pages/Monitoring.tsx",
       "compara:supabase/functions/campaign-dispatch/index.ts",
       "compara:supabase/functions/gmaps-proxy/index.ts",
@@ -107209,12 +107306,13 @@
   },
   "src/components/lux/AnalyticsView.tsx": {
    "path": "src/components/lux/AnalyticsView.tsx",
-   "lines": 177,
+   "lines": 197,
    "exports": [
     "const AnalyticsView"
    ],
    "errors": [
-    "Erro ao exportar"
+    "Erro ao exportar",
+    "Erro ao exportar planilha"
    ],
    "status_values": [
     {
@@ -121577,6 +121675,76 @@
     }
    ]
   },
+  "src/lib/exportAnalyticsXLSX.ts": {
+   "path": "src/lib/exportAnalyticsXLSX.ts",
+   "lines": 182,
+   "exports": [
+    "function soma",
+    "function agruparPorSoma",
+    "function porSetor",
+    "function nomeArquivoAnalytics",
+    "function exportAnalyticsXLSX"
+   ],
+   "tables": [
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "select"
+    },
+    {
+     "table": "workflows",
+     "op": "select"
+    },
+    {
+     "table": "campaigns",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "companies": [
+     "created_at",
+     "enriched",
+     "ipc_score",
+     "sector",
+     "source"
+    ],
+    "scrape_jobs": [
+     "results_count",
+     "status"
+    ],
+    "workflows": [
+     "leads_processed",
+     "leads_qualified",
+     "status",
+     "success_rate"
+    ],
+    "campaigns": [
+     "meetings",
+     "name",
+     "opened",
+     "prospects",
+     "replied",
+     "sent"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "taxa",
+     "params": "valor: number, base: number",
+     "body": "(base > 0 ? `${Math.round((valor / base) * 100)}%` : \"0%\");"
+    }
+   ]
+  },
   "src/lib/exportCSV.ts": {
    "path": "src/lib/exportCSV.ts",
    "lines": 48,
@@ -122162,6 +122330,56 @@
     "function exigirLinhaGravada"
    ],
    "doc": "O PostgREST não devolve erro quando a RLS barra uma escrita: a resposta é sucesso com zero linhas afetadas. Sem conferir a contagem, a tela anuncia \"salvo\" enquanto o dado continua o anterior (item 137 da auditoria QA). Use em toda escrita escopada: `.update(...).eq(...).select(\"id\")` e passe o `dat …"
+  },
+  "src/lib/xlsx.test.ts": {
+   "path": "src/lib/xlsx.test.ts",
+   "lines": 101,
+   "is_test": true,
+   "tests": [
+    "gerador de xlsx",
+    "calcula CRC-32 do vetor de teste conhecido",
+    "produz um ZIP valido com assinaturas de inicio e fim",
+    "registra todas as abas no workbook",
+    "grava numero como valor e texto como inlineStr escapado",
+    "desambigua abas com o mesmo nome",
+    "devolve Blob com o mime type do Excel",
+    "nome de aba",
+    "remove caracteres proibidos e corta em 31",
+    "usa nome padrao quando sobra vazio",
+    "agregacoes do relatorio",
+    "soma ignorando nulos",
+    "agrupa por chave somando o campo",
+    "agrupa empresas por setor com score medio",
+    "nomeia o arquivo com a data ISO"
+   ]
+  },
+  "src/lib/xlsx.ts": {
+   "path": "src/lib/xlsx.ts",
+   "lines": 239,
+   "exports": [
+    "type XlsxCell",
+    "type XlsxSheet",
+    "function crc32",
+    "function nomeAbaValido",
+    "function gerarXlsxBytes",
+    "function gerarXlsx"
+   ],
+   "rule_comments": [
+    "* Gerador mínimo de XLSX (Office Open XML) sem dependência externa."
+   ],
+   "doc": "Gerador mínimo de XLSX (Office Open XML) sem dependência externa. Um ZIP \"stored\" + o XML de planilha cabem em poucas linhas; `xlsx` e `exceljs` pesam ~1 MB no bundle e trazem um pacote npm a mais só para gerar arquivo com múltiplas abas. Validado abrindo o resultado com openpyxl (ver xlsx.test.ts e …",
+   "calc_fns": [
+    {
+     "name": "gerarXlsxBytes",
+     "params": "abas: XlsxSheet[]",
+     "body": "const nomes: string[] = []; const usados = new Set<string>(); for (const [indice, aba] of abas.entries()) { let nome = nomeAbaValido(aba.nome, indice); let sufixo = 2; while (usados.has(nome.toLowerCase())) { const marca = ` (${sufixo++})`; nome = `${nome.slice(0, 31 - marca.length)}${marca}`; } usados.add(nome.toLowerCase()); nomes.push(nome); } const entradas: Entrada[] = []; const total = abas.length; const overrides = abas .map( (_, i) => `<Override PartName=\"/xl/worksheets/sheet${i + 1}.xml …"
+    },
+    {
+     "name": "gerarXlsx",
+     "params": "abas: XlsxSheet[]",
+     "body": "const bytes = gerarXlsxBytes(abas); const buffer = new ArrayBuffer(bytes.length); new Uint8Array(buffer).set(bytes); return new Blob([buffer], { type: \"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\", });"
+    }
+   ]
   },
   "src/lib/__tests__/apiRateLimit.test.ts": {
    "path": "src/lib/__tests__/apiRateLimit.test.ts",
@@ -137950,10 +138168,22 @@
   }
  },
  "git": {
-  "sha": "1292d431feca8d2116602cd994f4289262dfd962",
+  "sha": "b65e5ad90a369b7d832c9a8717b8df3f3317458f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "b65e5ad",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(analytics): exportar relatorio em Excel com varias abas (#627)",
+    "files": [
+     "src/components/lux/AnalyticsView.tsx",
+     "src/lib/exportAnalyticsXLSX.ts",
+     "src/lib/xlsx.test.ts",
+     "src/lib/xlsx.ts"
+    ]
+   },
    {
     "sha": "1292d43",
     "date": "2026-12-13",
@@ -138290,15 +138520,6 @@
      "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md",
      "docs/auditoria-planejado/10-situacao-real-dos-achados-2026-12-12.md"
     ]
-   },
-   {
-    "sha": "b6c50f3",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(db): vinculo da organizacao no coletor de erros do navegador (#577)",
-    "files": [
-     "supabase/migrations/20261212170000_fk_org_do_coletor_de_erros.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -138329,6 +138550,22 @@
    [
     "docs/auditoria-planejado/06-backend-banco.md",
     2
+   ],
+   [
+    "src/components/lux/AnalyticsView.tsx",
+    1
+   ],
+   [
+    "src/lib/exportAnalyticsXLSX.ts",
+    1
+   ],
+   [
+    "src/lib/xlsx.test.ts",
+    1
+   ],
+   [
+    "src/lib/xlsx.ts",
+    1
    ],
    [
     "src/App.tsx",
@@ -138364,22 +138601,6 @@
    ],
    [
     "src/components/lux/organizations/MemberRow.tsx",
-    1
-   ],
-   [
-    "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useOrganizations.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
-    1
-   ],
-   [
-    "src/components/lux/deals/DealTasksPanel.tsx",
     1
    ]
   ]

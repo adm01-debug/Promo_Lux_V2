@@ -534,7 +534,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 354
+   "arquivos_puxados": 356
   },
   {
    "protegida": true,
@@ -1574,7 +1574,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 59
   },
   {
    "id": "automations",
@@ -2382,7 +2382,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 309
+   "arquivos_puxados": 311
   },
   {
    "id": "deals",

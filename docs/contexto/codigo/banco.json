@@ -5613,7 +5613,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "campaign-dispatch",
     "campaign-enqueue-recipients",
@@ -7150,7 +7150,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 20,
+   "usada_no_front": 21,
    "usada_em_edges": [
     "_shared",
     "admin-list-companies",
@@ -19579,7 +19579,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 7,
+   "usada_no_front": 8,
    "usada_em_edges": [
     "ai-agent",
     "export-scrape-job",
@@ -22764,7 +22764,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "ai-agent",
     "rls-tests",

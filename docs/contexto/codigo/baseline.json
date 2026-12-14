@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1292d431feca8d2116602cd994f4289262dfd962",
+  "commit": "b65e5ad90a369b7d832c9a8717b8df3f3317458f",
   "branch": "main",
-  "data_commit": "2026-12-13T19:24:31-03:00",
+  "data_commit": "2026-12-13T20:11:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "b65e5ad",
+    "data": "2026-12-13",
+    "assunto": "feat(analytics): exportar relatorio em Excel com varias abas (#627)"
+   },
    {
     "sha": "1292d43",
     "data": "2026-12-13",
@@ -126,18 +131,13 @@
     "sha": "829fbc5",
     "data": "2026-12-12",
     "assunto": "docs: runbook de incidente e dicionário de dados (SC11 + SC13) (#541)"
-   },
-   {
-    "sha": "397f1b7",
-    "data": "2026-12-12",
-    "assunto": "fix: endurece gravacao (exigirLinhaGravada) em 19 arquivos e cobre item 137 do QA (#597)"
    }
   ],
-  "arquivos_mudados_7d": 363,
+  "arquivos_mudados_7d": 366,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 761
+    "mudancas": 762
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -180,10 +180,6 @@
     "mudancas": 17
    },
    {
-    "pasta": "supabase/functions/public-api",
-    "mudancas": 14
-   },
-   {
     "pasta": ".github/workflows/ci.yml",
     "mudancas": 13
    },
@@ -193,6 +189,10 @@
    },
    {
     "pasta": "supabase/functions/campaign-dispatch",
+    "mudancas": 13
+   },
+   {
+    "pasta": "supabase/functions/public-api",
     "mudancas": 13
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1667,
-  "arquivos_codigo": 1013,
-  "linhas_codigo": 168190,
+  "arquivos_total": 1670,
+  "arquivos_codigo": 1016,
+  "linhas_codigo": 168732,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 136,
   "migrations": 421,
   "cron_jobs": 55,
-  "testes": 308,
+  "testes": 309,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 116
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 385,
-   "linhas": 63029
+   "linhas": 63049
   },
   "src/contexts": {
    "arquivos": 10,
@@ -579,8 +579,8 @@
    "linhas": 10822
   },
   "src/lib": {
-   "arquivos": 114,
-   "linhas": 10798
+   "arquivos": 117,
+   "linhas": 11320
   },
   "src/main.tsx": {
    "arquivos": 1,

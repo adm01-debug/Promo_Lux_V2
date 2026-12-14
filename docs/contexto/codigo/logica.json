@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 81,
+ "total": 83,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 69,
+  "lib": 71,
   "python": 5
  },
  "arquivos": [
@@ -503,7 +503,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 70,
+   "usado_por": 71,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -1206,6 +1206,38 @@
     "components/lux"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/exportAnalyticsXLSX.ts",
+   "camada": "lib",
+   "exports": [
+    "agruparPorSoma",
+    "exportAnalyticsXLSX",
+    "nomeArquivoAnalytics",
+    "porSetor",
+    "soma"
+   ],
+   "export_default": null,
+   "linhas": 182,
+   "tabelas": [
+    "campaigns",
+    "companies",
+    "scrape_jobs",
+    "workflows"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -2469,6 +2501,34 @@
    "usado_por_modulos": [
     "components/lux",
     "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/xlsx.ts",
+   "camada": "lib",
+   "exports": [
+    "XlsxCell",
+    "XlsxSheet",
+    "crc32",
+    "gerarXlsx",
+    "gerarXlsxBytes",
+    "nomeAbaValido"
+   ],
+   "export_default": null,
+   "linhas": 239,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false

@@ -17,13 +17,13 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (69)",
+   "src/lib (71)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
    "co-localizado (__tests__) (247)",
-   "co-localizado (*.test) (27)",
+   "co-localizado (*.test) (28)",
    "e2e/ (20)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(analytics): exportar relatorio em Excel com varias abas (#627)",
    "feat(ajuda): central de ajuda nativa em /ajuda (#626)",
    "fix(organizacoes): membro desprovisionado por SCIM perde acesso (#628)",
    "docs(auditoria): reconferencia de LGPD, item 32, H4, R4.3 e D2 contra codigo e producao (#613)",
-   "feat(tarefas): tarefa vira evento de calendario (.ics) (#610)",
-   "feat(workflows): gatilhos por evento no motor (E3) (#612)"
+   "feat(tarefas): tarefa vira evento de calendario (.ics) (#610)"
   ]
  },
  "pr_template": null,

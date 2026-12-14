@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1292d431feca8d2116602cd994f4289262dfd962` (2026-12-13T19:24:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b65e5ad90a369b7d832c9a8717b8df3f3317458f` (2026-12-13T20:11:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (979), SQL (434), Markdown (116), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (982), SQL (434), Markdown (116), JSON (40), JavaScript (28), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1667 |
-| arquivos_codigo | 1013 |
-| linhas_codigo | 168190 |
+| arquivos_total | 1670 |
+| arquivos_codigo | 1016 |
+| linhas_codigo | 168732 |
 | rotas | 15 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 136 |
 | migrations | 421 |
 | cron_jobs | 55 |
-| testes | 308 |
+| testes | 309 |
 | workflows | 12 |
 | scripts | 76 |
 | docs_md | 116 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/components (24), src/pages (13)
 - componentes: src/components (269), src/pages (13), src/contexts (3)
 - hooks: src/hooks (103), src/components (4), src/contexts (3)
-- servicos_logica: src/lib (69), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (247), co-localizado (*.test) (27), e2e/ (20)
+- servicos_logica: src/lib (71), src/integrations (4), src/contexts (3)
+- testes: co-localizado (__tests__) (247), co-localizado (*.test) (28), e2e/ (20)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (11), scripts/ci (5), scripts/inventario (4)
@@ -73,7 +73,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 32 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 13 | 0 | 4 |
 | hooks | 0 | 0 | 104 | 186 | 33 | 97 |
-| lib | 0 | 0 | 45 | 122 | 33 | 76 |
+| lib | 0 | 0 | 47 | 122 | 33 | 76 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
 | pages | 3 | 13 | 13 | 191 | 41 | 108 |
@@ -285,8 +285,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10320 nós · 22703 arestas · 937 comunidades · grafo do commit `1292d431`
-- comunidades maiores: lucide-react (206), react (181), CampaignsView.tsx (132), ref_https (119), framer-motion (108), useActiveOrganization (102), GoalsTab.tsx (100), cn (97), ref_node_fs (93), Itens IMPLEMENTADO (prova de cobertura) (92), @tanstack/react-query (91), App.tsx (84)
+- 10347 nós · 22761 arestas · 931 comunidades · grafo do commit `b65e5ad9`
+- comunidades maiores: lucide-react (219), button.tsx (194), react (192), OAuthSandboxPanel.tsx (113), LushaIntelligenceView.tsx (108), CompaniesView.tsx (107), framer-motion (106), ref_node_fs (101), snapshot.py (99), OrganizationsView.tsx (94), vitest (89), cn (88)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -419,6 +419,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-13 `b65e5ad` feat(analytics): exportar relatorio em Excel com varias abas (#627)
 - 2026-12-13 `1292d43` feat(ajuda): central de ajuda nativa em /ajuda (#626)
 - 2026-12-13 `3349d32` fix(organizacoes): membro desprovisionado por SCIM perde acesso (#628)
 - 2026-12-13 `1291819` docs(auditoria): reconferencia de LGPD, item 32, H4, R4.3 e D2 contra codigo e producao (#613)
@@ -433,7 +434,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `afcdad8` fix(sql): relatorio de qualidade ignora descadastro excluido (#558)
 - 2026-12-13 `5cd0929` fix(dashboard): receita em pipeline rotulada na moeda real (#559)
 - 2026-12-13 `07e96ca` fix(rls): leitura do espelho de entidades restrita a administrador (#556)
-- 2026-12-13 `47259ca` fix(db): guard centralizado passa a negar de fato quem nao e admin (#535)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
