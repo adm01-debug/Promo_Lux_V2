@@ -11,6 +11,7 @@
 // Mudou rota la, muda aqui: `publicApiSpec.test.ts` compara os dois.
 
 import { ALLOWED_TABLES } from "./index-constants.ts";
+import { RELATORIOS } from "./reports.ts";
 
 const apiKeySecurity = [{ ApiKeyAuth: [] }];
 
@@ -164,6 +165,29 @@ const buildPaths = () => {
         responses: {
           200: listResponse("Eventos na janela pedida."),
           401: unauthorized,
+          429: rateLimited,
+        },
+      },
+    },
+    "/reports/{relatorio}": {
+      get: {
+        summary: "Relatorios agregados da organizacao",
+        description:
+          "Numeros prontos (resumo, funil, setores, fontes, campanhas, raspagens e workflows), " +
+          "calculados sobre todas as paginas e nao apenas as primeiras 1000 linhas.",
+        security: apiKeySecurity,
+        parameters: [
+          {
+            name: "relatorio",
+            in: "path",
+            required: true,
+            schema: { type: "string", enum: [...RELATORIOS] },
+          },
+        ],
+        responses: {
+          200: listResponse("Relatorio agregado."),
+          401: unauthorized,
+          404: { description: "Relatorio desconhecido." },
           429: rateLimited,
         },
       },
