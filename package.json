@@ -130,7 +130,7 @@
     "react-resizable-panels": "4",
     "react-router-dom": "7",
     "recharts": "^3.11.3",
-    "sonner": "1",
+    "sonner": "2",
     "tailwind-merge": "^3.7.3",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "1",
