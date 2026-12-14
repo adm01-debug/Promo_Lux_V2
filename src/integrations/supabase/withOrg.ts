@@ -161,6 +161,8 @@ const SOFT_DELETE_TABLE_LIST = [
   "email_accounts",
   "api_keys",
   "webhooks",
+  "email_templates",
+  "scheduled_reports",
 ] as const;
 
 const SOFT_DELETE_TABLES: ReadonlySet<string> = new Set(
@@ -463,6 +465,8 @@ export const TRASH_LABEL_COLUMN: Record<SoftDeleteTable, string> = {
   email_accounts: "email",
   api_keys: "name",
   webhooks: "name",
+  email_templates: "name",
+  scheduled_reports: "name",
 };
 
 /** Uma linha da lixeira, como as funções de administrador do banco devolvem. */

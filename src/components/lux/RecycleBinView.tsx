@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Trash2, RotateCcw, Building2, Kanban, Mail, Workflow, KeyRound, Webhook, AtSign, ShieldBan, Loader2 } from "lucide-react";
+import { Trash2, RotateCcw, Building2, Kanban, Mail, Workflow, KeyRound, Webhook, AtSign, ShieldBan, Loader2, FileText, CalendarClock } from "lucide-react";
 import { db, type SoftDeleteTable } from "@/integrations/supabase/withOrg";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -25,6 +25,8 @@ const TABS: { key: SoftDeleteTable; label: string; icon: typeof Building2 }[] = 
   { key: "email_accounts", label: "Contas de email", icon: AtSign },
   { key: "api_keys", label: "Chaves de API", icon: KeyRound },
   { key: "webhooks", label: "Webhooks", icon: Webhook },
+  { key: "email_templates", label: "Templates", icon: FileText },
+  { key: "scheduled_reports", label: "Relatórios", icon: CalendarClock },
 ];
 
 const daysLeft = (deletedAt: string) => {
