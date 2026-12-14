@@ -1431,6 +1431,7 @@ export const LushaIntelligenceView = () => {
                           }
                         }}
                         title={isValid ? "Copiar link do LinkedIn" : "Informe uma URL válida do LinkedIn"}
+                        aria-label={copiedLinkedin ? "Link do LinkedIn copiado" : "Copiar link do LinkedIn"}
                         className="shrink-0"
                       >
                         {copiedLinkedin ? <CheckCircle2 className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}

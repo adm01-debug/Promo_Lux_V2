@@ -259,6 +259,7 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
                         className="h-6 w-6"
                         onClick={() => abrirEdicao(r)}
                         title="Editar avaliação"
+                        aria-label="Editar avaliação"
                       >
                         <Pencil className="h-3 w-3" />
                       </Button>
@@ -271,6 +272,7 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
                         onClick={() => remover(r)}
                         disabled={excluir.isPending}
                         title="Remover avaliação"
+                        aria-label="Remover avaliação"
                       >
                         <Trash2 className="h-3 w-3" />
                       </Button>

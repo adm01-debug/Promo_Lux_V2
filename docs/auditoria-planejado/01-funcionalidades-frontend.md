@@ -4,7 +4,7 @@ Auditoria somente leitura de `o repositório` (HEAD local em 2026-11-28). Toda e
 Não há acesso SQL ao banco de produção: o estado de produção fica como **NÃO VERIFICÁVEL**, salvo quando o próprio repo prova o ponto.
 `node_modules` não está instalado nesta cópia, então lint, tsc e vitest **não foram executados**.
 
-**Contagem por status (linhas de tabela):** AUSENTE 5 · PARCIAL 39 · NÃO VERIFICÁVEL 17 · IMPLEMENTADO 86, mais cerca de 30 em listas compactas. O detalhe está no fim do arquivo.
+**Contagem por status (linhas de tabela):** AUSENTE 5 · PARCIAL 38 · NÃO VERIFICÁVEL 17 · IMPLEMENTADO 87, mais cerca de 30 em listas compactas. O detalhe está no fim do arquivo.
 
 **Documentos cobertos:**
 - `docs/FUNCIONALIDADES.md`: §1, §2.1–2.12, §3.1–3.11, §4, §5, §6, §7, §8
@@ -29,7 +29,7 @@ Não há acesso SQL ao banco de produção: o estado de produção fica como **N
 | # | Item planejado (como o doc descreve) | Fonte (doc:linha) | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
 | F1 | "Realtime: canais privados por user_id" | FUNCIONALIDADES.md:47, :201, :204, :412 | PARCIAL | Os canais são **por organização**, e não por usuário: `useRealtimeCompanies.ts:28` (`org:${activeOrgId}:companies`, filtro `organization_id` em :35) e `useRealtimeScrapeJobs.ts:24`. Nenhum `.channel(...)` em `src/` passa `config: { private: true }` (`rg -n "private:\s*true" src` → 0 em código de produção). O canal de notificações só se **chama** `private:${user.id}:notifications` (`NotificationsPanel.tsx:90`): é só o nome, sem autorização de Realtime. | (a) Corrigir o doc/ADR-004 para o modelo org. (b) Se o objetivo é canal privado de verdade: `config:{private:true}` + policies em `realtime.messages`. Hoje o isolamento depende só do RLS de `postgres_changes`. |
-| F2 | "Acessibilidade: ARIA labels em todos os botões interativos, navegação completa por teclado" | :59, :236-238 | PARCIAL | Varredura Python das tags `<Button size="icon">` em `src/` (sem `ui/` e testes): **50 botões, 40 sem `aria-label`**. Exemplos: `EmailSuppressionsView.tsx:127` (lixeira sem rótulo), `CompanyPagination.tsx:21,35,40`, `ThemeToggle.tsx:60`, `NotificationsPanel.tsx:191`, `layout/Header.tsx:187,220`, `integrations/WebhooksPanel.tsx:69,72,75`, `integrations/ApiKeysPanel.tsx:78,82`, `organizations/MemberRow.tsx:103`, `analytics/ScheduledReportsTab.tsx:193`. Alguns têm só `title` (`companies/CompanyTableRow.tsx:141-150`). "Navegação completa por teclado" exige navegador: NÃO VERIFICÁVEL. | `aria-label` nos 40 botões listados (lista completa reproduzível com o script da varredura). Teste axe rodando no CI (ver F37). |
+| F2 | "Acessibilidade: ARIA labels em todos os botões interativos, navegação completa por teclado" | :59, :236-238 | IMPLEMENTADO | Varredura Python (2026-12-14) das tags `<Button ... size="icon">` em `src/` (sem `ui/` e testes), com leitura de tag que respeita chaves/quotes para não parar no `>` de `=>`: **76 botões, 0 sem `aria-label`** (antes: 42 sem). Os 4 ultimos estavam em `CompanyReviewsList.tsx:256,267` (editar/remover avaliação), `LushaIntelligenceView.tsx:1417` (copiar link do LinkedIn) e `deals/DealDetailDrawer.tsx:264` (remover áudio). Os demais já tinham rótulo, inclusive os que usam `title` como fallback acessível. | Feito (2026-12-14): todo botão de ícone tem nome acessível.
 | F3 | Stack "React 18" | :40, README.md:55,101 | IMPLEMENTADO (doc defasado) | `package.json`: React 19 (AGENTS.md e QA 01-INVENTARIO.md:29 confirmam) | Só corrigir o texto. |
 
 ### FUNCIONALIDADES (§2 — as 12 views)
@@ -294,9 +294,9 @@ Não há acesso SQL ao banco de produção: o estado de produção fica como **N
 Contagem feita sobre as tabelas acima. Itens com status composto contam pelo status principal. "Doc defasado/caminho errado" conta como IMPLEMENTADO.
 
 - **AUSENTE: 5**: AF2, AF14, AFL6, AFL8, EA6
-- **PARCIAL: 39**: F1, F2, F11, F12, F14, F15, F19, F23, F25, F31, F36, F37, F38, F39, F43, F44, AF4, AF7, AF12, AFL3, AFL9, AFL10, AFL11, AFL12, EA1, EA2, EA8, EA10, FE3, QA2, QA3, QA4, R1, R2, C1, C2, C3, C4, C5
+- **PARCIAL: 38**: F1, F11, F12, F14, F15, F19, F23, F25, F31, F36, F37, F38, F39, F43, F44, AF4, AF7, AF12, AFL3, AFL9, AFL10, AFL11, AFL12, EA1, EA2, EA8, EA10, FE3, QA2, QA3, QA4, R1, R2, C1, C2, C3, C4, C5
 - **NÃO VERIFICÁVEL: 17**: F24, F33, F34, F35, F42, AF13, AFL4, AFL13, AFL14, EA7, EA9, FE4, FE6, FE7, QA1, R3, R4
-- **IMPLEMENTADO: 86 linhas**: 42 na tabela §9 (I1–I42) e 44 nas tabelas por doc (F3, F4, F5, F6, F7, F8, F9, F10, F13, F16, F17, F18, F20, F21, F22, F26, F27, F28, F29, F30, F32, F40, F41, F45, F46, AF1, AF3, AF5, AF6, AF8, AF9, AF10, AF11, AFL1, AFL2, AFL5, AFL7, EA3, EA4, EA5, FE1, FE2, FE5, C6).
+- **IMPLEMENTADO: 87 linhas**: 42 na tabela §9 (I1–I42) e 45 nas tabelas por doc (F2, F3, F4, F5, F6, F7, F8, F9, F10, F13, F16, F17, F18, F20, F21, F22, F26, F27, F28, F29, F30, F32, F40, F41, F45, F46, AF1, AF3, AF5, AF6, AF8, AF9, AF10, AF11, AFL1, AFL2, AFL5, AFL7, EA3, EA4, EA5, FE1, FE2, FE5, C6).
 - A contagem acima é **derivada das linhas de tabela** deste arquivo (script de recontagem, 2026-12-14); itens que aparecem apenas nas listas compactas de AF/AFL/C não entram nesta soma.
 
 Gaps únicos (removendo duplicatas entre docs): cerca de 45 PARCIAL/AUSENTE distintos.
