@@ -189,7 +189,7 @@ Deno.serve(async (req) => {
   const dryRun = body?.dry_run === true;
 
   const isCron = isCronAuthorized(req);
-  let alvoIds: string[] = [];
+  let alvoIds: string[];
 
   if (isCron) {
     if (streamId) {
