@@ -23,6 +23,7 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { motion } from "framer-motion";
 import { agruparPorEmpresa } from "@/lib/signal-groups";
+import { CompanyPicker, type EmpresaEscolhida } from "@/components/lux/CompanyPicker";
 import { sanitizeUrl } from "@/lib/sanitize";
 
 type SignalType = "website_visit" | "hiring" | "funding" | "tech_adoption" | "content_engagement" | "news" | "layoffs" | "exec_change";
@@ -46,7 +47,8 @@ const strengthColors: Record<string, string> = {
 
 
 type SignalFormProps = {
-  companyName: string; setCompanyName: (v: string) => void;
+  empresaId: string | null;
+  companyName: string; onEscolherEmpresa: (escolha: EmpresaEscolhida) => void;
   type: SignalType; setType: (v: SignalType) => void;
   signal: string; setSignal: (v: string) => void;
   strength: string; setStrength: (v: string) => void;
@@ -54,12 +56,18 @@ type SignalFormProps = {
 };
 
 const SignalFormFields = ({
-  companyName, setCompanyName, type, setType, signal, setSignal, strength, setStrength, details, setDetails,
+  empresaId, companyName, onEscolherEmpresa, type, setType, signal, setSignal, strength, setStrength, details, setDetails,
 }: SignalFormProps) => (
   <div className="space-y-4 mt-2">
     <div className="space-y-2">
       <Label className="text-xs text-muted-foreground">Empresa</Label>
-      <Input value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="Nome da empresa" className="h-9 text-sm" />
+      <CompanyPicker
+        empresaId={empresaId}
+        empresaNome={companyName}
+        onEscolher={onEscolherEmpresa}
+        permitirTexto
+        placeholder="Buscar empresa do CRM ou digitar o nome"
+      />
     </div>
     <div className="grid grid-cols-2 gap-3">
       <div className="space-y-2">
@@ -124,20 +132,28 @@ export const IntentSignalsView = () => {
   const [editOpen, setEditOpen] = useState(false);
   const [editingSignal, setEditingSignal] = useState<Tables<"intent_signals"> | null>(null);
   const [companyName, setCompanyName] = useState("");
+  const [empresaId, setEmpresaId] = useState<string | null>(null);
   const [type, setType] = useState<SignalType>("website_visit");
   const [signal, setSignal] = useState("");
   const [strength, setStrength] = useState("medium");
   const [details, setDetails] = useState("");
   const [detectOpen, setDetectOpen] = useState(false);
   const [detectCompanyId, setDetectCompanyId] = useState("");
+  const [detectCompanyName, setDetectCompanyName] = useState("");
   const [detectWebsite, setDetectWebsite] = useState("");
   const [detectResult, setDetectResult] = useState<{ name: string; category: string; strength: string }[] | null>(null);
   const [coletaOpen, setColetaOpen] = useState(false);
   const [coletaCompanyId, setColetaCompanyId] = useState("");
+  const [coletaCompanyName, setColetaCompanyName] = useState("");
   const [coletaResult, setColetaResult] = useState<{ company_id: string; company_name: string; inseridos: number; ignorados: number } | null>(null);
 
   const resetForm = () => {
-    setCompanyName(""); setType("website_visit"); setSignal(""); setStrength("medium"); setDetails("");
+    setCompanyName(""); setEmpresaId(null); setType("website_visit"); setSignal(""); setStrength("medium"); setDetails("");
+  };
+
+  const escolherEmpresa = ({ id, nome }: EmpresaEscolhida) => {
+    setEmpresaId(id);
+    setCompanyName(nome);
   };
 
   const { data: signals = [], isLoading, error: signalsError, refetch } = useQuery({
@@ -161,6 +177,7 @@ export const IntentSignalsView = () => {
     mutationFn: async () => {
       const { error } = await db.from("intent_signals").insert({
         user_id: user?.id,
+        company_id: empresaId,
         company_name: companyName.trim(),
         type,
         signal: signal.trim(),
@@ -188,6 +205,7 @@ export const IntentSignalsView = () => {
     mutationFn: async () => {
       if (!editingSignal) return;
       const { data, error } = await db.from("intent_signals").update({
+        company_id: empresaId,
         company_name: companyName.trim(),
         type,
         signal: signal.trim(),
@@ -268,6 +286,7 @@ export const IntentSignalsView = () => {
 
   const openEdit = (s: Tables<"intent_signals">) => {
     setEditingSignal(s);
+    setEmpresaId(s.company_id ?? null);
     setCompanyName(s.company_name);
     setType(s.type as SignalType);
     setSignal(s.signal);
@@ -286,8 +305,9 @@ export const IntentSignalsView = () => {
     setExpandidas((atual) => ({ ...atual, [empresa]: !(atual[empresa] ?? true) }));
 
   const formFieldsProps = {
+    empresaId,
     companyName,
-    setCompanyName,
+    onEscolherEmpresa: escolherEmpresa,
     type,
     setType,
     signal,
@@ -316,7 +336,7 @@ export const IntentSignalsView = () => {
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          <Dialog open={coletaOpen} onOpenChange={(v) => { setColetaOpen(v); if (!v) { setColetaCompanyId(""); setColetaResult(null); } }}>
+          <Dialog open={coletaOpen} onOpenChange={(v) => { setColetaOpen(v); if (!v) { setColetaCompanyId(""); setColetaCompanyName(""); setColetaResult(null); } }}>
             <DialogTrigger asChild>
               <Button variant="outline" className="gap-2"><Newspaper className="h-4 w-4" /> Coletar Notícias</Button>
             </DialogTrigger>
@@ -328,8 +348,13 @@ export const IntentSignalsView = () => {
               </DialogHeader>
               <div className="space-y-4 mt-2">
                 <div className="space-y-2">
-                  <Label className="text-xs text-muted-foreground">ID da Empresa (UUID)</Label>
-                  <Input value={coletaCompanyId} onChange={(e) => setColetaCompanyId(e.target.value)} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" className="h-9 text-sm font-mono" />
+                  <Label className="text-xs text-muted-foreground">Empresa</Label>
+                  <CompanyPicker
+                    empresaId={coletaCompanyId || null}
+                    empresaNome={coletaCompanyName}
+                    onEscolher={({ id, nome }) => { setColetaCompanyId(id ?? ""); setColetaCompanyName(nome); }}
+                    placeholder="Buscar empresa do CRM"
+                  />
                   <p className="text-[11px] text-muted-foreground">
                     Lê o feed público de notícias dos últimos 30 dias e procura rodada de investimento, vagas,
                     demissões e troca de executivo. Matéria já registrada não é duplicada.
@@ -350,7 +375,7 @@ export const IntentSignalsView = () => {
               </div>
             </DialogContent>
           </Dialog>
-          <Dialog open={detectOpen} onOpenChange={(v) => { setDetectOpen(v); if (!v) { setDetectCompanyId(""); setDetectWebsite(""); setDetectResult(null); } }}>
+          <Dialog open={detectOpen} onOpenChange={(v) => { setDetectOpen(v); if (!v) { setDetectCompanyId(""); setDetectCompanyName(""); setDetectWebsite(""); setDetectResult(null); } }}>
             <DialogTrigger asChild>
               <Button variant="outline" className="gap-2"><Cpu className="h-4 w-4" /> Detectar Tecnologias</Button>
             </DialogTrigger>
@@ -362,8 +387,13 @@ export const IntentSignalsView = () => {
               </DialogHeader>
               <div className="space-y-4 mt-2">
                 <div className="space-y-2">
-                  <Label className="text-xs text-muted-foreground">ID da Empresa (UUID)</Label>
-                  <Input value={detectCompanyId} onChange={(e) => setDetectCompanyId(e.target.value)} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" className="h-9 text-sm font-mono" />
+                  <Label className="text-xs text-muted-foreground">Empresa</Label>
+                  <CompanyPicker
+                    empresaId={detectCompanyId || null}
+                    empresaNome={detectCompanyName}
+                    onEscolher={({ id, nome }) => { setDetectCompanyId(id ?? ""); setDetectCompanyName(nome); }}
+                    placeholder="Buscar empresa do CRM"
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-xs text-muted-foreground">URL do Site (opcional — usa website da empresa se omitido)</Label>
