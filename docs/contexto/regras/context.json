@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e071b272065876e2dcc061b1ad01824df1342345",
+  "sha": "dfc8e57229ccee532dc687b038d3bfe7f740bb1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 04:16 UTC",
+  "generated_at": "2026-12-14 04:48 UTC",
   "files_total": 1741,
   "code_files": 1498,
-  "code_lines": 213248
+  "code_lines": 213291
  },
  "version": "1.3.2",
- "facts_hash": "e3957e010c38391c",
+ "facts_hash": "56daaf5b5a729870",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -19327,6 +19327,15 @@
     "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
    },
    {
+    "name": "audit_logs_org_existente",
+    "when": "BEFORE INSERT",
+    "table": "audit_logs",
+    "function": "audit_logs_org_existente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql"
+   },
+   {
     "name": "audit_logs_append_only",
     "when": "BEFORE UPDATE OR DELETE",
     "table": "audit_logs",
@@ -23631,6 +23640,19 @@
     ],
     "tables": [
      "OLD"
+    ]
+   },
+   "audit_logs_org_existente": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.organization_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.organizations o WHERE o.id = NEW.organization_id) THEN NEW.organization_id := NULL; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "organizations"
     ]
    },
    "audit_logs_append_only": {
@@ -44400,7 +44422,7 @@
   {
    "module": "supabase/migrations",
    "files": 433,
-   "lines": 36205,
+   "lines": 36248,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -85169,6 +85191,15 @@
     "src": "supabase/migrations/20261207260000_espelho_contatos_da_origem.sql"
    },
    {
+    "name": "audit_logs_org_existente",
+    "when": "BEFORE INSERT",
+    "table": "audit_logs",
+    "function": "audit_logs_org_existente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql"
+   },
+   {
     "name": "audit_logs_append_only",
     "when": "BEFORE UPDATE OR DELETE",
     "table": "audit_logs",
@@ -89473,6 +89504,19 @@
     ],
     "tables": [
      "OLD"
+    ]
+   },
+   "audit_logs_org_existente": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.organization_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.organizations o WHERE o.id = NEW.organization_id) THEN NEW.organization_id := NULL; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "organizations"
     ]
    },
    "audit_logs_append_only": {
@@ -95669,6 +95713,7 @@
    "atualiza_taxa_da_sessao_do_contato",
    "atualiza_taxa_da_sessao_lusha",
    "audit_log_facets",
+   "audit_logs_org_existente",
    "auditar_contato_lusha",
    "authenticate_api_key",
    "auto_tune_queue_slas",
@@ -142467,7 +142512,7 @@
   },
   "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql": {
    "path": "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
-   "lines": 45
+   "lines": 88
   },
   "supabase/migrations/20261213140000_audit_logs_append_only.sql": {
    "path": "supabase/migrations/20261213140000_audit_logs_append_only.sql",
@@ -142556,10 +142601,19 @@
   }
  },
  "git": {
-  "sha": "e071b272065876e2dcc061b1ad01824df1342345",
+  "sha": "dfc8e57229ccee532dc687b038d3bfe7f740bb1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "dfc8e57",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(banco): auditoria tolera org inexistente e destrava as migrations do trem (#639)",
+    "files": [
+     "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql"
+    ]
+   },
    {
     "sha": "e071b27",
     "date": "2026-12-14",
@@ -142954,21 +143008,16 @@
     "files": [
      "supabase/migrations/20261212020000_versionar_crons_producao.sql"
     ]
-   },
-   {
-    "sha": "364fc7b",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): purge_dead_letter com escopo por organizacao (#530)",
-    "files": [
-     "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
     6
+   ],
+   [
+    "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
+    2
    ],
    [
     "src/App.tsx",
@@ -143040,10 +143089,6 @@
    ],
    [
     "src/components/lux/EnrichmentCostPanel.tsx",
-    1
-   ],
-   [
-    "src/components/lux/SettingsView.tsx",
     1
    ]
   ]

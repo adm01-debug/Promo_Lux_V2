@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e071b27206` · branch `main` · 2026-12-14 04:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfc8e57229` · branch `main` · 2026-12-14 04:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -782,6 +782,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_mirror_carriers_updated_at | BEFORE UPDATE | `mirror_carriers` | `tg_mirror_set_updated_at` |  |
 | trg_mirror_contacts_updated_at | BEFORE UPDATE | `mirror_contacts` | `tg_mirror_set_updated_at` |  |
 | trg_mirror_employees_updated_at | BEFORE UPDATE | `mirror_employees` | `tg_mirror_set_updated_at` |  |
+| audit_logs_org_existente | BEFORE INSERT | `audit_logs` | `audit_logs_org_existente` |  |
 | audit_logs_append_only | BEFORE UPDATE OR DELETE | `audit_logs` | `audit_logs_append_only` |  |
 | trg_enrichment_provider_pricing_updated | BEFORE UPDATE | `enrichment_provider_pricing` | `update_updated_at_column` |  |
 

@@ -114,6 +114,7 @@
   "atualiza_taxa_da_sessao_lusha",
   "audit_log_facets",
   "audit_logs_append_only",
+  "audit_logs_org_existente",
   "auditar_contato_lusha",
   "authenticate_api_key",
   "auto_tune_queue_slas",
@@ -433,6 +434,13 @@
    "evento": "update or delete",
    "tabela": "audit_logs",
    "funcao": "audit_logs_append_only"
+  },
+  {
+   "nome": "audit_logs_org_existente",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "audit_logs",
+   "funcao": "audit_logs_org_existente"
   },
   {
    "nome": "tr_update_auth_rate_limits_updated_at",
@@ -3373,7 +3381,8 @@
     "workflow-engine"
    ],
    "triggers": [
-    "audit_logs_append_only"
+    "audit_logs_append_only",
+    "audit_logs_org_existente"
    ],
    "sem_rls": false,
    "nao_usada": false

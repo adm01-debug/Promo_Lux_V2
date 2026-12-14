@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e071b27206` · branch `main` · 2026-12-14 04:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfc8e57229` · branch `main` · 2026-12-14 04:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -343,6 +343,7 @@
 - `atualiza_taxa_da_sessao_do_contato`
 - `atualiza_taxa_da_sessao_lusha`
 - `audit_log_facets`
+- `audit_logs_org_existente`
 - `auditar_contato_lusha`
 - `authenticate_api_key`
 - `auto_tune_queue_slas`

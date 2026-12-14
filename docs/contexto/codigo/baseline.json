@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e071b272065876e2dcc061b1ad01824df1342345",
+  "commit": "dfc8e57229ccee532dc687b038d3bfe7f740bb1b",
   "branch": "main",
-  "data_commit": "2026-12-14T03:54:06Z",
+  "data_commit": "2026-12-14T01:35:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "dfc8e57",
+    "data": "2026-12-14",
+    "assunto": "fix(banco): auditoria tolera org inexistente e destrava as migrations do trem (#639)"
+   },
    {
     "sha": "e071b27",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "5cd0929",
     "data": "2026-12-13",
     "assunto": "fix(dashboard): receita em pipeline rotulada na moeda real (#559)"
-   },
-   {
-    "sha": "07e96ca",
-    "data": "2026-12-13",
-    "assunto": "fix(rls): leitura do espelho de entidades restrita a administrador (#556)"
    }
   ],
   "arquivos_mudados_7d": 434,
