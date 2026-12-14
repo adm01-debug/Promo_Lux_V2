@@ -1,4 +1,5 @@
-import { Play, Pause, Trash2, Loader2, ArrowRight, Globe, ChevronRight, Activity, Database, Filter, Mail, Clock, GitBranch, Bell, Webhook, Tag, CalendarClock, Zap } from "lucide-react";
+import { useState } from "react";
+import { Play, Pause, Trash2, Loader2, ArrowRight, Globe, ChevronRight, Activity, Database, Filter, Mail, Clock, GitBranch, Bell, Webhook, Tag, CalendarClock, Zap, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -8,6 +9,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { AGENDA_OPCOES, agendaDoWorkflow, rotuloDaAgenda } from "@/lib/workflows/agenda";
 import type { Workflow } from "@/lib/api/workflows";
+import { RunHistoryDrawer, type RunDoWorkflow } from "@/components/lux/workflows/RunHistoryDrawer";
 import {
   EVENTOS_DE_WORKFLOW,
   FILTROS_DE_EVENTO,
@@ -86,6 +88,7 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
   const config = statusConfig[wf.status] || statusConfig.draft;
   const steps = (wf.steps || defaultSteps) as typeof defaultSteps;
   const lastRun = wf.workflow_runs?.[0];
+  const [historicoAberto, setHistoricoAberto] = useState(false);
   const agenda = agendaDoWorkflow(wf.config);
   const gatilhos = gatilhosDoWorkflow(wf.config);
 
@@ -283,6 +286,16 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
                 </div>
               )}
 
+              {/* Gap F11: histórico completo de execuções */}
+              <RunHistoryDrawer
+                workflowId={wf.id}
+                workflowName={wf.name}
+                open={historicoAberto}
+                onOpenChange={setHistoricoAberto}
+                onViewRun={onViewRun}
+                runsDemo={(wf.workflow_runs ?? []) as unknown as RunDoWorkflow[]}
+              />
+
               {/* Progress bar */}
               {(wf.success_rate || 0) > 0 && (
                 <div className="h-1.5 bg-secondary rounded-full overflow-hidden">
@@ -302,6 +315,9 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
                     <Activity className="h-3 w-3" /> Ver Execução
                   </Button>
                 )}
+                <Button size="sm" variant="outline" className="gap-1 text-xs" onClick={(e) => { e.stopPropagation(); setHistoricoAberto(true); }}>
+                  <History className="h-3 w-3" /> Histórico
+                </Button>
                 {canEdit && wf.status === "active" ? (
                   <Button size="sm" variant="outline" className="gap-1 text-xs" onClick={(e) => { e.stopPropagation(); onToggleStatus(wf.id, "paused"); }}>
                     <Pause className="h-3 w-3" /> Pausar
