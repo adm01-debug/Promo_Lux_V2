@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
+import { ABRIR_ONBOARDING_KEY } from "@/components/lux/onboarding/BoasVindasMembro";
 
 const STORAGE_KEY = "lux:active-org";
 
@@ -35,6 +36,15 @@ export default function AcceptInvite() {
       }
       setStatus("ok");
       toast({ title: "Convite aceito", description: "Você agora faz parte deste workspace." });
+      // Onboarding pós-aceite: o guia de primeiros passos abre uma única vez
+      // para quem acabou de entrar no workspace (R1.3). Marcado fora do
+      // try/catch acima de propósito — "convite aceito" e "guia aberto" são
+      // fatos independentes.
+      try {
+        localStorage.setItem(ABRIR_ONBOARDING_KEY, "true");
+      } catch {
+        /* storage indisponível (modo privado): o guia simplesmente não abre */
+      }
       setTimeout(() => navigate("/", { replace: true }), 1200);
     } catch (e) {
       setStatus("error");
