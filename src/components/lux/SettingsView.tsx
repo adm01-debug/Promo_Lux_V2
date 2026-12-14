@@ -21,6 +21,7 @@ import { AccountDeletionPanel } from "@/components/lux/settings/AccountDeletionP
 import { IpAllowlistPanel } from "@/components/lux/settings/IpAllowlistPanel";
 import { OrgMfaPolicyPanel } from "@/components/lux/settings/OrgMfaPolicyPanel";
 import { ScimPanel } from "@/components/lux/settings/ScimPanel";
+import { PushNotificationsPanel } from "@/components/lux/settings/PushNotificationsPanel";
 import { CrmPanel } from "@/components/lux/settings/CrmPanel";
 import { CONECTORES_CRM } from "@/components/lux/settings/crm-conectores";
 import { AuditLogExportPanel } from "@/components/lux/settings/AuditLogExportPanel";
@@ -429,6 +430,9 @@ export const SettingsView = () => {
               </div>
               <div className="border-t border-border/20 pt-6">
                 <ScimPanel />
+              </div>
+              <div className="border-t border-border/20 pt-6">
+                <PushNotificationsPanel />
               </div>
             </div>
           )}
