@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "73bce40e2e1f26c00d7f45ec973e2db2a7eb2061",
+  "commit": "dfa7970de30464976a799aa2d273f86417e2823d",
   "branch": "main",
-  "data_commit": "2026-12-14T13:14:33-03:00",
+  "data_commit": "2026-12-14T13:59:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "dfa7970",
+    "data": "2026-12-14",
+    "assunto": "feat(analytics): PDF leva snapshot dos graficos e doc de gaps reflete o main (F4 + 11 itens) (#670)"
+   },
    {
     "sha": "73bce40",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "f6e2d6b",
     "data": "2026-12-14",
     "assunto": "feat(monitoramento): historico dos disjuntores na aba Disjuntores (#630)"
-   },
-   {
-    "sha": "b060de6",
-    "data": "2026-12-14",
-    "assunto": "docs(auditoria): auditoria exaustiva planejado x implementado (2026-12-14) (#632)"
    }
   ],
-  "arquivos_mudados_7d": 483,
+  "arquivos_mudados_7d": 487,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 800
+    "mudancas": 801
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 76
+    "mudancas": 75
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 76
+    "mudancas": 75
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1758,
-  "arquivos_codigo": 1079,
-  "linhas_codigo": 181993,
+  "arquivos_total": 1761,
+  "arquivos_codigo": 1082,
+  "linhas_codigo": 182280,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 144,
   "migrations": 438,
   "cron_jobs": 59,
-  "testes": 332,
+  "testes": 334,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 120
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 408,
-   "linhas": 67762
+   "linhas": 67767
   },
   "src/contexts": {
    "arquivos": 10,
@@ -591,8 +591,8 @@
    "linhas": 11307
   },
   "src/lib": {
-   "arquivos": 127,
-   "linhas": 12570
+   "arquivos": 130,
+   "linhas": 12852
   },
   "src/main.tsx": {
    "arquivos": 1,

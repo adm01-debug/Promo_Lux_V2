@@ -157,7 +157,8 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/use-toast.ts",
    "src/lib/exportAnalyticsPDF.ts",
-   "src/lib/exportAnalyticsXLSX.ts"
+   "src/lib/exportAnalyticsXLSX.ts",
+   "src/lib/graficosParaPDF.ts"
   ],
   "src/components/lux/AppBreadcrumbs.tsx": [
    "src/components/lux/layout/nav-items.ts",
@@ -2939,7 +2940,8 @@
    "src/hooks/useNavigationHistory.ts"
   ],
   "src/lib/exportAnalyticsPDF.ts": [
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/graficosParaPDF.ts"
   ],
   "src/lib/exportAnalyticsXLSX.ts": [
    "src/integrations/supabase/withOrg.ts",

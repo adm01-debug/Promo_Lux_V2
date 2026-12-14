@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 332,
+ "total": 334,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 308
+  "unit": 310
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 31
+   "arquivos": 33
   },
   {
    "padrao": "e2e/",
@@ -2057,6 +2057,24 @@
    "casos": 8
   },
   {
+   "arquivo": "src/lib/exportAnalyticsPDF.graficos.test.ts",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [
+    "src/lib/exportAnalyticsPDF.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/lib/graficosParaPDF.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/lib/graficosParaPDF.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/helpContent.test.ts",
    "tipo": "unit",
    "linhas": 58,
@@ -3276,9 +3294,11 @@
   "src/lib/dsar.ts": 1,
   "src/lib/encarregado-dados.ts": 1,
   "src/lib/enrichFailureMessages.ts": 1,
+  "src/lib/exportAnalyticsPDF.ts": 1,
   "src/lib/exportAnalyticsXLSX.ts": 1,
   "src/lib/exportCSV.ts": 1,
   "src/lib/geo.ts": 1,
+  "src/lib/graficosParaPDF.ts": 1,
   "src/lib/helpContent.ts": 1,
   "src/lib/helpLinks.ts": 1,
   "src/lib/ical.ts": 1,

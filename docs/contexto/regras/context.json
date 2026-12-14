@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "73bce40e2e1f26c00d7f45ec973e2db2a7eb2061",
+  "sha": "dfa7970de30464976a799aa2d273f86417e2823d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 16:53 UTC",
-  "files_total": 1781,
-  "code_files": 1534,
-  "code_lines": 221577
+  "generated_at": "2026-12-14 17:19 UTC",
+  "files_total": 1784,
+  "code_files": 1537,
+  "code_lines": 221864
  },
  "version": "1.3.2",
- "facts_hash": "1bbf8c007ed154e0",
+ "facts_hash": "b7584938f75934fb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 653,
+   ".ts": 656,
    ".sql": 451,
    ".tsx": 389,
    ".mjs": 28,
@@ -44646,7 +44646,7 @@
   {
    "module": "src/components",
    "files": 408,
-   "lines": 67762,
+   "lines": 67767,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -45204,8 +45204,8 @@
   },
   {
    "module": "src/lib",
-   "files": 127,
-   "lines": 12570,
+   "files": 130,
+   "lines": 12852,
    "tables": [
     "campaigns",
     "companies",
@@ -45236,11 +45236,12 @@
     "emailErrorMessages.ts: EmailErrorKind, EmailErrorSeverity, EmailErrorInfo, describeEmailError, isAuthErrorMessage",
     "encarregado-dados.ts: ENCARREGADO",
     "enrichFailureMessages.ts: EnrichFailureSeverity, EnrichFailureInfo, describeEnrichFailure",
-    "exportAnalyticsPDF.ts: exportAnalyticsPDF",
+    "exportAnalyticsPDF.ts: OpcoesRelatorioAnalytics, exportAnalyticsPDF",
     "exportAnalyticsXLSX.ts: soma, agruparPorSoma, porSetor, nomeArquivoAnalytics, exportAnalyticsXLSX",
     "exportCSV.ts: DANGEROUS_PREFIXES, sanitizeCell, downloadCSV",
     "exportRLSReport.ts: exportReportCSV, exportHistoryCSV, exportReportPDF, exportHistoryEntryPDF",
     "geo.ts: Ponto, distanciaKm, dentroDoRaio",
+    "graficosParaPDF.ts: GraficoCapturado, tituloDoGrafico, svgParaXml, capturarGraficos",
     "helpContent.ts: HelpCategoryId, HelpCategory, HelpArticle, HELP_CATEGORIES, HELP_ARTICLES, normalizarTermo",
     "helpLinks.ts: HELP_DESTINATIONS",
     "ical.ts: EventoIcal, escaparTextoIcal, dataIcal, dobrarLinhaIcal, montarIcs, nomeArquivoIcs",
@@ -45253,8 +45254,7 @@
     "redirectUriChecklist.ts: CheckSeverity, ChecklistItem, UriComparison, ChecklistReport, normalizeRedirectUri, buildRedirectUriChecklist",
     "reportarErro.ts: descreverErro, ReportarErroOptions, reportarErro, resetarEnvioDeErros",
     "rlsRegistry.ts: RLS_REGISTRY_TABLES, RLS_REGISTRY_EXEMPT",
-    "safe-next-path.ts: safeNextPath",
-    "sanitize.ts: escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail"
+    "safe-next-path.ts: safeNextPath"
    ],
    "docs": [
     "apiRateLimit.ts: Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
@@ -45306,11 +45306,14 @@
     "src/lib/emailErrorMessages.ts",
     "src/lib/encarregado-dados.ts",
     "src/lib/enrichFailureMessages.ts",
+    "src/lib/exportAnalyticsPDF.graficos.test.ts",
     "src/lib/exportAnalyticsPDF.ts",
     "src/lib/exportAnalyticsXLSX.ts",
     "src/lib/exportCSV.ts",
     "src/lib/exportRLSReport.ts",
     "src/lib/geo.ts",
+    "src/lib/graficosParaPDF.test.ts",
+    "src/lib/graficosParaPDF.ts",
     "src/lib/helpContent.test.ts",
     "src/lib/helpContent.ts",
     "src/lib/helpLinks.test.ts",
@@ -45361,10 +45364,7 @@
     "src/lib/__tests__/geo.test.ts",
     "src/lib/__tests__/ical.test.ts",
     "src/lib/__tests__/mfa-policy.test.ts",
-    "src/lib/__tests__/money.test.ts",
-    "src/lib/__tests__/orgErrorHandler.audit.test.ts",
-    "src/lib/__tests__/orgErrorHandler.e2e.test.ts",
-    "src/lib/__tests__/orgErrorHandler.mensagens.test.ts"
+    "src/lib/__tests__/money.test.ts"
    ]
   },
   {
@@ -52729,6 +52729,10 @@
    {
     "file": "src/lib/exportRLSReport.ts",
     "msg": "Bloqueado por pop-up. Permita pop-ups para exportar PDF."
+   },
+   {
+    "file": "src/lib/graficosParaPDF.ts",
+    "msg": "canvas 2d indisponivel"
    },
    {
     "file": "src/lib/orgErrorHandler.ts",
@@ -62339,9 +62343,34 @@
     "value": "\"full\""
    },
    {
+    "file": "src/lib/exportAnalyticsPDF.ts",
+    "name": "LARGURA_MM",
+    "value": "180"
+   },
+   {
+    "file": "src/lib/exportAnalyticsPDF.ts",
+    "name": "MARGEM_MM",
+    "value": "15"
+   },
+   {
+    "file": "src/lib/exportAnalyticsPDF.ts",
+    "name": "TOPO_MM",
+    "value": "28"
+   },
+   {
     "file": "src/lib/geo.ts",
     "name": "RAIO_DA_TERRA_KM",
     "value": "6371"
+   },
+   {
+    "file": "src/lib/graficosParaPDF.ts",
+    "name": "FUNDO",
+    "value": "\"#0A0D14\""
+   },
+   {
+    "file": "src/lib/graficosParaPDF.ts",
+    "name": "ESCALA",
+    "value": "2"
    },
    {
     "file": "src/lib/ical.ts",
@@ -75628,6 +75657,46 @@
    {
     "file": "src/integrations/supabase/__tests__/withOrg.trashRpc.test.ts",
     "name": "sem organizacao ativa nenhuma das tres sai"
+   },
+   {
+    "file": "src/lib/exportAnalyticsPDF.graficos.test.ts",
+    "name": "PDF de Analytics com snapshot dos gráficos (F4)"
+   },
+   {
+    "file": "src/lib/exportAnalyticsPDF.graficos.test.ts",
+    "name": "inclui uma imagem por gráfico capturado"
+   },
+   {
+    "file": "src/lib/exportAnalyticsPDF.graficos.test.ts",
+    "name": "sem gráficos o relatório continua sendo gerado"
+   },
+   {
+    "file": "src/lib/exportAnalyticsPDF.graficos.test.ts",
+    "name": "abre página nova quando os gráficos não cabem na primeira"
+   },
+   {
+    "file": "src/lib/graficosParaPDF.test.ts",
+    "name": "snapshot dos gráficos no PDF (F4)"
+   },
+   {
+    "file": "src/lib/graficosParaPDF.test.ts",
+    "name": "usa o <h3> do card como título do gráfico"
+   },
+   {
+    "file": "src/lib/graficosParaPDF.test.ts",
+    "name": "cai no título posicional quando o card não tem <h3>"
+   },
+   {
+    "file": "src/lib/graficosParaPDF.test.ts",
+    "name": "serializa com xmlns e tamanho explícito"
+   },
+   {
+    "file": "src/lib/graficosParaPDF.test.ts",
+    "name": "ignora SVG sem dimensão em vez de gerar imagem vazia"
+   },
+   {
+    "file": "src/lib/graficosParaPDF.test.ts",
+    "name": "só considera os svg de gráfico do Recharts"
    },
    {
     "file": "src/lib/helpContent.test.ts",
@@ -114108,7 +114177,7 @@
   },
   "src/components/lux/AnalyticsView.tsx": {
    "path": "src/components/lux/AnalyticsView.tsx",
-   "lines": 197,
+   "lines": 202,
    "exports": [
     "const AnalyticsView"
    ],
@@ -129165,10 +129234,22 @@
    ],
    "doc": "Resumo em PT-BR do motivo de um enriquecimento por CNPJ não ter concluído (etapa 269/270 do plano de QA). A fila `cnpj_enrich_queue` guarda `status` e `last_error` cru, que vem do provedor (CNPJá) ou do próprio worker. A tela NUNCA mostra esse texto: ele pode conter URL com parâmetro, corpo de respo …"
   },
+  "src/lib/exportAnalyticsPDF.graficos.test.ts": {
+   "path": "src/lib/exportAnalyticsPDF.graficos.test.ts",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "PDF de Analytics com snapshot dos gráficos (F4)",
+    "inclui uma imagem por gráfico capturado",
+    "sem gráficos o relatório continua sendo gerado",
+    "abre página nova quando os gráficos não cabem na primeira"
+   ]
+  },
   "src/lib/exportAnalyticsPDF.ts": {
    "path": "src/lib/exportAnalyticsPDF.ts",
-   "lines": 154,
+   "lines": 196,
    "exports": [
+    "interface OpcoesRelatorioAnalytics",
     "function exportAnalyticsPDF"
    ],
    "tables": [
@@ -129216,6 +129297,20 @@
      "sent"
     ]
    },
+   "params": [
+    {
+     "name": "LARGURA_MM",
+     "value": "180"
+    },
+    {
+     "name": "MARGEM_MM",
+     "value": "15"
+    },
+    {
+     "name": "TOPO_MM",
+     "value": "28"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -129335,6 +129430,43 @@
    "percents": [
     "* da esfera perfeita é de ~0,3%, desprezível para o caso."
    ]
+  },
+  "src/lib/graficosParaPDF.test.ts": {
+   "path": "src/lib/graficosParaPDF.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "snapshot dos gráficos no PDF (F4)",
+    "usa o <h3> do card como título do gráfico",
+    "cai no título posicional quando o card não tem <h3>",
+    "serializa com xmlns e tamanho explícito",
+    "ignora SVG sem dimensão em vez de gerar imagem vazia",
+    "só considera os svg de gráfico do Recharts"
+   ]
+  },
+  "src/lib/graficosParaPDF.ts": {
+   "path": "src/lib/graficosParaPDF.ts",
+   "lines": 94,
+   "exports": [
+    "interface GraficoCapturado",
+    "function tituloDoGrafico",
+    "function svgParaXml",
+    "function capturarGraficos"
+   ],
+   "errors": [
+    "canvas 2d indisponivel"
+   ],
+   "params": [
+    {
+     "name": "FUNDO",
+     "value": "\"#0A0D14\""
+    },
+    {
+     "name": "ESCALA",
+     "value": "2"
+    }
+   ],
+   "doc": "Snapshot dos gráficos para o PDF de Analytics (gap F4). Os gráficos da tela são SVG do Recharts. Para entrar no PDF eles precisam virar PNG: serializa-se o `<svg>`, desenha-se num canvas e exporta-se como data URL. O Recharts escreve `fill`/`stroke` como atributos de apresentação, então o desenho so …"
   },
   "src/lib/helpContent.test.ts": {
    "path": "src/lib/helpContent.test.ts",
@@ -147215,10 +147347,24 @@
   }
  },
  "git": {
-  "sha": "73bce40e2e1f26c00d7f45ec973e2db2a7eb2061",
+  "sha": "dfa7970de30464976a799aa2d273f86417e2823d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "dfa7970",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(analytics): PDF leva snapshot dos graficos e doc de gaps reflete o main (F4 + 11 itens) (#670)",
+    "files": [
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+     "src/components/lux/AnalyticsView.tsx",
+     "src/lib/exportAnalyticsPDF.graficos.test.ts",
+     "src/lib/exportAnalyticsPDF.ts",
+     "src/lib/graficosParaPDF.test.ts",
+     "src/lib/graficosParaPDF.ts"
+    ]
+   },
    {
     "sha": "73bce40",
     "date": "2026-12-14",
@@ -147658,20 +147804,6 @@
      "src/lib/xlsx.test.ts",
      "src/lib/xlsx.ts"
     ]
-   },
-   {
-    "sha": "1292d43",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(ajuda): central de ajuda nativa em /ajuda (#626)",
-    "files": [
-     "src/App.tsx",
-     "src/components/lux/command-palette/commandPaletteData.ts",
-     "src/components/lux/layout/nav-items.ts",
-     "src/lib/helpContent.test.ts",
-     "src/lib/helpContent.ts",
-     "src/pages/HelpCenter.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -147708,6 +147840,10 @@
     3
    ],
    [
+    "src/components/lux/AnalyticsView.tsx",
+    2
+   ],
+   [
     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
     2
    ],
@@ -147740,19 +147876,15 @@
     2
    ],
    [
-    "src/App.tsx",
-    2
-   ],
-   [
     "src/pages/Monitoring.tsx",
     2
    ],
    [
-    "supabase/functions/email-writer-bulk/index.ts",
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     1
    ],
    [
-    "src/hooks/useDashboardLayout.ts",
+    "src/lib/exportAnalyticsPDF.graficos.test.ts",
     1
    ]
   ]

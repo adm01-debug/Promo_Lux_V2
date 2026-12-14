@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73bce40e2e` · branch `main` · 2026-12-14 16:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfa7970de3` · branch `main` · 2026-12-14 17:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2304,7 +2304,12 @@ _nenhum item encontrado_
 | `MAX_AUDIO_BYTES_UI` | `15` | `src/lib/audio-ligacao.ts` |
 | `BLOCO` | `0` | `src/lib/audio-ligacao.ts` |
 | `LARGURA_PADRAO` | `"full"` | `src/lib/dashboard-layout.ts` |
+| `LARGURA_MM` | `180` | `src/lib/exportAnalyticsPDF.ts` |
+| `MARGEM_MM` | `15` | `src/lib/exportAnalyticsPDF.ts` |
+| `TOPO_MM` | `28` | `src/lib/exportAnalyticsPDF.ts` |
 | `RAIO_DA_TERRA_KM` | `6371` | `src/lib/geo.ts` |
+| `FUNDO` | `"#0A0D14"` | `src/lib/graficosParaPDF.ts` |
+| `ESCALA` | `2` | `src/lib/graficosParaPDF.ts` |
 | `CRLF` | `"\r\n"` | `src/lib/ical.ts` |
 | `DURACAO_PADRAO_MINUTOS` | `30` | `src/lib/ical.ts` |
 | `FALLBACK_CURRENCY` | `"BRL"` | `src/lib/money.ts` |
@@ -3035,7 +3040,7 @@ _nenhum item encontrado_
 | Bitrix não configurado (secret BITRIX_WEBHOOK_BASE ausente). | `src/hooks/useOracleV2.ts` |
 | Busca de decisores falhou: ${msg} | `src/hooks/useOracleV2.ts` |
 | Conferência no Bitrix falhou: ${msg} | `src/hooks/useOracleV2.ts` |
-| … +173 linhas — lista completa em `context.json` | |
+| … +174 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3072,7 +3077,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2839 testes em 314 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2849 testes em 316 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3269,6 +3274,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts` | 6 | usePermissions - papel desconhecido nao e administrador · enquanto as organizacoes carregam, nao se declara admin · se a busca falhou, nao se declara admin · resolve para admin quando o escopo pessoal e confirmado … |
 | `src/hooks/__tests__/useScrapeQueueJobs.test.ts` | 6 | useScrapeQueueJobs · usa o prefixo que o realtime de scrape_jobs invalida · nao consulta quando nenhuma tarefa tem job ligado · deduplica e ordena os ids para a chave nao variar com a ordem da fila … |
 | `src/hooks/__tests__/useSidebarState.test.ts` | 6 | useSidebarState · starts expanded by default · toggles collapse state · persists collapsed state to localStorage … |
+| `src/lib/graficosParaPDF.test.ts` | 6 | snapshot dos gráficos no PDF (F4) · usa o <h3> do card como título do gráfico · cai no título posicional quando o card não tem <h3> · serializa com xmlns e tamanho explícito … |
 | `src/lib/__tests__/campaign-start.test.ts` | 6 | data de inicio da campanha · converte AAAA-MM-DD para meio-dia UTC, sem escorregar de dia em fuso negativo · devolve null para campo vazio ou incompleto, para o banco receber null · recusa data impossivel em vez de deixar o Date normalizar … |
 | `src/lib/__tests__/cohort.test.ts` | 6 | cohort · extrai o mes em UTC · conta diferenca em meses atravessando o ano · monta coortes contando empresas distintas e ignorando eventos fora da janela … |
 | `src/lib/__tests__/csv.test.ts` | 6 | buildCsv · prepends a UTF-8 BOM for Excel/PT-BR compatibility · quotes cells containing comma, quote, newline or semicolon · neutralizes formula injection (CSV injection) … |
@@ -3341,6 +3347,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/realtimeChannels.test.ts` | 4 | ADR-004: canais de Realtime · encontra os canais do front · todo canal carrega o escopo no nome · a lista de canais com nome fixo continua curta e explicita |
 | `src/integrations/supabase/__tests__/realtimeRls.test.ts` | 4 | ADR-004: tabelas publicadas no Realtime · encontra as tabelas publicadas · todas tem RLS habilitada em alguma migration · todas tem ao menos uma policy |
 | `src/integrations/supabase/__tests__/trashLabelColumns.test.ts` | 4 | TRASH_LABEL_COLUMN ↔ types.ts · cobre as oito tabelas com soft delete · a coluna de rotulo de %s (%s) existe no schema · deals usa title, nao name |
+| `src/lib/exportAnalyticsPDF.graficos.test.ts` | 4 | PDF de Analytics com snapshot dos gráficos (F4) · inclui uma imagem por gráfico capturado · sem gráficos o relatório continua sendo gerado · abre página nova quando os gráficos não cabem na primeira |
 | `src/lib/helpLinks.test.ts` | 4 | HELP_DESTINATIONS · nao aponta para o dominio morto lux-ai.com.br · usa o site institucional que responde e o e-mail da Promo · aponta a documentacao da API para o OpenAPI da public-api |
 | `src/tests/fuzzing-validation.test.ts` | 4 | Fuzzing & Validation: Webhooks and Edge Functions · should reject malformed JSON payloads · should reject missing required fields (e.g., event_type) · should handle invalid UUIDs gracefully |
 | `src/tests/multi-tenant.test.ts` | 4 | Multi-Tenant Isolation (SafeOrg) · should automatically inject organization_id into SELECT queries · should fail closed on SELECT when no organization is active · should block cross-tenant injection attempts in values |
@@ -3374,9 +3381,7 @@ _nenhum item encontrado_
 | `src/lib/mcp/__tests__/emissor-projeto.test.ts` | 3 | emissor de autenticacao do MCP (etapa 046) · usa o mesmo projeto do config.toml · aponta para um project ref plausivel, nunca para um projeto de teste |
 | `src/pages/PrivacyPolicy.test.tsx` | 3 | PrivacyPolicy · publica o encarregado com o mesmo nome e e-mail do módulo (art. 41, §1) · nao publica canal de contato no dominio morto lux-ai.com.br |
 | `src/pages/__tests__/AdminCompanies.demo.test.tsx` | 3 | AdminCompaniesView — modo demonstração · não chama admin-list-companies sem sessão e explica a ausência de dados · fora da demonstração consulta a function e renderiza a contagem |
-| `supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts` | 3 | CORS: origem restrita nas edge functions · encontra as edge functions · nenhuma devolve Access-Control-Allow-Origin com curinga |
-| `supabase/functions/_shared/__tests__/gmaps-mapper.test.ts` | 3 | parseCsv respects quoted commas and escapes · mapGmapsRow extracts full 36-field set from gosom CSV row · mapGmapsRow uses safe fallbacks for missing fields |
-| … +14 linhas — lista completa em `context.json` | | |
+| … +16 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 88,
+ "total": 89,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 76,
+  "lib": 77,
   "python": 5
  },
  "arquivos": [
@@ -1254,10 +1254,11 @@
    "arquivo": "src/lib/exportAnalyticsPDF.ts",
    "camada": "lib",
    "exports": [
+    "OpcoesRelatorioAnalytics",
     "exportAnalyticsPDF"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 196,
    "tabelas": [
     "campaigns",
     "companies",
@@ -1278,7 +1279,7 @@
    "usado_por_modulos": [
     "components/lux"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -1386,6 +1387,33 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/lux"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/graficosParaPDF.ts",
+   "camada": "lib",
+   "exports": [
+    "GraficoCapturado",
+    "capturarGraficos",
+    "svgParaXml",
+    "tituloDoGrafico"
+   ],
+   "export_default": null,
+   "linhas": 94,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/lux",
+    "lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false
