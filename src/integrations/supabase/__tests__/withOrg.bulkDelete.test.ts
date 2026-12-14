@@ -97,6 +97,8 @@ describe("db (withOrg) — bulk DELETE scope guards", () => {
         "deals",
         "email_accounts",
         "email_suppressions",
+        "email_templates",
+        "scheduled_reports",
         "webhooks",
         "workflows",
       ].sort(),
