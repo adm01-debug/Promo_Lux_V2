@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `330140438a` · branch `main` · 2026-12-14 11:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5bcc7ff088` · branch `main` · 2026-12-14 11:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pii_redaction_rules` | pii_rules_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
 | `pii_redaction_rules` | pii_rules_write_admin | ALL | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `next_best_actions` | Members view next_best_actions | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| … +90 linhas — lista completa em `context.json` | | | | | | |
+| … +98 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -601,6 +601,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `campaign_messages` | `step_index` | default 0 |
 | `campaign_messages` | `sent_at` | default now() |
 | `campaign_messages` | `created_at` | default now() |
+| `campaign_messages` | `channel` | default 'email' |
+| `campaign_messages` | `message_log_id` | FK → message_logs.id on delete set null |
 | `campaign_replies` | `id` | PK; default gen_random_uuid() |
 | `campaign_replies` | `organization_id` | obrigatório |
 | `campaign_replies` | `campaign_id` | obrigatório; FK → campaigns.id ON DELETE CASCADE |
@@ -615,9 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `api_request_logs` | `method` | obrigatório |
 | `api_request_logs` | `path` | obrigatório |
 | `api_request_logs` | `status_code` | obrigatório |
-| `api_request_logs` | `duration_ms` | obrigatório |
-| `api_request_logs` | `created_at` | default now() |
-| … +1037 linhas — lista completa em `context.json` | | |
+| … +1059 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -785,6 +785,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | garante_org_existente_no_log | BEFORE INSERT | `audit_logs` | `garante_org_existente_no_log` |  |
 | audit_logs_append_only | BEFORE UPDATE OR DELETE | `audit_logs` | `audit_logs_append_only` |  |
 | trg_enrichment_provider_pricing_updated | BEFORE UPDATE | `enrichment_provider_pricing` | `update_updated_at_column` |  |
+| trg_message_channels_updated | BEFORE UPDATE | `message_channels` | `update_updated_at_column` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1028,6 +1029,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `lead_score_modelo_ativo` | Proibido: lead_score_modelo_ativo exige vinculo com a organizacao | `supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql` |
 | `lead_score_com_modelo` | Proibido: lead_score_com_modelo exige vinculo com a organizacao | `supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql` |
 | `refresh_lead_score` | stakeholder % nao encontrado | `supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql` |
+| `message_channel_passphrase` | secret MESSAGE_SECRET_KEY ausente ou curto no vault | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
+| `message_channel_save` | canal invalido: % | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
+| `message_channel_save` | nome e identificador da conta sao obrigatorios | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
+| `message_channel_save` | usuario sem organizacao | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
+| `message_channel_save` | apenas manager/admin cadastra canal | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
+| `message_channel_save` | token do provedor e obrigatorio na criacao | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
+| `message_channel_save` | canal inexistente | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
+| `message_channel_save` | apenas manager/admin altera canal | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
+| `message_channel_secret` | sem permissao para usar a credencial deste canal | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1086,6 +1096,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `mirror_employees` | `status` | **livre (sem enum/CHECK)** |  |
 | `enrichment_provider_runs` | `status` | `error`, `hit`, `miss`, `skipped` |  |
 | `enrichment_provider_runs` | `http_status` | **livre (sem enum/CHECK)** |  |
+| `message_logs` | `status` | `delivered`, `failed`, `queued`, `sending`, `sent` | `queued` |
 | `v_lux_enrichment_health` | `cnt_other_status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1181,7 +1192,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `tags` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
 | `type` | `tech_adoption` | escreve, filtra | `supabase/functions/technographics-detect/index.ts` |
 | `type` | `technology_change` | escreve | `src/lib/demoData.ts` |
-| `type` | `text` | escreve | `src/lib/mcp/supabase.ts`<br>`src/lib/mcp/tools/get-company.ts`<br>`src/lib/mcp/tools/get-dashboard-stats.ts`<br>`src/lib/mcp/tools/list-companies.ts`<br>`src/lib/mcp/tools/list-decision-makers.ts`<br>… +3 |
+| `type` | `text` | escreve | `src/lib/mcp/supabase.ts`<br>`src/lib/mcp/tools/get-company.ts`<br>`src/lib/mcp/tools/get-dashboard-stats.ts`<br>`src/lib/mcp/tools/list-companies.ts`<br>`src/lib/mcp/tools/list-decision-makers.ts`<br>… +4 |
 | `type` | `totp` | escreve | `src/hooks/useMFA.ts` |
 | `type` | `wait` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `webhook` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
@@ -1221,7 +1232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `error_rate_limit` | compara | `supabase/functions/oracle-enrich-contact/index.ts` |
 | `status` | `expired` | compara, escreve | `src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/lusha-cookie-health/index.ts`<br>`supabase/functions/prune-job-exports/index.ts` |
 | `status` | `expiring_soon` | compara | `src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
-| `status` | `failed` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>… +19 |
+| `status` | `failed` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>… +20 |
 | `status` | `fulfilled` | compara | `src/components/lux/StakeholderFinderView.tsx` |
 | `status` | `healthy` | compara, escreve | `src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/_shared/places-fallback.ts`<br>`supabase/functions/health/index.ts`<br>`supabase/functions/lusha-cookie-health/index.ts` |
 | `status` | `hit` | compara, escreve | `supabase/functions/_shared/apollo-cache.ts`<br>`supabase/functions/_shared/enrichment-waterfall.ts`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
@@ -1235,7 +1246,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `pending` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/campaigns/CampaignRecipientsDrawer.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/monitoring/JobDetailsSheet.tsx`<br>… +15 |
 | `status` | `processed` | compara | `supabase/functions/export-scrape-job/index.ts` |
 | `status` | `processing` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts` |
-| `status` | `queued` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts`<br>`src/hooks/useScrapeQueue.ts`<br>… +7 |
+| `status` | `queued` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts`<br>`src/hooks/useScrapeQueue.ts`<br>… +8 |
 | `status` | `refresh_failed` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`supabase/functions/email-poll-replies/index.ts` |
 | `status` | `rejected` | compara | `supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/scrape-queue-worker/index.ts` |
 | `status` | `replied` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
@@ -1243,7 +1254,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `retry` | escreve | `supabase/functions/instagram-worker/index.ts` |
 | `status` | `retrying` | compara, escreve | `src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/hooks/useWebhooks.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `running` | compara, escreve | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>… +9 |
-| `status` | `sending` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
+| `status` | `sending` | escreve | `supabase/functions/message-send/index.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `sent` | compara, escreve | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/hooks/useScheduledReports.ts`<br>`supabase/functions/send-scheduled-reports/index.ts` |
 | `status` | `sent_to_bitrix` | compara, escreve | `src/hooks/useOracleV2.ts`<br>`supabase/functions/oracle-push-bitrix/index.ts` |
 | `status` | `skipped` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`src/hooks/useScheduledReports.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-poll-replies/index.ts`<br>`supabase/functions/email-unsubscribe/index.ts`<br>… +5 |
@@ -1399,6 +1410,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | LeaderboardMetric | won_value \| won_deals \| activities \| new_companies | `src/hooks/useLeaderboard.ts` |
 | LostReasonCategory | price \| competitor \| timing \| no_budget \| no_fit \| no_response \| internal \| other | `src/hooks/useLostReasons.ts` |
 | MembershipAuditAction | added \| removed \| role_changed \| left \| other | `src/hooks/useMembershipAuditLog.ts` |
+| MessageChannelKind | whatsapp \| sms | `src/hooks/useMessageChannels.ts` |
 | View | dashboard \| icp \| workflows \| companies \| intent \| campaigns \| ai-agent \| analytics \| settings \| gmaps \| map \| stakeholders \| scrape-results \| organizations \| deals \| integrations \| org-violations \| rls-discovery \| monitoring \| automations \| recycle-bin \| suppressions \| lusha \| espelho | `src/hooks/useNavigationHistory.ts` |
 | NavigationDirection | forward \| back | `src/hooks/useNavigationHistory.ts` |
 | NbaActionType | follow_up \| call \| email \| linkedin \| meeting \| proposal \| reengage \| close | `src/hooks/useNextBestActions.ts` |
@@ -1595,6 +1607,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { company_name: z.string().min(1).max(255), departments: z.array(z.string().min(1).max(100)).min(1).max(10), company_id: z.string().uuid().optional(), bitrix_card_id: z.string().optional(), bitrix_user_id: z.string().optional(), session_size: z.number().int().min(1).max(25).default(20), }
   ```
+- **CorpoSchema** (`supabase/functions/message-send/index.ts`, z.object):
+  ```ts
+  { channel_id: z.string().uuid().optional(), to: z.string().min(8, "Informe o telefone com DDD").optional(), body: z.string().min(1, "Mensagem vazia").max(LIMITE_TEXTO_WHATSAPP, "Mensagem longa demais").optional(), dedupe_key: z.string().max(200).optional(), campaign_id: z.string().uuid().optional(), recipient_id: z.string().uuid().optional(), }
+  ```
 - **InputSchema** (`supabase/functions/oracle-enrich-contact/index.ts`, z.object):
   ```ts
   { contact_ids: z.array(z.string().uuid()).min(1).max(50), }
@@ -1701,6 +1717,7 @@ _nenhum item encontrado_
 | `audit-from` | type=date | `src/components/lux/settings/AuditLogExportPanel.tsx` |
 | `audit-to` | type=date | `src/components/lux/settings/AuditLogExportPanel.tsx` |
 | `dsar-email` | type=email | `src/components/lux/settings/DsarPanel.tsx` |
+| `canal-token` | type=password | `src/components/lux/settings/MessageChannelsPanel.tsx` |
 | `warmup-start` | type=number, min=1 | `src/components/lux/settings/WarmupPanel.tsx` |
 | `warmup-inc` | type=number, min=0 | `src/components/lux/settings/WarmupPanel.tsx` |
 | `warmup-max` | max, type=number, min=1, max | `src/components/lux/settings/WarmupPanel.tsx` |
@@ -2381,6 +2398,10 @@ _nenhum item encontrado_
 | `LUSHA_DM_API_VERSION` | `"v3"` | `supabase/functions/lusha-decision-makers/index.ts` |
 | `REVEAL_RATE_LIMIT_PER_HOUR` | `50` | `supabase/functions/lusha-reveal/index.ts` |
 | `ESCOPO` | `"mcp-query"` | `supabase/functions/mcp-query/index.ts` |
+| `ENVIO_RATE_LIMIT_PER_HOUR` | `30` | `supabase/functions/message-send/index.ts` |
+| `CRON_LOTE` | `20` | `supabase/functions/message-send/index.ts` |
+| `LIMITE_TEXTO_WHATSAPP` | `4096` | `supabase/functions/message-send/index.ts` |
+| `LIMITE_TEXTO_SMS` | `1600` | `supabase/functions/message-send/index.ts` |
 | `LOTE_PADRAO` | `3` | `supabase/functions/news-signals-collect/index.ts` |
 | `LOTE_MAX` | `10` | `supabase/functions/news-signals-collect/index.ts` |
 | `TIMEOUT_FETCH_MS` | `9` | `supabase/functions/news-signals-collect/index.ts` |
@@ -3390,6 +3411,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/components/lux/settings/CrmPanel.tsx` |
 | `notify` | `src/components/lux/workflows/WorkflowCard.tsx` |
 | `invoke(` | `src/hooks/useDlqReplay.ts` |
+| `invoke(` | `src/hooks/useMessageChannels.ts` |
 | `invoke(` | `src/hooks/usePushSubscription.ts` |
 | `invoke(` | `src/hooks/useRateLimit.ts` |
 | `notify` | `src/hooks/useRealtimeScrapeJobs.ts` |
@@ -3511,6 +3533,7 @@ _nenhum item encontrado_
 | * Acesso: apenas admins (gate feito por `usePermissions` no caller). | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | * Abrir o pedido não apaga nada: inicia o prazo legal de 30 dias e registra um | `src/components/lux/settings/AccountDeletionPanel.tsx` |
 | Merge: rotacionar só o token não pode apagar o client_id já gravado. | `src/components/lux/settings/CrmPanel.tsx` |
+| `message_channel_save`; depois a tela mostra apenas os 4 últimos dígitos. | `src/components/lux/settings/MessageChannelsPanel.tsx` |
 | controla — permissao, assinatura e remocao. | `src/components/lux/settings/PushNotificationsPanel.tsx` |
 | (comparação sem diferenciar maiúsculas) e no máximo 20. | `src/components/lux/stakeholders/stakeholder-form-utils.ts` |
 | Regras: company_id não vazio; user_id somente dígitos. | `src/hooks/oracleV2Helpers.ts` |
@@ -3735,5 +3758,4 @@ _nenhum item encontrado_
 | robots.txt proibe, e no maximo `limite` paginas — o custo e previsivel. | `supabase/functions/_shared/web-scrape/discover.ts` |
 | * Links cortados pelo limite. */ | `supabase/functions/_shared/web-scrape/discover.ts` |
 | o limite de paginas ja contem o risco. | `supabase/functions/_shared/web-scrape/discover.ts` |
-| * SPA sem SSR: shell HTML mínimo, texto visível curto e scripts pesados. | `supabase/functions/_shared/web-scrape/heuristics.ts` |
-| … +166 linhas — lista completa em `context.json` | |
+| … +169 linhas — lista completa em `context.json` | |

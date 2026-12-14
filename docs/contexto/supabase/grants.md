@@ -278,6 +278,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.lusha_search_sessions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lusha_search_sessions | ci_guards_ro | SELECT |
 | public.lusha_search_sessions | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.message_channels | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.message_channels | ci_guards_ro | SELECT |
+| public.message_channels | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.message_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.message_logs | ci_guards_ro | SELECT |
+| public.message_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.mirror_carriers | authenticated | SELECT |
 | public.mirror_carriers | ci_guards_ro | SELECT |
 | public.mirror_carriers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -834,6 +840,11 @@ _nenhum_
 | public.mark_email_template_used(_template_id uuid) | authenticated | EXECUTE |
 | public.mark_email_template_used(_template_id uuid) | service_role | EXECUTE |
 | public.mascarar_contato_lusha(_valor text) | service_role | EXECUTE |
+| public.message_channel_passphrase() | service_role | EXECUTE |
+| public.message_channel_save(_channel_id uuid, _channel text, _name text, _account_ref text, _from_number text, _secret text) | authenticated | EXECUTE |
+| public.message_channel_save(_channel_id uuid, _channel text, _name text, _account_ref text, _from_number text, _secret text) | service_role | EXECUTE |
+| public.message_channel_secret(_channel_id uuid) | authenticated | EXECUTE |
+| public.message_channel_secret(_channel_id uuid) | service_role | EXECUTE |
 | public.my_account_deletion_request() | authenticated | EXECUTE |
 | public.my_account_deletion_request() | service_role | EXECUTE |
 | public.my_deletion_dsar_status() | authenticated | EXECUTE |

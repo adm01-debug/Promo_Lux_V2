@@ -199,6 +199,14 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.lusha_search_sessions | lss_select | SELECT | PERMISSIVE | public | `((user_id = auth.uid()) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |  |
 | public.lusha_search_sessions | lss_service_role | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.lusha_search_sessions | lss_update | UPDATE | PERMISSIVE | public | `((user_id = auth.uid()) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))` | `((user_id = auth.uid()) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |
+| public.message_channels | Admins create message channels | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |
+| public.message_channels | Admins delete message channels | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |  |
+| public.message_channels | Admins update message channels | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |
+| public.message_channels | Admins view message channels | SELECT | PERMISSIVE | authenticated | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND has_org_role(organization_id, auth.uid(), 'manager'::app_role))` |  |
+| public.message_logs | Admin delete message logs | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
+| public.message_logs | Org members view message logs | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.message_logs | SDR+ insert message logs | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
+| public.message_logs | SDR+ update message logs | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.mirror_carriers | mirror_carriers_read | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.mirror_contacts | mirror_contacts_read | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.mirror_employees | mirror_employees_read | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |

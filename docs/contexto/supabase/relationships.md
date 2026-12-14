@@ -28,6 +28,7 @@
 | public.campaign_meetings | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.campaign_messages | campaign_id | public.campaigns | id | CASCADE | NO ACTION |
 | public.campaign_messages | email_account_id | public.email_accounts | id | SET NULL | NO ACTION |
+| public.campaign_messages | message_log_id | public.message_logs | id | SET NULL | NO ACTION |
 | public.campaign_messages | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.campaign_messages | recipient_id | public.campaign_recipients | id | CASCADE | NO ACTION |
 | public.campaign_recipients | campaign_id | public.campaigns | id | CASCADE | NO ACTION |
@@ -108,6 +109,11 @@
 | public.lusha_dm_search_history | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.lusha_search_sessions | company_id | public.companies | id | SET NULL | NO ACTION |
 | public.lusha_search_sessions | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.message_channels | created_by | auth.users | id | SET NULL | NO ACTION |
+| public.message_channels | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.message_logs | channel_id | public.message_channels | id | SET NULL | NO ACTION |
+| public.message_logs | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.message_logs | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.mirror_carriers | origin_key | public.mirror_origins | key | NO ACTION | NO ACTION |
 | public.mirror_contacts | origin_key | public.mirror_origins | key | NO ACTION | NO ACTION |
 | public.mirror_employees | origin_key | public.mirror_origins | key | NO ACTION | NO ACTION |

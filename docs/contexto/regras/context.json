@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "330140438ae9c6a0626e0afe7d59c3b3f00e9924",
+  "sha": "5bcc7ff088c08ce536ed41fac654a121628573a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 11:44 UTC",
-  "files_total": 1774,
-  "code_files": 1527,
-  "code_lines": 219362
+  "generated_at": "2026-12-14 11:59 UTC",
+  "files_total": 1779,
+  "code_files": 1532,
+  "code_lines": 220946
  },
  "version": "1.3.2",
- "facts_hash": "d303198f90e3bf2a",
+ "facts_hash": "edc84a772fed4614",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 651,
-   ".sql": 450,
-   ".tsx": 385,
+   ".ts": 653,
+   ".sql": 451,
+   ".tsx": 387,
    ".mjs": 28,
    ".py": 7,
    ".js": 5,
@@ -284,6 +284,7 @@
     "email-unsubscribe",
     "public-api",
     "email-oauth-callback",
+    "message-send",
     "mcp",
     "send-scheduled-reports",
     "scim",
@@ -3566,6 +3567,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql"
+     },
+     {
+      "name": "channel",
+      "type": "text not null default 'email'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "message_log_id",
+      "type": "uuid references public.message_logs(id) on delete set null",
+      "fk": "message_logs.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
      },
      {
       "name": "send_error",
@@ -13583,6 +13598,213 @@
     "comment": "Membros de um time (public.teams). Usado por pode_ver_registro para visibilidade = team.",
     "origin": "migration"
    },
+   "message_channels": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid not null references public.organizations(id) on delete cascade",
+      "fk": "organizations.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "channel",
+      "type": "text not null check (channel in ('whatsapp', 'sms'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "name",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "account_ref",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "from_number",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "secret_ciphertext",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "secret_hint",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "is_active",
+      "type": "boolean not null default true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "created_by",
+      "type": "uuid references auth.users(id) on delete set null",
+      "fk": "users.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "deleted_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     }
+    ],
+    "constraints": [
+     "constraint message_channels_nome_unico unique (organization_id, name)"
+    ],
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+    "comment": "Credenciais por organizacao para WhatsApp Cloud API e Twilio SMS. Token cifrado, leitura so manager/admin.",
+    "origin": "migration"
+   },
+   "message_logs": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid not null references public.organizations(id) on delete cascade",
+      "fk": "organizations.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid references auth.users(id) on delete set null",
+      "fk": "users.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "channel_id",
+      "type": "uuid references public.message_channels(id) on delete set null",
+      "fk": "message_channels.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "channel",
+      "type": "text not null check (channel in ('whatsapp', 'sms'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "to_number",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "body",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "status",
+      "type": "text not null default 'queued' check (status in ('queued', 'sending', 'sent', 'failed', 'delivered'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "provider",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "provider_message_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "error_message",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "dedupe_key",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "sent_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+    "comment": "Um registro por envio externo (WhatsApp/SMS), com status do provedor e chave de idempotencia.",
+    "origin": "migration"
+   },
    "deal_lost_reason_stats": {
     "columns": [
      {
@@ -18249,6 +18471,86 @@
     "using": "deleted_at is null and public.is_org_member(organization_id, auth.uid()) and public.pode_ver_registro(visibility, user_id, organization_id)",
     "check": "",
     "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Admins view message channels",
+    "table": "message_channels",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "deleted_at is null and public.is_org_member(organization_id, auth.uid()) and public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "Admins create message channels",
+    "table": "message_channels",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "Admins update message channels",
+    "table": "message_channels",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "Admins delete message channels",
+    "table": "message_channels",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "Org members view message logs",
+    "table": "message_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "SDR+ insert message logs",
+    "table": "message_logs",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'sdr'::public.app_role)",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "SDR+ update message logs",
+    "table": "message_logs",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'sdr'::public.app_role)",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'sdr'::public.app_role)",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "Admin delete message logs",
+    "table": "message_logs",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    }
   ],
   "triggers": [
@@ -19709,6 +20011,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
+   },
+   {
+    "name": "trg_message_channels_updated",
+    "when": "BEFORE UPDATE",
+    "table": "message_channels",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    }
   ],
   "functions": {
@@ -24232,6 +24543,61 @@
      "team_members"
     ]
    },
+   "message_channel_passphrase": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v text; begin select decrypted_secret into v from vault.decrypted_secrets where name = 'MESSAGE_SECRET_KEY' limit 1; if v is null or length(v) < 16 then raise exception 'secret MESSAGE_SECRET_KEY ausente ou curto no vault' using errcode = '55000'; end if; return v; end;",
+    "raises": [
+     "secret MESSAGE_SECRET_KEY ausente ou curto no vault"
+    ],
+    "tables": [
+     "v",
+     "vault"
+    ]
+   },
+   "message_channel_save": {
+    "args": "_channel_id uuid, _channel text, _name text, _account_ref text, _from_number text, _secret text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_org uuid; v_id uuid; begin if _channel not in ('whatsapp', 'sms') then raise exception 'canal invalido: %', _channel using errcode = '22023'; end if; if coalesce(btrim(_name), '') = '' or coalesce(btrim(_account_ref), '') = '' then raise exception 'nome e identificador da conta sao obrigatorios' using errcode = '22023'; end if; if _channel_id is null then v_org := public.default_org_for_current_user(); if v_org is null then raise exception 'usuario sem organizacao' using errcode = '42501'; end if; if not public.has_org_role(v_org, auth.uid(), 'manager'::public.app_role) then raise exception 'apenas manager/admin cadastra canal' using errcode = '42501'; end if; if coalesce(btrim(_se …",
+    "raises": [
+     "canal invalido: %",
+     "nome e identificador da conta sao obrigatorios",
+     "usuario sem organizacao",
+     "apenas manager/admin cadastra canal",
+     "token do provedor e obrigatorio na criacao",
+     "canal inexistente",
+     "apenas manager/admin altera canal"
+    ],
+    "tables": [
+     "message_channels",
+     "v_id",
+     "v_org"
+    ]
+   },
+   "message_channel_secret": {
+    "args": "_channel_id uuid",
+    "returns": "table (\n  id uuid,\n  organization_id uuid,\n  channel text,\n  name text,\n  account_ref text,\n  from_number text,\n  is_active boolean,\n  secret_plain text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_org uuid; v_role text; begin v_role := coalesce( current_setting('request.jwt.claim.role', true), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role') ); select mc.organization_id into v_org from public.message_channels mc where mc.id = _channel_id and mc.deleted_at is null; if v_org is null then return; end if; if coalesce(v_role, '') <> 'service_role' and not public.has_org_role(v_org, auth.uid(), 'manager'::public.app_role) then raise exception 'sem permissao para usar a credencial deste canal' using errcode = '42501'; end if; return query select mc.id, mc.organization_id, mc.channel, mc.name, mc.account_ref, mc.from_number, mc.is_active, pgp_sym_decrypt(d …",
+    "raises": [
+     "sem permissao para usar a credencial deste canal"
+    ],
+    "tables": [
+     "message_channels",
+     "v_org"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -28117,6 +28483,46 @@
     "unique": false,
     "where": "where deleted_at is null",
     "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "idx_message_channels_org",
+    "table": "message_channels",
+    "columns": "organization_id, channel",
+    "unique": false,
+    "where": "where deleted_at is null",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "uq_message_logs_dedupe",
+    "table": "message_logs",
+    "columns": "organization_id, dedupe_key",
+    "unique": true,
+    "where": "where dedupe_key is not null",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "idx_message_logs_org_created",
+    "table": "message_logs",
+    "columns": "organization_id, created_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "idx_message_logs_status",
+    "table": "message_logs",
+    "columns": "organization_id, status",
+    "unique": false,
+    "where": "where status in ('queued', 'sending', 'failed')",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "idx_campaign_messages_message_log",
+    "table": "campaign_messages",
+    "columns": "message_log_id",
+    "unique": false,
+    "where": "where message_log_id is not null",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    }
   ],
   "cron_jobs": [
@@ -28161,6 +28567,12 @@
     "schedule": "20 4 * * *",
     "body": "select net.http_post( url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/prune-job-exports', headers := jsonb_build_object( 'Content-Type', 'application/json', 'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bear …",
     "src": "supabase/migrations/20261126180000_job_exports_retencao.sql"
+   },
+   {
+    "job": "message-dispatch-5min",
+    "schedule": "*/5 * * * *",
+    "body": "select net.http_post( url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/message-send', headers := jsonb_build_object( 'Content-Type', 'application/json', 'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' …",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    }
   ],
   "views": {
@@ -28647,6 +29059,7 @@
    "supabase/migrations/20261214182000_news_signals_d5.sql",
    "supabase/migrations/20261214190000_org_push_subscriptions.sql",
    "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
+   "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -28795,7 +29208,9 @@
    "enrichment_provider_runs": "enabled",
    "push_subscriptions": "enabled",
    "teams": "enabled",
-   "team_members": "enabled"
+   "team_members": "enabled",
+   "message_channels": "enabled",
+   "message_logs": "enabled"
   },
   "grants": [
    {
@@ -38797,6 +39212,102 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "message_channels",
+    "objkind": "table",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "message_channels",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "message_channels",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "message_logs",
+    "objkind": "table",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "message_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "message_logs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "message_channel_passphrase",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "message_channel_passphrase",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "message_channel_save",
+    "objkind": "function",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "message_channel_save",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "message_channel_secret",
+    "objkind": "function",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "message_channel_secret",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    }
   ],
   "raises": [
@@ -39989,6 +40500,51 @@
     "function": "refresh_lead_score",
     "msg": "stakeholder % nao encontrado",
     "src": "supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql"
+   },
+   {
+    "function": "message_channel_passphrase",
+    "msg": "secret MESSAGE_SECRET_KEY ausente ou curto no vault",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "canal invalido: %",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "nome e identificador da conta sao obrigatorios",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "usuario sem organizacao",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "apenas manager/admin cadastra canal",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "token do provedor e obrigatorio na criacao",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "canal inexistente",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "apenas manager/admin altera canal",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_secret",
+    "msg": "sem permissao para usar a credencial deste canal",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    }
   ],
   "seed": [],
@@ -40085,7 +40641,10 @@
    "table:teams": "Times dentro de uma organização; base do compartilhamento com visibilidade = team (gap A4).",
    "table:team_members": "Membros de um time (public.teams). Usado por pode_ver_registro para visibilidade = team.",
    "column:companies.visibility": "private = só o dono; team = membros de um time do dono; org = toda a organização (default).",
-   "column:campaigns.visibility": "private = só o dono; team = membros de um time do dono; org = toda a organização (default)."
+   "column:campaigns.visibility": "private = só o dono; team = membros de um time do dono; org = toda a organização (default).",
+   "column:campaign_messages.channel": "email (default, conta em email_account_id) | whatsapp | sms (log em message_log_id).",
+   "table:message_channels": "Credenciais por organizacao para WhatsApp Cloud API e Twilio SMS. Token cifrado, leitura so manager/admin.",
+   "table:message_logs": "Um registro por envio externo (WhatsApp/SMS), com status do provedor e chave de idempotencia."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -41412,6 +41971,30 @@
     "errors": [
      "Configura\\xE7\\xE3o do backend indispon\\xEDvel para esta ferramenta."
     ],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
+    "name": "message-send",
+    "file": "supabase/functions/message-send/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "message_logs",
+     "profiles"
+    ],
+    "env": [
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": true
@@ -42838,7 +43421,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 404,
+  "components_count": 406,
   "hooks": [
    {
     "name": "useContacts",
@@ -43247,6 +43830,10 @@
    {
     "name": "useMembershipAuditLogPaged",
     "file": "src/hooks/useMembershipAuditLog.ts"
+   },
+   {
+    "name": "useMessageChannels",
+    "file": "src/hooks/useMessageChannels.ts"
    },
    {
     "name": "useNavigationHistory",
@@ -44050,8 +44637,8 @@
   },
   {
    "module": "src/components",
-   "files": 404,
-   "lines": 66754,
+   "files": 406,
+   "lines": 67253,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -44234,6 +44821,7 @@
     "src/components/lux/KeyboardShortcutsDialog.tsx",
     "src/components/lux/LushaIntelligenceView.tsx",
     "src/components/lux/LuxImage.tsx",
+    "src/components/lux/MessageComposerDialog.tsx",
     "src/components/lux/NotificationsPanel.tsx",
     "src/components/lux/OnboardingTour.tsx",
     "src/components/lux/OrgErrorBanner.tsx",
@@ -44264,8 +44852,7 @@
     "src/components/lux/motion-variants.ts",
     "src/components/lux/view-skeleton-map.tsx",
     "src/components/lux/__tests__/AIAgentView.stream.test.ts",
-    "src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx",
-    "src/components/lux/__tests__/AutomationsList.test.tsx"
+    "src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx"
    ]
   },
   {
@@ -44309,8 +44896,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 146,
-   "lines": 17727,
+   "files": 147,
+   "lines": 17906,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -44357,6 +44944,7 @@
     "ipc_config",
     "lead_scores",
     "lusha_credit_usage_log",
+    "message_channels",
     "mirror_carriers",
     "mirror_contacts",
     "mirror_employees",
@@ -44526,6 +45114,7 @@
     "src/hooks/useLushaCreditUsage.ts",
     "src/hooks/useMFA.ts",
     "src/hooks/useMembershipAuditLog.ts",
+    "src/hooks/useMessageChannels.ts",
     "src/hooks/useNavigationHistory.ts",
     "src/hooks/useNextBestActions.ts",
     "src/hooks/useNotificationCount.ts",
@@ -44542,14 +45131,13 @@
     "src/hooks/usePermissions.ts",
     "src/hooks/usePersistedFilters.ts",
     "src/hooks/usePiiRules.ts",
-    "src/hooks/usePlacesApiUsage.ts",
-    "src/hooks/usePushSubscription.ts"
+    "src/hooks/usePlacesApiUsage.ts"
    ]
   },
   {
    "module": "src/integrations",
    "files": 19,
-   "lines": 11146,
+   "lines": 11307,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -44882,8 +45470,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 259,
-   "lines": 47742,
+   "files": 260,
+   "lines": 48114,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -44927,6 +45515,7 @@
     "lusha_contacts",
     "lusha_credit_usage_log",
     "lusha_search_sessions",
+    "message_logs",
     "mirror_carriers",
     "mirror_origins",
     "mirror_suppliers",
@@ -45113,8 +45702,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 437,
-   "lines": 36628,
+   "files": 438,
+   "lines": 37001,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -46119,6 +46708,25 @@
      "supabase/functions/oracle-search-decisors/index.ts"
     ]
    },
+   "message_channels": {
+    "select": [
+     "src/hooks/useMessageChannels.ts"
+    ],
+    "update": [
+     "src/hooks/useMessageChannels.ts"
+    ]
+   },
+   "message_logs": {
+    "update": [
+     "supabase/functions/message-send/index.ts"
+    ],
+    "select": [
+     "supabase/functions/message-send/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/message-send/index.ts"
+    ]
+   },
    "mirror_carriers": {
     "select": [
      "src/hooks/useEspelhoEntidades.ts",
@@ -46394,6 +47002,7 @@
      "src/hooks/useSkin.ts",
      "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
      "supabase/functions/_shared/notification-preferences.ts",
+     "supabase/functions/message-send/index.ts",
      "supabase/functions/rls-tests/index.ts"
     ],
     "update": [
@@ -47019,8 +47628,10 @@
    ],
    "campaign_messages": [
     "campaign_id",
+    "channel",
     "delivery_status",
     "id",
+    "message_log_id",
     "provider",
     "recipient_id",
     "rfc822_message_id",
@@ -47533,6 +48144,24 @@
     "total_found",
     "user_id"
    ],
+   "message_channels": [
+    "deleted_at",
+    "id",
+    "organization_id"
+   ],
+   "message_logs": [
+    "body",
+    "channel",
+    "channel_id",
+    "dedupe_key",
+    "id",
+    "organization_id",
+    "provider_message_id",
+    "sent_at",
+    "status",
+    "to_number",
+    "user_id"
+   ],
    "mirror_carriers": [
     "company_id"
    ],
@@ -47648,6 +48277,7 @@
     "id",
     "notification_prefs",
     "onboarding_completed",
+    "phone",
     "skin",
     "user_id"
    ],
@@ -48296,6 +48926,7 @@
     "supabase/functions/lusha-reveal/index.ts",
     "supabase/functions/lusha-search/index.ts",
     "supabase/functions/mcp-query/index.ts",
+    "supabase/functions/message-send/index.ts",
     "supabase/functions/news-signals-collect/index.ts",
     "supabase/functions/oracle-cookies-preflight/index.ts",
     "supabase/functions/oracle-enrich-contact/index.ts",
@@ -48380,6 +49011,7 @@
     "supabase/functions/lusha-reveal/index.ts",
     "supabase/functions/lusha-search/index.ts",
     "supabase/functions/mcp-query/index.ts",
+    "supabase/functions/message-send/index.ts",
     "supabase/functions/news-signals-collect/index.ts",
     "supabase/functions/oracle-cookies-preflight/index.ts",
     "supabase/functions/oracle-enrich-contact/index.ts",
@@ -48463,6 +49095,7 @@
     "supabase/functions/lusha-search/index.ts",
     "supabase/functions/mcp-query/index.ts",
     "supabase/functions/mcp/index.ts",
+    "supabase/functions/message-send/index.ts",
     "supabase/functions/news-signals-collect/index.ts",
     "supabase/functions/oracle-cookies-preflight/index.ts",
     "supabase/functions/oracle-enrich-contact/index.ts",
@@ -48647,6 +49280,7 @@
    ],
    "check_oracle_rate_limit": [
     "supabase/functions/lusha-reveal/index.ts",
+    "supabase/functions/message-send/index.ts",
     "supabase/functions/oracle-push-bitrix/index.ts",
     "supabase/functions/oracle-search-decisors/index.ts"
    ],
@@ -48727,6 +49361,7 @@
     "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/lusha-reveal/index.ts",
     "supabase/functions/mcp/index.ts",
+    "supabase/functions/message-send/index.ts",
     "supabase/functions/web-scrape-discover/index.ts",
     "supabase/functions/web-scrape-enqueue/index.ts"
    ],
@@ -48888,6 +49523,12 @@
    ],
    "mark_email_template_used": [
     "src/hooks/useEmailTemplates.ts"
+   ],
+   "message_channel_save": [
+    "src/hooks/useMessageChannels.ts"
+   ],
+   "message_channel_secret": [
+    "supabase/functions/message-send/index.ts"
    ],
    "my_account_deletion_request": [
     "src/hooks/useAccountDeletion.ts"
@@ -49126,6 +49767,9 @@
    ],
    "lead-score-ai": [
     "src/components/lux/StakeholderFinderView.tsx"
+   ],
+   "message-send": [
+    "src/hooks/useMessageChannels.ts"
    ],
    "news-signals-collect": [
     "src/components/lux/IntentSignalsView.tsx"
@@ -49421,7 +50065,9 @@
     "enrichment_provider_runs",
     "push_subscriptions",
     "teams",
-    "team_members"
+    "team_members",
+    "message_channels",
+    "message_logs"
    ],
    "deals": [
     "deal_activities",
@@ -49517,6 +50163,10 @@
    {
     "table": "companies",
     "column": "hubspot_id"
+   },
+   {
+    "table": "profiles",
+    "column": "phone"
    },
    {
     "table": "profiles",
@@ -49761,6 +50411,14 @@
     "name": "SearchSchema",
     "kind": "object",
     "body": "{ company_name: z.string().min(1).max(255), departments: z.array(z.string().min(1).max(100)).min(1).max(10), company_id: z.string().uuid().optional(), bitrix_card_id: z.string().optional(), bitrix_user_id: z.string().optional(), session_size: z.number().int().min(1).max(25).default(20), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "name": "CorpoSchema",
+    "kind": "object",
+    "body": "{ channel_id: z.string().uuid().optional(), to: z.string().min(8, \"Informe o telefone com DDD\").optional(), body: z.string().min(1, \"Mensagem vazia\").max(LIMITE_TEXTO_WHATSAPP, \"Mensagem longa demais\").optional(), dedupe_key: z.string().max(200).optional(), campaign_id: z.string().uuid().optional(), recipient_id: z.string().uuid().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -50052,6 +50710,11 @@
     "rules": "type=email"
    },
    {
+    "file": "src/components/lux/settings/MessageChannelsPanel.tsx",
+    "field": "canal-token",
+    "rules": "type=password"
+   },
+   {
     "file": "src/components/lux/settings/WarmupPanel.tsx",
     "field": "warmup-start",
     "rules": "type=number, min=1"
@@ -50257,6 +50920,11 @@
     "file": "src/hooks/useMembershipAuditLog.ts",
     "name": "MembershipAuditAction",
     "values": "added | removed | role_changed | left | other"
+   },
+   {
+    "file": "src/hooks/useMessageChannels.ts",
+    "name": "MessageChannelKind",
+    "values": "whatsapp | sms"
    },
    {
     "file": "src/hooks/useNavigationHistory.ts",
@@ -52940,6 +53608,10 @@
     "text": "Merge: rotacionar só o token não pode apagar o client_id já gravado."
    },
    {
+    "file": "src/components/lux/settings/MessageChannelsPanel.tsx",
+    "text": "`message_channel_save`; depois a tela mostra apenas os 4 últimos dígitos."
+   },
+   {
     "file": "src/components/lux/settings/PushNotificationsPanel.tsx",
     "text": "controla — permissao, assinatura e remocao."
    },
@@ -54174,6 +54846,14 @@
    {
     "file": "supabase/functions/mcp-query/index.ts",
     "text": "O prazo abaixo corta a ESPERA desta funcao; o cancelamento do lado do banco"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "text": "conversa iniciada pelo negocio. Contem loop de um unico usuario sem atrapalhar"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "text": "* Telefone em E.164: apenas digitos, com `+` opcional na frente. */"
    },
    {
     "file": "supabase/functions/oracle-cookies-preflight/index.ts",
@@ -55924,6 +56604,16 @@
     "table": "campaign_messages",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "campaign_messages",
+    "column": "channel",
+    "rule": "default 'email'"
+   },
+   {
+    "table": "campaign_messages",
+    "column": "message_log_id",
+    "rule": "FK → message_logs.id on delete set null"
    },
    {
     "table": "campaign_replies",
@@ -60991,6 +61681,106 @@
     "rule": "primary key (team_id, user_id)"
    },
    {
+    "table": "message_channels",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "message_channels",
+    "column": "organization_id",
+    "rule": "obrigatório; FK → organizations.id on delete cascade"
+   },
+   {
+    "table": "message_channels",
+    "column": "channel",
+    "rule": "obrigatório; CHECK channel in ('whatsapp', 'sms')"
+   },
+   {
+    "table": "message_channels",
+    "column": "name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "message_channels",
+    "column": "account_ref",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "message_channels",
+    "column": "secret_ciphertext",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "message_channels",
+    "column": "is_active",
+    "rule": "default true"
+   },
+   {
+    "table": "message_channels",
+    "column": "created_by",
+    "rule": "FK → users.id on delete set null"
+   },
+   {
+    "table": "message_channels",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "message_channels",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "message_channels",
+    "column": "(tabela)",
+    "rule": "constraint message_channels_nome_unico unique (organization_id, name)"
+   },
+   {
+    "table": "message_logs",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "message_logs",
+    "column": "organization_id",
+    "rule": "obrigatório; FK → organizations.id on delete cascade"
+   },
+   {
+    "table": "message_logs",
+    "column": "user_id",
+    "rule": "FK → users.id on delete set null"
+   },
+   {
+    "table": "message_logs",
+    "column": "channel_id",
+    "rule": "FK → message_channels.id on delete set null"
+   },
+   {
+    "table": "message_logs",
+    "column": "channel",
+    "rule": "obrigatório; CHECK channel in ('whatsapp', 'sms')"
+   },
+   {
+    "table": "message_logs",
+    "column": "to_number",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "message_logs",
+    "column": "body",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "message_logs",
+    "column": "status",
+    "rule": "default 'queued'; CHECK status in ('queued', 'sending', 'sent', 'failed', 'delivered')"
+   },
+   {
+    "table": "message_logs",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
     "table": "org_leaderboard",
     "column": "activities",
     "rule": "obrigatório"
@@ -61991,6 +62781,26 @@
     "file": "supabase/functions/mcp-query/index.ts",
     "name": "ESCOPO",
     "value": "\"mcp-query\""
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "name": "ENVIO_RATE_LIMIT_PER_HOUR",
+    "value": "30"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "name": "CRON_LOTE",
+    "value": "20"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "name": "LIMITE_TEXTO_WHATSAPP",
+    "value": "4096"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "name": "LIMITE_TEXTO_SMS",
+    "value": "1600"
    },
    {
     "file": "supabase/functions/news-signals-collect/index.ts",
@@ -66875,6 +67685,48 @@
     "file": "supabase/functions/mcp-query/index.ts",
     "field": "role",
     "value": "admin",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "field": "status",
+    "value": "sending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "field": "status",
+    "value": "queued",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "field": "status",
+    "value": "sending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/message-send/index.ts",
+    "field": "status",
+    "value": "queued",
     "kind": "filtra"
    },
    {
@@ -81469,6 +82321,10 @@
     "call": "invoke("
    },
    {
+    "file": "src/hooks/useMessageChannels.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/hooks/usePushSubscription.ts",
     "call": "invoke("
    },
@@ -85533,6 +86389,86 @@
     "using": "deleted_at is null and public.is_org_member(organization_id, auth.uid()) and public.pode_ver_registro(visibility, user_id, organization_id)",
     "check": "",
     "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Admins view message channels",
+    "table": "message_channels",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "deleted_at is null and public.is_org_member(organization_id, auth.uid()) and public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "Admins create message channels",
+    "table": "message_channels",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "Admins update message channels",
+    "table": "message_channels",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "Admins delete message channels",
+    "table": "message_channels",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "Org members view message logs",
+    "table": "message_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "SDR+ insert message logs",
+    "table": "message_logs",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'sdr'::public.app_role)",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "SDR+ update message logs",
+    "table": "message_logs",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'sdr'::public.app_role)",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'sdr'::public.app_role)",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "name": "Admin delete message logs",
+    "table": "message_logs",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    }
   ],
   "db_triggers": [
@@ -86993,6 +87929,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
+   },
+   {
+    "name": "trg_message_channels_updated",
+    "when": "BEFORE UPDATE",
+    "table": "message_channels",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    }
   ],
   "db_functions": {
@@ -91516,6 +92461,61 @@
      "team_members"
     ]
    },
+   "message_channel_passphrase": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v text; begin select decrypted_secret into v from vault.decrypted_secrets where name = 'MESSAGE_SECRET_KEY' limit 1; if v is null or length(v) < 16 then raise exception 'secret MESSAGE_SECRET_KEY ausente ou curto no vault' using errcode = '55000'; end if; return v; end;",
+    "raises": [
+     "secret MESSAGE_SECRET_KEY ausente ou curto no vault"
+    ],
+    "tables": [
+     "v",
+     "vault"
+    ]
+   },
+   "message_channel_save": {
+    "args": "_channel_id uuid, _channel text, _name text, _account_ref text, _from_number text, _secret text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_org uuid; v_id uuid; begin if _channel not in ('whatsapp', 'sms') then raise exception 'canal invalido: %', _channel using errcode = '22023'; end if; if coalesce(btrim(_name), '') = '' or coalesce(btrim(_account_ref), '') = '' then raise exception 'nome e identificador da conta sao obrigatorios' using errcode = '22023'; end if; if _channel_id is null then v_org := public.default_org_for_current_user(); if v_org is null then raise exception 'usuario sem organizacao' using errcode = '42501'; end if; if not public.has_org_role(v_org, auth.uid(), 'manager'::public.app_role) then raise exception 'apenas manager/admin cadastra canal' using errcode = '42501'; end if; if coalesce(btrim(_se …",
+    "raises": [
+     "canal invalido: %",
+     "nome e identificador da conta sao obrigatorios",
+     "usuario sem organizacao",
+     "apenas manager/admin cadastra canal",
+     "token do provedor e obrigatorio na criacao",
+     "canal inexistente",
+     "apenas manager/admin altera canal"
+    ],
+    "tables": [
+     "message_channels",
+     "v_id",
+     "v_org"
+    ]
+   },
+   "message_channel_secret": {
+    "args": "_channel_id uuid",
+    "returns": "table (\n  id uuid,\n  organization_id uuid,\n  channel text,\n  name text,\n  account_ref text,\n  from_number text,\n  is_active boolean,\n  secret_plain text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_org uuid; v_role text; begin v_role := coalesce( current_setting('request.jwt.claim.role', true), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role') ); select mc.organization_id into v_org from public.message_channels mc where mc.id = _channel_id and mc.deleted_at is null; if v_org is null then return; end if; if coalesce(v_role, '') <> 'service_role' and not public.has_org_role(v_org, auth.uid(), 'manager'::public.app_role) then raise exception 'sem permissao para usar a credencial deste canal' using errcode = '42501'; end if; return query select mc.id, mc.organization_id, mc.channel, mc.name, mc.account_ref, mc.from_number, mc.is_active, pgp_sym_decrypt(d …",
+    "raises": [
+     "sem permissao para usar a credencial deste canal"
+    ],
+    "tables": [
+     "message_channels",
+     "v_org"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -92831,6 +93831,51 @@
     "function": "refresh_lead_score",
     "msg": "stakeholder % nao encontrado",
     "src": "supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql"
+   },
+   {
+    "function": "message_channel_passphrase",
+    "msg": "secret MESSAGE_SECRET_KEY ausente ou curto no vault",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "canal invalido: %",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "nome e identificador da conta sao obrigatorios",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "usuario sem organizacao",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "apenas manager/admin cadastra canal",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "token do provedor e obrigatorio na criacao",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "canal inexistente",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_save",
+    "msg": "apenas manager/admin altera canal",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "message_channel_secret",
+    "msg": "sem permissao para usar a credencial deste canal",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    }
   ],
   "db_generated": [],
@@ -93912,6 +94957,20 @@
      "type": "integer"
     },
     {
+     "table": "message_logs",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "delivered",
+      "failed",
+      "queued",
+      "sending",
+      "sent"
+     ],
+     "default": "queued",
+     "type": "text not null default 'queued' check (status in ('queued', 'sending', 'sent', 'failed', 'delivered'))"
+    },
+    {
      "table": "v_lux_enrichment_health",
      "column": "cnt_other_status",
      "enum": "",
@@ -94205,7 +95264,8 @@
       "escreve:src/lib/mcp/tools/list-decision-makers.ts",
       "escreve:src/lib/mcp/tools/list-scrape-jobs.ts",
       "escreve:supabase/functions/conversation-intel/index.ts",
-      "escreve:supabase/functions/mcp/index.ts"
+      "escreve:supabase/functions/mcp/index.ts",
+      "escreve:supabase/functions/message-send/index.ts"
      ],
      "job_completed": [
       "escreve:src/pages/Monitoring.tsx",
@@ -94423,6 +95483,7 @@
       "escreve:supabase/functions/cnpj-enrich-worker/index.ts",
       "escreve:supabase/functions/export-scrape-job/index.ts",
       "escreve:supabase/functions/gmaps-proxy/index.ts",
+      "escreve:supabase/functions/message-send/index.ts",
       "escreve:supabase/functions/send-scheduled-reports/index.ts",
       "escreve:supabase/functions/web-scrape-worker/index.ts",
       "escreve:supabase/functions/webhook-dispatcher/index.ts",
@@ -94439,8 +95500,10 @@
       "escreve:src/hooks/useWebScrape.ts",
       "escreve:supabase/functions/_shared/rlsTableRegistry.ts",
       "escreve:supabase/functions/instagram-worker/index.ts",
+      "escreve:supabase/functions/message-send/index.ts",
       "escreve:supabase/functions/workflow-engine/index.ts",
       "filtra:supabase/functions/instagram-enqueue/index.ts",
+      "filtra:supabase/functions/message-send/index.ts",
       "filtra:supabase/functions/web-scrape-discover/index.ts",
       "filtra:supabase/functions/web-scrape-enqueue/index.ts"
      ],
@@ -94689,6 +95752,10 @@
      "retry": [
       "escreve:supabase/functions/instagram-worker/index.ts"
      ],
+     "sending": [
+      "escreve:supabase/functions/message-send/index.ts",
+      "escreve:supabase/functions/webhook-dispatcher/index.ts"
+     ],
      "miss": [
       "compara:supabase/functions/oracle-enrich-contact/index.ts",
       "escreve:supabase/functions/oracle-enrich-contact/index.ts"
@@ -94713,9 +95780,6 @@
      ],
      "warning": [
       "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "sending": [
-      "escreve:supabase/functions/webhook-dispatcher/index.ts"
      ],
      "blocked": [
       "escreve:supabase/functions/webhook-dispatcher/index.ts"
@@ -96264,6 +97328,36 @@
      "service_role: true"
     ]
    },
+   "message_channels": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: deleted_at is null and public.is_org_member(organization_id, auth.uid()) and public.has_org_role(organization_id, auth.uid(),"
+    ],
+    "INSERT": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)"
+    ],
+    "UPDATE": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)"
+    ],
+    "DELETE": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)"
+    ]
+   },
+   "message_logs": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_org_member(organization_id, auth.uid())"
+    ],
+    "INSERT": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr'::public.app_role)"
+    ],
+    "UPDATE": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr'::public.app_role)"
+    ],
+    "DELETE": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)"
+    ]
+   },
    "mirror_carriers": {
     "rls": "enabled",
     "SELECT": [
@@ -97347,6 +98441,7 @@
    "supabase/functions/lusha-reveal/index.ts",
    "supabase/functions/lusha-search/index.ts",
    "supabase/functions/mcp-query/index.ts",
+   "supabase/functions/message-send/index.ts",
    "supabase/functions/news-signals-collect/index.ts",
    "supabase/functions/oracle-cookies-preflight/index.ts",
    "supabase/functions/oracle-enrich-contact/index.ts",
@@ -97606,7 +98701,8 @@
    "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql",
    "supabase/migrations/20261214182000_news_signals_d5.sql",
    "supabase/migrations/20261214190000_org_push_subscriptions.sql",
-   "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
+   "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -97748,6 +98844,9 @@
    "log_deal_stage_change",
    "log_queue_sla_change",
    "mark_email_template_used",
+   "message_channel_passphrase",
+   "message_channel_save",
+   "message_channel_secret",
    "my_account_deletion_request",
    "my_deletion_dsar_status",
    "notificar_tarefas_vencidas",
@@ -97864,6 +98963,7 @@
    "email-unsubscribe",
    "public-api",
    "email-oauth-callback",
+   "message-send",
    "mcp",
    "send-scheduled-reports",
    "scim",
@@ -107893,6 +108993,102 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "message_channels",
+    "objkind": "table",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "message_channels",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "message_channels",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "message_logs",
+    "objkind": "table",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "message_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "message_logs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "message_channel_passphrase",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "message_channel_passphrase",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "message_channel_save",
+    "objkind": "function",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "message_channel_save",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "message_channel_secret",
+    "objkind": "function",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "message_channel_secret",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    }
   ],
   "guards": [
@@ -108076,6 +109272,8 @@
    "push_subscriptions",
    "teams",
    "team_members",
+   "message_channels",
+   "message_logs",
    "deal_lost_reason_stats",
    "org_leaderboard",
    "sales_goal_progress",
@@ -108246,6 +109444,14 @@
    ],
    [
     "teams",
+    "deleted_at"
+   ],
+   [
+    "message_channels",
+    "is_active"
+   ],
+   [
+    "message_channels",
     "deleted_at"
    ],
    [
@@ -108707,6 +109913,14 @@
     "created_by"
    ],
    "team_members": [],
+   "message_channels": [
+    "created_at",
+    "created_by",
+    "updated_at"
+   ],
+   "message_logs": [
+    "created_at"
+   ],
    "deal_lost_reason_stats": [],
    "org_leaderboard": [],
    "sales_goal_progress": [],
@@ -109385,6 +110599,11 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `phone` usada no código não existe no schema de `profiles`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `user_id` usada no código não existe no schema de `profiles`",
     "where": []
    },
@@ -110035,7 +111254,7 @@
    "`mirror_employees.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`enrichment_provider_runs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "119/150 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
+   "119/152 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -114041,6 +115260,13 @@
     }
    ]
   },
+  "src/components/lux/MessageComposerDialog.tsx": {
+   "path": "src/components/lux/MessageComposerDialog.tsx",
+   "lines": 162,
+   "exports": [
+    "function MessageComposerDialog"
+   ]
+  },
   "src/components/lux/NotificationsPanel.tsx": {
    "path": "src/components/lux/NotificationsPanel.tsx",
    "lines": 346,
@@ -114408,7 +115634,7 @@
   },
   "src/components/lux/SettingsView.tsx": {
    "path": "src/components/lux/SettingsView.tsx",
-   "lines": 473,
+   "lines": 477,
    "exports": [
     "const SettingsView"
    ],
@@ -116236,7 +117462,7 @@
   },
   "src/components/lux/campaigns/CampaignMessagesDrawer.tsx": {
    "path": "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
-   "lines": 239,
+   "lines": 249,
    "exports": [
     "function CampaignMessagesDrawer"
    ]
@@ -120188,9 +121414,25 @@
     "setTimeout(() => setCopied(false), 2000);"
    ]
   },
+  "src/components/lux/settings/MessageChannelsPanel.tsx": {
+   "path": "src/components/lux/settings/MessageChannelsPanel.tsx",
+   "lines": 301,
+   "exports": [
+    "function MessageChannelsPanel"
+   ],
+   "html_constraints": [
+    {
+     "field": "canal-token",
+     "rules": "type=password"
+    }
+   ],
+   "rule_comments": [
+    "`message_channel_save`; depois a tela mostra apenas os 4 últimos dígitos."
+   ]
+  },
   "src/components/lux/settings/NextBestActionPanel.tsx": {
    "path": "src/components/lux/settings/NextBestActionPanel.tsx",
-   "lines": 189,
+   "lines": 211,
    "exports": [
     "function NextBestActionPanel"
    ]
@@ -121439,7 +122681,7 @@
   },
   "src/hooks/useCampaignMessages.ts": {
    "path": "src/hooks/useCampaignMessages.ts",
-   "lines": 45,
+   "lines": 49,
    "exports": [
     "type DeliveryStatus",
     "interface CampaignMessageRow",
@@ -121455,8 +122697,10 @@
    "table_cols": {
     "campaign_messages": [
      "campaign_id",
+     "channel",
      "delivery_status",
      "id",
+     "message_log_id",
      "provider",
      "recipient_id",
      "send_error",
@@ -123601,6 +124845,57 @@
    "hooks": [
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged"
+   ]
+  },
+  "src/hooks/useMessageChannels.ts": {
+   "path": "src/hooks/useMessageChannels.ts",
+   "lines": 175,
+   "exports": [
+    "type MessageChannelKind",
+    "interface MessageChannel",
+    "interface SalvarCanalInput",
+    "interface EnviarMensagemInput",
+    "function useMessageChannels",
+    "function enviarMensagem"
+   ],
+   "tables": [
+    {
+     "table": "message_channels",
+     "op": "select"
+    },
+    {
+     "table": "message_channels",
+     "op": "select,update"
+    },
+    {
+     "table": "message_channels",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "message_channels": [
+     "deleted_at",
+     "id",
+     "organization_id"
+    ]
+   },
+   "rpc": [
+    "message_channel_save"
+   ],
+   "invokes": [
+    "message-send"
+   ],
+   "enums": [
+    {
+     "name": "MessageChannelKind",
+     "values": "whatsapp | sms"
+    }
+   ],
+   "hooks": [
+    "useMessageChannels"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/hooks/useNavigationHistory.ts": {
@@ -126192,7 +127487,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9031,
+   "lines": 9190,
    "exports": [
     "type Json",
     "type Database",
@@ -126239,7 +127534,7 @@
   },
   "src/integrations/supabase/withOrg.ts": {
    "path": "src/integrations/supabase/withOrg.ts",
-   "lines": 528,
+   "lines": 530,
    "exports": [
     "const ACTIVE_ORG_STORAGE_KEY",
     "function setActiveOrgId",
@@ -138347,6 +139642,146 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/message-send/index.ts": {
+   "path": "supabase/functions/message-send/index.ts",
+   "lines": 372,
+   "tables": [
+    {
+     "table": "message_logs",
+     "op": "update"
+    },
+    {
+     "table": "message_logs",
+     "op": "select"
+    },
+    {
+     "table": "message_logs",
+     "op": "update"
+    },
+    {
+     "table": "message_logs",
+     "op": "update"
+    },
+    {
+     "table": "message_logs",
+     "op": "update"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "message_logs",
+     "op": "insert,select"
+    },
+    {
+     "table": "message_logs",
+     "op": "select"
+    },
+    {
+     "table": "message_logs",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "message_logs": [
+     "body",
+     "channel",
+     "channel_id",
+     "dedupe_key",
+     "id",
+     "organization_id",
+     "provider_message_id",
+     "sent_at",
+     "status",
+     "to_number",
+     "user_id"
+    ],
+    "profiles": [
+     "id",
+     "phone"
+    ]
+   },
+   "rpc": [
+    "check_oracle_rate_limit",
+    "default_org_for_current_user",
+    "message_channel_secret"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "zod": [
+    {
+     "name": "CorpoSchema",
+     "kind": "object",
+     "body": "{ channel_id: z.string().uuid().optional(), to: z.string().min(8, \"Informe o telefone com DDD\").optional(), body: z.string().min(1, \"Mensagem vazia\").max(LIMITE_TEXTO_WHATSAPP, \"Mensagem longa demais\").optional(), dedupe_key: z.string().max(200).optional(), campaign_id: z.string().uuid().optional(), recipient_id: z.string().uuid().optional(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "ENVIO_RATE_LIMIT_PER_HOUR",
+     "value": "30"
+    },
+    {
+     "name": "CRON_LOTE",
+     "value": "20"
+    },
+    {
+     "name": "LIMITE_TEXTO_WHATSAPP",
+     "value": "4096"
+    },
+    {
+     "name": "LIMITE_TEXTO_SMS",
+     "value": "1600"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "queued",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "queued",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "conversa iniciada pelo negocio. Contem loop de um unico usuario sem atrapalhar",
+    "* Telefone em E.164: apenas digitos, com `+` opcional na frente. */"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/news-signals-collect/index.ts": {
    "path": "supabase/functions/news-signals-collect/index.ts",
    "lines": 289,
@@ -145617,6 +147052,11 @@
    "lines": 192,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql": {
+   "path": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+   "lines": 373,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -145627,10 +147067,32 @@
   }
  },
  "git": {
-  "sha": "330140438ae9c6a0626e0afe7d59c3b3f00e9924",
+  "sha": "5bcc7ff088c08ce536ed41fac654a121628573a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "5bcc7ff",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(mensageria): canais WhatsApp Cloud API e Twilio SMS com credencial cifrada (G9) (#652)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/MessageComposerDialog.tsx",
+     "src/components/lux/SettingsView.tsx",
+     "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
+     "src/components/lux/settings/MessageChannelsPanel.tsx",
+     "src/components/lux/settings/NextBestActionPanel.tsx",
+     "src/hooks/useCampaignMessages.ts",
+     "src/hooks/useMessageChannels.ts",
+     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+     "src/integrations/supabase/types.ts",
+     "src/integrations/supabase/withOrg.ts",
+     "supabase/config.toml",
+     "supabase/functions/message-send/index.ts",
+     "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+    ]
+   },
    {
     "sha": "3301404",
     "date": "2026-12-14",
@@ -146073,15 +147535,6 @@
      "supabase/functions/workflow-engine/eventos.ts",
      "supabase/functions/workflow-engine/index.ts"
     ]
-   },
-   {
-    "sha": "de6ada6",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): reconferencia de H8 (LGPD) e H16 (consentimento) contra producao (#611)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md"
-    ]
    }
   ],
   "hot_files": [
@@ -146091,18 +147544,22 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    5
+    6
    ],
    [
     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    3
+    4
    ],
    [
     "src/integrations/supabase/withOrg.ts",
-    3
+    4
    ],
    [
     "supabase/config.toml",
+    4
+   ],
+   [
+    "src/components/lux/SettingsView.tsx",
     3
    ],
    [
@@ -146120,10 +147577,6 @@
    [
     "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
     3
-   ],
-   [
-    "src/components/lux/SettingsView.tsx",
-    2
    ],
    [
     "src/components/lux/EditCompanyDialog.tsx",

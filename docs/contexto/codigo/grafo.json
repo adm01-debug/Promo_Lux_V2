@@ -1,24 +1,24 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 743,
- "arestas": 2599,
+ "nos": 747,
+ "arestas": 2623,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 169
+   "importado_por": 171
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 143
+   "importado_por": 144
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 135
+   "importado_por": 136
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 97
+   "importado_por": 98
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 78
+   "importado_por": 80
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -34,15 +34,15 @@
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
-   "importado_por": 67
+   "importado_por": 68
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 63
+   "importado_por": 66
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 59
+   "importado_por": 61
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 40
+   "importado_por": 41
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -66,15 +66,23 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cron-auth.ts",
-   "importado_por": 35
+   "importado_por": 36
   },
   {
    "arquivo": "src/lib/write-guard.ts",
-   "importado_por": 33
+   "importado_por": 34
+  },
+  {
+   "arquivo": "src/components/lux/DataError.tsx",
+   "importado_por": 29
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 29
+  },
+  {
+   "arquivo": "src/components/ui/switch.tsx",
+   "importado_por": 28
   },
   {
    "arquivo": "src/contexts/demo-context.ts",
@@ -85,15 +93,7 @@
    "importado_por": 28
   },
   {
-   "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 27
-  },
-  {
    "arquivo": "src/components/lux/EmptyState.tsx",
-   "importado_por": 27
-  },
-  {
-   "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 27
   },
   {
@@ -125,11 +125,11 @@
    "importado_por": 18
   },
   {
-   "arquivo": "supabase/functions/_shared/erro-resposta.ts",
-   "importado_por": 17
+   "arquivo": "supabase/functions/_shared/log-estruturado.ts",
+   "importado_por": 18
   },
   {
-   "arquivo": "supabase/functions/_shared/log-estruturado.ts",
+   "arquivo": "supabase/functions/_shared/erro-resposta.ts",
    "importado_por": 17
   },
   {

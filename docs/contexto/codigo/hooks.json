@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 115,
+ "total": 116,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -127,7 +127,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 64,
+   "usado_por": 65,
    "usado_por_arquivos": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/CommandPalette.tsx",
@@ -344,7 +344,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 63,
+   "usado_por": 66,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -359,6 +359,7 @@
     "src/components/lux/GmapsScraperView.tsx",
     "src/components/lux/IntentSignalsView.tsx",
     "src/components/lux/LushaIntelligenceView.tsx",
+    "src/components/lux/MessageComposerDialog.tsx",
     "src/components/lux/NotificationsPanel.tsx",
     "src/components/lux/OrganizationsView.tsx",
     "src/components/lux/RecycleBinView.tsx",
@@ -374,8 +375,7 @@
     "src/components/lux/integrations/AuthUrlConfirmDialog.tsx",
     "src/components/lux/integrations/DisconnectAccountDialog.tsx",
     "src/components/lux/integrations/DryRunLogsPanel.tsx",
-    "src/components/lux/integrations/EmailAccountsPanel.tsx",
-    "src/components/lux/integrations/EnvProfilesPanel.tsx"
+    "src/components/lux/integrations/EmailAccountsPanel.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -666,7 +666,7 @@
    "hooks_exportados": [
     "useCampaignMessages"
    ],
-   "linhas": 45,
+   "linhas": 49,
    "dominio": "hooks",
    "tabelas": [
     "campaign_messages"
@@ -1858,6 +1858,37 @@
     "src/components/lux/organizations/MembershipAuditLog.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useMessageChannels.ts",
+   "hooks_exportados": [
+    "useMessageChannels"
+   ],
+   "linhas": 175,
+   "dominio": "hooks",
+   "tabelas": [
+    "message_channels"
+   ],
+   "rpcs": [
+    "message_channel_save"
+   ],
+   "edges": [
+    "message-send"
+   ],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useCallback",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/lux/MessageComposerDialog.tsx",
+    "src/components/lux/settings/MessageChannelsPanel.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useMFA.ts",

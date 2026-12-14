@@ -7,12 +7,12 @@
    "src/pages (13)"
   ],
   "componentes": [
-   "src/components (279)",
+   "src/components (281)",
    "src/pages (13)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (108)",
+   "src/hooks (109)",
    "src/components (4)",
    "src/contexts (3)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (298)"
+  ".tsx (300)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(mensageria): canais WhatsApp Cloud API e Twilio SMS com credencial cifrada (G9) (#652)",
    "feat(push): notificacoes Web Push no PWA (G11) (#651)",
    "feat(org): liga runWithOrgRetry ao salvar empresa (#660)",
    "build(vercel): nao publica previa de branches de agentes nem da contexto (#635)",
-   "feat(crm): sinais de intenção automáticos por notícia (D5) (#648)",
-   "feat: visibilidade por registro (privado/time/org) - A4 (#650)"
+   "feat(crm): sinais de intenção automáticos por notícia (D5) (#648)"
   ]
  },
  "pr_template": null,

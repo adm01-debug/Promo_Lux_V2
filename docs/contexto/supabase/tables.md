@@ -25,7 +25,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.bulk_imports](tables/public/bulk_imports.md) | table | sim | 3 | 11 | não |  |
 | [public.campaign_events](tables/public/campaign_events.md) | table | sim | 1 | 10 | não |  |
 | [public.campaign_meetings](tables/public/campaign_meetings.md) | table | sim | 1 | 6 | não | Uma linha por empresa que virou cliente por campanha. Fonte de campaigns.meetings: garante que o ganho conta uma vez so. |
-| [public.campaign_messages](tables/public/campaign_messages.md) | table | sim | 3 | 17 | não |  |
+| [public.campaign_messages](tables/public/campaign_messages.md) | table | sim | 3 | 19 | não |  |
 | [public.campaign_recipients](tables/public/campaign_recipients.md) | table | sim | 4 | 31 | não |  |
 | [public.campaign_replies](tables/public/campaign_replies.md) | table | sim | 1 | 17 | não |  |
 | [public.campaign_warmup_state](tables/public/campaign_warmup_state.md) | table | sim | 2 | 8 | não |  |
@@ -80,6 +80,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.lusha_credit_usage_log](tables/public/lusha_credit_usage_log.md) | table | sim | 2 | 16 | não |  |
 | [public.lusha_dm_search_history](tables/public/lusha_dm_search_history.md) | table | sim | 1 | 12 | sim |  |
 | [public.lusha_search_sessions](tables/public/lusha_search_sessions.md) | table | sim | 5 | 29 | não |  |
+| [public.message_channels](tables/public/message_channels.md) | table | sim | 4 | 13 | não | Credenciais por organizacao para WhatsApp Cloud API e Twilio SMS. Token cifrado, leitura so manager/admin. |
+| [public.message_logs](tables/public/message_logs.md) | table | sim | 4 | 14 | não | Um registro por envio externo (WhatsApp/SMS), com status do provedor e chave de idempotencia. |
 | [public.mirror_carriers](tables/public/mirror_carriers.md) | table | sim | 1 | 27 | não | Copia somente-leitura de Singu_V2.public.carriers + companies. A edicao continua no Singu. |
 | [public.mirror_contacts](tables/public/mirror_contacts.md) | table | sim | 1 | 17 | não | Copia somente-leitura de Singu_V2.public.contacts (so os ligados a fornecedor ou transportadora). |
 | [public.mirror_employees](tables/public/mirror_employees.md) | table | sim | 1 | 16 | não | Copia somente-leitura de Departamento_Pessoal_V3.public.colaboradores. Sem CPF e sem salario: dado pessoal sensivel nao sai da origem. |

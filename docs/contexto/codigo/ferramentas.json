@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1036)",
-   "SQL (450)",
+   "TypeScript (1040)",
+   "SQL (451)",
    "Markdown (120)",
    "JSON (41)",
    "JavaScript (31)",
@@ -904,7 +904,7 @@
   "hosts_externos": [
    {
     "host": "promo-lux-v2.vercel.app",
-    "arquivos": 21
+    "arquivos": 22
    },
    {
     "host": "linkedin.com",
@@ -1107,6 +1107,10 @@
     "arquivos": 1
    },
    {
+    "host": "api.twilio.com",
+    "arquivos": 1
+   },
+   {
     "host": "b.com",
     "arquivos": 1
    },
@@ -1260,6 +1264,10 @@
    },
    {
     "host": "frjbfeamybqsejlvmqbl.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "graph.facebook.com",
     "arquivos": 1
    },
    {
@@ -1491,6 +1499,7 @@
    "gmaps-proxy",
    "hubspot-sync",
    "mcp",
+   "message-send",
    "pg-net-watchdog",
    "pipedrive-sync",
    "prune-job-exports",

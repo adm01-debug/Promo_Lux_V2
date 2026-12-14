@@ -2853,6 +2853,32 @@
         "type": "text"
       },
       {
+        "comment": "email (default, conta em email_account_id) | whatsapp | sms (log em message_log_id).",
+        "default": "'email'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "channel",
+        "nullable": false,
+        "position": 18,
+        "schema": "public",
+        "table": "campaign_messages",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "message_log_id",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "campaign_messages",
+        "type": "uuid"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -12692,6 +12718,357 @@
         "schema": "public",
         "table": "lusha_search_sessions",
         "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "channel",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "name",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "account_ref",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "from_number",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "secret_ciphertext",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "secret_hint",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_active",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "deleted_at",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "channel_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "channel",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "to_number",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "body",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'queued'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider_message_id",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error_message",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dedupe_key",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sent_at",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -24927,6 +25304,23 @@
       },
       {
         "columns": [
+          "channel"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (channel = ANY (ARRAY['email'::text, 'whatsapp'::text, 'sms'::text]))",
+        "name": "campaign_messages_channel_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "campaign_messages",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "delivery_status"
         ],
         "deferrable": false,
@@ -24956,6 +25350,43 @@
         ],
         "ref_schema": "public",
         "ref_table": "email_accounts",
+        "schema": "public",
+        "table": "campaign_messages",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "channel",
+          "email_account_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (channel <> 'email'::text OR email_account_id IS NOT NULL)",
+        "name": "campaign_messages_email_account_por_canal",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "campaign_messages",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "message_log_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (message_log_id) REFERENCES message_logs(id) ON DELETE SET NULL",
+        "name": "campaign_messages_message_log_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "message_logs",
         "schema": "public",
         "table": "campaign_messages",
         "type": "FOREIGN KEY",
@@ -28976,6 +29407,204 @@
         "schema": "public",
         "table": "lusha_search_sessions",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "channel"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (channel = ANY (ARRAY['whatsapp'::text, 'sms'::text]))",
+        "name": "message_channels_channel_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "created_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "message_channels_created_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "message_channels",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id",
+          "name"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (organization_id, name)",
+        "name": "message_channels_nome_unico",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "message_channels_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "message_channels",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "message_channels_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "message_channels",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "channel"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (channel = ANY (ARRAY['whatsapp'::text, 'sms'::text]))",
+        "name": "message_logs_channel_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "channel_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (channel_id) REFERENCES message_channels(id) ON DELETE SET NULL",
+        "name": "message_logs_channel_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "message_channels",
+        "schema": "public",
+        "table": "message_logs",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "message_logs_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "message_logs",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "message_logs_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['queued'::text, 'sending'::text, 'sent'::text, 'failed'::text, 'delivered'::text]))",
+        "name": "message_logs_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "message_logs",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "message_logs_user_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "message_logs",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -33652,6 +34281,15 @@
           "jobname": "news-signals-collect-daily",
           "schedule": "20 6 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  select net.http_post(\n    url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/message-send',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n      'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n    ),\n    body := '{}'::jsonb,\n    timeout_milliseconds := 25000\n  );\n  ",
+          "database": "postgres",
+          "jobid": 273,
+          "jobname": "message-dispatch-5min",
+          "schedule": "*/5 * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -35369,6 +36007,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/message-send/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/oracle-push-bitrix/index.ts",
               "hits": 1
             },
@@ -35377,7 +36019,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36614,6 +37256,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/message-send/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/web-scrape-discover/index.ts",
               "hits": 1
             },
@@ -36676,13 +37322,18 @@
             {
               "file": "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 22,
+          "code_total_files": 24,
           "cron": [],
           "db": [
             "public.create_default_deal_stages",
-            "public.enqueue_scrape_task"
+            "public.enqueue_scrape_task",
+            "public.message_channel_save"
           ],
           "triggers": [],
           "views": []
@@ -39134,7 +39785,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 71,
+          "code_total_files": 72,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -39155,6 +39806,8 @@
             "public.list_dsar_requests",
             "public.list_pii_rules",
             "public.lixeira_exige_admin",
+            "public.message_channel_save",
+            "public.message_channel_secret",
             "public.org_credit_budget_status",
             "public.org_mfa_policy",
             "public.pii_scan",
@@ -39869,7 +40522,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 60,
+          "code_total_files": 61,
           "cron": [],
           "db": [
             "public.api_latency_stats",
@@ -40864,6 +41517,113 @@
         "security_definer": false,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.message_channel_secret"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, vault"
+        ],
+        "definition": null,
+        "definition_sha": "6cfe9b6b1015609d",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "message_channel_passphrase",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_channel_id uuid, _channel text, _name text, _account_ref text, _from_number text, _secret text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useMessageChannels.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "51863512973009f5",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "message_channel_save",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_channel_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/message-send/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "18acaefb693986a4",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "message_channel_secret",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, organization_id uuid, channel text, name text, account_ref text, from_number text, is_active boolean, secret_plain text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -45315,7 +46075,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 50,
+          "code_total_files": 51,
           "cron": [],
           "db": [],
           "triggers": [
@@ -45346,6 +46106,7 @@
             "public.lusha_contacts.trg_lc_updated_at",
             "public.lusha_dm_search_history.trg_lusha_dm_hist_updated",
             "public.lusha_search_sessions.trg_lss_updated_at",
+            "public.message_channels.trg_message_channels_updated",
             "public.next_best_actions.trg_next_best_actions_updated",
             "public.oracle_rate_limits.trg_oracle_rate_limits_updated_at",
             "public.org_credit_budgets.trg_org_credit_budgets_updated_at",
@@ -47934,6 +48695,41 @@
         {
           "arguments": "_valor text",
           "function_name": "mascarar_contato_lusha",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "message_channel_passphrase",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_channel_id uuid, _channel text, _name text, _account_ref text, _from_number text, _secret text",
+          "function_name": "message_channel_save",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_channel_id uuid, _channel text, _name text, _account_ref text, _from_number text, _secret text",
+          "function_name": "message_channel_save",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_channel_id uuid",
+          "function_name": "message_channel_secret",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_channel_id uuid",
+          "function_name": "message_channel_secret",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -50906,6 +51702,42 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "message_channels"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "message_channels"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "message_channels"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "message_logs"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "message_logs"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "message_logs"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "SELECT",
           "schema": "public",
           "table": "mirror_carriers"
@@ -53715,6 +54547,20 @@
         "method": "btree",
         "name": "idx_campaign_messages_email_account",
         "predicate": null,
+        "schema": "public",
+        "table": "campaign_messages"
+      },
+      {
+        "columns": [
+          "message_log_id"
+        ],
+        "definition": "CREATE INDEX idx_campaign_messages_message_log ON public.campaign_messages USING btree (message_log_id) WHERE (message_log_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_campaign_messages_message_log",
+        "predicate": "(message_log_id IS NOT NULL)",
         "schema": "public",
         "table": "campaign_messages"
       },
@@ -57541,6 +58387,109 @@
       },
       {
         "columns": [
+          "organization_id",
+          "channel"
+        ],
+        "definition": "CREATE INDEX idx_message_channels_org ON public.message_channels USING btree (organization_id, channel) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_message_channels_org",
+        "predicate": "(deleted_at IS NULL)",
+        "schema": "public",
+        "table": "message_channels"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "name"
+        ],
+        "definition": "CREATE UNIQUE INDEX message_channels_nome_unico ON public.message_channels USING btree (organization_id, name)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "message_channels_nome_unico",
+        "predicate": null,
+        "schema": "public",
+        "table": "message_channels"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX message_channels_pkey ON public.message_channels USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "message_channels_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "message_channels"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_message_logs_org_created ON public.message_logs USING btree (organization_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_message_logs_org_created",
+        "predicate": null,
+        "schema": "public",
+        "table": "message_logs"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "status"
+        ],
+        "definition": "CREATE INDEX idx_message_logs_status ON public.message_logs USING btree (organization_id, status) WHERE (status = ANY (ARRAY['queued'::text, 'sending'::text, 'failed'::text]))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_message_logs_status",
+        "predicate": "(status = ANY (ARRAY['queued'::text, 'sending'::text, 'failed'::text]))",
+        "schema": "public",
+        "table": "message_logs"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX message_logs_pkey ON public.message_logs USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "message_logs_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "message_logs"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "dedupe_key"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_message_logs_dedupe ON public.message_logs USING btree (organization_id, dedupe_key) WHERE (dedupe_key IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_message_logs_dedupe",
+        "predicate": "(dedupe_key IS NOT NULL)",
+        "schema": "public",
+        "table": "message_logs"
+      },
+      {
+        "columns": [
           "cnpj"
         ],
         "definition": "CREATE INDEX idx_mirror_carriers_cnpj ON public.mirror_carriers USING btree (cnpj) WHERE (cnpj IS NOT NULL)",
@@ -61018,6 +61967,24 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.message_channels.message_channels_created_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['channel_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.message_logs.message_logs_channel_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.message_logs.message_logs_user_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['organization_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.oauth_state_nonces.oauth_state_nonces_organization_id_fkey",
         "severity": "BAIXA"
@@ -61968,6 +62935,54 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.lusha_search_sessions.lss_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.message_channels.Admins create message channels",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.message_channels.Admins delete message channels",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.message_channels.Admins update message channels",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.message_channels.Admins view message channels",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.message_logs.Admin delete message logs",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.message_logs.Org members view message logs",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.message_logs.SDR+ insert message logs",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.message_logs.SDR+ update message logs",
         "severity": "BAIXA"
       },
       {
@@ -65268,6 +66283,12 @@
         "statements": 46,
         "statements_sha": "9a13070a671e5c7b",
         "version": "20261214200000"
+      },
+      {
+        "name": "mensageria_multicanal_g9",
+        "statements": 52,
+        "statements_sha": "441243b2f3b35c03",
+        "version": "20261214210000"
       }
     ],
     "policies": [
@@ -67598,6 +68619,102 @@
         "table": "lusha_search_sessions",
         "using": "((user_id = auth.uid()) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))",
         "with_check": "((user_id = auth.uid()) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Admins create message channels",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "message_channels",
+        "using": null,
+        "with_check": "has_org_role(organization_id, auth.uid(), 'manager'::app_role)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "Admins delete message channels",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "message_channels",
+        "using": "has_org_role(organization_id, auth.uid(), 'manager'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "Admins update message channels",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "message_channels",
+        "using": "has_org_role(organization_id, auth.uid(), 'manager'::app_role)",
+        "with_check": "has_org_role(organization_id, auth.uid(), 'manager'::app_role)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Admins view message channels",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "message_channels",
+        "using": "((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND has_org_role(organization_id, auth.uid(), 'manager'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "Admin delete message logs",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "message_logs",
+        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Org members view message logs",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "message_logs",
+        "using": "is_org_member(organization_id, auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "SDR+ insert message logs",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "message_logs",
+        "using": null,
+        "with_check": "has_org_role(organization_id, auth.uid(), 'sdr'::app_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "SDR+ update message logs",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "message_logs",
+        "using": "has_org_role(organization_id, auth.uid(), 'sdr'::app_role)",
+        "with_check": "has_org_role(organization_id, auth.uid(), 'sdr'::app_role)"
       },
       {
         "cmd": "SELECT",
@@ -71166,6 +72283,36 @@
         "schema": "public"
       },
       {
+        "comment": "Credenciais por organizacao para WhatsApp Cloud API e Twilio SMS. Token cifrado, leitura so manager/admin.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "message_channels",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Um registro por envio externo (WhatsApp/SMS), com status do provedor e chave de idempotencia.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "message_logs",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Copia somente-leitura de Singu_V2.public.carriers + companies. A edicao continua no Singu.",
         "from_extension": false,
         "is_partition": false,
@@ -73039,6 +74186,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "lusha_search_sessions",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_message_channels_updated BEFORE UPDATE ON message_channels FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "trg_message_channels_updated",
+        "schema": "public",
+        "status": "enabled",
+        "table": "message_channels",
         "timing": "BEFORE"
       },
       {

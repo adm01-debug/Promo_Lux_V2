@@ -441,3 +441,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261214182000 | [news_signals_d5](migrations/20261214182000_news_signals_d5.sql) | 6 |
 | 20261214190000 | [org_push_subscriptions](migrations/20261214190000_org_push_subscriptions.sql) | 16 |
 | 20261214200000 | [visibilidade_por_registro_a4](migrations/20261214200000_visibilidade_por_registro_a4.sql) | 46 |
+| 20261214210000 | [mensageria_multicanal_g9](migrations/20261214210000_mensageria_multicanal_g9.sql) | 52 |

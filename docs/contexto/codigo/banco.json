@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 437,
+ "migrations": 438,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -256,6 +256,9 @@
   "log_queue_sla_change",
   "mark_email_template_used",
   "mascarar_contato_lusha",
+  "message_channel_passphrase",
+  "message_channel_save",
+  "message_channel_secret",
   "my_account_deletion_request",
   "my_deletion_dsar_status",
   "nba_recommend",
@@ -1011,6 +1014,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_message_channels_updated",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "message_channels",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "trg_mirror_carriers_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1659,6 +1669,12 @@
    "agenda": "*/15 * * * *",
    "migration": "20261121190000_version_crons_with_vault_key.sql",
    "chama_edge": "latency-alerts"
+  },
+  {
+   "nome": "message-dispatch-5min",
+   "agenda": "*/5 * * * *",
+   "migration": "20261214210000_mensageria_multicanal_g9.sql",
+   "chama_edge": "message-send"
   },
   {
    "nome": "news-signals-collect-daily",
@@ -4466,6 +4482,13 @@
      "default": null,
      "ref": "campaigns"
     },
+    "channel": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'email'",
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -4493,6 +4516,13 @@
      "pk": true,
      "default": "gen_random_uuid()",
      "ref": null
+    },
+    "message_log_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "message_logs"
     },
     "organization_id": {
      "tipo": "uuid",
@@ -4612,6 +4642,11 @@
      "unico": false
     },
     {
+     "nome": "idx_campaign_messages_message_log",
+     "colunas": "message_log_id",
+     "unico": false
+    },
+    {
      "nome": "idx_campaign_messages_needs_review",
      "colunas": "campaign_id, created_at DESC",
      "unico": false
@@ -4650,16 +4685,19 @@
    "fks": [
     "campaign_id->campaigns",
     "email_account_id->email_accounts",
+    "message_log_id->message_logs",
     "organization_id->organizations",
     "recipient_id->campaign_recipients"
    ],
    "criada_em": "20260423104533_19b8cd82-90e8-416b-bb5e-9567539b58ef.sql",
    "colunas_types": {
     "campaign_id": "string",
+    "channel": "string",
     "created_at": "string",
     "delivery_status": "string | null",
     "email_account_id": "string | null",
     "id": "string",
+    "message_log_id": "string | null",
     "organization_id": "string",
     "provider": "string | null",
     "provider_message_id": "string | null",
@@ -14065,6 +14103,345 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "message_channels": {
+   "colunas": {
+    "account_ref": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "channel": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "deleted_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "from_number": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "secret_ciphertext": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "secret_hint": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admins create message channels",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Admins delete message channels",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Admins update message channels",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Admins view message channels",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_message_channels_org",
+     "colunas": "organization_id, channel",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "created_by->auth",
+    "organization_id->organizations"
+   ],
+   "criada_em": "20261214210000_mensageria_multicanal_g9.sql",
+   "colunas_types": {
+    "account_ref": "string",
+    "channel": "string",
+    "created_at": "string",
+    "created_by": "string | null",
+    "deleted_at": "string | null",
+    "from_number": "string | null",
+    "id": "string",
+    "is_active": "boolean",
+    "name": "string",
+    "organization_id": "string",
+    "secret_ciphertext": "string",
+    "secret_hint": "string | null",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_message_channels_updated"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "message_logs": {
+   "colunas": {
+    "body": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "channel": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "channel_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "message_channels"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dedupe_key": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "error_message": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "provider": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "provider_message_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sent_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'queued'",
+     "ref": null
+    },
+    "to_number": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admin delete message logs",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Org members view message logs",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "SDR+ insert message logs",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "SDR+ update message logs",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_message_logs_org_created",
+     "colunas": "organization_id, created_at desc",
+     "unico": false
+    },
+    {
+     "nome": "idx_message_logs_status",
+     "colunas": "organization_id, status",
+     "unico": false
+    },
+    {
+     "nome": "uq_message_logs_dedupe",
+     "colunas": "organization_id, dedupe_key",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "channel_id->message_channels",
+    "organization_id->organizations",
+    "user_id->auth"
+   ],
+   "criada_em": "20261214210000_mensageria_multicanal_g9.sql",
+   "colunas_types": {
+    "body": "string",
+    "channel": "string",
+    "channel_id": "string | null",
+    "created_at": "string",
+    "dedupe_key": "string | null",
+    "error_message": "string | null",
+    "id": "string",
+    "organization_id": "string",
+    "provider": "string | null",
+    "provider_message_id": "string | null",
+    "sent_at": "string | null",
+    "status": "string",
+    "to_number": "string",
+    "user_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "message-send"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "mirror_carriers": {
    "colunas": {
     "cidades_atendidas": {
@@ -17694,6 +18071,7 @@
    "usada_no_front": 8,
    "usada_em_edges": [
     "_shared",
+    "message-send",
     "rls-tests"
    ],
    "triggers": [
@@ -23870,7 +24248,7 @@
   {
    "nome": "check_oracle_rate_limit",
    "definida": true,
-   "usada_em": 3
+   "usada_em": 4
   },
   {
    "nome": "check_org_credit_budget",
@@ -23985,7 +24363,7 @@
   {
    "nome": "default_org_for_current_user",
    "definida": true,
-   "usada_em": 8
+   "usada_em": 9
   },
   {
    "nome": "default_role_permissions",
@@ -24209,6 +24587,16 @@
   },
   {
    "nome": "mark_email_template_used",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "message_channel_save",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "message_channel_secret",
    "definida": true,
    "usada_em": 1
   },

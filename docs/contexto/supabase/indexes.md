@@ -85,6 +85,7 @@ Uso e tamanho em `stats.md`.
 | public.campaign_messages | campaign_messages_pkey | btree | id | sim | sim |  |
 | public.campaign_messages | idx_campaign_messages_campaign | btree | campaign_id | não | sim |  |
 | public.campaign_messages | idx_campaign_messages_email_account | btree | email_account_id | não | sim |  |
+| public.campaign_messages | idx_campaign_messages_message_log | btree | message_log_id | não | sim | `(message_log_id IS NOT NULL)` |
 | public.campaign_messages | idx_campaign_messages_needs_review | btree | campaign_id, created_at | não | sim | `(delivery_status = 'needs_review'::text)` |
 | public.campaign_messages | idx_campaign_messages_org_created | btree | organization_id, created_at | não | sim |  |
 | public.campaign_messages | idx_campaign_messages_recipient | btree | recipient_id | não | sim |  |
@@ -350,6 +351,13 @@ Uso e tamanho em `stats.md`.
 | public.lusha_search_sessions | idx_lusha_sessions_user | btree | user_id | não | sim |  |
 | public.lusha_search_sessions | lusha_search_sessions_idem_uk | btree | idempotency_key | sim | sim | `(idempotency_key IS NOT NULL)` |
 | public.lusha_search_sessions | lusha_search_sessions_pkey | btree | id | sim | sim |  |
+| public.message_channels | idx_message_channels_org | btree | organization_id, channel | não | sim | `(deleted_at IS NULL)` |
+| public.message_channels | message_channels_nome_unico | btree | organization_id, name | sim | sim |  |
+| public.message_channels | message_channels_pkey | btree | id | sim | sim |  |
+| public.message_logs | idx_message_logs_org_created | btree | organization_id, created_at | não | sim |  |
+| public.message_logs | idx_message_logs_status | btree | organization_id, status | não | sim | `(status = ANY (ARRAY['queued'::text, 'sending'::text, 'failed'::text]))` |
+| public.message_logs | message_logs_pkey | btree | id | sim | sim |  |
+| public.message_logs | uq_message_logs_dedupe | btree | organization_id, dedupe_key | sim | sim | `(dedupe_key IS NOT NULL)` |
 | public.mirror_carriers | idx_mirror_carriers_cnpj | btree | cnpj | não | sim | `(cnpj IS NOT NULL)` |
 | public.mirror_carriers | mirror_carriers_origin_key_external_id_key | btree | origin_key, external_id | sim | sim |  |
 | public.mirror_carriers | mirror_carriers_pkey | btree | id | sim | sim |  |

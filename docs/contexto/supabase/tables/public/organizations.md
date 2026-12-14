@@ -96,6 +96,8 @@
 | public.lusha_credit_usage_log | lusha_credit_usage_log_organization_id_fkey | organization_id | CASCADE |
 | public.lusha_dm_search_history | lusha_dm_search_history_organization_id_fkey | organization_id | CASCADE |
 | public.lusha_search_sessions | lusha_search_sessions_organization_id_fkey | organization_id | CASCADE |
+| public.message_channels | message_channels_organization_id_fkey | organization_id | CASCADE |
+| public.message_logs | message_logs_organization_id_fkey | organization_id | CASCADE |
 | public.next_best_actions | next_best_actions_organization_id_fkey | organization_id | CASCADE |
 | public.notifications | notifications_organization_id_fkey | organization_id | CASCADE |
 | public.oauth_sandbox_snapshots | oauth_sandbox_snapshots_organization_id_fkey | organization_id | CASCADE |

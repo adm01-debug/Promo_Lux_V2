@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `330140438a` · branch `main` · 2026-12-14 11:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5bcc7ff088` · branch `main` · 2026-12-14 11:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -26,7 +26,7 @@
 | `bulk_imports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `campaign_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `campaign_meetings` | Uma linha por empresa que virou cliente por campanha. Fonte de campaigns.meetings: garante que o ganho conta uma vez so. | 6 colunas | migration |
-| `campaign_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `campaign_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `campaign_recipients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
 | `campaign_replies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `campaign_warmup_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -83,6 +83,8 @@
 | `lusha_credit_usage_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `lusha_dm_search_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `lusha_search_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
+| `message_channels` | Credenciais por organizacao para WhatsApp Cloud API e Twilio SMS. Token cifrado, leitura so manager/admin. | 13 colunas | migration |
+| `message_logs` | Um registro por envio externo (WhatsApp/SMS), com status do provedor e chave de idempotencia. | 14 colunas | migration |
 | `mirror_carriers` | Copia somente-leitura de Singu_V2.public.carriers + companies. A edicao continua no Singu. | 27 colunas | migration |
 | `mirror_contacts` | Copia somente-leitura de Singu_V2.public.contacts (so os ligados a fornecedor ou transportadora). | 17 colunas | migration |
 | `mirror_employees` | Copia somente-leitura de Departamento_Pessoal_V3.public.colaboradores. Sem CPF e sem salario: dado pessoal sensivel nao sai da origem. | 16 colunas | migration |
@@ -199,6 +201,7 @@
 | `LeaderboardMetric` (TS) | won_value \| won_deals \| activities \| new_companies |  | `src/hooks/useLeaderboard.ts` |
 | `LostReasonCategory` (TS) | price \| competitor \| timing \| no_budget \| no_fit \| no_response \| internal \| other |  | `src/hooks/useLostReasons.ts` |
 | `MembershipAuditAction` (TS) | added \| removed \| role_changed \| left \| other |  | `src/hooks/useMembershipAuditLog.ts` |
+| `MessageChannelKind` (TS) | whatsapp \| sms |  | `src/hooks/useMessageChannels.ts` |
 | `View` (TS) | dashboard \| icp \| workflows \| companies \| intent \| campaigns \| ai-agent \| analytics \| settings \| gmaps \| map \| stakeholders \| scrape-results \| organizations \| deals \| integrations \| org-violations \| rls-discovery \| monitoring \| automations \| recycle-bin \| suppressions \| lusha \| espelho |  | `src/hooks/useNavigationHistory.ts` |
 | `NavigationDirection` (TS) | forward \| back |  | `src/hooks/useNavigationHistory.ts` |
 | `NbaActionType` (TS) | follow_up \| call \| email \| linkedin \| meeting \| proposal \| reengage \| close |  | `src/hooks/useNextBestActions.ts` |
@@ -349,6 +352,7 @@ _nenhum item encontrado_
 | status | valor `storage` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts`<br>`escreve:supabase/functions/prune-job-exports/index.ts` |
 | status | valor `save` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/workflow-engine/execucao.ts` |
 | coluna | coluna `hubspot_id` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `phone` usada no código não existe no schema de `profiles` |  |
 | coluna | coluna `user_id` usada no código não existe no schema de `profiles` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
@@ -474,7 +478,7 @@ _nenhum item encontrado_
 - `mirror_employees.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `enrichment_provider_runs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 119/150 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
+- 119/152 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

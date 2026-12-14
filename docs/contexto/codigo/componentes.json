@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 298,
+ "total": 300,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -674,7 +674,7 @@
     "CampaignMessagesDrawer"
    ],
    "export_default": null,
-   "linhas": 239,
+   "linhas": 249,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCampaignMessages"
@@ -1238,7 +1238,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 26,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -2245,6 +2245,22 @@
    "linhas": 70,
    "dominio": "components/lux",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/MessageComposerDialog.tsx",
+   "exports": [
+    "MessageComposerDialog"
+   ],
+   "export_default": null,
+   "linhas": 162,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useMessageChannels"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -3743,6 +3759,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/settings/MessageChannelsPanel.tsx",
+   "exports": [
+    "MessageChannelsPanel"
+   ],
+   "export_default": null,
+   "linhas": 301,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useMessageChannels"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/settings/MFASetup.tsx",
    "exports": [
     "MFASetup"
@@ -3762,7 +3794,7 @@
     "NextBestActionPanel"
    ],
    "export_default": null,
-   "linhas": 189,
+   "linhas": 211,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDismissNextBestAction",
@@ -3914,7 +3946,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 473,
+   "linhas": 477,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -4261,7 +4293,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 135,
+   "usado_por": 136,
    "orfao": false
   },
   {
@@ -4296,7 +4328,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 169,
+   "usado_por": 171,
    "orfao": false
   },
   {
@@ -4374,7 +4406,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 40,
+   "usado_por": 41,
    "orfao": false
   },
   {
@@ -4433,7 +4465,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 78,
+   "usado_por": 80,
    "orfao": false
   },
   {
@@ -4447,7 +4479,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 59,
+   "usado_por": 61,
    "orfao": false
   },
   {
@@ -4608,7 +4640,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {

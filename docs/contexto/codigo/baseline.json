@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "330140438ae9c6a0626e0afe7d59c3b3f00e9924",
+  "commit": "5bcc7ff088c08ce536ed41fac654a121628573a2",
   "branch": "main",
-  "data_commit": "2026-12-14T08:25:52-03:00",
+  "data_commit": "2026-12-14T08:49:42-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5bcc7ff",
+    "data": "2026-12-14",
+    "assunto": "feat(mensageria): canais WhatsApp Cloud API e Twilio SMS com credencial cifrada (G9) (#652)"
+   },
    {
     "sha": "3301404",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "b65e5ad",
     "data": "2026-12-13",
     "assunto": "feat(analytics): exportar relatorio em Excel com varias abas (#627)"
-   },
-   {
-    "sha": "1292d43",
-    "data": "2026-12-13",
-    "assunto": "feat(ajuda): central de ajuda nativa em /ajuda (#626)"
    }
   ],
-  "arquivos_mudados_7d": 474,
+  "arquivos_mudados_7d": 480,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 81
+    "mudancas": 80
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 64
+    "mudancas": 67
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -184,30 +184,30 @@
     "mudancas": 15
    },
    {
+    "pasta": "supabase/config.toml",
+    "mudancas": 14
+   },
+   {
     "pasta": "supabase/functions/campaign-dispatch",
     "mudancas": 14
    },
    {
     "pasta": "src/components/automation",
     "mudancas": 13
-   },
-   {
-    "pasta": "supabase/config.toml",
-    "mudancas": 13
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 81
+    "mudancas": 80
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "package.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
@@ -230,16 +230,16 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
-    "mudancas": 13
+    "arquivo": "supabase/config.toml",
+    "mudancas": 14
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 13
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -255,6 +255,10 @@
    },
    {
     "arquivo": "src/App.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 12
    },
    {
@@ -274,15 +278,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/Index.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/OrganizationsView.tsx",
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 10
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/IntentSignalsView.tsx",
+    "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 9
    }
   ],
@@ -310,20 +310,20 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1751,
-  "arquivos_codigo": 1073,
-  "linhas_codigo": 180151,
+  "arquivos_total": 1756,
+  "arquivos_codigo": 1077,
+  "linhas_codigo": 181362,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 298,
-  "hooks": 115,
-  "edge_functions": 75,
-  "tabelas": 142,
-  "migrations": 437,
-  "cron_jobs": 58,
+  "componentes": 300,
+  "hooks": 116,
+  "edge_functions": 76,
+  "tabelas": 144,
+  "migrations": 438,
+  "cron_jobs": 59,
   "testes": 331,
   "workflows": 12,
   "scripts": 76,
@@ -575,20 +575,20 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 404,
-   "linhas": 66754
+   "arquivos": 406,
+   "linhas": 67253
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 146,
-   "linhas": 17727
+   "arquivos": 147,
+   "linhas": 17906
   },
   "src/integrations": {
    "arquivos": 19,
-   "linhas": 11146
+   "linhas": 11307
   },
   "src/lib": {
    "arquivos": 127,
@@ -611,8 +611,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 259,
-   "linhas": 47742
+   "arquivos": 260,
+   "linhas": 48114
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -630,7 +630,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9031
+   "linhas": 9190
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",

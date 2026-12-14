@@ -33,6 +33,8 @@
 | 15 | `delivery_status` | `text` | sim |  |  | sending = reservada por uma execucao e ainda sem resposta do provedor; sent = confirmada; failed = provedor recusou; needs_review = presa em sending e mandada para revisao humana (ver etapa 062). NULL = anterior ao controle de reserva. |
 | 16 | `sending_started_at` | `timestamp with time zone` | sim |  |  |  |
 | 17 | `send_error` | `text` | sim |  |  |  |
+| 18 | `channel` | `text` | não | `'email'::text` |  | email (default, conta em email_account_id) \| whatsapp \| sms (log em message_log_id). |
+| 19 | `message_log_id` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -40,8 +42,11 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | campaign_messages_campaign_id_fkey | FOREIGN KEY | `FOREIGN KEY (campaign_id) REFERENCES campaigns(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| campaign_messages_channel_check | CHECK | `CHECK (channel = ANY (ARRAY['email'::text, 'whatsapp'::text, 'sms'::text]))` |  |  | sim |
 | campaign_messages_delivery_status_check | CHECK | `CHECK (delivery_status IS NULL OR (delivery_status = ANY (ARRAY['sending'::text, 'sent'::text, 'failed'::text, 'needs_review'::text])))` |  |  | sim |
 | campaign_messages_email_account_id_fkey | FOREIGN KEY | `FOREIGN KEY (email_account_id) REFERENCES email_accounts(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| campaign_messages_email_account_por_canal | CHECK | `CHECK (channel <> 'email'::text OR email_account_id IS NOT NULL)` |  |  | sim |
+| campaign_messages_message_log_id_fkey | FOREIGN KEY | `FOREIGN KEY (message_log_id) REFERENCES message_logs(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | campaign_messages_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE NOT VALID` | CASCADE | NO ACTION | não |
 | campaign_messages_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | campaign_messages_recipient_id_fkey | FOREIGN KEY | `FOREIGN KEY (recipient_id) REFERENCES campaign_recipients(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
@@ -61,6 +66,7 @@
 | campaign_messages_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX campaign_messages_pkey ON public.campaign_messages USING btree (id)` |
 | idx_campaign_messages_campaign | btree | campaign_id | não | sim |  | `CREATE INDEX idx_campaign_messages_campaign ON public.campaign_messages USING btree (campaign_id)` |
 | idx_campaign_messages_email_account | btree | email_account_id | não | sim |  | `CREATE INDEX idx_campaign_messages_email_account ON public.campaign_messages USING btree (email_account_id)` |
+| idx_campaign_messages_message_log | btree | message_log_id | não | sim | `(message_log_id IS NOT NULL)` | `CREATE INDEX idx_campaign_messages_message_log ON public.campaign_messages USING btree (message_log_id) WHERE (message_log_id IS NOT NULL)` |
 | idx_campaign_messages_needs_review | btree | campaign_id, created_at | não | sim | `(delivery_status = 'needs_review'::text)` | `CREATE INDEX idx_campaign_messages_needs_review ON public.campaign_messages USING btree (campaign_id, created_at DESC) WHERE (delivery_status = 'needs_review'::text)` |
 | idx_campaign_messages_org_created | btree | organization_id, created_at | não | sim |  | `CREATE INDEX idx_campaign_messages_org_created ON public.campaign_messages USING btree (organization_id, created_at DESC)` |
 | idx_campaign_messages_recipient | btree | recipient_id | não | sim |  | `CREATE INDEX idx_campaign_messages_recipient ON public.campaign_messages USING btree (recipient_id)` |

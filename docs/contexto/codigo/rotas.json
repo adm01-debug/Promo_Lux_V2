@@ -115,6 +115,7 @@
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
+    "useMessageChannels",
     "useMotionValue",
     "useMutation",
     "useMyOrganizations",
@@ -276,6 +277,7 @@
     "useLushaCreditUsage",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
+    "useMessageChannels",
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
@@ -388,6 +390,7 @@
     "lusha_credit_usage_log",
     "lusha_dm_search_history",
     "lusha_search_sessions",
+    "message_channels",
     "mirror_carriers",
     "mirror_contacts",
     "mirror_employees",
@@ -466,6 +469,7 @@
     "lixeira_listar",
     "lixeira_restaurar",
     "mark_email_template_used",
+    "message_channel_save",
     "my_account_deletion_request",
     "my_deletion_dsar_status",
     "org_credit_budget_status",
@@ -515,6 +519,7 @@
     "lusha-cookie-health",
     "lusha-decision-makers",
     "lusha-search",
+    "message-send",
     "news-signals-collect",
     "oracle-cookies-preflight",
     "oracle-enrich-contact",
@@ -568,7 +573,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 375
+   "arquivos_puxados": 378
   },
   {
    "protegida": true,
@@ -2059,6 +2064,7 @@
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
+    "useMessageChannels",
     "useMotionValue",
     "useMutation",
     "useMyOrganizations",
@@ -2206,6 +2212,7 @@
     "useLushaCreditUsage",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
+    "useMessageChannels",
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
@@ -2309,6 +2316,7 @@
     "lusha_credit_usage_log",
     "lusha_dm_search_history",
     "lusha_search_sessions",
+    "message_channels",
     "mirror_carriers",
     "mirror_contacts",
     "mirror_employees",
@@ -2387,6 +2395,7 @@
     "lixeira_listar",
     "lixeira_restaurar",
     "mark_email_template_used",
+    "message_channel_save",
     "my_account_deletion_request",
     "my_deletion_dsar_status",
     "org_credit_budget_status",
@@ -2434,6 +2443,7 @@
     "lusha-cookie-health",
     "lusha-decision-makers",
     "lusha-search",
+    "message-send",
     "news-signals-collect",
     "oracle-cookies-preflight",
     "oracle-enrich-contact",
@@ -2478,7 +2488,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 330
+   "arquivos_puxados": 333
   },
   {
    "id": "deals",
@@ -2488,6 +2498,7 @@
    "hooks": [
     "useActiveOrganization",
     "useAuth",
+    "useCallback",
     "useCan",
     "useConfirm",
     "useContext",
@@ -2506,6 +2517,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useMemo",
+    "useMessageChannels",
     "useMutation",
     "useMyOrganizations",
     "useNextBestActions",
@@ -2525,6 +2537,7 @@
     "useSortable",
     "useState",
     "useTaskReminders",
+    "useToast",
     "useTransferOwnership",
     "useUpdateMemberRole"
    ],
@@ -2545,6 +2558,7 @@
     "useLostReasonSeed",
     "useLostReasonStats",
     "useLostReasons",
+    "useMessageChannels",
     "useMyOrganizations",
     "useNextBestActions",
     "useOrgInvites",
@@ -2557,6 +2571,7 @@
     "useRolePermissions",
     "useSetMemberActive",
     "useTaskReminders",
+    "useToast",
     "useTransferOwnership",
     "useUpdateMemberRole"
    ],
@@ -2569,6 +2584,7 @@
     "deal_tasks",
     "deals",
     "lead_scores",
+    "message_channels",
     "organization_invites",
     "organization_members",
     "organizations",
@@ -2583,6 +2599,7 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
+    "message_channel_save",
     "reatribuir_registros",
     "refresh_next_best_actions",
     "refresh_org_scores",
@@ -2590,6 +2607,7 @@
    ],
    "edges": [
     "conversation-intel",
+    "message-send",
     "workflow-engine"
    ],
    "canais_realtime": [],
@@ -2601,7 +2619,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 56
   },
   {
    "id": "espelho",
@@ -3650,6 +3668,7 @@
     "useIpAllowlist",
     "useLeadScoreModel",
     "useMemo",
+    "useMessageChannels",
     "useMutation",
     "useMyOrganizations",
     "useNextBestActions",
@@ -3693,6 +3712,7 @@
     "useDsar",
     "useIpAllowlist",
     "useLeadScoreModel",
+    "useMessageChannels",
     "useMyOrganizations",
     "useNextBestActions",
     "useNow",
@@ -3721,6 +3741,7 @@
    "tabelas": [
     "audit_logs",
     "ip_allowlist",
+    "message_channels",
     "org_integrations",
     "organization_invites",
     "organization_members",
@@ -3751,6 +3772,7 @@
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar",
+    "message_channel_save",
     "my_account_deletion_request",
     "my_deletion_dsar_status",
     "org_mfa_policy",
@@ -3770,6 +3792,7 @@
     "treinar_lead_score_modelo"
    ],
    "edges": [
+    "message-send",
     "push-send",
     "rls-tests",
     "scim"
@@ -3785,7 +3808,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 70
+   "arquivos_puxados": 74
   },
   {
    "id": "stakeholders",
