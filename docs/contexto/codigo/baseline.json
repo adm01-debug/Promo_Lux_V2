@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7db1d212d334c8284d52e2916f0bcda243551ef3",
+  "commit": "73bce40e2e1f26c00d7f45ec973e2db2a7eb2061",
   "branch": "main",
-  "data_commit": "2026-12-14T11:57:34-03:00",
+  "data_commit": "2026-12-14T13:14:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "73bce40",
+    "data": "2026-12-14",
+    "assunto": "docs(gaps): A2, R1.3 e R4.9 fechados - status do doc estava defasado (#668)"
+   },
    {
     "sha": "7db1d21",
     "data": "2026-12-14",
@@ -126,30 +131,25 @@
     "sha": "b060de6",
     "data": "2026-12-14",
     "assunto": "docs(auditoria): auditoria exaustiva planejado x implementado (2026-12-14) (#632)"
-   },
-   {
-    "sha": "0a7dd3d",
-    "data": "2026-12-13",
-    "assunto": "feat(intel): transcricao de audio e talk ratio no conversation-intel (#620)"
    }
   ],
   "arquivos_mudados_7d": 483,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 801
+    "mudancas": 800
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 189
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
+    "pasta": "src/components/ui",
     "mudancas": 77
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 77
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 76
    },
    {
     "pasta": "src/integrations/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 77
+    "mudancas": 76
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -262,15 +262,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Index.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 11
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/Index.tsx",
     "mudancas": 11
    },
    {

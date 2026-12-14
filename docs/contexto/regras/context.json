@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7db1d212d334c8284d52e2916f0bcda243551ef3",
+  "sha": "73bce40e2e1f26c00d7f45ec973e2db2a7eb2061",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 15:30 UTC",
+  "generated_at": "2026-12-14 16:53 UTC",
   "files_total": 1781,
   "code_files": 1534,
   "code_lines": 221577
@@ -147215,10 +147215,19 @@
   }
  },
  "git": {
-  "sha": "7db1d212d334c8284d52e2916f0bcda243551ef3",
+  "sha": "73bce40e2e1f26c00d7f45ec973e2db2a7eb2061",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "73bce40",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(gaps): A2, R1.3 e R4.9 fechados - status do doc estava defasado (#668)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md"
+    ]
+   },
    {
     "sha": "7db1d21",
     "date": "2026-12-14",
@@ -147663,26 +147672,12 @@
      "src/lib/helpContent.ts",
      "src/pages/HelpCenter.tsx"
     ]
-   },
-   {
-    "sha": "3349d32",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(organizacoes): membro desprovisionado por SCIM perde acesso (#628)",
-    "files": [
-     "src/components/lux/OrganizationsView.tsx",
-     "src/components/lux/organizations/ActivityHistory.tsx",
-     "src/components/lux/organizations/MemberRow.tsx",
-     "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
-     "src/hooks/useOrganizations.ts",
-     "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    11
+    12
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -147702,10 +147697,6 @@
    ],
    [
     "src/components/lux/SettingsView.tsx",
-    3
-   ],
-   [
-    "src/components/lux/OrganizationsView.tsx",
     3
    ],
    [
@@ -147733,6 +147724,10 @@
     2
    ],
    [
+    "src/components/lux/OrganizationsView.tsx",
+    2
+   ],
+   [
     "src/components/lux/CompanyDetailModal.tsx",
     2
    ],
@@ -147749,15 +147744,15 @@
     2
    ],
    [
-    "src/components/lux/organizations/MemberRow.tsx",
-    2
-   ],
-   [
     "src/pages/Monitoring.tsx",
     2
    ],
    [
     "supabase/functions/email-writer-bulk/index.ts",
+    1
+   ],
+   [
+    "src/hooks/useDashboardLayout.ts",
     1
    ]
   ]

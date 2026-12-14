@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(gaps): A2, R1.3 e R4.9 fechados - status do doc estava defasado (#668)",
    "feat(email): reescrita individual do e-mail por destinatario no drawer da campanha (#666)",
    "feat(dashboard): redimensionar widgets da grade entre meia e linha inteira (F1/R4.9) (#664)",
    "feat(onboarding): guia pos-aceite de convite para novos membros (#661)",
-   "feat(mensageria): canais WhatsApp Cloud API e Twilio SMS com credencial cifrada (G9) (#652)",
-   "feat(push): notificacoes Web Push no PWA (G11) (#651)"
+   "feat(mensageria): canais WhatsApp Cloud API e Twilio SMS com credencial cifrada (G9) (#652)"
   ]
  },
  "pr_template": null,
