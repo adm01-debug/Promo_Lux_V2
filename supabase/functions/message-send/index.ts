@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { logEstruturado, type LogLevel } from "../_shared/log-estruturado.ts";
 
 /**
@@ -94,17 +95,21 @@ async function enviarWhatsApp(canal: Canal, to: string, body: string): Promise<R
   const token = canal.secret_plain ?? "";
   const url = `https://graph.facebook.com/v21.0/${canal.account_ref}/messages`;
   try {
-    const resposta = await fetch(url, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        messaging_product: "whatsapp",
-        recipient_type: "individual",
-        to: to.replace("+", ""),
-        type: "text",
-        text: { preview_url: false, body },
-      }),
-    });
+    const resposta = await fetchComPrazo(
+      url,
+      {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messaging_product: "whatsapp",
+          recipient_type: "individual",
+          to: to.replace("+", ""),
+          type: "text",
+          text: { preview_url: false, body },
+        }),
+      },
+      { prazoMs: PRAZOS_MS.envioEmail, rotulo: "graph.messages" },
+    );
     const dados = await resposta.json().catch(() => ({}));
     if (!resposta.ok) {
       logEvento("warn", "graph recusou", { status: resposta.status, code: dados?.error?.code ?? null });
@@ -125,14 +130,18 @@ async function enviarSms(canal: Canal, to: string, body: string): Promise<Result
   const url = `https://api.twilio.com/2010-04-01/Accounts/${canal.account_ref}/Messages.json`;
   const params = new URLSearchParams({ To: to, From: canal.from_number ?? "", Body: body });
   try {
-    const resposta = await fetch(url, {
-      method: "POST",
-      headers: {
-        Authorization: `Basic ${btoa(`${canal.account_ref}:${token}`)}`,
-        "Content-Type": "application/x-www-form-urlencoded",
+    const resposta = await fetchComPrazo(
+      url,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Basic ${btoa(`${canal.account_ref}:${token}`)}`,
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: params.toString(),
       },
-      body: params.toString(),
-    });
+      { prazoMs: PRAZOS_MS.envioEmail, rotulo: "twilio.messages" },
+    );
     const dados = await resposta.json().catch(() => ({}));
     if (!resposta.ok) {
       logEvento("warn", "twilio recusou", { status: resposta.status, code: dados?.code ?? null });
