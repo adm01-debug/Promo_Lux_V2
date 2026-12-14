@@ -38,7 +38,7 @@
 -- BEFORE UPDATE OR DELETE, entao convive com este BEFORE INSERT.
 -- ---------------------------------------------------------------------------
 
-CREATE OR REPLACE FUNCTION public.audit_logs_org_existente()
+CREATE OR REPLACE FUNCTION public.garante_org_existente_no_log()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -53,10 +53,22 @@ BEGIN
 END;
 $function$;
 
+-- Limpeza do nome anterior (o gatilho foi criado como audit_logs_org_existente e
+-- o guard scripts/check-audit-triggers.sql recusa 2 gatilhos com audit no nome na
+-- mesma tabela). Idempotente: num banco novo nao existe nada para apagar. O
+-- gatilho sai antes da funcao porque depende dela.
 DROP TRIGGER IF EXISTS audit_logs_org_existente ON public.audit_logs;
-CREATE TRIGGER audit_logs_org_existente
+DROP FUNCTION IF EXISTS public.audit_logs_org_existente();
+
+DROP TRIGGER IF EXISTS garante_org_existente_no_log ON public.audit_logs;
+CREATE TRIGGER garante_org_existente_no_log
   BEFORE INSERT ON public.audit_logs
-  FOR EACH ROW EXECUTE FUNCTION public.audit_logs_org_existente();
+  FOR EACH ROW EXECUTE FUNCTION public.garante_org_existente_no_log();
+
+-- Mesma postura das demais funcoes de gatilho (20261204180000): o PostgreSQL
+-- dispara gatilho sem exigir EXECUTE de quem fez a DML, entao expor a anon nao
+-- serve para nada e o guard de grants recusa a exposicao nova.
+REVOKE EXECUTE ON FUNCTION public.garante_org_existente_no_log() FROM PUBLIC, anon;
 
 DELETE FROM public.organization_members m
  WHERE NOT EXISTS (SELECT 1 FROM public.organizations o WHERE o.id = m.organization_id)
