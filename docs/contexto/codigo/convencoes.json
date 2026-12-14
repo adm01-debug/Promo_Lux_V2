@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): REVOKE de audit_logs_append_only depois do CREATE (#645)",
    "feat(crm): firmographics completos na ficha da empresa (D4) (#647)",
    "feat(crm): aba Social na ficha da empresa com posts, sentimento e engajamento (D6) (#646)",
    "feat(api): endpoint de relatorios agregados na API publica (F8) (#644)",
-   "feat(workflows): mostra os gatilhos do workflow para quem só pode ver (#638)",
-   "fix(banco): destrava aplicacao das migrations e revoga anon nas funcoes de gatilho (#642)"
+   "feat(workflows): mostra os gatilhos do workflow para quem só pode ver (#638)"
   ]
  },
  "pr_template": null,

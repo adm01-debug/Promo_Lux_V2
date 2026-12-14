@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7a9133f573f288a80c4758eefb08b3a2a46b9f6c",
+  "commit": "67b775d2a6229cc8b6d81d8cbd41f6f109da1dc3",
   "branch": "main",
-  "data_commit": "2026-12-14T04:17:31-03:00",
+  "data_commit": "2026-12-14T04:41:31-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "67b775d",
+    "data": "2026-12-14",
+    "assunto": "fix(banco): REVOKE de audit_logs_append_only depois do CREATE (#645)"
+   },
    {
     "sha": "7a9133f",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "88c0876",
     "data": "2026-12-13",
     "assunto": "docs(auditoria): doc 09 reconferido contra produção — 5 pendências fechadas (#605)"
-   },
-   {
-    "sha": "3ea0b01",
-    "data": "2026-12-13",
-    "assunto": "fix(db): refresh_org_scores com escopo por organizacao (#602)"
    }
   ],
   "arquivos_mudados_7d": 446,
