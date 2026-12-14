@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 86,
+ "total": 87,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 74,
+  "lib": 75,
   "python": 5
  },
  "arquivos": [
@@ -336,7 +336,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -449,7 +449,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 8896,
+   "linhas": 8977,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -490,7 +490,7 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 523,
+   "linhas": 527,
    "tabelas": [],
    "rpcs": [
     "lixeira_excluir_definitivo",
@@ -503,7 +503,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 73,
+   "usado_por": 74,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -2530,6 +2530,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/visibility.ts",
+   "camada": "lib",
+   "exports": [
+    "COR_VISIBILIDADE",
+    "DESCRICAO_VISIBILIDADE",
+    "ROTULO_VISIBILIDADE",
+    "VISIBILIDADES",
+    "VisibilidadeRegistro",
+    "normalizarVisibilidade"
+   ],
+   "export_default": null,
+   "linhas": 29,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/workflows/agenda.ts",
    "camada": "lib",
    "exports": [
@@ -2605,7 +2633,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "usado_por_modulos": [
     "components/lux",
     "hooks"

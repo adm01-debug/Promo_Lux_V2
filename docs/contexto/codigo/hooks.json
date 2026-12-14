@@ -176,7 +176,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -192,6 +192,7 @@
     "src/components/lux/deals/DealTasksPanel.tsx",
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/lusha/OracleV2Panel.tsx",
+    "src/components/lux/organizations/TeamsSection.tsx",
     "src/contexts/ActiveOrgContext.tsx",
     "src/contexts/AuthContext.tsx",
     "src/hooks/useAccountDeletion.ts",
@@ -206,8 +207,7 @@
     "src/hooks/useEspelhoEntidades.ts",
     "src/hooks/useIpBlockedNotice.ts",
     "src/hooks/useLeadScores.ts",
-    "src/hooks/useLostReasons.ts",
-    "src/hooks/useOnboardingState.ts"
+    "src/hooks/useLostReasons.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -344,7 +344,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 61,
+   "usado_por": 62,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",

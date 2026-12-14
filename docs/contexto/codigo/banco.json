@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 434,
+ "migrations": 435,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -278,6 +278,7 @@
   "pii_redact_text",
   "pii_regex",
   "pii_scan",
+  "pode_ver_registro",
   "prevent_user_id_change",
   "prevent_workflow_run_events_update",
   "propaga_soft_delete_stakeholders",
@@ -5560,6 +5561,13 @@
      "pk": false,
      "default": "auth.uid()",
      "ref": "auth"
+    },
+    "visibility": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'org'",
+     "ref": null
     }
    },
    "rls": true,
@@ -5657,7 +5665,8 @@
     "start_date": "string | null",
     "status": "Database[\"public\"][\"Enums\"][\"campaign_status\"]",
     "updated_at": "string",
-    "user_id": "string"
+    "user_id": "string",
+    "visibility": "string"
    },
    "drift": {
     "so_na_migration": [],
@@ -7022,6 +7031,13 @@
      "default": "1",
      "ref": null
     },
+    "visibility": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'org'",
+     "ref": null
+    },
     "website": {
      "tipo": "text",
      "nn": false,
@@ -7185,6 +7201,11 @@
      "unico": false
     },
     {
+     "nome": "idx_companies_visibility",
+     "colunas": "organization_id, visibility",
+     "unico": false
+    },
+    {
      "nome": "uq_companies_org_name_source",
      "colunas": "organization_id, name, source",
      "unico": true
@@ -7258,6 +7279,7 @@
     "updated_at": "string",
     "user_id": "string",
     "version": "number",
+    "visibility": "string",
     "website": "string | null"
    },
    "drift": {
@@ -21349,6 +21371,205 @@
     "trg_wh_stakeholders",
     "update_stakeholders_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "team_members": {
+   "colunas": {
+    "added_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "added_by": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "team_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "teams"
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Managers add team members",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Managers remove team members",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Members view team members",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_team_members_team",
+     "colunas": "team_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_team_members_user",
+     "colunas": "organization_id, user_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "organization_id->organizations",
+    "team_id->teams"
+   ],
+   "criada_em": "20261214200000_visibilidade_por_registro_a4.sql",
+   "colunas_types": {
+    "added_at": "string",
+    "added_by": "string",
+    "organization_id": "string",
+    "team_id": "string",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "teams": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
+    "deleted_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Managers create teams",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Managers delete teams",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Managers update teams",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Members view teams",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_teams_org",
+     "colunas": "organization_id",
+     "unico": false
+    },
+    {
+     "nome": "teams_org_nome_unico",
+     "colunas": "organization_id, lower(btrim(name",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "organization_id->organizations"
+   ],
+   "criada_em": "20261214200000_visibilidade_por_registro_a4.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "created_by": "string",
+    "deleted_at": "string | null",
+    "id": "string",
+    "name": "string",
+    "organization_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },

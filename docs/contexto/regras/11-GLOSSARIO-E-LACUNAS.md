@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3357109043` · branch `main` · 2026-12-14 10:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37099ae845` · branch `main` · 2026-12-14 10:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -30,7 +30,7 @@
 | `campaign_recipients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
 | `campaign_replies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `campaign_warmup_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `campaigns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 30 colunas | migration |
+| `campaigns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
 | `changelog_entries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `circuit_breaker_alert_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `circuit_breaker_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -40,7 +40,7 @@
 | `cnpj_enrich_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `cnpj_enrich_queue` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `cnpj_enrich_rate_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 58 colunas | migration |
+| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 59 colunas | migration |
 | `company_lifecycle_history` | Uma linha por mudanca de estagio de ciclo de vida da empresa. Serve de funil e de trilha de auditoria. | 7 colunas | migration |
 | `company_reviews` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `company_score_history` | Etapa 098: uma linha por mudanca de ipc_score, para auditar e desfazer recalculo. | 8 colunas | migration |
@@ -140,6 +140,8 @@
 | `sla_autotune_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `sla_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `stakeholders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `team_members` | Membros de um time (public.teams). Usado por pode_ver_registro para visibilidade = team. | 5 colunas | migration |
+| `teams` | Times dentro de uma organização; base do compartilhamento com visibilidade = team (gap A4). | 6 colunas | migration |
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `v_lusha_cache_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `v_lux_enrichment_health` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | types.ts |
@@ -230,6 +232,7 @@
 | `ContactSource` (TS) | lusha \| apollo |  | `src/lib/sourceQualityReport.ts` |
 | `TaskRecurrence` (TS) | none \| daily \| weekly \| monthly |  | `src/lib/ta[REDACTED].ts` |
 | `VARIAVEIS_OBRIGATORIAS` (TS) | "VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY", "VITE_SUPABASE_PROJECT_ID", |  | `src/lib/validarEnv.ts` |
+| `VisibilidadeRegistro` (TS) | private \| team \| org |  | `src/lib/visibility.ts` |
 | `CapacidadeDeCusto` (TS) | email \| phone \| both |  | `src/lib/api/enrichmentCost.ts` |
 | `WorkflowPhase` (TS) | scrape \| enrich \| ipc_score |  | `src/lib/api/workflows.ts` |
 | `SortKey` (TS) | date \| volume |  | `src/lib/dlq/aggregations.ts` |
@@ -466,7 +469,7 @@ _nenhum item encontrado_
 - `mirror_employees.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `enrichment_provider_runs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 119/147 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
+- 119/149 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

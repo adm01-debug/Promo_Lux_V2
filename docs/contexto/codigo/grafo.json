@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 735,
- "arestas": 2570,
+ "nos": 737,
+ "arestas": 2583,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 167
+   "importado_por": 168
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -22,11 +22,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 95
+   "importado_por": 96
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 77
+   "importado_por": 78
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -38,11 +38,11 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 61
+   "importado_por": 62
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 58
+   "importado_por": 59
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
@@ -50,11 +50,11 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 47
+   "importado_por": 50
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
-   "importado_por": 43
+   "importado_por": 44
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -65,12 +65,12 @@
    "importado_por": 36
   },
   {
-   "arquivo": "supabase/functions/_shared/cron-auth.ts",
+   "arquivo": "src/lib/write-guard.ts",
    "importado_por": 33
   },
   {
-   "arquivo": "src/lib/write-guard.ts",
-   "importado_por": 32
+   "arquivo": "supabase/functions/_shared/cron-auth.ts",
+   "importado_por": 33
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3357109043` · branch `main` · 2026-12-14 10:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37099ae845` · branch `main` · 2026-12-14 10:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pii_redaction_rules` | pii_rules_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
 | `pii_redaction_rules` | pii_rules_write_admin | ALL | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `next_best_actions` | Members view next_best_actions | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| … +79 linhas — lista completa em `context.json` | | | | | | |
+| … +86 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -329,6 +329,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `companies` | `user_id` | default auth.uid(); FK → users.id ON DELETE CASCADE |
 | `companies` | `organization_id` | default public.default_org_for_current_user() |
 | `companies` | `version` | default 1 |
+| `companies` | `visibility` | default 'org' |
 | `companies` | `(tabela)` | constraint companies_lifecycle_stage_check CHECK (lifecycle_stage IN ('lead','mql','sql','oportunidade','cliente','churn')) |
 | `scrape_jobs` | `id` | PK; default gen_random_uuid() |
 | `scrape_jobs` | `name` | obrigatório |
@@ -436,6 +437,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `campaigns` | `ab_test_enabled` | default false |
 | `campaigns` | `ab_min_confidence` | default 0.95 |
 | `campaigns` | `send_window_enabled` | default false |
+| `campaigns` | `visibility` | default 'org' |
 | `campaigns` | `ab_min_sample` | obrigatório |
 | `campaigns` | `ab_winner_metric` | obrigatório |
 | `campaigns` | `bounced` | obrigatório |
@@ -615,9 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `api_request_logs` | `status_code` | obrigatório |
 | `api_request_logs` | `duration_ms` | obrigatório |
 | `api_request_logs` | `created_at` | default now() |
-| `email_sync_log` | `id` | PK; default gen_random_uuid() |
-| `email_sync_log` | `email_account_id` | obrigatório; FK → email_accounts.id ON DELETE CASCADE |
-| … +1015 linhas — lista completa em `context.json` | | |
+| … +1029 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1424,6 +1424,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ContactSource | lusha \| apollo | `src/lib/sourceQualityReport.ts` |
 | TaskRecurrence | none \| daily \| weekly \| monthly | `src/lib/ta[REDACTED].ts` |
 | VARIAVEIS_OBRIGATORIAS | "VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY", "VITE_SUPABASE_PROJECT_ID", | `src/lib/validarEnv.ts` |
+| VisibilidadeRegistro | private \| team \| org | `src/lib/visibility.ts` |
 | CapacidadeDeCusto | email \| phone \| both | `src/lib/api/enrichmentCost.ts` |
 | WorkflowPhase | scrape \| enrich \| ipc_score | `src/lib/api/workflows.ts` |
 | SortKey | date \| volume | `src/lib/dlq/aggregations.ts` |
@@ -1781,6 +1782,10 @@ _nenhum item encontrado_
 - **computeStatus(snap: SnapshotRow | undefined)** — `src/components/lux/monitoring/VaultCookiesPanel.tsx`
   ```
   if (!snap) { return { label: "Sem dados", icon: ShieldQuestion, badge: "border-muted-foreground/40 text-muted-foreground bg-muted/10", dot: "bg-muted-foreground", desc: "Nenhuma checagem registrada ainda.", }; } if (!snap.vault_available) { return { label: "Vault indisponível", icon: ShieldAlert, badge: "border-red-500/40 text-red-400 bg-red-500/10", dot: "bg-red-400", desc: snap.error_message ?? "Sem detalhes.", }; } if (snap.is_healthy === false) { return { label: "Não saudável", icon: ShieldA …
+  ```
+- **invalida()** — `src/components/lux/organizations/TeamsSection.tsx`
+  ```
+  queryClient.invalidateQueries({ queryKey: ["teams", orgId] }); queryClient.invalidateQueries({ queryKey: ["team-members", orgId] });
   ```
 - **copyGenerated()** — `src/components/lux/settings/RLSDiscoveryView.tsx`
   ```
@@ -2887,6 +2892,11 @@ _nenhum item encontrado_
 | Falha na checagem | `src/components/lux/monitoring/VaultCookiesPanel.tsx` |
 |  className= | `src/components/lux/monitoring/WebScrapeExtractPanel.tsx` |
 | Falha ao copiar | `src/components/lux/organizations/MembershipAuditDetailSheet.tsx` |
+| Erro ao adicionar | `src/components/lux/organizations/TeamsSection.tsx` |
+| Erro ao excluir | `src/components/lux/organizations/TeamsSection.tsx` |
+| Erro ao remover | `src/components/lux/organizations/TeamsSection.tsx` |
+| Erro ao renomear | `src/components/lux/organizations/TeamsSection.tsx` |
+| Não foi possível criar | `src/components/lux/organizations/TeamsSection.tsx` |
 | Erro ao transferir | `src/components/lux/organizations/TransferRecordsDialog.tsx` |
 | Falha ao avaliar | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | Falha ao salvar | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
@@ -2978,12 +2988,7 @@ _nenhum item encontrado_
 | Empresa não encontrada na Lusha. | `src/hooks/useOracleV2.ts` |
 | Enriquecimento falhou: ${err.message} | `src/hooks/useOracleV2.ts` |
 | Envio ao Bitrix falhou: ${msg} | `src/hooks/useOracleV2.ts` |
-| Limite de buscas atingido. Tente novamente em ~${mins} min. | `src/hooks/useOracleV2.ts` |
-| Limite de conferências no Bitrix atingido. Tente mais tarde. | `src/hooks/useOracleV2.ts` |
-| Limite de envios ao Bitrix atingido. Tente mais tarde. | `src/hooks/useOracleV2.ts` |
-| Rate limit atingido. ${enriched} enriquecidos, ${error_rate_limit} pendentes. | `src/hooks/useOracleV2.ts` |
-| Falha ao salvar o teto | `src/hooks/useOrgCreditBudget.ts` |
-| … +155 linhas — lista completa em `context.json` | |
+| … +160 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3564,6 +3569,7 @@ _nenhum item encontrado_
 | * Compara apenas origem, ignorando caixa e barra final. */ | `src/lib/tracingBrowser.ts` |
 | * Validacao das variaveis de ambiente exigidas na inicializacao do site. | `src/lib/validarEnv.ts` |
 | * Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores | `src/lib/validarEnv.ts` |
+| A regra de autorização mora no banco (`public.pode_ver_registro`); aqui ficam | `src/lib/visibility.ts` |
 | * Gerador mínimo de XLSX (Office Open XML) sem dependência externa. | `src/lib/xlsx.ts` |
 | A regra mora em `@/lib/workflows/agenda`. | `src/lib/api/workflows.ts` |
 | gatilho correspondente passam a rodar. Deve ser "fire and forget": a ação | `src/lib/api/workflows.ts` |
@@ -3702,5 +3708,4 @@ _nenhum item encontrado_
 | * Segundos entre requests (Crawl-delay). Não aplicado aqui — apenas exposto. */ | `supabase/functions/_shared/web-scrape/robots.ts` |
 | * Parse muito enxuto: usa apenas grupos User-agent: * e User-agent: lux-web-scraper. */ | `supabase/functions/_shared/web-scrape/robots.ts` |
 | Precedência: o rule com prefixo mais específico vence (comprimento). | `supabase/functions/_shared/web-scrape/robots.ts` |
-| limite de email por RFC 5321 | `supabase/functions/auth-rate-limit/index.ts` |
-| … +159 linhas — lista completa em `context.json` | |
+| … +160 linhas — lista completa em `context.json` | |

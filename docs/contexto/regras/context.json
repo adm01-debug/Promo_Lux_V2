@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3357109043dffb9afcd368aa6eb1233d47a9ec39",
+  "sha": "37099ae845dcc6f70bd1bd05ae61728ea69f40dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 10:05 UTC",
-  "files_total": 1761,
-  "code_files": 1514,
-  "code_lines": 216673
+  "generated_at": "2026-12-14 10:21 UTC",
+  "files_total": 1764,
+  "code_files": 1517,
+  "code_lines": 217410
  },
  "version": "1.3.2",
- "facts_hash": "9293b7da914ca2dd",
+ "facts_hash": "1615b9c9e152a8d1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 643,
-   ".sql": 447,
-   ".tsx": 383,
+   ".ts": 644,
+   ".sql": 448,
+   ".tsx": 384,
    ".mjs": 28,
    ".py": 7,
    ".js": 5,
@@ -494,6 +494,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261214180000_companies_firmographics.sql"
+     },
+     {
+      "name": "visibility",
+      "type": "text not null default 'org'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
      },
      {
       "name": "business_status",
@@ -1751,6 +1758,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261210202000_janela_de_envio_das_campanhas.sql"
+     },
+     {
+      "name": "visibility",
+      "type": "text not null default 'org'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
      },
      {
       "name": "ab_min_sample",
@@ -13393,6 +13407,103 @@
     "comment": "D7: uma linha por tentativa de provider (hit/miss/error) com custo, latencia e ordem no waterfall.",
     "origin": "migration"
    },
+   "teams": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid not null references public.organizations(id) on delete cascade",
+      "fk": "organizations.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     },
+     {
+      "name": "name",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     },
+     {
+      "name": "created_by",
+      "type": "uuid not null default auth.uid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     },
+     {
+      "name": "deleted_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     }
+    ],
+    "constraints": [
+     "constraint teams_nome_nao_vazio check (length(btrim(name)) > 0)"
+    ],
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
+    "comment": "Times dentro de uma organização; base do compartilhamento com visibilidade = team (gap A4).",
+    "origin": "migration"
+   },
+   "team_members": {
+    "columns": [
+     {
+      "name": "team_id",
+      "type": "uuid not null references public.teams(id) on delete cascade",
+      "fk": "teams.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid not null references public.organizations(id) on delete cascade",
+      "fk": "organizations.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     },
+     {
+      "name": "added_by",
+      "type": "uuid not null default auth.uid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     },
+     {
+      "name": "added_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     }
+    ],
+    "constraints": [
+     "primary key (team_id, user_id)"
+    ],
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
+    "comment": "Membros de um time (public.teams). Usado por pode_ver_registro para visibilidade = team.",
+    "origin": "migration"
+   },
    "deal_lost_reason_stats": {
     "columns": [
      {
@@ -17481,16 +17592,6 @@
     "src": "supabase/migrations/20261130070000_automation_logs_delete_escopo_organizacao.sql"
    },
    {
-    "name": "Members view companies",
-    "table": "companies",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL",
-    "check": "",
-    "src": "supabase/migrations/20261202061000_rls_soft_delete_companies.sql"
-   },
-   {
     "name": "Members view deals",
     "table": "deals",
     "cmd": "SELECT",
@@ -17499,16 +17600,6 @@
     "using": "is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL",
     "check": "",
     "src": "supabase/migrations/20261202061100_rls_soft_delete_deals.sql"
-   },
-   {
-    "name": "Members view campaigns",
-    "table": "campaigns",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL",
-    "check": "",
-    "src": "supabase/migrations/20261202061200_rls_soft_delete_campaigns.sql"
    },
    {
     "name": "Members view workflows",
@@ -17949,6 +18040,96 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
+   },
+   {
+    "name": "Members view teams",
+    "table": "teams",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_org_member(organization_id, auth.uid()) and deleted_at is null",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Managers create teams",
+    "table": "teams",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Managers update teams",
+    "table": "teams",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Managers delete teams",
+    "table": "teams",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Members view team members",
+    "table": "team_members",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Managers add team members",
+    "table": "team_members",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role) and exists ( select 1 from public.teams t where t.id = team_id and t.organization_id = team_members.organization_id and t.deleted_at is null ) and public.is_org_member(organization_id, user_id)",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Managers remove team members",
+    "table": "team_members",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Members view companies",
+    "table": "companies",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "deleted_at is null and public.is_org_member(organization_id, auth.uid()) and public.pode_ver_registro(visibility, user_id, organization_id)",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Members view campaigns",
+    "table": "campaigns",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "deleted_at is null and public.is_org_member(organization_id, auth.uid()) and public.pode_ver_registro(visibility, user_id, organization_id)",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
    }
   ],
   "triggers": [
@@ -23919,6 +24100,19 @@
      "enrichment_provider_runs"
     ]
    },
+   "pode_ver_registro": {
+    "args": "_visibility text, _owner_id uuid, _org_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select case when auth.uid() is null then false when _owner_id = auth.uid() then true when _visibility is null or _visibility = 'org' then public.is_org_member(_org_id, auth.uid()) when _visibility = 'team' then public.is_org_member(_org_id, auth.uid()) and exists ( select 1 from public.team_members tm_dono join public.team_members tm_eu on tm_eu.team_id = tm_dono.team_id where tm_dono.user_id = _owner_id and tm_eu.user_id = auth.uid() and tm_dono.organization_id = _org_id ) else false end;",
+    "raises": [],
+    "tables": [
+     "team_members"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -27740,6 +27934,46 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
+   },
+   {
+    "name": "teams_org_nome_unico",
+    "table": "teams",
+    "columns": "organization_id, lower(btrim(name",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "idx_teams_org",
+    "table": "teams",
+    "columns": "organization_id",
+    "unique": false,
+    "where": "where deleted_at is null",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "idx_team_members_user",
+    "table": "team_members",
+    "columns": "organization_id, user_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "idx_team_members_team",
+    "table": "team_members",
+    "columns": "team_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "idx_companies_visibility",
+    "table": "companies",
+    "columns": "organization_id, visibility",
+    "unique": false,
+    "where": "where deleted_at is null",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
    }
   ],
   "cron_jobs": [
@@ -28267,6 +28501,7 @@
    "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql",
    "supabase/migrations/20261214171000_ativa_extracao_ia_web_scrape.sql",
    "supabase/migrations/20261214180000_companies_firmographics.sql",
+   "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -28412,7 +28647,9 @@
    "mirror_employees": "enabled",
    "lead_score_models": "enabled",
    "enrichment_provider_pricing": "enabled",
-   "enrichment_provider_runs": "enabled"
+   "enrichment_provider_runs": "enabled",
+   "teams": "enabled",
+   "team_members": "enabled"
   },
   "grants": [
    {
@@ -38310,6 +38547,86 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "teams",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "team_members",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "teams",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "team_members",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "teams",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "team_members",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "pode_ver_registro",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "pode_ver_registro",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pode_ver_registro",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pode_ver_registro",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
    }
   ],
   "raises": [
@@ -39592,7 +39909,11 @@
    "column:companies.last_funding_at": "Data da ultima rodada de investimento",
    "column:companies.headcount": "Numero de funcionarios (numerico, complementa `employees` textual)",
    "column:companies.headcount_growth_pct": "Crescimento de headcount (%), tipicamente 6 ou 12 meses",
-   "column:companies.parent_company": "Empresa-mae ou grupo economico"
+   "column:companies.parent_company": "Empresa-mae ou grupo economico",
+   "table:teams": "Times dentro de uma organização; base do compartilhamento com visibilidade = team (gap A4).",
+   "table:team_members": "Membros de um time (public.teams). Usado por pode_ver_registro para visibilidade = team.",
+   "column:companies.visibility": "private = só o dono; team = membros de um time do dono; org = toda a organização (default).",
+   "column:campaigns.visibility": "private = só o dono; team = membros de um time do dono; org = toda a organização (default)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -42292,7 +42613,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 402,
+  "components_count": 403,
   "hooks": [
    {
     "name": "useContacts",
@@ -43500,8 +43821,8 @@
   },
   {
    "module": "src/components",
-   "files": 402,
-   "lines": 66067,
+   "files": 403,
+   "lines": 66498,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -43541,6 +43862,8 @@
     "sla_alert_settings",
     "sla_snapshots",
     "stakeholders",
+    "team_members",
+    "teams",
     "vault_cookie_alert_history",
     "vault_cookie_snapshots",
     "web_scrape_queue",
@@ -43996,7 +44319,7 @@
   {
    "module": "src/integrations",
    "files": 19,
-   "lines": 11006,
+   "lines": 11091,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -44055,8 +44378,8 @@
   },
   {
    "module": "src/lib",
-   "files": 124,
-   "lines": 12366,
+   "files": 125,
+   "lines": 12395,
    "tables": [
     "campaigns",
     "companies",
@@ -44187,6 +44510,7 @@
     "src/lib/utils.ts",
     "src/lib/validarEnv.ts",
     "src/lib/viewRegistry.ts",
+    "src/lib/visibility.ts",
     "src/lib/write-guard.ts",
     "src/lib/xlsx.test.ts",
     "src/lib/xlsx.ts",
@@ -44214,8 +44538,7 @@
     "src/lib/__tests__/orgErrorHandler.e2e.test.ts",
     "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
     "src/lib/__tests__/orgErrorHandler.test.ts",
-    "src/lib/__tests__/permissions.test.ts",
-    "src/lib/__tests__/pipeline-funnel.test.ts"
+    "src/lib/__tests__/permissions.test.ts"
    ]
   },
   {
@@ -44558,8 +44881,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 434,
-   "lines": 36302,
+   "files": 435,
+   "lines": 36494,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -46150,6 +46473,28 @@
      "scripts/inventario/gerar-repo.mjs"
     ]
    },
+   "team_members": {
+    "select": [
+     "src/components/lux/organizations/TeamsSection.tsx"
+    ],
+    "insert": [
+     "src/components/lux/organizations/TeamsSection.tsx"
+    ],
+    "delete": [
+     "src/components/lux/organizations/TeamsSection.tsx"
+    ]
+   },
+   "teams": {
+    "select": [
+     "src/components/lux/organizations/TeamsSection.tsx"
+    ],
+    "insert": [
+     "src/components/lux/organizations/TeamsSection.tsx"
+    ],
+    "update": [
+     "src/components/lux/organizations/TeamsSection.tsx"
+    ]
+   },
    "tools_runtime": {
     "select": [
      "scripts/ai-context/gerar.unit.mjs"
@@ -47243,6 +47588,15 @@
     "phone",
     "role",
     "tags"
+   ],
+   "team_members": [
+    "team_id",
+    "user_id"
+   ],
+   "teams": [
+    "deleted_at",
+    "id",
+    "name"
    ],
    "user_roles": [
     "role",
@@ -48774,7 +49128,9 @@
     "campaign_meetings",
     "lead_score_models",
     "enrichment_provider_pricing",
-    "enrichment_provider_runs"
+    "enrichment_provider_runs",
+    "teams",
+    "team_members"
    ],
    "deals": [
     "deal_activities",
@@ -48819,6 +49175,9 @@
    ],
    "satisfaction_surveys": [
     "satisfaction_responses"
+   ],
+   "teams": [
+    "team_members"
    ]
   },
   "tables_only_in_code": [
@@ -49777,6 +50136,11 @@
     "file": "src/lib/validarEnv.ts",
     "name": "VARIAVEIS_OBRIGATORIAS",
     "values": "\"VITE_SUPABASE_URL\", \"VITE_SUPABASE_PUBLISHABLE_KEY\", \"VITE_SUPABASE_PROJECT_ID\","
+   },
+   {
+    "file": "src/lib/visibility.ts",
+    "name": "VisibilidadeRegistro",
+    "values": "private | team | org"
    },
    {
     "file": "src/lib/api/enrichmentCost.ts",
@@ -50790,6 +51154,26 @@
    {
     "file": "src/components/lux/organizations/MembershipAuditDetailSheet.tsx",
     "msg": "Falha ao copiar"
+   },
+   {
+    "file": "src/components/lux/organizations/TeamsSection.tsx",
+    "msg": "Erro ao adicionar"
+   },
+   {
+    "file": "src/components/lux/organizations/TeamsSection.tsx",
+    "msg": "Erro ao excluir"
+   },
+   {
+    "file": "src/components/lux/organizations/TeamsSection.tsx",
+    "msg": "Erro ao remover"
+   },
+   {
+    "file": "src/components/lux/organizations/TeamsSection.tsx",
+    "msg": "Erro ao renomear"
+   },
+   {
+    "file": "src/components/lux/organizations/TeamsSection.tsx",
+    "msg": "Não foi possível criar"
    },
    {
     "file": "src/components/lux/organizations/TransferRecordsDialog.tsx",
@@ -52556,6 +52940,10 @@
     "text": "* Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores"
    },
    {
+    "file": "src/lib/visibility.ts",
+    "text": "A regra de autorização mora no banco (`public.pode_ver_registro`); aqui ficam"
+   },
+   {
     "file": "src/lib/xlsx.ts",
     "text": "* Gerador mínimo de XLSX (Office Open XML) sem dependência externa."
    },
@@ -53811,6 +54199,11 @@
    },
    {
     "table": "companies",
+    "column": "visibility",
+    "rule": "default 'org'"
+   },
+   {
+    "table": "companies",
     "column": "(tabela)",
     "rule": "constraint companies_lifecycle_stage_check CHECK (lifecycle_stage IN ('lead','mql','sql','oportunidade','cliente','churn'))"
    },
@@ -54343,6 +54736,11 @@
     "table": "campaigns",
     "column": "send_window_enabled",
     "rule": "default false"
+   },
+   {
+    "table": "campaigns",
+    "column": "visibility",
+    "rule": "default 'org'"
    },
    {
     "table": "campaigns",
@@ -60123,6 +60521,66 @@
     "table": "enrichment_provider_runs",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "teams",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "teams",
+    "column": "organization_id",
+    "rule": "obrigatório; FK → organizations.id on delete cascade"
+   },
+   {
+    "table": "teams",
+    "column": "name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "teams",
+    "column": "created_by",
+    "rule": "default auth.uid()"
+   },
+   {
+    "table": "teams",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "teams",
+    "column": "(tabela)",
+    "rule": "constraint teams_nome_nao_vazio check (length(btrim(name)) > 0)"
+   },
+   {
+    "table": "team_members",
+    "column": "team_id",
+    "rule": "obrigatório; FK → teams.id on delete cascade"
+   },
+   {
+    "table": "team_members",
+    "column": "user_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "team_members",
+    "column": "organization_id",
+    "rule": "obrigatório; FK → organizations.id on delete cascade"
+   },
+   {
+    "table": "team_members",
+    "column": "added_by",
+    "rule": "default auth.uid()"
+   },
+   {
+    "table": "team_members",
+    "column": "added_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "team_members",
+    "column": "(tabela)",
+    "rule": "primary key (team_id, user_id)"
    },
    {
     "table": "org_leaderboard",
@@ -67631,6 +68089,12 @@
     "name": "computeStatus",
     "params": "snap: SnapshotRow | undefined",
     "body": "if (!snap) { return { label: \"Sem dados\", icon: ShieldQuestion, badge: \"border-muted-foreground/40 text-muted-foreground bg-muted/10\", dot: \"bg-muted-foreground\", desc: \"Nenhuma checagem registrada ainda.\", }; } if (!snap.vault_available) { return { label: \"Vault indisponível\", icon: ShieldAlert, badge: \"border-red-500/40 text-red-400 bg-red-500/10\", dot: \"bg-red-400\", desc: snap.error_message ?? \"Sem detalhes.\", }; } if (snap.is_healthy === false) { return { label: \"Não saudável\", icon: ShieldA …"
+   },
+   {
+    "file": "src/components/lux/organizations/TeamsSection.tsx",
+    "name": "invalida",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: [\"teams\", orgId] }); queryClient.invalidateQueries({ queryKey: [\"team-members\", orgId] });"
    },
    {
     "file": "src/components/lux/settings/RLSDiscoveryView.tsx",
@@ -83822,16 +84286,6 @@
     "src": "supabase/migrations/20261130070000_automation_logs_delete_escopo_organizacao.sql"
    },
    {
-    "name": "Members view companies",
-    "table": "companies",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL",
-    "check": "",
-    "src": "supabase/migrations/20261202061000_rls_soft_delete_companies.sql"
-   },
-   {
     "name": "Members view deals",
     "table": "deals",
     "cmd": "SELECT",
@@ -83840,16 +84294,6 @@
     "using": "is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL",
     "check": "",
     "src": "supabase/migrations/20261202061100_rls_soft_delete_deals.sql"
-   },
-   {
-    "name": "Members view campaigns",
-    "table": "campaigns",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL",
-    "check": "",
-    "src": "supabase/migrations/20261202061200_rls_soft_delete_campaigns.sql"
    },
    {
     "name": "Members view workflows",
@@ -84290,6 +84734,96 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
+   },
+   {
+    "name": "Members view teams",
+    "table": "teams",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_org_member(organization_id, auth.uid()) and deleted_at is null",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Managers create teams",
+    "table": "teams",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Managers update teams",
+    "table": "teams",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Managers delete teams",
+    "table": "teams",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Members view team members",
+    "table": "team_members",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Managers add team members",
+    "table": "team_members",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role) and exists ( select 1 from public.teams t where t.id = team_id and t.organization_id = team_members.organization_id and t.deleted_at is null ) and public.is_org_member(organization_id, user_id)",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Managers remove team members",
+    "table": "team_members",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Members view companies",
+    "table": "companies",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "deleted_at is null and public.is_org_member(organization_id, auth.uid()) and public.pode_ver_registro(visibility, user_id, organization_id)",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "name": "Members view campaigns",
+    "table": "campaigns",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "deleted_at is null and public.is_org_member(organization_id, auth.uid()) and public.pode_ver_registro(visibility, user_id, organization_id)",
+    "check": "",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
    }
   ],
   "db_triggers": [
@@ -90260,6 +90794,19 @@
      "enrichment_provider_runs"
     ]
    },
+   "pode_ver_registro": {
+    "args": "_visibility text, _owner_id uuid, _org_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select case when auth.uid() is null then false when _owner_id = auth.uid() then true when _visibility is null or _visibility = 'org' then public.is_org_member(_org_id, auth.uid()) when _visibility = 'team' then public.is_org_member(_org_id, auth.uid()) and exists ( select 1 from public.team_members tm_dono join public.team_members tm_eu on tm_eu.team_id = tm_dono.team_id where tm_dono.user_id = _owner_id and tm_eu.user_id = auth.uid() and tm_dono.organization_id = _org_id ) else false end;",
+    "raises": [],
+    "tables": [
+     "team_members"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -93834,7 +94381,8 @@
   "role_tables": [
    "organization_members",
    "user_roles",
-   "role_permissions"
+   "role_permissions",
+   "team_members"
   ],
   "role_cols": [
    [
@@ -93876,7 +94424,8 @@
    "has_org_role",
    "has_permission",
    "has_role",
-   "is_org_member"
+   "is_org_member",
+   "pode_ver_registro"
   ],
   "matrix": {
    "account_deletion_requests": {
@@ -94206,7 +94755,7 @@
     "rls": "enabled",
     "SELECT": [
      "service_role: true",
-     "authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL"
+     "authenticated: deleted_at is null and public.is_org_member(organization_id, auth.uid()) and public.pode_ver_registro(visibility, user_id, or"
     ],
     "INSERT": [
      "service_role: true",
@@ -94343,7 +94892,7 @@
     "rls": "enabled",
     "SELECT": [
      "service_role: true",
-     "authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL"
+     "authenticated: deleted_at is null and public.is_org_member(organization_id, auth.uid()) and public.pode_ver_registro(visibility, user_id, or"
     ],
     "INSERT": [
      "service_role: true",
@@ -95703,6 +96252,34 @@
      "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')"
     ]
    },
+   "team_members": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_org_member(organization_id, auth.uid())"
+    ],
+    "INSERT": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role) and exists ( select 1 from public.teams t where "
+    ],
+    "UPDATE": [],
+    "DELETE": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)"
+    ]
+   },
+   "teams": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_org_member(organization_id, auth.uid()) and deleted_at is null"
+    ],
+    "INSERT": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)"
+    ],
+    "UPDATE": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)"
+    ],
+    "DELETE": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'manager'::public.app_role)"
+    ]
+   },
    "user_roles": {
     "rls": "enabled",
     "SELECT": [
@@ -96263,7 +96840,8 @@
    "supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql",
    "supabase/migrations/20261214120000_e5_espera_real_entre_passos.sql",
    "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
-   "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
+   "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql",
+   "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -96421,6 +96999,7 @@
    "pii_redact_jsonb",
    "pii_redact_text",
    "pii_scan",
+   "pode_ver_registro",
    "prevent_user_id_change",
    "prune_api_latency_snapshots",
    "prune_api_request_logs",
@@ -106444,6 +107023,86 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "teams",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "team_members",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "teams",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "team_members",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "teams",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "team_members",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "pode_ver_registro",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "pode_ver_registro",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pode_ver_registro",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pode_ver_registro",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
    }
   ],
   "guards": [
@@ -106624,6 +107283,8 @@
    "lead_score_models",
    "enrichment_provider_pricing",
    "enrichment_provider_runs",
+   "teams",
+   "team_members",
    "deal_lost_reason_stats",
    "org_leaderboard",
    "sales_goal_progress",
@@ -106674,7 +107335,7 @@
    "mirror_contacts",
    "mirror_employees"
   ],
-  "tenant_cov": 0.69,
+  "tenant_cov": 0.7,
   "soft_delete": [
    [
     "companies",
@@ -106791,6 +107452,10 @@
    [
     "lead_score_models",
     "ativo"
+   ],
+   [
+    "teams",
+    "deleted_at"
    ],
    [
     "satisfaction_stats",
@@ -107243,6 +107908,11 @@
    "enrichment_provider_runs": [
     "created_at"
    ],
+   "teams": [
+    "created_at",
+    "created_by"
+   ],
+   "team_members": [],
    "deal_lost_reason_stats": [],
    "org_leaderboard": [],
    "sales_goal_progress": [],
@@ -108548,7 +109218,7 @@
    "`mirror_employees.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`enrichment_provider_runs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "119/147 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
+   "119/149 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -111401,7 +112071,7 @@
   },
   "src/components/lux/CampaignsView.tsx": {
    "path": "src/components/lux/CampaignsView.tsx",
-   "lines": 601,
+   "lines": 641,
    "exports": [
     "const CampaignsView"
    ],
@@ -111618,7 +112288,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 637,
+   "lines": 640,
    "exports": [
     "const CompaniesView"
    ],
@@ -111865,7 +112535,7 @@
   },
   "src/components/lux/EditCompanyDialog.tsx": {
    "path": "src/components/lux/EditCompanyDialog.tsx",
-   "lines": 446,
+   "lines": 470,
    "exports": [
     "const EditCompanyDialog"
    ],
@@ -112657,7 +113327,7 @@
   },
   "src/components/lux/OrganizationsView.tsx": {
    "path": "src/components/lux/OrganizationsView.tsx",
-   "lines": 683,
+   "lines": 691,
    "exports": [
     "const OrganizationsView"
    ],
@@ -118314,6 +118984,68 @@
     {
      "name": "PAGE_SIZE",
      "value": "50"
+    }
+   ]
+  },
+  "src/components/lux/organizations/TeamsSection.tsx": {
+   "path": "src/components/lux/organizations/TeamsSection.tsx",
+   "lines": 356,
+   "exports": [
+    "const TeamsSection"
+   ],
+   "tables": [
+    {
+     "table": "teams",
+     "op": "select"
+    },
+    {
+     "table": "team_members",
+     "op": "select"
+    },
+    {
+     "table": "teams",
+     "op": "insert"
+    },
+    {
+     "table": "teams",
+     "op": "select,update"
+    },
+    {
+     "table": "teams",
+     "op": "select,update"
+    },
+    {
+     "table": "team_members",
+     "op": "insert"
+    },
+    {
+     "table": "team_members",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "teams": [
+     "deleted_at",
+     "id",
+     "name"
+    ],
+    "team_members": [
+     "team_id",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "Erro ao adicionar",
+    "Erro ao excluir",
+    "Erro ao remover",
+    "Erro ao renomear",
+    "Não foi possível criar"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalida",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: [\"teams\", orgId] }); queryClient.invalidateQueries({ queryKey: [\"team-members\", orgId] });"
     }
    ]
   },
@@ -124540,7 +125272,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8896,
+   "lines": 8977,
    "exports": [
     "type Json",
     "type Database",
@@ -124587,7 +125319,7 @@
   },
   "src/integrations/supabase/withOrg.ts": {
    "path": "src/integrations/supabase/withOrg.ts",
-   "lines": 523,
+   "lines": 527,
    "exports": [
     "const ACTIVE_ORG_STORAGE_KEY",
     "function setActiveOrgId",
@@ -126849,6 +127581,28 @@
     "function prefetchView",
     "const VIEW_MAP"
    ]
+  },
+  "src/lib/visibility.ts": {
+   "path": "src/lib/visibility.ts",
+   "lines": 29,
+   "exports": [
+    "type VisibilidadeRegistro",
+    "const VISIBILIDADES",
+    "const ROTULO_VISIBILIDADE",
+    "const DESCRICAO_VISIBILIDADE",
+    "const COR_VISIBILIDADE",
+    "function normalizarVisibilidade"
+   ],
+   "enums": [
+    {
+     "name": "VisibilidadeRegistro",
+     "values": "private | team | org"
+    }
+   ],
+   "rule_comments": [
+    "A regra de autorização mora no banco (`public.pode_ver_registro`); aqui ficam"
+   ],
+   "doc": "Gap A4: visibilidade por registro (privado / time / organização). A regra de autorização mora no banco (`public.pode_ver_registro`); aqui ficam só rótulos e cores para a UI não duplicar texto em cada tela."
   },
   "src/lib/write-guard.ts": {
    "path": "src/lib/write-guard.ts",
@@ -143623,6 +144377,11 @@
    "path": "supabase/migrations/20261214180000_companies_firmographics.sql",
    "lines": 34
   },
+  "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql": {
+   "path": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
+   "lines": 192,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -143633,10 +144392,29 @@
   }
  },
  "git": {
-  "sha": "3357109043dffb9afcd368aa6eb1233d47a9ec39",
+  "sha": "37099ae845dcc6f70bd1bd05ae61728ea69f40dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "37099ae",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat: visibilidade por registro (privado/time/org) - A4 (#650)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/CampaignsView.tsx",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/EditCompanyDialog.tsx",
+     "src/components/lux/OrganizationsView.tsx",
+     "src/components/lux/organizations/TeamsSection.tsx",
+     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+     "src/integrations/supabase/types.ts",
+     "src/integrations/supabase/withOrg.ts",
+     "src/lib/visibility.ts",
+     "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+    ]
+   },
    {
     "sha": "3357109",
     "date": "2026-12-14",
@@ -144056,25 +144834,20 @@
      "src/components/lux/company-filters-utils.ts",
      "supabase/migrations/20261212130000_qualificado_60_no_dashboard.sql"
     ]
-   },
-   {
-    "sha": "a9873aa",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(funil): consolidar etapas duplicadas e semear por organizacao (#552)",
-    "files": [
-     "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md",
-     "src/hooks/useDeals.ts",
-     "src/lib/__tests__/deal-stage-erros.test.ts",
-     "src/lib/deal-stage-erros.ts",
-     "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    10
+    11
+   ],
+   [
+    "src/components/lux/OrganizationsView.tsx",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "supabase/migrations/20261213140000_audit_logs_append_only.sql",
@@ -144089,11 +144862,15 @@
     3
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
+    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "src/integrations/supabase/withOrg.ts",
+    2
+   ],
+   [
+    "src/components/lux/CompanyDetailModal.tsx",
     2
    ],
    [
@@ -144102,10 +144879,6 @@
    ],
    [
     "src/App.tsx",
-    2
-   ],
-   [
-    "src/components/lux/OrganizationsView.tsx",
     2
    ],
    [
@@ -144129,27 +144902,19 @@
     2
    ],
    [
-    "src/hooks/useDeals.ts",
-    2
-   ],
-   [
-    "extension/README.md",
+    "src/components/lux/CampaignsView.tsx",
     1
    ],
    [
-    "extension/background.js",
+    "src/components/lux/CompaniesView.tsx",
     1
    ],
    [
-    "extension/content.js",
+    "src/components/lux/EditCompanyDialog.tsx",
     1
    ],
    [
-    "extension/manifest.json",
-    1
-   ],
-   [
-    "extension/popup.css",
+    "src/components/lux/organizations/TeamsSection.tsx",
     1
    ]
   ]

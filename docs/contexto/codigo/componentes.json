@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 296,
+ "total": 297,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -764,7 +764,7 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 601,
+   "linhas": 641,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -893,7 +893,7 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 637,
+   "linhas": 640,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -1452,7 +1452,7 @@
     "EditCompanyDialog"
    ],
    "export_default": null,
-   "linhas": 446,
+   "linhas": 470,
    "dominio": "components/lux",
    "hooks_locais": [
     "useResetOnChange",
@@ -3309,6 +3309,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/organizations/TeamsSection.tsx",
+   "exports": [
+    "TeamsSection"
+   ],
+   "export_default": null,
+   "linhas": 356,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useAuth",
+    "useToast"
+   ],
+   "tabelas": [
+    "team_members",
+    "teams"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/organizations/TransferRecordsDialog.tsx",
    "exports": [
     "TransferRecordsDialog"
@@ -3361,7 +3381,7 @@
     "OrganizationsView"
    ],
    "export_default": null,
-   "linhas": 683,
+   "linhas": 691,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -4259,7 +4279,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 167,
+   "usado_por": 168,
    "orfao": false
   },
   {
@@ -4396,7 +4416,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 77,
+   "usado_por": 78,
    "orfao": false
   },
   {
@@ -4410,7 +4430,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 58,
+   "usado_por": 59,
    "orfao": false
   },
   {
@@ -4478,7 +4498,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 47,
+   "usado_por": 50,
    "orfao": false
   },
   {
