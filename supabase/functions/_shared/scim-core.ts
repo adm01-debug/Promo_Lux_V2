@@ -221,3 +221,226 @@ export function toScimUser(
     },
   };
 }
+
+// ── Groups (RFC 7644 §4) ────────────────────────────────────────────────────
+//
+// Não existe tabela de grupos: o grupo É o papel (`organization_members.role`).
+// `/Groups` publica um grupo por papel — o IdP enxerga `LUX ADMIN`, `LUX SDR`
+// e `LUX VIEWER` e, ao empurrar membros para um deles, o LUX troca o papel do
+// usuário. Assim o mapeamento grupo→papel funciona sem DDL e sem pedir que o
+// cliente cadastre grupos duplicados no LUX.
+
+export const SCIM_GROUP_SCHEMA = "urn:ietf:params:scim:schemas:core:2.0:Group";
+
+/**
+ * Papéis do enum `app_role` que existem hoje. Papéis novos (ex.: `manager`,
+ * PR #615) não precisam de alteração aqui: `/Groups` também publica qualquer
+ * papel que apareça em membro da organização.
+ */
+export const PAPEIS_SCIM_CONHECIDOS = ["admin", "sdr", "viewer"];
+
+/** Papel usado quando alguém sai de um grupo e não pode ficar sem papel. */
+export const PAPEL_MINIMO_SCIM = "viewer";
+
+/** Detalhe do 409 quando a operação zeraria os administradores da organização. */
+export const ERRO_ULTIMO_ADMIN =
+  "A operacao deixaria a organizacao sem administrador; nomeie outro membro antes";
+
+const semAcento = (v: string): string =>
+  v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/**
+ * Traduz o nome do grupo do IdP (`LUX Admins`, `Gerentes`, `Sales Team`) para
+ * o papel correspondente. Retorna `null` quando o nome não indica papel — o
+ * grupo é ignorado em vez de virar papel inventado.
+ */
+export function papelDoNomeDeGrupo(nome: string): string | null {
+  const tokens = semAcento(nome).replace(/[^a-z0-9]+/g, " ").trim().split(" ");
+  const tem = (...palavras: string[]) => palavras.some((p) => tokens.includes(p));
+  if (tem("admin", "admins", "administrador", "administradores", "owner", "owners", "proprietario")) {
+    return "admin";
+  }
+  if (tem("manager", "managers", "gerente", "gerentes", "gestor", "gestores")) return "manager";
+  if (tem("sdr", "sdrs", "vendas", "vendedor", "vendedores", "sales")) return "sdr";
+  if (tem("viewer", "viewers", "leitor", "leitores", "leitura", "consulta", "readonly")) {
+    return "viewer";
+  }
+  return null;
+}
+
+export function idDoGrupoScim(papel: string): string {
+  return `lux-${papel}`;
+}
+
+export function papelDoIdDeGrupo(id: string): string | null {
+  const m = id.match(/^lux-([a-z_]{3,20})$/);
+  return m ? m[1] : null;
+}
+
+export function nomeDoGrupoScim(papel: string): string {
+  return `LUX ${papel.toUpperCase()}`;
+}
+
+/** Serializa um papel + os `user_id` que o possuem no formato SCIM Group. */
+export function toScimGroup(
+  papel: string,
+  membros: string[],
+  baseUrl: string,
+): Record<string, unknown> {
+  const id = idDoGrupoScim(papel);
+  return {
+    schemas: [SCIM_GROUP_SCHEMA],
+    id,
+    externalId: id,
+    displayName: nomeDoGrupoScim(papel),
+    members: membros.map((userId) => ({
+      value: userId,
+      $ref: `${baseUrl}/v2/Users/${userId}`,
+      type: "User",
+    })),
+    meta: { resourceType: "Group", location: `${baseUrl}/v2/Groups/${id}` },
+  };
+}
+
+export interface OperacoesGrupo {
+  adicionar: string[];
+  remover: string[];
+  substituir: string[] | null;
+}
+
+/** Ids de usuário dentro de um `value` de operação (`[{value}, ...]` ou string). */
+function idsDoValor(valor: unknown): string[] {
+  if (typeof valor === "string") return valor.trim() ? [valor.trim()] : [];
+  if (!Array.isArray(valor)) return [];
+  const ids: string[] = [];
+  for (const item of valor) {
+    if (typeof item === "string" && item.trim()) {
+      ids.push(item.trim());
+      continue;
+    }
+    const obj = objetoJson(item);
+    const v = obj?.value;
+    if (typeof v === "string" && v.trim()) ids.push(v.trim());
+  }
+  return ids;
+}
+
+/** Path `members[value eq "uuid"]` (RFC 7644 §3.5.2) usado em `remove`. */
+function idDoPathDeMembro(path: string | undefined): string | null {
+  if (!path) return null;
+  const m = path.match(/members\s*\[\s*value\s+eq\s+"([^"]+)"\s*\]/i);
+  return m ? m[1].trim() : null;
+}
+
+/**
+ * Extrai as operações de membros de um PATCH (ou, com `ehPut`, de um PUT que
+ * manda `members` direto). Operação que não mexe em membros é ignorada: o
+ * LUX não tem outro atributo de grupo para atualizar.
+ */
+export function parseOperacoesGrupo(body: unknown, ehPut = false): ResultadoScim<OperacoesGrupo> {
+  const raiz = objetoJson(body);
+  if (!raiz) return { ok: false, detalhe: "Payload deve ser um objeto JSON" };
+
+  const ops: OperacoesGrupo = { adicionar: [], remover: [], substituir: null };
+
+  if (ehPut) {
+    if (raiz.members === undefined) {
+      return { ok: false, detalhe: "PUT de Group exige o atributo members" };
+    }
+    if (!Array.isArray(raiz.members)) return { ok: false, detalhe: "members deve ser uma lista" };
+    ops.substituir = idsDoValor(raiz.members);
+    return { ok: true, valor: ops };
+  }
+
+  if (!Array.isArray(raiz.Operations)) {
+    return { ok: false, detalhe: "Operations deve ser uma lista" };
+  }
+
+  for (const item of raiz.Operations) {
+    const op = objetoJson(item);
+    if (!op) return { ok: false, detalhe: "Cada operacao deve ser um objeto" };
+    const nome = String(op.op ?? "").toLowerCase();
+    if (!OPERACOES_PATCH.has(nome)) {
+      return { ok: false, detalhe: `Operacao ${nome || "(vazia)"} nao suportada` };
+    }
+    const apontaParaMembros =
+      !op.path || /^members$/i.test(String(op.path)) || /^members\s*\[/i.test(String(op.path));
+    if (!apontaParaMembros) continue;
+
+    if (nome === "add") {
+      ops.adicionar.push(...idsDoValor(op.value));
+    } else if (nome === "replace") {
+      const vindosDoValue = idsDoValor(op.value);
+      ops.substituir = (ops.substituir ?? []).concat(vindosDoValue);
+    } else {
+      const doPath = idDoPathDeMembro(op.path as string | undefined);
+      ops.remover.push(...(doPath ? [doPath] : idsDoValor(op.value)));
+    }
+  }
+
+  return { ok: true, valor: ops };
+}
+
+export interface MudancaDePapel {
+  userId: string;
+  de: string;
+  para: string;
+}
+
+/**
+ * Calcula as trocas de papel de uma operação de grupo, sem tocar no banco.
+ *
+ * Regras: quem entra/sai do grupo `admin`/`sdr` recebe ou perde o papel
+ * correspondente; sair leva ao papel mínimo (`viewer`), nunca à remoção do
+ * membro (deprovisionar é `DELETE /Users`). A última checagem impede que o
+ * IdP, por um payload errado, deixe a organização sem nenhum administrador.
+ */
+export function planejarPapeis(
+  papeisAtuais: Record<string, string>,
+  ops: OperacoesGrupo,
+  papelDoGrupo: string,
+): ResultadoScim<MudancaDePapel[]> {
+  const finais: Record<string, string> = { ...papeisAtuais };
+  const desconhecidos = [...ops.adicionar, ...ops.remover, ...(ops.substituir ?? [])]
+    .filter((id) => !(id in papeisAtuais));
+  if (desconhecidos.length) {
+    return {
+      ok: false,
+      detalhe: `Membro nao pertence a organizacao: ${[...new Set(desconhecidos)].join(", ")}`,
+    };
+  }
+
+  if (ops.substituir !== null) {
+    for (const id of ops.substituir) finais[id] = papelDoGrupo;
+    for (const [id, papel] of Object.entries(finais)) {
+      if (papel === papelDoGrupo && !ops.substituir.includes(id)) {
+        finais[id] = PAPEL_MINIMO_SCIM;
+      }
+    }
+  }
+
+  for (const id of ops.adicionar) finais[id] = papelDoGrupo;
+
+  for (const id of ops.remover) {
+    if (papelDoGrupo === PAPEL_MINIMO_SCIM) {
+      return {
+        ok: false,
+        detalhe: `O grupo ${nomeDoGrupoScim(papelDoGrupo)} e o papel minimo: use DELETE /Users para desprovisionar`,
+      };
+    }
+    if (finais[id] === papelDoGrupo) finais[id] = PAPEL_MINIMO_SCIM;
+  }
+
+  const adminsAntes = Object.values(papeisAtuais).filter((p) => p === "admin").length;
+  const adminsDepois = Object.values(finais).filter((p) => p === "admin").length;
+  if (adminsAntes > 0 && adminsDepois === 0) {
+    return { ok: false, detalhe: ERRO_ULTIMO_ADMIN };
+  }
+
+  return {
+    ok: true,
+    valor: Object.entries(finais)
+      .filter(([id, papel]) => papeisAtuais[id] !== papel)
+      .map(([userId, para]) => ({ userId, de: papeisAtuais[userId], para })),
+  };
+}

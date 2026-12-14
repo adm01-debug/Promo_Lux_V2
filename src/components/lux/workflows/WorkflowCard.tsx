@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { AGENDA_OPCOES, agendaDoWorkflow, rotuloDaAgenda } from "@/lib/workflows/agenda";
 import type { Workflow } from "@/lib/api/workflows";
 import {
@@ -14,6 +16,7 @@ import {
   alternarGatilhoNaLista,
   aplicarFiltroNoGatilho,
   gatilhosDoWorkflow,
+  rotuloDoGatilho,
   type EventoDeWorkflow,
   type GatilhoDeWorkflow,
 } from "@/lib/workflows/eventos";
@@ -243,6 +246,26 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
                         </SelectContent>
                       </Select>
                     );
+                  })}
+                </div>
+              )}
+              {!(canEdit && onUpdateTriggers) && gatilhos.length > 0 && (
+                <div className="glass rounded-lg p-3 flex flex-wrap items-center gap-2 text-sm">
+                  <Zap className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Disparar quando:</span>
+                  {gatilhos.map((g, i) => (
+                    <Badge key={`${g.event}-${i}`} variant="secondary" className="text-xs">{rotuloDoGatilho(g)}</Badge>
+                  ))}
+                </div>
+              )}
+
+              {/* E5: run pausado num passo de espera */}
+              {lastRun?.status === "paused" && lastRun.waiting_until && (
+                <div className="rounded-md border border-warning/30 bg-warning/5 p-2 text-[11px] text-warning flex items-center gap-1.5">
+                  <Clock className="h-3 w-3 shrink-0" />
+                  Aguardando retomada agendada para{" "}
+                  {format(new Date(lastRun.waiting_until), "dd/MM 'às' HH:mm", {
+                    locale: ptBR,
                   })}
                 </div>
               )}

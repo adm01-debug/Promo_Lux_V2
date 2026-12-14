@@ -3,7 +3,10 @@ import {
   ADMIN_MFA_POLICY_OFF,
   adminMfaEnrollmentRequired,
   hasVerifiedTotpFactor,
+  ORG_MFA_POLICY_OFF,
+  orgMfaEnrollmentRequired,
   parseAdminMfaPolicy,
+  parseOrgMfaPolicy,
 } from "../mfa-policy";
 
 describe("parseAdminMfaPolicy", () => {
@@ -71,6 +74,58 @@ describe("adminMfaEnrollmentRequired", () => {
       adminMfaEnrollmentRequired({
         policy: { enforced: true, isAdmin: true },
         hasVerifiedFactor: true,
+      }),
+    ).toBe(false);
+  });
+});
+describe("parseOrgMfaPolicy", () => {
+  it("lê a resposta do RPC da organização", () => {
+    expect(parseOrgMfaPolicy({ enforced: true, is_member: true, is_admin: false })).toEqual({
+      enforced: true,
+      isMember: true,
+    });
+  });
+
+  it("trata resposta ausente ou inválida como política desligada", () => {
+    for (const entrada of [null, undefined, "ok", 1, []]) {
+      expect(parseOrgMfaPolicy(entrada)).toEqual(ORG_MFA_POLICY_OFF);
+    }
+  });
+});
+
+describe("orgMfaEnrollmentRequired", () => {
+  it("exige cadastro para membro sem fator quando a organização ligou a política", () => {
+    expect(
+      orgMfaEnrollmentRequired({
+        policy: { enforced: true, isMember: true },
+        hasVerifiedFactor: false,
+      }),
+    ).toBe(true);
+  });
+
+  it("libera quem já tem fator verificado", () => {
+    expect(
+      orgMfaEnrollmentRequired({
+        policy: { enforced: true, isMember: true },
+        hasVerifiedFactor: true,
+      }),
+    ).toBe(false);
+  });
+
+  it("não exige nada com a política desligada", () => {
+    expect(
+      orgMfaEnrollmentRequired({
+        policy: ORG_MFA_POLICY_OFF,
+        hasVerifiedFactor: false,
+      }),
+    ).toBe(false);
+  });
+
+  it("não exige nada de quem não é membro", () => {
+    expect(
+      orgMfaEnrollmentRequired({
+        policy: { enforced: true, isMember: false },
+        hasVerifiedFactor: false,
       }),
     ).toBe(false);
   });

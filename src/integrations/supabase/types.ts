@@ -1261,6 +1261,7 @@ export type Database = {
           status: Database["public"]["Enums"]["campaign_status"]
           updated_at: string
           user_id: string
+          visibility: string
         }
         Insert: {
           ab_min_confidence?: number
@@ -1293,6 +1294,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["campaign_status"]
           updated_at?: string
           user_id?: string
+          visibility?: string
         }
         Update: {
           ab_min_confidence?: number
@@ -1325,6 +1327,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["campaign_status"]
           updated_at?: string
           user_id?: string
+          visibility?: string
         }
         Relationships: []
       }
@@ -1632,12 +1635,22 @@ export type Database = {
         Row: {
           business_status: string | null
           cid: string | null
+          cnae_code: string | null
+          cnae_text: string | null
           cnpj: string | null
           created_at: string
           deleted_at: string | null
           description: string | null
           descriptions: string | null
           email: string | null
+          funding_stage: string | null
+          funding_total_usd: number | null
+          headcount: number | null
+          headcount_growth_pct: number | null
+          last_news_collect_at: string | null
+          visibility: string
+          last_funding_at: string | null
+          parent_company: string | null
           employees: string | null
           enriched: boolean | null
           google_maps_url: string | null
@@ -1684,12 +1697,22 @@ export type Database = {
         Insert: {
           business_status?: string | null
           cid?: string | null
+          cnae_code?: string | null
+          cnae_text?: string | null
           cnpj?: string | null
           created_at?: string
           deleted_at?: string | null
           description?: string | null
           descriptions?: string | null
           email?: string | null
+          funding_stage?: string | null
+          funding_total_usd?: number | null
+          headcount?: number | null
+          headcount_growth_pct?: number | null
+          last_news_collect_at?: string | null
+          visibility?: string
+          last_funding_at?: string | null
+          parent_company?: string | null
           employees?: string | null
           enriched?: boolean | null
           google_maps_url?: string | null
@@ -1736,12 +1759,22 @@ export type Database = {
         Update: {
           business_status?: string | null
           cid?: string | null
+          cnae_code?: string | null
+          cnae_text?: string | null
           cnpj?: string | null
           created_at?: string
           deleted_at?: string | null
           description?: string | null
           descriptions?: string | null
           email?: string | null
+          funding_stage?: string | null
+          funding_total_usd?: number | null
+          headcount?: number | null
+          headcount_growth_pct?: number | null
+          last_news_collect_at?: string | null
+          visibility?: string
+          last_funding_at?: string | null
+          parent_company?: string | null
           employees?: string | null
           enriched?: boolean | null
           google_maps_url?: string | null
@@ -3404,6 +3437,106 @@ export type Database = {
           },
         ]
       }
+      enrichment_provider_pricing: {
+        Row: {
+          capability: string
+          created_at: string
+          notes: string | null
+          organization_id: string
+          provider: string
+          unit_cost_usd: number
+          updated_at: string
+        }
+        Insert: {
+          capability: string
+          created_at?: string
+          notes?: string | null
+          organization_id?: string
+          provider: string
+          unit_cost_usd?: number
+          updated_at?: string
+        }
+        Update: {
+          capability?: string
+          created_at?: string
+          notes?: string | null
+          organization_id?: string
+          provider?: string
+          unit_cost_usd?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enrichment_provider_pricing_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      enrichment_provider_runs: {
+        Row: {
+          attempt_id: string
+          attempt_order: number
+          capability: string
+          contact_id: string | null
+          cost_actual: number | null
+          cost_estimated: number
+          created_at: string
+          error_message: string | null
+          fields_found: string[]
+          http_status: number | null
+          id: string
+          latency_ms: number | null
+          organization_id: string
+          provider: string
+          status: string
+        }
+        Insert: {
+          attempt_id?: string
+          attempt_order?: number
+          capability: string
+          contact_id?: string | null
+          cost_actual?: number | null
+          cost_estimated?: number
+          created_at?: string
+          error_message?: string | null
+          fields_found?: string[]
+          http_status?: number | null
+          id?: string
+          latency_ms?: number | null
+          organization_id: string
+          provider: string
+          status: string
+        }
+        Update: {
+          attempt_id?: string
+          attempt_order?: number
+          capability?: string
+          contact_id?: string | null
+          cost_actual?: number | null
+          cost_estimated?: number
+          created_at?: string
+          error_message?: string | null
+          fields_found?: string[]
+          http_status?: number | null
+          id?: string
+          latency_ms?: number | null
+          organization_id?: string
+          provider?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enrichment_provider_runs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       feature_flags: {
         Row: {
           config: Json | null
@@ -4853,6 +4986,7 @@ export type Database = {
           id: string
           ip_allowlist_enabled: boolean
           last_known_ip: string | null
+          mfa_required: boolean
           name: string
           owner_id: string
           scim_token_hash: string | null
@@ -4864,6 +4998,7 @@ export type Database = {
           id?: string
           ip_allowlist_enabled?: boolean
           last_known_ip?: string | null
+          mfa_required?: boolean
           name: string
           owner_id: string
           scim_token_hash?: string | null
@@ -4875,6 +5010,7 @@ export type Database = {
           id?: string
           ip_allowlist_enabled?: boolean
           last_known_ip?: string | null
+          mfa_required?: boolean
           name?: string
           owner_id?: string
           scim_token_hash?: string | null
@@ -6274,6 +6410,81 @@ export type Database = {
           },
         ]
       }
+
+      team_members: {
+        Row: {
+          added_at: string
+          added_by: string
+          organization_id: string
+          team_id: string
+          user_id: string
+        }
+        Insert: {
+          added_at?: string
+          added_by?: string
+          organization_id?: string
+          team_id: string
+          user_id: string
+        }
+        Update: {
+          added_at?: string
+          added_by?: string
+          organization_id?: string
+          team_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_members_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_members_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teams: {
+        Row: {
+          created_at: string
+          created_by: string
+          deleted_at: string | null
+          id: string
+          name: string
+          organization_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string
+          deleted_at?: string | null
+          id?: string
+          name: string
+          organization_id?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          deleted_at?: string | null
+          id?: string
+          name?: string
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teams_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -7336,6 +7547,8 @@ export type Database = {
       }
       dsar_token: { Args: { _value: string }; Returns: string }
       admin_mfa_policy: { Args: never; Returns: Json }
+      org_mfa_policy: { Args: { p_org_id: string }; Returns: Json }
+      set_org_mfa_required: { Args: { p_org_id: string; p_required: boolean }; Returns: Json }
       cancel_account_deletion: { Args: never; Returns: Json }
       my_account_deletion_request: { Args: never; Returns: Json }
       org_credit_budget_status: {
@@ -7921,6 +8134,22 @@ export type Database = {
         }
         Returns: string
       }
+      enrichment_cost_summary: {
+        Args: { _days?: number }
+        Returns: {
+          provider: string
+          capability: string
+          runs: number
+          hits: number
+          misses: number
+          errors: number
+          hit_rate: number
+          cost_estimated: number
+          cost_actual: number
+          avg_latency_ms: number
+          last_run_at: string
+        }[]
+      }
       enrichment_funnel_counts: {
         Args: never
         Returns: {
@@ -8346,6 +8575,42 @@ export type Database = {
         Args: { _stakeholder_id: string }
         Returns: Database["public"]["Tables"]["lead_scores"]["Row"]
       }
+      lead_score_modelo_ativo: {
+        Args: { _org_id: string }
+        Returns: {
+          acuracia: number | null
+          amostra_n: number
+          ativo: boolean
+          criado_por: string | null
+          escala: Json | null
+          id: string
+          limiar: number
+          negativos: number
+          organization_id: string
+          pesos: Json
+          positivos: number
+          treinado_em: string
+          versao: string
+        } | null
+      }
+      treinar_lead_score_modelo: {
+        Args: { _org_id: string }
+        Returns: {
+          acuracia: number | null
+          amostra_n: number
+          ativo: boolean
+          criado_por: string | null
+          escala: Json | null
+          id: string
+          limiar: number
+          negativos: number
+          organization_id: string
+          pesos: Json
+          positivos: number
+          treinado_em: string
+          versao: string
+        } | null
+      }
       refresh_org_scores: {
         Args: { _org_id: string }
         Returns: {
@@ -8516,7 +8781,7 @@ export type Database = {
       worker_should_run: { Args: { _worker: string }; Returns: boolean }
     }
     Enums: {
-      app_role: "admin" | "sdr" | "viewer"
+      app_role: "admin" | "manager" | "sdr" | "viewer"
       audit_action: "create" | "update" | "delete" | "execute"
       automation_status:
         | "pending"
@@ -8674,7 +8939,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "sdr", "viewer"],
+      app_role: ["admin", "manager", "sdr", "viewer"],
       audit_action: ["create", "update", "delete", "execute"],
       automation_status: [
         "pending",

@@ -15,6 +15,9 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { DESCRICAO_VISIBILIDADE, VISIBILIDADES, normalizarVisibilidade, ROTULO_VISIBILIDADE } from "@/lib/visibility";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { DataError } from "@/components/lux/DataError";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -86,6 +89,7 @@ export const CampaignsView = () => {
   const [formSequence, setFormSequence] = useState<SequenceStep[]>(defaultSequence);
   const [formAb, setFormAb] = useState<AbConfig>(defaultAb);
   const [formJanela, setFormJanela] = useState<SendWindowConfig>(defaultJanela);
+  const [formVisibilidade, setFormVisibilidade] = useState<string>("org");
   const [dirty, setDirty] = useState(false);
   const [view, setView] = useState<"campanhas" | "templates">("campanhas");
 
@@ -96,6 +100,7 @@ export const CampaignsView = () => {
     setFormAb({ ...defaultAb });
     setFormJanela({ ...defaultJanela });
     setFormStartDate("");
+    setFormVisibilidade("org");
     setDirty(false);
   };
 
@@ -163,6 +168,7 @@ export const CampaignsView = () => {
         send_window_start: formJanela.startHour,
         send_window_end: formJanela.endHour,
         send_window_days: formJanela.days,
+        visibility: normalizarVisibilidade(formVisibilidade),
       });
       if (error) throw error;
 
@@ -192,6 +198,7 @@ export const CampaignsView = () => {
         send_window_start: formJanela.startHour,
         send_window_end: formJanela.endHour,
         send_window_days: formJanela.days,
+        visibility: normalizarVisibilidade(formVisibilidade),
       }).eq("id", editingCampaign.id).select("id");
       if (error) throw error;
       exigirLinhaGravada(data, "Você não tem permissão para editar esta campanha.");
@@ -283,6 +290,7 @@ export const CampaignsView = () => {
   const openEdit = (campaign: Tables<"campaigns">) => {
     setEditingCampaign(campaign);
     setFormName(campaign.name);
+    setFormVisibilidade(normalizarVisibilidade(campaign.visibility));
     setFormProspects(String(campaign.prospects));
     setFormStartDate(dataDeInicioParaCampo(campaign.start_date));
     const seq = Array.isArray(campaign.sequence) ? campaign.sequence as SequenceStep[] : defaultSequence;
@@ -351,6 +359,22 @@ export const CampaignsView = () => {
                 <Mail className="h-5 w-5 text-primary" /> Nova Campanha
               </DialogTitle>
             </DialogHeader>
+            <div>
+              <Label className="text-xs">Visibilidade</Label>
+              <Select value={formVisibilidade} onValueChange={(v) => { setFormVisibilidade(v); setDirty(true); }}>
+                <SelectTrigger className="mt-1 h-9 text-sm">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {VISIBILIDADES.map((v) => (
+                    <SelectItem key={v} value={v}>{ROTULO_VISIBILIDADE[v]}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-[11px] text-muted-foreground mt-1">
+                {DESCRICAO_VISIBILIDADE[normalizarVisibilidade(formVisibilidade)]}
+              </p>
+            </div>
             <CampaignFormFields
               name={formName} setName={(v) => { setFormName(v); setDirty(true); }}
               prospects={formProspects} setProspects={(v) => { setFormProspects(v); setDirty(true); }}
@@ -376,8 +400,24 @@ export const CampaignsView = () => {
             <DialogTitle className="flex items-center gap-2">
               <Pencil className="h-5 w-5 text-primary" /> Editar Campanha
             </DialogTitle>
-          </DialogHeader>
+          </DialogHeader>          <div>
+            <Label className="text-xs">Visibilidade</Label>
+            <Select value={formVisibilidade} onValueChange={(v) => { setFormVisibilidade(v); setDirty(true); }}>
+              <SelectTrigger className="mt-1 h-9 text-sm">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {VISIBILIDADES.map((v) => (
+                  <SelectItem key={v} value={v}>{ROTULO_VISIBILIDADE[v]}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-[11px] text-muted-foreground mt-1">
+              {DESCRICAO_VISIBILIDADE[normalizarVisibilidade(formVisibilidade)]}
+            </p>
+          </div>
           <CampaignFormFields
+
             name={formName} setName={(v) => { setFormName(v); setDirty(true); }}
             prospects={formProspects} setProspects={(v) => { setFormProspects(v); setDirty(true); }}
             sequence={formSequence} setSequence={(v) => { setFormSequence(v); setDirty(true); }}

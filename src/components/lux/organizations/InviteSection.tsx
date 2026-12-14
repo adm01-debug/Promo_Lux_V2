@@ -1,7 +1,8 @@
 import { 
   Link2, Plus, Download, Loader2, Filter, AlertCircle, 
-  History, RefreshCw, Copy, X 
+  History, RefreshCw, Copy, X, Mail 
 } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useNow } from "@/hooks/useSyncedState";
 import { Badge } from "@/components/ui/badge";
@@ -16,9 +17,10 @@ export interface ResendEntry {
   newToken: string;
 }
 
-const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", sdr: "SDR", viewer: "Viewer" };
+const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", manager: "Gerente", sdr: "SDR", viewer: "Viewer" };
 const ROLE_COLOR: Record<AppRole, string> = {
   admin: "bg-primary/15 text-primary border-primary/30",
+  manager: "bg-success/15 text-success border-success/30",
   sdr: "bg-info/15 text-info border-info/30",
   viewer: "bg-muted/30 text-muted-foreground border-border/40",
 };
@@ -27,6 +29,10 @@ interface InviteSectionProps {
   invites: Invite[];
   inviteRole: AppRole;
   setInviteRole: (role: AppRole) => void;
+  /** A2/R1.3: e-mail do convidado; preenchido, o convite sai pela conta conectada. */
+  inviteEmail: string;
+  setInviteEmail: (email: string) => void;
+  handleInvitePorEmail: () => void;
   inviteFilter: InviteFilter;
   setInviteFilter: (filter: InviteFilter) => void;
   handleCreateInvite: () => void;
@@ -46,6 +52,9 @@ export const InviteSection = ({
   invites,
   inviteRole,
   setInviteRole,
+  inviteEmail,
+  setInviteEmail,
+  handleInvitePorEmail,
   inviteFilter,
   setInviteFilter,
   handleCreateInvite,
@@ -87,10 +96,35 @@ export const InviteSection = ({
             <SelectTrigger className="h-8 w-[120px] text-xs"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="admin">Admin</SelectItem>
+              <SelectItem value="manager">Gerente</SelectItem>
               <SelectItem value="sdr">SDR</SelectItem>
               <SelectItem value="viewer">Viewer</SelectItem>
             </SelectContent>
           </Select>
+          <div className="flex items-center gap-1.5">
+            <Input
+              value={inviteEmail}
+              onChange={(e) => setInviteEmail(e.target.value)}
+              placeholder="email@empresa.com"
+              type="email"
+              aria-label="E-mail de quem vai receber o convite"
+              className="h-8 w-[190px] text-xs"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && inviteEmail.trim()) handleInvitePorEmail();
+              }}
+            />
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleInvitePorEmail}
+              disabled={createInvitePending || !inviteEmail.trim()}
+              className="gap-1.5 text-xs"
+              title="Gera o convite e envia o link pela sua conta de e-mail conectada"
+            >
+              {createInvitePending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Mail className="h-3.5 w-3.5" />}
+              Enviar por e-mail
+            </Button>
+          </div>
           <Button size="sm" onClick={handleCreateInvite} disabled={createInvitePending} className="gap-1.5 text-xs">
             {createInvitePending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
             Gerar link

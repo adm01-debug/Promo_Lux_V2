@@ -28,6 +28,8 @@ export interface WorkflowRun {
   status: string;
   started_at: string;
   completed_at: string | null;
+  /** E5: quando preenchido, o run esta esperando a hora de retomar. */
+  waiting_until?: string | null;
   results: WorkflowRunResults;
 }
 
