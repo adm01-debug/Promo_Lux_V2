@@ -5,7 +5,7 @@
 // `campaign_recipients.personalized_*`; o `campaign-dispatch` passa a preferir
 // esse texto no passo correspondente.
 //
-// POST { campaign_id?, company_ids?, template_id?, tone?, instructions?, limit?, dry_run? }
+// POST { campaign_id?, company_ids?, recipient_ids?, template_id?, tone?, instructions?, limit?, dry_run? }
 // -> { gerados: n, falhas: [{recipient_id, motivo}], itens: [{recipient_id, email, subject, body}] }
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -42,6 +42,9 @@ const CONCORRENCIA = 3;
 const BodySchema = z.object({
   campaign_id: z.string().uuid().optional(),
   company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(),
+  // Reescrita individual: o drawer de destinatarios pede UM destinatario por
+  // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao.
+  recipient_ids: z.array(z.string().uuid()).min(1).max(LIMITE_POR_LOTE).optional(),
   template_id: z.string().uuid().optional(),
   tone: z.enum(TONS_VALIDOS).optional(),
   instructions: z.string().max(500).optional(),
@@ -185,8 +188,8 @@ Deno.serve(async (req) => {
     return json(400, { error: "Entrada invalida", details: parsed.error.flatten().fieldErrors });
   }
   const pedido = parsed.data;
-  if (!pedido.campaign_id && !pedido.company_ids?.length) {
-    return json(400, { error: "Informe campaign_id ou company_ids" });
+  if (!pedido.campaign_id && !pedido.company_ids?.length && !pedido.recipient_ids?.length) {
+    return json(400, { error: "Informe campaign_id, company_ids ou recipient_ids" });
   }
 
   const recusa = await checkFunctionRateLimit(admin, {
@@ -207,7 +210,36 @@ Deno.serve(async (req) => {
   let sequence: unknown = null;
   let destinatarios: DestinatarioBruto[];
 
-  if (pedido.campaign_id) {
+  async function carregarSequencia(idCampanha: string | null): Promise<unknown> {
+    if (!idCampanha) return null;
+    const { data: campanha } = await admin
+      .from("campaigns")
+      .select("id, sequence")
+      .eq("id", idCampanha)
+      .eq("organization_id", organizationId)
+      .is("deleted_at", null)
+      .maybeSingle();
+    return campanha ? (campanha as { sequence: unknown }).sequence : null;
+  }
+
+  if (pedido.recipient_ids?.length) {
+    // Reescrita individual: a UI manda os ids escolhidos e o texto e refeito
+    // mesmo para quem ja tinha personalizacao (o filtro de pendentes nao vale).
+    const { data: escolhidos, error: errEscolhidos } = await admin
+      .from("campaign_recipients")
+      .select("id, email, full_name, company_id, current_step, campaign_id")
+      .in("id", pedido.recipient_ids)
+      .eq("organization_id", organizationId)
+      .is("unsubscribed_at", null);
+    if (errEscolhidos) return json(500, { error: errEscolhidos.message });
+    destinatarios = (escolhidos ?? []) as DestinatarioBruto[];
+    if (destinatarios.length === 0) {
+      return json(404, { error: "Destinatario nao encontrado" });
+    }
+    const campanhaDoAlvo =
+      pedido.campaign_id ?? (destinatarios[0] as { campaign_id?: string | null }).campaign_id ?? null;
+    sequence = await carregarSequencia(campanhaDoAlvo);
+  } else if (pedido.campaign_id) {
     const { data: campanha, error: errCampanha } = await admin
       .from("campaigns")
       .select("id, sequence")

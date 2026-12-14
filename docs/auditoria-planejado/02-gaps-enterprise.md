@@ -8,13 +8,13 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 74 |
-| PARCIAL | 41 |
+| IMPLEMENTADO | 75 |
+| PARCIAL | 40 |
 | AUSENTE | 28 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
 
-**Matriz §3 (50 linhas) revalidada:** 37 IMPLEMENTADO · 6 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
+**Matriz §3 (50 linhas) revalidada:** 38 IMPLEMENTADO · 5 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
 
 ### Inconsistências internas do próprio doc
 - Linhas 290–305: "45/50 completos", depois "Ausentes de verdade (4)" e logo abaixo "Ausentes de verdade (5)", com `scim` contado como ausente e também como ✅ (#5). A linha 305 diz que "#43 a11y é parcial", mas a linha 281 marca #43 ✅.
@@ -160,7 +160,7 @@
 | 24 | Mobile native | ✅ | PARCIAL | Só PWA, sem push (G11) |
 | 28 | Lead scoring ML | ✅ | IMPLEMENTADO | Modelo logistico treinado nos deals fechados (`lead_score_models`, `treinar_lead_score_modelo`, `lead_score_com_modelo`) — I2, PR #621 |
 | 29 | Conversation intel | ✅ | IMPLEMENTADO | Transcrição de áudio, sentiment e talk ratio (`conversation-intel` + `conversation-intel-core.ts`, #620) |
-| 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário + lote por destinatário (I4 implementado); falta reescrita individual no drawer |
+| 30 | Email writer (AI) | ✅ | IMPLEMENTADO (2026-12-14) | Chat unitário (`ai-agent`), lote por destinatário (`email-writer-bulk`, PR #618) e **reescrita individual no drawer**: `CampaignRecipientsDrawer` mostra o e-mail gravado em `campaign_recipients.personalized_*`, reescreve só aquele contato (`recipient_ids` aceito pela edge), permite ajuste manual (com `personalized_step` do contato para o disparo usar o texto) e descarta a personalização | — |
 | 31 | Workflow visual editor | ✅ | IMPLEMENTADO (2026-12-13) | Os 9 tipos de passo do motor executam: `scrape`/`enrich` (`workflow-steps.ts:242`), `condition` (261), `filter` (279), `wait` (295, com pausa real desde a PR #622), `notify` (308), `webhook` (323), `tag` (346), `email` (363); o editor lista os mesmos tipos (`TIPOS_DE_PASSO_DE_ACAO`/`TIPOS_DE_FASE`) | — |
 | 32 | Workflow scheduling | ✅ | IMPLEMENTADO (2026-12-13) | E2 entregue: cron `workflow-engine-scheduled-30min` **ativo em producao** (`cron.job`, `13,43 * * * *`, `POST /functions/v1/workflow-engine?action=run-scheduled&limit=5`), lido via Management API em 2026-12-13; engine com `run-scheduled` em `supabase/functions/workflow-engine/index.ts`. Complemento E3 (gatilhos por evento, PR #612) dispara o mesmo engine fora do horario | Fechado |
 | 33 | Custom dashboards | ✅ | IMPLEMENTADO (PR #507) | Ver F1: reordenar por drag e mostrar/ocultar widgets, layout por usuario em `dashboard_layouts.widgets` (`src/lib/dashboard-layout.ts`, 5 testes) | Falta redimensionar e criar widget proprio |
