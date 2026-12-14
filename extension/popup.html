@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>LUX Connector</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>LUX Connector</h1>
+      <p id="contexto">Carregando...</p>
+    </header>
+
+    <section id="config">
+      <label for="supabaseUrl">URL do projeto Supabase</label>
+      <input id="supabaseUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off" />
+      <label for="apiKey">API key da organização (scope extension)</label>
+      <input id="apiKey" type="password" placeholder="lux_..." autocomplete="off" />
+      <button id="salvar" type="button" class="secundario">Salvar</button>
+    </section>
+
+    <section id="acao">
+      <button id="enviar" type="button">Enviar página atual para o LUX</button>
+      <div id="resultado" hidden></div>
+    </section>
+
+    <footer>
+      <a href="#" id="abrirKeys">Onde pego a API key?</a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
