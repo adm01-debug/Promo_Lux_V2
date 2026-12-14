@@ -12,7 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { validateCompany } from "@/lib/schemas/company";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { OrgMismatchError } from "@/integrations/supabase/withOrg";
-import { handleOrgError } from "@/lib/orgErrorHandler";
+import { handleOrgError, runWithOrgRetry } from "@/lib/orgErrorHandler";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DESCRICAO_VISIBILIDADE, VISIBILIDADES, normalizarVisibilidade, ROTULO_VISIBILIDADE } from "@/lib/visibility";
@@ -304,13 +304,15 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
       // Optimistic locking (R29): incrementa version e exige match no filtro.
       // Se outra sessão gravou primeiro, o update retorna 0 linhas → STALE_WRITE.
       const currentVersion = company.version;
-      let q = db.from("companies").update(
-        currentVersion !== undefined
-          ? { ...updateData, version: currentVersion + 1 }
-          : updateData,
-      ).eq("id", company.id);
-      if (currentVersion !== undefined) q = q.eq("version", currentVersion);
-      const { data: updated, error } = await q.select("id").maybeSingle();
+      const { data: updated, error } = await runWithOrgRetry(async () => {
+        let q = db.from("companies").update(
+          currentVersion !== undefined
+            ? { ...updateData, version: currentVersion + 1 }
+            : updateData,
+        ).eq("id", company.id);
+        if (currentVersion !== undefined) q = q.eq("version", currentVersion);
+        return await q.select("id").maybeSingle();
+      }, "Salvar empresa");
       if (error) throw error;
       if (!updated) {
         toast({
