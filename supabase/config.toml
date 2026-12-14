@@ -185,6 +185,9 @@ verify_jwt = true
 [functions.extension-ingest]
 verify_jwt = false
 
+[functions.bi-embed]
+verify_jwt = false
+
 [functions.error-report]
 verify_jwt = true
 

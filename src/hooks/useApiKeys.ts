@@ -23,12 +23,13 @@ export interface ApiKey {
   created_at: string;
 }
 
-async function sha256Hex(input: string): Promise<string> {
+export async function sha256Hex(input: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-function generateKey(): { full: string; prefix: string } {
+/** `lux_` + 64 hex. Compartilhada com o BI embutido (mesmo formato de credencial). */
+export function generateKey(): { full: string; prefix: string } {
   const bytes = new Uint8Array(32);
   crypto.getRandomValues(bytes);
   const hex = Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
