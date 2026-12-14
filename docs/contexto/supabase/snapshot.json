@@ -3971,6 +3971,19 @@
         "type": "smallint[]"
       },
       {
+        "comment": "private = só o dono; team = membros de um time do dono; org = toda a organização (default).",
+        "default": "'org'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "visibility",
+        "nullable": false,
+        "position": 31,
+        "schema": "public",
+        "table": "campaigns",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -5682,6 +5695,19 @@
         "name": "parent_company",
         "nullable": true,
         "position": 58,
+        "schema": "public",
+        "table": "companies",
+        "type": "text"
+      },
+      {
+        "comment": "private = só o dono; team = membros de um time do dono; org = toda a organização (default).",
+        "default": "'org'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "visibility",
+        "nullable": false,
+        "position": 59,
         "schema": "public",
         "table": "companies",
         "type": "text"
@@ -20924,6 +20950,149 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "team_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "team_members",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "team_members",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "team_members",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "added_by",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "team_members",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "added_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "team_members",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "teams",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "teams",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "name",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "teams",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "teams",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "teams",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "deleted_at",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "teams",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -25171,6 +25340,23 @@
       },
       {
         "columns": [
+          "visibility"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (visibility = ANY (ARRAY['private'::text, 'team'::text, 'org'::text]))",
+        "name": "campaigns_visibility_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "category"
         ],
         "deferrable": false,
@@ -25649,6 +25835,23 @@
         "schema": "public",
         "table": "companies",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "visibility"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (visibility = ANY (ARRAY['private'::text, 'team'::text, 'org'::text]))",
+        "name": "companies_visibility_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "companies",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -31853,6 +32056,115 @@
       },
       {
         "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "team_members_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "team_members",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "team_id",
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (team_id, user_id)",
+        "name": "team_members_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "team_members",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "team_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE",
+        "name": "team_members_team_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "teams",
+        "schema": "public",
+        "table": "team_members",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "name"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(btrim(name)) > 0)",
+        "name": "teams_nome_nao_vazio",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "teams",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "teams_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "teams",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "teams_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "teams",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -34135,6 +34447,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/extension-ingest/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/public-api/index.ts",
               "hits": 1
             },
@@ -34155,7 +34471,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.public_api_events",
@@ -38607,7 +38923,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 70,
+          "code_total_files": 71,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -39342,7 +39658,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 58,
+          "code_total_files": 59,
           "cron": [],
           "db": [
             "public.api_latency_stats",
@@ -39367,6 +39683,7 @@
             "public.log_automation_event",
             "public.mark_email_template_used",
             "public.org_mfa_policy",
+            "public.pode_ver_registro",
             "public.refresh_next_best_actions",
             "public.replay_dead_letter",
             "public.replay_dead_letter_batch",
@@ -41199,6 +41516,41 @@
         "name": "pii_scan",
         "owner": "postgres",
         "returns": "TABLE(table_name text, column_name text, category text, rows_total bigint, rows_with_pii bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_visibility text, _owner_id uuid, _org_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Regra de leitura por visibilidade do registro (A4): dono sempre vê; org exige membro; team exige time em comum.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e76549d9ca53acac",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "pode_ver_registro",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -47663,6 +48015,20 @@
           "schema": "public"
         },
         {
+          "arguments": "_visibility text, _owner_id uuid, _org_id uuid",
+          "function_name": "pode_ver_registro",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_visibility text, _owner_id uuid, _org_id uuid",
+          "function_name": "pode_ver_registro",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "",
           "function_name": "prevent_user_id_change",
           "grantee": "authenticated",
@@ -51480,6 +51846,42 @@
           "table": "stakeholders"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT",
+          "schema": "public",
+          "table": "team_members"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "team_members"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "team_members"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "teams"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "teams"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "teams"
+        },
+        {
           "grantee": "anon",
           "privileges": "SELECT",
           "schema": "public",
@@ -54228,6 +54630,21 @@
         "method": "btree",
         "name": "idx_companies_user_source",
         "predicate": null,
+        "schema": "public",
+        "table": "companies"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "visibility"
+        ],
+        "definition": "CREATE INDEX idx_companies_visibility ON public.companies USING btree (organization_id, visibility) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_companies_visibility",
+        "predicate": "(deleted_at IS NULL)",
         "schema": "public",
         "table": "companies"
       },
@@ -59329,6 +59746,92 @@
       },
       {
         "columns": [
+          "team_id"
+        ],
+        "definition": "CREATE INDEX idx_team_members_team ON public.team_members USING btree (team_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_team_members_team",
+        "predicate": null,
+        "schema": "public",
+        "table": "team_members"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "user_id"
+        ],
+        "definition": "CREATE INDEX idx_team_members_user ON public.team_members USING btree (organization_id, user_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_team_members_user",
+        "predicate": null,
+        "schema": "public",
+        "table": "team_members"
+      },
+      {
+        "columns": [
+          "team_id",
+          "user_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX team_members_pkey ON public.team_members USING btree (team_id, user_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "team_members_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "team_members"
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "definition": "CREATE INDEX idx_teams_org ON public.teams USING btree (organization_id) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_teams_org",
+        "predicate": "(deleted_at IS NULL)",
+        "schema": "public",
+        "table": "teams"
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX teams_org_nome_unico ON public.teams USING btree (organization_id, lower(btrim(name))) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "teams_org_nome_unico",
+        "predicate": "(deleted_at IS NULL)",
+        "schema": "public",
+        "table": "teams"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX teams_pkey ON public.teams USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "teams_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "teams"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX user_roles_pkey ON public.user_roles USING btree (id)",
@@ -61826,6 +62329,48 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.stakeholders.SDR+ update stakeholders",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.team_members.Managers add team members",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.team_members.Managers remove team members",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.team_members.Members view team members",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.teams.Managers create teams",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.teams.Managers delete teams",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.teams.Managers update teams",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.teams.Members view teams",
         "severity": "BAIXA"
       },
       {
@@ -64382,6 +64927,12 @@
         "name": "companies_firmographics",
         "statements": null,
         "version": "20261214180000"
+      },
+      {
+        "name": "visibilidade_por_registro_a4",
+        "statements": 46,
+        "statements_sha": "9a13070a671e5c7b",
+        "version": "20261214200000"
       }
     ],
     "policies": [
@@ -65018,7 +65569,7 @@
         ],
         "schema": "public",
         "table": "campaigns",
-        "using": "(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))",
+        "using": "((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id))",
         "with_check": null
       },
       {
@@ -65222,7 +65773,7 @@
         ],
         "schema": "public",
         "table": "companies",
-        "using": "(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))",
+        "using": "((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id))",
         "with_check": null
       },
       {
@@ -68214,6 +68765,90 @@
         "with_check": "true"
       },
       {
+        "cmd": "INSERT",
+        "name": "Managers add team members",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "team_members",
+        "using": null,
+        "with_check": "(has_org_role(organization_id, auth.uid(), 'manager'::app_role) AND (EXISTS ( SELECT 1\n   FROM teams t\n  WHERE ((t.id = team_members.team_id) AND (t.organization_id = team_members.organization_id) AND (t.deleted_at IS NULL)))) AND is_org_member(organization_id, user_id))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "Managers remove team members",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "team_members",
+        "using": "has_org_role(organization_id, auth.uid(), 'manager'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Members view team members",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "team_members",
+        "using": "is_org_member(organization_id, auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Managers create teams",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "teams",
+        "using": null,
+        "with_check": "has_org_role(organization_id, auth.uid(), 'manager'::app_role)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "Managers delete teams",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "teams",
+        "using": "has_org_role(organization_id, auth.uid(), 'manager'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "Managers update teams",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "teams",
+        "using": "has_org_role(organization_id, auth.uid(), 'manager'::app_role)",
+        "with_check": "has_org_role(organization_id, auth.uid(), 'manager'::app_role)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Members view teams",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "teams",
+        "using": "(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Service role can manage user roles",
         "permissive": "PERMISSIVE",
@@ -70918,6 +71553,36 @@
         "is_partition": false,
         "kind": "table",
         "name": "stakeholders",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Membros de um time (public.teams). Usado por pode_ver_registro para visibilidade = team.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "team_members",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Times dentro de uma organização; base do compartilhamento com visibilidade = team (gap A4).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "teams",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

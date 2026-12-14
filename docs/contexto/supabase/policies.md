@@ -57,7 +57,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.campaign_warmup_state | Members view campaign_warmup_state | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.campaign_warmup_state | Service manage campaign_warmup_state | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.campaigns | Admins delete campaigns | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
-| public.campaigns | Members view campaigns | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |  |
+| public.campaigns | Members view campaigns | SELECT | PERMISSIVE | authenticated | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id))` |  |
 | public.campaigns | SDR+ insert campaigns | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.campaigns | SDR+ update campaigns | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.campaigns | Service can manage campaigns | ALL | PERMISSIVE | service_role | `true` | `true` |
@@ -74,7 +74,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.cnpj_enrich_queue | cnpj_queue_insert_own | INSERT | PERMISSIVE | authenticated |  | `(requested_by = auth.uid())` |
 | public.cnpj_enrich_queue | cnpj_queue_read_own | SELECT | PERMISSIVE | authenticated | `(requested_by = auth.uid())` |  |
 | public.companies | Admins delete companies | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
-| public.companies | Members view companies | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |  |
+| public.companies | Members view companies | SELECT | PERMISSIVE | authenticated | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id))` |  |
 | public.companies | SDR+ insert companies | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.companies | SDR+ update companies | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.companies | Service can manage companies | ALL | PERMISSIVE | service_role | `true` | `true` |
@@ -324,6 +324,13 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.stakeholders | SDR+ insert stakeholders | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.stakeholders | SDR+ update stakeholders | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.stakeholders | Service can manage stakeholders | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.team_members | Managers add team members | INSERT | PERMISSIVE | authenticated |  | `(has_org_role(organization_id, auth.uid(), 'manager'::app_role) AND (EXISTS ( SELECT 1    FROM teams t   WHERE ((t.id = team_members.team_id) AND (t.organization_id = team_members.organization_id) AND (t.deleted_at IS NULL)))) AND is_org_member(organization_id, user_id))` |
+| public.team_members | Managers remove team members | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |  |
+| public.team_members | Members view team members | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.teams | Managers create teams | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |
+| public.teams | Managers delete teams | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |  |
+| public.teams | Managers update teams | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |
+| public.teams | Members view teams | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |  |
 | public.user_roles | Service role can manage user roles | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.user_roles | Users can view their own roles | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.vault_cookie_alert_history | vault_cookie_alert_history_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |

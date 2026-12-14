@@ -470,6 +470,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.stakeholders | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.stakeholders | ci_guards_ro | SELECT |
 | public.stakeholders | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.team_members | authenticated | DELETE, INSERT, SELECT |
+| public.team_members | ci_guards_ro | SELECT |
+| public.team_members | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.teams | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.teams | ci_guards_ro | SELECT |
+| public.teams | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_roles | anon | SELECT |
 | public.user_roles | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_roles | ci_guards_ro | SELECT |
@@ -866,6 +872,8 @@ _nenhum_
 | public.pii_regex(_category text) | service_role | EXECUTE |
 | public.pii_scan(_org_id uuid) | authenticated | EXECUTE |
 | public.pii_scan(_org_id uuid) | service_role | EXECUTE |
+| public.pode_ver_registro(_visibility text, _owner_id uuid, _org_id uuid) | authenticated | EXECUTE |
+| public.pode_ver_registro(_visibility text, _owner_id uuid, _org_id uuid) | service_role | EXECUTE |
 | public.prevent_user_id_change() | authenticated | EXECUTE |
 | public.prevent_user_id_change() | service_role | EXECUTE |
 | public.prevent_workflow_run_events_update() | service_role | EXECUTE |

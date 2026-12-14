@@ -75,6 +75,7 @@
 | 56 | `headcount` | `integer` | sim |  |  | Numero de funcionarios (numerico, complementa employees textual) |
 | 57 | `headcount_growth_pct` | `numeric` | sim |  |  | Crescimento de headcount (%), tipicamente 6 ou 12 meses |
 | 58 | `parent_company` | `text` | sim |  |  | Empresa-mae ou grupo economico |
+| 59 | `visibility` | `text` | não | `'org'::text` |  | private = só o dono; team = membros de um time do dono; org = toda a organização (default). |
 
 
 ## Constraints
@@ -86,6 +87,7 @@
 | companies_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT NOT VALID` | RESTRICT | NO ACTION | não |
 | companies_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | companies_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| companies_visibility_check | CHECK | `CHECK (visibility = ANY (ARRAY['private'::text, 'team'::text, 'org'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -135,6 +137,7 @@
 | idx_companies_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_companies_user_id ON public.companies USING btree (user_id)` |
 | idx_companies_user_id_ipc_score | btree | user_id, ipc_score | não | sim |  | `CREATE INDEX idx_companies_user_id_ipc_score ON public.companies USING btree (user_id, ipc_score DESC)` |
 | idx_companies_user_source | btree | user_id, source | não | sim |  | `CREATE INDEX idx_companies_user_source ON public.companies USING btree (user_id, source)` |
+| idx_companies_visibility | btree | organization_id, visibility | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_companies_visibility ON public.companies USING btree (organization_id, visibility) WHERE (deleted_at IS NULL)` |
 | uq_companies_org_name_source | btree | organization_id, name, source | sim | sim |  | `CREATE UNIQUE INDEX uq_companies_org_name_source ON public.companies USING btree (organization_id, name, source)` |
 | uq_companies_organization_cnpj | btree | organization_id, cnpj | sim | sim | `(cnpj IS NOT NULL)` | `CREATE UNIQUE INDEX uq_companies_organization_cnpj ON public.companies USING btree (organization_id, cnpj) WHERE (cnpj IS NOT NULL)` |
 
@@ -158,7 +161,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |
+| USING | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id))` |
 | WITH CHECK |  |
 
 ### `SDR+ insert companies`

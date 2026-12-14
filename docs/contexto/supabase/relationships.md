@@ -161,6 +161,9 @@
 | public.stakeholders | company_id | public.companies | id | CASCADE | NO ACTION |
 | public.stakeholders | organization_id | public.organizations | id | RESTRICT | NO ACTION |
 | public.stakeholders | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.team_members | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.team_members | team_id | public.teams | id | CASCADE | NO ACTION |
+| public.teams | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.user_roles | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.warmup_profiles | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.web_scrape_dead_letter | organization_id | public.organizations | id | CASCADE | NO ACTION |

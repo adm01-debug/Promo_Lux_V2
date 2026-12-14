@@ -2,6 +2,21 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 10:27 UTC
+
+- **colunas** adicionado (13): `public.campaigns.visibility`, `public.companies.visibility`, `public.team_members.added_at`, `public.team_members.added_by`, `public.team_members.organization_id`, `public.team_members.team_id`, `public.team_members.user_id`, `public.teams.created_at`, `public.teams.created_by`, `public.teams.deleted_at`, `public.teams.id`, `public.teams.name`, `public.teams.organization_id`
+- **constraints** adicionado (8): `public.campaigns.campaigns_visibility_check`, `public.companies.companies_visibility_check`, `public.team_members.team_members_organization_id_fkey`, `public.team_members.team_members_pkey`, `public.team_members.team_members_team_id_fkey`, `public.teams.teams_nome_nao_vazio`, `public.teams.teams_organization_id_fkey`, `public.teams.teams_pkey`
+- **functions** adicionado (1): `public.pode_ver_registro(_visibility text, _owner_id uuid, _org_id uuid)`
+- **functions** alterado (3): `public.authenticate_api_key(_key_hash text, _limit integer)`, `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`, `public.is_org_member(_org_id uuid, _user_id uuid)`
+- **grants** adicionado (6): `public.team_members:authenticated`, `public.team_members:ci_guards_ro`, `public.team_members:service_role`, `public.teams:authenticated`, `public.teams:ci_guards_ro`, `public.teams:service_role`
+- **grants de funcoes** adicionado (2): `public.pode_ver_registro(_visibility text, _owner_id uuid, _org_id uuid):authenticated`, `public.pode_ver_registro(_visibility text, _owner_id uuid, _org_id uuid):service_role`
+- **indexes** adicionado (7): `public.idx_companies_visibility`, `public.idx_team_members_team`, `public.idx_team_members_user`, `public.idx_teams_org`, `public.team_members_pkey`, `public.teams_org_nome_unico`, `public.teams_pkey`
+- **lints** adicionado (7): `policy_auth_fn_not_wrapped:public.team_members.Managers add team members`, `policy_auth_fn_not_wrapped:public.team_members.Managers remove team members`, `policy_auth_fn_not_wrapped:public.team_members.Members view team members`, `policy_auth_fn_not_wrapped:public.teams.Managers create teams`, `policy_auth_fn_not_wrapped:public.teams.Managers delete teams`, `policy_auth_fn_not_wrapped:public.teams.Managers update teams`, `policy_auth_fn_not_wrapped:public.teams.Members view teams`
+- **migrations** adicionado (1): `20261214200000_visibilidade_por_registro_a4`
+- **policies (RLS)** adicionado (7): `public.team_members.Managers add team members`, `public.team_members.Managers remove team members`, `public.team_members.Members view team members`, `public.teams.Managers create teams`, `public.teams.Managers delete teams`, `public.teams.Managers update teams`, `public.teams.Members view teams`
+- **policies (RLS)** alterado (2): `public.campaigns.Members view campaigns`, `public.companies.Members view companies`
+- **tabelas** adicionado (2): `public.team_members`, `public.teams`
+
 ## 2026-12-14 07:52 UTC
 
 - **functions** alterado (1): `public.audit_logs_append_only()`

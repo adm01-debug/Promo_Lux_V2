@@ -165,6 +165,7 @@ Uso e tamanho em `stats.md`.
 | public.companies | idx_companies_user_id | btree | user_id | não | sim |  |
 | public.companies | idx_companies_user_id_ipc_score | btree | user_id, ipc_score | não | sim |  |
 | public.companies | idx_companies_user_source | btree | user_id, source | não | sim |  |
+| public.companies | idx_companies_visibility | btree | organization_id, visibility | não | sim | `(deleted_at IS NULL)` |
 | public.companies | uq_companies_org_name_source | btree | organization_id, name, source | sim | sim |  |
 | public.companies | uq_companies_organization_cnpj | btree | organization_id, cnpj | sim | sim | `(cnpj IS NOT NULL)` |
 | public.company_lifecycle_history | company_lifecycle_history_pkey | btree | id | sim | sim |  |
@@ -518,6 +519,12 @@ Uso e tamanho em `stats.md`.
 | public.stakeholders | idx_stakeholders_user_id | btree | user_id | não | sim |  |
 | public.stakeholders | stakeholders_org_hubspot_id_uk | btree | organization_id, hubspot_id | sim | sim | `(hubspot_id IS NOT NULL)` |
 | public.stakeholders | stakeholders_pkey | btree | id | sim | sim |  |
+| public.team_members | idx_team_members_team | btree | team_id | não | sim |  |
+| public.team_members | idx_team_members_user | btree | organization_id, user_id | não | sim |  |
+| public.team_members | team_members_pkey | btree | team_id, user_id | sim | sim |  |
+| public.teams | idx_teams_org | btree | organization_id | não | sim | `(deleted_at IS NULL)` |
+| public.teams | teams_org_nome_unico | btree | organization_id | sim | sim | `(deleted_at IS NULL)` |
+| public.teams | teams_pkey | btree | id | sim | sim |  |
 | public.user_roles | user_roles_pkey | btree | id | sim | sim |  |
 | public.user_roles | user_roles_user_id_role_key | btree | user_id, role | sim | sim |  |
 | public.vault_cookie_alert_history | idx_vault_alerts_servico_time | btree | servico, triggered_at | não | sim |  |

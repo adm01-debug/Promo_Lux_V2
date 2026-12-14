@@ -123,6 +123,8 @@
 | public.scrape_queue | scrape_queue_organization_id_fkey | organization_id | CASCADE |
 | public.scrape_results | scrape_results_organization_id_fkey | organization_id | CASCADE |
 | public.stakeholders | stakeholders_organization_id_fkey | organization_id | RESTRICT |
+| public.team_members | team_members_organization_id_fkey | organization_id | CASCADE |
+| public.teams | teams_organization_id_fkey | organization_id | CASCADE |
 | public.warmup_profiles | warmup_profiles_organization_id_fkey | organization_id | CASCADE |
 | public.web_scrape_dead_letter | web_scrape_dead_letter_organization_id_fkey | organization_id | CASCADE |
 | public.web_scrape_queue | web_scrape_queue_organization_id_fkey | organization_id | CASCADE |

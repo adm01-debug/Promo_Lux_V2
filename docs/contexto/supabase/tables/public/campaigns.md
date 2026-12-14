@@ -46,6 +46,7 @@
 | 28 | `send_window_start` | `smallint` | não | `8` |  | Hora local (0-23) em que a janela abre. |
 | 29 | `send_window_end` | `smallint` | não | `18` |  | Hora local (1-24) em que a janela fecha (exclusiva). |
 | 30 | `send_window_days` | `smallint[]` | não | `'{1,2,3,4,5}'::smallint[]` |  | Dias da semana permitidos, ISO: 1=segunda ... 7=domingo. |
+| 31 | `visibility` | `text` | não | `'org'::text` |  | private = só o dono; team = membros de um time do dono; org = toda a organização (default). |
 
 
 ## Constraints
@@ -59,6 +60,7 @@
 | campaigns_send_window_dias_check | CHECK | `CHECK (send_window_days <@ ARRAY[1::smallint, 2::smallint, 3::smallint, 4::smallint, 5::smallint, 6::smallint, 7::smallint])` |  |  | sim |
 | campaigns_send_window_horas_check | CHECK | `CHECK (send_window_start >= 0 AND send_window_end <= 24 AND send_window_start < send_window_end)` |  |  | sim |
 | campaigns_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| campaigns_visibility_check | CHECK | `CHECK (visibility = ANY (ARRAY['private'::text, 'team'::text, 'org'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -105,7 +107,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |
+| USING | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id))` |
 | WITH CHECK |  |
 
 ### `SDR+ insert campaigns`

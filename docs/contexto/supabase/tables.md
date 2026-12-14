@@ -29,7 +29,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.campaign_recipients](tables/public/campaign_recipients.md) | table | sim | 4 | 31 | não |  |
 | [public.campaign_replies](tables/public/campaign_replies.md) | table | sim | 1 | 17 | não |  |
 | [public.campaign_warmup_state](tables/public/campaign_warmup_state.md) | table | sim | 2 | 8 | não |  |
-| [public.campaigns](tables/public/campaigns.md) | table | sim | 5 | 30 | não |  |
+| [public.campaigns](tables/public/campaigns.md) | table | sim | 5 | 31 | não |  |
 | [public.changelog_entries](tables/public/changelog_entries.md) | table | sim | 2 | 8 | não |  |
 | [public.circuit_breaker_alert_history](tables/public/circuit_breaker_alert_history.md) | table | sim | 2 | 7 | não |  |
 | [public.circuit_breaker_alert_settings](tables/public/circuit_breaker_alert_settings.md) | table | sim | 2 | 7 | não |  |
@@ -39,7 +39,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.cnpj_enrich_cache](tables/public/cnpj_enrich_cache.md) | table | sim | 0 | 7 | não |  |
 | [public.cnpj_enrich_queue](tables/public/cnpj_enrich_queue.md) | table | sim | 2 | 12 | não |  |
 | [public.cnpj_enrich_rate_state](tables/public/cnpj_enrich_rate_state.md) | table | sim | 0 | 5 | não |  |
-| [public.companies](tables/public/companies.md) | table | sim | 5 | 58 | sim |  |
+| [public.companies](tables/public/companies.md) | table | sim | 5 | 59 | sim |  |
 | [public.company_lifecycle_history](tables/public/company_lifecycle_history.md) | table | sim | 1 | 7 | não | Uma linha por mudanca de estagio de ciclo de vida da empresa. Serve de funil e de trilha de auditoria. |
 | [public.company_reviews](tables/public/company_reviews.md) | table | sim | 4 | 12 | não |  |
 | [public.company_score_history](tables/public/company_score_history.md) | table | sim | 2 | 8 | não | Etapa 098: uma linha por mudanca de ipc_score, para auditar e desfazer recalculo. |
@@ -132,6 +132,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sla_autotune_runs](tables/public/sla_autotune_runs.md) | table | sim | 1 | 7 | não |  |
 | [public.sla_snapshots](tables/public/sla_snapshots.md) | table | sim | 1 | 13 | não |  |
 | [public.stakeholders](tables/public/stakeholders.md) | table | sim | 5 | 22 | não |  |
+| [public.team_members](tables/public/team_members.md) | table | sim | 3 | 5 | não | Membros de um time (public.teams). Usado por pode_ver_registro para visibilidade = team. |
+| [public.teams](tables/public/teams.md) | table | sim | 4 | 6 | não | Times dentro de uma organização; base do compartilhamento com visibilidade = team (gap A4). |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 3 | não |  |
 | [public.vault_cookie_alert_history](tables/public/vault_cookie_alert_history.md) | table | sim | 1 | 6 | não |  |
 | [public.vault_cookie_snapshots](tables/public/vault_cookie_snapshots.md) | table | sim | 1 | 9 | não |  |
