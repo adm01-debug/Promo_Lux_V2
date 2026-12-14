@@ -228,7 +228,7 @@
    "nome": "ai-agent",
    "entrada": "supabase/functions/ai-agent/index.ts",
    "arquivos": 1,
-   "linhas": 285,
+   "linhas": 325,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -236,10 +236,12 @@
    "tabelas": [
     "companies",
     "ipc_config",
+    "organization_members",
     "scrape_jobs",
     "workflows"
    ],
    "rpcs": [
+    "default_org_for_current_user",
     "get_sector_summary"
    ],
    "env": [

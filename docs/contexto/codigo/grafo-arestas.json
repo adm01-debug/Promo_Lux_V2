@@ -116,6 +116,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",

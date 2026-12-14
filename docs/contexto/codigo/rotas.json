@@ -1946,25 +1946,58 @@
    "arquivo": "src/components/lux/AIAgentView.tsx",
    "registrada_em": "src/lib/viewRegistry.ts",
    "hooks": [
+    "useActiveOrganization",
+    "useAuth",
     "useCallback",
+    "useContext",
+    "useCreateInvite",
+    "useCreateOrganization",
     "useEffect",
     "useMemo",
     "useMutation",
+    "useMyOrganizations",
+    "useOrgInvites",
+    "useOrgMembers",
     "useQuery",
     "useQueryClient",
+    "useReassignRecords",
+    "useRemoveMember",
+    "useRevokeInvite",
+    "useSetMemberActive",
     "useState",
-    "useToast"
+    "useToast",
+    "useTransferOwnership",
+    "useUpdateMemberRole"
    ],
    "hooks_locais": [
-    "useToast"
+    "useActiveOrganization",
+    "useAuth",
+    "useCreateInvite",
+    "useCreateOrganization",
+    "useMyOrganizations",
+    "useOrgInvites",
+    "useOrgMembers",
+    "useReassignRecords",
+    "useRemoveMember",
+    "useRevokeInvite",
+    "useSetMemberActive",
+    "useToast",
+    "useTransferOwnership",
+    "useUpdateMemberRole"
    ],
    "tabelas": [
-    "agent_chat_messages"
+    "agent_chat_messages",
+    "organization_invites",
+    "organization_members",
+    "organizations",
+    "profiles"
    ],
    "rpcs": [
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "reatribuir_registros",
+    "transferir_propriedade"
    ],
    "edges": [
     "ai-agent"
@@ -1975,7 +2008,7 @@
     "agent",
     "user"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 17
   },
   {
    "id": "analytics",

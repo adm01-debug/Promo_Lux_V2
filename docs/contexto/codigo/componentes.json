@@ -105,9 +105,11 @@
     "AIAgentView"
    ],
    "export_default": null,
-   "linhas": 293,
+   "linhas": 297,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useActiveOrganization"
+   ],
    "tabelas": [
     "agent_chat_messages"
    ],
@@ -1167,7 +1169,7 @@
     "CompanyReviewsList"
    ],
    "export_default": null,
-   "linhas": 299,
+   "linhas": 301,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCompanyReviewMutations",
@@ -1328,7 +1330,7 @@
     "DealDetailDrawer"
    ],
    "export_default": null,
-   "linhas": 387,
+   "linhas": 388,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirm",
@@ -2210,7 +2212,7 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2305,
+   "linhas": 2306,
    "dominio": "components/lux",
    "hooks_locais": [
     "useFeatureFlag",

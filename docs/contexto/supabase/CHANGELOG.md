@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 20:24 UTC
+
+- **functions** alterado (1): `public.default_org_for_current_user()`
+
 ## 2026-12-14 12:51 UTC
 
 - **colunas** adicionado (29): `public.audit_log_stream_deliveries.created_at`, `public.audit_log_stream_deliveries.duration_ms`, `public.audit_log_stream_deliveries.error`, `public.audit_log_stream_deliveries.http_status`, `public.audit_log_stream_deliveries.id`, `public.audit_log_stream_deliveries.organization_id`, `public.audit_log_stream_deliveries.row_count`, `public.audit_log_stream_deliveries.status`, `public.audit_log_stream_deliveries.stream_id`, `public.audit_log_stream_deliveries.window_from`, `public.audit_log_stream_deliveries.window_to`, `public.audit_log_streams.auth_ciphertext`, `public.audit_log_streams.auth_header_name`, `public.audit_log_streams.auth_hint`, `public.audit_log_streams.created_at`, `public.audit_log_streams.created_by`, `public.audit_log_streams.cursor_created_at`, `public.audit_log_streams.cursor_id`, `public.audit_log_streams.endpoint_url`, `public.audit_log_streams.failure_count`, `public.audit_log_streams.filters_actions`, `public.audit_log_streams.filters_tables`, `public.audit_log_streams.format`, `public.audit_log_streams.id`, `public.audit_log_streams.is_active`, `public.audit_log_streams.last_delivered_at`, `public.audit_log_streams.name`, `public.audit_log_streams.organization_id`, `public.audit_log_streams.updated_at`

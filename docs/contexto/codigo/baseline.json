@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fd1defdf687ebbb9b37d31e2afa929fa961f10e2",
+  "commit": "9093742243b6f74d5cbb2ff4bafa18eb1000c91b",
   "branch": "main",
-  "data_commit": "2026-12-14T16:00:10-03:00",
+  "data_commit": "2026-12-14T17:14:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "9093742",
+    "data": "2026-12-14",
+    "assunto": "fix(a11y): ultimos 4 botoes de icone sem nome acessivel (F2) (#681)"
+   },
+   {
+    "sha": "32bdcb3",
+    "data": "2026-12-14",
+    "assunto": "fix(ai-agent): contexto do agente passa a ser da organizacao ativa (F23) (#678)"
+   },
    {
     "sha": "fd1defd",
     "data": "2026-12-14",
@@ -121,23 +131,13 @@
     "sha": "e071b27",
     "data": "2026-12-14",
     "assunto": "feat(auth): valida o e-mail em \"Esqueci a senha\" com resetEmailSchema (#637)"
-   },
-   {
-    "sha": "05c4df9",
-    "data": "2026-12-14",
-    "assunto": "infra(trem): integra e entrega as 17 PRs abertas num unico trem validado (#633)"
-   },
-   {
-    "sha": "fdb325f",
-    "data": "2026-12-14",
-    "assunto": "docs(auditoria): auditoria de codigo orfao em src/ (2026-12-14) (#636)"
    }
   ],
-  "arquivos_mudados_7d": 491,
+  "arquivos_mudados_7d": 492,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 799
+    "mudancas": 803
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
+    "mudancas": 70
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 63
+    "mudancas": 60
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "pasta": "package-lock.json",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
+    "mudancas": 70
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
@@ -242,10 +242,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 12
    },
@@ -254,7 +250,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 12
    },
    {
@@ -262,11 +258,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 11
    },
    {
@@ -282,6 +278,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 10
    },
@@ -290,11 +290,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/OrganizationsView.tsx",
+    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/WorkflowsView.tsx",
+    "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 9
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1765,
   "arquivos_codigo": 1086,
-  "linhas_codigo": 182645,
+  "linhas_codigo": 182693,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 410,
-   "linhas": 68022
+   "linhas": 68030
   },
   "src/contexts": {
    "arquivos": 10,
@@ -612,7 +612,7 @@
   },
   "supabase/functions": {
    "arquivos": 260,
-   "linhas": 48169
+   "linhas": 48209
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 2305
+   "linhas": 2306
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

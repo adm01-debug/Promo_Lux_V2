@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd1defdf68` · branch `main` · 2026-12-14 19:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9093742243` · branch `main` · 2026-12-14 20:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1545,7 +1545,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **MessageSchema** (`supabase/functions/ai-agent/index.ts`, z.object):
   ```ts
-  { message: z.string().min(1, "Message is required").max(2000, "Message too long"), }
+  { message: z.string().min(1, "Message is required").max(2000, "Message too long"), /** Organização ativa da tela; sem ela o contexto cai para a org padrão do usuário. */ organization_id: z.string().uuid().optional(), }
   ```
 - **CorpoSchema** (`supabase/functions/bitrix-pull/index.ts`, z.object):
   ```ts

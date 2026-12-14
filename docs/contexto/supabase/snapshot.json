@@ -38019,6 +38019,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/ai-agent/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/email-oauth-callback/index.ts",
               "hits": 1
             },
@@ -38111,7 +38115,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 24,
+          "code_total_files": 25,
           "cron": [],
           "db": [
             "public.audit_stream_save",
