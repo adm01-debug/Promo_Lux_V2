@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { mockFramerMotion } from "@/test/mockFramerMotion";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 vi.mock("framer-motion", () => mockFramerMotion());
 
@@ -54,10 +56,16 @@ describe("CompanyTableRow", () => {
     onDelete: vi.fn(),
   };
 
-  const renderInTable = (props = defaultProps) =>
+  const renderInTable = (props = defaultProps) => {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
-      <table><tbody><CompanyTableRow {...props} /></tbody></table>
+      <QueryClientProvider client={qc}>
+        <TooltipProvider>
+          <table><tbody><CompanyTableRow {...props} /></tbody></table>
+        </TooltipProvider>
+      </QueryClientProvider>
     );
+  };
 
   it("as duas versoes (desktop e celular) expoem as mesmas acoes acessiveis", () => {
     renderInTable();
@@ -78,6 +86,16 @@ describe("CompanyTableRow", () => {
     renderInTable();
     expect(screen.getByText("FinEdge Pagamentos")).toBeInTheDocument();
     expect(screen.getByText("contato@finedge.com")).toBeInTheDocument();
+  });
+
+  it("oferece verificacao de entregabilidade do e-mail da empresa", () => {
+    renderInTable();
+    expect(screen.getByLabelText("Verificar entregabilidade de contato@finedge.com")).toBeInTheDocument();
+  });
+
+  it("nao oferece verificacao quando a empresa nao tem e-mail", () => {
+    renderInTable({ ...defaultProps, company: { ...company, email: undefined } });
+    expect(screen.queryByLabelText(/Verificar entregabilidade/)).toBeNull();
   });
 
   it("renders IPC score", () => {
