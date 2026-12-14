@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5bcc7ff088` · branch `main` · 2026-12-14 11:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cad5621ba9` · branch `main` · 2026-12-14 12:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3070,7 +3070,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2828 testes em 313 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2835 testes em 314 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3221,6 +3221,7 @@ _nenhum item encontrado_
 | `src/components/lux/lusha/constants.test.ts` | 7 | DEPT_GROUPS (R34) — estrutura e invariantes · expõe exatamente 5 grupos · labels PT-BR canônicos em ordem estável · grupo  … |
 | `src/components/lux/monitoring/__tests__/DlqAlertSettingsCard.test.tsx` | 7 | DlqAlertSettingsCard · renderiza título e campos de configuração · chama a mutação de salvar com valores saneados ao clicar em Salvar · desabilita edição para não-administradores … |
 | `src/components/lux/monitoring/__tests__/slaRiskAnalysis.test.ts` | 7 | detectSlaRisk · sinaliza fila cujo p95 excede o SLA configurado · não sinaliza quando o p95 está dentro do SLA · respeita a tolerância percentual … |
+| `src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx` | 7 | BoasVindasMembro (onboarding pós-aceite) · não abre quando não há marca de convite aceito · abre após o convite aceito e apresenta a organização e o papel · mostra o convite de time somente para admin … |
 | `src/hooks/__tests__/useCnpjEnrichFailures.test.ts` | 7 | useCnpjEnrichFailures · lista apenas o que terminou sem dados, nao o que ainda esta na fila · nao consulta empresas quando a fila nao tem falha · procura o CNPJ com e sem mascara, porque companies.cnpj e texto livre … |
 | `src/hooks/__tests__/useDealsSeed.test.ts` | 7 | useDealStages - auto-preenchimento (etapas 195/196) · cria as etapas padrao uma unica vez mesmo com lista vazia nova a cada render · avisa o usuario e nao repete a tentativa quando a funcao do banco falha · nao semeia quando o funil ja tem etapas … |
 | `src/hooks/__tests__/useEspelhoEntidades.test.ts` | 7 | view espelho registrada em todos os pontos de navegação · está no registry de views · é reconhecida como view válida · mostra o aviso da demonstração em vez de tela vazia … |
@@ -3373,8 +3374,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/AdminCompanies.demo.test.tsx` | 3 | AdminCompaniesView — modo demonstração · não chama admin-list-companies sem sessão e explica a ausência de dados · fora da demonstração consulta a function e renderiza a contagem |
 | `supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts` | 3 | CORS: origem restrita nas edge functions · encontra as edge functions · nenhuma devolve Access-Control-Allow-Origin com curinga |
 | `supabase/functions/_shared/__tests__/gmaps-mapper.test.ts` | 3 | parseCsv respects quoted commas and escapes · mapGmapsRow extracts full 36-field set from gosom CSV row · mapGmapsRow uses safe fallbacks for missing fields |
-| `supabase/functions/_shared/__tests__/linkedin-url.test.ts` | 3 | publicIdFromLinkedInUrl · extrai de ${nome} · retorna vazio para ${nome} |
-| … +13 linhas — lista completa em `context.json` | | |
+| … +14 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3526,6 +3526,7 @@ _nenhum item encontrado_
 | * true quando a idade passou do limite — job provavelmente morto. */ | `src/components/lux/monitoring/cronFreshness.ts` |
 | definição, mais de 5% dos itens da fila estouram o prazo — é um alvo | `src/components/lux/monitoring/slaRiskAnalysis.ts` |
 | inatingível, não uma meta ambiciosa. Isolamos a regra aqui para permitir | `src/components/lux/monitoring/slaRiskAnalysis.ts` |
+| * Decide se o guia deve aparecer agora. Puro (só leitura de storage) para | `src/components/lux/onboarding/BoasVindasMembro.tsx` |
 | * Suspender/reativar vinculo. Ausente = sem permissao de escrita. */ | `src/components/lux/organizations/MemberRow.tsx` |
 | * Render this when the user lacks the permission instead of nothing. */ | `src/components/lux/permissions/PermissionGate.tsx` |
 | * Habilita a edição (somente admin da organização). */ | `src/components/lux/permissions/PermissionsMatrix.tsx` |
@@ -3757,5 +3758,4 @@ _nenhum item encontrado_
 | * Retorna true se a task deve receber injeção sintética de falha. | `supabase/functions/_shared/web-scrape/chaos.ts` |
 | robots.txt proibe, e no maximo `limite` paginas — o custo e previsivel. | `supabase/functions/_shared/web-scrape/discover.ts` |
 | * Links cortados pelo limite. */ | `supabase/functions/_shared/web-scrape/discover.ts` |
-| o limite de paginas ja contem o risco. | `supabase/functions/_shared/web-scrape/discover.ts` |
-| … +169 linhas — lista completa em `context.json` | |
+| … +170 linhas — lista completa em `context.json` | |

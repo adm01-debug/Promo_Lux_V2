@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5bcc7ff088c08ce536ed41fac654a121628573a2",
+  "sha": "cad5621ba913ce3ebd6d2ff7c14429bdcd013784",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 11:59 UTC",
-  "files_total": 1779,
-  "code_files": 1532,
-  "code_lines": 220946
+  "generated_at": "2026-12-14 12:21 UTC",
+  "files_total": 1781,
+  "code_files": 1534,
+  "code_lines": 221192
  },
  "version": "1.3.2",
- "facts_hash": "edc84a772fed4614",
+ "facts_hash": "313cf9ea771e0dc6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -265,7 +265,7 @@
   "languages": {
    ".ts": 653,
    ".sql": 451,
-   ".tsx": 387,
+   ".tsx": 389,
    ".mjs": 28,
    ".py": 7,
    ".js": 5,
@@ -40654,10 +40654,18 @@
     "path": "",
     "file": "src/pages/AcceptInvite.tsx",
     "component": "AcceptInvite",
-    "tables_transitive": [],
+    "tables_transitive": [
+     "organization_invites",
+     "organization_members",
+     "organizations",
+     "profiles"
+    ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 8
+    "rpc_transitive": [
+     "reatribuir_registros",
+     "transferir_propriedade"
+    ],
+    "deps_count": 15
    },
    {
     "path": "",
@@ -40727,7 +40735,7 @@
      "sistema_saude_atual",
      "transferir_propriedade"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -43421,7 +43429,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 406,
+  "components_count": 408,
   "hooks": [
    {
     "name": "useContacts",
@@ -44637,8 +44645,8 @@
   },
   {
    "module": "src/components",
-   "files": 406,
-   "lines": 67253,
+   "files": 408,
+   "lines": 67487,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -45362,7 +45370,7 @@
   {
    "module": "src/pages",
    "files": 15,
-   "lines": 2795,
+   "lines": 2807,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -53578,6 +53586,10 @@
    {
     "file": "src/components/lux/monitoring/slaRiskAnalysis.ts",
     "text": "inatingível, não uma meta ambiciosa. Isolamos a regra aqui para permitir"
+   },
+   {
+    "file": "src/components/lux/onboarding/BoasVindasMembro.tsx",
+    "text": "* Decide se o guia deve aparecer agora. Puro (só leitura de storage) para"
    },
    {
     "file": "src/components/lux/organizations/MemberRow.tsx",
@@ -73636,6 +73648,34 @@
    {
     "file": "src/components/lux/monitoring/__tests__/slaRiskAnalysis.test.ts",
     "name": "retorna vazio sem dados de p95"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx",
+    "name": "BoasVindasMembro (onboarding pós-aceite)"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx",
+    "name": "não abre quando não há marca de convite aceito"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx",
+    "name": "abre após o convite aceito e apresenta a organização e o papel"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx",
+    "name": "mostra o convite de time somente para admin"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx",
+    "name": "encaminha para empresas, apaga a marca e grava a dispensa"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx",
+    "name": "não reabre para quem já dispensou — e limpa a marca órfã"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx",
+    "name": "mostra o guia de novo ao entrar em outra organização"
    },
    {
     "file": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
@@ -120898,6 +120938,17 @@
     "retorna vazio sem dados de p95"
    ]
   },
+  "src/components/lux/onboarding/BoasVindasMembro.tsx": {
+   "path": "src/components/lux/onboarding/BoasVindasMembro.tsx",
+   "lines": 151,
+   "exports": [
+    "const ABRIR_ONBOARDING_KEY",
+    "function BoasVindasMembro"
+   ],
+   "rule_comments": [
+    "* Decide se o guia deve aparecer agora. Puro (só leitura de storage) para"
+   ]
+  },
   "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx": {
    "path": "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
    "lines": 125,
@@ -120959,6 +121010,20 @@
    "exports": [
     "interface TooltipPosition",
     "function getTooltipPosition"
+   ]
+  },
+  "src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx": {
+   "path": "src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "BoasVindasMembro (onboarding pós-aceite)",
+    "não abre quando não há marca de convite aceito",
+    "abre após o convite aceito e apresenta a organização e o papel",
+    "mostra o convite de time somente para admin",
+    "encaminha para empresas, apaga a marca e grava a dispensa",
+    "não reabre para quem já dispensou — e limpa a marca órfã",
+    "mostra o guia de novo ao entrar em outra organização"
    ]
   },
   "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx": {
@@ -131557,7 +131622,7 @@
   },
   "src/pages/AcceptInvite.tsx": {
    "path": "src/pages/AcceptInvite.tsx",
-   "lines": 95,
+   "lines": 105,
    "exports": [
     "function AcceptInvite"
    ],
@@ -131632,7 +131697,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 303,
+   "lines": 305,
    "exports": [
     "default Index"
    ],
@@ -147067,10 +147132,22 @@
   }
  },
  "git": {
-  "sha": "5bcc7ff088c08ce536ed41fac654a121628573a2",
+  "sha": "cad5621ba913ce3ebd6d2ff7c14429bdcd013784",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "cad5621",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(onboarding): guia pos-aceite de convite para novos membros (#661)",
+    "files": [
+     "src/components/lux/onboarding/BoasVindasMembro.tsx",
+     "src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx",
+     "src/pages/AcceptInvite.tsx",
+     "src/pages/Index.tsx"
+    ]
+   },
    {
     "sha": "5bcc7ff",
     "date": "2026-12-14",
@@ -147515,32 +147592,12 @@
      "src/lib/__tests__/ical.test.ts",
      "src/lib/ical.ts"
     ]
-   },
-   {
-    "sha": "529516b",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(workflows): gatilhos por evento no motor (E3) (#612)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "src/components/lux/AddCompanyDialog.tsx",
-     "src/components/lux/IntentSignalsView.tsx",
-     "src/components/lux/WorkflowsView.tsx",
-     "src/components/lux/workflows/WorkflowCard.tsx",
-     "src/hooks/useDeals.ts",
-     "src/lib/api/workflows.ts",
-     "src/lib/workflows/__tests__/eventos.test.ts",
-     "src/lib/workflows/eventos.ts",
-     "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
-     "supabase/functions/workflow-engine/eventos.ts",
-     "supabase/functions/workflow-engine/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    13
+    12
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -147571,10 +147628,6 @@
     3
    ],
    [
-    "src/components/lux/workflows/WorkflowCard.tsx",
-    3
-   ],
-   [
     "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
     3
    ],
@@ -147583,11 +147636,11 @@
     2
    ],
    [
-    "src/components/lux/IntentSignalsView.tsx",
+    "src/components/lux/CompanyDetailModal.tsx",
     2
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
+    "src/components/lux/workflows/WorkflowCard.tsx",
     2
    ],
    [
@@ -147599,24 +147652,28 @@
     2
    ],
    [
-    "src/components/lux/WorkflowsView.tsx",
-    2
-   ],
-   [
     "src/components/lux/organizations/MemberRow.tsx",
-    2
-   ],
-   [
-    "src/lib/api/workflows.ts",
-    2
-   ],
-   [
-    "supabase/functions/workflow-engine/index.ts",
     2
    ],
    [
     "src/pages/Monitoring.tsx",
     2
+   ],
+   [
+    "src/components/lux/onboarding/BoasVindasMembro.tsx",
+    1
+   ],
+   [
+    "src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx",
+    1
+   ],
+   [
+    "src/pages/AcceptInvite.tsx",
+    1
+   ],
+   [
+    "src/pages/Index.tsx",
+    1
    ]
   ]
  }

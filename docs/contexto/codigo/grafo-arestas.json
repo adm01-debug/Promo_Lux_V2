@@ -2015,6 +2015,14 @@
   "src/components/lux/monitoring/circuitBreakerHistory.ts": [
    "src/hooks/useCircuitBreakerAlerts.ts"
   ],
+  "src/components/lux/onboarding/BoasVindasMembro.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/contexts/active-org-context.ts",
+   "src/contexts/auth-context.ts",
+   "src/hooks/useNavigationHistory.ts",
+   "src/hooks/useOrganizations.ts"
+  ],
   "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx": [
    "src/components/ui/button.tsx",
    "src/hooks/useChecklistPrimeirosPassos.ts",
@@ -3016,6 +3024,7 @@
    "src/lib/validarEnv.ts"
   ],
   "src/pages/AcceptInvite.tsx": [
+   "src/components/lux/onboarding/BoasVindasMembro.tsx",
    "src/components/ui/button.tsx",
    "src/contexts/auth-context.ts",
    "src/hooks/use-toast.ts",
@@ -3060,6 +3069,7 @@
    "src/components/lux/layout/Header.tsx",
    "src/components/lux/layout/MobileBottomNav.tsx",
    "src/components/lux/layout/Sidebar.tsx",
+   "src/components/lux/onboarding/BoasVindasMembro.tsx",
    "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
    "src/components/lux/view-skeleton-map.tsx",
    "src/components/ui/button.tsx",

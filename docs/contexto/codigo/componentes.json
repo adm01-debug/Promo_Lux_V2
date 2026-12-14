@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 300,
+ "total": 301,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -3175,6 +3175,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/onboarding/BoasVindasMembro.tsx",
+   "exports": [
+    "ABRIR_ONBOARDING_KEY",
+    "BoasVindasMembro"
+   ],
+   "export_default": null,
+   "linhas": 151,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useActiveOrganization",
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
    "exports": [
     "ChecklistPrimeirosPassos"
@@ -4328,7 +4346,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 171,
+   "usado_por": 172,
    "orfao": false
   },
   {
@@ -4406,7 +4424,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "orfao": false
   },
   {
@@ -4828,7 +4846,7 @@
     "AcceptInvite"
    ],
    "export_default": "AcceptInvite",
-   "linhas": 95,
+   "linhas": 105,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -4894,7 +4912,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 303,
+   "linhas": 305,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",

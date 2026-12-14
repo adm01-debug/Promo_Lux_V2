@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5bcc7ff088c08ce536ed41fac654a121628573a2",
+  "commit": "cad5621ba913ce3ebd6d2ff7c14429bdcd013784",
   "branch": "main",
-  "data_commit": "2026-12-14T08:49:42-03:00",
+  "data_commit": "2026-12-14T09:06:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "cad5621",
+    "data": "2026-12-14",
+    "assunto": "feat(onboarding): guia pos-aceite de convite para novos membros (#661)"
+   },
    {
     "sha": "5bcc7ff",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "31e297d",
     "data": "2026-12-13",
     "assunto": "docs(auditoria): audita as 103 PRs fechadas sem merge e prova zero perda de trabalho (#625)"
-   },
-   {
-    "sha": "b65e5ad",
-    "data": "2026-12-13",
-    "assunto": "feat(analytics): exportar relatorio em Excel com varias abas (#627)"
    }
   ],
-  "arquivos_mudados_7d": 480,
+  "arquivos_mudados_7d": 483,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 80
+    "mudancas": 79
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 80
+    "mudancas": 79
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -262,7 +262,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Monitoring.tsx",
+    "arquivo": "src/pages/Index.tsx",
     "mudancas": 12
    },
    {
@@ -278,7 +278,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/Index.tsx",
+    "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 11
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1756,
-  "arquivos_codigo": 1077,
-  "linhas_codigo": 181362,
+  "arquivos_total": 1758,
+  "arquivos_codigo": 1079,
+  "linhas_codigo": 181608,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 300,
+  "componentes": 301,
   "hooks": 116,
   "edge_functions": 76,
   "tabelas": 144,
   "migrations": 438,
   "cron_jobs": 59,
-  "testes": 331,
+  "testes": 332,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 120
@@ -575,8 +575,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 406,
-   "linhas": 67253
+   "arquivos": 408,
+   "linhas": 67487
   },
   "src/contexts": {
    "arquivos": 10,
@@ -600,7 +600,7 @@
   },
   "src/pages": {
    "arquivos": 15,
-   "linhas": 2795
+   "linhas": 2807
   },
   "src/test": {
    "arquivos": 4,

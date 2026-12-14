@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 747,
- "arestas": 2623,
+ "nos": 748,
+ "arestas": 2631,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 171
+   "importado_por": 172
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -29,11 +29,11 @@
    "importado_por": 80
   },
   {
-   "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 68
+   "arquivo": "src/contexts/active-org-context.ts",
+   "importado_por": 69
   },
   {
-   "arquivo": "src/contexts/active-org-context.ts",
+   "arquivo": "src/components/ui/card.tsx",
    "importado_por": 68
   },
   {
@@ -54,11 +54,11 @@
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 41
+   "importado_por": 42
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -89,15 +89,15 @@
    "importado_por": 28
   },
   {
+   "arquivo": "src/hooks/useOrganizations.ts",
+   "importado_por": 28
+  },
+  {
    "arquivo": "src/hooks/useSyncedState.ts",
    "importado_por": 28
   },
   {
    "arquivo": "src/components/lux/EmptyState.tsx",
-   "importado_por": 27
-  },
-  {
-   "arquivo": "src/hooks/useOrganizations.ts",
    "importado_por": 27
   },
   {
@@ -113,12 +113,12 @@
    "importado_por": 22
   },
   {
-   "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
+   "arquivo": "src/hooks/useNavigationHistory.ts",
    "importado_por": 20
   },
   {
-   "arquivo": "src/hooks/useNavigationHistory.ts",
-   "importado_por": 19
+   "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
+   "importado_por": 20
   },
   {
    "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",

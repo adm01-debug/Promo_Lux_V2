@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1040)",
+   "TypeScript (1042)",
    "SQL (451)",
    "Markdown (120)",
    "JSON (41)",
@@ -1539,7 +1539,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 20
+    "ocorrencias": 22
    },
    {
     "papel": "alert",
@@ -1598,6 +1598,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "sdr",
+    "ocorrencias": 2
+   },
+   {
     "papel": "CFO",
     "ocorrencias": 1
    },
@@ -1643,10 +1647,6 @@
    },
    {
     "papel": "region",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "sdr",
     "ocorrencias": 1
    },
    {

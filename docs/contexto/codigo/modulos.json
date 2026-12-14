@@ -150,9 +150,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 281,
-   "testes": 86,
-   "linhas": 56106,
+   "arquivos": 282,
+   "testes": 87,
+   "linhas": 56257,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -209,7 +209,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 249,
+   "componentes": 250,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",
@@ -2673,7 +2673,7 @@
    "modulo": "pages",
    "arquivos": 13,
    "testes": 1,
-   "linhas": 2705,
+   "linhas": 2717,
    "itens_menu": [
     "Central de Ajuda",
     "Empresas (Admin)",
