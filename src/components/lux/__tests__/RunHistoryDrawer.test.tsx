@@ -1,0 +1,70 @@
+import { describe, it, expect, vi } from "vitest";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactNode } from "react";
+
+const RUNS = [
+  {
+    id: "run-1",
+    status: "completed",
+    started_at: "2026-12-14T10:00:00.000Z",
+    completed_at: "2026-12-14T10:00:45.000Z",
+    waiting_until: null,
+    results: { enrich: { companies_imported: 120 }, ipc_score: { companies_scored: 118 }, summary: { qualified: 42 } },
+  },
+  {
+    id: "run-2",
+    status: "failed",
+    started_at: "2026-12-13T09:00:00.000Z",
+    completed_at: "2026-12-13T09:00:10.000Z",
+    waiting_until: null,
+    results: null,
+  },
+];
+
+const limitMock = vi.fn(() => Promise.resolve({ data: RUNS, error: null }));
+
+vi.mock("@/integrations/supabase/withOrg", () => ({
+  db: {
+    from: () => ({
+      select: () => ({ eq: () => ({ order: () => ({ limit: limitMock }) }) }),
+    }),
+  },
+}));
+vi.mock("@/contexts/demo-context", () => ({ useDemo: () => ({ isDemoMode: false }) }));
+vi.mock("@/contexts/active-org-context", () => ({
+  useActiveOrganization: () => ({ activeOrgId: "org-teste" }),
+}));
+
+const { RunHistoryDrawer } = await import("../workflows/RunHistoryDrawer");
+
+const envolver = (filho: ReactNode) => {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return <QueryClientProvider client={qc}>{filho}</QueryClientProvider>;
+};
+
+describe("RunHistoryDrawer (gap F11)", () => {
+  it("lista todas as execucoes, nao so a ultima", async () => {
+    render(envolver(
+      <RunHistoryDrawer workflowId="wf-1" workflowName="Maps → IPC" open onOpenChange={() => {}} />,
+    ));
+
+    expect(await screen.findByText("Concluído")).toBeInTheDocument();
+    expect(screen.getByText("Falhou")).toBeInTheDocument();
+    expect(screen.getByText("120")).toBeInTheDocument();
+    expect(screen.getByText("42")).toBeInTheDocument();
+    expect(await screen.findByText(/45s/)).toBeInTheDocument();
+  });
+
+  it("entrega o id do run escolhido para ver os detalhes", async () => {
+    const onViewRun = vi.fn();
+    render(envolver(
+      <RunHistoryDrawer workflowId="wf-1" workflowName="Maps → IPC" open onOpenChange={() => {}} onViewRun={onViewRun} />,
+    ));
+
+    const botoes = await screen.findAllByRole("button", { name: /Ver detalhes/ });
+    fireEvent.click(botoes[1]);
+
+    await waitFor(() => expect(onViewRun).toHaveBeenCalledWith("run-2"));
+  });
+});
