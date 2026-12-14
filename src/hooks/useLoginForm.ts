@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useRateLimit } from "@/hooks/useRateLimit";
 import { toast } from "@/hooks/use-toast";
-import { loginSchema, signupSchema } from "@/lib/schemas/auth";
+import { loginSchema, resetEmailSchema, signupSchema } from "@/lib/schemas/auth";
 /**
  * Destino pós-autenticação. Quando o usuário chega ao login vindo da tela de
  * consentimento OAuth (`/login?next=/.lovable/oauth/consent?...`), TODOS os
@@ -154,8 +154,12 @@ export function useLoginForm() {
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (await guardRate()) return;
-    const trimmed = resetEmail.trim();
-    if (!trimmed) return;
+    const parsed = resetEmailSchema.safeParse({ email: resetEmail });
+    if (!parsed.success) {
+      toast({ title: "Email inválido", description: parsed.error.issues[0].message, variant: "destructive" });
+      return;
+    }
+    const trimmed = parsed.data.email;
 
     setIsSubmitting(true);
     try {
