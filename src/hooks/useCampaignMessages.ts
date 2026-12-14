@@ -18,6 +18,10 @@ export interface CampaignMessageRow {
   sending_started_at: string | null;
   send_error: string | null;
   provider: string | null;
+  /** G9: canal do registro — `email` (default), `whatsapp` ou `sms`. */
+  channel: string;
+  /** G9: vínculo com o envio correspondente em `message_logs`. */
+  message_log_id: string | null;
   recipient_id: string;
   campaign_recipients: { email: string; full_name: string | null } | null;
 }
@@ -33,7 +37,7 @@ export function useCampaignMessages(campaignId: string | null) {
       const { data, error } = await db
         .from("campaign_messages")
         .select(
-          "id, subject, step_index, delivery_status, sent_at, sending_started_at, send_error, provider, recipient_id, campaign_recipients(email, full_name)",
+          "id, subject, step_index, delivery_status, sent_at, sending_started_at, send_error, provider, channel, message_log_id, recipient_id, campaign_recipients(email, full_name)",
         )
         .eq("campaign_id", campaignId!)
         .order("created_at", { ascending: false })
