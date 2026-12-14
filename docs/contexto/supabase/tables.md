@@ -39,7 +39,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.cnpj_enrich_cache](tables/public/cnpj_enrich_cache.md) | table | sim | 0 | 7 | não |  |
 | [public.cnpj_enrich_queue](tables/public/cnpj_enrich_queue.md) | table | sim | 2 | 12 | não |  |
 | [public.cnpj_enrich_rate_state](tables/public/cnpj_enrich_rate_state.md) | table | sim | 0 | 5 | não |  |
-| [public.companies](tables/public/companies.md) | table | sim | 5 | 50 | sim |  |
+| [public.companies](tables/public/companies.md) | table | sim | 5 | 58 | sim |  |
 | [public.company_lifecycle_history](tables/public/company_lifecycle_history.md) | table | sim | 1 | 7 | não | Uma linha por mudanca de estagio de ciclo de vida da empresa. Serve de funil e de trilha de auditoria. |
 | [public.company_reviews](tables/public/company_reviews.md) | table | sim | 4 | 12 | não |  |
 | [public.company_score_history](tables/public/company_score_history.md) | table | sim | 2 | 8 | não | Etapa 098: uma linha por mudanca de ipc_score, para auditar e desfazer recalculo. |

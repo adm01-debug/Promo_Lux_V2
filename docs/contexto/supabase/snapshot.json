@@ -5583,6 +5583,110 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "CNAE principal (codigo) vindo do cnpj-enrich",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cnae_code",
+        "nullable": true,
+        "position": 51,
+        "schema": "public",
+        "table": "companies",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cnae_text",
+        "nullable": true,
+        "position": 52,
+        "schema": "public",
+        "table": "companies",
+        "type": "text"
+      },
+      {
+        "comment": "Estagio da ultima rodada (bootstrap, seed, series_a, ...)",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "funding_stage",
+        "nullable": true,
+        "position": 53,
+        "schema": "public",
+        "table": "companies",
+        "type": "text"
+      },
+      {
+        "comment": "Total captado em rodadas, em dolar",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "funding_total_usd",
+        "nullable": true,
+        "position": 54,
+        "schema": "public",
+        "table": "companies",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_funding_at",
+        "nullable": true,
+        "position": 55,
+        "schema": "public",
+        "table": "companies",
+        "type": "date"
+      },
+      {
+        "comment": "Numero de funcionarios (numerico, complementa employees textual)",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "headcount",
+        "nullable": true,
+        "position": 56,
+        "schema": "public",
+        "table": "companies",
+        "type": "integer"
+      },
+      {
+        "comment": "Crescimento de headcount (%), tipicamente 6 ou 12 meses",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "headcount_growth_pct",
+        "nullable": true,
+        "position": 57,
+        "schema": "public",
+        "table": "companies",
+        "type": "numeric"
+      },
+      {
+        "comment": "Empresa-mae ou grupo economico",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "parent_company",
+        "nullable": true,
+        "position": 58,
+        "schema": "public",
+        "table": "companies",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -64273,6 +64377,11 @@
         "statements": 1,
         "statements_sha": "5cef59fe7de47216",
         "version": "20261214171000"
+      },
+      {
+        "name": "companies_firmographics",
+        "statements": null,
+        "version": "20261214180000"
       }
     ],
     "policies": [

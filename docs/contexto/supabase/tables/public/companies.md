@@ -67,6 +67,14 @@
 | 48 | `menu_url` | `text` | sim |  |  |  |
 | 49 | `lifecycle_stage` | `text` | sim |  |  | Estagio de ciclo de vida derivado (lead/mql/sql/oportunidade/cliente/churn). Mantido por recalcular_ciclo_de_vida_empresa(). |
 | 50 | `lifecycle_changed_at` | `timestamp with time zone` | sim |  |  | Ultima vez que o estagio mudou de valor. |
+| 51 | `cnae_code` | `text` | sim |  |  | CNAE principal (codigo) vindo do cnpj-enrich |
+| 52 | `cnae_text` | `text` | sim |  |  |  |
+| 53 | `funding_stage` | `text` | sim |  |  | Estagio da ultima rodada (bootstrap, seed, series_a, ...) |
+| 54 | `funding_total_usd` | `numeric` | sim |  |  | Total captado em rodadas, em dolar |
+| 55 | `last_funding_at` | `date` | sim |  |  |  |
+| 56 | `headcount` | `integer` | sim |  |  | Numero de funcionarios (numerico, complementa employees textual) |
+| 57 | `headcount_growth_pct` | `numeric` | sim |  |  | Crescimento de headcount (%), tipicamente 6 ou 12 meses |
+| 58 | `parent_company` | `text` | sim |  |  | Empresa-mae ou grupo economico |
 
 
 ## Constraints

@@ -437,3 +437,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261214160000 | [membro_desprovisionado_sem_acesso](migrations/20261214160000_membro_desprovisionado_sem_acesso.sql) | 0 |
 | 20261214170000 | [enrichment_provider_cost_d7](migrations/20261214170000_enrichment_provider_cost_d7.sql) | 23 |
 | 20261214171000 | [ativa_extracao_ia_web_scrape](migrations/20261214171000_ativa_extracao_ia_web_scrape.sql) | 1 |
+| 20261214180000 | [companies_firmographics](migrations/20261214180000_companies_firmographics.sql) | 0 |

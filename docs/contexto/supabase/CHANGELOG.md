@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 07:39 UTC
+
+- **colunas** adicionado (8): `public.companies.cnae_code`, `public.companies.cnae_text`, `public.companies.funding_stage`, `public.companies.funding_total_usd`, `public.companies.headcount`, `public.companies.headcount_growth_pct`, `public.companies.last_funding_at`, `public.companies.parent_company`
+- **migrations** adicionado (1): `20261214180000_companies_firmographics`
+
 ## 2026-12-14 05:52 UTC
 
 - **colunas** adicionado (29): `public.enrichment_provider_pricing.capability`, `public.enrichment_provider_pricing.created_at`, `public.enrichment_provider_pricing.notes`, `public.enrichment_provider_pricing.organization_id`, `public.enrichment_provider_pricing.provider`, `public.enrichment_provider_pricing.unit_cost_usd`, `public.enrichment_provider_pricing.updated_at`, `public.enrichment_provider_runs.attempt_id`, `public.enrichment_provider_runs.attempt_order`, `public.enrichment_provider_runs.capability`, `public.enrichment_provider_runs.contact_id`, `public.enrichment_provider_runs.cost_actual`, `public.enrichment_provider_runs.cost_estimated`, `public.enrichment_provider_runs.created_at`, `public.enrichment_provider_runs.error_message`, `public.enrichment_provider_runs.fields_found`, `public.enrichment_provider_runs.http_status`, `public.enrichment_provider_runs.id`, `public.enrichment_provider_runs.latency_ms`, `public.enrichment_provider_runs.organization_id`, `public.enrichment_provider_runs.provider`, `public.enrichment_provider_runs.status`, `public.workflow_runs.paused_company_ids`, `public.workflow_runs.paused_condition_false`, `public.workflow_runs.paused_reason`, `public.workflow_runs.paused_step_index`, `public.workflow_runs.paused_variables`, `public.workflow_runs.remaining_steps`, `public.workflow_runs.waiting_until`
