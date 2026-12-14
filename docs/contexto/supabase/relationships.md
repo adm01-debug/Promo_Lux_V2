@@ -94,6 +94,7 @@
 | public.job_exports | job_id | public.scrape_jobs | id | CASCADE | NO ACTION |
 | public.job_exports | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.job_exports | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.lead_score_models | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.lead_scores | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.lead_scores | stakeholder_id | public.stakeholders | id | CASCADE | NO ACTION |
 | public.lusha_contacts | company_id | public.companies | id | SET NULL | NO ACTION |
@@ -129,6 +130,7 @@
 | public.org_violation_alerts | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.organization_invites | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.organization_members | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.organization_members | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.partition_advisories | policy_id | public.partition_policies | id | SET NULL | NO ACTION |
 | public.pii_redaction_rules | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.places_api_usage | organization_id | public.organizations | id | CASCADE | NO ACTION |

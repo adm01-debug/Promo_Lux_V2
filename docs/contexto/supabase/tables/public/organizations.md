@@ -25,6 +25,7 @@
 | 7 | `ip_allowlist_enabled` | `boolean` | não | `false` |  | Quando true, apenas IPs em ip_allowlist (ou de orgs sem regra) acessam dados. Default false. |
 | 8 | `last_known_ip` | `text` | sim |  |  |  |
 | 9 | `scim_token_hash` | `text` | sim |  |  | SHA-256 do bearer token SCIM da org; comparado pelo edge function scim |
+| 10 | `mfa_required` | `boolean` | não | `false` |  | H3: organizacao exige segundo fator (TOTP) de todos os membros. Entra desligada; liga/desliga por set_org_mfa_required(). |
 
 
 ## Constraints
@@ -87,6 +88,7 @@
 | public.ip_allowlist | ip_allowlist_organization_id_fkey | organization_id | CASCADE |
 | public.ipc_config | ipc_config_organization_id_fkey | organization_id | RESTRICT |
 | public.job_exports | job_exports_organization_id_fkey | organization_id | CASCADE |
+| public.lead_score_models | lead_score_models_organization_id_fkey | organization_id | CASCADE |
 | public.lead_scores | lead_scores_organization_id_fkey | organization_id | CASCADE |
 | public.lusha_contacts | lusha_contacts_organization_id_fkey | organization_id | RESTRICT |
 | public.lusha_credit_usage_log | lusha_credit_usage_log_organization_id_fkey | organization_id | CASCADE |

@@ -286,6 +286,9 @@ Uso e tamanho em `stats.md`.
 | public.job_exports | idx_job_exports_org | btree | organization_id | não | sim |  |
 | public.job_exports | idx_job_exports_user | btree | user_id | não | sim |  |
 | public.job_exports | job_exports_pkey | btree | id | sim | sim |  |
+| public.lead_score_models | lead_score_models_pkey | btree | id | sim | sim |  |
+| public.lead_score_models | lead_score_models_um_ativo | btree | organization_id | sim | sim | `ativo` |
+| public.lead_score_models | lead_score_models_versao_unica | btree | organization_id, versao | sim | sim |  |
 | public.lead_scores | idx_lead_scores_org_tier | btree | organization_id, tier, score | não | sim |  |
 | public.lead_scores | idx_lead_scores_score | btree | organization_id, score | não | sim |  |
 | public.lead_scores | lead_scores_pkey | btree | id | sim | sim |  |
@@ -508,6 +511,7 @@ Uso e tamanho em `stats.md`.
 | public.stakeholders | idx_stakeholders_seniority | btree | seniority | não | sim |  |
 | public.stakeholders | idx_stakeholders_user_created | btree | user_id, created_at | não | sim |  |
 | public.stakeholders | idx_stakeholders_user_id | btree | user_id | não | sim |  |
+| public.stakeholders | stakeholders_org_hubspot_id_uk | btree | organization_id, hubspot_id | sim | sim | `(hubspot_id IS NOT NULL)` |
 | public.stakeholders | stakeholders_pkey | btree | id | sim | sim |  |
 | public.user_roles | user_roles_pkey | btree | id | sim | sim |  |
 | public.user_roles | user_roles_user_id_role_key | btree | user_id, role | sim | sim |  |

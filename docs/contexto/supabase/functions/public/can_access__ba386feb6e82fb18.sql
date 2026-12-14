@@ -19,7 +19,6 @@ begin
     and om.deleted_at is null
   limit 1;
 
-  -- Sem vinculo com a organizacao: nada.
   if v_role is null then
     return false;
   end if;
@@ -43,9 +42,10 @@ begin
   end if;
 
   return case v_role
-    when 'admin'  then true
-    when 'sdr'    then _action in ('view','create','update')
-    when 'viewer' then _action = 'view'
+    when 'admin'   then true
+    when 'manager' then _action in ('view','create','update')
+    when 'sdr'     then _action in ('view','create','update')
+    when 'viewer'  then _action = 'view'
     else false
   end;
 end;

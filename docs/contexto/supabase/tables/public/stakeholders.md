@@ -37,6 +37,7 @@
 | 19 | `user_id` | `uuid` | não | `auth.uid()` |  |  |
 | 20 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  |  |
 | 21 | `deleted_at` | `timestamp with time zone` | sim |  |  | Etapa 131: preenchido junto com a empresa (gatilho em companies). Nao ha tela de lixeira de contato: ele volta quando a empresa e restaurada. |
+| 22 | `hubspot_id` | `text` | sim |  |  | G6: id do contato no HubSpot, preenchido pela hubspot-sync. Vazio = ainda nao sincronizado. |
 
 
 ## Constraints
@@ -72,6 +73,7 @@
 | idx_stakeholders_seniority | btree | seniority | não | sim |  | `CREATE INDEX idx_stakeholders_seniority ON public.stakeholders USING btree (seniority)` |
 | idx_stakeholders_user_created | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_stakeholders_user_created ON public.stakeholders USING btree (user_id, created_at DESC)` |
 | idx_stakeholders_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_stakeholders_user_id ON public.stakeholders USING btree (user_id)` |
+| stakeholders_org_hubspot_id_uk | btree | organization_id, hubspot_id | sim | sim | `(hubspot_id IS NOT NULL)` | `CREATE UNIQUE INDEX stakeholders_org_hubspot_id_uk ON public.stakeholders USING btree (organization_id, hubspot_id) WHERE (hubspot_id IS NOT NULL)` |
 | stakeholders_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX stakeholders_pkey ON public.stakeholders USING btree (id)` |
 
 

@@ -47,8 +47,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.apollo_search_cache | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.apollo_search_cache | ci_guards_ro | SELECT |
 | public.apollo_search_cache | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.audit_logs | anon | SELECT |
-| public.audit_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.audit_logs | authenticated | INSERT, SELECT |
 | public.audit_logs | ci_guards_ro | SELECT |
 | public.audit_logs | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.auth_rate_limits | anon | SELECT |
@@ -251,6 +250,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.job_exports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.job_exports | ci_guards_ro | SELECT |
 | public.job_exports | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.lead_score_models | authenticated | SELECT |
+| public.lead_score_models | ci_guards_ro | SELECT |
+| public.lead_score_models | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lead_scores | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lead_scores | ci_guards_ro | SELECT |
 | public.lead_scores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -585,6 +587,8 @@ _nenhum_
 | public.atualiza_taxa_da_sessao_lusha() | service_role | EXECUTE |
 | public.audit_log_facets(_org_id uuid) | authenticated | EXECUTE |
 | public.audit_log_facets(_org_id uuid) | service_role | EXECUTE |
+| public.audit_logs_append_only() | service_role | EXECUTE |
+| public.audit_logs_org_existente() | service_role | EXECUTE |
 | public.auditar_contato_lusha() | service_role | EXECUTE |
 | public.authenticate_api_key(_key_hash text, _limit integer) | service_role | EXECUTE |
 | public.auto_tune_queue_slas(p_hours integer, p_min_drift_pct numeric) | service_role | EXECUTE |
@@ -772,6 +776,18 @@ _nenhum_
 | public.is_places_api_new_enabled() | service_role | EXECUTE |
 | public.is_service_role() | authenticated | EXECUTE |
 | public.is_service_role() | service_role | EXECUTE |
+| public.lead_score_amostra(_org_id uuid) | authenticated | EXECUTE |
+| public.lead_score_amostra(_org_id uuid) | service_role | EXECUTE |
+| public.lead_score_bruto(_org_id uuid, _pesos jsonb) | authenticated | EXECUTE |
+| public.lead_score_bruto(_org_id uuid, _pesos jsonb) | service_role | EXECUTE |
+| public.lead_score_bruto_stakeholder(_stakeholder_id uuid, _pesos jsonb) | authenticated | EXECUTE |
+| public.lead_score_bruto_stakeholder(_stakeholder_id uuid, _pesos jsonb) | service_role | EXECUTE |
+| public.lead_score_com_modelo(_stakeholder_id uuid) | authenticated | EXECUTE |
+| public.lead_score_com_modelo(_stakeholder_id uuid) | service_role | EXECUTE |
+| public.lead_score_features(_stakeholder_id uuid) | authenticated | EXECUTE |
+| public.lead_score_features(_stakeholder_id uuid) | service_role | EXECUTE |
+| public.lead_score_modelo_ativo(_org_id uuid) | authenticated | EXECUTE |
+| public.lead_score_modelo_ativo(_org_id uuid) | service_role | EXECUTE |
 | public.list_dsar_requests(_org_id uuid) | authenticated | EXECUTE |
 | public.list_dsar_requests(_org_id uuid) | service_role | EXECUTE |
 | public.list_my_sessions() | authenticated | EXECUTE |
@@ -816,6 +832,8 @@ _nenhum_
 | public.notify_on_workflow_complete() | service_role | EXECUTE |
 | public.org_credit_budget_status(_org_id uuid, _provider text) | authenticated | EXECUTE |
 | public.org_credit_budget_status(_org_id uuid, _provider text) | service_role | EXECUTE |
+| public.org_mfa_policy(p_org_id uuid) | authenticated | EXECUTE |
+| public.org_mfa_policy(p_org_id uuid) | service_role | EXECUTE |
 | public.pg_catalog_rls_tables() | authenticated | EXECUTE |
 | public.pg_catalog_rls_tables() | service_role | EXECUTE |
 | public.pg_columns_for_insert(_table_name text) | authenticated | EXECUTE |
@@ -921,6 +939,8 @@ _nenhum_
 | public.set_deal_closed_at_insert() | service_role | EXECUTE |
 | public.set_org_credit_budget(_org_id uuid, _monthly_credit_limit integer, _provider text) | authenticated | EXECUTE |
 | public.set_org_credit_budget(_org_id uuid, _monthly_credit_limit integer, _provider text) | service_role | EXECUTE |
+| public.set_org_mfa_required(p_org_id uuid, p_required boolean) | authenticated | EXECUTE |
+| public.set_org_mfa_required(p_org_id uuid, p_required boolean) | service_role | EXECUTE |
 | public.set_pii_rule(_org_id uuid, _category text, _action text, _enabled boolean) | authenticated | EXECUTE |
 | public.set_pii_rule(_org_id uuid, _category text, _action text, _enabled boolean) | service_role | EXECUTE |
 | public.set_places_api_new_flag(_enabled boolean) | authenticated | EXECUTE |
@@ -953,6 +973,8 @@ _nenhum_
 | public.touch_last_known_ip() | service_role | EXECUTE |
 | public.transferir_propriedade(p_org uuid, p_novo_dono uuid) | authenticated | EXECUTE |
 | public.transferir_propriedade(p_org uuid, p_novo_dono uuid) | service_role | EXECUTE |
+| public.treinar_lead_score_modelo(_org_id uuid) | authenticated | EXECUTE |
+| public.treinar_lead_score_modelo(_org_id uuid) | service_role | EXECUTE |
 | public.trg_companies_ciclo_de_vida() | service_role | EXECUTE |
 | public.trg_companies_score_ciclo_de_vida() | service_role | EXECUTE |
 | public.trg_deal_ciclo_de_vida() | service_role | EXECUTE |

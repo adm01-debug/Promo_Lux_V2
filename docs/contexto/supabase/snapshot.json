@@ -10454,6 +10454,175 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "lead_score_models",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "versao",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "treinado_em",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "amostra_n",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "positivos",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "negativos",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "acuracia",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "numeric(5,4)"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pesos",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escala",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "70",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "limiar",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_por",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "lead_scores",
         "type": "uuid"
       },
@@ -15411,6 +15580,19 @@
         "type": "text"
       },
       {
+        "comment": "H3: organizacao exige segundo fator (TOTP) de todos os membros. Entra desligada; liga/desliga por set_org_mfa_required().",
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mfa_required",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "organizations",
+        "type": "boolean"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -20336,6 +20518,19 @@
         "schema": "public",
         "table": "stakeholders",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "G6: id do contato no HubSpot, preenchido pela hubspot-sync. Vazio = ainda nao sincronizado.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "hubspot_id",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "stakeholders",
+        "type": "text"
       },
       {
         "comment": null,
@@ -27070,6 +27265,145 @@
       },
       {
         "columns": [
+          "acuracia"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (acuracia IS NULL OR acuracia >= 0::numeric AND acuracia <= 1::numeric)",
+        "name": "lead_score_models_acuracia_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "amostra_n"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (amostra_n >= 0)",
+        "name": "lead_score_models_amostra_n_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "limiar"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (limiar >= 0 AND limiar <= 100)",
+        "name": "lead_score_models_limiar_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "negativos"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (negativos >= 0)",
+        "name": "lead_score_models_negativos_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "lead_score_models_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "lead_score_models_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "positivos"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (positivos >= 0)",
+        "name": "lead_score_models_positivos_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id",
+          "versao"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (organization_id, versao)",
+        "name": "lead_score_models_versao_unica",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lead_score_models",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
           "organization_id"
         ],
         "deferrable": false,
@@ -28953,6 +29287,25 @@
         "schema": "public",
         "table": "organization_members",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "organization_members_user_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "organization_members",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -32067,6 +32420,15 @@
           "jobname": "reenfileirar-enriquecimento-diario",
           "schedule": "32 4 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n    with orgs as (\n      select distinct organization_id, provider\n      from public.org_integrations\n      where enabled\n        and provider in ('hubspot', 'salesforce', 'pipedrive')\n    ), chamadas as (\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/' ||\n               (case provider\n                  when 'hubspot' then 'hubspot-sync'\n                  when 'salesforce' then 'salesforce-sync'\n                  else 'pipedrive-sync'\n                end),\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('org_id', organization_id)\n                || case when provider = 'hubspot'\n                        then jsonb_build_object('action', 'both')\n                        else '{}'::jsonb\n                   end,\n        timeout_milliseconds := 120000\n      ) as req\n      from orgs\n    )\n    select count(*) from chamadas;\n    ",
+          "database": "postgres",
+          "jobid": 266,
+          "jobname": "crm-sync-6h",
+          "schedule": "40 */6 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -32999,6 +33361,80 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261213140000_audit_logs_append_only.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.audit_logs.audit_logs_append_only"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "683524a193890800",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_logs_append_only",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.audit_logs.audit_logs_org_existente"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "090f7fe54c134263",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_logs_org_existente",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261205182000_auditoria_de_contatos_lusha.sql",
               "hits": 1
             }
@@ -33291,7 +33727,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4341d96f26dca649",
+        "definition_sha": "1d22f3bd1da02ceb",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -34536,7 +34972,7 @@
           "code_total_files": 2,
           "cron": [],
           "db": [
-            "public.refresh_lead_score"
+            "public.lead_score_com_modelo"
           ],
           "triggers": [],
           "views": []
@@ -35081,7 +35517,7 @@
           "search_path=pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "264c4598851573a2",
+        "definition_sha": "72cb0ac82eb69892",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37423,6 +37859,7 @@
             "public.list_pii_rules",
             "public.lixeira_exige_admin",
             "public.org_credit_budget_status",
+            "public.org_mfa_policy",
             "public.pii_scan",
             "public.read_audit_logs_safe",
             "public.read_client_error_summary",
@@ -37431,7 +37868,9 @@
             "public.replay_web_dead_letter_batch",
             "public.rollback_retry_advisory",
             "public.set_org_credit_budget",
-            "public.set_pii_rule"
+            "public.set_org_mfa_required",
+            "public.set_pii_rule",
+            "public.treinar_lead_score_modelo"
           ],
           "triggers": [],
           "views": []
@@ -37441,7 +37880,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "54f5ed15c74bac45",
+        "definition_sha": "5577e74afd66d986",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -38150,9 +38589,14 @@
             "public.dlq_health_trend",
             "public.duplicate_email_template",
             "public.enqueue_scrape_task",
+            "public.lead_score_amostra",
+            "public.lead_score_com_modelo",
+            "public.lead_score_features",
+            "public.lead_score_modelo_ativo",
             "public.list_next_best_actions",
             "public.log_automation_event",
             "public.mark_email_template_used",
+            "public.org_mfa_policy",
             "public.refresh_next_best_actions",
             "public.replay_dead_letter",
             "public.replay_dead_letter_batch",
@@ -38246,6 +38690,229 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "_org_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.lead_score_bruto",
+            "public.treinar_lead_score_modelo"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "679419bf51571b37",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lead_score_amostra",
+        "owner": "postgres",
+        "returns": "TABLE(cargo_decisor numeric, cargo_gestor numeric, cargo_operacional numeric, tem_email numeric, tem_telefone numeric, tem_linkedin numeric, contato_30d numeric, confianca numeric, rede_ampla numeric, y integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_org_id uuid, _pesos jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.treinar_lead_score_modelo"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "0a3bbd8875c9dde3",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "lead_score_bruto",
+        "owner": "postgres",
+        "returns": "TABLE(y integer, bruto numeric)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_stakeholder_id uuid, _pesos jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.lead_score_com_modelo"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e32760fe07caee1b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "lead_score_bruto_stakeholder",
+        "owner": "postgres",
+        "returns": "numeric",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_stakeholder_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.refresh_lead_score"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "70b9ac044c5782ab",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lead_score_com_modelo",
+        "owner": "postgres",
+        "returns": "TABLE(score integer, tier text, signals jsonb, modelo text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_stakeholder_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.lead_score_amostra",
+            "public.lead_score_bruto_stakeholder",
+            "public.lead_score_com_modelo"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "15ee815cd5cddb2d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lead_score_features",
+        "owner": "postgres",
+        "returns": "TABLE(cargo_decisor numeric, cargo_gestor numeric, cargo_operacional numeric, tem_email numeric, tem_telefone numeric, tem_linkedin numeric, contato_30d numeric, confianca numeric, rede_ampla numeric)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_org_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useLeadScoreModel.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "cd9ee3403d14bf59",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lead_score_modelo_ativo",
+        "owner": "postgres",
+        "returns": "lead_score_models",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "_org_id uuid",
@@ -38605,9 +39272,13 @@
             {
               "file": "supabase/migrations/20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [],
           "triggers": [
@@ -39251,6 +39922,41 @@
         "name": "org_credit_budget_status",
         "owner": "postgres",
         "returns": "TABLE(configured boolean, monthly_credit_limit integer, used_credits integer, remaining_credits integer, exceeded boolean, period_start timestamp with time zone, updated_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_org_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useOrgMfaPolicy.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f1389606b57a55c1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "org_mfa_policy",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -39969,7 +40675,9 @@
           "cron": [
             "137:daily-log-retention"
           ],
-          "db": [],
+          "db": [
+            "public.audit_logs_append_only"
+          ],
           "triggers": [],
           "views": []
         },
@@ -39978,7 +40686,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0f7142734f574700",
+        "definition_sha": "c053cb025d431eb5",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41391,7 +42099,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "04be9c848e981778",
+        "definition_sha": "c7bb73558a9aa87d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42145,6 +42853,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_org_id uuid, p_required boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/lux/settings/OrgMfaPolicyPanel.tsx",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213180000_org_mfa_obrigatorio_h3.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1f6cfd725e1462e0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "set_org_mfa_required",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_org_id uuid, _category text, _action text, _enabled boolean",
         "callers": {
           "code": [
@@ -42765,6 +43512,41 @@
         "name": "transferir_propriedade",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_org_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useLeadScoreModel.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "ad6480ed0708c60a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "treinar_lead_score_modelo",
+        "owner": "postgres",
+        "returns": "lead_score_models",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -44169,6 +44951,20 @@
         },
         {
           "arguments": "",
+          "function_name": "audit_logs_append_only",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "audit_logs_org_existente",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
           "function_name": "auditar_contato_lusha",
           "grantee": "service_role",
           "privileges": "EXECUTE",
@@ -45478,6 +46274,90 @@
         },
         {
           "arguments": "_org_id uuid",
+          "function_name": "lead_score_amostra",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid",
+          "function_name": "lead_score_amostra",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid, _pesos jsonb",
+          "function_name": "lead_score_bruto",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid, _pesos jsonb",
+          "function_name": "lead_score_bruto",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stakeholder_id uuid, _pesos jsonb",
+          "function_name": "lead_score_bruto_stakeholder",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stakeholder_id uuid, _pesos jsonb",
+          "function_name": "lead_score_bruto_stakeholder",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stakeholder_id uuid",
+          "function_name": "lead_score_com_modelo",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stakeholder_id uuid",
+          "function_name": "lead_score_com_modelo",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stakeholder_id uuid",
+          "function_name": "lead_score_features",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stakeholder_id uuid",
+          "function_name": "lead_score_features",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid",
+          "function_name": "lead_score_modelo_ativo",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid",
+          "function_name": "lead_score_modelo_ativo",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid",
           "function_name": "list_dsar_requests",
           "grantee": "authenticated",
           "privileges": "EXECUTE",
@@ -45780,6 +46660,20 @@
         {
           "arguments": "_org_id uuid, _provider text",
           "function_name": "org_credit_budget_status",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_org_id uuid",
+          "function_name": "org_mfa_policy",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_org_id uuid",
+          "function_name": "org_mfa_policy",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -46520,6 +47414,20 @@
           "schema": "public"
         },
         {
+          "arguments": "p_org_id uuid, p_required boolean",
+          "function_name": "set_org_mfa_required",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_org_id uuid, p_required boolean",
+          "function_name": "set_org_mfa_required",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "_org_id uuid, _category text, _action text, _enabled boolean",
           "function_name": "set_pii_rule",
           "grantee": "authenticated",
@@ -46739,6 +47647,20 @@
         {
           "arguments": "p_org uuid, p_novo_dono uuid",
           "function_name": "transferir_propriedade",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid",
+          "function_name": "treinar_lead_score_modelo",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid",
+          "function_name": "treinar_lead_score_modelo",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -47183,14 +48105,8 @@
           "table": "apollo_search_cache"
         },
         {
-          "grantee": "anon",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "audit_logs"
-        },
-        {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, SELECT",
           "schema": "public",
           "table": "audit_logs"
         },
@@ -48405,6 +49321,24 @@
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "job_exports"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lead_score_models"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lead_score_models"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "lead_score_models"
         },
         {
           "grantee": "authenticated",
@@ -54173,6 +55107,49 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX lead_score_models_pkey ON public.lead_score_models USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lead_score_models_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "lead_score_models"
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX lead_score_models_um_ativo ON public.lead_score_models USING btree (organization_id) WHERE ativo",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lead_score_models_um_ativo",
+        "predicate": "ativo",
+        "schema": "public",
+        "table": "lead_score_models"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "versao"
+        ],
+        "definition": "CREATE UNIQUE INDEX lead_score_models_versao_unica ON public.lead_score_models USING btree (organization_id, versao)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lead_score_models_versao_unica",
+        "predicate": null,
+        "schema": "public",
+        "table": "lead_score_models"
+      },
+      {
+        "columns": [
           "organization_id",
           "tier",
           "score"
@@ -57375,6 +58352,21 @@
       },
       {
         "columns": [
+          "organization_id",
+          "hubspot_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX stakeholders_org_hubspot_id_uk ON public.stakeholders USING btree (organization_id, hubspot_id) WHERE (hubspot_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "stakeholders_org_hubspot_id_uk",
+        "predicate": "(hubspot_id IS NOT NULL)",
+        "schema": "public",
+        "table": "stakeholders"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX stakeholders_pkey ON public.stakeholders USING btree (id)",
@@ -59098,6 +60090,18 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.job_exports.Users can manage their own exports",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.lead_score_models.lead_score_models: admin escreve",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.lead_score_models.lead_score_models: membro le",
         "severity": "BAIXA"
       },
       {
@@ -62318,6 +63322,54 @@
         "version": "20261212200000"
       },
       {
+        "name": "membros_e_profiles_sem_usuario_fantasma",
+        "statements": 8,
+        "statements_sha": "52c902de0c65cacc",
+        "version": "20261213130000"
+      },
+      {
+        "name": "audit_logs_append_only",
+        "statements": 7,
+        "statements_sha": "a3657b40c04e6d97",
+        "version": "20261213140000"
+      },
+      {
+        "name": "app_role_manager_enum_a3",
+        "statements": 1,
+        "statements_sha": "889fbbfb9d3920c7",
+        "version": "20261213150000"
+      },
+      {
+        "name": "app_role_manager_matriz_a3",
+        "statements": 5,
+        "statements_sha": "9863cff3c80af1e0",
+        "version": "20261213150100"
+      },
+      {
+        "name": "org_mfa_obrigatorio_h3",
+        "statements": 8,
+        "statements_sha": "4ae35452216a6eb7",
+        "version": "20261213180000"
+      },
+      {
+        "name": "stakeholders_mapeados_ao_hubspot",
+        "statements": 3,
+        "statements_sha": "35e99fab97cd431f",
+        "version": "20261213183000"
+      },
+      {
+        "name": "cron_sync_crm_diario",
+        "statements": 1,
+        "statements_sha": "75bb5768d08ff01d",
+        "version": "20261213190000"
+      },
+      {
+        "name": "lead_score_modelo_treinado_i2",
+        "statements": 34,
+        "statements_sha": "70b470705e094385",
+        "version": "20261213200000"
+      },
+      {
         "name": "membro_desprovisionado_sem_acesso",
         "statements": null,
         "version": "20261214160000"
@@ -64356,6 +65408,30 @@
         "schema": "public",
         "table": "job_exports",
         "using": "(auth.uid() = user_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "lead_score_models: admin escreve",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lead_score_models",
+        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "with_check": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "lead_score_models: membro le",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lead_score_models",
+        "using": "is_org_member(organization_id, auth.uid())",
         "with_check": null
       },
       {
@@ -67889,6 +68965,21 @@
         "schema": "public"
       },
       {
+        "comment": "Modelo de lead score treinado por organizacao (I2). Pesos aprendidos da diferenca de media entre empresas com deal ganho e perdido.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "lead_score_models",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -69022,6 +70113,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "api_rate_limits",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER audit_logs_append_only BEFORE DELETE OR UPDATE ON audit_logs FOR EACH ROW EXECUTE FUNCTION audit_logs_append_only()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.audit_logs_append_only",
+        "level": "ROW",
+        "name": "audit_logs_append_only",
+        "schema": "public",
+        "status": "enabled",
+        "table": "audit_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER audit_logs_org_existente BEFORE INSERT ON audit_logs FOR EACH ROW EXECUTE FUNCTION audit_logs_org_existente()",
+        "events": "INSERT",
+        "function": "public.audit_logs_org_existente",
+        "level": "ROW",
+        "name": "audit_logs_org_existente",
+        "schema": "public",
+        "status": "enabled",
+        "table": "audit_logs",
         "timing": "BEFORE"
       },
       {
@@ -70497,7 +71610,8 @@
         "values": [
           "admin",
           "sdr",
-          "viewer"
+          "viewer",
+          "manager"
         ]
       },
       {

@@ -95,14 +95,16 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| audit_logs_append_only | BEFORE | DELETE OR UPDATE | ROW | enabled | public.audit_logs_append_only |
+| audit_logs_org_existente | BEFORE | INSERT | ROW | enabled | public.audit_logs_org_existente |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | INSERT, SELECT |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

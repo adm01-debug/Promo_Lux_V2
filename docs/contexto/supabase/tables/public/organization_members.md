@@ -35,6 +35,7 @@
 | organization_members_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | organization_members_organization_id_user_id_key | UNIQUE | `UNIQUE (organization_id, user_id)` |  |  | sim |
 | organization_members_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| organization_members_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 
 
 ## Índices

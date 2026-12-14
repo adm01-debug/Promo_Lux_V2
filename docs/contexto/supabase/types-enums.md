@@ -2,7 +2,7 @@
 
 | tipo | kind | valores / definição | usado em |
 |---|---|---|---|
-| public.app_role | enum | admin, sdr, viewer | public.organization_invites.role, public.organization_members.role, public.role_permissions.role, public.user_roles.role |
+| public.app_role | enum | admin, sdr, viewer, manager | public.organization_invites.role, public.organization_members.role, public.role_permissions.role, public.user_roles.role |
 | public.audit_action | enum | create, update, delete, execute | public.audit_logs.action |
 | public.automation_status | enum | pending, running, completed, failed, cancelled | public.automation_steps.status |
 | public.campaign_status | enum | draft, active, paused, completed, archived | public.campaigns.status |

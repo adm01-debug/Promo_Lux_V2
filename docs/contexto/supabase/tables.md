@@ -72,6 +72,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ip_allowlist](tables/public/ip_allowlist.md) | table | sim | 1 | 7 | não |  |
 | [public.ipc_config](tables/public/ipc_config.md) | table | sim | 8 | 8 | não |  |
 | [public.job_exports](tables/public/job_exports.md) | table | sim | 1 | 8 | não |  |
+| [public.lead_score_models](tables/public/lead_score_models.md) | table | sim | 2 | 13 | não | Modelo de lead score treinado por organizacao (I2). Pesos aprendidos da diferenca de media entre empresas com deal ganho e perdido. |
 | [public.lead_scores](tables/public/lead_scores.md) | table | sim | 5 | 11 | não |  |
 | [public.lusha_contacts](tables/public/lusha_contacts.md) | table | sim | 5 | 59 | não |  |
 | [public.lusha_credit_usage_log](tables/public/lusha_credit_usage_log.md) | table | sim | 2 | 16 | não |  |
@@ -97,7 +98,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.org_violation_alerts](tables/public/org_violation_alerts.md) | table | sim | 1 | 11 | não |  |
 | [public.organization_invites](tables/public/organization_invites.md) | table | sim | 4 | 10 | não |  |
 | [public.organization_members](tables/public/organization_members.md) | table | sim | 4 | 9 | não |  |
-| [public.organizations](tables/public/organizations.md) | table | sim | 4 | 9 | não |  |
+| [public.organizations](tables/public/organizations.md) | table | sim | 4 | 10 | não |  |
 | [public.partition_advisories](tables/public/partition_advisories.md) | table | sim | 2 | 13 | não |  |
 | [public.partition_policies](tables/public/partition_policies.md) | table | sim | 1 | 10 | não |  |
 | [public.pg_net_health_snapshots](tables/public/pg_net_health_snapshots.md) | table | sim | 1 | 9 | não |  |
@@ -128,7 +129,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sla_alert_settings](tables/public/sla_alert_settings.md) | table | sim | 4 | 8 | não |  |
 | [public.sla_autotune_runs](tables/public/sla_autotune_runs.md) | table | sim | 1 | 7 | não |  |
 | [public.sla_snapshots](tables/public/sla_snapshots.md) | table | sim | 1 | 13 | não |  |
-| [public.stakeholders](tables/public/stakeholders.md) | table | sim | 5 | 21 | não |  |
+| [public.stakeholders](tables/public/stakeholders.md) | table | sim | 5 | 22 | não |  |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 3 | não |  |
 | [public.vault_cookie_alert_history](tables/public/vault_cookie_alert_history.md) | table | sim | 1 | 6 | não |  |
 | [public.vault_cookie_snapshots](tables/public/vault_cookie_snapshots.md) | table | sim | 1 | 9 | não |  |

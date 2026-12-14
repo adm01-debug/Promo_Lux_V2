@@ -424,5 +424,13 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261212160000 | [dashboard_stats_fuso_moeda_qualificado](migrations/20261212160000_dashboard_stats_fuso_moeda_qualificado.sql) | 0 |
 | 20261212170000 | [fk_org_do_coletor_de_erros](migrations/20261212170000_fk_org_do_coletor_de_erros.sql) | 0 |
 | 20261212200000 | [refresh_org_scores_no_alcance_da_ui](migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql) | 0 |
+| 20261213130000 | [membros_e_profiles_sem_usuario_fantasma](migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql) | 8 |
+| 20261213140000 | [audit_logs_append_only](migrations/20261213140000_audit_logs_append_only.sql) | 7 |
+| 20261213150000 | [app_role_manager_enum_a3](migrations/20261213150000_app_role_manager_enum_a3.sql) | 1 |
+| 20261213150100 | [app_role_manager_matriz_a3](migrations/20261213150100_app_role_manager_matriz_a3.sql) | 5 |
+| 20261213180000 | [org_mfa_obrigatorio_h3](migrations/20261213180000_org_mfa_obrigatorio_h3.sql) | 8 |
+| 20261213183000 | [stakeholders_mapeados_ao_hubspot](migrations/20261213183000_stakeholders_mapeados_ao_hubspot.sql) | 3 |
+| 20261213190000 | [cron_sync_crm_diario](migrations/20261213190000_cron_sync_crm_diario.sql) | 1 |
+| 20261213200000 | [lead_score_modelo_treinado_i2](migrations/20261213200000_lead_score_modelo_treinado_i2.sql) | 34 |
 | 20261214160000 | [membro_desprovisionado_sem_acesso](migrations/20261214160000_membro_desprovisionado_sem_acesso.sql) | 0 |
 | 20261214171000 | [ativa_extracao_ia_web_scrape](migrations/20261214171000_ativa_extracao_ia_web_scrape.sql) | 1 |
