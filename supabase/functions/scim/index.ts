@@ -11,6 +11,11 @@
 //   PUT    /v2/Users/:id
 //   PATCH  /v2/Users/:id
 //   DELETE /v2/Users/:id
+//   GET    /v2/Groups            (um grupo por papel: LUX ADMIN/SDR/VIEWER...)
+//   GET    /v2/Groups/:id
+//   POST   /v2/Groups
+//   PUT    /v2/Groups/:id
+//   PATCH  /v2/Groups/:id        (mapeia grupo do IdP -> papel do LUX)
 //
 // Identidade: o `id` do recurso SCIM é o `user_id` (auth.users.id), estável entre
 // renomeações/rotação de e-mail. E-mail e nome vêm da Admin API (service_role),
@@ -20,11 +25,18 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsPara } from "../_shared/cors.ts";
 import {
   type AuthUserInfo,
+  ERRO_ULTIMO_ADMIN,
   type MemberRow,
   normalizeScimPath,
+  PAPEIS_SCIM_CONHECIDOS,
+  papelDoIdDeGrupo,
+  papelDoNomeDeGrupo,
+  parseOperacoesGrupo,
   parsePatchOperations,
   parseUserNameFilter,
+  planejarPapeis,
   SCIM_LIST_SCHEMA,
+  toScimGroup,
   toScimUser,
   validarAtualizacaoUsuarioScim,
   validarCriacaoUsuarioScim,
@@ -279,6 +291,163 @@ Deno.serve(async (req: Request) => {
 
     if (error) return scimError(req, error.message, 404);
     return new Response(null, { status: 204, headers: corsPara(req) });
+  }
+
+  // ── Groups ───────────────────────────────────────────────────────────────
+  //
+  // Não existe tabela de grupos: o grupo É o papel (`organization_members.role`).
+  // `/Groups` publica `LUX ADMIN`, `LUX SDR`, `LUX VIEWER` (e qualquer papel que
+  // apareça em membro da organização, como `manager`) e o PATCH dos membros
+  // troca o papel do usuário. É o mapeamento grupo→papel que o IdP precisa para
+  // provisionar acesso sem ninguém configurar grupo duplicado no LUX.
+
+  async function membrosPorPapel(): Promise<Map<string, string[]> | null> {
+    const { data, error } = await admin
+      .from("organization_members")
+      .select("user_id, role")
+      .eq("organization_id", orgId);
+    if (error) return null;
+    const mapa = new Map<string, string[]>();
+    for (const m of (data ?? []) as Array<{ user_id: string; role: string }>) {
+      const lista = mapa.get(m.role) ?? [];
+      lista.push(m.user_id);
+      mapa.set(m.role, lista);
+    }
+    return mapa;
+  }
+
+  const papelConhecido = (papel: string, mapa: Map<string, string[]>): boolean =>
+    PAPEIS_SCIM_CONHECIDOS.includes(papel) || mapa.has(papel);
+
+  const pagina = (itens: unknown[], startIndex: number, count: number) => ({
+    schemas: [SCIM_LIST_SCHEMA],
+    totalResults: itens.length,
+    startIndex,
+    itemsPerPage: Math.min(count, Math.max(0, itens.length - (startIndex - 1))),
+    Resources: itens.slice(startIndex - 1, startIndex - 1 + count),
+  });
+
+  if (path === "/v2/Groups" && req.method === "GET") {
+    const mapa = await membrosPorPapel();
+    if (!mapa) return scimError(req, "Falha ao ler membros da organizacao", 500);
+
+    const startIndex = Math.max(1, parseInt(url.searchParams.get("startIndex") ?? "1", 10) || 1);
+    const count = Math.min(200, parseInt(url.searchParams.get("count") ?? "100", 10) || 100);
+    const filtroNome = (url.searchParams.get("filter") ?? "")
+      .match(/displayName\s+eq\s+"([^"]+)"/i)?.[1] ?? null;
+
+    const papeis = [...new Set([...PAPEIS_SCIM_CONHECIDOS, ...mapa.keys()])].sort();
+    let recursos = papeis.map((papel) => toScimGroup(papel, mapa.get(papel) ?? [], baseUrl));
+    if (filtroNome) {
+      const alvo = filtroNome.trim().toLowerCase();
+      recursos = recursos.filter((r) =>
+        String(r.displayName).toLowerCase() === alvo || String(r.id).toLowerCase() === alvo
+      );
+    }
+
+    return scimJson(req, pagina(recursos, startIndex, count));
+  }
+
+  const groupMatch = path.match(/^\/v2\/Groups\/([^/]+)$/);
+
+  if (groupMatch && req.method === "GET") {
+    const papel = papelDoIdDeGrupo(decodeURIComponent(groupMatch[1])) ??
+      papelDoNomeDeGrupo(decodeURIComponent(groupMatch[1]));
+    const mapa = await membrosPorPapel();
+    if (!mapa) return scimError(req, "Falha ao ler membros da organizacao", 500);
+    if (!papel || !papelConhecido(papel, mapa)) return scimError(req, "Group not found", 404);
+    return scimJson(req, toScimGroup(papel, mapa.get(papel) ?? [], baseUrl));
+  }
+
+  if (path === "/v2/Groups" && req.method === "POST") {
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return scimError(req, "JSON invalido", 400, "invalidSyntax");
+    }
+    const raiz = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
+    const papel = papelDoNomeDeGrupo(String(raiz.displayName ?? "")) ??
+      papelDoIdDeGrupo(String(raiz.externalId ?? raiz.id ?? ""));
+    if (!papel) {
+      return scimError(
+        req,
+        "displayName do grupo precisa indicar o papel (admin, manager, sdr ou viewer)",
+        400,
+        "invalidValue",
+      );
+    }
+
+    const mapa = await membrosPorPapel();
+    if (!mapa) return scimError(req, "Falha ao ler membros da organizacao", 500);
+
+    if (raiz.members !== undefined) {
+      const ops = parseOperacoesGrupo(body, true);
+      if (!ops.ok) return scimError(req, ops.detalhe, 400, "invalidValue");
+      const plano = planejarPapeis(Object.fromEntries(
+        [...mapa].flatMap(([p, ids]) => ids.map((id) => [id, p] as [string, string])),
+      ), ops.valor, papel);
+      if (!plano.ok) {
+        return scimError(req, plano.detalhe, plano.detalhe === ERRO_ULTIMO_ADMIN ? 409 : 400, "invalidValue");
+      }
+      for (const mudanca of plano.valor) {
+        const { error } = await admin.from("organization_members")
+          .update({ role: mudanca.para })
+          .eq("organization_id", orgId)
+          .eq("user_id", mudanca.userId);
+        if (error) return scimError(req, error.message, 500);
+      }
+    }
+
+    const atualizado = await membrosPorPapel();
+    return scimJson(req, toScimGroup(papel, atualizado?.get(papel) ?? [], baseUrl), 201);
+  }
+
+  if (groupMatch && (req.method === "PUT" || req.method === "PATCH")) {
+    const papel = papelDoIdDeGrupo(decodeURIComponent(groupMatch[1]));
+    const mapa = await membrosPorPapel();
+    if (!mapa) return scimError(req, "Falha ao ler membros da organizacao", 500);
+    if (!papel || !papelConhecido(papel, mapa)) return scimError(req, "Group not found", 404);
+
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return scimError(req, "JSON invalido", 400, "invalidSyntax");
+    }
+
+    const ops = parseOperacoesGrupo(body, req.method === "PUT");
+    if (!ops.ok) return scimError(req, ops.detalhe, 400, "invalidValue");
+
+    const papeisAtuais = Object.fromEntries(
+      [...mapa].flatMap(([p, ids]) => ids.map((id) => [id, p] as [string, string])),
+    );
+    const plano = planejarPapeis(papeisAtuais, ops.valor, papel);
+    if (!plano.ok) {
+      return scimError(req, plano.detalhe, plano.detalhe === ERRO_ULTIMO_ADMIN ? 409 : 400, "invalidValue");
+    }
+
+    for (const mudanca of plano.valor) {
+      const { error } = await admin.from("organization_members")
+        .update({ role: mudanca.para })
+        .eq("organization_id", orgId)
+        .eq("user_id", mudanca.userId);
+      if (error) return scimError(req, error.message, 500);
+    }
+
+    const atualizado = await membrosPorPapel();
+    return scimJson(req, toScimGroup(papel, atualizado?.get(papel) ?? [], baseUrl));
+  }
+
+  if (groupMatch && req.method === "DELETE") {
+    // Grupo de papel não se remove: a organização precisa de todos os papéis, e
+    // desprovisionar usuário é `DELETE /Users` (soft delete em `scim_active`).
+    return scimError(
+      req,
+      "Grupos de papel nao podem ser removidos; use DELETE /Users para desprovisionar",
+      409,
+      "mutability",
+    );
   }
 
   return scimError(req, "Endpoint nao encontrado", 404);

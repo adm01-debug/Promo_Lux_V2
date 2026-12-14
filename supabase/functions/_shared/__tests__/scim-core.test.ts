@@ -1,9 +1,17 @@
 ﻿import { assertEquals, assert } from "https://deno.land/std@0.208.0/assert/mod.ts";
 import {
+  ERRO_ULTIMO_ADMIN,
+  idDoGrupoScim,
   normalizeScimPath,
+  papelDoIdDeGrupo,
+  papelDoNomeDeGrupo,
+  parseOperacoesGrupo,
   parsePatchOperations,
   parseUserNameFilter,
+  planejarPapeis,
+  SCIM_GROUP_SCHEMA,
   SCIM_USER_SCHEMA,
+  toScimGroup,
   toScimUser,
   validarAtualizacaoUsuarioScim,
   validarCriacaoUsuarioScim,
@@ -169,4 +177,112 @@ Deno.test("validarOperacoesPatch recusa op desconhecida", () => {
 Deno.test("validarOperacoesPatch recusa value nao booleano em path active", () => {
   const r = validarOperacoesPatch({ Operations: [{ op: "replace", path: "active", value: "false" }] });
   assertEquals(r.ok, false);
+});
+
+// ── Groups (RFC 7644 §4) ────────────────────────────────────────────────────
+
+Deno.test("papelDoNomeDeGrupo traduz os nomes que os IdPs usam", () => {
+  assertEquals(papelDoNomeDeGrupo("LUX Admins"), "admin");
+  assertEquals(papelDoNomeDeGrupo("Administradores"), "admin");
+  assertEquals(papelDoNomeDeGrupo("Gerentes Comerciais"), "manager");
+  assertEquals(papelDoNomeDeGrupo("Sales Team"), "sdr");
+  assertEquals(papelDoNomeDeGrupo("Somente Leitura"), "viewer");
+  assertEquals(papelDoNomeDeGrupo("Financeiro"), null);
+  assertEquals(papelDoNomeDeGrupo(""), null);
+});
+
+Deno.test("id do grupo e estavel e volta para o papel", () => {
+  assertEquals(idDoGrupoScim("admin"), "lux-admin");
+  assertEquals(papelDoIdDeGrupo("lux-admin"), "admin");
+  assertEquals(papelDoIdDeGrupo("lux-manager"), "manager");
+  assertEquals(papelDoIdDeGrupo("outro"), null);
+});
+
+Deno.test("toScimGroup expoe membros com $ref de User", () => {
+  const g = toScimGroup("admin", ["u1", "u2"], "https://x/functions/v1/scim");
+  assertEquals(g.schemas, [SCIM_GROUP_SCHEMA]);
+  assertEquals(g.id, "lux-admin");
+  assertEquals(g.displayName, "LUX ADMIN");
+  const membros = g.members as Array<Record<string, unknown>>;
+  assertEquals(membros.length, 2);
+  assertEquals(membros[0].value, "u1");
+  assertEquals(membros[0].$ref, "https://x/functions/v1/scim/v2/Users/u1");
+});
+
+Deno.test("parseOperacoesGrupo le add/replace/remove do IdP", () => {
+  const add = parseOperacoesGrupo({
+    Operations: [{ op: "add", path: "members", value: [{ value: "u1" }, { value: "u2" }] }],
+  });
+  assert(add.ok);
+  assertEquals(add.ok && add.valor.adicionar, ["u1", "u2"]);
+
+  const remove = parseOperacoesGrupo({
+    Operations: [{ op: "Remove", path: 'members[value eq "u1"]' }],
+  });
+  assert(remove.ok);
+  assertEquals(remove.ok && remove.valor.remover, ["u1"]);
+
+  const replace = parseOperacoesGrupo({
+    Operations: [{ op: "replace", value: [{ value: "u3" }] }],
+  });
+  assert(replace.ok);
+  assertEquals(replace.ok && replace.valor.substituir, ["u3"]);
+});
+
+Deno.test("parseOperacoesGrupo do PUT usa members direto e exige a lista", () => {
+  const ok = parseOperacoesGrupo({ members: [{ value: "u1" }] }, true);
+  assert(ok.ok);
+  assertEquals(ok.ok && ok.valor.substituir, ["u1"]);
+  assertEquals(parseOperacoesGrupo({}, true).ok, false);
+  assertEquals(parseOperacoesGrupo({ Operations: [{ op: "move" }] }).ok, false);
+});
+
+Deno.test("planejarPapeis promove quem entra no grupo e rebaixa quem sai", () => {
+  const plano = planejarPapeis(
+    { u1: "viewer", u2: "admin" },
+    { adicionar: ["u1"], remover: ["u2"], substituir: null },
+    "admin",
+  );
+  assert(plano.ok);
+  const mudancas = plano.ok ? plano.valor : [];
+  assertEquals(mudancas.length, 2);
+  assertEquals(mudancas.find((m) => m.userId === "u1")?.para, "admin");
+  assertEquals(mudancas.find((m) => m.userId === "u2")?.para, "viewer");
+});
+
+Deno.test("planejarPapeis com replace define a lista exata do grupo", () => {
+  const plano = planejarPapeis(
+    { u1: "sdr", u2: "sdr", u3: "viewer" },
+    { adicionar: [], remover: [], substituir: ["u1"] },
+    "sdr",
+  );
+  assert(plano.ok);
+  const mudancas = plano.ok ? plano.valor : [];
+  assertEquals(mudancas, [{ userId: "u2", de: "sdr", para: "viewer" }]);
+});
+
+Deno.test("planejarPapeis recusa id que nao e membro da organizacao", () => {
+  const plano = planejarPapeis({ u1: "viewer" }, { adicionar: ["intruso"], remover: [], substituir: null }, "admin");
+  assertEquals(plano.ok, false);
+});
+
+Deno.test("planejarPapeis recusa operacao que zeraria os administradores", () => {
+  const plano = planejarPapeis(
+    { u1: "admin" },
+    { adicionar: [], remover: [], substituir: [] },
+    "admin",
+  );
+  assertEquals(plano.ok, false);
+  assertEquals(plano.ok === false && plano.detalhe, ERRO_ULTIMO_ADMIN);
+});
+
+Deno.test("planejarPapeis protege o papel minimo (viewer) de remocao", () => {
+  const plano = planejarPapeis({ u1: "viewer" }, { adicionar: [], remover: ["u1"], substituir: null }, "viewer");
+  assertEquals(plano.ok, false);
+});
+
+Deno.test("planejarPapeis sem mudanca devolve lista vazia", () => {
+  const plano = planejarPapeis({ u1: "admin" }, { adicionar: ["u1"], remover: [], substituir: null }, "admin");
+  assert(plano.ok);
+  assertEquals(plano.ok && plano.valor, []);
 });
