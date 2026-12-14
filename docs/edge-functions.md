@@ -245,3 +245,33 @@ curl -X POST "$SUPABASE_URL/functions/v1/public-api/companies" \
   -H "Content-Type: application/json" \
   -d '{"name":"Empresa X"}'
 ```
+
+### Relatórios agregados (gap F8)
+
+`GET /functions/v1/public-api/reports/<relatório>` devolve os mesmos números da
+aba Analytics do app, prontos, escopados pela organização da chave e sem exigir
+que o integrador baixe a base para somar do lado dele. Leitura paginada no
+servidor (além das 1000 linhas por página do PostgREST), então o total não
+trunca em base grande.
+
+Relatórios disponíveis:
+
+| Relatório | Conteúdo |
+| --- | --- |
+| `summary` | contadores de empresas, raspagens, workflows e campanhas, IPC médio |
+| `funnel` | etapas do funil (prospects → enviados → abertos → respondidos → reuniões) e as taxas de cada etapa |
+| `sectors` | empresas e IPC médio por setor |
+| `sources` | empresas e IPC médio por origem do dado |
+| `campaigns` | uma linha por campanha com taxas de abertura, resposta e reunião |
+| `scrapes` | jobs de raspagem agrupados por status |
+| `workflows` | workflows agrupados por status, leads processados/qualificados e taxa |
+
+```bash
+curl "$SUPABASE_URL/functions/v1/public-api/reports/funnel" \
+  -H "X-API-Key: lux_..."
+```
+
+Respostas: `200` com `{ "data": ... }`; `401` chave inválida; `404` relatório
+desconhecido (a mensagem lista os válidos); `429` quota da janela de 1h; `500`
+quando a leitura no banco falha. O relatório é somente leitura: não exige escopo
+`write`.

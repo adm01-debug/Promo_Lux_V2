@@ -10,6 +10,7 @@
 //   POST   /deals                (write scope)
 //   GET    /stakeholders
 //   GET    /events?limit=&after=&table=&action=  (Zapier polling trigger)
+//   GET    /reports/:relatorio  (summary|funnel|sectors|sources|campaigns|scrapes|workflows)
 //
 // Gravacoes (POST/PATCH/DELETE) aceitam o cabecalho opcional `Idempotency-Key`:
 // o reenvio da MESMA requisicao com a MESMA chave devolve a resposta da
@@ -29,6 +30,7 @@ import { logErro } from "../_shared/log-estruturado.ts";
 import { corpoDeErro, novaCorrelacao } from "../_shared/erro-resposta.ts";
 import { ALLOWED_TABLES, type AllowedTable } from "./index-constants.ts";
 import { PUBLIC_API_SPEC } from "./openapi.ts";
+import { RELATORIOS, gerarRelatorio, type Relatorio } from "./reports.ts";
 
 // Origem `*` e intencional: API publica autenticada por X-API-Key, sem cookie e sem
 // sessao de navegador. Endurecer aqui quebraria integracao servidor-a-servidor.
@@ -496,7 +498,35 @@ Deno.serve(async (req) => {
 
     logCtx.resource = resource ?? null;
 
-    if (!resource) return await respond({ error: "Resource required (me|companies|deals|stakeholders|events)" }, 400);
+    // Relatorios agregados (gap F8). Mesmo gate de chave e de quota da listagem,
+    // sem escrita: quem integra pede o recorte pronto em vez de baixar a base e
+    // somar do lado dele. O nome entra no segundo segmento: /reports/funnel.
+    if (req.method === "GET" && resource === "reports") {
+      const nome = (id ?? "") as Relatorio;
+      if (!RELATORIOS.includes(nome)) {
+        return await respond(
+          { error: `Relatorio desconhecido. Use um de: ${RELATORIOS.join(", ")}` },
+          404,
+        );
+      }
+      const orgColuna = auth.organization_id ? "organization_id" : "user_id";
+      const orgValor = auth.organization_id ?? user_id;
+      const resultado = await gerarRelatorio(supabase, nome, orgColuna, orgValor);
+      if (resultado.erro) {
+        return await respond(
+          corpoDeErroDeBanco(
+            { message: resultado.erro },
+            "Falha ao gerar o relatorio",
+            "reports_falhou",
+            novaCorrelacao(),
+          ),
+          500,
+        );
+      }
+      return await respond({ data: resultado.data });
+    }
+
+    if (!resource) return await respond({ error: "Resource required (me|companies|deals|stakeholders|events|reports)" }, 400);
 
     if (!ALLOWED_TABLES.includes(resource as AllowedTable)) {
       return await respond({ error: "Unknown resource" }, 404);

@@ -8,6 +8,7 @@ import {
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { PUBLIC_API_SPEC } from "./openapi.ts";
 import { ALLOWED_TABLES } from "./index-constants.ts";
+import { RELATORIOS } from "./reports.ts";
 
 const paths = Object.keys(PUBLIC_API_SPEC.paths);
 
@@ -34,6 +35,19 @@ Deno.test("stakeholders e somente leitura na spec", () => {
 Deno.test("rotas de identidade e polling existem", () => {
   for (const rota of ["/me", "/events"]) {
     assert(paths.includes(rota), `falta ${rota}`);
+  }
+});
+
+Deno.test("relatorios agregados estao na spec com os nomes reais", () => {
+  const item = PUBLIC_API_SPEC.paths["/reports/{relatorio}"] as Record<
+    string,
+    { parameters?: { schema?: { enum?: string[] } }[] }
+  >;
+  assert(item?.get, "falta GET /reports/{relatorio}");
+  const nomes = item.get.parameters?.[0]?.schema?.enum ?? [];
+  assertEquals(nomes.length, RELATORIOS.length);
+  for (const nome of RELATORIOS) {
+    assert(nomes.includes(nome), `spec nao lista ${nome}`);
   }
 });
 
