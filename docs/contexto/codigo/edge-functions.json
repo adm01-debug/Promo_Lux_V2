@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 72,
+ "total": 73,
  "verify_jwt_false": [
   "admin-list-companies",
   "bitrix-pull",
@@ -13,6 +13,7 @@
   "email-oauth-callback",
   "email-poll-replies",
   "email-unsubscribe",
+  "extension-ingest",
   "gmaps-proxy",
   "hubspot-sync",
   "mcp",
@@ -1061,6 +1062,44 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
+  },
+  {
+   "nome": "extension-ingest",
+   "entrada": "supabase/functions/extension-ingest/index.ts",
+   "arquivos": 2,
+   "linhas": 521,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "authenticate_api_key"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "www.linkedin.com"
+   ],
+   "usa_shared": [
+    "company-domain.ts",
+    "cors.ts",
+    "erro-resposta.ts",
+    "linkedin-url.ts",
+    "log-estruturado.ts"
+   ],
+   "chamada_pelo_front": [
+    "extension/background.js"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "gmaps-places-search",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "67b775d2a6229cc8b6d81d8cbd41f6f109da1dc3",
+  "commit": "3357109043dffb9afcd368aa6eb1233d47a9ec39",
   "branch": "main",
-  "data_commit": "2026-12-14T04:41:31-03:00",
+  "data_commit": "2026-12-14T06:41:47-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3357109",
+    "data": "2026-12-14",
+    "assunto": "feat(integracoes): extensao Chrome LinkedIn -> LUX com ingestao por API key (#654)"
+   },
    {
     "sha": "67b775d",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "de6ada6",
     "data": "2026-12-13",
     "assunto": "docs(auditoria): reconferencia de H8 (LGPD) e H16 (consentimento) contra producao (#611)"
-   },
-   {
-    "sha": "88c0876",
-    "data": "2026-12-13",
-    "assunto": "docs(auditoria): doc 09 reconferido contra produção — 5 pendências fechadas (#605)"
    }
   ],
-  "arquivos_mudados_7d": 446,
+  "arquivos_mudados_7d": 459,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 799
+    "mudancas": 801
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,23 +165,23 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "supabase/functions/workflow-engine",
     "mudancas": 23
    },
    {
-    "pasta": "package.json",
-    "mudancas": 18
-   },
-   {
     "pasta": "supabase/functions/public-api",
     "mudancas": 18
    },
    {
+    "pasta": "package.json",
+    "mudancas": 17
+   },
+   {
     "pasta": "package-lock.json",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "pasta": "supabase/functions/campaign-dispatch",
@@ -203,27 +203,27 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 31
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 32
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 18
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 17
+   },
+   {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 17
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 16
+    "arquivo": "package-lock.json",
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
@@ -254,6 +254,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 11
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "src/pages/Index.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 11
    },
    {
@@ -310,24 +310,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1727,
-  "arquivos_codigo": 1056,
-  "linhas_codigo": 176612,
+  "arquivos_total": 1738,
+  "arquivos_codigo": 1063,
+  "linhas_codigo": 177788,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 295,
+  "componentes": 296,
   "hooks": 114,
-  "edge_functions": 72,
+  "edge_functions": 73,
   "tabelas": 139,
   "migrations": 434,
   "cron_jobs": 57,
-  "testes": 328,
+  "testes": 329,
   "workflows": 12,
   "scripts": 76,
-  "docs_md": 119
+  "docs_md": 120
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -409,6 +409,18 @@
   "eslint.config.js": {
    "arquivos": 1,
    "linhas": 43
+  },
+  "extension/background.js": {
+   "arquivos": 1,
+   "linhas": 92
+  },
+  "extension/content.js": {
+   "arquivos": 1,
+   "linhas": 143
+  },
+  "extension/popup.js": {
+   "arquivos": 1,
+   "linhas": 121
   },
   "playwright-fixture.ts": {
    "arquivos": 1,
@@ -563,8 +575,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 401,
-   "linhas": 65858
+   "arquivos": 402,
+   "linhas": 66067
   },
   "src/contexts": {
    "arquivos": 10,
@@ -599,8 +611,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 252,
-   "linhas": 46020
+   "arquivos": 255,
+   "linhas": 46631
   },
   "tailwind.config.ts": {
    "arquivos": 1,

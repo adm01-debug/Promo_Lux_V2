@@ -7,7 +7,7 @@
    "src/pages (13)"
   ],
   "componentes": [
-   "src/components (276)",
+   "src/components (277)",
    "src/pages (13)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (264)",
+   "co-localizado (__tests__) (265)",
    "co-localizado (*.test) (30)",
    "e2e/ (20)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (295)"
+  ".tsx (296)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(integracoes): extensao Chrome LinkedIn -> LUX com ingestao por API key (#654)",
    "fix(banco): REVOKE de audit_logs_append_only depois do CREATE (#645)",
    "feat(crm): firmographics completos na ficha da empresa (D4) (#647)",
    "feat(crm): aba Social na ficha da empresa com posts, sentimento e engajamento (D6) (#646)",
-   "feat(api): endpoint de relatorios agregados na API publica (F8) (#644)",
-   "feat(workflows): mostra os gatilhos do workflow para quem só pode ver (#638)"
+   "feat(api): endpoint de relatorios agregados na API publica (F8) (#644)"
   ]
  },
  "pr_template": null,

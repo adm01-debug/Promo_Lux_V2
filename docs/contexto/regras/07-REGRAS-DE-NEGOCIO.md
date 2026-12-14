@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `67b775d2a6` · branch `main` · 2026-12-14 07:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3357109043` · branch `main` · 2026-12-14 10:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1103,6 +1103,21 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Campo | Valor | Uso | Onde |
 |---|---|---|---|
+| `tipo` | `LUX_ENVIAR_PERFIL` | compara, escreve | `extension/background.js`<br>`extension/popup.js` |
+| `tipo` | `LUX_EXTRAIR_PERFIL` | compara, escreve | `extension/content.js`<br>`extension/popup.js` |
+| `tipo` | `LUX_LER_CONFIG` | compara, escreve | `extension/background.js`<br>`extension/popup.js` |
+| `tipo` | `LUX_SALVAR_CONFIG` | compara, escreve | `extension/background.js`<br>`extension/popup.js` |
+| `tipo` | `delay` | compara | `src/lib/campaigns.ts` |
+| `tipo` | `email` | compara, escreve | `supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-writer-bulk/index.ts` |
+| `tipo` | `empresa` | escreve | `extension/content.js` |
+| `tipo` | `engagement` | escreve | `src/lib/companyTimeline.ts` |
+| `tipo` | `notify` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
+| `tipo` | `open` | escreve | `src/lib/pipeline-funnel.ts` |
+| `tipo` | `outreach` | escreve | `src/lib/companyTimeline.ts` |
+| `tipo` | `perfil` | escreve | `extension/content.js` |
+| `tipo` | `tag` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
+| `tipo` | `wait` | compara | `src/lib/campaigns.ts` |
+| `tipo` | `webhook` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
 | `status` | `CHANNEL_ERROR` | compara | `src/contexts/ActiveOrgContext.tsx` |
 | `status` | `CLOSED` | compara | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/contexts/ActiveOrgContext.tsx` |
 | `status` | `FAILED` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
@@ -1317,15 +1332,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `step` | `search_done` | escreve | `supabase/functions/oracle-search-decisors/index.ts` |
 | `step` | `session_create` | escreve | `supabase/functions/oracle-search-decisors/index.ts` |
 | `step` | `stage_verificando` | escreve | `supabase/functions/oracle-push-bitrix/index.ts` |
-| `tipo` | `delay` | compara | `src/lib/campaigns.ts` |
-| `tipo` | `email` | compara, escreve | `supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-writer-bulk/index.ts` |
-| `tipo` | `engagement` | escreve | `src/lib/companyTimeline.ts` |
-| `tipo` | `notify` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
-| `tipo` | `open` | escreve | `src/lib/pipeline-funnel.ts` |
-| `tipo` | `outreach` | escreve | `src/lib/companyTimeline.ts` |
-| `tipo` | `tag` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
-| `tipo` | `wait` | compara | `src/lib/campaigns.ts` |
-| `tipo` | `webhook` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
 | `health_status` | `error` | compara | `supabase/functions/lusha-cookie-health/index.ts`<br>`supabase/functions/lusha-search/index.ts`<br>`supabase/functions/oracle-cookies-preflight/index.ts` |
 | `health_status` | `expired` | compara, escreve | `supabase/functions/_shared/cookies.ts`<br>`supabase/functions/lusha-cookie-health/index.ts`<br>`supabase/functions/lusha-search/index.ts`<br>`supabase/functions/oracle-cookies-preflight/index.ts` |
 | `health_status` | `expiring_soon` | compara | `supabase/functions/lusha-cookie-health/index.ts` |
@@ -1658,6 +1664,7 @@ _nenhum item encontrado_
 | `settings-new-password` | type=password | `src/components/lux/SettingsView.tsx` |
 | `settings-confirm-password` | type=password | `src/components/lux/SettingsView.tsx` |
 | `id` | type=email | `src/components/lux/auth/EmailInput.tsx` |
+| `ext-url` | readOnly | `src/components/lux/integrations/LinkedInExtensionPanel.tsx` |
 | `lat-pc` | type=number, min=1, disabled=!isAdmin \|\| !state | `src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx` |
 | `lat-cons` | type=number, min=1, max=24, disabled=!isAdmin \|\| !state | `src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx` |
 | `lat-cd` | type=number, min=1, max=168, disabled=!isAdmin \|\| !state | `src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx` |
@@ -1758,6 +1765,10 @@ _nenhum item encontrado_
 - **apply(p: EnvProfile)** — `src/components/lux/integrations/EnvProfilesPanel.tsx`
   ```
   setActiveId(p.id); onApply(p.redirect_uri, p); toast({ title: `Perfil "${p.name}" aplicado`, description: p.redirect_uri });
+  ```
+- **gerar()** — `src/components/lux/integrations/LinkedInExtensionPanel.tsx`
+  ```
+  const nomeLimpo = nome.trim() || "Extensão do Chrome"; const resultado = await createKey.mutateAsync({ name: nomeLimpo, scopes: ["extension"], }); setChaveGerada(resultado.full); toast.success("Chave criada", { description: "Copie agora: ela não é exibida de novo.", });
   ```
 - **calculateDuration()** — `src/components/lux/monitoring/JobDetailsSheet.tsx`
   ```
@@ -2071,6 +2082,10 @@ _nenhum item encontrado_
   ```
   const sum = base.split("").reduce((acc, d, i) => acc + Number(d) * weights[i], 0); const rest = sum % 11; return rest < 2 ? 0 : 11 - rest;
   ```
+- **validarPerfil(bruto: unknown)** — `supabase/functions/extension-ingest/normalize.ts`
+  ```
+  perfil?: PerfilLinkedIn; erros: string[];
+  ```
 - **lerPrecosDeEnriquecimento(admin: SupabaseClient, organizationId: string, logger: OracleLogger,)** — `supabase/functions/oracle-enrich-contact/index.ts`
   ```
   const { data, error } = await admin .from("enrichment_provider_pricing") .select("provider, capability, unit_cost_usd") .eq("organization_id", organizationId); if (error) { await logger.log({ step: "read_pricing", status: "degraded", level: "warn", message: "tabela de precos de enriquecimento indisponivel", errorDetail: error.message, metadata: { organization_id: organizationId }, }); return []; } return (data ?? []).map((row) => ({ provider: String(row.provider), capability: row.capability as T …
@@ -2183,6 +2198,7 @@ _nenhum item encontrado_
 
 | Constante | Valor | Arquivo |
 |---|---|---|
+| `CHAVE_CONFIG` | `"lux_config"` | `extension/background.js` |
 | `STATIC_CACHE` | `"lux-ia-static-v2"` | `public/sw.js` |
 | `OFFLINE_PAGE` | `"/offline.html"` | `public/sw.js` |
 | `MAX_MAP_COMPANIES` | `2000` | `src/components/lux/CompaniesMapView.tsx` |
@@ -2322,6 +2338,11 @@ _nenhum item encontrado_
 | `MAX_ROWS` | `20000` | `supabase/functions/export-scrape-job/index.ts` |
 | `PAGE` | `1000` | `supabase/functions/export-scrape-job/index.ts` |
 | `BUCKET` | `"job-exports"` | `supabase/functions/export-scrape-job/index.ts` |
+| `SCOPE_EXTENSAO` | `"extension"` | `supabase/functions/extension-ingest/index.ts` |
+| `SCOPE_GENERICO` | `"write"` | `supabase/functions/extension-ingest/index.ts` |
+| `LIMITE_HORA` | `300` | `supabase/functions/extension-ingest/index.ts` |
+| `TABELA_EMPRESA` | `"companies"` | `supabase/functions/extension-ingest/index.ts` |
+| `TABELA_PESSOA` | `"stakeholders"` | `supabase/functions/extension-ingest/index.ts` |
 | `LIMITE_POR_HORA` | `240` | `supabase/functions/gmaps-places-search/index.ts` |
 | `GATEWAY` | `"https://connector-gateway.lovable.dev/google_maps"` | `supabase/functions/gmaps-places-search/index.ts` |
 | `CB_THRESHOLD` | `5` | `supabase/functions/gmaps-proxy/index.ts` |
@@ -2624,6 +2645,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/dlq-alerts/index.ts` |
 | 1 | `supabase/functions/email-writer-bulk/index.ts` |
 | 1 | `supabase/functions/error-report/index.ts` |
+| 1 | `supabase/functions/extension-ingest/index.ts` |
 | 1 | `supabase/functions/gmaps-proxy/index.ts` |
 | 10 | `supabase/functions/gmaps-proxy/index.ts` |
 | 1 | `supabase/functions/health/index.ts` |
@@ -2826,6 +2848,7 @@ _nenhum item encontrado_
 | Falha ao converter | `src/components/lux/integrations/EmailAccountsPanel.tsx` |
 | Não autenticado. | `src/components/lux/integrations/EmailAccountsPanel.tsx` |
 | Permissão negada | `src/components/lux/integrations/EmailAccountsPanel.tsx` |
+| Não consegui copiar ${rotulo} | `src/components/lux/integrations/LinkedInExtensionPanel.tsx` |
 | Não foi possível copiar | `src/components/lux/integrations/OAuthSandboxPanel.tsx` |
 | Validação falhou | `src/components/lux/integrations/OAuthSandboxPanel.tsx` |
 | Falha ao salvar | `src/components/lux/integrations/OAuthSnapshotsPanel.tsx` |
@@ -2960,8 +2983,7 @@ _nenhum item encontrado_
 | Limite de envios ao Bitrix atingido. Tente mais tarde. | `src/hooks/useOracleV2.ts` |
 | Rate limit atingido. ${enriched} enriquecidos, ${error_rate_limit} pendentes. | `src/hooks/useOracleV2.ts` |
 | Falha ao salvar o teto | `src/hooks/useOrgCreditBudget.ts` |
-| Organização não selecionada | `src/hooks/useOrgCreditBudget.ts` |
-| … +154 linhas — lista completa em `context.json` | |
+| … +155 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2996,7 +3018,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2784 testes em 310 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2798 testes em 311 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3052,6 +3074,7 @@ _nenhum item encontrado_
 | `src/lib/social-signals.test.ts` | 14 | extrairHandleInstagram · aceita as formas que aparecem no banco · recusa link que nao aponta para perfil · classificarSentimento … |
 | `src/lib/sourceQualityReport.test.ts` | 14 | totalsForSource · soma linhas e recalcula taxas sobre os totais · retorna taxas nulas sem amostra · ignora linhas de outra fonte … |
 | `src/lib/__tests__/orgErrorHandler.test.ts` | 14 | handleOrgError → toast · dispara toast específico para INSERT sem org · dispara toast específico para UPDATE sem org · dispara toast específico para DELETE sem org … |
+| `supabase/functions/extension-ingest/__tests__/normalize.test.ts` | 14 | canonizarLinkedinUrl · descarta query string, idioma e barra final · mantem URL fora do padrao apenas sem sujeira · normalizarPerfil … |
 | `src/components/lux/__tests__/StatsGrid.test.tsx` | 13 | StatsGrid — P1 Visual Differentiation · renders all 5 KPI cards · shows loading skeletons when data is loading · displays unique color themes per card via CARD_STYLES … |
 | `src/components/lux/__tests__/WorkflowCard.test.tsx` | 13 | WorkflowCard · renders workflow name and description · renders status badge · calls onToggleExpand when clicked … |
 | `src/hooks/__tests__/useLushaCreditUsage.test.ts` | 13 | monthStartIso · devolve o primeiro dia do mês em UTC · não recua de mês no último instante do mês · summarizeLushaCreditUsage … |
@@ -3299,8 +3322,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/linkedin-url.test.ts` | 3 | publicIdFromLinkedInUrl · extrai de ${nome} · retorna vazio para ${nome} |
 | `e2e/dlq-web-smoke.spec.ts` | 2 | DLQ web — smoke · ciclo enqueue → DLQ → snapshot → replay |
 | `e2e/lusha-smoke.spec.ts` | 2 | Lusha Intelligence — smoke · carrega a view sem erros de runtime |
-| `e2e/oracle-decisor-flow.spec.ts` | 2 | Oracle v2 — fluxo end-to-end real (busca → decisores → enriquecimento) · busca decisores em empresa real e enriquece pelo menos um contato |
-| … +10 linhas — lista completa em `context.json` | | |
+| … +11 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3681,4 +3703,4 @@ _nenhum item encontrado_
 | * Parse muito enxuto: usa apenas grupos User-agent: * e User-agent: lux-web-scraper. */ | `supabase/functions/_shared/web-scrape/robots.ts` |
 | Precedência: o rule com prefixo mais específico vence (comprimento). | `supabase/functions/_shared/web-scrape/robots.ts` |
 | limite de email por RFC 5321 | `supabase/functions/auth-rate-limit/index.ts` |
-| … +154 linhas — lista completa em `context.json` | |
+| … +159 linhas — lista completa em `context.json` | |

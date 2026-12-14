@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1022)",
+   "TypeScript (1026)",
    "SQL (447)",
-   "Markdown (119)",
-   "JSON (40)",
-   "JavaScript (28)",
+   "Markdown (120)",
+   "JSON (41)",
+   "JavaScript (31)",
    "Shell (24)",
    "YAML (14)",
    "Python (7)"
@@ -899,7 +899,7 @@
   "hosts_externos": [
    {
     "host": "promo-lux-v2.vercel.app",
-    "arquivos": 20
+    "arquivos": 21
    },
    {
     "host": "linkedin.com",
@@ -907,7 +907,7 @@
    },
    {
     "host": "exemplo.com",
-    "arquivos": 6
+    "arquivos": 7
    },
    {
     "host": "graph.microsoft.com",
@@ -922,6 +922,18 @@
     "arquivos": 6
    },
    {
+    "host": "www.acme.com.br",
+    "arquivos": 6
+   },
+   {
+    "host": "www.linkedin.com",
+    "arquivos": 6
+   },
+   {
+    "host": "br.linkedin.com",
+    "arquivos": 5
+   },
+   {
     "host": "gmaps.atomicabr.com.br",
     "arquivos": 5
    },
@@ -934,23 +946,11 @@
     "arquivos": 5
    },
    {
-    "host": "www.acme.com.br",
-    "arquivos": 5
-   },
-   {
-    "host": "br.linkedin.com",
-    "arquivos": 4
-   },
-   {
     "host": "empresa.com",
     "arquivos": 4
    },
    {
     "host": "gmail.googleapis.com",
-    "arquivos": 4
-   },
-   {
-    "host": "www.linkedin.com",
     "arquivos": 4
    },
    {
@@ -1470,6 +1470,7 @@
    "email-oauth-callback",
    "email-poll-replies",
    "email-unsubscribe",
+   "extension-ingest",
    "gmaps-proxy",
    "hubspot-sync",
    "mcp",

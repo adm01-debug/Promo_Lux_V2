@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 328,
+ "total": 329,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 304
+  "unit": 305
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 264
+   "arquivos": 265
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2879,6 +2879,15 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/extension-ingest/__tests__/normalize.test.ts",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "supabase/functions/extension-ingest/normalize.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts",
    "tipo": "unit",
    "linhas": 45,
@@ -3342,6 +3351,7 @@
   "supabase/functions/_shared/webhook-backoff.ts": 1,
   "supabase/functions/_shared/workflow-phases.ts": 2,
   "supabase/functions/_shared/workflow-steps.ts": 1,
+  "supabase/functions/extension-ingest/normalize.ts": 1,
   "supabase/functions/hubspot-sync/mapeamento.ts": 1,
   "supabase/functions/pipedrive-sync/pipedrive.ts": 1,
   "supabase/functions/prune-job-exports/regras.ts": 1,

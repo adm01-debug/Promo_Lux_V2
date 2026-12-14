@@ -458,9 +458,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/lux/integrations/ApiKeysPanel.tsx"
+    "src/components/lux/integrations/ApiKeysPanel.tsx",
+    "src/components/lux/integrations/LinkedInExtensionPanel.tsx"
    ],
    "coberto_por_testes": 1
   },

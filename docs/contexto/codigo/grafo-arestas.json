@@ -492,6 +492,7 @@
    "src/components/lux/integrations/ApiDocsCard.tsx",
    "src/components/lux/integrations/ApiKeysPanel.tsx",
    "src/components/lux/integrations/EmailAccountsPanel.tsx",
+   "src/components/lux/integrations/LinkedInExtensionPanel.tsx",
    "src/components/lux/integrations/OAuthSandboxPanel.tsx",
    "src/components/lux/integrations/WebhooksPanel.tsx",
    "src/components/lux/permissions/PermissionGate.tsx",
@@ -1313,6 +1314,14 @@
    "src/hooks/confirm-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useEnvProfiles.ts"
+  ],
+  "src/components/lux/integrations/LinkedInExtensionPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/hooks/useApiKeys.ts"
   ],
   "src/components/lux/integrations/OAuthSandboxPanel.tsx": [
    "src/components/lux/integrations/AuthUrlConfirmDialog.tsx",
@@ -3291,6 +3300,16 @@
   "supabase/functions/export-scrape-job/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/erro-resposta.ts"
+  ],
+  "supabase/functions/extension-ingest/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/extension-ingest/normalize.ts"
+  ],
+  "supabase/functions/extension-ingest/normalize.ts": [
+   "supabase/functions/_shared/company-domain.ts",
+   "supabase/functions/_shared/linkedin-url.ts"
   ],
   "supabase/functions/gmaps-places-search/index.ts": [
    "supabase/functions/_shared/cors.ts",
