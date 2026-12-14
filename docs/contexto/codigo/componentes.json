@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 289,
+ "total": 290,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -3030,12 +3030,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/monitoring/WebScrapeExtractPanel.tsx",
+   "exports": [
+    "WebScrapeExtractPanel"
+   ],
+   "export_default": null,
+   "linhas": 123,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useFeatureFlag",
+    "useWebScrapeExtract"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/monitoring/WebScrapeView.tsx",
    "exports": [
     "WebScrapeView"
    ],
    "export_default": null,
-   "linhas": 324,
+   "linhas": 332,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDescobrirPaginasWebScrape",
@@ -4135,7 +4152,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 161,
+   "usado_por": 162,
    "orfao": false
   },
   {
@@ -4272,7 +4289,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 72,
+   "usado_por": 73,
    "orfao": false
   },
   {
@@ -4286,7 +4303,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "orfao": false
   },
   {
@@ -4500,7 +4517,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {

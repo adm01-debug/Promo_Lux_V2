@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d4e0f901cc51739ad74997c86a1da5738190087c",
+  "sha": "ea38ce1d3a03f54ee7db5f307a57f50d60963b44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 02:40 UTC",
-  "files_total": 1703,
-  "code_files": 1462,
-  "code_lines": 207539
+  "generated_at": "2026-12-14 02:46 UTC",
+  "files_total": 1706,
+  "code_files": 1465,
+  "code_lines": 207851
  },
  "version": "1.3.2",
- "facts_hash": "3d6781a18be5a3ea",
+ "facts_hash": "6f709ba4b3e18d3e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 619,
+   ".ts": 620,
    ".sql": 435,
-   ".tsx": 370,
+   ".tsx": 372,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -38666,7 +38666,7 @@
      "source_quality_report",
      "transferir_propriedade"
     ],
-    "deps_count": 144
+    "deps_count": 147
    },
    {
     "path": "",
@@ -41160,7 +41160,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 388,
+  "components_count": 391,
   "hooks": [
    {
     "name": "useContacts",
@@ -42317,8 +42317,8 @@
   },
   {
    "module": "src/components",
-   "files": 388,
-   "lines": 63615,
+   "files": 391,
+   "lines": 63927,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -48090,6 +48090,11 @@
     "rules": "type=number, min=1, max=168"
    },
    {
+    "file": "src/components/lux/monitoring/WebScrapeExtractPanel.tsx",
+    "field": "extracao-instrucao",
+    "rules": "max"
+   },
+   {
     "file": "src/components/lux/monitoring/WebScrapeView.tsx",
     "field": "ws-wait",
     "rules": "type=number, min=0, max=15000"
@@ -49439,6 +49444,10 @@
    {
     "file": "src/components/lux/monitoring/VaultCookiesPanel.tsx",
     "msg": "Falha na checagem"
+   },
+   {
+    "file": "src/components/lux/monitoring/WebScrapeExtractPanel.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/lux/organizations/MembershipAuditDetailSheet.tsx",
@@ -58874,6 +58883,11 @@
     "value": "24"
    },
    {
+    "file": "src/components/lux/monitoring/webScrapeExtract.ts",
+    "name": "FLAG_EXTRACAO_IA",
+    "value": "\"web_scrape_extract_enabled\""
+   },
+   {
     "file": "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
     "name": "CHAVE_DISPENSA",
     "value": "\"lux-checklist-primeiros-passos-dispensado\""
@@ -61480,6 +61494,12 @@
     "file": "src/components/lux/monitoring/SystemRecoveryPanel.tsx",
     "field": "last_status",
     "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/monitoring/WebScrapeView.tsx",
+    "field": "status",
+    "value": "succeeded",
     "kind": "compara"
    },
    {
@@ -69539,6 +69559,38 @@
    {
     "file": "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
     "name": "libera o administrador"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+    "name": "lerSchema"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+    "name": "aceita objeto e recusa JSON inválido ou vazio"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+    "name": "WebScrapeExtractPanel"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+    "name": "com a flag desligada explica o motivo e não oferece o botão"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+    "name": "mostra a extração já salva mesmo com a flag desligada"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+    "name": "chama web-scrape-extract com task, schema e instrução e mostra o resultado"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+    "name": "não chama a edge com schema inválido"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+    "name": "mostra o erro da edge"
    },
    {
     "file": "src/components/lux/monitoring/__tests__/cronFreshness.test.ts",
@@ -89771,6 +89823,7 @@
       "compara:src/components/lux/monitoring/InstagramResultsPanel.tsx",
       "compara:src/components/lux/monitoring/MultiQueueResilienceCard.tsx",
       "compara:src/components/lux/monitoring/SystemRecoveryPanel.tsx",
+      "compara:src/components/lux/monitoring/WebScrapeView.tsx",
       "escreve:supabase/functions/instagram-worker/index.ts",
       "filtra:src/components/lux/monitoring/MultiQueueResilienceCard.tsx",
       "filtra:supabase/functions/retry-policy-tuner/index.ts"
@@ -114069,9 +114122,25 @@
     "60"
    ]
   },
+  "src/components/lux/monitoring/WebScrapeExtractPanel.tsx": {
+   "path": "src/components/lux/monitoring/WebScrapeExtractPanel.tsx",
+   "lines": 123,
+   "exports": [
+    "function WebScrapeExtractPanel"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "extracao-instrucao",
+     "rules": "max"
+    }
+   ]
+  },
   "src/components/lux/monitoring/WebScrapeView.tsx": {
    "path": "src/components/lux/monitoring/WebScrapeView.tsx",
-   "lines": 324,
+   "lines": 332,
    "exports": [
     "function WebScrapeView"
    ],
@@ -114083,6 +114152,13 @@
     {
      "field": "ws-max",
      "rules": "max, type=number, min=1024, max=10 * 1024 * 1024, max"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "succeeded",
+     "kind": "compara"
     }
    ]
   },
@@ -114170,6 +114246,22 @@
    "percents": [
     "* definição, mais de 5% dos itens da fila estouram o prazo — é um alvo"
    ]
+  },
+  "src/components/lux/monitoring/webScrapeExtract.ts": {
+   "path": "src/components/lux/monitoring/webScrapeExtract.ts",
+   "lines": 38,
+   "exports": [
+    "const FLAG_EXTRACAO_IA",
+    "const SCHEMA_PADRAO",
+    "function lerSchema"
+   ],
+   "params": [
+    {
+     "name": "FLAG_EXTRACAO_IA",
+     "value": "\"web_scrape_extract_enabled\""
+    }
+   ],
+   "doc": "Flag que libera a edge web-scrape-extract (cada chamada paga uma extração no Gateway de IA)."
   },
   "src/components/lux/monitoring/__tests__/CircuitBreakerHistoryCard.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/CircuitBreakerHistoryCard.test.tsx",
@@ -114285,6 +114377,24 @@
    "tests": [
     "bloqueia quem nao e administrador",
     "libera o administrador"
+   ]
+  },
+  "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx": {
+   "path": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+   "lines": 143,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(\n      "
+   ],
+   "tests": [
+    "lerSchema",
+    "aceita objeto e recusa JSON inválido ou vazio",
+    "WebScrapeExtractPanel",
+    "com a flag desligada explica o motivo e não oferece o botão",
+    "mostra a extração já salva mesmo com a flag desligada",
+    "chama web-scrape-extract com task, schema e instrução e mostra o resultado",
+    "não chama a edge com schema inválido",
+    "mostra o erro da edge"
    ]
   },
   "src/components/lux/monitoring/__tests__/cronFreshness.test.ts": {
@@ -138725,10 +138835,22 @@
   }
  },
  "git": {
-  "sha": "d4e0f901cc51739ad74997c86a1da5738190087c",
+  "sha": "ea38ce1d3a03f54ee7db5f307a57f50d60963b44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ea38ce1",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(web-scrape): extracao estruturada por IA nos detalhes da tarefa (#631)",
+    "files": [
+     "src/components/lux/monitoring/WebScrapeExtractPanel.tsx",
+     "src/components/lux/monitoring/WebScrapeView.tsx",
+     "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+     "src/components/lux/monitoring/webScrapeExtract.ts"
+    ]
+   },
    {
     "sha": "d4e0f90",
     "date": "2026-12-13",
@@ -139049,16 +139171,6 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "043e13f",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(sc14): ciclo de vida de lead, negocio e campanha (rebuild sobre main) (#599)",
-    "files": [
-     "docs/performance.md",
-     "docs/state-machines.md"
-    ]
    }
   ],
   "hot_files": [
@@ -139077,6 +139189,22 @@
    [
     "docs/estado/06-fontes-de-entidades.md",
     2
+   ],
+   [
+    "src/components/lux/monitoring/WebScrapeExtractPanel.tsx",
+    1
+   ],
+   [
+    "src/components/lux/monitoring/WebScrapeView.tsx",
+    1
+   ],
+   [
+    "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+    1
+   ],
+   [
+    "src/components/lux/monitoring/webScrapeExtract.ts",
+    1
    ],
    [
     "supabase/migrations/20261214171000_ativa_extracao_ia_web_scrape.sql",
@@ -139124,22 +139252,6 @@
    ],
    [
     "docs/qa/DECISAO-092-modo-demonstracao.md",
-    1
-   ],
-   [
-    "e2e/instagram-dlq-replay.spec.ts",
-    1
-   ],
-   [
-    "e2e/monitoring-navigation.spec.ts",
-    1
-   ],
-   [
-    "src/lib/demoViews.ts",
-    1
-   ],
-   [
-    "src/pages/AdminCompanies.tsx",
     1
    ]
   ]

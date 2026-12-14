@@ -1468,9 +1468,10 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/lux/LushaIntelligenceView.tsx"
+    "src/components/lux/LushaIntelligenceView.tsx",
+    "src/components/lux/monitoring/WebScrapeExtractPanel.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -3037,8 +3038,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/lux/monitoring/WebScrapeExtractPanel.tsx",
     "src/components/lux/monitoring/WebScrapeView.tsx"
    ],
    "coberto_por_testes": 1

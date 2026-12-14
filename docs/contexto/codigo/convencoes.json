@@ -7,7 +7,7 @@
    "src/pages (13)"
   ],
   "componentes": [
-   "src/components (270)",
+   "src/components (271)",
    "src/pages (13)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (250)",
+   "co-localizado (__tests__) (251)",
    "co-localizado (*.test) (28)",
    "e2e/ (20)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (289)"
+  ".tsx (290)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(web-scrape): extracao estruturada por IA nos detalhes da tarefa (#631)",
    "feat(web-scrape): liga a flag da extracao por IA (web_scrape_extract_enabled) (#634)",
    "feat(monitoramento): historico dos disjuntores na aba Disjuntores (#630)",
    "docs(auditoria): auditoria exaustiva planejado x implementado (2026-12-14) (#632)",
-   "feat(intel): transcricao de audio e talk ratio no conversation-intel (#620)",
-   "feat(demo): aviso de demonstracao nas tres paginas de rota propria (#629)"
+   "feat(intel): transcricao de audio e talk ratio no conversation-intel (#620)"
   ]
  },
  "pr_template": null,

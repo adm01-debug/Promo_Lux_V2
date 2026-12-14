@@ -854,6 +854,8 @@
     "useErrosCliente",
     "useEvaluatePartitions",
     "useEvents",
+    "useFeatureFlag",
+    "useFeatureFlags",
     "useIncidents",
     "useInstagramQueue",
     "useInstagramResults",
@@ -958,6 +960,8 @@
     "useEnqueueWebScrape",
     "useErrosCliente",
     "useEvaluatePartitions",
+    "useFeatureFlag",
+    "useFeatureFlags",
     "useIncidents",
     "useInstagramQueue",
     "useInstagramResults",
@@ -1121,7 +1125,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 144
+   "arquivos_puxados": 147
   },
   {
    "protegida": false,

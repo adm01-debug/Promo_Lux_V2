@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d4e0f901cc` · branch `main` · 2026-12-14 02:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea38ce1d3a` · branch `main` · 2026-12-14 02:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1145,7 +1145,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `skipped` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`src/hooks/useScheduledReports.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-poll-replies/index.ts`<br>`supabase/functions/email-unsubscribe/index.ts`<br>… +5 |
 | `status` | `started` | compara | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
 | `status` | `string` | compara | `src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
-| `status` | `succeeded` | compara, escreve, filtra | `src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>`src/components/lux/monitoring/MultiQueueResilienceCard.tsx`<br>`src/components/lux/monitoring/SystemRecoveryPanel.tsx`<br>… +2 |
+| `status` | `succeeded` | compara, escreve, filtra | `src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>`src/components/lux/monitoring/MultiQueueResilienceCard.tsx`<br>`src/components/lux/monitoring/SystemRecoveryPanel.tsx`<br>… +3 |
 | `status` | `success` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>`supabase/functions/cnpj-enrich-worker/index.ts`<br>`supabase/functions/cnpj-enrich/index.ts`<br>`supabase/functions/cnpj-settings-status/index.ts`<br>… +4 |
 | `status` | `timeout` | escreve | `src/hooks/useCnpjEnrich.ts` |
 | `status` | `unhealthy` | escreve | `supabase/functions/_shared/places-fallback.ts`<br>`supabase/functions/health/index.ts` |
@@ -1645,6 +1645,7 @@ _nenhum item encontrado_
 | `sla-breach` | type=number, min=1, max=100, step=0.1 | `src/components/lux/monitoring/SlaAlertSettingsCard.tsx` |
 | `sla-sample` | type=number, min=1, max=10000, min | `src/components/lux/monitoring/SlaAlertSettingsCard.tsx` |
 | `sla-cooldown` | type=number, min=1, max=168 | `src/components/lux/monitoring/SlaAlertSettingsCard.tsx` |
+| `extracao-instrucao` | max | `src/components/lux/monitoring/WebScrapeExtractPanel.tsx` |
 | `ws-wait` | type=number, min=0, max=15000 | `src/components/lux/monitoring/WebScrapeView.tsx` |
 | `ws-max` | max, type=number, min=1024, max=10 * 1024 * 1024, max | `src/components/lux/monitoring/WebScrapeView.tsx` |
 | `alerts-threshold` | type=number, min=1 | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
@@ -2152,6 +2153,7 @@ _nenhum item encontrado_
 | `MINUTE` | `60` | `src/components/lux/monitoring/cronFreshness.ts` |
 | `HOUR` | `60` | `src/components/lux/monitoring/cronFreshness.ts` |
 | `DAY` | `24` | `src/components/lux/monitoring/cronFreshness.ts` |
+| `FLAG_EXTRACAO_IA` | `"web_scrape_extract_enabled"` | `src/components/lux/monitoring/webScrapeExtract.ts` |
 | `CHAVE_DISPENSA` | `"lux-checklist-primeiros-passos-dispensado"` | `src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx` |
 | `PAGE_SIZE` | `50` | `src/components/lux/organizations/MembershipAuditLog.tsx` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
@@ -2764,6 +2766,7 @@ _nenhum item encontrado_
 | Acesso restrito a administradores. | `src/components/lux/monitoring/SystemRecoveryPanel.tsx` |
 | Sessão expirada — entre novamente. | `src/components/lux/monitoring/SystemRecoveryPanel.tsx` |
 | Falha na checagem | `src/components/lux/monitoring/VaultCookiesPanel.tsx` |
+|  className= | `src/components/lux/monitoring/WebScrapeExtractPanel.tsx` |
 | Falha ao copiar | `src/components/lux/organizations/MembershipAuditDetailSheet.tsx` |
 | Erro ao transferir | `src/components/lux/organizations/TransferRecordsDialog.tsx` |
 | Falha ao avaliar | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
@@ -2870,8 +2873,7 @@ _nenhum item encontrado_
 | Erro ao remover | `src/hooks/useSalesGoals.ts` |
 | Erro ao criar pesquisa | `src/hooks/useSatisfaction.ts` |
 | Erro ao gerar link | `src/hooks/useSatisfaction.ts` |
-| Erro ao remover | `src/hooks/useSatisfaction.ts` |
-| … +135 linhas — lista completa em `context.json` | |
+| … +136 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2904,7 +2906,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2633 testes em 294 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2641 testes em 295 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3026,6 +3028,7 @@ _nenhum item encontrado_
 | `src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts` | 8 | R35 fuzz — historyUtils robusto contra payloads adversos · filterHistory nunca lança e retorna subconjunto válido · filterHistory com janelas inválidas não estoura · formatDurationMs blindado contra NaN/negativos/infinito … |
 | `src/components/lux/monitoring/__tests__/CircuitBreakerHistoryCard.test.tsx` | 8 | circuitBreakerHistory · resume tempo degradado, aberturas e pico por serviço · agrupa capturas do mesmo minuto num ponto da série · informa o período realmente coberto … |
 | `src/components/lux/monitoring/__tests__/DlqHealthCard.test.tsx` | 8 | DlqHealthCard · renderiza título e severidade  · mostra severidade  · exibe o valor de itens pendentes … |
+| `src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx` | 8 | lerSchema · aceita objeto e recusa JSON inválido ou vazio · WebScrapeExtractPanel · com a flag desligada explica o motivo e não oferece o botão … |
 | `src/hooks/__tests__/usePiiRules.test.ts` | 8 | regrasAtivasPii · devolve lista vazia quando o hook ainda nao carregou · descarta regra desligada: so ela nao muda o arquivo exportado · resumoMascaramentoPii … |
 | `src/integrations/supabase/__tests__/withOrg.registry.test.ts` | 8 | withOrg registry ↔ banco (sincronia multi-tenant) · classifica TODA tabela com organization_id em exatamente um conjunto · não classifica a mesma tabela em mais de um conjunto · toda tabela ESCOPADA realmente possui organization_id no banco … |
 | `src/lib/__tests__/apiRateLimit.test.ts` | 8 | calcularConsumoDaChave · soma apenas as linhas da hora corrente · converte a contagem em percentual do limite, arredondado · limita o percentual a 100 quando a cota estoura … |

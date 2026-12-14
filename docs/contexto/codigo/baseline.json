@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d4e0f901cc51739ad74997c86a1da5738190087c",
+  "commit": "ea38ce1d3a03f54ee7db5f307a57f50d60963b44",
   "branch": "main",
-  "data_commit": "2026-12-14T02:11:28Z",
+  "data_commit": "2026-12-14T02:26:49Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ea38ce1",
+    "data": "2026-12-14",
+    "assunto": "feat(web-scrape): extracao estruturada por IA nos detalhes da tarefa (#631)"
+   },
    {
     "sha": "d4e0f90",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "e06f9a9",
     "data": "2026-12-13",
     "assunto": "fix(db): indice unico do Oracle sobrevive ao replay (O2) (#533)"
-   },
-   {
-    "sha": "69d5902",
-    "data": "2026-12-13",
-    "assunto": "infra(cron): versiona os 35 jobs que só existiam no banco de produção (#531)"
    }
   ],
-  "arquivos_mudados_7d": 380,
+  "arquivos_mudados_7d": 384,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 765
+    "mudancas": 769
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1680,
-  "arquivos_codigo": 1023,
-  "linhas_codigo": 170055,
+  "arquivos_total": 1683,
+  "arquivos_codigo": 1026,
+  "linhas_codigo": 170367,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 289,
+  "componentes": 290,
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
   "migrations": 422,
   "cron_jobs": 55,
-  "testes": 312,
+  "testes": 313,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 118
@@ -563,8 +563,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 388,
-   "linhas": 63615
+   "arquivos": 391,
+   "linhas": 63927
   },
   "src/contexts": {
    "arquivos": 10,
