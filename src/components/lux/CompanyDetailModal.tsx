@@ -3,7 +3,7 @@ import { useResetOnChange } from "@/hooks/useSyncedState";
 import {
   Building2, MapPin, Tag, Globe, Mail, Phone, Radar, ExternalLink,
   Briefcase, DollarSign, Users, Loader2,
-  Clock, Zap, User, History
+  Clock, Zap, User, History, Camera
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getScoreTextClass, getScoreBgClass, lifecycleBadgeClass, lifecycleLabel } from "@/components/lux/company-filters-utils";
@@ -27,6 +27,7 @@ import { TimelineTab } from "@/components/lux/company-detail/tabs/TimelineTab";
 import { TechStackTab } from "@/components/lux/company-detail/tabs/TechStackTab";
 import { GoogleTab } from "@/components/lux/company-detail/tabs/GoogleTab";
 import { LifecycleTab } from "@/components/lux/company-detail/tabs/LifecycleTab";
+import { SocialTab } from "@/components/lux/company-detail/tabs/SocialTab";
 
 const getScoreColor = (score: number) => getScoreTextClass(score);
 
@@ -336,6 +337,9 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
             <TabsTrigger value="gmb" className="text-xs data-[state=active]:bg-primary/10 data-[state=active]:text-primary rounded-md gap-1.5">
               <MapPin className="h-3 w-3" /> Google
             </TabsTrigger>
+            <TabsTrigger value="social" className="text-xs data-[state=active]:bg-primary/10 data-[state=active]:text-primary rounded-md gap-1.5">
+              <Camera className="h-3 w-3" /> Social
+            </TabsTrigger>
           </TabsList>
 
 
@@ -368,6 +372,11 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
             {/* Ciclo de vida Tab — item 29 */}
             <TabsContent value="ciclo" className="p-5 space-y-3 mt-0">
               <LifecycleTab ciclo={ciclo} isLoading={cicloCarregando} />
+            </TabsContent>
+
+            {/* Social Tab — gap D6 */}
+            <TabsContent value="social" className="p-5 space-y-3 mt-0">
+              <SocialTab instagramUrl={company.instagram_url} />
             </TabsContent>
           </div>
         </Tabs>
