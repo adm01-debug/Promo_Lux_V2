@@ -28,9 +28,6 @@ REVOKE UPDATE, DELETE ON public.audit_logs FROM authenticated;
 REVOKE ALL ON public.audit_logs FROM PUBLIC;
 
 
--- Funcao de gatilho: criada em 2026-12-14, depois do REVOKE em massa da
--- 20261204180000 (gatilho nao exige EXECUTE de quem faz a DML).
-REVOKE EXECUTE ON FUNCTION public.audit_logs_append_only() FROM PUBLIC, anon;
 -- append-only de verdade: o freio passa a ser do banco, nao da policy.
 -- O escape e um GUC de transacao que so `prune_audit_logs` seta.
 CREATE OR REPLACE FUNCTION public.audit_logs_append_only()
@@ -50,6 +47,13 @@ BEGIN
           HINT = 'Para expurgo por retencao use public.prune_audit_logs().';
 END;
 $function$;
+
+-- Funcao de gatilho: criada em 2026-12-14, depois do REVOKE em massa da
+-- 20261204180000 (gatilho nao exige EXECUTE de quem faz a DML).
+-- O REVOKE vem DEPOIS do CREATE: em producao a funcao ja existia quando esta
+-- migration rodou, mas no replay do zero (CI) a ordem inversa quebrava com
+-- "function public.audit_logs_append_only() does not exist" (42883).
+REVOKE EXECUTE ON FUNCTION public.audit_logs_append_only() FROM PUBLIC, anon;
 
 DROP TRIGGER IF EXISTS audit_logs_append_only ON public.audit_logs;
 CREATE TRIGGER audit_logs_append_only
