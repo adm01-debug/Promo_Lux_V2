@@ -103,6 +103,10 @@ export const ORG_SCOPED_TABLES = new Set<string>([
   "campaign_replies",
   "campaigns",
   "companies",
+  // H16: registro de consentimento por titular (LGPD art. 8). Append-only,
+  // sempre escopado pela org ativa; a view `consentimento_atual` deriva o
+  // estado corrente do ultimo evento.
+  "consent_records",
   "data_subject_requests",
   "deal_activities",
   "deal_lost_reasons",

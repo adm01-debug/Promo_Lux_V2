@@ -1832,6 +1832,51 @@ export type Database = {
         }
         Relationships: []
       }
+      consent_records: {
+        Row: {
+          base_legal: string
+          company_id: string | null
+          created_at: string
+          created_by: string | null
+          evidencia: string | null
+          finalidade: string
+          id: string
+          organization_id: string
+          origem: string
+          stakeholder_id: string | null
+          status: string
+          subject_email: string
+        }
+        Insert: {
+          base_legal: string
+          company_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          evidencia?: string | null
+          finalidade: string
+          id?: string
+          organization_id?: string
+          origem: string
+          stakeholder_id?: string | null
+          status: string
+          subject_email: string
+        }
+        Update: {
+          base_legal?: string
+          company_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          evidencia?: string | null
+          finalidade?: string
+          id?: string
+          organization_id?: string
+          origem?: string
+          stakeholder_id?: string | null
+          status?: string
+          subject_email?: string
+        }
+        Relationships: []
+      }
       company_score_history: {
         Row: {
           actor_id: string | null
@@ -7296,6 +7341,22 @@ export type Database = {
       }
     }
     Views: {
+      consentimento_atual: {
+        Row: {
+          base_legal: string | null
+          company_id: string | null
+          created_by: string | null
+          decidido_em: string | null
+          evidencia: string | null
+          finalidade: string | null
+          organization_id: string | null
+          origem: string | null
+          status: string | null
+          stakeholder_id: string | null
+          subject_email: string | null
+        }
+        Relationships: []
+      }
       deal_lost_reason_stats: {
         Row: {
           category: string | null
