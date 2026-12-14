@@ -31,6 +31,7 @@ import { downloadCSV } from "@/lib/exportCSV";
 import { WorkspaceSelector } from "./organizations/WorkspaceSelector";
 import { InviteSection } from "./organizations/InviteSection";
 import { ActivityHistory } from "./organizations/ActivityHistory";
+import { TeamsSection } from "./organizations/TeamsSection";
 
 const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", manager: "Gerente", sdr: "SDR", viewer: "Viewer" };
 
@@ -552,6 +553,13 @@ export const OrganizationsView = () => {
               )}
 
               <ActivityHistory activity={activity} onClear={() => setActivity([])} />
+
+              {/* Times da organização — base da visibilidade "time" (gap A4) */}
+              <TeamsSection
+                orgId={activeOrgId}
+                membros={members ?? []}
+                canManage={myRole === "admin" || myRole === "manager"}
+              />
 
               {/* Persistent membership audit log (admins only) */}
               {isAdmin && (

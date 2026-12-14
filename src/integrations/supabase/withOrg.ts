@@ -127,6 +127,10 @@ export const ORG_SCOPED_TABLES = new Set<string>([
   "scrape_jobs",
   "scrape_results",
   "stakeholders",
+  // A4: times da organizacao (visibilidade por registro). Escopadas para que a
+  // leitura sem organizacao ativa falhe fechada, como nas demais tabelas.
+  "team_members",
+  "teams",
   "warmup_profiles",
   "webhook_deliveries",
   "webhooks",
