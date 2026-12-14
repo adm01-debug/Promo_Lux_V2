@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edges): tempo-limite em message-send e nas chamadas internas do workflow-engine (#677)",
    "feat(sinais): seletor de empresa grava company_id no sinal (F9) (#674)",
    "feat(analytics): taxa de conversao entre etapas do funil (F21) (#672)",
    "feat(analytics): PDF leva snapshot dos graficos e doc de gaps reflete o main (F4 + 11 itens) (#670)",
-   "docs(gaps): A2, R1.3 e R4.9 fechados - status do doc estava defasado (#668)",
-   "feat(email): reescrita individual do e-mail por destinatario no drawer da campanha (#666)"
+   "docs(gaps): A2, R1.3 e R4.9 fechados - status do doc estava defasado (#668)"
   ]
  },
  "pr_template": null,

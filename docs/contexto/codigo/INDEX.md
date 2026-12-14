@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `776b4a680c9e531086ed23601d47c5b247178887` (2026-12-14T14:55:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fd1defdf687ebbb9b37d31e2afa929fa961f10e2` (2026-12-14T16:00:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1765 |
 | arquivos_codigo | 1086 |
-| linhas_codigo | 182622 |
+| linhas_codigo | 182645 |
 | rotas | 15 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -293,13 +293,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 11021 nós · 24432 arestas · 977 comunidades · grafo do commit `776b4a68`
-- comunidades maiores: badge.tsx (245), button.tsx (219), cn (151), @tanstack/react-query (147), corsPara (146), useActiveOrganization (122), framer-motion (121), withOrg.ts (111), gmaps-proxy/index.ts (108), Itens IMPLEMENTADO (prova de cobertura) (95), DealsView.tsx (94), exigirLinhaGravada (93)
+- 11021 nós · 24444 arestas · 983 comunidades · grafo do commit `fd1defdf`
+- comunidades maiores: badge.tsx (247), react (224), @tanstack/react-query (180), req (148), useAuth (145), cn (136), framer-motion (118), ref_node_fs (117), exigirLinhaGravada (107), Index.tsx (102), ref_https (97), useActiveOrganization (96)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), useDemo() (src/contexts/demo-context.ts), q() (scripts/supabase_snapshot/snapshot.py), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (73)
+- docs/qa/05-PROGRESSO.md (72)
 - docs/auditoria-planejado/02-gaps-enterprise.md (38)
 - src/integrations/supabase/types.ts (22)
 - package.json (17)
@@ -427,6 +427,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-14 `fd1defd` fix(edges): tempo-limite em message-send e nas chamadas internas do workflow-engine (#677)
 - 2026-12-14 `776b4a6` feat(sinais): seletor de empresa grava company_id no sinal (F9) (#674)
 - 2026-12-14 `57b9391` feat(analytics): taxa de conversao entre etapas do funil (F21) (#672)
 - 2026-12-14 `dfa7970` feat(analytics): PDF leva snapshot dos graficos e doc de gaps reflete o main (F4 + 11 itens) (#670)
@@ -441,7 +442,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `55f1287` feat(crm): sinais de intenção automáticos por notícia (D5) (#648)
 - 2026-12-14 `37099ae` feat: visibilidade por registro (privado/time/org) - A4 (#650)
 - 2026-12-14 `3357109` feat(integracoes): extensao Chrome LinkedIn -> LUX com ingestao por API key (#654)
-- 2026-12-14 `67b775d` fix(banco): REVOKE de audit_logs_append_only depois do CREATE (#645)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

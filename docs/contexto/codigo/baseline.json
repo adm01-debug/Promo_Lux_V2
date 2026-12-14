@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "776b4a680c9e531086ed23601d47c5b247178887",
+  "commit": "fd1defdf687ebbb9b37d31e2afa929fa961f10e2",
   "branch": "main",
-  "data_commit": "2026-12-14T14:55:48-03:00",
+  "data_commit": "2026-12-14T16:00:10-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "fd1defd",
+    "data": "2026-12-14",
+    "assunto": "fix(edges): tempo-limite em message-send e nas chamadas internas do workflow-engine (#677)"
+   },
    {
     "sha": "776b4a6",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "fdb325f",
     "data": "2026-12-14",
     "assunto": "docs(auditoria): auditoria de codigo orfao em src/ (2026-12-14) (#636)"
-   },
-   {
-    "sha": "ea38ce1",
-    "data": "2026-12-14",
-    "assunto": "feat(web-scrape): extracao estruturada por IA nos detalhes da tarefa (#631)"
    }
   ],
   "arquivos_mudados_7d": 491,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 73
+    "mudancas": 72
    },
    {
     "pasta": "src/integrations/supabase",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 23
+    "mudancas": 25
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 73
+    "mudancas": 72
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -274,15 +274,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "src/pages/Monitoring.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 10
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1765,
   "arquivos_codigo": 1086,
-  "linhas_codigo": 182622,
+  "linhas_codigo": 182645,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -612,7 +612,7 @@
   },
   "supabase/functions": {
    "arquivos": 260,
-   "linhas": 48146
+   "linhas": 48169
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -646,7 +646,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1747
+   "linhas": 1756
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -666,7 +666,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/index.ts",
-   "linhas": 990
+   "linhas": 995
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

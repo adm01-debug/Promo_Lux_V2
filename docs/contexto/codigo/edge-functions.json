@@ -1725,7 +1725,7 @@
    "nome": "message-send",
    "entrada": "supabase/functions/message-send/index.ts",
    "arquivos": 1,
-   "linhas": 372,
+   "linhas": 381,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1754,6 +1754,7 @@
    ],
    "usa_shared": [
     "cron-auth.ts",
+    "fetch-timeout.ts",
     "log-estruturado.ts"
    ],
    "chamada_pelo_front": [
@@ -3106,7 +3107,7 @@
    "nome": "workflow-engine",
    "entrada": "supabase/functions/workflow-engine/index.ts",
    "arquivos": 4,
-   "linhas": 2966,
+   "linhas": 2980,
    "verify_jwt": true,
    "metodos": [
     "DELETE",
@@ -3160,6 +3161,7 @@
     "companies-upsert.ts",
     "cron-auth.ts",
     "erro-resposta.ts",
+    "fetch-timeout.ts",
     "places-fallback.ts",
     "places-usage.ts",
     "role-rank.ts",

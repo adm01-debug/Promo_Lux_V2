@@ -3477,6 +3477,7 @@
   ],
   "supabase/functions/message-send/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/news-signals-collect/index.ts": [
@@ -3696,6 +3697,7 @@
   "supabase/functions/workflow-engine/execucao.ts": [
    "supabase/functions/_shared/companies-upsert.ts",
    "supabase/functions/_shared/domain/ipc/scoring.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/places-fallback.ts",
    "supabase/functions/_shared/places-usage.ts",
    "supabase/functions/_shared/scrape-results-save.ts",
@@ -3709,6 +3711,7 @@
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/domain/ipc/scoring.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/role-rank.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/_shared/workflow-phases.ts",

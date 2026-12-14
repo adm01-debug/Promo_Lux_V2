@@ -1,147 +1,145 @@
 # Graph Report - Promo_Lux_V2  (2026-12-14)
 
 ## Corpus Check
-- 1730 files · ~1,267,399 words
+- 1730 files · ~1,267,460 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: (none) 14, .toml 5, .css 3)
 
 ## Summary
-- 11021 nodes · 24432 edges · 977 communities (539 shown, 438 thin omitted)
+- 11021 nodes · 24444 edges · 983 communities (544 shown, 439 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 1249 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `776b4a68`
+- Built from commit: `fd1defdf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - badge.tsx
-- button.tsx
-- cn
-- @tanstack/react-query
-- corsPara
-- useActiveOrganization
-- framer-motion
-- withOrg.ts
-- gmaps-proxy/index.ts
-- Itens IMPLEMENTADO (prova de cobertura)
-- DealsView.tsx
-- exigirLinhaGravada
 - react
-- ref_https
-- useDemo
+- @tanstack/react-query
+- req
+- useAuth
+- cn
+- framer-motion
 - ref_node_fs
-- gerar.mjs
-- ref_node_path
+- exigirLinhaGravada
+- Index.tsx
+- ref_https
+- useActiveOrganization
 - vitest
 - public-api/index.ts
-- generate.py
+- fetchComPrazo
+- gerar.mjs
+- CompanyDetailModal.tsx
+- CompaniesView.tsx
 - lushaMocks.ts
-- Onda 3 — Integridade de dados e regras de negócio
+- tooltip.tsx
+- generate.py
+- web-scrape-worker/index.ts
+- lucide-react
 - dependencies
 - campaign-dispatch/index.ts
-- lucide-react
-- tooltip.tsx
-- use-toast.ts
+- corsPara
+- Itens IMPLEMENTADO (prova de cobertura)
 - package.json
-- StakeholderCard.tsx
+- App.tsx
+- lib.mjs
+- send-scheduled-reports/index.ts
 - scripts
 - lusha-decision-makers/index.ts
 - reports.ts
 - graphify-local.mjs
-- lib.mjs
-- Itens AUSENTE / PARCIAL / NÃO VERIFICÁVEL (detalhe)
 - ONDA 5 — Robustez: erros, estados e concorrência (181–232)
-- execucao.ts
+- lint-ratchet.mjs
+- email-verify/index.ts
 - scim-core.ts
+- SettingsView.tsx
 - test_snapshot.py
 - automation.mjs
-- lint-ratchet.mjs
-- View
+- ref_node_child_process
+- usePiiRules.ts
 - ONDA 3 — Integridade de dados e regras de negócio (093–142)
-- log-estruturado.ts
+- supabase/types.ts
+- use-toast.ts
 - snapshot.py
+- View
 - 20261214210000_mensageria_multicanal_g9.sql
-- send-scheduled-reports/index.ts
-- descadastro.ts
-- workflow-engine/index.ts
-- usePermissions
-- 03 — ACHADOS, AGRUPADOS POR CAUSA RAIZ
 - ONDA 1 — Segurança e risco de perda de dado (001–046)
-- conversation-intel-core.ts
 - ONDA 2 — Fluxos principais quebrados (047–092)
-- scoring.ts
-- CampaignsView.test.tsx
+- workflow-engine/index.ts
 - oracle-enrich-contact/index.ts
-- MonitoringView.tsx
-- web-scrape-worker/index.ts
+- Prospecção / CRM
+- descadastro.ts
+- webhook-dispatcher/index.ts
 - ONDA 4 — Funcionalidades incompletas (143–180)
 - .metadata
-- orgErrorHandler.ts
-- useCnpjEnrich.ts
-- Campanhas & Email
+- useApiKeys.ts
+- company-filters-utils.ts
 - social-signals.ts
+- MonitoringView.tsx
 - apify-gateway.ts
 - PasswordStrengthMeter.tsx
-- useOracleV2.ts
 - Login.tsx
 - news-signals.ts
-- WorkflowCard.tsx
-- scrape-results-save.ts
+- StakeholderFinderView.tsx
 - ref_node_url
+- WorkflowCard.tsx
 - bitrix-client.ts
-- ApiLatencyAlertSettingsCard.tsx
 - Sidebar.tsx
+- SignalsTab.tsx
 - useInstagramResults.ts
-- PermissionsMatrix.tsx
 - email-writer-bulk/index.ts
 - oracle-search-decisors/index.ts
+- useOracleV2.ts
 - devDependencies
 - aggregations.ts
 - salesforce.ts
 - 20260403184048_3c59e2f7-1cf4-45f9-8c02-cd5b6bddadee.sql
-- LushaIntelligenceView
-- Auditoria de código órfão em `src/` (2026-12-14)
-- CompaniesMapView.tsx
+- workflow-steps.ts
 - CommandPalette.tsx
+- CompanyFilters.tsx
+- LushaIntelligenceView
+- conversation-intel-core.ts
 - lusha-client.ts
 - 20260404121540_8d61fd97-fcb0-424b-852c-ddb647e09dc2.sql
+- Auditoria de código órfão em `src/` (2026-12-14)
 - 10 gaps mais graves
 - Fase 1 — 22 Dimensões (nota + evidências + gaps + ações)
-- useMembershipAuditLog.ts
+- StakeholderCard.tsx
 - 20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql
+- 03 — ACHADOS, AGRUPADOS POR CAUSA RAIZ
+- useEspelhoEntidades.ts
 - cenarios.mjs
-- CompanyTableRow.tsx
 - exportAnalyticsXLSX.ts
 - Analisado
 - Fatos transversais (provados, usados em vários itens)
-- SnapshotDBStatsTests
+- orgErrorHandler.ts
 - ONDA 7 — Experiência de uso e consistência (251–277)
 - useStatusPage.ts
+- PermissionsMatrix.tsx
+- scoring.ts
 - 20261206180000_ciclo_de_vida_do_lead.sql
-- InstagramEnqueuePanel.tsx
-- CompanyFilters.tsx
-- usePiiRules.ts
 - leadcontact-client.ts
 - LUX IA — Análise Executiva de Funcionalidades
+- VaultCookiesPanel.tsx
 - check-org-wrapper.mjs
 - 20261121230000_scheduled_reports_bulk_imports_role_permissions.sql
+- CompaniesMapView.tsx
 - gen-round36-preflight.ts
-- sourceQualityReport.ts
 - view-skeleton-map.tsx
 - lusha-departments.ts
 - 20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql
-- InviteSection.tsx
 - ONDA 8 — Higiene: código morto, CI e observabilidade (278–300)
 - gen-round27-qa-preflight.ts
-- company-filters-utils.ts
 - EnrichmentCostPanel.tsx
 - HikerClient
 - hiker-client.ts
+- useNextBestActions.ts
 - 20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql
-- email-verify/index.ts
 - scenarios.ts
+- AutomationStatusPanel.tsx
 - apollo-cache.ts
 - 20260403184426_736fd65b-d84a-4f85-ac2e-ecaf018ba617.sql
 - 20260711183245_343e3e60-abd3-4b60-8278-f84fd3c37bd6.sql
@@ -155,34 +153,32 @@
 - useResilienceSimulator.ts
 - 20260404152316_16dc3cfe-cf24-464a-92ac-eeb60220a5ee.sql
 - useDbHealth.ts
-- sanitize.ts
-- useAccountDeletion.ts
-- DocFalso
 - Levantamento OSS — Descoberta de Email/Telefone a partir do LinkedIn
 - 02 — MATRIZ DE CENÁRIOS POR JORNADA
-- PortoesAdmin.test.tsx
 - 20261207260000_espelho_contatos_da_origem.sql
 - gerar-crons.mjs
+- LeaderboardTab.tsx
 - DlqHealthCard
 - sync-espelho/index.ts
 - components.json
+- workflow-engine/eventos.ts
 - Auditoria exaustiva — planejado × implementado (2026-12-14)
+- execucao.ts
 - ESTADO ATUAL DO SISTEMA — LUX IA
 - ConversionTab.tsx
 - Fluxo de Migrações — Supabase CLI / CI
 - public/manifest.json
 - 20261124030000_d18_durable_workflow_execution.sql
 - LUX IA — Sistema de Prospecção B2B Inteligente
+- SlaCompliancePanel.tsx
 - _db-guard.sh
 - CircuitBreakerHistoryCard.test.tsx
 - useReaperAlertSettings.test.ts
 - usePushSubscription.ts
-- withOrg.registry.test.ts
 - autotune.ts
-- qa-ingest-run/index.ts
 - lead-identity.ts
 - Itens IMPLEMENTADO (prova de cobertura)
-- useNextBestActions.ts
+- Auditoria de Paridade — LUX IA vs Firecrawl
 - rls-guarantees.spec.ts
 - Edge Functions — Documentação
 - OnboardingTour.tsx
@@ -193,8 +189,10 @@
 - simulator.ts
 - gen-round20-validation.ts
 - render_simple
-- deliverability-check/index.ts
+- SnapshotDBStatsTests
+- DocFalso
 - index.test.ts
+- omkar-gmaps-config.ts
 - site-email.ts
 - 20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql
 - 20261213200000_lead_score_modelo_treinado_i2.sql
@@ -203,8 +201,6 @@
 - C2 — QA (segunda metade do plano + achados + cenários + progresso)
 - DashboardView
 - Lusha Intelligence — Integração LUX
-- useApiKeys.ts
-- useDlqReplay.ts
 - SlaHistoryTrendChart.tsx
 - useLushaCreditUsage.ts
 - cnpj-enrich/index.ts
@@ -214,15 +210,15 @@
 - Any
 - ADR-021 — Rodada #27: QA Exaustivo & Hardening Funcional
 - SnapshotCallerFreshnessTests
-- 2. Lista unificada do que NÃO está implementado ou está parcial (sem duplicatas)
 - cohort.ts
 - Dimensão 3 — Dados e Runtime
 - Performance — baseline, orçamento e como medir
 - ErrorBoundary.tsx
 - prune-job-exports/index.ts
 - SlaRecommendationsCard.tsx
-- useLeadScoreModel.ts
+- withOrg.registry.test.ts
 - rls-tests/index.ts
+- normalizarCriterios.ts
 - workflow-engine/agenda.ts
 - 20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql
 - 20260711153030_aa1d1717-df92-42e1-b3b4-639bb3547ce1.sql
@@ -235,8 +231,7 @@
 - 20261202080000_teto_gasto_credito_por_organizacao.sql
 - vercel.json
 - zod
-- Auditoria de Paridade — LUX IA vs Firecrawl
-- auditoria-planejado/00-RESUMO.md
+- FUNCIONALIDADES (§2 — as 12 views)
 - Dicionário de Dados — negócio → tabela
 - Dimensão 5 — Infraestrutura, CI e Testes
 - 🛡️ Relatório de Conformidade LGPD — LUX IA
@@ -246,19 +241,23 @@
 - 20260715190111_34d421ca-d6a1-4754-ad88-4566225925c9.sql
 - main.tsx
 - HelpCenter.tsx
+- workflow-phases.ts
 - CompanyOpenHours.tsx
-- useEnvProfiles.ts
+- CompanyTable.integration.test.tsx
+- ResilienceReport.tsx
 - exportRLSReport.ts
 - normalize.ts
+- instagram-enqueue/index.ts
 - cookies.ts
 - 20260721202447_89e985ca-54bf-4b99-820b-fd8f8622ee5c.sql
 - 20261124060000_baseline_drift_indexes_policies_triggers.sql
 - 20261202084000_direito_eliminacao_conta.sql
 - AGENTS.md — Promo Lux V2 (LUX IA)
-- email-permutator.ts
 - ADR-015 — Rodada #21: Concorrência, Hardening final e Verificação de Produção
-- 3. Funcionalidades perdidas (A)
+- sanitize.ts
+- auditoria-planejado/00-RESUMO.md
 - 04-PLANO (§Onda 3 — Integridade e regras de negócio, Etapas 093–142)
+- Reverificação — o que dos docs ainda não está implementado (2026-12-05)
 - validation.test.ts
 - Levantamento OSS + Plano de PoC — Descoberta de email/telefone a partir do LinkedIn
 - 20260721084800_A3A4-extensions-audit-partial-indexes.sql
@@ -266,9 +265,8 @@
 - gen-round28-preflight.ts
 - CurrentSqlSourcesTests
 - PipelineFunnelCard.tsx
-- ConfirmProvider
+- useAccountDeletion.ts
 - compareReport.ts
-- campaign-enqueue-recipients/index.ts
 - cnpj-enrich-worker/index.ts
 - forma-resposta.ts
 - bitrix-pull.ts
@@ -280,6 +278,9 @@
 - public.capture_dlq_health_snapshots
 - MultiQueueResilienceCard
 - Regras de domínio que o código não deixa óbvio — referência para agentes
+- 2. Lista unificada do que NÃO está implementado ou está parcial (sem duplicatas)
+- 7. Planejado e nunca feito (17)
+- 4. Lista mestre deduplicada (todos os itens não resolvidos)
 - LUX IA — Gaps Enterprise
 - Oracle v2 — Runbook
 - 01 — INVENTÁRIO DO SISTEMA E REGISTRO DE COBERTURA
@@ -292,6 +293,7 @@
 - gen-round29-preflight.ts
 - supabase-snapshot
 - SnapshotFunctionCallerTests
+- getScoreBgClass
 - useOrgCreditBudget.ts
 - attribution.ts
 - audio-ligacao.ts
@@ -306,16 +308,15 @@
 - 20261214200000_visibilidade_por_registro_a4.sql
 - compilerOptions
 - ADR-009: Security Baseline (20-warnings)
-- retry-policy-tuner/index.ts
 - ADR-017 — Rodada #23: Diagnóstico final dos WARNs residuais
 - ADR-018 — Rodada #24: Profundidade operacional além do teto do linter
 - ADR-023: Rodada #29 — Refactor Safety & Paridade de Optimistic Locking
 - GitHub (perímetro, CI, workflows) — referência para agentes
 - 2. Detalhamento por Categoria
-- FUNCIONALIDADES (§2 — as 12 views)
 - Fontes de dados de entidades (definidas pelo dono em 2026-12-07)
-- Backlog verificado — Promo_Lux_V2
 - 00 — RESUMO PARA O DONO
+- G22 — Nenhum alarme: a falha acontece e ninguém é avisado
+- orgErrorHandler.e2e.test.ts
 - Incidente: drift de migrations em produção — reconciliação (2026-11-13)
 - Observabilidade
 - Webhooks — Guia de Integração
@@ -327,8 +328,11 @@
 - Politica de Seguranca
 - emailErrorMessages.ts
 - cronFreshness.ts
+- useLeadScoreModel.test.ts
+- MutationsErroAviso.test.tsx
 - validarEnv.ts
-- companies-upsert.ts
+- oracle-cookies-preflight/index.ts
+- scrape-job-machine.ts
 - 20260422202021_d5f5a68d-778f-4f72-9c1e-9bdf9366b87f.sql
 - 20260712185444_c1c9c166-656a-49ca-8a1d-67dee4fddea0.sql
 - 20260712220855_4ed03020-3c5a-4753-b895-59fc25ee7447.sql
@@ -341,21 +345,23 @@
 - ADR-019 — Rodada #25: Alert dedup, retenção de snapshots e idempotência do watchdog
 - ADR-020 — Rodada #26: Recuperabilidade e compactação de longo prazo
 - Banco de dados — referência para agentes
+- Bloco A — Funcionalidades e frontend: planejado nos docs × implementado
 - Verificação banco × front — 2026-12-12
 - Auditoria dos descartes — 103 PRs fechadas e branches (2026-12-13)
-- 4. Lista mestre deduplicada (todos os itens não resolvidos)
 - Dimensão 2 — Backend / Edge Functions
+- Backlog verificado — Promo_Lux_V2
 - AutomationsList
 - G23 — Configuração de ambiente e dependências com pontas soltas
 - public.capture_db_health_snapshot
 - 20261205180000_webhook_eventos_de_scrape_e_workflow.sql
 - 20260721164832_429da0f9-d40e-4b2e-868f-e93baeea477a.sql
 - gen-web-scrape-reports.ts
+- taxaPorEtapa.ts
 - DemoRouteBanner.tsx
 - EspelhoView.tsx
 - SlaHistoryCard
-- RLSDiscoveryView.tsx
 - enrichFailureMessages.ts
+- orgErrorHandler.mensagens.test.ts
 - orgErrorHandler.audit.test.ts
 - tracingBrowser.ts
 - 20260329210127_fcc12cf8-75cd-4115-bc0c-044112253d94.sql
@@ -368,7 +374,6 @@
 - ADR-025 — Rodada #31: Split do DecisionMakersGrid
 - ADR-026 — Rodada #32: Split do SessionsPanel
 - FalhaDaTela.tsx
-- Reverificação — o que dos docs ainda não está implementado (2026-12-05)
 - Automação local — Promo_Lux_V2
 - DPIA — Avaliação de Impacto à Proteção de Dados (LGPD art. 38 / ANPD)
 - SoftDeleteTable
@@ -383,16 +388,14 @@
 - 20260726155455_442c5206-c8ca-4b76-858e-3da32a7cb6c2.sql
 - mc-r40-preflight.ts
 - publish.sh
-- workflow-templates.ts
 - SessionsPanel.test.tsx
 - MonitoringView.test.tsx
 - WebScrapeExtractPanel.test.tsx
+- CompaniesMapView.consulta.test.tsx
 - DealsView.currency.test.tsx
 - useAuditTrail.test.ts
 - useDlqAlertSettings.ts
 - lusha/departmentMap.ts
-- signal-groups.ts
-- ssrf-guard.ts
 - 20260329204931_19a5a6fe-5bc6-49cb-b527-b0e6c4c00b68.sql
 - 20260522200911_96423cf5-4046-4014-8614-32fdce9f43da.sql
 - 20260529192436_e9ae6a02-9480-457e-9348-b74fd77f7ac7.sql
@@ -423,12 +426,10 @@
 - 20261202053400_indices_liderados_por_organizacao.sql
 - 20260721160130_e5e286aa-5116-4c57-b798-8efc7f234642.sql
 - 20260712195625_958a9a6c-29bf-4cb9-9188-cb2258d8656c.sql
-- gen-round24-preflight.ts
 - scripts/graphify — grafo de código (graphify)
 - PrivacyPolicy.tsx
 - DecisionMakersGrid.test.tsx
 - rlsRegistrySync.test.ts
-- shouldInjectChaos
 - 20260422203255_3b2aeb56-1914-4579-8d43-456aecec6dc6.sql
 - 20260513164237_24ec468e-ca67-40db-a840-89690b09ca42.sql
 - 20260711175945_67e29e04-fe5c-4289-b936-b748b112dae5.sql
@@ -450,6 +451,7 @@
 - ADR-012 — Rodada #18: Observabilidade multi-fila + CI guard de `queue_kind`
 - ADR-024 — Rodada #30: Refactor Safety & Split Inicial do LushaIntelligenceView
 - ADR-028 — Rodada #34: Regressão para primitivas Lusha (StatusBadge, constants, types)
+- CompanyReviewsList
 - Ações
 - ROPA — Registro das Operações de Tratamento (LGPD art. 37)
 - G20 — Regras de negócio que só existem no navegador
@@ -461,7 +463,6 @@
 - 20261202064000_ipc_config_unico_ativo.sql
 - Setup Local
 - is_caller_source
-- ProxyFormDialog.test.tsx
 - useEmailSuppressions.test.ts
 - classify.ts
 - AdminCompanies.demo.test.tsx
@@ -479,10 +480,12 @@
 - public.push_subscriptions
 - 📐 Guia de Contribuição — LUX IA
 - ADR-008: Política de Soft Delete e Retenção de Dados
+- 5. Código morto (C)
 - Achados do `03-ACHADOS` reclassificados
 - G18 — Chamadas a terceiros sem prazo-limite e sem teto de gasto
 - G1 — Isolamento multi-tenant depende só da RLS: o guarda do cliente falha aberto na leitura
 - G29 — Quatro funcionalidades de gestão comercial mostram zero para sempre
+- G32 — Permissões: a matriz que o administrador edita não existe no backend
 - G7 — Documento de conformidade LGPD promete o que o sistema não faz
 - Varredura de políticas por papel (etapas 020 e 023)
 - overrides
@@ -491,13 +494,12 @@
 - 20261213130000_membros_e_profiles_sem_usuario_fantasma.sql
 - 20260712221649_ebd72ce1-f9b5-4de9-88f8-d5a40fbad66f.sql
 - lovable/index.ts
-- functions/mcp/index.ts
 - setup.ts
 - check-schema-replay-drift.sh
+- CampaignRecipientsDrawer.test.tsx
 - OracleV2ErrorBoundary
+- PageTransition.tsx
 - usePersistedFilters
-- emissor-projeto.test.ts
-- botoes-com-manipulador.test.ts
 - 20260331113407_e60b6db5-9894-4230-8999-6f5365d420a3.sql
 - 20260422202642_9410556c-61fb-4602-976b-7856c033c13d.sql
 - 20260423120419_d02ef035-594f-4c5b-91c8-a1d7606f1e38.sql
@@ -531,10 +533,13 @@
 - public.has_org_role
 - Promo Lux V2 (LUX IA) — convenções
 - Promo Lux V2 (LUX IA) — convenções
+- 1. Placar
+- Bloco F — Decisões (ADR), infra, runbooks e pendências × código
 - Estado dos itens executaveis — Promo_Lux_V2
 - _linha-de-base.md
 - G13 — O portão obrigatório de segurança do banco está desarmado
 - G14 — Regras de acesso do banco: uma política global anula o isolamento entre clientes
+- G2 — Portões de qualidade e de segurança que passam sem verificar nada
 - G34 — Itens menores registrados durante a auditoria
 - G5 — Erros silenciados: a tela afirma sucesso ou mostra zero quando houve falha
 - Levantamentos 055 e 057 — o que medir e como
@@ -547,10 +552,8 @@
 - public.has_permission
 - isSrc
 - check-migrations.sh
-- lerRespostaEmStream
 - ResizeObserverStub
 - stakeholder-form-utils.ts
-- use-mobile.tsx
 - 20260423133918_84d3ccb8-e713-4324-8670-2d2db1abbdd6.sql
 - public.get_dashboard_stats
 - public.decide_ab_winner
@@ -578,9 +581,11 @@
 - 20261213180000_org_mfa_obrigatorio_h3.sql
 - session-start.sh
 - 🗺️ Diagrama Entidade-Relacionamento (ERD)
+- G10 — Chave de acesso total ao banco publicada em repositório aberto
 - G19 — Listagens sem limite e consultas que trazem a tabela inteira
 - G30 — Relatórios agendados: funcionalidade completa que lança erro em toda chamada
-- G33 — Datas e fusos
+- G4 — Modo demonstração e dados reais compartilham o mesmo cache
+- G8 — Código gerado versionado está fora de sincronia com o gerador
 - selectors.ts
 - lint-staged
 - public.get_my_ip_access
@@ -591,8 +596,8 @@
 - check-functions-lint.sh
 - check-migration-target.sh
 - medir-tamanho-relacoes.sh
+- useCnpjAutoEnrichSetting
 - lib/constants.ts
-- oauthClient
 - vite-env.d.ts
 - public.intent_signals
 - public.default_org_for_current_user
@@ -655,6 +660,7 @@
 - check-run-freshness.sh
 - setup.sh
 - run.sh script
+- build_dataflow
 - retire-functions.sh
 - staged-autofix/README.md
 - 20260330103933_75d0c0e8-bff6-4ebe-9593-0d6ee62a418a.sql
@@ -793,107 +799,107 @@
   docs/AUTOMACAO_LOCAL.md → scripts/automation.mjs
 - `O que não estava na `main`` --references--> `doctor()`  [INFERRED]
   docs/qa/AUDITORIA-BRANCHES-261202.md → scripts/automation.mjs
-- `3.1 Estrutura` --references--> `position()`  [INFERRED]
-  docs/state-machines.md → scripts/ci/lint-ratchet.mjs
-- `2.2 Banco de Dados & Performance 🟡 → ✅` --references--> `status()`  [INFERRED]
-  docs/auditoria-backend-2026-07-12.md → scripts/graphify-local.mjs
+- ``deal_stages`` --references--> `position()`  [INFERRED]
+  docs/schema-tabelas-principais.md → scripts/ci/lint-ratchet.mjs
+- ``deals`` --references--> `position()`  [INFERRED]
+  docs/schema-tabelas-principais.md → scripts/ci/lint-ratchet.mjs
 
 ## Import Cycles
 - None detected.
 
-## Communities (977 total, 438 thin omitted)
+## Communities (983 total, 439 thin omitted)
 
 ### Community 0 - "badge.tsx"
 Cohesion: 0.03
-Nodes (170): date-fns, react-router-dom, recharts, DemoNotice(), DemoNoticeProps, PASSOS, DecisionMakerRow, DecisionMakersGrid (+162 more)
+Nodes (174): date-fns, react-router-dom, recharts, DemoNotice(), DemoNoticeProps, PASSOS, DecisionMakerRow, DecisionMakersGrid (+166 more)
 
-### Community 1 - "button.tsx"
+### Community 1 - "react"
 Cohesion: 0.04
-Nodes (146): configDoPassoDeEmail(), ConfigFields(), defaultConfig(), RAMO_LABEL, STEP_META, StepType, WorkflowEditor(), WorkflowEditorProps (+138 more)
+Nodes (150): react, configDoPassoDeEmail(), ConfigFields(), defaultConfig(), RAMO_LABEL, STEP_META, StepType, WorkflowEditor() (+142 more)
 
-### Community 2 - "cn"
+### Community 2 - "@tanstack/react-query"
 Cohesion: 0.02
-Nodes (124): @radix-ui/react-dropdown-menu, @radix-ui/react-popover, @radix-ui/react-toast, AgentMessage, MessageBubble(), WELCOME_MSG, Breakdown(), AutomationEventsFeed() (+116 more)
+Nodes (110): Etapa 010 — Fazer a leitura sem organização ativa falhar fechada no wrapper, sonner, @tanstack/react-query, ActiveOrgContext, ActiveOrgContextValue, DEFAULT_VALUE, RealtimeStatus, ActiveOrgProvider() (+102 more)
 
-### Community 3 - "@tanstack/react-query"
-Cohesion: 0.03
-Nodes (108): 01-frontend (§1–§5), 5. docs/estado/01-frontend.md, 04-PLANO (§Onda 2 — Fluxos principais, Etapas 047–092), A.1 AUSENTE / PARCIAL (detalhe), 1. Arquitetura de navegação, 3.2 Realtime, 6.1 Testes, 3.1 Telas / rotas (frontend) (+100 more)
+### Community 3 - "req"
+Cohesion: 0.02
+Nodes (89): 2) `retry-policy-tuner` cobre `scrape` + `web`, Registro de divergências, ref_npm_lovable_dev, ref_npm_supabase, ref_npm_web_push_3_6_7, ref_npm_zod_3_23_8, ref_npm_zod_4_6_7, ALLOWED_ORIGINS (+81 more)
 
-### Community 4 - "corsPara"
+### Community 4 - "useAuth"
 Cohesion: 0.03
-Nodes (89): Registro de divergências, ref_npm_supabase, ref_npm_web_push_3_6_7, ref_npm_zod_3_23_8, ALLOWED_ORIGINS, CorpoSchema, json(), log() (+81 more)
+Nodes (124): Fora de escopo (roadmap), ADR-022 — Rodada #28: Excelência Funcional & Acessibilidade, Consequências, Contexto, Correções aplicadas, D1 — Optimistic locking silenciosamente quebrado em `useDeals.updateDeal`, D2 — 4 `window.confirm` remanescentes (não 5 como o inventário R27 sugeria), Descobertas críticas nesta rodada (+116 more)
 
-### Community 5 - "useActiveOrganization"
+### Community 5 - "cn"
 Cohesion: 0.03
-Nodes (101): Etapa 011 — Condicionar as consultas do painel inicial à existência da organização ativa, Etapa 064 — Trocar os indicadores fictícios da tela "Status do Sistema" por dados reais, Onda 1 — Segurança e risco de perda de dado, Onda 5 — Robustez: erros, estados, concorrência, EmailTemplatesTab(), CommandPalette(), Header, extractError() (+93 more)
+Nodes (105): @radix-ui/react-toast, MFAVerifyProps, AgentMessage, MessageBubble(), WELCOME_MSG, Breakdown(), AutomationEventsFeed(), levelIcon() (+97 more)
 
 ### Community 6 - "framer-motion"
 Cohesion: 0.03
-Nodes (90): 3.11 Error Handling, class-variance-authority, framer-motion, @radix-ui/react-dialog, ActivityFeed, iconMap, AttributionTab(), cardVariants (+82 more)
+Nodes (88): 3.11 Error Handling, class-variance-authority, framer-motion, @radix-ui/react-dialog, ActivityFeed, iconMap, AttributionTab(), cardVariants (+80 more)
 
-### Community 7 - "withOrg.ts"
+### Community 7 - "ref_node_fs"
+Cohesion: 0.02
+Nodes (78): ref_node_fs, ref_node_path, typescript, dupTotal, lostTotal, rand, report, Result (+70 more)
+
+### Community 8 - "exigirLinhaGravada"
 Cohesion: 0.03
-Nodes (76): ADR-007: Multi-tenant Defense-in-Depth com Proxy Wrapper (`withOrg`), Consequências, Contexto, Decisão, Referências, Status, Multi-tenant — `withOrg` é obrigatório no front, B. 04-PLANO — etapas 148 a 300 (linhas 2351–4677) (+68 more)
+Nodes (95): Inconsistências internas do próprio doc, 2. As 23 views — classificação com evidência, 3. Recursos transversais, 4. Código morto — critério de detecção testado, 5. Lacunas desta dimensão, Dimensão 1 — Frontend / Apresentação, 3. Functions chamadas pelo frontend (28), 3. Matriz Comparativa (+87 more)
 
-### Community 8 - "gmaps-proxy/index.ts"
+### Community 9 - "Index.tsx"
 Cohesion: 0.03
-Nodes (80): Multi-tenant — `service_role` nas edge functions é bypass de RLS, docs/webhooks.md, docs/schema-tabelas-principais.md (53 tabelas documentadas), 6. Paralisado — parcial, aguardando continuação, decisão ou credencial (18), Etapa 031 — Exigir pertencimento à organização no disparo de campanhas, Etapa 032 — Exigir pertencimento à organização na consulta de envios de webhook, ActionSchema, ALLOWED_ORIGINS (+72 more)
+Nodes (81): 9. Itens IMPLEMENTADO (tabela compacta, para provar cobertura), 3. Achados de QA confirmados como FECHADOS, 3.10 Personalização, 3.2 Realtime, 3.3 Atalhos de Teclado (`useKeyboardShortcuts`), 3.4 Mobile, 3.6 Acessibilidade (a11y), 3.7 PWA (+73 more)
 
-### Community 9 - "Itens IMPLEMENTADO (prova de cobertura)"
+### Community 10 - "ref_https"
 Cohesion: 0.04
-Nodes (93): Decisão, Fora de escopo (roadmap), ADR-022 — Rodada #28: Excelência Funcional & Acessibilidade, Consequências, Contexto, Correções aplicadas, D1 — Optimistic locking silenciosamente quebrado em `useDeals.updateDeal`, D2 — 4 `window.confirm` remanescentes (não 5 como o inventário R27 sugeria) (+85 more)
+Nodes (71): RFC-4180, Multi-tenant — `service_role` nas edge functions é bypass de RLS, docs/schema-tabelas-principais.md (53 tabelas documentadas), 6. Paralisado — parcial, aguardando continuação, decisão ou credencial (18), Etapa 031 — Exigir pertencimento à organização no disparo de campanhas, Etapa 032 — Exigir pertencimento à organização na consulta de envios de webhook, ref_https, CorpoSchema (+63 more)
 
-### Community 10 - "DealsView.tsx"
+### Community 11 - "useActiveOrganization"
 Cohesion: 0.04
-Nodes (75): @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, fmtValue(), formatCurrency(), GoalCard(), formatValue(), initials() (+67 more)
+Nodes (83): Etapa 011 — Condicionar as consultas do painel inicial à existência da organização ativa, Etapa 064 — Trocar os indicadores fictícios da tela "Status do Sistema" por dados reais, Onda 1 — Segurança e risco de perda de dado, Onda 5 — Robustez: erros, estados, concorrência, CommandPalette(), Header, extractError(), InstagramEnqueuePanel() (+75 more)
 
-### Community 11 - "exigirLinhaGravada"
-Cohesion: 0.04
-Nodes (80): Inconsistências internas do próprio doc, GoalsTab(), SatisfactionTab(), OAuthSnapshotsPanel(), PartitionAdvisoryPanel(), nomeDoMembro(), TeamsSection(), OrganizationsView() (+72 more)
-
-### Community 12 - "react"
-Cohesion: 0.05
-Nodes (63): react, COLUNAS_FACETAS, COLUNAS_LISTA, EmpresaDb, LinhaFaceta, PaginaEmpresas, REASON_STYLES, ICPConfigView() (+55 more)
-
-### Community 13 - "ref_https"
-Cohesion: 0.04
-Nodes (60): 1. Operadores e o dado que o sistema realmente envia, 2. Cláusulas que o instrumento assinado precisa ter (art. 39), 3. Regra de operação que a plataforma já entrega ao cliente, 4. Pendências, DPA — Acordo de Tratamento de Dados com Operadores (LGPD art. 39), G1-1 · Crítica · CONFIRMADO · RASTREADO+EXECUTADO — SELECT sem organização ativa roda sem filtro de organização e sem filtro de soft delete, Etapa 111 — Passar as leituras e escritas de negócios pelo wrapper de organização, ref_https (+52 more)
-
-### Community 14 - "useDemo"
-Cohesion: 0.04
-Nodes (65): GAPS-ENTERPRISE.md (§2.10 Operações & DevEx), 3. Achados de QA confirmados como FECHADOS, AdminRoute(), COLORS, AnalyticsCompany, AnalyticsGrowthPoint, AnalyticsScrapeJob, AnalyticsWorkflow (+57 more)
-
-### Community 15 - "ref_node_fs"
+### Community 12 - "vitest"
 Cohesion: 0.03
-Nodes (51): ref_node_fs, typescript, dupTotal, lostTotal, rand, report, Result, results (+43 more)
+Nodes (41): @testing-library/react, vitest, CompanyPagination(), CompanyPaginationProps, estado, tarefaBase, CASES, Family (+33 more)
 
-### Community 16 - "gerar.mjs"
+### Community 13 - "public-api/index.ts"
+Cohesion: 0.04
+Nodes (54): ALLOWED_ORIGINS, getCorsHeaders(), isLocalDevOrigin(), MessageSchema, BodySchema, FIELD_MASK, GOOGLE_MAPS_API_KEY, json() (+46 more)
+
+### Community 14 - "fetchComPrazo"
+Cohesion: 0.04
+Nodes (60): 1. Operadores e o dado que o sistema realmente envia, 2. Cláusulas que o instrumento assinado precisa ter (art. 39), 3. Regra de operação que a plataforma já entrega ao cliente, 4. Pendências, DPA — Acordo de Tratamento de Dados com Operadores (LGPD art. 39), G1-1 · Crítica · CONFIRMADO · RASTREADO+EXECUTADO — SELECT sem organização ativa roda sem filtro de organização e sem filtro de soft delete, Etapa 111 — Passar as leituras e escritas de negócios pelo wrapper de organização, json() (+52 more)
+
+### Community 15 - "gerar.mjs"
 Cohesion: 0.03
 Nodes (68): AGG_KEYS, aliasesByBase, ALL, allDocs, ambiguos, apiHttp, args, banco (+60 more)
 
-### Community 17 - "ref_node_path"
-Cohesion: 0.03
-Nodes (56): eslint, ref_node_assert, ref_node_child_process, ref_node_os, ref_node_path, ref_node_test, prettier, fixture() (+48 more)
-
-### Community 18 - "vitest"
+### Community 16 - "CompanyDetailModal.tsx"
 Cohesion: 0.04
-Nodes (35): @testing-library/react, vitest, CompanyPagination(), CompanyPaginationProps, estado, tarefaBase, CASES, Family (+27 more)
+Nodes (68): GAPS-ENTERPRISE.md (§2.4 Data Enrichment), 04-PLANO (§Onda 2 — Fluxos principais, Etapas 047–092), 3. Implementado errado (26), 2.10 Campanhas (`CampaignsView`), 2.11 Agente IA (`AIAgentView`), 2.12 Configurações (`SettingsView`), 2.3 Configurar IPC (`ICPConfigView`), 2.4 Empresas (`CompaniesView`) (+60 more)
 
-### Community 19 - "public-api/index.ts"
-Cohesion: 0.04
-Nodes (49): BodySchema, FIELD_MASK, GOOGLE_MAPS_API_KEY, json(), LOVABLE_API_KEY, SUPABASE_SERVICE_ROLE_KEY, ALLOWED_ORIGINS, DAILY_SEARCH_QUOTA (+41 more)
+### Community 17 - "CompaniesView.tsx"
+Cohesion: 0.06
+Nodes (56): COLUNAS_FACETAS, COLUNAS_LISTA, EmpresaDb, LinhaFaceta, PaginaEmpresas, REASON_STYLES, accountDomain(), DeliverabilityCheckDialog() (+48 more)
 
-### Community 20 - "generate.py"
-Cohesion: 0.08
-Nodes (72): collections, analyze_code_file(), balanced(), build_access(), build_audit(), build_dataflow(), chain(), collect_existing_docs() (+64 more)
-
-### Community 21 - "lushaMocks.ts"
+### Community 18 - "lushaMocks.ts"
 Cohesion: 0.05
 Nodes (45): deal_activities, deal_stages, deals, ADR-027 — Rodada #33 · E2E ampliado do módulo Lusha, Consequências, Contexto, Decisão, Fora de escopo (+37 more)
 
-### Community 22 - "Onda 3 — Integridade de dados e regras de negócio"
+### Community 19 - "tooltip.tsx"
 Cohesion: 0.05
-Nodes (60): 9. Itens IMPLEMENTADO (tabela compacta, para provar cobertura), GAPS-ENTERPRISE.md (§2.4 Data Enrichment), 1. Placar, 3. Implementado errado (26), 2. As 23 views — classificação com evidência, 3. Recursos transversais, 4. Código morto — critério de detecção testado, 5. Lacunas desta dimensão (+52 more)
+Nodes (39): HighlightText(), defaultProps, queryClient, baseWorkflow, chamadas, { toggleStatus, rows }, CAMPANHA, campanhasMock (+31 more)
+
+### Community 20 - "generate.py"
+Cohesion: 0.09
+Nodes (70): collections, analyze_code_file(), balanced(), build_access(), build_audit(), collect_existing_docs(), collect_rules(), detect_features() (+62 more)
+
+### Community 21 - "web-scrape-worker/index.ts"
+Cohesion: 0.06
+Nodes (52): SourceComparisonReport(), MetricConfig, SourceComparisonSummaryProps, bucketLabel(), HEADERS, SourceComparisonTable(), SourceComparisonTableProps, buildReportCsv() (+44 more)
+
+### Community 22 - "lucide-react"
+Cohesion: 0.05
+Nodes (47): 2.4 Data Enrichment (P1), lucide-react, AuthLogo(), EmailInput(), EmailInputProps, ForgotPasswordOverlay(), ForgotPasswordOverlayProps, GoogleLoginButton() (+39 more)
 
 ### Community 23 - "dependencies"
 Cohesion: 0.03
@@ -901,2083 +907,2103 @@ Nodes (65): dependencies, class-variance-authority, clsx, cmdk, date-fns, @dnd-k
 
 ### Community 24 - "campaign-dispatch/index.ts"
 Cohesion: 0.06
-Nodes (57): Integrações externas — referência para agentes, Modo mock, Quem está vivo de verdade, Testes Deno × Vitest, GAPS-ENTERPRISE.md (§4 Roadmap — itens não concluídos), 3. 🟨 IMPLEMENTADO_PARCIAL (7), 2.3 Outreach & Engagement (P0), buildRfc822Id() (+49 more)
+Nodes (58): Integrações externas — referência para agentes, Modo mock, Quem está vivo de verdade, Testes Deno × Vitest, GAPS-ENTERPRISE.md (§2.1 Multi-tenancy & Organizações), GAPS-ENTERPRISE.md (§4 Roadmap — itens não concluídos), 3. 🟨 IMPLEMENTADO_PARCIAL (7), 2.3 Outreach & Engagement (P0) (+50 more)
 
-### Community 25 - "lucide-react"
+### Community 25 - "corsPara"
 Cohesion: 0.05
-Nodes (40): lucide-react, AuthLogo(), EmailInput(), ForgotPasswordOverlay(), ForgotPasswordOverlayProps, GoogleLoginButton(), GoogleLoginButtonProps, fadeUp (+32 more)
+Nodes (45): CNPJA_API_KEY, json(), LIMIT_AUTH_RPM, LIMIT_OPEN_RPM, json(), GMAIL_SCOPES, json(), OUTLOOK_SCOPES (+37 more)
 
-### Community 26 - "tooltip.tsx"
-Cohesion: 0.05
-Nodes (33): campanha, dados, CompanyTable(), getScoreColor(), qc, empresa, qc, state (+25 more)
-
-### Community 27 - "use-toast.ts"
+### Community 26 - "Itens IMPLEMENTADO (prova de cobertura)"
 Cohesion: 0.04
-Nodes (49): ChecklistRow(), RedirectUriChecklist(), RedirectUriChecklistProps, severityIcon(), LuxImage(), LuxImageProps, ActiveSessionsPanel(), formatWhen() (+41 more)
+Nodes (55): Decisão, 1. Veredito, 2. GAPS-ENTERPRISE, categoria por categoria, 3. Quick Wins do GAPS-ENTERPRISE (10 itens), 4. As 7 features "enterprise P1/P2" do backlog, 5. Estado de saude medido, 6. O que realmente falta (honesto), 7. Correcao ao backlog anterior (+47 more)
 
-### Community 28 - "package.json"
-Cohesion: 0.04
-Nodes (58): engines, node, name, private, type, version, clsx, commitlint (+50 more)
+### Community 27 - "package.json"
+Cohesion: 0.03
+Nodes (59): engines, node, name, private, type, version, clsx, commitlint (+51 more)
 
-### Community 29 - "StakeholderCard.tsx"
+### Community 28 - "App.tsx"
 Cohesion: 0.06
-Nodes (42): 2.6 Stakeholders (`StakeholderFinderView`), CopyButton(), ADR-0021, Forca, normalizeStrength(), strengthColors, strengthLabel(), ADR-0021 (+34 more)
+Nodes (47): 1. Arquitetura de navegação, 3.1 Telas / rotas (frontend), 2. Rotas (URLs) — 12 declaradas, 05 — PROGRESSO DA EXECUÇÃO, Achados novos (anotados durante a execução), Levantamentos entregues, Onda 4 — Funcionalidades incompletas, next-themes (+39 more)
 
-### Community 30 - "scripts"
+### Community 29 - "lib.mjs"
+Cohesion: 0.10
+Nodes (55): ref_node_events, ref_node_os, ref_node_string_decoder, acquire(), activeChildren, checked(), commitWithHooks(), dependencyFingerprint() (+47 more)
+
+### Community 30 - "send-scheduled-reports/index.ts"
+Cohesion: 0.05
+Nodes (42): 04-PLANO (§Ações imediatas, L58–64), 04-PLANO (§Onda 4 — Funcionalidades incompletas, Etapas 143–147 deste bloco), Descoberta transversal (muda leitura do 05-PROGRESSO), ALLOWED_ORIGINS, DAILY_SEARCH_QUOTA, SearchInput, SearchSchema, AgendaDoRelatorio (+34 more)
+
+### Community 31 - "scripts"
 Cohesion: 0.03
 Nodes (58): scripts, analyze, automation:check, automation:doctor, automation:graph, automation:heal, automation:install-hooks, automation:nightly (+50 more)
 
-### Community 31 - "lusha-decision-makers/index.ts"
+### Community 32 - "lusha-decision-makers/index.ts"
 Cohesion: 0.06
 Nodes (40): docs/estado/02-backend-edge-functions.md, ALLOWED_ORIGINS, CachedContactRow, log(), LogLevel, LushaApiResponse, LushaRawDecisionMaker, LushaRawItem (+32 more)
 
-### Community 32 - "reports.ts"
+### Community 33 - "reports.ts"
 Cohesion: 0.06
 Nodes (43): RFC-5545, GAPS-ENTERPRISE.md (§2.7 Integrações & API), CampaignMessagesDrawer(), csv(), dataHora(), rotuloDaEtapa(), campanha, estado (+35 more)
 
-### Community 33 - "graphify-local.mjs"
+### Community 34 - "graphify-local.mjs"
 Cohesion: 0.10
-Nodes (49): Onda 8 — Higiene: código morto, CI, observabilidade, `job_exports`, `org_proxies`, `org_scrape_rate_limits`, `places_api_usage`, Raspagem (GMaps), `scrape_dead_letter`, `scrape_jobs` (+41 more)
+Nodes (49): Onda 8 — Higiene: código morto, CI, observabilidade, `campaign_events`, `campaign_messages`, `campaign_recipients`, `campaign_replies`, `campaigns`, Campanhas & Email, `email_accounts` (+41 more)
 
-### Community 34 - "lib.mjs"
-Cohesion: 0.12
-Nodes (49): ref_node_events, ref_node_string_decoder, acquire(), activeChildren, checked(), commitWithHooks(), dependencyFingerprint(), digest() (+41 more)
-
-### Community 35 - "Itens AUSENTE / PARCIAL / NÃO VERIFICÁVEL (detalhe)"
-Cohesion: 0.04
-Nodes (46): Bloco B — Roadmap enterprise (`docs/GAPS-ENTERPRISE.md`), Contagem por status (itens únicos de §1, §2, §4, §5 e §6; a §3 vem à parte), GAPS-ENTERPRISE.md (§1 Resumo Executivo), GAPS-ENTERPRISE.md (§2.1 Multi-tenancy & Organizações), GAPS-ENTERPRISE.md (§2.2 CRM & Pipeline), GAPS-ENTERPRISE.md (§5 Quick Wins — não concluídos), GAPS-ENTERPRISE.md (§6 Ameaças / posicionamento), GAPS-ENTERPRISE.md (Resumo Final) (+38 more)
-
-### Community 36 - "ONDA 5 — Robustez: erros, estados e concorrência (181–232)"
+### Community 35 - "ONDA 5 — Robustez: erros, estados e concorrência (181–232)"
 Cohesion: 0.04
 Nodes (53): Etapa 181 — Aplicar tempo-limite às chamadas externas do disparo de campanhas, Etapa 182 — Aplicar tempo-limite às chamadas da leitura de respostas de e-mail, Etapa 183 — Aplicar tempo-limite às chamadas do envio de relatórios agendados, Etapa 184 — Aplicar tempo-limite às chamadas do retorno de conexão de e-mail, Etapa 185 — Aplicar tempo-limite às chamadas do portal de automação externa, Etapa 186 — Aplicar tempo-limite à chamada do agente de IA, Etapa 187 — Aplicar tempo-limite à extração de conteúdo web, Etapa 188 — Aplicar tempo-limite às chamadas de enriquecimento de contato (+45 more)
 
-### Community 37 - "execucao.ts"
+### Community 36 - "lint-ratchet.mjs"
+Cohesion: 0.09
+Nodes (46): anchoredKey(), changedLintableFiles(), changedPaths(), changedRemovedFiles(), compareBaseline(), createBaseline(), createSnapshot(), eslintCommandArguments() (+38 more)
+
+### Community 37 - "email-verify/index.ts"
 Cohesion: 0.08
-Nodes (39): 4.4 Integrações (26 abertos), RECONFERIDO em 2026-11-25: FECHADO (fases dirigidas por `steps`), declaredPhases(), phaseEnabled(), WorkflowPhase, AcaoDePasso, ALIAS_DE_EMPRESA, avaliarCondicao() (+31 more)
+Nodes (41): RFC-5321, checkDeliverability(), DeliverabilityResult, DeliverabilitySchema, RFC-6376, RFC-7505, converseSmtp(), DISPOSABLE_DOMAINS (+33 more)
 
 ### Community 38 - "scim-core.ts"
 Cohesion: 0.08
 Nodes (44): 1. O que o item pedia, 2. Método, 3. Tabela completa, 4. Os guards manuais que importam (verificados linha a linha), 5. Lacunas reais encontradas, 6. Ações recomendadas (não aplicadas nesta PR), Inventário de validação de payload das edge functions (SC20), scimError() (+36 more)
 
-### Community 39 - "test_snapshot.py"
+### Community 39 - "SettingsView.tsx"
+Cohesion: 0.06
+Nodes (39): ICPConfigView(), ApiLatencyAlertSettingsCard(), clamp(), fmtMs(), OrgRateLimitsView(), ActiveSessionsPanel(), formatWhen(), CampoCredencial (+31 more)
+
+### Community 40 - "test_snapshot.py"
 Cohesion: 0.06
 Nodes (40): argparse, contextlib, copy, datetime, importlib_util, io, json, os (+32 more)
 
-### Community 40 - "automation.mjs"
+### Community 41 - "automation.mjs"
 Cohesion: 0.12
 Nodes (45): adapter(), appendExclude(), APPROVED, atomic(), command(), digest(), doctor(), EVENTS (+37 more)
 
-### Community 41 - "lint-ratchet.mjs"
-Cohesion: 0.10
-Nodes (41): `deal_stages`, `deals`, anchoredKey(), changedLintableFiles(), changedPaths(), changedRemovedFiles(), compareBaseline(), createBaseline() (+33 more)
+### Community 42 - "ref_node_child_process"
+Cohesion: 0.05
+Nodes (30): eslint, ref_node_assert, ref_node_child_process, ref_node_test, prettier, fixture(), GERADOR, isolatedFixture() (+22 more)
 
-### Community 42 - "View"
-Cohesion: 0.07
-Nodes (33): 3.5 Navegação e Histórico, BreadcrumbEntry, CommandPaletteProps, BreadcrumbItem, HeaderProps, MobileBottomNavProps, SHORTCUT_VIEWS, SidebarProps (+25 more)
+### Community 43 - "usePiiRules.ts"
+Cohesion: 0.06
+Nodes (39): A.1 AUSENTE / PARCIAL (detalhe), G21-1 · Média · CONFIRMADO · RASTREADO — Menu mostra auditoria e infraestrutura para todos os papéis, Etapa 158 — Restringir o simulador de falhas a administradores, IntegrationsView(), AuditTrailPanel(), ChaosEngineeringPanel(), ErrosClientePanel(), acesso (+31 more)
 
-### Community 43 - "ONDA 3 — Integridade de dados e regras de negócio (093–142)"
+### Community 44 - "ONDA 3 — Integridade de dados e regras de negócio (093–142)"
 Cohesion: 0.04
 Nodes (46): Etapa 093 — Fazer o cálculo de pontuação ler o formato que a tela de perfil ideal grava, Etapa 094 — Cobrir o cálculo de pontuação com teste no formato real da tela, Etapa 096 — Fazer os pesos configurados pelo usuário influenciarem a pontuação, Etapa 097 — Avaliar os critérios de funcionários, faturamento e presença online, Etapa 098 — Permitir recálculo de pontuação de empresas já pontuadas, Etapa 099 — Definir um único limite de "lead qualificado" e colocá-lo num só lugar, Etapa 101 — Preencher a data de fechamento dos negócios já fechados, Etapa 102 — Confirmar que o ranking de vendedores passou a mostrar dados (+38 more)
 
-### Community 44 - "log-estruturado.ts"
-Cohesion: 0.08
-Nodes (34): pagina(), BodySchema, json(), ParamsSchema, abrirCanal(), ALLOWED_ORIGINS, Canal, Corpo (+26 more)
+### Community 45 - "supabase/types.ts"
+Cohesion: 0.06
+Nodes (40): Onda 7 — Experiência de uso e consistência, EmailTemplatesTab(), CASOS, QueryOptions, state, classify(), EmailAccountAuditAction, EmailAccountAuditEntry (+32 more)
 
-### Community 45 - "snapshot.py"
+### Community 46 - "use-toast.ts"
+Cohesion: 0.07
+Nodes (37): AuthUrlConfirmDialog(), generateNonce(), DryRunLogsPanel(), EnvProfilesPanelProps, DryRunResult, OAuthSandboxPanel(), Provider, ScopeType (+29 more)
+
+### Community 47 - "snapshot.py"
 Cohesion: 0.13
 Nodes (43): Connection, decimal, hashlib, psycopg_rows, excluded_sql(), get_columns(), get_constraints(), get_cron() (+35 more)
 
-### Community 46 - "20261214210000_mensageria_multicanal_g9.sql"
+### Community 48 - "View"
+Cohesion: 0.07
+Nodes (32): 3.5 Navegação e Histórico, AppBreadcrumbsProps, CommandPaletteProps, BreadcrumbItem, HeaderProps, MobileBottomNavProps, SidebarProps, BoasVindasMembroProps (+24 more)
+
+### Community 49 - "20261214210000_mensageria_multicanal_g9.sql"
 Cohesion: 0.05
 Nodes (39): auth, accepted_audiences, issuer, type, mcp, server, tools, path (+31 more)
 
-### Community 47 - "send-scheduled-reports/index.ts"
-Cohesion: 0.07
-Nodes (33): 04-PLANO (§Ações imediatas, L58–64), 04-PLANO (§Onda 4 — Funcionalidades incompletas, Etapas 143–147 deste bloco), Descoberta transversal (muda leitura do 05-PROGRESSO), AgendaDoRelatorio, devidoEm(), Frequencia, isDue(), periodStart() (+25 more)
-
-### Community 48 - "descadastro.ts"
-Cohesion: 0.09
-Nodes (29): RFC-8058, ALLOWED_ORIGINS, recordDenial(), recordDenial(), RFC-2369, UNSUBSCRIBE_MAX_AGE_SECONDS, UNSUBSCRIBE_PATH, UNSUBSCRIBE_TARGET (+21 more)
-
-### Community 49 - "workflow-engine/index.ts"
-Cohesion: 0.07
-Nodes (30): GAPS-ENTERPRISE.md (§2.5 Workflows & Automação), hasMinRole(), ROLE_RANK, ehEventoValido(), EventoDeWorkflow, EVENTOS_DE_WORKFLOW, filtroValido(), gatilhoCasa() (+22 more)
-
-### Community 50 - "usePermissions"
-Cohesion: 0.08
-Nodes (34): docs/estado/03-dados-e-runtime.md, 3. Functions chamadas pelo frontend (28), CompanyReviewsList(), relativeDate(), EmailAccountsPanel(), kindBadgeVariant(), OrgViolationsView(), OrgMfaPolicyPanel() (+26 more)
-
-### Community 51 - "03 — ACHADOS, AGRUPADOS POR CAUSA RAIZ"
-Cohesion: 0.05
-Nodes (41): 03 — ACHADOS, AGRUPADOS POR CAUSA RAIZ, Contagem, G10-1 · **CRÍTICA** · CONFIRMADO · **EXECUTADO** — O repositório é público, ao contrário de tudo o que a documentação afirma, G10-2 · **CRÍTICA** · CONFIRMADO · RASTREADO — Função pública entrega a chave mestra do banco a quem apresentar uma senha que está no código, G10 — Chave de acesso total ao banco publicada em repositório aberto, G11-1 · **CRÍTICA** · CONFIRMADO · RASTREADO — `mcp-query` roda SQL livre com a chave mestra; o filtro de comandos destrutivos deixa passar `DELETE`, `UPDATE` e `GRANT`, G11 — Execução de SQL arbitrário em produção, protegida só por um texto fixo, G15-1 · Alta · CONFIRMADO (no versionado) · RASTREADO — Três funcionalidades gravam no vazio e exibem sucesso (+33 more)
-
-### Community 52 - "ONDA 1 — Segurança e risco de perda de dado (001–046)"
+### Community 50 - "ONDA 1 — Segurança e risco de perda de dado (001–046)"
 Cohesion: 0.05
 Nodes (42): Etapa 001 — Fazer os guardas de banco do CI falharem quando não houver conexão com o banco, Etapa 002 — Cadastrar o segredo de conexão de leitura do banco para o CI, Etapa 003 — Remover a função `migrate-helper` do repositório, Etapa 004 — Adicionar ao deploy de edge functions uma trava que recusa função que devolva segredo, Etapa 005 — Ampliar a varredura de segredos do CI para chaves de banco, JWT e tokens, Etapa 006 — Remover endereço e chave cravados da suíte de garantias de acesso, Etapa 008 — Fazer o teste de classificação de tabelas comparar com o banco, não com uma lista escrita à mão, Etapa 009 — Classificar as quatro tabelas de organização que faltam no wrapper (+34 more)
 
-### Community 53 - "conversation-intel-core.ts"
-Cohesion: 0.09
-Nodes (32): GAPS-ENTERPRISE.md (§2.9 IA & ML), tone(), LLM, ALLOWED_ORIGINS, HealthCheckResult, AnaliseNormalizada, calcularTalkRatio(), ContextoDaMensagem (+24 more)
-
-### Community 54 - "ONDA 2 — Fluxos principais quebrados (047–092)"
+### Community 51 - "ONDA 2 — Fluxos principais quebrados (047–092)"
 Cohesion: 0.05
-Nodes (41): Etapa 048 — Garantir que a lista de descadastros de e-mail nunca seja consultada sem o filtro de excluídos, Etapa 049 — Corrigir a coluna de rótulo da aba Negócios na lixeira, Etapa 050 — Criar um teste que compare o mapa de rótulos da lixeira com o schema, Etapa 051 — Gravar os resultados obtidos no caminho de contingência da raspagem, Etapa 052 — Gravar os resultados no segundo caminho de contingência, dentro do proxy de raspagem, Etapa 053 — Parar de pagar duas vezes pela mesma busca na sincronização de resultados, Etapa 054 — Parar de importar jobs de outros clientes do raspador compartilhado, Etapa 055 — Registrar e relatar os jobs importados indevidamente (+33 more)
+Nodes (40): Etapa 048 — Garantir que a lista de descadastros de e-mail nunca seja consultada sem o filtro de excluídos, Etapa 049 — Corrigir a coluna de rótulo da aba Negócios na lixeira, Etapa 050 — Criar um teste que compare o mapa de rótulos da lixeira com o schema, Etapa 051 — Gravar os resultados obtidos no caminho de contingência da raspagem, Etapa 052 — Gravar os resultados no segundo caminho de contingência, dentro do proxy de raspagem, Etapa 053 — Parar de pagar duas vezes pela mesma busca na sincronização de resultados, Etapa 054 — Parar de importar jobs de outros clientes do raspador compartilhado, Etapa 055 — Registrar e relatar os jobs importados indevidamente (+32 more)
 
-### Community 55 - "scoring.ts"
-Cohesion: 0.09
-Nodes (33): Pontuação IPC — uma formula só, em `_shared/domain/ipc/scoring.ts`, G28-1 · **CRÍTICA** · CONFIRMADO · RASTREADO — A tela "Perfil de Cliente Ideal" não altera a pontuação de nenhuma empresa, G28-2 · Alta · CONFIRMADO · RASTREADO — "Lead qualificado" tem quatro definições diferentes no mesmo sistema, G28 — O coração do produto: a pontuação de perfil ideal (ICP) está desligada da tela que a configura, Etapa 095 — Unificar a fórmula de pontuação entre os dois caminhos, ALIAS_ID, CriterionLike, fromList() (+25 more)
+### Community 52 - "workflow-engine/index.ts"
+Cohesion: 0.06
+Nodes (25): 4. Marcado como feito em `qa/05-PROGRESSO.md` sem estar (5), isMissingConstraint(), mergeByNaturalKey(), naturalKeyOf(), upsertCompanies(), UpsertCompaniesResult, hasMinRole(), ROLE_RANK (+17 more)
 
-### Community 56 - "CampaignsView.test.tsx"
-Cohesion: 0.07
-Nodes (21): baseWorkflow, chamadas, { toggleStatus, rows }, CAMPANHA, campanhasMock, chamadas, chamadas, { rows } (+13 more)
-
-### Community 57 - "oracle-enrich-contact/index.ts"
+### Community 53 - "oracle-enrich-contact/index.ts"
 Cohesion: 0.09
 Nodes (27): ALLOWED_ORIGINS, ContactRow, enrichOne(), EnrichResult, InputSchema, lerPrecosDeEnriquecimento(), pickBestEmail(), pickBestPhone() (+19 more)
 
-### Community 58 - "MonitoringView.tsx"
+### Community 54 - "Prospecção / CRM"
+Cohesion: 0.05
+Nodes (36): `api_keys`, `api_request_logs`, `companies`, `company_reviews`, `deal_activities`, `deal_stages`, `deal_tasks`, `deals` (+28 more)
+
+### Community 55 - "descadastro.ts"
 Cohesion: 0.11
-Nodes (31): ApiLatencyPanel(), fmtMs(), LatencyRow(), LatencyRowProps, SEVERITY_STYLES, WINDOWS, DbHealthDashboard(), formatBytes() (+23 more)
+Nodes (27): RFC-8058, comRodapeDeDescadastro(), listUnsubscribeHeaders(), RFC-2369, UNSUBSCRIBE_MAX_AGE_SECONDS, UNSUBSCRIBE_PATH, UNSUBSCRIBE_TARGET, unsubscribeUrl() (+19 more)
 
-### Community 59 - "web-scrape-worker/index.ts"
-Cohesion: 0.12
-Nodes (29): checkCircuitBreaker(), baixarRobots(), descobrirPaginas(), GRUPOS, PaginaDescoberta, ResultadoDescoberta, semBarraFinal(), UA_SCRAPER (+21 more)
+### Community 56 - "webhook-dispatcher/index.ts"
+Cohesion: 0.10
+Nodes (22): docs/webhooks.md, isRateLimited(), isTransientFailure(), assertSafeOutboundUrl(), checkUrlSyncPart(), isDisallowedHostLiteral(), isPrivateOrReservedIPv4(), isPrivateOrReservedIPv6() (+14 more)
 
-### Community 60 - "ONDA 4 — Funcionalidades incompletas (143–180)"
+### Community 57 - "ONDA 4 — Funcionalidades incompletas (143–180)"
 Cohesion: 0.06
 Nodes (36): Etapa 143 — Fazer a aba de relatórios agendados funcionar de ponta a ponta, Etapa 144 — Agendar o envio dos relatórios agendados, Etapa 145 — Agendar a limpeza dos registros de auditoria com mais de 90 dias, Etapa 146 — Padronizar a autenticação de agendamento nas três funções que usam o modelo antigo, Etapa 147 — Verificar quais rotinas agendadas estão de fato rodando, Etapa 148 — Versionar os agendamentos que existem no banco e não no repositório, Etapa 149 — Implementar o registro de consumo de crédito da Lusha, Etapa 150 — Mostrar ao dono o consumo de crédito por organização (+28 more)
 
-### Community 61 - ".metadata"
+### Community 58 - ".metadata"
 Cohesion: 0.16
 Nodes (8): function(), migration(), 24 sequências: seção × histórico/SQL disponível × repetição × recuperação., SnapshotFailureMatrixTests, SnapshotFixture, SnapshotHeartbeatTests, SnapshotSQLRecoveryTests, structural_records()
 
-### Community 62 - "orgErrorHandler.ts"
-Cohesion: 0.12
-Nodes (31): GlobalOrgErrorListener(), OrgErrorBanner(), clearOrgErrorBanner(), copyForMismatch(), copyForMissing(), emit(), ENTITY_LABELS, entityLabel() (+23 more)
+### Community 59 - "useApiKeys.ts"
+Cohesion: 0.08
+Nodes (30): ADR-007: Multi-tenant Defense-in-Depth com Proxy Wrapper (`withOrg`), Consequências, Contexto, Decisão, Referências, Status, Multi-tenant — `withOrg` é obrigatório no front, B. 04-PLANO — etapas 148 a 300 (linhas 2351–4677) (+22 more)
 
-### Community 63 - "useCnpjEnrich.ts"
-Cohesion: 0.09
-Nodes (30): AddCompanyDialog(), deFirmographics(), FirmographicsPanel(), formatarData(), formatarUsd(), numeroOuNulo(), LINHA, QueryOptions (+22 more)
+### Community 60 - "company-filters-utils.ts"
+Cohesion: 0.10
+Nodes (27): Company, contarPorEstagio(), COR_BARRA, LifecycleFunnel(), LifecycleFunnelProps, Company, dataCurta(), LifecycleSection() (+19 more)
 
-### Community 64 - "Campanhas & Email"
-Cohesion: 0.06
-Nodes (34): `api_keys`, `api_request_logs`, `campaign_events`, `campaign_messages`, `campaign_recipients`, `campaign_replies`, `campaigns`, Campanhas & Email (+26 more)
-
-### Community 65 - "social-signals.ts"
+### Community 61 - "social-signals.ts"
 Cohesion: 0.11
 Nodes (32): CartaoPost(), formatarData(), formatarNumero(), SENTIMENTO_ESTILO, SocialTab(), SocialTabProps, SocialSignals, useColetarSinaisSociais() (+24 more)
 
-### Community 66 - "apify-gateway.ts"
+### Community 62 - "MonitoringView.tsx"
+Cohesion: 0.12
+Nodes (29): ApiLatencyPanel(), fmtMs(), LatencyRow(), LatencyRowProps, SEVERITY_STYLES, WINDOWS, LatencySparkline(), LatencySparklineProps (+21 more)
+
+### Community 63 - "apify-gateway.ts"
 Cohesion: 0.12
 Nodes (31): Uso típico, docs/apify-mock-mode.md, docs/estado/04-integracoes.md, 4.1 — Como os 3 itens restantes foram medidos em 2026-12-05, 4.2 Prova ao vivo (2026-12-06, produção `pttzwlbidamibjssqiqb`), 4. 🟦 SUGERIDO_OU_INICIADO — construídas e desligadas (7), APIFY_STATUS, ApifyClientOptions (+23 more)
 
-### Community 67 - "PasswordStrengthMeter.tsx"
+### Community 64 - "PasswordStrengthMeter.tsx"
 Cohesion: 0.06
 Nodes (31): docs/auth.md (arquivo em texto puro — não estava em base64), 🔑 Amtenticação Social, 📝 Auditoria, 🚡 Checklist Auth, Estratégia de Autenticação — LUX IA, 📱 Multi-Fator (MFA) -- Melhoria I41, 🔷 OTP / Magic Link Expiry, 🛡✆ Rate Limiting (Brute-Force) (+23 more)
 
-### Community 68 - "useOracleV2.ts"
-Cohesion: 0.09
-Nodes (27): ADR-021 Rodada 27, OracleV2Panel(), BitrixReadiness, computeBitrixReadiness(), formatPushResumo(), PushResumoTexto, invokeMock, ApolloFallbackReport (+19 more)
-
-### Community 69 - "Login.tsx"
+### Community 65 - "Login.tsx"
 Cohesion: 0.09
 Nodes (25): 3.1 Autenticação (`Login.tsx`, `AuthContext`), Login, FloatingParticles(), Particle, GOLD_COLORS, GoldConfetti(), Particle, GoogleLoadingOverlay() (+17 more)
 
-### Community 70 - "news-signals.ts"
+### Community 66 - "news-signals.ts"
 Cohesion: 0.11
 Nodes (29): enviarPerfil(), lerConfig(), normalizarUrl(), buscarFeed(), coletarEmpresa(), Empresa, responder(), ResultadoEmpresa (+21 more)
 
-### Community 71 - "WorkflowCard.tsx"
-Cohesion: 0.12
-Nodes (27): mockWorkflow, defaultSteps, statusConfig, stepColors, stepIcons, WorkflowCard(), WorkflowCardProps, Workflow (+19 more)
+### Community 67 - "StakeholderFinderView.tsx"
+Cohesion: 0.08
+Nodes (27): Onda 6 — Performance, AnalyticsView(), ChartPoint, CustomTooltipProps, PerformanceChart(), TooltipPayloadItem, PerformanceChart, aplicaFiltrosServidor() (+19 more)
 
-### Community 72 - "scrape-results-save.ts"
-Cohesion: 0.10
-Nodes (24): RFC-4180, UpsertStrategy, arr(), bool(), json(), mapGmapsRow(), MappedCompany, num() (+16 more)
-
-### Community 73 - "ref_node_url"
+### Community 68 - "ref_node_url"
 Cohesion: 0.07
 Nodes (25): ref_node_module, ref_node_url, FIXTURE_PATH, main(), MIGRATIONS_DIR, renderFixture(), ROOT, stripComments() (+17 more)
 
-### Community 74 - "bitrix-client.ts"
+### Community 69 - "WorkflowCard.tsx"
+Cohesion: 0.12
+Nodes (26): mockWorkflow, defaultSteps, statusConfig, stepColors, stepIcons, WorkflowCard(), WorkflowCardProps, Workflow (+18 more)
+
+### Community 70 - "bitrix-client.ts"
 Cohesion: 0.10
 Nodes (27): ALLOWED_ORIGINS, ContactRow, InputSchema, PushResult, PushStatus, SessionCtx, base(), BITRIX_CATEGORY_ID (+19 more)
 
-### Community 75 - "ApiLatencyAlertSettingsCard.tsx"
-Cohesion: 0.10
-Nodes (28): 2.1 Capacidades de coleta (o que o Firecrawl faz), 2.2 Infraestrutura de execução (o que o LUX IA tem), 2. Matriz de paridade, ApiLatencyAlertSettingsCard(), clamp(), fmtMs(), OrgRateLimitsView(), classBadge (+20 more)
-
-### Community 76 - "Sidebar.tsx"
+### Community 71 - "Sidebar.tsx"
 Cohesion: 0.11
 Nodes (26): Onda 2 — Fluxos principais quebrados, DeepLinkBridge(), isNavLink(), NAV_ITEMS, NavItem, NavItemBase, NavLinkItem, navRequirement() (+18 more)
 
-### Community 77 - "useInstagramResults.ts"
+### Community 72 - "SignalsTab.tsx"
+Cohesion: 0.10
+Nodes (23): Forca, normalizeStrength(), strengthColors, strengthLabel(), ADR-0021, EmptyTab(), SignalsTab(), SignalsTabProps (+15 more)
+
+### Community 73 - "useInstagramResults.ts"
 Cohesion: 0.10
 Nodes (29): formatNumber(), formatWhen(), InstagramResultsPanel(), statusVariant(), eqMock, fromMock, limitMock, orderMock (+21 more)
 
-### Community 78 - "PermissionsMatrix.tsx"
-Cohesion: 0.10
-Nodes (28): Props, FLAG, Props, ROLE_COLOR, CHAVE, gravacao, LINHA, montar() (+20 more)
-
-### Community 79 - "email-writer-bulk/index.ts"
+### Community 74 - "email-writer-bulk/index.ts"
 Cohesion: 0.12
 Nodes (25): BodySchema, ClienteAdmin, DestinatarioBruto, EmpresaBruta, gerarUm(), json(), LLM, baseResolvida() (+17 more)
 
-### Community 80 - "oracle-search-decisors/index.ts"
+### Community 75 - "oracle-search-decisors/index.ts"
 Cohesion: 0.10
 Nodes (25): ALLOWED_ORIGINS, ContatoComOrigem, InputSchema, ApolloError, ApolloSearchContact, ApolloSearchResult, isApolloConfigured(), makeApolloError() (+17 more)
 
-### Community 81 - "devDependencies"
+### Community 76 - "useOracleV2.ts"
+Cohesion: 0.10
+Nodes (26): ADR-021 Rodada 27, OracleV2Panel(), BitrixReadiness, computeBitrixReadiness(), formatPushResumo(), PushResumoTexto, ApolloFallbackReport, EnrichContactInput (+18 more)
+
+### Community 77 - "devDependencies"
 Cohesion: 0.06
 Nodes (31): devDependencies, axe-playwright, commitlint, @commitlint/config-conventional, eslint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh (+23 more)
 
-### Community 82 - "aggregations.ts"
+### Community 78 - "aggregations.ts"
 Cohesion: 0.10
 Nodes (25): clamp(), DlqAlertSettingsCard(), normalizePageSize(), AlertDot, AlertDotSource, AlertHistoryPoint, computeDailyFrequency(), computePeriodStats() (+17 more)
 
-### Community 83 - "salesforce.ts"
+### Community 79 - "salesforce.ts"
 Cohesion: 0.17
 Nodes (22): acharOrganizacao(), comToken(), corpoDaOrganizacao(), gravarOrganizacao(), ResultadoOrganizacao, acharConta(), ConfigSalesforce, corpoDaConta() (+14 more)
 
-### Community 84 - "20260403184048_3c59e2f7-1cf4-45f9-8c02-cd5b6bddadee.sql"
+### Community 80 - "20260403184048_3c59e2f7-1cf4-45f9-8c02-cd5b6bddadee.sql"
 Cohesion: 0.09
 Nodes (29): idx_companies_created_at, idx_companies_enriched, idx_companies_ipc_score, idx_companies_sector, idx_companies_source, idx_companies_starred, idx_intent_signals_company_id, idx_notifications_created_at (+21 more)
 
-### Community 85 - "LushaIntelligenceView"
+### Community 81 - "workflow-steps.ts"
+Cohesion: 0.11
+Nodes (21): 7. Gap REAL: steps de workflow sao decorativos (2026-11-22), RECONFERIDO em 2026-11-25: FECHADO (fases dirigidas por `steps`), AcaoDePasso, ALIAS_DE_EMPRESA, avaliarCondicao(), duracaoEmMs(), EmpresaDoPasso, executarPassosDeAcao() (+13 more)
+
+### Community 82 - "CommandPalette.tsx"
+Cohesion: 0.10
+Nodes (21): cmdk, helpItems, sections, VIEW_ICONS, VIEW_LABELS, QuickAction, CompanyPickerProps, EmpresaEscolhida (+13 more)
+
+### Community 83 - "CompanyFilters.tsx"
+Cohesion: 0.12
+Nodes (18): aplicaFiltrosServidor(), CadeiaFiltro, COLUNA_ORDENACAO, separaVazio(), valorOr(), filtraEmMemoria(), FacetItem, getCity() (+10 more)
+
+### Community 84 - "LushaIntelligenceView"
 Cohesion: 0.13
 Nodes (21): ADR-029 — Rodada #35: Fuzz de historyUtils + contrato tipado do DecisionMakersGrid, Consequências, Contexto, Decisão, Referências, Etapa 139 — Corrigir a leitura de auditoria que não passa pelo wrapper, Etapa 140 — Corrigir as outras duas leituras cruas das views do registro, buildHistoryCsvRows() (+13 more)
 
-### Community 86 - "Auditoria de código órfão em `src/` (2026-12-14)"
-Cohesion: 0.08
-Nodes (26): 10. NÃO VERIFICADO, 11. Próximos passos, 1. Placar, 4. Duplicatas e substituídos (B), 5. Código morto (C), 6. Intencionais (D) — por motivo, 7. Rotas sem link no menu, 8. Correções a relatórios anteriores desta mesma auditoria (+18 more)
+### Community 85 - "conversation-intel-core.ts"
+Cohesion: 0.13
+Nodes (25): GAPS-ENTERPRISE.md (§2.9 IA & ML), tone(), LLM, AnaliseNormalizada, calcularTalkRatio(), ContextoDaMensagem, extrairJsonDaResposta(), formatarTranscricao() (+17 more)
 
-### Community 87 - "CompaniesMapView.tsx"
-Cohesion: 0.14
-Nodes (24): GAPS-ENTERPRISE.md (§2.3 Outreach & Engagement), 7. Planejado e nunca feito (17), 2.9 Mapa de Empresas (`CompaniesMapView`), leaflet, leaflet.markercluster, react-leaflet, CompaniesMapView(), coordsOf() (+16 more)
-
-### Community 88 - "CommandPalette.tsx"
-Cohesion: 0.11
-Nodes (20): cmdk, helpItems, sections, VIEW_ICONS, VIEW_LABELS, QuickAction, CompanyPickerProps, EmpresaEscolhida (+12 more)
-
-### Community 89 - "lusha-client.ts"
+### Community 86 - "lusha-client.ts"
 Cohesion: 0.16
 Nodes (27): assertLushaOk(), assertLushaSessionToken(), b64urlDecode(), buildSearchAgentBody(), cleanCompanyName(), COMMON_HEADERS, findPayloadPhone(), findRevealedEmail() (+19 more)
 
-### Community 90 - "20260404121540_8d61fd97-fcb0-424b-852c-ddb647e09dc2.sql"
+### Community 87 - "20260404121540_8d61fd97-fcb0-424b-852c-ddb647e09dc2.sql"
 Cohesion: 0.09
 Nodes (28): idx_campaigns_user_id, idx_companies_created_at, idx_companies_sector, idx_companies_source, idx_companies_user_id, idx_intent_signals_strength, idx_intent_signals_user_id, idx_ipc_config_user_id (+20 more)
 
-### Community 91 - "10 gaps mais graves"
+### Community 88 - "Auditoria de código órfão em `src/` (2026-12-14)"
+Cohesion: 0.11
+Nodes (27): 10. NÃO VERIFICADO, 11. Próximos passos, 2. Números da varredura, 3. Funcionalidades perdidas (A), 4. Duplicatas e substituídos (B), 6. Intencionais (D) — por motivo, 7. Rotas sem link no menu, 8. Correções a relatórios anteriores desta mesma auditoria (+19 more)
+
+### Community 89 - "10 gaps mais graves"
 Cohesion: 0.08
 Nodes (28): 10 gaps mais graves, Auditoria bloco E — backend e dados (planejado nos docs × implementado), Contagem por status (197 itens), docs/auditoria-backend-2026-07-12.md, docs/AUDITORIA_TECNICA_SCORECARD.md (itens pendentes / gaps / ações), docs/edge-functions.md, docs/erd.md, docs/openapi.ts (+20 more)
 
-### Community 92 - "Fase 1 — 22 Dimensões (nota + evidências + gaps + ações)"
+### Community 90 - "Fase 1 — 22 Dimensões (nota + evidências + gaps + ações)"
 Cohesion: 0.07
 Nodes (27): 10. OBSERVABILIDADE — 5/10, 11. LÓGICA DE NEGÓCIO — 8/10, 12. MANUTENIBILIDADE — 8/10, 13. OPERACIONALIDADE — 6/10, 14. PERFORMANCE — 7/10, 15. QUALIDADE DE CÓDIGO — 9/10, 16. SEGURANÇA — 8/10, 17. TESTES — 9/10 (+19 more)
 
-### Community 93 - "useMembershipAuditLog.ts"
-Cohesion: 0.10
-Nodes (23): Onda 7 — Experiência de uso e consistência, CASOS, QueryOptions, state, classify(), EmailAccountAuditAction, EmailAccountAuditEntry, EmailAccountAuditPage (+15 more)
+### Community 91 - "StakeholderCard.tsx"
+Cohesion: 0.14
+Nodes (19): 2.6 Stakeholders (`StakeholderFinderView`), CopyButton(), ADR-0021, ContactsTab(), ContactsTabProps, LinkedinIcon(), getInitials(), getScoreGradient() (+11 more)
 
-### Community 94 - "20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql"
+### Community 92 - "20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql"
 Cohesion: 0.11
 Nodes (23): idx_robots_cache_expires, idx_web_scrape_dl_org, idx_web_scrape_dl_pending, idx_web_scrape_queue_due, idx_web_scrape_queue_org, idx_web_scrape_queue_trace, idx_web_scrape_results_org, idx_web_scrape_results_task (+15 more)
+
+### Community 93 - "03 — ACHADOS, AGRUPADOS POR CAUSA RAIZ"
+Cohesion: 0.07
+Nodes (26): 03 — ACHADOS, AGRUPADOS POR CAUSA RAIZ, Contagem, G11-1 · **CRÍTICA** · CONFIRMADO · RASTREADO — `mcp-query` roda SQL livre com a chave mestra; o filtro de comandos destrutivos deixa passar `DELETE`, `UPDATE` e `GRANT`, G11 — Execução de SQL arbitrário em produção, protegida só por um texto fixo, G15-1 · Alta · CONFIRMADO (no versionado) · RASTREADO — Três funcionalidades gravam no vazio e exibem sucesso, G15 — Telas que avisam "salvo" quando o banco recusou a gravação, G21-2 · Baixa · CONFIRMADO · RASTREADO — Nome e identificador de organização real embutidos no pacote público do site, G21 — Permissões declaradas numa matriz que a interface não aplica (+18 more)
+
+### Community 94 - "useEspelhoEntidades.ts"
+Cohesion: 0.09
+Nodes (23): @supabase/supabase-js, MotorTabBadge(), MotorView(), invokeMock, DlqMetrics, DlqReplayInput, DlqReplayItem, DlqReplayResult (+15 more)
 
 ### Community 95 - "cenarios.mjs"
 Cohesion: 0.08
 Nodes (22): base(), comp(), fails, GERADOR, JS, KEEP, PKG(), route() (+14 more)
 
-### Community 96 - "CompanyTableRow.tsx"
-Cohesion: 0.15
-Nodes (21): Company, CompanyTableRow(), CompanyTableRowProps, getScoreBg(), getScoreColor(), HighlightText(), contarPorEstagio(), COR_BARRA (+13 more)
-
-### Community 97 - "exportAnalyticsXLSX.ts"
+### Community 96 - "exportAnalyticsXLSX.ts"
 Cohesion: 0.15
 Nodes (23): agruparPorSoma(), baixar(), Campanha, Empresa, exportAnalyticsXLSX(), nomeArquivoAnalytics(), porSetor(), Raspagem (+15 more)
 
-### Community 98 - "Analisado"
+### Community 97 - "Analisado"
 Cohesion: 0.20
 Nodes (19): Analisado, Refatorado, Testado, [Unreleased] - 2026-07-22, Decisão, DEPT_GROUPS, DecisionMakersGridProps, RowProps (+11 more)
 
-### Community 99 - "Fatos transversais (provados, usados em vários itens)"
+### Community 98 - "Fatos transversais (provados, usados em vários itens)"
 Cohesion: 0.08
 Nodes (26): ADR-001 Design system, ADR-002 RLS por user_id, ADR-003 Edge como proxy seguro, ADR-004 Realtime privado, ADR-005 AI Gateway, ADR-006 Logging estruturado, ADR-007 (dois arquivos) withOrg, ADR-008 Soft delete e retenção (+18 more)
 
-### Community 100 - "SnapshotDBStatsTests"
-Cohesion: 0.12
-Nodes (13): G22-1 · Alta · CONFIRMADO · **EXECUTADO** — Não existe monitoramento de erro no site, G22-2 · Alta · CONFIRMADO · RASTREADO — Nenhum workflow de CI notifica falha, e o teste de produção roda uma vez por dia, G22-3 · Alta · CONFIRMADO · RASTREADO — Não há caminho de volta documentado para nenhum dos dois deploys automáticos, G22-4 · Média · CONFIRMADO · RASTREADO — Integração caída é reportada como "tudo certo", G22-5 · Média · CONFIRMADO · RASTREADO — Três modelos diferentes de autenticação de agendamento convivem, e dois comparam com um segredo que o próprio repositório diz estar errado, G22-6 · Média · CONFIRMADO · RASTREADO — Detalhe interno de erro devolvido ao cliente em 47 pontos, G22-7 · Baixa · CONFIRMADO · RASTREADO — Três formatos de erro diferentes nas respostas das funções, G22 — Nenhum alarme: a falha acontece e ninguém é avisado (+5 more)
+### Community 99 - "orgErrorHandler.ts"
+Cohesion: 0.16
+Nodes (23): Etapa 091 — Mostrar o aviso e o botão de sair da demonstração em todas as telas, OrgErrorBanner(), clearOrgErrorBanner(), emit(), ENTITY_LABELS, handleOrgError(), Listener, listeners (+15 more)
 
-### Community 101 - "ONDA 7 — Experiência de uso e consistência (251–277)"
+### Community 100 - "ONDA 7 — Experiência de uso e consistência (251–277)"
 Cohesion: 0.08
 Nodes (26): Etapa 251 — Corrigir o texto corrompido da página de monitoramento, Etapa 252 — Corrigir o rótulo acessível corrompido na tela de login, Etapa 253 — Corrigir os comentários corrompidos do contexto de autenticação e criar verificação automática, Etapa 254 — Dar rótulo acessível aos controles da lista de automações, Etapa 255 — Dar rótulo acessível ao botão que apaga todas as notificações, Etapa 256 — Dar rótulo acessível aos demais botões só com ícone, Etapa 257 — Reduzir o escopo do anúncio automático de mudança de tela, Etapa 258 — Dar aviso claro quando a organização ainda não carregou (+18 more)
 
-### Community 102 - "useStatusPage.ts"
+### Community 101 - "useStatusPage.ts"
 Cohesion: 0.12
 Nodes (21): StatusPage, IncidentsPanel(), Chamada, { dbMock, supabaseMock, chamadas }, ComponentState, IMPACT_LABEL, Incident, INCIDENT_STATUS_LABEL (+13 more)
 
-### Community 103 - "20261206180000_ciclo_de_vida_do_lead.sql"
+### Community 102 - "PermissionsMatrix.tsx"
+Cohesion: 0.14
+Nodes (23): Props, FLAG, Props, ROLE_COLOR, PermissionFlag, RolePermissionRow, Action, ACTION_LABEL (+15 more)
+
+### Community 103 - "scoring.ts"
+Cohesion: 0.14
+Nodes (20): Pontuação IPC — uma formula só, em `_shared/domain/ipc/scoring.ts`, G28-1 · **CRÍTICA** · CONFIRMADO · RASTREADO — A tela "Perfil de Cliente Ideal" não altera a pontuação de nenhuma empresa, G28-2 · Alta · CONFIRMADO · RASTREADO — "Lead qualificado" tem quatro definições diferentes no mesmo sistema, G28 — O coração do produto: a pontuação de perfil ideal (ICP) está desligada da tela que a configura, Etapa 095 — Unificar a fórmula de pontuação entre os dois caminhos, normalizarCriterios(), atendeCriterio(), avaliacao() (+12 more)
+
+### Community 104 - "20261206180000_ciclo_de_vida_do_lead.sql"
 Cohesion: 0.10
 Nodes (19): public.trg_companies_ciclo_de_vida, public.trg_companies_score_ciclo_de_vida, public.trg_deal_ciclo_de_vida, public.trg_recipient_ciclo_de_vida, idx_companies_lifecycle_stage, idx_lifecycle_history_empresa, idx_lifecycle_history_org, public.calcular_ciclo_de_vida_empresa() (+11 more)
 
-### Community 104 - "InstagramEnqueuePanel.tsx"
-Cohesion: 0.13
-Nodes (19): MFAVerifyProps, accountDomain(), CHECK_LABELS, CheckResult, DeliverabilityCheckDialog(), DeliverabilityResult, gradeTone, EnqueueResponse (+11 more)
-
-### Community 105 - "CompanyFilters.tsx"
-Cohesion: 0.14
-Nodes (12): aplicaFiltrosServidor(), CadeiaFiltro, COLUNA_ORDENACAO, separaVazio(), valorOr(), LIFECYCLE_STAGES, ScoreRange, CompanyFiltersProps (+4 more)
-
-### Community 106 - "usePiiRules.ts"
-Cohesion: 0.12
-Nodes (21): AuditLogExportPanel(), toIso(), PiiMaskingPanel(), LIGADA, regras, REGRAS, asError(), AuditFilters (+13 more)
-
-### Community 107 - "leadcontact-client.ts"
+### Community 105 - "leadcontact-client.ts"
 Cohesion: 0.17
 Nodes (18): extractLinkedInCsrfToken(), markCookieUnhealthy(), assertLeadContactOk(), envelope(), extractSources(), findEmailAll(), findPhone(), FoundEmail (+10 more)
 
-### Community 108 - "LUX IA — Análise Executiva de Funcionalidades"
+### Community 106 - "LUX IA — Análise Executiva de Funcionalidades"
 Cohesion: 0.08
 Nodes (23): 1. Visão Geral, 4. Backend e Banco de Dados, 5. Edge Functions, 6.2 CI/CD (`.github/workflows/ci.yml`), 6.3 Build e Deploy, 6.4 Observabilidade, 6. Qualidade e Infraestrutura, 7.1 Autenticação e Autorização (+15 more)
 
-### Community 109 - "check-org-wrapper.mjs"
+### Community 107 - "VaultCookiesPanel.tsx"
+Cohesion: 0.11
+Nodes (21): Etapa 157 — Restringir o painel de cofre de cookies a administradores, fmtPolicy(), RetryPolicyAdvisoriesPanel(), estado, AlertHistoryTable(), AlertRow, computeStatus(), CookieCard() (+13 more)
+
+### Community 108 - "check-org-wrapper.mjs"
 Cohesion: 0.08
 Nodes (20): Classificação caso a caso, Como a varredura foi feita, Nenhuma migration, Resultado, Varredura de erro devolvido como sucesso (etapa 192), ok(), rel(), achados (+12 more)
 
-### Community 110 - "20261121230000_scheduled_reports_bulk_imports_role_permissions.sql"
+### Community 109 - "20261121230000_scheduled_reports_bulk_imports_role_permissions.sql"
 Cohesion: 0.13
 Nodes (20): public.seed_role_permissions, idx_bulk_imports_org, idx_bulk_imports_user, idx_role_permissions_org, idx_sched_report_runs_report, idx_scheduled_reports_due, idx_scheduled_reports_user, public.bulk_imports (+12 more)
+
+### Community 110 - "CompaniesMapView.tsx"
+Cohesion: 0.16
+Nodes (19): leaflet, leaflet.markercluster, react-leaflet, coordsOf(), CoordSource, formatScore(), isQualifiedScore(), CompanyWithCoords (+11 more)
 
 ### Community 111 - "gen-round36-preflight.ts"
 Cohesion: 0.08
 Nodes (20): dlqRate, Fault, FAULTS, gaps, gate, LATS, meanAttempts, p95Backoff (+12 more)
 
-### Community 112 - "sourceQualityReport.ts"
-Cohesion: 0.15
-Nodes (20): SourceComparisonReport(), MetricConfig, SourceComparisonSummaryProps, bucketLabel(), HEADERS, SourceComparisonTable(), SourceComparisonTableProps, buildReportCsv() (+12 more)
-
-### Community 113 - "view-skeleton-map.tsx"
+### Community 112 - "view-skeleton-map.tsx"
 Cohesion: 0.17
 Nodes (19): DashboardSkeleton(), AccessibleSkeleton(), ChartSkeleton(), StatCardSkeleton(), TableRowSkeleton(), AIAgentSkeleton(), AnalyticsSkeleton(), CampaignsSkeleton() (+11 more)
 
-### Community 114 - "lusha-departments.ts"
+### Community 113 - "lusha-departments.ts"
 Cohesion: 0.10
 Nodes (23): BD, CON, CS, DEPARTMENT_MAP, DepartmentResolution, DEV, ENG, FIN (+15 more)
 
-### Community 115 - "20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
+### Community 114 - "20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
 Cohesion: 0.13
 Nodes (22): idx_changelog_published, idx_dashboard_layouts_user, idx_deal_predictions_close, idx_deal_predictions_org, idx_lead_scores_org_tier, idx_lead_scores_score, public.changelog_entries, public.compute_deal_prediction() (+14 more)
 
-### Community 116 - "InviteSection.tsx"
-Cohesion: 0.13
-Nodes (19): 2.4 Data Enrichment (P1), CHECK_LABELS, checksVisiveis(), EmailVerifyBadge(), VerifyResult, visualize(), InviteFilter, InviteSection() (+11 more)
-
-### Community 117 - "ONDA 8 — Higiene: código morto, CI e observabilidade (278–300)"
+### Community 115 - "ONDA 8 — Higiene: código morto, CI e observabilidade (278–300)"
 Cohesion: 0.09
 Nodes (23): Etapa 278 — Regerar o pacote da função MCP com as dependências atuais, Etapa 279 — Criar verificação que impeça o pacote gerado de divergir do gerador, Etapa 280 — Trocar a instalação de dependências do CI por instalação fiel ao arquivo de trava, Etapa 281 — Decidir qual gerenciador de pacotes o projeto usa, Etapa 282 — Resolver a configuração duplicada e quebrada do verificador de mensagem de commit, Etapa 283 — Fazer o CI cobrar o limite de cobertura que o projeto declara, Etapa 284 — Colocar os testes de interface em algum workflow, Etapa 285 — Incluir a suíte de garantias de acesso no CI (+15 more)
 
-### Community 118 - "gen-round27-qa-preflight.ts"
+### Community 116 - "gen-round27-qa-preflight.ts"
 Cohesion: 0.09
 Nodes (21): authScenarios, dealScenarios, departments, emailScenarios, GA, GB, GC, GD (+13 more)
 
-### Community 119 - "company-filters-utils.ts"
-Cohesion: 0.13
-Nodes (21): filtraEmMemoria(), FacetItem, getCity(), getScoreBgClass(), getScoreGlowClass(), getScoreRange(), getScoreTier(), getScoreTierLabel() (+13 more)
-
-### Community 120 - "EnrichmentCostPanel.tsx"
+### Community 117 - "EnrichmentCostPanel.tsx"
 Cohesion: 0.19
 Nodes (18): EditorDePreco(), EditorDePrecoProps, EnrichmentCostPanel(), PERIODOS, resumoMock, buscarPrecosDeProvider(), buscarResumoDeCusto(), CapacidadeDeCusto (+10 more)
 
-### Community 121 - "HikerClient"
+### Community 118 - "HikerClient"
 Cohesion: 0.17
 Nodes (11): runJob(), classify(), computeBackoff(), extractComments(), extractMedias(), HikerClient, HikerError, mockResult() (+3 more)
 
-### Community 122 - "hiker-client.ts"
+### Community 119 - "hiker-client.ts"
 Cohesion: 0.21
 Nodes (19): arr(), baseItem(), classifyMedia(), extractEmailFromBio(), extractHashtags(), extractMentions(), extractPhoneFromBio(), HikerClientOptions (+11 more)
 
-### Community 123 - "20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
+### Community 120 - "useNextBestActions.ts"
+Cohesion: 0.13
+Nodes (19): GAPS-ENTERPRISE.md (§3 Matriz Comparativa — linhas que divergem do ✅ do doc), 2.1 Multi-tenancy & Organizações (P0), 2.5 Workflows & Automação (P1), 2.6 Analytics & Reporting (P1), 2.7 Integrações & API (P0), 2.9 IA & Machine Learning (P1), 2. Gaps por Categoria, AcoesDoDiaPanel() (+11 more)
+
+### Community 121 - "20260405144948_934c8ede-500a-4593-afdb-6f219e284fbc.sql"
 Cohesion: 0.14
 Nodes (21): public.notify_on_workflow_complete, public.notify_on_enrichment, public.prevent_user_id_change, public.update_updated_at_column, public.validate_ipc_score, trg_campaigns_prevent_uid_change, trg_campaigns_updated_at, trg_companies_enrichment_notify (+13 more)
 
-### Community 124 - "email-verify/index.ts"
-Cohesion: 0.19
-Nodes (19): converseSmtp(), DISPOSABLE_DOMAINS, EmailVerifySchema, gravarNoContato(), jsonResponse(), ROLE_ACCOUNTS, sondarCaixa(), RFC-7505 (+11 more)
-
-### Community 125 - "scenarios.ts"
+### Community 122 - "scenarios.ts"
 Cohesion: 0.14
 Nodes (15): genericPreflight, output, regressionGate, summarize(), lat, scenarios, t0, perScenario (+7 more)
 
-### Community 126 - "apollo-cache.ts"
+### Community 123 - "AutomationStatusPanel.tsx"
+Cohesion: 0.13
+Nodes (18): AutomationStatusPanel, countBy(), countTable(), DlqTable, ExecutionLog, FailureByStep, fetchFailuresByStep(), fetchQueueSnapshots() (+10 more)
+
+### Community 124 - "apollo-cache.ts"
 Cohesion: 0.17
 Nodes (18): APOLLO_CACHE_TTL_EMPTY_SECONDS, APOLLO_CACHE_TTL_HIT_SECONDS, APOLLO_COOLDOWN_FORBIDDEN_SECONDS, APOLLO_COOLDOWN_RATE_LIMIT_SECONDS, ApolloCachedEntry, ApolloCacheKeyInput, ApolloRateDecision, ApolloRateReason (+10 more)
 
-### Community 127 - "20260403184426_736fd65b-d84a-4f85-ac2e-ecaf018ba617.sql"
+### Community 125 - "20260403184426_736fd65b-d84a-4f85-ac2e-ecaf018ba617.sql"
 Cohesion: 0.10
 Nodes (20): idx_campaigns_user_id, idx_companies_user_id, idx_intent_signals_user_id, idx_ipc_config_user_id, idx_notifications_user_id, idx_scrape_jobs_user_id, idx_scrape_results_user_id, idx_stakeholders_user_id (+12 more)
 
-### Community 128 - "20260711183245_343e3e60-abd3-4b60-8278-f84fd3c37bd6.sql"
+### Community 126 - "20260711183245_343e3e60-abd3-4b60-8278-f84fd3c37bd6.sql"
 Cohesion: 0.12
 Nodes (20): idx_automation_alerts_org, idx_automation_alerts_user, idx_campaign_messages_email_account, idx_campaign_recipients_company, idx_campaign_recipients_stakeholder, idx_campaign_replies_email_account, idx_campaign_replies_message, idx_deals_stage (+12 more)
 
-### Community 129 - "compilerOptions"
+### Community 127 - "compilerOptions"
 Cohesion: 0.10
 Nodes (20): compilerOptions, allowImportingTsExtensions, isolatedModules, jsx, lib, module, moduleDetection, moduleResolution (+12 more)
 
-### Community 130 - "main"
+### Community 128 - "main"
 Cohesion: 0.16
 Nodes (19): Exception, api_section(), build_function_callers(), diff_fingerprints(), introspect_api(), introspect_db(), log(), main() (+11 more)
 
-### Community 131 - "exportAnalyticsPDF.ts"
+### Community 129 - "exportAnalyticsPDF.ts"
 Cohesion: 0.18
 Nodes (10): jspdf, jspdf-autotable, JsPDFWithAutoTable, OpcoesRelatorioAnalytics, capturarGraficos(), desenhaPng(), GraficoCapturado, SvgLike (+2 more)
 
-### Community 132 - "has"
+### Community 130 - "has"
 Cohesion: 0.17
 Nodes (20): aggregate(), anyFile(), camadaDe(), cap(), closure(), componentes, dominioDe(), enrich() (+12 more)
 
-### Community 133 - "uniq"
+### Community 131 - "uniq"
 Cohesion: 0.15
 Nodes (20): allMatches(), baseOf(), byCount(), convencoes, dockerfiles, envNames(), flags, git() (+12 more)
 
-### Community 134 - "ONDA 6 — Performance (233–250)"
+### Community 132 - "ONDA 6 — Performance (233–250)"
 Cohesion: 0.11
 Nodes (19): Etapa 233 — Paginar a lista de empresas no servidor, Etapa 234 — Definir o teto de linhas por resposta na configuração do banco, Etapa 235 — Paginar a lista de contatos no servidor, Etapa 236 — Parar de trazer o bloco de dados brutos para o mapa, Etapa 237 — Varrer as consultas que selecionam todas as colunas sem necessidade, Etapa 238 — Remover os índices duplicados dos registros de execução de automação, Etapa 239 — Remover os cinco índices recriados com nome duplicado, Etapa 240 — Varrer e remover os demais índices duplicados (+11 more)
 
-### Community 135 - "useRateLimit.logic.test.ts"
+### Community 133 - "useRateLimit.logic.test.ts"
 Cohesion: 0.26
 Nodes (4): MockStorage, parseLockTs(), RateLimitConfig, RateLimitSim
 
-### Community 136 - "useResilienceSimulator.ts"
+### Community 134 - "useResilienceSimulator.ts"
 Cohesion: 0.19
 Nodes (16): INITIAL, RunOptions, SimulationState, useResilienceSimulator(), buildGapReport(), DEFAULT_THRESHOLDS, Gap, GapReport (+8 more)
 
-### Community 137 - "20260404152316_16dc3cfe-cf24-464a-92ac-eeb60220a5ee.sql"
+### Community 135 - "20260404152316_16dc3cfe-cf24-464a-92ac-eeb60220a5ee.sql"
 Cohesion: 0.12
 Nodes (18): idx_campaigns_user_created, idx_companies_user_created, idx_companies_user_score, idx_companies_user_source, idx_intent_signals_user_created, idx_notifications_user_created, idx_scrape_jobs_user_created, idx_scrape_results_job (+10 more)
 
-### Community 138 - "useDbHealth.ts"
+### Community 136 - "useDbHealth.ts"
 Cohesion: 0.13
 Nodes (16): 1. Sumário Executivo, 2.2 Performance & Custos, 2.3 Manutenibilidade, 2.4 Operação (Observabilidade), 2.5 Integrações, 2. Detalhamento por Categoria, 3. Lista de Prioridades (Roadmap), 4. Benchmarking (vs. padrões de mercado) (+8 more)
 
-### Community 139 - "sanitize.ts"
-Cohesion: 0.19
-Nodes (13): 2.1 Segurança, docs/AUDITORIA_BACKEND_SENIOR.md, formatScore(), isQualifiedScore(), popupDaEmpresa(), base, SafeHTML(), SafeHTMLProps (+5 more)
-
-### Community 140 - "useAccountDeletion.ts"
-Cohesion: 0.15
-Nodes (17): 12. Auditoria de perdas nas PRs fechadas sem merge (2026-12-09), 5. Iniciado e abandonado (16), AccountDeletionPanel(), formatDate(), AccountDeletionPayload, AccountDeletionRequest, AccountDeletionStatus, asError() (+9 more)
-
-### Community 141 - "DocFalso"
-Cohesion: 0.11
-Nodes (4): 4.5 Telas e UX (27 abertos), DocFalso, registro, cadeia
-
-### Community 142 - "Levantamento OSS — Descoberta de Email/Telefone a partir do LinkedIn"
+### Community 137 - "Levantamento OSS — Descoberta de Email/Telefone a partir do LinkedIn"
 Cohesion: 0.11
 Nodes (17): 1. Metodologia, 2. Categoria 1 — Scrapers via cookie/sessão LinkedIn (Voyager, `li_at`, JSESSIONID), 3. Categoria 2 — SDKs/wrappers de APIs comerciais de enriquecimento, 4. Categoria 3 — Permutação de email + verificação MX/SMTP, 5. Categoria 4 — OSINT / dorks / páginas públicas, 6. Top 5 candidatos aplicáveis ao LUX, 7. Riscos jurídicos, 8. Recomendação arquitetural (+9 more)
 
-### Community 143 - "02 — MATRIZ DE CENÁRIOS POR JORNADA"
+### Community 138 - "02 — MATRIZ DE CENÁRIOS POR JORNADA"
 Cohesion: 0.12
 Nodes (15): 02 — MATRIZ DE CENÁRIOS POR JORNADA, Cenários que não foi possível executar, J10 — Integrar pela API pública e pelo canal MCP, J1 — Entrar no sistema, J2 — Raspar empresas no Google Maps até elas aparecerem na lista, J3 — Enriquecer empresa (CNPJ, Lusha, Instagram), J4 — Pontuar por perfil ideal e qualificar o lead, J5 — Criar e mover negócio no funil até fechar (+7 more)
 
-### Community 144 - "PortoesAdmin.test.tsx"
-Cohesion: 0.12
-Nodes (14): Etapa 157 — Restringir o painel de cofre de cookies a administradores, ErrosClientePanel(), acesso, paineis, useAlertHistory(), useLatestSnapshots(), useTriggerHealthCheck(), VaultCookiesPanel() (+6 more)
-
-### Community 145 - "20261207260000_espelho_contatos_da_origem.sql"
+### Community 139 - "20261207260000_espelho_contatos_da_origem.sql"
 Cohesion: 0.20
 Nodes (16): public.tg_mirror_set_updated_at, idx_mirror_carriers_cnpj, idx_mirror_contacts_company, idx_mirror_employees_status, idx_mirror_suppliers_cnpj, idx_mirror_suppliers_nome, public.mirror_carriers, public.mirror_contacts (+8 more)
 
-### Community 146 - "gerar-crons.mjs"
+### Community 140 - "gerar-crons.mjs"
 Cohesion: 0.18
 Nodes (14): alvoDoComando(), estadoLiquido(), fimDaChamada(), lerMigration(), nomesEmPredicado(), semComentarios(), ARQUIVO, DIR (+6 more)
 
-### Community 147 - "DlqHealthCard"
+### Community 141 - "LeaderboardTab.tsx"
+Cohesion: 0.19
+Nodes (13): ACTION_META, actorInitials(), EmailAccountsAuditPanel(), formatWhen(), MemberRow(), MemberRowProps, OrgMember, ROLE_COLOR (+5 more)
+
+### Community 142 - "DlqHealthCard"
 Cohesion: 0.13
 Nodes (16): DlqHealthCard(), formatAge(), automationLogRows, infoToast, rangeCalls, successToast, trendRows, DLQ_THRESHOLDS (+8 more)
 
-### Community 148 - "sync-espelho/index.ts"
+### Community 143 - "sync-espelho/index.ts"
 Cohesion: 0.20
 Nodes (15): buscar(), cnpjLimpo(), Db, dpBase(), ErroDaOrigem, gravar(), json(), Linha (+7 more)
 
-### Community 149 - "components.json"
+### Community 144 - "components.json"
 Cohesion: 0.12
 Nodes (16): aliases, components, hooks, lib, ui, utils, rsc, $schema (+8 more)
 
-### Community 150 - "Auditoria exaustiva — planejado × implementado (2026-12-14)"
+### Community 145 - "workflow-engine/eventos.ts"
+Cohesion: 0.20
+Nodes (14): GAPS-ENTERPRISE.md (§2.5 Workflows & Automação), ehEventoValido(), EventoDeWorkflow, EVENTOS_DE_WORKFLOW, filtroValido(), gatilhoCasa(), GatilhoDeWorkflow, LeitorDeWorkflows (+6 more)
+
+### Community 146 - "Auditoria exaustiva — planejado × implementado (2026-12-14)"
 Cohesion: 0.12
 Nodes (16): 1. Como esta auditoria foi feita, 2. Placar, 3. Os 15 que importam agora, 5. Roadmap em ondas, 6. Inventário para descomissionar o Bitrix24, 7. Resolvidos entre 05/12 e 14/12 (e reconferidos sem regressão), 8.1 Documentos do repositório, 8.2 Onde esta auditoria discorda das auditorias anteriores (+8 more)
 
-### Community 151 - "ESTADO ATUAL DO SISTEMA — LUX IA"
+### Community 147 - "execucao.ts"
+Cohesion: 0.16
+Nodes (16): 4.4 Integrações (26 abertos), ContextoExecucao, keywordsComLocal(), normalizarKeywords(), ContextoDeExecucao, DependenciasDoMotor, DepsDoExecutorDeAcoes, executarWorkflow() (+8 more)
+
+### Community 148 - "ESTADO ATUAL DO SISTEMA — LUX IA"
 Cohesion: 0.12
 Nodes (17): 10. Anexos — atenção ao ano de cada um, 1. Veredito em uma tela, 2. Contagem honesta, 3. Riscos remanescentes, por gravidade, 4. O que está bom — medido, não presumido, 5. O que esta revisão NÃO cobriu, 6. Próximos passos, por valor, 7. Verificação independente desta revisão (+9 more)
 
-### Community 152 - "ConversionTab.tsx"
+### Community 149 - "ConversionTab.tsx"
 Cohesion: 0.21
 Nodes (12): 2.2 Analytics (`AnalyticsView`), CustomTooltip(), TooltipPayloadItem, AnimatedCounter(), AnimatedDonut(), MiniDonut(), cardVariants, ConversionTabProps (+4 more)
 
-### Community 153 - "Fluxo de Migrações — Supabase CLI / CI"
+### Community 150 - "Fluxo de Migrações — Supabase CLI / CI"
 Cohesion: 0.12
 Nodes (17): 1. Visão geral, 2.1 GitHub Environments, 2.2 Proteção do ambiente de produção, 2.3 Token com o menor escopo possível, 2. Configuração inicial (uma vez), 3.1 Criar uma migration, 3.2 Validar antes de abrir o PR, 3.3 Abrir o PR (+9 more)
 
-### Community 154 - "public/manifest.json"
+### Community 151 - "public/manifest.json"
 Cohesion: 0.12
 Nodes (16): background_color, categories, description, display, display_override, icons, lang, name (+8 more)
 
-### Community 155 - "20261124030000_d18_durable_workflow_execution.sql"
+### Community 152 - "20261124030000_d18_durable_workflow_execution.sql"
 Cohesion: 0.18
 Nodes (14): public.prevent_workflow_run_events_update, idx_workflow_run_events_org, idx_workflow_run_events_run, idx_workflow_runs_claim, public.claim_workflow_run(), public.complete_workflow_step(), public.fail_workflow_step(), public.finish_workflow_run() (+6 more)
 
-### Community 156 - "LUX IA — Sistema de Prospecção B2B Inteligente"
+### Community 153 - "LUX IA — Sistema de Prospecção B2B Inteligente"
 Cohesion: 0.12
 Nodes (17): ADRs, Arquitetura, Auditoria Enterprise, Autenticação e Segurança, Banco de Dados, Deploy, Design System, Edge Functions (+9 more)
 
-### Community 157 - "_db-guard.sh"
+### Community 154 - "SlaCompliancePanel.tsx"
+Cohesion: 0.16
+Nodes (13): @radix-ui/react-popover, Settings, SlaAlertSettingsCard(), fmt(), HOURS_OPTIONS, LABELS, Row, SlaCompliancePanel() (+5 more)
+
+### Community 155 - "_db-guard.sh"
 Cohesion: 0.18
 Nodes (10): check-anon-grants.sh script, check-anon-grants-view.sh script, check-audit-triggers.sh script, baseline_names(), print_list(), check-function-grants.sh script, check-queue-kind-coverage.sh script, check-security-definer.sh script (+2 more)
 
-### Community 158 - "CircuitBreakerHistoryCard.test.tsx"
+### Community 156 - "CircuitBreakerHistoryCard.test.tsx"
 Cohesion: 0.19
 Nodes (12): emOrdemCronologica(), periodoCoberto(), PontoDeFalhas, resumirPorServico(), ResumoDoDisjuntor, serieDeFalhas(), CircuitBreakerHistoryCard(), formatarHora() (+4 more)
 
-### Community 159 - "useReaperAlertSettings.test.ts"
+### Community 157 - "useReaperAlertSettings.test.ts"
 Cohesion: 0.18
 Nodes (13): ReaperAlertSettingsCard(), Builder, state, VALIDO, dentroDaFaixa(), REAPER_SETTINGS_DEFAULTS, REAPER_SETTINGS_LIMITS, ReaperAlertSettings (+5 more)
 
-### Community 160 - "usePushSubscription.ts"
+### Community 158 - "usePushSubscription.ts"
 Cohesion: 0.31
 Nodes (14): PushNotificationsPanel(), asError(), endpointCurto(), PushSubscriptionRow, usePushSubscription(), assinarPush(), AssinaturaPush, cancelarPush() (+6 more)
 
-### Community 161 - "withOrg.registry.test.ts"
-Cohesion: 0.12
-Nodes (12): src_integrations_supabase_tests_org_scoped_tables_fixture, SCRIPT, RAIZ, TelaEscopada, TELAS, dbSet, exempt, scoped (+4 more)
-
-### Community 162 - "autotune.ts"
+### Community 159 - "autotune.ts"
 Cohesion: 0.21
 Nodes (15): autoTune(), bandOf(), BandRecommendation, clamp01(), DEFAULT_POLICY_GRID, DEFAULT_SLA_BANDS, DEFAULT_WEIGHTS, enumeratePolicies() (+7 more)
 
-### Community 163 - "qa-ingest-run/index.ts"
-Cohesion: 0.18
-Nodes (13): acceptDbToken(), badRequest(), handleTokenAdmin(), jsonResponse(), QA_ACTIONS, RunPayload, SbClient, sha256Hex() (+5 more)
-
-### Community 164 - "lead-identity.ts"
+### Community 160 - "lead-identity.ts"
 Cohesion: 0.21
 Nodes (15): buildExistingKeyIndex(), dedupeLeads(), DedupeResult, HONORIFICS, leadIdentity, LeadIdentityInput, normalizeJobTitle(), normalizePersonName() (+7 more)
 
-### Community 165 - "Itens IMPLEMENTADO (prova de cobertura)"
+### Community 161 - "Itens IMPLEMENTADO (prova de cobertura)"
 Cohesion: 0.12
 Nodes (15): Apify Mock Mode (Dev / E2E), Como ativar, Desligando, Limitações, Auditoria D — Integrações (planejado nos docs × implementado), Contagem por status, docs/agentes/servicos-externos.md, docs/AUDITORIA_FIRECRAWL.md (+7 more)
 
-### Community 166 - "useNextBestActions.ts"
-Cohesion: 0.19
-Nodes (13): GAPS-ENTERPRISE.md (§3 Matriz Comparativa — linhas que divergem do ✅ do doc), AcoesDoDiaPanel(), estado, NextBestActionPanel(), priorityClass(), NBA_ACTION_LABEL, NBA_CHANNEL_LABEL, NbaActionType (+5 more)
+### Community 162 - "Auditoria de Paridade — LUX IA vs Firecrawl"
+Cohesion: 0.12
+Nodes (15): 1. O que é o Firecrawl, 2.1 Capacidades de coleta (o que o Firecrawl faz), 2.2 Infraestrutura de execução (o que o LUX IA tem), 2. Matriz de paridade, 3. Gaps priorizados (Firecrawl → LUX), 4. Três caminhos, com trade-offs honestos, 5. Recomendação, 6. Riscos e observações (+7 more)
 
-### Community 167 - "rls-guarantees.spec.ts"
+### Community 163 - "rls-guarantees.spec.ts"
 Cohesion: 0.18
 Nodes (14): 04-PLANO (§Onda 1 — Segurança, Etapas 001–046), Etapa 007 — Fazer a suíte de garantias de acesso distinguir "bloqueado" de "não consegui falar com o banco", anonClient(), authedClient(), getTenantCreds(), isReadBlocked(), PERMISSION_DENIED_CODES, requiredEnv() (+6 more)
 
-### Community 168 - "Edge Functions — Documentação"
+### Community 164 - "Edge Functions — Documentação"
 Cohesion: 0.12
 Nodes (16): Ações, `DELETE ?action=delete&id=<uuid>`, Descrição, Edge Functions — Documentação, `GET ?action=list`, gmaps-proxy, Idempotência das gravações (etapa 165), `POST ?action=create` (+8 more)
 
-### Community 169 - "OnboardingTour.tsx"
+### Community 165 - "OnboardingTour.tsx"
 Cohesion: 0.23
 Nodes (11): 3.8 Onboarding, getTooltipPosition(), TooltipPosition, TourSpotlight(), TourSpotlightProps, TourStep, tourSteps, arrowClasses (+3 more)
 
-### Community 170 - "public.campaign_meetings"
+### Community 166 - "public.campaign_meetings"
 Cohesion: 0.16
 Nodes (15): inseridas, public.trg_reuniao_campanha, idx_campaign_meetings_org, public.campaign_meetings, public.recontar_reunioes_campanha(), public.registrar_reuniao_campanha(), public.trg_reuniao_campanha(), public (+7 more)
 
-### Community 171 - "20261122270000_next_best_action.sql"
+### Community 167 - "20261122270000_next_best_action.sql"
 Cohesion: 0.17
 Nodes (13): public.deal_predictions, idx_next_best_actions_org_priority, idx_next_best_actions_pending, public.dismiss_next_best_action(), public.nba_recommend(), public.next_best_actions, public, public.deal_activities (+5 more)
 
-### Community 172 - "20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql"
+### Community 168 - "20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql"
 Cohesion: 0.20
 Nodes (14): public.handle_new_organization, idx_invites_org, idx_invites_token, idx_org_members_org, idx_org_members_user, on_organization_created, public.accept_org_invite(), public.has_org_role() (+6 more)
 
-### Community 173 - "AppBreadcrumbs.tsx"
+### Community 169 - "AppBreadcrumbs.tsx"
 Cohesion: 0.19
-Nodes (12): @radix-ui/react-slot, AppBreadcrumbs, AppBreadcrumbsProps, getViewIcon(), crumb, Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem (+4 more)
+Nodes (12): @radix-ui/react-slot, AppBreadcrumbs, BreadcrumbEntry, getViewIcon(), crumb, Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem (+4 more)
 
-### Community 174 - "simulator.ts"
+### Community 170 - "simulator.ts"
 Cohesion: 0.18
 Nodes (13): perScenario, scenarios, summary, LEGACY, perScenario, scenarios, summary, CircuitBreakerConfig (+5 more)
 
-### Community 175 - "gen-round20-validation.ts"
+### Community 171 - "gen-round20-validation.ts"
 Cohesion: 0.13
 Nodes (13): chaosBreakdown, chaosRates, detectionTimes, drifts, failures, gauss(), noises, orgBreakdown (+5 more)
 
-### Community 176 - "render_simple"
+### Community 172 - "render_simple"
 Cohesion: 0.26
 Nodes (16): banner(), callers_status_table(), code(), group(), human_bytes(), md_table(), slug único dentro de um escopo: nomes diferentes que colidem no slug ganham…, render_readme() (+8 more)
 
-### Community 177 - "deliverability-check/index.ts"
-Cohesion: 0.22
-Nodes (12): checkDeliverability(), DeliverabilityResult, DeliverabilitySchema, RFC-6376, RFC-7505, isBlockedLookupDomain(), isNullMx(), isRevokedDkim() (+4 more)
+### Community 173 - "SnapshotDBStatsTests"
+Cohesion: 0.23
+Nodes (4): OfflineConnection, Catálogo e resultados sintéticos; nenhum driver, socket ou banco real., SnapshotDBStatsTests, query()
 
-### Community 178 - "index.test.ts"
+### Community 174 - "DocFalso"
+Cohesion: 0.12
+Nodes (3): DocFalso, registro, cadeia
+
+### Community 175 - "index.test.ts"
 Cohesion: 0.20
 Nodes (11): AdminUserFixture, CLIENT_OPTS, createAdminUserFixture(), createNonAdminUserFixture(), FixtureContext, makeIdSuffix(), safeRun(), UserFixture (+3 more)
 
-### Community 179 - "site-email.ts"
+### Community 176 - "omkar-gmaps-config.ts"
+Cohesion: 0.21
+Nodes (14): DEPTH_TO_MAX_RESULTS, LuxScrapeConfig, MapOptions, mapToOmkarTaskInput(), normalizeLang(), OMKAR_ROUTES, OmkarMapResult, OmkarReviewsSort (+6 more)
+
+### Community 177 - "site-email.ts"
 Cohesion: 0.23
 Nodes (13): baixarHtml(), dominioDe(), DOMINIOS_IGNORADOS, emailDoSite(), escolherEmail(), extrairEmails(), hostDoSite(), linksDeContato() (+5 more)
 
-### Community 180 - "20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql"
+### Community 178 - "20260329204544_d66f3a77-7ee1-4839-a095-939ec69f31c5.sql"
 Cohesion: 0.21
 Nodes (14): idx_companies_ipc_score, idx_companies_sector, idx_companies_source, idx_scrape_jobs_status, idx_scrape_results_company_id, idx_scrape_results_job_id, public.companies, public.ipc_config (+6 more)
 
-### Community 181 - "20261213200000_lead_score_modelo_treinado_i2.sql"
+### Community 179 - "20261213200000_lead_score_modelo_treinado_i2.sql"
 Cohesion: 0.15
 Nodes (11): lead_score_models_um_ativo, public.lead_score_amostra(), public.lead_score_features(), public.lead_score_modelo_ativo(), public.lead_score_models, public.refresh_lead_score(), public, public.deal_stages (+3 more)
 
-### Community 182 - "compilerOptions"
+### Community 180 - "compilerOptions"
 Cohesion: 0.12
 Nodes (15): compilerOptions, allowImportingTsExtensions, isolatedModules, lib, module, moduleDetection, moduleResolution, noEmit (+7 more)
 
-### Community 183 - "ADR-011: Rodada #17 — Motor de scrape web + hardening final"
+### Community 181 - "ADR-011: Rodada #17 — Motor de scrape web + hardening final"
 Cohesion: 0.13
 Nodes (14): 1) Discriminador `queue_kind` na malha de resiliência, 3) `dlq-alerts` cobre `scrape` + `web`, 4) Chaos Engineering do motor web, 5) Hardening de `search_path`, 6) SECURITY DEFINER — allowlist atualizada, ADR-011: Rodada #17 — Motor de scrape web + hardening final, Consequências, Contexto (+6 more)
 
-### Community 184 - "C2 — QA (segunda metade do plano + achados + cenários + progresso)"
+### Community 182 - "C2 — QA (segunda metade do plano + achados + cenários + progresso)"
 Cohesion: 0.13
 Nodes (14): A. 03-ACHADOS — cada achado foi corrigido?, A.2 IMPLEMENTADO (prova curta), C2 — QA (segunda metade do plano + achados + cenários + progresso), C. 05-PROGRESSO — pendentes `[ ]` de 001–147 conferidos no código, Contagens, D. 02-CENARIOS — existe teste automatizado cobrindo?, D.1 NÃO coberto (87), D.2 PARCIAL (16) (+6 more)
 
-### Community 185 - "DashboardView"
+### Community 183 - "DashboardView"
 Cohesion: 0.22
 Nodes (13): 2.1 Dashboard (`DashboardView`), Etapa 069 — Ligar o botão "Nova" da lista de automações do painel inicial, DashboardView(), QuickActions(), classeDeLargura(), DashboardLargura, LARGURA_PADRAO, normalizarLargura() (+5 more)
 
-### Community 186 - "Lusha Intelligence — Integração LUX"
+### Community 184 - "Lusha Intelligence — Integração LUX"
 Cohesion: 0.13
 Nodes (14): 🏗️ Arquitetura, 📁 Arquivos do Projeto, 🔧 Configuração, Cookie Lusha expira em ~30-90 dias, Cookie Vault (Supabase Self-hosted), 🗃️ Estrutura de Dados, `lusha_contacts` (Supabase LUX), Lusha Intelligence — Integração LUX (+6 more)
 
-### Community 187 - "useApiKeys.ts"
-Cohesion: 0.24
-Nodes (12): ConsumoDaLinha(), ApiKey, generateKey(), sha256Hex(), useApiKeyRateUsage(), useApiKeys(), calcularConsumoDaChave(), ConsumoDaChave (+4 more)
-
-### Community 188 - "useDlqReplay.ts"
-Cohesion: 0.18
-Nodes (12): MotorTabBadge(), MotorView(), invokeMock, DlqMetrics, DlqReplayInput, DlqReplayItem, DlqReplayResult, extractError() (+4 more)
-
-### Community 189 - "SlaHistoryTrendChart.tsx"
+### Community 185 - "SlaHistoryTrendChart.tsx"
 Cohesion: 0.18
 Nodes (10): buildSlaChartData(), SlaChartData, SlaChartPoint, SlaHistoryPoint, COLORS, DotPayload, LABELS, SlaHistoryTrendChart() (+2 more)
 
-### Community 190 - "useLushaCreditUsage.ts"
+### Community 186 - "useLushaCreditUsage.ts"
 Cohesion: 0.21
 Nodes (11): state, LushaCreditByOperation, LushaCreditByUser, LushaCreditUsageResult, LushaCreditUsageRow, LushaCreditUsageSummary, monthStartIso(), newerThan() (+3 more)
 
-### Community 191 - "cnpj-enrich/index.ts"
+### Community 187 - "cnpj-enrich/index.ts"
 Cohesion: 0.16
 Nodes (11): BodySchema, CNPJA_API_KEY, CnpjaAddress, CnpjaResponse, formatCnaeCode(), formatCnpj(), formatPhone(), json() (+3 more)
 
-### Community 192 - "20260723105701_8063c052-209d-42e5-a34b-bd3c0f8427a5.sql"
+### Community 188 - "20260723105701_8063c052-209d-42e5-a34b-bd3c0f8427a5.sql"
 Cohesion: 0.22
 Nodes (13): idx_ig_dlq_org_time, idx_ig_queue_config_hash_active, idx_ig_queue_org, idx_ig_queue_status_next, idx_ig_results_org_time, idx_ig_results_queue, public.instagram_scrape_dead_letter, public.instagram_scrape_queue (+5 more)
 
-### Community 193 - "public.sales_goal_progress"
+### Community 189 - "public.sales_goal_progress"
 Cohesion: 0.18
 Nodes (14): idx_sales_goals_org_period, idx_sales_goals_owner, public.sales_goal_progress, public.sales_goals, public.sales_goals_detailed, public, public.companies, public.deal_activities (+6 more)
 
-### Community 194 - "20261122260000_dlp_pii_masking.sql"
+### Community 190 - "20261122260000_dlp_pii_masking.sql"
 Cohesion: 0.15
 Nodes (5): idx_pii_rules_org, public.pii_active_rules(), public.pii_redaction_rules, public, public.organizations
 
-### Community 195 - "Any"
+### Community 191 - "Any"
 Cohesion: 0.20
 Nodes (14): Any, api(), approx(), dumps(), fingerprints(), add(), jsonable(), md_cell() (+6 more)
 
-### Community 196 - "ADR-021 — Rodada #27: QA Exaustivo & Hardening Funcional"
+### Community 192 - "ADR-021 — Rodada #27: QA Exaustivo & Hardening Funcional"
 Cohesion: 0.14
 Nodes (13): ADR-021 — Rodada #27: QA Exaustivo & Hardening Funcional, Auditorias paralelas (4 subagents `capable`), Consequências, Contexto, Correções críticas aplicadas nesta rodada, Métricas antes / depois, Preflight, R27-CRIT-01 — Gate service_role em 6 cron functions (+5 more)
 
-### Community 197 - "SnapshotCallerFreshnessTests"
+### Community 193 - "SnapshotCallerFreshnessTests"
 Cohesion: 0.26
 Nodes (5): Deploy e edge functions, Lovable e deploy — referência para agentes, Regras de env vars, `docs/estado/05-infra-ci-testes.md`, SnapshotCallerFreshnessTests
 
-### Community 198 - "2. Lista unificada do que NÃO está implementado ou está parcial (sem duplicatas)"
-Cohesion: 0.14
-Nodes (14): 1. Placar, 2.10 Docs defasados no sentido oposto (o doc diz que falta, mas o código já tem), 2.1 Segurança e isolamento entre organizações, 2.2 Motor de workflows e automação, 2.3 Pontuação de leads (IPC/ICP) e pipeline, 2.4 Campanhas e e-mail, 2.5 Integrações externas, 2.6 LGPD e compliance (+6 more)
-
-### Community 199 - "cohort.ts"
+### Community 194 - "cohort.ts"
 Cohesion: 0.30
 Nodes (11): GAPS-ENTERPRISE.md (§2.6 Analytics & Reporting), CohortCard(), CORES, EmpresaDaCoorte, EventoDaCoorte, LinhaDeCoorte, mesDaCoorte(), mesesDeDiferenca() (+3 more)
 
-### Community 200 - "Dimensão 3 — Dados e Runtime"
+### Community 195 - "Dimensão 3 — Dados e Runtime"
 Cohesion: 0.14
 Nodes (14): 1. Panorama do banco — VERIFICADO, 2. Mecanismos de dados (6 itens), 3. Os 30 cron jobs — todos verificados, 4. Dormência: 58 de 95 tabelas (61,1%) estão vazias, 5.1 Não existe ledger de migrations, 5.2 Quatro migrations são inexecutáveis e seus objetos estão ausentes, 5.3 Contenção verificada — produção não está quebrada por isso, 5.4 Agendamentos parcialmente versionados (+6 more)
 
-### Community 201 - "Performance — baseline, orçamento e como medir"
+### Community 196 - "Performance — baseline, orçamento e como medir"
 Cohesion: 0.14
 Nodes (13): 1. Orçamento (o que conta como "rápido o bastante"), 2.1 Por path, 2.2 Tendência diária (p95), 2.3 Como reproduzir, 2. Baseline do servidor, 3.1 Como reproduzir, 3. Baseline do bundle (front), 4. O que já existe no sistema (+5 more)
 
-### Community 202 - "ErrorBoundary.tsx"
+### Community 197 - "ErrorBoundary.tsx"
 Cohesion: 0.19
 Nodes (6): Etapa 291 — Instalar monitoramento de erro no site, ErrorBoundary, Props, State, HELP_DESTINATIONS, SUPABASE_URL
 
-### Community 203 - "prune-job-exports/index.ts"
+### Community 198 - "prune-job-exports/index.ts"
 Cohesion: 0.22
 Nodes (8): ref_jsr_std, Cliente, expurgarOrfaos(), andar(), ItemBucket, Arquivo, ehArquivoApagavel(), selecionarOrfaos()
 
-### Community 204 - "SlaRecommendationsCard.tsx"
+### Community 199 - "SlaRecommendationsCard.tsx"
 Cohesion: 0.20
 Nodes (12): fmtProvenance(), fmtSeconds(), LABELS, SlaRecommendationRowItem(), SlaRecommendationRowItemProps, SOURCE_LABELS, VERDICTS, HEADERS (+4 more)
 
-### Community 205 - "useLeadScoreModel.ts"
-Cohesion: 0.20
-Nodes (11): LeadScoreModelPanel(), h, modelo, toastError, toastSuccess, FEATURE_LABEL, LeadScoreModel, RefreshOrgScoresResult (+3 more)
+### Community 200 - "withOrg.registry.test.ts"
+Cohesion: 0.14
+Nodes (11): src_integrations_supabase_tests_org_scoped_tables_fixture, RAIZ, TelaEscopada, TELAS, dbSet, exempt, scoped, unscoped (+3 more)
 
-### Community 206 - "rls-tests/index.ts"
+### Community 201 - "rls-tests/index.ts"
 Cohesion: 0.19
 Nodes (7): ALLOWED_ORIGINS, TestResult, AppEnv, ENV_EXEMPT_TABLES, RLS_TABLES, RLS_TABLES_EXEMPT, RlsTableSpec
 
-### Community 207 - "workflow-engine/agenda.ts"
+### Community 202 - "normalizarCriterios.ts"
+Cohesion: 0.21
+Nodes (13): ALIAS_ID, CriterionLike, fromList(), PESOS_LEGADO, PESOS_PADRAO_TELA, toFaixa(), toList(), toNivel() (+5 more)
+
+### Community 203 - "workflow-engine/agenda.ts"
 Cohesion: 0.22
 Nodes (10): deveRodarAgora(), JANELA_PADRAO_MINUTOS, janelaDoWorkflow(), MAX_PAGINAS, TAMANHO_DA_PAGINA, WorkflowAgendavel, workflowsProntosParaAgenda(), agora (+2 more)
 
-### Community 208 - "20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
+### Community 204 - "20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
 Cohesion: 0.25
 Nodes (12): public.prevent_user_id_change, trg_prevent_user_id_change_agent_chat, trg_prevent_user_id_change_campaigns, trg_prevent_user_id_change_companies, trg_prevent_user_id_change_intent_signals, trg_prevent_user_id_change_ipc_config, trg_prevent_user_id_change_notifications, trg_prevent_user_id_change_scrape_jobs (+4 more)
 
-### Community 209 - "20260711153030_aa1d1717-df92-42e1-b3b4-639bb3547ce1.sql"
+### Community 205 - "20260711153030_aa1d1717-df92-42e1-b3b4-639bb3547ce1.sql"
 Cohesion: 0.19
 Nodes (12): idx_campaigns_active, idx_campaigns_deleted, idx_companies_active, idx_companies_deleted, idx_deals_active, idx_deals_deleted, idx_workflows_active, idx_workflows_deleted (+4 more)
 
-### Community 210 - "20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql"
+### Community 206 - "20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql"
 Cohesion: 0.19
 Nodes (9): idx_scrape_dlq_org, idx_scrape_queue_due, idx_scrape_queue_org, public.enqueue_scrape_task(), public.scrape_dead_letter, public.scrape_queue, public.scrape_jobs, public.update_updated_at_column (+1 more)
 
-### Community 211 - "20260715135053_8bd5f8d2-3d61-4cc7-9fb0-b59a874192f5.sql"
+### Community 207 - "20260715135053_8bd5f8d2-3d61-4cc7-9fb0-b59a874192f5.sql"
 Cohesion: 0.27
 Nodes (13): idx_lc_bitrix_card, idx_lc_company_org, idx_lc_dept_org, idx_lc_email, idx_lc_linkedin_followers, idx_lc_raw_payload_gin, idx_lc_session, idx_lc_skills (+5 more)
 
-### Community 212 - "20261121083400_soft_delete_tabelas_negocio.sql"
+### Community 208 - "20261121083400_soft_delete_tabelas_negocio.sql"
 Cohesion: 0.19
 Nodes (12): idx_api_keys_active, idx_api_keys_deleted, idx_email_accounts_active, idx_email_accounts_deleted, idx_email_suppressions_active, idx_email_suppressions_deleted, idx_webhooks_active, idx_webhooks_deleted (+4 more)
 
-### Community 213 - "20261122190000_satisfaction_surveys.sql"
+### Community 209 - "20261122190000_satisfaction_surveys.sql"
 Cohesion: 0.26
 Nodes (13): idx_satisfaction_responses_org, idx_satisfaction_responses_survey, idx_satisfaction_responses_token, idx_satisfaction_surveys_org, public.get_survey_by_token(), public.satisfaction_responses, public.satisfaction_stats, public.satisfaction_surveys (+5 more)
 
-### Community 214 - "20261122250000_dsar_lgpd.sql"
+### Community 210 - "20261122250000_dsar_lgpd.sql"
 Cohesion: 0.16
 Nodes (6): idx_dsr_org_status, idx_dsr_subject, public.data_subject_requests, public._dsar_pseudonymize(), information_schema.columns, public.organizations
 
-### Community 215 - "20261124070000_baseline_drift_schema_logico.sql"
+### Community 211 - "20261124070000_baseline_drift_schema_logico.sql"
 Cohesion: 0.19
 Nodes (8): idx_scrape_jobs_pending_active, public.fn_lusha_contact_cache_lookup(), public.fn_lux_cache_stats(), public.v_lusha_cache_stats, public.v_lux_enrichment_health, scrape_jobs_org_config_active_uk, public.lusha_contacts, public.scrape_jobs
 
-### Community 216 - "20261202080000_teto_gasto_credito_por_organizacao.sql"
+### Community 212 - "20261202080000_teto_gasto_credito_por_organizacao.sql"
 Cohesion: 0.15
 Nodes (10): public.check_org_credit_budget(), public.org_credit_budgets, public._org_credit_used(), public, public.log_audit_event_safe, public.lusha_credit_usage_log, public.organizations, public.update_updated_at_column (+2 more)
 
-### Community 217 - "vercel.json"
+### Community 213 - "vercel.json"
 Cohesion: 0.14
 Nodes (13): buildCommand, claude/**, claude_pink/**, contexto, copilot/**, trem, framework, git (+5 more)
 
-### Community 218 - "zod"
+### Community 214 - "zod"
 Cohesion: 0.46
 Nodes (5): RFC-8414, @lovable.dev/mcp-js, zod, supabaseForUser(), toolError()
 
-### Community 219 - "Auditoria de Paridade — LUX IA vs Firecrawl"
-Cohesion: 0.15
-Nodes (12): 1. O que é o Firecrawl, 3. Gaps priorizados (Firecrawl → LUX), 4. Três caminhos, com trade-offs honestos, 5. Recomendação, 6. Riscos e observações, 7. Apêndice — comandos de verificação, 8. Fontes consultadas, Auditoria de Paridade — LUX IA vs Firecrawl (+4 more)
+### Community 215 - "FUNCIONALIDADES (§2 — as 12 views)"
+Cohesion: 0.19
+Nodes (7): FUNCIONALIDADES (§2 — as 12 views), lerRespostaEmStream(), agruparPorEmpresa(), GrupoDeSinais, normalizar(), PESO, SinalAgrupavel
 
-### Community 220 - "auditoria-planejado/00-RESUMO.md"
-Cohesion: 0.17
-Nodes (6): C1 — Auditoria "planejado × implementado": docs/qa/04-PLANO.md linhas 1–2350, Contagem (auditoria original, 2026-12-05), Recontagem 2026-12-12 (SQL em produção + leitura de código), Bloco F — Decisões (ADR), infra, runbooks e pendências × código, Contagem (linhas das tabelas de detalhe + tabela compacta), Documentos cobertos
-
-### Community 221 - "Dicionário de Dados — negócio → tabela"
+### Community 216 - "Dicionário de Dados — negócio → tabela"
 Cohesion: 0.15
 Nodes (13): 10. Views de leitura, 11. Funções de saúde usadas no diagnóstico, 12. Lacunas conhecidas do modelo, 1. Organização, usuários e permissões, 2. CRM — empresas, pessoas, negócios, 3. Raspagem de dados (Google Maps, Instagram, web), 4. Oráculo / Lusha (enriquecimento de contatos), 5. Campanhas, e-mail e prospecção ativa (+5 more)
 
-### Community 222 - "Dimensão 5 — Infraestrutura, CI e Testes"
+### Community 217 - "Dimensão 5 — Infraestrutura, CI e Testes"
 Cohesion: 0.15
 Nodes (13): 1. Estado dos 3 workflows — conclusão real, não aparência, 2.1 Três provas independentes, 2.2 O que está morto junto, 2.3 Bug de segunda ordem: consertar o base64 não basta, 2.4 Um dos próprios scripts de guard também está em base64, 2. ⬛ O portão de qualidade nunca executou — `ci.yml` em base64, 3. 🟨 `edge-tests-daily.yml` — roda todo dia e falha todo dia, 4. Inventário de testes: 111 arquivos, 0 executados em CI (+5 more)
 
-### Community 223 - "🛡️ Relatório de Conformidade LGPD — LUX IA"
+### Community 218 - "🛡️ Relatório de Conformidade LGPD — LUX IA"
 Cohesion: 0.15
 Nodes (12): 1.1. Documentos que completam este relatório, 1. Agentes de Tratamento, 2.1. Dados de Usuários (B2C), 2.2. Dados de Prospecção (B2B) — Raspagem Google Maps, 2. Tipos de Dados Coletados, 3. Base Legal para o Tratamento, 4. Direitos dos Titulares, 5. Medidas de Segurança (+4 more)
 
-### Community 224 - "Prod-Readiness — LUX IA (`adm01-debug/Promo_Lux_V2`)"
+### Community 219 - "Prod-Readiness — LUX IA (`adm01-debug/Promo_Lux_V2`)"
 Cohesion: 0.15
 Nodes (12): 1. Qualidade local (na branch `main`, worktree isolado), 2.1 Causa do vermelho em `edge-tests-daily` (corrigido na #35), 2.2 Causa do vermelho em `db-migrations` (fix na PR #38), 2. Workflows do GitHub Actions (últimos runs no main), 3.2 Edge Functions (61 deployáveis em `supabase/functions/`, excluindo `_shared/`), 3.3 Banco de dados, 3.4 Integrações, 3. Inventário de funcionalidades (linha de base de "sem perda") (+4 more)
 
-### Community 225 - "Runbook — Incidentes em Produção"
+### Community 220 - "Runbook — Incidentes em Produção"
 Cohesion: 0.15
 Nodes (13): 1. Severidade — como classificar em 60 segundos, 2.1 Estado geral do sistema, 2.2 Crons — o que deveria estar rodando e o que está falhando, 2.3 Erros de aplicação, 2.4 Segurança / multi-tenancy, 2.5 Edge functions, 2. Diagnóstico inicial (2 minutos), 3. Onde os alertas chegam hoje (+5 more)
 
-### Community 226 - "extension/manifest.json"
+### Community 221 - "extension/manifest.json"
 Cohesion: 0.15
 Nodes (12): action, default_popup, default_title, background, service_worker, content_scripts, description, host_permissions (+4 more)
 
-### Community 227 - "20260715190111_34d421ca-d6a1-4754-ad88-4566225925c9.sql"
+### Community 222 - "20260715190111_34d421ca-d6a1-4754-ad88-4566225925c9.sql"
 Cohesion: 0.21
 Nodes (9): public.circuit_breaker_settings_touch, idx_cb_alert_history_service, idx_cb_alert_history_triggered, idx_cb_snapshots_captured, idx_cb_snapshots_service_captured, public.circuit_breaker_alert_history, public.circuit_breaker_alert_settings, public.circuit_breaker_snapshots (+1 more)
 
-### Community 228 - "main.tsx"
+### Community 223 - "main.tsx"
 Cohesion: 0.22
 Nodes (10): react-dom, App(), queryClient, src_index, descreverErro(), Origem, reportarErro(), ReportarErroOptions (+2 more)
 
-### Community 229 - "HelpCenter.tsx"
+### Community 224 - "HelpCenter.tsx"
 Cohesion: 0.29
 Nodes (10): HelpCenter, buscarArtigos(), categoriasComArtigos(), HELP_ARTICLES, HELP_CATEGORIES, HelpArticle, HelpCategory, HelpCategoryId (+2 more)
 
-### Community 230 - "CompanyOpenHours.tsx"
+### Community 225 - "workflow-phases.ts"
+Cohesion: 0.24
+Nodes (8): passosDoModelo(), WORKFLOW_TEMPLATES, WorkflowTemplate, WorkflowStep, declaredPhases(), phaseEnabled(), WORKFLOW_PHASES, WorkflowPhase
+
+### Community 226 - "CompanyOpenHours.tsx"
 Cohesion: 0.19
 Nodes (11): GmbSnapshot, GoogleTab(), GoogleTabProps, CompanyOpenHours(), DAY_INDEX_TO_KEY, DAY_LABELS_PT, DAY_ORDER, DayRow (+3 more)
 
-### Community 231 - "useEnvProfiles.ts"
-Cohesion: 0.23
-Nodes (11): EnvProfilesPanelProps, OAuthSandboxPanel(), DryRunLogEntry, read(), useDryRunLogs(), write(), defaultProfiles(), EnvProfile (+3 more)
+### Community 227 - "CompanyTable.integration.test.tsx"
+Cohesion: 0.21
+Nodes (9): CompanyTable(), getScoreColor(), mockCompanies, qc, renderTable(), wrapper(), mockCompanies, qc (+1 more)
 
-### Community 232 - "exportRLSReport.ts"
+### Community 228 - "ResilienceReport.tsx"
+Cohesion: 0.27
+Nodes (11): classBadge, DeltaLabel(), downloadJson(), exportCsv(), pct(), ppt(), ResilienceReport(), sec() (+3 more)
+
+### Community 229 - "exportRLSReport.ts"
 Cohesion: 0.28
 Nodes (12): parseTest(), RLSVerificationPanel(), buildHTML(), escapeHTML(), exportHistoryCSV(), exportHistoryEntryPDF(), exportReportCSV(), exportReportPDF() (+4 more)
 
-### Community 233 - "normalize.ts"
+### Community 230 - "normalize.ts"
 Cohesion: 0.26
 Nodes (11): canonizarLinkedinUrl(), ehUrlHttp(), inferirSenioridade(), LIMITES, normalizarPerfil(), PerfilLinkedIn, PerfilNormalizado, texto() (+3 more)
 
-### Community 234 - "cookies.ts"
+### Community 231 - "instagram-enqueue/index.ts"
+Cohesion: 0.31
+Nodes (10): BodySchema, json(), ParamsSchema, canonicalizeConfig(), clampLimit(), computeConfigHash(), ConfigHashInput, InstagramTargetType (+2 more)
+
+### Community 232 - "cookies.ts"
 Cohesion: 0.22
 Nodes (9): CookieNotReady, CookieVaultUnavailable, DELAYS_MS, fetchAllCookies(), getCookie(), jittered(), ServicoCookie, sleep() (+1 more)
 
-### Community 235 - "20260721202447_89e985ca-54bf-4b99-820b-fd8f8622ee5c.sql"
+### Community 233 - "20260721202447_89e985ca-54bf-4b99-820b-fd8f8622ee5c.sql"
 Cohesion: 0.18
 Nodes (12): idx_automation_logs_org_created, idx_automation_logs_status_created, idx_campaign_recipients_campaign_status, idx_lusha_contacts_org_status, idx_retry_policy_advisories_pending, idx_scrape_queue_org_status, public.retry_policy_advisories, auth.users (+4 more)
 
-### Community 236 - "20261124060000_baseline_drift_indexes_policies_triggers.sql"
+### Community 234 - "20261124060000_baseline_drift_indexes_policies_triggers.sql"
 Cohesion: 0.28
 Nodes (12): idx_lc_linkedin_url_org, idx_lusha_contacts_bitrix_contact_id, idx_lusha_contacts_company_id, idx_lusha_contacts_dedup_hash, idx_lusha_contacts_linkedin_cache, idx_lusha_contacts_org_status_queue, idx_lusha_contacts_push_queue, idx_lusha_contacts_session_id (+4 more)
 
-### Community 237 - "20261202084000_direito_eliminacao_conta.sql"
+### Community 235 - "20261202084000_direito_eliminacao_conta.sql"
 Cohesion: 0.22
 Nodes (12): idx_account_deletion_requests_due, idx_account_deletion_requests_pendente, public.account_deletion_requests, public.cancel_account_deletion(), public.my_account_deletion_request(), public.request_account_deletion(), auth.users, public.log_audit_event_safe (+4 more)
 
-### Community 238 - "AGENTS.md — Promo Lux V2 (LUX IA)"
+### Community 236 - "AGENTS.md — Promo Lux V2 (LUX IA)"
 Cohesion: 0.17
 Nodes (11): AGENTS.md — Promo Lux V2 (LUX IA), Banco — ler `docs/agentes/banco.md` antes de SQL, migration ou deploy, Bugs e funcionalidades, Comunicação, Contexto gerado (branch `contexto`) — scripts autônomos, Fluxo Git — detalhe em `docs/agentes/github-ci.md`, Grafo de código (graphify), Onde fica o código nesta máquina (regra do dono) (+3 more)
 
-### Community 239 - "email-permutator.ts"
-Cohesion: 0.26
-Nodes (10): RFC-5321, permutarParaContato(), gerarCandidatos(), NomeParaPermutar, normalizarDominio(), normalizarParte(), PADROES_EN, PADROES_PT (+2 more)
-
-### Community 240 - "ADR-015 — Rodada #21: Concorrência, Hardening final e Verificação de Produção"
+### Community 237 - "ADR-015 — Rodada #21: Concorrência, Hardening final e Verificação de Produção"
 Cohesion: 0.17
 Nodes (11): 1. Preflight de concorrência (Monte Carlo, 500 cenários), 2. Verificação real das permissões da fila, 3. Regressão web (`fn_web_scrape_regression_check`), 4. Isolamento anon, 5. Hardening de funções `fn_lux_*`, ADR-015 — Rodada #21: Concorrência, Hardening final e Verificação de Produção, Artefatos, Decisão (+3 more)
 
-### Community 241 - "3. Funcionalidades perdidas (A)"
-Cohesion: 0.24
-Nodes (12): 2. Números da varredura, 3. Funcionalidades perdidas (A), Onde as duas ligadas entraram, S-014 — `runWithOrgRetry` (`src/lib/orgErrorHandler.ts:115`), S-092 — `ResetEmailInput` (`src/lib/schemas/auth.ts:55`), S-224 — `rotuloDoGatilho` (`src/lib/workflows/eventos.ts:105`), S-380 — `useCircuitBreakerSnapshots` (`src/hooks/useCircuitBreakerAlerts.ts:102`), S-381 — `useWebScrapeExtract` (`src/hooks/useWebScrape.ts:169`) (+4 more)
+### Community 238 - "sanitize.ts"
+Cohesion: 0.27
+Nodes (9): 2.1 Segurança, docs/AUDITORIA_BACKEND_SENIOR.md, SafeHTML(), SafeHTMLProps, ENTITY_MAP, escapeHtml(), sanitizeEmail(), sanitizeInput() (+1 more)
 
-### Community 242 - "04-PLANO (§Onda 3 — Integridade e regras de negócio, Etapas 093–142)"
+### Community 239 - "auditoria-planejado/00-RESUMO.md"
+Cohesion: 0.18
+Nodes (6): 1. Placar, 3. PRs abertas que já cobrem parte dos gaps (não mergeadas), Auditoria — planejado nos docs × implementado no código, C1 — Auditoria "planejado × implementado": docs/qa/04-PLANO.md linhas 1–2350, Contagem (auditoria original, 2026-12-05), Recontagem 2026-12-12 (SQL em produção + leitura de código)
+
+### Community 240 - "04-PLANO (§Onda 3 — Integridade e regras de negócio, Etapas 093–142)"
 Cohesion: 0.30
 Nodes (10): 04-PLANO (§Onda 3 — Integridade e regras de negócio, Etapas 093–142), campaignHasEmailStep(), CampaignStatus, campaignToggleAction(), CampaignTransitionResult, checkCampaignActivation(), checkCampaignTransition(), isCampaignStatus() (+2 more)
 
-### Community 243 - "validation.test.ts"
+### Community 241 - "Reverificação — o que dos docs ainda não está implementado (2026-12-05)"
+Cohesion: 0.18
+Nodes (12): 10. Fechamento da reverifica??o (2026-12-05, tarde), 11. O que a CI pegou nas migrations (2026-12-08), 12. Auditoria de perdas nas PRs fechadas sem merge (2026-12-09), 2. Mais graves (confirmados na verificação adversarial), 5. Iniciado e abandonado (16), 8. Doc que contradiz o código (7), 9. Fora da conta — funcionalidade pronta sem uso em produção, Reverificação — o que dos docs ainda não está implementado (2026-12-05) (+4 more)
+
+### Community 242 - "validation.test.ts"
 Cohesion: 0.20
 Nodes (9): 2.8 Google Maps Scraper (`GmapsScraperView`), getStatus(), GmapsScraperView(), CampaignFormData, campaignSchema, validateCampaign(), ScrapeJobFormData, scrapeJobSchema (+1 more)
 
-### Community 244 - "Levantamento OSS + Plano de PoC — Descoberta de email/telefone a partir do LinkedIn"
+### Community 243 - "Levantamento OSS + Plano de PoC — Descoberta de email/telefone a partir do LinkedIn"
 Cohesion: 0.17
 Nodes (11): Arquivos afetados, Detalhes técnicos (para o time), Entregável 1 — Relatório em `docs/pesquisa-oss-linkedin-enrichment.md`, Entregável 2 — Plano de PoC (adicionado ao final do relatório), Levantamento OSS + Plano de PoC — Descoberta de email/telefone a partir do LinkedIn, O que NÃO faz parte deste plano, Objetivo, PoC A — Validação SMTP/MX de emails já enriquecidos (risco baixo, ROI alto) (+3 more)
 
-### Community 245 - "20260721084800_A3A4-extensions-audit-partial-indexes.sql"
+### Community 244 - "20260721084800_A3A4-extensions-audit-partial-indexes.sql"
 Cohesion: 0.17
 Nodes (11): public.campaign_contacts, idx_automation_steps_pending, idx_campaign_contacts_pending, idx_scrape_jobs_pending_active, idx_workflow_runs_running, public.v_extensions_audit, pg_extension, pg_namespace (+3 more)
 
-### Community 246 - "20260512191102_aff07670-7c57-4490-ac63-037bca7ef086.sql"
+### Community 245 - "20260512191102_aff07670-7c57-4490-ac63-037bca7ef086.sql"
 Cohesion: 0.29
 Nodes (10): public.handle_updated_at, public.ponto_ajustes, public.ponto_banco_horas, public.ponto_configuracoes, public.ponto_registros, auth.users, public.organizations, trigger_ponto_ajustes_updated_at (+2 more)
 
-### Community 247 - "gen-round28-preflight.ts"
+### Community 246 - "gen-round28-preflight.ts"
 Cohesion: 0.20
 Nodes (10): between(), byGroup, DIALOGS, kbMs, rand, report, Result, results (+2 more)
 
-### Community 249 - "PipelineFunnelCard.tsx"
+### Community 248 - "PipelineFunnelCard.tsx"
 Cohesion: 0.26
 Nodes (9): moeda, PipelineFunnelCard(), chaveDoGrupo(), EstagioDoFunil, EtapaParaFunil, montarFunilDeEstagios(), NegocioParaFunil, totaisDoFunil() (+1 more)
 
-### Community 250 - "ConfirmProvider"
-Cohesion: 0.17
-Nodes (7): defaultProps, queryClient, avaliacao, mocks, qc, Harness(), ConfirmProvider()
+### Community 249 - "useAccountDeletion.ts"
+Cohesion: 0.23
+Nodes (11): AccountDeletionPayload, AccountDeletionRequest, AccountDeletionStatus, asError(), asStatus(), DELETION_CONFIRMATION_PHRASE, DeletionDsarStatus, DSAR_STATUS_LABEL (+3 more)
 
-### Community 251 - "compareReport.ts"
+### Community 250 - "compareReport.ts"
 Cohesion: 0.23
 Nodes (9): avg(), buildComparison(), Classification, classifyRow(), ComparisonRow, IMPROVE_P95_PCT, IMPROVE_SUCCESS_DELTA, SnapshotFile (+1 more)
 
-### Community 252 - "campaign-enqueue-recipients/index.ts"
-Cohesion: 0.29
-Nodes (8): json(), ContatoElegivel, emailValido(), EmpresaElegivel, montarDestinatarios(), NovoDestinatario, ResultadoMontagem, empresas
-
-### Community 253 - "cnpj-enrich-worker/index.ts"
+### Community 251 - "cnpj-enrich-worker/index.ts"
 Cohesion: 0.21
 Nodes (9): BATCH_SIZE, CNPJA_API_KEY, formatCnaeCode(), formatCnpj(), formatPhone(), LIMIT_AUTH_RPM, LIMIT_OPEN_RPM, normalize() (+1 more)
 
-### Community 254 - "forma-resposta.ts"
+### Community 252 - "forma-resposta.ts"
 Cohesion: 0.48
 Nodes (9): validarApifyRun(), exigirLista(), exigirObjeto(), exigirPrimeiroPresente(), exigirTexto(), exigirUmDe(), RespostaInesperadaError, resumoSeguro() (+1 more)
 
-### Community 255 - "bitrix-pull.ts"
+### Community 253 - "bitrix-pull.ts"
 Cohesion: 0.27
 Nodes (9): aplicarMudancas(), calcularMudancas(), ContatoBitrix, ContatoDoApp, ItemBitrix, lerCard(), lerContato(), Mudanca (+1 more)
 
-### Community 256 - "20260404172748_2299d1bd-90eb-4649-a208-e2badfc64dcb.sql"
+### Community 254 - "20260404172748_2299d1bd-90eb-4649-a208-e2badfc64dcb.sql"
 Cohesion: 0.30
 Nodes (11): prevent_user_id_change_campaigns, prevent_user_id_change_companies, prevent_user_id_change_intent_signals, prevent_user_id_change_ipc_config, prevent_user_id_change_notifications, prevent_user_id_change_scrape_jobs, prevent_user_id_change_scrape_results, prevent_user_id_change_stakeholders (+3 more)
 
-### Community 257 - "20260726154832_c0dc9709-892f-472b-ad37-30beedd48605.sql"
+### Community 255 - "20260726154832_c0dc9709-892f-472b-ad37-30beedd48605.sql"
 Cohesion: 0.18
 Nodes (7): idx_ig_queue_sla_due, idx_scrape_queue_sla_due, idx_web_scrape_queue_sla_due, public.claim_instagram_job(), public.instagram_scrape_queue, public.scrape_queue, public.web_scrape_queue
 
-### Community 258 - "20261122160000_deal_lost_reasons.sql"
+### Community 256 - "20261122160000_deal_lost_reasons.sql"
 Cohesion: 0.21
 Nodes (10): idx_deal_lost_reasons_org, idx_deals_lost_reason, public.deal_lost_reason_stats, public.deal_lost_reasons, public, public.deal_stages, public.deals, public.organizations (+2 more)
 
-### Community 259 - "20261124020000_c13_warmup_throttling.sql"
+### Community 257 - "20261124020000_c13_warmup_throttling.sql"
 Cohesion: 0.24
 Nodes (10): idx_campaign_warmup_state_org, public.campaign_warmup_state, public.get_warmup_slot(), public.warmup_profiles, public, public.campaigns, public.organizations, public.update_updated_at_column (+2 more)
 
-### Community 260 - "public.reap_stuck_queue_tasks"
+### Community 258 - "public.reap_stuck_queue_tasks"
 Cohesion: 0.21
 Nodes (11): idx_cnpj_queue_processing, idx_lc_pushing_bitrix, idx_wh_deliv_sending_stuck, public.reap_stuck_queue_tasks(), public.cnpj_enrich_queue, public.instagram_scrape_dead_letter, public.instagram_scrape_queue, public.lusha_contacts (+3 more)
 
-### Community 261 - "public.capture_dlq_health_snapshots"
+### Community 259 - "public.capture_dlq_health_snapshots"
 Cohesion: 0.18
 Nodes (9): a.kind, a.oldest_pending_age_secs, a.pending_items, a.replayed_items, a.total_items, public.capture_dlq_health_snapshots(), public.dlq_health_snapshots, public.instagram_scrape_dead_letter (+1 more)
 
-### Community 262 - "MultiQueueResilienceCard"
+### Community 260 - "MultiQueueResilienceCard"
 Cohesion: 0.20
 Nodes (10): ADR-013 — Rodada #19: Chaos determinístico e regressão automática do motor web, Consequências, Contexto, Decisão, Escopo NÃO incluso (Rodada #20), Preflight, Validação exaustiva (2026-07-22), 8. CHANGELOG.md (+2 more)
 
-### Community 263 - "Regras de domínio que o código não deixa óbvio — referência para agentes"
+### Community 261 - "Regras de domínio que o código não deixa óbvio — referência para agentes"
 Cohesion: 0.18
 Nodes (10): Auditoria, Cobertura de RLS — registro obrigatório, E2E — fixtures e usuários de teste, Feature flags, Filas, DLQ e reaper, Logging, Regras de domínio que o código não deixa óbvio — referência para agentes, `SECURITY DEFINER` e allowlist (+2 more)
 
-### Community 264 - "LUX IA — Gaps Enterprise"
+### Community 262 - "2. Lista unificada do que NÃO está implementado ou está parcial (sem duplicatas)"
+Cohesion: 0.18
+Nodes (11): 2.10 Docs defasados no sentido oposto (o doc diz que falta, mas o código já tem), 2.1 Segurança e isolamento entre organizações, 2.2 Motor de workflows e automação, 2.3 Pontuação de leads (IPC/ICP) e pipeline, 2.4 Campanhas e e-mail, 2.5 Integrações externas, 2.6 LGPD e compliance, 2.7 Produto e front (+3 more)
+
+### Community 263 - "7. Planejado e nunca feito (17)"
+Cohesion: 0.36
+Nodes (9): GAPS-ENTERPRISE.md (§2.3 Outreach & Engagement), 7. Planejado e nunca feito (17), 2.9 Mapa de Empresas (`CompaniesMapView`), CompaniesMapView(), MapFilters(), dentroDoRaio(), distanciaKm(), emRadianos() (+1 more)
+
+### Community 264 - "4. Lista mestre deduplicada (todos os itens não resolvidos)"
+Cohesion: 0.18
+Nodes (10): 4.10 Documentação (25 abertos), 4.1 Segurança e multi-tenant (30 abertos), 4.2 Banco (18 abertos), 4.3 Backend, edges e jobs (13 abertos), 4.5 Telas e UX (27 abertos), 4.6 Regras de negócio (8 abertos), 4.7 Testes e QA (14 abertos), 4.8 Infra, CI e deploy (18 abertos) (+2 more)
+
+### Community 265 - "LUX IA — Gaps Enterprise"
 Cohesion: 0.18
 Nodes (10): 4. Roadmap em 4 Fases (12 meses), 5. Quick Wins (≤ 2 semanas), 6. Ameaças Competitivas, Fase 1 — Multi-tenant Foundation (Meses 1-3), Fase 2 — Engagement Engine (Meses 4-6), Fase 3 — CRM & Integrações (Meses 7-9), Fase 4 — Enterprise & AI (Meses 10-12), LUX IA — Gaps Enterprise (+2 more)
 
-### Community 265 - "Oracle v2 — Runbook"
+### Community 266 - "Oracle v2 — Runbook"
 Cohesion: 0.18
 Nodes (10): Circuit breakers, Configuração, Cookies — o que fazer quando quebrar, Feature flag, Fluxo end-to-end, Idempotência, Observabilidade, Oracle v2 — Runbook (+2 more)
 
-### Community 266 - "01 — INVENTÁRIO DO SISTEMA E REGISTRO DE COBERTURA"
+### Community 267 - "01 — INVENTÁRIO DO SISTEMA E REGISTRO DE COBERTURA"
 Cohesion: 0.18
 Nodes (10): 01 — INVENTÁRIO DO SISTEMA E REGISTRO DE COBERTURA, 0. Suposições declaradas (o dono não preencheu o campo de contexto), 1. Stack, estrutura e build, 3. Views de negócio — 23 registradas, 4. Atores e papéis, 5. Variáveis de ambiente, 6. Camadas NÃO cobertas e por quê, 7. Gates locais executados nesta auditoria (EXECUTADO) (+2 more)
 
-### Community 267 - "20260721160317_0ec1e345-b66a-44eb-aca3-e7a8fc7a931e.sql"
+### Community 268 - "20260721160317_0ec1e345-b66a-44eb-aca3-e7a8fc7a931e.sql"
 Cohesion: 0.20
 Nodes (9): public.api_latency_snapshots, org_scrape_rate_limits_updated_at, public.api_latency_percentiles(), public.dlq_top_reasons(), public.org_scrape_rate_limits, public.organization_members, public.organizations, public.scrape_dead_letter (+1 more)
 
-### Community 268 - "public.automation_steps"
+### Community 269 - "public.automation_steps"
 Cohesion: 0.24
 Nodes (9): public.update_automation_steps_updated_at, idx_automation_steps_job_id, idx_automation_steps_org_id, idx_automation_steps_run_id, public.automation_steps, public.organizations, public.scrape_jobs, public.workflow_runs (+1 more)
 
-### Community 269 - "vite.config.ts"
+### Community 270 - "vite.config.ts"
 Cohesion: 0.20
 Nodes (7): ref_fs, lovable-tagger, md-to-pdf, ref_path, @tailwindcss/vite, vite, @vitejs/plugin-react-swc
 
-### Community 270 - "exists"
+### Community 271 - "exists"
 Cohesion: 0.18
 Nodes (11): aliasesFor(), componentFile(), dirOf(), edges, exists(), isAliasSpec(), isCurrentSql(), migDir (+3 more)
 
-### Community 271 - "readText"
+### Community 272 - "readText"
 Cohesion: 0.22
 Nodes (11): changelogTopo, composes, countLines(), docsRaiz, docTitle(), envExample, pyImportados, pyReqs (+3 more)
 
-### Community 272 - "gen-round19-validation.ts"
+### Community 273 - "gen-round19-validation.ts"
 Cohesion: 0.18
 Nodes (8): chaosRates, failures, orgBreakdown, orgs, rand, report, Scenario, scenarios
 
-### Community 273 - "gen-round29-preflight.ts"
+### Community 274 - "gen-round29-preflight.ts"
 Cohesion: 0.22
 Nodes (9): between(), byGroup, rand, report, restoreMs, Result, results, roll() (+1 more)
 
-### Community 274 - "supabase-snapshot"
+### Community 275 - "supabase-snapshot"
 Cohesion: 0.18
 Nodes (10): Como interpretar referências a funções, Comportamento, Estatísticas de consultas, O que é coletado, Onde está o resultado (neste repo), Rodar localmente, Role somente leitura (opcional — não enxerga pg_cron), Secret necessário (+2 more)
 
-### Community 276 - "useOrgCreditBudget.ts"
+### Community 277 - "getScoreBgClass"
+Cohesion: 0.27
+Nodes (10): CompanyTableRow(), getScoreBg(), getScoreColor(), getScoreBgClass(), getScoreGlowClass(), getScoreTextClass(), getScoreTier(), getScoreTierLabel() (+2 more)
+
+### Community 278 - "useOrgCreditBudget.ts"
 Cohesion: 0.29
 Nodes (9): LINHA, asError(), BudgetRow, ORG_CREDIT_BUDGET_UNSET, OrgCreditBudget, parseOrgCreditBudget(), toCount(), toNullableCount() (+1 more)
 
-### Community 277 - "attribution.ts"
+### Community 279 - "attribution.ts"
 Cohesion: 0.25
 Nodes (7): Atribuicao, calcularAtribuicao(), CampanhaAtribuida, emMilissegundos(), ModeloAtribuicao, NegocioFechado, ToqueDeCampanha
 
-### Community 278 - "audio-ligacao.ts"
+### Community 280 - "audio-ligacao.ts"
 Cohesion: 0.27
 Nodes (9): ACCEPT_DE_AUDIO, arrayBufferParaBase64(), lerTalkRatio(), lerTranscricao(), MAX_AUDIO_BYTES_UI, MIMES_DE_AUDIO_ACEITOS, TalkRatioComoTexto, ValidacaoDeArquivo (+1 more)
 
-### Community 279 - "downloadCSV"
+### Community 281 - "downloadCSV"
 Cohesion: 0.33
 Nodes (7): buildCsv(), CsvValue, downloadCsv(), escapeCell(), DANGEROUS_PREFIXES, downloadCSV(), sanitizeCell()
 
-### Community 280 - "redirectUriChecklist.ts"
+### Community 282 - "redirectUriChecklist.ts"
 Cohesion: 0.33
 Nodes (10): buildRedirectUriChecklist(), ChecklistItem, ChecklistReport, CheckSeverity, compareAgainst(), normalizeRedirectUri(), pathHasTrailingSlash(), safeParse() (+2 more)
 
-### Community 281 - "NormalizedInstagramItem"
+### Community 283 - "NormalizedInstagramItem"
 Cohesion: 0.27
 Nodes (8): MOCK_DATASET_FIXTURES, NormalizedInstagramItem, FetchResult, normalizedComments, rootOf(), assertNoUndefined(), assertShape(), REQUIRED_KEYS
 
-### Community 282 - "20260423120024_1d1aada5-8bc8-4099-b508-8ccbd1154e69.sql"
+### Community 284 - "20260423120024_1d1aada5-8bc8-4099-b508-8ccbd1154e69.sql"
 Cohesion: 0.22
 Nodes (10): idx_campaign_events_campaign_occurred, idx_campaign_events_recipient, idx_campaign_messages_recipient_step, idx_campaign_recipients_campaign_status, idx_campaign_replies_campaign_received, public.record_campaign_event(), public.campaign_events, public.campaign_messages (+2 more)
 
-### Community 283 - "20260513143457_ed6e3550-afbc-4e7c-ad45-8c048853bd3d.sql"
+### Community 285 - "20260513143457_ed6e3550-afbc-4e7c-ad45-8c048853bd3d.sql"
 Cohesion: 0.18
 Nodes (10): idx_api_request_logs_created, idx_audit_logs_org_created, idx_campaign_events_org_occurred, idx_companies_ipc_sector, idx_scrape_results_org_created, public.api_request_logs, public.audit_logs, public.campaign_events (+2 more)
 
-### Community 284 - "20260514211631_6b19ac15-65fa-4c53-a169-c42ed4aebda8.sql"
+### Community 286 - "20260514211631_6b19ac15-65fa-4c53-a169-c42ed4aebda8.sql"
 Cohesion: 0.18
 Nodes (10): idx_campaigns_org_id, idx_companies_org_id, idx_deals_org_id, idx_stakeholders_org_id, idx_workflow_runs_org_id, public.campaigns, public.companies, public.deals (+2 more)
 
-### Community 285 - "20260715164721_4941d6f0-67de-4394-abbc-f628c66d051a.sql"
+### Community 287 - "20260715164721_4941d6f0-67de-4394-abbc-f628c66d051a.sql"
 Cohesion: 0.22
 Nodes (10): circuit_breakers_service_name_uk, feature_flags_flag_key_uk, lusha_contacts_dedup_hash_idx, lusha_contacts_org_linkedin_uk, lusha_contacts_status_org_idx, lusha_search_sessions_idem_uk, public.circuit_breakers, public.feature_flags (+2 more)
 
-### Community 286 - "20260723163333_1a069315-7a41-4119-8840-208bbca5fe89.sql"
+### Community 288 - "20260723163333_1a069315-7a41-4119-8840-208bbca5fe89.sql"
 Cohesion: 0.25
 Nodes (9): cnpj_enrich_cache_expires_idx, cnpj_enrich_queue_cnpj_idx, cnpj_enrich_queue_due_idx, public.cnpj_claim_enrich_jobs(), public.cnpj_enrich_cache, public.cnpj_enrich_queue, public.cnpj_enrich_rate_state, public.update_updated_at_column (+1 more)
 
-### Community 287 - "20261214200000_visibilidade_por_registro_a4.sql"
+### Community 289 - "20261214200000_visibilidade_por_registro_a4.sql"
 Cohesion: 0.31
 Nodes (10): idx_companies_visibility, idx_team_members_team, idx_team_members_user, idx_teams_org, public.pode_ver_registro(), public.team_members, public.teams, public.companies (+2 more)
 
-### Community 288 - "compilerOptions"
+### Community 290 - "compilerOptions"
 Cohesion: 0.18
 Nodes (10): compilerOptions, allowJs, noImplicitAny, noUnusedLocals, noUnusedParameters, paths, skipLibCheck, strictNullChecks (+2 more)
 
-### Community 289 - "ADR-009: Security Baseline (20-warnings)"
+### Community 291 - "ADR-009: Security Baseline (20-warnings)"
 Cohesion: 0.20
 Nodes (9): 1) 19 SECURITY DEFINER aceitas, 2) `pg_net` em schema `public`, ADR-009: Security Baseline (20-warnings), Allowlist canônica, Consequências, Contexto, Decisão, Referências (+1 more)
 
-### Community 290 - "retry-policy-tuner/index.ts"
-Cohesion: 0.33
-Nodes (9): 2) `retry-policy-tuner` cobre `scrape` + `web`, bootstrapPValue(), candidatesFor(), CURRENT_BY_KIND, mulberry32(), observedFailureRate(), Policy, simulate() (+1 more)
-
-### Community 291 - "ADR-017 — Rodada #23: Diagnóstico final dos WARNs residuais"
+### Community 292 - "ADR-017 — Rodada #23: Diagnóstico final dos WARNs residuais"
 Cohesion: 0.20
 Nodes (9): 1. WARN de `Extension in Public` (lint 0014) — `pg_net`, 2. WARN de `authenticated_security_definer_function_executable` (lint 0029) — 20 ocorrências, ADR-017 — Rodada #23: Diagnóstico final dos WARNs residuais, Ação de acompanhamento, Contexto, Decisão, Investigação executada, Referências (+1 more)
 
-### Community 292 - "ADR-018 — Rodada #24: Profundidade operacional além do teto do linter"
+### Community 293 - "ADR-018 — Rodada #24: Profundidade operacional além do teto do linter"
 Cohesion: 0.20
 Nodes (9): 1. Preflight Monte Carlo — 600 cenários, 2. Watchdog do `pg_net`, 3. Allowlist SECURITY DEFINER com enforcement bidirecional, 4. Smoke test do DLQ web, ADR-018 — Rodada #24: Profundidade operacional além do teto do linter, Consequências, Contexto, Decisão (+1 more)
 
-### Community 293 - "ADR-023: Rodada #29 — Refactor Safety & Paridade de Optimistic Locking"
+### Community 294 - "ADR-023: Rodada #29 — Refactor Safety & Paridade de Optimistic Locking"
 Cohesion: 0.20
 Nodes (9): ADR-023: Rodada #29 — Refactor Safety & Paridade de Optimistic Locking, Consequências, Decisão, Métricas, Passo 0 — Preflight Monte Carlo (1100 cenários, seed=2929), Passo 1 — Optimistic locking em `EditCompanyDialog`, Passo 3 — Split do `LushaIntelligenceView` (deferido para R30), Referências (+1 more)
 
-### Community 294 - "GitHub (perímetro, CI, workflows) — referência para agentes"
+### Community 295 - "GitHub (perímetro, CI, workflows) — referência para agentes"
 Cohesion: 0.20
 Nodes (9): Armadilhas já medidas (não repita o diagnóstico), Aviso de falha — issue do repositório (etapa 286), Escrita no GitHub, Gerenciador de pacotes — npm, decidido na etapa 281, GitHub (perímetro, CI, workflows) — referência para agentes, Guards que você pode rodar antes do PR, Perímetro do GitHub — estado canônico, Smoke de produção — agendado **e** por deploy (etapa 287) (+1 more)
 
-### Community 295 - "2. Detalhamento por Categoria"
+### Community 296 - "2. Detalhamento por Categoria"
 Cohesion: 0.20
 Nodes (9): 1. Sumário Executivo, 2.1 Segurança 🔴 → ✅, 2.2 Banco de Dados & Performance 🟡 → ✅, 2.3 Lógica de Negócio & Manutenibilidade 🔵, 2.4 Operação & Custos 🔵, 2. Detalhamento por Categoria, 3. Lista de Prioridades (Roadmap), 4. Benchmarking (+1 more)
-
-### Community 296 - "FUNCIONALIDADES (§2 — as 12 views)"
-Cohesion: 0.29
-Nodes (8): FUNCIONALIDADES (§2 — as 12 views), ConversionTab(), ConversaoEtapa, conversaoPorEtapa(), EtapaFunil, formatarTaxaEtapa(), funil, umaCasa()
 
 ### Community 297 - "Fontes de dados de entidades (definidas pelo dono em 2026-12-07)"
 Cohesion: 0.20
 Nodes (9): Como acessar cada origem hoje (medido em 2026-12-07), Como o espelho está implementado (2026-12-07), Departamento Pessoal V3 — colaborador e cargo, Fontes de dados de entidades (definidas pelo dono em 2026-12-07), Modelo de sincronização — decisão do dono em 2026-12-07, O que ainda falta, Promo_Gifts_V4 — produtos e personalização, Qual dado entra (e qual fica fora) (+1 more)
 
-### Community 298 - "Backlog verificado — Promo_Lux_V2"
-Cohesion: 0.20
-Nodes (9): 1. Gap REAL: soft delete fora das 8 tabelas principais, 3. Gap REAL confirmado por request: CORS allowlist (RESOLVIDO nesta sessao), 4. Gap REAL observado no CI (Dependency Review), 5. Proximos itens executaveis (por impacto), 6. Reconciliacao de migrations (2026-11-22), 7. Gap REAL: steps de workflow sao decorativos (2026-11-22), Backlog verificado — Promo_Lux_V2, Nao-executar ainda (exige decisao de negocio/custo) (+1 more)
-
-### Community 299 - "00 — RESUMO PARA O DONO"
+### Community 298 - "00 — RESUMO PARA O DONO"
 Cohesion: 0.20
 Nodes (9): 00 — RESUMO PARA O DONO, Como o trabalho foi feito, Contagem por severidade, Estado geral, em uma frase, O que esta auditoria NÃO cobriu, O que está bom — e não deve ser mexido, Onde está cada coisa, Os 10 maiores riscos, em linguagem de negócio (+1 more)
 
-### Community 300 - "Incidente: drift de migrations em produção — reconciliação (2026-11-13)"
+### Community 299 - "G22 — Nenhum alarme: a falha acontece e ninguém é avisado"
+Cohesion: 0.20
+Nodes (9): G22-1 · Alta · CONFIRMADO · **EXECUTADO** — Não existe monitoramento de erro no site, G22-2 · Alta · CONFIRMADO · RASTREADO — Nenhum workflow de CI notifica falha, e o teste de produção roda uma vez por dia, G22-3 · Alta · CONFIRMADO · RASTREADO — Não há caminho de volta documentado para nenhum dos dois deploys automáticos, G22-4 · Média · CONFIRMADO · RASTREADO — Integração caída é reportada como "tudo certo", G22-5 · Média · CONFIRMADO · RASTREADO — Três modelos diferentes de autenticação de agendamento convivem, e dois comparam com um segredo que o próprio repositório diz estar errado, G22-6 · Média · CONFIRMADO · RASTREADO — Detalhe interno de erro devolvido ao cliente em 47 pontos, G22-7 · Baixa · CONFIRMADO · RASTREADO — Três formatos de erro diferentes nas respostas das funções, G22 — Nenhum alarme: a falha acontece e ninguém é avisado (+1 more)
+
+### Community 300 - "orgErrorHandler.e2e.test.ts"
+Cohesion: 0.20
+Nodes (7): Etapa 089 — Limpar o cache ao entrar e ao sair do modo demonstração, GlobalOrgErrorListener(), installGlobalOrgErrorHandler(), registerQueryClient(), builderCalls, clock, toastError
+
+### Community 301 - "Incidente: drift de migrations em produção — reconciliação (2026-11-13)"
 Cohesion: 0.20
 Nodes (6): Ação, Causa raiz, Estado, Incidente: drift de migrations em produção — reconciliação (2026-11-13), Segurança do deploy (verificado em 2026-11-13), Validação pós-fix
 
-### Community 301 - "Observabilidade"
+### Community 302 - "Observabilidade"
 Cohesion: 0.20
 Nodes (10): `api_latency_snapshots`, `audit_logs`, `circuit_breakers`, `db_health_snapshots`, `dlq_health_snapshots`, `feature_flags`, `health_checks`, `ipc_config` (+2 more)
 
-### Community 302 - "Webhooks — Guia de Integração"
+### Community 303 - "Webhooks — Guia de Integração"
 Cohesion: 0.20
 Nodes (9): Headers enviados, Idempotência, Node.js (Express), Payload, Política de retry, Python (FastAPI), Python (Flask), Verificação da assinatura (+1 more)
 
-### Community 303 - "20261205200000_taxa_de_enriquecimento_preenchida.sql"
+### Community 304 - "20261205200000_taxa_de_enriquecimento_preenchida.sql"
 Cohesion: 0.20
 Nodes (7): public.atualiza_taxa_da_sessao_do_contato, public.atualiza_taxa_da_sessao_lusha, public.calcular_taxa_enriquecimento(), public.lusha_contacts, public.lusha_search_sessions, trg_lc_calcula_taxa, trg_lss_calcula_taxa
 
-### Community 304 - "public.archive_cron_http_results"
+### Community 305 - "public.archive_cron_http_results"
 Cohesion: 0.20
 Nodes (9): public.cron_http_archive, resp, runs, public.archive_cron_http_results(), cron.job, cron.job_run_details, net._http_response, public.notifications (+1 more)
 
-### Community 305 - "20261202062000_stakeholders_soft_delete_cascata.sql"
+### Community 306 - "20261202062000_stakeholders_soft_delete_cascata.sql"
 Cohesion: 0.20
 Nodes (8): public.herda_soft_delete_da_empresa, public.propaga_soft_delete_stakeholders, idx_stakeholders_company_vivos, public.herda_soft_delete_da_empresa(), public.companies, public.stakeholders, trg_companies_propaga_soft_delete, trg_stakeholders_herda_soft_delete
 
-### Community 306 - "20260513140617_b297b75c-dc97-41c5-a31f-6a57a39bd94e.sql"
+### Community 307 - "20260513140617_b297b75c-dc97-41c5-a31f-6a57a39bd94e.sql"
 Cohesion: 0.27
 Nodes (8): public.process_audit_log, audit_companies_trigger, audit_deals_trigger, public.audit_logs, public.has_role(), public.user_roles, auth.users, public.organizations
 
-### Community 307 - "gen-round18-preflight.ts"
+### Community 308 - "gen-round18-preflight.ts"
 Cohesion: 0.20
 Nodes (9): combinedWorst, genericPreflight, output, regressionGate, ReportSummary, summarize(), webCurrent, webRound17 (+1 more)
 
-### Community 308 - "Politica de Seguranca"
+### Community 309 - "Politica de Seguranca"
 Cohesion: 0.20
 Nodes (9): Alvos no escopo, Contato, Fora do escopo, O que incluir, O que pedimos, Politica de Seguranca, Prazos que assumimos, Programa de recompensa (+1 more)
 
-### Community 309 - "emailErrorMessages.ts"
+### Community 310 - "emailErrorMessages.ts"
 Cohesion: 0.24
 Nodes (9): isAuthError(), describeEmailError(), EmailErrorInfo, EmailErrorKind, EmailErrorSeverity, FALLBACK_AUTH_HINTS, isAuthErrorMessage(), looksLikeAuth() (+1 more)
 
-### Community 310 - "cronFreshness.ts"
+### Community 311 - "cronFreshness.ts"
 Cohesion: 0.33
 Nodes (7): CronFreshness, CronScheduleEntry, evaluateCronFreshness(), expectedIntervalSecs(), occurrenceCount(), staleCronNames(), AGORA
 
-### Community 311 - "validarEnv.ts"
+### Community 312 - "useLeadScoreModel.test.ts"
+Cohesion: 0.24
+Nodes (8): LeadScoreModelPanel(), h, modelo, toastError, toastSuccess, useLeadScoreModel(), useRefreshOrgScores(), useTrainLeadScoreModel()
+
+### Community 313 - "MutationsErroAviso.test.tsx"
+Cohesion: 0.20
+Nodes (6): api, CAMPANHA, estado, SINAL, toast, WORKFLOW
+
+### Community 314 - "validarEnv.ts"
 Cohesion: 0.33
 Nodes (8): COMPLETO, EnvLike, mensagemConfiguracaoAusente(), ONDE_CORRIGIR, validarEnvNaInicializacao(), VARIAVEIS_OBRIGATORIAS, variaveisAusentes(), VariavelObrigatoria
 
-### Community 312 - "companies-upsert.ts"
-Cohesion: 0.29
-Nodes (7): isMissingConstraint(), mergeByNaturalKey(), naturalKeyOf(), upsertCompanies(), UpsertCompaniesResult, Behavior, ERRO_42P10
+### Community 315 - "oracle-cookies-preflight/index.ts"
+Cohesion: 0.20
+Nodes (6): ALLOWED_ORIGINS, BLOCKING_SERVICES, REQUIRED_SERVICES, ServiceReport, Servico, VaultRow
 
-### Community 313 - "20260422202021_d5f5a68d-778f-4f72-9c1e-9bdf9366b87f.sql"
+### Community 316 - "scrape-job-machine.ts"
+Cohesion: 0.33
+Nodes (8): canTransitionScrapeJob(), estadosDeOrigem(), getNextScrapeJobStatus(), podeGravar(), ScrapeJobStateConfig, ScrapeJobStateMachine, ScrapeJobStatus, ScrapeJobTransitions
+
+### Community 317 - "20260422202021_d5f5a68d-778f-4f72-9c1e-9bdf9366b87f.sql"
 Cohesion: 0.31
 Nodes (8): audit_campaigns, audit_companies, audit_workflows, idx_audit_actor, idx_audit_created, idx_audit_record, public.audit_logs, public.log_audit_event
 
-### Community 314 - "20260712185444_c1c9c166-656a-49ca-8a1d-67dee4fddea0.sql"
+### Community 318 - "20260712185444_c1c9c166-656a-49ca-8a1d-67dee4fddea0.sql"
 Cohesion: 0.33
 Nodes (8): idx_autoexec_correlation, idx_autoexec_errors, idx_autoexec_org_created, idx_autoexec_queue_task, idx_autoexec_run, idx_autoexec_scrape_job, public.automation_execution_logs, public.organizations
 
-### Community 315 - "20260712220855_4ed03020-3c5a-4753-b895-59fc25ee7447.sql"
+### Community 319 - "20260712220855_4ed03020-3c5a-4753-b895-59fc25ee7447.sql"
 Cohesion: 0.27
 Nodes (5): idx_api_latency_snapshots_org_path_time, idx_api_latency_snapshots_org_time, public.api_latency_alert_settings, public.api_latency_snapshots, public.organizations
 
-### Community 316 - "20260721225851_96d1133c-350c-4bd1-be9c-96de97456af1.sql"
+### Community 320 - "20260721225851_96d1133c-350c-4bd1-be9c-96de97456af1.sql"
 Cohesion: 0.24
 Nodes (6): idx_api_request_logs_created_brin, idx_api_request_logs_errors, idx_api_request_logs_trace, idx_audit_logs_created_brin, public.api_request_logs, public.audit_logs
 
-### Community 317 - "20260723144010_2525cec3-3fcd-4cb8-8fef-2bd49b8eab07.sql"
+### Community 321 - "20260723144010_2525cec3-3fcd-4cb8-8fef-2bd49b8eab07.sql"
 Cohesion: 0.27
 Nodes (8): idx_ig_queue_sla, idx_sq_queue_sla, idx_ws_queue_sla, public.compute_sla_backoff(), public.instagram_scrape_dead_letter, public.instagram_scrape_queue, public.scrape_queue, public.web_scrape_queue
 
-### Community 318 - "20261122210000_status_page.sql"
+### Community 322 - "20261122210000_status_page.sql"
 Cohesion: 0.29
 Nodes (9): idx_incidents_open, idx_incidents_org, public.get_public_status(), public.get_public_uptime(), public.incidents, public.automation_execution_logs, public.organizations, public.update_updated_at_column (+1 more)
 
-### Community 319 - "20261122220000_ip_allowlist.sql"
+### Community 323 - "20261122220000_ip_allowlist.sql"
 Cohesion: 0.27
 Nodes (7): ip_allowlist_org_idx, public.get_my_ip_status(), public.ip_allowlist, public.is_ip_allowed(), public, public.organization_members, public.organizations
 
-### Community 320 - "public.archive_cron_http_results"
+### Community 324 - "public.archive_cron_http_results"
 Cohesion: 0.27
 Nodes (9): cron_http_archive_created_idx, cron_http_archive_falhas_idx, public.archive_cron_http_results(), public.cron_http_archive, cron.job, cron.job_run_details, net._http_response, public.notifications (+1 more)
 
-### Community 321 - "20261214170000_enrichment_provider_cost_d7.sql"
+### Community 325 - "20261214170000_enrichment_provider_cost_d7.sql"
 Cohesion: 0.31
 Nodes (9): idx_enrichment_provider_runs_attempt, idx_enrichment_provider_runs_contact, idx_enrichment_provider_runs_org_created, public.enrichment_cost_summary(), public.enrichment_provider_pricing, public.enrichment_provider_runs, public.organizations, public.update_updated_at_column (+1 more)
 
-### Community 322 - "ADR-019 — Rodada #25: Alert dedup, retenção de snapshots e idempotência do watchdog"
+### Community 326 - "ADR-019 — Rodada #25: Alert dedup, retenção de snapshots e idempotência do watchdog"
 Cohesion: 0.22
 Nodes (8): 1. Dedup por cooldown (60 min), 2. Retenção de snapshots (90 dias), 3. Advisory lock (idempotência), ADR-019 — Rodada #25: Alert dedup, retenção de snapshots e idempotência do watchdog, Consequências, Contexto, Decisão, Referências
 
-### Community 323 - "ADR-020 — Rodada #26: Recuperabilidade e compactação de longo prazo"
+### Community 327 - "ADR-020 — Rodada #26: Recuperabilidade e compactação de longo prazo"
 Cohesion: 0.22
 Nodes (8): 1. Índices BRIN em append-only, 2. Health consolidado para DR, 3. Runbook de DR, ADR-020 — Rodada #26: Recuperabilidade e compactação de longo prazo, Consequências, Contexto, Decisão, Referências
 
-### Community 324 - "Banco de dados — referência para agentes"
+### Community 328 - "Banco de dados — referência para agentes"
 Cohesion: 0.22
 Nodes (8): Banco de dados — referência para agentes, Bancos que NÃO são deste projeto (não escrever neles), Medir tamanho e crescimento das tabelas (etapa 250), Onde se trabalha, Panorama medido do banco vivo, `pesfxhlbsjfmlysdkzhr` — ref divergente: **já removido do código**, Projeto OFICIAL, Regras de migration
 
-### Community 325 - "Verificação banco × front — 2026-12-12"
+### Community 329 - "Bloco A — Funcionalidades e frontend: planejado nos docs × implementado"
+Cohesion: 0.22
+Nodes (9): 01-frontend (§1–§5), 2. docs/AUDITORIA-FUNCIONALIDADES.md, 3. docs/AUDITORIA_FINAL_LUX_IA.md, 5. docs/estado/01-frontend.md, 6. docs/qa/01-INVENTARIO.md, 7. README.md (features), Bloco A — Funcionalidades e frontend: planejado nos docs × implementado, Contagem final (linhas de tabela por status) (+1 more)
+
+### Community 330 - "Verificação banco × front — 2026-12-12"
 Cohesion: 0.22
 Nodes (8): 1. Cobertura: todo objeto de banco tem consumidor ou é interno, 2. Nada do front chama função inexistente, 4. Pendências reais confirmadas (não são ruído documental), 5. Como reconferir, 6.1 Objetos de banco sem menção no front — classificação final, 6.2 Branches arquivadas reconferidas, 6. Reconferência 2026-12-13 — status de cada pendência da seção 4, Verificação banco × front — 2026-12-12
 
-### Community 326 - "Auditoria dos descartes — 103 PRs fechadas e branches (2026-12-13)"
+### Community 331 - "Auditoria dos descartes — 103 PRs fechadas e branches (2026-12-13)"
 Cohesion: 0.22
 Nodes (8): As 45 PRs triadas, Auditoria dos descartes — 103 PRs fechadas e branches (2026-12-13), Branches, Conclusao, Metodo, Numeros, Orfaos, arquivos deletados e banco, ipcCriteriaDe()
 
-### Community 327 - "4. Lista mestre deduplicada (todos os itens não resolvidos)"
-Cohesion: 0.22
-Nodes (9): 4.10 Documentação (25 abertos), 4.1 Segurança e multi-tenant (30 abertos), 4.2 Banco (18 abertos), 4.3 Backend, edges e jobs (13 abertos), 4.6 Regras de negócio (8 abertos), 4.7 Testes e QA (14 abertos), 4.8 Infra, CI e deploy (18 abertos), 4.9 LGPD (8 abertos) (+1 more)
-
-### Community 328 - "Dimensão 2 — Backend / Edge Functions"
+### Community 332 - "Dimensão 2 — Backend / Edge Functions"
 Cohesion: 0.22
 Nodes (9): 1. Como "quem chama" foi determinado, 2. Functions com cron ativo (17), 4. Sem nenhum chamador — 🟦 e ⬛ (12), 5. Achado transversal: o tracking de campanha está partido, 6. Lacunas desta dimensão, Dimensão 2 — Backend / Edge Functions, ⚠️ DOCUMENTO HISTÓRICO — SUPERADO EM 2026-12-04, ⬛ MORTO_OU_ABANDONADO (3) — nenhum caminho de execução chega (+1 more)
 
-### Community 329 - "AutomationsList"
+### Community 333 - "Backlog verificado — Promo_Lux_V2"
+Cohesion: 0.22
+Nodes (8): 1. Gap REAL: soft delete fora das 8 tabelas principais, 3. Gap REAL confirmado por request: CORS allowlist (RESOLVIDO nesta sessao), 4. Gap REAL observado no CI (Dependency Review), 5. Proximos itens executaveis (por impacto), 6. Reconciliacao de migrations (2026-11-22), Backlog verificado — Promo_Lux_V2, Nao-executar ainda (exige decisao de negocio/custo), Status geral
+
+### Community 334 - "AutomationsList"
 Cohesion: 0.22
 Nodes (9): G16-1 · **CRÍTICA** · CONFIRMADO · RASTREADO — Raspagem de contingência cobra, marca "concluído" e joga os resultados fora, G16-2 · Alta · CONFIRMADO (no versionado) · RASTREADO — Webhooks cadastrados pelo cliente nunca saem sozinhos, G16-3 · Alta · CONFIRMADO · RASTREADO — Listar jobs do raspador traz trabalho de outros clientes do fornecedor para dentro da conta, G16-4 · Alta · CONFIRMADO · RASTREADO — "Status do Sistema" no menu é inteiramente fictício, e o monitoramento real não tem link, G16-5 · Alta · CONFIRMADO · RASTREADO — Quatro rotas existem e não têm nenhuma porta de entrada, G16-6 · Alta · CONFIRMADO · RASTREADO — Nove botões não fazem nada, e o caminho para criar o primeiro fluxo automatizado não aparece, G16 — Fluxos principais que terminam sem entregar o que prometeram, Etapa 073 — Cobrir a lista de automações do painel com teste de verdade (+1 more)
 
-### Community 330 - "G23 — Configuração de ambiente e dependências com pontas soltas"
+### Community 335 - "G23 — Configuração de ambiente e dependências com pontas soltas"
 Cohesion: 0.22
 Nodes (9): G23-1 · Alta · CONFIRMADO · RASTREADO — O domínio usado como padrão nas regras de origem é o endereço morto, G23-2 · Alta · CONFIRMADO · **EXECUTADO** — O pacote gerado da função `mcp` está com o projeto de teste gravado dentro, G23-3 · Média · CONFIRMADO · **EXECUTADO** — O verificador de mensagem de commit está instalado, duplicado e quebrado, G23-4 · Média · CONFIRMADO · RASTREADO — Dezesseis funções dependem de um caminho de importação com versão flutuante, G23-5 · Média · CONFIRMADO · **EXECUTADO** — O segredo antigo do painel administrativo continua cadastrado, G23-6 · Média · CONFIRMADO · RASTREADO — O ambiente `staging` recebe credenciais sem nenhuma proteção, G23-7 · Baixa · CONFIRMADO · **EXECUTADO** — Três arquivos de trava de dependência e instalação que reescreve a trava, G23-8 · INFORMATIVO (positivo) · CONFIRMADO · **EXECUTADO** — Nenhuma vulnerabilidade conhecida nas dependências (+1 more)
 
-### Community 331 - "public.capture_db_health_snapshot"
+### Community 336 - "public.capture_db_health_snapshot"
 Cohesion: 0.28
 Nodes (8): pg_stat_activity, pg_stat_database, idx_db_health_snapshots_captured_at, public.capture_db_health_snapshot(), public.db_health_snapshots, cron.job, pg_extension, PUBLIC
 
-### Community 332 - "20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
+### Community 337 - "20261205180000_webhook_eventos_de_scrape_e_workflow.sql"
 Cohesion: 0.22
 Nodes (6): public.trg_scrape_job_webhook, public.trg_workflow_run_webhook, public.enfileirar_evento_execucao(), public.webhooks, trg_wh_scrape_jobs, trg_wh_workflow_runs
 
-### Community 333 - "20260721164832_429da0f9-d40e-4b2e-868f-e93baeea477a.sql"
+### Community 338 - "20260721164832_429da0f9-d40e-4b2e-868f-e93baeea477a.sql"
 Cohesion: 0.31
 Nodes (7): public.validate_company_rating, companies_latlon_idx, companies_org_place_id_uk, companies_rating_idx, companies_review_count_idx, public.companies, validate_company_rating_trg
 
-### Community 334 - "gen-web-scrape-reports.ts"
+### Community 339 - "gen-web-scrape-reports.ts"
 Cohesion: 0.22
 Nodes (7): FAULT_MIX, mode, OPTIMIZED_POLICY, perScenario, scenarios, summary, ScenarioSpec
 
-### Community 335 - "DemoRouteBanner.tsx"
+### Community 340 - "taxaPorEtapa.ts"
+Cohesion: 0.33
+Nodes (7): ConversionTab(), ConversaoEtapa, conversaoPorEtapa(), EtapaFunil, formatarTaxaEtapa(), funil, umaCasa()
+
+### Community 341 - "DemoRouteBanner.tsx"
 Cohesion: 0.36
 Nodes (5): DemoRouteBanner(), estado, exitDemo, DEMO_ROUTES_SEM_DADOS, precisaDeAvisoDemo()
 
-### Community 336 - "EspelhoView.tsx"
+### Community 342 - "EspelhoView.tsx"
 Cohesion: 0.31
 Nodes (8): Aba, ABAS, cnpjFormatado(), dataCurta(), EspelhoView(), STATUS_LABEL, STATUS_STYLE, espelhoAindaNaoExiste()
 
-### Community 337 - "SlaHistoryCard"
+### Community 343 - "SlaHistoryCard"
 Cohesion: 0.28
 Nodes (5): SlaHistoryCard(), applyFilters(), handleExport(), detectSlaRisk(), SlaRiskItem
 
-### Community 338 - "RLSDiscoveryView.tsx"
-Cohesion: 0.25
-Nodes (8): AUTO_COLUMNS, Bucket, BUCKET_LABELS, BUCKET_STYLES, buildPayloadFromColumns(), ColumnInfo, DiscoveredTable, sampleValueFor()
-
-### Community 339 - "enrichFailureMessages.ts"
+### Community 344 - "enrichFailureMessages.ts"
 Cohesion: 0.25
 Nodes (7): describeEnrichFailure(), EnrichFailureInfo, EnrichFailureSeverity, FALLBACK, NOT_FOUND, PATTERNS, EnrichFailuresCard()
 
-### Community 340 - "orgErrorHandler.audit.test.ts"
+### Community 345 - "orgErrorHandler.mensagens.test.ts"
+Cohesion: 0.31
+Nodes (7): copyForMismatch(), copyForMissing(), entityLabel(), MISMATCH_OP_COPY, MISSING_OP_COPY, Copia, dosFallbacks()
+
+### Community 346 - "orgErrorHandler.audit.test.ts"
 Cohesion: 0.25
 Nodes (6): resetCorrelationId(), insertImpl(), rpcImpl(), toastError, toastInfo, toastSuccess
 
-### Community 341 - "tracingBrowser.ts"
+### Community 347 - "tracingBrowser.ts"
 Cohesion: 0.36
 Nodes (6): desfazer, ehChamadaDeEdgeFunction(), instrumentarFetchComTraceparent(), InstrumentarOpcoes, mesmaOrigem(), TRACEPARENT_HEADER
 
-### Community 342 - "20260329210127_fcc12cf8-75cd-4115-bc0c-044112253d94.sql"
+### Community 348 - "20260329210127_fcc12cf8-75cd-4115-bc0c-044112253d94.sql"
 Cohesion: 0.33
 Nodes (8): idx_stakeholders_company, idx_stakeholders_department, idx_stakeholders_role, idx_stakeholders_seniority, public.stakeholders, public.companies, public.update_updated_at_column, update_stakeholders_updated_at
 
-### Community 343 - "public.campaign_recipients"
+### Community 349 - "public.campaign_recipients"
 Cohesion: 0.31
 Nodes (7): idx_campaign_recipients_campaign, idx_campaign_recipients_org, idx_campaign_recipients_unique, public.campaign_recipients, public.campaigns, public.companies, public.stakeholders
 
-### Community 344 - "20260715203137_54228599-d263-451d-953e-efa5710f18d7.sql"
+### Community 350 - "20260715203137_54228599-d263-451d-953e-efa5710f18d7.sql"
 Cohesion: 0.33
 Nodes (7): idx_vault_alerts_servico_time, idx_vault_snapshots_servico_time, public.evaluate_vault_cookie_alerts(), public.vault_cookie_alert_history, public.vault_cookie_snapshots, public.organization_members, public.user_roles
 
-### Community 345 - "20260726202430_a6a7d5f4-f0a9-4d11-b9fe-c203c5f222e3.sql"
+### Community 351 - "20260726202430_a6a7d5f4-f0a9-4d11-b9fe-c203c5f222e3.sql"
 Cohesion: 0.31
 Nodes (5): apollo_search_cache_domain_idx, apollo_search_cache_expires_idx, public.apollo_rate_consume(), public.apollo_rate_state, public.apollo_search_cache
 
-### Community 346 - "20261122200000_email_templates.sql"
+### Community 352 - "20261122200000_email_templates.sql"
 Cohesion: 0.31
 Nodes (7): idx_email_templates_org, public.duplicate_email_template(), public.email_template_stats, public.email_templates, public.organizations, public.update_updated_at_column, trg_email_templates_updated
 
-### Community 347 - "20261204190000_enforce_ip_allowlist.sql"
+### Community 353 - "20261204190000_enforce_ip_allowlist.sql"
 Cohesion: 0.28
 Nodes (7): public.has_org_role(), public.has_role(), public.ip_blocked_org(), public.is_org_member(), public.organization_members, public.organizations, public.user_roles
 
-### Community 348 - "ADR-016 — Rodada #22: Redução final de superfície de ataque em SECURITY DEFINER"
+### Community 354 - "ADR-016 — Rodada #22: Redução final de superfície de ataque em SECURITY DEFINER"
 Cohesion: 0.25
 Nodes (7): ADR-016 — Rodada #22: Redução final de superfície de ataque em SECURITY DEFINER, Ação, Contexto, Decisão, Gaps residuais aceitos, Preflight Monte Carlo (400 cenários), Resultados
 
-### Community 349 - "ADR-025 — Rodada #31: Split do DecisionMakersGrid"
+### Community 355 - "ADR-025 — Rodada #31: Split do DecisionMakersGrid"
 Cohesion: 0.25
 Nodes (7): ADR-025 — Rodada #31: Split do DecisionMakersGrid, Consequências, Contexto, Decisão, Guard-rails desta rodada, Próximos passos (R32), handleReveal()
 
-### Community 350 - "ADR-026 — Rodada #32: Split do SessionsPanel"
+### Community 356 - "ADR-026 — Rodada #32: Split do SessionsPanel"
 Cohesion: 0.25
 Nodes (7): ADR-026 — Rodada #32: Split do SessionsPanel, Consequências, Contexto, Decisão, Fora de escopo (R33+), Guard-rails desta rodada, Por que paginação com só 10 registros?
 
-### Community 351 - "FalhaDaTela.tsx"
+### Community 357 - "FalhaDaTela.tsx"
 Cohesion: 0.29
 Nodes (6): 1. docs/FUNCIONALIDADES.md, FUNCIONALIDADES (§1 Visão geral / UX), FUNCIONALIDADES (§3 Recursos transversais), FUNCIONALIDADES (§4 Backend, §5 Edge, §6 Qualidade, §7 Segurança, §8 ADRs), FalhaDaTela(), FalhaDaTelaProps
 
-### Community 352 - "Reverificação — o que dos docs ainda não está implementado (2026-12-05)"
-Cohesion: 0.25
-Nodes (8): 10. Fechamento da reverifica??o (2026-12-05, tarde), 11. O que a CI pegou nas migrations (2026-12-08), 2. Mais graves (confirmados na verificação adversarial), 4. Marcado como feito em `qa/05-PROGRESSO.md` sem estar (5), 8. Doc que contradiz o código (7), 9. Fora da conta — funcionalidade pronta sem uso em produção, Reverificação — o que dos docs ainda não está implementado (2026-12-05), limiarQualificadoDoBanco()
-
-### Community 353 - "Automação local — Promo_Lux_V2"
+### Community 358 - "Automação local — Promo_Lux_V2"
 Cohesion: 0.25
 Nodes (7): Automação local — Promo_Lux_V2, Comandos, Formato dos arquivos (prettier), Gatilhos e ativação, Hooks e workflows anteriores, Registro exato dos demais scripts, Suites efetivamente executadas
 
-### Community 354 - "DPIA — Avaliação de Impacto à Proteção de Dados (LGPD art. 38 / ANPD)"
+### Community 359 - "DPIA — Avaliação de Impacto à Proteção de Dados (LGPD art. 38 / ANPD)"
 Cohesion: 0.25
 Nodes (7): 1. Por que este tratamento exige DPIA, 2. Riscos avaliados, com o que a auditoria mediu, 3. Medidas de mitigação obrigatórias antes de uso em escala, 4. Direito dos titulares neste tratamento, 5. Revisão, 6. Pendências declaradas, DPIA — Avaliação de Impacto à Proteção de Dados (LGPD art. 38 / ANPD)
 
-### Community 355 - "SoftDeleteTable"
+### Community 360 - "SoftDeleteTable"
 Cohesion: 0.25
 Nodes (8): G31-1 · Alta · CONFIRMADO · RASTREADO — Quatro tipos de registro são apagados de verdade, mas aparecem na lixeira, G31-2 · Média · CONFIRMADO · RASTREADO — A aba "Negócios" da lixeira sempre dá erro e o negócio não pode ser restaurado, G31-3 · **CRÍTICA** · CONFIRMADO · RASTREADO — A API externa apaga empresa de forma irreversível e enxerga registro já excluído, G31-4 · Alta · CONFIRMADO · RASTREADO — Os números do painel contam registros excluídos, G31-5 · Média · CONFIRMADO · RASTREADO — Contatos de empresa excluída continuam aparecendo, G31 — Lixeira e exclusão: cinco comportamentos divergentes para a mesma ação, Etapa 047 — Incluir as quatro tabelas que faltam na lista de exclusão reversível do wrapper, SoftDeleteTable
 
-### Community 356 - "04 — PLANO DE CORREÇÃO EM 300 ETAPAS"
+### Community 361 - "04 — PLANO DE CORREÇÃO EM 300 ETAPAS"
 Cohesion: 0.25
 Nodes (7): 04 — PLANO DE CORREÇÃO EM 300 ETAPAS, Ações imediatas, antes da etapa 001, Backlog — achados cobertos, mas com trabalho residual, Dependências que apontam para uma etapa de número maior, Instruções para o agente executor, Ordem das ondas, Três avisos de contexto que valem para o plano inteiro
 
-### Community 357 - "Auditoria das branches `claude/*` — 2026-12-02"
+### Community 362 - "Auditoria das branches `claude/*` — 2026-12-02"
 Cohesion: 0.25
 Nodes (7): Etapa 100 — Gravar a data de fechamento quando o negócio entra em etapa de ganho ou perda, Auditoria das branches `claude/*` — 2026-12-02, Auditoria dos descartes de 2026-12-04 (refs soltos, stashes, worktrees e branches locais), Como foi medido (4 passagens, nenhuma por palpite), O que não estava na `main`, Tabela completa, now()
 
-### Community 358 - "Runbook — Disaster Recovery"
+### Community 363 - "Runbook — Disaster Recovery"
 Cohesion: 0.25
 Nodes (8): 0. Diagnóstico inicial (30 s), 1. Rehidratação de crons, 2. Drenagem de DLQ, 3. Validação pg_net, 4. Reautenticação service_role, 5. Checklist RPO/RTO, 6. Cenários testados (preflight R26), Runbook — Disaster Recovery
 
-### Community 359 - "4. Playbooks por sintoma"
+### Community 364 - "4. Playbooks por sintoma"
 Cohesion: 0.25
 Nodes (8): 4.1 Login fora ou sessão inválida em massa (SEV1), 4.2 Campanhas não disparam (SEV2), 4.3 Raspagem / scraping parado (SEV2), 4.4 Lusha / Oráculo falhando ou gastando sem controle (SEV2), 4.5 Webhook não chega no cliente (SEV2), 4.6 Acesso cross-org suspeito (SEV1 — segurança), 4.7 Banco lento / queries travadas (SEV2), 4. Playbooks por sintoma
 
-### Community 360 - "Template de Migration (sem credenciais)"
+### Community 365 - "Template de Migration (sem credenciais)"
 Cohesion: 0.25
 Nodes (7): Como pedir, O que nunca aparece aqui, Padrão — alterar tabela existente, Padrão — função / RPC, Padrão obrigatório — nova tabela, Template de Migration (sem credenciais), Verificação local antes do push
 
-### Community 361 - "20260722124907_fd724c3f-8336-49ef-94e6-e6169bfdff71.sql"
+### Community 366 - "20260722124907_fd724c3f-8336-49ef-94e6-e6169bfdff71.sql"
 Cohesion: 0.25
 Nodes (6): public.db_health_snapshots, public.pg_net_health_snapshots, idx_autoexec_created_brin, idx_db_health_captured_brin, idx_pgnet_health_captured_brin, public.automation_execution_logs
 
-### Community 362 - "20261202090000_status_page_incidente_publico.sql"
+### Community 367 - "20261202090000_status_page_incidente_publico.sql"
 Cohesion: 0.29
 Nodes (6): public.enforce_incident_public_admin, public.incidents, idx_incidents_public, public.get_public_status(), public.automation_execution_logs, trg_incidents_is_public_admin
 
-### Community 363 - "20260329230948_e4848145-36b1-4a64-bd22-24f09c5e6733.sql"
+### Community 368 - "20260329230948_e4848145-36b1-4a64-bd22-24f09c5e6733.sql"
 Cohesion: 0.25
 Nodes (6): public.handle_new_user, on_auth_user_created, public.profiles, auth.users, public.update_updated_at_column, update_profiles_updated_at
 
-### Community 364 - "20260726155455_442c5206-c8ca-4b76-858e-3da32a7cb6c2.sql"
+### Community 369 - "20260726155455_442c5206-c8ca-4b76-858e-3da32a7cb6c2.sql"
 Cohesion: 0.29
 Nodes (6): public.log_queue_sla_change, idx_queue_sla_history_kind_created, public.auto_tune_queue_slas(), public.queue_sla_history, public.queue_sla_defaults, trg_log_queue_sla_change
 
-### Community 365 - "mc-r40-preflight.ts"
+### Community 370 - "mc-r40-preflight.ts"
 Cohesion: 0.25
 Nodes (7): byCat, bySev, report, results, scenarios, t0, DEFAULT_BREAKER_SIM
 
-### Community 366 - "publish.sh"
+### Community 371 - "publish.sh"
 Cohesion: 0.46
 Nodes (7): assert_no_foreign_staged_changes(), discard_generated_output_commit(), generated_commit_is_head(), generated_output_conflict_is_recoverable(), remember_generated_head(), publish.sh script, stage()
 
-### Community 367 - "workflow-templates.ts"
-Cohesion: 0.36
-Nodes (5): passosDoModelo(), WORKFLOW_TEMPLATES, WorkflowTemplate, WorkflowStep, WORKFLOW_PHASES
-
-### Community 369 - "MonitoringView.test.tsx"
+### Community 373 - "MonitoringView.test.tsx"
 Cohesion: 0.25
 Nodes (3): estado, FakeDbSnapshot, ResizeObserverStub
 
-### Community 370 - "WebScrapeExtractPanel.test.tsx"
+### Community 374 - "WebScrapeExtractPanel.test.tsx"
 Cohesion: 0.32
 Nodes (5): estado, FLAG_EXTRACAO_IA, lerSchema(), SCHEMA_PADRAO, WebScrapeExtractPanel()
 
-### Community 371 - "DealsView.currency.test.tsx"
+### Community 376 - "DealsView.currency.test.tsx"
 Cohesion: 0.29
 Nodes (6): DealFake, estado, normaliza(), ocorrencias(), qc, STAGES
 
-### Community 372 - "useAuditTrail.test.ts"
+### Community 377 - "useAuditTrail.test.ts"
 Cohesion: 0.25
 Nodes (6): fromCalls, profilesResult, RpcCall, rpcCalls, rpcResult, AUTOMATION_TABLES
 
-### Community 373 - "useDlqAlertSettings.ts"
+### Community 378 - "useDlqAlertSettings.ts"
 Cohesion: 0.25
 Nodes (7): DLQ_ALERT_DEFAULTS, DlqAlertHistoryItem, DlqAlertSettings, DlqQueueKind, useDlqAlertHistory(), useDlqAlertSettings(), useSaveDlqAlertSettings()
 
-### Community 374 - "lusha/departmentMap.ts"
+### Community 379 - "lusha/departmentMap.ts"
 Cohesion: 0.57
 Nodes (5): DepartmentResolution, DEPT_MAP, findPtLabelForEn(), resolveDepartments(), SUGGESTED_DEPARTMENTS_PT
 
-### Community 375 - "signal-groups.ts"
-Cohesion: 0.32
-Nodes (5): agruparPorEmpresa(), GrupoDeSinais, normalizar(), PESO, SinalAgrupavel
-
-### Community 376 - "ssrf-guard.ts"
-Cohesion: 0.64
-Nodes (6): assertSafeOutboundUrl(), checkUrlSyncPart(), isDisallowedHostLiteral(), isPrivateOrReservedIPv4(), isPrivateOrReservedIPv6(), UrlSafetyVerdict
-
-### Community 377 - "20260329204931_19a5a6fe-5bc6-49cb-b527-b0e6c4c00b68.sql"
+### Community 380 - "20260329204931_19a5a6fe-5bc6-49cb-b527-b0e6c4c00b68.sql"
 Cohesion: 0.39
 Nodes (7): idx_workflow_runs_status, idx_workflow_runs_workflow_id, idx_workflows_status, public.workflow_runs, public.workflows, public.update_updated_at_column, update_workflows_updated_at
 
-### Community 378 - "20260522200911_96423cf5-4046-4014-8614-32fdce9f43da.sql"
+### Community 381 - "20260522200911_96423cf5-4046-4014-8614-32fdce9f43da.sql"
 Cohesion: 0.39
 Nodes (7): idx_scrape_jobs_created_at, idx_scrape_jobs_status_org, public.automation_alerts, public.job_exports, auth.users, public.organizations, public.scrape_jobs
 
-### Community 379 - "20260529192436_e9ae6a02-9480-457e-9348-b74fd77f7ac7.sql"
+### Community 382 - "20260529192436_e9ae6a02-9480-457e-9348-b74fd77f7ac7.sql"
 Cohesion: 0.29
 Nodes (7): idx_automation_steps_job_id, idx_scrape_jobs_created_at, idx_scrape_jobs_org_status, idx_scrape_results_job_id, public.automation_steps, public.scrape_jobs, public.scrape_results
 
-### Community 380 - "20260712184705_499e82f4-33c4-443a-82b6-21735caafc4b.sql"
+### Community 383 - "20260712184705_499e82f4-33c4-443a-82b6-21735caafc4b.sql"
 Cohesion: 0.36
 Nodes (6): idx_partition_advisories_table_created, idx_partition_advisories_unacked, public.partition_advisories, public.partition_policies, public.update_updated_at_column, trg_partition_policies_updated_at
 
-### Community 381 - "20260715110637_3b3c9da2-985e-4da4-82bf-37c8c8fc1b1d.sql"
+### Community 384 - "20260715110637_3b3c9da2-985e-4da4-82bf-37c8c8fc1b1d.sql"
 Cohesion: 0.36
 Nodes (7): idx_lusha_dm_hist_user_created, idx_lusha_dm_hist_user_domain, idx_lusha_dm_hist_user_status, public.lusha_dm_search_history, auth.users, public.update_updated_at_column, trg_lusha_dm_hist_updated
 
-### Community 382 - "public.lusha_search_sessions"
+### Community 385 - "public.lusha_search_sessions"
 Cohesion: 0.39
 Nodes (7): idx_lss_org_company, idx_lss_org_idem, idx_lss_org_status, idx_lss_user, public.lusha_search_sessions, public, public.companies
 
-### Community 383 - "20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
+### Community 386 - "20260721204338_c3449eb5-c14f-4f87-a0ef-49debf3d12bf.sql"
 Cohesion: 0.36
 Nodes (7): idx_retry_advisories_org, public.apply_retry_advisory(), public.org_retry_policies, public.rollback_retry_advisory(), auth.users, public.organizations, public.retry_policy_advisories
 
-### Community 384 - "public.reap_stuck_queue_tasks"
+### Community 387 - "public.reap_stuck_queue_tasks"
 Cohesion: 0.29
 Nodes (7): idx_qa_reaper_runs_ran_at, public.qa_reaper_runs, public.reap_stuck_queue_tasks(), public.instagram_scrape_dead_letter, public.instagram_scrape_queue, public.scrape_queue, public.web_scrape_queue
 
-### Community 385 - "public.org_leaderboard"
+### Community 388 - "public.org_leaderboard"
 Cohesion: 0.25
 Nodes (7): public.org_leaderboard, public.companies, public.deal_activities, public.deal_stages, public.deals, public.organization_members, public.profiles
 
-### Community 386 - "20261124040000_scim_provisioning.sql"
+### Community 389 - "20261124040000_scim_provisioning.sql"
 Cohesion: 0.32
 Nodes (6): idx_org_members_scim_id, public.generate_scim_token(), public.get_hubspot_api_key(), public.org_integrations, public.organization_members, public.organizations
 
-### Community 387 - "20261125160000_auditoria_tabelas_criticas.sql"
+### Community 390 - "20261125160000_auditoria_tabelas_criticas.sql"
 Cohesion: 0.39
 Nodes (6): public.log_audit_event_safe, trg_audit_api_keys, trg_audit_deal_lost_reasons, trg_audit_role_permissions, trg_audit_scheduled_reports, trg_audit_stakeholders
 
-### Community 388 - "20261126120000_quota_api_publica_por_organizacao.sql"
+### Community 391 - "20261126120000_quota_api_publica_por_organizacao.sql"
 Cohesion: 0.25
 Nodes (7): public.api_org_rate_limits, public.authenticate_api_key(), public, public.api_keys, public.organizations, public.update_updated_at_column, trg_api_org_rate_limits_updated_at
 
-### Community 389 - "public.default_role_permissions"
+### Community 392 - "public.default_role_permissions"
 Cohesion: 0.25
 Nodes (6): public.default_role_permissions(), public.has_org_role(), public.organization_members, public.organizations, resource, role
 
-### Community 390 - "Changelog"
+### Community 393 - "Changelog"
 Cohesion: 0.29
 Nodes (6): [10.0.0] - 2026-05-13, Adicionado, Adicionado, Alterado, Changelog, [Unreleased] - 2026-07-21
 
-### Community 391 - "ADR-010: Motor de scrape web nativo (Opção C)"
+### Community 394 - "ADR-010: Motor de scrape web nativo (Opção C)"
 Cohesion: 0.29
 Nodes (6): ADR-010: Motor de scrape web nativo (Opção C), Consequências, Contexto, Decisão, Referências, Status
 
-### Community 392 - "ADR-014 — Rodada #20: Validação Exaustiva Multi-Camada"
+### Community 395 - "ADR-014 — Rodada #20: Validação Exaustiva Multi-Camada"
 Cohesion: 0.29
 Nodes (6): ADR-014 — Rodada #20: Validação Exaustiva Multi-Camada, Artefatos, Decisão, Escopo executado, Gaps residuais, Métricas agregadas
 
-### Community 393 - "Mapa do repositório — referência para agentes"
+### Community 396 - "Mapa do repositório — referência para agentes"
 Cohesion: 0.29
 Nodes (6): Automações, Comandos, Grafo de código (graphify) — detalhes, Mapa do repositório — referência para agentes, Mapa rápido, Onde olhar primeiro
 
-### Community 394 - "volta-atras.md"
+### Community 397 - "volta-atras.md"
 Cohesion: 0.29
 Nodes (6): 0. Antes de tudo — qual é a produção de verdade, 1. Voltar o site (Vercel), 2. Voltar uma migration (o único caminho que pode perder dado), 3. Voltar uma edge function, 4. Ordem recomendada quando o incidente é desconhecido, 5. Registro do incidente
 
-### Community 395 - "README.md"
+### Community 398 - "README.md"
 Cohesion: 0.29
 Nodes (4): 🧪 Checklist de Auditoria Contínua — LUX IA, ⚖️ Conformidade e Recomendações, 🛡️ Matriz de Riscos, 🔄 Monitoramento de Integridade
 
-### Community 396 - "📋 Inventário de Funcionalidades (Auditado)"
+### Community 399 - "📋 Inventário de Funcionalidades (Auditado)"
 Cohesion: 0.29
 Nodes (7): 1. Módulo de Autenticação & Identidade, 2. Módulo de Prospecção (IA & Scrapers), 3. Módulo de Vendas & CRM, 🔎 Evidências Técnicas e Rastreabilidade, 📋 Inventário de Funcionalidades (Auditado), 🚀 Plano de Evolução (Próximos Passos), 📝 Relatório de Auditoria Enterprise — LUX IA (v10.0)
 
-### Community 398 - "Dimensão 4 — Integrações"
+### Community 401 - "Dimensão 4 — Integrações"
 Cohesion: 0.29
 Nodes (7): 1. Inventário de secrets consumidos pelas Edge Functions, 2. ✅ IMPLEMENTADO_TOTAL (2), 5. 🟦 SUGERIDO_OU_INICIADO — apenas propostas em documentação (6), 6. Falso-positivo descartado — registro do método, 7. Leitura consolidada, 8. Lacunas desta dimensão, Dimensão 4 — Integrações
 
-### Community 399 - "G12 — Edge functions: "tem sessão" foi confundido com "tem permissão""
+### Community 402 - "G12 — Edge functions: "tem sessão" foi confundido com "tem permissão""
 Cohesion: 0.29
 Nodes (7): G12-1 · Alta · CONFIRMADO · RASTREADO — Qualquer usuário logado dispara campanhas de e-mail de qualquer organização, G12-2 · Alta · CONFIRMADO · RASTREADO — `webhook-dispatcher` entrega qualquer registro de envio a qualquer usuário logado, G12-3 · Alta · CONFIRMADO · RASTREADO — `gmaps-proxy` usa proxies de rede de qualquer organização, G12-4 · Alta · CONFIRMADO · RASTREADO — Três funções sem nenhuma verificação no código, G12-5 · Alta · CONFIRMADO · RASTREADO — Controle de tentativas de login é furável e serve de porta para encher o banco, G12-6 · Média · CONFIRMADO · RASTREADO — Limite de uso da API pública falha abrindo, e conta por usuário em vez de por organização, G12 — Edge functions: "tem sessão" foi confundido com "tem permissão"
 
-### Community 400 - "G17 — Concorrência e repetição: e-mails e cobranças podem acontecer duas vezes"
+### Community 403 - "G17 — Concorrência e repetição: e-mails e cobranças podem acontecer duas vezes"
 Cohesion: 0.29
 Nodes (7): G17-1 · Alta · CONFIRMADO · RASTREADO — Campanha pode enviar o mesmo e-mail duas vezes para o mesmo destinatário, G17-2 · Média · CONFIRMADO · RASTREADO — Enfileiramento do Instagram duplica sob concorrência e aceita parâmetro não validado, G17-3 · Alta · CONFIRMADO (no versionado) · RASTREADO — Três filas ficam fora do mecanismo que destrava item preso, G17-4 · Média · CONFIRMADO · RASTREADO — Tarefa do Instagram pode repetir para sempre, G17-5 · Média · CONFIRMADO · RASTREADO — Reenvio de webhook repete em erro que nunca vai dar certo, G17-6 · Média · CONFIRMADO · RASTREADO — Rastreio de abertura e clique de e-mail pode ser inflado por repetição, G17 — Concorrência e repetição: e-mails e cobranças podem acontecer duas vezes
 
-### Community 401 - "Execução das etapas de medição do plano QA — 2026-12-03"
+### Community 404 - "Execução das etapas de medição do plano QA — 2026-12-03"
 Cohesion: 0.29
 Nodes (6): Etapa 243 — Consultas mais lentas em produção (levantamento), Etapa 244 — Correção da consulta mais lenta, Etapa 245 — Segunda consulta lenta, Etapa 250 — Tamanho das maiores relações e cobertura de limpeza, Etapa 299 — Guardas de banco executados contra produção, Execução das etapas de medição do plano QA — 2026-12-03
 
-### Community 402 - "Promo_Lux_V2 — Regras da Casa (Hermes) — suplemento"
+### Community 405 - "Promo_Lux_V2 — Regras da Casa (Hermes) — suplemento"
 Cohesion: 0.29
 Nodes (6): Barreiras (cadeado físico), Comandos usuais, Identidade, Padrão de Chat (Hermes) — subpasta por sessão, Promo_Lux_V2 — Regras da Casa (Hermes) — suplemento, Regra de Ouro (casa do Joaquim)
 
-### Community 403 - "Estado real do projeto — inventário gerado"
+### Community 406 - "Estado real do projeto — inventário gerado"
 Cohesion: 0.29
 Nodes (6): Atualização automática, Como ler `crons.json`, Como ler `edges.json`, Conferir contra o banco de produção (precisa de acesso SQL), Estado real do projeto — inventário gerado, O que NÃO está aqui
 
-### Community 404 - "20261130010000_soft_delete_somente_admin.sql"
+### Community 407 - "20261130010000_soft_delete_somente_admin.sql"
 Cohesion: 0.43
 Nodes (5): public.enforce_soft_delete_admin_only, trg_soft_delete_admin_campaigns, trg_soft_delete_admin_companies, trg_soft_delete_admin_deals, trg_soft_delete_admin_workflows
 
-### Community 405 - "20261202053400_indices_liderados_por_organizacao.sql"
+### Community 408 - "20261202053400_indices_liderados_por_organizacao.sql"
 Cohesion: 0.29
 Nodes (6): public.lusha_dm_search_history, idx_campaign_messages_org_created, idx_campaign_replies_org_received, idx_lusha_dm_hist_org_created, public.campaign_messages, public.campaign_replies
 
-### Community 406 - "20260721160130_e5e286aa-5116-4c57-b798-8efc7f234642.sql"
+### Community 409 - "20260721160130_e5e286aa-5116-4c57-b798-8efc7f234642.sql"
 Cohesion: 0.33
 Nodes (5): public.scrape_jobs_set_config_hash, scrape_jobs_org_config_active_uk, scrape_jobs_set_config_hash_trg, scrape_jobs_trace_id_idx, public.scrape_jobs
 
-### Community 407 - "20260712195625_958a9a6c-29bf-4cb9-9188-cb2258d8656c.sql"
+### Community 410 - "20260712195625_958a9a6c-29bf-4cb9-9188-cb2258d8656c.sql"
 Cohesion: 0.29
 Nodes (4): public.validate_dlq_alert_settings, public.dlq_alert_settings, public.organizations, trg_validate_dlq_alert_settings
 
-### Community 408 - "gen-round24-preflight.ts"
-Cohesion: 0.29
-Nodes (5): GroupA, GroupB, GroupC, rand, report
-
-### Community 409 - "scripts/graphify — grafo de código (graphify)"
+### Community 411 - "scripts/graphify — grafo de código (graphify)"
 Cohesion: 0.29
 Nodes (6): Como rodar, O que faz, Observações, scripts/graphify — grafo de código (graphify), Secrets, Uso
 
-### Community 410 - "PrivacyPolicy.tsx"
+### Community 412 - "PrivacyPolicy.tsx"
 Cohesion: 0.48
 Nodes (4): PrivacyPolicy, ENCARREGADO, PrivacyPolicy(), SECOES
 
-### Community 411 - "DecisionMakersGrid.test.tsx"
+### Community 413 - "DecisionMakersGrid.test.tsx"
 Cohesion: 0.33
 Nodes (5): baseResult, dm1, dm2, renderGrid(), seniorityClass()
 
-### Community 412 - "rlsRegistrySync.test.ts"
+### Community 414 - "rlsRegistrySync.test.ts"
 Cohesion: 0.38
 Nodes (4): RLS_REGISTRY_EXEMPT, RLS_REGISTRY_TABLES, SOMENTE_NA_EDGE, SOMENTE_NO_FRONT
 
-### Community 413 - "shouldInjectChaos"
-Cohesion: 0.52
-Nodes (3): hashString(), mulberry32(), shouldInjectChaos()
-
-### Community 414 - "20260422203255_3b2aeb56-1914-4579-8d43-456aecec6dc6.sql"
+### Community 415 - "20260422203255_3b2aeb56-1914-4579-8d43-456aecec6dc6.sql"
 Cohesion: 0.38
 Nodes (3): idx_api_keys_hash, idx_api_keys_user, public.api_keys
 
-### Community 415 - "20260513164237_24ec468e-ca67-40db-a840-89690b09ca42.sql"
+### Community 416 - "20260513164237_24ec468e-ca67-40db-a840-89690b09ca42.sql"
 Cohesion: 0.33
 Nodes (4): idx_auth_rate_limits_identifier, public.auth_rate_limits, public.update_updated_at_column, tr_update_auth_rate_limits_updated_at
 
-### Community 416 - "20260711175945_67e29e04-fe5c-4289-b936-b748b112dae5.sql"
+### Community 417 - "20260711175945_67e29e04-fe5c-4289-b936-b748b112dae5.sql"
 Cohesion: 0.33
 Nodes (4): idx_email_suppressions_org_email, public.email_suppressions, public.campaigns, public.organizations
 
-### Community 417 - "20260712195304_af0be010-9de3-4b89-a80b-ca8cd03fb754.sql"
+### Community 418 - "20260712195304_af0be010-9de3-4b89-a80b-ca8cd03fb754.sql"
 Cohesion: 0.38
 Nodes (4): idx_dlq_snapshots_org_time, public.capture_dlq_health_snapshots(), public.dlq_health_snapshots, public.organizations
 
-### Community 418 - "20260721173318_793c82ac-697e-441f-8ec6-774c564bcad5.sql"
+### Community 419 - "20260721173318_793c82ac-697e-441f-8ec6-774c564bcad5.sql"
 Cohesion: 0.33
 Nodes (5): places_api_usage_org_month_idx, public.places_api_usage, public.organizations, public.update_updated_at_column, trg_places_api_usage_updated_at
 
-### Community 419 - "20260721225949_e0ca6ffa-efa2-4bd0-a116-c6425eb821cd.sql"
+### Community 420 - "20260721225949_e0ca6ffa-efa2-4bd0-a116-c6425eb821cd.sql"
 Cohesion: 0.29
 Nodes (4): idx_campaign_events_occurred_brin, idx_email_sync_log_created_brin, public.campaign_events, public.email_sync_log
 
-### Community 420 - "20261121120000_api_key_rate_limit.sql"
+### Community 421 - "20261121120000_api_key_rate_limit.sql"
 Cohesion: 0.33
 Nodes (5): idx_api_rate_limits_window, public.api_rate_limits, public.api_keys, public.update_updated_at_column, trg_api_rate_limits_updated_at
 
-### Community 421 - "20261122310000_c14_ab_significance.sql"
+### Community 422 - "20261122310000_c14_ab_significance.sql"
 Cohesion: 0.29
 Nodes (3): public.decide_ab_winner(), public.campaign_recipients, public.campaigns
 
-### Community 422 - "20261124000000_h37_company_analytics.sql"
+### Community 423 - "20261124000000_h37_company_analytics.sql"
 Cohesion: 0.38
 Nodes (4): public.company_analytics_summary(), public.company_growth_trend(), public.company_sector_distribution(), public.companies
 
-### Community 423 - "public.replay_instagram_dead_letter_batch"
+### Community 424 - "public.replay_instagram_dead_letter_batch"
 Cohesion: 0.29
 Nodes (6): public.replay_instagram_dead_letter_batch(), public.replay_web_dead_letter_batch(), public.instagram_scrape_dead_letter, public.instagram_scrape_queue, public.web_scrape_dead_letter, v_payload
 
-### Community 425 - "ECC for Codex CLI"
+### Community 426 - "ECC for Codex CLI"
 Cohesion: 0.33
 Nodes (5): ECC for Codex CLI, MCP Baseline, Multi-Agent Support, Repo Skill, Repo-specific warnings
 
-### Community 426 - "ADR-001: Dark Gold Theme com Glass Morphism"
+### Community 427 - "ADR-001: Dark Gold Theme com Glass Morphism"
 Cohesion: 0.33
 Nodes (5): ADR-001: Dark Gold Theme com Glass Morphism, Consequências, Contexto, Decisão, Status
 
-### Community 427 - "ADR-002: RLS por user_id em Todas as Tabelas"
+### Community 428 - "ADR-002: RLS por user_id em Todas as Tabelas"
 Cohesion: 0.33
 Nodes (5): ADR-002: RLS por user_id em Todas as Tabelas, Consequências, Contexto, Decisão, Status
 
-### Community 428 - "ADR-003: Edge Functions como Proxy Seguro"
+### Community 429 - "ADR-003: Edge Functions como Proxy Seguro"
 Cohesion: 0.33
 Nodes (5): ADR-003: Edge Functions como Proxy Seguro, Consequências, Contexto, Decisão, Status
 
-### Community 429 - "ADR-004: Realtime com Canais por Escopo e RLS"
+### Community 430 - "ADR-004: Realtime com Canais por Escopo e RLS"
 Cohesion: 0.33
 Nodes (5): ADR-004: Realtime com Canais por Escopo e RLS, Consequencias, Contexto, Decisao, Status
 
-### Community 430 - "ADR-005: Lovable AI Gateway para Chat"
+### Community 431 - "ADR-005: Lovable AI Gateway para Chat"
 Cohesion: 0.33
 Nodes (5): ADR-005: Lovable AI Gateway para Chat, Consequências, Contexto, Decisão, Status
 
-### Community 431 - "ADR-006: Structured Logging em Edge Functions"
+### Community 432 - "ADR-006: Structured Logging em Edge Functions"
 Cohesion: 0.33
 Nodes (5): ADR-006: Structured Logging em Edge Functions, Consequências, Contexto, Decisão, Status
 
-### Community 432 - "ADR-012 — Rodada #18: Observabilidade multi-fila + CI guard de `queue_kind`"
+### Community 433 - "ADR-012 — Rodada #18: Observabilidade multi-fila + CI guard de `queue_kind`"
 Cohesion: 0.33
 Nodes (5): ADR-012 — Rodada #18: Observabilidade multi-fila + CI guard de `queue_kind`, Consequências, Decisão, Mudanças, Não-decisões
 
-### Community 433 - "ADR-024 — Rodada #30: Refactor Safety & Split Inicial do LushaIntelligenceView"
+### Community 434 - "ADR-024 — Rodada #30: Refactor Safety & Split Inicial do LushaIntelligenceView"
 Cohesion: 0.33
 Nodes (5): ADR-024 — Rodada #30: Refactor Safety & Split Inicial do LushaIntelligenceView, Consequências, Contexto, Guard-rails desta rodada, Preflight
 
-### Community 434 - "ADR-028 — Rodada #34: Regressão para primitivas Lusha (StatusBadge, constants, types)"
+### Community 435 - "ADR-028 — Rodada #34: Regressão para primitivas Lusha (StatusBadge, constants, types)"
 Cohesion: 0.33
 Nodes (5): ADR-028 — Rodada #34: Regressão para primitivas Lusha (StatusBadge, constants, types), Consequências, Contexto, Decisão, Guard-rails
 
-### Community 435 - "Ações"
+### Community 436 - "CompanyReviewsList"
+Cohesion: 0.33
+Nodes (6): docs/estado/03-dados-e-runtime.md, CompanyReviewsList(), relativeDate(), useCompanyReviewMutations(), useCompanyReviews(), validarEntrada()
+
+### Community 437 - "Ações"
 Cohesion: 0.33
 Nodes (6): Ações, `DELETE ?action=delete&id=<uuid>`, `GET ?action=list`, `POST ?action=create`, `POST ?action=run`, `POST ?action=toggle-status`
 
-### Community 436 - "ROPA — Registro das Operações de Tratamento (LGPD art. 37)"
+### Community 438 - "ROPA — Registro das Operações de Tratamento (LGPD art. 37)"
 Cohesion: 0.33
 Nodes (5): 1. Operações, 2. O que o inventário mostrou de concreto, 3. Transferência internacional, 4. Pendências deste ROPA, ROPA — Registro das Operações de Tratamento (LGPD art. 37)
 
-### Community 437 - "G20 — Regras de negócio que só existem no navegador"
+### Community 439 - "G20 — Regras de negócio que só existem no navegador"
 Cohesion: 0.33
 Nodes (6): G20-1 · Alta · CONFIRMADO · RASTREADO — CNPJ é validado só na tela; a restrição no banco está comentada, G20-2 · Média · CONFIRMADO (no versionado) · RASTREADO — Vinte e quatro campos de situação aceitam qualquer texto, G20-3 · Média · CONFIRMADO (no versionado) · RASTREADO — Quinze tabelas guardam a organização sem vínculo formal, G20-4 · Média · CONFIRMADO (no versionado) · RASTREADO — Itens excluídos continuam visíveis em nove tabelas pelo lado do banco, G20-5 · Média · CONFIRMADO (no versionado) · RASTREADO — As tabelas de permissão e configuração não têm registro de auditoria, G20 — Regras de negócio que só existem no navegador
 
-### Community 438 - "Verificação das etapas 102, 103 e 104 (achado G29-1)"
+### Community 440 - "Verificação das etapas 102, 103 e 104 (achado G29-1)"
 Cohesion: 0.33
 Nodes (5): 102 — ranking de vendedores, 103 — acompanhamento de metas, 104 — sugestão de próxima ação, O que falta, Verificação das etapas 102, 103 e 104 (achado G29-1)
 
-### Community 439 - "content.js"
+### Community 441 - "content.js"
 Cohesion: 0.53
 Nodes (5): empresaDoCargo(), montarPerfil(), primeiroAtributo(), primeiroTexto(), SELETORES
 
-### Community 440 - "popup.js"
+### Community 442 - "popup.js"
 Cohesion: 0.53
 Nodes (4): abaAtual(), carregarConfig(), enviar(), mostrarResultado()
 
-### Community 441 - "LUX Connector — extensão do Chrome (LinkedIn → LUX)"
+### Community 443 - "LUX Connector — extensão do Chrome (LinkedIn → LUX)"
 Cohesion: 0.33
 Nodes (5): Instalação (5 passos), Limitações conhecidas, LUX Connector — extensão do Chrome (LinkedIn → LUX), O que é enviado, Segurança
 
-### Community 442 - "20260722104240_34cd0552-a1fd-43e1-98fd-6aa0eb140c35.sql"
+### Community 444 - "20260722104240_34cd0552-a1fd-43e1-98fd-6aa0eb140c35.sql"
 Cohesion: 0.33
 Nodes (4): public.dlq_alert_history, idx_dlq_alert_history_org_kind_time, idx_dlq_snapshots_org_kind_time, public.dlq_health_snapshots
 
-### Community 443 - "20261202064000_ipc_config_unico_ativo.sql"
+### Community 445 - "20261202064000_ipc_config_unico_ativo.sql"
 Cohesion: 0.33
 Nodes (4): public.ipc_config_unico_ativo, ipc_config_um_ativo_por_org, public.ipc_config, trg_ipc_config_unico_ativo
 
-### Community 444 - "Setup Local"
+### Community 446 - "Setup Local"
 Cohesion: 0.33
 Nodes (6): Build, Desenvolvimento, Instalação, Pré-requisitos, Setup Local, Testes
 
-### Community 445 - "is_caller_source"
+### Community 447 - "is_caller_source"
 Cohesion: 0.33
 Nodes (6): is_caller_source(), prepare_output_directory(), Path, Histórico, testes e fixtures não demonstram uso atual pela aplicação., Recusa alvos amplos ou alheios antes de qualquer coleta/limpeza., valid_previous_snapshot()
 
-### Community 447 - "useEmailSuppressions.test.ts"
+### Community 448 - "useEmailSuppressions.test.ts"
 Cohesion: 0.40
 Nodes (4): argsDe(), Chamada, daOp(), { dbMock, chamadas, estado }
 
-### Community 448 - "classify.ts"
+### Community 449 - "classify.ts"
 Cohesion: 0.40
 Nodes (4): CATEGORY_META, DLQ_CATEGORIES, DlqReasonLabel, RULES
 
-### Community 449 - "AdminCompanies.demo.test.tsx"
+### Community 450 - "AdminCompanies.demo.test.tsx"
 Cohesion: 0.33
 Nodes (4): AdminCompaniesView(), rotuloDaOrg(), demo, invoke
 
-### Community 450 - "20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
+### Community 451 - "20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
 Cohesion: 0.33
 Nodes (4): idx_companies_org, public._default_org_for_user(), public.companies, public.organization_members
 
-### Community 451 - "20260423104533_19b8cd82-90e8-416b-bb5e-9567539b58ef.sql"
+### Community 452 - "20260423104533_19b8cd82-90e8-416b-bb5e-9567539b58ef.sql"
 Cohesion: 0.53
 Nodes (4): idx_email_accounts_active, idx_email_accounts_org, idx_email_accounts_unique, public.email_accounts
 
-### Community 452 - "20260423143453_ee5b0d4b-305d-4575-81d2-b038ba742828.sql"
+### Community 453 - "20260423143453_ee5b0d4b-305d-4575-81d2-b038ba742828.sql"
 Cohesion: 0.33
 Nodes (3): public.org_violation_alert_settings, public, public.organizations
 
-### Community 453 - "20260711164350_a039d6a7-9068-401a-b17e-eed3d3f33a10.sql"
+### Community 454 - "20260711164350_a039d6a7-9068-401a-b17e-eed3d3f33a10.sql"
 Cohesion: 0.33
 Nodes (4): idx_campaign_messages_recipient_step_unique, idx_campaign_recipients_next_action, public.campaign_messages, public.campaign_recipients
 
-### Community 454 - "20260715170326_8df3cb34-aee7-4980-903a-e98875f35c75.sql"
+### Community 455 - "20260715170326_8df3cb34-aee7-4980-903a-e98875f35c75.sql"
 Cohesion: 0.40
 Nodes (4): idx_oracle_rate_limits_window, public.oracle_rate_limits, public.update_updated_at_column, trg_oracle_rate_limits_updated_at
 
-### Community 455 - "20260715170411_d78dbcae-7de5-419d-8e89-a88f64ad3211.sql"
+### Community 456 - "20260715170411_d78dbcae-7de5-419d-8e89-a88f64ad3211.sql"
 Cohesion: 0.53
 Nodes (5): idx_automation_logs_correlation, idx_automation_logs_org_date, idx_automation_logs_source_status_date, public.oracle_v2_health, public.automation_execution_logs
 
-### Community 456 - "20260723141937_f8cf0e61-609b-49e1-a283-8fb8984bef9d.sql"
+### Community 457 - "20260723141937_f8cf0e61-609b-49e1-a283-8fb8984bef9d.sql"
 Cohesion: 0.40
 Nodes (5): idx_reaper_alert_history_triggered_at, public.reaper_alert_history, public.reaper_alert_settings, public.update_updated_at_column, trg_reaper_alert_settings_updated_at
 
-### Community 457 - "20260726155237_a262859f-a87b-4824-ab59-51e0702db5ee.sql"
+### Community 458 - "20260726155237_a262859f-a87b-4824-ab59-51e0702db5ee.sql"
 Cohesion: 0.40
 Nodes (4): public.default_sla_seconds(), public.queue_sla_defaults, public.update_updated_at_column, update_queue_sla_defaults_updated_at
 
-### Community 458 - "public.lusha_search_sessions"
+### Community 459 - "public.lusha_search_sessions"
 Cohesion: 0.33
 Nodes (6): idx_lss_bitrix, idx_lss_company, idx_lss_created, idx_lss_status, idx_lusha_sessions_user, public.lusha_search_sessions
 
-### Community 459 - "20261202082000_companies_indice_busca_texto.sql"
+### Community 460 - "20261202082000_companies_indice_busca_texto.sql"
 Cohesion: 0.53
 Nodes (5): idx_companies_email_trgm, idx_companies_location_trgm, idx_companies_name_trgm, idx_companies_sector_trgm, public.companies
 
-### Community 460 - "public.company_score_history"
+### Community 461 - "public.company_score_history"
 Cohesion: 0.47
 Nodes (5): idx_company_score_history_company, idx_company_score_history_org, public.company_score_history, public.companies, public.organizations
 
-### Community 461 - "public.push_subscriptions"
+### Community 462 - "public.push_subscriptions"
 Cohesion: 0.47
 Nodes (5): idx_push_subscriptions_org, idx_push_subscriptions_user, public.push_subscriptions, auth.users, public.organizations
 
-### Community 462 - "📐 Guia de Contribuição — LUX IA"
+### Community 463 - "📐 Guia de Contribuição — LUX IA"
 Cohesion: 0.40
 Nodes (4): 🏗️ Arquitetura, 🚀 Como Contribuir, 📐 Guia de Contribuição — LUX IA, 🧪 Testes e CI
 
-### Community 463 - "ADR-008: Política de Soft Delete e Retenção de Dados"
+### Community 464 - "ADR-008: Política de Soft Delete e Retenção de Dados"
 Cohesion: 0.40
 Nodes (4): ADR-008: Política de Soft Delete e Retenção de Dados, Consequências, Contexto, Status
 
-### Community 464 - "Achados do `03-ACHADOS` reclassificados"
+### Community 465 - "5. Código morto (C)"
+Cohesion: 0.40
+Nodes (5): 5. Código morto (C), WarmupState, WebScrapePaginaDescoberta, getCurrentCorrelationId(), transientCount()
+
+### Community 466 - "Achados do `03-ACHADOS` reclassificados"
 Cohesion: 0.40
 Nodes (4): Achados do `03-ACHADOS` reclassificados, Como isto foi verificado, Regra para quem for executar o plano, Situação real dos achados — verificação de 2026-12-12
 
-### Community 465 - "G18 — Chamadas a terceiros sem prazo-limite e sem teto de gasto"
+### Community 467 - "G18 — Chamadas a terceiros sem prazo-limite e sem teto de gasto"
 Cohesion: 0.40
 Nodes (5): G18-1 · Alta · CONFIRMADO · RASTREADO — Pelo menos 25 chamadas a serviços externos sem tempo-limite, G18-2 · Alta · CONFIRMADO · RASTREADO — Nenhum teto de gasto nas integrações pagas, e o registro de consumo nunca é gravado, G18-3 · Média · CONFIRMADO · RASTREADO — Resposta de terceiro usada sem conferência de formato, G18-4 · Média · CONFIRMADO · RASTREADO — A proteção do fluxo de login por provedor externo (OAuth) é decorativa, G18 — Chamadas a terceiros sem prazo-limite e sem teto de gasto
 
-### Community 466 - "G1 — Isolamento multi-tenant depende só da RLS: o guarda do cliente falha aberto na leitura"
+### Community 468 - "G1 — Isolamento multi-tenant depende só da RLS: o guarda do cliente falha aberto na leitura"
 Cohesion: 0.40
 Nodes (5): G1-2 · Alta · CONFIRMADO · RASTREADO — Pelo menos 20 famílias de chave de cache não incluem a organização, G1-3 · Alta · CONFIRMADO · RASTREADO — Leituras e escritas de tabelas multi-organização fora do wrapper `withOrg`, G1-4 · Média · CONFIRMADO · RASTREADO — Papel "admin" assumido por padrão enquanto a organização não carrega, G1-5 · Média · CONFIRMADO · RASTREADO — Rebaixamento de papel demora até 2 minutos para aparecer na interface, G1 — Isolamento multi-tenant depende só da RLS: o guarda do cliente falha aberto na leitura
 
-### Community 467 - "G29 — Quatro funcionalidades de gestão comercial mostram zero para sempre"
+### Community 469 - "G29 — Quatro funcionalidades de gestão comercial mostram zero para sempre"
 Cohesion: 0.40
 Nodes (5): G29-1 · **CRÍTICA** · CONFIRMADO · **EXECUTADO** — O campo que marca o fechamento do negócio nunca é gravado, G29-2 · Alta · CONFIRMADO · RASTREADO — Qualquer etapa do funil pode ir para qualquer outra, e perder negócio não exige motivo, G29-3 · Alta · CONFIRMADO · RASTREADO — Negócios são criados na organização errada para quem atende mais de uma empresa, G29-4 · Média · CONFIRMADO · RASTREADO — Valores em moedas diferentes são somados como se fossem reais, G29 — Quatro funcionalidades de gestão comercial mostram zero para sempre
 
-### Community 468 - "G7 — Documento de conformidade LGPD promete o que o sistema não faz"
+### Community 470 - "G32 — Permissões: a matriz que o administrador edita não existe no backend"
+Cohesion: 0.40
+Nodes (5): G32-1 · Alta · CONFIRMADO · RASTREADO — Desmarcar uma permissão esconde o botão e não bloqueia a operação, G32-2 · Alta · CONFIRMADO (no versionado) · RASTREADO — Perfil SDR consegue excluir empresas, negócios, campanhas e fluxos, G32-3 · Alta · CONFIRMADO · RASTREADO — A API externa filtra por usuário quando a chave é da organização, G32-4 · Média · CONFIRMADO · RASTREADO — Perfil de leitura consegue reprocessar fila morta e gastar crédito, G32 — Permissões: a matriz que o administrador edita não existe no backend
+
+### Community 471 - "G7 — Documento de conformidade LGPD promete o que o sistema não faz"
 Cohesion: 0.40
 Nodes (5): G7-1 · Alta · CONFIRMADO · RASTREADO — "Excluir Conta com eliminação permanente" não existe no sistema, G7-2 · Alta · CONFIRMADO · RASTREADO — "MFA obrigatória para administradores" é falso, G7-3 · Média · CONFIRMADO · RASTREADO — Documento de conformidade publicado com campo não preenchido, G7-4 · Média · HIPÓTESE — NÃO VERIFICADO — Retenção de 90 dias dos registros de auditoria pode não estar agendada, G7 — Documento de conformidade LGPD promete o que o sistema não faz
 
-### Community 469 - "Varredura de políticas por papel (etapas 020 e 023)"
+### Community 472 - "Varredura de políticas por papel (etapas 020 e 023)"
 Cohesion: 0.40
 Nodes (4): Conclusão, Etapa 020 — `has_role` (global) em tabela com `organization_id`, Etapa 023 — `USING (true)` que não é `TO service_role`, Varredura de políticas por papel (etapas 020 e 023)
 
-### Community 470 - "overrides"
+### Community 473 - "overrides"
 Cohesion: 0.40
 Nodes (5): esbuild, overrides, @lovable.dev/mcp-js, minimatch, postcss-selector-parser
 
-### Community 473 - "20261213130000_membros_e_profiles_sem_usuario_fantasma.sql"
+### Community 476 - "20261213130000_membros_e_profiles_sem_usuario_fantasma.sql"
 Cohesion: 0.40
 Nodes (4): public.garante_org_existente_no_log, garante_org_existente_no_log, public.garante_org_existente_no_log(), public.organizations
 
-### Community 474 - "20260712221649_ebd72ce1-f9b5-4de9-88f8-d5a40fbad66f.sql"
+### Community 477 - "20260712221649_ebd72ce1-f9b5-4de9-88f8-d5a40fbad66f.sql"
 Cohesion: 0.40
 Nodes (4): public.partition_advisories, idx_partition_advisories_policy_id, idx_scrape_queue_scrape_job_id, public.scrape_queue
 
-### Community 475 - "lovable/index.ts"
+### Community 478 - "lovable/index.ts"
 Cohesion: 0.40
 Nodes (4): @lovable.dev/cloud-auth-js, lovable, lovableAuth, SignInOptions
 
-### Community 477 - "setup.ts"
+### Community 479 - "setup.ts"
 Cohesion: 0.40
 Nodes (3): @testing-library/jest-dom, prototipoDoElemento, SUPPRESSED
 
-### Community 478 - "check-schema-replay-drift.sh"
+### Community 480 - "check-schema-replay-drift.sh"
 Cohesion: 0.50
 Nodes (4): BASELINE, chave_objeto(), check-schema-replay-drift.sh script, VISTOS
 
-### Community 480 - "usePersistedFilters"
+### Community 483 - "PageTransition.tsx"
+Cohesion: 0.50
+Nodes (3): itemVariants, PageTransitionProps, pageVariants
+
+### Community 484 - "usePersistedFilters"
 Cohesion: 0.70
 Nodes (3): deserialize(), serialize(), usePersistedFilters()
 
-### Community 481 - "emissor-projeto.test.ts"
-Cohesion: 0.60
-Nodes (4): ler(), projectIdDoConfig(), projectRefDoArtefato(), raiz
-
-### Community 482 - "botoes-com-manipulador.test.ts"
-Cohesion: 0.50
-Nodes (4): arquivosTsx(), botoesSemManipulador(), RAIZ, tagDeAbertura()
-
-### Community 485 - "20260423120419_d02ef035-594f-4c5b-91c8-a1d7606f1e38.sql"
+### Community 487 - "20260423120419_d02ef035-594f-4c5b-91c8-a1d7606f1e38.sql"
 Cohesion: 0.70
 Nodes (4): idx_api_request_logs_api_key, idx_api_request_logs_created, idx_api_request_logs_org, public.api_request_logs
 
-### Community 486 - "public.email_sync_log"
+### Community 488 - "public.email_sync_log"
 Cohesion: 0.60
 Nodes (4): idx_email_sync_log_account_created, idx_email_sync_log_org_created, public.email_sync_log, public.email_accounts
 
-### Community 487 - "20260513140311_99494649-cb75-4b6d-bd9a-14cc962d3422.sql"
+### Community 489 - "20260513140311_99494649-cb75-4b6d-bd9a-14cc962d3422.sql"
 Cohesion: 0.50
 Nodes (3): increment_companies_version, increment_deals_version, public.increment_version
 
-### Community 488 - "20260513142941_0c428fd9-e0be-42ff-b2ac-61530544e704.sql"
+### Community 490 - "20260513142941_0c428fd9-e0be-42ff-b2ac-61530544e704.sql"
 Cohesion: 0.40
 Nodes (4): public.feature_flags, public.health_checks, public.update_updated_at_column, update_feature_flags_updated_at
 
-### Community 489 - "public.campaign_ab_stats"
+### Community 491 - "public.campaign_ab_stats"
 Cohesion: 0.50
 Nodes (4): idx_campaign_recipients_variant, public.campaign_ab_stats(), public.campaign_recipients, public.campaigns
 
-### Community 490 - "20260711192630_fcde3421-0316-4556-9d2a-472ae6ad44e2.sql"
+### Community 492 - "20260711192630_fcde3421-0316-4556-9d2a-472ae6ad44e2.sql"
 Cohesion: 0.40
 Nodes (4): idx_wh_deliv_pending, idx_workflow_runs_active, public.webhook_deliveries, public.workflow_runs
 
-### Community 491 - "20260712200213_b4344f28-90cf-4c1a-bdb9-2b6fdf0bc489.sql"
+### Community 493 - "20260712200213_b4344f28-90cf-4c1a-bdb9-2b6fdf0bc489.sql"
 Cohesion: 0.50
 Nodes (3): idx_dlq_alert_history_org_time, public.dlq_alert_history, public.organizations
 
-### Community 492 - "20260715173951_fc973fc4-d422-460e-b82c-d3d126464d49.sql"
+### Community 494 - "20260715173951_fc973fc4-d422-460e-b82c-d3d126464d49.sql"
 Cohesion: 0.40
 Nodes (4): idx_lusha_contacts_org_pending, idx_lusha_search_sessions_org_idem, public.lusha_contacts, public.lusha_search_sessions
 
-### Community 493 - "20260722115903_e036397e-e483-46f6-8d8d-00fc632767e0.sql"
+### Community 495 - "20260722115903_e036397e-e483-46f6-8d8d-00fc632767e0.sql"
 Cohesion: 0.50
 Nodes (4): idx_pg_net_health_snapshots_captured_at, public.pg_net_health(), public.pg_net_health_snapshots, net._http_response
 
-### Community 495 - "20260723132331_88c31cec-6b47-4273-8e02-34f93b65ae7c.sql"
+### Community 497 - "20260723132331_88c31cec-6b47-4273-8e02-34f93b65ae7c.sql"
 Cohesion: 0.70
 Nodes (4): idx_qa_test_runs_created_at, idx_qa_test_runs_kind_created, idx_qa_test_runs_round, public.qa_test_runs
 
-### Community 496 - "public.sla_compliance_stats"
+### Community 498 - "public.sla_compliance_stats"
 Cohesion: 0.40
 Nodes (4): public.sla_compliance_stats(), public.instagram_scrape_queue, public.scrape_queue, public.web_scrape_queue
 
-### Community 497 - "20260723151608_e6d6bea6-4782-4c65-8e71-dc20990d36a2.sql"
+### Community 499 - "20260723151608_e6d6bea6-4782-4c65-8e71-dc20990d36a2.sql"
 Cohesion: 0.60
 Nodes (3): public.sla_snapshots, sla_snapshots_captured_idx, sla_snapshots_queue_captured_idx
 
-### Community 499 - "public.qa_ingest_tokens"
+### Community 501 - "public.qa_ingest_tokens"
 Cohesion: 0.60
 Nodes (4): public.qa_ingest_tokens, qa_ingest_tokens_active_idx, qa_ingest_tokens_token_hash_key, auth.users
 
-### Community 500 - "20261124150000_api_error_rate_apenas_5xx.sql"
+### Community 502 - "20261124150000_api_error_rate_apenas_5xx.sql"
 Cohesion: 0.50
 Nodes (3): public.api_latency_trend(), public.capture_api_latency_snapshots(), public.api_request_logs
 
-### Community 501 - "20261126270000_campaign_messages_reserva_envio.sql"
+### Community 503 - "20261126270000_campaign_messages_reserva_envio.sql"
 Cohesion: 0.60
 Nodes (4): idx_campaign_messages_needs_review, idx_campaign_messages_sending_stuck, public.reap_stuck_campaign_messages(), public.campaign_messages
 
-### Community 503 - "20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql"
+### Community 505 - "20261130001500_auditoria_user_roles_ip_allowlist_organizations.sql"
 Cohesion: 0.60
 Nodes (4): public.log_audit_event_safe, trg_audit_ip_allowlist, trg_audit_organizations, trg_audit_user_roles
 
-### Community 504 - "20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
+### Community 506 - "20261130030000_retry_advisory_has_org_role_e_dismiss.sql"
 Cohesion: 0.60
 Nodes (4): public.apply_retry_advisory(), public.dismiss_retry_advisory(), public.rollback_retry_advisory(), public.retry_policy_advisories
 
-### Community 505 - "20261202052100_abertura_unica_campanha.sql"
+### Community 507 - "20261202052100_abertura_unica_campanha.sql"
 Cohesion: 0.40
 Nodes (4): idx_campaign_events_recipient_type_url_time, public.record_campaign_event(), public.campaign_events, public.campaign_recipients
 
-### Community 506 - "public.oauth_state_nonces"
+### Community 508 - "public.oauth_state_nonces"
 Cohesion: 0.50
 Nodes (4): idx_oauth_state_nonces_user_expires, public.oauth_state_nonces, auth.users, public.organizations
 
-### Community 507 - "public.admin_mfa_policy"
+### Community 509 - "public.admin_mfa_policy"
 Cohesion: 0.40
 Nodes (3): public.admin_mfa_policy(), public.feature_flags, public.organization_members
 
-### Community 508 - "20261202132100_limite_requisicoes_funcoes_pagas.sql"
+### Community 510 - "20261202132100_limite_requisicoes_funcoes_pagas.sql"
 Cohesion: 0.40
 Nodes (3): public.org_function_rate_limits, public.update_updated_at_column, trg_org_function_rate_limits_updated_at
 
-### Community 509 - "20261203200100_monitoramento_erro_navegador.sql"
+### Community 511 - "20261203200100_monitoramento_erro_navegador.sql"
 Cohesion: 0.60
 Nodes (3): client_error_reports_fingerprint_idx, client_error_reports_ocorrido_em_idx, public.client_error_reports
 
-### Community 512 - "20261212100000_etapas_do_funil_sem_duplicata.sql"
+### Community 514 - "20261212100000_etapas_do_funil_sem_duplicata.sql"
 Cohesion: 0.40
 Nodes (3): deal_stages_org_nome_uk, _etapa_duplicada, public.deal_stages
 
-### Community 513 - "public.get_dashboard_stats"
+### Community 515 - "public.get_dashboard_stats"
 Cohesion: 0.40
 Nodes (4): public.get_dashboard_stats(), public.api_keys, public.deals, public.webhooks
 
-### Community 514 - "20261214120000_e5_espera_real_entre_passos.sql"
+### Community 516 - "20261214120000_e5_espera_real_entre_passos.sql"
 Cohesion: 0.60
 Nodes (4): idx_workflow_runs_waiting_until, public.claim_paused_workflow_run(), public.workflow_run_aguardando(), public.workflow_runs
 
-### Community 515 - "public.has_org_role"
+### Community 517 - "public.has_org_role"
 Cohesion: 0.60
 Nodes (4): public.has_org_role(), public.is_org_member(), public.organization_members, public.organizations
 
-### Community 516 - "Promo Lux V2 (LUX IA) — convenções"
+### Community 518 - "Promo Lux V2 (LUX IA) — convenções"
 Cohesion: 0.50
 Nodes (3): Commits, Código, Promo Lux V2 (LUX IA) — convenções
 
-### Community 517 - "Promo Lux V2 (LUX IA) — convenções"
+### Community 519 - "Promo Lux V2 (LUX IA) — convenções"
 Cohesion: 0.50
 Nodes (3): Commits, Código, Promo Lux V2 (LUX IA) — convenções
 
-### Community 518 - "Estado dos itens executaveis — Promo_Lux_V2"
+### Community 520 - "1. Placar"
+Cohesion: 0.50
+Nodes (4): 1. Placar, Por categoria, Por pasta, Por tipo de item
+
+### Community 521 - "Bloco F — Decisões (ADR), infra, runbooks e pendências × código"
+Cohesion: 0.50
+Nodes (3): Bloco F — Decisões (ADR), infra, runbooks e pendências × código, Contagem (linhas das tabelas de detalhe + tabela compacta), Documentos cobertos
+
+### Community 522 - "Estado dos itens executaveis — Promo_Lux_V2"
 Cohesion: 0.50
 Nodes (3): Estado dos itens executaveis — Promo_Lux_V2, Item 2 — Soft delete ampliado para tabelas de negocio, Item 3 — Rotacao ADMIN_LIST_TOKEN
 
-### Community 519 - "_linha-de-base.md"
+### Community 523 - "_linha-de-base.md"
 Cohesion: 0.50
 Nodes (3): Build / typecheck / lint / testes, Docs de referencia, Estado real do sistema (inventario - evidencia viva, nao doc)
 
-### Community 520 - "G13 — O portão obrigatório de segurança do banco está desarmado"
+### Community 524 - "G13 — O portão obrigatório de segurança do banco está desarmado"
 Cohesion: 0.50
 Nodes (4): G13-1 · **CRÍTICA** · CONFIRMADO · **EXECUTADO** — O check obrigatório "Database Guards" aprova sem consultar o banco, porque o segredo que ele exige não existe, G13-2 · Alta · CONFIRMADO · RASTREADO — A varredura de segredos do CI é decorativa, G13-3 · Alta · CONFIRMADO · **EXECUTADO** — O retrato do banco que a documentação manda ler como fonte de verdade nunca foi gerado, G13 — O portão obrigatório de segurança do banco está desarmado
 
-### Community 521 - "G14 — Regras de acesso do banco: uma política global anula o isolamento entre clientes"
+### Community 525 - "G14 — Regras de acesso do banco: uma política global anula o isolamento entre clientes"
 Cohesion: 0.50
 Nodes (4): G14-1 · **CRÍTICA** · CONFIRMADO (no versionado) · RASTREADO — Administrador de um cliente lê o registro de auditoria de todos os clientes, G14-2 · Alta · CONFIRMADO (no versionado) · RASTREADO — Dois caches de enriquecimento são legíveis por qualquer usuário logado, G14-3 · Média · CONFIRMADO (no versionado) · RASTREADO — Onze políticas criadas com guarda "se não existir", o que esconde divergência, G14 — Regras de acesso do banco: uma política global anula o isolamento entre clientes
 
-### Community 522 - "G34 — Itens menores registrados durante a auditoria"
+### Community 526 - "G2 — Portões de qualidade e de segurança que passam sem verificar nada"
+Cohesion: 0.50
+Nodes (4): G2-1 · Alta · CONFIRMADO · **EXECUTADO** — A suíte que prova o isolamento multi-tenant passa verde mesmo sem falar com banco nenhum, G2-2 · Alta · CONFIRMADO · **EXECUTADO** — `npm run lint` falha na `main`, e a documentação do projeto afirma o contrário, G2-3 · Média · CONFIRMADO · **EXECUTADO** — Dois testes de interface quebrados na `main`, G2 — Portões de qualidade e de segurança que passam sem verificar nada
+
+### Community 527 - "G34 — Itens menores registrados durante a auditoria"
 Cohesion: 0.50
 Nodes (4): G34-1 · Média · CONFIRMADO · RASTREADO — Link de pesquisa de satisfação vale para sempre, G34-2 · Média · CONFIRMADO · RASTREADO — O site não valida suas variáveis de configuração ao iniciar, G34-3 · Baixa · CONFIRMADO · **EXECUTADO** — Oito pull requests abertas simultâneas tocam áreas deste plano, G34 — Itens menores registrados durante a auditoria
 
-### Community 523 - "G5 — Erros silenciados: a tela afirma sucesso ou mostra zero quando houve falha"
+### Community 528 - "G5 — Erros silenciados: a tela afirma sucesso ou mostra zero quando houve falha"
 Cohesion: 0.50
 Nodes (4): G5-1 · Alta · CONFIRMADO · RASTREADO — Falhas de leitura viram "nenhum resultado" em vez de aviso, G5-2 · Média · CONFIRMADO · RASTREADO — Ações de gravação sem tratamento de erro visível, G5-3 · Baixa · CONFIRMADO · RASTREADO — Exclusão em lote não atualiza os indicadores do painel, G5 — Erros silenciados: a tela afirma sucesso ou mostra zero quando houve falha
 
-### Community 524 - "Levantamentos 055 e 057 — o que medir e como"
+### Community 529 - "Levantamentos 055 e 057 — o que medir e como"
 Cohesion: 0.50
 Nodes (3): Etapa 055 — jobs importados indevidamente (achado G16-3), Etapa 057 — entregas de webhook acumuladas (achado G16-2), Levantamentos 055 e 057 — o que medir e como
 
-### Community 525 - "tokens.md"
+### Community 530 - "tokens.md"
 Cohesion: 0.50
 Nodes (3): Fonts, Theme, Utilities
 
-### Community 526 - "allowScripts"
+### Community 531 - "allowScripts"
 Cohesion: 0.50
 Nodes (4): allowScripts, esbuild@0.25.12, esbuild@0.28.1, @swc/core@1.13.2
 
-### Community 527 - "public.pg_catalog_rls_tables"
+### Community 532 - "public.pg_catalog_rls_tables"
 Cohesion: 0.50
 Nodes (3): pg_class, public.pg_catalog_rls_tables(), pg_namespace
 
-### Community 528 - "public.auth_rate_limits"
+### Community 533 - "public.auth_rate_limits"
 Cohesion: 0.67
 Nodes (3): public.auth_rate_limits, public.check_auth_rate_limit(), uq_auth_rate_limits_identifier
 
-### Community 531 - "public.has_permission"
+### Community 536 - "public.has_permission"
 Cohesion: 0.50
 Nodes (3): public.role_permissions, public.has_permission(), public.organization_members
 
-### Community 532 - "isSrc"
+### Community 537 - "isSrc"
 Cohesion: 0.50
 Nodes (4): appFiles, envUsadas, isSrc(), routeFiles
 
-### Community 537 - "use-mobile.tsx"
-Cohesion: 0.83
-Nodes (3): getSnapshot(), subscribe(), useIsMobile()
-
-### Community 538 - "20260423133918_84d3ccb8-e713-4324-8670-2d2db1abbdd6.sql"
+### Community 541 - "20260423133918_84d3ccb8-e713-4324-8670-2d2db1abbdd6.sql"
 Cohesion: 0.83
 Nodes (3): idx_oauth_snapshots_org_created, idx_oauth_snapshots_provider, public.oauth_sandbox_snapshots
 
-### Community 539 - "public.get_dashboard_stats"
+### Community 542 - "public.get_dashboard_stats"
 Cohesion: 0.50
 Nodes (3): public.get_dashboard_stats(), information_schema.columns, public.organization_members
 
-### Community 540 - "public.decide_ab_winner"
+### Community 543 - "public.decide_ab_winner"
 Cohesion: 0.50
 Nodes (3): public.decide_ab_winner(), public.campaign_recipients, public.campaigns
 
-### Community 541 - "20260713123502_4fc8df5b-c6d1-43ca-97e4-bf37d2882dcc.sql"
+### Community 544 - "20260713123502_4fc8df5b-c6d1-43ca-97e4-bf37d2882dcc.sql"
 Cohesion: 0.67
 Nodes (3): public.log_audit_event, trg_audit_scrape_jobs, trg_audit_workflow_runs
 
-### Community 542 - "20260715150000_lusha_credit_usage_log_redeclara.sql"
+### Community 545 - "20260715150000_lusha_credit_usage_log_redeclara.sql"
 Cohesion: 0.83
 Nodes (3): idx_lcul_operation, idx_lcul_org_created, public.lusha_credit_usage_log
 
-### Community 544 - "public.company_reviews"
+### Community 547 - "public.company_reviews"
 Cohesion: 0.50
 Nodes (3): public.company_reviews, public.companies, public.organizations
 
-### Community 545 - "public.replay_instagram_dead_letter_batch"
+### Community 548 - "public.replay_instagram_dead_letter_batch"
 Cohesion: 0.50
 Nodes (3): public.replay_instagram_dead_letter_batch(), public.instagram_scrape_dead_letter, public.instagram_scrape_queue
 
-### Community 546 - "public.replay_web_dead_letter_batch"
+### Community 549 - "public.replay_web_dead_letter_batch"
 Cohesion: 0.50
 Nodes (3): public.replay_web_dead_letter_batch(), public.web_scrape_dead_letter, v_payload
 
-### Community 549 - "public.source_quality_report"
+### Community 552 - "public.source_quality_report"
 Cohesion: 0.50
 Nodes (3): public.source_quality_report(), public.email_suppressions, public.lusha_contacts
 
-### Community 550 - "20261122120000_fix_companies_dedupe_e_takeover.sql"
+### Community 553 - "20261122120000_fix_companies_dedupe_e_takeover.sql"
 Cohesion: 0.67
 Nodes (3): companies_org_place_id_uk, public.companies, uq_companies_org_name_source
 
-### Community 553 - "update_updated_at_column"
+### Community 556 - "update_updated_at_column"
 Cohesion: 0.50
 Nodes (4): trg_lc_updated_at, trg_lss_updated_at, update_auth_rate_limits_updated_at, update_updated_at_column
 
-### Community 558 - "20261202052000_survey_token_validade_tentativas.sql"
+### Community 561 - "20261202052000_survey_token_validade_tentativas.sql"
 Cohesion: 0.67
 Nodes (3): public.get_survey_by_token(), public.submit_survey_response(), public.satisfaction_responses
 
-### Community 560 - "20261204150000_destinatarios_unicos_por_contato.sql"
+### Community 563 - "20261204150000_destinatarios_unicos_por_contato.sql"
 Cohesion: 0.67
 Nodes (3): idx_campaign_recipients_campaign_stakeholder, idx_campaign_recipients_email, public.campaign_recipients
 
-### Community 563 - "public.reenfileirar_enriquecimento"
+### Community 566 - "public.reenfileirar_enriquecimento"
 Cohesion: 0.50
 Nodes (3): public.reenfileirar_enriquecimento(), public.cnpj_enrich_queue, public.companies
 
-### Community 564 - "public.source_quality_report"
+### Community 567 - "public.source_quality_report"
 Cohesion: 0.50
 Nodes (3): public.source_quality_report(), public.email_suppressions, public.lusha_contacts
 
-### Community 565 - "client_error_reports_organization_id_idx"
+### Community 568 - "client_error_reports_organization_id_idx"
 Cohesion: 0.50
 Nodes (3): client_error_reports_organization_id_idx, public.client_error_reports, public.organizations
 
-### Community 569 - "G19 — Listagens sem limite e consultas que trazem a tabela inteira"
+### Community 572 - "G10 — Chave de acesso total ao banco publicada em repositório aberto"
+Cohesion: 0.67
+Nodes (3): G10-1 · **CRÍTICA** · CONFIRMADO · **EXECUTADO** — O repositório é público, ao contrário de tudo o que a documentação afirma, G10-2 · **CRÍTICA** · CONFIRMADO · RASTREADO — Função pública entrega a chave mestra do banco a quem apresentar uma senha que está no código, G10 — Chave de acesso total ao banco publicada em repositório aberto
+
+### Community 573 - "G19 — Listagens sem limite e consultas que trazem a tabela inteira"
 Cohesion: 0.67
 Nodes (3): G19-1 · Alta · CONFIRMADO · RASTREADO — As listas baixam tudo e paginam dentro do navegador, G19-2 · Baixa · CONFIRMADO (no versionado) · RASTREADO — Índices faltando e índices repetidos, G19 — Listagens sem limite e consultas que trazem a tabela inteira
 
-### Community 570 - "G30 — Relatórios agendados: funcionalidade completa que lança erro em toda chamada"
+### Community 574 - "G30 — Relatórios agendados: funcionalidade completa que lança erro em toda chamada"
 Cohesion: 0.67
 Nodes (3): G30-1 · Alta · CONFIRMADO · RASTREADO — A aba está montada e todas as seis operações falham por classificação ausente, G30-2 · Alta · CONFIRMADO · RASTREADO — O teste que deveria pegar G30-1 compara contra uma lista escrita à mão, G30 — Relatórios agendados: funcionalidade completa que lança erro em toda chamada
 
-### Community 571 - "G33 — Datas e fusos"
+### Community 575 - "G4 — Modo demonstração e dados reais compartilham o mesmo cache"
 Cohesion: 0.67
-Nodes (3): G33-1 · Média · CONFIRMADO · RASTREADO — O painel diz que nada aconteceu "hoje" a partir das 21h, G33-2 · Média · CONFIRMADO · RASTREADO — Pedido de LGPD vencido aparece como "vencido há 0 dias", G33 — Datas e fusos
+Nodes (3): G4-1 · Alta · CONFIRMADO · RASTREADO — Dados fictícios podem ser mostrados a um usuário autenticado como se fossem seus, G4-2 · Média · CONFIRMADO · RASTREADO — Modo demonstração libera todas as telas protegidas sem login, G4 — Modo demonstração e dados reais compartilham o mesmo cache
 
-### Community 573 - "lint-staged"
+### Community 576 - "G8 — Código gerado versionado está fora de sincronia com o gerador"
+Cohesion: 0.67
+Nodes (3): G8-1 · Alta · CONFIRMADO · **EXECUTADO** — O pacote da função `mcp` no repositório foi gerado por dependências três versões maiores atrás, G8-2 · Média · CONFIRMADO · **EXECUTADO** — `package-lock.json` não é estável: `npm install` o altera, G8 — Código gerado versionado está fora de sincronia com o gerador
+
+### Community 578 - "lint-staged"
 Cohesion: 0.67
 Nodes (3): lint-staged, *.{json,css,md}, *.{ts,tsx,js,jsx,mts,cts,mjs,cjs}
 
-### Community 575 - "public.org_retry_policies"
+### Community 580 - "public.org_retry_policies"
 Cohesion: 0.67
 Nodes (3): public.org_retry_policies, idx_org_retry_policies_source_advisory_id, idx_org_retry_policies_updated_by
 
-### Community 583 - "oauthClient"
-Cohesion: 1.00
-Nodes (3): oauthClient(), OAuthConsent(), decide()
-
-### Community 613 - "idx_ig_queue_sla_due"
+### Community 618 - "idx_ig_queue_sla_due"
 Cohesion: 0.67
 Nodes (3): idx_ig_queue_sla_due, idx_instagram_scrape_queue_created_by, public.instagram_scrape_queue
 
-### Community 614 - "idx_retry_policy_advisories_applied_by"
+### Community 619 - "idx_retry_policy_advisories_applied_by"
 Cohesion: 0.67
 Nodes (3): idx_retry_policy_advisories_applied_by, idx_retry_policy_advisories_rolled_back_by, public.retry_policy_advisories
 
 ## Knowledge Gaps
 - **3278 isolated node(s):** `session-start.sh script`, `PATH`, `version`, `sdk_version`, `path` (+3273 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4943 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **438 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **439 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `badge.tsx`, `cn`, `@tanstack/react-query`, `corsPara`, `useActiveOrganization`, `withOrg.ts`, `gmaps-proxy/index.ts`, `DealsView.tsx`, `exigirLinhaGravada`, `react`, `ref_https`, `useDemo`, `ref_node_fs`, `ref_node_path`, `public-api/index.ts`, `lerRespostaEmStream`, `Onda 3 — Integridade de dados e regras de negócio`, `stakeholder-form-utils.ts`, `campaign-dispatch/index.ts`, `tooltip.tsx`, `package.json`, `StakeholderCard.tsx`, `lusha-decision-makers/index.ts`, `reports.ts`, `Itens AUSENTE / PARCIAL / NÃO VERIFICÁVEL (detalhe)`, `execucao.ts`, `View`, `log-estruturado.ts`, `send-scheduled-reports/index.ts`, `descadastro.ts`, `workflow-engine/index.ts`, `usePermissions`, `conversation-intel-core.ts`, `scoring.ts`, `CampaignsView.test.tsx`, `oracle-enrich-contact/index.ts`, `web-scrape-worker/index.ts`, `orgErrorHandler.ts`, `useCnpjEnrich.ts`, `social-signals.ts`, `useOracleV2.ts`, `Login.tsx`, `news-signals.ts`, `WorkflowCard.tsx`, `scrape-results-save.ts`, `ref_node_url`, `bitrix-client.ts`, `Sidebar.tsx`, `useInstagramResults.ts`, `PermissionsMatrix.tsx`, `email-writer-bulk/index.ts`, `oracle-search-decisors/index.ts`, `aggregations.ts`, `salesforce.ts`, `LushaIntelligenceView`, `CompaniesMapView.tsx`, `CommandPalette.tsx`, `lusha-client.ts`, `useMembershipAuditLog.ts`, `CompanyTableRow.tsx`, `exportAnalyticsXLSX.ts`, `Analisado`, `useStatusPage.ts`, `CompanyFilters.tsx`, `usePiiRules.ts`, `leadcontact-client.ts`, `sourceQualityReport.ts`, `company-filters-utils.ts`, `EnrichmentCostPanel.tsx`, `HikerClient`, `email-verify/index.ts`, `scenarios.ts`, `apollo-cache.ts`, `exportAnalyticsPDF.ts`, `useRateLimit.logic.test.ts`, `useResilienceSimulator.ts`, `sanitize.ts`, `DocFalso`, `02 — MATRIZ DE CENÁRIOS POR JORNADA`, `PortoesAdmin.test.tsx`, `DlqHealthCard`, `CircuitBreakerHistoryCard.test.tsx`, `useReaperAlertSettings.test.ts`, `usePushSubscription.ts`, `withOrg.registry.test.ts`, `autotune.ts`, `qa-ingest-run/index.ts`, `lead-identity.ts`, `useNextBestActions.ts`, `AppBreadcrumbs.tsx`, `deliverability-check/index.ts`, `site-email.ts`, `DashboardView`, `useApiKeys.ts`, `useDlqReplay.ts`, `SlaHistoryTrendChart.tsx`, `useLushaCreditUsage.ts`, `cohort.ts`, `ErrorBoundary.tsx`, `useLeadScoreModel.ts`, `workflow-engine/agenda.ts`, `main.tsx`, `HelpCenter.tsx`, `normalize.ts`, `email-permutator.ts`, `04-PLANO (§Onda 3 — Integridade e regras de negócio, Etapas 093–142)`, `validation.test.ts`, `PipelineFunnelCard.tsx`, `ConfirmProvider`, `compareReport.ts`, `campaign-enqueue-recipients/index.ts`, `forma-resposta.ts`, `bitrix-pull.ts`, `vite.config.ts`, `useOrgCreditBudget.ts`, `attribution.ts`, `audio-ligacao.ts`, `downloadCSV`, `FUNCIONALIDADES (§2 — as 12 views)`, `cronFreshness.ts`, `validarEnv.ts`, `DemoRouteBanner.tsx`, `SlaHistoryCard`, `enrichFailureMessages.ts`, `orgErrorHandler.audit.test.ts`, `tracingBrowser.ts`, `FalhaDaTela.tsx`, `workflow-templates.ts`, `SessionsPanel.test.tsx`, `MonitoringView.test.tsx`, `WebScrapeExtractPanel.test.tsx`, `DealsView.currency.test.tsx`, `useAuditTrail.test.ts`, `lusha/departmentMap.ts`, `signal-groups.ts`, `ssrf-guard.ts`, `PrivacyPolicy.tsx`, `DecisionMakersGrid.test.tsx`, `rlsRegistrySync.test.ts`, `shouldInjectChaos`, `ProxyFormDialog.test.tsx`, `useEmailSuppressions.test.ts`, `classify.ts`, `AdminCompanies.demo.test.tsx`, `usePersistedFilters`, `emissor-projeto.test.ts`, `botoes-com-manipulador.test.ts`?**
+- **Why does `vitest` connect `vitest` to `@tanstack/react-query`, `req`, `useAuth`, `cn`, `framer-motion`, `ref_node_fs`, `exigirLinhaGravada`, `Index.tsx`, `ref_https`, `useActiveOrganization`, `public-api/index.ts`, `fetchComPrazo`, `CompanyDetailModal.tsx`, `tooltip.tsx`, `web-scrape-worker/index.ts`, `campaign-dispatch/index.ts`, `corsPara`, `Itens IMPLEMENTADO (prova de cobertura)`, `package.json`, `App.tsx`, `stakeholder-form-utils.ts`, `send-scheduled-reports/index.ts`, `lusha-decision-makers/index.ts`, `reports.ts`, `email-verify/index.ts`, `ref_node_child_process`, `usePiiRules.ts`, `supabase/types.ts`, `View`, `workflow-engine/index.ts`, `oracle-enrich-contact/index.ts`, `descadastro.ts`, `webhook-dispatcher/index.ts`, `useApiKeys.ts`, `company-filters-utils.ts`, `social-signals.ts`, `Login.tsx`, `news-signals.ts`, `ref_node_url`, `WorkflowCard.tsx`, `bitrix-client.ts`, `Sidebar.tsx`, `SignalsTab.tsx`, `useInstagramResults.ts`, `email-writer-bulk/index.ts`, `oracle-search-decisors/index.ts`, `useOracleV2.ts`, `aggregations.ts`, `salesforce.ts`, `workflow-steps.ts`, `CommandPalette.tsx`, `CompanyFilters.tsx`, `LushaIntelligenceView`, `conversation-intel-core.ts`, `lusha-client.ts`, `StakeholderCard.tsx`, `useEspelhoEntidades.ts`, `exportAnalyticsXLSX.ts`, `Analisado`, `orgErrorHandler.ts`, `useStatusPage.ts`, `PermissionsMatrix.tsx`, `scoring.ts`, `leadcontact-client.ts`, `VaultCookiesPanel.tsx`, `CompaniesMapView.tsx`, `EnrichmentCostPanel.tsx`, `HikerClient`, `useNextBestActions.ts`, `scenarios.ts`, `apollo-cache.ts`, `exportAnalyticsPDF.ts`, `useRateLimit.logic.test.ts`, `useResilienceSimulator.ts`, `02 — MATRIZ DE CENÁRIOS POR JORNADA`, `DlqHealthCard`, `workflow-engine/eventos.ts`, `CircuitBreakerHistoryCard.test.tsx`, `useReaperAlertSettings.test.ts`, `usePushSubscription.ts`, `autotune.ts`, `lead-identity.ts`, `AppBreadcrumbs.tsx`, `DocFalso`, `omkar-gmaps-config.ts`, `site-email.ts`, `DashboardView`, `SlaHistoryTrendChart.tsx`, `useLushaCreditUsage.ts`, `cohort.ts`, `ErrorBoundary.tsx`, `withOrg.registry.test.ts`, `workflow-engine/agenda.ts`, `FUNCIONALIDADES (§2 — as 12 views)`, `main.tsx`, `HelpCenter.tsx`, `workflow-phases.ts`, `CompanyTable.integration.test.tsx`, `normalize.ts`, `sanitize.ts`, `04-PLANO (§Onda 3 — Integridade e regras de negócio, Etapas 093–142)`, `validation.test.ts`, `PipelineFunnelCard.tsx`, `compareReport.ts`, `forma-resposta.ts`, `bitrix-pull.ts`, `7. Planejado e nunca feito (17)`, `vite.config.ts`, `getScoreBgClass`, `useOrgCreditBudget.ts`, `attribution.ts`, `audio-ligacao.ts`, `downloadCSV`, `orgErrorHandler.e2e.test.ts`, `cronFreshness.ts`, `useLeadScoreModel.test.ts`, `MutationsErroAviso.test.tsx`, `validarEnv.ts`, `scrape-job-machine.ts`, `taxaPorEtapa.ts`, `DemoRouteBanner.tsx`, `SlaHistoryCard`, `enrichFailureMessages.ts`, `orgErrorHandler.mensagens.test.ts`, `orgErrorHandler.audit.test.ts`, `tracingBrowser.ts`, `FalhaDaTela.tsx`, `SessionsPanel.test.tsx`, `MonitoringView.test.tsx`, `WebScrapeExtractPanel.test.tsx`, `CompaniesMapView.consulta.test.tsx`, `DealsView.currency.test.tsx`, `useAuditTrail.test.ts`, `lusha/departmentMap.ts`, `PrivacyPolicy.tsx`, `DecisionMakersGrid.test.tsx`, `rlsRegistrySync.test.ts`, `useEmailSuppressions.test.ts`, `classify.ts`, `AdminCompanies.demo.test.tsx`, `CampaignRecipientsDrawer.test.tsx`, `usePersistedFilters`?**
   _High betweenness centrality (0.179) - this node is a cross-community bridge._
-- **Why does `6. Paralisado — parcial, aguardando continuação, decisão ou credencial (18)` connect `gmaps-proxy/index.ts` to `Reverificação — o que dos docs ainda não está implementado (2026-12-05)`, `graphify-local.mjs`, `@tanstack/react-query`, `useOracleV2.ts`, `corsPara`, `withOrg.ts`, `scrape-results-save.ts`, `react`, `snapshot.py`, `ref_https`, `usePermissions`, `LushaIntelligenceView`, `.metadata`?**
+- **Why does `6. Paralisado — parcial, aguardando continuação, decisão ou credencial (18)` connect `ref_https` to `graphify-local.mjs`, `req`, `SettingsView.tsx`, `useOracleV2.ts`, `fetchComPrazo`, `snapshot.py`, `Reverificação — o que dos docs ainda não está implementado (2026-12-05)`, `CompanyReviewsList`, `LushaIntelligenceView`, `.metadata`, `useApiKeys.ts`, `App.tsx`?**
   _High betweenness centrality (0.047) - this node is a cross-community bridge._
-- **Why does `isCronAuthorized()` connect `corsPara` to `@tanstack/react-query`, `useActiveOrganization`, `gmaps-proxy/index.ts`, `Itens IMPLEMENTADO (prova de cobertura)`, `ref_https`, `sync-espelho/index.ts`, `Onda 3 — Integridade de dados e regras de negócio`, `campaign-dispatch/index.ts`, `retry-policy-tuner/index.ts`, `rls-guarantees.spec.ts`, `Edge Functions — Documentação`, `log-estruturado.ts`, `send-scheduled-reports/index.ts`, `workflow-engine/index.ts`, `ONDA 1 — Segurança e risco de perda de dado (001–046)`, `conversation-intel-core.ts`, `C2 — QA (segunda metade do plano + achados + cenários + progresso)`, `web-scrape-worker/index.ts`, `ONDA 4 — Funcionalidades incompletas (143–180)`, `news-signals.ts`, `prune-job-exports/index.ts`, `salesforce.ts`, `SnapshotDBStatsTests`, `cnpj-enrich-worker/index.ts`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
+- **Why does `isCronAuthorized()` connect `req` to `useAuth`, `ref_https`, `useActiveOrganization`, `public-api/index.ts`, `fetchComPrazo`, `sync-espelho/index.ts`, `web-scrape-worker/index.ts`, `campaign-dispatch/index.ts`, `corsPara`, `App.tsx`, `send-scheduled-reports/index.ts`, `rls-guarantees.spec.ts`, `Edge Functions — Documentação`, `usePiiRules.ts`, `G22 — Nenhum alarme: a falha acontece e ninguém é avisado`, `ONDA 1 — Segurança e risco de perda de dado (001–046)`, `workflow-engine/index.ts`, `C2 — QA (segunda metade do plano + achados + cenários + progresso)`, `webhook-dispatcher/index.ts`, `ONDA 4 — Funcionalidades incompletas (143–180)`, `news-signals.ts`, `prune-job-exports/index.ts`, `salesforce.ts`, `cnpj-enrich-worker/index.ts`?**
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `useActiveOrganization()` (e.g. with `Etapa 011 — Condicionar as consultas do painel inicial à existência da organização ativa` and `Onda 1 — Segurança e risco de perda de dado`) actually correct?**
   _`useActiveOrganization()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `session-start.sh script`, `PATH`, `version` to the rest of the system?**
   _3278 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `badge.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.026798260287721646 - nodes in this community are weakly interconnected._
-- **Should `button.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.03824724561183025 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.026529738981600343 - nodes in this community are weakly interconnected._
+- **Should `react` be split into smaller, more focused modules?**
+  _Cohesion score 0.03819666880204997 - nodes in this community are weakly interconnected._

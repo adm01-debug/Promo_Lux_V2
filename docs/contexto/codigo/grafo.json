@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 751,
- "arestas": 2646,
+ "arestas": 2649,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -109,15 +109,15 @@
    "importado_por": 24
   },
   {
+   "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
+   "importado_por": 23
+  },
+  {
    "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 22
   },
   {
    "arquivo": "src/hooks/useNavigationHistory.ts",
-   "importado_por": 20
-  },
-  {
-   "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
    "importado_por": 20
   },
   {
