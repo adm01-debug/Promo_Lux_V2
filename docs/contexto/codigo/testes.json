@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 325,
+ "total": 326,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 301
+  "unit": 302
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 263
+   "arquivos": 264
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1380,6 +1380,15 @@
     "src/hooks/useLeadScoreModel.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/hooks/useLoginForm.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
@@ -3159,6 +3168,7 @@
   "src/hooks/useInstagramResults.ts": 1,
   "src/hooks/useKeyboardShortcuts.ts": 1,
   "src/hooks/useLeadScoreModel.ts": 1,
+  "src/hooks/useLoginForm.ts": 1,
   "src/hooks/useLushaCreditUsage.ts": 1,
   "src/hooks/useMembershipAuditLog.ts": 1,
   "src/hooks/useNavigationHistory.ts": 2,
@@ -3370,7 +3380,6 @@
    "src/hooks/useIpBlockedNotice.ts",
    "src/hooks/useLeaderboard.ts",
    "src/hooks/useLeadScores.ts",
-   "src/hooks/useLoginForm.ts",
    "src/hooks/useLostReasons.ts",
    "src/hooks/useMFA.ts",
    "src/hooks/useNextBestActions.ts",

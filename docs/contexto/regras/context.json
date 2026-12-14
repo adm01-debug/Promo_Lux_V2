@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "05c4df9394b95f686488d72d6388e8bc6c61874d",
+  "sha": "e071b272065876e2dcc061b1ad01824df1342345",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 04:10 UTC",
-  "files_total": 1740,
-  "code_files": 1497,
-  "code_lines": 213177
+  "generated_at": "2026-12-14 04:16 UTC",
+  "files_total": 1741,
+  "code_files": 1498,
+  "code_lines": 213248
  },
  "version": "1.3.2",
- "facts_hash": "2e70266918755367",
+ "facts_hash": "e3957e010c38391c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 633,
+   ".ts": 634,
    ".sql": 446,
    ".tsx": 380,
    ".mjs": 28,
@@ -43598,8 +43598,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 142,
-   "lines": 17201,
+   "files": 143,
+   "lines": 17272,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50856,6 +50856,10 @@
    {
     "file": "src/hooks/useLoginForm.ts",
     "msg": "Dados inválidos"
+   },
+   {
+    "file": "src/hooks/useLoginForm.ts",
+    "msg": "Email inválido"
    },
    {
     "file": "src/hooks/useLoginForm.ts",
@@ -71983,6 +71987,22 @@
    {
     "file": "src/hooks/__tests__/useLeadScoreModel.test.ts",
     "name": "mostra erro quando a RPC falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
+    "name": "useLoginForm — Esqueci a senha"
+   },
+   {
+    "file": "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
+    "name": "bloqueia e-mail inválido sem chamar o Supabase"
+   },
+   {
+    "file": "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
+    "name": "bloqueia e-mail vazio"
+   },
+   {
+    "file": "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
+    "name": "envia o link com o e-mail aparado"
    },
    {
     "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
@@ -120915,13 +120935,14 @@
   },
   "src/hooks/useLoginForm.ts": {
    "path": "src/hooks/useLoginForm.ts",
-   "lines": 200,
+   "lines": 204,
    "exports": [
     "function useLoginForm"
    ],
    "errors": [
     "Acesso bloqueado",
     "Dados inválidos",
+    "Email inválido",
     "Erro no cadastro",
     "Erro no login",
     "Segurança: Bloqueio Ativo"
@@ -123181,6 +123202,17 @@
     "treina usando o retorno escalar da RPC e avisa a acuracia",
     "desembrulha o retorno em linha unica de refresh_org_scores",
     "mostra erro quando a RPC falha"
+   ]
+  },
+  "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts": {
+   "path": "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "tests": [
+    "useLoginForm — Esqueci a senha",
+    "bloqueia e-mail inválido sem chamar o Supabase",
+    "bloqueia e-mail vazio",
+    "envia o link com o e-mail aparado"
    ]
   },
   "src/hooks/__tests__/useLushaCreditUsage.test.ts": {
@@ -142524,10 +142556,20 @@
   }
  },
  "git": {
-  "sha": "05c4df9394b95f686488d72d6388e8bc6c61874d",
+  "sha": "e071b272065876e2dcc061b1ad01824df1342345",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e071b27",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(auth): valida o e-mail em \"Esqueci a senha\" com resetEmailSchema (#637)",
+    "files": [
+     "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
+     "src/hooks/useLoginForm.ts"
+    ]
+   },
    {
     "sha": "05c4df9",
     "date": "2026-12-14",
@@ -142921,15 +142963,6 @@
     "files": [
      "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql"
     ]
-   },
-   {
-    "sha": "65546ba",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(db): verificar_crons_parados em uma passada (de 5,6 s para ms) (#528)",
-    "files": [
-     "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -142978,6 +143011,14 @@
     2
    ],
    [
+    "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useLoginForm.ts",
+    1
+   ],
+   [
     ".github/workflows/edge-functions-deploy.yml",
     1
    ],
@@ -143003,14 +143044,6 @@
    ],
    [
     "src/components/lux/SettingsView.tsx",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/CompanyTableRow.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/EnrichmentCostPanel.test.tsx",
     1
    ]
   ]

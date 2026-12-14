@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05c4df9394` · branch `main` · 2026-12-14 04:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e071b27206` · branch `main` · 2026-12-14 04:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2910,6 +2910,7 @@ _nenhum item encontrado_
 | Organização ativa não definida | `src/hooks/useLeadScores.ts` |
 | Acesso bloqueado | `src/hooks/useLoginForm.ts` |
 | Dados inválidos | `src/hooks/useLoginForm.ts` |
+| Email inválido | `src/hooks/useLoginForm.ts` |
 | Erro no cadastro | `src/hooks/useLoginForm.ts` |
 | Erro no login | `src/hooks/useLoginForm.ts` |
 | Segurança: Bloqueio Ativo | `src/hooks/useLoginForm.ts` |
@@ -2940,8 +2941,7 @@ _nenhum item encontrado_
 | Erro ao salvar regra | `src/hooks/usePiiRules.ts` |
 | Erro ao varrer PII | `src/hooks/usePiiRules.ts` |
 | Falha ao carregar ${url}: HTTP ${res.status} | `src/hooks/useResilienceComparison.ts` |
-| Erro ao restaurar | `src/hooks/useRolePermissions.ts` |
-| … +146 linhas — lista completa em `context.json` | |
+| … +147 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2975,7 +2975,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2755 testes em 307 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2759 testes em 308 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3230,6 +3230,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useConfirm.test.tsx` | 4 | useConfirm · resolves true when the user confirms · resolves false when the user cancels · throws when used outside the provider |
 | `src/hooks/__tests__/useDealsInvalidation.test.ts` | 4 | useDeals -- invalidacao respeita a organizacao ativa (etapa 110) · nao invalida com a chave curta sem a organizacao · a criacao de negocio passa pelo wrapper de organizacao · a leitura espera a organizacao ativa estar resolvida |
 | `src/hooks/__tests__/useEmailSuppressions.test.ts` | 4 | useEmailSuppressions.addSuppression · restaura o descadastro que esta na lixeira e nao insere de novo · insere quando o e-mail nao esta nem ativo nem na lixeira · propaga o erro da restauracao e nao tenta inserir |
+| `src/hooks/__tests__/useLoginForm.forgotPassword.test.ts` | 4 | useLoginForm — Esqueci a senha · bloqueia e-mail inválido sem chamar o Supabase · bloqueia e-mail vazio · envia o link com o e-mail aparado |
 | `src/hooks/__tests__/useOnboardingState.test.tsx` | 4 | useOnboardingState (etapa 197) · nao mostra o passo a passo quando a leitura do perfil falha · mostra quando o perfil existe e o passo a passo nao foi concluido · nao mostra e grava o cache local quando ja foi concluido |
 | `src/hooks/__tests__/useOraclePushBitrix.test.ts` | 4 | useOraclePushBitrix — contrato da edge oracle-push-bitrix · envia payload com contact_ids + destino Bitrix opcional · propaga erro da edge (bitrix_open) para onError · aceita resposta com status variados no results[] |
 | `src/hooks/__tests__/useRateLimit.test.ts` | 4 | useRateLimit · should not be locked initially · should lock after exceeding max attempts · should unlock after window windowMs |
@@ -3278,8 +3279,7 @@ _nenhum item encontrado_
 | `e2e/oracle-decisor-flow.spec.ts` | 2 | Oracle v2 — fluxo end-to-end real (busca → decisores → enriquecimento) · busca decisores em empresa real e enriquece pelo menos um contato |
 | `e2e/oracle-v2.spec.ts` | 2 | Oracle v2 — smoke · painel resiliente: Error Boundary não derruba a aba quando preflight falha |
 | `src/components/lux/__tests__/BotoesIconeComRotulo.test.ts` | 2 | botoes de icone tem nome acessivel · todo Button com size=icon declara aria-label ou title |
-| `src/components/lux/__tests__/CompanyPagination.rotulos.test.tsx` | 2 | CompanyPagination - rotulos acessiveis (etapa 256) · anuncia as setas e as paginas |
-| … +7 linhas — lista completa em `context.json` | | |
+| … +8 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

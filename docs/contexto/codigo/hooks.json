@@ -1707,7 +1707,7 @@
    "hooks_exportados": [
     "useLoginForm"
    ],
-   "linhas": 200,
+   "linhas": 204,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1722,7 +1722,7 @@
    "usado_por_arquivos": [
     "src/pages/Login.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useLostReasons.ts",

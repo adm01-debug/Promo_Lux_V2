@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05c4df9394b95f686488d72d6388e8bc6c61874d",
+  "commit": "e071b272065876e2dcc061b1ad01824df1342345",
   "branch": "main",
-  "data_commit": "2026-12-14T03:24:42Z",
+  "data_commit": "2026-12-14T03:54:06Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e071b27",
+    "data": "2026-12-14",
+    "assunto": "feat(auth): valida o e-mail em \"Esqueci a senha\" com resetEmailSchema (#637)"
+   },
    {
     "sha": "05c4df9",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "07e96ca",
     "data": "2026-12-13",
     "assunto": "fix(rls): leitura do espelho de entidades restrita a administrador (#556)"
-   },
-   {
-    "sha": "47259ca",
-    "data": "2026-12-13",
-    "assunto": "fix(db): guard centralizado passa a negar de fato quem nao e admin (#535)"
    }
   ],
-  "arquivos_mudados_7d": 432,
+  "arquivos_mudados_7d": 434,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "src/lib/__tests__",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1717,
-  "arquivos_codigo": 1047,
-  "linhas_codigo": 174389,
+  "arquivos_total": 1718,
+  "arquivos_codigo": 1048,
+  "linhas_codigo": 174460,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 139,
   "migrations": 433,
   "cron_jobs": 57,
-  "testes": 325,
+  "testes": 326,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 119
@@ -571,8 +571,8 @@
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 142,
-   "linhas": 17201
+   "arquivos": 143,
+   "linhas": 17272
   },
   "src/integrations": {
    "arquivos": 19,
