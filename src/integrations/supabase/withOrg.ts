@@ -134,6 +134,10 @@ export const ORG_SCOPED_TABLES = new Set<string>([
   // leitura sem organizacao ativa falhe fechada, como nas demais tabelas.
   "team_members",
   "teams",
+  // Q1: canais de mensageria passam a ser expurgados e listados na Lixeira, o
+  // que exige o filtro por organizacao ativa no wrapper (antes a tabela estava
+  // em ORG_UNSCOPED_TABLES). Escrita continua so via RPC message_channel_save.
+  "message_channels",
   "warmup_profiles",
   "webhook_deliveries",
   "webhooks",
@@ -163,6 +167,8 @@ const SOFT_DELETE_TABLE_LIST = [
   "webhooks",
   "email_templates",
   "scheduled_reports",
+  "teams",
+  "message_channels",
 ] as const;
 
 const SOFT_DELETE_TABLES: ReadonlySet<string> = new Set(
@@ -230,7 +236,6 @@ export const ORG_UNSCOPED_TABLES = new Set<string>([
   "enrichment_provider_pricing", // preco por provider: read/upsert via supabase.from + RLS (enrichmentCost), org_id explicito
   "enrichment_provider_runs",    // consumo por chamada: escrita so pelo admin da edge oracle-enrich-contact; leitura por RPC
   "lead_score_models",         // versoes do modelo: leitura e treino so por RPC SECURITY DEFINER (lead_score_modelo_ativo, treinar_lead_score_modelo)
-  "message_channels",          // G9: credencial de WhatsApp/SMS por org; leitura manager/admin, escrita via message_channel_save
   "message_logs",              // G9: log de envio multicanal; escrita pela edge message-send (RLS sdr+)
   "oracle_rate_limits",        // Rodada #27: gerido por edges Oracle; leitura admin via supabase.from + RLS
   "org_proxies",               // Rodada #27: leitura via useOrgProxies + RLS admin-only
@@ -467,6 +472,8 @@ export const TRASH_LABEL_COLUMN: Record<SoftDeleteTable, string> = {
   webhooks: "name",
   email_templates: "name",
   scheduled_reports: "name",
+  teams: "name",
+  message_channels: "name",
 };
 
 /** Uma linha da lixeira, como as funções de administrador do banco devolvem. */
