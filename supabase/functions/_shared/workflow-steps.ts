@@ -9,10 +9,16 @@
 // Este módulo interpreta `steps[]` na ORDEM do editor. As fases continuam no
 // motor (precisam do pipeline inteiro); aqui ficam as ações e o controle:
 //
-//   condition — condição falsa interrompe os passos seguintes (o pipeline segue);
-//   wait      — duração é registrada no run e o passo seguinte roda na hora; a
-//               espera real entre execuções é do campo `schedule` do workflow,
-//               porque a edge function não sobrevive a uma pausa longa;
+//   condition — avalia a condição; `ramo` decide quem roda depois (ver abaixo);
+//   wait      — PAUSA o run: o motor persiste os passos restantes e o cron
+//               `workflow-engine` com `action: "resume"` retoma na hora marcada.
+//               Antes o passo só registrava a duração e seguia na hora, então a
+//               espera configurada no editor não existia de verdade;
+//   ramo      — qualquer passo pode declarar `config.ramo`:
+//               `herdar` (padrão) segue o resultado da última condição,
+//               `sempre` roda mesmo com condição falsa e
+//               `se_falso` roda apenas quando a condição falhou — é assim que
+//               se monta o caminho else sem grafo.
 //   tag       — grava a tag em `metadata.tags` da empresa (não existe tabela de
 //               tags no schema);
 //   webhook   — entrega pela `webhook-delivery` no padrão de `webhook_deliveries`
@@ -64,6 +70,39 @@ export interface ContextoExecucao {
   emailPadrao?: string | null;
   /** `stop`: condição falsa encerra os passos seguintes. */
   condicaoFalsa: boolean;
+  /**
+   * Preenchido quando a execução parou num passo `wait`. O motor persiste os
+   * passos restantes e retoma depois de `aguardar_ms`.
+   */
+  pausadoEm?: PausaDePasso | null;
+}
+
+/** Passo de espera que interrompeu o run. */
+export interface PausaDePasso {
+  /** Índice (na lista de resultados) do passo de espera que pausou o run. */
+  indice: number;
+  aguardar_ms: number;
+  step_id: string | null;
+}
+
+export const RAMOS_DE_PASSO = ["herdar", "sempre", "se_verdadeiro", "se_falso"] as const;
+export type RamoDePasso = (typeof RAMOS_DE_PASSO)[number];
+
+/** Decide se um passo roda considerando o ramo declarado e a última condição. */
+export function passoDoRamo(
+  ramo: RamoDePasso,
+  condicaoFalsa: boolean,
+): boolean {
+  switch (ramo) {
+    case "sempre":
+      return true;
+    case "se_falso":
+      return condicaoFalsa;
+    case "se_verdadeiro":
+      return !condicaoFalsa;
+    default:
+      return !condicaoFalsa;
+  }
 }
 
 export function passosDeAcao(steps: unknown): PassoWorkflow[] {
@@ -248,15 +287,33 @@ export async function executarPassosDeAcao(
       continue;
     }
 
-    if (ctx.condicaoFalsa) {
+    // Run pausado num `wait`: os passos seguintes ficam para a retomada.
+    if (ctx.pausadoEm) {
       resultados.push({
         ...base,
         status: "skipped",
-        message: "Condição anterior não atendida",
+        message: "Aguardando retomada agendada",
       });
       continue;
     }
 
+    const ramo: RamoDePasso =
+      typeof config.ramo === "string" &&
+      (RAMOS_DE_PASSO as readonly string[]).includes(config.ramo)
+        ? (config.ramo as RamoDePasso)
+        : "herdar";
+    const ehCondicao = passo.type === "condition" || passo.type === "filter";
+    if (!ehCondicao && !passoDoRamo(ramo, ctx.condicaoFalsa)) {
+      resultados.push({
+        ...base,
+        status: "skipped",
+        message:
+          ramo === "se_falso"
+            ? "Ramo else: condição anterior foi atendida"
+            : "Condição anterior não atendida",
+      });
+      continue;
+    }
     try {
       if (passo.type === "condition") {
         const ok = avaliarCondicao(config, primeira);
@@ -296,11 +353,26 @@ export async function executarPassosDeAcao(
         const ms = duracaoEmMs(config.amount, config.unit);
         const rotulo = await exec.esperar(ms, primeira);
         ctx.variaveis[passo.id ?? "wait"] = rotulo;
+        // Sem nada depois do passo de espera o run simplesmente termina.
+        if (resultados.length + 1 >= passos.length) {
+          resultados.push({
+            ...base,
+            status: "completed",
+            message: rotulo,
+            detail: { aguardar_ms: ms },
+          });
+          continue;
+        }
+        ctx.pausadoEm = {
+          indice: resultados.length,
+          aguardar_ms: ms,
+          step_id: passo.id ?? null,
+        };
         resultados.push({
           ...base,
           status: "completed",
-          message: rotulo,
-          detail: { aguardar_ms: ms },
+          message: `${rotulo} — run pausado, retoma automaticamente`,
+          detail: { aguardar_ms: ms, retomada_agendada: true },
         });
         continue;
       }
