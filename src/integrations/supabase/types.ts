@@ -1644,6 +1644,7 @@ export type Database = {
           funding_total_usd: number | null
           headcount: number | null
           headcount_growth_pct: number | null
+          last_news_collect_at: string | null
           last_funding_at: string | null
           parent_company: string | null
           employees: string | null
@@ -1704,6 +1705,7 @@ export type Database = {
           funding_total_usd?: number | null
           headcount?: number | null
           headcount_growth_pct?: number | null
+          last_news_collect_at?: string | null
           last_funding_at?: string | null
           parent_company?: string | null
           employees?: string | null
@@ -1764,6 +1766,7 @@ export type Database = {
           funding_total_usd?: number | null
           headcount?: number | null
           headcount_growth_pct?: number | null
+          last_news_collect_at?: string | null
           last_funding_at?: string | null
           parent_company?: string | null
           employees?: string | null
