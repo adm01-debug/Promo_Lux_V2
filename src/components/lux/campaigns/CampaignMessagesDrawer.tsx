@@ -27,6 +27,12 @@ const rotuloStatus: Record<string, string> = {
   sending: "Em envio",
 };
 
+/** G9: rotulo curto do canal gravado no registro. */
+const rotuloCanal: Record<string, string> = {
+  email: "E-mail",
+  whatsapp: "WhatsApp",
+  sms: "SMS",
+};
 const corStatus: Record<string, string> = {
   sent: "bg-success/20 text-success border-success/30",
   failed: "bg-destructive/20 text-destructive border-destructive/30",
@@ -57,11 +63,12 @@ function rotuloDaEtapa(sequence: unknown, stepIndex: number): string | null {
 }
 
 function csv(linhas: CampaignMessageRow[]): string {
-  const cabecalho = ["Status", "Etapa", "Assunto", "Destinatario", "E-mail", "Enviado em", "Erro", "Provedor"];
+  const cabecalho = ["Status", "Canal", "Etapa", "Assunto", "Destinatario", "E-mail", "Enviado em", "Erro", "Provedor"];
   const celula = (v: string) => `"${v.replace(/"/g, '""')}"`;
   const corpo = linhas.map((m) =>
     [
       rotuloStatus[m.delivery_status ?? ""] ?? m.delivery_status ?? "",
+      rotuloCanal[m.channel] ?? m.channel,
       String(m.step_index + 1),
       m.subject ?? "",
       m.campaign_recipients?.full_name ?? "",
@@ -207,6 +214,9 @@ export function CampaignMessagesDrawer({ campaign, onClose }: CampaignMessagesDr
                         {m.campaign_recipients?.email ?? m.recipient_id}
                       </p>
                     </div>
+                    <Badge variant="secondary" className="shrink-0 text-[10px]">
+                      {rotuloCanal[m.channel] ?? m.channel}
+                    </Badge>
                     <Badge variant="outline" className={`shrink-0 text-[10px] ${corStatus[m.delivery_status ?? ""] ?? ""}`}>
                       {rotuloStatus[m.delivery_status ?? ""] ?? m.delivery_status ?? "—"}
                     </Badge>

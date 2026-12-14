@@ -57,6 +57,8 @@
     "lusha_credit_usage_log",
     "lusha_dm_search_history",
     "lusha_search_sessions",
+    "message_channels",
+    "message_logs",
     "next_best_actions",
     "notifications",
     "oauth_sandbox_snapshots",
