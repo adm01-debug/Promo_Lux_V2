@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cf2097b3baf576e762315af3d38ae3f5ca395c6d",
+  "commit": "7a2aaf1956f130828c4ec1bf0e2ea5f045373f8b",
   "branch": "main",
-  "data_commit": "2026-12-14T02:44:35-03:00",
+  "data_commit": "2026-12-14T02:57:14-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7a2aaf1",
+    "data": "2026-12-14",
+    "assunto": "feat(workflows): mostra os gatilhos do workflow para quem só pode ver (#638)"
+   },
    {
     "sha": "cf2097b",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "a9873aa",
     "data": "2026-12-13",
     "assunto": "fix(funil): consolidar etapas duplicadas e semear por organizacao (#552)"
-   },
-   {
-    "sha": "afcdad8",
-    "data": "2026-12-13",
-    "assunto": "fix(sql): relatorio de qualidade ignora descadastro excluido (#558)"
    }
   ],
   "arquivos_mudados_7d": 434,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 793
+    "mudancas": 795
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1718,
   "arquivos_codigo": 1048,
-  "linhas_codigo": 174460,
+  "linhas_codigo": 174516,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 399,
-   "linhas": 65019
+   "linhas": 65075
   },
   "src/contexts": {
    "arquivos": 10,

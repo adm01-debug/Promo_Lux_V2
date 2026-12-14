@@ -4077,7 +4077,7 @@
     "WorkflowCard"
    ],
    "export_default": null,
-   "linhas": 317,
+   "linhas": 327,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],

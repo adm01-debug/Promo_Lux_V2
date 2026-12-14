@@ -764,12 +764,12 @@
   {
    "arquivo": "src/components/lux/__tests__/WorkflowCard.test.tsx",
    "tipo": "unit",
-   "linhas": 119,
+   "linhas": 165,
    "testa": [
     "src/components/lux/workflows/WorkflowCard.tsx",
     "src/lib/api/workflows.ts"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "src/components/lux/__tests__/WorkflowsView.test.tsx",
