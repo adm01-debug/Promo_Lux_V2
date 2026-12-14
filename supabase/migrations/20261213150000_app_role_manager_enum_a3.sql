@@ -1,0 +1,11 @@
+-- A3 do GAPS-ENTERPRISE: o papel `manager` no enum.
+--
+-- A matriz de permissoes (public.role_permissions) e a UI ja sabem trabalhar com
+-- quatro papeis, mas o enum `public.app_role` so tinha admin/sdr/viewer -- entao
+-- nao existia "gerente": quem precisava excluir dados de negocio sem poder
+-- administrar membros e integracoes tinha de receber `admin`.
+--
+-- `alter type ... add value` nao pode usar o valor novo na mesma transacao, por
+-- isso o enum fica sozinho nesta migration; a matriz e as funcoes entram na
+-- 20261213150100.
+alter type public.app_role add value if not exists 'manager';

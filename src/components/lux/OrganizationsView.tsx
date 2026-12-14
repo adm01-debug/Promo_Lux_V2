@@ -32,7 +32,7 @@ import { WorkspaceSelector } from "./organizations/WorkspaceSelector";
 import { InviteSection } from "./organizations/InviteSection";
 import { ActivityHistory } from "./organizations/ActivityHistory";
 
-const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", sdr: "SDR", viewer: "Viewer" };
+const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", manager: "Gerente", sdr: "SDR", viewer: "Viewer" };
 
 export const OrganizationsView = () => {
   const { user } = useAuth();

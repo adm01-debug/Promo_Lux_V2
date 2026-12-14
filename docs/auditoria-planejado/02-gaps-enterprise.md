@@ -8,8 +8,8 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 73 |
-| PARCIAL | 42 |
+| IMPLEMENTADO | 74 |
+| PARCIAL | 41 |
 | AUSENTE | 28 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
@@ -38,7 +38,7 @@
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
 |---|---|---|---|---|---|
 | A2 | Convite de membros: "Email invite + onboarding por organizacao" (doc: ✅) | GAPS:63 | PARCIAL | `OrganizationsView.tsx` gera `${origin}/invite/${token}`, ha rota `/invite/:token` (`App.tsx`) e `AcceptInvite.tsx` chama `rpc accept_org_invite`. **Envio por e-mail entregue na PR #623:** acao `invite-org` no `campaign-dispatch` valida o token (revogado/aceito/expirado), exige admin via `has_org_role`, pega a conta conectada de quem convida e envia o link por `ensureFreshToken` + `sendGmail`/`sendOutlook`; a UI ganhou campo de e-mail e botao "Enviar por e-mail" com fallback que copia o link. Sem DDL: `organization_invites` continua so com token | Onboarding guiado por organizacao (passos pos-aceite) continua ausente. Envio real nao exercitado: producao tem 0 contas de e-mail conectadas (`email_accounts` ativos = 0) |
-| A3 | Roles: "Admin, Manager, SDR, Viewer com matriz de permissões" (doc: ✅) | GAPS:64 | PARCIAL | O enum `app_role` tem só `'admin','sdr','viewer'` (`20261124070000_baseline_drift_schema_logico.sql:42-46`). `role_permissions` e `usePermissions` (13 usos) existem; `has_org_role`/`has_role` estão em `20260713105447_*.sql:31-32` | Papel **Manager** ausente |
+| A3 | Roles: "Admin, Manager, SDR, Viewer com matriz de permissões" (doc: ✅) | GAPS:64 | IMPLEMENTADO | Enum `app_role` agora tem `manager` (`20261213150000_app_role_manager_enum_a3.sql`); hierarquia viewer < sdr < manager < admin em `has_org_role`/`can_access`, matriz semeada por `default_role_permissions()` (`20261213150100_app_role_manager_matriz_a3.sql`); UI com "Gerente" no convite/lista de membros, coluna na `PermissionsMatrix`, `isManager` em `usePermissions` e `ROLE_RANK` do `workflow-engine` (`_shared/role-rank.ts`). Replay em Postgres descartável provou: gerente vê/exclui empresas e vê audit logs, mas não edita integrações nem membros | — |
 | A4 | Compartilhamento: "Visibilidade configurável (privado/time/org)" | GAPS:65 | PARCIAL | O doc diz "Tudo privado por user", mas isso está defasado: os dados são escopados por org (`src/integrations/supabase/withOrg.ts:1-17`). Não há coluna `visibility` (`rg visibility migrations` → 0 colunas) | Visibilidade por registro (privado/time/org) e o conceito de "time" |
 | A5 | Billing por seat (Stripe/Paddle + limites por plano) | GAPS:66 | AUSENTE | `rg -il "stripe\|paddle\|seat\|plan_limit" src supabase` → só falsos positivos (`redirectUriChecklist.ts`, `technographics-detect`). Não há tabelas `subscriptions`/`plans`/`billing` | Tudo: tabelas de plano/assinatura, integração de pagamento, limites por plano e gate na UI |
 | A7 | Transferência de propriedade (reassign de empresas/campanhas) | GAPS:68 | **IMPLEMENTADO** (PR #510) | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql`: `reatribuir_registros(p_org, p_de, p_para)` move `companies`/`deals`/`deal_tasks`/`deal_activities` de um membro para outro (admin-only, destino e origem precisam ser membros, idempotente) e `transferir_propriedade(p_org, p_novo_dono)` troca `organizations.owner_id` exigindo que o chamador seja o dono atual e promovendo o destino a `admin`. UI: ícone de reatribuição e coroa em `MemberRow.tsx` + `TransferRecordsDialog.tsx` (contagens antes de confirmar). Validado em Postgres 16 descartável com 12 cenários (permissão, idempotência, promoção, grants) | **Não cobre campanhas**: `campaigns.user_id` é registro de marketing compartilhado, não de carteira. RLS `Admins can update organizations` continua permitindo `UPDATE` direto de `owner_id` — a RPC é o caminho com invariante, não uma proibição |
