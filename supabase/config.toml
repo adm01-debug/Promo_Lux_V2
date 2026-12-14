@@ -143,6 +143,11 @@ verify_jwt = false
 [functions.gmaps-proxy]
 verify_jwt = false
 
+# Coleta de sinais de notícia (gap D5). Chamada por cron com a service_role
+# key e por usuário com o JWT da sessão — nos dois casos o gateway valida o JWT.
+[functions.news-signals-collect]
+verify_jwt = true
+
 [functions.pg-net-watchdog]
 verify_jwt = false
 
