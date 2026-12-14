@@ -15,6 +15,49 @@
 -- logo ninguem consegue autenticar com eles e nada de negocio e perdido. Mesmo
 -- tratamento para o unico `profiles` na mesma situacao (2026-10-15), que
 -- nenhuma FK referencia.
+-- ---------------------------------------------------------------------------
+-- Achado ao aplicar esta migration em producao (2026-12-14): o DELETE abaixo
+-- dispara `log_audit_event()` em `organization_members`, e a funcao grava em
+-- `audit_logs` o `organization_id` lido da linha apagada. Nas 6 linhas orfas
+-- esse valor nao existe mais em `organizations`, entao o INSERT viola
+-- `audit_logs_organization_id_fkey`:
+--
+--   ERROR 23503: insert or update on table "audit_logs" violates foreign key
+--   constraint "audit_logs_organization_id_fkey"
+--   CONTEXT: PL/pgSQL function log_audit_event() line 1 at SQL statement
+--
+-- A limpeza legitima era recusada pela propria trilha de auditoria. O replay em
+-- banco limpo nao reproduz porque la nao existe dado orfao: o defeito e de
+-- dado real.
+--
+-- O trigger abaixo anula o vinculo quando a organizacao nao existe mais, em vez
+-- de recusar o INSERT. O evento auditado nao se perde -- so o vinculo com uma
+-- organizacao removida vira NULL. Cobre as duas funcoes de auditoria do banco
+-- (`log_audit_event` e `log_audit_event_safe`) e qualquer escritor futuro, sem
+-- alterar a logica de nenhuma delas. `audit_logs_append_only` e
+-- BEFORE UPDATE OR DELETE, entao convive com este BEFORE INSERT.
+-- ---------------------------------------------------------------------------
+
+CREATE OR REPLACE FUNCTION public.audit_logs_org_existente()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path to 'public', 'pg_temp'
+AS $function$
+BEGIN
+  IF NEW.organization_id IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM public.organizations o WHERE o.id = NEW.organization_id) THEN
+    NEW.organization_id := NULL;
+  END IF;
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS audit_logs_org_existente ON public.audit_logs;
+CREATE TRIGGER audit_logs_org_existente
+  BEFORE INSERT ON public.audit_logs
+  FOR EACH ROW EXECUTE FUNCTION public.audit_logs_org_existente();
+
 DELETE FROM public.organization_members m
  WHERE NOT EXISTS (SELECT 1 FROM public.organizations o WHERE o.id = m.organization_id)
     OR NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = m.user_id);
