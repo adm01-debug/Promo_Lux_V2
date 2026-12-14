@@ -19,6 +19,7 @@ import { RLSRegistryCoverage } from "@/components/lux/settings/RLSRegistryCovera
 import { MFASetup } from "@/components/lux/settings/MFASetup";
 import { AccountDeletionPanel } from "@/components/lux/settings/AccountDeletionPanel";
 import { IpAllowlistPanel } from "@/components/lux/settings/IpAllowlistPanel";
+import { MessageChannelsPanel } from "@/components/lux/settings/MessageChannelsPanel";
 import { OrgMfaPolicyPanel } from "@/components/lux/settings/OrgMfaPolicyPanel";
 import { ScimPanel } from "@/components/lux/settings/ScimPanel";
 import { CrmPanel } from "@/components/lux/settings/CrmPanel";
@@ -429,6 +430,9 @@ export const SettingsView = () => {
               </div>
               <div className="border-t border-border/20 pt-6">
                 <ScimPanel />
+              </div>
+              <div className="border-t border-border/20 pt-6">
+                <MessageChannelsPanel />
               </div>
             </div>
           )}

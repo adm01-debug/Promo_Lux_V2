@@ -1,6 +1,7 @@
-import { useMemo } from "react";
-import { Sparkles, Loader2, RefreshCw, X, Mail, Phone, UserPlus, ExternalLink } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Sparkles, Loader2, RefreshCw, X, Mail, Phone, UserPlus, ExternalLink, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MessageComposerDialog } from "@/components/lux/MessageComposerDialog";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -71,6 +72,7 @@ export function NextBestActionPanel() {
   const { data, isLoading, isError, error, refetch } = useNextBestActions(false);
   const refresh = useRefreshNextBestActions();
   const dismiss = useDismissNextBestAction();
+  const [compositor, setCompositor] = useState<NextBestActionRow | null>(null);
 
   const rows = useMemo(() => data ?? [], [data]);
   const urgentes = useMemo(() => rows.filter((r) => r.priority >= 70).length, [rows]);
@@ -171,6 +173,18 @@ export function NextBestActionPanel() {
                     <Button
                       size="icon"
                       variant="ghost"
+                      title="Enviar WhatsApp/SMS"
+                      aria-label={`Enviar mensagem para ${row.stakeholder_name ?? "o contato"}`}
+                      disabled={!row.stakeholder_phone}
+                      onClick={() => setCompositor(row)}
+                    >
+                      <MessageSquare className="h-4 w-4" aria-hidden />
+                    </Button>
+                  </TableCell>
+                  <TableCell>
+                    <Button
+                      size="icon"
+                      variant="ghost"
                       aria-label={`Dispensar sugestão de ${row.deal_title ?? "deal"}`}
                       disabled={dismiss.isPending}
                       onClick={() => dismiss.mutate(row.id)}
@@ -184,6 +198,14 @@ export function NextBestActionPanel() {
           </Table>
         </div>
       )}
+
+      <MessageComposerDialog
+        open={!!compositor}
+        onOpenChange={(v) => { if (!v) setCompositor(null); }}
+        defaultTo={compositor?.stakeholder_phone ?? null}
+        contatoNome={compositor?.stakeholder_name ?? null}
+        dedupeKey={compositor ? `nba:${compositor.id}` : undefined}
+      />
     </div>
   );
 }
