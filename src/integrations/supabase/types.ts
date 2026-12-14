@@ -1632,12 +1632,20 @@ export type Database = {
         Row: {
           business_status: string | null
           cid: string | null
+          cnae_code: string | null
+          cnae_text: string | null
           cnpj: string | null
           created_at: string
           deleted_at: string | null
           description: string | null
           descriptions: string | null
           email: string | null
+          funding_stage: string | null
+          funding_total_usd: number | null
+          headcount: number | null
+          headcount_growth_pct: number | null
+          last_funding_at: string | null
+          parent_company: string | null
           employees: string | null
           enriched: boolean | null
           google_maps_url: string | null
@@ -1684,12 +1692,20 @@ export type Database = {
         Insert: {
           business_status?: string | null
           cid?: string | null
+          cnae_code?: string | null
+          cnae_text?: string | null
           cnpj?: string | null
           created_at?: string
           deleted_at?: string | null
           description?: string | null
           descriptions?: string | null
           email?: string | null
+          funding_stage?: string | null
+          funding_total_usd?: number | null
+          headcount?: number | null
+          headcount_growth_pct?: number | null
+          last_funding_at?: string | null
+          parent_company?: string | null
           employees?: string | null
           enriched?: boolean | null
           google_maps_url?: string | null
@@ -1736,12 +1752,20 @@ export type Database = {
         Update: {
           business_status?: string | null
           cid?: string | null
+          cnae_code?: string | null
+          cnae_text?: string | null
           cnpj?: string | null
           created_at?: string
           deleted_at?: string | null
           description?: string | null
           descriptions?: string | null
           email?: string | null
+          funding_stage?: string | null
+          funding_total_usd?: number | null
+          headcount?: number | null
+          headcount_growth_pct?: number | null
+          last_funding_at?: string | null
+          parent_company?: string | null
           employees?: string | null
           enriched?: boolean | null
           google_maps_url?: string | null
