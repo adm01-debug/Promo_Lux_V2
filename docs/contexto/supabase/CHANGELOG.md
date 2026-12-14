@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 10:44 UTC
+
+- **colunas** adicionado (1): `public.companies.last_news_collect_at`
+- **constraints** alterado (1): `public.intent_signals.intent_signals_type_check`
+- **cron jobs** adicionado (1): `271:news-signals-collect-daily`
+- **indexes** adicionado (1): `public.idx_companies_last_news_collect`
+- **migrations** adicionado (1): `20261214182000_news_signals_d5`
+
 ## 2026-12-14 10:27 UTC
 
 - **colunas** adicionado (13): `public.campaigns.visibility`, `public.companies.visibility`, `public.team_members.added_at`, `public.team_members.added_by`, `public.team_members.organization_id`, `public.team_members.team_id`, `public.team_members.user_id`, `public.teams.created_at`, `public.teams.created_by`, `public.teams.deleted_at`, `public.teams.id`, `public.teams.name`, `public.teams.organization_id`

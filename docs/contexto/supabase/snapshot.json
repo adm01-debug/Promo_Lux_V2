@@ -5713,6 +5713,19 @@
         "type": "text"
       },
       {
+        "comment": "Última coleta automática de sinais de notícia (edge news-signals-collect). Usada como fila: a coleta pega as empresas com data mais antiga.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_news_collect_at",
+        "nullable": true,
+        "position": 60,
+        "schema": "public",
+        "table": "companies",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -27909,7 +27922,7 @@
           "type"
         ],
         "deferrable": false,
-        "definition": "CHECK (type = ANY (ARRAY['website_visit'::text, 'hiring'::text, 'funding'::text, 'tech_adoption'::text, 'content_engagement'::text]))",
+        "definition": "CHECK (type = ANY (ARRAY['website_visit'::text, 'hiring'::text, 'funding'::text, 'tech_adoption'::text, 'content_engagement'::text, 'news'::text, 'layoffs'::text, 'exec_change'::text]))",
         "name": "intent_signals_type_check",
         "on_delete": null,
         "on_update": null,
@@ -33440,6 +33453,15 @@
           "jobid": 267,
           "jobname": "workflow-engine-1min",
           "schedule": "* * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n        SELECT net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/news-signals-collect',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'at', now(), 'limite', 5)\n        );\n      ",
+          "database": "postgres",
+          "jobid": 271,
+          "jobname": "news-signals-collect-daily",
+          "schedule": "20 6 * * *",
           "username": "postgres"
         }
       ]
@@ -54448,6 +54470,20 @@
       },
       {
         "columns": [
+          "last_news_collect_at"
+        ],
+        "definition": "CREATE INDEX idx_companies_last_news_collect ON public.companies USING btree (last_news_collect_at NULLS FIRST) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_companies_last_news_collect",
+        "predicate": "(deleted_at IS NULL)",
+        "schema": "public",
+        "table": "companies"
+      },
+      {
+        "columns": [
           "organization_id",
           "lifecycle_stage"
         ],
@@ -64927,6 +64963,12 @@
         "name": "companies_firmographics",
         "statements": null,
         "version": "20261214180000"
+      },
+      {
+        "name": "news_signals_d5",
+        "statements": 6,
+        "statements_sha": "51c44e7742d32021",
+        "version": "20261214182000"
       },
       {
         "name": "visibilidade_por_registro_a4",

@@ -152,6 +152,7 @@ Uso e tamanho em `stats.md`.
 | public.companies | idx_companies_enriched | btree | enriched | não | sim |  |
 | public.companies | idx_companies_ipc_score | btree | ipc_score | não | sim |  |
 | public.companies | idx_companies_ipc_sector | btree | ipc_score, sector | não | sim |  |
+| public.companies | idx_companies_last_news_collect | btree | last_news_collect_at | não | sim | `(deleted_at IS NULL)` |
 | public.companies | idx_companies_lifecycle_stage | btree | organization_id, lifecycle_stage | não | sim | `(deleted_at IS NULL)` |
 | public.companies | idx_companies_location_trgm | gin | location | não | sim | `(deleted_at IS NULL)` |
 | public.companies | idx_companies_name_trgm | gin | name | não | sim | `(deleted_at IS NULL)` |

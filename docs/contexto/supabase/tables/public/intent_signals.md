@@ -36,7 +36,7 @@
 | intent_signals_company_id_fkey | FOREIGN KEY | `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | intent_signals_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE NOT VALID` | CASCADE | NO ACTION | não |
 | intent_signals_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| intent_signals_type_check | CHECK | `CHECK (type = ANY (ARRAY['website_visit'::text, 'hiring'::text, 'funding'::text, 'tech_adoption'::text, 'content_engagement'::text]))` |  |  | sim |
+| intent_signals_type_check | CHECK | `CHECK (type = ANY (ARRAY['website_visit'::text, 'hiring'::text, 'funding'::text, 'tech_adoption'::text, 'content_engagement'::text, 'news'::text, 'layoffs'::text, 'exec_change'::text]))` |  |  | sim |
 | intent_signals_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 
 

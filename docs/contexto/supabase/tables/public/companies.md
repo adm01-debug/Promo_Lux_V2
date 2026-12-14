@@ -76,6 +76,7 @@
 | 57 | `headcount_growth_pct` | `numeric` | sim |  |  | Crescimento de headcount (%), tipicamente 6 ou 12 meses |
 | 58 | `parent_company` | `text` | sim |  |  | Empresa-mae ou grupo economico |
 | 59 | `visibility` | `text` | não | `'org'::text` |  | private = só o dono; team = membros de um time do dono; org = toda a organização (default). |
+| 60 | `last_news_collect_at` | `timestamp with time zone` | sim |  |  | Última coleta automática de sinais de notícia (edge news-signals-collect). Usada como fila: a coleta pega as empresas com data mais antiga. |
 
 
 ## Constraints
@@ -124,6 +125,7 @@
 | idx_companies_enriched | btree | enriched | não | sim |  | `CREATE INDEX idx_companies_enriched ON public.companies USING btree (enriched)` |
 | idx_companies_ipc_score | btree | ipc_score | não | sim |  | `CREATE INDEX idx_companies_ipc_score ON public.companies USING btree (ipc_score)` |
 | idx_companies_ipc_sector | btree | ipc_score, sector | não | sim |  | `CREATE INDEX idx_companies_ipc_sector ON public.companies USING btree (ipc_score DESC, sector)` |
+| idx_companies_last_news_collect | btree | last_news_collect_at | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_companies_last_news_collect ON public.companies USING btree (last_news_collect_at NULLS FIRST) WHERE (deleted_at IS NULL)` |
 | idx_companies_lifecycle_stage | btree | organization_id, lifecycle_stage | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_companies_lifecycle_stage ON public.companies USING btree (organization_id, lifecycle_stage) WHERE (deleted_at IS NULL)` |
 | idx_companies_location_trgm | gin | location | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_companies_location_trgm ON public.companies USING gin (location gin_trgm_ops) WHERE (deleted_at IS NULL)` |
 | idx_companies_name_trgm | gin | name | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_companies_name_trgm ON public.companies USING gin (name gin_trgm_ops) WHERE (deleted_at IS NULL)` |
