@@ -39,6 +39,11 @@ Uso e tamanho em `stats.md`.
 | public.apollo_search_cache | apollo_search_cache_domain_idx | btree | domain | não | sim |  |
 | public.apollo_search_cache | apollo_search_cache_expires_idx | btree | expires_at | não | sim |  |
 | public.apollo_search_cache | apollo_search_cache_pkey | btree | cache_key | sim | sim |  |
+| public.audit_log_stream_deliveries | audit_log_stream_deliveries_pkey | btree | id | sim | sim |  |
+| public.audit_log_stream_deliveries | idx_audit_log_stream_deliveries_org | btree | organization_id, created_at | não | sim |  |
+| public.audit_log_stream_deliveries | idx_audit_log_stream_deliveries_stream | btree | stream_id, created_at | não | sim |  |
+| public.audit_log_streams | audit_log_streams_pkey | btree | id | sim | sim |  |
+| public.audit_log_streams | idx_audit_log_streams_org | btree | organization_id, is_active | não | sim |  |
 | public.audit_logs | audit_logs_pkey | btree | id | sim | sim |  |
 | public.audit_logs | idx_audit_actor | btree | actor_id, created_at | não | sim |  |
 | public.audit_logs | idx_audit_created | btree | created_at | não | sim |  |

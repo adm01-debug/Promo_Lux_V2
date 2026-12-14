@@ -11,6 +11,9 @@
 | public.api_org_rate_limits | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.api_rate_limits | api_key_id | public.api_keys | id | CASCADE | NO ACTION |
 | public.api_request_logs | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.audit_log_stream_deliveries | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.audit_log_stream_deliveries | stream_id | public.audit_log_streams | id | CASCADE | NO ACTION |
+| public.audit_log_streams | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.audit_logs | organization_id | public.organizations | id | RESTRICT | NO ACTION |
 | public.automation_alerts | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.automation_alerts | user_id | auth.users | id | CASCADE | NO ACTION |

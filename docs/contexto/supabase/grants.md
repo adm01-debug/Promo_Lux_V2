@@ -47,6 +47,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.apollo_search_cache | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.apollo_search_cache | ci_guards_ro | SELECT |
 | public.apollo_search_cache | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.audit_log_stream_deliveries | authenticated | SELECT |
+| public.audit_log_stream_deliveries | ci_guards_ro | SELECT |
+| public.audit_log_stream_deliveries | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.audit_log_streams | authenticated | SELECT |
+| public.audit_log_streams | ci_guards_ro | SELECT |
+| public.audit_log_streams | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_logs | authenticated | INSERT, SELECT |
 | public.audit_logs | ci_guards_ro | SELECT |
 | public.audit_logs | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -609,6 +615,17 @@ _nenhum_
 | public.audit_log_facets(_org_id uuid) | authenticated | EXECUTE |
 | public.audit_log_facets(_org_id uuid) | service_role | EXECUTE |
 | public.audit_logs_append_only() | service_role | EXECUTE |
+| public.audit_stream_commit(_stream_id uuid, _status text, _row_count integer, _http_status integer, _error text, _duration_ms integer, _window_from timestamp with time zone, _window_to timestamp with time zone, _last_created_at timestamp with time zone, _last_id uuid) | service_role | EXECUTE |
+| public.audit_stream_delete(_stream_id uuid) | authenticated | EXECUTE |
+| public.audit_stream_delete(_stream_id uuid) | service_role | EXECUTE |
+| public.audit_stream_fetch(_stream_id uuid, _limit integer) | service_role | EXECUTE |
+| public.audit_stream_is_service() | service_role | EXECUTE |
+| public.audit_stream_passphrase() | service_role | EXECUTE |
+| public.audit_stream_save(_stream_id uuid, _name text, _endpoint_url text, _format text, _auth_header_name text, _auth_value text, _filters_actions text[], _filters_tables text[]) | authenticated | EXECUTE |
+| public.audit_stream_save(_stream_id uuid, _name text, _endpoint_url text, _format text, _auth_header_name text, _auth_value text, _filters_actions text[], _filters_tables text[]) | service_role | EXECUTE |
+| public.audit_stream_secret(_stream_id uuid) | service_role | EXECUTE |
+| public.audit_stream_set_active(_stream_id uuid, _active boolean) | authenticated | EXECUTE |
+| public.audit_stream_set_active(_stream_id uuid, _active boolean) | service_role | EXECUTE |
 | public.auditar_contato_lusha() | service_role | EXECUTE |
 | public.authenticate_api_key(_key_hash text, _limit integer) | service_role | EXECUTE |
 | public.auto_tune_queue_slas(p_hours integer, p_min_drift_pct numeric) | service_role | EXECUTE |

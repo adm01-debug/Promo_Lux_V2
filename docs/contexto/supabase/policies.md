@@ -28,6 +28,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.api_request_logs | Service manage api_request_logs | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.apollo_rate_state | apollo_rate_service_all | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.apollo_search_cache | apollo_cache_service_all | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.audit_log_stream_deliveries | Admins view audit stream deliveries | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
+| public.audit_log_streams | Admins view audit streams | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.audit_logs | Actor view own orgless audit logs | SELECT | PERMISSIVE | authenticated | `((organization_id IS NULL) AND (actor_id = auth.uid()))` |  |
 | public.audit_logs | Admins view audit logs | SELECT | PERMISSIVE | public | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))` |  |
 | public.audit_logs | Admins view org audit logs | SELECT | PERMISSIVE | public | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))` |  |

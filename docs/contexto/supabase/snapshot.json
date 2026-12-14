@@ -1458,6 +1458,383 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stream_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "row_count",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "http_status",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "duration_ms",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "window_from",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "window_to",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "name",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "endpoint_url",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'ndjson'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "format",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'Authorization'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "auth_header_name",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "auth_ciphertext",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "auth_hint",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "filters_actions",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "filters_tables",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_active",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cursor_created_at",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cursor_id",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_delivered_at",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "failure_count",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 17,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 18,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "audit_logs",
         "type": "uuid"
       },
@@ -24764,6 +25141,165 @@
           "organization_id"
         ],
         "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "audit_log_stream_deliveries_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "audit_log_stream_deliveries_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['sent'::text, 'failed'::text, 'empty'::text, 'blocked'::text]))",
+        "name": "audit_log_stream_deliveries_status_chk",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "stream_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (stream_id) REFERENCES audit_log_streams(id) ON DELETE CASCADE",
+        "name": "audit_log_stream_deliveries_stream_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "audit_log_streams",
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "format"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (format = ANY (ARRAY['ndjson'::text, 'cef'::text, 'json'::text]))",
+        "name": "audit_log_streams_format_chk",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "name"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(btrim(name)) > 0)",
+        "name": "audit_log_streams_name_chk",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "audit_log_streams_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "audit_log_streams_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "endpoint_url"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (endpoint_url ~* '^https?://'::text)",
+        "name": "audit_log_streams_url_chk",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "audit_log_streams",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
         "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT NOT VALID",
         "name": "audit_logs_organization_id_fkey",
         "on_delete": "RESTRICT",
@@ -35255,6 +35791,253 @@
         "volatility": "volatile"
       },
       {
+        "args": "_stream_id uuid, _status text, _row_count integer, _http_status integer, _error text, _duration_ms integer, _window_from timestamp with time zone, _window_to timestamp with time zone, _last_created_at timestamp with time zone, _last_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "ea883130ff6f88bf",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_stream_commit",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_stream_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "68cea88a74968f0e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_stream_delete",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_stream_id uuid, _limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "86af1c42f23a7462",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_stream_fetch",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, organization_id uuid, actor_id uuid, action text, table_name text, record_id uuid, old_data jsonb, new_data jsonb, metadata jsonb, created_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.audit_stream_commit",
+            "public.audit_stream_fetch",
+            "public.audit_stream_secret"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, auth"
+        ],
+        "definition": null,
+        "definition_sha": "01ab984f59692101",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "audit_stream_is_service",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.audit_stream_save",
+            "public.audit_stream_secret"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, vault"
+        ],
+        "definition": null,
+        "definition_sha": "515641517844787b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_stream_passphrase",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_stream_id uuid, _name text, _endpoint_url text, _format text, _auth_header_name text, _auth_value text, _filters_actions text[], _filters_tables text[]",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "07b4c8d4b44fb144",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_stream_save",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_stream_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d97448d4b8ff4403",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_stream_secret",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_stream_id uuid, _active boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "43026944cd0140a1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_stream_set_active",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -37331,6 +38114,7 @@
           "code_total_files": 24,
           "cron": [],
           "db": [
+            "public.audit_stream_save",
             "public.create_default_deal_stages",
             "public.enqueue_scrape_task",
             "public.message_channel_save"
@@ -39790,6 +40574,9 @@
           "db": [
             "public.apply_retry_advisory",
             "public.audit_log_facets",
+            "public.audit_stream_delete",
+            "public.audit_stream_save",
+            "public.audit_stream_set_active",
             "public.count_audit_logs",
             "public.create_dsar_request",
             "public.dismiss_retry_advisory",
@@ -42352,6 +43139,7 @@
           "code_total_files": 3,
           "cron": [],
           "db": [
+            "public.audit_stream_fetch",
             "public.export_audit_logs",
             "public.read_audit_logs_safe"
           ],
@@ -47083,6 +47871,83 @@
           "schema": "public"
         },
         {
+          "arguments": "_stream_id uuid, _status text, _row_count integer, _http_status integer, _error text, _duration_ms integer, _window_from timestamp with time zone, _window_to timestamp with time zone, _last_created_at timestamp with time zone, _last_id uuid",
+          "function_name": "audit_stream_commit",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stream_id uuid",
+          "function_name": "audit_stream_delete",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stream_id uuid",
+          "function_name": "audit_stream_delete",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stream_id uuid, _limit integer",
+          "function_name": "audit_stream_fetch",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "audit_stream_is_service",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "audit_stream_passphrase",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stream_id uuid, _name text, _endpoint_url text, _format text, _auth_header_name text, _auth_value text, _filters_actions text[], _filters_tables text[]",
+          "function_name": "audit_stream_save",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stream_id uuid, _name text, _endpoint_url text, _format text, _auth_header_name text, _auth_value text, _filters_actions text[], _filters_tables text[]",
+          "function_name": "audit_stream_save",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stream_id uuid",
+          "function_name": "audit_stream_secret",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stream_id uuid, _active boolean",
+          "function_name": "audit_stream_set_active",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_stream_id uuid, _active boolean",
+          "function_name": "audit_stream_set_active",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "",
           "function_name": "auditar_contato_lusha",
           "grantee": "service_role",
@@ -50313,6 +51178,42 @@
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "apollo_search_cache"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "audit_log_stream_deliveries"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "audit_log_stream_deliveries"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "audit_log_stream_deliveries"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "audit_log_streams"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "audit_log_streams"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "audit_log_streams"
         },
         {
           "grantee": "authenticated",
@@ -53884,6 +54785,79 @@
         "predicate": null,
         "schema": "public",
         "table": "apollo_search_cache"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX audit_log_stream_deliveries_pkey ON public.audit_log_stream_deliveries USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "audit_log_stream_deliveries_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_audit_log_stream_deliveries_org ON public.audit_log_stream_deliveries USING btree (organization_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_audit_log_stream_deliveries_org",
+        "predicate": null,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries"
+      },
+      {
+        "columns": [
+          "stream_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_audit_log_stream_deliveries_stream ON public.audit_log_stream_deliveries USING btree (stream_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_audit_log_stream_deliveries_stream",
+        "predicate": null,
+        "schema": "public",
+        "table": "audit_log_stream_deliveries"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX audit_log_streams_pkey ON public.audit_log_streams USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "audit_log_streams_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "audit_log_streams"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "is_active"
+        ],
+        "definition": "CREATE INDEX idx_audit_log_streams_org ON public.audit_log_streams USING btree (organization_id, is_active)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_audit_log_streams_org",
+        "predicate": null,
+        "schema": "public",
+        "table": "audit_log_streams"
       },
       {
         "columns": [
@@ -62088,6 +63062,18 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.audit_log_stream_deliveries.Admins view audit stream deliveries",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.audit_log_streams.Admins view audit streams",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.audit_logs.Actor view own orgless audit logs",
         "severity": "BAIXA"
       },
@@ -66289,6 +67275,11 @@
         "statements": 52,
         "statements_sha": "441243b2f3b35c03",
         "version": "20261214210000"
+      },
+      {
+        "name": "audit_log_siem_stream",
+        "statements": null,
+        "version": "20261214230000"
       }
     ],
     "policies": [
@@ -66567,6 +67558,30 @@
         "table": "apollo_search_cache",
         "using": "true",
         "with_check": "true"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Admins view audit stream deliveries",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "audit_log_stream_deliveries",
+        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Admins view audit streams",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "audit_log_streams",
+        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -71328,6 +72343,36 @@
         "is_partition": false,
         "kind": "table",
         "name": "apollo_search_cache",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Uma linha por entrega do stream (periodo enviado, quantidade, status HTTP e erro).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "audit_log_stream_deliveries",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Destinos SIEM por organizacao: URL, formato e filtros do stream de audit log. Segredo cifrado, leitura so admin.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "audit_log_streams",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

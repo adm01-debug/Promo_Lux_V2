@@ -17,6 +17,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.api_request_logs](tables/public/api_request_logs.md) | table | sim | 2 | 15 | não |  |
 | [public.apollo_rate_state](tables/public/apollo_rate_state.md) | table | sim | 1 | 10 | não |  |
 | [public.apollo_search_cache](tables/public/apollo_search_cache.md) | table | sim | 1 | 8 | não |  |
+| [public.audit_log_stream_deliveries](tables/public/audit_log_stream_deliveries.md) | table | sim | 1 | 11 | não | Uma linha por entrega do stream (periodo enviado, quantidade, status HTTP e erro). |
+| [public.audit_log_streams](tables/public/audit_log_streams.md) | table | sim | 1 | 18 | não | Destinos SIEM por organizacao: URL, formato e filtros do stream de audit log. Segredo cifrado, leitura so admin. |
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 4 | 11 | não |  |
 | [public.auth_rate_limits](tables/public/auth_rate_limits.md) | table | sim | 1 | 7 | não |  |
 | [public.automation_alerts](tables/public/automation_alerts.md) | table | sim | 1 | 8 | não |  |

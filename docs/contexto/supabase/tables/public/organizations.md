@@ -47,6 +47,8 @@
 | public.api_latency_snapshots | api_latency_snapshots_organization_id_fkey | organization_id | CASCADE |
 | public.api_org_rate_limits | api_org_rate_limits_organization_id_fkey | organization_id | CASCADE |
 | public.api_request_logs | api_request_logs_organization_id_fkey | organization_id | CASCADE |
+| public.audit_log_stream_deliveries | audit_log_stream_deliveries_organization_id_fkey | organization_id | CASCADE |
+| public.audit_log_streams | audit_log_streams_organization_id_fkey | organization_id | CASCADE |
 | public.audit_logs | audit_logs_organization_id_fkey | organization_id | RESTRICT |
 | public.automation_alerts | automation_alerts_organization_id_fkey | organization_id | CASCADE |
 | public.automation_execution_logs | automation_execution_logs_organization_id_fkey | organization_id | CASCADE |
