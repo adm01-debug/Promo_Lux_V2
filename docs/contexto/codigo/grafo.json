@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 751,
- "arestas": 2650,
+ "nos": 752,
+ "arestas": 2659,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 173
+   "importado_por": 174
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 136
+   "importado_por": 137
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 99
+   "importado_por": 100
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
-   "importado_por": 71
+   "importado_por": 72
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 36
+   "importado_por": 37
   },
   {
    "arquivo": "supabase/functions/_shared/cron-auth.ts",
@@ -74,14 +74,14 @@
   },
   {
    "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 29
-  },
-  {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 29
+   "importado_por": 30
   },
   {
    "arquivo": "src/contexts/demo-context.ts",
+   "importado_por": 30
+  },
+  {
+   "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 29
   },
   {
@@ -161,7 +161,7 @@
    "importado_por": 12
   },
   {
-   "arquivo": "src/lib/resilience/scenarios.ts",
+   "arquivo": "src/components/ui/sheet.tsx",
    "importado_por": 12
   }
  ],

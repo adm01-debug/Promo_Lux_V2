@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9093742243b6f74d5cbb2ff4bafa18eb1000c91b",
+  "sha": "1313fbb9ea2412e5f24cdd79cfe1c119cf04be29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 20:24 UTC",
-  "files_total": 1788,
-  "code_files": 1541,
-  "code_lines": 222277
+  "generated_at": "2026-12-14 21:29 UTC",
+  "files_total": 1790,
+  "code_files": 1543,
+  "code_lines": 222542
  },
  "version": "1.3.2",
- "facts_hash": "70751fdb8228dd98",
+ "facts_hash": "11128bf084627907",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -265,7 +265,7 @@
   "languages": {
    ".ts": 658,
    ".sql": 451,
-   ".tsx": 391,
+   ".tsx": 393,
    ".mjs": 28,
    ".py": 7,
    ".js": 5,
@@ -43430,7 +43430,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 410,
+  "components_count": 412,
   "hooks": [
    {
     "name": "useContacts",
@@ -44646,8 +44646,8 @@
   },
   {
    "module": "src/components",
-   "files": 410,
-   "lines": 68030,
+   "files": 412,
+   "lines": 68295,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -47493,6 +47493,7 @@
    "workflow_runs": {
     "select": [
      "src/components/lux/monitoring/JobDetailsSheet.tsx",
+     "src/components/lux/workflows/RunHistoryDrawer.tsx",
      "supabase/functions/workflow-engine/execucao.ts",
      "supabase/functions/workflow-engine/index.ts"
     ],
@@ -48574,8 +48575,12 @@
     "user_id"
    ],
    "workflow_runs": [
+    "completed_at",
     "id",
+    "results",
+    "started_at",
     "status",
+    "waiting_until",
     "workflow_id"
    ],
    "workflows": [
@@ -65128,6 +65133,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/lux/workflows/RunHistoryDrawer.tsx",
+    "field": "status",
+    "value": "paused",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/lux/workflows/WorkflowCard.tsx",
     "field": "type",
     "value": "source",
@@ -72416,6 +72427,18 @@
    {
     "file": "src/components/lux/__tests__/ProxyFormDialog.test.tsx",
     "name": "envia os valores aparados quando o formulario e valido"
+   },
+   {
+    "file": "src/components/lux/__tests__/RunHistoryDrawer.test.tsx",
+    "name": "RunHistoryDrawer (gap F11)"
+   },
+   {
+    "file": "src/components/lux/__tests__/RunHistoryDrawer.test.tsx",
+    "name": "lista todas as execucoes, nao so a ultima"
+   },
+   {
+    "file": "src/components/lux/__tests__/RunHistoryDrawer.test.tsx",
+    "name": "entrega o id do run escolhido para ver os detalhes"
    },
    {
     "file": "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx",
@@ -94275,6 +94298,10 @@
     "limit": "500"
    },
    {
+    "file": "src/components/lux/workflows/RunHistoryDrawer.tsx",
+    "limit": "30"
+   },
+   {
     "file": "src/hooks/useAuditTrail.ts",
     "limit": "1000"
    },
@@ -95571,6 +95598,7 @@
      ],
      "paused": [
       "compara:src/components/lux/AutomationsList.tsx",
+      "compara:src/components/lux/workflows/RunHistoryDrawer.tsx",
       "compara:src/components/lux/workflows/WorkflowCard.tsx",
       "escreve:src/lib/demoData.ts",
       "escreve:supabase/functions/workflow-engine/execucao.ts"
@@ -116852,6 +116880,16 @@
     "envia os valores aparados quando o formulario e valido"
    ]
   },
+  "src/components/lux/__tests__/RunHistoryDrawer.test.tsx": {
+   "path": "src/components/lux/__tests__/RunHistoryDrawer.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "RunHistoryDrawer (gap F11)",
+    "lista todas as execucoes, nao so a ultima",
+    "entrega o id do run escolhido para ver os detalhes"
+   ]
+  },
   "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx": {
    "path": "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx",
    "lines": 51,
@@ -116962,7 +117000,7 @@
   },
   "src/components/lux/__tests__/WorkflowCard.test.tsx": {
    "path": "src/components/lux/__tests__/WorkflowCard.test.tsx",
-   "lines": 165,
+   "lines": 170,
    "is_test": true,
    "transition_maps": [
     {
@@ -122031,9 +122069,44 @@
     "const getInitials"
    ]
   },
+  "src/components/lux/workflows/RunHistoryDrawer.tsx": {
+   "path": "src/components/lux/workflows/RunHistoryDrawer.tsx",
+   "lines": 174,
+   "exports": [
+    "type RunDoWorkflow",
+    "const RunHistoryDrawer"
+   ],
+   "tables": [
+    {
+     "table": "workflow_runs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "workflow_runs": [
+     "completed_at",
+     "id",
+     "results",
+     "started_at",
+     "status",
+     "waiting_until",
+     "workflow_id"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "status",
+     "value": "paused",
+     "kind": "compara"
+    }
+   ],
+   "pagination": [
+    "30"
+   ]
+  },
   "src/components/lux/workflows/WorkflowCard.tsx": {
    "path": "src/components/lux/workflows/WorkflowCard.tsx",
-   "lines": 327,
+   "lines": 343,
    "exports": [
     "const WorkflowCard"
    ],
@@ -147465,10 +147538,23 @@
   }
  },
  "git": {
-  "sha": "9093742243b6f74d5cbb2ff4bafa18eb1000c91b",
+  "sha": "1313fbb9ea2412e5f24cdd79cfe1c119cf04be29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "1313fbb",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(workflows): historico completo de execucoes no card (F11) (#675)",
+    "files": [
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+     "src/components/lux/__tests__/RunHistoryDrawer.test.tsx",
+     "src/components/lux/__tests__/WorkflowCard.test.tsx",
+     "src/components/lux/workflows/RunHistoryDrawer.tsx",
+     "src/components/lux/workflows/WorkflowCard.tsx"
+    ]
+   },
    {
     "sha": "9093742",
     "date": "2026-12-14",
@@ -147906,18 +147992,6 @@
     "files": [
      "supabase/migrations/20261214171000_ativa_extracao_ia_web_scrape.sql"
     ]
-   },
-   {
-    "sha": "f6e2d6b",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(monitoramento): historico dos disjuntores na aba Disjuntores (#630)",
-    "files": [
-     "src/components/lux/monitoring/CircuitBreakerHistoryCard.tsx",
-     "src/components/lux/monitoring/__tests__/CircuitBreakerHistoryCard.test.tsx",
-     "src/components/lux/monitoring/circuitBreakerHistory.ts",
-     "src/pages/Monitoring.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -147931,7 +148005,7 @@
    ],
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    4
+    5
    ],
    [
     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
@@ -147946,6 +148020,10 @@
     4
    ],
    [
+    "src/components/lux/workflows/WorkflowCard.tsx",
+    3
+   ],
+   [
     "src/components/lux/SettingsView.tsx",
     3
    ],
@@ -147956,6 +148034,10 @@
    [
     "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
     3
+   ],
+   [
+    "src/components/lux/__tests__/WorkflowCard.test.tsx",
+    2
    ],
    [
     "supabase/functions/message-send/index.ts",
@@ -147991,14 +148073,6 @@
    ],
    [
     "src/components/lux/OrganizationsView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/CompanyDetailModal.tsx",
-    2
-   ],
-   [
-    "src/components/lux/workflows/WorkflowCard.tsx",
     2
    ]
   ]

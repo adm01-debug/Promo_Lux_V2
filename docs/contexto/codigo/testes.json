@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 336,
+ "total": 337,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 312
+  "unit": 313
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 268
+   "arquivos": 269
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -702,6 +702,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/lux/__tests__/RunHistoryDrawer.test.tsx",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/components/lux/workflows/RunHistoryDrawer.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx",
    "tipo": "unit",
    "linhas": 51,
@@ -773,7 +782,7 @@
   {
    "arquivo": "src/components/lux/__tests__/WorkflowCard.test.tsx",
    "tipo": "unit",
-   "linhas": 165,
+   "linhas": 170,
    "testa": [
     "src/components/lux/workflows/WorkflowCard.tsx",
     "src/lib/api/workflows.ts"
@@ -3227,6 +3236,7 @@
   "src/components/lux/stakeholders/StakeholderEditDialog.tsx": 1,
   "src/components/lux/stakeholders/stakeholder-form-utils.ts": 1,
   "src/components/lux/stakeholders/stakeholder-utils.ts": 1,
+  "src/components/lux/workflows/RunHistoryDrawer.tsx": 1,
   "src/components/lux/workflows/WorkflowCard.tsx": 1,
   "src/components/ui/tooltip.tsx": 17,
   "src/contexts/ActiveOrgContext.tsx": 2,

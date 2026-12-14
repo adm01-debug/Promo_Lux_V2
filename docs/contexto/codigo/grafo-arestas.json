@@ -2329,7 +2329,18 @@
    "src/components/lux/skeletons/ViewSkeletons.tsx",
    "src/hooks/useNavigationHistory.ts"
   ],
+  "src/components/lux/workflows/RunHistoryDrawer.tsx": [
+   "src/components/lux/DataError.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/sheet.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/contexts/active-org-context.ts",
+   "src/contexts/demo-context.ts",
+   "src/integrations/supabase/withOrg.ts"
+  ],
   "src/components/lux/workflows/WorkflowCard.tsx": [
+   "src/components/lux/workflows/RunHistoryDrawer.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/select.tsx",

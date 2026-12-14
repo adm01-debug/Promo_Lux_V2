@@ -574,7 +574,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 382
+   "arquivos_puxados": 383
   },
   {
    "protegida": true,
@@ -1249,7 +1249,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 340
+   "arquivos_puxados": 341
   },
   {
    "protegida": false,
@@ -3017,7 +3017,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 338
+   "arquivos_puxados": 339
   },
   {
    "id": "deals",
@@ -4612,7 +4612,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 51
   }
  ],
  "menu": [

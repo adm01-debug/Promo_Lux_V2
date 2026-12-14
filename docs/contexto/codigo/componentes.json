@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 302,
+ "total": 303,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -1261,7 +1261,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "orfao": false
   },
   {
@@ -4233,12 +4233,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/workflows/RunHistoryDrawer.tsx",
+   "exports": [
+    "RunDoWorkflow",
+    "RunHistoryDrawer"
+   ],
+   "export_default": null,
+   "linhas": 174,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useActiveOrganization",
+    "useDemo"
+   ],
+   "tabelas": [
+    "workflow_runs"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/workflows/WorkflowCard.tsx",
    "exports": [
     "WorkflowCard"
    ],
    "export_default": null,
-   "linhas": 327,
+   "linhas": 343,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4334,7 +4354,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 136,
+   "usado_por": 137,
    "orfao": false
   },
   {
@@ -4369,7 +4389,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 173,
+   "usado_por": 174,
    "orfao": false
   },
   {
@@ -4625,7 +4645,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -4639,7 +4659,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 37,
    "orfao": false
   },
   {

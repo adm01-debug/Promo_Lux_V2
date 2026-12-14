@@ -127,7 +127,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -152,13 +152,13 @@
     "src/components/lux/settings/CrmPanel.tsx",
     "src/components/lux/settings/OrgMfaPolicyPanel.tsx",
     "src/components/lux/settings/ScimPanel.tsx",
+    "src/components/lux/workflows/RunHistoryDrawer.tsx",
     "src/contexts/ActiveOrgContext.tsx",
     "src/hooks/useApiKeys.ts",
     "src/hooks/useApiLatency.ts",
     "src/hooks/useAuditLogExport.ts",
     "src/hooks/useAutomationsMonitor.ts",
-    "src/hooks/useChecklistPrimeirosPassos.ts",
-    "src/hooks/useCnpjEnrichFailures.ts"
+    "src/hooks/useChecklistPrimeirosPassos.ts"
    ],
    "coberto_por_testes": 3
   },
@@ -225,7 +225,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AutomationsList.tsx",
@@ -244,6 +244,7 @@
     "src/components/lux/analytics/useAtribuicao.ts",
     "src/components/lux/analytics/useCohort.ts",
     "src/components/lux/analytics/usePipelineFunnel.ts",
+    "src/components/lux/workflows/RunHistoryDrawer.tsx",
     "src/contexts/DemoContext.tsx",
     "src/hooks/useChecklistPrimeirosPassos.ts",
     "src/hooks/useDashboardData.ts",
