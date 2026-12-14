@@ -30,6 +30,16 @@ function chaveDispensa(userId: string, orgId: string) {
   return `lux:boas-vindas-membro:${userId}:${orgId}`;
 }
 
+/**
+ * Decide se o guia deve aparecer agora. Puro (só leitura de storage) para
+ * poder ser avaliado no render — estado derivado, sem cascata de renders.
+ */
+function deveAbrir(userId: string | undefined, orgId: string | null): boolean {
+  if (typeof window === "undefined" || !userId || !orgId) return false;
+  if (localStorage.getItem(ABRIR_ONBOARDING_KEY) !== "true") return false;
+  return localStorage.getItem(chaveDispensa(userId, orgId)) !== "true";
+}
+
 interface BoasVindasMembroProps {
   onNavigate: (view: View) => void;
 }
@@ -46,21 +56,21 @@ interface BoasVindasMembroProps {
 export function BoasVindasMembro({ onNavigate }: BoasVindasMembroProps) {
   const { user } = useAuth();
   const { activeOrg, activeOrgId } = useActiveOrganization();
-  const [aberto, setAberto] = useState(false);
+  const [fechado, setFechado] = useState(false);
 
+  // Marca órfã: convite aceito por quem já dispensou o guia para esta
+  // organização. Só efeito externo (storage), sem tocar em estado.
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!user || !activeOrgId) return;
+    if (typeof window === "undefined" || !user || !activeOrgId) return;
     if (localStorage.getItem(ABRIR_ONBOARDING_KEY) !== "true") return;
-    if (localStorage.getItem(chaveDispensa(user.id, activeOrgId)) === "true") {
-      localStorage.removeItem(ABRIR_ONBOARDING_KEY);
-      return;
-    }
-    setAberto(true);
+    if (localStorage.getItem(chaveDispensa(user.id, activeOrgId)) !== "true") return;
+    localStorage.removeItem(ABRIR_ONBOARDING_KEY);
   }, [user, activeOrgId]);
 
+  const aberto = !fechado && deveAbrir(user?.id, activeOrgId);
+
   const concluir = (destino?: View) => {
-    setAberto(false);
+    setFechado(true);
     if (typeof window !== "undefined" && user && activeOrgId) {
       localStorage.removeItem(ABRIR_ONBOARDING_KEY);
       localStorage.setItem(chaveDispensa(user.id, activeOrgId), "true");
