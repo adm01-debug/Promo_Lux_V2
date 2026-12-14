@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useDemo } from "@/contexts/demo-context";
 import { DEMO_INTENT_SIGNALS } from "@/lib/demoData";
-import { Radar, TrendingUp, Eye, Globe, Briefcase, Plus, Loader2, Trash2, Pencil, Cpu, ChevronDown, ChevronRight, Building2 } from "lucide-react";
+import { Radar, TrendingUp, Eye, Globe, Briefcase, Plus, Loader2, Trash2, Pencil, Cpu, ChevronDown, ChevronRight, Building2, Newspaper, UserMinus, UserCog, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,8 +23,9 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { motion } from "framer-motion";
 import { agruparPorEmpresa } from "@/lib/signal-groups";
+import { sanitizeUrl } from "@/lib/sanitize";
 
-type SignalType = "website_visit" | "hiring" | "funding" | "tech_adoption" | "content_engagement";
+type SignalType = "website_visit" | "hiring" | "funding" | "tech_adoption" | "content_engagement" | "news" | "layoffs" | "exec_change";
 
 const signalConfig: Record<SignalType, { label: string; icon: React.ReactNode; color: string }> = {
   website_visit: { label: "Visita ao Site", icon: <Eye className="h-3.5 w-3.5" />, color: "bg-blue-500/20 text-blue-400 border-blue-500/30" },
@@ -32,6 +33,9 @@ const signalConfig: Record<SignalType, { label: string; icon: React.ReactNode; c
   funding: { label: "Rodada de Investimento", icon: <TrendingUp className="h-3.5 w-3.5" />, color: "bg-amber-500/20 text-amber-400 border-amber-500/30" },
   tech_adoption: { label: "Adoção de Tech", icon: <Globe className="h-3.5 w-3.5" />, color: "bg-purple-500/20 text-purple-400 border-purple-500/30" },
   content_engagement: { label: "Engajamento", icon: <Eye className="h-3.5 w-3.5" />, color: "bg-pink-500/20 text-pink-400 border-pink-500/30" },
+  news: { label: "Notícia Relevante", icon: <Newspaper className="h-3.5 w-3.5" />, color: "bg-sky-500/20 text-sky-400 border-sky-500/30" },
+  layoffs: { label: "Demissões", icon: <UserMinus className="h-3.5 w-3.5" />, color: "bg-destructive/20 text-destructive border-destructive/30" },
+  exec_change: { label: "Troca de Executivo", icon: <UserCog className="h-3.5 w-3.5" />, color: "bg-indigo-500/20 text-indigo-400 border-indigo-500/30" },
 };
 
 const strengthColors: Record<string, string> = {
@@ -128,6 +132,9 @@ export const IntentSignalsView = () => {
   const [detectCompanyId, setDetectCompanyId] = useState("");
   const [detectWebsite, setDetectWebsite] = useState("");
   const [detectResult, setDetectResult] = useState<{ name: string; category: string; strength: string }[] | null>(null);
+  const [coletaOpen, setColetaOpen] = useState(false);
+  const [coletaCompanyId, setColetaCompanyId] = useState("");
+  const [coletaResult, setColetaResult] = useState<{ company_id: string; company_name: string; inseridos: number; ignorados: number } | null>(null);
 
   const resetForm = () => {
     setCompanyName(""); setType("website_visit"); setSignal(""); setStrength("medium"); setDetails("");
@@ -236,6 +243,29 @@ export const IntentSignalsView = () => {
     onError: (err) => toast({ title: "Erro ao detectar", description: err.message, variant: "destructive" }),
   });
 
+  // Gap D5: coleta automática de notícias (rodada, vagas, demissões, troca de
+  // executivo) a partir do feed público. A edge deduplica por matéria.
+  const coletaMutation = useMutation({
+    mutationFn: async () => {
+      const { data, error } = await supabase.functions.invoke("news-signals-collect", {
+        body: { company_id: coletaCompanyId.trim() },
+      });
+      if (error) throw error;
+      return data as { resultado: { company_id: string; company_name: string; inseridos: number; ignorados: number } };
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["intent-signals", isDemoMode] });
+      setColetaResult(data.resultado);
+      toast({
+        title: data.resultado.inseridos > 0
+          ? `${data.resultado.inseridos} sinal(is) de notícia coletado(s)`
+          : "Nenhuma notícia nova",
+        description: `${data.resultado.ignorados} matéria(s) já registrada(s).`,
+      });
+    },
+    onError: (err: Error) => toast({ title: "Erro ao coletar notícias", description: err.message, variant: "destructive" }),
+  });
+
   const openEdit = (s: Tables<"intent_signals">) => {
     setEditingSignal(s);
     setCompanyName(s.company_name);
@@ -286,6 +316,40 @@ export const IntentSignalsView = () => {
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
+          <Dialog open={coletaOpen} onOpenChange={(v) => { setColetaOpen(v); if (!v) { setColetaCompanyId(""); setColetaResult(null); } }}>
+            <DialogTrigger asChild>
+              <Button variant="outline" className="gap-2"><Newspaper className="h-4 w-4" /> Coletar Notícias</Button>
+            </DialogTrigger>
+            <DialogContent className="bg-card border-border/50">
+              <DialogHeader>
+                <DialogTitle className="flex items-center gap-2">
+                  <Newspaper className="h-5 w-5 text-primary" /> Coletar Sinais de Notícias
+                </DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4 mt-2">
+                <div className="space-y-2">
+                  <Label className="text-xs text-muted-foreground">ID da Empresa (UUID)</Label>
+                  <Input value={coletaCompanyId} onChange={(e) => setColetaCompanyId(e.target.value)} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" className="h-9 text-sm font-mono" />
+                  <p className="text-[11px] text-muted-foreground">
+                    Lê o feed público de notícias dos últimos 30 dias e procura rodada de investimento, vagas,
+                    demissões e troca de executivo. Matéria já registrada não é duplicada.
+                  </p>
+                </div>
+                {coletaResult && (
+                  <div className="rounded-lg border border-border/50 bg-secondary/20 p-3">
+                    <p className="text-xs text-foreground font-medium">
+                      {coletaResult.inseridos} sinal(is) novo(s) · {coletaResult.ignorados} matéria(s) já conhecida(s)
+                    </p>
+                    <p className="text-[11px] text-muted-foreground mt-1">{coletaResult.company_name}</p>
+                  </div>
+                )}
+                <Button onClick={() => coletaMutation.mutate()} disabled={coletaMutation.isPending || !coletaCompanyId.trim()} className="w-full gap-2">
+                  {coletaMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Newspaper className="h-4 w-4" />}
+                  Coletar agora
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
           <Dialog open={detectOpen} onOpenChange={(v) => { setDetectOpen(v); if (!v) { setDetectCompanyId(""); setDetectWebsite(""); setDetectResult(null); } }}>
             <DialogTrigger asChild>
               <Button variant="outline" className="gap-2"><Cpu className="h-4 w-4" /> Detectar Tecnologias</Button>
@@ -491,6 +555,20 @@ export const IntentSignalsView = () => {
                             catch { return sig.created_at; }
                           })()}
                         </p>
+                        {(() => {
+                          const meta = sig.metadata as { url?: string } | null;
+                          const materia = typeof meta?.url === "string" ? sanitizeUrl(meta.url) : "";
+                          return materia ? (
+                            <a
+                              href={materia}
+                              target="_blank"
+                              rel="noreferrer noopener"
+                              className="text-[10px] text-primary hover:underline mt-1 inline-flex items-center gap-1"
+                            >
+                              <ExternalLink className="h-3 w-3" /> abrir matéria
+                            </a>
+                          ) : null;
+                        })()}
                       </div>
                     </div>
                     <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
