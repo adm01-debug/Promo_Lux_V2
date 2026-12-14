@@ -72,8 +72,7 @@ describe("CampaignRecipientsDrawer", () => {
     );
   });
 
-  it("nao oferece verificacao quando o destinatario nao tem e-mail", async () => {
-    dados.valor = [
+  it("nao oferece verificacao quando o destinatario nao tem e-mail", async () => {    dados.valor = [
       {
         id: "r2",
         email: null,
@@ -87,5 +86,55 @@ describe("CampaignRecipientsDrawer", () => {
     render(envolver(createElement(CampaignRecipientsDrawer, { campaign: campanha, onClose: () => {}, canEdit: true })));
     await waitFor(() => expect(screen.getByText("Sem Email")).toBeTruthy());
     expect(screen.queryByLabelText(/Verificar entregabilidade/)).toBeNull();
+  });
+
+  it("mostra o e-mail individual gravado para o destinatario", async () => {
+    dados.valor = [
+      {
+        id: "r3",
+        email: "bia@exemplo.com",
+        full_name: "Bia Lima",
+        status: "pending",
+        current_step: 0,
+        next_action_at: null,
+        sequence_completed_at: null,
+        personalized_subject: "Uma ideia para a Bia",
+        personalized_body: "Corpo individual",
+        personalized_at: "2026-12-14T12:00:00Z",
+      },
+    ];
+    render(envolver(createElement(CampaignRecipientsDrawer, { campaign: campanha, onClose: () => {}, canEdit: true })));
+    await waitFor(() => expect(screen.getByText("Uma ideia para a Bia")).toBeTruthy());
+  });
+
+  it("reescreve o e-mail de UM destinatario pela IA", async () => {
+    const { supabase } = await import("@/integrations/supabase/client");
+    const invoke = vi.mocked(supabase.functions.invoke);
+    invoke.mockResolvedValue({
+      data: { gerados: 1, falhas: [], itens: [{ recipient_id: "r1", email: "ana@exemplo.com", subject: "Oi Ana", body: "Texto" }] },
+      error: null,
+    } as never);
+    dados.valor = [
+      {
+        id: "r1",
+        email: "ana@exemplo.com",
+        full_name: "Ana Souza",
+        status: "pending",
+        current_step: 0,
+        next_action_at: null,
+        sequence_completed_at: null,
+        personalized_subject: null,
+        personalized_body: null,
+        personalized_at: null,
+      },
+    ];
+    render(envolver(createElement(CampaignRecipientsDrawer, { campaign: campanha, onClose: () => {}, canEdit: true })));
+    const botao = await screen.findByLabelText("Escrever e-mail com IA para ana@exemplo.com");
+    botao.click();
+    await waitFor(() =>
+      expect(invoke).toHaveBeenCalledWith("email-writer-bulk", {
+        body: { campaign_id: "c1", recipient_ids: ["r1"] },
+      }),
+    );
   });
 });

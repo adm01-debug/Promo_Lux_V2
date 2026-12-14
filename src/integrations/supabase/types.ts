@@ -940,9 +940,11 @@ export type Database = {
       campaign_messages: {
         Row: {
           campaign_id: string
+          channel: string
           created_at: string
           delivery_status: string | null
           email_account_id: string | null
+          message_log_id: string | null
           id: string
           organization_id: string
           provider: string | null
@@ -959,9 +961,11 @@ export type Database = {
         }
         Insert: {
           campaign_id: string
+          channel?: string
           created_at?: string
           delivery_status?: string | null
           email_account_id?: string | null
+          message_log_id?: string | null
           id?: string
           organization_id?: string
           provider?: string | null
@@ -978,9 +982,11 @@ export type Database = {
         }
         Update: {
           campaign_id?: string
+          channel?: string
           created_at?: string
           delivery_status?: string | null
           email_account_id?: string | null
+          message_log_id?: string | null
           id?: string
           organization_id?: string
           provider?: string | null
@@ -1011,6 +1017,12 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "campaign_messages_message_log_id_fkey"
+            columns: ["message_log_id"]
+            isOneToOne: false
+            referencedRelation: "message_logs"
+            referencedColumns: ["id"]
+          },          {
             foreignKeyName: "campaign_messages_recipient_id_fkey"
             columns: ["recipient_id"]
             isOneToOne: false
@@ -4538,6 +4550,128 @@ export type Database = {
           },
         ]
       }
+      message_channels: {
+        Row: {
+          account_ref: string
+          channel: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          from_number: string | null
+          id: string
+          is_active: boolean
+          name: string
+          organization_id: string
+          secret_ciphertext: string
+          secret_hint: string | null
+          updated_at: string
+        }
+        Insert: {
+          account_ref: string
+          channel: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          from_number?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          organization_id: string
+          secret_ciphertext: string
+          secret_hint?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_ref?: string
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          from_number?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          organization_id?: string
+          secret_ciphertext?: string
+          secret_hint?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_channels_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      message_logs: {
+        Row: {
+          body: string
+          channel: string
+          channel_id: string | null
+          created_at: string
+          dedupe_key: string | null
+          error_message: string | null
+          id: string
+          organization_id: string
+          provider: string | null
+          provider_message_id: string | null
+          sent_at: string | null
+          status: string
+          to_number: string
+          user_id: string | null
+        }
+        Insert: {
+          body: string
+          channel: string
+          channel_id?: string | null
+          created_at?: string
+          dedupe_key?: string | null
+          error_message?: string | null
+          id?: string
+          organization_id: string
+          provider?: string | null
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: string
+          to_number: string
+          user_id?: string | null
+        }
+        Update: {
+          body?: string
+          channel?: string
+          channel_id?: string | null
+          created_at?: string
+          dedupe_key?: string | null
+          error_message?: string | null
+          id?: string
+          organization_id?: string
+          provider?: string | null
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: string
+          to_number?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_logs_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: false
+            referencedRelation: "message_channels"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "message_logs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       next_best_actions: {
         Row: {
           action_type: string
@@ -5321,6 +5455,57 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          last_seen_at: string
+          organization_id: string
+          p256dh: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          last_seen_at?: string
+          organization_id: string
+          p256dh: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          last_seen_at?: string
+          organization_id?: string
+          p256dh?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "push_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       qa_ingest_tokens: {
         Row: {
@@ -7359,6 +7544,31 @@ export type Database = {
         Returns: boolean
       }
       is_places_api_new_enabled: { Args: never; Returns: boolean }
+      message_channel_passphrase: { Args: never; Returns: string }
+      message_channel_save: {
+        Args: {
+          _account_ref: string
+          _channel: string
+          _channel_id: string | null
+          _from_number: string | null
+          _name: string
+          _secret: string | null
+        }
+        Returns: string
+      }
+      message_channel_secret: {
+        Args: { _channel_id: string }
+        Returns: {
+          account_ref: string
+          channel: string
+          from_number: string | null
+          id: string
+          is_active: boolean
+          name: string
+          organization_id: string
+          secret_plain: string
+        }[]
+      }
       my_deletion_dsar_status: {
         Args: never
         Returns: {

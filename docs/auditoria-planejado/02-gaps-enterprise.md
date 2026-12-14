@@ -8,13 +8,13 @@
 
 | Status | Qtde |
 |---|---|
-| IMPLEMENTADO | 74 |
-| PARCIAL | 41 |
+| IMPLEMENTADO | 75 |
+| PARCIAL | 40 |
 | AUSENTE | 28 |
 | NÃO VERIFICÁVEL | 7 |
 | **Total** | **150** |
 
-**Matriz §3 (50 linhas) revalidada:** 37 IMPLEMENTADO · 6 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
+**Matriz §3 (50 linhas) revalidada:** 38 IMPLEMENTADO · 5 PARCIAL · 5 AUSENTE · 2 NÃO VERIFICÁVEL. O doc diz 45 ✅ · 1 🟡 · 4 ❌. A cobertura real fica perto de **48%**, não de 90%.
 
 ### Inconsistências internas do próprio doc
 - Linhas 290–305: "45/50 completos", depois "Ausentes de verdade (4)" e logo abaixo "Ausentes de verdade (5)", com `scim` contado como ausente e também como ✅ (#5). A linha 305 diz que "#43 a11y é parcial", mas a linha 281 marca #43 ✅.
@@ -102,9 +102,9 @@
 | G6 | CRM nativo "HubSpot, Salesforce, Pipedrive bidirecional" | GAPS:161 | PARCIAL | HubSpot **bidirecional** (PR #619): `acao` no body (`push`/`pull`/`both`, desconhecida cai em `push`), pull de empresas e deals alterados desde `last_synced_at` casando **so** por `hubspot_id` (registro sem id veio do LUX e nunca e sobrescrito por homonimo), contatos viram `stakeholders.hubspot_id` ligados a empresa via `contact_to_company` (`mapeamento.ts` + 13 testes novos). **Cron `crm-sync-diario` (06:40)** percorre `org_integrations` dos 3 providers com a service role do Vault, `action: both` so no HubSpot. A migration da coluna e a do cron estao na #619 e **nao rodaram em producao** (DDL). Salesforce e Pipedrive seguem one-way (cron so empurra). Bitrix: push one-way por `oracle-push-bitrix` (`useOracleV2.ts`). RD Station fica de fora: a conversao da Lead Lovers exige token de integracao por conta, que so existe depois do contrato | Salesforce/Pipedrive bidirecional; `dealstage` -> `status` (vocabularios divergentes) |
 | G7 | Comunicação: Slack, Teams, Discord (matriz #22 ✅ "webhook genérico") | GAPS:162, GAPS:261 | IMPLEMENTADO | O dispatcher manda o JSON cru `{event,data,timestamp}` (`20260422203255_*.sql:103-106`; `webhook-dispatcher/index.ts:206-212`). `rg -i "slack\|teams\|discord" webhook-dispatcher` → 0 | Reconferido 2026-12-13: `adaptarPayload` substituiu o corpo em `webhook-dispatcher/index.ts:186` e `payload-do-destino.test.ts` cobre Slack, Teams, Discord, Google Chat e o destino generico (JSON cru preservado). Sem pendencia | **Adaptador entregue 2026-12-07:** `payload-do-destino.ts` traduz o evento para Slack (`text`+`blocks`), Teams (`MessageCard`), Discord (`content`+`embeds`) e Google Chat, detectando o destino pelo host da URL — vale para webhooks ja cadastrados. Destino desconhecido recebe o JSON cru. A assinatura HMAC passou a cobrir o corpo enviado. 7/7.
 | G8 | Calendário (Google Calendar, Outlook, Calendly) | GAPS:163 | PARCIAL (2026-12-13) | O caminho sem OAuth por conta foi entregue: `src/lib/ical.ts` monta VCALENDAR/VEVENT (RFC 5545, com escape e folding) e `DealTasksPanel.tsx:20` usa `baixarIcs`, entao a tarefa vira arquivo .ics que abre em Google Calendar, Outlook, Apple Calendar e Thunderbird; 5 testes em `src/lib/ical.test.ts`. Nao ha `google calendar`, `calendar.google` nem `calendly` no codigo (rg → 0) | Sincronizacao bidirecional via OAuth (Google/Outlook) e agendamento publico tipo Calendly |
-| G9 | Mensageria (WhatsApp Business, Twilio SMS) | GAPS:164 | AUSENTE | `rg -il "twilio\|whatsapp" src/components supabase/functions` → 0 | Tudo |
+| G9 | Mensageria (WhatsApp Business, Twilio SMS) | GAPS:164 | ENTREGUE (2026-12-14) | `message_channels`/`message_logs` + edge `message-send` (Graph v21.0 e Twilio `Messages.json`), credencial cifrada com `pgp_sym_encrypt` via RPCs `message_channel_save`/`message_channel_secret`, cron `message-dispatch-5min`, painel em Configuracoes > Seguranca (`MessageChannelsPanel`), compositor `MessageComposerDialog` plugado em `NextBestActionPanel` e coluna Canal em `CampaignMessagesDrawer` | Provedores exigem `MESSAGE_SECRET_KEY` no env do projeto (sem ela a edge responde 503 `missing_secret`) |
 | G10 | Chrome Extension (LinkedIn → LUX) | GAPS:165 | ENTREGUE (2026-12-14) | `extension/` Manifest V3 (content script extrai perfil/empresa, popup guarda URL+API key em `chrome.storage.local`) + edge `extension-ingest` autenticada por `X-API-Key` com scope `extension` (upsert de empresa por `linkedin_url`/site e de decisor por `linkedin_url`); painel "Extensão Chrome" em API & Webhooks gera a chave. 10 testes em `extension-ingest/__tests__/normalize.test.ts` | Nada pendente; campo `company_website` não vem da página (preenchido depois) |
-| G11 | Mobile nativo "iOS/Android com push" (matriz #24 ✅ "PWA completo") | GAPS:166, GAPS:262 | PARCIAL | Só PWA: `public/manifest.json` + `public/sw.js` registrado (`src/main.tsx:31`). `rg "push\|notificationclick" public/sw.js` → 0 | App nativo e push notifications (nem o PWA trata push) |
+| G11 | Mobile nativo "iOS/Android com push" (matriz #24 ✅ "PWA completo") | GAPS:166, GAPS:262 | **ENTREGUE (push); app nativo fora** | Era PARCIAL: PWA instalável, mas public/sw.js não tratava push nem 
 
 ### GAPS-ENTERPRISE.md (§2.8 Segurança & Compliance)
 | # | Item planejado | Fonte | Status | Evidência | O que falta exatamente |
@@ -160,7 +160,7 @@
 | 24 | Mobile native | ✅ | PARCIAL | Só PWA, sem push (G11) |
 | 28 | Lead scoring ML | ✅ | IMPLEMENTADO | Modelo logistico treinado nos deals fechados (`lead_score_models`, `treinar_lead_score_modelo`, `lead_score_com_modelo`) — I2, PR #621 |
 | 29 | Conversation intel | ✅ | IMPLEMENTADO | Transcrição de áudio, sentiment e talk ratio (`conversation-intel` + `conversation-intel-core.ts`, #620) |
-| 30 | Email writer (AI) | ✅ | PARCIAL | Chat unitário + lote por destinatário (I4 implementado); falta reescrita individual no drawer |
+| 30 | Email writer (AI) | ✅ | IMPLEMENTADO (2026-12-14) | Chat unitário (`ai-agent`), lote por destinatário (`email-writer-bulk`, PR #618) e **reescrita individual no drawer**: `CampaignRecipientsDrawer` mostra o e-mail gravado em `campaign_recipients.personalized_*`, reescreve só aquele contato (`recipient_ids` aceito pela edge), permite ajuste manual (com `personalized_step` do contato para o disparo usar o texto) e descarta a personalização | — |
 | 31 | Workflow visual editor | ✅ | IMPLEMENTADO (2026-12-13) | Os 9 tipos de passo do motor executam: `scrape`/`enrich` (`workflow-steps.ts:242`), `condition` (261), `filter` (279), `wait` (295, com pausa real desde a PR #622), `notify` (308), `webhook` (323), `tag` (346), `email` (363); o editor lista os mesmos tipos (`TIPOS_DE_PASSO_DE_ACAO`/`TIPOS_DE_FASE`) | — |
 | 32 | Workflow scheduling | ✅ | IMPLEMENTADO (2026-12-13) | E2 entregue: cron `workflow-engine-scheduled-30min` **ativo em producao** (`cron.job`, `13,43 * * * *`, `POST /functions/v1/workflow-engine?action=run-scheduled&limit=5`), lido via Management API em 2026-12-13; engine com `run-scheduled` em `supabase/functions/workflow-engine/index.ts`. Complemento E3 (gatilhos por evento, PR #612) dispara o mesmo engine fora do horario | Fechado |
 | 33 | Custom dashboards | ✅ | IMPLEMENTADO (PR #507) | Ver F1: reordenar por drag e mostrar/ocultar widgets, layout por usuario em `dashboard_layouts.widgets` (`src/lib/dashboard-layout.ts`, 5 testes) | Falta redimensionar e criar widget proprio |

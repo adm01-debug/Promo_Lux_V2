@@ -72,6 +72,9 @@ verify_jwt = false
 [functions.email-oauth-callback]
 verify_jwt = false
 
+[functions.message-send]
+verify_jwt = false
+
 [functions.mcp]
 verify_jwt = false
 
@@ -155,6 +158,10 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.purge-soft-deleted]
+verify_jwt = false
+
+[functions.push-send]
+# Push aceita cron (auth por CRON_SERVICE_KEY) e usuario (JWT validado na propria funcao).
 verify_jwt = false
 
 [functions.reaper-alerts]

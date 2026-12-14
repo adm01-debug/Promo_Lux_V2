@@ -84,3 +84,39 @@ self.addEventListener("fetch", (e) => {
     })
   );
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Web Push (G11). O envio vem da edge `push-send`; aqui so importa exibir e
+// abrir o destino certo. Payload esperado: { title, body, url, tag }.
+// ─────────────────────────────────────────────────────────────────────────────
+self.addEventListener("push", (e) => {
+  let dados = {};
+  try {
+    dados = e.data ? e.data.json() : {};
+  } catch {
+    dados = { body: e.data ? e.data.text() : "" };
+  }
+  const titulo = dados.title || "LUX IA";
+  const opcoes = {
+    body: dados.body || "Você tem uma atualização.",
+    icon: "/logo.png",
+    badge: "/logo.png",
+    tag: dados.tag || "lux-ia",
+    renotify: false,
+    data: { url: dados.url || "/" },
+  };
+  e.waitUntil(self.registration.showNotification(titulo, opcoes));
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const destino = (e.notification.data && e.notification.data.url) || "/";
+  e.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((abas) => {
+      for (const aba of abas) {
+        if (aba.url === destino && "focus" in aba) return aba.focus();
+      }
+      return self.clients.openWindow(destino);
+    })
+  );
+});

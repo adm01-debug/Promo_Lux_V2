@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ocultosDaOrdem, reordenarVisiveis, visiveis } from "@/lib/dashboard-layout";
+import {
+  classeDeLargura,
+  normalizarLargura,
+  ocultosDaOrdem,
+  reordenarVisiveis,
+  visiveis,
+} from "@/lib/dashboard-layout";
 
 const ORDEM = ["a", "b", "c", "d"] as const;
 type Id = (typeof ORDEM)[number];
@@ -26,5 +32,17 @@ describe("layout do dashboard", () => {
 
   it("arrastar para o mesmo lugar devolve a ordem intacta", () => {
     expect(reordenarVisiveis<Id>([...ORDEM], ["a"], 1, 1)).toEqual([...ORDEM]);
+  });
+
+  it("largura ausente ou invalida cai em linha inteira", () => {
+    expect(normalizarLargura(undefined)).toBe("full");
+    expect(normalizarLargura(null)).toBe("full");
+    expect(normalizarLargura("1/3")).toBe("full");
+    expect(normalizarLargura("half")).toBe("half");
+  });
+
+  it("meia largura ocupa 1 coluna e linha inteira ocupa 2", () => {
+    expect(classeDeLargura("half")).toBe("lg:col-span-1");
+    expect(classeDeLargura("full")).toBe("lg:col-span-2");
   });
 });
