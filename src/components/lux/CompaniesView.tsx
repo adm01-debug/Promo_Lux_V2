@@ -50,12 +50,13 @@ interface Company {
   starred: boolean;
   version: number;
   organization_id?: string | null;
+  visibility?: string | null;
   /** Item 29: estagio derivado pelo banco; nulo so para empresa antiga. */
   lifecycleStage?: LifecycleStage;}
 
 /** Colunas que a tabela realmente exibe (etapa 248) — sem `raw_data`. */
 const COLUNAS_LISTA =
-  "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id, lifecycle_stage" as const;
+  "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id, visibility, lifecycle_stage" as const;
 
 /** Colunas mínimas que alimentam as contagens do painel de filtros. */
 const COLUNAS_FACETAS = "sector, location, source, enriched, ipc_score, lifecycle_stage" as const;
@@ -90,6 +91,7 @@ interface EmpresaDb {
   starred: boolean | null;
   version: number;
   organization_id: string;
+  visibility: string | null;
   lifecycle_stage: string | null;
 }
 
@@ -99,6 +101,7 @@ const mapeiaEmpresa = (c: EmpresaDb): Company => ({
   employees: c.employees ?? "—", revenue: c.revenue?.toString() ?? "—", email: c.email ?? undefined,
   phone: c.phone ?? undefined, enriched: c.enriched ?? false, starred: c.starred ?? false,
   version: c.version, organization_id: c.organization_id ?? null,
+  visibility: c.visibility ?? null,
   lifecycleStage: (c.lifecycle_stage ?? "lead") as LifecycleStage,
 });
 
