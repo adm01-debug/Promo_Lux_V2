@@ -120,6 +120,7 @@ export const ORG_SCOPED_TABLES = new Set<string>([
   "next_best_actions",
   "oauth_sandbox_snapshots",
   "pii_redaction_rules",
+  "push_subscriptions",
   "sales_goals",
   "satisfaction_responses",
   "satisfaction_surveys",
