@@ -78,7 +78,7 @@
    "modulo": "components/automation",
    "arquivos": 3,
    "testes": 3,
-   "linhas": 701,
+   "linhas": 732,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -150,9 +150,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 271,
-   "testes": 81,
-   "linhas": 53243,
+   "arquivos": 274,
+   "testes": 86,
+   "linhas": 53918,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -209,7 +209,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 239,
+   "componentes": 242,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",
@@ -298,6 +298,7 @@
     "useInstagramResults",
     "useIpAllowlist",
     "useIsMobile",
+    "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
     "useLostReasonSeed",
@@ -321,6 +322,7 @@
     "useOrgCreditBudget",
     "useOrgInvites",
     "useOrgMembers",
+    "useOrgMfaPolicy",
     "useOrgProxies",
     "useOrgRateLimit",
     "usePartitionAdvisories",
@@ -343,6 +345,7 @@
     "useRecentCompanies",
     "useRecentViews",
     "useRefreshNextBestActions",
+    "useRefreshOrgScores",
     "useRemoveMember",
     "useReplayDeadLetter",
     "useReplayDeadLetterBatch",
@@ -373,6 +376,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTrainLeadScoreModel",
     "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
@@ -482,6 +486,7 @@
     "email_sync_log",
     "email_template_stats",
     "email_templates",
+    "enrichment_provider_pricing",
     "feature_flags",
     "incidents",
     "instagram_scrape_dead_letter",
@@ -572,6 +577,7 @@
     "dlq_health_trend",
     "dsar_sla_alerts",
     "duplicate_email_template",
+    "enrichment_cost_summary",
     "enrichment_funnel_counts",
     "evaluate_partition_policies",
     "export_audit_logs",
@@ -583,6 +589,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "lead_score_modelo_ativo",
     "list_dsar_requests",
     "list_my_sessions",
     "list_next_best_actions",
@@ -594,6 +601,7 @@
     "my_account_deletion_request",
     "my_deletion_dsar_status",
     "org_credit_budget_status",
+    "org_mfa_policy",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
     "pii_redact_text",
@@ -613,6 +621,7 @@
     "revoke_other_sessions",
     "rollback_retry_advisory",
     "set_org_credit_budget",
+    "set_org_mfa_required",
     "set_pii_rule",
     "set_places_api_new_flag",
     "sistema_saude_atual",
@@ -622,7 +631,8 @@
     "source_quality_report",
     "submit_survey_response",
     "touch_last_known_ip",
-    "transferir_propriedade"
+    "transferir_propriedade",
+    "treinar_lead_score_modelo"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -640,6 +650,7 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [
+    "FEATURE_LABEL",
     "oracle_v2"
    ],
    "papeis": [
@@ -656,6 +667,7 @@
     "link",
     "log",
     "main",
+    "manager",
     "navigation",
     "presentation",
     "progressbar",
@@ -757,6 +769,7 @@
      "pg_catalog_rls_tables",
      "pg_columns_for_insert",
      "rollback_retry_advisory",
+     "set_org_mfa_required",
      "set_places_api_new_flag",
      "sistema_saude_atual",
      "sla_autotune_blocked_streaks",
@@ -981,9 +994,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 104,
+   "arquivos": 106,
    "testes": 1,
-   "linhas": 12242,
+   "linhas": 12381,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1079,6 +1092,7 @@
     "useIpBlockedNotice",
     "useIsMobile",
     "useKeyboardShortcuts",
+    "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
     "useLoginForm",
@@ -1102,6 +1116,7 @@
     "useOrgCreditBudget",
     "useOrgInvites",
     "useOrgMembers",
+    "useOrgMfaPolicy",
     "useOrgRateLimit",
     "usePartitionAdvisories",
     "usePartitionPolicies",
@@ -1126,6 +1141,7 @@
     "useRecentCompanies",
     "useRecentViews",
     "useRefreshNextBestActions",
+    "useRefreshOrgScores",
     "useRemoveMember",
     "useReplayDeadLetter",
     "useReplayDeadLetterBatch",
@@ -1157,6 +1173,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTrainLeadScoreModel",
     "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
@@ -1256,6 +1273,9 @@
     "useIpBlockedNotice",
     "useKeyboardShortcuts",
     "useLeaderboard",
+    "useLeadScoreModel",
+    "useRefreshOrgScores",
+    "useTrainLeadScoreModel",
     "useLeadScores",
     "useLoginForm",
     "useLostReasonSeed",
@@ -1292,6 +1312,7 @@
     "useTransferOwnership",
     "useUpdateMemberRole",
     "useOrgCreditBudget",
+    "useOrgMfaPolicy",
     "useCreateProxy",
     "useDeleteProxy",
     "useOrgProxies",
@@ -1442,6 +1463,7 @@
     "email_sync_log",
     "email_template_stats",
     "email_templates",
+    "enrichment_provider_pricing",
     "feature_flags",
     "incidents",
     "instagram_scrape_dead_letter",
@@ -1520,6 +1542,7 @@
     "dlq_health_trend",
     "dsar_sla_alerts",
     "duplicate_email_template",
+    "enrichment_cost_summary",
     "enrichment_funnel_counts",
     "evaluate_partition_policies",
     "export_audit_logs",
@@ -1532,6 +1555,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "lead_score_modelo_ativo",
     "list_dsar_requests",
     "list_my_sessions",
     "list_next_best_actions",
@@ -1543,6 +1567,7 @@
     "my_account_deletion_request",
     "my_deletion_dsar_status",
     "org_credit_budget_status",
+    "org_mfa_policy",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
     "pii_redact_text",
@@ -1561,11 +1586,13 @@
     "revoke_my_session",
     "revoke_other_sessions",
     "set_org_credit_budget",
+    "set_org_mfa_required",
     "set_pii_rule",
     "set_places_api_new_flag",
     "submit_survey_response",
     "touch_last_known_ip",
-    "transferir_propriedade"
+    "transferir_propriedade",
+    "treinar_lead_score_modelo"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -1584,6 +1611,7 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [
+    "FEATURE_LABEL",
     "oracle_v2"
    ],
    "papeis": [
@@ -1597,6 +1625,7 @@
     "dialog",
     "img",
     "log",
+    "manager",
     "menu",
     "progressbar",
     "sdr",
@@ -1724,6 +1753,7 @@
      "get_public_status",
      "get_public_uptime",
      "get_survey_by_token",
+     "lead_score_modelo_ativo",
      "list_dsar_requests",
      "list_my_sessions",
      "list_next_best_actions",
@@ -1732,6 +1762,7 @@
      "my_account_deletion_request",
      "my_deletion_dsar_status",
      "org_credit_budget_status",
+     "org_mfa_policy",
      "pii_redact_text",
      "pii_scan",
      "purge_dead_letter",
@@ -1750,7 +1781,8 @@
      "set_pii_rule",
      "submit_survey_response",
      "touch_last_known_ip",
-     "transferir_propriedade"
+     "transferir_propriedade",
+     "treinar_lead_score_modelo"
     ]
    },
    "importado_por_outros_modulos": [
@@ -1784,7 +1816,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 34,
+   "testes": 35,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -1848,7 +1880,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 3,
    "testes": 15,
-   "linhas": 9252,
+   "linhas": 9412,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1897,7 +1929,7 @@
    "modulo": "lib",
    "arquivos": 48,
    "testes": 4,
-   "linhas": 5113,
+   "linhas": 5158,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1965,6 +1997,7 @@
     "useIncidents",
     "useIpAllowlist",
     "useIsMobile",
+    "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
     "useLostReasonSeed",
@@ -1985,6 +2018,7 @@
     "useOrgCreditBudget",
     "useOrgInvites",
     "useOrgMembers",
+    "useOrgMfaPolicy",
     "usePermissions",
     "usePiiPreview",
     "usePiiRules",
@@ -1998,6 +2032,7 @@
     "useRecentActivity",
     "useRecentCompanies",
     "useRefreshNextBestActions",
+    "useRefreshOrgScores",
     "useRemoveMember",
     "useResetOnChange",
     "useResolveIncident",
@@ -2014,6 +2049,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTrainLeadScoreModel",
     "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
@@ -2094,6 +2130,7 @@
     "email_sync_log",
     "email_template_stats",
     "email_templates",
+    "enrichment_provider_pricing",
     "feature_flags",
     "incidents",
     "intent_signals",
@@ -2160,6 +2197,7 @@
     "dlq_health_trend",
     "dsar_sla_alerts",
     "duplicate_email_template",
+    "enrichment_cost_summary",
     "enrichment_funnel_counts",
     "export_audit_logs",
     "export_subject_data",
@@ -2170,6 +2208,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "lead_score_modelo_ativo",
     "list_dsar_requests",
     "list_my_sessions",
     "list_next_best_actions",
@@ -2181,6 +2220,7 @@
     "my_account_deletion_request",
     "my_deletion_dsar_status",
     "org_credit_budget_status",
+    "org_mfa_policy",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
     "pii_redact_text",
@@ -2194,11 +2234,13 @@
     "revoke_my_session",
     "revoke_other_sessions",
     "set_org_credit_budget",
+    "set_org_mfa_required",
     "set_pii_rule",
     "set_places_api_new_flag",
     "submit_survey_response",
     "touch_last_known_ip",
-    "transferir_propriedade"
+    "transferir_propriedade",
+    "treinar_lead_score_modelo"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -2215,6 +2257,7 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [
+    "FEATURE_LABEL",
     "oracle_v2"
    ],
    "papeis": [
@@ -2227,6 +2270,7 @@
     "button",
     "img",
     "log",
+    "manager",
     "progressbar",
     "sdr",
     "status",
@@ -2274,7 +2318,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 34,
+   "testes": 36,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -2301,9 +2345,9 @@
   },
   {
    "modulo": "lib/api",
-   "arquivos": 2,
+   "arquivos": 3,
    "testes": 0,
-   "linhas": 296,
+   "linhas": 425,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2314,8 +2358,11 @@
     "gmaps-proxy",
     "workflow-engine"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "enrichment_provider_pricing"
+   ],
    "rpcs": [
+    "enrichment_cost_summary",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
     "lixeira_restaurar"
@@ -2333,8 +2380,12 @@
      "gmaps-proxy",
      "workflow-engine"
     ],
-    "tabelas": [],
-    "rpcs": []
+    "tabelas": [
+     "enrichment_provider_pricing"
+    ],
+    "rpcs": [
+     "enrichment_cost_summary"
+    ]
    },
    "importado_por_outros_modulos": [
     "components/lux",
@@ -2674,6 +2725,7 @@
     "useIpAllowlist",
     "useIsMobile",
     "useKeyboardShortcuts",
+    "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
     "useLoginForm",
@@ -2698,6 +2750,7 @@
     "useOrgCreditBudget",
     "useOrgInvites",
     "useOrgMembers",
+    "useOrgMfaPolicy",
     "useOrgProxies",
     "useOrgRateLimit",
     "usePartitionAdvisories",
@@ -2723,6 +2776,7 @@
     "useRecentCompanies",
     "useRecentViews",
     "useRefreshNextBestActions",
+    "useRefreshOrgScores",
     "useRemoveMember",
     "useReplayDeadLetter",
     "useReplayDeadLetterBatch",
@@ -2755,6 +2809,7 @@
     "useThemeColors",
     "useToast",
     "useToggleSurvey",
+    "useTrainLeadScoreModel",
     "useTransferOwnership",
     "useUnsavedChanges",
     "useUpdateGoal",
@@ -2862,6 +2917,7 @@
     "email_sync_log",
     "email_template_stats",
     "email_templates",
+    "enrichment_provider_pricing",
     "feature_flags",
     "incidents",
     "instagram_scrape_dead_letter",
@@ -2953,6 +3009,7 @@
     "dlq_health_trend",
     "dsar_sla_alerts",
     "duplicate_email_template",
+    "enrichment_cost_summary",
     "enrichment_funnel_counts",
     "evaluate_partition_policies",
     "export_audit_logs",
@@ -2964,6 +3021,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "lead_score_modelo_ativo",
     "list_dsar_requests",
     "list_my_sessions",
     "list_next_best_actions",
@@ -2975,6 +3033,7 @@
     "my_account_deletion_request",
     "my_deletion_dsar_status",
     "org_credit_budget_status",
+    "org_mfa_policy",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
     "pii_redact_text",
@@ -2994,6 +3053,7 @@
     "revoke_other_sessions",
     "rollback_retry_advisory",
     "set_org_credit_budget",
+    "set_org_mfa_required",
     "set_pii_rule",
     "set_places_api_new_flag",
     "sistema_saude_atual",
@@ -3003,7 +3063,8 @@
     "source_quality_report",
     "submit_survey_response",
     "touch_last_known_ip",
-    "transferir_propriedade"
+    "transferir_propriedade",
+    "treinar_lead_score_modelo"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -3024,6 +3085,7 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [
+    "FEATURE_LABEL",
     "oracle_v2"
    ],
    "papeis": [
@@ -3040,6 +3102,7 @@
     "link",
     "log",
     "main",
+    "manager",
     "menu",
     "navigation",
     "presentation",

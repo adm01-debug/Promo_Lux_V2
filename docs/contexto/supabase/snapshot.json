@@ -32391,9 +32391,13 @@
             {
               "file": "src/contexts/AuthContext.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213180000_org_mfa_obrigatorio_h3.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -34523,9 +34527,13 @@
             {
               "file": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.refresh_lead_score"
@@ -35053,9 +35061,13 @@
             {
               "file": "supabase/migrations/20261202081000_has_permission_matriz_no_banco.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213150100_app_role_manager_matriz_a3.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.has_permission",
@@ -37270,7 +37282,7 @@
           "code": [
             {
               "file": "supabase/functions/campaign-dispatch/index.ts",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "supabase/functions/campaign-enqueue-recipients/index.ts",
@@ -37389,7 +37401,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 67,
+          "code_total_files": 70,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -37792,11 +37804,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261213150100_app_role_manager_matriz_a3.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.get_my_ip_access",
@@ -38117,7 +38133,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 54,
+          "code_total_files": 58,
           "cron": [],
           "db": [
             "public.api_latency_stats",
@@ -39943,9 +39959,13 @@
             {
               "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213140000_audit_logs_append_only.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "137:daily-log-retention"
           ],
@@ -41426,6 +41446,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useLeadScoreModel.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useLeadScores.ts",
               "hits": 1
             },
@@ -41442,7 +41466,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "106:refresh-scores-daily"
           ],
@@ -43175,7 +43199,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 49,
+          "code_total_files": 50,
           "cron": [],
           "db": [],
           "triggers": [

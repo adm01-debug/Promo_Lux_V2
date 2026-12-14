@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fdb325f32dfa4922d3e0448aab5fd26912fa799f",
+  "commit": "05c4df9394b95f686488d72d6388e8bc6c61874d",
   "branch": "main",
-  "data_commit": "2026-12-14T03:13:26Z",
+  "data_commit": "2026-12-14T03:24:42Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "05c4df9",
+    "data": "2026-12-14",
+    "assunto": "infra(trem): integra e entrega as 17 PRs abertas num unico trem validado (#633)"
+   },
    {
     "sha": "fdb325f",
     "data": "2026-12-14",
@@ -126,22 +131,17 @@
     "sha": "47259ca",
     "data": "2026-12-13",
     "assunto": "fix(db): guard centralizado passa a negar de fato quem nao e admin (#535)"
-   },
-   {
-    "sha": "c8dd499",
-    "data": "2026-12-13",
-    "assunto": "chore(db): versiona as 9 policies de SELECT de admin que so existiam no banco (#534)"
    }
   ],
-  "arquivos_mudados_7d": 386,
+  "arquivos_mudados_7d": 432,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 769
+    "mudancas": 793
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 180
+    "mudancas": 188
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -153,27 +153,27 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 53
+    "mudancas": 56
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 40
+    "mudancas": 43
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 21
+    "mudancas": 23
    },
    {
     "pasta": "package.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "pasta": "package-lock.json",
@@ -181,6 +181,10 @@
    },
    {
     "pasta": "supabase/functions/campaign-dispatch",
+    "mudancas": 14
+   },
+   {
+    "pasta": "src/components/automation",
     "mudancas": 13
    },
    {
@@ -189,10 +193,6 @@
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 12
-   },
-   {
-    "pasta": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 12
    }
   ],
@@ -203,11 +203,15 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 18
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 17
    },
    {
     "arquivo": "package-lock.json",
@@ -218,19 +222,15 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 13
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 13
    },
    {
@@ -246,6 +246,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 12
    },
@@ -254,11 +258,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "arquivo": "src/components/lux/WorkflowsView.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 11
    },
    {
@@ -270,32 +278,24 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/WorkflowsView.tsx",
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
-    "mudancas": 10
+    "arquivo": ".github/workflows/edge-functions-deploy.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/LGPD.md",
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/lux/OrganizationsView.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/hooks/useDeals.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/edge-functions-deploy.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/lux/IntentSignalsView.tsx",
-    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1685,
-  "arquivos_codigo": 1026,
-  "linhas_codigo": 170367,
+  "arquivos_total": 1717,
+  "arquivos_codigo": 1047,
+  "linhas_codigo": 174389,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 290,
-  "hooks": 110,
+  "componentes": 293,
+  "hooks": 112,
   "edge_functions": 72,
-  "tabelas": 136,
-  "migrations": 422,
-  "cron_jobs": 55,
-  "testes": 313,
+  "tabelas": 139,
+  "migrations": 433,
+  "cron_jobs": 57,
+  "testes": 325,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 119
@@ -556,31 +556,31 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 395
+   "linhas": 402
   },
   "src/__tests__": {
    "arquivos": 1,
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 391,
-   "linhas": 63927
+   "arquivos": 399,
+   "linhas": 65019
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 139,
-   "linhas": 16948
+   "arquivos": 142,
+   "linhas": 17201
   },
   "src/integrations": {
    "arquivos": 19,
-   "linhas": 10822
+   "linhas": 10982
   },
   "src/lib": {
-   "arquivos": 119,
-   "linhas": 11496
+   "arquivos": 122,
+   "linhas": 11822
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -599,8 +599,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 243,
-   "linhas": 43326
+   "arquivos": 250,
+   "linhas": 45510
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -618,7 +618,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8715
+   "linhas": 8872
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -634,11 +634,15 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1361
+   "linhas": 1747
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 1247
+  },
+  {
+   "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+   "linhas": 1181
   },
   {
    "arquivo": "scripts/automation.mjs",
@@ -649,12 +653,8 @@
    "linhas": 1164
   },
   {
-   "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-   "linhas": 1061
-  },
-  {
    "arquivo": "supabase/functions/workflow-engine/index.ts",
-   "linhas": 967
+   "linhas": 990
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
@@ -689,6 +689,14 @@
    "linhas": 705
   },
   {
+   "arquivo": "src/components/lux/OrganizationsView.tsx",
+   "linhas": 683
+  },
+  {
+   "arquivo": "supabase/functions/hubspot-sync/index.ts",
+   "linhas": 679
+  },
+  {
    "arquivo": "scripts/ci/lint-ratchet.mjs",
    "linhas": 651
   },
@@ -697,7 +705,7 @@
    "linhas": 637
   },
   {
-   "arquivo": "src/components/lux/OrganizationsView.tsx",
+   "arquivo": "src/components/automation/WorkflowEditor.tsx",
    "linhas": 632
   },
   {
@@ -707,14 +715,6 @@
   {
    "arquivo": "src/components/lux/integrations/EmailAccountsPanel.tsx",
    "linhas": 610
-  },
-  {
-   "arquivo": "src/lib/orgErrorHandler.ts",
-   "linhas": 607
-  },
-  {
-   "arquivo": "src/components/automation/WorkflowEditor.tsx",
-   "linhas": 601
   }
  ],
  "qualidade": {
@@ -723,7 +723,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 7,
-  "arquivos_acima_500_linhas": 40
+  "arquivos_acima_500_linhas": 41
  },
  "todos": [
   {
@@ -802,7 +802,9 @@
    "reaper_alert_history",
    "sales_goals",
    "satisfaction_responses",
-   "webhooks"
+   "stakeholders",
+   "webhooks",
+   "workflow_runs"
   ],
   "rpcs_sem_definicao": [
    "export_subject_data",

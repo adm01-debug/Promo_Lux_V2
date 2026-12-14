@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 290,
+ "total": 293,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -16,12 +16,13 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 395,
+   "linhas": 402,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
     "useDemo",
     "useIpBlockedNotice",
+    "useOrgMfaPolicy",
     "usePermissions"
    ],
    "tabelas": [],
@@ -54,7 +55,7 @@
     "WorkflowStep"
    ],
    "export_default": null,
-   "linhas": 601,
+   "linhas": 632,
    "dominio": "components/automation",
    "hooks_locais": [],
    "tabelas": [],
@@ -460,7 +461,7 @@
     "MfaEnrollmentGate"
    ],
    "export_default": null,
-   "linhas": 71,
+   "linhas": 83,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth"
@@ -689,7 +690,7 @@
     "CampaignRecipientsDrawer"
    ],
    "export_default": null,
-   "linhas": 158,
+   "linhas": 162,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -827,7 +828,7 @@
     "HighlightText"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 184,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1179,7 +1180,7 @@
     "DashboardView"
    ],
    "export_default": null,
-   "linhas": 356,
+   "linhas": 358,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -1202,7 +1203,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -1458,6 +1459,23 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 26,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/EnrichmentCostPanel.tsx",
+   "exports": [
+    "EnrichmentCostPanel"
+   ],
+   "export_default": null,
+   "linhas": 248,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useActiveOrganization",
+    "usePermissions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -1985,7 +2003,7 @@
    "edges": [
     "email-verify"
    ],
-   "usado_por": 1,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -3184,7 +3202,7 @@
     "ResendEntry"
    ],
    "export_default": null,
-   "linhas": 287,
+   "linhas": 321,
    "dominio": "components/lux",
    "hooks_locais": [
     "useNow"
@@ -3201,7 +3219,7 @@
     "OrgMember"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 185,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3261,7 +3279,7 @@
     "WorkspaceSelector"
    ],
    "export_default": null,
-   "linhas": 47,
+   "linhas": 48,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3292,7 +3310,7 @@
     "OrganizationsView"
    ],
    "export_default": null,
-   "linhas": 632,
+   "linhas": 683,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -3309,7 +3327,9 @@
     "useUpdateMemberRole"
    ],
    "tabelas": [],
-   "edges": [],
+   "edges": [
+    "campaign-dispatch"
+   ],
    "usado_por": 1,
    "orfao": false
   },
@@ -3387,7 +3407,7 @@
     "PermissionsMatrix"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 201,
    "dominio": "components/lux",
    "hooks_locais": [
     "useRolePermissions"
@@ -3633,6 +3653,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/settings/LeadScoreModelPanel.tsx",
+   "exports": [
+    "LeadScoreModelPanel"
+   ],
+   "export_default": null,
+   "linhas": 153,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useLeadScoreModel",
+    "useRefreshOrgScores",
+    "useTrainLeadScoreModel"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/settings/MFASetup.tsx",
    "exports": [
     "MFASetup"
@@ -3662,6 +3700,24 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/settings/OrgMfaPolicyPanel.tsx",
+   "exports": [
+    "OrgMfaPolicyPanel"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useActiveOrganization",
+    "useOrgMfaPolicy",
+    "usePermissions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -3734,7 +3790,7 @@
     "ScimPanel"
    ],
    "export_default": null,
-   "linhas": 167,
+   "linhas": 198,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization"
@@ -3770,7 +3826,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 461,
+   "linhas": 469,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -4021,7 +4077,7 @@
     "WorkflowCard"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 317,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4117,7 +4173,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 129,
+   "usado_por": 131,
    "orfao": false
   },
   {
@@ -4152,7 +4208,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 162,
+   "usado_por": 164,
    "orfao": false
   },
   {
@@ -4171,7 +4227,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 66,
+   "usado_por": 67,
    "orfao": false
   },
   {
@@ -4289,7 +4345,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 73,
+   "usado_por": 75,
    "orfao": false
   },
   {
@@ -4333,7 +4389,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "orfao": false
   },
   {
@@ -4371,7 +4427,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "orfao": false
   },
   {
@@ -4422,7 +4478,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 36,
    "orfao": false
   },
   {
@@ -4464,7 +4520,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -4485,7 +4541,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {

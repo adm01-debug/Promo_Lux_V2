@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 110,
+ "total": 112,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -127,13 +127,14 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 58,
+   "usado_por": 62,
    "usado_por_arquivos": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
     "src/components/lux/CompanyDetailModal.tsx",
     "src/components/lux/ConnectionStatus.tsx",
+    "src/components/lux/EnrichmentCostPanel.tsx",
     "src/components/lux/ICPConfigView.tsx",
     "src/components/lux/StakeholderFinderView.tsx",
     "src/components/lux/WorkflowsView.tsx",
@@ -146,6 +147,7 @@
     "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
     "src/components/lux/monitoring/JobDetailsSheet.tsx",
     "src/components/lux/settings/CrmPanel.tsx",
+    "src/components/lux/settings/OrgMfaPolicyPanel.tsx",
     "src/components/lux/settings/ScimPanel.tsx",
     "src/contexts/ActiveOrgContext.tsx",
     "src/hooks/useApiKeys.ts",
@@ -156,9 +158,7 @@
     "src/hooks/useCnpjEnrichFailures.ts",
     "src/hooks/useDeals.ts",
     "src/hooks/useDlqItems.ts",
-    "src/hooks/useDlqReplay.ts",
-    "src/hooks/useDsar.ts",
-    "src/hooks/useEmailSuppressions.ts"
+    "src/hooks/useDlqReplay.ts"
    ],
    "coberto_por_testes": 3
   },
@@ -1646,6 +1646,35 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useLeadScoreModel.ts",
+   "hooks_exportados": [
+    "useLeadScoreModel",
+    "useRefreshOrgScores",
+    "useTrainLeadScoreModel"
+   ],
+   "linhas": 96,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "lead_score_modelo_ativo",
+    "refresh_org_scores",
+    "treinar_lead_score_modelo"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/settings/LeadScoreModelPanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useLeadScores.ts",
    "hooks_exportados": [
     "useLeadScores"
@@ -2073,6 +2102,30 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useOrgMfaPolicy.ts",
+   "hooks_exportados": [
+    "useOrgMfaPolicy"
+   ],
+   "linhas": 42,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "org_mfa_policy"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/App.tsx",
+    "src/components/lux/settings/OrgMfaPolicyPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useOrgProxies.ts",
    "hooks_exportados": [
     "useCreateProxy",
@@ -2164,7 +2217,7 @@
     "useCan",
     "usePermissions"
    ],
-   "linhas": 88,
+   "linhas": 89,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2178,7 +2231,7 @@
     "useRolePermissions"
    ],
    "canais_realtime": [],
-   "usado_por": 22,
+   "usado_por": 24,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AutomationsList.tsx",
@@ -2186,6 +2239,7 @@
     "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
     "src/components/lux/CompanyReviewsList.tsx",
+    "src/components/lux/EnrichmentCostPanel.tsx",
     "src/components/lux/LushaIntelligenceView.tsx",
     "src/components/lux/OrgViolationsView.tsx",
     "src/components/lux/SettingsView.tsx",
@@ -2200,6 +2254,7 @@
     "src/components/lux/monitoring/IncidentsPanel.tsx",
     "src/components/lux/monitoring/ReaperHistoryPanel.tsx",
     "src/components/lux/permissions/PermissionGate.tsx",
+    "src/components/lux/settings/OrgMfaPolicyPanel.tsx",
     "src/hooks/useEspelhoEntidades.ts",
     "src/pages/Monitoring.tsx"
    ],

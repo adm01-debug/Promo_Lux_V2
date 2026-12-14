@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 04:10 UTC
+
+- **functions** alterado (9): `public.admin_mfa_policy()`, `public.compute_lead_score(_stakeholder_id uuid)`, `public.default_role_permissions()`, `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`, `public.ip_blocked_org(_user_id uuid)`, `public.is_org_member(_org_id uuid, _user_id uuid)`, `public.prune_audit_logs(retention_days integer)`, `public.refresh_org_scores(_org_id uuid)`, `public.update_updated_at_column()`
+
 ## 2026-12-14 02:23 UTC
 
 - **migrations** adicionado (1): `20261214171000_ativa_extracao_ia_web_scrape`

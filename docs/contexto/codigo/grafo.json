@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 714,
- "arestas": 2495,
+ "nos": 723,
+ "arestas": 2533,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 162
+   "importado_por": 164
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 136
+   "importado_por": 141
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 129
+   "importado_por": 131
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,15 +26,15 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 73
+   "importado_por": 75
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 66
+   "importado_por": 67
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
-   "importado_por": 61
+   "importado_por": 65
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 34
+   "importado_por": 36
   },
   {
    "arquivo": "supabase/functions/_shared/cron-auth.ts",
@@ -73,6 +73,10 @@
    "importado_por": 32
   },
   {
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 29
+  },
+  {
    "arquivo": "src/contexts/demo-context.ts",
    "importado_por": 28
   },
@@ -81,11 +85,11 @@
    "importado_por": 28
   },
   {
-   "arquivo": "src/components/lux/EmptyState.tsx",
+   "arquivo": "src/components/lux/DataError.tsx",
    "importado_por": 27
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/components/lux/EmptyState.tsx",
    "importado_por": 27
   },
   {
@@ -93,11 +97,11 @@
    "importado_por": 27
   },
   {
-   "arquivo": "src/components/lux/DataError.tsx",
+   "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 26
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
+   "arquivo": "src/hooks/usePermissions.ts",
    "importado_por": 25
   },
   {
@@ -105,12 +109,8 @@
    "importado_por": 24
   },
   {
-   "arquivo": "src/hooks/usePermissions.ts",
-   "importado_por": 23
-  },
-  {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 21
+   "importado_por": 22
   },
   {
    "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
@@ -141,16 +141,16 @@
    "importado_por": 16
   },
   {
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 15
+  },
+  {
    "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 15
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 15
-  },
-  {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 14
   },
   {
    "arquivo": "src/lib/demoData.ts",

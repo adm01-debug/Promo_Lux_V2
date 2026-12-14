@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 84,
+ "total": 85,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 72,
+  "lib": 73,
   "python": 5
  },
  "arquivos": [
@@ -305,7 +305,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 58,
+   "usado_por": 62,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -421,7 +421,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 135,
+   "usado_por": 140,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -449,7 +449,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 8715,
+   "linhas": 8872,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -465,7 +465,7 @@
     "integrations/supabase",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -490,7 +490,7 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 520,
+   "linhas": 523,
    "tabelas": [],
    "rpcs": [
     "lixeira_excluir_definitivo",
@@ -513,6 +513,43 @@
     "pages"
    ],
    "coberto_por_testes": 22,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/api/enrichmentCost.ts",
+   "camada": "lib",
+   "exports": [
+    "CapacidadeDeCusto",
+    "PrecoDeProvider",
+    "ResumoDeCusto",
+    "buscarPrecosDeProvider",
+    "buscarResumoDeCusto",
+    "custoPorAcerto",
+    "formatarUsd",
+    "rotuloDoProvider",
+    "salvarPrecoDeProvider",
+    "taxaDeAcerto",
+    "totalEstimado"
+   ],
+   "export_default": null,
+   "linhas": 127,
+   "tabelas": [
+    "enrichment_provider_pricing"
+   ],
+   "rpcs": [
+    "enrichment_cost_summary"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -557,7 +594,7 @@
     "workflowApi"
    ],
    "export_default": null,
-   "linhas": 158,
+   "linhas": 160,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -1694,12 +1731,16 @@
     "ADMIN_MFA_POLICY_OFF",
     "AdminMfaPolicy",
     "MfaFactorLike",
+    "ORG_MFA_POLICY_OFF",
+    "OrgMfaPolicy",
     "adminMfaEnrollmentRequired",
     "hasVerifiedTotpFactor",
-    "parseAdminMfaPolicy"
+    "orgMfaEnrollmentRequired",
+    "parseAdminMfaPolicy",
+    "parseOrgMfaPolicy"
    ],
    "export_default": null,
-   "linhas": 64,
+   "linhas": 103,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1708,9 +1749,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "contexts"
+    "contexts",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1806,7 +1848,7 @@
     "can"
    ],
    "export_default": null,
-   "linhas": 87,
+   "linhas": 93,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1820,7 +1862,7 @@
     "components/lux",
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

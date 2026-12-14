@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 422,
+ "migrations": 433,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -22,7 +22,8 @@
   "app_role": [
    "admin",
    "sdr",
-   "viewer"
+   "viewer",
+   "manager"
   ],
   "audit_action": [
    "create",
@@ -112,6 +113,7 @@
   "atualiza_taxa_da_sessao_do_contato",
   "atualiza_taxa_da_sessao_lusha",
   "audit_log_facets",
+  "audit_logs_append_only",
   "auditar_contato_lusha",
   "authenticate_api_key",
   "auto_tune_queue_slas",
@@ -137,6 +139,7 @@
   "circuit_breaker_settings_touch",
   "claim_instagram_job",
   "claim_instagram_tasks",
+  "claim_paused_workflow_run",
   "claim_scrape_tasks",
   "claim_web_scrape_tasks",
   "claim_workflow_run",
@@ -180,6 +183,7 @@
   "enforce_soft_delete_admin_only",
   "enqueue_scrape_task",
   "enqueue_webhook_event",
+  "enrichment_cost_summary",
   "enrichment_funnel_counts",
   "evaluate_api_latency_alerts",
   "evaluate_circuit_breaker_alerts",
@@ -229,6 +233,12 @@
   "is_org_member",
   "is_places_api_new_enabled",
   "is_service_role",
+  "lead_score_amostra",
+  "lead_score_bruto",
+  "lead_score_bruto_stakeholder",
+  "lead_score_com_modelo",
+  "lead_score_features",
+  "lead_score_modelo_ativo",
   "list_dsar_requests",
   "list_my_sessions",
   "list_next_best_actions",
@@ -254,6 +264,7 @@
   "notify_on_enrichment",
   "notify_on_workflow_complete",
   "org_credit_budget_status",
+  "org_mfa_policy",
   "pg_catalog_rls_tables",
   "pg_columns_for_insert",
   "pg_net_health",
@@ -326,6 +337,7 @@
   "set_deal_closed_at",
   "set_deal_closed_at_insert",
   "set_org_credit_budget",
+  "set_org_mfa_required",
   "set_pii_rule",
   "set_places_api_new_flag",
   "set_require_admin_mfa_flag",
@@ -342,6 +354,7 @@
   "touch_api_key",
   "touch_last_known_ip",
   "transferir_propriedade",
+  "treinar_lead_score_modelo",
   "trg_companies_ciclo_de_vida",
   "trg_companies_score_ciclo_de_vida",
   "trg_deal_ciclo_de_vida",
@@ -361,7 +374,8 @@
   "verify_scim_token",
   "web_dlq_health_metrics",
   "worker_report_batch",
-  "worker_should_run"
+  "worker_should_run",
+  "workflow_run_aguardando"
  ],
  "triggers": [
   {
@@ -412,6 +426,13 @@
    "evento": "update",
    "tabela": "api_rate_limits",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "audit_logs_append_only",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "audit_logs",
+   "funcao": "audit_logs_append_only"
   },
   {
    "nome": "tr_update_auth_rate_limits_updated_at",
@@ -831,6 +852,13 @@
    "quando": "before",
    "evento": "update",
    "tabela": "email_templates",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_enrichment_provider_pricing_updated",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "enrichment_provider_pricing",
    "funcao": "update_updated_at_column"
   },
   {
@@ -1547,6 +1575,11 @@
    "chama_edge": "cnpj-enrich-worker"
   },
   {
+   "nome": "crm-sync-6h",
+   "agenda": "40 */6 * * *",
+   "migration": "20261213190000_cron_sync_crm_diario.sql"
+  },
+  {
    "nome": "cron-http-archive-10min",
    "agenda": "*/10 * * * *",
    "migration": "20261125123000_cron_http_archive_7dias.sql"
@@ -1809,6 +1842,12 @@
    "agenda": "* * * * *",
    "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "webhook-dispatcher"
+  },
+  {
+   "nome": "workflow-engine-1min",
+   "agenda": "* * * * *",
+   "migration": "20261214120000_e5_espera_real_entre_passos.sql",
+   "chama_edge": "workflow-engine"
   },
   {
    "nome": "workflow-engine-scheduled-30min",
@@ -3333,7 +3372,9 @@
     "rls-tests",
     "workflow-engine"
    ],
-   "triggers": [],
+   "triggers": [
+    "audit_logs_append_only"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -10426,6 +10467,280 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "enrichment_provider_pricing": {
+   "colunas": {
+    "capability": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "notes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "provider": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "unit_cost_usd": {
+     "tipo": "numeric(12, 6)",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admins manage enrichment_provider_pricing",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Members view enrichment_provider_pricing",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Service manage enrichment_provider_pricing",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "organization_id->organizations"
+   ],
+   "criada_em": "20261214170000_enrichment_provider_cost_d7.sql",
+   "colunas_types": {
+    "capability": "string",
+    "created_at": "string",
+    "notes": "string | null",
+    "organization_id": "string",
+    "provider": "string",
+    "unit_cost_usd": "number",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "oracle-enrich-contact"
+   ],
+   "triggers": [
+    "trg_enrichment_provider_pricing_updated"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "enrichment_provider_runs": {
+   "colunas": {
+    "attempt_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "attempt_order": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "capability": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cost_actual": {
+     "tipo": "numeric(12, 6)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cost_estimated": {
+     "tipo": "numeric(12, 6)",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "error_message": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fields_found": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "http_status": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "latency_ms": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "provider": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Members view enrichment_provider_runs",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Service manage enrichment_provider_runs",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_enrichment_provider_runs_attempt",
+     "colunas": "attempt_id, attempt_order",
+     "unico": false
+    },
+    {
+     "nome": "idx_enrichment_provider_runs_contact",
+     "colunas": "contact_id, created_at desc",
+     "unico": false
+    },
+    {
+     "nome": "idx_enrichment_provider_runs_org_created",
+     "colunas": "organization_id, created_at desc",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "organization_id->organizations"
+   ],
+   "criada_em": "20261214170000_enrichment_provider_cost_d7.sql",
+   "colunas_types": {
+    "attempt_id": "string",
+    "attempt_order": "number",
+    "capability": "string",
+    "contact_id": "string | null",
+    "cost_actual": "number | null",
+    "cost_estimated": "number",
+    "created_at": "string",
+    "error_message": "string | null",
+    "fields_found": "string[]",
+    "http_status": "number | null",
+    "id": "string",
+    "latency_ms": "number | null",
+    "organization_id": "string",
+    "provider": "string",
+    "status": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "oracle-enrich-contact"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "feature_flags": {
    "colunas": {
     "config": {
@@ -11984,6 +12299,132 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "lead_score_models": {
+   "colunas": {
+    "acuracia": {
+     "tipo": "numeric(5,4)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "amostra_n": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "criado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "escala": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "limiar": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "70",
+     "ref": null
+    },
+    "negativos": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "pesos": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "positivos": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "treinado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "versao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "lead_score_models: admin escreve",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "lead_score_models: membro le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "lead_score_models_um_ativo",
+     "colunas": "organization_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "organization_id->organizations"
+   ],
+   "criada_em": "20261213200000_lead_score_modelo_treinado_i2.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "lead_scores": {
    "colunas": {
@@ -16128,7 +16569,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "campaign-dispatch"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -16249,7 +16692,8 @@
     }
    ],
    "fks": [
-    "organization_id->organizations"
+    "organization_id->organizations",
+    "user_id->auth"
    ],
    "criada_em": "20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
    "colunas_types": {
@@ -16329,6 +16773,13 @@
      "default": null,
      "ref": null
     },
+    "mfa_required": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
     "name": {
      "tipo": "text",
      "nn": true,
@@ -16400,6 +16851,7 @@
     "id": "string",
     "ip_allowlist_enabled": "boolean",
     "last_known_ip": "string | null",
+    "mfa_required": "boolean",
     "name": "string",
     "owner_id": "string",
     "scim_token_hash": "string | null",
@@ -16413,6 +16865,7 @@
    "usada_no_front": 3,
    "usada_em_edges": [
     "admin-list-companies",
+    "campaign-dispatch",
     "health",
     "rls-tests"
    ],
@@ -20592,6 +21045,13 @@
      "default": null,
      "ref": null
     },
+    "hubspot_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": false,
@@ -20757,6 +21217,11 @@
      "nome": "idx_stakeholders_user_id",
      "colunas": "user_id",
      "unico": false
+    },
+    {
+     "nome": "stakeholders_org_hubspot_id_uk",
+     "colunas": "organization_id, hubspot_id",
+     "unico": true
     }
    ],
    "fks": [
@@ -20789,13 +21254,16 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "hubspot_id"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 4,
    "usada_em_edges": [
     "campaign-dispatch",
     "campaign-enqueue-recipients",
+    "hubspot-sync",
     "lead-score-ai"
    ],
    "triggers": [
@@ -22327,12 +22795,14 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "workflow-engine"
+   ],
    "triggers": [
     "trg_workflow_run_events_no_update"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "workflow_runs": {
    "colunas": {
@@ -22406,6 +22876,48 @@
      "default": "public.default_org_for_current_user()",
      "ref": null
     },
+    "paused_company_ids": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "paused_condition_false": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "paused_reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "paused_step_index": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "paused_variables": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "remaining_steps": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "results": {
      "tipo": "jsonb",
      "nn": false,
@@ -22433,6 +22945,13 @@
      "pk": false,
      "default": "auth.uid()",
      "ref": "auth"
+    },
+    "waiting_until": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     },
     "workflow_id": {
      "tipo": "uuid",
@@ -22513,6 +23032,11 @@
      "unico": false
     },
     {
+     "nome": "idx_workflow_runs_waiting_until",
+     "colunas": "waiting_until",
+     "unico": false
+    },
+    {
      "nome": "idx_workflow_runs_workflow_id",
      "colunas": "workflow_id",
      "unico": false
@@ -22547,7 +23071,15 @@
     "workflow_id": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "waiting_until",
+     "paused_step_index",
+     "paused_reason",
+     "remaining_steps",
+     "paused_company_ids",
+     "paused_condition_false",
+     "paused_variables"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -22906,6 +23438,11 @@
    "usada_em": 1
   },
   {
+   "nome": "claim_paused_workflow_run",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "claim_scrape_tasks",
    "definida": true,
    "usada_em": 1
@@ -23046,6 +23583,11 @@
    "usada_em": 1
   },
   {
+   "nome": "enrichment_cost_summary",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "enrichment_funnel_counts",
    "definida": true,
    "usada_em": 1
@@ -23171,6 +23713,11 @@
    "usada_em": 1
   },
   {
+   "nome": "lead_score_modelo_ativo",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "list_dsar_requests",
    "definida": true,
    "usada_em": 1
@@ -23227,6 +23774,11 @@
   },
   {
    "nome": "org_credit_budget_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "org_mfa_policy",
    "definida": true,
    "usada_em": 1
   },
@@ -23328,7 +23880,7 @@
   {
    "nome": "refresh_org_scores",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "replay_dead_letter",
@@ -23377,6 +23929,11 @@
   },
   {
    "nome": "set_org_credit_budget",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "set_org_mfa_required",
    "definida": true,
    "usada_em": 1
   },
@@ -23437,6 +23994,11 @@
   },
   {
    "nome": "transferir_propriedade",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "treinar_lead_score_modelo",
    "definida": true,
    "usada_em": 1
   },

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fdb325f32d` · branch `main` · 2026-12-14 03:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05c4df9394` · branch `main` · 2026-12-14 04:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -64,6 +64,8 @@
 | `email_sync_log` | Histórico de tentativas de polling/sincronização por conta de e-mail | 17 colunas | migration |
 | `email_template_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | types.ts |
 | `email_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `enrichment_provider_pricing` | D7: preco por chamada de cada provider/capacidade, por organizacao. Base do cost_estimated em enrichment_provider_runs. | 7 colunas | migration |
+| `enrichment_provider_runs` | D7: uma linha por tentativa de provider (hit/miss/error) com custo, latencia e ordem no waterfall. | 15 colunas | migration |
 | `feature_flags` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `health_checks` | Historico de health check do sistema. Escrita: edge function health (service_role). Leitura: apenas usuario autenticado — o papel anon perdeu SELECT na etapa 285 (issue #402); a pagina publica /status usa get_public_status()/get_public_uptime(). | 6 colunas | migration |
 | `idempotency_keys` | Resposta guardada por (user_id, key) para reenvio de gravacao. Usada por public-api (etapa 165) e gmaps-proxy. Sem rotina de expurgo ativa: a funcao cleanup_old_idempotency_keys nao esta ligada a trigger nem a cron. | 7 colunas | migration |
@@ -75,6 +77,7 @@
 | `ip_allowlist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `ipc_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `job_exports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `lead_score_models` | Modelo de lead score treinado por organizacao (I2). Pesos aprendidos da diferenca de media entre empresas com deal ganho e perdido. | 13 colunas | migration |
 | `lead_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `lusha_contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 58 colunas | migration |
 | `lusha_credit_usage_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
@@ -102,7 +105,7 @@
 | `org_violation_alerts` | Histórico de alertas de taxa de OrgMismatchError. Evento webhook: security.org_violation_threshold | 11 colunas | migration |
 | `organization_invites` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `organization_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `organizations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `organizations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `partition_advisories` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `partition_policies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `pg_net_health_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -136,7 +139,7 @@
 | `sla_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sla_autotune_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `sla_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `stakeholders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
+| `stakeholders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `v_lusha_cache_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `v_lux_enrichment_health` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | types.ts |
@@ -149,9 +152,9 @@
 | `webhook_deliveries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `webhooks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `workflow_run_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `workflow_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `workflow_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `workflows` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `app_role` (enum) | admin, sdr, viewer |  | banco |
+| `app_role` (enum) | Papel do usuario na organizacao. Hierarquia: viewer < sdr < manager < admin. |  | banco |
 | `audit_action` (enum) | create, update, delete, execute |  | banco |
 | `automation_status` (enum) | pending, running, completed, failed, cancelled |  | banco |
 | `campaign_status` (enum) | draft, active, paused, completed, archived |  | banco |
@@ -218,13 +221,14 @@
 | `EmailErrorSeverity` (TS) | warning \| error \| fatal |  | `src/lib/emailErrorMessages.ts` |
 | `EnrichFailureSeverity` (TS) | warning \| error |  | `src/lib/enrichFailureMessages.ts` |
 | `HelpCategoryId` (TS) | primeiros-passos \| prospeccao \| automacao \| vendas \| dados-lgpd \| api \| conta |  | `src/lib/helpContent.ts` |
-| `AppRole` (TS) | admin \| sdr \| viewer |  | `src/lib/permissions.ts` |
+| `AppRole` (TS) | admin \| manager \| sdr \| viewer |  | `src/lib/permissions.ts` |
 | `Action` (TS) | view \| create \| edit \| delete \| manage |  | `src/lib/permissions.ts` |
 | `Entity` (TS) | companies \| stakeholders \| deals \| campaigns \| workflows \| scrape_jobs \| integrations \| members \| invites \| audit_logs |  | `src/lib/permissions.ts` |
 | `CheckSeverity` (TS) | ok \| warning \| error |  | `src/lib/redirectUriChecklist.ts` |
 | `ContactSource` (TS) | lusha \| apollo |  | `src/lib/sourceQualityReport.ts` |
 | `TaskRecurrence` (TS) | none \| daily \| weekly \| monthly |  | `src/lib/ta[REDACTED].ts` |
 | `VARIAVEIS_OBRIGATORIAS` (TS) | "VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY", "VITE_SUPABASE_PROJECT_ID", |  | `src/lib/validarEnv.ts` |
+| `CapacidadeDeCusto` (TS) | email \| phone \| both |  | `src/lib/api/enrichmentCost.ts` |
 | `WorkflowPhase` (TS) | scrape \| enrich \| ipc_score |  | `src/lib/api/workflows.ts` |
 | `SortKey` (TS) | date \| volume |  | `src/lib/dlq/aggregations.ts` |
 | `SortDir` (TS) | asc \| desc |  | `src/lib/dlq/aggregations.ts` |
@@ -238,6 +242,8 @@
 | `UpsertStrategy` (TS) | place_id \| name_source \| manual |  | `supabase/functions/_shared/companies-upsert.ts` |
 | `ServicoCookie` (TS) | lusha \| leadcontact \| linkedin |  | `supabase/functions/_shared/cookies.ts` |
 | `TONS_VALIDOS` (TS) | "consultivo", "direto", "amigavel", "formal" |  | `supabase/functions/_shared/email-writer.ts` |
+| `CapacidadeDeEnriquecimento` (TS) | email \| phone |  | `supabase/functions/_shared/enrichment-waterfall.ts` |
+| `StatusDeProvider` (TS) | hit \| miss \| error \| skipped |  | `supabase/functions/_shared/enrichment-waterfall.ts` |
 | `HikerErrorClass` (TS) | rate_limit \| server \| network \| client \| not_found \| auth \| timeout |  | `supabase/functions/_shared/hiker-client.ts` |
 | `InstagramTargetType` (TS) | profile \| posts \| hashtag \| comments |  | `supabase/functions/_shared/instagram-config-hash.ts` |
 | `LogLevel` (TS) | info \| warn \| error |  | `supabase/functions/_shared/log-estruturado.ts` |
@@ -252,6 +258,7 @@
 | `WORKFLOW_PHASES` (TS) | "scrape", "enrich", "ipc_score" |  | `supabase/functions/_shared/workflow-phases.ts` |
 | `TIPOS_DE_PASSO_DE_ACAO` (TS) | "email", "wait", "condition", "notify", "webhook", "tag", "filter", |  | `supabase/functions/_shared/workflow-steps.ts` |
 | `TIPOS_DE_FASE` (TS) | "scrape", "enrich" |  | `supabase/functions/_shared/workflow-steps.ts` |
+| `RAMOS_DE_PASSO` (TS) | "herdar", "sempre", "se_verdadeiro", "se_falso" |  | `supabase/functions/_shared/workflow-steps.ts` |
 | `ScrapeJobStatus` (TS) | pending \| running \| completed \| failed \| paused |  | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
 | `CriterioId` (TS) | sector \| location \| employees \| revenue \| online_presence |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | `NivelPresencaOnline` (TS) | strong \| medium \| any |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
@@ -273,7 +280,7 @@ _nenhum item encontrado_
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFAVerify.tsx`<br>`compara:src/components/lux/settings/MFASetup.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:src/lib/mfa-policy.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
 | status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
-| status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/StakeholderFinderView.tsx`<br>`compara:supabase/functions/oracle-enrich-contact/index.ts` |
+| status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/StakeholderFinderView.tsx` |
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
 | status | valor `expiring_soon` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
 | status | valor `crit` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/monitoring/SlaCompliancePanel.tsx` |
@@ -302,6 +309,8 @@ _nenhum item encontrado_
 | status | valor `follow_up_2` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/lib/demoData.ts` |
 | status | valor `email_reengagement` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/lib/demoData.ts` |
 | status | valor `number` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/campaign-dispatch/index.ts` |
+| status | valor `read_pricing` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-enrich-contact/index.ts` |
+| status | valor `record_enrichment_cost` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-enrich-contact/index.ts` |
 | status | valor `enrich_email` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-enrich-contact/index.ts` |
 | status | valor `enrich_phone` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-enrich-contact/index.ts` |
 | status | valor `cb_check` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-enrich-contact/index.ts`<br>`escreve:supabase/functions/oracle-push-bitrix/index.ts`<br>`escreve:supabase/functions/oracle-search-decisors/index.ts` |
@@ -449,8 +458,9 @@ _nenhum item encontrado_
 - `workflow_run_events.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `company_lifecycle_history.from_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `mirror_employees.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `enrichment_provider_runs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 119/144 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
+- 119/147 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

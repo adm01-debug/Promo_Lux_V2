@@ -64,6 +64,7 @@
    "src/contexts/demo-context.ts",
    "src/hooks/useConfirm.tsx",
    "src/hooks/useIpBlockedNotice.ts",
+   "src/hooks/useOrgMfaPolicy.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/useUnsavedChanges.tsx",
    "src/integrations/supabase/withOrg.ts",
@@ -340,6 +341,7 @@
    "src/components/lux/ActivityFeed.tsx",
    "src/components/lux/AutomationsList.tsx",
    "src/components/lux/CompanyTable.tsx",
+   "src/components/lux/EnrichmentCostPanel.tsx",
    "src/components/lux/EnrichmentFunnel.tsx",
    "src/components/lux/QuickActions.tsx",
    "src/components/lux/StatsGrid.tsx",
@@ -410,6 +412,16 @@
   "src/components/lux/EmptyState.tsx": [
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
+  ],
+  "src/components/lux/EnrichmentCostPanel.tsx": [
+   "src/components/lux/DataError.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/contexts/active-org-context.ts",
+   "src/hooks/usePermissions.ts",
+   "src/lib/api/enrichmentCost.ts"
   ],
   "src/components/lux/EnrichmentFunnel.tsx": [
    "src/components/lux/DataError.tsx",
@@ -625,6 +637,7 @@
    "src/hooks/use-toast.ts",
    "src/hooks/useOrganizations.ts",
    "src/hooks/useSyncedState.ts",
+   "src/integrations/supabase/client.ts",
    "src/lib/exportCSV.ts"
   ],
   "src/components/lux/PageTransition.tsx": [
@@ -691,8 +704,10 @@
    "src/components/lux/settings/CrmPanel.tsx",
    "src/components/lux/settings/DsarPanel.tsx",
    "src/components/lux/settings/IpAllowlistPanel.tsx",
+   "src/components/lux/settings/LeadScoreModelPanel.tsx",
    "src/components/lux/settings/MFASetup.tsx",
    "src/components/lux/settings/NextBestActionPanel.tsx",
+   "src/components/lux/settings/OrgMfaPolicyPanel.tsx",
    "src/components/lux/settings/PiiMaskingPanel.tsx",
    "src/components/lux/settings/RLSRegistryCoverage.tsx",
    "src/components/lux/settings/RLSVerificationPanel.tsx",
@@ -1002,6 +1017,7 @@
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": [
    "src/components/lux/DataError.tsx",
    "src/components/lux/EmptyState.tsx",
+   "src/components/lux/lusha/EmailVerifyBadge.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/sheet.tsx",
@@ -1047,6 +1063,7 @@
   "src/components/lux/companies/CompanyTableRow.tsx": [
    "src/components/lux/SafeHTML.tsx",
    "src/components/lux/company-filters-utils.ts",
+   "src/components/lux/lusha/EmailVerifyBadge.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
@@ -1969,6 +1986,7 @@
   "src/components/lux/organizations/InviteSection.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltip.tsx",
@@ -2088,6 +2106,15 @@
    "src/components/ui/switch.tsx",
    "src/hooks/useIpAllowlist.ts"
   ],
+  "src/components/lux/settings/LeadScoreModelPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/progress.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useLeadScoreModel.ts"
+  ],
   "src/components/lux/settings/MFASetup.tsx": [
    "src/components/lux/LuxImage.tsx",
    "src/components/ui/badge.tsx",
@@ -2102,6 +2129,14 @@
    "src/components/ui/button.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useNextBestActions.ts"
+  ],
+  "src/components/lux/settings/OrgMfaPolicyPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/switch.tsx",
+   "src/contexts/active-org-context.ts",
+   "src/hooks/useOrgMfaPolicy.ts",
+   "src/hooks/usePermissions.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/lux/settings/PiiMaskingPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -2534,6 +2569,10 @@
    "src/components/lux/layout/nav-items.ts",
    "src/hooks/useNavigationHistory.ts"
   ],
+  "src/hooks/useLeadScoreModel.ts": [
+   "src/contexts/active-org-context.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useLeadScores.ts": [
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
@@ -2600,6 +2639,11 @@
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useOrgMfaPolicy.ts": [
+   "src/contexts/active-org-context.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/mfa-policy.ts"
   ],
   "src/hooks/useOrgProxies.ts": [
    "src/contexts/active-org-context.ts",
@@ -2765,6 +2809,9 @@
   "src/integrations/supabase/withOrg.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/lib/api/enrichmentCost.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/lib/api/gmaps.ts": [
    "src/integrations/supabase/client.ts"
@@ -3240,7 +3287,8 @@
   "supabase/functions/hubspot-sync/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/fetch-timeout.ts"
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/hubspot-sync/mapeamento.ts"
   ],
   "supabase/functions/instagram-connection-status/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -3296,6 +3344,7 @@
   "supabase/functions/oracle-enrich-contact/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
    "supabase/functions/_shared/cookies.ts",
+   "supabase/functions/_shared/enrichment-waterfall.ts",
    "supabase/functions/_shared/leadcontact-client.ts",
    "supabase/functions/_shared/oracle-logger.ts",
    "supabase/functions/_shared/org-membership.ts",
@@ -3511,6 +3560,7 @@
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/domain/ipc/scoring.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/role-rank.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/_shared/workflow-phases.ts",
    "supabase/functions/workflow-engine/agenda.ts",

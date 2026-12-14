@@ -59,6 +59,7 @@
   "supabase/functions/_shared/__tests__/dns-guard.test.ts",
   "supabase/functions/_shared/__tests__/email-permutator.test.ts",
   "supabase/functions/_shared/__tests__/email-writer.test.ts",
+  "supabase/functions/_shared/__tests__/enrichment-waterfall.test.ts",
   "supabase/functions/_shared/__tests__/erro-resposta.test.ts",
   "supabase/functions/_shared/__tests__/fetch-timeout.test.ts",
   "supabase/functions/_shared/__tests__/forma-resposta.test.ts",
@@ -87,6 +88,7 @@
   "supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts",
   "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts",
   "supabase/functions/_shared/__tests__/reviews-na-gravacao.test.ts",
+  "supabase/functions/_shared/__tests__/role-rank.test.ts",
   "supabase/functions/_shared/__tests__/scim-core.test.ts",
   "supabase/functions/_shared/__tests__/scrape-job-machine.test.ts",
   "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
@@ -130,6 +132,7 @@
   "supabase/functions/_shared/domain/scrape-job-machine.ts",
   "supabase/functions/_shared/email-permutator.ts",
   "supabase/functions/_shared/email-writer.ts",
+  "supabase/functions/_shared/enrichment-waterfall.ts",
   "supabase/functions/_shared/erro-resposta.ts",
   "supabase/functions/_shared/fetch-timeout.ts",
   "supabase/functions/_shared/forma-resposta.ts",
@@ -158,6 +161,7 @@
   "supabase/functions/_shared/request-ip.ts",
   "supabase/functions/_shared/retry-classification.ts",
   "supabase/functions/_shared/rlsTableRegistry.ts",
+  "supabase/functions/_shared/role-rank.ts",
   "supabase/functions/_shared/safe-update.ts",
   "supabase/functions/_shared/schemas.ts",
   "supabase/functions/_shared/scim-core.ts",
@@ -333,7 +337,7 @@
    "nome": "campaign-dispatch",
    "entrada": "supabase/functions/campaign-dispatch/index.ts",
    "arquivos": 1,
-   "linhas": 1061,
+   "linhas": 1181,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -347,6 +351,8 @@
     "companies",
     "email_accounts",
     "email_suppressions",
+    "organization_invites",
+    "organizations",
     "stakeholders"
    ],
    "rpcs": [
@@ -388,7 +394,8 @@
     "tracking-links.ts"
    ],
    "chamada_pelo_front": [
-    "src/components/lux/CampaignsView.tsx"
+    "src/components/lux/CampaignsView.tsx",
+    "src/components/lux/OrganizationsView.tsx"
    ],
    "chamada_por_edges": [
     "workflow-engine"
@@ -1186,8 +1193,8 @@
   {
    "nome": "hubspot-sync",
    "entrada": "supabase/functions/hubspot-sync/index.ts",
-   "arquivos": 1,
-   "linhas": 378,
+   "arquivos": 2,
+   "linhas": 728,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1196,7 +1203,8 @@
     "companies",
     "deals",
     "org_integrations",
-    "organization_members"
+    "organization_members",
+    "stakeholders"
    ],
    "rpcs": [],
    "env": [
@@ -1219,7 +1227,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 3
   },
   {
    "nome": "instagram-connection-status",
@@ -1709,13 +1717,15 @@
    "nome": "oracle-enrich-contact",
    "entrada": "supabase/functions/oracle-enrich-contact/index.ts",
    "arquivos": 1,
-   "linhas": 350,
+   "linhas": 462,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
    "tabelas": [
+    "enrichment_provider_pricing",
+    "enrichment_provider_runs",
     "lusha_contacts"
    ],
    "rpcs": [],
@@ -1732,6 +1742,7 @@
    "usa_shared": [
     "circuit-breaker.ts",
     "cookies.ts",
+    "enrichment-waterfall.ts",
     "leadcontact-client.ts",
     "oracle-logger.ts",
     "org-membership.ts",
@@ -2243,7 +2254,7 @@
    "nome": "scim",
    "entrada": "supabase/functions/scim/index.ts",
    "arquivos": 1,
-   "linhas": 286,
+   "linhas": 455,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -2456,7 +2467,7 @@
    "nome": "sync-espelho",
    "entrada": "supabase/functions/sync-espelho/index.ts",
    "arquivos": 1,
-   "linhas": 494,
+   "linhas": 496,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2935,7 +2946,7 @@
    "nome": "workflow-engine",
    "entrada": "supabase/functions/workflow-engine/index.ts",
    "arquivos": 4,
-   "linhas": 2557,
+   "linhas": 2966,
    "verify_jwt": true,
    "metodos": [
     "DELETE",
@@ -2959,10 +2970,12 @@
     "scrape_results",
     "webhook_deliveries",
     "webhooks",
+    "workflow_run_events",
     "workflow_runs",
     "workflows"
    ],
    "rpcs": [
+    "claim_paused_workflow_run",
     "claim_workflow_run",
     "complete_workflow_step",
     "fail_workflow_step",
@@ -2989,6 +3002,7 @@
     "erro-resposta.ts",
     "places-fallback.ts",
     "places-usage.ts",
+    "role-rank.ts",
     "scoring.ts",
     "scrape-results-save.ts",
     "site-email.ts",

@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (992)",
-   "SQL (435)",
+   "TypeScript (1013)",
+   "SQL (446)",
    "Markdown (119)",
    "JSON (40)",
    "JavaScript (28)",
@@ -903,7 +903,7 @@
    },
    {
     "host": "linkedin.com",
-    "arquivos": 13
+    "arquivos": 14
    },
    {
     "host": "exemplo.com",
@@ -1511,7 +1511,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 19
+    "ocorrencias": 20
    },
    {
     "papel": "alert",
@@ -1594,6 +1594,10 @@
     "ocorrencias": 1
    },
    {
+    "papel": "manager",
+    "ocorrencias": 1
+   },
+   {
     "papel": "member",
     "ocorrencias": 1
    },
@@ -1628,7 +1632,8 @@
     "valores": [
      "admin",
      "sdr",
-     "viewer"
+     "viewer",
+     "manager"
     ]
    }
   ],
@@ -1658,8 +1663,12 @@
   "tabelas_sem_rls": []
  },
  "feature_flags": {
-  "total": 1,
+  "total": 2,
   "flags": [
+   {
+    "flag": "FEATURE_LABEL",
+    "arquivos": 3
+   },
    {
     "flag": "oracle_v2",
     "arquivos": 1
