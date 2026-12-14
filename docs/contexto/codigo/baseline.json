@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f6e2d6bb4023da8ce58216bdb9ed6ae77cc85136",
+  "commit": "d4e0f901cc51739ad74997c86a1da5738190087c",
   "branch": "main",
-  "data_commit": "2026-12-14T01:43:56Z",
+  "data_commit": "2026-12-14T02:11:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d4e0f90",
+    "data": "2026-12-14",
+    "assunto": "feat(web-scrape): liga a flag da extracao por IA (web_scrape_extract_enabled) (#634)"
+   },
    {
     "sha": "f6e2d6b",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "69d5902",
     "data": "2026-12-13",
     "assunto": "infra(cron): versiona os 35 jobs que só existiam no banco de produção (#531)"
-   },
-   {
-    "sha": "364fc7b",
-    "data": "2026-12-13",
-    "assunto": "fix(seguranca): purge_dead_letter com escopo por organizacao (#530)"
    }
   ],
-  "arquivos_mudados_7d": 379,
+  "arquivos_mudados_7d": 380,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -180,10 +180,6 @@
     "mudancas": 16
    },
    {
-    "pasta": "scripts/automation.config.json",
-    "mudancas": 13
-   },
-   {
     "pasta": "supabase/functions/campaign-dispatch",
     "mudancas": 13
    },
@@ -193,6 +189,10 @@
    },
    {
     "pasta": ".github/workflows/ci.yml",
+    "mudancas": 12
+   },
+   {
+    "pasta": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 12
    }
   ],
@@ -226,10 +226,6 @@
     "mudancas": 15
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 13
    },
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1679,
+  "arquivos_total": 1680,
   "arquivos_codigo": 1023,
   "linhas_codigo": 170055,
   "rotas": 15,
@@ -322,7 +322,7 @@
   "hooks": 110,
   "edge_functions": 72,
   "tabelas": 136,
-  "migrations": 421,
+  "migrations": 422,
   "cron_jobs": 55,
   "testes": 312,
   "workflows": 12,
