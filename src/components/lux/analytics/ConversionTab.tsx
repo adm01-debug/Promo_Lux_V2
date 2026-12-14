@@ -10,6 +10,7 @@ import { CustomTooltip } from "./AnalyticsChartTooltip";
 import type { AnalyticsCampaign } from "./useAnalyticsData";
 import { CohortCard } from "./CohortCard";
 import { PipelineFunnelCard } from "./PipelineFunnelCard";
+import { conversaoPorEtapa, formatarTaxaEtapa } from "@/lib/taxaPorEtapa";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 16 },
@@ -48,6 +49,34 @@ export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspect
         );
       })}
     </div>
+
+    {/* F21: conversao entre etapas — mostra onde o funil vaza */}
+    {funnelData.length > 1 && (
+      <div className="glass rounded-lg p-4">
+        <h3 className="text-sm font-semibold text-foreground mb-1 flex items-center gap-2">
+          <TrendingUp className="h-4 w-4 text-primary" />
+          Conversão etapa a etapa
+        </h3>
+        <p className="text-xs text-muted-foreground mb-3">
+          Quanto de cada etapa chegou na seguinte (campanhas no período)
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          {conversaoPorEtapa(funnelData).map((etapa) => (
+            <div
+              key={`${etapa.de}-${etapa.para}`}
+              className="rounded-md border border-border/60 px-3 py-2 flex items-center justify-between gap-2"
+            >
+              <span className="text-[11px] text-muted-foreground truncate">
+                {etapa.de} → {etapa.para}
+              </span>
+              <span className="text-sm font-mono font-bold text-primary shrink-0">
+                {formatarTaxaEtapa(etapa.taxa)}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
 
     <PipelineFunnelCard />
 
