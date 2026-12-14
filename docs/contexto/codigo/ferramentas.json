@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (982)",
+   "TypeScript (986)",
    "SQL (434)",
-   "Markdown (116)",
+   "Markdown (118)",
    "JSON (40)",
    "JavaScript (28)",
    "Shell (24)",
@@ -727,12 +727,12 @@
    "arquivos_md": 29
   },
   {
-   "pasta": "docs/qa",
+   "pasta": "docs/auditoria-planejado",
    "arquivos_md": 13
   },
   {
-   "pasta": "docs/auditoria-planejado",
-   "arquivos_md": 11
+   "pasta": "docs/qa",
+   "arquivos_md": 13
   },
   {
    "pasta": "docs/agentes",
@@ -1554,6 +1554,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "img",
+    "ocorrencias": 2
+   },
+   {
     "papel": "owner",
     "ocorrencias": 2
    },
@@ -1571,10 +1575,6 @@
    },
    {
     "papel": "agent",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "img",
     "ocorrencias": 1
    },
    {

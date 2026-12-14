@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 708,
- "arestas": 2471,
+ "nos": 710,
+ "arestas": 2478,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -73,6 +73,10 @@
    "importado_por": 32
   },
   {
+   "arquivo": "src/contexts/demo-context.ts",
+   "importado_por": 28
+  },
+  {
    "arquivo": "src/hooks/useSyncedState.ts",
    "importado_por": 28
   },
@@ -90,10 +94,6 @@
   },
   {
    "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 26
-  },
-  {
-   "arquivo": "src/contexts/demo-context.ts",
    "importado_por": 26
   },
   {

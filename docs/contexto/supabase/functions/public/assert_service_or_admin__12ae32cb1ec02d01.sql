@@ -2,51 +2,60 @@ CREATE OR REPLACE FUNCTION public.assert_service_or_admin()
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public'
+ SET search_path TO 'public', 'pg_catalog'
 AS $function$
 DECLARE
+  _login     text := session_user;
+  _raw       text;
+  _claims    jsonb;
   _jwt_role  text;
-  _db_user   text;
-  _caller_id uuid;
+  _caller_id uuid := auth.uid();
 BEGIN
-  -- Ler contexto de execu��o
-  _jwt_role  := current_setting('request.jwt.role', true);   -- '' quando n�o h� JWT
-  _db_user   := current_user;                                  -- 'postgres' em cron
-  _caller_id := auth.uid();                                    -- NULL sem JWT
-
-  -- ?? Permitir: superusers do sistema (pg_cron, migrations, restore) ????????
-  IF _db_user IN ('postgres', 'supabase_admin', 'supabase_auth_admin',
-                   'supabase_storage_admin', 'supabase_realtime_admin') THEN
+  -- pg_cron, migrations e restore abrem conexao direta como superusuario.
+  IF _login IN ('postgres', 'supabase_admin', 'supabase_auth_admin',
+                'supabase_storage_admin', 'supabase_realtime_admin',
+                'service_role') THEN
     RETURN;
   END IF;
 
-  -- ?? Permitir: Edge Functions com service_role key ?????????????????????????
+  -- Edge functions usam a service_role key; o PostgREST publica o papel em
+  -- request.jwt.claims. O cast e protegido porque podem existir contextos sem
+  -- JWT ou com claims malformadas.
+  _raw := nullif(current_setting('request.jwt.claims', true), '');
+  IF _raw IS NOT NULL THEN
+    BEGIN
+      _claims := _raw::jsonb;
+    EXCEPTION WHEN others THEN
+      _claims := NULL;
+    END;
+  END IF;
+  _jwt_role := coalesce(_claims ->> 'role',
+                        nullif(current_setting('request.jwt.role', true), ''));
   IF _jwt_role = 'service_role' THEN
     RETURN;
   END IF;
 
-  -- ?? Permitir: usu�rios autenticados com papel admin em qualquer org ???????
-  -- has_org_role(org_id, user_id, min_role) verifica hierarquia de papel.
-  -- Aqui usamos a fun��o existente has_role() que verifica papel global se existir,
-  -- ou fallback para verifica��o direta na tabela organization_members.
+  -- Usuario logado: admin de plataforma ou admin de alguma organizacao.
   IF _caller_id IS NOT NULL THEN
-    -- Verificar se o usu�rio � admin em pelo menos uma organiza��o
+    IF public.has_role(_caller_id, 'admin'::public.app_role) THEN
+      RETURN;
+    END IF;
     IF EXISTS (
-      SELECT 1 
-      FROM public.organization_members om
-      WHERE om.user_id = _caller_id
-        AND om.role::text = 'admin'
-        AND om.deleted_at IS NULL
+      SELECT 1
+        FROM public.organization_members om
+       WHERE om.user_id = _caller_id
+         AND om.role::text = 'admin'
+         AND om.deleted_at IS NULL
     ) THEN
       RETURN;
     END IF;
   END IF;
 
-  -- ?? Negar tudo o mais ????????????????????????????????????????????????????
-  RAISE EXCEPTION 'Proibido: requer service_role ou papel admin na organiza��o (jwt.role=%, db_user=%, uid=%)',
-    COALESCE(_jwt_role, 'NULL'),
-    _db_user,
-    COALESCE(_caller_id::text, 'NULL')
-    USING ERRCODE = '42501';  -- insufficient_privilege
+  RAISE EXCEPTION
+    'Proibido: requer service_role ou papel admin (login=%, jwt.role=%, uid=%)',
+    coalesce(_login, 'NULL'),
+    coalesce(_jwt_role, 'NULL'),
+    coalesce(_caller_id::text, 'NULL')
+    USING ERRCODE = '42501';
 END;
 $function$

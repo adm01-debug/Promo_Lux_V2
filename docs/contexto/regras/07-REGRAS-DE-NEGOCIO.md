@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b65e5ad90a` · branch `main` · 2026-12-14 00:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b060de631c` · branch `main` · 2026-12-14 01:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1190,6 +1190,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `filter` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `funding` | escreve | `src/lib/demoData.ts` |
 | `type` | `image` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
+| `type` | `input_audio` | escreve | `supabase/functions/conversation-intel/index.ts` |
 | `type` | `integer` | escreve | `supabase/functions/public-api/openapi.ts` |
 | `type` | `job_completed` | escreve | `src/pages/Monitoring.tsx`<br>`supabase/functions/workflow-engine/execucao.ts` |
 | `type` | `job_failed` | escreve | `src/pages/Monitoring.tsx`<br>`supabase/functions/workflow-engine/index.ts` |
@@ -1218,7 +1219,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `tags` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
 | `type` | `tech_adoption` | escreve, filtra | `supabase/functions/technographics-detect/index.ts` |
 | `type` | `technology_change` | escreve | `src/lib/demoData.ts` |
-| `type` | `text` | escreve | `src/lib/mcp/supabase.ts`<br>`src/lib/mcp/tools/get-company.ts`<br>`src/lib/mcp/tools/get-dashboard-stats.ts`<br>`src/lib/mcp/tools/list-companies.ts`<br>`src/lib/mcp/tools/list-decision-makers.ts`<br>… +2 |
+| `type` | `text` | escreve | `src/lib/mcp/supabase.ts`<br>`src/lib/mcp/tools/get-company.ts`<br>`src/lib/mcp/tools/get-dashboard-stats.ts`<br>`src/lib/mcp/tools/list-companies.ts`<br>`src/lib/mcp/tools/list-decision-makers.ts`<br>… +3 |
 | `type` | `totp` | escreve | `src/hooks/useMFA.ts` |
 | `type` | `wait` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `webhook` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
@@ -1808,6 +1809,10 @@ _nenhum item encontrado_
   ```
   const toquesPorEmpresa = new Map<string, ToqueDeCampanha[]>(); const totalDeToques = new Map<string, number>(); const nomeDaCampanha = new Map<string, string>(); for (const t of toques) { if (!t.companyId || !t.campaignId) continue; if (emMilissegundos(t.em) === null) continue; const lista = toquesPorEmpresa.get(t.companyId); if (lista) lista.push(t); else toquesPorEmpresa.set(t.companyId, [t]); totalDeToques.set(t.campaignId, (totalDeToques.get(t.campaignId) ?? 0) + 1); if (t.campanha) nomeDaCa …
   ```
+- **validarArquivoDeAudio(arquivo: { type?: string; size?: number; name?: string })** — `src/lib/audio-ligacao.ts`
+  ```
+  const tipo = (arquivo.type ?? "").split(";")[0].trim().toLowerCase(); const extensao = (arquivo.name ?? "").toLowerCase().split(".").pop() ?? ""; const mime = MIMES_DE_AUDIO_ACEITOS.includes(tipo) ? tipo : ({ wav: "audio/wav", mp3: "audio/mpeg", ogg: "audio/ogg", opus: "audio/ogg", webm: "audio/webm", m4a: "audio/mp4", mp4: "audio/mp4", aac: "audio/aac", flac: "audio/flac" } as Record<string, string>)[extensao]; if (!mime) return { ok: false, erro: "Formato de áudio não suportado (use wav, mp3, …
+  ```
 - **calc(base: string, weights: number[])** — `src/lib/cnpj.ts`
   ```
   const sum = base.split("").reduce((acc, d, i) => acc + Number(d) * weights[i], 0); const rest = sum % 11; return rest < 2 ? 0 : 11 - rest;
@@ -1927,6 +1932,14 @@ _nenhum item encontrado_
 - **validateCompanyPayload(body: Record<string, unknown>,)** — `supabase/functions/_shared/company-validation.ts`
   ```
   const erros: string[] = []; const texto = (campo: string): string | null => { const v = body[campo]; if (v === undefined || v === null) return null; return typeof v === "string" ? v : null; }; const cnpj = texto("cnpj"); if (cnpj !== null && cnpj.trim() !== "" && !isValidCnpj(cnpj)) { erros.push("cnpj invalido: envie os 14 digitos de um CNPJ real"); } const email = texto("email"); if (email !== null && email.trim() !== "" && !EMAIL_RE.test(email.trim())) { erros.push("email invalido"); } for (co …
+  ```
+- **validarAudio(mime: string | undefined, base64: string | undefined)** — `supabase/functions/_shared/conversation-intel-core.ts`
+  ```
+  if (!base64 || base64.trim().length === 0) return { ok: false, erro: "audio_base64 vazio" }; const tipo = (mime ?? "").split(";")[0].trim().toLowerCase(); const format = FORMATOS_DE_AUDIO[tipo]; if (!format) { return { ok: false, erro: `audio_mime nao suportado: ${tipo || "(vazio)"}. Use um destes: ${Object.keys(FORMATOS_DE_AUDIO).join(", ")}`, }; } const limpo = base64.replace(/\s+/g, ""); if (!/^[A-Za-z0-9+/=]+$/.test(limpo)) return { ok: false, erro: "audio_base64 invalido (nao e base64)" }; …
+  ```
+- **calcularTalkRatio(segmentos: SegmentoTranscricao[])** — `supabase/functions/_shared/conversation-intel-core.ts`
+  ```
+  let vendedor = 0; let cliente = 0; for (const s of segmentos) { const peso = s.text.trim().length; if (s.speaker === "vendedor") vendedor += peso; else if (s.speaker === "cliente") cliente += peso; } if (vendedor === 0 || cliente === 0) return null; return normalizarTalkRatio(vendedor, cliente);
   ```
 - **gerarCandidatos(entrada: NomeParaPermutar, opts: { max?: number } = {},)** — `supabase/functions/_shared/email-permutator.ts`
   ```
@@ -2083,6 +2096,7 @@ _nenhum item encontrado_
 | `* ↑ pass rate 51%→58%, ↓ warnings 121→87 vs. baseline (30/3600/5). */` | `src/lib/resilience/simulator.ts` |
 | `const jittered = (b: number) => Math.max(100, Math.round(b + b * 0.3 * (Math.random() * 2 - 1)));` | `supabase/functions/_shared/bitrix-client.ts` |
 | `// aceita sem consultar o banco. Reduz load em ~80% em cenário de carga` | `supabase/functions/_shared/circuit-breaker.ts` |
+| `/** Limite do inline de áudio do gateway (base64 infla ~33% sobre os bytes). */` | `supabase/functions/_shared/conversation-intel-core.ts` |
 | `// Jitter ±30% para evitar thundering herd quando múltiplas edges falham simultaneamente` | `supabase/functions/_shared/cookies.ts` |
 | `const jitter = base * 0.3 * (Math.random() * 2 - 1);` | `supabase/functions/_shared/cookies.ts` |
 | `return (espaco > limite * 0.6 ? corte.slice(0, espaco) : corte).trim();` | `supabase/functions/_shared/email-writer.ts` |
@@ -2162,6 +2176,8 @@ _nenhum item encontrado_
 | `MAX_RECENT` | `5` | `src/hooks/useRecentViews.ts` |
 | `LIMITE_REQUISICOES_POR_HORA` | `600` | `src/lib/apiRateLimit.ts` |
 | `PERCENTUAL_DE_ATENCAO` | `80` | `src/lib/apiRateLimit.ts` |
+| `MAX_AUDIO_BYTES_UI` | `15` | `src/lib/audio-ligacao.ts` |
+| `BLOCO` | `0` | `src/lib/audio-ligacao.ts` |
 | `RAIO_DA_TERRA_KM` | `6371` | `src/lib/geo.ts` |
 | `CRLF` | `"\r\n"` | `src/lib/ical.ts` |
 | `DURACAO_PADRAO_MINUTOS` | `30` | `src/lib/ical.ts` |
@@ -2186,6 +2202,8 @@ _nenhum item encontrado_
 | `APOLLO_COOLDOWN_RATE_LIMIT_SECONDS` | `15` | `supabase/functions/_shared/apollo-cache.ts` |
 | `DEFAULT_TIMEOUT_MS` | `15` | `supabase/functions/_shared/apollo-client.ts` |
 | `CLOSED_CACHE_TTL_MS` | `3000` | `supabase/functions/_shared/circuit-breaker.ts` |
+| `MAX_AUDIO_BYTES` | `15` | `supabase/functions/_shared/conversation-intel-core.ts` |
+| `MAX_TRANSCRICAO_SEGMENTOS` | `400` | `supabase/functions/_shared/conversation-intel-core.ts` |
 | `UNSUBSCRIBE_MAX_AGE_SECONDS` | `180` | `supabase/functions/_shared/descadastro.ts` |
 | `UNSUBSCRIBE_TARGET` | `"unsubscribe"` | `supabase/functions/_shared/descadastro.ts` |
 | `LIMITE_POR_LOTE` | `25` | `supabase/functions/_shared/email-writer.ts` |
@@ -2694,7 +2712,8 @@ _nenhum item encontrado_
 | CSV vazio ou sem linhas de dados. | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | Erro na importação | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | Nenhuma organização ativa. | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
-| Escreva o texto antes de analisar | `src/components/lux/deals/DealDetailDrawer.tsx` |
+| Escreva o texto ou anexe o áudio da ligação | `src/components/lux/deals/DealDetailDrawer.tsx` |
+| Não foi possível ler o arquivo de áudio | `src/components/lux/deals/DealDetailDrawer.tsx` |
 | Não foi possível copiar | `src/components/lux/integrations/AuthUrlConfirmDialog.tsx` |
 | ; import { Loader2, ShieldCheck, AlertCircle } from  | `src/components/lux/integrations/DeliverabilityCheckDialog.tsx` |
 | No account | `src/components/lux/integrations/DisconnectAccountDialog.tsx` |
@@ -2851,8 +2870,7 @@ _nenhum item encontrado_
 | Erro ao criar pesquisa | `src/hooks/useSatisfaction.ts` |
 | Erro ao gerar link | `src/hooks/useSatisfaction.ts` |
 | Erro ao remover | `src/hooks/useSatisfaction.ts` |
-| Erro ao alterar status | `src/hooks/useScheduledReports.ts` |
-| … +134 linhas — lista completa em `context.json` | |
+| … +135 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2885,7 +2903,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2579 testes em 291 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2625 testes em 293 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2894,6 +2912,7 @@ _nenhum item encontrado_
 | `e2e/navigation.spec.ts` | 40 | Login Page · renders login form with all elements · switches between login and signup tabs · shows demo mode button … |
 | `src/lib/dlq/__tests__/aggregations.test.ts` | 39 | filterByPeriod · retorna tudo quando period é null · filtra por janela de 24h · filtra por janela de 7 dias … |
 | `src/lib/__tests__/sanitize.test.ts` | 33 | escapeHtml · escapes & < > \ · leaves safe strings unchanged · handles empty string … |
+| `supabase/functions/_shared/__tests__/conversation-intel-core.test.ts` | 29 | validacao de audio · aceita wav e calcula os bytes reais · reconhece mp3 com parametro de codec no mime · recusa formato desconhecido listando os aceitos … |
 | `supabase/functions/_shared/__tests__/workflow-steps.test.ts` | 29 | passosDeAcao · ignora entradas invalidas e nao-array · traz os passos na ordem declarada · resolverTemplate … |
 | `supabase/functions/_shared/__tests__/email-writer.test.ts` | 25 | lerTextoPersonalizado · aceita JSON puro · remove cerca de markdown · devolve null quando nao e JSON … |
 | `supabase/functions/_shared/__tests__/ssrf-guard.test.ts` | 25 | isPrivateOrReservedIPv4 · bloqueia ${nome} (${ip}) · permite ${nome} (${ip}) · isPrivateOrReservedIPv6 … |
@@ -2924,6 +2943,7 @@ _nenhum item encontrado_
 | `e2e/lusha-flows.spec.ts` | 15 | Lusha Intelligence — fluxos ampliados (R33) · A · Busca · 1) sucesso rápido devolve SearchResponse mínimo · 2) resposta lenta (2s) resolve sem erro … |
 | `src/hooks/__tests__/useReaperAlertSettings.test.ts` | 15 | validarAjustesReaper · aceita os valores padrão e valores no limite das faixas · recusa execuções consecutivas fora de 1–20 · recusa tarefas mortas negativas e aceita zero … |
 | `src/lib/xlsx.test.ts` | 15 | gerador de xlsx · calcula CRC-32 do vetor de teste conhecido · produz um ZIP valido com assinaturas de inicio e fim · registra todas as abas no workbook … |
+| `src/lib/__tests__/audio-ligacao.test.ts` | 15 | validacao do arquivo de audio · aceita mime conhecido · deduz o mime pela extensao quando o sistema nao informa · recusa formato desconhecido … |
 | `src/lib/lusha/__tests__/departmentMap.test.ts` | 15 | departmentMap — fonte de verdade compartilhada · congela DEPT_MAP e sugestões (imutabilidade) · mantém pelo menos 12 sugestões PT sem duplicatas · mapeia todas as sugestões PT canônicas para um enum EN válido … |
 | `supabase/functions/_shared/__tests__/bitrix-client.test.ts` | 15 | resolveDeptEnum · resolve Compras · resolve Marketing · resolve Recursos Humanos … |
 | `supabase/functions/_shared/__tests__/bitrix-pull.test.ts` | 15 | nomeCompleto · junta nome e sobrenome sem espaco duplo · usa o que existe quando falta um dos lados · devolve null quando nao ha nome utilizavel … |
@@ -3078,6 +3098,7 @@ _nenhum item encontrado_
 | `supabase/functions/public-api/publicApiSpec.test.ts` | 6 | spec lista um caminho de busca e um por id para cada recurso de escrita · stakeholders e somente leitura na spec · rotas de identidade e polling existem · toda operacao declara resposta de credencial recusada e de quota … |
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
 | `supabase/functions/workflow-engine/__tests__/eventos.test.ts` | 6 | normalizarGatilhos devolve vazio sem triggers no config · normalizarGatilhos descarta evento desconhecido e filtro malformado vira {} · normalizarGatilhos deduplica e respeita o teto · gatilhoCasa: filtro vazio casa, filtro com chave exige valor igual … |
+| `e2e/monitoring-navigation.spec.ts` | 5 | Monitoramento — demonstração · explica a ausência de dados em vez de mostrar tela vazia · Monitoramento — navegação · carrega a página com o título e as abas de monitoramento … |
 | `src/components/lux/__tests__/AIAgentView.stream.test.ts` | 5 | lerRespostaEmStream · usa o evento done como texto final · monta o texto pelos deltas quando nao ha done · aceita resposta JSON do formato antigo … |
 | `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
 | `src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx` | 5 | CompanyReviewsList — escrita de avaliações (ST2) · registra uma avaliação nova com autor, nota e comentário · edita a avaliação existente levando o id junto · só remove depois da confirmação … |
@@ -3143,7 +3164,6 @@ _nenhum item encontrado_
 | `supabase/functions/rls-tests/index.test.ts` | 4 | rls-tests: rejeita 401 quando NÃO há Authorization Bearer · rls-tests: rejeita Bearer JWT corrompido (gateway OU guard) · rls-tests: retorna 403 quando JWT é válido mas user não é admin · rls-tests: retorna relatório estruturado quando admin chama |
 | `e2e/accessibility.spec.ts` | 3 | Acessibilidade (axe-core) · Dashboard não tem violações WCAG 2 A/AA · Configurações não tem violações WCAG 2 A/AA |
 | `e2e/instagram-worker-smoke.spec.ts` | 3 | Instagram motor — smoke · enfileira → worker processa → resultados gravados (profile + hashtag) · deduplicação: mesmo config_hash não cria duplicata em queued/running |
-| `e2e/monitoring-navigation.spec.ts` | 3 | Monitoramento — navegação · carrega a página com o título e as abas de monitoramento · troca de aba atualiza o conteúdo exibido |
 | `src/__tests__/botoes-com-manipulador.test.ts` | 3 | varredura de botões sem manipulador (etapa 080) · acusa botão oco e absolve botão com ação, gatilho asChild e link · nenhum <Button> de src/ e um controle morto |
 | `src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx` | 3 | WorkflowEditor — configuracao do passo de filtro · mostra campo, operador e valor para o passo filter · guarda no passo filter o valor digitado |
 | `src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx` | 3 | AppBreadcrumbs - avançar (F30) · sem histórico para frente não mostra o botão Avançar · com histórico para frente mostra o botão e dispara onGoForward |
@@ -3385,6 +3405,9 @@ _nenhum item encontrado_
 | * Limite de requisições por hora da API pública. */ | `src/lib/apiRateLimit.ts` |
 | * Percentual do limite já consumido (0–100, arredondado). */ | `src/lib/apiRateLimit.ts` |
 | campanha uma unica vez por negocio. | `src/lib/attribution.ts` |
+| * Ficam fora do componente porque são regras (limite de tamanho, conversão | `src/lib/audio-ligacao.ts` |
+| * Mesmo limite do backend: o gateway só aceita inline até ~15 MB. */ | `src/lib/audio-ligacao.ts` |
+| 1024)).toFixed(1)} MB — o limite é ${MAX_AUDIO_BYTES_UI / (1024 * 1024)} MB`, | `src/lib/audio-ligacao.ts` |
 | * Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o | `src/lib/campaigns.ts` |
 | * Utilitários de CNPJ — normalização e validação dos dígitos verificadores. | `src/lib/cnpj.ts` |
 | empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos | `src/lib/cohort.ts` |
@@ -3462,6 +3485,8 @@ _nenhum item encontrado_
 | Invalidar cache imediatamente: qualquer falha deve forçar próxima | `supabase/functions/_shared/circuit-breaker.ts` |
 | * Etapas 118 e 119 (G20-1): validacao de empresa no lado do servidor. | `supabase/functions/_shared/company-validation.ts` |
 | function roda em Deno e nao importa de `src/`. Se a regra mudar, mude nos dois. | `supabase/functions/_shared/company-validation.ts` |
+| * Limite do inline de áudio do gateway (base64 infla ~33% sobre os bytes). */ | `supabase/functions/_shared/conversation-intel-core.ts` |
+| 1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`, | `supabase/functions/_shared/conversation-intel-core.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
 | nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e | `supabase/functions/_shared/cors.ts` |
 | `corsPara(req)`, que devolve a origem exata. O objeto fica apenas como valor | `supabase/functions/_shared/cors.ts` |
@@ -3554,9 +3579,4 @@ _nenhum item encontrado_
 | Gate de auth (gap R27-CRIT-01): aceita apenas | `supabase/functions/campaign-dispatch/index.ts` |
 | podem mais ser contatados. Consulta apenas os e-mails do batch corrente. | `supabase/functions/campaign-dispatch/index.ts` |
 | Regra: só o descadastro ATIVO bloqueia envio. Registro na lixeira | `supabase/functions/campaign-dispatch/index.ts` |
-| C6 — fora da janela local do destinatario: nao envia, apenas reagenda | `supabase/functions/campaign-dispatch/index.ts` |
-| Etapas de espera (wait/delay): apenas agenda a próxima ação e avança. | `supabase/functions/campaign-dispatch/index.ts` |
-| Etapa de e-mail: validação defensiva do endereço. | `supabase/functions/campaign-dispatch/index.ts` |
-| Seleção de variante A/B: apenas a etapa 0 decide (etapas seguintes | `supabase/functions/campaign-dispatch/index.ts` |
-| segredo está configurado. Senão, envia apenas texto simples (sem | `supabase/functions/campaign-dispatch/index.ts` |
-| … +136 linhas — lista completa em `context.json` | |
+| … +141 linhas — lista completa em `context.json` | |

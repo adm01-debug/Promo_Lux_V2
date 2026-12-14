@@ -225,7 +225,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 24,
+   "usado_por": 26,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AutomationsList.tsx",
@@ -249,8 +249,10 @@
     "src/hooks/useNotificationCount.ts",
     "src/hooks/useWeeklyPerformance.ts",
     "src/pages/AdminCompanies.tsx",
+    "src/pages/CnpjSettingsPage.tsx",
     "src/pages/Index.tsx",
-    "src/pages/Login.tsx"
+    "src/pages/Login.tsx",
+    "src/pages/Monitoring.tsx"
    ],
    "coberto_por_testes": 2
   },

@@ -24,7 +24,7 @@
 | 5 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 6 | `deleted_at` | `timestamp with time zone` | sim |  |  | Soft delete: preenchido ao remover membro. NULL = ativo. |
 | 7 | `scim_external_id` | `text` | sim |  |  | ID externo do usuario no IdP (Okta, Azure AD, etc.) — preenchido pelo SCIM endpoint |
-| 8 | `scim_active` | `boolean` | não | `true` |  | Status de provisionamento SCIM; false = usuario desprovisionado pelo IdP |
+| 8 | `scim_active` | `boolean` | não | `true` |  | Status de provisionamento SCIM; false = usuario desprovisionado pelo IdP. Vinculo inativo deixa de passar em is_org_member/has_org_role (exceto o dono da organizacao). |
 | 9 | `last_known_ip` | `text` | sim |  |  |  |
 
 
@@ -96,6 +96,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
 | trg_audit_organization_members | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
 
 

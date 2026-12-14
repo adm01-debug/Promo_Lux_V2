@@ -97,6 +97,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
 | normalize_email_suppressions | BEFORE | INSERT OR UPDATE | ROW | enabled | public.normalize_suppression_email |
 | update_email_suppressions_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

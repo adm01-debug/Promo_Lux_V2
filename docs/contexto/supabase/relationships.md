@@ -43,6 +43,7 @@
 | public.campaign_warmup_state | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.campaigns | organization_id | public.organizations | id | RESTRICT | NO ACTION |
 | public.campaigns | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.client_error_reports | organization_id | public.organizations | id | SET NULL | NO ACTION |
 | public.companies | organization_id | public.organizations | id | RESTRICT | NO ACTION |
 | public.companies | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.company_lifecycle_history | company_id | public.companies | id | CASCADE | NO ACTION |

@@ -17,12 +17,12 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (71)",
+   "src/lib (72)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (247)",
+   "co-localizado (__tests__) (249)",
    "co-localizado (*.test) (28)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(analytics): exportar relatorio em Excel com varias abas (#627)",
-   "feat(ajuda): central de ajuda nativa em /ajuda (#626)",
-   "fix(organizacoes): membro desprovisionado por SCIM perde acesso (#628)",
-   "docs(auditoria): reconferencia de LGPD, item 32, H4, R4.3 e D2 contra codigo e producao (#613)",
-   "feat(tarefas): tarefa vira evento de calendario (.ics) (#610)"
+   "docs(auditoria): auditoria exaustiva planejado x implementado (2026-12-14) (#632)",
+   "feat(intel): transcricao de audio e talk ratio no conversation-intel (#620)",
+   "feat(demo): aviso de demonstracao nas tres paginas de rota propria (#629)",
+   "docs(auditoria): audita as 103 PRs fechadas sem merge e prova zero perda de trabalho (#625)",
+   "feat(analytics): exportar relatorio em Excel com varias abas (#627)"
   ]
  },
  "pr_template": null,

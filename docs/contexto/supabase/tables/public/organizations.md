@@ -58,6 +58,7 @@
 | public.campaign_replies | campaign_replies_organization_id_fkey | organization_id | CASCADE |
 | public.campaign_warmup_state | campaign_warmup_state_organization_id_fkey | organization_id | CASCADE |
 | public.campaigns | campaigns_organization_id_fkey | organization_id | RESTRICT |
+| public.client_error_reports | client_error_reports_organization_id_fkey | organization_id | SET NULL |
 | public.companies | companies_organization_id_fkey | organization_id | RESTRICT |
 | public.company_lifecycle_history | company_lifecycle_history_organization_id_fkey | organization_id | CASCADE |
 | public.company_reviews | company_reviews_organization_id_fkey | organization_id | CASCADE |

@@ -111,6 +111,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
 | trg_audit_scheduled_reports | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_scheduled_reports_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

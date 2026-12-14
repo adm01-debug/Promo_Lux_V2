@@ -189,6 +189,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | audit_companies | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
+| guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
 | increment_companies_version | BEFORE | UPDATE | ROW | enabled | public.increment_version |
 | trg_companies_ciclo_de_vida_default | BEFORE | INSERT | ROW | enabled | public.trg_companies_ciclo_de_vida |
 | trg_companies_enrichment_notify | AFTER | UPDATE | ROW | enabled | public.notify_on_enrichment |

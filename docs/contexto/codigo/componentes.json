@@ -1271,7 +1271,7 @@
     "DealDetailDrawer"
    ],
    "export_default": null,
-   "linhas": 280,
+   "linhas": 387,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirm",
@@ -1391,7 +1391,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -4651,11 +4651,12 @@
     "CnpjSettingsPage"
    ],
    "export_default": "CnpjSettingsPage",
-   "linhas": 274,
+   "linhas": 282,
    "dominio": "pages",
    "hooks_locais": [
     "useCnpjAutoEnrichSetting",
-    "useCnpjEnrichFailures"
+    "useCnpjEnrichFailures",
+    "useDemo"
    ],
    "tabelas": [],
    "edges": [
@@ -4728,12 +4729,13 @@
     "AutomationMonitoring"
    ],
    "export_default": "AutomationMonitoring",
-   "linhas": 761,
+   "linhas": 769,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",
     "useAuth",
     "useCan",
+    "useDemo",
     "useRealtimeScrapeJobs",
     "useToast"
    ],

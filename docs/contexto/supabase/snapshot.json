@@ -14528,6 +14528,19 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "won_value_by_currency",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "org_leaderboard",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -15255,7 +15268,7 @@
         "type": "text"
       },
       {
-        "comment": "Status de provisionamento SCIM; false = usuario desprovisionado pelo IdP",
+        "comment": "Status de provisionamento SCIM; false = usuario desprovisionado pelo IdP. Vinculo inativo deixa de passar em is_org_member/has_org_role (exceto o dono da organizacao).",
         "default": "true",
         "generated": null,
         "identity": null,
@@ -17622,6 +17635,19 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "achieved_by_currency",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "sales_goal_progress",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -17918,6 +17944,19 @@
         "schema": "public",
         "table": "sales_goals_detailed",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "achieved_by_currency",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "sales_goals_detailed",
+        "type": "jsonb"
       },
       {
         "comment": null,
@@ -24673,6 +24712,25 @@
         "schema": "public",
         "table": "circuit_breakers",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE SET NULL",
+        "name": "client_error_reports_organization_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "client_error_reports",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -31553,7 +31611,7 @@
       "jobs": [
         {
           "active": true,
-          "command": "SELECT public.capture_db_health_snapshot();",
+          "command": "\nSELECT public.capture_db_health_snapshot();\n",
           "database": "postgres",
           "jobid": 1,
           "jobname": "capture-db-health",
@@ -31562,7 +31620,7 @@
         },
         {
           "active": true,
-          "command": "SELECT public.evaluate_partition_policies();",
+          "command": "\nSELECT public.evaluate_partition_policies();\n",
           "database": "postgres",
           "jobid": 6,
           "jobname": "evaluate-partition-policies-daily",
@@ -31571,7 +31629,7 @@
         },
         {
           "active": true,
-          "command": "SELECT public.reap_stuck_queue_tasks(900);",
+          "command": "\nSELECT public.reap_stuck_queue_tasks(900);\n",
           "database": "postgres",
           "jobid": 11,
           "jobname": "reap-stuck-queue-tasks",
@@ -31580,7 +31638,7 @@
         },
         {
           "active": true,
-          "command": "SELECT public.prune_campaign_events(365); SELECT public.prune_email_sync_log(30);",
+          "command": "\nSELECT public.prune_campaign_events(365); SELECT public.prune_email_sync_log(30);\n",
           "database": "postgres",
           "jobid": 13,
           "jobname": "daily-campaign-logs-retention",
@@ -31589,7 +31647,7 @@
         },
         {
           "active": true,
-          "command": "SELECT public.prune_pg_net_health_snapshots(90);",
+          "command": "\nSELECT public.prune_pg_net_health_snapshots(90);\n",
           "database": "postgres",
           "jobid": 14,
           "jobname": "pg-net-snapshots-prune-weekly",
@@ -31607,7 +31665,7 @@
         },
         {
           "active": true,
-          "command": "SELECT public.prune_cron_job_run_details(30, 20000);",
+          "command": "\nSELECT public.prune_cron_job_run_details(30, 20000);\n",
           "database": "postgres",
           "jobid": 71,
           "jobname": "prune-cron-job-run-details-daily",
@@ -31616,7 +31674,7 @@
         },
         {
           "active": true,
-          "command": "SELECT public.prune_qa_reaper_runs(30);",
+          "command": "\nSELECT public.prune_qa_reaper_runs(30);\n",
           "database": "postgres",
           "jobid": 72,
           "jobname": "prune-qa-reaper-runs-daily",
@@ -31625,7 +31683,7 @@
         },
         {
           "active": true,
-          "command": "SELECT public.prune_scheduled_report_runs(180);",
+          "command": "\nSELECT public.prune_scheduled_report_runs(180);\n",
           "database": "postgres",
           "jobid": 104,
           "jobname": "prune-scheduled-report-runs-monthly",
@@ -31634,7 +31692,7 @@
         },
         {
           "active": true,
-          "command": "\n  do $body$\n  declare r record;\n  begin\n    for r in select id from public.organizations loop\n      begin\n        perform public.refresh_org_scores(r.id);\n      exception when others then\n        -- uma org com dado ruim nao pode parar o recalculo das demais\n        raise warning 'refresh_org_scores falhou para %: %', r.id, sqlerrm;\n      end;\n    end loop;\n  end;\n  $body$;\n  ",
+          "command": "\ndo $body$\n  declare r record;\n  begin\n    for r in select id from public.organizations loop\n      begin\n        perform public.refresh_org_scores(r.id);\n      exception when others then\n        -- uma org com dado ruim nao pode parar o recalculo das demais\n        raise warning 'refresh_org_scores falhou para %: %', r.id, sqlerrm;\n      end;\n    end loop;\n  end;\n  $body$;\n",
           "database": "postgres",
           "jobid": 106,
           "jobname": "refresh-scores-daily",
@@ -31643,7 +31701,7 @@
         },
         {
           "active": true,
-          "command": " SELECT public.capture_dlq_health_snapshots(); ",
+          "command": "\nSELECT public.capture_dlq_health_snapshots();\n",
           "database": "postgres",
           "jobid": 110,
           "jobname": "round18-capture-dlq-snapshots-10m",
@@ -31652,7 +31710,7 @@
         },
         {
           "active": true,
-          "command": " SELECT public.capture_api_latency_snapshots(1); ",
+          "command": "\nSELECT public.capture_api_latency_snapshots(1);\n",
           "database": "postgres",
           "jobid": 111,
           "jobname": "capture-api-latency-15min",
@@ -31661,7 +31719,7 @@
         },
         {
           "active": true,
-          "command": " SELECT public.prune_dlq_health_snapshots(); ",
+          "command": "\nSELECT public.prune_dlq_health_snapshots();\n",
           "database": "postgres",
           "jobid": 112,
           "jobname": "prune-dlq-health-snapshots-daily",
@@ -31670,7 +31728,7 @@
         },
         {
           "active": true,
-          "command": " SELECT public.prune_api_latency_snapshots(); ",
+          "command": "\nSELECT public.prune_api_latency_snapshots();\n",
           "database": "postgres",
           "jobid": 113,
           "jobname": "prune-api-latency-snapshots-daily",
@@ -31679,7 +31737,7 @@
         },
         {
           "active": true,
-          "command": " SELECT public.purge_dead_letter(); ",
+          "command": "\nSELECT public.purge_dead_letter();\n",
           "database": "postgres",
           "jobid": 114,
           "jobname": "purge-dead-letter-daily",
@@ -31688,7 +31746,7 @@
         },
         {
           "active": true,
-          "command": " SELECT public.capture_sla_snapshot(24); ",
+          "command": "\nSELECT public.capture_sla_snapshot(24);\n",
           "database": "postgres",
           "jobid": 115,
           "jobname": "sla-snapshot-daily",
@@ -31697,7 +31755,7 @@
         },
         {
           "active": true,
-          "command": " SELECT * FROM public.fn_web_scrape_regression_check(); ",
+          "command": "\nSELECT * FROM public.fn_web_scrape_regression_check();\n",
           "database": "postgres",
           "jobid": 116,
           "jobname": "round19-web-scrape-regression-1h",
@@ -31706,7 +31764,7 @@
         },
         {
           "active": true,
-          "command": " SELECT public.evaluate_api_latency_alerts(); ",
+          "command": "\nSELECT public.evaluate_api_latency_alerts();\n",
           "database": "postgres",
           "jobid": 117,
           "jobname": "evaluate-api-latency-15min",
@@ -31715,7 +31773,7 @@
         },
         {
           "active": true,
-          "command": "\n      select net.http_get(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/public-api/' || p,\n        headers := jsonb_build_object(\n          'x-api-key', (select decrypted_secret from vault.decrypted_secrets where name = 'PUBLIC_API_SMOKE_KEY')\n        ),\n        timeout_milliseconds := 10000\n      )\n      from unnest(array[\n        'me',\n        'companies',\n        'deals',\n        'events',\n        'events?limit=3&action=UPDATE',\n        'events?limit=3&action=INSERT',\n        'stakeholders'\n      ]) as p;\n    ",
+          "command": "\nselect net.http_get(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/public-api/' || p,\n        headers := jsonb_build_object(\n          'x-api-key', (select decrypted_secret from vault.decrypted_secrets where name = 'PUBLIC_API_SMOKE_KEY')\n        ),\n        timeout_milliseconds := 10000\n      )\n      from unnest(array[\n        'me',\n        'companies',\n        'deals',\n        'events',\n        'events?limit=3&action=UPDATE',\n        'events?limit=3&action=INSERT',\n        'stakeholders'\n      ]) as p;\n",
           "database": "postgres",
           "jobid": 125,
           "jobname": "public-api-smoke-15min",
@@ -31724,7 +31782,7 @@
         },
         {
           "active": true,
-          "command": "\n      select net.http_get(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/public-api/me',\n        headers := jsonb_build_object(\n          'x-api-key', (select decrypted_secret from vault.decrypted_secrets where name = 'PUBLIC_API_SMOKE_KEY')\n        ),\n        timeout_milliseconds := 10000\n      );\n    ",
+          "command": "\nselect net.http_get(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/public-api/me',\n        headers := jsonb_build_object(\n          'x-api-key', (select decrypted_secret from vault.decrypted_secrets where name = 'PUBLIC_API_SMOKE_KEY')\n        ),\n        timeout_milliseconds := 10000\n      );\n",
           "database": "postgres",
           "jobid": 130,
           "jobname": "public-api-warmup-15min",
@@ -31733,7 +31791,7 @@
         },
         {
           "active": true,
-          "command": " select public.archive_cron_http_results(); ",
+          "command": "\nselect public.archive_cron_http_results();\n",
           "database": "postgres",
           "jobid": 131,
           "jobname": "cron-http-archive-10min",
@@ -31742,7 +31800,7 @@
         },
         {
           "active": true,
-          "command": "SELECT public.prune_api_request_logs(90); SELECT public.prune_audit_logs(1827); SELECT public.prune_automation_execution_logs(60);",
+          "command": "\nSELECT public.prune_api_request_logs(90); SELECT public.prune_audit_logs(1827); SELECT public.prune_automation_execution_logs(60);\n",
           "database": "postgres",
           "jobid": 137,
           "jobname": "daily-log-retention",
@@ -31751,7 +31809,7 @@
         },
         {
           "active": true,
-          "command": "\n        SELECT public.prune_health_checks(90);\n      ",
+          "command": "\nSELECT public.prune_health_checks(90);\n",
           "database": "postgres",
           "jobid": 139,
           "jobname": "daily-health-checks-retention",
@@ -31760,7 +31818,7 @@
         },
         {
           "active": true,
-          "command": " SELECT public.reap_stuck_campaign_messages(3600); ",
+          "command": "\nSELECT public.reap_stuck_campaign_messages(3600);\n",
           "database": "postgres",
           "jobid": 141,
           "jobname": "reap-stuck-campaign-messages",
@@ -31769,7 +31827,7 @@
         },
         {
           "active": true,
-          "command": " select public.verificar_crons_parados(); ",
+          "command": "\nselect public.verificar_crons_parados();\n",
           "database": "postgres",
           "jobid": 142,
           "jobname": "crons-parados-horario",
@@ -31778,7 +31836,7 @@
         },
         {
           "active": true,
-          "command": " select public.prune_db_health_snapshots(30); ",
+          "command": "\nselect public.prune_db_health_snapshots(30);\n",
           "database": "postgres",
           "jobid": 143,
           "jobname": "prune-db-health-snapshots-daily",
@@ -31787,7 +31845,7 @@
         },
         {
           "active": true,
-          "command": " select public.prune_circuit_breaker_snapshots(30); ",
+          "command": "\nselect public.prune_circuit_breaker_snapshots(30);\n",
           "database": "postgres",
           "jobid": 144,
           "jobname": "prune-circuit-breaker-snapshots-daily",
@@ -31796,7 +31854,7 @@
         },
         {
           "active": true,
-          "command": "\n        SELECT public.prune_auth_rate_limits();\n        SELECT public.prune_rate_limit_windows(7);\n      ",
+          "command": "\nSELECT public.prune_auth_rate_limits();\n        SELECT public.prune_rate_limit_windows(7);\n",
           "database": "postgres",
           "jobid": 171,
           "jobname": "daily-rate-limit-retention",
@@ -31850,7 +31908,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/instagram-worker',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n  ",
+          "command": "\nSELECT net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/instagram-worker',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n",
           "database": "postgres",
           "jobid": 177,
           "jobname": "instagram-worker-1min",
@@ -31859,7 +31917,7 @@
         },
         {
           "active": true,
-          "command": "\n    select net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/prune-job-exports',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'retencao_dias', 90, 'at', now()::text)\n        );\n  ",
+          "command": "\nselect net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/prune-job-exports',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'retencao_dias', 90, 'at', now()::text)\n        );\n",
           "database": "postgres",
           "jobid": 178,
           "jobname": "job-exports-retencao-diaria",
@@ -31868,7 +31926,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/org-violation-alerts',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n  ",
+          "command": "\nSELECT net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/org-violation-alerts',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n",
           "database": "postgres",
           "jobid": 179,
           "jobname": "org-violation-alerts-5min",
@@ -31922,7 +31980,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/send-scheduled-reports',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n  ",
+          "command": "\nSELECT net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/send-scheduled-reports',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n",
           "database": "postgres",
           "jobid": 185,
           "jobname": "send-scheduled-reports-hourly",
@@ -31967,7 +32025,7 @@
         },
         {
           "active": true,
-          "command": "\n    select net.http_post(\n            url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/webhook-dispatcher',\n            headers := jsonb_build_object(\n              'Content-Type', 'application/json',\n              'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n              'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n            ),\n            body := jsonb_build_object('trigger', 'cron', 'at', now()),\n            timeout_milliseconds := 60000\n          );\n  ",
+          "command": "\nselect net.http_post(\n            url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/webhook-dispatcher',\n            headers := jsonb_build_object(\n              'Content-Type', 'application/json',\n              'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n              'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n            ),\n            body := jsonb_build_object('trigger', 'cron', 'at', now()),\n            timeout_milliseconds := 60000\n          );\n",
           "database": "postgres",
           "jobid": 190,
           "jobname": "webhook-dispatcher-1min",
@@ -31976,7 +32034,7 @@
         },
         {
           "active": true,
-          "command": "\n    select net.http_post(\n      url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/sync-espelho',\n      headers := jsonb_build_object(\n        'Content-Type', 'application/json',\n        -- `apikey` e `Authorization` juntos: e o padrao dos outros 47 crons do\n        -- repo. Só o Bearer faz o gateway recusar antes de chegar na function.\n        'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n        'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n      ),\n      body := '{}'::jsonb,\n      timeout_milliseconds := 120000\n    );\n    ",
+          "command": "\nselect net.http_post(\n      url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/sync-espelho',\n      headers := jsonb_build_object(\n        'Content-Type', 'application/json',\n        -- `apikey` e `Authorization` juntos: e o padrao dos outros 47 crons do\n        -- repo. Só o Bearer faz o gateway recusar antes de chegar na function.\n        'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n        'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n      ),\n      body := '{}'::jsonb,\n      timeout_milliseconds := 120000\n    );\n",
           "database": "postgres",
           "jobid": 191,
           "jobname": "sync-espelho-6h",
@@ -31985,7 +32043,7 @@
         },
         {
           "active": true,
-          "command": "\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/workflow-engine?action=run-scheduled&limit=5',\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('trigger', 'cron', 'at', now()),\n        timeout_milliseconds := 120000\n      );\n    ",
+          "command": "\nselect net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/workflow-engine?action=run-scheduled&limit=5',\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('trigger', 'cron', 'at', now()),\n        timeout_milliseconds := 120000\n      );\n",
           "database": "postgres",
           "jobid": 193,
           "jobname": "workflow-engine-scheduled-30min",
@@ -32003,7 +32061,7 @@
         },
         {
           "active": true,
-          "command": " select public.reenfileirar_enriquecimento(90, 200); ",
+          "command": "\nselect public.reenfileirar_enriquecimento(90, 200);\n",
           "database": "postgres",
           "jobid": 195,
           "jobname": "reenfileirar-enriquecimento-diario",
@@ -32725,9 +32783,13 @@
             {
               "file": "supabase/migrations/20261125123000_cron_http_archive_7dias.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "131:cron-http-archive-10min"
           ],
@@ -32770,27 +32832,37 @@
             {
               "file": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.evaluate_partition_policies",
             "public.pg_catalog_rls_tables",
             "public.pg_columns_for_insert",
-            "public.pg_net_health",
-            "public.purge_dead_letter",
-            "public.refresh_org_scores"
+            "public.pg_net_health"
           ],
           "triggers": [],
           "views": []
         },
-        "comment": "Guard centralizado para funcoes SECURITY DEFINER de manutencao. Permite: pg_cron (postgres), Edge Functions (service_role), admins autenticados. Lanca 42501 para qualquer outro chamador. Aplicado em 2026-12-06 (item 3 do mapa de reverificacao): 28 funcoes privilegiadas perderam EXECUTE de anon e authenticated; pg_catalog_rls_tables e pg_net_health passaram a usar este guard.",
+        "comment": "Guard centralizado das funcoes SECURITY DEFINER de manutencao. Permite pg_cron (session_user=postgres), edge functions (JWT role=service_role), admin de plataforma e admin de organizacao. Qualquer outro chamador recebe 42501. Le session_user, nao current_user (que em SECURITY DEFINER e o dono).",
         "config": [
-          "search_path=public"
+          "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "8bba2dbcf583d70c",
+        "definition_sha": "fc057357eb5ae0f0",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -33272,9 +33344,13 @@
             {
               "file": "supabase/migrations/20261124010000_cron_snapshot_org_guard.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "111:capture-api-latency-15min"
           ],
@@ -33348,9 +33424,13 @@
             {
               "file": "supabase/migrations/20260721230244_719383a4-5877-4561-a2f0-368eb1ce49be.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "1:capture-db-health"
           ],
@@ -33397,9 +33477,13 @@
             {
               "file": "supabase/migrations/20261207240000_snapshot_da_dlq_uma_vez_por_hora.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "110:round18-capture-dlq-snapshots-10m"
           ],
@@ -33469,9 +33553,13 @@
             {
               "file": "supabase/migrations/20261124010000_cron_snapshot_org_guard.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "115:sla-snapshot-daily"
           ],
@@ -34645,7 +34733,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "489a9af632d341e5",
+        "definition_sha": "034ea28b3bc7d891",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -34915,11 +35003,16 @@
             {
               "file": "supabase/migrations/20261202053400_indices_liderados_por_organizacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 21,
+          "code_total_files": 22,
           "cron": [],
           "db": [
+            "public.create_default_deal_stages",
             "public.enqueue_scrape_task"
           ],
           "triggers": [],
@@ -35730,9 +35823,13 @@
             {
               "file": "supabase/migrations/20261125120000_consolida_alerta_latencia_na_funcao_sql.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [
             "117:evaluate-api-latency-15min"
           ],
@@ -35895,9 +35992,13 @@
             {
               "file": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "6:evaluate-partition-policies-daily"
           ],
@@ -36498,9 +36599,13 @@
             {
               "file": "supabase/migrations/20261124010000_cron_snapshot_org_guard.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "116:round19-web-scrape-regression-1h"
           ],
@@ -36630,7 +36735,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d59c70c22c597151",
+        "definition_sha": "eb2b7368b9d24a4f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -36982,6 +37087,55 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.api_keys.guard_soft_delete_apenas_admin",
+            "public.campaigns.guard_soft_delete_apenas_admin",
+            "public.companies.guard_soft_delete_apenas_admin",
+            "public.deals.guard_soft_delete_apenas_admin",
+            "public.email_accounts.guard_soft_delete_apenas_admin",
+            "public.email_suppressions.guard_soft_delete_apenas_admin",
+            "public.email_templates.guard_soft_delete_apenas_admin",
+            "public.incidents.guard_soft_delete_apenas_admin",
+            "public.organization_members.guard_soft_delete_apenas_admin",
+            "public.scheduled_reports.guard_soft_delete_apenas_admin",
+            "public.stakeholders.guard_soft_delete_apenas_admin",
+            "public.webhooks.guard_soft_delete_apenas_admin",
+            "public.workflows.guard_soft_delete_apenas_admin"
+          ],
+          "views": []
+        },
+        "comment": "Excluir (NULL -> data) segue a RLS da tabela; restaurar ou reescrever deleted_at exige papel admin na organizacao. Sem JWT (service_role/cron) passa.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "2aacea88cfe2d8e7",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_soft_delete_apenas_admin",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
               "hits": 1
             },
@@ -37235,11 +37389,10 @@
               "hits": 1
             }
           ],
-          "code_total_files": 64,
+          "code_total_files": 67,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
-            "public.assert_service_or_admin",
             "public.audit_log_facets",
             "public.count_audit_logs",
             "public.create_dsar_request",
@@ -37253,6 +37406,7 @@
             "public.fulfill_dsar_request",
             "public.generate_scim_token",
             "public.get_hubspot_api_key",
+            "public.guard_soft_delete_apenas_admin",
             "public.list_dsar_requests",
             "public.list_pii_rules",
             "public.lixeira_exige_admin",
@@ -37261,7 +37415,6 @@
             "public.read_audit_logs_safe",
             "public.read_client_error_summary",
             "public.reatribuir_registros",
-            "public.refresh_org_scores",
             "public.replay_instagram_dead_letter_batch",
             "public.replay_web_dead_letter_batch",
             "public.rollback_retry_advisory",
@@ -37276,7 +37429,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0ccbc270b48318a2",
+        "definition_sha": "54f5ed15c74bac45",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37451,7 +37604,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 53,
+          "code_total_files": 57,
           "cron": [],
           "db": [
             "public.admin_mfa_policy",
@@ -37475,6 +37628,7 @@
             "public.prune_dlq_health_snapshots",
             "public.prune_qa_reaper_runs",
             "public.prune_scheduled_report_runs",
+            "public.refresh_org_scores",
             "public.reset_circuit_breaker",
             "public.set_places_api_new_flag",
             "public.set_require_admin_mfa_flag",
@@ -37636,9 +37790,13 @@
             {
               "file": "supabase/migrations/20261204200000_ip_acesso_status.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.get_my_ip_access",
@@ -37993,7 +38151,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d3ed65974c095506",
+        "definition_sha": "c3098e37d02052b2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -39687,9 +39845,13 @@
             {
               "file": "supabase/migrations/20261124010000_cron_snapshot_org_guard.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "113:prune-api-latency-snapshots-daily"
           ],
@@ -39728,9 +39890,13 @@
             {
               "file": "supabase/migrations/20261125150000_auditoria_retencao_5_anos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "137:daily-log-retention"
           ],
@@ -39773,9 +39939,13 @@
             {
               "file": "supabase/migrations/20261125160000_auditoria_tabelas_criticas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "137:daily-log-retention"
           ],
@@ -39818,9 +39988,13 @@
             {
               "file": "supabase/migrations/20261207120000_retencao_das_janelas_de_limite.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "171:daily-rate-limit-retention"
           ],
@@ -39859,9 +40033,13 @@
             {
               "file": "supabase/migrations/20261125150000_auditoria_retencao_5_anos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "137:daily-log-retention"
           ],
@@ -39896,9 +40074,13 @@
             {
               "file": "supabase/migrations/20260721225949_e0ca6ffa-efa2-4bd0-a116-c6425eb821cd.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "13:daily-campaign-logs-retention"
           ],
@@ -39933,9 +40115,13 @@
             {
               "file": "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "144:prune-circuit-breaker-snapshots-daily"
           ],
@@ -40004,9 +40190,13 @@
             {
               "file": "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "71:prune-cron-job-run-details-daily"
           ],
@@ -40041,9 +40231,13 @@
             {
               "file": "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "143:prune-db-health-snapshots-daily"
           ],
@@ -40078,9 +40272,13 @@
             {
               "file": "supabase/migrations/20261124010000_cron_snapshot_org_guard.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "112:prune-dlq-health-snapshots-daily"
           ],
@@ -40115,9 +40313,13 @@
             {
               "file": "supabase/migrations/20260721225949_e0ca6ffa-efa2-4bd0-a116-c6425eb821cd.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "13:daily-campaign-logs-retention"
           ],
@@ -40152,9 +40354,13 @@
             {
               "file": "supabase/migrations/20261125233000_prune_health_checks.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "139:daily-health-checks-retention"
           ],
@@ -40189,9 +40395,13 @@
             {
               "file": "supabase/migrations/20260722123959_e7c39e43-b1a2-4861-a445-6343f477981a.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "14:pg-net-snapshots-prune-weekly"
           ],
@@ -40230,9 +40440,13 @@
             {
               "file": "supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "72:prune-qa-reaper-runs-daily"
           ],
@@ -40267,9 +40481,13 @@
             {
               "file": "supabase/migrations/20261207120000_retencao_das_janelas_de_limite.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "171:daily-rate-limit-retention"
           ],
@@ -40304,9 +40522,13 @@
             {
               "file": "supabase/migrations/20261121230000_scheduled_reports_bulk_imports_role_permissions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "104:prune-scheduled-report-runs-monthly"
           ],
@@ -40448,9 +40670,13 @@
             {
               "file": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "114:purge-dead-letter-daily"
           ],
@@ -40458,12 +40684,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Purga dead letters antigas; escopo limitado as organizacoes do chamador (service_role/cron = global).",
         "config": [
-          "search_path=public"
+          "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c4ad7973db190663",
+        "definition_sha": "8bb92af11845c993",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -40602,9 +40828,13 @@
             {
               "file": "supabase/migrations/20261126270000_campaign_messages_reserva_envio.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "141:reap-stuck-campaign-messages"
           ],
@@ -40639,9 +40869,13 @@
             {
               "file": "supabase/migrations/20260723134028_4f3b5c29-1e04-4d63-95d1-2bb0f069e917.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "11:reap-stuck-queue-tasks"
           ],
@@ -41028,9 +41262,13 @@
             {
               "file": "supabase/migrations/20261210120000_refresh_automatico_enriquecimento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "195:reenfileirar-enriquecimento-diario"
           ],
@@ -41069,9 +41307,13 @@
             {
               "file": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.refresh_org_scores"
@@ -41110,9 +41352,13 @@
             {
               "file": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.refresh_org_scores"
@@ -41190,9 +41436,13 @@
             {
               "file": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "106:refresh-scores-daily"
           ],
@@ -41200,12 +41450,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Recalcula score de lead e predicao de deal da organizacao alvo. Exige vinculo com a organizacao ou service_role (cron/edge); qualquer outro chamador recebe 42501.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "608ce371fd7e3804",
+        "definition_sha": "bc8739d31c2395ec",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42208,7 +42458,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c79a7a1523ded7a5",
+        "definition_sha": "6bc4f66610540154",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -43216,9 +43466,17 @@
             {
               "file": "supabase/migrations/20261130100000_alerta_cron_parado.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [
             "142:crons-parados-horario"
           ],
@@ -43231,7 +43489,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "08aa4dff6a19a54d",
+        "definition_sha": "87055e4add476dfc",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -44966,6 +45224,13 @@
         {
           "arguments": "_org_id uuid, _campaign_id uuid",
           "function_name": "get_warmup_slot",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "guard_soft_delete_apenas_admin",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -51651,6 +51916,21 @@
       },
       {
         "columns": [
+          "organization_id",
+          "ocorrido_em"
+        ],
+        "definition": "CREATE INDEX client_error_reports_organization_id_idx ON public.client_error_reports USING btree (organization_id, ocorrido_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "client_error_reports_organization_id_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "client_error_reports"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX client_error_reports_pkey ON public.client_error_reports USING btree (id)",
@@ -52641,6 +52921,20 @@
         "predicate": null,
         "schema": "public",
         "table": "deal_predictions"
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX deal_stages_org_nome_uk ON public.deal_stages USING btree (organization_id, lower(btrim(name)))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "deal_stages_org_nome_uk",
+        "predicate": null,
+        "schema": "public",
+        "table": "deal_stages"
       },
       {
         "columns": [
@@ -57849,6 +58143,24 @@
       {
         "code": "view_security_definer",
         "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.org_leaderboard",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.sales_goal_progress",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.sales_goals_detailed",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
         "object": "public.v_extensions_audit",
         "severity": "ALTA"
       },
@@ -58851,7 +59163,31 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.mirror_carriers.mirror_carriers_read",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.mirror_contacts.mirror_contacts_read",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.mirror_employees.mirror_employees_read",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.mirror_origins.mirror_origins_read",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.mirror_suppliers.mirror_suppliers_read",
         "severity": "BAIXA"
       },
       {
@@ -61876,6 +62212,91 @@
         "name": "email_personalizado_por_destinatario",
         "statements": null,
         "version": "20261211120000"
+      },
+      {
+        "name": "crons_parados_em_uma_passada",
+        "statements": null,
+        "version": "20261211230000"
+      },
+      {
+        "name": "purge_dead_letter_escopo_org",
+        "statements": null,
+        "version": "20261212010000"
+      },
+      {
+        "name": "versionar_crons_producao",
+        "statements": null,
+        "version": "20261212020000"
+      },
+      {
+        "name": "indice_lusha_total_no_replay",
+        "statements": null,
+        "version": "20261212030000"
+      },
+      {
+        "name": "policies_admin_select_versionadas",
+        "statements": null,
+        "version": "20261212040000"
+      },
+      {
+        "name": "guard_service_or_admin_efetivo",
+        "statements": null,
+        "version": "20261212050000"
+      },
+      {
+        "name": "espelho_leitura_so_admin",
+        "statements": null,
+        "version": "20261212055000"
+      },
+      {
+        "name": "qualidade_origem_ignora_descadastro_excluido",
+        "statements": null,
+        "version": "20261212060000"
+      },
+      {
+        "name": "dashboard_receita_por_moeda",
+        "statements": null,
+        "version": "20261212070000"
+      },
+      {
+        "name": "etapas_do_funil_sem_duplicata",
+        "statements": null,
+        "version": "20261212100000"
+      },
+      {
+        "name": "qualificado_60_no_dashboard",
+        "statements": null,
+        "version": "20261212130000"
+      },
+      {
+        "name": "soft_delete_apenas_admin",
+        "statements": null,
+        "version": "20261212140000"
+      },
+      {
+        "name": "metas_e_ranking_por_moeda",
+        "statements": null,
+        "version": "20261212150000"
+      },
+      {
+        "name": "dashboard_stats_fuso_moeda_qualificado",
+        "statements": null,
+        "version": "20261212160000"
+      },
+      {
+        "name": "fk_org_do_coletor_de_erros",
+        "statements": null,
+        "version": "20261212170000"
+      },
+      {
+        "name": "refresh_org_scores_no_alcance_da_ui",
+        "statements": null,
+        "version": "20261212200000"
+      },
+      {
+        "name": "membro_desprovisionado_sem_acesso",
+        "statements": null,
+        "version": "20261214160000"
       }
     ],
     "policies": [
@@ -64132,7 +64553,7 @@
         ],
         "schema": "public",
         "table": "mirror_carriers",
-        "using": "true",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -64144,7 +64565,7 @@
         ],
         "schema": "public",
         "table": "mirror_contacts",
-        "using": "true",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -64156,7 +64577,7 @@
         ],
         "schema": "public",
         "table": "mirror_employees",
-        "using": "true",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -64180,7 +64601,7 @@
         ],
         "schema": "public",
         "table": "mirror_suppliers",
-        "using": "true",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -68519,6 +68940,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON api_keys FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "api_keys",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_audit_api_keys AFTER INSERT OR DELETE OR UPDATE ON api_keys FOR EACH ROW EXECUTE FUNCTION log_audit_event_safe()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.log_audit_event_safe",
@@ -68640,6 +69072,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON campaigns FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "campaigns",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_campaigns_status_transicao BEFORE UPDATE OF status ON campaigns FOR EACH ROW EXECUTE FUNCTION campaigns_status_transicao_valida()",
         "events": "UPDATE",
         "function": "public.campaigns_status_transicao_valida",
@@ -68704,6 +69147,17 @@
         "status": "enabled",
         "table": "companies",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON companies FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "companies",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER increment_companies_version BEFORE UPDATE ON companies FOR EACH ROW EXECUTE FUNCTION increment_version()",
@@ -68882,6 +69336,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON deals FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "deals",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER increment_deals_version BEFORE UPDATE ON deals FOR EACH ROW EXECUTE FUNCTION increment_version()",
         "events": "UPDATE",
         "function": "public.increment_version",
@@ -69014,6 +69479,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON email_accounts FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "email_accounts",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_audit_email_accounts AFTER INSERT OR DELETE OR UPDATE ON email_accounts FOR EACH ROW EXECUTE FUNCTION log_audit_event()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.log_audit_event",
@@ -69033,6 +69509,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "email_accounts",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON email_suppressions FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "email_suppressions",
         "timing": "BEFORE"
       },
       {
@@ -69058,6 +69545,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON email_templates FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "email_templates",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_email_templates_updated BEFORE UPDATE ON email_templates FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -69077,6 +69575,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "feature_flags",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON incidents FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "incidents",
         "timing": "BEFORE"
       },
       {
@@ -69366,6 +69875,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON organization_members FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "organization_members",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_audit_organization_members AFTER INSERT OR DELETE OR UPDATE ON organization_members FOR EACH ROW EXECUTE FUNCTION log_audit_event()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.log_audit_event",
@@ -69520,6 +70040,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON scheduled_reports FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "scheduled_reports",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_audit_scheduled_reports AFTER INSERT OR DELETE OR UPDATE ON scheduled_reports FOR EACH ROW EXECUTE FUNCTION log_audit_event_safe()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.log_audit_event_safe",
@@ -69608,6 +70139,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON stakeholders FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "stakeholders",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_audit_stakeholders AFTER INSERT OR DELETE OR UPDATE ON stakeholders FOR EACH ROW EXECUTE FUNCTION log_audit_event_safe()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.log_audit_event_safe",
@@ -69685,6 +70227,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON webhooks FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "webhooks",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_webhooks_updated BEFORE UPDATE ON webhooks FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -69749,6 +70302,17 @@
         "status": "enabled",
         "table": "workflows",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON workflows FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
+        "events": "UPDATE",
+        "function": "public.guard_soft_delete_apenas_admin",
+        "level": "ROW",
+        "name": "guard_soft_delete_apenas_admin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "workflows",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER trg_soft_delete_admin_workflows BEFORE INSERT OR UPDATE OF deleted_at ON workflows FOR EACH ROW EXECUTE FUNCTION enforce_soft_delete_admin_only()",
@@ -70064,7 +70628,7 @@
       },
       {
         "comment": "Ranking mensal por membro: negocios ganhos, receita, atividades e novas empresas.",
-        "definition": " WITH months AS (\n         SELECT DISTINCT date_trunc('month'::text, d.closed_at)::date AS month_start,\n            d.organization_id\n           FROM deals d\n          WHERE d.closed_at IS NOT NULL AND d.deleted_at IS NULL\n        UNION\n         SELECT DISTINCT date_trunc('month'::text, ac_1.created_at)::date AS date_trunc,\n            ac_1.organization_id\n           FROM deal_activities ac_1\n        ), base AS (\n         SELECT m.organization_id,\n            m.month_start,\n            om.user_id,\n            pr.full_name\n           FROM months m\n             JOIN organization_members om ON om.organization_id = m.organization_id\n             LEFT JOIN profiles pr ON pr.id = om.user_id\n        )\n SELECT b.organization_id,\n    b.user_id,\n    b.full_name,\n    b.month_start,\n    COALESCE(w.won_deals, 0::numeric) AS won_deals,\n    COALESCE(w.won_value, 0::numeric) AS won_value,\n    COALESCE(ac.activities, 0::numeric) AS activities,\n    COALESCE(co.new_companies, 0::numeric) AS new_companies,\n    COALESCE(w.won_value, 0::numeric) * 1.0 AS score_value\n   FROM base b\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS won_deals,\n            COALESCE(sum(d.value), 0::numeric) AS won_value\n           FROM deals d\n             JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text\n          WHERE d.organization_id = b.organization_id AND d.user_id = b.user_id AND d.deleted_at IS NULL AND d.closed_at >= b.month_start AND d.closed_at < (b.month_start + '1 mon'::interval)) w ON true\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS activities\n           FROM deal_activities a\n          WHERE a.organization_id = b.organization_id AND a.user_id = b.user_id AND a.created_at >= b.month_start AND a.created_at < (b.month_start + '1 mon'::interval)) ac ON true\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS new_companies\n           FROM companies c\n          WHERE c.organization_id = b.organization_id AND c.user_id = b.user_id AND c.created_at >= b.month_start AND c.created_at < (b.month_start + '1 mon'::interval)) co ON true;",
+        "definition": " WITH months AS (\n         SELECT DISTINCT date_trunc('month'::text, d.closed_at)::date AS month_start,\n            d.organization_id\n           FROM deals d\n          WHERE d.closed_at IS NOT NULL AND d.deleted_at IS NULL\n        UNION\n         SELECT DISTINCT date_trunc('month'::text, ac_1.created_at)::date AS date_trunc,\n            ac_1.organization_id\n           FROM deal_activities ac_1\n        ), base AS (\n         SELECT m.organization_id,\n            m.month_start,\n            om.user_id,\n            pr.full_name\n           FROM months m\n             JOIN organization_members om ON om.organization_id = m.organization_id\n             LEFT JOIN profiles pr ON pr.id = om.user_id\n        )\n SELECT b.organization_id,\n    b.user_id,\n    b.full_name,\n    b.month_start,\n    COALESCE(w.won_deals, 0::numeric) AS won_deals,\n    COALESCE(w.won_value, 0::numeric) AS won_value,\n    COALESCE(ac.activities, 0::numeric) AS activities,\n    COALESCE(co.new_companies, 0::numeric) AS new_companies,\n    COALESCE(w.won_value, 0::numeric) * 1.0 AS score_value,\n    COALESCE(w.won_value_by_currency, '[]'::jsonb) AS won_value_by_currency\n   FROM base b\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS won_deals,\n            COALESCE(sum(d.value), 0::numeric) AS won_value,\n            ( SELECT COALESCE(jsonb_agg(jsonb_build_object('currency', m.currency, 'total', m.total) ORDER BY m.total DESC), '[]'::jsonb) AS \"coalesce\"\n                   FROM ( SELECT COALESCE(NULLIF(upper(btrim(d2.currency)), ''::text), 'BRL'::text) AS currency,\n                            sum(d2.value) AS total\n                           FROM deals d2\n                             JOIN deal_stages s2 ON s2.id = d2.stage_id AND s2.type = 'won'::text\n                          WHERE d2.organization_id = b.organization_id AND d2.user_id = b.user_id AND d2.deleted_at IS NULL AND d2.closed_at >= b.month_start AND d2.closed_at < (b.month_start + '1 mon'::interval)\n                          GROUP BY (COALESCE(NULLIF(upper(btrim(d2.currency)), ''::text), 'BRL'::text))) m) AS won_value_by_currency\n           FROM deals d\n             JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text\n          WHERE d.organization_id = b.organization_id AND d.user_id = b.user_id AND d.deleted_at IS NULL AND d.closed_at >= b.month_start AND d.closed_at < (b.month_start + '1 mon'::interval)) w ON true\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS activities\n           FROM deal_activities a\n          WHERE a.organization_id = b.organization_id AND a.user_id = b.user_id AND a.created_at >= b.month_start AND a.created_at < (b.month_start + '1 mon'::interval)) ac ON true\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS new_companies\n           FROM companies c\n          WHERE c.organization_id = b.organization_id AND c.user_id = b.user_id AND c.created_at >= b.month_start AND c.created_at < (b.month_start + '1 mon'::interval)) co ON true;",
         "depends_on": [
           "public.companies",
           "public.deal_activities",
@@ -70075,17 +70639,15 @@
         ],
         "kind": "view",
         "name": "org_leaderboard",
-        "options": [
-          "security_invoker=true"
-        ],
+        "options": null,
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": true
+        "security_invoker": false
       },
       {
         "comment": "Progresso de cada meta medido contra deals/atividades/empresas reais.",
-        "definition": " SELECT g.id AS goal_id,\n    g.organization_id,\n    g.owner_id,\n    g.period,\n    g.period_start,\n    g.metric,\n    g.target,\n        CASE g.metric\n            WHEN 'won_value'::text THEN COALESCE(w.total_value, 0::numeric)\n            WHEN 'won_deals'::text THEN COALESCE(w.deal_count, 0::numeric)\n            WHEN 'activities'::text THEN COALESCE(a.activity_count, 0::numeric)\n            WHEN 'new_companies'::text THEN COALESCE(c.company_count, 0::numeric)\n            ELSE 0::numeric\n        END AS achieved,\n        CASE\n            WHEN g.target > 0::numeric THEN round(\n            CASE g.metric\n                WHEN 'won_value'::text THEN COALESCE(w.total_value, 0::numeric)\n                WHEN 'won_deals'::text THEN COALESCE(w.deal_count, 0::numeric)\n                WHEN 'activities'::text THEN COALESCE(a.activity_count, 0::numeric)\n                WHEN 'new_companies'::text THEN COALESCE(c.company_count, 0::numeric)\n                ELSE 0::numeric\n            END / g.target * 100::numeric, 1)\n            ELSE 0::numeric\n        END AS pct\n   FROM sales_goals g\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS deal_count,\n            COALESCE(sum(d.value), 0::numeric) AS total_value\n           FROM deals d\n             JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text\n          WHERE d.organization_id = g.organization_id AND d.deleted_at IS NULL AND (g.owner_id IS NULL OR d.user_id = g.owner_id) AND d.closed_at >= g.period_start AND d.closed_at < (g.period_start +\n                CASE g.period\n                    WHEN 'month'::text THEN '1 mon'::interval\n                    WHEN 'quarter'::text THEN '3 mons'::interval\n                    ELSE '1 year'::interval\n                END)) w ON g.metric = ANY (ARRAY['won_value'::text, 'won_deals'::text])\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS activity_count\n           FROM deal_activities ac\n          WHERE ac.organization_id = g.organization_id AND (g.owner_id IS NULL OR ac.user_id = g.owner_id) AND ac.created_at >= g.period_start AND ac.created_at < (g.period_start +\n                CASE g.period\n                    WHEN 'month'::text THEN '1 mon'::interval\n                    WHEN 'quarter'::text THEN '3 mons'::interval\n                    ELSE '1 year'::interval\n                END)) a ON g.metric = 'activities'::text\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS company_count\n           FROM companies co\n          WHERE co.organization_id = g.organization_id AND (g.owner_id IS NULL OR co.user_id = g.owner_id) AND co.created_at >= g.period_start AND co.created_at < (g.period_start +\n                CASE g.period\n                    WHEN 'month'::text THEN '1 mon'::interval\n                    WHEN 'quarter'::text THEN '3 mons'::interval\n                    ELSE '1 year'::interval\n                END)) c ON g.metric = 'new_companies'::text;",
+        "definition": " SELECT g.id AS goal_id,\n    g.organization_id,\n    g.owner_id,\n    g.period,\n    g.period_start,\n    g.metric,\n    g.target,\n        CASE g.metric\n            WHEN 'won_value'::text THEN COALESCE(w.total_value, 0::numeric)\n            WHEN 'won_deals'::text THEN COALESCE(w.deal_count, 0::numeric)\n            WHEN 'activities'::text THEN COALESCE(a.activity_count, 0::numeric)\n            WHEN 'new_companies'::text THEN COALESCE(c.company_count, 0::numeric)\n            ELSE 0::numeric\n        END AS achieved,\n        CASE\n            WHEN g.target > 0::numeric THEN round(\n            CASE g.metric\n                WHEN 'won_value'::text THEN COALESCE(w.total_value, 0::numeric)\n                WHEN 'won_deals'::text THEN COALESCE(w.deal_count, 0::numeric)\n                WHEN 'activities'::text THEN COALESCE(a.activity_count, 0::numeric)\n                WHEN 'new_companies'::text THEN COALESCE(c.company_count, 0::numeric)\n                ELSE 0::numeric\n            END / g.target * 100::numeric, 1)\n            ELSE 0::numeric\n        END AS pct,\n    COALESCE(by_cur.totals, '[]'::jsonb) AS achieved_by_currency\n   FROM sales_goals g\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS deal_count,\n            COALESCE(sum(d.value), 0::numeric) AS total_value\n           FROM deals d\n             JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text\n          WHERE d.organization_id = g.organization_id AND d.deleted_at IS NULL AND (g.owner_id IS NULL OR d.user_id = g.owner_id) AND d.closed_at >= g.period_start AND d.closed_at < (g.period_start +\n                CASE g.period\n                    WHEN 'month'::text THEN '1 mon'::interval\n                    WHEN 'quarter'::text THEN '3 mons'::interval\n                    ELSE '1 year'::interval\n                END)) w ON g.metric = ANY (ARRAY['won_value'::text, 'won_deals'::text])\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS activity_count\n           FROM deal_activities ac\n          WHERE ac.organization_id = g.organization_id AND (g.owner_id IS NULL OR ac.user_id = g.owner_id) AND ac.created_at >= g.period_start AND ac.created_at < (g.period_start +\n                CASE g.period\n                    WHEN 'month'::text THEN '1 mon'::interval\n                    WHEN 'quarter'::text THEN '3 mons'::interval\n                    ELSE '1 year'::interval\n                END)) a ON g.metric = 'activities'::text\n     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS company_count\n           FROM companies co\n          WHERE co.organization_id = g.organization_id AND (g.owner_id IS NULL OR co.user_id = g.owner_id) AND co.created_at >= g.period_start AND co.created_at < (g.period_start +\n                CASE g.period\n                    WHEN 'month'::text THEN '1 mon'::interval\n                    WHEN 'quarter'::text THEN '3 mons'::interval\n                    ELSE '1 year'::interval\n                END)) c ON g.metric = 'new_companies'::text\n     LEFT JOIN LATERAL ( SELECT jsonb_agg(jsonb_build_object('currency', m.currency, 'total', m.total) ORDER BY m.total DESC) AS totals\n           FROM ( SELECT COALESCE(NULLIF(upper(btrim(d.currency)), ''::text), 'BRL'::text) AS currency,\n                    sum(d.value) AS total\n                   FROM deals d\n                     JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text\n                  WHERE d.organization_id = g.organization_id AND d.deleted_at IS NULL AND (g.owner_id IS NULL OR d.user_id = g.owner_id) AND d.closed_at >= g.period_start AND d.closed_at < (g.period_start +\n                        CASE g.period\n                            WHEN 'month'::text THEN '1 mon'::interval\n                            WHEN 'quarter'::text THEN '3 mons'::interval\n                            ELSE '1 year'::interval\n                        END)\n                  GROUP BY (COALESCE(NULLIF(upper(btrim(d.currency)), ''::text), 'BRL'::text))) m) by_cur ON g.metric = 'won_value'::text;",
         "depends_on": [
           "public.companies",
           "public.deal_activities",
@@ -70095,17 +70657,15 @@
         ],
         "kind": "view",
         "name": "sales_goal_progress",
-        "options": [
-          "security_invoker=true"
-        ],
+        "options": null,
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": true
+        "security_invoker": false
       },
       {
         "comment": null,
-        "definition": " SELECT p.goal_id,\n    p.organization_id,\n    p.owner_id,\n    p.period,\n    p.period_start,\n    p.metric,\n    p.target,\n    p.achieved,\n    p.pct,\n    pr.full_name AS owner_name,\n    g.created_at,\n    g.updated_at\n   FROM sales_goal_progress p\n     JOIN sales_goals g ON g.id = p.goal_id\n     LEFT JOIN profiles pr ON pr.id = p.owner_id;",
+        "definition": " SELECT p.goal_id,\n    p.organization_id,\n    p.owner_id,\n    p.period,\n    p.period_start,\n    p.metric,\n    p.target,\n    p.achieved,\n    p.pct,\n    pr.full_name AS owner_name,\n    g.created_at,\n    g.updated_at,\n    p.achieved_by_currency\n   FROM sales_goal_progress p\n     JOIN sales_goals g ON g.id = p.goal_id\n     LEFT JOIN profiles pr ON pr.id = p.owner_id;",
         "depends_on": [
           "public.profiles",
           "public.sales_goal_progress",
@@ -70113,13 +70673,11 @@
         ],
         "kind": "view",
         "name": "sales_goals_detailed",
-        "options": [
-          "security_invoker=true"
-        ],
+        "options": null,
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": true
+        "security_invoker": false
       },
       {
         "comment": "NPS oficial (promotores - detratores) e CSAT normalizado, somente respostas concluidas.",

@@ -50,6 +50,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| deal_stages_org_nome_uk | btree | organization_id | sim | sim |  | `CREATE UNIQUE INDEX deal_stages_org_nome_uk ON public.deal_stages USING btree (organization_id, lower(btrim(name)))` |
 | deal_stages_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX deal_stages_pkey ON public.deal_stages USING btree (id)` |
 | idx_deal_stages_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_deal_stages_org ON public.deal_stages USING btree (organization_id)` |
 | idx_deal_stages_user_pos | btree | user_id, position | não | sim |  | `CREATE INDEX idx_deal_stages_user_pos ON public.deal_stages USING btree (user_id, "position")` |

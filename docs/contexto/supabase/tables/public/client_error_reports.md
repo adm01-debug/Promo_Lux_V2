@@ -36,6 +36,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| client_error_reports_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | client_error_reports_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['error'::text, 'unhandledrejection'::text, 'react'::text, 'query'::text]))` |  |  | sim |
 | client_error_reports_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
@@ -46,6 +47,7 @@
 |---|---|---|---|---|---|---|
 | client_error_reports_fingerprint_idx | btree | fingerprint, ocorrido_em | não | sim |  | `CREATE INDEX client_error_reports_fingerprint_idx ON public.client_error_reports USING btree (fingerprint, ocorrido_em DESC)` |
 | client_error_reports_ocorrido_em_idx | btree | ocorrido_em | não | sim |  | `CREATE INDEX client_error_reports_ocorrido_em_idx ON public.client_error_reports USING btree (ocorrido_em DESC)` |
+| client_error_reports_organization_id_idx | btree | organization_id, ocorrido_em | não | sim |  | `CREATE INDEX client_error_reports_organization_id_idx ON public.client_error_reports USING btree (organization_id, ocorrido_em DESC)` |
 | client_error_reports_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX client_error_reports_pkey ON public.client_error_reports USING btree (id)` |
 
 

@@ -740,6 +740,7 @@ _nenhum_
 | public.get_survey_by_token(_token text) | authenticated | EXECUTE |
 | public.get_survey_by_token(_token text) | service_role | EXECUTE |
 | public.get_warmup_slot(_org_id uuid, _campaign_id uuid) | service_role | EXECUTE |
+| public.guard_soft_delete_apenas_admin() | service_role | EXECUTE |
 | public.handle_new_organization() | authenticated | EXECUTE |
 | public.handle_new_organization() | service_role | EXECUTE |
 | public.handle_new_user() | authenticated | EXECUTE |

@@ -63,7 +63,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `true` |
+| USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
 

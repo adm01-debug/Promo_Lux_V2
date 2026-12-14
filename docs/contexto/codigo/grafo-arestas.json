@@ -1146,6 +1146,7 @@
    "src/hooks/useDeals.ts",
    "src/hooks/useLostReasons.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/audio-ligacao.ts",
    "src/lib/deal-stages.ts"
   ],
   "src/components/lux/deals/DealTasksPanel.tsx": [
@@ -2855,6 +2856,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/AdminCompanies.tsx": [
+   "src/components/lux/DemoNotice.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -2863,11 +2865,13 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/CnpjSettingsPage.tsx": [
+   "src/components/lux/DemoNotice.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
+   "src/contexts/demo-context.ts",
    "src/hooks/useCnpjAutoEnrichSetting.ts",
    "src/hooks/useCnpjEnrichFailures.ts",
    "src/integrations/supabase/client.ts",
@@ -2920,6 +2924,7 @@
    "src/hooks/useLoginForm.ts"
   ],
   "src/pages/Monitoring.tsx": [
+   "src/components/lux/DemoNotice.tsx",
    "src/components/lux/OrgProxiesView.tsx",
    "src/components/lux/automations/AutomationsRealtimeView.tsx",
    "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx",
@@ -2971,6 +2976,7 @@
    "src/components/ui/tabs.tsx",
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
+   "src/contexts/demo-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/useRealtimeScrapeJobs.ts",
@@ -3125,6 +3131,7 @@
    "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/conversation-intel/index.ts": [
+   "supabase/functions/_shared/conversation-intel-core.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/llm-config.ts"

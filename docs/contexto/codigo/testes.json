@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 309,
+ "total": 311,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 285
+  "unit": 287
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 247
+   "arquivos": 249
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -95,9 +95,9 @@
   {
    "arquivo": "e2e/instagram-dlq-replay.spec.ts",
    "tipo": "e2e",
-   "linhas": 235,
+   "linhas": 242,
    "testa": [],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "e2e/instagram-worker-smoke.spec.ts",
@@ -141,11 +141,11 @@
   {
    "arquivo": "e2e/monitoring-navigation.spec.ts",
    "tipo": "e2e",
-   "linhas": 37,
+   "linhas": 55,
    "testa": [
     "playwright-fixture.ts"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "e2e/navigation.spec.ts",
@@ -1629,6 +1629,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/lib/__tests__/audio-ligacao.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/lib/audio-ligacao.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/lib/__tests__/campaign-start.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -2200,6 +2209,15 @@
     "supabase/functions/_shared/company-validation.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+   "tipo": "unit",
+   "linhas": 164,
+   "testa": [
+    "supabase/functions/_shared/conversation-intel-core.ts"
+   ],
+   "casos": 24
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
@@ -3032,6 +3050,7 @@
   "src/lib/api/workflows.ts": 1,
   "src/lib/apiRateLimit.ts": 1,
   "src/lib/attribution.ts": 1,
+  "src/lib/audio-ligacao.ts": 1,
   "src/lib/campaign-start.ts": 1,
   "src/lib/campaigns.ts": 1,
   "src/lib/cohort.ts": 1,
@@ -3094,6 +3113,7 @@
   "supabase/functions/_shared/companies-upsert.ts": 1,
   "supabase/functions/_shared/company-domain.ts": 1,
   "supabase/functions/_shared/company-validation.ts": 1,
+  "supabase/functions/_shared/conversation-intel-core.ts": 1,
   "supabase/functions/_shared/cors.ts": 1,
   "supabase/functions/_shared/crm-empresa.ts": 2,
   "supabase/functions/_shared/cron-auth.ts": 1,

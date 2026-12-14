@@ -48,6 +48,7 @@
   "supabase/functions/_shared/__tests__/chaos.test.ts",
   "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
   "supabase/functions/_shared/__tests__/company-validation.test.ts",
+  "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
   "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
   "supabase/functions/_shared/__tests__/cors.test.ts",
   "supabase/functions/_shared/__tests__/crm-empresa.test.ts",
@@ -113,6 +114,7 @@
   "supabase/functions/_shared/companies-upsert.ts",
   "supabase/functions/_shared/company-domain.ts",
   "supabase/functions/_shared/company-validation.ts",
+  "supabase/functions/_shared/conversation-intel-core.ts",
   "supabase/functions/_shared/cookies.ts",
   "supabase/functions/_shared/cors.ts",
   "supabase/functions/_shared/crm-empresa.ts",
@@ -590,7 +592,7 @@
    "nome": "conversation-intel",
    "entrada": "supabase/functions/conversation-intel/index.ts",
    "arquivos": 1,
-   "linhas": 159,
+   "linhas": 202,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -611,6 +613,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "conversation-intel-core.ts",
     "cors.ts",
     "fetch-timeout.ts",
     "llm-config.ts"

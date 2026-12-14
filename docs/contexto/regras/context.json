@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b65e5ad90a369b7d832c9a8717b8df3f3317458f",
+  "sha": "b060de631c736a4e4846829588011c7a9300f850",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 00:24 UTC",
-  "files_total": 1693,
-  "code_files": 1454,
-  "code_lines": 206202
+  "generated_at": "2026-12-14 01:44 UTC",
+  "files_total": 1699,
+  "code_files": 1458,
+  "code_lines": 207064
  },
  "version": "1.3.2",
- "facts_hash": "a4c8dcd64923db0c",
+ "facts_hash": "e9716ffb76d5390c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 614,
+   ".ts": 618,
    ".sql": 434,
    ".tsx": 368,
    ".mjs": 28,
@@ -38510,7 +38510,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 9
+    "deps_count": 12
    },
    {
     "path": "",
@@ -38532,7 +38532,7 @@
      "reatribuir_registros",
      "transferir_propriedade"
     ],
-    "deps_count": 19
+    "deps_count": 21
    },
    {
     "path": "",
@@ -38665,7 +38665,7 @@
      "source_quality_report",
      "transferir_propriedade"
     ],
-    "deps_count": 140
+    "deps_count": 142
    },
    {
     "path": "",
@@ -42042,7 +42042,7 @@
   {
    "module": "e2e",
    "files": 20,
-   "lines": 2406,
+   "lines": 2431,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -42317,7 +42317,7 @@
   {
    "module": "src/components",
    "files": 385,
-   "lines": 63049,
+   "lines": 63156,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -42871,8 +42871,8 @@
   },
   {
    "module": "src/lib",
-   "files": 117,
-   "lines": 11320,
+   "files": 119,
+   "lines": 11496,
    "tables": [
     "campaigns",
     "companies",
@@ -42883,6 +42883,7 @@
    "exports": [
     "apiRateLimit.ts: LIMITE_REQUISICOES_POR_HORA, PERCENTUAL_DE_ATENCAO, JanelaDeRateLimit, ConsumoDaChave, calcularConsumoDaChave, consumoEmAtencao",
     "attribution.ts: ModeloAtribuicao, ToqueDeCampanha, NegocioFechado, CampanhaAtribuida, Atribuicao, calcularAtribuicao",
+    "audio-ligacao.ts: MAX_AUDIO_BYTES_UI, MIMES_DE_AUDIO_ACEITOS, ACCEPT_DE_AUDIO, ValidacaoDeArquivo, validarArquivoDeAudio, arrayBufferParaBase64",
     "campaign-start.ts: dataDeInicioParaIso, dataDeInicioParaCampo, SituacaoDeInicio, situacaoDeInicio",
     "campaigns.ts: CampaignStatus, isCampaignStatus, CampaignTransitionResult, checkCampaignTransition, campaignToggleAction, campaignHasEmailStep",
     "cnpj.ts: normalizeCnpj, formatCnpj, isValidCnpj",
@@ -42919,16 +42920,15 @@
     "rlsRegistry.ts: RLS_REGISTRY_TABLES, RLS_REGISTRY_EXEMPT",
     "safe-next-path.ts: safeNextPath",
     "sanitize.ts: escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail",
-    "signal-groups.ts: SinalAgrupavel, GrupoDeSinais, agruparPorEmpresa",
-    "sourceQualityReport.ts: ContactSource, SourceQualityRow, SourceTotals, SourceDelta, totalsForSource, compareSources"
+    "signal-groups.ts: SinalAgrupavel, GrupoDeSinais, agruparPorEmpresa"
    ],
    "docs": [
     "apiRateLimit.ts: Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
     "attribution.ts: Atribuicao multi-toque: distribui a receita dos negocios ganhos entre as campanhas que tocaram a empresa antes do fechamento. Um \"toque\" e uma linha de `campaign_recipients` (uma campanha alcancou uma empresa). Negocios cuja empresa nunca foi tocada ficam em `receitaSemAtribuicao` - sem isso o relat …",
+    "audio-ligacao.ts: Utilitários do envio de áudio de ligação para o `conversation-intel`. Ficam fora do componente porque são regras (limite de tamanho, conversão binário→base64 em blocos, rótulo do talk ratio) que precisam de teste e que não dependem de React.",
     "campaign-start.ts: Data de inicio da campanha: o valor do `<input type=\"date\">` e \"AAAA-MM-DD\" no fuso do navegador, e o banco guarda `timestamp with time zone`. Converter ao meio-dia UTC evita que a campanha \"comece\" no dia anterior em fuso negativo - o navegador do usuario no Brasil (UTC-3) mostraria a data certa, m …",
     "campaigns.ts: Etapa 108 (achado G29-2): transicoes validas de campanha num unico lugar. O botao da tela era uma alternancia de dois estados (\"active\" <-> qualquer outra coisa) numa entidade que tem quatro. Consequencia: rascunho virava ativa por um clique e, pior, campanha CONCLUIDA voltava a ativa e recomecava a …",
-    "cnpj.ts: Utilitários de CNPJ — normalização e validação dos dígitos verificadores. Espelha a lógica usada na edge function `cnpj-enrich`.",
-    "cohort.ts: F4 — cohort analysis (gap do docs/auditoria-planejado/02-gaps-enterprise.md). Coorte = empresas criadas no mesmo mes. Para cada coorte contamos quantas empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos a entrada. E a leitura que responde \"o lead que entra em marco converte …"
+    "cnpj.ts: Utilitários de CNPJ — normalização e validação dos dígitos verificadores. Espelha a lógica usada na edge function `cnpj-enrich`."
    ],
    "deps": [
     "@lovable.dev/mcp-js",
@@ -42953,6 +42953,7 @@
    "file_list": [
     "src/lib/apiRateLimit.ts",
     "src/lib/attribution.ts",
+    "src/lib/audio-ligacao.ts",
     "src/lib/campaign-start.ts",
     "src/lib/campaigns.ts",
     "src/lib/cnpj.ts",
@@ -43004,6 +43005,7 @@
     "src/lib/xlsx.ts",
     "src/lib/__tests__/apiRateLimit.test.ts",
     "src/lib/__tests__/attribution.test.ts",
+    "src/lib/__tests__/audio-ligacao.test.ts",
     "src/lib/__tests__/campaign-start.test.ts",
     "src/lib/__tests__/campaigns.test.ts",
     "src/lib/__tests__/cohort.test.ts",
@@ -43028,15 +43030,13 @@
     "src/lib/__tests__/reportarErro.test.ts",
     "src/lib/__tests__/rlsRegistrySync.test.ts",
     "src/lib/__tests__/safe-next-path.test.ts",
-    "src/lib/__tests__/sanitize.test.ts",
-    "src/lib/__tests__/signal-groups.test.ts",
-    "src/lib/__tests__/task-recurrence.test.ts"
+    "src/lib/__tests__/sanitize.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 15,
-   "lines": 2777,
+   "lines": 2793,
    "tables": [
     "automation_alerts",
     "scrape_jobs"
@@ -43144,8 +43144,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 241,
-   "lines": 42788,
+   "files": 243,
+   "lines": 43326,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -43235,6 +43235,7 @@
     "companies-upsert.ts: UpsertStrategy, UpsertCompaniesResult, upsertCompanies",
     "company-domain.ts: normalizeDomain, DomainCandidates, ResolvedDomain, resolveCompanyDomain",
     "company-validation.ts: normalizeCnpj, isValidCnpj, validateCompanyPayload",
+    "conversation-intel-core.ts: SegmentoTranscricao, TalkRatio, AnaliseNormalizada, MAX_AUDIO_BYTES, MAX_TRANSCRICAO_SEGMENTOS, FORMATOS_DE_AUDIO",
     "cookies.ts: ServicoCookie, VaultCookie, CookieVaultUnavailable, CookieNotReady, fetchAllCookies, getCookie",
     "cors.ts: CorsHeaders, corsHeaders, ORIGENS_PERMITIDAS, origemPermitida, corsPara",
     "crm-empresa.ts: EmpresaParaCrm, dominioDaEmpresa, textoOuVazio, inteiroOuVazio, semIndefinidos",
@@ -43261,8 +43262,7 @@
     "lusha-departments.ts: LUSHA_DEPARTMENTS, DEPARTMENT_MAP, normalizeDepartmentKey, mapDepartment, DepartmentResolution, resolveDepartments",
     "notification-preferences.ts: NotificationPrefKey, NotificationPrefs, NOTIFICATION_PREFS_DEFAULT, notificacaoPermitida, filtrarPorPreferencia",
     "omkar-gmaps-config.ts: LuxScrapeConfig, OmkarReviewsSort, OmkarTaskInput, OmkarMapResult, normalizeLang, MapOptions",
-    "oracle-logger.ts: OracleLoggerInit, LogLevel, LogEntry, OracleLogger",
-    "org-credit-budget.ts: OrgCreditBudgetDecision, parseOrgCreditBudgetDecision, OrgCreditBudgetClient, OrgCreditBudgetCheck, checkOrgCreditBudget, budgetRefusalMessage"
+    "oracle-logger.ts: OracleLoggerInit, LogLevel, LogEntry, OracleLogger"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -43298,6 +43298,7 @@
     "supabase/functions/_shared/companies-upsert.ts",
     "supabase/functions/_shared/company-domain.ts",
     "supabase/functions/_shared/company-validation.ts",
+    "supabase/functions/_shared/conversation-intel-core.ts",
     "supabase/functions/_shared/cookies.ts",
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/crm-empresa.ts",
@@ -43360,11 +43361,10 @@
     "supabase/functions/_shared/__tests__/chaos.test.ts",
     "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
     "supabase/functions/_shared/__tests__/company-validation.test.ts",
+    "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
     "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
     "supabase/functions/_shared/__tests__/cors.test.ts",
-    "supabase/functions/_shared/__tests__/crm-empresa.test.ts",
-    "supabase/functions/_shared/__tests__/crm-sync.test.ts",
-    "supabase/functions/_shared/__tests__/cron-auth.test.ts"
+    "supabase/functions/_shared/__tests__/crm-empresa.test.ts"
    ]
   },
   {
@@ -46220,11 +46220,15 @@
     "e2e/companies-crud.spec.ts",
     "e2e/dlq-web-smoke.spec.ts",
     "e2e/helpers/auth.ts",
+    "e2e/instagram-dlq-replay.spec.ts",
+    "e2e/monitoring-navigation.spec.ts",
     "e2e/oracle-decisor-flow.spec.ts"
    ],
    "E2E_TEST_PASSWORD": [
     "e2e/dlq-web-smoke.spec.ts",
     "e2e/helpers/auth.ts",
+    "e2e/instagram-dlq-replay.spec.ts",
+    "e2e/monitoring-navigation.spec.ts",
     "e2e/oracle-decisor-flow.spec.ts"
    ],
    "E2E_USER_A_EMAIL": [
@@ -49233,7 +49237,11 @@
    },
    {
     "file": "src/components/lux/deals/DealDetailDrawer.tsx",
-    "msg": "Escreva o texto antes de analisar"
+    "msg": "Escreva o texto ou anexe o áudio da ligação"
+   },
+   {
+    "file": "src/components/lux/deals/DealDetailDrawer.tsx",
+    "msg": "Não foi possível ler o arquivo de áudio"
    },
    {
     "file": "src/components/lux/integrations/AuthUrlConfirmDialog.tsx",
@@ -51012,6 +51020,18 @@
     "text": "campanha uma unica vez por negocio."
    },
    {
+    "file": "src/lib/audio-ligacao.ts",
+    "text": "* Ficam fora do componente porque são regras (limite de tamanho, conversão"
+   },
+   {
+    "file": "src/lib/audio-ligacao.ts",
+    "text": "* Mesmo limite do backend: o gateway só aceita inline até ~15 MB. */"
+   },
+   {
+    "file": "src/lib/audio-ligacao.ts",
+    "text": "1024)).toFixed(1)} MB — o limite é ${MAX_AUDIO_BYTES_UI / (1024 * 1024)} MB`,"
+   },
+   {
     "file": "src/lib/campaigns.ts",
     "text": "* Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o"
    },
@@ -51318,6 +51338,14 @@
    {
     "file": "supabase/functions/_shared/company-validation.ts",
     "text": "function roda em Deno e nao importa de `src/`. Se a regra mudar, mude nos dois."
+   },
+   {
+    "file": "supabase/functions/_shared/conversation-intel-core.ts",
+    "text": "* Limite do inline de áudio do gateway (base64 infla ~33% sobre os bytes). */"
+   },
+   {
+    "file": "supabase/functions/_shared/conversation-intel-core.ts",
+    "text": "1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`,"
    },
    {
     "file": "supabase/functions/_shared/cookies.ts",
@@ -58961,6 +58989,16 @@
     "value": "80"
    },
    {
+    "file": "src/lib/audio-ligacao.ts",
+    "name": "MAX_AUDIO_BYTES_UI",
+    "value": "15"
+   },
+   {
+    "file": "src/lib/audio-ligacao.ts",
+    "name": "BLOCO",
+    "value": "0"
+   },
+   {
     "file": "src/lib/geo.ts",
     "name": "RAIO_DA_TERRA_KM",
     "value": "6371"
@@ -59079,6 +59117,16 @@
     "file": "supabase/functions/_shared/circuit-breaker.ts",
     "name": "CLOSED_CACHE_TTL_MS",
     "value": "3000"
+   },
+   {
+    "file": "supabase/functions/_shared/conversation-intel-core.ts",
+    "name": "MAX_AUDIO_BYTES",
+    "value": "15"
+   },
+   {
+    "file": "supabase/functions/_shared/conversation-intel-core.ts",
+    "name": "MAX_TRANSCRICAO_SEGMENTOS",
+    "value": "400"
    },
    {
     "file": "supabase/functions/_shared/descadastro.ts",
@@ -63413,6 +63461,18 @@
    {
     "file": "supabase/functions/conversation-intel/index.ts",
     "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/conversation-intel/index.ts",
+    "field": "type",
+    "value": "input_audio",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/conversation-intel/index.ts",
+    "field": "type",
     "value": "conversation_intel",
     "kind": "escreve"
    },
@@ -65717,6 +65777,12 @@
     "body": "const toquesPorEmpresa = new Map<string, ToqueDeCampanha[]>(); const totalDeToques = new Map<string, number>(); const nomeDaCampanha = new Map<string, string>(); for (const t of toques) { if (!t.companyId || !t.campaignId) continue; if (emMilissegundos(t.em) === null) continue; const lista = toquesPorEmpresa.get(t.companyId); if (lista) lista.push(t); else toquesPorEmpresa.set(t.companyId, [t]); totalDeToques.set(t.campaignId, (totalDeToques.get(t.campaignId) ?? 0) + 1); if (t.campanha) nomeDaCa …"
    },
    {
+    "file": "src/lib/audio-ligacao.ts",
+    "name": "validarArquivoDeAudio",
+    "params": "arquivo: { type?: string; size?: number; name?: string }",
+    "body": "const tipo = (arquivo.type ?? \"\").split(\";\")[0].trim().toLowerCase(); const extensao = (arquivo.name ?? \"\").toLowerCase().split(\".\").pop() ?? \"\"; const mime = MIMES_DE_AUDIO_ACEITOS.includes(tipo) ? tipo : ({ wav: \"audio/wav\", mp3: \"audio/mpeg\", ogg: \"audio/ogg\", opus: \"audio/ogg\", webm: \"audio/webm\", m4a: \"audio/mp4\", mp4: \"audio/mp4\", aac: \"audio/aac\", flac: \"audio/flac\" } as Record<string, string>)[extensao]; if (!mime) return { ok: false, erro: \"Formato de áudio não suportado (use wav, mp3, …"
+   },
+   {
     "file": "src/lib/cnpj.ts",
     "name": "calc",
     "params": "base: string, weights: number[]",
@@ -65895,6 +65961,18 @@
     "name": "validateCompanyPayload",
     "params": "body: Record<string, unknown>,",
     "body": "const erros: string[] = []; const texto = (campo: string): string | null => { const v = body[campo]; if (v === undefined || v === null) return null; return typeof v === \"string\" ? v : null; }; const cnpj = texto(\"cnpj\"); if (cnpj !== null && cnpj.trim() !== \"\" && !isValidCnpj(cnpj)) { erros.push(\"cnpj invalido: envie os 14 digitos de um CNPJ real\"); } const email = texto(\"email\"); if (email !== null && email.trim() !== \"\" && !EMAIL_RE.test(email.trim())) { erros.push(\"email invalido\"); } for (co …"
+   },
+   {
+    "file": "supabase/functions/_shared/conversation-intel-core.ts",
+    "name": "validarAudio",
+    "params": "mime: string | undefined, base64: string | undefined",
+    "body": "if (!base64 || base64.trim().length === 0) return { ok: false, erro: \"audio_base64 vazio\" }; const tipo = (mime ?? \"\").split(\";\")[0].trim().toLowerCase(); const format = FORMATOS_DE_AUDIO[tipo]; if (!format) { return { ok: false, erro: `audio_mime nao suportado: ${tipo || \"(vazio)\"}. Use um destes: ${Object.keys(FORMATOS_DE_AUDIO).join(\", \")}`, }; } const limpo = base64.replace(/\\s+/g, \"\"); if (!/^[A-Za-z0-9+/=]+$/.test(limpo)) return { ok: false, erro: \"audio_base64 invalido (nao e base64)\" }; …"
+   },
+   {
+    "file": "supabase/functions/_shared/conversation-intel-core.ts",
+    "name": "calcularTalkRatio",
+    "params": "segmentos: SegmentoTranscricao[]",
+    "body": "let vendedor = 0; let cliente = 0; for (const s of segmentos) { const peso = s.text.trim().length; if (s.speaker === \"vendedor\") vendedor += peso; else if (s.speaker === \"cliente\") cliente += peso; } if (vendedor === 0 || cliente === 0) return null; return normalizarTalkRatio(vendedor, cliente);"
    },
    {
     "file": "supabase/functions/_shared/email-permutator.ts",
@@ -66831,6 +66909,10 @@
     "line": "// aceita sem consultar o banco. Reduz load em ~80% em cenário de carga"
    },
    {
+    "file": "supabase/functions/_shared/conversation-intel-core.ts",
+    "line": "/** Limite do inline de áudio do gateway (base64 infla ~33% sobre os bytes). */"
+   },
+   {
     "file": "supabase/functions/_shared/cookies.ts",
     "line": "// Jitter ±30% para evitar thundering herd quando múltiplas edges falham simultaneamente"
    },
@@ -67131,6 +67213,14 @@
    {
     "file": "e2e/mobile-screens.spec.ts",
     "name": "telas sem dados de exemplo mostram o aviso e o caminho de volta"
+   },
+   {
+    "file": "e2e/monitoring-navigation.spec.ts",
+    "name": "Monitoramento — demonstração"
+   },
+   {
+    "file": "e2e/monitoring-navigation.spec.ts",
+    "name": "explica a ausência de dados em vez de mostrar tela vazia"
    },
    {
     "file": "e2e/monitoring-navigation.spec.ts",
@@ -71565,6 +71655,66 @@
     "name": "sem toques nao divide por zero"
    },
    {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "validacao do arquivo de audio"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "aceita mime conhecido"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "deduz o mime pela extensao quando o sistema nao informa"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "recusa formato desconhecido"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "recusa arquivo vazio"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "recusa acima do limite"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "conversao para base64"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "converte bytes"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "converte payload maior que um bloco sem estourar"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "talk ratio no front"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "monta rotulo somando o que veio"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "ignora formato invalido"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "transcricao no front"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "descarta segmentos sem texto"
+   },
+   {
+    "file": "src/lib/__tests__/audio-ligacao.test.ts",
+    "name": "nao quebra com metadata ausente"
+   },
+   {
     "file": "src/lib/__tests__/campaign-start.test.ts",
     "name": "data de inicio da campanha"
    },
@@ -73747,6 +73897,122 @@
    {
     "file": "supabase/functions/_shared/__tests__/company-validation.test.ts",
     "name": "recusa name vazio mas aceita PATCH sem name"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "validacao de audio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "aceita wav e calcula os bytes reais"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "reconhece mp3 com parametro de codec no mime"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "recusa formato desconhecido listando os aceitos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "recusa base64 vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "recusa base64 com caractere invalido"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "recusa audio acima do limite do gateway"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "segmentacao de texto rotulado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "separa falas e junta continuacao na ultima"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "texto sem rotulo nao gera segmento"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "talk ratio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "mede por caracteres dos segmentos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "devolve null quando so um lado fala"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "arredonda mantendo soma 100"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "recusa pesos invalidos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "normalizacao da analise"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "traduz variacoes do provedor e limita o score"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "normaliza papeis da transcricao e calcula talk ratio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "aceita talk_ratio com chaves em ingles"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "nao inventa talk ratio sem transcricao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "entrega contrato completo quando o provedor devolve lixo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "descarta estagio fora do vocabulario"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "extracao de json e textos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "remove cerca de markdown"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "recorta prosa em volta do objeto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "json invalido vira objeto vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "monta a mensagem com e sem audio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "formata transcricao truncando"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+    "name": "escolhe o prompt certo por modalidade"
    },
    {
     "file": "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
@@ -89894,6 +90160,7 @@
       "escreve:src/lib/mcp/tools/list-companies.ts",
       "escreve:src/lib/mcp/tools/list-decision-makers.ts",
       "escreve:src/lib/mcp/tools/list-scrape-jobs.ts",
+      "escreve:supabase/functions/conversation-intel/index.ts",
       "escreve:supabase/functions/mcp/index.ts"
      ],
      "job_completed": [
@@ -89922,6 +90189,9 @@
       "compara:supabase/functions/_shared/workflow-steps.ts",
       "compara:supabase/functions/email-writer-bulk/index.ts",
       "escreve:supabase/functions/public-api/openapi.ts"
+     ],
+     "input_audio": [
+      "escreve:supabase/functions/conversation-intel/index.ts"
      ],
      "integer": [
       "escreve:supabase/functions/public-api/openapi.ts"
@@ -104833,7 +105103,7 @@
   },
   "e2e/instagram-dlq-replay.spec.ts": {
    "path": "e2e/instagram-dlq-replay.spec.ts",
-   "lines": 235,
+   "lines": 242,
    "is_test": true,
    "tables": [
     {
@@ -104903,6 +105173,8 @@
     ]
    },
    "env": [
+    "E2E_TEST_EMAIL",
+    "E2E_TEST_PASSWORD",
     "SMOKE_TEST_ORG_ID",
     "SUPABASE_SERVICE_ROLE_KEY",
     "VITE_SUPABASE_URL"
@@ -105059,9 +105331,15 @@
   },
   "e2e/monitoring-navigation.spec.ts": {
    "path": "e2e/monitoring-navigation.spec.ts",
-   "lines": 37,
+   "lines": 55,
    "is_test": true,
+   "env": [
+    "E2E_TEST_EMAIL",
+    "E2E_TEST_PASSWORD"
+   ],
    "tests": [
+    "Monitoramento — demonstração",
+    "explica a ausência de dados em vez de mostrar tela vazia",
     "Monitoramento — navegação",
     "carrega a página com o título e as abas de monitoramento",
     "troca de aba atualiza o conteúdo exibido"
@@ -111245,7 +111523,7 @@
   },
   "src/components/lux/deals/DealDetailDrawer.tsx": {
    "path": "src/components/lux/deals/DealDetailDrawer.tsx",
-   "lines": 280,
+   "lines": 387,
    "exports": [
     "function DealDetailDrawer"
    ],
@@ -111253,7 +111531,8 @@
     "conversation-intel"
    ],
    "errors": [
-    "Escreva o texto antes de analisar"
+    "Escreva o texto ou anexe o áudio da ligação",
+    "Não foi possível ler o arquivo de áudio"
    ],
    "status_values": [
     {
@@ -120848,6 +121127,44 @@
     }
    ]
   },
+  "src/lib/audio-ligacao.ts": {
+   "path": "src/lib/audio-ligacao.ts",
+   "lines": 99,
+   "exports": [
+    "const MAX_AUDIO_BYTES_UI",
+    "const MIMES_DE_AUDIO_ACEITOS",
+    "const ACCEPT_DE_AUDIO",
+    "type ValidacaoDeArquivo",
+    "function validarArquivoDeAudio",
+    "function arrayBufferParaBase64",
+    "interface TalkRatioComoTexto",
+    "function lerTalkRatio",
+    "function lerTranscricao"
+   ],
+   "params": [
+    {
+     "name": "MAX_AUDIO_BYTES_UI",
+     "value": "15"
+    },
+    {
+     "name": "BLOCO",
+     "value": "0"
+    }
+   ],
+   "rule_comments": [
+    "* Ficam fora do componente porque são regras (limite de tamanho, conversão",
+    "* Mesmo limite do backend: o gateway só aceita inline até ~15 MB. */",
+    "1024)).toFixed(1)} MB — o limite é ${MAX_AUDIO_BYTES_UI / (1024 * 1024)} MB`,"
+   ],
+   "doc": "Utilitários do envio de áudio de ligação para o `conversation-intel`. Ficam fora do componente porque são regras (limite de tamanho, conversão binário→base64 em blocos, rótulo do talk ratio) que precisam de teste e que não dependem de React.",
+   "calc_fns": [
+    {
+     "name": "validarArquivoDeAudio",
+     "params": "arquivo: { type?: string; size?: number; name?: string }",
+     "body": "const tipo = (arquivo.type ?? \"\").split(\";\")[0].trim().toLowerCase(); const extensao = (arquivo.name ?? \"\").toLowerCase().split(\".\").pop() ?? \"\"; const mime = MIMES_DE_AUDIO_ACEITOS.includes(tipo) ? tipo : ({ wav: \"audio/wav\", mp3: \"audio/mpeg\", ogg: \"audio/ogg\", opus: \"audio/ogg\", webm: \"audio/webm\", m4a: \"audio/mp4\", mp4: \"audio/mp4\", aac: \"audio/aac\", flac: \"audio/flac\" } as Record<string, string>)[extensao]; if (!mime) return { ok: false, erro: \"Formato de áudio não suportado (use wav, mp3, …"
+    }
+   ]
+  },
   "src/lib/campaign-start.ts": {
    "path": "src/lib/campaign-start.ts",
    "lines": 34,
@@ -121527,7 +121844,7 @@
   },
   "src/lib/demoViews.ts": {
    "path": "src/lib/demoViews.ts",
-   "lines": 41,
+   "lines": 42,
    "exports": [
     "const DEMO_UNSUPPORTED_VIEWS",
     "const shouldShowDemoNotice"
@@ -122416,6 +122733,28 @@
     "ignora negocios sem valor positivo ou sem data valida",
     "conta toques e negocios distintos por campanha",
     "sem toques nao divide por zero"
+   ]
+  },
+  "src/lib/__tests__/audio-ligacao.test.ts": {
+   "path": "src/lib/__tests__/audio-ligacao.test.ts",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "validacao do arquivo de audio",
+    "aceita mime conhecido",
+    "deduz o mime pela extensao quando o sistema nao informa",
+    "recusa formato desconhecido",
+    "recusa arquivo vazio",
+    "recusa acima do limite",
+    "conversao para base64",
+    "converte bytes",
+    "converte payload maior que um bloco sem estourar",
+    "talk ratio no front",
+    "monta rotulo somando o que veio",
+    "ignora formato invalido",
+    "transcricao no front",
+    "descarta segmentos sem texto",
+    "nao quebra com metadata ausente"
    ]
   },
   "src/lib/__tests__/campaign-start.test.ts": {
@@ -123947,7 +124286,7 @@
   },
   "src/pages/CnpjSettingsPage.tsx": {
    "path": "src/pages/CnpjSettingsPage.tsx",
-   "lines": 274,
+   "lines": 282,
    "exports": [
     "function CnpjSettingsPage"
    ]
@@ -123993,7 +124332,7 @@
   },
   "src/pages/Monitoring.tsx": {
    "path": "src/pages/Monitoring.tsx",
-   "lines": 761,
+   "lines": 769,
    "exports": [
     "default AutomationMonitoring"
    ],
@@ -124896,6 +125235,61 @@
      "params": "body: Record<string, unknown>,",
      "body": "const erros: string[] = []; const texto = (campo: string): string | null => { const v = body[campo]; if (v === undefined || v === null) return null; return typeof v === \"string\" ? v : null; }; const cnpj = texto(\"cnpj\"); if (cnpj !== null && cnpj.trim() !== \"\" && !isValidCnpj(cnpj)) { erros.push(\"cnpj invalido: envie os 14 digitos de um CNPJ real\"); } const email = texto(\"email\"); if (email !== null && email.trim() !== \"\" && !EMAIL_RE.test(email.trim())) { erros.push(\"email invalido\"); } for (co …"
     }
+   ]
+  },
+  "supabase/functions/_shared/conversation-intel-core.ts": {
+   "path": "supabase/functions/_shared/conversation-intel-core.ts",
+   "lines": 331,
+   "exports": [
+    "interface SegmentoTranscricao",
+    "interface TalkRatio",
+    "interface AnaliseNormalizada",
+    "const MAX_AUDIO_BYTES",
+    "const MAX_TRANSCRICAO_SEGMENTOS",
+    "const FORMATOS_DE_AUDIO",
+    "type ValidacaoDeAudio",
+    "function validarAudio",
+    "const SYSTEM_PROMPT_TEXTO",
+    "const SYSTEM_PROMPT_AUDIO",
+    "function systemPrompt",
+    "interface ContextoDaMensagem",
+    "function montarTextoDoUsuario",
+    "function segmentarTextoRotulado",
+    "function calcularTalkRatio",
+    "function normalizarTalkRatio",
+    "function normalizarAnalise",
+    "function extrairJsonDaResposta",
+    "function formatarTranscricao"
+   ],
+   "params": [
+    {
+     "name": "MAX_AUDIO_BYTES",
+     "value": "15"
+    },
+    {
+     "name": "MAX_TRANSCRICAO_SEGMENTOS",
+     "value": "400"
+    }
+   ],
+   "rule_comments": [
+    "* Limite do inline de áudio do gateway (base64 infla ~33% sobre os bytes). */",
+    "1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`,"
+   ],
+   "doc": "Núcleo puro do `conversation-intel` — transcrição de áudio, talk ratio e normalização da análise. O que existia antes: a função só aceitava texto colado e devolvia sentimento, sinais de compra e próximos passos. Faltavam as duas coisas que a matriz promete (\"Transcrever calls, summary, sentiment, ta …",
+   "calc_fns": [
+    {
+     "name": "validarAudio",
+     "params": "mime: string | undefined, base64: string | undefined",
+     "body": "if (!base64 || base64.trim().length === 0) return { ok: false, erro: \"audio_base64 vazio\" }; const tipo = (mime ?? \"\").split(\";\")[0].trim().toLowerCase(); const format = FORMATOS_DE_AUDIO[tipo]; if (!format) { return { ok: false, erro: `audio_mime nao suportado: ${tipo || \"(vazio)\"}. Use um destes: ${Object.keys(FORMATOS_DE_AUDIO).join(\", \")}`, }; } const limpo = base64.replace(/\\s+/g, \"\"); if (!/^[A-Za-z0-9+/=]+$/.test(limpo)) return { ok: false, erro: \"audio_base64 invalido (nao e base64)\" }; …"
+    },
+    {
+     "name": "calcularTalkRatio",
+     "params": "segmentos: SegmentoTranscricao[]",
+     "body": "let vendedor = 0; let cliente = 0; for (const s of segmentos) { const peso = s.text.trim().length; if (s.speaker === \"vendedor\") vendedor += peso; else if (s.speaker === \"cliente\") cliente += peso; } if (vendedor === 0 || cliente === 0) return null; return normalizarTalkRatio(vendedor, cliente);"
+    }
+   ],
+   "percents": [
+    "/** Limite do inline de áudio do gateway (base64 infla ~33% sobre os bytes). */"
    ]
   },
   "supabase/functions/_shared/cookies.ts": {
@@ -126691,6 +127085,42 @@
     "recusa website e linkedin sem http",
     "aceita instagram como URL ou @perfil",
     "recusa name vazio mas aceita PATCH sem name"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+   "lines": 164,
+   "is_test": true,
+   "tests": [
+    "validacao de audio",
+    "aceita wav e calcula os bytes reais",
+    "reconhece mp3 com parametro de codec no mime",
+    "recusa formato desconhecido listando os aceitos",
+    "recusa base64 vazio",
+    "recusa base64 com caractere invalido",
+    "recusa audio acima do limite do gateway",
+    "segmentacao de texto rotulado",
+    "separa falas e junta continuacao na ultima",
+    "texto sem rotulo nao gera segmento",
+    "talk ratio",
+    "mede por caracteres dos segmentos",
+    "devolve null quando so um lado fala",
+    "arredonda mantendo soma 100",
+    "recusa pesos invalidos",
+    "normalizacao da analise",
+    "traduz variacoes do provedor e limita o score",
+    "normaliza papeis da transcricao e calcula talk ratio",
+    "aceita talk_ratio com chaves em ingles",
+    "nao inventa talk ratio sem transcricao",
+    "entrega contrato completo quando o provedor devolve lixo",
+    "descarta estagio fora do vocabulario",
+    "extracao de json e textos",
+    "remove cerca de markdown",
+    "recorta prosa em volta do objeto",
+    "json invalido vira objeto vazio",
+    "monta a mensagem com e sem audio",
+    "formata transcricao truncando",
+    "escolhe o prompt certo por modalidade"
    ]
   },
   "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts": {
@@ -129078,7 +129508,7 @@
   },
   "supabase/functions/conversation-intel/index.ts": {
    "path": "supabase/functions/conversation-intel/index.ts",
-   "lines": 159,
+   "lines": 202,
    "tables": [
     {
      "table": "organization_members",
@@ -129130,6 +129560,16 @@
     {
      "field": "role",
      "value": "user",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "input_audio",
      "kind": "escreve"
     },
     {
@@ -138168,10 +138608,59 @@
   }
  },
  "git": {
-  "sha": "b65e5ad90a369b7d832c9a8717b8df3f3317458f",
+  "sha": "b060de631c736a4e4846829588011c7a9300f850",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "b060de6",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): auditoria exaustiva planejado x implementado (2026-12-14) (#632)",
+    "files": [
+     "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md"
+    ]
+   },
+   {
+    "sha": "0a7dd3d",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(intel): transcricao de audio e talk ratio no conversation-intel (#620)",
+    "files": [
+     "src/components/lux/deals/DealDetailDrawer.tsx",
+     "src/lib/__tests__/audio-ligacao.test.ts",
+     "src/lib/audio-ligacao.ts",
+     "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+     "supabase/functions/_shared/conversation-intel-core.ts",
+     "supabase/functions/conversation-intel/index.ts"
+    ]
+   },
+   {
+    "sha": "2997019",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(demo): aviso de demonstracao nas tres paginas de rota propria (#629)",
+    "files": [
+     "docs/qa/DECISAO-092-modo-demonstracao.md",
+     "e2e/instagram-dlq-replay.spec.ts",
+     "e2e/monitoring-navigation.spec.ts",
+     "src/lib/demoViews.ts",
+     "src/pages/AdminCompanies.tsx",
+     "src/pages/CnpjSettingsPage.tsx",
+     "src/pages/Monitoring.tsx",
+     "src/pages/__tests__/AdminCompanies.demo.test.tsx"
+    ]
+   },
+   {
+    "sha": "31e297d",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): audita as 103 PRs fechadas sem merge e prova zero perda de trabalho (#625)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "docs/auditoria-planejado/11-auditoria-descartes-2026-12-13.md"
+    ]
+   },
    {
     "sha": "b65e5ad",
     "date": "2026-12-13",
@@ -138479,53 +138968,12 @@
      "src/hooks/useStatusPage.ts",
      "src/lib/__tests__/write-guard.test.ts"
     ]
-   },
-   {
-    "sha": "a54a844",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(qa): fecha itens 129, 146 e 147 do plano de auditoria (#596)",
-    "files": [
-     "docs/auditoria-planejado/03-qa-plano-001-147.md"
-    ]
-   },
-   {
-    "sha": "64efbc1",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(empresas): registrar, editar e excluir avaliacoes da empresa (#550)",
-    "files": [
-     "docs/auditoria-planejado/00-RESUMO.md",
-     "docs/auditoria-planejado/06-backend-banco.md",
-     "src/components/lux/CompanyReviewsList.tsx",
-     "src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx",
-     "src/hooks/useCompanyReviews.ts"
-    ]
-   },
-   {
-    "sha": "7dd999b",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(edge): corrige cobertura real dos padroes comuns das edge functions (#579)",
-    "files": [
-     "docs/edge-functions.md"
-    ]
-   },
-   {
-    "sha": "3df568c",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(qa): situacao real dos achados de 2026-12-12 e aviso no retrato defasado (#578)",
-    "files": [
-     "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md",
-     "docs/auditoria-planejado/10-situacao-real-dos-achados-2026-12-12.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    4
+    5
    ],
    [
     "src/components/lux/IntentSignalsView.tsx",
@@ -138544,63 +138992,63 @@
     2
    ],
    [
-    "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md",
-    2
-   ],
-   [
-    "docs/auditoria-planejado/06-backend-banco.md",
-    2
-   ],
-   [
-    "src/components/lux/AnalyticsView.tsx",
+    "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md",
     1
    ],
    [
-    "src/lib/exportAnalyticsXLSX.ts",
+    "src/components/lux/deals/DealDetailDrawer.tsx",
     1
    ],
    [
-    "src/lib/xlsx.test.ts",
+    "src/lib/__tests__/audio-ligacao.test.ts",
     1
    ],
    [
-    "src/lib/xlsx.ts",
+    "src/lib/audio-ligacao.ts",
     1
    ],
    [
-    "src/App.tsx",
+    "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
     1
    ],
    [
-    "src/components/lux/command-palette/commandPaletteData.ts",
+    "supabase/functions/_shared/conversation-intel-core.ts",
     1
    ],
    [
-    "src/components/lux/layout/nav-items.ts",
+    "supabase/functions/conversation-intel/index.ts",
     1
    ],
    [
-    "src/lib/helpContent.test.ts",
+    "docs/qa/DECISAO-092-modo-demonstracao.md",
     1
    ],
    [
-    "src/lib/helpContent.ts",
+    "e2e/instagram-dlq-replay.spec.ts",
     1
    ],
    [
-    "src/pages/HelpCenter.tsx",
+    "e2e/monitoring-navigation.spec.ts",
     1
    ],
    [
-    "src/components/lux/OrganizationsView.tsx",
+    "src/lib/demoViews.ts",
     1
    ],
    [
-    "src/components/lux/organizations/ActivityHistory.tsx",
+    "src/pages/AdminCompanies.tsx",
     1
    ],
    [
-    "src/components/lux/organizations/MemberRow.tsx",
+    "src/pages/CnpjSettingsPage.tsx",
+    1
+   ],
+   [
+    "src/pages/Monitoring.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/AdminCompanies.demo.test.tsx",
     1
    ]
   ]

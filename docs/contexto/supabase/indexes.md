@@ -131,6 +131,7 @@ Uso e tamanho em `stats.md`.
 | public.circuit_breakers | circuit_breakers_pkey | btree | service_name | sim | sim |  |
 | public.client_error_reports | client_error_reports_fingerprint_idx | btree | fingerprint, ocorrido_em | não | sim |  |
 | public.client_error_reports | client_error_reports_ocorrido_em_idx | btree | ocorrido_em | não | sim |  |
+| public.client_error_reports | client_error_reports_organization_id_idx | btree | organization_id, ocorrido_em | não | sim |  |
 | public.client_error_reports | client_error_reports_pkey | btree | id | sim | sim |  |
 | public.cnpj_enrich_cache | cnpj_enrich_cache_expires_idx | btree | expires_at | não | sim |  |
 | public.cnpj_enrich_cache | cnpj_enrich_cache_pkey | btree | cnpj | sim | sim |  |
@@ -200,6 +201,7 @@ Uso e tamanho em `stats.md`.
 | public.deal_predictions | deal_predictions_pkey | btree | id | sim | sim |  |
 | public.deal_predictions | idx_deal_predictions_close | btree | predicted_close_date | não | sim |  |
 | public.deal_predictions | idx_deal_predictions_org | btree | organization_id, win_probability | não | sim |  |
+| public.deal_stages | deal_stages_org_nome_uk | btree | organization_id | sim | sim |  |
 | public.deal_stages | deal_stages_pkey | btree | id | sim | sim |  |
 | public.deal_stages | idx_deal_stages_org | btree | organization_id | não | sim |  |
 | public.deal_stages | idx_deal_stages_user_pos | btree | user_id, position | não | sim |  |

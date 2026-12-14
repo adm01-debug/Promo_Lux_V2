@@ -132,6 +132,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
 | trg_audit_stakeholders | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_stakeholders_herda_soft_delete | BEFORE | INSERT | ROW | enabled | public.herda_soft_delete_da_empresa |
 | trg_stakeholders_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |

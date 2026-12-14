@@ -111,6 +111,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
 | trg_email_templates_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

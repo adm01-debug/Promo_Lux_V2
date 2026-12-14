@@ -7,6 +7,7 @@ AS $function$
 declare
   v_job       record;
   v_ultima    timestamptz;
+  v_ultimas   jsonb;
   v_limite    integer;
   v_org       uuid;
   v_admin     uuid;
@@ -15,6 +16,18 @@ begin
   if not exists (select 1 from pg_extension where extname = 'pg_cron') then
     return 0;
   end if;
+
+  -- GUARD: cron.job_run_details nao tem indice em jobid e o schema do pg_cron nao
+  -- recebe indice. Uma consulta por job custava 51 varreduras sequenciais de
+  -- ~258 MB (~5,6 s por execucao); agregar tudo numa passada custa uma so.
+  -- Nao volte a mover esta agregacao para dentro do laco.
+  select coalesce(jsonb_object_agg(d.jobid::text, d.ultima), jsonb_build_object())
+    into v_ultimas
+  from (
+    select jobid, max(start_time) as ultima
+    from cron.job_run_details
+    group by jobid
+  ) d;
 
   for v_job in
     select j.jobid,
@@ -36,9 +49,7 @@ begin
       120
     );
 
-    select max(d.start_time) into v_ultima
-    from cron.job_run_details d
-    where d.jobid = v_job.jobid;
+    v_ultima := (v_ultimas ->> v_job.jobid::text)::timestamptz;
 
     -- Sem historico nenhum: o job nunca completou uma execucao.
     if v_ultima is not null and now() - v_ultima < make_interval(mins => v_limite) then

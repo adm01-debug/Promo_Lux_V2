@@ -8,12 +8,31 @@ declare
   v_leads int := 0;
   v_deals int := 0;
   r record;
+  v_privileged boolean;
 begin
-  -- Gate: cron/service_role entra sem uid. Admin de sistema passa pelo guard
-  -- central; usuario comum so mexe na propria org e se for admin dela.
-  if auth.uid() is not null and not public.has_org_role(_org_id, auth.uid(), 'admin') then
-    perform public.assert_service_or_admin();
-  end if;
+  -- service_role publica a claim em request.jwt.claims; cron e migration abrem
+  -- conexao como um dos papeis de sistema (session_user real).
+  v_privileged :=
+       coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') = 'service_role'
+    OR coalesce(nullif(current_setting('request.jwt.role', true), ''), '') = 'service_role'
+    OR session_user IN ('postgres', 'supabase_admin', 'supabase_auth_admin',
+                        'supabase_storage_admin', 'supabase_realtime_admin')
+    OR (auth.uid() IS NOT NULL AND public.has_role(auth.uid(), 'admin'::public.app_role));
+
+  -- GUARD: nao troque por current_user. Em SECURITY DEFINER current_user e o dono da
+  -- funcao, nao quem chamou -- foi esse o defeito do guard central ate a #535.
+  IF NOT v_privileged THEN
+    IF auth.uid() IS NULL
+       OR NOT EXISTS (
+         SELECT 1 FROM public.organization_members om
+          WHERE om.organization_id = _org_id
+            AND om.user_id = auth.uid()
+            AND om.deleted_at IS NULL
+       ) THEN
+      RAISE EXCEPTION 'Proibido: refresh_org_scores exige vinculo com a organizacao ou service_role'
+        USING ERRCODE = '42501';
+    END IF;
+  END IF;
 
   for r in select id from public.stakeholders
            where organization_id = _org_id loop

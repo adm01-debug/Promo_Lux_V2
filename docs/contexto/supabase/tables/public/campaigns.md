@@ -144,6 +144,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | audit_campaigns | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
+| guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
 | trg_campaigns_status_transicao | BEFORE | UPDATE | ROW | enabled | public.campaigns_status_transicao_valida |
 | trg_campaigns_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_soft_delete_admin_campaigns | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_soft_delete_admin_only |

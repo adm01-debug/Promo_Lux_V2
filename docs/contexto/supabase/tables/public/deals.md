@@ -139,6 +139,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
 | increment_deals_version | BEFORE | UPDATE | ROW | enabled | public.increment_version |
 | trg_audit_deals | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
 | trg_deal_ciclo_de_vida | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.trg_deal_ciclo_de_vida |

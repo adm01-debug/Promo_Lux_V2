@@ -522,6 +522,7 @@
     "alert",
     "button",
     "dialog",
+    "img",
     "link",
     "log",
     "main",
@@ -534,7 +535,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 356
+   "arquivos_puxados": 357
   },
   {
    "protegida": true,
@@ -622,8 +623,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 9
+   "papeis": [
+    "status"
+   ],
+   "arquivos_puxados": 12
   },
   {
    "protegida": false,
@@ -836,6 +839,7 @@
     "useDeadLetter",
     "useDeadLetterQueue",
     "useDeleteProxy",
+    "useDemo",
     "useDescobrirPaginasWebScrape",
     "useDlqAlertHistory",
     "useDlqAlertSettings",
@@ -941,6 +945,7 @@
     "useDbHealth",
     "useDeadLetterQueue",
     "useDeleteProxy",
+    "useDemo",
     "useDescobrirPaginasWebScrape",
     "useDlqAlertHistory",
     "useDlqAlertSettings",
@@ -1116,7 +1121,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 140
+   "arquivos_puxados": 142
   },
   {
    "protegida": false,
@@ -1202,6 +1207,7 @@
     "useContext",
     "useCreateInvite",
     "useCreateOrganization",
+    "useDemo",
     "useEffect",
     "useMutation",
     "useMyOrganizations",
@@ -1224,6 +1230,7 @@
     "useCnpjEnrichFailures",
     "useCreateInvite",
     "useCreateOrganization",
+    "useDemo",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -1254,8 +1261,10 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 19
+   "papeis": [
+    "status"
+   ],
+   "arquivos_puxados": 21
   },
   {
    "protegida": false,
@@ -2375,6 +2384,7 @@
     "agent",
     "alert",
     "button",
+    "img",
     "log",
     "progressbar",
     "sdr",
@@ -2382,7 +2392,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 311
+   "arquivos_puxados": 312
   },
   {
    "id": "deals",
@@ -2500,10 +2510,11 @@
    "flags": [],
    "papeis": [
     "admin",
+    "img",
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 51
   },
   {
    "id": "espelho",

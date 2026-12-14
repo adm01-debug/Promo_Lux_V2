@@ -80,8 +80,8 @@ SELECT organization_id,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | sim |
-| opções | security_invoker=true |
+| security_invoker | não |
+| opções |  |
 | depende de | public.companies, public.deal_activities, public.deal_stages, public.deals, public.organization_members, public.profiles |
 | populada | n/a |
 | comentário | Ranking mensal por membro: negocios ganhos, receita, atividades e novas empresas. |
@@ -114,10 +114,18 @@ WITH months AS (
     COALESCE(w.won_value, 0::numeric) AS won_value,
     COALESCE(ac.activities, 0::numeric) AS activities,
     COALESCE(co.new_companies, 0::numeric) AS new_companies,
-    COALESCE(w.won_value, 0::numeric) * 1.0 AS score_value
+    COALESCE(w.won_value, 0::numeric) * 1.0 AS score_value,
+    COALESCE(w.won_value_by_currency, '[]'::jsonb) AS won_value_by_currency
    FROM base b
      LEFT JOIN LATERAL ( SELECT count(*)::numeric AS won_deals,
-            COALESCE(sum(d.value), 0::numeric) AS won_value
+            COALESCE(sum(d.value), 0::numeric) AS won_value,
+            ( SELECT COALESCE(jsonb_agg(jsonb_build_object('currency', m.currency, 'total', m.total) ORDER BY m.total DESC), '[]'::jsonb) AS "coalesce"
+                   FROM ( SELECT COALESCE(NULLIF(upper(btrim(d2.currency)), ''::text), 'BRL'::text) AS currency,
+                            sum(d2.value) AS total
+                           FROM deals d2
+                             JOIN deal_stages s2 ON s2.id = d2.stage_id AND s2.type = 'won'::text
+                          WHERE d2.organization_id = b.organization_id AND d2.user_id = b.user_id AND d2.deleted_at IS NULL AND d2.closed_at >= b.month_start AND d2.closed_at < (b.month_start + '1 mon'::interval)
+                          GROUP BY (COALESCE(NULLIF(upper(btrim(d2.currency)), ''::text), 'BRL'::text))) m) AS won_value_by_currency
            FROM deals d
              JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text
           WHERE d.organization_id = b.organization_id AND d.user_id = b.user_id AND d.deleted_at IS NULL AND d.closed_at >= b.month_start AND d.closed_at < (b.month_start + '1 mon'::interval)) w ON true
@@ -134,8 +142,8 @@ WITH months AS (
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | sim |
-| opções | security_invoker=true |
+| security_invoker | não |
+| opções |  |
 | depende de | public.companies, public.deal_activities, public.deal_stages, public.deals, public.sales_goals |
 | populada | n/a |
 | comentário | Progresso de cada meta medido contra deals/atividades/empresas reais. |
@@ -166,7 +174,8 @@ SELECT g.id AS goal_id,
                 ELSE 0::numeric
             END / g.target * 100::numeric, 1)
             ELSE 0::numeric
-        END AS pct
+        END AS pct,
+    COALESCE(by_cur.totals, '[]'::jsonb) AS achieved_by_currency
    FROM sales_goals g
      LEFT JOIN LATERAL ( SELECT count(*)::numeric AS deal_count,
             COALESCE(sum(d.value), 0::numeric) AS total_value
@@ -193,7 +202,19 @@ SELECT g.id AS goal_id,
                     WHEN 'month'::text THEN '1 mon'::interval
                     WHEN 'quarter'::text THEN '3 mons'::interval
                     ELSE '1 year'::interval
-                END)) c ON g.metric = 'new_companies'::text;
+                END)) c ON g.metric = 'new_companies'::text
+     LEFT JOIN LATERAL ( SELECT jsonb_agg(jsonb_build_object('currency', m.currency, 'total', m.total) ORDER BY m.total DESC) AS totals
+           FROM ( SELECT COALESCE(NULLIF(upper(btrim(d.currency)), ''::text), 'BRL'::text) AS currency,
+                    sum(d.value) AS total
+                   FROM deals d
+                     JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text
+                  WHERE d.organization_id = g.organization_id AND d.deleted_at IS NULL AND (g.owner_id IS NULL OR d.user_id = g.owner_id) AND d.closed_at >= g.period_start AND d.closed_at < (g.period_start +
+                        CASE g.period
+                            WHEN 'month'::text THEN '1 mon'::interval
+                            WHEN 'quarter'::text THEN '3 mons'::interval
+                            ELSE '1 year'::interval
+                        END)
+                  GROUP BY (COALESCE(NULLIF(upper(btrim(d.currency)), ''::text), 'BRL'::text))) m) by_cur ON g.metric = 'won_value'::text;
 ```
 
 ## public.sales_goals_detailed (view)
@@ -201,8 +222,8 @@ SELECT g.id AS goal_id,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | sim |
-| opções | security_invoker=true |
+| security_invoker | não |
+| opções |  |
 | depende de | public.profiles, public.sales_goal_progress, public.sales_goals |
 | populada | n/a |
 | comentário |  |
@@ -220,7 +241,8 @@ SELECT p.goal_id,
     p.pct,
     pr.full_name AS owner_name,
     g.created_at,
-    g.updated_at
+    g.updated_at,
+    p.achieved_by_currency
    FROM sales_goal_progress p
      JOIN sales_goals g ON g.id = p.goal_id
      LEFT JOIN profiles pr ON pr.id = p.owner_id;

@@ -192,11 +192,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.lusha_search_sessions | lss_select | SELECT | PERMISSIVE | public | `((user_id = auth.uid()) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |  |
 | public.lusha_search_sessions | lss_service_role | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.lusha_search_sessions | lss_update | UPDATE | PERMISSIVE | public | `((user_id = auth.uid()) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))` | `((user_id = auth.uid()) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |
-| public.mirror_carriers | mirror_carriers_read | SELECT | PERMISSIVE | authenticated | `true` |  |
-| public.mirror_contacts | mirror_contacts_read | SELECT | PERMISSIVE | authenticated | `true` |  |
-| public.mirror_employees | mirror_employees_read | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.mirror_carriers | mirror_carriers_read | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.mirror_contacts | mirror_contacts_read | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.mirror_employees | mirror_employees_read | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.mirror_origins | mirror_origins_read | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mirror_suppliers | mirror_suppliers_read | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.mirror_suppliers | mirror_suppliers_read | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.next_best_actions | Admins delete next_best_actions | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.next_best_actions | Members update next_best_actions | UPDATE | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` | `is_org_member(organization_id, auth.uid())` |
 | public.next_best_actions | Members upsert next_best_actions | INSERT | PERMISSIVE | authenticated |  | `is_org_member(organization_id, auth.uid())` |
