@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { MembershipAuditDetailSheet } from "@/components/lux/organizations/MembershipAuditDetailSheet";
 
-const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", sdr: "SDR", viewer: "Viewer" };
+const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", manager: "Gerente", sdr: "SDR", viewer: "Viewer" };
 
 const ACTION_META: Record<MembershipAuditAction, {
   label: string;

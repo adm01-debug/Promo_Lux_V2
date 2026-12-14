@@ -12,7 +12,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { toast } from "@/hooks/use-toast";
 import type { MembershipAuditEntry } from "@/hooks/useMembershipAuditLog";
 
-const ROLE_LABEL = { admin: "Admin", sdr: "SDR", viewer: "Viewer" } as const;
+const ROLE_LABEL = { admin: "Admin", manager: "Gerente", sdr: "SDR", viewer: "Viewer" } as const;
 
 const ACTION_BADGE: Record<MembershipAuditEntry["action"], string> = {
   added:        "bg-success/15 text-success border-success/30",

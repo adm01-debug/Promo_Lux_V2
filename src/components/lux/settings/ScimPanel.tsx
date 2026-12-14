@@ -116,6 +116,37 @@ export function ScimPanel() {
         </div>
       </div>
 
+      {/* Grupos = papeis (RFC 7644 §4) */}
+      <div className="space-y-2">
+        <p className="text-xs font-medium text-foreground">Grupos → papéis</p>
+        <p className="text-[10px] text-muted-foreground">
+          O endpoint <code className="font-mono text-foreground">/Groups</code> publica um grupo por papel. Aponte o
+          grupo do seu IdP para o grupo correspondente e o membro passa a ter aquele papel no LUX.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          {([
+            { nome: "LUX ADMIN", id: "lux-admin", papel: "Administra a organização" },
+            { nome: "LUX SDR", id: "lux-sdr", papel: "Prospecção e vendas" },
+            { nome: "LUX VIEWER", id: "lux-viewer", papel: "Somente leitura" },
+          ] as const).map((grupo) => (
+            <div key={grupo.id} className="p-2 rounded bg-muted/40 border border-border/20">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10px] font-medium text-foreground">{grupo.nome}</span>
+                <button
+                  onClick={() => copyToClipboard(grupo.id, "Grupo")}
+                  className="shrink-0 text-muted-foreground hover:text-foreground"
+                  aria-label={`Copiar id do grupo ${grupo.nome}`}
+                >
+                  <Copy className="h-3 w-3" aria-hidden="true" />
+                </button>
+              </div>
+              <code className="text-[10px] font-mono text-muted-foreground">{grupo.id}</code>
+              <p className="text-[10px] text-muted-foreground mt-1">{grupo.papel}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Token gerado */}
       {newToken && (
         <div className="p-3 rounded-lg bg-warning/10 border border-warning/30 space-y-2">
@@ -158,7 +189,7 @@ export function ScimPanel() {
       </Button>
 
       <p className="text-[10px] text-muted-foreground">
-        Endpoints suportados: Users (CRUD), ServiceProviderConfig.
+        Endpoints suportados: Users (CRUD), Groups (mapeamento para papéis) e ServiceProviderConfig.
         Rotacionar invalida o token anterior imediatamente.
       </p>
     </div>
