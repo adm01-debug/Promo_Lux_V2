@@ -53,6 +53,7 @@ const AdminCompanies = lazy(() => import("./pages/AdminCompanies"));
 const StatusPage = lazy(() => import("./pages/StatusPage"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const HelpCenter = lazy(() => import("./pages/HelpCenter"));
+const EmbedBI = lazy(() => import("./pages/EmbedBI"));
 
 const queryClient = new QueryClient({
   // Erro de consulta nao passa pelo listener global de `main.tsx` nem pelo
@@ -317,6 +318,14 @@ function AnimatedRoutes() {
         />
         <Route path="/lusha" element={<Navigate to="/?view=lusha" replace />} />
         <Route path="/espelho" element={<Navigate to="/?view=espelho" replace />} />
+        <Route
+          path="/embed/bi"
+          element={
+            <PageTransition>
+              <EmbedBI />
+            </PageTransition>
+          }
+        />
         <Route
           path="*"
           element={

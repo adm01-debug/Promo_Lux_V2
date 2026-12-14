@@ -182,6 +182,9 @@ verify_jwt = true
 [functions.auth-rate-limit]
 verify_jwt = true
 
+[functions.bi-embed]
+verify_jwt = false
+
 [functions.extension-ingest]
 verify_jwt = false
 
