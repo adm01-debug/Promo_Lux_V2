@@ -63,6 +63,14 @@ create index if not exists idx_enrichment_provider_runs_attempt
 alter table public.enrichment_provider_pricing enable row level security;
 alter table public.enrichment_provider_runs enable row level security;
 
+-- Grants: sem eles o PostgREST responde permission denied mesmo com a policy
+-- certa. Espelham `lead_score_models`: leitura para membro autenticado, escrita
+-- total apenas para o service_role (quem grava run e preco e a edge function).
+grant select on table public.enrichment_provider_pricing to authenticated;
+grant all on table public.enrichment_provider_pricing to service_role;
+grant select on table public.enrichment_provider_runs to authenticated;
+grant all on table public.enrichment_provider_runs to service_role;
+
 create policy "Members view enrichment_provider_pricing" on public.enrichment_provider_pricing
   for select to authenticated
   using (public.is_org_member(organization_id, auth.uid()));
