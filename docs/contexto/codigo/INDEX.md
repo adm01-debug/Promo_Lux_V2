@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dfc8e57229ccee532dc687b038d3bfe7f740bb1b` (2026-12-14T01:35:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cf2097b3baf576e762315af3d38ae3f5ca395c6d` (2026-12-14T02:44:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -287,8 +287,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 10677 nós · 23572 arestas · 965 comunidades · grafo do commit `dfc8e572`
-- comunidades maiores: button.tsx (237), lucide-react (224), react (182), ref_https (126), framer-motion (124), vitest (111), ref_node_fs (107), NotificationsPanel.tsx (92), campaign-dispatch/index.ts (88), useAuth (83), gerar.mjs (79), cn (76)
+- 10678 nós · 23573 arestas · 978 comunidades · grafo do commit `cf2097b3`
+- comunidades maiores: Monitoring.tsx (219), button.tsx (193), useActiveOrganization (113), @tanstack/react-query (107), react (99), cn (99), CampaignsView.tsx (97), ref_node_fs (96), corsPara (93), LushaIntelligenceView.tsx (89), ref_https (88), lucide-react (87)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), q() (scripts/supabase_snapshot/snapshot.py), useDemo() (src/contexts/demo-context.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -421,6 +421,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-14 `cf2097b` fix(banco): destrava aplicacao das migrations e revoga anon nas funcoes de gatilho (#642)
 - 2026-12-14 `dfc8e57` fix(banco): auditoria tolera org inexistente e destrava as migrations do trem (#639)
 - 2026-12-14 `e071b27` feat(auth): valida o e-mail em "Esqueci a senha" com resetEmailSchema (#637)
 - 2026-12-14 `05c4df9` infra(trem): integra e entrega as 17 PRs abertas num unico trem validado (#633)
@@ -435,7 +436,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `b65e5ad` feat(analytics): exportar relatorio em Excel com varias abas (#627)
 - 2026-12-13 `1292d43` feat(ajuda): central de ajuda nativa em /ajuda (#626)
 - 2026-12-13 `3349d32` fix(organizacoes): membro desprovisionado por SCIM perde acesso (#628)
-- 2026-12-13 `1291819` docs(auditoria): reconferencia de LGPD, item 32, H4, R4.3 e D2 contra codigo e producao (#613)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

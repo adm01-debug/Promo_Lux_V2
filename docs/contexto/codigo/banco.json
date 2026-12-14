@@ -114,7 +114,6 @@
   "atualiza_taxa_da_sessao_lusha",
   "audit_log_facets",
   "audit_logs_append_only",
-  "audit_logs_org_existente",
   "auditar_contato_lusha",
   "authenticate_api_key",
   "auto_tune_queue_slas",
@@ -206,6 +205,7 @@
   "fn_mark_contact_rechecked",
   "fn_web_scrape_regression_check",
   "fulfill_dsar_request",
+  "garante_org_existente_no_log",
   "generate_scim_token",
   "get_dashboard_stats",
   "get_hubspot_api_key",
@@ -436,11 +436,11 @@
    "funcao": "audit_logs_append_only"
   },
   {
-   "nome": "audit_logs_org_existente",
+   "nome": "garante_org_existente_no_log",
    "quando": "before",
    "evento": "insert",
    "tabela": "audit_logs",
-   "funcao": "audit_logs_org_existente"
+   "funcao": "garante_org_existente_no_log"
   },
   {
    "nome": "tr_update_auth_rate_limits_updated_at",
@@ -3382,7 +3382,7 @@
    ],
    "triggers": [
     "audit_logs_append_only",
-    "audit_logs_org_existente"
+    "garante_org_existente_no_log"
    ],
    "sem_rls": false,
    "nao_usada": false

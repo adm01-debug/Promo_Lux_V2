@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): destrava aplicacao das migrations e revoga anon nas funcoes de gatilho (#642)",
    "fix(banco): auditoria tolera org inexistente e destrava as migrations do trem (#639)",
    "feat(auth): valida o e-mail em \"Esqueci a senha\" com resetEmailSchema (#637)",
    "infra(trem): integra e entrega as 17 PRs abertas num unico trem validado (#633)",
-   "docs(auditoria): auditoria de codigo orfao em src/ (2026-12-14) (#636)",
-   "feat(web-scrape): extracao estruturada por IA nos detalhes da tarefa (#631)"
+   "docs(auditoria): auditoria de codigo orfao em src/ (2026-12-14) (#636)"
   ]
  },
  "pr_template": null,
