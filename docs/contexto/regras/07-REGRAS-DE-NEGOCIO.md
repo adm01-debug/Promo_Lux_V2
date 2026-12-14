@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cad5621ba9` · branch `main` · 2026-12-14 12:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c938204c9` · branch `main` · 2026-12-14 13:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1431,6 +1431,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ModeloAtribuicao | primeiro \| ultimo \| linear | `src/lib/attribution.ts` |
 | SituacaoDeInicio | sem-data \| agendada \| iniciada | `src/lib/campaign-start.ts` |
 | CampaignStatus | active \| paused \| draft \| completed | `src/lib/campaigns.ts` |
+| DashboardLargura | full \| half | `src/lib/dashboard-layout.ts` |
 | StageType | open \| won \| lost | `src/lib/deal-stages.ts` |
 | EmailErrorKind | auth \| sync | `src/lib/emailErrorMessages.ts` |
 | EmailErrorSeverity | warning \| error \| fatal | `src/lib/emailErrorMessages.ts` |
@@ -2302,6 +2303,7 @@ _nenhum item encontrado_
 | `PERCENTUAL_DE_ATENCAO` | `80` | `src/lib/apiRateLimit.ts` |
 | `MAX_AUDIO_BYTES_UI` | `15` | `src/lib/audio-ligacao.ts` |
 | `BLOCO` | `0` | `src/lib/audio-ligacao.ts` |
+| `LARGURA_PADRAO` | `"full"` | `src/lib/dashboard-layout.ts` |
 | `RAIO_DA_TERRA_KM` | `6371` | `src/lib/geo.ts` |
 | `CRLF` | `"\r\n"` | `src/lib/ical.ts` |
 | `DURACAO_PADRAO_MINUTOS` | `30` | `src/lib/ical.ts` |
@@ -3070,7 +3072,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2835 testes em 314 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2837 testes em 314 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3201,6 +3203,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePiiRules.test.ts` | 8 | regrasAtivasPii · devolve lista vazia quando o hook ainda nao carregou · descarta regra desligada: so ela nao muda o arquivo exportado · resumoMascaramentoPii … |
 | `src/integrations/supabase/__tests__/withOrg.registry.test.ts` | 8 | withOrg registry ↔ banco (sincronia multi-tenant) · classifica TODA tabela com organization_id em exatamente um conjunto · não classifica a mesma tabela em mais de um conjunto · toda tabela ESCOPADA realmente possui organization_id no banco … |
 | `src/lib/__tests__/apiRateLimit.test.ts` | 8 | calcularConsumoDaChave · soma apenas as linhas da hora corrente · converte a contagem em percentual do limite, arredondado · limita o percentual a 100 quando a cota estoura … |
+| `src/lib/__tests__/dashboard-layout.test.ts` | 8 | layout do dashboard · sem ocultos, todos aparecem na ordem salva · esconde o widget pedido sem perder a ordem dos demais · reordenar visiveis mantem os ocultos no fim, na ordem original … |
 | `src/lib/__tests__/ical.test.ts` | 8 | ical · escapa os caracteres reservados e quebra de linha · formata data em UTC sem milissegundos · monta calendario com inicio, fim padrao de 30 minutos e CRLF … |
 | `src/lib/__tests__/orgErrorHandler.e2e.test.ts` | 8 | orgErrorHandler — E2E switching de org durante edição · mostra toast quando UPDATE falha após troca de org no meio da edição · ação  · handler global captura unhandledrejection com OrgMismatchError e mostra toast … |
 | `src/lib/__tests__/reportarErro.test.ts` | 8 | reportarErro (etapa 291) · origem de consulta do React Query e aceita e chega no corpo · extrai mensagem e stack de um Error · aceita string, objeto com message e valor primitivo … |
@@ -3268,7 +3271,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/campaign-start.test.ts` | 6 | data de inicio da campanha · converte AAAA-MM-DD para meio-dia UTC, sem escorregar de dia em fuso negativo · devolve null para campo vazio ou incompleto, para o banco receber null · recusa data impossivel em vez de deixar o Date normalizar … |
 | `src/lib/__tests__/cohort.test.ts` | 6 | cohort · extrai o mes em UTC · conta diferenca em meses atravessando o ano · monta coortes contando empresas distintas e ignorando eventos fora da janela … |
 | `src/lib/__tests__/csv.test.ts` | 6 | buildCsv · prepends a UTF-8 BOM for Excel/PT-BR compatibility · quotes cells containing comma, quote, newline or semicolon · neutralizes formula injection (CSV injection) … |
-| `src/lib/__tests__/dashboard-layout.test.ts` | 6 | layout do dashboard · sem ocultos, todos aparecem na ordem salva · esconde o widget pedido sem perder a ordem dos demais · reordenar visiveis mantem os ocultos no fim, na ordem original … |
 | `src/lib/__tests__/pipeline-funnel.test.ts` | 6 | funil por etapa do pipeline · ordena pelas posicoes das etapas e conta os negocios · agrupa etapas duplicadas na mesma posicao · negocio sem etapa conhecida vira linha  … |
 | `supabase/functions/_shared/__tests__/chaos.chi2.test.ts` | 6 | Chaos — χ² & colisões (Rodada #20) · χ² para rate=${rate} em ${N} tasks (erro relativo < 5%) · rate=0 absoluto (0 hits em 5.000) · rate=1 absoluto (5.000/5.000) … |
 | `supabase/functions/_shared/__tests__/chaos.test.ts` | 6 | shouldInjectChaos · é determinístico para o mesmo task_id · respeita rate=0 (nunca injeta) · respeita rate=1 (sempre injeta) … |

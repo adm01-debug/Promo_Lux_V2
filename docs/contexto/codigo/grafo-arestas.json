@@ -2560,6 +2560,7 @@
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/dashboard-layout.ts",
    "src/lib/write-guard.ts"
   ],
   "src/hooks/useDbHealth.ts": [

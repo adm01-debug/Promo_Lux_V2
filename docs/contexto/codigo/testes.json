@@ -1782,11 +1782,11 @@
   {
    "arquivo": "src/lib/__tests__/dashboard-layout.test.ts",
    "tipo": "unit",
-   "linhas": 31,
+   "linhas": 49,
    "testa": [
     "src/lib/dashboard-layout.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/lib/__tests__/deal-stage-erros.test.ts",

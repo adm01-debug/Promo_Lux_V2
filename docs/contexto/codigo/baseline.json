@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cad5621ba913ce3ebd6d2ff7c14429bdcd013784",
+  "commit": "4c938204c900da898a832e3384b6567a40f15e9d",
   "branch": "main",
-  "data_commit": "2026-12-14T09:06:13-03:00",
+  "data_commit": "2026-12-14T10:14:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4c93820",
+    "data": "2026-12-14",
+    "assunto": "feat(dashboard): redimensionar widgets da grade entre meia e linha inteira (F1/R4.9) (#664)"
+   },
    {
     "sha": "cad5621",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "2997019",
     "data": "2026-12-13",
     "assunto": "feat(demo): aviso de demonstracao nas tres paginas de rota propria (#629)"
-   },
-   {
-    "sha": "31e297d",
-    "data": "2026-12-13",
-    "assunto": "docs(auditoria): audita as 103 PRs fechadas sem merge e prova zero perda de trabalho (#625)"
    }
   ],
   "arquivos_mudados_7d": 483,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 804
+    "mudancas": 805
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 79
+    "mudancas": 78
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 79
+    "mudancas": 78
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1758,
   "arquivos_codigo": 1079,
-  "linhas_codigo": 181608,
+  "linhas_codigo": 181700,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 408,
-   "linhas": 67487
+   "linhas": 67501
   },
   "src/contexts": {
    "arquivos": 10,
@@ -584,7 +584,7 @@
   },
   "src/hooks": {
    "arquivos": 147,
-   "linhas": 17906
+   "linhas": 17949
   },
   "src/integrations": {
    "arquivos": 19,
@@ -592,7 +592,7 @@
   },
   "src/lib": {
    "arquivos": 127,
-   "linhas": 12535
+   "linhas": 12570
   },
   "src/main.tsx": {
    "arquivos": 1,

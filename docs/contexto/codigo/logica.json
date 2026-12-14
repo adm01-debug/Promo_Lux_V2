@@ -892,12 +892,16 @@
    "arquivo": "src/lib/dashboard-layout.ts",
    "camada": "lib",
    "exports": [
+    "DashboardLargura",
+    "LARGURA_PADRAO",
+    "classeDeLargura",
+    "normalizarLargura",
     "ocultosDaOrdem",
     "reordenarVisiveis",
     "visiveis"
    ],
    "export_default": null,
-   "linhas": 31,
+   "linhas": 48,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -906,9 +910,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "components/lux"
+    "components/lux",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false

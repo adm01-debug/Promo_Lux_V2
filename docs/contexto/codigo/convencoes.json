@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(dashboard): redimensionar widgets da grade entre meia e linha inteira (F1/R4.9) (#664)",
    "feat(onboarding): guia pos-aceite de convite para novos membros (#661)",
    "feat(mensageria): canais WhatsApp Cloud API e Twilio SMS com credencial cifrada (G9) (#652)",
    "feat(push): notificacoes Web Push no PWA (G11) (#651)",
-   "feat(org): liga runWithOrgRetry ao salvar empresa (#660)",
-   "build(vercel): nao publica previa de branches de agentes nem da contexto (#635)"
+   "feat(org): liga runWithOrgRetry ao salvar empresa (#660)"
   ]
  },
  "pr_template": null,
