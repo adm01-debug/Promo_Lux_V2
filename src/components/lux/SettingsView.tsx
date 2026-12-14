@@ -26,6 +26,7 @@ import { CONECTORES_CRM } from "@/components/lux/settings/crm-conectores";
 import { AuditLogExportPanel } from "@/components/lux/settings/AuditLogExportPanel";
 import { PiiMaskingPanel } from "@/components/lux/settings/PiiMaskingPanel";
 import { NextBestActionPanel } from "@/components/lux/settings/NextBestActionPanel";
+import { LeadScoreModelPanel } from "@/components/lux/settings/LeadScoreModelPanel";
 import { WarmupPanel } from "@/components/lux/settings/WarmupPanel";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { navigateToPath } from "@/lib/deepLink";
@@ -328,6 +329,9 @@ export const SettingsView = () => {
 
                   <Separator className="bg-border/30" />
                   <NextBestActionPanel />
+
+                  <Separator className="bg-border/30" />
+                  <LeadScoreModelPanel />
                 </>
               )}
 
