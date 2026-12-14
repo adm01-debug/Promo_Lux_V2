@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 293,
+ "total": 294,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -1010,6 +1010,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/company-detail/tabs/SocialTab.tsx",
+   "exports": [
+    "SocialTab"
+   ],
+   "export_default": null,
+   "linhas": 317,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useColetarSinaisSociais",
+    "useCompanySocialSignals"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/company-detail/tabs/TechStackTab.tsx",
    "exports": [
     "TechStackTab"
@@ -1043,7 +1060,7 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 409,
+   "linhas": 418,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -4173,7 +4190,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 131,
+   "usado_por": 132,
    "orfao": false
   },
   {
@@ -4208,7 +4225,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 164,
+   "usado_por": 165,
    "orfao": false
   },
   {

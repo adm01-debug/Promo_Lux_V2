@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e921256e28fb4b0d1b37f363b12b227d65b77b5f",
+  "sha": "7ba9bb82f9d35e03248de9d5e44594bc990d5525",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-14 06:53 UTC",
-  "files_total": 1743,
-  "code_files": 1500,
-  "code_lines": 213873
+  "generated_at": "2026-12-14 07:19 UTC",
+  "files_total": 1747,
+  "code_files": 1504,
+  "code_lines": 214887
  },
  "version": "1.3.2",
- "facts_hash": "897ef5684c89196d",
+ "facts_hash": "15fd8695ffcee9d7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 636,
+   ".ts": 639,
    ".sql": 446,
-   ".tsx": 380,
+   ".tsx": 381,
    ".mjs": 28,
    ".py": 7,
    ".js": 2,
@@ -42206,7 +42206,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 399,
+  "components_count": 400,
   "hooks": [
    {
     "name": "useContacts",
@@ -42379,6 +42379,14 @@
    {
     "name": "useCompanyReviewMutations",
     "file": "src/hooks/useCompanyReviews.ts"
+   },
+   {
+    "name": "useCompanySocialSignals",
+    "file": "src/hooks/useCompanySocialSignals.ts"
+   },
+   {
+    "name": "useColetarSinaisSociais",
+    "file": "src/hooks/useCompanySocialSignals.ts"
    },
    {
     "name": "useDashboardStats",
@@ -43379,8 +43387,8 @@
   },
   {
    "module": "src/components",
-   "files": 399,
-   "lines": 65075,
+   "files": 400,
+   "lines": 65401,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -43636,8 +43644,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 143,
-   "lines": 17272,
+   "files": 144,
+   "lines": 17416,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -43749,6 +43757,7 @@
     "useCompanyDetails.ts: CompanyStakeholder, CompanySignal, CompanyDetails, useCompanyDetails",
     "useCompanyLifecycle.ts: LifecycleTransition, CompanyLifecycle, useCompanyLifecycle",
     "useCompanyReviews.ts: CompanyReview, useCompanyReviews, CompanyReviewInput, useCompanyReviewMutations",
+    "useCompanySocialSignals.ts: SocialSignals, useCompanySocialSignals, useColetarSinaisSociais",
     "useConfirm.tsx: ConfirmProvider",
     "useDashboardData.ts: DashboardStats, useDashboardStats, RecentCompany, useRecentCompanies, ActivityItem, useRecentActivity",
     "useDashboardLayout.ts: DashboardWidget, useDashboardLayout",
@@ -43761,8 +43770,7 @@
     "useDlqReplay.ts: DlqMotor, DlqReplayResult, DlqReplayInput, DlqReplayItem, useDlqReplayList, useDlqReplay",
     "useDryRunLogs.ts: DryRunLogEntry, useDryRunLogs",
     "useDsar.ts: DsarRequestType, DsarStatus, DsarRequest, DsarSlaAlert, useDsar",
-    "useEmailAccountAuditLog.ts: EmailAccountAuditAction, EmailAccountAuditEntry, EmailAccountAuditPage, useEmailAccountAuditLog",
-    "useEmailSuppressions.ts: SuppressionReason, EmailSuppression, SUPPRESSION_REASON_LABELS, useEmailSuppressions"
+    "useEmailAccountAuditLog.ts: EmailAccountAuditAction, EmailAccountAuditEntry, EmailAccountAuditPage, useEmailAccountAuditLog"
    ],
    "docs": [
     "oracleV2Helpers.ts: Helpers puros de UI/formatação do Oracle v2. Extraídos para permitir testes unitários sem montar contexto de React/Query.",
@@ -43816,6 +43824,7 @@
     "src/hooks/useCompanyDetails.ts",
     "src/hooks/useCompanyLifecycle.ts",
     "src/hooks/useCompanyReviews.ts",
+    "src/hooks/useCompanySocialSignals.ts",
     "src/hooks/useConfirm.tsx",
     "src/hooks/useDashboardData.ts",
     "src/hooks/useDashboardLayout.ts",
@@ -43868,8 +43877,7 @@
     "src/hooks/usePiiRules.ts",
     "src/hooks/usePlacesApiUsage.ts",
     "src/hooks/useRateLimit.ts",
-    "src/hooks/useRealtimeCompanies.ts",
-    "src/hooks/useRealtimeJobDetails.ts"
+    "src/hooks/useRealtimeCompanies.ts"
    ]
   },
   {
@@ -43934,8 +43942,8 @@
   },
   {
    "module": "src/lib",
-   "files": 122,
-   "lines": 11822,
+   "files": 124,
+   "lines": 12366,
    "tables": [
     "campaigns",
     "companies",
@@ -44057,6 +44065,8 @@
     "src/lib/safe-next-path.ts",
     "src/lib/sanitize.ts",
     "src/lib/signal-groups.ts",
+    "src/lib/social-signals.test.ts",
+    "src/lib/social-signals.ts",
     "src/lib/sourceQualityReport.test.ts",
     "src/lib/sourceQualityReport.ts",
     "src/lib/task-recurrence.ts",
@@ -44092,9 +44102,7 @@
     "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
     "src/lib/__tests__/orgErrorHandler.test.ts",
     "src/lib/__tests__/permissions.test.ts",
-    "src/lib/__tests__/pipeline-funnel.test.ts",
-    "src/lib/__tests__/reportarErro.test.ts",
-    "src/lib/__tests__/rlsRegistrySync.test.ts"
+    "src/lib/__tests__/pipeline-funnel.test.ts"
    ]
   },
   {
@@ -45284,6 +45292,7 @@
     "select": [
      "e2e/instagram-dlq-replay.spec.ts",
      "e2e/instagram-worker-smoke.spec.ts",
+     "src/hooks/useCompanySocialSignals.ts",
      "src/hooks/useInstagramResults.ts"
     ],
     "insert": [
@@ -49617,6 +49626,16 @@
     "values": "ok | warning | error"
    },
    {
+    "file": "src/lib/social-signals.ts",
+    "name": "Sentimento",
+    "values": "positivo | neutro | negativo"
+   },
+   {
+    "file": "src/lib/social-signals.ts",
+    "name": "TipoMidia",
+    "values": "imagem | video | carrossel"
+   },
+   {
     "file": "src/lib/sourceQualityReport.ts",
     "name": "ContactSource",
     "values": "lusha | apollo"
@@ -50409,6 +50428,10 @@
     "msg": "Nenhuma organização ativa."
    },
    {
+    "file": "src/components/lux/company-detail/tabs/SocialTab.tsx",
+    "msg": "Nao foi possivel enfileirar a coleta"
+   },
+   {
     "file": "src/components/lux/deals/DealDetailDrawer.tsx",
     "msg": "Escreva o texto ou anexe o áudio da ligação"
    },
@@ -50763,6 +50786,10 @@
    {
     "file": "src/hooks/useCompanyReviews.ts",
     "msg": "Empresa não selecionada."
+   },
+   {
+    "file": "src/hooks/useCompanySocialSignals.ts",
+    "msg": "A empresa nao tem perfil do Instagram cadastrado."
    },
    {
     "file": "src/hooks/useDashboardLayout.ts",
@@ -51649,6 +51676,10 @@
    {
     "file": "src/components/lux/monitoring/DlqAlertSettingsCard.tsx",
     "value": "admin"
+   },
+   {
+    "file": "src/hooks/useCompanySocialSignals.ts",
+    "value": "null"
    },
    {
     "file": "src/hooks/usePermissions.ts",
@@ -67478,6 +67509,12 @@
     "body": ""
    },
    {
+    "file": "src/lib/social-signals.ts",
+    "name": "taxaEngajamento",
+    "params": "curtidas: number, comentarios: number, seguidores: number | null | undefined,",
+    "body": "if (!seguidores || seguidores <= 0) return null; const interacoes = Math.max(0, curtidas) + Math.max(0, comentarios); return Math.round((interacoes / seguidores) * 10000) / 100;"
+   },
+   {
     "file": "src/lib/sourceQualityReport.ts",
     "name": "totalsForSource",
     "params": "rows: readonly SourceQualityRow[], source: ContactSource,",
@@ -73440,6 +73477,62 @@
    {
     "file": "src/lib/helpLinks.test.ts",
     "name": "aponta a documentacao da API para o OpenAPI da public-api"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "extrairHandleInstagram"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "aceita as formas que aparecem no banco"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "recusa link que nao aponta para perfil"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "classificarSentimento"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "texto sem marcador fica neutro"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "elogio e reclamacao puxam o score"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "elogio e critica juntos ficam neutros em vez de escolher lado"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "taxaEngajamento"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "calcula percentual sobre seguidores"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "sem seguidores nao da para medir"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "leitura da coleta"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "le o perfil e ignora item sem post"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "ordena posts do mais recente e traz sentimento"
+   },
+   {
+    "file": "src/lib/social-signals.test.ts",
+    "name": "resume engajamento e sentimento predominante"
    },
    {
     "file": "src/lib/sourceQualityReport.test.ts",
@@ -91405,6 +91498,10 @@
    {
     "file": "src/hooks/useCompanyLifecycle.ts",
     "limit": "50"
+   },
+   {
+    "file": "src/hooks/useCompanySocialSignals.ts",
+    "limit": "300"
    },
    {
     "file": "src/hooks/useDashboardData.ts",
@@ -111141,7 +111238,7 @@
   },
   "src/components/lux/CompanyDetailModal.tsx": {
    "path": "src/components/lux/CompanyDetailModal.tsx",
-   "lines": 409,
+   "lines": 418,
    "exports": [
     "const CompanyDetailModal"
    ],
@@ -114672,6 +114769,16 @@
    ],
    "percents": [
     "transition={{ delay: i * 0.05 }}"
+   ]
+  },
+  "src/components/lux/company-detail/tabs/SocialTab.tsx": {
+   "path": "src/components/lux/company-detail/tabs/SocialTab.tsx",
+   "lines": 317,
+   "exports": [
+    "const SocialTab"
+   ],
+   "errors": [
+    "Nao foi possivel enfileirar a coleta"
    ]
   },
   "src/components/lux/company-detail/tabs/TechStackTab.tsx": {
@@ -119869,6 +119976,42 @@
      "params": "",
      "body": "qc.invalidateQueries({ queryKey: [\"company-reviews\"] });"
     }
+   ]
+  },
+  "src/hooks/useCompanySocialSignals.ts": {
+   "path": "src/hooks/useCompanySocialSignals.ts",
+   "lines": 144,
+   "exports": [
+    "interface SocialSignals",
+    "function useCompanySocialSignals",
+    "function useColetarSinaisSociais"
+   ],
+   "tables": [
+    {
+     "table": "instagram_scrape_results",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "instagram_scrape_results": [
+     "fetched_at",
+     "item_type",
+     "normalized",
+     "target_value"
+    ]
+   },
+   "errors": [
+    "A empresa nao tem perfil do Instagram cadastrado."
+   ],
+   "role_checks": [
+    "null"
+   ],
+   "hooks": [
+    "useCompanySocialSignals",
+    "useColetarSinaisSociais"
+   ],
+   "pagination": [
+    "300"
    ]
   },
   "src/hooks/useConfirm.tsx": {
@@ -125957,6 +126100,63 @@
     "const agruparPorEmpresa"
    ],
    "doc": "Agrupamento do feed de sinais por empresa (F8 de `docs/auditoria-planejado/01-funcionalidades-frontend.md`). O feed era uma lista plana: a mesma empresa aparecia repetida em cada sinal, e nao dava para ver \"esta conta tem 4 sinais, dois deles fortes\". Aqui os sinais sao reunidos por empresa, com o t …"
+  },
+  "src/lib/social-signals.test.ts": {
+   "path": "src/lib/social-signals.test.ts",
+   "lines": 155,
+   "is_test": true,
+   "tests": [
+    "extrairHandleInstagram",
+    "aceita as formas que aparecem no banco",
+    "recusa link que nao aponta para perfil",
+    "classificarSentimento",
+    "texto sem marcador fica neutro",
+    "elogio e reclamacao puxam o score",
+    "elogio e critica juntos ficam neutros em vez de escolher lado",
+    "taxaEngajamento",
+    "calcula percentual sobre seguidores",
+    "sem seguidores nao da para medir",
+    "leitura da coleta",
+    "le o perfil e ignora item sem post",
+    "ordena posts do mais recente e traz sentimento",
+    "resume engajamento e sentimento predominante"
+   ]
+  },
+  "src/lib/social-signals.ts": {
+   "path": "src/lib/social-signals.ts",
+   "lines": 389,
+   "exports": [
+    "type Sentimento",
+    "type TipoMidia",
+    "interface PostSocial",
+    "interface PerfilSocial",
+    "interface ResumoSocial",
+    "function extrairHandleInstagram",
+    "interface ResultadoSentimento",
+    "function classificarSentimento",
+    "function taxaEngajamento",
+    "function lerPerfil",
+    "function lerPosts",
+    "function resumirPosts"
+   ],
+   "enums": [
+    {
+     "name": "Sentimento",
+     "values": "positivo | neutro | negativo"
+    },
+    {
+     "name": "TipoMidia",
+     "values": "imagem | video | carrossel"
+    }
+   ],
+   "doc": "Sinais sociais a partir das coletas do Instagram (gap D6: \"Posts recentes, sentiment, engagement\" na ficha da empresa). O `instagram-worker` ja grava cada item normalizado em `instagram_scrape_results.normalized`; o que faltava era ler isso na ficha e traduzir curtida/comentario em algo decisorio. D …",
+   "calc_fns": [
+    {
+     "name": "taxaEngajamento",
+     "params": "curtidas: number, comentarios: number, seguidores: number | null | undefined,",
+     "body": "if (!seguidores || seguidores <= 0) return null; const interacoes = Math.max(0, curtidas) + Math.max(0, comentarios); return Math.round((interacoes / seguidores) * 10000) / 100;"
+    }
+   ]
   },
   "src/lib/sourceQualityReport.test.ts": {
    "path": "src/lib/sourceQualityReport.test.ts",
@@ -142815,10 +143015,24 @@
   }
  },
  "git": {
-  "sha": "e921256e28fb4b0d1b37f363b12b227d65b77b5f",
+  "sha": "7ba9bb82f9d35e03248de9d5e44594bc990d5525",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "7ba9bb8",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(crm): aba Social na ficha da empresa com posts, sentimento e engajamento (D6) (#646)",
+    "files": [
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/company-detail/tabs/SocialTab.tsx",
+     "src/hooks/useCompanySocialSignals.ts",
+     "src/lib/social-signals.test.ts",
+     "src/lib/social-signals.ts"
+    ]
+   },
    {
     "sha": "e921256",
     "date": "2026-12-14",
@@ -143222,21 +143436,12 @@
      "docs/estado/06-fontes-de-entidades.md",
      "supabase/migrations/20261212055000_espelho_leitura_so_admin.sql"
     ]
-   },
-   {
-    "sha": "47259ca",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(db): guard centralizado passa a negar de fato quem nao e admin (#535)",
-    "files": [
-     "supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    7
+    8
    ],
    [
     "src/components/lux/workflows/WorkflowCard.tsx",
@@ -143291,27 +143496,27 @@
     2
    ],
    [
+    "src/components/lux/CompanyDetailModal.tsx",
+    1
+   ],
+   [
+    "src/components/lux/company-detail/tabs/SocialTab.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCompanySocialSignals.ts",
+    1
+   ],
+   [
+    "src/lib/social-signals.test.ts",
+    1
+   ],
+   [
+    "src/lib/social-signals.ts",
+    1
+   ],
+   [
     "docs/edge-functions.md",
-    1
-   ],
-   [
-    "supabase/functions/public-api/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/public-api/openapi.ts",
-    1
-   ],
-   [
-    "supabase/functions/public-api/publicApiSpec.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/public-api/reports.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/public-api/reports.ts",
     1
    ]
   ]

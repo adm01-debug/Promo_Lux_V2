@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 112,
+ "total": 113,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -127,7 +127,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "usado_por_arquivos": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/CommandPalette.tsx",
@@ -156,9 +156,9 @@
     "src/hooks/useAutomationsMonitor.ts",
     "src/hooks/useChecklistPrimeirosPassos.ts",
     "src/hooks/useCnpjEnrichFailures.ts",
+    "src/hooks/useCompanySocialSignals.ts",
     "src/hooks/useDeals.ts",
-    "src/hooks/useDlqItems.ts",
-    "src/hooks/useDlqReplay.ts"
+    "src/hooks/useDlqItems.ts"
    ],
    "coberto_por_testes": 3
   },
@@ -344,7 +344,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 59,
+   "usado_por": 60,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -369,13 +369,13 @@
     "src/components/lux/campaigns/BulkEmailWriter.tsx",
     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
     "src/components/lux/companies/ImportCompaniesDialog.tsx",
+    "src/components/lux/company-detail/tabs/SocialTab.tsx",
     "src/components/lux/integrations/AuthUrlConfirmDialog.tsx",
     "src/components/lux/integrations/DisconnectAccountDialog.tsx",
     "src/components/lux/integrations/DryRunLogsPanel.tsx",
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/integrations/EnvProfilesPanel.tsx",
-    "src/components/lux/integrations/OAuthSandboxPanel.tsx",
-    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx"
+    "src/components/lux/integrations/OAuthSandboxPanel.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -935,6 +935,35 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/lux/CompanyReviewsList.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCompanySocialSignals.ts",
+   "hooks_exportados": [
+    "useColetarSinaisSociais",
+    "useCompanySocialSignals"
+   ],
+   "linhas": 144,
+   "dominio": "hooks",
+   "tabelas": [
+    "instagram_scrape_results"
+   ],
+   "rpcs": [],
+   "edges": [
+    "instagram-enqueue"
+   ],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/company-detail/tabs/SocialTab.tsx"
    ],
    "coberto_por_testes": 0
   },

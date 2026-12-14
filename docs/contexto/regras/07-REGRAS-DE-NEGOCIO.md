@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e921256e28` · branch `main` · 2026-12-14 06:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ba9bb82f9` · branch `main` · 2026-12-14 07:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1412,6 +1412,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Action | view \| create \| edit \| delete \| manage | `src/lib/permissions.ts` |
 | Entity | companies \| stakeholders \| deals \| campaigns \| workflows \| scrape_jobs \| integrations \| members \| invites \| audit_logs | `src/lib/permissions.ts` |
 | CheckSeverity | ok \| warning \| error | `src/lib/redirectUriChecklist.ts` |
+| Sentimento | positivo \| neutro \| negativo | `src/lib/social-signals.ts` |
+| TipoMidia | imagem \| video \| carrossel | `src/lib/social-signals.ts` |
 | ContactSource | lusha \| apollo | `src/lib/sourceQualityReport.ts` |
 | TaskRecurrence | none \| daily \| weekly \| monthly | `src/lib/ta[REDACTED].ts` |
 | VARIAVEIS_OBRIGATORIAS | "VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY", "VITE_SUPABASE_PROJECT_ID", | `src/lib/validarEnv.ts` |
@@ -1863,6 +1865,10 @@ _nenhum item encontrado_
 - **totaisDoFunil(linhas: EstagioDoFunil[])** — `src/lib/pipeline-funnel.ts`
   ```
   
+  ```
+- **taxaEngajamento(curtidas: number, comentarios: number, seguidores: number | null | undefined,)** — `src/lib/social-signals.ts`
+  ```
+  if (!seguidores || seguidores <= 0) return null; const interacoes = Math.max(0, curtidas) + Math.max(0, comentarios); return Math.round((interacoes / seguidores) * 10000) / 100;
   ```
 - **totalsForSource(rows: readonly SourceQualityRow[], source: ContactSource,)** — `src/lib/sourceQualityReport.ts`
   ```
@@ -2595,6 +2601,7 @@ _nenhum item encontrado_
 | 40 | `src/hooks/useCompanyDetails.ts` |
 | 60 | `src/hooks/useCompanyDetails.ts` |
 | 50 | `src/hooks/useCompanyLifecycle.ts` |
+| 300 | `src/hooks/useCompanySocialSignals.ts` |
 | 10 | `src/hooks/useDashboardData.ts` |
 | 50 | `src/hooks/useOAuthSandboxSnapshots.ts` |
 | 50 | `src/hooks/usePartitionAdvisories.ts` |
@@ -2798,6 +2805,7 @@ _nenhum item encontrado_
 | CSV vazio ou sem linhas de dados. | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | Erro na importação | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | Nenhuma organização ativa. | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
+| Nao foi possivel enfileirar a coleta | `src/components/lux/company-detail/tabs/SocialTab.tsx` |
 | Escreva o texto ou anexe o áudio da ligação | `src/components/lux/deals/DealDetailDrawer.tsx` |
 | Não foi possível ler o arquivo de áudio | `src/components/lux/deals/DealDetailDrawer.tsx` |
 | Não foi possível copiar | `src/components/lux/integrations/AuthUrlConfirmDialog.tsx` |
@@ -2887,6 +2895,7 @@ _nenhum item encontrado_
 | Falha ao reiniciar disjuntor: ${err.message} | `src/hooks/useCircuitBreakers.ts` |
 | A nota precisa estar entre 1 e 5 estrelas. | `src/hooks/useCompanyReviews.ts` |
 | Empresa não selecionada. | `src/hooks/useCompanyReviews.ts` |
+| A empresa nao tem perfil do Instagram cadastrado. | `src/hooks/useCompanySocialSignals.ts` |
 | Não foi possível salvar o layout no servidor | `src/hooks/useDashboardLayout.ts` |
 | Erro ao atualizar estágio | `src/hooks/useDeals.ts` |
 | Erro ao criar estágio | `src/hooks/useDeals.ts` |
@@ -2951,9 +2960,7 @@ _nenhum item encontrado_
 | Não autenticado | `src/hooks/useOrganizations.ts` |
 | Org ou usuário ausente | `src/hooks/useOrganizations.ts` |
 | Erro ao salvar regra | `src/hooks/usePiiRules.ts` |
-| Erro ao varrer PII | `src/hooks/usePiiRules.ts` |
-| Falha ao carregar ${url}: HTTP ${res.status} | `src/hooks/useResilienceComparison.ts` |
-| … +147 linhas — lista completa em `context.json` | |
+| … +149 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2967,6 +2974,7 @@ _nenhum item encontrado_
 | `admin` | `src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx` |
 | `admin` | `src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx` |
 | `admin` | `src/components/lux/monitoring/DlqAlertSettingsCard.tsx` |
+| `null` | `src/hooks/useCompanySocialSignals.ts` |
 | `admin` | `src/hooks/usePermissions.ts` |
 | `manager` | `src/hooks/usePermissions.ts` |
 | `sdr` | `src/hooks/usePermissions.ts` |
@@ -2987,7 +2995,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2770 testes em 309 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2784 testes em 310 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3040,6 +3048,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/tracking-signature.test.ts` | 15 | tracking-signature · round-trips a click URL · round-trips an open pixel (null url) · rejects a tampered url … |
 | `src/components/lux/layout/__tests__/Sidebar.test.tsx` | 14 | Sidebar · renders all nav items when expanded · hides labels when collapsed · calls onNavigate when a nav item is clicked … |
 | `src/components/lux/lusha/SessionsPanel.test.tsx` | 14 | SessionsPanel (R36 server-side) · estado vazio original quando o backend retorna zero sem filtros · renderiza uma linha por sessão retornada pelo servidor · mostra badge  … |
+| `src/lib/social-signals.test.ts` | 14 | extrairHandleInstagram · aceita as formas que aparecem no banco · recusa link que nao aponta para perfil · classificarSentimento … |
 | `src/lib/sourceQualityReport.test.ts` | 14 | totalsForSource · soma linhas e recalcula taxas sobre os totais · retorna taxas nulas sem amostra · ignora linhas de outra fonte … |
 | `src/lib/__tests__/orgErrorHandler.test.ts` | 14 | handleOrgError → toast · dispara toast específico para INSERT sem org · dispara toast específico para UPDATE sem org · dispara toast específico para DELETE sem org … |
 | `src/components/lux/__tests__/StatsGrid.test.tsx` | 13 | StatsGrid — P1 Visual Differentiation · renders all 5 KPI cards · shows loading skeletons when data is loading · displays unique color themes per card via CARD_STYLES … |
@@ -3290,8 +3299,7 @@ _nenhum item encontrado_
 | `e2e/dlq-web-smoke.spec.ts` | 2 | DLQ web — smoke · ciclo enqueue → DLQ → snapshot → replay |
 | `e2e/lusha-smoke.spec.ts` | 2 | Lusha Intelligence — smoke · carrega a view sem erros de runtime |
 | `e2e/oracle-decisor-flow.spec.ts` | 2 | Oracle v2 — fluxo end-to-end real (busca → decisores → enriquecimento) · busca decisores em empresa real e enriquece pelo menos um contato |
-| `e2e/oracle-v2.spec.ts` | 2 | Oracle v2 — smoke · painel resiliente: Error Boundary não derruba a aba quando preflight falha |
-| … +9 linhas — lista completa em `context.json` | | |
+| … +10 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

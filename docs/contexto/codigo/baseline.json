@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e921256e28fb4b0d1b37f363b12b227d65b77b5f",
+  "commit": "7ba9bb82f9d35e03248de9d5e44594bc990d5525",
   "branch": "main",
-  "data_commit": "2026-12-14T03:37:36-03:00",
+  "data_commit": "2026-12-14T04:01:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7ba9bb8",
+    "data": "2026-12-14",
+    "assunto": "feat(crm): aba Social na ficha da empresa com posts, sentimento e engajamento (D6) (#646)"
+   },
    {
     "sha": "e921256",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "8393e73",
     "data": "2026-12-13",
     "assunto": "fix(banco): so admin restaura registro da lixeira (item 129) (#566)"
-   },
-   {
-    "sha": "b18c472",
-    "data": "2026-12-13",
-    "assunto": "fix: dashboard conta lead qualificado com a mesma nota da lista (#563)"
    }
   ],
-  "arquivos_mudados_7d": 439,
+  "arquivos_mudados_7d": 443,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 795
+    "mudancas": 797
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "package.json",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1720,
-  "arquivos_codigo": 1050,
-  "linhas_codigo": 175026,
+  "arquivos_total": 1724,
+  "arquivos_codigo": 1054,
+  "linhas_codigo": 176040,
   "rotas": 15,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 293,
-  "hooks": 112,
+  "componentes": 294,
+  "hooks": 113,
   "edge_functions": 72,
   "tabelas": 139,
   "migrations": 433,
   "cron_jobs": 57,
-  "testes": 327,
+  "testes": 328,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 119
@@ -563,24 +563,24 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 399,
-   "linhas": 65075
+   "arquivos": 400,
+   "linhas": 65401
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 143,
-   "linhas": 17272
+   "arquivos": 144,
+   "linhas": 17416
   },
   "src/integrations": {
    "arquivos": 19,
    "linhas": 10982
   },
   "src/lib": {
-   "arquivos": 122,
-   "linhas": 11822
+   "arquivos": 124,
+   "linhas": 12366
   },
   "src/main.tsx": {
    "arquivos": 1,

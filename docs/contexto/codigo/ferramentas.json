@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1016)",
+   "TypeScript (1020)",
    "SQL (446)",
    "Markdown (119)",
    "JSON (40)",
@@ -914,15 +914,15 @@
     "arquivos": 6
    },
    {
+    "host": "instagram.com",
+    "arquivos": 6
+   },
+   {
     "host": "oauth2.googleapis.com",
     "arquivos": 6
    },
    {
     "host": "gmaps.atomicabr.com.br",
-    "arquivos": 5
-   },
-   {
-    "host": "instagram.com",
     "arquivos": 5
    },
    {
@@ -982,6 +982,10 @@
     "arquivos": 3
    },
    {
+    "host": "www.instagram.com",
+    "arquivos": 3
+   },
+   {
     "host": "a.com",
     "arquivos": 2
    },
@@ -999,6 +1003,10 @@
    },
    {
     "host": "exemplo.invalido",
+    "arquivos": 2
+   },
+   {
+    "host": "facebook.com",
     "arquivos": 2
    },
    {
@@ -1027,10 +1035,6 @@
    },
    {
     "host": "www.googleapis.com",
-    "arquivos": 2
-   },
-   {
-    "host": "www.instagram.com",
     "arquivos": 2
    },
    {
@@ -1215,10 +1219,6 @@
    },
    {
     "host": "exemplo.test",
-    "arquivos": 1
-   },
-   {
-    "host": "facebook.com",
     "arquivos": 1
    },
    {

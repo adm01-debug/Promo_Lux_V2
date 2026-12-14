@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 327,
+ "total": 328,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 303
+  "unit": 304
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 29
+   "arquivos": 30
   },
   {
    "padrao": "e2e/",
@@ -2123,6 +2123,15 @@
    "casos": 13
   },
   {
+   "arquivo": "src/lib/social-signals.test.ts",
+   "tipo": "unit",
+   "linhas": 155,
+   "testa": [
+    "src/lib/social-signals.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "src/lib/sourceQualityReport.test.ts",
    "tipo": "unit",
    "linhas": 100,
@@ -3254,6 +3263,7 @@
   "src/lib/schemas/company.ts": 1,
   "src/lib/schemas/scrapeJob.ts": 1,
   "src/lib/signal-groups.ts": 1,
+  "src/lib/social-signals.ts": 1,
   "src/lib/sourceQualityReport.ts": 1,
   "src/lib/task-recurrence.ts": 1,
   "src/lib/tracingBrowser.ts": 1,
@@ -3378,6 +3388,7 @@
    "src/hooks/useCompanyDetails.ts",
    "src/hooks/useCompanyLifecycle.ts",
    "src/hooks/useCompanyReviews.ts",
+   "src/hooks/useCompanySocialSignals.ts",
    "src/hooks/useDashboardLayout.ts",
    "src/hooks/useDealPredictions.ts",
    "src/hooks/useDlqAlertSettings.ts",

@@ -280,6 +280,7 @@
    "src/components/lux/company-detail/tabs/GoogleTab.tsx",
    "src/components/lux/company-detail/tabs/LifecycleTab.tsx",
    "src/components/lux/company-detail/tabs/SignalsTab.tsx",
+   "src/components/lux/company-detail/tabs/SocialTab.tsx",
    "src/components/lux/company-detail/tabs/TechStackTab.tsx",
    "src/components/lux/company-detail/tabs/TimelineTab.tsx",
    "src/components/lux/company-filters-utils.ts",
@@ -1113,6 +1114,14 @@
    "src/components/lux/company-detail/tabs/EmptyTab.tsx",
    "src/components/ui/badge.tsx",
    "src/hooks/useCompanyDetails.ts"
+  ],
+  "src/components/lux/company-detail/tabs/SocialTab.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/use-toast.ts",
+   "src/hooks/useCompanySocialSignals.ts",
+   "src/lib/sanitize.ts",
+   "src/lib/social-signals.ts"
   ],
   "src/components/lux/company-detail/tabs/TechStackTab.tsx": [
    "src/components/ui/badge.tsx",
@@ -2448,6 +2457,12 @@
   "src/hooks/useCompanyReviews.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts"
+  ],
+  "src/hooks/useCompanySocialSignals.ts": [
+   "src/contexts/active-org-context.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/social-signals.ts"
   ],
   "src/hooks/useConfirm.tsx": [
    "src/components/ui/alert-dialog.tsx",

@@ -1333,7 +1333,8 @@
     "log-estruturado.ts"
    ],
    "chamada_pelo_front": [
-    "src/components/lux/monitoring/InstagramEnqueuePanel.tsx"
+    "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
+    "src/hooks/useCompanySocialSignals.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,

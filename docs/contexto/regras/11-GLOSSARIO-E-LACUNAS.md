@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e921256e28` · branch `main` · 2026-12-14 06:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ba9bb82f9` · branch `main` · 2026-12-14 07:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -225,6 +225,8 @@
 | `Action` (TS) | view \| create \| edit \| delete \| manage |  | `src/lib/permissions.ts` |
 | `Entity` (TS) | companies \| stakeholders \| deals \| campaigns \| workflows \| scrape_jobs \| integrations \| members \| invites \| audit_logs |  | `src/lib/permissions.ts` |
 | `CheckSeverity` (TS) | ok \| warning \| error |  | `src/lib/redirectUriChecklist.ts` |
+| `Sentimento` (TS) | positivo \| neutro \| negativo |  | `src/lib/social-signals.ts` |
+| `TipoMidia` (TS) | imagem \| video \| carrossel |  | `src/lib/social-signals.ts` |
 | `ContactSource` (TS) | lusha \| apollo |  | `src/lib/sourceQualityReport.ts` |
 | `TaskRecurrence` (TS) | none \| daily \| weekly \| monthly |  | `src/lib/ta[REDACTED].ts` |
 | `VARIAVEIS_OBRIGATORIAS` (TS) | "VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY", "VITE_SUPABASE_PROJECT_ID", |  | `src/lib/validarEnv.ts` |
