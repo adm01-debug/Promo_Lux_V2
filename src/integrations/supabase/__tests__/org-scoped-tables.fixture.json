@@ -73,6 +73,7 @@
     "organization_members",
     "pii_redaction_rules",
     "places_api_usage",
+    "push_subscriptions",
     "retry_policy_advisories",
     "role_permissions",
     "sales_goals",
