@@ -131,7 +131,7 @@ as $$
     from public.workflow_runs r
    where r.id = _run_id
      and auth.uid() is not null
-     and public.is_org_member(r.organization_id);
+     and public.is_org_member(r.organization_id, auth.uid());
 $$;
 
 revoke all on function public.workflow_run_aguardando(uuid) from public, anon;
