@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 05:24 UTC
+
+- **functions** alterado (2): `public.audit_logs_append_only()`, `public.audit_logs_org_existente()`
+
 ## 2026-12-14 04:52 UTC
 
 - **colunas** adicionado (15): `public.lead_score_models.acuracia`, `public.lead_score_models.amostra_n`, `public.lead_score_models.ativo`, `public.lead_score_models.criado_por`, `public.lead_score_models.escala`, `public.lead_score_models.id`, `public.lead_score_models.limiar`, `public.lead_score_models.negativos`, `public.lead_score_models.organization_id`, `public.lead_score_models.pesos`, `public.lead_score_models.positivos`, `public.lead_score_models.treinado_em`, `public.lead_score_models.versao`, `public.organizations.mfa_required`, `public.stakeholders.hubspot_id`
