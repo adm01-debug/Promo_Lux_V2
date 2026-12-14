@@ -115,4 +115,25 @@ describe("WorkflowCard", () => {
 
     expect(onUpdateSchedule).toHaveBeenCalledWith("wf-1", 1440);
   });
+  it("mostra os gatilhos em leitura para quem não pode editar", () => {
+    render(
+      <WorkflowCard
+        {...defaultProps}
+        workflow={{
+          ...mockWorkflow,
+          config: { triggers: [{ event: "lead_criado" }, { event: "negocio_mudou_estagio", filtro: { stage_kind: "won" } }] },
+        }}
+        isExpanded={true}
+        canEdit={false}
+      />,
+    );
+
+    expect(screen.getByText("Novo lead")).toBeInTheDocument();
+    expect(screen.getByText("Negócio mudou de estágio · Só quando ganho")).toBeInTheDocument();
+  });
+
+  it("não mostra o bloco de leitura quando não há gatilhos", () => {
+    render(<WorkflowCard {...defaultProps} isExpanded={true} canEdit={false} />);
+    expect(screen.queryByText("Disparar quando:")).not.toBeInTheDocument();
+  });
 });
