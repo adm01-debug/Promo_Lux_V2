@@ -28,6 +28,7 @@ import { TechStackTab } from "@/components/lux/company-detail/tabs/TechStackTab"
 import { GoogleTab } from "@/components/lux/company-detail/tabs/GoogleTab";
 import { LifecycleTab } from "@/components/lux/company-detail/tabs/LifecycleTab";
 import { SocialTab } from "@/components/lux/company-detail/tabs/SocialTab";
+import { FirmographicsPanel } from "@/components/lux/company-detail/FirmographicsPanel";
 
 const getScoreColor = (score: number) => getScoreTextClass(score);
 
@@ -346,6 +347,8 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
           <div className="flex-1 overflow-y-auto">
             {/* Signals Tab */}
             <TabsContent value="signals" className="p-5 space-y-2 mt-0">
+              <FirmographicsPanel companyId={company.id} cnpj={company.cnpj} />
+              <Separator className="my-3" />
               <SignalsTab signals={signals} isLoading={isLoading} />
             </TabsContent>
 
