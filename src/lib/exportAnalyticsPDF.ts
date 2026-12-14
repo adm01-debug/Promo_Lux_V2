@@ -1,6 +1,7 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { db } from "@/integrations/supabase/withOrg";
+import type { GraficoCapturado } from "@/lib/graficosParaPDF";
 
 /** jsPDF instance augmented by jspdf-autotable with the last table's geometry. */
 type JsPDFWithAutoTable = jsPDF & {
@@ -10,7 +11,12 @@ type JsPDFWithAutoTable = jsPDF & {
 
 
 
-export async function exportAnalyticsPDF() {
+export interface OpcoesRelatorioAnalytics {
+  /** Snapshots dos gráficos da aba aberta (gap F4). Vazio = relatório só com tabelas. */
+  graficos?: GraficoCapturado[];
+}
+
+export async function exportAnalyticsPDF({ graficos = [] }: OpcoesRelatorioAnalytics = {}) {
   // Gather data
   const [
     { data: companies },
@@ -138,6 +144,42 @@ export async function exportAnalyticsPDF() {
       ]),
       headStyles: { fillColor: gold, textColor: [255, 255, 255] },
     });
+  }
+
+  // Snapshot dos graficos (gap F4): duas imagens por pagina, 180mm de largura.
+  if (graficos.length > 0) {
+    const LARGURA_MM = 180;
+    const MARGEM_MM = 15;
+    const TOPO_MM = 28;
+    let y = TOPO_MM;
+
+    doc.addPage();
+    doc.setFillColor(dark[0], dark[1], dark[2]);
+    doc.rect(0, 0, 210, 20, "F");
+    doc.setTextColor(gold[0], gold[1], gold[2]);
+    doc.setFontSize(14);
+    doc.text("Gráficos", MARGEM_MM, 13);
+    doc.setTextColor(0, 0, 0);
+
+    for (const grafico of graficos) {
+      const alturaMm = LARGURA_MM * (9 / 16);
+      if (y + alturaMm + 16 > 282) {
+        doc.addPage();
+        y = TOPO_MM;
+      }
+      doc.setFontSize(10);
+      doc.text(grafico.titulo, MARGEM_MM, y);
+      y += 4;
+      try {
+        doc.addImage(grafico.png, "PNG", MARGEM_MM, y, LARGURA_MM, alturaMm);
+      } catch {
+        doc.setFontSize(8);
+        doc.setTextColor(150, 150, 150);
+        doc.text("(gráfico não pôde ser incluído)", MARGEM_MM, y + 4);
+        doc.setTextColor(0, 0, 0);
+      }
+      y += alturaMm + 8;
+    }
   }
 
   // Footer on last page

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "@/hooks/use-toast";
 import { AnimatedCounter } from "./analytics/AnimatedCounter";
 import { useAnalyticsData } from "./analytics/useAnalyticsData";
@@ -23,6 +23,7 @@ const cardVariants = {
 
 export const AnalyticsView = () => {
   const { data, isLoading, error, refetch } = useAnalyticsData();
+  const raizRef = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
   const [exportingExcel, setExportingExcel] = useState(false);
 
@@ -32,7 +33,11 @@ export const AnalyticsView = () => {
       // jspdf + html2canvas pesam ~250 kB e so servem a este clique: carregar
       // aqui evita que quem so abre a tela pague esse custo (etapa 249).
       const { exportAnalyticsPDF } = await import("@/lib/exportAnalyticsPDF");
-      await exportAnalyticsPDF();
+      const { capturarGraficos } = await import("@/lib/graficosParaPDF");
+      // Gap F4: o PDF levava só tabelas. Os gráficos Recharts da aba aberta
+      // viram PNG aqui, na hora do clique, e entram como seção de imagens.
+      const graficos = raizRef.current ? await capturarGraficos(raizRef.current) : [];
+      await exportAnalyticsPDF({ graficos });
       toast({ title: "Relatório exportado", description: "O arquivo foi baixado com sucesso." });
     } catch {
       toast({ title: "Erro ao exportar", variant: "destructive" });
@@ -84,7 +89,7 @@ export const AnalyticsView = () => {
     : "0";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" ref={raizRef}>
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
