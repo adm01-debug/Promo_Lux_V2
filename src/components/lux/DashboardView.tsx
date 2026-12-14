@@ -9,13 +9,13 @@ import { EnrichmentFunnel } from "@/components/lux/EnrichmentFunnel";
 import { EnrichmentCostPanel } from "@/components/lux/EnrichmentCostPanel";
 import { QuickActions } from "@/components/lux/QuickActions";
 import { motion } from "framer-motion";
-import { TrendingUp, Calendar, Lock, Unlock, RotateCcw, GripVertical, CheckCircle2, AlertCircle, Eye, EyeOff } from "lucide-react";
+import { TrendingUp, Calendar, Lock, Unlock, RotateCcw, GripVertical, CheckCircle2, AlertCircle, Eye, EyeOff, Maximize2, Minimize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useWeeklyPerformance } from "@/hooks/useWeeklyPerformance";
 import { useDashboardLayout } from "@/hooks/useDashboardLayout";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import { reordenarVisiveis, visiveis } from "@/lib/dashboard-layout";
+import { classeDeLargura, reordenarVisiveis, visiveis } from "@/lib/dashboard-layout";
 import { Badge } from "@/components/ui/badge";
 
 const PerformanceChart = lazy(() => import("@/components/lux/dashboard/PerformanceChart"));
@@ -47,7 +47,7 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
   const [editing, setEditing] = useState(false);
   // Layout agora vive no banco por usuário (public.dashboard_layouts); o hook
   // mantém o localStorage como cache síncrono para não piscar no primeiro paint.
-  const { order: widgetOrder, ocultos, saveOrder, resetOrder, toggleVisible } =
+  const { order: widgetOrder, ocultos, larguras, saveOrder, resetOrder, toggleVisible, alternarLargura } =
     useDashboardLayout<WidgetId>(DEFAULT_ORDER);
   const widgetsVisiveis = visiveis(widgetOrder, ocultos);
   const [dragOver, setDragOver] = useState<number | null>(null);
@@ -312,8 +312,12 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
         </div>
       )}
 
+      {/* Grade de 2 colunas: widget de largura cheia ocupa as duas e o layout
+          padrão fica igual ao empilhamento de antes. */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {widgetsVisiveis.map((id, idx) => {
         const widget = widgets[id];
+        const largura = larguras[id] ?? "full";
         return (
           <motion.div
             key={id}
@@ -329,6 +333,7 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
             onDrop={() => handleDrop(idx)}
             className={cn(
               "relative transition-all",
+              classeDeLargura(largura),
               editing && "cursor-grab active:cursor-grabbing",
               dragOver === idx && dragging !== idx && "ring-2 ring-primary/30 ring-offset-2 ring-offset-background rounded-lg",
               dragging === idx && "opacity-50"
@@ -338,6 +343,14 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
               <div className="absolute -top-2 left-4 z-10 flex items-center gap-1.5 bg-primary/10 border border-primary/20 rounded-full px-2.5 py-0.5">
                 <GripVertical className="h-3 w-3 text-primary/60" />
                 <span className="text-[9px] font-medium text-primary/80 uppercase tracking-wider">{widget.title}</span>
+                <button
+                  type="button"
+                  className="text-primary/60 hover:text-primary"
+                  title={largura === "half" ? `Expandir ${widget.title}` : `Estreitar ${widget.title}`}
+                  onClick={() => alternarLargura(id)}
+                >
+                  {largura === "half" ? <Maximize2 className="h-3 w-3" /> : <Minimize2 className="h-3 w-3" />}
+                </button>
                 <button
                   type="button"
                   className="text-primary/60 hover:text-primary"
@@ -352,6 +365,7 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
           </motion.div>
         );
       })}
+      </div>
     </div>
   );
 };
