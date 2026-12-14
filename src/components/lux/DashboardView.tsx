@@ -6,6 +6,7 @@ import { AutomationsList } from "@/components/lux/AutomationsList";
 import { CompanyTable } from "@/components/lux/CompanyTable";
 import { ActivityFeed } from "@/components/lux/ActivityFeed";
 import { EnrichmentFunnel } from "@/components/lux/EnrichmentFunnel";
+import { EnrichmentCostPanel } from "@/components/lux/EnrichmentCostPanel";
 import { QuickActions } from "@/components/lux/QuickActions";
 import { motion } from "framer-motion";
 import { TrendingUp, Calendar, Lock, Unlock, RotateCcw, GripVertical, CheckCircle2, AlertCircle, Eye, EyeOff } from "lucide-react";
@@ -177,8 +178,9 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
       title: "Funil & Automações",
       content: (
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-          <div className="xl:col-span-1">
+          <div className="xl:col-span-1 space-y-6">
             <EnrichmentFunnel />
+            <EnrichmentCostPanel />
           </div>
           <div className="xl:col-span-2">
             <AutomationsList onNavigate={onNavigate} />

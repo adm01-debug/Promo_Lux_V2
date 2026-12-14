@@ -3404,6 +3404,106 @@ export type Database = {
           },
         ]
       }
+      enrichment_provider_pricing: {
+        Row: {
+          capability: string
+          created_at: string
+          notes: string | null
+          organization_id: string
+          provider: string
+          unit_cost_usd: number
+          updated_at: string
+        }
+        Insert: {
+          capability: string
+          created_at?: string
+          notes?: string | null
+          organization_id?: string
+          provider: string
+          unit_cost_usd?: number
+          updated_at?: string
+        }
+        Update: {
+          capability?: string
+          created_at?: string
+          notes?: string | null
+          organization_id?: string
+          provider?: string
+          unit_cost_usd?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enrichment_provider_pricing_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      enrichment_provider_runs: {
+        Row: {
+          attempt_id: string
+          attempt_order: number
+          capability: string
+          contact_id: string | null
+          cost_actual: number | null
+          cost_estimated: number
+          created_at: string
+          error_message: string | null
+          fields_found: string[]
+          http_status: number | null
+          id: string
+          latency_ms: number | null
+          organization_id: string
+          provider: string
+          status: string
+        }
+        Insert: {
+          attempt_id?: string
+          attempt_order?: number
+          capability: string
+          contact_id?: string | null
+          cost_actual?: number | null
+          cost_estimated?: number
+          created_at?: string
+          error_message?: string | null
+          fields_found?: string[]
+          http_status?: number | null
+          id?: string
+          latency_ms?: number | null
+          organization_id: string
+          provider: string
+          status: string
+        }
+        Update: {
+          attempt_id?: string
+          attempt_order?: number
+          capability?: string
+          contact_id?: string | null
+          cost_actual?: number | null
+          cost_estimated?: number
+          created_at?: string
+          error_message?: string | null
+          fields_found?: string[]
+          http_status?: number | null
+          id?: string
+          latency_ms?: number | null
+          organization_id?: string
+          provider?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enrichment_provider_runs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       feature_flags: {
         Row: {
           config: Json | null
@@ -7920,6 +8020,22 @@ export type Database = {
           _source?: string
         }
         Returns: string
+      }
+      enrichment_cost_summary: {
+        Args: { _days?: number }
+        Returns: {
+          provider: string
+          capability: string
+          runs: number
+          hits: number
+          misses: number
+          errors: number
+          hit_rate: number
+          cost_estimated: number
+          cost_actual: number
+          avg_latency_ms: number
+          last_run_at: string
+        }[]
       }
       enrichment_funnel_counts: {
         Args: never

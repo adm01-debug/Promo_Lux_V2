@@ -40,6 +40,8 @@
     "email_suppressions",
     "email_sync_log",
     "email_templates",
+    "enrichment_provider_pricing",
+    "enrichment_provider_runs",
     "feature_flags",
     "incidents",
     "instagram_scrape_dead_letter",
