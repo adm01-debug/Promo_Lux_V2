@@ -5,6 +5,7 @@ import { z } from "https://esm.sh/zod@3.23.8";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import {
@@ -435,11 +436,15 @@ serve(async (req) => {
           completed_at: null,
         }).eq("id", step_id);
 
-        const retryRes = await fetch(`${supabaseUrl}/functions/v1/workflow-engine?action=run`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: authHeader },
-          body: JSON.stringify({ workflow_id: runRow.workflow_id }),
-        });
+        const retryRes = await fetchComPrazo(
+          `${supabaseUrl}/functions/v1/workflow-engine?action=run`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: authHeader },
+            body: JSON.stringify({ workflow_id: runRow.workflow_id }),
+          },
+          { prazoMs: PRAZOS_MS.automacaoExterna, rotulo: "workflow-engine.retry" },
+        );
         const retryBody = await retryRes.json().catch(() => ({}));
         if (!retryRes.ok) {
           return new Response(JSON.stringify({ error: retryBody?.error ?? "Falha ao reexecutar o workflow" }), {

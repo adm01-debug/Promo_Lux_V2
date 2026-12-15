@@ -17,6 +17,7 @@ import {
   type ExecutorDePassos,
 } from "../_shared/workflow-steps.ts";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { fetchPlacesResults } from "../_shared/places-fallback.ts";
@@ -227,16 +228,20 @@ export function montarExecutorDeAcoes(
         });
       if (destErro) throw destErro;
 
-      await fetch(`${supabaseUrl}/functions/v1/campaign-dispatch`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization:
-            jwtDoUsuario ??
-            `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+      await fetchComPrazo(
+        `${supabaseUrl}/functions/v1/campaign-dispatch`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization:
+              jwtDoUsuario ??
+              `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+          },
+          body: JSON.stringify({ campaign_id: campanha.id }),
         },
-        body: JSON.stringify({ campaign_id: campanha.id }),
-      }).catch((err) =>
+        { prazoMs: PRAZOS_MS.automacaoExterna, rotulo: "campaign-dispatch" },
+      ).catch((err) =>
         log.warn("campaign_dispatch_kick_failed", {
           error: (err as Error).message,
         }),
@@ -280,16 +285,20 @@ export function montarExecutorDeAcoes(
       if (error) throw error;
       // Quem entrega e conta tentativas e o webhook-dispatcher (cron), com
       // o mesmo caminho das entregas por evento.
-      await fetch(`${supabaseUrl}/functions/v1/webhook-dispatcher`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization:
-            jwtDoUsuario ??
-            `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+      await fetchComPrazo(
+        `${supabaseUrl}/functions/v1/webhook-dispatcher`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization:
+              jwtDoUsuario ??
+              `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+          },
+          body: JSON.stringify({}),
         },
-        body: JSON.stringify({}),
-      }).catch((err) =>
+        { prazoMs: PRAZOS_MS.automacaoExterna, rotulo: "webhook-dispatcher" },
+      ).catch((err) =>
         log.warn("webhook_dispatch_kick_failed", {
           error: (err as Error).message,
         }),

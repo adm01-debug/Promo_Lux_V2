@@ -1,11 +1,16 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { mockFramerMotion } from "@/test/mockFramerMotion";
 
 vi.mock("framer-motion", () => mockFramerMotion());
 
 import { WorkflowCard } from "../workflows/WorkflowCard";
 import type { Workflow } from "@/lib/api/workflows";
+
+const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+const renderCard = (ui: React.ReactElement) =>
+  render(<QueryClientProvider client={qc}>{ui}</QueryClientProvider>);
 
 const mockWorkflow: Workflow = {
   id: "wf-1",
@@ -39,42 +44,42 @@ describe("WorkflowCard", () => {
   };
 
   it("renders workflow name and description", () => {
-    render(<WorkflowCard {...defaultProps} />);
+    renderCard(<WorkflowCard {...defaultProps} />);
     expect(screen.getByText("Prospecção SP")).toBeInTheDocument();
     expect(screen.getByText("Pipeline automático São Paulo")).toBeInTheDocument();
   });
 
   it("renders status badge", () => {
-    render(<WorkflowCard {...defaultProps} />);
+    renderCard(<WorkflowCard {...defaultProps} />);
     expect(screen.getByText("Ativo")).toBeInTheDocument();
   });
 
   it("calls onToggleExpand when clicked", () => {
     const onToggleExpand = vi.fn();
-    render(<WorkflowCard {...defaultProps} onToggleExpand={onToggleExpand} />);
+    renderCard(<WorkflowCard {...defaultProps} onToggleExpand={onToggleExpand} />);
     fireEvent.click(screen.getByText("Prospecção SP"));
     expect(onToggleExpand).toHaveBeenCalled();
   });
 
   it("shows expanded content with stats when expanded", () => {
-    render(<WorkflowCard {...defaultProps} isExpanded={true} />);
+    renderCard(<WorkflowCard {...defaultProps} isExpanded={true} />);
     expect(screen.getByText("500")).toBeInTheDocument();
     expect(screen.getByText("120")).toBeInTheDocument();
     expect(screen.getByText("70%")).toBeInTheDocument();
   });
 
   it("shows running state on button", () => {
-    render(<WorkflowCard {...defaultProps} isExpanded={true} isRunning={true} />);
+    renderCard(<WorkflowCard {...defaultProps} isExpanded={true} isRunning={true} />);
     expect(screen.getByText("Executando...")).toBeInTheDocument();
   });
 
   it("mostra a agenda padrao quando o config nao tem schedule_minutes", () => {
-    render(<WorkflowCard {...defaultProps} isExpanded={true} />);
+    renderCard(<WorkflowCard {...defaultProps} isExpanded={true} />);
     expect(screen.getByText("Padrão (a cada 6 h)")).toBeInTheDocument();
   });
 
   it("mostra a periodicidade configurada", () => {
-    render(
+    renderCard(
       <WorkflowCard
         {...defaultProps}
         workflow={{ ...mockWorkflow, config: { schedule_minutes: 720 } }}
@@ -85,7 +90,7 @@ describe("WorkflowCard", () => {
   });
 
   it("avisa quando o workflow esta ativo mas a agenda e manual", () => {
-    render(
+    renderCard(
       <WorkflowCard
         {...defaultProps}
         workflow={{ ...mockWorkflow, config: { schedule_minutes: 0 } }}
@@ -97,7 +102,7 @@ describe("WorkflowCard", () => {
 
   it("entrega a nova periodicidade ao salvar pelo seletor", async () => {
     const onUpdateSchedule = vi.fn();
-    render(
+    renderCard(
       <WorkflowCard
         {...defaultProps}
         workflow={{ ...mockWorkflow, config: { schedule_minutes: 360 } }}
@@ -116,7 +121,7 @@ describe("WorkflowCard", () => {
     expect(onUpdateSchedule).toHaveBeenCalledWith("wf-1", 1440);
   });
   it("mostra os gatilhos em leitura para quem não pode editar", () => {
-    render(
+    renderCard(
       <WorkflowCard
         {...defaultProps}
         workflow={{
@@ -134,7 +139,7 @@ describe("WorkflowCard", () => {
 
   it("mostra dois gatilhos do mesmo evento com filtros diferentes", () => {
     const erro = vi.spyOn(console, "error").mockImplementation(() => {});
-    render(
+    renderCard(
       <WorkflowCard
         {...defaultProps}
         workflow={{
@@ -158,7 +163,7 @@ describe("WorkflowCard", () => {
   });
 
   it("não mostra o bloco de leitura quando não há gatilhos", () => {
-    render(<WorkflowCard {...defaultProps} isExpanded={true} canEdit={false} />);
+    renderCard(<WorkflowCard {...defaultProps} isExpanded={true} canEdit={false} />);
     expect(screen.queryByText("Disparar quando:")).not.toBeInTheDocument();
   });
 });
