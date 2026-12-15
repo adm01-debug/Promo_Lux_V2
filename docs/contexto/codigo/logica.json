@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 90,
+ "total": 91,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 78,
+  "lib": 79,
   "python": 5
  },
  "arquivos": [
@@ -305,7 +305,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 69,
+   "usado_por": 70,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -336,7 +336,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -421,7 +421,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 143,
+   "usado_por": 144,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -449,7 +449,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 9190,
+   "linhas": 9241,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -490,7 +490,7 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 530,
+   "linhas": 531,
    "tabelas": [],
    "rpcs": [
     "lixeira_excluir_definitivo",
@@ -503,7 +503,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 78,
+   "usado_por": 79,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -700,6 +700,43 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/lux"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/bi-embed.ts",
+   "camada": "lib",
+   "exports": [
+    "BarraBI",
+    "KpiBI",
+    "ParametrosBI",
+    "RELATORIOS_BI",
+    "RELATORIO_PADRAO",
+    "RelatorioBI",
+    "RespostaBI",
+    "TITULOS_BI",
+    "barrasDoRelatorio",
+    "kpisDoResumo",
+    "lerParametrosBI",
+    "mensagemDeErroBI",
+    "snippetIframe"
+   ],
+   "export_default": null,
+   "linhas": 237,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/lux",
+    "hooks",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2724,7 +2761,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "usado_por_modulos": [
     "components/lux",
     "hooks"

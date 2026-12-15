@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 438,
+ "migrations": 439,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -332,6 +332,7 @@
   "request_account_deletion",
   "require_lost_reason_on_loss",
   "reset_circuit_breaker",
+  "resolve_bi_embed_token",
   "revoke_my_session",
   "revoke_other_sessions",
   "rollback_retry_advisory",
@@ -480,6 +481,13 @@
    "evento": "update",
    "tabela": "automation_steps",
    "funcao": "update_automation_steps_updated_at"
+  },
+  {
+   "nome": "trg_bi_embed_tokens_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "bi_embed_tokens",
+   "funcao": "update_updated_at_column"
   },
   {
    "nome": "sync_suppression_on_recipient_status",
@@ -4093,6 +4101,173 @@
    ],
    "triggers": [
     "update_automation_steps_updated_at_trigger"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "bi_embed_tokens": {
+   "colunas": {
+    "active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "allowed_reports": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "ARRAY[ 'summary'",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
+    "deleted_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "expires_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "last_used_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "token_hash": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "token_prefix": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "views": {
+     "tipo": "bigint",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "bi_embed_tokens_admin_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "bi_embed_tokens_admin_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "bi_embed_tokens_admin_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "bi_embed_tokens_admin_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_bi_embed_tokens_org",
+     "colunas": "organization_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "organization_id->organizations"
+   ],
+   "criada_em": "20261214220000_bi_embed_f8.sql",
+   "colunas_types": {
+    "active": "boolean",
+    "allowed_reports": "string[]",
+    "created_at": "string",
+    "created_by": "string | null",
+    "deleted_at": "string | null",
+    "expires_at": "string | null",
+    "id": "string",
+    "last_used_at": "string | null",
+    "name": "string",
+    "organization_id": "string",
+    "token_hash": "string",
+    "token_prefix": "string",
+    "updated_at": "string",
+    "views": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_bi_embed_tokens_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -24748,6 +24923,11 @@
   },
   {
    "nome": "reset_circuit_breaker",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "resolve_bi_embed_token",
    "definida": true,
    "usada_em": 1
   },

@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 337,
+ "total": 338,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 313
+  "unit": 314
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 269
+   "arquivos": 270
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1754,6 +1754,15 @@
    "casos": 11
   },
   {
+   "arquivo": "src/lib/__tests__/bi-embed.test.ts",
+   "tipo": "unit",
+   "linhas": 147,
+   "testa": [
+    "src/lib/bi-embed.ts"
+   ],
+   "casos": 17
+  },
+  {
    "arquivo": "src/lib/__tests__/campaign-start.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -3308,6 +3317,7 @@
   "src/lib/apiRateLimit.ts": 1,
   "src/lib/attribution.ts": 1,
   "src/lib/audio-ligacao.ts": 1,
+  "src/lib/bi-embed.ts": 1,
   "src/lib/campaign-start.ts": 1,
   "src/lib/campaigns.ts": 1,
   "src/lib/cohort.ts": 1,
@@ -3450,6 +3460,7 @@
   "telas": [
    "src/pages/AcceptInvite.tsx",
    "src/pages/CnpjSettingsPage.tsx",
+   "src/pages/EmbedBI.tsx",
    "src/pages/HelpCenter.tsx",
    "src/pages/Index.tsx",
    "src/pages/Login.tsx",
@@ -3471,6 +3482,7 @@
    "src/hooks/useApiLatencyAlertSettings.ts",
    "src/hooks/useAuditLogExport.ts",
    "src/hooks/useAutomationLogs.ts",
+   "src/hooks/useBiEmbedTokens.ts",
    "src/hooks/useBottomNavSwipe.ts",
    "src/hooks/useChangelog.ts",
    "src/hooks/useCircuitBreakers.ts",

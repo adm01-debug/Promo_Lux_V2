@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f20de1855d` · branch `main` · 2026-12-14 21:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8aaf595ffd` · branch `main` · 2026-12-15 03:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pii_redaction_rules` | pii_rules_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
 | `pii_redaction_rules` | pii_rules_write_admin | ALL | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `next_best_actions` | Members view next_best_actions | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| … +98 linhas — lista completa em `context.json` | | | | | | |
+| … +102 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `api_request_logs` | `method` | obrigatório |
 | `api_request_logs` | `path` | obrigatório |
 | `api_request_logs` | `status_code` | obrigatório |
-| … +1059 linhas — lista completa em `context.json` | | |
+| … +1070 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -786,6 +786,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | audit_logs_append_only | BEFORE UPDATE OR DELETE | `audit_logs` | `audit_logs_append_only` |  |
 | trg_enrichment_provider_pricing_updated | BEFORE UPDATE | `enrichment_provider_pricing` | `update_updated_at_column` |  |
 | trg_message_channels_updated | BEFORE UPDATE | `message_channels` | `update_updated_at_column` |  |
+| trg_bi_embed_tokens_updated_at | BEFORE UPDATE | `bi_embed_tokens` | `update_updated_at_column` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1429,6 +1430,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | WebhookHealth | ativo \| com-falhas \| desativado-por-erro | `src/hooks/useWebhooks.ts` |
 | WEBHOOK_EVENTS | "companies.insert", "companies.update", "companies.delete", "deals.insert", "deals.update", "deals.delete", "stakeholders.insert", "stakeholders.update", "stakeholders.delete", "security.org_violation_threshold", "scrape_jobs.completed", "scrape_jobs.failed", "workflows.completed", "workflows.failed … | `src/hooks/useWebhooks.ts` |
 | ModeloAtribuicao | primeiro \| ultimo \| linear | `src/lib/attribution.ts` |
+| RELATORIOS_BI | "summary", "funnel", "sectors", "sources", "campaigns", "scrapes", "workflows", | `src/lib/bi-embed.ts` |
 | SituacaoDeInicio | sem-data \| agendada \| iniciada | `src/lib/campaign-start.ts` |
 | CampaignStatus | active \| paused \| draft \| completed | `src/lib/campaigns.ts` |
 | DashboardLargura | full \| half | `src/lib/dashboard-layout.ts` |
@@ -1887,6 +1889,10 @@ _nenhum item encontrado_
   ```
   const tipo = (arquivo.type ?? "").split(";")[0].trim().toLowerCase(); const extensao = (arquivo.name ?? "").toLowerCase().split(".").pop() ?? ""; const mime = MIMES_DE_AUDIO_ACEITOS.includes(tipo) ? tipo : ({ wav: "audio/wav", mp3: "audio/mpeg", ogg: "audio/ogg", opus: "audio/ogg", webm: "audio/webm", m4a: "audio/mp4", mp4: "audio/mp4", aac: "audio/aac", flac: "audio/flac" } as Record<string, string>)[extensao]; if (!mime) return { ok: false, erro: "Formato de áudio não suportado (use wav, mp3, …
   ```
+- **kpisDoResumo(dados: Record<string, unknown> | null | undefined,)** — `src/lib/bi-embed.ts`
+  ```
+  const empresas = objeto(dados?.empresas); const workflows = objeto(dados?.workflows); const campanhas = objeto(dados?.campanhas); const raspagens = objeto(dados?.raspagens); if (!empresas && !workflows && !campanhas && !raspagens) return []; return [ { rotulo: "Empresas", valor: String(inteiro(empresas?.total)), detalhe: `${inteiro(empresas?.enriquecidas)} enriquecidas`, }, { rotulo: "IPC medio", valor: String(inteiro(empresas?.ipc_medio)), detalhe: `${inteiro(empresas?.sem_setor)} sem setor`, } …
+  ```
 - **calc(base: string, weights: number[])** — `src/lib/cnpj.ts`
   ```
   const sum = base.split("").reduce((acc, d, i) => acc + Number(d) * weights[i], 0); const rest = sum % 11; return rest < 2 ? 0 : 11 - rest;
@@ -2303,6 +2309,8 @@ _nenhum item encontrado_
 | `PERCENTUAL_DE_ATENCAO` | `80` | `src/lib/apiRateLimit.ts` |
 | `MAX_AUDIO_BYTES_UI` | `15` | `src/lib/audio-ligacao.ts` |
 | `BLOCO` | `0` | `src/lib/audio-ligacao.ts` |
+| `RELATORIO_PADRAO` | `"summary"` | `src/lib/bi-embed.ts` |
+| `ORIGEM_PADRAO` | `"https://promo-lux-v2.vercel.app"` | `src/lib/bi-embed.ts` |
 | `LARGURA_PADRAO` | `"full"` | `src/lib/dashboard-layout.ts` |
 | `LARGURA_MM` | `180` | `src/lib/exportAnalyticsPDF.ts` |
 | `MARGEM_MM` | `15` | `src/lib/exportAnalyticsPDF.ts` |
@@ -2899,6 +2907,8 @@ _nenhum item encontrado_
 | Escreva o texto ou anexe o áudio da ligação | `src/components/lux/deals/DealDetailDrawer.tsx` |
 | Não foi possível ler o arquivo de áudio | `src/components/lux/deals/DealDetailDrawer.tsx` |
 | Não foi possível copiar | `src/components/lux/integrations/AuthUrlConfirmDialog.tsx` |
+| Dê um nome ao link | `src/components/lux/integrations/BiEmbedPanel.tsx` |
+| Nao foi possivel copiar | `src/components/lux/integrations/BiEmbedPanel.tsx` |
 | ; import { Loader2, ShieldCheck, AlertCircle } from  | `src/components/lux/integrations/DeliverabilityCheckDialog.tsx` |
 | No account | `src/components/lux/integrations/DisconnectAccountDialog.tsx` |
 | Falha ao exportar. | `src/components/lux/integrations/DryRunLogsPanel.tsx` |
@@ -2988,6 +2998,9 @@ _nenhum item encontrado_
 | Falha na exportação | `src/hooks/useAuditLogExport.ts` |
 | Organização não selecionada | `src/hooks/useAuditLogExport.ts` |
 | Organização não selecionada | `src/hooks/useAuditTrail.ts` |
+| Nao foi possivel alterar o link | `src/hooks/useBiEmbedTokens.ts` |
+| Nao foi possivel criar o link | `src/hooks/useBiEmbedTokens.ts` |
+| Nao foi possivel excluir o link | `src/hooks/useBiEmbedTokens.ts` |
 | Falha ao reiniciar disjuntor: ${err.message} | `src/hooks/useCircuitBreakers.ts` |
 | Empresa nao selecionada | `src/hooks/useCompanyFirmographics.ts` |
 | A nota precisa estar entre 1 e 5 estrelas. | `src/hooks/useCompanyReviews.ts` |
@@ -3037,12 +3050,7 @@ _nenhum item encontrado_
 | Erro ao remover motivo | `src/hooks/useLostReasons.ts` |
 | Falha ao dispensar: ${e.message} | `src/hooks/useNextBestActions.ts` |
 | Falha ao recalcular: ${e.message} | `src/hooks/useNextBestActions.ts` |
-| Organizacao ativa nao definida | `src/hooks/useNextBestActions.ts` |
-| Bitrix indisponível — circuit breaker aberto. Tente em 1 min. | `src/hooks/useOracleV2.ts` |
-| Bitrix não configurado (secret BITRIX_WEBHOOK_BASE ausente). | `src/hooks/useOracleV2.ts` |
-| Busca de decisores falhou: ${msg} | `src/hooks/useOracleV2.ts` |
-| Conferência no Bitrix falhou: ${msg} | `src/hooks/useOracleV2.ts` |
-| … +174 linhas — lista completa em `context.json` | |
+| … +179 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3079,7 +3087,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2862 testes em 319 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2884 testes em 320 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3095,6 +3103,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/ssrf-guard.test.ts` | 25 | isPrivateOrReservedIPv4 · bloqueia ${nome} (${ip}) · permite ${nome} (${ip}) · isPrivateOrReservedIPv6 … |
 | `supabase/functions/_shared/__tests__/lead-identity.test.ts` | 24 | normalizePersonName · remove acento, caixa e espaço extra · remove título de tratamento e sufixo geracional · remove pronomes/siglas entre parênteses e e-mail colado … |
 | `supabase/functions/news-signals-collect/__tests__/news-signals.test.ts` | 23 | montarConsultas · cria uma consulta por tipo e ignora nome vazio · urlFeedGoogleNews · codifica a consulta e fixa pt-BR/BR … |
+| `src/lib/__tests__/bi-embed.test.ts` | 22 | lerParametrosBI · le o token e cai no relatorio padrao sem  · aceita relatorio conhecido · ignora relatorio desconhecido em vez de quebrar … |
 | `src/hooks/__tests__/useInstagramResults.test.ts` | 21 | flattenInstagramResult · achata o contato que vive dentro do JSONB normalized · aceita normalized serializado como texto JSON · não inventa dado quando normalized vem nulo ou inválido … |
 | `supabase/functions/_shared/__tests__/phone-br.test.ts` | 21 | normalizePhoneBR · normaliza celular BR 11 dígitos · normaliza fixo BR 10 dígitos · aceita já com +55 … |
 | `src/lib/__tests__/mfa-policy.test.ts` | 20 | parseAdminMfaPolicy · lê a resposta da RPC · trata resposta ausente ou inválida como política desligada · não aceita valor que não seja booleano true … |
@@ -3382,8 +3391,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAutomationsMonitor.test.ts` | 3 | useAutomationsMonitor — canal em tempo real · abre o canal com a organização ativa · recria o canal com a organização nova quando ela muda |
 | `src/hooks/__tests__/useWeeklyPerformance.test.tsx` | 3 | useWeeklyPerformance — escopo multi-tenant e erro · le as empresas da organizacao ativa, fora da lixeira · propaga o erro da consulta em vez de devolver series zeradas |
 | `src/integrations/supabase/__tests__/orgFixtureSync.test.ts` | 3 | fixture de tabelas multi-tenant é derivada das migrations · está em dia com supabase/migrations · o gerador produz uma lista não vazia e ordenada |
-| `src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts` | 3 | caminho de envio respeita a lixeira da lista de supressao · toda leitura de email_suppressions carrega deleted_at IS NULL · a consulta de supressao do lote e escopada pela organizacao da campanha |
-| … +19 linhas — lista completa em `context.json` | | |
+| … +20 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3427,6 +3435,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useScheduledReports.ts` |
 | `invoke(` | `src/hooks/useWebhooks.ts` |
 | `invoke(` | `src/pages/AdminCompanies.tsx` |
+| `invoke(` | `src/pages/EmbedBI.tsx` |
 | `notify` | `supabase/functions/_shared/workflow-steps.ts` |
 | `enqueue(` | `supabase/functions/ai-agent/index.ts` |
 | `sendMail` | `supabase/functions/campaign-dispatch/index.ts` |
@@ -3600,6 +3609,7 @@ _nenhum item encontrado_
 | * Ficam fora do componente porque são regras (limite de tamanho, conversão | `src/lib/audio-ligacao.ts` |
 | * Mesmo limite do backend: o gateway só aceita inline até ~15 MB. */ | `src/lib/audio-ligacao.ts` |
 | 1024)).toFixed(1)} MB — o limite é ${MAX_AUDIO_BYTES_UI / (1024 * 1024)} MB`, | `src/lib/audio-ligacao.ts` |
+| poder montar o snippet sem precisar de codigo. Toda a regra fica aqui e na | `src/lib/bi-embed.ts` |
 | * Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o | `src/lib/campaigns.ts` |
 | * Utilitários de CNPJ — normalização e validação dos dígitos verificadores. | `src/lib/cnpj.ts` |
 | empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos | `src/lib/cohort.ts` |
@@ -3766,5 +3776,4 @@ _nenhum item encontrado_
 | * Nivel minimo de presenca online exigido. Etapa 097. */ | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | * Retorna true se a task deve receber injeção sintética de falha. | `supabase/functions/_shared/web-scrape/chaos.ts` |
 | robots.txt proibe, e no maximo `limite` paginas — o custo e previsivel. | `supabase/functions/_shared/web-scrape/discover.ts` |
-| * Links cortados pelo limite. */ | `supabase/functions/_shared/web-scrape/discover.ts` |
-| … +170 linhas — lista completa em `context.json` | |
+| … +172 linhas — lista completa em `context.json` | |

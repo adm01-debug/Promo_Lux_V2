@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 303,
+ "total": 305,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -16,7 +16,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 402,
+   "linhas": 411,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -1516,7 +1516,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "orfao": false
   },
   {
@@ -1717,6 +1717,22 @@
    "linhas": 177,
    "dominio": "components/lux",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/integrations/BiEmbedPanel.tsx",
+   "exports": [
+    "BiEmbedPanel"
+   ],
+   "export_default": null,
+   "linhas": 287,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useBiEmbedTokens"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1939,7 +1955,7 @@
     "IntegrationsView"
    ],
    "export_default": null,
-   "linhas": 57,
+   "linhas": 60,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4354,7 +4370,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 137,
+   "usado_por": 138,
    "orfao": false
   },
   {
@@ -4389,7 +4405,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 174,
+   "usado_por": 175,
    "orfao": false
   },
   {
@@ -4408,7 +4424,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 70,
    "orfao": false
   },
   {
@@ -4526,7 +4542,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 81,
+   "usado_por": 82,
    "orfao": false
   },
   {
@@ -4540,7 +4556,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 62,
    "orfao": false
   },
   {
@@ -4608,7 +4624,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 50,
+   "usado_por": 51,
    "orfao": false
   },
   {
@@ -4659,7 +4675,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 37,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -4931,6 +4947,22 @@
    "tabelas": [],
    "edges": [
     "cnpj-settings-status"
+   ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/EmbedBI.tsx",
+   "exports": [
+    "EmbedBI"
+   ],
+   "export_default": "EmbedBI",
+   "linhas": 211,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [
+    "bi-embed"
    ],
    "usado_por": 1,
    "orfao": false

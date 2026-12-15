@@ -2,9 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 76,
+ "total": 77,
  "verify_jwt_false": [
   "admin-list-companies",
+  "bi-embed",
   "bitrix-pull",
   "campaign-dispatch",
   "campaign-enqueue-recipients",
@@ -300,6 +301,40 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
+  },
+  {
+   "nome": "bi-embed",
+   "entrada": "supabase/functions/bi-embed/index.ts",
+   "arquivos": 1,
+   "linhas": 130,
+   "verify_jwt": false,
+   "metodos": [
+    "GET",
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "resolve_bi_embed_token"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cors.ts",
+    "log-estruturado.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/EmbedBI.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "bitrix-pull",

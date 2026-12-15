@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f20de1855d89c0c88edeb34f9bf42449fe67d124",
+  "commit": "8aaf595ffd30a5c2cf8a6f469eb5ec2309275458",
   "branch": "main",
-  "data_commit": "2026-12-14T18:41:25-03:00",
+  "data_commit": "2026-12-15T02:54:19Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "8aaf595",
+    "data": "2026-12-15",
+    "assunto": "feat(bi): BI embutido por token publico (gap F8) (#659)"
+   },
    {
     "sha": "f20de18",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "7a2aaf1",
     "data": "2026-12-14",
     "assunto": "feat(workflows): mostra os gatilhos do workflow para quem só pode ver (#638)"
-   },
-   {
-    "sha": "cf2097b",
-    "data": "2026-12-14",
-    "assunto": "fix(banco): destrava aplicacao das migrations e revoga anon nas funcoes de gatilho (#642)"
    }
   ],
-  "arquivos_mudados_7d": 494,
+  "arquivos_mudados_7d": 501,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 794
+    "mudancas": 788
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 67
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 60
+    "mudancas": 63
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -185,29 +185,29 @@
    },
    {
     "pasta": "supabase/config.toml",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "pasta": "supabase/functions/campaign-dispatch",
     "mudancas": 14
    },
    {
-    "pasta": "src/components/automation",
+    "pasta": "src/App.tsx",
     "mudancas": 13
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 67
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "package.json",
@@ -222,16 +222,20 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 14
+    "arquivo": "supabase/config.toml",
+    "mudancas": 15
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 14
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -242,15 +246,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 12
    },
    {
@@ -266,7 +266,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 11
    },
    {
@@ -278,14 +282,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 10
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/lux/OrganizationsView.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 9
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1767,
-  "arquivos_codigo": 1088,
-  "linhas_codigo": 182958,
-  "rotas": 15,
+  "arquivos_total": 1774,
+  "arquivos_codigo": 1094,
+  "linhas_codigo": 184160,
+  "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 303,
-  "hooks": 116,
-  "edge_functions": 76,
-  "tabelas": 144,
-  "migrations": 438,
+  "componentes": 305,
+  "hooks": 117,
+  "edge_functions": 77,
+  "tabelas": 145,
+  "migrations": 439,
   "cron_jobs": 59,
-  "testes": 337,
+  "testes": 338,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 120
@@ -568,39 +568,39 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 402
+   "linhas": 411
   },
   "src/__tests__": {
    "arquivos": 1,
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 412,
-   "linhas": 68295
+   "arquivos": 413,
+   "linhas": 68585
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 147,
-   "linhas": 17949
+   "arquivos": 148,
+   "linhas": 18075
   },
   "src/integrations": {
    "arquivos": 19,
-   "linhas": 11307
+   "linhas": 11359
   },
   "src/lib": {
-   "arquivos": 132,
-   "linhas": 12939
+   "arquivos": 134,
+   "linhas": 13323
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 49
   },
   "src/pages": {
-   "arquivos": 15,
-   "linhas": 2807
+   "arquivos": 16,
+   "linhas": 3018
   },
   "src/test": {
    "arquivos": 4,
@@ -611,8 +611,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 260,
-   "linhas": 48209
+   "arquivos": 261,
+   "linhas": 48339
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -630,7 +630,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9190
+   "linhas": 9241
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -836,6 +836,7 @@
    "PROD",
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_URL",
+   "VITE_APP_URL",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",

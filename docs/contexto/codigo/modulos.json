@@ -150,9 +150,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 284,
+   "arquivos": 285,
    "testes": 89,
-   "linhas": 56867,
+   "linhas": 57157,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -209,7 +209,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 252,
+   "componentes": 253,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",
@@ -229,6 +229,7 @@
     "useAuth",
     "useAutomationLogs",
     "useAutomationsMonitor",
+    "useBiEmbedTokens",
     "useBitrixPull",
     "useCampaignMessages",
     "useCan",
@@ -462,6 +463,7 @@
     "audit_logs",
     "automation_execution_logs",
     "automation_steps",
+    "bi_embed_tokens",
     "bulk_imports",
     "campaign_events",
     "campaign_messages",
@@ -660,6 +662,7 @@
    ],
    "env": [
     "PROD",
+    "VITE_APP_URL",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
@@ -1013,9 +1016,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 110,
+   "arquivos": 111,
    "testes": 1,
-   "linhas": 13062,
+   "linhas": 13188,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1039,6 +1042,7 @@
     "useAuth",
     "useAutomationLogs",
     "useAutomationsMonitor",
+    "useBiEmbedTokens",
     "useBitrixPull",
     "useBottomNavSwipe",
     "useCampaignMessages",
@@ -1238,6 +1242,7 @@
     "useAuditTrail",
     "useAutomationLogs",
     "useAutomationsMonitor",
+    "useBiEmbedTokens",
     "useBottomNavSwipe",
     "useCampaignMessages",
     "useChangelog",
@@ -1466,6 +1471,7 @@
     "audit_logs",
     "automation_execution_logs",
     "automation_steps",
+    "bi_embed_tokens",
     "bulk_imports",
     "campaign_events",
     "campaign_messages",
@@ -1647,6 +1653,7 @@
    ],
    "env": [
     "DEV",
+    "VITE_APP_URL",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
@@ -1697,6 +1704,7 @@
      "api_rate_limits",
      "audit_logs",
      "automation_execution_logs",
+     "bi_embed_tokens",
      "campaign_events",
      "campaign_messages",
      "campaign_recipients",
@@ -1928,7 +1936,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 3,
    "testes": 15,
-   "linhas": 9737,
+   "linhas": 9789,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1975,9 +1983,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 53,
+   "arquivos": 54,
    "testes": 9,
-   "linhas": 5874,
+   "linhas": 6111,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1997,6 +2005,7 @@
     "useAuditTrail",
     "useAuth",
     "useAutomationsMonitor",
+    "useBiEmbedTokens",
     "useBitrixPull",
     "useCampaignMessages",
     "useCan",
@@ -2163,6 +2172,7 @@
     "audit_logs",
     "automation_execution_logs",
     "automation_steps",
+    "bi_embed_tokens",
     "bulk_imports",
     "campaign_events",
     "campaign_messages",
@@ -2317,6 +2327,7 @@
    ],
    "env": [
     "PROD",
+    "VITE_APP_URL",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
@@ -2384,7 +2395,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 36,
+   "testes": 37,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -2674,9 +2685,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 13,
+   "arquivos": 14,
    "testes": 1,
-   "linhas": 2717,
+   "linhas": 2928,
    "itens_menu": [
     "Central de Ajuda",
     "Empresas (Admin)",
@@ -2688,6 +2699,7 @@
     "/*",
     "/admin/companies",
     "/ajuda",
+    "/embed/bi",
     "/invite/:token",
     "/login",
     "/monitoring",
@@ -2698,7 +2710,7 @@
     "/survey/:token"
    ],
    "rotas_http": [],
-   "componentes": 13,
+   "componentes": 14,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",
@@ -2718,6 +2730,7 @@
     "useAuth",
     "useAutomationLogs",
     "useAutomationsMonitor",
+    "useBiEmbedTokens",
     "useBitrixPull",
     "useBottomNavSwipe",
     "useCampaignMessages",
@@ -2906,6 +2919,7 @@
    "edges": [
     "ai-agent",
     "auth-rate-limit",
+    "bi-embed",
     "bitrix-pull",
     "campaign-dispatch",
     "campaign-enqueue-recipients",
@@ -2959,6 +2973,7 @@
     "automation_alerts",
     "automation_execution_logs",
     "automation_steps",
+    "bi_embed_tokens",
     "bulk_imports",
     "campaign_events",
     "campaign_messages",
@@ -3161,6 +3176,7 @@
    "env": [
     "DEV",
     "PROD",
+    "VITE_APP_URL",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
@@ -3197,6 +3213,7 @@
    ],
    "diretos": {
     "edges": [
+     "bi-embed",
      "cnpj-settings-status"
     ],
     "tabelas": [
