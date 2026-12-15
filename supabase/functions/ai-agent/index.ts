@@ -57,6 +57,8 @@ const LIMITE_POR_HORA = 120;
 
 const MessageSchema = z.object({
   message: z.string().min(1, "Message is required").max(2000, "Message too long"),
+  /** Organização ativa da tela; sem ela o contexto cai para a org padrão do usuário. */
+  organization_id: z.string().uuid().optional(),
 });
 
 /**
@@ -162,7 +164,45 @@ serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const { message } = parsed.data;
+    const { message, organization_id } = parsed.data;
+
+    // O contexto do agente é da ORGANIZAÇÃO, não do usuário: antes as consultas
+    // filtravam por `user_id` e o agente não via empresas/ICP criados por
+    // colegas da mesma org, com contagem divergente do Dashboard.
+    let organizationId: string | null | undefined = organization_id;
+    if (organizationId) {
+      // service_role ignora RLS: sem esta checagem um usuário de outra org
+      // leria o contexto de uma organização alheia.
+      const { data: membership } = await supabase
+        .from("organization_members")
+        .select("organization_id")
+        .eq("user_id", userId)
+        .eq("organization_id", organizationId)
+        .maybeSingle();
+      if (!membership) {
+        return new Response(JSON.stringify({ error: "not_a_member" }), {
+          status: 403,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    } else {
+      const { data: org } = await supabase.rpc("default_org_for_current_user").single();
+      const { data: memberRow } = await supabase
+        .from("organization_members")
+        .select("organization_id")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: true })
+        .limit(1)
+        .maybeSingle();
+      organizationId =
+        (org as string | null) ?? (memberRow as { organization_id: string } | null)?.organization_id;
+    }
+    if (!organizationId) {
+      return new Response(JSON.stringify({ error: "no_organization" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const recusa = await checkFunctionRateLimit(supabase, {
       functionName: "ai-agent",
@@ -194,14 +234,14 @@ serve(async (req) => {
       { data: ipcConfig },
       { data: sectorCounts },
     ] = await Promise.all([
-      supabase.from("companies").select("*", { count: "exact", head: true }).eq("user_id", userId).is("deleted_at", null),
-      supabase.from("companies").select("*", { count: "exact", head: true }).eq("enriched", true).eq("user_id", userId).is("deleted_at", null),
-      supabase.from("companies").select("name, sector, location, ipc_score, email, phone, website, enriched").eq("user_id", userId).is("deleted_at", null).order("ipc_score", { ascending: false }).limit(10),
-      supabase.from("companies").select("name, sector, location, ipc_score, source, created_at").eq("user_id", userId).is("deleted_at", null).order("created_at", { ascending: false }).limit(5),
-      supabase.from("workflows").select("*", { count: "exact", head: true }).eq("user_id", userId),
-      supabase.from("scrape_jobs").select("*", { count: "exact", head: true }).eq("user_id", userId),
-      supabase.from("ipc_config").select("criteria").eq("is_active", true).eq("user_id", userId).limit(1).maybeSingle(),
-      supabase.rpc("get_sector_summary", { p_user_id: userId }),
+      supabase.from("companies").select("*", { count: "exact", head: true }).eq("organization_id", organizationId).is("deleted_at", null),
+      supabase.from("companies").select("*", { count: "exact", head: true }).eq("enriched", true).eq("organization_id", organizationId).is("deleted_at", null),
+      supabase.from("companies").select("name, sector, location, ipc_score, email, phone, website, enriched").eq("organization_id", organizationId).is("deleted_at", null).order("ipc_score", { ascending: false }).limit(10),
+      supabase.from("companies").select("name, sector, location, ipc_score, source, created_at").eq("organization_id", organizationId).is("deleted_at", null).order("created_at", { ascending: false }).limit(5),
+      supabase.from("workflows").select("*", { count: "exact", head: true }).eq("organization_id", organizationId),
+      supabase.from("scrape_jobs").select("*", { count: "exact", head: true }).eq("organization_id", organizationId),
+      supabase.from("ipc_config").select("criteria").eq("is_active", true).eq("organization_id", organizationId).limit(1).maybeSingle(),
+      supabase.rpc("get_sector_summary", { p_org_id: organizationId }),
     ]);
 
 

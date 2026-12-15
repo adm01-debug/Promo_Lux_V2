@@ -265,6 +265,7 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
                   size="icon" variant="ghost" className="h-5 w-5"
                   onClick={() => { setAudioLigacao(null); setTranscricaoAberta(false); }}
                   title="Remover áudio"
+                  aria-label="Remover áudio da ligação"
                 >
                   <X className="h-3 w-3" />
                 </Button>
