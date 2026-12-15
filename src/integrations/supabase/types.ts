@@ -734,6 +734,57 @@ export type Database = {
           },
         ]
       }
+      bi_embed_tokens: {
+        Row: {
+          active: boolean
+          allowed_reports: string[]
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          expires_at: string | null
+          id: string
+          last_used_at: string | null
+          name: string
+          organization_id: string
+          token_hash: string
+          token_prefix: string
+          updated_at: string
+          views: number
+        }
+        Insert: {
+          active?: boolean
+          allowed_reports?: string[]
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          expires_at?: string | null
+          id?: string
+          last_used_at?: string | null
+          name: string
+          organization_id?: string
+          token_hash: string
+          token_prefix: string
+          updated_at?: string
+          views?: number
+        }
+        Update: {
+          active?: boolean
+          allowed_reports?: string[]
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          expires_at?: string | null
+          id?: string
+          last_used_at?: string | null
+          name?: string
+          organization_id?: string
+          token_hash?: string
+          token_prefix?: string
+          updated_at?: string
+          views?: number
+        }
+        Relationships: []
+      }
       bulk_imports: {
         Row: {
           created_at: string
