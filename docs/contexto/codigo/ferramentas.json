@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1057)",
-   "SQL (452)",
+   "TypeScript (1062)",
+   "SQL (454)",
    "Markdown (120)",
    "JSON (41)",
    "JavaScript (31)",
@@ -1425,6 +1425,10 @@
     "arquivos": 1
    },
    {
+    "host": "siem.empresa.com",
+    "arquivos": 1
+   },
+   {
     "host": "site-qualquer.example",
     "arquivos": 1
    },
@@ -1493,6 +1497,7 @@
   ],
   "webhooks_recebidos": [
    "admin-list-companies",
+   "audit-stream-runner",
    "bi-embed",
    "bitrix-pull",
    "campaign-dispatch",

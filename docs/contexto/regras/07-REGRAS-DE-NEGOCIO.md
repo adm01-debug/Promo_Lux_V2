@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8aaf595ffd` · branch `main` · 2026-12-15 03:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `82b18ac9b4` · branch `main` · 2026-12-16 03:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pii_redaction_rules` | pii_rules_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
 | `pii_redaction_rules` | pii_rules_write_admin | ALL | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |
 | `next_best_actions` | Members view next_best_actions | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| … +102 linhas — lista completa em `context.json` | | | | | | |
+| … +104 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `api_request_logs` | `method` | obrigatório |
 | `api_request_logs` | `path` | obrigatório |
 | `api_request_logs` | `status_code` | obrigatório |
-| … +1070 linhas — lista completa em `context.json` | | |
+| … +1092 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1039,6 +1039,24 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `message_channel_save` | canal inexistente | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
 | `message_channel_save` | apenas manager/admin altera canal | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
 | `message_channel_secret` | sem permissao para usar a credencial deste canal | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
+| `audit_stream_passphrase` | nenhum secret de cifra disponivel no vault (AUDIT_STREAM_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY) | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_save` | nome do stream e obrigatorio | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_save` | endpoint precisa ser uma URL http(s) | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_save` | endpoint precisa usar https (http apenas para localhost) | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_save` | formato invalido: % | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_save` | usuario sem organizacao | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_save` | apenas admin cria stream de auditoria | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_save` | stream inexistente | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_save` | apenas admin altera stream de auditoria | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_set_active` | stream inexistente | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_set_active` | apenas admin altera stream de auditoria | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_delete` | apenas admin remove stream de auditoria | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_fetch` | stream de auditoria e exclusivo de service_role | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_fetch` | stream inexistente | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_commit` | stream de auditoria e exclusivo de service_role | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_commit` | status invalido: % | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_commit` | stream inexistente | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
+| `audit_stream_secret` | segredo do stream e exclusivo de service_role | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1098,6 +1116,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `enrichment_provider_runs` | `status` | `error`, `hit`, `miss`, `skipped` |  |
 | `enrichment_provider_runs` | `http_status` | **livre (sem enum/CHECK)** |  |
 | `message_logs` | `status` | `delivered`, `failed`, `queued`, `sending`, `sent` | `queued` |
+| `audit_log_stream_deliveries` | `status` | `blocked`, `empty`, `failed`, `sent` |  |
+| `audit_log_stream_deliveries` | `http_status` | **livre (sem enum/CHECK)** |  |
 | `v_lux_enrichment_health` | `cnt_other_status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1212,7 +1232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `all` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`supabase/functions/export-scrape-job/index.ts` |
 | `status` | `already_completed` | compara | `src/hooks/useDsar.ts` |
 | `status` | `bitrix_duplicate` | compara, escreve | `supabase/functions/oracle-push-bitrix/index.ts` |
-| `status` | `blocked` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
+| `status` | `blocked` | compara, escreve | `src/components/lux/settings/AuditLogStreamPanel.tsx`<br>`supabase/functions/audit-stream-runner/index.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `bounced` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | `status` | `cancelled` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/settings/AccountDeletionPanel.tsx` |
 | `status` | `circuit_open` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
@@ -1223,7 +1243,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `degraded` | escreve | `supabase/functions/health/index.ts`<br>`supabase/functions/oracle-enrich-contact/index.ts`<br>`supabase/functions/oracle-push-bitrix/index.ts`<br>`supabase/functions/oracle-search-decisors/index.ts` |
 | `status` | `done` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/automations/AutomationStageBadge.tsx` |
 | `status` | `draft` | escreve | `src/components/lux/CampaignsView.tsx`<br>`src/lib/demoData.ts` |
-| `status` | `empty` | compara | `supabase/functions/_shared/apollo-cache.ts` |
+| `status` | `empty` | compara, escreve | `src/components/lux/settings/AuditLogStreamPanel.tsx`<br>`supabase/functions/_shared/apollo-cache.ts`<br>`supabase/functions/audit-stream-runner/index.ts` |
 | `status` | `enriched` | compara, escreve | `src/hooks/useOracleV2.ts`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
 | `status` | `enriching` | compara | `src/components/lux/lusha/OracleV2Panel.tsx` |
 | `status` | `error` | compara, escreve | `src/components/lux/LuxImage.tsx`<br>`src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`src/pages/AcceptInvite.tsx`<br>`supabase/functions/_shared/enrichment-waterfall.ts`<br>`supabase/functions/_shared/oracle-logger.ts`<br>… +9 |
@@ -1233,7 +1253,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `error_rate_limit` | compara | `supabase/functions/oracle-enrich-contact/index.ts` |
 | `status` | `expired` | compara, escreve | `src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/lusha-cookie-health/index.ts`<br>`supabase/functions/prune-job-exports/index.ts` |
 | `status` | `expiring_soon` | compara | `src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
-| `status` | `failed` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>… +20 |
+| `status` | `failed` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>… +21 |
 | `status` | `fulfilled` | compara | `src/components/lux/StakeholderFinderView.tsx` |
 | `status` | `healthy` | compara, escreve | `src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/_shared/places-fallback.ts`<br>`supabase/functions/health/index.ts`<br>`supabase/functions/lusha-cookie-health/index.ts` |
 | `status` | `hit` | compara, escreve | `supabase/functions/_shared/apollo-cache.ts`<br>`supabase/functions/_shared/enrichment-waterfall.ts`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
@@ -1256,7 +1276,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `retrying` | compara, escreve | `src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/hooks/useWebhooks.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `running` | compara, escreve | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>… +9 |
 | `status` | `sending` | escreve | `supabase/functions/message-send/index.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
-| `status` | `sent` | compara, escreve | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/hooks/useScheduledReports.ts`<br>`supabase/functions/send-scheduled-reports/index.ts` |
+| `status` | `sent` | compara, escreve | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/settings/AuditLogStreamPanel.tsx`<br>`src/hooks/useAuditLogStreams.ts`<br>`src/hooks/useScheduledReports.ts`<br>`supabase/functions/audit-stream-runner/index.ts`<br>… +1 |
 | `status` | `sent_to_bitrix` | compara, escreve | `src/hooks/useOracleV2.ts`<br>`supabase/functions/oracle-push-bitrix/index.ts` |
 | `status` | `skipped` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`src/hooks/useScheduledReports.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-poll-replies/index.ts`<br>`supabase/functions/email-unsubscribe/index.ts`<br>… +5 |
 | `status` | `started` | compara | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
@@ -1389,6 +1409,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | RealtimeStatus | conectado \| conectando \| desconectado | `src/contexts/active-org-context.ts` |
 | AccountDeletionStatus | none \| pending \| cancelled \| completed | `src/hooks/useAccountDeletion.ts` |
 | LatencySeverity | critical \| warning \| ok | `src/hooks/useApiLatency.ts` |
+| FormatoStream | ndjson \| cef \| json | `src/hooks/useAuditLogStreams.ts` |
 | AUTOMATION_TABLES | "scrape_jobs", "workflow_runs", "workflows", "automation_steps", | `src/hooks/useAuditTrail.ts` |
 | AutomationStage | scraping \| enrichment \| localization | `src/hooks/useAutomationsMonitor.ts` |
 | StageStatus | done \| pending | `src/hooks/useAutomationsMonitor.ts` |
@@ -1460,6 +1481,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | FaultKind | rate_limit_429 \| timeout \| actor_run_failed \| empty_dataset | `supabase/functions/_shared/apify-gateway.ts` |
 | ApifyRunStatus | READY \| RUNNING \| SUCCEEDED \| FAILED \| TIMING-OUT \| TIMED-OUT \| ABORTING \| ABORTED | `supabase/functions/_shared/apify-gateway.ts` |
 | ApolloRateReason | ok \| cooldown \| minute_limit \| daily_limit \| unavailable | `supabase/functions/_shared/apollo-cache.ts` |
+| FormatoStream | ndjson \| json \| cef | `supabase/functions/_shared/audit-stream-format.ts` |
 | UpsertStrategy | place_id \| name_source \| manual | `supabase/functions/_shared/companies-upsert.ts` |
 | ServicoCookie | lusha \| leadcontact \| linkedin | `supabase/functions/_shared/cookies.ts` |
 | TONS_VALIDOS | "consultivo", "direto", "amigavel", "formal" | `supabase/functions/_shared/email-writer.ts` |
@@ -1719,6 +1741,7 @@ _nenhum item encontrado_
 | `alerts-cooldown` | type=number, min=1, max=1440 | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | `audit-from` | type=date | `src/components/lux/settings/AuditLogExportPanel.tsx` |
 | `audit-to` | type=date | `src/components/lux/settings/AuditLogExportPanel.tsx` |
+| `stream-segredo` | type=password | `src/components/lux/settings/AuditLogStreamPanel.tsx` |
 | `dsar-email` | type=email | `src/components/lux/settings/DsarPanel.tsx` |
 | `canal-token` | type=password | `src/components/lux/settings/MessageChannelsPanel.tsx` |
 | `warmup-start` | type=number, min=1 | `src/components/lux/settings/WarmupPanel.tsx` |
@@ -2012,6 +2035,10 @@ _nenhum item encontrado_
 - **validarApifyRun(bruto: unknown, operacao: string)** — `supabase/functions/_shared/apify-gateway.ts`
   ```
   const envelope = exigirObjeto(bruto, "apify-gateway", operacao); const run = exigirObjeto(envelope.data, "apify-gateway", `${operacao}.data`); return { id: exigirTexto(run, "id", "apify-gateway", operacao), actId: exigirTexto(run, "actId", "apify-gateway", operacao), status: exigirUmDe(run, "status", APIFY_STATUS, "apify-gateway", operacao), defaultDatasetId: exigirTexto(run, "defaultDatasetId", "apify-gateway", operacao), startedAt: exigirTexto(run, "startedAt", "apify-gateway", operacao), fini …
+  ```
+- **escaparValor(v: string)** — `supabase/functions/_shared/audit-stream-format.ts`
+  ```
+  return v.replace(/\\/g, "\\\\").replace(/=/g, "\\=").replace(/[\r\n]+/g, " ");
   ```
 - **calcularMudancas(contatos: ContatoDoApp[], appAtual: Map< string, { stage_id?: string | null; full_name?: string | null } >, lerCardFn: ()** — `supabase/functions/_shared/bitrix-pull.ts`
   ```
@@ -2371,6 +2398,9 @@ _nenhum item encontrado_
 | `PONTOS_PERFIL` | `50` | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | `UA_SCRAPER` | `"lux-web-scraper"` | `supabase/functions/_shared/web-scrape/discover.ts` |
 | `LIMITE_POR_HORA` | `120` | `supabase/functions/ai-agent/index.ts` |
+| `LOTE` | `500` | `supabase/functions/audit-stream-runner/index.ts` |
+| `PRAZO_ENVIO_MS` | `20` | `supabase/functions/audit-stream-runner/index.ts` |
+| `MAX_STREAMS_POR_CICLO` | `50` | `supabase/functions/audit-stream-runner/index.ts` |
 | `MAX_ATTEMPTS` | `5` | `supabase/functions/auth-rate-limit/index.ts` |
 | `WINDOW_MINUTES` | `15` | `supabase/functions/auth-rate-limit/index.ts` |
 | `MAX_DISTINCT_PER_IP` | `10` | `supabase/functions/auth-rate-limit/index.ts` |
@@ -2676,6 +2706,7 @@ _nenhum item encontrado_
 | 50 | `src/components/lux/settings/RLSVerificationPanel.tsx` |
 | 500 | `src/components/lux/stakeholders/StakeholderEditDialog.tsx` |
 | 30 | `src/components/lux/workflows/RunHistoryDrawer.tsx` |
+| 120 | `src/hooks/useAuditLogStreams.ts` |
 | 1000 | `src/hooks/useAuditTrail.ts` |
 | 200 | `src/hooks/useAutomationLogs.ts` |
 | 100 | `src/hooks/useAutomationsMonitor.ts` |
@@ -3087,7 +3118,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2884 testes em 320 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2898 testes em 321 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3145,6 +3176,7 @@ _nenhum item encontrado_
 | `src/lib/social-signals.test.ts` | 14 | extrairHandleInstagram · aceita as formas que aparecem no banco · recusa link que nao aponta para perfil · classificarSentimento … |
 | `src/lib/sourceQualityReport.test.ts` | 14 | totalsForSource · soma linhas e recalcula taxas sobre os totais · retorna taxas nulas sem amostra · ignora linhas de outra fonte … |
 | `src/lib/__tests__/orgErrorHandler.test.ts` | 14 | handleOrgError → toast · dispara toast específico para INSERT sem org · dispara toast específico para UPDATE sem org · dispara toast específico para DELETE sem org … |
+| `supabase/functions/_shared/__tests__/audit-stream-format.test.ts` | 14 | formatarEventos · devolve string vazia sem eventos · ndjson produz uma linha JSON por evento · json produz array valido … |
 | `supabase/functions/extension-ingest/__tests__/normalize.test.ts` | 14 | canonizarLinkedinUrl · descarta query string, idioma e barra final · mantem URL fora do padrao apenas sem sujeira · normalizarPerfil … |
 | `src/components/lux/__tests__/StatsGrid.test.tsx` | 13 | StatsGrid — P1 Visual Differentiation · renders all 5 KPI cards · shows loading skeletons when data is loading · displays unique color themes per card via CARD_STYLES … |
 | `src/components/lux/__tests__/WorkflowCard.test.tsx` | 13 | WorkflowCard · renders workflow name and description · renders status badge · calls onToggleExpand when clicked … |
@@ -3390,8 +3422,7 @@ _nenhum item encontrado_
 | `src/contexts/__tests__/DemoContext.test.tsx` | 3 | DemoProvider · clears the query cache when entering demo mode so real data never shows as demo · clears the query cache when leaving demo mode so sample data never leaks to a real session |
 | `src/hooks/__tests__/useAutomationsMonitor.test.ts` | 3 | useAutomationsMonitor — canal em tempo real · abre o canal com a organização ativa · recria o canal com a organização nova quando ela muda |
 | `src/hooks/__tests__/useWeeklyPerformance.test.tsx` | 3 | useWeeklyPerformance — escopo multi-tenant e erro · le as empresas da organizacao ativa, fora da lixeira · propaga o erro da consulta em vez de devolver series zeradas |
-| `src/integrations/supabase/__tests__/orgFixtureSync.test.ts` | 3 | fixture de tabelas multi-tenant é derivada das migrations · está em dia com supabase/migrations · o gerador produz uma lista não vazia e ordenada |
-| … +20 linhas — lista completa em `context.json` | | |
+| … +21 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3427,6 +3458,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | `invoke(` | `src/components/lux/settings/CrmPanel.tsx` |
 | `notify` | `src/components/lux/workflows/WorkflowCard.tsx` |
+| `invoke(` | `src/hooks/useAuditLogStreams.ts` |
 | `invoke(` | `src/hooks/useDlqReplay.ts` |
 | `invoke(` | `src/hooks/useMessageChannels.ts` |
 | `invoke(` | `src/hooks/usePushSubscription.ts` |
@@ -3551,6 +3583,7 @@ _nenhum item encontrado_
 | - Mostra/edita configurações da org ativa (limite, janela, cooldown). | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | * Acesso: apenas admins (gate feito por `usePermissions` no caller). | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | * Abrir o pedido não apaga nada: inicia o prazo legal de 30 dias e registra um | `src/components/lux/settings/AccountDeletionPanel.tsx` |
+| a tela mostra apenas os 4 últimos dígitos. A entrega em si roda na edge | `src/components/lux/settings/AuditLogStreamPanel.tsx` |
 | Merge: rotacionar só o token não pode apagar o client_id já gravado. | `src/components/lux/settings/CrmPanel.tsx` |
 | `message_channel_save`; depois a tela mostra apenas os 4 últimos dígitos. | `src/components/lux/settings/MessageChannelsPanel.tsx` |
 | controla — permissao, assinatura e remocao. | `src/components/lux/settings/PushNotificationsPanel.tsx` |
@@ -3688,6 +3721,7 @@ _nenhum item encontrado_
 | // Usado APENAS como fallback de identificação quando a Lusha devolve zero | `supabase/functions/_shared/apollo-client.ts` |
 | • Timeout explícito: uma busca não pode ficar pendurada no Apollo. | `supabase/functions/_shared/apollo-client.ts` |
 | * true quando o fallback deve ser desligado nesta execução (401/403) */ | `supabase/functions/_shared/apollo-client.ts` |
+| runner nao envia corpo vazio, apenas registra "sem novidade"). | `supabase/functions/_shared/audit-stream-format.ts` |
 | negocio e, as vezes, o nome. O resto fica de fora de proposito. | `supabase/functions/_shared/bitrix-pull.ts` |
 | por causa do CRM e decisao de negocio, nao de sincronizacao. | `supabase/functions/_shared/bitrix-pull.ts` |
 | Cache local por-isolate SOMENTE do fast-path (state === "closed"). | `supabase/functions/_shared/circuit-breaker.ts` |
@@ -3774,6 +3808,4 @@ _nenhum item encontrado_
 | * Simple State Machine for Business Workflows | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
 | * Criterio `select` da tela: nivel minimo de presenca online. */ | `supabase/functions/_shared/domain/ipc/normalizarCriterios.ts` |
 | * Nivel minimo de presenca online exigido. Etapa 097. */ | `supabase/functions/_shared/domain/ipc/scoring.ts` |
-| * Retorna true se a task deve receber injeção sintética de falha. | `supabase/functions/_shared/web-scrape/chaos.ts` |
-| robots.txt proibe, e no maximo `limite` paginas — o custo e previsivel. | `supabase/functions/_shared/web-scrape/discover.ts` |
-| … +172 linhas — lista completa em `context.json` | |
+| … +175 linhas — lista completa em `context.json` | |

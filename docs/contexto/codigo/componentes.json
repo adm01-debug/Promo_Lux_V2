@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 305,
+ "total": 306,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -1261,7 +1261,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "orfao": false
   },
   {
@@ -3748,6 +3748,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/settings/AuditLogStreamPanel.tsx",
+   "exports": [
+    "AuditLogStreamPanel"
+   ],
+   "export_default": null,
+   "linhas": 344,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useAuditLogStreams"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/settings/CrmPanel.tsx",
    "exports": [
     "CrmPanel"
@@ -4003,7 +4019,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 477,
+   "linhas": 481,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -4370,7 +4386,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 138,
+   "usado_por": 139,
    "orfao": false
   },
   {
@@ -4405,7 +4421,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 175,
+   "usado_por": 176,
    "orfao": false
   },
   {
@@ -4542,7 +4558,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 82,
+   "usado_por": 83,
    "orfao": false
   },
   {
@@ -4556,7 +4572,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "orfao": false
   },
   {
@@ -4717,7 +4733,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "orfao": false
   },
   {

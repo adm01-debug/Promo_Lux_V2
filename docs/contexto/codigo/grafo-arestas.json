@@ -735,6 +735,7 @@
    "src/components/lux/settings/AccountDeletionPanel.tsx",
    "src/components/lux/settings/ActiveSessionsPanel.tsx",
    "src/components/lux/settings/AuditLogExportPanel.tsx",
+   "src/components/lux/settings/AuditLogStreamPanel.tsx",
    "src/components/lux/settings/CrmPanel.tsx",
    "src/components/lux/settings/DsarPanel.tsx",
    "src/components/lux/settings/IpAllowlistPanel.tsx",
@@ -2175,6 +2176,16 @@
    "src/hooks/useAuditLogExport.ts",
    "src/hooks/usePiiRules.ts"
   ],
+  "src/components/lux/settings/AuditLogStreamPanel.tsx": [
+   "src/components/lux/DataError.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/use-toast.ts",
+   "src/hooks/useAuditLogStreams.ts"
+  ],
   "src/components/lux/settings/CrmPanel.tsx": [
    "src/components/lux/settings/crm-conectores.ts",
    "src/components/ui/badge.tsx",
@@ -2508,6 +2519,13 @@
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useAuditLogStreams.ts": [
+   "src/contexts/active-org-context.ts",
+   "src/hooks/use-toast.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useAuditTrail.ts": [
    "src/hooks/useOrganizations.ts",
@@ -3323,6 +3341,12 @@
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/llm-config.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts"
+  ],
+  "supabase/functions/audit-stream-runner/index.ts": [
+   "supabase/functions/_shared/audit-stream-format.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/ssrf-guard.ts"
   ],
   "supabase/functions/auth-rate-limit/index.ts": [
    "supabase/functions/_shared/request-ip.ts"

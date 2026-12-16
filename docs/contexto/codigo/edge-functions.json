@@ -2,9 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 77,
+ "total": 78,
  "verify_jwt_false": [
   "admin-list-companies",
+  "audit-stream-runner",
   "bi-embed",
   "bitrix-pull",
   "campaign-dispatch",
@@ -45,6 +46,7 @@
   "supabase/functions/_shared/__tests__/api-rate-limit.test.ts",
   "supabase/functions/_shared/__tests__/apollo-cache.test.ts",
   "supabase/functions/_shared/__tests__/apollo-fallback.test.ts",
+  "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
   "supabase/functions/_shared/__tests__/bitrix-client.test.ts",
   "supabase/functions/_shared/__tests__/bitrix-pull.test.ts",
   "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
@@ -114,6 +116,7 @@
   "supabase/functions/_shared/apollo-cache.ts",
   "supabase/functions/_shared/apollo-client.ts",
   "supabase/functions/_shared/apollo-departments.ts",
+  "supabase/functions/_shared/audit-stream-format.ts",
   "supabase/functions/_shared/bitrix-client.ts",
   "supabase/functions/_shared/bitrix-pull.ts",
   "supabase/functions/_shared/circuit-breaker.ts",
@@ -265,6 +268,46 @@
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "audit-stream-runner",
+   "entrada": "supabase/functions/audit-stream-runner/index.ts",
+   "arquivos": 1,
+   "linhas": 252,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "audit_log_streams"
+   ],
+   "rpcs": [
+    "audit_stream_commit",
+    "audit_stream_fetch",
+    "audit_stream_secret"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "audit-stream-format.ts",
+    "cors.ts",
+    "cron-auth.ts",
+    "ssrf-guard.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useAuditLogStreams.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
   },

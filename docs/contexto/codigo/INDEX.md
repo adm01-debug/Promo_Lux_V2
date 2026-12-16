@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8aaf595ffd30a5c2cf8a6f469eb5ec2309275458` (2026-12-15T02:54:19Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `82b18ac9b4172ed4c1848e66210bbe5e80ca9ac3` (2026-12-16T03:03:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1057), SQL (452), Markdown (120), JSON (41), JavaScript (31), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (1062), SQL (454), Markdown (120), JSON (41), JavaScript (31), Shell (24), YAML (14), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1774 |
-| arquivos_codigo | 1094 |
-| linhas_codigo | 184160 |
+| arquivos_total | 1781 |
+| arquivos_codigo | 1099 |
+| linhas_codigo | 185351 |
 | rotas | 16 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
 | itens_menu | 30 |
 | modulos | 24 |
-| componentes | 305 |
-| hooks | 117 |
-| edge_functions | 77 |
-| tabelas | 145 |
-| migrations | 439 |
-| cron_jobs | 59 |
-| testes | 338 |
+| componentes | 306 |
+| hooks | 118 |
+| edge_functions | 78 |
+| tabelas | 147 |
+| migrations | 441 |
+| cron_jobs | 60 |
+| testes | 339 |
 | workflows | 12 |
 | scripts | 76 |
 | docs_md | 120 |
 
 ## Onde ficam as coisas
 - telas: src/components (24), src/pages (14)
-- componentes: src/components (285), src/pages (14), src/contexts (3)
-- hooks: src/hooks (110), src/components (4), src/contexts (3)
+- componentes: src/components (286), src/pages (14), src/contexts (3)
+- hooks: src/hooks (111), src/components (4), src/contexts (3)
 - servicos_logica: src/lib (79), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (270), co-localizado (*.test) (34), e2e/ (20)
+- testes: co-localizado (__tests__) (271), co-localizado (*.test) (34), e2e/ (20)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (11), scripts/ci (5), scripts/inventario (4)
@@ -69,14 +69,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/lux | 27 | 24 | 285 | 192 | 42 | 113 |
+| components/lux | 27 | 24 | 286 | 193 | 43 | 115 |
 | components/ui | 0 | 0 | 32 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 13 | 0 | 4 |
-| hooks | 0 | 0 | 111 | 197 | 37 | 103 |
-| lib | 0 | 0 | 54 | 133 | 37 | 83 |
+| hooks | 0 | 0 | 112 | 198 | 38 | 105 |
+| lib | 0 | 0 | 54 | 134 | 38 | 85 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 3 | 14 | 14 | 202 | 45 | 114 |
+| pages | 3 | 14 | 14 | 203 | 46 | 116 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
@@ -128,6 +128,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Edge functions
 - `admin-list-companies` (verify_jwt=false) — tabelas: companies, organization_members, organizations; chamada por 0 arquivo(s) do front
 - `ai-agent` — tabelas: companies, ipc_config, organization_members, scrape_jobs, workflows; chamada por 1 arquivo(s) do front
+- `audit-stream-runner` (verify_jwt=false) — tabelas: audit_log_streams; chamada por 1 arquivo(s) do front, por SQL/cron
 - `auth-rate-limit` — tabelas: -; chamada por 1 arquivo(s) do front
 - `bi-embed` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
 - `bitrix-pull` (verify_jwt=false) — tabelas: lusha_contacts; chamada por 1 arquivo(s) do front
@@ -205,6 +206,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `workflow-engine` — tabelas: audit_logs, automation_alerts, automation_steps, campaign_recipients, campaigns, companies, company_score_history, email_accounts, ipc_config, notifications, organization_members, scrape_jobs, scrape_results, webhook_deliveries, webhooks, workflow_run_events, workflow_runs, workflows; chamada por 1 arquivo(s) do front, por SQL/cron
 
 ## Cron jobs (pg_cron / vercel)
+- `audit-stream-runner-5min` */5 * * * * → edge audit-stream-runner (20261214231000_audit_stream_cron.sql)
 - `campaign-dispatch-10min` */10 * * * * → edge campaign-dispatch (20261207213000_agenda_das_automacoes.sql)
 - `campaign-dispatch-every-10min` */10 * * * * → edge campaign-dispatch (20261121190000_version_crons_with_vault_key.sql)
 - `capture-api-latency-15min` */15 * * * * (20261124010000_cron_snapshot_org_guard.sql)
@@ -268,7 +270,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: Supabase, react-query, zod
 - hosts mais citados: promo-lux-v2.vercel.app, linkedin.com, exemplo.com, graph.microsoft.com, instagram.com, oauth2.googleapis.com, www.acme.com.br, www.linkedin.com, br.linkedin.com, gmaps.atomicabr.com.br, login.microsoftonline.com, supabase.atomicabr.com.br, x.com, empresa.com, gmail.googleapis.com
-- webhooks recebidos: admin-list-companies, bi-embed, bitrix-pull, campaign-dispatch, campaign-enqueue-recipients, circuit-breaker-alerts, dlq-alerts, email-oauth-callback, email-poll-replies, email-unsubscribe, extension-ingest, gmaps-proxy, hubspot-sync, mcp, message-send, pg-net-watchdog, pipedrive-sync, prune-job-exports, public-api, purge-soft-deleted, push-send, qa-ingest-run, reaper-alerts, retry-policy-tuner, salesforce-sync, scim, scrape-queue-worker, send-scheduled-reports, sla-alerts, sla-auto-tune, sync-espelho, track-click, track-open, vault-cookie-health, web-scrape-discover, web-scrape-worker
+- webhooks recebidos: admin-list-companies, audit-stream-runner, bi-embed, bitrix-pull, campaign-dispatch, campaign-enqueue-recipients, circuit-breaker-alerts, dlq-alerts, email-oauth-callback, email-poll-replies, email-unsubscribe, extension-ingest, gmaps-proxy, hubspot-sync, mcp, message-send, pg-net-watchdog, pipedrive-sync, prune-job-exports, public-api, purge-soft-deleted, push-send, qa-ingest-run, reaper-alerts, retry-policy-tuner, salesforce-sync, scim, scrape-queue-worker, send-scheduled-reports, sla-alerts, sla-auto-tune, sync-espelho, track-click, track-open, vault-cookie-health, web-scrape-discover, web-scrape-worker
 - env de integração (só nomes): APIFY_API_KEY, APIFY_TOKEN, APOLLO_API_KEY, BITRIX_WEBHOOK_BASE, BRIGHTDATA_API_TOKEN, CNPJA_API_KEY, DP_SECRET_KEY, GMAPS_OMKAR_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, HIKER_API_KEY, LOVABLE_API_KEY, LUSHA_API_KEY, MCP_SECRET, MS_OAUTH_CLIENT_ID, MS_OAUTH_CLIENT_SECRET, QA_INGEST_TOKEN, SINGU_SECRET_KEY, TRACKING_SIGNING_SECRET
 
 ## Permissões / papéis
@@ -295,26 +297,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 11082 nós · 24649 arestas · 1015 comunidades · grafo do commit `8aaf595f`
-- comunidades maiores: lucide-react (251), useActiveOrganization (217), react (201), CampaignsView.tsx (201), ref_https (172), cn (153), @tanstack/react-query (119), ref_node_fs (118), CompanyDetailModal.tsx (90), gerar.mjs (79), generate.py (73), CompaniesView.tsx (69)
+- 11137 nós · 24781 arestas · 967 comunidades · grafo do commit `82b18ac9`
+- comunidades maiores: badge.tsx (254), react (210), vitest (165), Itens IMPLEMENTADO (prova de cobertura) (147), ref_https (135), @tanstack/react-query (133), useAuth (116), Index.tsx (115), ref_node_fs (108), cn (106), Button (106), utils.ts (103)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), useDemo() (src/contexts/demo-context.ts), q() (scripts/supabase_snapshot/snapshot.py), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (67)
+- docs/qa/05-PROGRESSO.md (66)
 - docs/auditoria-planejado/02-gaps-enterprise.md (39)
-- src/integrations/supabase/types.ts (23)
+- src/integrations/supabase/types.ts (24)
 - package.json (16)
+- supabase/config.toml (16)
 - package-lock.json (15)
 - src/components/lux/CompanyDetailModal.tsx (15)
-- supabase/config.toml (15)
 - src/components/lux/CampaignsView.tsx (14)
 - supabase/functions/campaign-dispatch/index.ts (14)
 - src/App.tsx (13)
+- src/integrations/supabase/withOrg.ts (13)
 - .github/workflows/ci.yml (12)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (12)
-- src/components/lux/CompaniesView.tsx (12)
-- src/integrations/supabase/withOrg.ts (12)
+- src/integrations/supabase/__tests__/org-scoped-tables.fixture.json (12)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (11)
 
 ## Workflows
@@ -429,6 +431,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-16 `82b18ac` feat(auditoria): stream de audit log para SIEM (gap H10) (#662)
 - 2026-12-15 `8aaf595` feat(bi): BI embutido por token publico (gap F8) (#659)
 - 2026-12-14 `f20de18` docs(auditoria): fecha 7 itens ja implementados no codigo (F12 F15 F19 F43 C4 C5 QA3) (#680)
 - 2026-12-14 `1313fbb` feat(workflows): historico completo de execucoes no card (F11) (#675)
@@ -443,7 +446,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `4c93820` feat(dashboard): redimensionar widgets da grade entre meia e linha inteira (F1/R4.9) (#664)
 - 2026-12-14 `cad5621` feat(onboarding): guia pos-aceite de convite para novos membros (#661)
 - 2026-12-14 `5bcc7ff` feat(mensageria): canais WhatsApp Cloud API e Twilio SMS com credencial cifrada (G9) (#652)
-- 2026-12-14 `3301404` feat(push): notificacoes Web Push no PWA (G11) (#651)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8aaf595ffd` · branch `main` · 2026-12-15 03:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `82b18ac9b4` · branch `main` · 2026-12-16 03:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -18,6 +18,8 @@
 | `api_request_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `apollo_rate_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `apollo_search_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `audit_log_stream_deliveries` | Uma linha por entrega do stream (periodo enviado, quantidade, status HTTP e erro). | 11 colunas | migration |
+| `audit_log_streams` | Destinos SIEM por organizacao: URL, formato e filtros do stream de audit log. Segredo cifrado, leitura so admin. | 18 colunas | migration |
 | `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `auth_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `automation_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -180,6 +182,7 @@
 | `RealtimeStatus` (TS) | conectado \| conectando \| desconectado |  | `src/contexts/active-org-context.ts` |
 | `AccountDeletionStatus` (TS) | none \| pending \| cancelled \| completed |  | `src/hooks/useAccountDeletion.ts` |
 | `LatencySeverity` (TS) | critical \| warning \| ok |  | `src/hooks/useApiLatency.ts` |
+| `FormatoStream` (TS) | ndjson \| cef \| json |  | `src/hooks/useAuditLogStreams.ts` |
 | `AUTOMATION_TABLES` (TS) | "scrape_jobs", "workflow_runs", "workflows", "automation_steps", |  | `src/hooks/useAuditTrail.ts` |
 | `AutomationStage` (TS) | scraping \| enrichment \| localization |  | `src/hooks/useAutomationsMonitor.ts` |
 | `StageStatus` (TS) | done \| pending |  | `src/hooks/useAutomationsMonitor.ts` |
@@ -251,6 +254,7 @@
 | `FaultKind` (TS) | rate_limit_429 \| timeout \| actor_run_failed \| empty_dataset |  | `supabase/functions/_shared/apify-gateway.ts` |
 | `ApifyRunStatus` (TS) | READY \| RUNNING \| SUCCEEDED \| FAILED \| TIMING-OUT \| TIMED-OUT \| ABORTING \| ABORTED |  | `supabase/functions/_shared/apify-gateway.ts` |
 | `ApolloRateReason` (TS) | ok \| cooldown \| minute_limit \| daily_limit \| unavailable |  | `supabase/functions/_shared/apollo-cache.ts` |
+| `FormatoStream` (TS) | ndjson \| json \| cef |  | `supabase/functions/_shared/audit-stream-format.ts` |
 | `UpsertStrategy` (TS) | place_id \| name_source \| manual |  | `supabase/functions/_shared/companies-upsert.ts` |
 | `ServicoCookie` (TS) | lusha \| leadcontact \| linkedin |  | `supabase/functions/_shared/cookies.ts` |
 | `TONS_VALIDOS` (TS) | "consultivo", "direto", "amigavel", "formal" |  | `supabase/functions/_shared/email-writer.ts` |
@@ -307,7 +311,6 @@ _nenhum item encontrado_
 | status | valor `unprocessed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/export-scrape-job/index.ts` |
 | status | valor `error_other` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/oracle-enrich-contact/index.ts`<br>`escreve:supabase/functions/oracle-enrich-contact/index.ts` |
 | status | valor `error_bitrix` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/oracle-push-bitrix/index.ts`<br>`escreve:supabase/functions/oracle-push-bitrix/index.ts` |
-| status | valor `blocked` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook-dispatcher/index.ts` |
 | status | valor `circuit_open` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook-dispatcher/index.ts` |
 | status | valor `preflight` para `phase` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-cookies-preflight/index.ts` |
 | status | valor `error_bitrix` para `enrichment_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/OracleV2Panel.tsx`<br>`escreve:supabase/functions/oracle-push-bitrix/index.ts` |
@@ -372,6 +375,7 @@ _nenhum item encontrado_
 | tabela | tabela `tabela` usada no código não existe nas migrations/types do repo | `scripts/ci/check-org-wrapper.mjs`<br>`scripts/inventario/gerar-repo.mjs` |
 | tabela | tabela `tools_runtime` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
+| rls | `audit_log_streams`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useAuditLogStreams.ts` |
 | rls | `cnpj_enrich_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `cnpj_enrich_rate_state`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `deal_lost_reason_stats`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useLostReasons.ts` |
@@ -480,8 +484,9 @@ _nenhum item encontrado_
 - `company_lifecycle_history.from_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `mirror_employees.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `enrichment_provider_runs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `audit_log_stream_deliveries.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 119/153 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
+- 119/155 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

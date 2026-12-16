@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8aaf595ffd30a5c2cf8a6f469eb5ec2309275458",
+  "sha": "82b18ac9b4172ed4c1848e66210bbe5e80ca9ac3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-15 03:01 UTC",
-  "files_total": 1797,
-  "code_files": 1550,
-  "code_lines": 223855
+  "generated_at": "2026-12-16 03:07 UTC",
+  "files_total": 1804,
+  "code_files": 1557,
+  "code_lines": 225595
  },
  "version": "1.3.2",
- "facts_hash": "59e0f30f5c00ef3e",
+ "facts_hash": "78953f0c9f160a26",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 662,
-   ".sql": 452,
-   ".tsx": 395,
+   ".ts": 666,
+   ".sql": 454,
+   ".tsx": 396,
    ".mjs": 28,
    ".py": 7,
    ".js": 5,
@@ -288,6 +288,7 @@
     "mcp",
     "send-scheduled-reports",
     "scim",
+    "audit-stream-runner",
     "hubspot-sync",
     "salesforce-sync",
     "pipedrive-sync",
@@ -13912,6 +13913,231 @@
     "comment": "Tokens publicos de BI embutido por organizacao. Somente o hash SHA-256 e guardado; a edge bi-embed troca o token por dados agregados somente-leitura.",
     "origin": "migration"
    },
+   "audit_log_streams": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid not null references public.organizations(id) on delete cascade",
+      "fk": "organizations.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "name",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "endpoint_url",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "format",
+      "type": "text not null default 'ndjson'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "auth_header_name",
+      "type": "text not null default 'Authorization'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "auth_ciphertext",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "auth_hint",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "filters_actions",
+      "type": "text[] not null default '{}'::text[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "filters_tables",
+      "type": "text[] not null default '{}'::text[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "is_active",
+      "type": "boolean not null default true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "cursor_created_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "cursor_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "last_delivered_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "failure_count",
+      "type": "integer not null default 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "created_by",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     }
+    ],
+    "constraints": [
+     "constraint audit_log_streams_format_chk check (format in ('ndjson', 'cef', 'json'))",
+     "constraint audit_log_streams_name_chk check (length(btrim(name)) > 0)",
+     "constraint audit_log_streams_url_chk check (endpoint_url ~* '^https?://')"
+    ],
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "comment": "Destinos SIEM por organizacao: URL, formato e filtros do stream de audit log. Segredo cifrado, leitura so admin.",
+    "origin": "migration"
+   },
+   "audit_log_stream_deliveries": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "stream_id",
+      "type": "uuid not null references public.audit_log_streams(id) on delete cascade",
+      "fk": "audit_log_streams.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid not null references public.organizations(id) on delete cascade",
+      "fk": "organizations.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "status",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "row_count",
+      "type": "integer not null default 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "http_status",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "error",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "duration_ms",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "window_from",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "window_to",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+     }
+    ],
+    "constraints": [
+     "constraint audit_log_stream_deliveries_status_chk check (status in ('sent', 'failed', 'empty', 'blocked'))"
+    ],
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "comment": "Uma linha por entrega do stream (periodo enviado, quantidade, status HTTP e erro).",
+    "origin": "migration"
+   },
    "deal_lost_reason_stats": {
     "columns": [
      {
@@ -18698,6 +18924,26 @@
     "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261214220000_bi_embed_f8.sql"
+   },
+   {
+    "name": "Admins view audit streams",
+    "table": "audit_log_streams",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "name": "Admins view audit stream deliveries",
+    "table": "audit_log_stream_deliveries",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
    }
   ],
   "triggers": [
@@ -24767,6 +25013,144 @@
      "bi_embed_tokens"
     ]
    },
+   "audit_stream_passphrase": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v text; begin select decrypted_secret into v from vault.decrypted_secrets where name = 'AUDIT_STREAM_SECRET_KEY' limit 1; if v is null or length(v) < 16 then select decrypted_secret into v from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY' limit 1; end if; if v is null or length(v) < 16 then raise exception 'nenhum secret de cifra disponivel no vault (AUDIT_STREAM_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY)' using errcode = '55000'; end if; return v; end;",
+    "raises": [
+     "nenhum secret de cifra disponivel no vault (AUDIT_STREAM_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY)"
+    ],
+    "tables": [
+     "v",
+     "vault"
+    ]
+   },
+   "audit_stream_save": {
+    "args": "_stream_id uuid, _name text, _endpoint_url text, _format text, _auth_header_name text, _auth_value text, _filters_actions text[], _filters_tables text[]",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_org uuid; v_url text := btrim(coalesce(_endpoint_url, '')); v_name text := btrim(coalesce(_name, '')); v_format text := lower(btrim(coalesce(_format, 'ndjson'))); v_header text := coalesce(nullif(btrim(coalesce(_auth_header_name, '')), ''), 'Authorization'); begin if v_name = '' then raise exception 'nome do stream e obrigatorio' using errcode = '22023'; end if; if v_url !~* '^https?://' then raise exception 'endpoint precisa ser uma URL http(s)' using errcode = '22023'; end if; if v_url !~* '^https://' and v_url !~* '^http://(localhost|127\\.0\\.0\\.1)([:/]|$)' then raise exception 'endpoint precisa usar https (http apenas para localhost)' using errcode = '22023'; end if; if v_format …",
+    "raises": [
+     "nome do stream e obrigatorio",
+     "endpoint precisa ser uma URL http(s)",
+     "endpoint precisa usar https (http apenas para localhost)",
+     "formato invalido: %",
+     "usuario sem organizacao",
+     "apenas admin cria stream de auditoria",
+     "stream inexistente",
+     "apenas admin altera stream de auditoria"
+    ],
+    "tables": [
+     "_stream_id",
+     "audit_log_streams",
+     "v_org"
+    ]
+   },
+   "audit_stream_set_active": {
+    "args": "_stream_id uuid, _active boolean",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_org uuid; begin select organization_id into v_org from public.audit_log_streams where id = _stream_id; if v_org is null then raise exception 'stream inexistente' using errcode = 'P0002'; end if; if not public.has_org_role(v_org, auth.uid(), 'admin'::public.app_role) then raise exception 'apenas admin altera stream de auditoria' using errcode = '42501'; end if; update public.audit_log_streams set is_active = coalesce(_active, false), updated_at = now() where id = _stream_id; end;",
+    "raises": [
+     "stream inexistente",
+     "apenas admin altera stream de auditoria"
+    ],
+    "tables": [
+     "audit_log_streams",
+     "v_org"
+    ]
+   },
+   "audit_stream_delete": {
+    "args": "_stream_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_org uuid; begin select organization_id into v_org from public.audit_log_streams where id = _stream_id; if v_org is null then return; end if; if not public.has_org_role(v_org, auth.uid(), 'admin'::public.app_role) then raise exception 'apenas admin remove stream de auditoria' using errcode = '42501'; end if; delete from public.audit_log_streams where id = _stream_id; end;",
+    "raises": [
+     "apenas admin remove stream de auditoria"
+    ],
+    "tables": [
+     "audit_log_streams",
+     "v_org"
+    ]
+   },
+   "audit_stream_is_service": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT coalesce(auth.role(), '') = 'service_role' OR current_setting('request.jwt.claim.role', true) = 'service_role' OR session_user = 'postgres';",
+    "raises": [],
+    "tables": []
+   },
+   "audit_stream_fetch": {
+    "args": "_stream_id uuid, _limit int default 500",
+    "returns": "table (\n  id uuid,\n  organization_id uuid,\n  actor_id uuid,\n  action text,\n  table_name text,\n  record_id uuid,\n  old_data jsonb,\n  new_data jsonb,\n  metadata jsonb,\n  created_at timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_stream public.audit_log_streams; v_lim int := least(greatest(coalesce(_limit, 500), 1), 2000); begin if not public.audit_stream_is_service() then raise exception 'stream de auditoria e exclusivo de service_role' using errcode = '42501'; end if; select * into v_stream from public.audit_log_streams where id = _stream_id; if v_stream.id is null then raise exception 'stream inexistente' using errcode = 'P0002'; end if; return query select a.id, a.organization_id, a.actor_id, a.action::text, a.table_name, a.record_id, public.pii_redact_jsonb(a.organization_id, a.old_data) as old_data, public.pii_redact_jsonb(a.organization_id, a.new_data) as new_data, public.pii_redact_jsonb(a.organizat …",
+    "raises": [
+     "stream de auditoria e exclusivo de service_role",
+     "stream inexistente"
+    ],
+    "tables": [
+     "audit_log_streams",
+     "audit_logs",
+     "v_stream"
+    ]
+   },
+   "audit_stream_commit": {
+    "args": "_stream_id uuid, _status text, _row_count int, _http_status int, _error text, _duration_ms int, _window_from timestamptz, _window_to timestamptz, _last_created_at timestamptz, _last_id uuid",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_stream public.audit_log_streams; v_id uuid; begin if not public.audit_stream_is_service() then raise exception 'stream de auditoria e exclusivo de service_role' using errcode = '42501'; end if; if _status not in ('sent', 'failed', 'empty', 'blocked') then raise exception 'status invalido: %', _status using errcode = '22023'; end if; select * into v_stream from public.audit_log_streams where id = _stream_id; if v_stream.id is null then raise exception 'stream inexistente' using errcode = 'P0002'; end if; insert into public.audit_log_stream_deliveries ( stream_id, organization_id, status, row_count, http_status, error, duration_ms, window_from, window_to ) values ( _stream_id, v_stre …",
+    "raises": [
+     "stream de auditoria e exclusivo de service_role",
+     "status invalido: %",
+     "stream inexistente"
+    ],
+    "tables": [
+     "audit_log_stream_deliveries",
+     "audit_log_streams",
+     "v_id",
+     "v_stream"
+    ]
+   },
+   "audit_stream_secret": {
+    "args": "_stream_id uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_cifra text; begin if not public.audit_stream_is_service() then raise exception 'segredo do stream e exclusivo de service_role' using errcode = '42501'; end if; select auth_ciphertext into v_cifra from public.audit_log_streams where id = _stream_id; if v_cifra is null or v_cifra = '' then return null; end if; return pgp_sym_decrypt(decode(v_cifra, 'base64'), public.audit_stream_passphrase()); end;",
+    "raises": [
+     "segredo do stream e exclusivo de service_role"
+    ],
+    "tables": [
+     "audit_log_streams",
+     "v_cifra"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -28700,6 +29084,30 @@
     "unique": false,
     "where": "WHERE deleted_at IS NULL",
     "src": "supabase/migrations/20261214220000_bi_embed_f8.sql"
+   },
+   {
+    "name": "idx_audit_log_streams_org",
+    "table": "audit_log_streams",
+    "columns": "organization_id, is_active",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "name": "idx_audit_log_stream_deliveries_stream",
+    "table": "audit_log_stream_deliveries",
+    "columns": "stream_id, created_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "name": "idx_audit_log_stream_deliveries_org",
+    "table": "audit_log_stream_deliveries",
+    "columns": "organization_id, created_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
    }
   ],
   "cron_jobs": [
@@ -29238,6 +29646,8 @@
    "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
    "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
    "supabase/migrations/20261214220000_bi_embed_f8.sql",
+   "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+   "supabase/migrations/20261214231000_audit_stream_cron.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -29389,7 +29799,9 @@
    "team_members": "enabled",
    "message_channels": "enabled",
    "message_logs": "enabled",
-   "bi_embed_tokens": "enabled"
+   "bi_embed_tokens": "enabled",
+   "audit_log_streams": "enabled",
+   "audit_log_stream_deliveries": "enabled"
   },
   "grants": [
    {
@@ -39527,6 +39939,182 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261214220000_bi_embed_f8.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_log_streams",
+    "objkind": "table",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_log_stream_deliveries",
+    "objkind": "table",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "audit_log_streams",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "audit_log_stream_deliveries",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "audit_log_streams",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "audit_log_stream_deliveries",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_passphrase",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_passphrase",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_save",
+    "objkind": "function",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_save",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_set_active",
+    "objkind": "function",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_set_active",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_delete",
+    "objkind": "function",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_delete",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_is_service",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_is_service",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_fetch",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_fetch",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_commit",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_commit",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_secret",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
    }
   ],
   "raises": [
@@ -40764,6 +41352,96 @@
     "function": "message_channel_secret",
     "msg": "sem permissao para usar a credencial deste canal",
     "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "audit_stream_passphrase",
+    "msg": "nenhum secret de cifra disponivel no vault (AUDIT_STREAM_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY)",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "nome do stream e obrigatorio",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "endpoint precisa ser uma URL http(s)",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "endpoint precisa usar https (http apenas para localhost)",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "formato invalido: %",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "usuario sem organizacao",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "apenas admin cria stream de auditoria",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "stream inexistente",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "apenas admin altera stream de auditoria",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_set_active",
+    "msg": "stream inexistente",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_set_active",
+    "msg": "apenas admin altera stream de auditoria",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_delete",
+    "msg": "apenas admin remove stream de auditoria",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_fetch",
+    "msg": "stream de auditoria e exclusivo de service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_fetch",
+    "msg": "stream inexistente",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_commit",
+    "msg": "stream de auditoria e exclusivo de service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_commit",
+    "msg": "status invalido: %",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_commit",
+    "msg": "stream inexistente",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_secret",
+    "msg": "segredo do stream e exclusivo de service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
    }
   ],
   "seed": [],
@@ -40864,7 +41542,9 @@
    "column:campaign_messages.channel": "email (default, conta em email_account_id) | whatsapp | sms (log em message_log_id).",
    "table:message_channels": "Credenciais por organizacao para WhatsApp Cloud API e Twilio SMS. Token cifrado, leitura so manager/admin.",
    "table:message_logs": "Um registro por envio externo (WhatsApp/SMS), com status do provedor e chave de idempotencia.",
-   "table:bi_embed_tokens": "Tokens publicos de BI embutido por organizacao. Somente o hash SHA-256 e guardado; a edge bi-embed troca o token por dados agregados somente-leitura."
+   "table:bi_embed_tokens": "Tokens publicos de BI embutido por organizacao. Somente o hash SHA-256 e guardado; a edge bi-embed troca o token por dados agregados somente-leitura.",
+   "table:audit_log_streams": "Destinos SIEM por organizacao: URL, formato e filtros do stream de audit log. Segredo cifrado, leitura so admin.",
+   "table:audit_log_stream_deliveries": "Uma linha por entrega do stream (periodo enviado, quantidade, status HTTP e erro)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -41217,6 +41897,29 @@
     "side_effects": [
      "enqueue("
     ],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "audit-stream-runner",
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "audit_log_streams"
+    ],
+    "env": [
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "============================================================================ audit-stream-runner -- entrega continua do audit log para SIEM (H10). Modos: 1. cron (pg_cron + net.http_post, a cada 5 min): percorre TODO stream ativo e entrega a janela pendente de cada um; 2. usuario (JWT de admin do st …",
+    "errors": [],
+    "side_effects": [],
     "webhook_events": [],
     "idempotency": false
    },
@@ -43687,7 +44390,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 413,
+  "components_count": 414,
   "hooks": [
    {
     "name": "useContacts",
@@ -43776,6 +44479,10 @@
    {
     "name": "useAuditLogExport",
     "file": "src/hooks/useAuditLogExport.ts"
+   },
+   {
+    "name": "useAuditLogStreams",
+    "file": "src/hooks/useAuditLogStreams.ts"
    },
    {
     "name": "useAuditTables",
@@ -44907,8 +45614,8 @@
   },
   {
    "module": "src/components",
-   "files": 413,
-   "lines": 68585,
+   "files": 414,
+   "lines": 68933,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -45166,13 +45873,15 @@
   },
   {
    "module": "src/hooks",
-   "files": 148,
-   "lines": 18075,
+   "files": 149,
+   "lines": 18281,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
     "api_latency_alert_settings",
     "api_rate_limits",
+    "audit_log_stream_deliveries",
+    "audit_log_streams",
     "audit_logs",
     "automation_execution_logs",
     "bi_embed_tokens",
@@ -45267,6 +45976,7 @@
     "useApiLatency.ts: ApiLatencyStat, LatencySeverity, LATENCY_THRESHOLDS, latencySeverity, useApiLatency, ApiLatencyTrendPoint",
     "useApiLatencyAlertSettings.ts: ApiLatencyAlertSettings, API_LATENCY_ALERT_DEFAULTS, useApiLatencyAlertSettings, useSaveApiLatencyAlertSettings, ApiLatencyAlertHistoryItem, useApiLatencyAlertHistory",
     "useAuditLogExport.ts: AuditLogRow, AuditFilters, useAuditLogExport",
+    "useAuditLogStreams.ts: FormatoStream, FORMATOS_STREAM, AuditStream, AuditStreamDelivery, SalvarStreamInput, useAuditLogStreams",
     "useAuditTrail.ts: AuditActionFilter, AUTOMATION_TABLES, AuditTrailFilters, DEFAULT_AUDIT_FILTERS, AuditTrailRow, AuditTrailResult",
     "useAutomationLogs.ts: AutomationExecutionLog, AutomationLogFilters, useAutomationLogs",
     "useAutomationsMonitor.ts: CompanyAutomationRow, QueueRow, EventRow, DeadLetterRow, AutomationStage, StageStatus",
@@ -45294,8 +46004,7 @@
     "useDlqAlertSettings.ts: DlqQueueKind, DlqAlertSettings, DLQ_ALERT_DEFAULTS, useDlqAlertSettings, useSaveDlqAlertSettings, DlqAlertHistoryItem",
     "useDlqHealth.ts: DlqHealthMetrics, DlqHealthSeverity, DLQ_THRESHOLDS, dlqSeverity, useDlqHealth, DlqTrendPoint",
     "useDlqItems.ts: DlqItem, useDlqItems, useReplayDlqBatch",
-    "useDlqReplay.ts: DlqMotor, DlqReplayResult, DlqReplayInput, DlqReplayItem, useDlqReplayList, useDlqReplay",
-    "useDryRunLogs.ts: DryRunLogEntry, useDryRunLogs"
+    "useDlqReplay.ts: DlqMotor, DlqReplayResult, DlqReplayInput, DlqReplayItem, useDlqReplayList, useDlqReplay"
    ],
    "docs": [
     "oracleV2Helpers.ts: Helpers puros de UI/formatação do Oracle v2. Extraídos para permitir testes unitários sem montar contexto de React/Query.",
@@ -45334,6 +46043,7 @@
     "src/hooks/useApiLatency.ts",
     "src/hooks/useApiLatencyAlertSettings.ts",
     "src/hooks/useAuditLogExport.ts",
+    "src/hooks/useAuditLogStreams.ts",
     "src/hooks/useAuditTrail.ts",
     "src/hooks/useAutomationLogs.ts",
     "src/hooks/useAutomationsMonitor.ts",
@@ -45401,14 +46111,13 @@
     "src/hooks/useOrganizations.ts",
     "src/hooks/usePartitionAdvisories.ts",
     "src/hooks/usePermissions.ts",
-    "src/hooks/usePersistedFilters.ts",
-    "src/hooks/usePiiRules.ts"
+    "src/hooks/usePersistedFilters.ts"
    ]
   },
   {
    "module": "src/integrations",
    "files": 19,
-   "lines": 11359,
+   "lines": 11510,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -45743,11 +46452,12 @@
   },
   {
    "module": "supabase/functions",
-   "files": 261,
-   "lines": 48339,
+   "files": 264,
+   "lines": 48825,
    "tables": [
     "api_keys",
     "api_request_logs",
+    "audit_log_streams",
     "audit_logs",
     "automation_alerts",
     "automation_execution_logs",
@@ -45834,6 +46544,7 @@
     "apollo-cache.ts: APOLLO_CACHE_TTL_HIT_SECONDS, APOLLO_CACHE_TTL_EMPTY_SECONDS, APOLLO_COOLDOWN_FORBIDDEN_SECONDS, APOLLO_COOLDOWN_RATE_LIMIT_SECONDS, ApolloCacheKeyInput, buildApolloCacheKey",
     "apollo-client.ts: ApolloError, makeApolloError, ApolloSearchContact, ApolloSearchResult, isApolloConfigured, normalizeApolloPerson",
     "apollo-departments.ts: ApolloDepartmentFilter, apolloFilterForLushaDepartments, lushaEnumsWithoutApolloMapping, APOLLO_DEPARTMENT_MAP",
+    "audit-stream-format.ts: EventoAuditoria, FormatoStream, FORMATOS_STREAM, ehFormatoStream, mimeDoFormato, formatarEventos",
     "bitrix-client.ts: BITRIX_ENTITY_TYPE_ID, BITRIX_CATEGORY_ID, BITRIX_STAGES, BITRIX_FIELDS, resolveDeptEnum, BitrixError",
     "bitrix-pull.ts: ItemBitrix, ContatoBitrix, nomeCompleto, lerCard, lerContato, ContatoDoApp",
     "circuit-breaker.ts: checkCircuitBreaker, reportSuccess, reportFailure",
@@ -45866,8 +46577,7 @@
     "lusha-client.ts: LushaError, makeLushaError, normalizeLushaCookie, LushaTokenInfo, inspectLushaToken, assertLushaSessionToken",
     "lusha-credit-log.ts: LushaCreditUsageRow, LUSHA_REVEAL_ENDPOINT, LUSHA_REVEAL_OPERATION, LUSHA_REVEAL_API_VERSION, LushaRevealUsageInput, toCreditCount",
     "lusha-departments.ts: LUSHA_DEPARTMENTS, DEPARTMENT_MAP, normalizeDepartmentKey, mapDepartment, DepartmentResolution, resolveDepartments",
-    "news-signals.ts: TipoSinalNoticia, ConsultaNoticia, NoticiaRss, SinalNoticia, rotuloTipo, normalizarTexto",
-    "notification-preferences.ts: NotificationPrefKey, NotificationPrefs, NOTIFICATION_PREFS_DEFAULT, notificacaoPermitida, filtrarPorPreferencia"
+    "news-signals.ts: TipoSinalNoticia, ConsultaNoticia, NoticiaRss, SinalNoticia, rotuloTipo, normalizarTexto"
    ],
    "docs": [
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
@@ -45898,6 +46608,7 @@
     "supabase/functions/_shared/apollo-cache.ts",
     "supabase/functions/_shared/apollo-client.ts",
     "supabase/functions/_shared/apollo-departments.ts",
+    "supabase/functions/_shared/audit-stream-format.ts",
     "supabase/functions/_shared/bitrix-client.ts",
     "supabase/functions/_shared/bitrix-pull.ts",
     "supabase/functions/_shared/circuit-breaker.ts",
@@ -45963,20 +46674,19 @@
     "supabase/functions/_shared/__tests__/api-rate-limit.test.ts",
     "supabase/functions/_shared/__tests__/apollo-cache.test.ts",
     "supabase/functions/_shared/__tests__/apollo-fallback.test.ts",
+    "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
     "supabase/functions/_shared/__tests__/bitrix-client.test.ts",
     "supabase/functions/_shared/__tests__/bitrix-pull.test.ts",
     "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
     "supabase/functions/_shared/__tests__/chaos.stress.test.ts",
     "supabase/functions/_shared/__tests__/chaos.test.ts",
-    "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
-    "supabase/functions/_shared/__tests__/company-validation.test.ts",
-    "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts"
+    "supabase/functions/_shared/__tests__/companies-upsert.test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 439,
-   "lines": 37112,
+   "files": 441,
+   "lines": 37661,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -46133,6 +46843,20 @@
    "api_request_logs": {
     "ref": [
      "supabase/functions/public-api/index.ts"
+    ]
+   },
+   "audit_log_stream_deliveries": {
+    "select": [
+     "src/hooks/useAuditLogStreams.ts"
+    ]
+   },
+   "audit_log_streams": {
+    "select": [
+     "src/hooks/useAuditLogStreams.ts",
+     "supabase/functions/audit-stream-runner/index.ts"
+    ],
+    "update": [
+     "src/hooks/useAuditLogStreams.ts"
     ]
    },
    "audit_logs": {
@@ -47857,6 +48581,21 @@
     "count",
     "window_start"
    ],
+   "audit_log_stream_deliveries": [
+    "organization_id"
+   ],
+   "audit_log_streams": [
+    "auth_header_name",
+    "auth_hint",
+    "endpoint_url",
+    "filters_actions",
+    "filters_tables",
+    "format",
+    "id",
+    "is_active",
+    "name",
+    "organization_id"
+   ],
    "audit_logs": [
     "action",
     "actor_id",
@@ -49205,6 +49944,7 @@
     "supabase/functions/_shared/cron-auth.ts",
     "supabase/functions/admin-list-companies/index.ts",
     "supabase/functions/ai-agent/index.ts",
+    "supabase/functions/audit-stream-runner/index.ts",
     "supabase/functions/bitrix-pull/index.ts",
     "supabase/functions/campaign-dispatch/index.ts",
     "supabase/functions/campaign-enqueue-recipients/index.ts",
@@ -49282,6 +50022,7 @@
     "supabase/functions/_shared/cron-auth.ts",
     "supabase/functions/admin-list-companies/index.ts",
     "supabase/functions/ai-agent/index.ts",
+    "supabase/functions/audit-stream-runner/index.ts",
     "supabase/functions/auth-rate-limit/index.ts",
     "supabase/functions/bi-embed/index.ts",
     "supabase/functions/bitrix-pull/index.ts",
@@ -49362,6 +50103,7 @@
     "src/lib/mcp/supabase.ts",
     "supabase/functions/admin-list-companies/index.ts",
     "supabase/functions/ai-agent/index.ts",
+    "supabase/functions/audit-stream-runner/index.ts",
     "supabase/functions/auth-rate-limit/index.ts",
     "supabase/functions/bi-embed/index.ts",
     "supabase/functions/bitrix-pull/index.ts",
@@ -49556,6 +50298,21 @@
    ],
    "audit_log_facets": [
     "src/hooks/useAuditLogExport.ts"
+   ],
+   "audit_stream_commit": [
+    "supabase/functions/audit-stream-runner/index.ts"
+   ],
+   "audit_stream_delete": [
+    "src/hooks/useAuditLogStreams.ts"
+   ],
+   "audit_stream_fetch": [
+    "supabase/functions/audit-stream-runner/index.ts"
+   ],
+   "audit_stream_save": [
+    "src/hooks/useAuditLogStreams.ts"
+   ],
+   "audit_stream_secret": [
+    "supabase/functions/audit-stream-runner/index.ts"
    ],
    "authenticate_api_key": [
     "supabase/functions/extension-ingest/index.ts",
@@ -50024,6 +50781,9 @@
    ]
   },
   "invokes": {
+   "audit-stream-runner": [
+    "src/hooks/useAuditLogStreams.ts"
+   ],
    "auth-rate-limit": [
     "src/hooks/useRateLimit.ts"
    ],
@@ -50384,7 +51144,9 @@
     "team_members",
     "message_channels",
     "message_logs",
-    "bi_embed_tokens"
+    "bi_embed_tokens",
+    "audit_log_streams",
+    "audit_log_stream_deliveries"
    ],
    "deals": [
     "deal_activities",
@@ -50432,6 +51194,9 @@
    ],
    "teams": [
     "team_members"
+   ],
+   "audit_log_streams": [
+    "audit_log_stream_deliveries"
    ]
   },
   "tables_only_in_code": [
@@ -51022,6 +51787,11 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/lux/settings/AuditLogStreamPanel.tsx",
+    "field": "stream-segredo",
+    "rules": "type=password"
+   },
+   {
     "file": "src/components/lux/settings/DsarPanel.tsx",
     "field": "dsar-email",
     "rules": "type=email"
@@ -51127,6 +51897,11 @@
     "file": "src/hooks/useApiLatency.ts",
     "name": "LatencySeverity",
     "values": "critical | warning | ok"
+   },
+   {
+    "file": "src/hooks/useAuditLogStreams.ts",
+    "name": "FormatoStream",
+    "values": "ndjson | cef | json"
    },
    {
     "file": "src/hooks/useAuditTrail.ts",
@@ -51482,6 +52257,11 @@
     "file": "supabase/functions/_shared/apollo-cache.ts",
     "name": "ApolloRateReason",
     "values": "ok | cooldown | minute_limit | daily_limit | unavailable"
+   },
+   {
+    "file": "supabase/functions/_shared/audit-stream-format.ts",
+    "name": "FormatoStream",
+    "values": "ndjson | json | cef"
    },
    {
     "file": "supabase/functions/_shared/companies-upsert.ts",
@@ -53971,6 +54751,10 @@
     "text": "* Abrir o pedido não apaga nada: inicia o prazo legal de 30 dias e registra um"
    },
    {
+    "file": "src/components/lux/settings/AuditLogStreamPanel.tsx",
+    "text": "a tela mostra apenas os 4 últimos dígitos. A entrega em si roda na edge"
+   },
+   {
     "file": "src/components/lux/settings/CrmPanel.tsx",
     "text": "Merge: rotacionar só o token não pode apagar o client_id já gravado."
    },
@@ -54519,6 +55303,10 @@
     "text": "* true quando o fallback deve ser desligado nesta execução (401/403) */"
    },
    {
+    "file": "supabase/functions/_shared/audit-stream-format.ts",
+    "text": "runner nao envia corpo vazio, apenas registra \"sem novidade\")."
+   },
+   {
     "file": "supabase/functions/_shared/bitrix-pull.ts",
     "text": "negocio e, as vezes, o nome. O resto fica de fora de proposito."
    },
@@ -54901,6 +55689,10 @@
    {
     "file": "supabase/functions/_shared/web-scrape/robots.ts",
     "text": "Precedência: o rule com prefixo mais específico vence (comprimento)."
+   },
+   {
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "text": "SSRF: revalidado a cada envio, nao apenas no cadastro."
    },
    {
     "file": "supabase/functions/auth-rate-limit/index.ts",
@@ -62211,6 +63003,116 @@
     "rule": "default now()"
    },
    {
+    "table": "audit_log_streams",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "organization_id",
+    "rule": "obrigatório; FK → organizations.id on delete cascade"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "endpoint_url",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "format",
+    "rule": "default 'ndjson'"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "auth_header_name",
+    "rule": "default 'Authorization'"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "filters_actions",
+    "rule": "default '{}'::text[]"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "filters_tables",
+    "rule": "default '{}'::text[]"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "is_active",
+    "rule": "default true"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "failure_count",
+    "rule": "default 0"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "(tabela)",
+    "rule": "constraint audit_log_streams_format_chk check (format in ('ndjson', 'cef', 'json'))"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "(tabela)",
+    "rule": "constraint audit_log_streams_name_chk check (length(btrim(name)) > 0)"
+   },
+   {
+    "table": "audit_log_streams",
+    "column": "(tabela)",
+    "rule": "constraint audit_log_streams_url_chk check (endpoint_url ~* '^https?://')"
+   },
+   {
+    "table": "audit_log_stream_deliveries",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "audit_log_stream_deliveries",
+    "column": "stream_id",
+    "rule": "obrigatório; FK → audit_log_streams.id on delete cascade"
+   },
+   {
+    "table": "audit_log_stream_deliveries",
+    "column": "organization_id",
+    "rule": "obrigatório; FK → organizations.id on delete cascade"
+   },
+   {
+    "table": "audit_log_stream_deliveries",
+    "column": "status",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "audit_log_stream_deliveries",
+    "column": "row_count",
+    "rule": "default 0"
+   },
+   {
+    "table": "audit_log_stream_deliveries",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "audit_log_stream_deliveries",
+    "column": "(tabela)",
+    "rule": "constraint audit_log_stream_deliveries_status_chk check (status in ('sent', 'failed', 'empty', 'blocked'))"
+   },
+   {
     "table": "org_leaderboard",
     "column": "activities",
     "rule": "obrigatório"
@@ -63041,6 +63943,21 @@
     "file": "supabase/functions/ai-agent/index.ts",
     "name": "LIMITE_POR_HORA",
     "value": "120"
+   },
+   {
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "name": "LOTE",
+    "value": "500"
+   },
+   {
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "name": "PRAZO_ENVIO_MS",
+    "value": "20"
+   },
+   {
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "name": "MAX_STREAMS_POR_CICLO",
+    "value": "50"
    },
    {
     "file": "supabase/functions/auth-rate-limit/index.ts",
@@ -65494,6 +66411,30 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/lux/settings/AuditLogStreamPanel.tsx",
+    "field": "status",
+    "value": "empty",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/settings/AuditLogStreamPanel.tsx",
+    "field": "status",
+    "value": "sent",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/settings/AuditLogStreamPanel.tsx",
+    "field": "status",
+    "value": "blocked",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/settings/AuditLogStreamPanel.tsx",
+    "field": "status",
+    "value": "sent",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/lux/settings/DsarPanel.tsx",
     "field": "status",
     "value": "completed",
@@ -65660,6 +66601,12 @@
     "field": "type",
     "value": "REMOVE_TOAST",
     "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useAuditLogStreams.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
    },
    {
     "file": "src/hooks/useAutomationLogs.ts",
@@ -67418,6 +68365,48 @@
     "field": "role",
     "value": "user",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "field": "status",
+    "value": "empty",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "field": "status",
+    "value": "empty",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "field": "status",
+    "value": "blocked",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/audit-stream-runner/index.ts",
+    "field": "status",
+    "value": "blocked",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
@@ -70246,6 +71235,12 @@
     "name": "validarApifyRun",
     "params": "bruto: unknown, operacao: string",
     "body": "const envelope = exigirObjeto(bruto, \"apify-gateway\", operacao); const run = exigirObjeto(envelope.data, \"apify-gateway\", `${operacao}.data`); return { id: exigirTexto(run, \"id\", \"apify-gateway\", operacao), actId: exigirTexto(run, \"actId\", \"apify-gateway\", operacao), status: exigirUmDe(run, \"status\", APIFY_STATUS, \"apify-gateway\", operacao), defaultDatasetId: exigirTexto(run, \"defaultDatasetId\", \"apify-gateway\", operacao), startedAt: exigirTexto(run, \"startedAt\", \"apify-gateway\", operacao), fini …"
+   },
+   {
+    "file": "supabase/functions/_shared/audit-stream-format.ts",
+    "name": "escaparValor",
+    "params": "v: string",
+    "body": "return v.replace(/\\\\/g, \"\\\\\\\\\").replace(/=/g, \"\\\\=\").replace(/[\\r\\n]+/g, \" \");"
    },
    {
     "file": "supabase/functions/_shared/bitrix-pull.ts",
@@ -78632,6 +79627,62 @@
     "name": "descarta itens sem nome e sem cargo"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "formatarEventos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "devolve string vazia sem eventos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "ndjson produz uma linha JSON por evento"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "json produz array valido"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "cef mantem os 7 campos do cabecalho e as extensoes"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "cef escapa pipe no nome da acao para nao desalinhar a linha"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "cef escapa igual e quebra de linha no valor da extensao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "cef trata exclusao como mais severa que leitura"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "mimeDoFormato"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "mapeia cada formato"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "ehFormatoStream"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "aceita os tres formatos e recusa o resto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "assinarCorpo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+    "name": "assina de forma deterministica e muda com o segredo"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/bitrix-client.test.ts",
     "name": "resolveDeptEnum"
    },
@@ -83023,6 +84074,10 @@
     "call": "notify"
    },
    {
+    "file": "src/hooks/useAuditLogStreams.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/hooks/useDlqReplay.ts",
     "call": "invoke("
    },
@@ -87219,6 +88274,26 @@
     "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261214220000_bi_embed_f8.sql"
+   },
+   {
+    "name": "Admins view audit streams",
+    "table": "audit_log_streams",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "name": "Admins view audit stream deliveries",
+    "table": "audit_log_stream_deliveries",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
    }
   ],
   "db_triggers": [
@@ -93288,6 +94363,144 @@
      "bi_embed_tokens"
     ]
    },
+   "audit_stream_passphrase": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v text; begin select decrypted_secret into v from vault.decrypted_secrets where name = 'AUDIT_STREAM_SECRET_KEY' limit 1; if v is null or length(v) < 16 then select decrypted_secret into v from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY' limit 1; end if; if v is null or length(v) < 16 then raise exception 'nenhum secret de cifra disponivel no vault (AUDIT_STREAM_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY)' using errcode = '55000'; end if; return v; end;",
+    "raises": [
+     "nenhum secret de cifra disponivel no vault (AUDIT_STREAM_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY)"
+    ],
+    "tables": [
+     "v",
+     "vault"
+    ]
+   },
+   "audit_stream_save": {
+    "args": "_stream_id uuid, _name text, _endpoint_url text, _format text, _auth_header_name text, _auth_value text, _filters_actions text[], _filters_tables text[]",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_org uuid; v_url text := btrim(coalesce(_endpoint_url, '')); v_name text := btrim(coalesce(_name, '')); v_format text := lower(btrim(coalesce(_format, 'ndjson'))); v_header text := coalesce(nullif(btrim(coalesce(_auth_header_name, '')), ''), 'Authorization'); begin if v_name = '' then raise exception 'nome do stream e obrigatorio' using errcode = '22023'; end if; if v_url !~* '^https?://' then raise exception 'endpoint precisa ser uma URL http(s)' using errcode = '22023'; end if; if v_url !~* '^https://' and v_url !~* '^http://(localhost|127\\.0\\.0\\.1)([:/]|$)' then raise exception 'endpoint precisa usar https (http apenas para localhost)' using errcode = '22023'; end if; if v_format …",
+    "raises": [
+     "nome do stream e obrigatorio",
+     "endpoint precisa ser uma URL http(s)",
+     "endpoint precisa usar https (http apenas para localhost)",
+     "formato invalido: %",
+     "usuario sem organizacao",
+     "apenas admin cria stream de auditoria",
+     "stream inexistente",
+     "apenas admin altera stream de auditoria"
+    ],
+    "tables": [
+     "_stream_id",
+     "audit_log_streams",
+     "v_org"
+    ]
+   },
+   "audit_stream_set_active": {
+    "args": "_stream_id uuid, _active boolean",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_org uuid; begin select organization_id into v_org from public.audit_log_streams where id = _stream_id; if v_org is null then raise exception 'stream inexistente' using errcode = 'P0002'; end if; if not public.has_org_role(v_org, auth.uid(), 'admin'::public.app_role) then raise exception 'apenas admin altera stream de auditoria' using errcode = '42501'; end if; update public.audit_log_streams set is_active = coalesce(_active, false), updated_at = now() where id = _stream_id; end;",
+    "raises": [
+     "stream inexistente",
+     "apenas admin altera stream de auditoria"
+    ],
+    "tables": [
+     "audit_log_streams",
+     "v_org"
+    ]
+   },
+   "audit_stream_delete": {
+    "args": "_stream_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_org uuid; begin select organization_id into v_org from public.audit_log_streams where id = _stream_id; if v_org is null then return; end if; if not public.has_org_role(v_org, auth.uid(), 'admin'::public.app_role) then raise exception 'apenas admin remove stream de auditoria' using errcode = '42501'; end if; delete from public.audit_log_streams where id = _stream_id; end;",
+    "raises": [
+     "apenas admin remove stream de auditoria"
+    ],
+    "tables": [
+     "audit_log_streams",
+     "v_org"
+    ]
+   },
+   "audit_stream_is_service": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT coalesce(auth.role(), '') = 'service_role' OR current_setting('request.jwt.claim.role', true) = 'service_role' OR session_user = 'postgres';",
+    "raises": [],
+    "tables": []
+   },
+   "audit_stream_fetch": {
+    "args": "_stream_id uuid, _limit int default 500",
+    "returns": "table (\n  id uuid,\n  organization_id uuid,\n  actor_id uuid,\n  action text,\n  table_name text,\n  record_id uuid,\n  old_data jsonb,\n  new_data jsonb,\n  metadata jsonb,\n  created_at timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_stream public.audit_log_streams; v_lim int := least(greatest(coalesce(_limit, 500), 1), 2000); begin if not public.audit_stream_is_service() then raise exception 'stream de auditoria e exclusivo de service_role' using errcode = '42501'; end if; select * into v_stream from public.audit_log_streams where id = _stream_id; if v_stream.id is null then raise exception 'stream inexistente' using errcode = 'P0002'; end if; return query select a.id, a.organization_id, a.actor_id, a.action::text, a.table_name, a.record_id, public.pii_redact_jsonb(a.organization_id, a.old_data) as old_data, public.pii_redact_jsonb(a.organization_id, a.new_data) as new_data, public.pii_redact_jsonb(a.organizat …",
+    "raises": [
+     "stream de auditoria e exclusivo de service_role",
+     "stream inexistente"
+    ],
+    "tables": [
+     "audit_log_streams",
+     "audit_logs",
+     "v_stream"
+    ]
+   },
+   "audit_stream_commit": {
+    "args": "_stream_id uuid, _status text, _row_count int, _http_status int, _error text, _duration_ms int, _window_from timestamptz, _window_to timestamptz, _last_created_at timestamptz, _last_id uuid",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_stream public.audit_log_streams; v_id uuid; begin if not public.audit_stream_is_service() then raise exception 'stream de auditoria e exclusivo de service_role' using errcode = '42501'; end if; if _status not in ('sent', 'failed', 'empty', 'blocked') then raise exception 'status invalido: %', _status using errcode = '22023'; end if; select * into v_stream from public.audit_log_streams where id = _stream_id; if v_stream.id is null then raise exception 'stream inexistente' using errcode = 'P0002'; end if; insert into public.audit_log_stream_deliveries ( stream_id, organization_id, status, row_count, http_status, error, duration_ms, window_from, window_to ) values ( _stream_id, v_stre …",
+    "raises": [
+     "stream de auditoria e exclusivo de service_role",
+     "status invalido: %",
+     "stream inexistente"
+    ],
+    "tables": [
+     "audit_log_stream_deliveries",
+     "audit_log_streams",
+     "v_id",
+     "v_stream"
+    ]
+   },
+   "audit_stream_secret": {
+    "args": "_stream_id uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_cifra text; begin if not public.audit_stream_is_service() then raise exception 'segredo do stream e exclusivo de service_role' using errcode = '42501'; end if; select auth_ciphertext into v_cifra from public.audit_log_streams where id = _stream_id; if v_cifra is null or v_cifra = '' then return null; end if; return pgp_sym_decrypt(decode(v_cifra, 'base64'), public.audit_stream_passphrase()); end;",
+    "raises": [
+     "segredo do stream e exclusivo de service_role"
+    ],
+    "tables": [
+     "audit_log_streams",
+     "v_cifra"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -94648,6 +95861,96 @@
     "function": "message_channel_secret",
     "msg": "sem permissao para usar a credencial deste canal",
     "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
+   },
+   {
+    "function": "audit_stream_passphrase",
+    "msg": "nenhum secret de cifra disponivel no vault (AUDIT_STREAM_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY)",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "nome do stream e obrigatorio",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "endpoint precisa ser uma URL http(s)",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "endpoint precisa usar https (http apenas para localhost)",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "formato invalido: %",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "usuario sem organizacao",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "apenas admin cria stream de auditoria",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "stream inexistente",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_save",
+    "msg": "apenas admin altera stream de auditoria",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_set_active",
+    "msg": "stream inexistente",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_set_active",
+    "msg": "apenas admin altera stream de auditoria",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_delete",
+    "msg": "apenas admin remove stream de auditoria",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_fetch",
+    "msg": "stream de auditoria e exclusivo de service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_fetch",
+    "msg": "stream inexistente",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_commit",
+    "msg": "stream de auditoria e exclusivo de service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_commit",
+    "msg": "status invalido: %",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_commit",
+    "msg": "stream inexistente",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "function": "audit_stream_secret",
+    "msg": "segredo do stream e exclusivo de service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
    }
   ],
   "db_generated": [],
@@ -94857,6 +96160,10 @@
    {
     "file": "src/components/lux/workflows/RunHistoryDrawer.tsx",
     "limit": "30"
+   },
+   {
+    "file": "src/hooks/useAuditLogStreams.ts",
+    "limit": "120"
    },
    {
     "file": "src/hooks/useAuditTrail.ts",
@@ -95751,6 +97058,27 @@
      "type": "text not null default 'queued' check (status in ('queued', 'sending', 'sent', 'failed', 'delivered'))"
     },
     {
+     "table": "audit_log_stream_deliveries",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "blocked",
+      "empty",
+      "failed",
+      "sent"
+     ],
+     "default": "",
+     "type": "text not null"
+    },
+    {
+     "table": "audit_log_stream_deliveries",
+     "column": "http_status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "integer"
+    },
+    {
      "table": "v_lux_enrichment_health",
      "column": "cnt_other_status",
      "enum": "",
@@ -96253,6 +97581,7 @@
       "compara:src/hooks/useWebhooks.ts",
       "compara:src/lib/enrichFailureMessages.ts",
       "compara:src/pages/Monitoring.tsx",
+      "compara:supabase/functions/audit-stream-runner/index.ts",
       "compara:supabase/functions/retry-policy-tuner/index.ts",
       "compara:supabase/functions/send-scheduled-reports/index.ts",
       "compara:supabase/functions/workflow-engine/execucao.ts",
@@ -96261,6 +97590,7 @@
       "escreve:src/components/lux/monitoring/JobDetailsSheet.tsx",
       "escreve:src/hooks/useCnpjEnrich.ts",
       "escreve:supabase/functions/_shared/workflow-steps.ts",
+      "escreve:supabase/functions/audit-stream-runner/index.ts",
       "escreve:supabase/functions/cnpj-enrich-worker/index.ts",
       "escreve:supabase/functions/export-scrape-job/index.ts",
       "escreve:supabase/functions/gmaps-proxy/index.ts",
@@ -96366,8 +97696,11 @@
      ],
      "sent": [
       "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+      "compara:src/components/lux/settings/AuditLogStreamPanel.tsx",
       "compara:src/hooks/useScheduledReports.ts",
       "compara:supabase/functions/send-scheduled-reports/index.ts",
+      "escreve:src/hooks/useAuditLogStreams.ts",
+      "escreve:supabase/functions/audit-stream-runner/index.ts",
       "escreve:supabase/functions/send-scheduled-reports/index.ts"
      ],
      "replied": [
@@ -96454,6 +97787,17 @@
      "warn": [
       "compara:src/components/lux/monitoring/SlaCompliancePanel.tsx"
      ],
+     "empty": [
+      "compara:src/components/lux/settings/AuditLogStreamPanel.tsx",
+      "compara:supabase/functions/_shared/apollo-cache.ts",
+      "escreve:supabase/functions/audit-stream-runner/index.ts"
+     ],
+     "blocked": [
+      "compara:src/components/lux/settings/AuditLogStreamPanel.tsx",
+      "compara:supabase/functions/audit-stream-runner/index.ts",
+      "escreve:supabase/functions/audit-stream-runner/index.ts",
+      "escreve:supabase/functions/webhook-dispatcher/index.ts"
+     ],
      "CHANNEL_ERROR": [
       "compara:src/contexts/ActiveOrgContext.tsx"
      ],
@@ -96502,9 +97846,6 @@
       "compara:supabase/functions/oracle-enrich-contact/index.ts",
       "escreve:supabase/functions/_shared/apollo-cache.ts",
       "escreve:supabase/functions/oracle-enrich-contact/index.ts"
-     ],
-     "empty": [
-      "compara:supabase/functions/_shared/apollo-cache.ts"
      ],
      "masked": [
       "compara:supabase/functions/_shared/lusha-client.ts",
@@ -96561,9 +97902,6 @@
      ],
      "warning": [
       "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "blocked": [
-      "escreve:supabase/functions/webhook-dispatcher/index.ts"
      ],
      "circuit_open": [
       "escreve:supabase/functions/webhook-dispatcher/index.ts"
@@ -97176,6 +98514,24 @@
     "DELETE": [
      "service_role: true"
     ]
+   },
+   "audit_log_stream_deliveries": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "audit_log_streams": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "audit_logs": {
     "rls": "enabled",
@@ -99121,6 +100477,13 @@
   },
   "risky": [
    {
+    "table": "audit_log_streams",
+    "issue": "front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
+    "files": [
+     "src/hooks/useAuditLogStreams.ts"
+    ]
+   },
+   {
     "table": "cnpj_enrich_cache",
     "issue": "RLS ligado sem nenhuma política → só service_role acessa",
     "files": []
@@ -99203,6 +100566,7 @@
    "supabase/functions/_shared/scrape-results-save.ts",
    "supabase/functions/admin-list-companies/index.ts",
    "supabase/functions/ai-agent/index.ts",
+   "supabase/functions/audit-stream-runner/index.ts",
    "supabase/functions/auth-rate-limit/index.ts",
    "supabase/functions/bi-embed/index.ts",
    "supabase/functions/bitrix-pull/index.ts",
@@ -99500,7 +100864,9 @@
    "supabase/migrations/20261214190000_org_push_subscriptions.sql",
    "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
    "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
-   "supabase/migrations/20261214220000_bi_embed_f8.sql"
+   "supabase/migrations/20261214220000_bi_embed_f8.sql",
+   "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+   "supabase/migrations/20261214231000_audit_stream_cron.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -99524,6 +100890,14 @@
    "atualiza_taxa_da_sessao_do_contato",
    "atualiza_taxa_da_sessao_lusha",
    "audit_log_facets",
+   "audit_stream_commit",
+   "audit_stream_delete",
+   "audit_stream_fetch",
+   "audit_stream_is_service",
+   "audit_stream_passphrase",
+   "audit_stream_save",
+   "audit_stream_secret",
+   "audit_stream_set_active",
    "auditar_contato_lusha",
    "authenticate_api_key",
    "auto_tune_queue_slas",
@@ -99766,6 +101140,7 @@
    "mcp",
    "send-scheduled-reports",
    "scim",
+   "audit-stream-runner",
    "hubspot-sync",
    "salesforce-sync",
    "pipedrive-sync",
@@ -109929,6 +111304,182 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261214220000_bi_embed_f8.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_log_streams",
+    "objkind": "table",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_log_stream_deliveries",
+    "objkind": "table",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "audit_log_streams",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "audit_log_stream_deliveries",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "audit_log_streams",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "audit_log_stream_deliveries",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_passphrase",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_passphrase",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_save",
+    "objkind": "function",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_save",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_set_active",
+    "objkind": "function",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_set_active",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_delete",
+    "objkind": "function",
+    "roles": "anon, public",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_delete",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_is_service",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_is_service",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_fetch",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_fetch",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_commit",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_commit",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_stream_secret",
+    "objkind": "function",
+    "roles": "anon, public, authenticated",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_stream_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214230000_audit_log_siem_stream.sql"
    }
   ],
   "guards": [
@@ -110115,6 +111666,8 @@
    "message_channels",
    "message_logs",
    "bi_embed_tokens",
+   "audit_log_streams",
+   "audit_log_stream_deliveries",
    "deal_lost_reason_stats",
    "org_leaderboard",
    "sales_goal_progress",
@@ -110302,6 +111855,10 @@
    [
     "bi_embed_tokens",
     "deleted_at"
+   ],
+   [
+    "audit_log_streams",
+    "is_active"
    ],
    [
     "satisfaction_stats",
@@ -110775,6 +112332,14 @@
     "created_by",
     "updated_at"
    ],
+   "audit_log_streams": [
+    "created_at",
+    "created_by",
+    "updated_at"
+   ],
+   "audit_log_stream_deliveries": [
+    "created_at"
+   ],
    "deal_lost_reason_stats": [],
    "org_leaderboard": [],
    "sales_goal_progress": [],
@@ -111105,13 +112670,6 @@
     "where": [
      "compara:supabase/functions/oracle-push-bitrix/index.ts",
      "escreve:supabase/functions/oracle-push-bitrix/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `blocked` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/webhook-dispatcher/index.ts"
     ]
    },
    {
@@ -111565,6 +113123,13 @@
     "msg": "tabela `tx` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ai-context/cenarios.mjs"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`audit_log_streams`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
+    "where": [
+     "src/hooks/useAuditLogStreams.ts"
     ]
    },
    {
@@ -112107,8 +113672,9 @@
    "`company_lifecycle_history.from_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`mirror_employees.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`enrichment_provider_runs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`audit_log_stream_deliveries.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "119/153 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
+   "119/155 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `companies`, `scrape_jobs`, `scrape_results`, `ipc_config`, `workflows`, `workflow_runs`, `stakeholders`, `profiles`, `notifications`, `intent_signals`, `campaigns`, `agent_chat_messages` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -116517,7 +118083,7 @@
   },
   "src/components/lux/SettingsView.tsx": {
    "path": "src/components/lux/SettingsView.tsx",
-   "lines": 477,
+   "lines": 481,
    "exports": [
     "const SettingsView"
    ],
@@ -122268,6 +123834,44 @@
     }
    ]
   },
+  "src/components/lux/settings/AuditLogStreamPanel.tsx": {
+   "path": "src/components/lux/settings/AuditLogStreamPanel.tsx",
+   "lines": 344,
+   "exports": [
+    "function AuditLogStreamPanel"
+   ],
+   "html_constraints": [
+    {
+     "field": "stream-segredo",
+     "rules": "type=password"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "empty",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "blocked",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "a tela mostra apenas os 4 últimos dígitos. A entrega em si roda na edge"
+   ]
+  },
   "src/components/lux/settings/CrmPanel.tsx": {
    "path": "src/components/lux/settings/CrmPanel.tsx",
    "lines": 263,
@@ -123488,6 +125092,71 @@
    ],
    "hooks": [
     "useAuditLogExport"
+   ]
+  },
+  "src/hooks/useAuditLogStreams.ts": {
+   "path": "src/hooks/useAuditLogStreams.ts",
+   "lines": 206,
+   "exports": [
+    "type FormatoStream",
+    "const FORMATOS_STREAM",
+    "interface AuditStream",
+    "interface AuditStreamDelivery",
+    "interface SalvarStreamInput",
+    "function useAuditLogStreams",
+    "function entregarStreamAgora"
+   ],
+   "tables": [
+    {
+     "table": "audit_log_streams",
+     "op": "select"
+    },
+    {
+     "table": "audit_log_stream_deliveries",
+     "op": "select"
+    },
+    {
+     "table": "audit_log_streams",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "audit_log_streams": [
+     "id",
+     "organization_id"
+    ],
+    "audit_log_stream_deliveries": [
+     "organization_id"
+    ]
+   },
+   "rpc": [
+    "audit_stream_delete",
+    "audit_stream_save"
+   ],
+   "invokes": [
+    "audit-stream-runner"
+   ],
+   "enums": [
+    {
+     "name": "FormatoStream",
+     "values": "ndjson | cef | json"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    }
+   ],
+   "hooks": [
+    "useAuditLogStreams"
+   ],
+   "side_effects": [
+    "invoke("
+   ],
+   "pagination": [
+    "120"
    ]
   },
   "src/hooks/useAuditTrail.ts": {
@@ -128532,7 +130201,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9241,
+   "lines": 9390,
    "exports": [
     "type Json",
     "type Database",
@@ -128579,7 +130248,7 @@
   },
   "src/integrations/supabase/withOrg.ts": {
    "path": "src/integrations/supabase/withOrg.ts",
-   "lines": 531,
+   "lines": 533,
    "exports": [
     "const ACTIVE_ORG_STORAGE_KEY",
     "function setActiveOrgId",
@@ -133536,6 +135205,36 @@
    ],
    "doc": "============================================================================ _shared/apollo-departments.ts Ponte entre os 16 enums de departamento da Lusha e os filtros do Apollo.io. O Apollo aceita `person_departments[]` (taxonomia própria, snake_case) e `person_titles[]` (texto livre, casamento po …"
   },
+  "supabase/functions/_shared/audit-stream-format.ts": {
+   "path": "supabase/functions/_shared/audit-stream-format.ts",
+   "lines": 125,
+   "exports": [
+    "type EventoAuditoria",
+    "type FormatoStream",
+    "const FORMATOS_STREAM",
+    "function ehFormatoStream",
+    "function mimeDoFormato",
+    "function formatarEventos",
+    "function assinarCorpo"
+   ],
+   "enums": [
+    {
+     "name": "FormatoStream",
+     "values": "ndjson | json | cef"
+    }
+   ],
+   "rule_comments": [
+    "runner nao envia corpo vazio, apenas registra \"sem novidade\")."
+   ],
+   "doc": "============================================================================ _shared/audit-stream-format.ts Formatacao PURA do stream de audit log para SIEM (H10). Tres formatos suportados, que cobrem os coletores mais usados: ndjson -> Splunk HEC, Datadog, Elastic (um JSON por linha) json -> webhoo …",
+   "calc_fns": [
+    {
+     "name": "escaparValor",
+     "params": "v: string",
+     "body": "return v.replace(/\\\\/g, \"\\\\\\\\\").replace(/=/g, \"\\\\=\").replace(/[\\r\\n]+/g, \" \");"
+    }
+   ]
+  },
   "supabase/functions/_shared/bitrix-client.ts": {
    "path": "supabase/functions/_shared/bitrix-client.ts",
    "lines": 265,
@@ -135726,6 +137425,27 @@
     "descarta itens sem nome e sem cargo"
    ]
   },
+  "supabase/functions/_shared/__tests__/audit-stream-format.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+   "lines": 109,
+   "is_test": true,
+   "tests": [
+    "formatarEventos",
+    "devolve string vazia sem eventos",
+    "ndjson produz uma linha JSON por evento",
+    "json produz array valido",
+    "cef mantem os 7 campos do cabecalho e as extensoes",
+    "cef escapa pipe no nome da acao para nao desalinhar a linha",
+    "cef escapa igual e quebra de linha no valor da extensao",
+    "cef trata exclusao como mais severa que leitura",
+    "mimeDoFormato",
+    "mapeia cada formato",
+    "ehFormatoStream",
+    "aceita os tres formatos e recusa o resto",
+    "assinarCorpo",
+    "assina de forma deterministica e muda com o segredo"
+   ]
+  },
   "supabase/functions/_shared/__tests__/bitrix-client.test.ts": {
    "path": "supabase/functions/_shared/__tests__/bitrix-client.test.ts",
    "lines": 38,
@@ -137583,6 +139303,104 @@
     "10",
     "5"
    ],
+   "uses_service_role": true
+  },
+  "supabase/functions/audit-stream-runner/index.ts": {
+   "path": "supabase/functions/audit-stream-runner/index.ts",
+   "lines": 252,
+   "tables": [
+    {
+     "table": "audit_log_streams",
+     "op": "select"
+    },
+    {
+     "table": "audit_log_streams",
+     "op": "select"
+    },
+    {
+     "table": "audit_log_streams",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "audit_log_streams": [
+     "auth_header_name",
+     "auth_hint",
+     "endpoint_url",
+     "filters_actions",
+     "filters_tables",
+     "format",
+     "id",
+     "is_active",
+     "name",
+     "organization_id"
+    ]
+   },
+   "rpc": [
+    "audit_stream_commit",
+    "audit_stream_fetch",
+    "audit_stream_secret"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "LOTE",
+     "value": "500"
+    },
+    {
+     "name": "PRAZO_ENVIO_MS",
+     "value": "20"
+    },
+    {
+     "name": "MAX_STREAMS_POR_CICLO",
+     "value": "50"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "empty",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "empty",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "blocked",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "blocked",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "SSRF: revalidado a cada envio, nao apenas no cadastro."
+   ],
+   "doc": "============================================================================ audit-stream-runner -- entrega continua do audit log para SIEM (H10). Modos: 1. cron (pg_cron + net.http_post, a cada 5 min): percorre TODO stream ativo e entrega a janela pendente de cada um; 2. usuario (JWT de admin do st …",
    "uses_service_role": true
   },
   "supabase/functions/auth-rate-limit/index.ts": {
@@ -148336,6 +150154,16 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261214230000_audit_log_siem_stream.sql": {
+   "path": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+   "lines": 468,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261214231000_audit_stream_cron.sql": {
+   "path": "supabase/migrations/20261214231000_audit_stream_cron.sql",
+   "lines": 81,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -148346,10 +150174,30 @@
   }
  },
  "git": {
-  "sha": "8aaf595ffd30a5c2cf8a6f469eb5ec2309275458",
+  "sha": "82b18ac9b4172ed4c1848e66210bbe5e80ca9ac3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "82b18ac",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(auditoria): stream de audit log para SIEM (gap H10) (#662)",
+    "files": [
+     "src/components/lux/SettingsView.tsx",
+     "src/components/lux/settings/AuditLogStreamPanel.tsx",
+     "src/hooks/useAuditLogStreams.ts",
+     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+     "src/integrations/supabase/types.ts",
+     "src/integrations/supabase/withOrg.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+     "supabase/functions/_shared/audit-stream-format.ts",
+     "supabase/functions/audit-stream-runner/index.ts",
+     "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+     "supabase/migrations/20261214231000_audit_stream_cron.sql"
+    ]
+   },
    {
     "sha": "8aaf595",
     "date": "2026-12-14",
@@ -148801,16 +150649,6 @@
      "supabase/migrations/20261214130000_purge_ampliado_r1_5.sql",
      "supabase/migrations/20261214170000_enrichment_provider_cost_d7.sql"
     ]
-   },
-   {
-    "sha": "fdb325f",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): auditoria de codigo orfao em src/ (2026-12-14) (#636)",
-    "files": [
-     "docs/auditoria-orfaos/2026-12-14/README.md",
-     "docs/auditoria-orfaos/2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -148820,30 +150658,30 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    7
+    8
+   ],
+   [
+    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    6
+   ],
+   [
+    "src/integrations/supabase/withOrg.ts",
+    6
+   ],
+   [
+    "supabase/config.toml",
+    6
    ],
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     6
    ],
    [
-    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    5
-   ],
-   [
-    "src/integrations/supabase/withOrg.ts",
-    5
-   ],
-   [
-    "supabase/config.toml",
-    5
+    "src/components/lux/SettingsView.tsx",
+    4
    ],
    [
     "src/components/lux/workflows/WorkflowCard.tsx",
-    3
-   ],
-   [
-    "src/components/lux/SettingsView.tsx",
     3
    ],
    [

@@ -35,6 +35,7 @@
     "useApiLatencyTrend",
     "useAtribuicao",
     "useAuditLogExport",
+    "useAuditLogStreams",
     "useAuditTables",
     "useAuditTrail",
     "useAuth",
@@ -209,6 +210,7 @@
     "useApiLatencyTrend",
     "useAtribuicao",
     "useAuditLogExport",
+    "useAuditLogStreams",
     "useAuditTables",
     "useAuditTrail",
     "useAuth",
@@ -350,6 +352,8 @@
     "agent_chat_messages",
     "api_keys",
     "api_rate_limits",
+    "audit_log_stream_deliveries",
+    "audit_log_streams",
     "audit_logs",
     "automation_execution_logs",
     "automation_steps",
@@ -436,6 +440,8 @@
     "api_latency_stats",
     "api_latency_trend",
     "audit_log_facets",
+    "audit_stream_delete",
+    "audit_stream_save",
     "campaign_ab_stats",
     "cancel_account_deletion",
     "company_analytics_summary",
@@ -501,6 +507,7 @@
    ],
    "edges": [
     "ai-agent",
+    "audit-stream-runner",
     "bitrix-pull",
     "campaign-dispatch",
     "campaign-enqueue-recipients",
@@ -577,7 +584,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 386
+   "arquivos_puxados": 388
   },
   {
    "protegida": true,
@@ -782,6 +789,7 @@
     "useApiLatencyTrend",
     "useAtribuicao",
     "useAuditLogExport",
+    "useAuditLogStreams",
     "useAuditTables",
     "useAuditTrail",
     "useAuth",
@@ -943,6 +951,7 @@
     "useApiLatencyTrend",
     "useAtribuicao",
     "useAuditLogExport",
+    "useAuditLogStreams",
     "useAuditTables",
     "useAuditTrail",
     "useAuth",
@@ -1071,6 +1080,8 @@
     "agent_chat_messages",
     "api_keys",
     "api_rate_limits",
+    "audit_log_stream_deliveries",
+    "audit_log_streams",
     "audit_logs",
     "automation_execution_logs",
     "automation_steps",
@@ -1157,6 +1168,8 @@
     "api_latency_stats",
     "api_latency_trend",
     "audit_log_facets",
+    "audit_stream_delete",
+    "audit_stream_save",
     "campaign_ab_stats",
     "cancel_account_deletion",
     "company_analytics_summary",
@@ -1221,6 +1234,7 @@
    ],
    "edges": [
     "ai-agent",
+    "audit-stream-runner",
     "bitrix-pull",
     "campaign-dispatch",
     "campaign-enqueue-recipients",
@@ -1287,7 +1301,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 344
+   "arquivos_puxados": 346
   },
   {
    "protegida": false,
@@ -2555,6 +2569,7 @@
     "useApiLatencyTrend",
     "useAtribuicao",
     "useAuditLogExport",
+    "useAuditLogStreams",
     "useAuditTables",
     "useAuditTrail",
     "useAuth",
@@ -2715,6 +2730,7 @@
     "useApiLatencyTrend",
     "useAtribuicao",
     "useAuditLogExport",
+    "useAuditLogStreams",
     "useAuditTables",
     "useAuditTrail",
     "useAuth",
@@ -2843,6 +2859,8 @@
     "agent_chat_messages",
     "api_keys",
     "api_rate_limits",
+    "audit_log_stream_deliveries",
+    "audit_log_streams",
     "audit_logs",
     "automation_execution_logs",
     "automation_steps",
@@ -2928,6 +2946,8 @@
     "api_latency_stats",
     "api_latency_trend",
     "audit_log_facets",
+    "audit_stream_delete",
+    "audit_stream_save",
     "campaign_ab_stats",
     "cancel_account_deletion",
     "company_analytics_summary",
@@ -2992,6 +3012,7 @@
    ],
    "edges": [
     "ai-agent",
+    "audit-stream-runner",
     "bitrix-pull",
     "campaign-dispatch",
     "campaign-enqueue-recipients",
@@ -3058,7 +3079,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 342
+   "arquivos_puxados": 344
   },
   {
    "id": "deals",
@@ -4230,6 +4251,7 @@
     "useActiveOrganization",
     "useActiveSessions",
     "useAuditLogExport",
+    "useAuditLogStreams",
     "useAuth",
     "useCallback",
     "useCan",
@@ -4278,6 +4300,7 @@
     "useActiveOrganization",
     "useActiveSessions",
     "useAuditLogExport",
+    "useAuditLogStreams",
     "useAuth",
     "useCan",
     "useCreateInvite",
@@ -4314,6 +4337,8 @@
     "useWarmupProfile"
    ],
    "tabelas": [
+    "audit_log_stream_deliveries",
+    "audit_log_streams",
     "audit_logs",
     "ip_allowlist",
     "message_channels",
@@ -4328,6 +4353,8 @@
    ],
    "rpcs": [
     "audit_log_facets",
+    "audit_stream_delete",
+    "audit_stream_save",
     "cancel_account_deletion",
     "count_audit_logs",
     "create_dsar_request",
@@ -4367,6 +4394,7 @@
     "treinar_lead_score_modelo"
    ],
    "edges": [
+    "audit-stream-runner",
     "message-send",
     "push-send",
     "rls-tests",
@@ -4383,7 +4411,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 74
+   "arquivos_puxados": 76
   },
   {
    "id": "stakeholders",

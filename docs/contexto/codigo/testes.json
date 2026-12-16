@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 338,
+ "total": 339,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 314
+  "unit": 315
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 270
+   "arquivos": 271
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2336,6 +2336,15 @@
    "casos": 13
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
+   "tipo": "unit",
+   "linhas": 109,
+   "testa": [
+    "supabase/functions/_shared/audit-stream-format.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/bitrix-client.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -3381,6 +3390,7 @@
   "supabase/functions/_shared/apollo-cache.ts": 1,
   "supabase/functions/_shared/apollo-client.ts": 1,
   "supabase/functions/_shared/apollo-departments.ts": 1,
+  "supabase/functions/_shared/audit-stream-format.ts": 1,
   "supabase/functions/_shared/bitrix-client.ts": 1,
   "supabase/functions/_shared/bitrix-pull.ts": 1,
   "supabase/functions/_shared/companies-upsert.ts": 1,
@@ -3481,6 +3491,7 @@
    "src/hooks/useActiveSessions.ts",
    "src/hooks/useApiLatencyAlertSettings.ts",
    "src/hooks/useAuditLogExport.ts",
+   "src/hooks/useAuditLogStreams.ts",
    "src/hooks/useAutomationLogs.ts",
    "src/hooks/useBiEmbedTokens.ts",
    "src/hooks/useBottomNavSwipe.ts",
@@ -3536,6 +3547,7 @@
   "edges": [
    "admin-list-companies",
    "ai-agent",
+   "audit-stream-runner",
    "auth-rate-limit",
    "campaign-dispatch",
    "campaign-enqueue-recipients",

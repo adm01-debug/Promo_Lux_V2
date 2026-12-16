@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 117,
+ "total": 118,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -127,7 +127,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 70,
+   "usado_por": 71,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -157,8 +157,8 @@
     "src/hooks/useApiKeys.ts",
     "src/hooks/useApiLatency.ts",
     "src/hooks/useAuditLogExport.ts",
-    "src/hooks/useAutomationsMonitor.ts",
-    "src/hooks/useBiEmbedTokens.ts"
+    "src/hooks/useAuditLogStreams.ts",
+    "src/hooks/useAutomationsMonitor.ts"
    ],
    "coberto_por_testes": 3
   },
@@ -346,7 +346,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 66,
+   "usado_por": 68,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -547,6 +547,38 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/lux/settings/AuditLogExportPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useAuditLogStreams.ts",
+   "hooks_exportados": [
+    "useAuditLogStreams"
+   ],
+   "linhas": 206,
+   "dominio": "hooks",
+   "tabelas": [
+    "audit_log_stream_deliveries",
+    "audit_log_streams"
+   ],
+   "rpcs": [
+    "audit_stream_delete",
+    "audit_stream_save"
+   ],
+   "edges": [
+    "audit-stream-runner"
+   ],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useCallback",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/settings/AuditLogStreamPanel.tsx"
    ],
    "coberto_por_testes": 0
   },

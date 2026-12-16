@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 439,
+ "migrations": 441,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -114,6 +114,14 @@
   "atualiza_taxa_da_sessao_lusha",
   "audit_log_facets",
   "audit_logs_append_only",
+  "audit_stream_commit",
+  "audit_stream_delete",
+  "audit_stream_fetch",
+  "audit_stream_is_service",
+  "audit_stream_passphrase",
+  "audit_stream_save",
+  "audit_stream_secret",
+  "audit_stream_set_active",
   "auditar_contato_lusha",
   "authenticate_api_key",
   "auto_tune_queue_slas",
@@ -1562,6 +1570,12 @@
   }
  ],
  "cron_jobs": [
+  {
+   "nome": "audit-stream-runner-5min",
+   "agenda": "*/5 * * * *",
+   "migration": "20261214231000_audit_stream_cron.sql",
+   "chama_edge": "audit-stream-runner"
+  },
   {
    "nome": "campaign-dispatch-10min",
    "agenda": "*/10 * * * *",
@@ -3232,6 +3246,316 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "audit_log_stream_deliveries": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "duration_ms": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "error": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "http_status": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "row_count": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "stream_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "audit_log_streams"
+    },
+    "window_from": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "window_to": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admins view audit stream deliveries",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_audit_log_stream_deliveries_org",
+     "colunas": "organization_id, created_at desc",
+     "unico": false
+    },
+    {
+     "nome": "idx_audit_log_stream_deliveries_stream",
+     "colunas": "stream_id, created_at desc",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "organization_id->organizations",
+    "stream_id->audit_log_streams"
+   ],
+   "criada_em": "20261214230000_audit_log_siem_stream.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "duration_ms": "number | null",
+    "error": "string | null",
+    "http_status": "number | null",
+    "id": "string",
+    "organization_id": "string",
+    "row_count": "number",
+    "status": "string",
+    "stream_id": "string",
+    "window_from": "string | null",
+    "window_to": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "audit_log_streams": {
+   "colunas": {
+    "auth_ciphertext": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "auth_header_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'Authorization'",
+     "ref": null
+    },
+    "auth_hint": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cursor_created_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cursor_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "endpoint_url": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "failure_count": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "filters_actions": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
+     "ref": null
+    },
+    "filters_tables": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
+     "ref": null
+    },
+    "format": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'ndjson'",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "last_delivered_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admins view audit streams",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_audit_log_streams_org",
+     "colunas": "organization_id, is_active",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "organization_id->organizations"
+   ],
+   "criada_em": "20261214230000_audit_log_siem_stream.sql",
+   "colunas_types": {
+    "auth_ciphertext": "string | null",
+    "auth_header_name": "string",
+    "auth_hint": "string | null",
+    "created_at": "string",
+    "created_by": "string | null",
+    "cursor_created_at": "string | null",
+    "cursor_id": "string | null",
+    "endpoint_url": "string",
+    "failure_count": "number",
+    "filters_actions": "string[]",
+    "filters_tables": "string[]",
+    "format": "string",
+    "id": "string",
+    "is_active": "boolean",
+    "last_delivered_at": "string | null",
+    "name": "string",
+    "organization_id": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "audit-stream-runner"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "audit_logs": {
    "colunas": {
@@ -24378,6 +24702,31 @@
   },
   {
    "nome": "audit_log_facets",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "audit_stream_commit",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "audit_stream_delete",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "audit_stream_fetch",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "audit_stream_save",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "audit_stream_secret",
    "definida": true,
    "usada_em": 1
   },
