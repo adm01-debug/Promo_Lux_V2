@@ -21,6 +21,7 @@
 | public.automation_steps | job_id | public.scrape_jobs | id | CASCADE | NO ACTION |
 | public.automation_steps | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.automation_steps | run_id | public.workflow_runs | id | CASCADE | NO ACTION |
+| public.bi_embed_tokens | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.bulk_imports | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.campaign_events | campaign_id | public.campaigns | id | CASCADE | NO ACTION |
 | public.campaign_events | organization_id | public.organizations | id | CASCADE | NO ACTION |

@@ -53,6 +53,7 @@
 | public.automation_alerts | automation_alerts_organization_id_fkey | organization_id | CASCADE |
 | public.automation_execution_logs | automation_execution_logs_organization_id_fkey | organization_id | CASCADE |
 | public.automation_steps | automation_steps_organization_id_fkey | organization_id | CASCADE |
+| public.bi_embed_tokens | bi_embed_tokens_organization_id_fkey | organization_id | CASCADE |
 | public.bulk_imports | bulk_imports_organization_id_fkey | organization_id | CASCADE |
 | public.campaign_events | campaign_events_organization_id_fkey | organization_id | CASCADE |
 | public.campaign_meetings | campaign_meetings_organization_id_fkey | organization_id | CASCADE |

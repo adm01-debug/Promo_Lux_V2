@@ -72,6 +72,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.automation_steps | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.automation_steps | ci_guards_ro | SELECT |
 | public.automation_steps | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.bi_embed_tokens | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.bi_embed_tokens | ci_guards_ro | SELECT |
+| public.bi_embed_tokens | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.bulk_imports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.bulk_imports | ci_guards_ro | SELECT |
 | public.bulk_imports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -971,6 +974,7 @@ _nenhum_
 | public.require_lost_reason_on_loss() | service_role | EXECUTE |
 | public.reset_circuit_breaker(_service_name text) | authenticated | EXECUTE |
 | public.reset_circuit_breaker(_service_name text) | service_role | EXECUTE |
+| public.resolve_bi_embed_token(_token_hash text) | service_role | EXECUTE |
 | public.revoke_my_session(_session_id uuid) | authenticated | EXECUTE |
 | public.revoke_my_session(_session_id uuid) | service_role | EXECUTE |
 | public.revoke_other_sessions() | authenticated | EXECUTE |

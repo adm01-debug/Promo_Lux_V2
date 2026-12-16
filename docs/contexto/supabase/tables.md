@@ -24,6 +24,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.automation_alerts](tables/public/automation_alerts.md) | table | sim | 1 | 8 | não |  |
 | [public.automation_execution_logs](tables/public/automation_execution_logs.md) | table | sim | 3 | 25 | sim |  |
 | [public.automation_steps](tables/public/automation_steps.md) | table | sim | 4 | 13 | não |  |
+| [public.bi_embed_tokens](tables/public/bi_embed_tokens.md) | table | sim | 4 | 14 | não | Tokens publicos de BI embutido por organizacao. Somente o hash SHA-256 e guardado; a edge bi-embed troca o token por dados agregados somente-leitura. |
 | [public.bulk_imports](tables/public/bulk_imports.md) | table | sim | 3 | 11 | não |  |
 | [public.campaign_events](tables/public/campaign_events.md) | table | sim | 1 | 10 | não |  |
 | [public.campaign_meetings](tables/public/campaign_meetings.md) | table | sim | 1 | 6 | não | Uma linha por empresa que virou cliente por campanha. Fonte de campaigns.meetings: garante que o ganho conta uma vez so. |

@@ -2,6 +2,22 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 03:13 UTC
+
+- **colunas** adicionado (14): `public.bi_embed_tokens.active`, `public.bi_embed_tokens.allowed_reports`, `public.bi_embed_tokens.created_at`, `public.bi_embed_tokens.created_by`, `public.bi_embed_tokens.deleted_at`, `public.bi_embed_tokens.expires_at`, `public.bi_embed_tokens.id`, `public.bi_embed_tokens.last_used_at`, `public.bi_embed_tokens.name`, `public.bi_embed_tokens.organization_id`, `public.bi_embed_tokens.token_hash`, `public.bi_embed_tokens.token_prefix`, `public.bi_embed_tokens.updated_at`, `public.bi_embed_tokens.views`
+- **constraints** adicionado (3): `public.bi_embed_tokens.bi_embed_tokens_organization_id_fkey`, `public.bi_embed_tokens.bi_embed_tokens_pkey`, `public.bi_embed_tokens.bi_embed_tokens_token_hash_key`
+- **cron jobs** adicionado (1): `275:audit-stream-runner-5min`
+- **functions** adicionado (1): `public.resolve_bi_embed_token(_token_hash text)`
+- **functions** alterado (11): `public.audit_stream_commit(_stream_id uuid, _status text, _row_count integer, _http_status integer, _error text, _duration_ms integer, _window_from timestamp with time zone, _window_to timestamp with time zone, _last_created_at timestamp with time zone, _last_id uuid)`, `public.audit_stream_delete(_stream_id uuid)`, `public.audit_stream_fetch(_stream_id uuid, _limit integer)`, `public.audit_stream_is_service()`, `public.audit_stream_passphrase()`, `public.audit_stream_save(_stream_id uuid, _name text, _endpoint_url text, _format text, _auth_header_name text, _auth_value text, _filters_actions text[], _filters_tables text[])`, `public.audit_stream_secret(_stream_id uuid)`, `public.default_org_for_current_user()`, `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`, `public.pii_redact_jsonb(_org_id uuid, _data jsonb)`, `public.update_updated_at_column()`
+- **grants** adicionado (3): `public.bi_embed_tokens:authenticated`, `public.bi_embed_tokens:ci_guards_ro`, `public.bi_embed_tokens:service_role`
+- **grants de funcoes** adicionado (1): `public.resolve_bi_embed_token(_token_hash text):service_role`
+- **indexes** adicionado (3): `public.bi_embed_tokens_pkey`, `public.bi_embed_tokens_token_hash_key`, `public.idx_bi_embed_tokens_org`
+- **lints** adicionado (4): `policy_auth_fn_not_wrapped:public.bi_embed_tokens.bi_embed_tokens_admin_delete`, `policy_auth_fn_not_wrapped:public.bi_embed_tokens.bi_embed_tokens_admin_insert`, `policy_auth_fn_not_wrapped:public.bi_embed_tokens.bi_embed_tokens_admin_select`, `policy_auth_fn_not_wrapped:public.bi_embed_tokens.bi_embed_tokens_admin_update`
+- **migrations** adicionado (2): `20261214220000_bi_embed_f8`, `20261214231000_audit_stream_cron`
+- **policies (RLS)** adicionado (4): `public.bi_embed_tokens.bi_embed_tokens_admin_delete`, `public.bi_embed_tokens.bi_embed_tokens_admin_insert`, `public.bi_embed_tokens.bi_embed_tokens_admin_select`, `public.bi_embed_tokens.bi_embed_tokens_admin_update`
+- **tabelas** adicionado (1): `public.bi_embed_tokens`
+- **triggers** adicionado (1): `public.bi_embed_tokens.trg_bi_embed_tokens_updated_at`
+
 ## 2026-12-15 03:05 UTC
 
 - **functions** alterado (2): `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`, `public.update_updated_at_column()`

@@ -43,6 +43,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.automation_steps | Users can insert automation steps for their organization | INSERT | PERMISSIVE | public |  | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |
 | public.automation_steps | Users can update automation steps for their organization | UPDATE | PERMISSIVE | public | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |  |
 | public.automation_steps | Users can view their organization's automation steps | SELECT | PERMISSIVE | public | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |  |
+| public.bi_embed_tokens | bi_embed_tokens_admin_delete | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
+| public.bi_embed_tokens | bi_embed_tokens_admin_insert | INSERT | PERMISSIVE | authenticated |  | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (created_by = auth.uid()))` |
+| public.bi_embed_tokens | bi_embed_tokens_admin_select | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
+| public.bi_embed_tokens | bi_embed_tokens_admin_update | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.bulk_imports | Service manage bulk_imports | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.bulk_imports | Users insert own bulk_imports | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
 | public.bulk_imports | Users view own bulk_imports | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |

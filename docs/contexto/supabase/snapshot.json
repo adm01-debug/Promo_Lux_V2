@@ -2667,6 +2667,188 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "name",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "token_prefix",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "token_hash",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "ARRAY['summary'::text, 'funnel'::text, 'sectors'::text, 'sources'::text, 'campaigns'::text, 'scrapes'::text, 'workflows'::text]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "allowed_reports",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "active",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "expires_at",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_used_at",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "views",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "deleted_at",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "bulk_imports",
         "type": "uuid"
       },
@@ -25566,6 +25748,59 @@
       },
       {
         "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "bi_embed_tokens_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "bi_embed_tokens_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "token_hash"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (token_hash)",
+        "name": "bi_embed_tokens_token_hash_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
           "entity"
         ],
         "deferrable": false,
@@ -34826,6 +35061,15 @@
           "jobname": "message-dispatch-5min",
           "schedule": "*/5 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/audit-stream-runner',\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('trigger', 'cron', 'at', now()),\n        timeout_milliseconds := 120000\n      );\n    ",
+          "database": "postgres",
+          "jobid": 275,
+          "jobname": "audit-stream-runner-5min",
+          "schedule": "*/5 * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -35793,8 +36037,13 @@
       {
         "args": "_stream_id uuid, _status text, _row_count integer, _http_status integer, _error text, _duration_ms integer, _window_from timestamp with time zone, _window_to timestamp with time zone, _last_created_at timestamp with time zone, _last_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/audit-stream-runner/index.ts",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35823,8 +36072,13 @@
       {
         "args": "_stream_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAuditLogStreams.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35853,8 +36107,13 @@
       {
         "args": "_stream_id uuid, _limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/audit-stream-runner/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35883,8 +36142,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.audit_stream_commit",
@@ -35917,8 +36181,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.audit_stream_save",
@@ -35950,8 +36219,13 @@
       {
         "args": "_stream_id uuid, _name text, _endpoint_url text, _format text, _auth_header_name text, _auth_value text, _filters_actions text[], _filters_tables text[]",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAuditLogStreams.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35980,8 +36254,13 @@
       {
         "args": "_stream_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/audit-stream-runner/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38113,9 +38392,13 @@
             {
               "file": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 25,
+          "code_total_files": 26,
           "cron": [],
           "db": [
             "public.audit_stream_save",
@@ -40573,7 +40856,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 73,
+          "code_total_files": 74,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -43138,9 +43421,13 @@
             {
               "file": "supabase/migrations/20261126230000_auditoria_leitores_actor_id_e_trilha.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.audit_stream_fetch",
@@ -45382,6 +45669,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "_token_hash text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/bi-embed/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Valida um token de BI embutido e incrementa o contador de uso. SECURITY DEFINER: a edge roda com service_role e o embed e anonimo.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "3f0be1021ecbf584",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "resolve_bi_embed_token",
+        "owner": "postgres",
+        "returns": "TABLE(organization_id uuid, allowed_reports text[])",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_session_id uuid",
         "callers": {
           "code": [
@@ -46875,6 +47197,7 @@
             "public.api_org_rate_limits.trg_api_org_rate_limits_updated_at",
             "public.api_rate_limits.trg_api_rate_limits_updated_at",
             "public.automation_alerts.update_automation_alerts_updated_at",
+            "public.bi_embed_tokens.trg_bi_embed_tokens_updated_at",
             "public.campaign_recipients.trg_campaign_recipients_updated",
             "public.campaign_warmup_state.trg_campaign_warmup_state_updated",
             "public.campaigns.trg_campaigns_updated_at",
@@ -50367,6 +50690,13 @@
           "schema": "public"
         },
         {
+          "arguments": "_token_hash text",
+          "function_name": "resolve_bi_embed_token",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "_session_id uuid",
           "function_name": "revoke_my_session",
           "grantee": "authenticated",
@@ -51332,6 +51662,24 @@
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "automation_steps"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "bi_embed_tokens"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "bi_embed_tokens"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "bi_embed_tokens"
         },
         {
           "grantee": "authenticated",
@@ -55280,6 +55628,48 @@
         "predicate": null,
         "schema": "public",
         "table": "automation_steps"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX bi_embed_tokens_pkey ON public.bi_embed_tokens USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "bi_embed_tokens_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "bi_embed_tokens"
+      },
+      {
+        "columns": [
+          "token_hash"
+        ],
+        "definition": "CREATE UNIQUE INDEX bi_embed_tokens_token_hash_key ON public.bi_embed_tokens USING btree (token_hash)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "bi_embed_tokens_token_hash_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "bi_embed_tokens"
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "definition": "CREATE INDEX idx_bi_embed_tokens_org ON public.bi_embed_tokens USING btree (organization_id) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_bi_embed_tokens_org",
+        "predicate": "(deleted_at IS NULL)",
+        "schema": "public",
+        "table": "bi_embed_tokens"
       },
       {
         "columns": [
@@ -63144,6 +63534,30 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.bi_embed_tokens.bi_embed_tokens_admin_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.bi_embed_tokens.bi_embed_tokens_admin_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.bi_embed_tokens.bi_embed_tokens_admin_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.bi_embed_tokens.bi_embed_tokens_admin_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.bulk_imports.Users insert own bulk_imports",
         "severity": "BAIXA"
       },
@@ -67281,9 +67695,21 @@
         "version": "20261214210000"
       },
       {
+        "name": "bi_embed_f8",
+        "statements": 21,
+        "statements_sha": "61326dccf40a902a",
+        "version": "20261214220000"
+      },
+      {
         "name": "audit_log_siem_stream",
         "statements": null,
         "version": "20261214230000"
+      },
+      {
+        "name": "audit_stream_cron",
+        "statements": 1,
+        "statements_sha": "12a18981d117aa13",
+        "version": "20261214231000"
       }
     ],
     "policies": [
@@ -67742,6 +68168,54 @@
         "table": "automation_steps",
         "using": "(organization_id IN ( SELECT organization_members.organization_id\n   FROM organization_members\n  WHERE (organization_members.user_id = auth.uid())))",
         "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "bi_embed_tokens_admin_delete",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "bi_embed_tokens_admin_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "using": null,
+        "with_check": "(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (created_by = auth.uid()))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "bi_embed_tokens_admin_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "bi_embed_tokens_admin_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "bi_embed_tokens",
+        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "with_check": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)"
       },
       {
         "cmd": "ALL",
@@ -72462,6 +72936,21 @@
         "schema": "public"
       },
       {
+        "comment": "Tokens publicos de BI embutido por organizacao. Somente o hash SHA-256 e guardado; a edge bi-embed troca o token por dados agregados somente-leitura.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "bi_embed_tokens",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -74509,6 +74998,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "automation_steps",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_bi_embed_tokens_updated_at BEFORE UPDATE ON bi_embed_tokens FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "trg_bi_embed_tokens_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "bi_embed_tokens",
         "timing": "BEFORE"
       },
       {

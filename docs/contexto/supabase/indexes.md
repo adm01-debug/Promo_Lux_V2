@@ -73,6 +73,9 @@ Uso e tamanho em `stats.md`.
 | public.automation_steps | idx_automation_steps_org_id | btree | organization_id | não | sim |  |
 | public.automation_steps | idx_automation_steps_pending | btree | run_id, created_at | não | sim | `(status = ANY (ARRAY['pending'::automation_status, 'running'::automation_status]))` |
 | public.automation_steps | idx_automation_steps_run_id | btree | run_id | não | sim |  |
+| public.bi_embed_tokens | bi_embed_tokens_pkey | btree | id | sim | sim |  |
+| public.bi_embed_tokens | bi_embed_tokens_token_hash_key | btree | token_hash | sim | sim |  |
+| public.bi_embed_tokens | idx_bi_embed_tokens_org | btree | organization_id | não | sim | `(deleted_at IS NULL)` |
 | public.bulk_imports | bulk_imports_pkey | btree | id | sim | sim |  |
 | public.bulk_imports | idx_bulk_imports_org | btree | organization_id, created_at | não | sim |  |
 | public.bulk_imports | idx_bulk_imports_user | btree | user_id, created_at | não | sim |  |
