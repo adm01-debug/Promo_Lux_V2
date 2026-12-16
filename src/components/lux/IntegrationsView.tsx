@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Key, Webhook as WebhookIcon, Mail, FlaskConical, Puzzle } from "lucide-react";
+import { Key, Webhook as WebhookIcon, Mail, FlaskConical, Puzzle, BarChart3 } from "lucide-react";
 import { ApiKeysPanel } from "./integrations/ApiKeysPanel";
 import { WebhooksPanel } from "./integrations/WebhooksPanel";
 import { ApiDocsCard } from "./integrations/ApiDocsCard";
 import { LinkedInExtensionPanel } from "./integrations/LinkedInExtensionPanel";
+import { BiEmbedPanel } from "./integrations/BiEmbedPanel";
 import { EmailAccountsPanel } from "./integrations/EmailAccountsPanel";
 import { OAuthSandboxPanel } from "./integrations/OAuthSandboxPanel";
 import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
@@ -41,6 +42,7 @@ export function IntegrationsView() {
             <TabsTrigger value="email" className="gap-1.5"><Mail className="h-3.5 w-3.5" /> Email Accounts</TabsTrigger>
             <TabsTrigger value="oauth-sandbox" className="gap-1.5"><FlaskConical className="h-3.5 w-3.5" /> OAuth Sandbox</TabsTrigger>
             <TabsTrigger value="extension" className="gap-1.5"><Puzzle className="h-3.5 w-3.5" /> Extensão Chrome</TabsTrigger>
+            <TabsTrigger value="bi-embed" className="gap-1.5"><BarChart3 className="h-3.5 w-3.5" /> BI embutido</TabsTrigger>
             <TabsTrigger value="docs">Documentação</TabsTrigger>
           </TabsList>
 
@@ -49,6 +51,7 @@ export function IntegrationsView() {
           <TabsContent value="email" className="mt-4"><EmailAccountsPanel /></TabsContent>
           <TabsContent value="oauth-sandbox" className="mt-4"><OAuthSandboxPanel /></TabsContent>
           <TabsContent value="extension" className="mt-4"><LinkedInExtensionPanel /></TabsContent>
+          <TabsContent value="bi-embed" className="mt-4"><BiEmbedPanel /></TabsContent>
           <TabsContent value="docs" className="mt-4"><ApiDocsCard /></TabsContent>
         </Tabs>
       </PermissionGate>

@@ -14,6 +14,7 @@
     "automation_alerts",
     "automation_execution_logs",
     "automation_steps",
+    "bi_embed_tokens",
     "bulk_imports",
     "campaign_events",
     "campaign_meetings",
