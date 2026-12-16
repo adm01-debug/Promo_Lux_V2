@@ -98,6 +98,13 @@ verify_jwt = false
 [functions.scim]
 verify_jwt = false
 
+# Stream de auditoria para SIEM (H10). Dois chamadores: pg_cron e o "Enviar
+# agora" do painel de Configuracoes. O gate efetivo esta no codigo
+# (isCronAuthorized OU usuario autenticado com papel admin na organizacao),
+# por isso o gateway nao pode exigir JWT.
+[functions.audit-stream-runner]
+verify_jwt = false
+
 # hubspot-sync - invocado por cron (CRON_SERVICE_KEY) ou por admin logado.
 # O gate esta no codigo (isCronAuthorized + checagem de role admin).
 [functions.hubspot-sync]

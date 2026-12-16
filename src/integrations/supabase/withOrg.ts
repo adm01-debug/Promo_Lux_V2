@@ -95,6 +95,8 @@ export const ORG_SCOPED_TABLES = new Set<string>([
   "agent_chat_messages",
   "api_keys",
   "api_request_logs",
+  "audit_log_stream_deliveries", // H10: historico de entregas do stream para SIEM; leitura admin via db + RLS
+  "audit_log_streams",         // H10: destino do stream de auditoria; leitura/escrita admin via db + RLS (segredo so por RPC)
   "audit_logs",
   "automation_alerts",
   "campaign_events",
