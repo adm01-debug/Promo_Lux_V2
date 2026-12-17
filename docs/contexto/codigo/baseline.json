@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "184993adacf7010fbd42ce13a885e055715da614",
+  "commit": "8f1b426c50eb67669f5a7b94b8839b4aa5d8337b",
   "branch": "main",
-  "data_commit": "2026-12-17T03:52:32Z",
+  "data_commit": "2026-12-17T04:14:52Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "8f1b426",
+    "data": "2026-12-17",
+    "assunto": "docs(auditoria): varredura profunda de órfãos, 4 funcionalidades perdidas (#694)"
+   },
    {
     "sha": "184993a",
     "data": "2026-12-17",
@@ -126,18 +131,13 @@
     "sha": "b3db975",
     "data": "2026-12-14",
     "assunto": "build(vercel): nao publica previa de branches de agentes nem da contexto (#635)"
-   },
-   {
-    "sha": "55f1287",
-    "data": "2026-12-14",
-    "assunto": "feat(crm): sinais de intenção automáticos por notícia (D5) (#648)"
    }
   ],
   "arquivos_mudados_7d": 484,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 783
+    "mudancas": 775
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",

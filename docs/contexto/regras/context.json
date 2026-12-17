@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "184993adacf7010fbd42ce13a885e055715da614",
+  "sha": "8f1b426c50eb67669f5a7b94b8839b4aa5d8337b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-17 04:07 UTC",
+  "generated_at": "2026-12-17 04:56 UTC",
   "files_total": 1811,
   "code_files": 1561,
   "code_lines": 226251
@@ -150302,10 +150302,21 @@
   }
  },
  "git": {
-  "sha": "184993adacf7010fbd42ce13a885e055715da614",
+  "sha": "8f1b426c50eb67669f5a7b94b8839b4aa5d8337b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "8f1b426",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): varredura profunda de órfãos, 4 funcionalidades perdidas (#694)",
+    "files": [
+     "AGENTS.md",
+     "docs/auditoria-orfaos/2026-12-17/README.md",
+     "docs/auditoria-orfaos/2026-12-17/itens.csv"
+    ]
+   },
    {
     "sha": "184993a",
     "date": "2026-12-17",
@@ -150702,26 +150713,12 @@
      "src/integrations/supabase/types.ts",
      "supabase/migrations/20261214180000_companies_firmographics.sql"
     ]
-   },
-   {
-    "sha": "7ba9bb8",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(crm): aba Social na ficha da empresa com posts, sentimento e engajamento (D6) (#646)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "src/components/lux/CompanyDetailModal.tsx",
-     "src/components/lux/company-detail/tabs/SocialTab.tsx",
-     "src/hooks/useCompanySocialSignals.ts",
-     "src/lib/social-signals.test.ts",
-     "src/lib/social-signals.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    10
+    9
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -150748,6 +150745,14 @@
     3
    ],
    [
+    "docs/auditoria-orfaos/2026-12-17/README.md",
+    2
+   ],
+   [
+    "docs/auditoria-orfaos/2026-12-17/itens.csv",
+    2
+   ],
+   [
     "src/App.tsx",
     2
    ],
@@ -150772,8 +150777,8 @@
     2
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
-    2
+    "AGENTS.md",
+    1
    ],
    [
     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
@@ -150789,14 +150794,6 @@
    ],
    [
     "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAuditLogExport.ts",
-    1
-   ],
-   [
-    "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
     1
    ]
   ]
