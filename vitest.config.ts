@@ -55,9 +55,36 @@ export default defineConfig({
         },
       },
       {
-        resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
+        resolve: {
+          alias: [
+            { find: "@", replacement: path.resolve(__dirname, "./src") },
+            // A-133: 11 arquivos de teste das edge functions foram escritos
+            // para `deno test` e importam as asserções por URL. Em vez de
+            // reescrever 93 testes (ou deixá-los só na rotina diária, que vinha
+            // sendo cancelada), a URL aponta para uma ponte sobre o `expect` do
+            // vitest. Ver `_shared/__tests__/_shims/deno-asserts.ts`.
+            {
+              // `jsr:@std/assert@1` é a forma nova da mesma biblioteca.
+              find: /^jsr:@std\/assert(@[\d.]+)?$/,
+              replacement: path.resolve(
+                __dirname,
+                "./supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
+              ),
+            },
+            {
+              find: /^https:\/\/deno\.land\/std@[\d.]+\/assert\/mod\.ts$/,
+              replacement: path.resolve(
+                __dirname,
+                "./supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
+              ),
+            },
+          ],
+        },
         test: {
           name: "edge",
+          setupFiles: [
+            "./supabase/functions/_shared/__tests__/_shims/deno-global.ts",
+          ],
           environment: "node",
           globals: true,
           include: ["supabase/functions/**/__tests__/**/*.test.ts"],
@@ -65,19 +92,12 @@ export default defineConfig({
           // não são executáveis pelo vitest/Node — devem rodar via
           // `supabase--test_edge_functions` (deno test). Excluir aqui evita
           // suites em vermelho no CI de unidade sem esconder os testes.
-          exclude: [
-            "**/gmaps-mapper.test.ts",
-            "**/places-fallback.test.ts",
-            "**/places-usage.test.ts",
-            "**/companies-upsert.test.ts",
-            "**/hiker-normalize.test.ts",
-            "**/hiker-normalize-extra.test.ts",
-            "**/instagram-config-hash.test.ts",
-            "**/scim-core.test.ts",
-            "**/scrape-results-save.test.ts",
-            "**/selecao-de-orfaos.test.ts",
-            "**/notification-preferences.test.ts",
-          ],
+          // A-133: a lista de exclusão sumiu. Os testes `Deno.test` agora
+          // rodam no vitest pela ponte em `__tests__/_shims/` (asserções por
+          // URL e `Deno` global). Fica de fora só o que depende de function
+          // publicada (`rls-tests/index.test.ts` bate numa URL real) — e esse
+          // nem entra no `include`, porque não vive em `__tests__/`.
+          exclude: ["**/_shims/**"],
         },
       },
     ],
