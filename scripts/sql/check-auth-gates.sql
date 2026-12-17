@@ -761,4 +761,76 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 17) A-015: vinculo removido ou desligado pelo AD nao conta mais
+-- -----------------------------------------------------------------------------
+-- Desde a A-008 as policias de escrita chamam `has_permission`. Se ela ler
+-- `organization_members` sem filtrar `deleted_at`/`scim_active`, quem saiu da
+-- empresa continua ESCREVENDO (sem nem enxergar, porque o SELECT usa
+-- `is_org_member`). Este bloco prova os dois lados.
+-- =============================================================================
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _gerente uuid := gen_random_uuid();
+  _n integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'dono-a015@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_gerente, 'gerente-a015@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-015', 'guard-a015-' || substr(_org::text, 1, 8), _dono);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _gerente, 'manager');
+
+  PERFORM set_config('request.jwt.claim.sub', _gerente::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _gerente::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+
+  -- 1) Vinculo vivo escreve (senao a correcao quebrou o uso normal).
+  SET LOCAL ROLE authenticated;
+  INSERT INTO public.companies (organization_id, user_id, name) VALUES (_org, _gerente, 'Guard A-015 viva');
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  RESET ROLE;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 17: gerente ativo nao consegue criar empresa';
+  END IF;
+
+  -- 2) Vinculo na lixeira: sem papel, sem organizacao padrao, sem escrita.
+  UPDATE public.organization_members SET deleted_at = now()
+   WHERE organization_id = _org AND user_id = _gerente;
+
+  IF public.has_permission(_org, _gerente, 'companies', 'create') THEN
+    RAISE EXCEPTION 'FALHOU 17b: has_permission ainda da papel a vinculo removido -- quem saiu continua escrevendo';
+  END IF;
+
+  SET LOCAL ROLE authenticated;
+  IF public.default_org_for_current_user() IS NOT NULL THEN
+    RESET ROLE;
+    RAISE EXCEPTION 'FALHOU 17c: default_org_for_current_user escolhe organizacao por vinculo morto';
+  END IF;
+  BEGIN
+    INSERT INTO public.companies (organization_id, user_id, name) VALUES (_org, _gerente, 'Guard A-015 morta');
+    RESET ROLE;
+    RAISE EXCEPTION 'FALHOU 17d: vinculo removido conseguiu criar empresa';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;
+  END;
+  RESET ROLE;
+
+  -- 3) Desligado pelo provedor de identidade (scim_active = false): igual.
+  -- Tirar da lixeira e ato de admin (guard_soft_delete_apenas_admin), entao a
+  -- sessao vira a do dono so para arrumar o cenario.
+  PERFORM set_config('request.jwt.claim.sub', _dono::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _dono::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+  UPDATE public.organization_members SET deleted_at = NULL, scim_active = false
+   WHERE organization_id = _org AND user_id = _gerente;
+  IF public.has_permission(_org, _gerente, 'companies', 'update') THEN
+    RAISE EXCEPTION 'FALHOU 17e: has_permission ainda da papel a quem o AD desligou';
+  END IF;
+
+  RAISE NOTICE 'OK: vinculo removido ou desligado nao escreve nem escolhe organizacao';
+END;
+$$;
+
 ROLLBACK;
