@@ -281,4 +281,62 @@ BEGIN
 END;
 $$;
 
+DO $$
+DECLARE
+  _tabela text;
+  _faltando text[] := '{}'::text[];
+BEGIN
+  -- ---------------------------------------------------------------------
+  -- 10. O segundo fator do admin precisa ser chamado por alguma policy
+  --     A brecha A-009 era exatamente esta: a funcao existia, estava
+  --     documentada como "MFA obrigatoria" e NENHUMA policy fora de
+  --     feature_flags a chamava -- quem tinha a senha do admin convidava
+  --     gente, trocava papel de membro e criava chave de API sem segundo
+  --     fator, pela API direta.
+  -- ---------------------------------------------------------------------
+  FOREACH _tabela IN ARRAY ARRAY[
+    'feature_flags', 'api_keys', 'ip_allowlist',
+    'organization_invites', 'organization_members', 'organizations'
+  ] LOOP
+    IF NOT EXISTS (
+      SELECT 1
+        FROM pg_policy p
+        JOIN pg_class c ON c.oid = p.polrelid
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+       WHERE n.nspname = 'public'
+         AND c.relname = _tabela
+         AND p.polcmd <> 'r'
+         AND (
+           coalesce(pg_get_expr(p.polqual, p.polrelid), '') LIKE '%aal%'
+           OR coalesce(pg_get_expr(p.polwithcheck, p.polrelid), '') LIKE '%aal%'
+         )
+    ) THEN
+      _faltando := _faltando || _tabela;
+    END IF;
+  END LOOP;
+
+  IF array_length(_faltando, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 10: escrita privilegiada sem exigencia de segundo fator em: %',
+      array_to_string(_faltando, ', ');
+  END IF;
+
+  -- Sair da propria organizacao nao pode exigir segundo fator: prenderia a
+  -- pessoa na organizacao.
+  IF NOT EXISTS (
+    SELECT 1
+      FROM pg_policy p
+      JOIN pg_class c ON c.oid = p.polrelid
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+     WHERE n.nspname = 'public'
+       AND c.relname = 'organization_members'
+       AND p.polcmd = 'd'
+       AND pg_get_expr(p.polqual, p.polrelid) LIKE '%user_id = auth.uid()%'
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 10b: auto-saida da organizacao deixou de ser permitida';
+  END IF;
+
+  RAISE NOTICE 'OK: segundo fator exigido nas 6 tabelas de escrita privilegiada';
+END;
+$$;
+
 ROLLBACK;

@@ -123,6 +123,15 @@ A plataforma LUX IA atende os titulares assim:
   só aceita ser chamada por quem tem papel `admin` de plataforma). A versão anterior deste documento
   afirmava "obrigatória para administradores" quando o sistema só exigia o código de quem já tinha
   cadastrado um fator por conta própria.
+  **Desde a A-009 a exigência vale no servidor, não só na tela:** as políticas de escrita privilegiada de
+  `feature_flags`, `api_keys`, `ip_allowlist`, `organization_invites`, `organization_members` e
+  `organizations` chamam `public.aal2_quando_mfa_obrigatorio()`, então convidar gente, trocar papel de
+  membro, criar chave de API, mexer na lista de IPs ou renomear/apagar a organização pela API direta exige
+  sessão que passou pelo segundo fator — antes bastava a senha
+  (`supabase/migrations/20261217200000_mfa_obrigatorio_nas_escritas_privilegiadas_a009.sql`, aguardando
+  merge). Sair da própria organização e criar a própria organização continuam sem a exigência, de
+  propósito. No aplicativo o efeito já era coberto: `src/contexts/AuthContext.tsx:24` bloqueia a sessão em
+  aal1 de quem tem fator verificado até o código ser digitado.
 - **Trilha de auditoria**: registro automático de criação, alteração e exclusão nas tabelas de negócio e
   de permissão cobertas por gatilho (`campaigns`, `companies`, `deals`, `email_accounts`,
   `organization_members`, `scrape_jobs`, `workflows`, `workflow_runs`, `user_roles`, `ip_allowlist`,
@@ -163,7 +172,7 @@ Lusha › Consumo de créditos.
 | Portabilidade por CSV/JSON | **verdadeira** | `CompaniesView.tsx:141,310`; `export_subject_data` |
 | Criptografia em repouso e em trânsito | **NÃO VERIFICADO** | configuração do provedor; não há evidência no repositório |
 | "RLS garante que uma organização nunca acesse dados de outra" | **verdadeira no que dá para medir; sem prova exaustiva** | G14-1 e G14-2 corrigidos (`20261126000000`, `20261126020000`); G14-3 fechado: **0** políticas de `public` usam `policyname` em `qual`/`with_check` (consulta em `pttzwlbidamibjssqiqb`, 2026-12-04). Não há teste que prove tabela por tabela |
-| MFA obrigatória para administradores | **verdadeira desde 2026-12-04** | etapa 153 implementou o mecanismo (antes: `AuthContext` só exigia código de quem já tinha fator); a flag `require_admin_mfa` foi ligada em produção em 2026-12-04 e a RPC responde `enrollment_required: true` para o admin sem fator verificado |
+| MFA obrigatória para administradores | **verdadeira desde 2026-12-04; no servidor desde a A-009** | etapa 153 implementou o mecanismo (antes: `AuthContext` só exigia código de quem já tinha fator); a flag `require_admin_mfa` foi ligada em produção em 2026-12-04 e a RPC responde `enrollment_required: true` para o admin sem fator verificado |
 | "Audit logs de todas as ações sensíveis" | **exagerada — texto corrigido para a lista real** | gatilhos por tabela; topologia verificada em `scripts/sql/check-audit-triggers.sql` |
 | Retenção de auditoria por 5 anos | **verdadeira no código e em produção** | `20261125150000_auditoria_retencao_5_anos.sql:57-59`; `cron.job` `daily-log-retention`, schedule `15 3 * * *`, `active = true` — lido em `pttzwlbidamibjssqiqb` em 2026-12-04 |
 | Backup pós-exclusão por 90 dias | **NÃO VERIFICADO** | política de backup do provedor |
