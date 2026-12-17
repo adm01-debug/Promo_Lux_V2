@@ -55,6 +55,7 @@ import { SlaTrendChart } from "@/components/lux/monitoring/SlaTrendChart";
 import { SlaRecommendationsCard } from "@/components/lux/monitoring/SlaRecommendationsCard";
 import { SlaHistoryCard } from "@/components/lux/monitoring/SlaHistoryCard";
 import { SlaAutoTuneBlockedCard } from "@/components/lux/monitoring/SlaAutoTuneBlockedCard";
+import { RotinasHttpPanel } from "@/components/lux/monitoring/RotinasHttpPanel";
 import { SourceComparisonReport } from "@/components/lux/monitoring/SourceComparisonReport";
 
 import { RotateCcw } from "lucide-react";
@@ -620,6 +621,10 @@ const AutomationMonitoring = () => {
             <LineChartIcon className="h-4 w-4" />
             Lusha × Apollo
           </TabsTrigger>
+          <TabsTrigger value="cron-http" className="gap-2">
+            <Clock className="h-4 w-4" />
+            Rotinas HTTP
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="incidentes" className="space-y-4">
@@ -628,6 +633,10 @@ const AutomationMonitoring = () => {
 
         <TabsContent value="source-report" className="space-y-4">
           <SourceComparisonReport />
+        </TabsContent>
+
+        <TabsContent value="cron-http" className="space-y-4">
+          <RotinasHttpPanel />
         </TabsContent>
 
         <TabsContent value="qa-history" className="space-y-4">
