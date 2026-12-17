@@ -117,7 +117,9 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "org-violations", label: "Violações de Org", icon: ShieldAlert },
   { id: "rls-discovery", label: "RLS Discovery", icon: ShieldCheck },
   { id: "monitoring", label: "Status do Sistema", icon: Activity },
-  { path: "/monitoring", label: "Monitoramento", icon: Gauge, adminOnly: true },
+  // A-102: duas telas diferentes com nome parecido. "Status do Sistema" é o
+  // resumo que todo mundo vê; esta é o console técnico de ~29 abas, só admin.
+  { path: "/monitoring", label: "Monitoramento Técnico", icon: Gauge, adminOnly: true },
   { id: "settings", label: "Configurações", icon: Settings },
   { id: "recycle-bin", label: "Lixeira", icon: Trash2 },
   { path: "/ajuda", label: "Central de Ajuda", icon: LifeBuoy },

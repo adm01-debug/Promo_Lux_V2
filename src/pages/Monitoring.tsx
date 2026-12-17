@@ -16,7 +16,6 @@ import { PainelComEstado } from "@/components/lux/monitoring/PainelComEstado";
 import { DbHealthDashboard } from "@/components/lux/monitoring/DbHealthDashboard";
 import { ScrapeQueuePanel } from "@/components/lux/monitoring/ScrapeQueuePanel";
 import { ListChecks, Layers, ShieldAlert, FileText, Gauge, Activity } from "lucide-react";
-import { AutomationsRealtimeView } from "@/components/lux/automations/AutomationsRealtimeView";
 import { PartitionAdvisoryPanel } from "@/components/lux/monitoring/PartitionAdvisoryPanel";
 import { ResilienceSimulatorPanel } from "@/components/lux/monitoring/ResilienceSimulatorPanel";
 import { CircuitBreakerPanel } from "@/components/lux/monitoring/CircuitBreakerPanel";
@@ -96,7 +95,10 @@ const LOTE_EXPORTACAO = 1_000;
 const MAX_LOTES_EXPORTACAO = 50;
 
 const AutomationMonitoring = () => {
-  const [activeTab, setActiveTab] = useState("realtime");
+  // A-102: a aba "Tempo Real" renderizava o mesmo `AutomationsRealtimeView` da
+  // tela "Automações (Tempo Real)" do menu lateral -- duas portas para a mesma
+  // tela. Ficou só a do menu, que todo mundo alcança (esta pagina e so de admin).
+  const [activeTab, setActiveTab] = useState("automation-status");
   const podeVerAuditoria = useCan("audit_logs", "view");
   const podeVerIntegracoes = useCan("integrations", "view");
   const [searchTerm, setSearchTerm] = useState("");
@@ -495,10 +497,6 @@ const AutomationMonitoring = () => {
             estouravam a largura do notebook e as últimas ficavam inalcançáveis;
             `flex-wrap` + `h-auto` deixa a lista quebrar em várias linhas. */}
         <TabsList className="flex h-auto flex-wrap justify-start gap-1 bg-secondary/50 border border-border/50">
-          <TabsTrigger value="realtime" className="gap-2">
-            <Activity className="h-4 w-4" />
-            Tempo Real
-          </TabsTrigger>
           <TabsTrigger value="automation-status" className="gap-2">
             <Activity className="h-4 w-4" />
             Status Automações
@@ -658,10 +656,6 @@ const AutomationMonitoring = () => {
 
         <TabsContent value="dlq-replay" className="space-y-4">
           <DLQReplayPanel />
-        </TabsContent>
-
-        <TabsContent value="realtime" className="space-y-4">
-          <AutomationsRealtimeView />
         </TabsContent>
 
         <TabsContent value="automation-status" className="space-y-4">

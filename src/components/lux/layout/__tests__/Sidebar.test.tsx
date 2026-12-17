@@ -108,7 +108,7 @@ describe("Sidebar", () => {
   it("mostra as rotas de administrador para quem é admin", () => {
     permissoes.isAdmin = true;
     renderSidebar();
-    expect(screen.getByText("Monitoramento")).toBeInTheDocument();
+    expect(screen.getByText("Monitoramento Técnico")).toBeInTheDocument();
     expect(screen.getByText("Empresas (Admin)")).toBeInTheDocument();
     permissoes.isAdmin = true;
   });
@@ -117,7 +117,7 @@ describe("Sidebar", () => {
     permissoes.isAdmin = false;
     try {
       renderSidebar();
-      expect(screen.queryByText("Monitoramento")).not.toBeInTheDocument();
+      expect(screen.queryByText("Monitoramento Técnico")).not.toBeInTheDocument();
       expect(screen.queryByText("Empresas (Admin)")).not.toBeInTheDocument();
       // itens de view continuam visíveis
       expect(screen.getByText("Empresas")).toBeInTheDocument();
@@ -158,7 +158,7 @@ describe("Sidebar", () => {
     window.addEventListener("lux:deep-link", handler);
     try {
       renderSidebar({ onNavigate });
-      fireEvent.click(screen.getByText("Monitoramento"));
+      fireEvent.click(screen.getByText("Monitoramento Técnico"));
       expect(recebidos).toEqual(["/monitoring"]);
       expect(onNavigate).not.toHaveBeenCalled();
     } finally {
