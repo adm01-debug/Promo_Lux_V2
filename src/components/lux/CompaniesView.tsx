@@ -21,6 +21,7 @@ import { ViewSkeleton } from "@/components/lux/ViewSkeleton";
 import { DataError } from "@/components/lux/DataError";
 import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { db, ensureSameOrg, getActiveOrgId } from "@/integrations/supabase/withOrg";
+import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CompanyTableRow } from "./companies/CompanyTableRow";
@@ -30,6 +31,7 @@ import { useCan } from "@/hooks/usePermissions";
 import { useConfirm } from "@/hooks/confirm-context";
 import { useCnpjEnrich } from "@/hooks/useCnpjEnrich";
 import { camposDoEnriquecimento } from "@/lib/cnpjEnrichPatch";
+import { contagensDeLinhas, lerContagens, type ContagensDeEmpresas } from "@/lib/companyFacets";
 
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -60,18 +62,7 @@ interface Company {
 const COLUNAS_LISTA =
   "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id, visibility, lifecycle_stage" as const;
 
-/** Colunas mínimas que alimentam as contagens do painel de filtros. */
-const COLUNAS_FACETAS = "sector, location, source, enriched, ipc_score, lifecycle_stage" as const;
-
 const ITENS_POR_PAGINA = 20;
-
-/**
- * Teto de linhas lidas para montar as contagens do painel de filtros. O painel
- * conta por valor (setor, cidade, fonte, faixa de nota) e o PostgREST não faz
- * esse agrupamento, então as contagens saem de uma amostra de colunas curtas.
- * Passando do teto a tela avisa, em vez de mentir em silêncio (achado G19-1).
- */
-const TETO_AMOSTRA_FACETAS = 5_000;
 
 /** Lotes da exportação CSV: o servidor corta respostas grandes sem avisar. */
 const LOTE_EXPORTACAO = 1_000;
@@ -117,16 +108,6 @@ interface EmpresaParaEnriquecer {
   phone: string | null;
   employees: string | null;
   version: number;
-}
-
-/** Linha mínima usada só para contar as facetas. */
-interface LinhaFaceta {
-  sector: string;
-  location: string;
-  source: string;
-  enriched: boolean;
-  ipcScore: number;
-  lifecycleStage: string;
 }
 
 interface PaginaEmpresas {
@@ -222,33 +203,30 @@ export const CompaniesView = () => {
     1,
   );
 
-  const { data: facetas } = useQuery<{ linhas: LinhaFaceta[]; total: number; truncado: boolean }>({
+  // A-106: as contagens do painel vêm agrupadas do banco. Antes a tela baixava
+  // uma amostra de 5.000 empresas e contava no navegador — acima disso os
+  // números ao lado de cada filtro ficavam errados (e a tela avisava, mas o
+  // número errado continuava lá).
+  const { data: facetas } = useQuery<ContagensDeEmpresas>({
     queryKey: ["companies-facets", isDemoMode, activeOrgId],
     queryFn: isDemoMode
-      ? () => {
-          const todas = DEMO_COMPANIES_FULL as unknown as Company[];
-          return {
-            linhas: todas.map((c) => ({ sector: c.sector, location: c.location, source: c.source, enriched: c.enriched, ipcScore: c.ipcScore, lifecycleStage: c.lifecycleStage ?? "lead" })),
-            total: todas.length,
-            truncado: false,
-          };
-        }
+      ? () =>
+          contagensDeLinhas(
+            (DEMO_COMPANIES_FULL as unknown as Company[]).map((c) => ({
+              sector: c.sector,
+              location: c.location,
+              source: c.source,
+              enriched: c.enriched,
+              ipcScore: c.ipcScore,
+              lifecycleStage: c.lifecycleStage ?? "lead",
+            })),
+          )
       : async () => {
-          const { data, error, count } = await db
-            .from("companies")
-            .select(COLUNAS_FACETAS, { count: "exact" })
-            .range(0, TETO_AMOSTRA_FACETAS - 1);
+          const { data, error } = await supabase.rpc("company_facet_counts", {
+            p_org_id: activeOrgId!,
+          });
           if (error) throw error;
-          const linhas = (data ?? []).map((c) => ({
-            sector: c.sector ?? "—",
-            location: c.location ?? "—",
-            source: c.source,
-            enriched: c.enriched ?? false,
-            ipcScore: c.ipc_score ?? 0,
-            lifecycleStage: c.lifecycle_stage ?? "lead",
-          }));
-          const total = count ?? linhas.length;
-          return { linhas, total, truncado: total > TETO_AMOSTRA_FACETAS };
+          return lerContagens(data);
         },
     staleTime: 60_000,
     enabled: isDemoMode || !!activeOrgId,
@@ -284,7 +262,6 @@ export const CompaniesView = () => {
   const paginatedItems = useMemo(() => pagina?.linhas ?? [], [pagina]);
   const totalFiltrado = pagina?.total ?? 0;
   const totalGeral = facetas?.total ?? totalFiltrado;
-  const facetCompanies = useMemo(() => facetas?.linhas ?? [], [facetas]);
 
   const toggleSet = <T extends string>(set: Set<T>, value: T): Set<T> => {
     const next = new Set(set);
@@ -561,11 +538,6 @@ export const CompaniesView = () => {
             {totalFiltrado} de {totalGeral} empresas
             {totalActiveFilters > 0 && ` — ${totalActiveFilters} filtro${totalActiveFilters > 1 ? "s" : ""} ativo${totalActiveFilters > 1 ? "s" : ""}`}
           </p>
-          {facetas?.truncado && (
-            <p className="text-[10px] text-muted-foreground/70 mt-0.5">
-              Contagens do painel de filtros calculadas sobre as primeiras {TETO_AMOSTRA_FACETAS.toLocaleString("pt-BR")} empresas; a lista e o total acima vêm completos do servidor.
-            </p>
-          )}
         </div>
         <div className="flex items-center gap-2">
           {selectedIds.size > 0 && (
@@ -613,12 +585,12 @@ export const CompaniesView = () => {
           onToggleStage={(v) => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) }))}
           onToggleFavorites={() => setFilters((f) => ({ ...f, onlyFavorites: !f.onlyFavorites }))}
           onClearAll={resetFilters}
-          companies={facetCompanies}
+          contagens={facetas}
         />
 
         <div className="flex-1 space-y-3">
           <LifecycleFunnel
-            linhas={facetCompanies}
+            contagens={facetas?.estagios}
             selected={filters.selectedStages}
             onToggle={(v) => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) }))}
           />
