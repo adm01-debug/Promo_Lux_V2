@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useAcaoDeAtalho } from "@/lib/acaoDeAtalho";
 import { validateCampaign } from "@/lib/schemas/campaign";
 import { dataDeInicioParaIso, dataDeInicioParaCampo, situacaoDeInicio } from "@/lib/campaign-start";
 import { useDemo } from "@/contexts/demo-context";
@@ -95,6 +96,9 @@ export const CampaignsView = () => {
   const [formVisibilidade, setFormVisibilidade] = useState<string>("org");
   const [dirty, setDirty] = useState(false);
   const [view, setView] = useState<"campanhas" | "templates">("campanhas");
+
+  // A-090: "Nova Campanha" na paleta de comandos (Ctrl+K) abre este formulário.
+  useAcaoDeAtalho("campaigns", "novo", () => { if (canCreate) setCreateOpen(true); });
 
   const resetForm = () => {
     setFormName("");

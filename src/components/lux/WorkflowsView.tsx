@@ -1,6 +1,7 @@
 import { db } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useState } from "react";
+import { useAcaoDeAtalho } from "@/lib/acaoDeAtalho";
 import { ViewSkeleton } from "@/components/lux/ViewSkeleton";
 import { DataError } from "@/components/lux/DataError";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -69,6 +70,10 @@ export const WorkflowsView = () => {
   const queryClient = useQueryClient();
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
+
+  // A-090: "Criar Workflow" na paleta de comandos (Ctrl+K) abre este
+  // formulário; antes só trocava de tela.
+  useAcaoDeAtalho("workflows", "novo", () => { if (canCreate) setCreateOpen(true); });
   const [runDetailsOpen, setRunDetailsOpen] = useState(false);
   const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
   const [createMode, setCreateMode] = useState<"simple" | "advanced">("simple");

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useAcaoDeAtalho } from "@/lib/acaoDeAtalho";
 import { validateScrapeJob } from "@/lib/schemas/scrapeJob";
 import { useAuth } from "@/contexts/auth-context";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -35,6 +36,10 @@ export const GmapsScraperView = () => {
   const queryClient = useQueryClient();
   const { user } = useAuth();
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
+
+  // A-090: "Nova Raspagem Google Maps" na paleta de comandos (Ctrl+K) abre
+  // este formulário.
+  useAcaoDeAtalho("gmaps", "novo", () => setCreateDialogOpen(true));
   const [jobName, setJobName] = useState("");
   const [keywords, setKeywords] = useState("");
   const [lang, setLang] = useState<"pt" | "en" | "es">("pt");

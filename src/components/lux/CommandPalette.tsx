@@ -1,5 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
-import { useResetOnChange } from "@/hooks/useSyncedState";
+import { useCallback, useEffect, useState } from "react";
 import {
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator,
 } from "@/components/ui/command";
@@ -11,6 +10,8 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "@/hooks/use-toast";
 import { VIEW_LABELS, sections, helpItems } from "./command-palette/commandPaletteData";
+import { filtroOuPorTexto } from "./companies/companyListFilters";
+import { pedirAcaoDeAtalho } from "@/lib/acaoDeAtalho";
 import { VIEW_PERMISSION } from "./layout/nav-items";
 import { usePermissions } from "@/hooks/usePermissions";
 
@@ -39,87 +40,119 @@ export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteP
     return !exigido || can(exigido.entity, exigido.action);
   };
 
-  // Abrir ou fechar o painel comeca com a busca vazia.
-  const [search, setSearch] = useResetOnChange(String(open), "");
+  // Fechar limpa a busca; abrir pode trazer o texto já digitado no campo do
+  // topo do cabeçalho (A-090) — antes esse texto era descartado.
+  const [search, setSearch] = useState("");
+  const mudarAbertura = useCallback((aberto: boolean) => {
+    setOpen(aberto);
+    if (!aberto) setSearch("");
+  }, []);
+
+  // A busca vai ao servidor; sem atraso sairia uma consulta por tecla.
+  const [termo, setTermo] = useState("");
+  useEffect(() => {
+    const id = setTimeout(() => setTermo(search.trim()), 250);
+    return () => clearTimeout(id);
+  }, [search]);
+  const buscaValida = termo.length >= 2;
   const recentesVisiveis = recentViews.filter((rv) => podeVer(rv.id));
   const secoesVisiveis = sections
     .map((secao) => ({ ...secao, items: secao.items.filter((item) => podeVer(item.id)) }))
     .filter((secao) => secao.items.length > 0);
 
+  // A-090: antes a paleta baixava as 100 empresas de maior nota e filtrava em
+  // memória — empresa de nota baixa nunca aparecia. Agora o termo digitado
+  // vira filtro no servidor, sobre a base inteira da organização.
   const { data: companies = [], isLoading: companiesLoading, isError: companiesError } = useQuery({
-    queryKey: ["command-palette-companies", activeOrgId],
+    queryKey: ["command-palette-companies", activeOrgId, termo],
     queryFn: async () => {
-      const { data, error } = await db.from("companies").select("id, name, sector, location, ipc_score").order("ipc_score", { ascending: false }).limit(100);
+      const { data, error } = await db
+        .from("companies")
+        .select("id, name, sector, location, ipc_score")
+        .or(filtroOuPorTexto(["name", "sector", "location"], termo))
+        .order("ipc_score", { ascending: false })
+        .limit(5);
       if (error) throw error;
       return data ?? [];
     },
-    enabled: open && !!activeOrgId,
+    enabled: open && !!activeOrgId && buscaValida,
     staleTime: 30_000,
   });
 
   const { data: stakeholders = [], isError: stakeholdersError } = useQuery({
-    queryKey: ["command-palette-stakeholders", activeOrgId],
+    queryKey: ["command-palette-stakeholders", activeOrgId, termo],
     queryFn: async () => {
-      const { data, error } = await db.from("stakeholders").select("id, full_name, role, company_id, email").order("created_at", { ascending: false }).limit(100);
+      const { data, error } = await db
+        .from("stakeholders")
+        .select("id, full_name, role, company_id, email")
+        .or(filtroOuPorTexto(["full_name", "role", "email"], termo))
+        .order("created_at", { ascending: false })
+        .limit(5);
       if (error) throw error;
       return data ?? [];
     },
-    enabled: open && !!activeOrgId,
+    enabled: open && !!activeOrgId && buscaValida,
     staleTime: 30_000,
   });
 
   const { data: workflows = [], isError: workflowsError } = useQuery({
-    queryKey: ["command-palette-workflows", activeOrgId],
+    queryKey: ["command-palette-workflows", activeOrgId, termo],
     queryFn: async () => {
-      const { data, error } = await db.from("workflows").select("id, name, status, description").order("created_at", { ascending: false }).limit(50);
+      const { data, error } = await db
+        .from("workflows")
+        .select("id, name, status, description")
+        .or(filtroOuPorTexto(["name", "description"], termo))
+        .order("created_at", { ascending: false })
+        .limit(5);
       if (error) throw error;
       return data ?? [];
     },
-    enabled: open && !!activeOrgId,
+    enabled: open && !!activeOrgId && buscaValida,
     staleTime: 30_000,
   });
 
-  const filteredCompanies = useMemo(() => {
-    if (!search || search.length < 2) return [];
-    const q = search.toLowerCase();
-    return companies.filter((c) => c.name.toLowerCase().includes(q) || c.sector?.toLowerCase().includes(q) || c.location?.toLowerCase().includes(q)).slice(0, 5);
-  }, [companies, search]);
+  // A-090: "Criar X" trocava de tela e mostrava um aviso; o formulário ficava
+  // fechado e o usuário tinha de achar o botão. Agora o pedido viaja junto e a
+  // tela de destino abre o formulário ao montar.
+  const abrirFormulario = (view: View) => {
+    pedirAcaoDeAtalho({ view, acao: "novo" });
+    onNavigate(view);
+  };
 
-  const filteredStakeholders = useMemo(() => {
-    if (!search || search.length < 2) return [];
-    const q = search.toLowerCase();
-    return stakeholders.filter((s) => s.full_name.toLowerCase().includes(q) || s.role?.toLowerCase().includes(q) || s.email?.toLowerCase().includes(q)).slice(0, 5);
-  }, [stakeholders, search]);
-
-  const filteredWorkflows = useMemo(() => {
-    if (!search || search.length < 2) return [];
-    const q = search.toLowerCase();
-    return workflows.filter((w) => w.name.toLowerCase().includes(q) || w.description?.toLowerCase().includes(q)).slice(0, 5);
-  }, [workflows, search]);
-
-  const quickActions: QuickAction[] = useMemo(() => [
-    { id: "new-workflow", label: "Criar Workflow", icon: Workflow, action: () => { onNavigate("workflows"); toast({ title: "Novo Workflow" }); } },
-    { id: "new-campaign", label: "Nova Campanha", icon: Mail, action: () => { onNavigate("campaigns"); toast({ title: "Nova Campanha" }); } },
-    { id: "new-scrape", label: "Nova Raspagem Google Maps", icon: MapPin, action: () => { onNavigate("gmaps"); toast({ title: "Nova Raspagem" }); } },
+  const quickActions: QuickAction[] = [
+    { id: "new-workflow", label: "Criar Workflow", icon: Workflow, action: () => abrirFormulario("workflows") },
+    { id: "new-campaign", label: "Nova Campanha", icon: Mail, action: () => abrirFormulario("campaigns") },
+    { id: "new-scrape", label: "Nova Raspagem Google Maps", icon: MapPin, action: () => abrirFormulario("gmaps") },
     { id: "configure-ipc", label: "Configurar IPC", icon: Target, action: () => { onNavigate("icp"); } },
-  ], [onNavigate]);
+  ];
 
   useEffect(() => {
     // Comparação case-insensitive: Shift+Ctrl+K (ou Caps Lock ligado) entrega
     // e.key === "K", que o `=== "k"` estrito perdia — atalho parava de abrir.
-    const down = (e: KeyboardEvent) => { if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); setOpen((o) => !o); } };
+    const down = (e: KeyboardEvent) => { if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); mudarAbertura(!open); } };
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
+  }, [mudarAbertura, open]);
+
+  // O campo de busca do cabeçalho manda o texto digitado para cá (A-090).
+  useEffect(() => {
+    const abrir = (e: Event) => {
+      const texto = (e as CustomEvent<{ texto?: string }>).detail?.texto ?? "";
+      setOpen(true);
+      setSearch(texto);
+    };
+    window.addEventListener("lux:abrir-paleta", abrir);
+    return () => window.removeEventListener("lux:abrir-paleta", abrir);
   }, []);
 
 
   const searchFailed = companiesError || stakeholdersError || workflowsError;
 
-  const handleSelect = (view: View) => { onNavigate(view); setOpen(false); };
-  const handleAction = (action: () => void) => { action(); setOpen(false); };
+  const handleSelect = (view: View) => { onNavigate(view); mudarAbertura(false); };
+  const handleAction = (action: () => void) => { action(); mudarAbertura(false); };
 
   return (
-    <CommandDialog open={open} onOpenChange={setOpen}>
+    <CommandDialog open={open} onOpenChange={mudarAbertura}>
       <CommandInput placeholder="Buscar seções, empresas, ações..." value={search} onValueChange={setSearch} />
       <CommandList className="max-h-[400px]">
         <CommandEmpty>
@@ -141,11 +174,11 @@ export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteP
         </CommandGroup>
         <CommandSeparator />
 
-        {filteredCompanies.length > 0 && (
+        {companies.length > 0 && (
           <>
             <CommandGroup heading="Empresas encontradas">
-              {filteredCompanies.map((company) => (
-                <CommandItem key={company.id} value={`empresa ${company.name} ${company.sector ?? ""}`} onSelect={() => { onNavigate("companies"); setOpen(false); toast({ title: "Empresa selecionada", description: company.name }); }} className="cursor-pointer">
+              {companies.map((company) => (
+                <CommandItem key={company.id} value={`empresa ${company.name} ${company.sector ?? ""} ${company.location ?? ""}`} onSelect={() => { pedirAcaoDeAtalho({ view: "companies", acao: "abrir", dados: { id: company.id } }); onNavigate("companies"); mudarAbertura(false); }} className="cursor-pointer">
                   <Building2 className="mr-2 h-4 w-4 text-muted-foreground" />
                   <div className="flex flex-col"><span className="text-sm">{company.name}</span><span className="text-[10px] text-muted-foreground">{[company.sector, company.location, company.ipc_score ? `Score: ${company.ipc_score}` : null].filter(Boolean).join(" • ")}</span></div>
                 </CommandItem>
@@ -155,11 +188,11 @@ export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteP
           </>
         )}
 
-        {filteredStakeholders.length > 0 && (
+        {stakeholders.length > 0 && (
           <>
             <CommandGroup heading="Stakeholders encontrados">
-              {filteredStakeholders.map((s) => (
-                <CommandItem key={s.id} value={`stakeholder ${s.full_name} ${s.role ?? ""}`} onSelect={() => { onNavigate("stakeholders"); setOpen(false); toast({ title: "Stakeholder", description: s.full_name }); }} className="cursor-pointer">
+              {stakeholders.map((s) => (
+                <CommandItem key={s.id} value={`stakeholder ${s.full_name} ${s.role ?? ""} ${s.email ?? ""}`} onSelect={() => { onNavigate("stakeholders"); mudarAbertura(false); toast({ title: "Stakeholder", description: s.full_name }); }} className="cursor-pointer">
                   <Users className="mr-2 h-4 w-4 text-muted-foreground" />
                   <div className="flex flex-col"><span className="text-sm">{s.full_name}</span><span className="text-[10px] text-muted-foreground">{[s.role, s.email].filter(Boolean).join(" • ")}</span></div>
                 </CommandItem>
@@ -169,11 +202,11 @@ export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteP
           </>
         )}
 
-        {filteredWorkflows.length > 0 && (
+        {workflows.length > 0 && (
           <>
             <CommandGroup heading="Workflows encontrados">
-              {filteredWorkflows.map((w) => (
-                <CommandItem key={w.id} value={`workflow ${w.name}`} onSelect={() => { onNavigate("workflows"); setOpen(false); toast({ title: "Workflow", description: w.name }); }} className="cursor-pointer">
+              {workflows.map((w) => (
+                <CommandItem key={w.id} value={`workflow ${w.name} ${w.description ?? ""}`} onSelect={() => { onNavigate("workflows"); mudarAbertura(false); toast({ title: "Workflow", description: w.name }); }} className="cursor-pointer">
                   <Workflow className="mr-2 h-4 w-4 text-muted-foreground" />
                   <div className="flex flex-col"><span className="text-sm">{w.name}</span><span className="text-[10px] text-muted-foreground">{[w.status, w.description?.slice(0, 40)].filter(Boolean).join(" • ")}</span></div>
                 </CommandItem>

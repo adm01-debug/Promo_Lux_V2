@@ -1,5 +1,7 @@
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { useResetOnChange } from "@/hooks/useSyncedState";
+import { useAcaoDeAtalho } from "@/lib/acaoDeAtalho";
+import { mensagemDeErro } from "@/lib/mensagensDeErro";
 import { usePersistedFilters } from "@/hooks/usePersistedFilters";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
@@ -341,6 +343,29 @@ export const CompaniesView = () => {
     setSelectedCompany(company);
     setModalOpen(true);
   };
+
+  // A-090: ao escolher uma empresa na paleta de comandos (Ctrl+K), a tela
+  // abria sem abrir a empresa. A linha pode estar fora da página atual, então
+  // vem pelo id — no modo demonstração, da lista local.
+  useAcaoDeAtalho("companies", "abrir", async (dados) => {
+    const id = typeof dados?.id === "string" ? dados.id : null;
+    if (!id) return;
+    if (isDemoMode) {
+      const local = (DEMO_COMPANIES_FULL as unknown as Company[]).find((c) => c.id === id);
+      if (local) openCompany(local);
+      return;
+    }
+    const { data, error } = await db.from("companies").select(COLUNAS_LISTA).eq("id", id).maybeSingle();
+    if (error || !data) {
+      toast({
+        title: "Empresa não encontrada",
+        description: mensagemDeErro(error, "A empresa pode ter sido removida."),
+        variant: "destructive",
+      });
+      return;
+    }
+    openCompany(mapeiaEmpresa(data as unknown as EmpresaDb));
+  });
 
   const openEdit = (company: Company) => {
     if (!guardOrg(company, "editar")) return;
