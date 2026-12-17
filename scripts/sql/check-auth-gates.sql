@@ -898,4 +898,68 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 19) A-014 (parte 2): nenhuma funcao volta a checar permissao so quando ha usuario
+-- -----------------------------------------------------------------------------
+-- A checagem manual antiga (`IF auth.uid() IS NOT NULL AND NOT has_role(...)`)
+-- so reclamava quando havia usuario logado: chamada sem usuario — cron quebrado,
+-- edge sem token, conexao direta — passava direto. As 13 funcoes abaixo agora
+-- usam a trava central, que fecha por padrao. Checagem de codigo pelo mesmo
+-- motivo do bloco 18 (o guard roda como `postgres`, que e chamada de servico).
+-- =============================================================================
+DO $$
+DECLARE
+  _esperado text[][] := ARRAY[
+    ['capture_api_latency_snapshots',           'assert_service_or_platform_admin()'],
+    ['capture_circuit_breaker_snapshots',       'assert_service_or_platform_admin()'],
+    ['capture_dlq_health_snapshots',            'assert_service_or_platform_admin()'],
+    ['capture_instagram_dlq_health_snapshots',  'assert_service_or_platform_admin()'],
+    ['capture_web_dlq_health_snapshots',        'assert_service_or_platform_admin()'],
+    ['evaluate_api_latency_alerts',             'assert_service_or_platform_admin()'],
+    ['evaluate_circuit_breaker_alerts',         'assert_service_or_platform_admin()'],
+    ['evaluate_dlq_alerts',                     'assert_service_or_platform_admin()'],
+    ['prune_api_latency_snapshots',             'assert_service_or_platform_admin()'],
+    ['prune_dlq_health_snapshots',              'assert_service_or_platform_admin()'],
+    ['prune_pg_net_health_snapshots',           'assert_service_or_platform_admin()'],
+    ['reset_circuit_breaker',                   'assert_service_or_platform_admin()'],
+    ['log_automation_event',                    'chamada_de_servico()']
+  ];
+  _i integer;
+  _total integer;
+  _sem_trava text;
+  _frouxas text;
+BEGIN
+  FOR _i IN 1 .. array_length(_esperado, 1) LOOP
+    -- Toda sobrecarga conta: uma versao nova sem trava seria um caminho aberto.
+    SELECT count(*), string_agg(p.oid::regprocedure::text, ', ')
+             FILTER (WHERE position(_esperado[_i][2] IN p.prosrc) = 0)
+      INTO _total, _sem_trava
+      FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace
+       AND p.proname = _esperado[_i][1];
+
+    IF _total = 0 THEN
+      RAISE EXCEPTION 'FALHOU 19: funcao % sumiu -- a trava da A-014 foi junto', _esperado[_i][1];
+    END IF;
+
+    IF _sem_trava IS NOT NULL THEN
+      RAISE EXCEPTION 'FALHOU 19b: % sem a trava "%" -- volta a aceitar chamada sem usuario',
+        _sem_trava, _esperado[_i][2];
+    END IF;
+  END LOOP;
+
+  -- Nenhuma funcao do schema public pode voltar ao padrao fail-open.
+  SELECT string_agg(p.proname, ', ' ORDER BY p.proname) INTO _frouxas
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.prokind = 'f'
+     AND p.prosrc ~ 'auth\.uid\(\) IS NOT NULL AND NOT';
+  IF _frouxas IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 19c: checagem fail-open de volta em: % -- chamada sem usuario passa direto', _frouxas;
+  END IF;
+
+  RAISE NOTICE 'OK: 13 funcoes de plataforma com trava central e zero checagem fail-open';
+END;
+$$;
+
 ROLLBACK;
