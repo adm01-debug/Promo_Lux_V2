@@ -189,6 +189,7 @@
   "src/components/lux/CampaignsView.tsx": [
    "src/components/lux/DataError.tsx",
    "src/components/lux/EmptyState.tsx",
+   "src/components/lux/SeloVisibilidade.tsx",
    "src/components/lux/campaigns/BulkEmailWriter.tsx",
    "src/components/lux/campaigns/CampaignFormFields.tsx",
    "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
@@ -730,6 +731,10 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/write-guard.ts"
   ],
+  "src/components/lux/SeloVisibilidade.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/lib/visibility.ts"
+  ],
   "src/components/lux/SettingsView.tsx": [
    "src/components/lux/StickySaveBar.tsx",
    "src/components/lux/settings/AccountDeletionPanel.tsx",
@@ -1102,6 +1107,7 @@
   ],
   "src/components/lux/companies/CompanyTableRow.tsx": [
    "src/components/lux/SafeHTML.tsx",
+   "src/components/lux/SeloVisibilidade.tsx",
    "src/components/lux/company-filters-utils.ts",
    "src/components/lux/lusha/EmailVerifyBadge.tsx",
    "src/components/ui/badge.tsx",

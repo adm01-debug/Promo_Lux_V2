@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `82b18ac9b4` · branch `main` · 2026-12-16 03:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `29417eb4ff` · branch `main` · 2026-12-17 01:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3118,7 +3118,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2898 testes em 321 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2905 testes em 322 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3142,6 +3142,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/domain/ipc/__tests__/ponderacao.test.ts` | 20 | etapa 095 — uma formula para os dois caminhos · da a mesma nota para a empresa vinda do motor de fluxos e da raspagem · organizacao sem perfil configurado mantem a linha de base de 50 · nao da ponto de consolacao para empresa fora do perfil … |
 | `supabase/functions/_shared/__tests__/forma-resposta.test.ts` | 19 | resumoSeguro — só tipo e chaves, nunca valores · não expõe valores do fornecedor · descreve lista, nulo e primitivo · corta a lista de chaves longa … |
 | `supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts` | 19 | normalizeLang · reduz a tag regional ao código base · cai no fallback quando inválido · mapToOmkarTaskInput … |
+| `src/components/lux/__tests__/CompanyTableRow.test.tsx` | 18 | HighlightText · highlights matching text · returns plain text when no match · returns plain text for short queries … |
 | `src/components/lux/lusha/__tests__/historyUtils.test.ts` | 18 | filterHistory · busca por domínio e por linkedin (case-insensitive) · filtra por status · aplica janela de datas inclusiva … |
 | `src/integrations/supabase/__tests__/withOrg.maliciousFilters.test.ts` | 18 | db (withOrg) — malicious payloads & filter bypass attempts · UPDATE — tentativas de mover registro para outra org · bloqueia update com organization_id divergente no payload (singular) · bloqueia update com organization_id divergente em array (bulk) … |
 | `supabase/functions/_shared/__tests__/apollo-cache.test.ts` | 18 | buildApolloCacheKey · é estável independente da ordem dos filtros · normaliza caixa do domínio e dos filtros · remove duplicatas dos filtros … |
@@ -3150,7 +3151,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/apollo-fallback.test.ts` | 17 | normalizeDomain · normaliza URLs completas · extrai domínio de e-mail corporativo · rejeita valores inválidos e provedores gratuitos … |
 | `supabase/functions/_shared/__tests__/lusha-credit-log.test.ts` | 17 | toCreditCount · trata ausência de valor como zero · aceita número em texto como a API devolve · descarta negativo, NaN e texto não numérico … |
 | `supabase/functions/send-scheduled-reports/__tests__/agenda.test.ts` | 17 | periodStart · semanal comeca na segunda-feira · mensal comeca no dia 1 e diario no dia corrente · relatorio diario … |
-| `src/components/lux/__tests__/CompanyTableRow.test.tsx` | 16 | HighlightText · highlights matching text · returns plain text when no match · returns plain text for short queries … |
 | `src/components/lux/__tests__/SidebarFooter.test.tsx` | 16 | Sidebar — P1 Dynamic Footer · renders all nav items when expanded · renders system status section when expanded · hides system status when collapsed … |
 | `src/integrations/supabase/__tests__/withOrg.batch.test.ts` | 16 | db (withOrg) — batch operations atomic rejection · INSERT em lote · falha o lote inteiro quando a última linha é de outra org · falha o lote inteiro quando a primeira linha é de outra org … |
 | `src/lib/schemas/__tests__/validation.test.ts` | 16 | validateScrapeJob · accepts valid input · rejects empty name · rejects empty keywords … |
@@ -3340,6 +3340,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx` | 5 | ConnectionStatus - tempo real (F29) · avisa quando o realtime caiu mesmo com internet · fica silencioso sem organiza\u00e7\u00e3o ativa (n\u00e3o h\u00e1 canal para cair) · fica silencioso na demonstra\u00e7\u00e3o … |
 | `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
 | `src/components/lux/__tests__/LeadScoreModelPanel.test.tsx` | 5 | LeadScoreModelPanel · explica o minimo de amostra quando nao existe modelo treinado · mostra versao, acuracia e pesos aprendidos do modelo ativo · dispara o treino e o recalculo pelos hooks … |
+| `src/components/lux/__tests__/SeloVisibilidade.test.tsx` | 5 | SeloVisibilidade · nao renderiza nada quando a visibilidade e da organizacao · nao renderiza nada quando a visibilidade vem nula ou desconhecida · mostra  … |
 | `src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts` | 5 | contarPorEstagio · conta estagio nulo como lead · devolve os seis estagios na ordem do funil, com zero quando vazio · soma o total de linhas recebidas … |
 | `src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx` | 5 | AcoesDoDiaPanel · mostra a contagem de sugestoes fechado · usa singular para uma sugestao · abre o painel ao clicar … |
 | `src/components/lux/deals/__tests__/DealTasksPanel.test.tsx` | 5 | DealTasksPanel · oferece adicionar ao calendario a tarefa com vencimento · nao oferece calendario para tarefa concluida · nao oferece calendario para tarefa sem vencimento … |
@@ -3421,8 +3422,7 @@ _nenhum item encontrado_
 | `src/components/lux/settings/__tests__/ScimPanel.test.tsx` | 3 | ScimPanel — grupos de papel · mostra os grupos que o IdP deve mapear para cada papel · declara o endpoint de Groups junto dos demais |
 | `src/contexts/__tests__/DemoContext.test.tsx` | 3 | DemoProvider · clears the query cache when entering demo mode so real data never shows as demo · clears the query cache when leaving demo mode so sample data never leaks to a real session |
 | `src/hooks/__tests__/useAutomationsMonitor.test.ts` | 3 | useAutomationsMonitor — canal em tempo real · abre o canal com a organização ativa · recria o canal com a organização nova quando ela muda |
-| `src/hooks/__tests__/useWeeklyPerformance.test.tsx` | 3 | useWeeklyPerformance — escopo multi-tenant e erro · le as empresas da organizacao ativa, fora da lixeira · propaga o erro da consulta em vez de devolver series zeradas |
-| … +21 linhas — lista completa em `context.json` | | |
+| … +22 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

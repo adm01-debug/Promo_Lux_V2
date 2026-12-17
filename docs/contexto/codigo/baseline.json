@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "82b18ac9b4172ed4c1848e66210bbe5e80ca9ac3",
+  "commit": "29417eb4fff1db30259bda5db28784ba26cca97a",
   "branch": "main",
-  "data_commit": "2026-12-16T03:03:25Z",
+  "data_commit": "2026-12-17T00:54:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "29417eb",
+    "data": "2026-12-17",
+    "assunto": "feat(empresas): selo de visibilidade restrita na lista de empresas e campanhas (gap A4) (#688)"
+   },
    {
     "sha": "82b18ac",
     "data": "2026-12-16",
@@ -126,18 +131,13 @@
     "sha": "7ba9bb8",
     "data": "2026-12-14",
     "assunto": "feat(crm): aba Social na ficha da empresa com posts, sentimento e engajamento (D6) (#646)"
-   },
-   {
-    "sha": "e921256",
-    "data": "2026-12-14",
-    "assunto": "feat(api): endpoint de relatorios agregados na API publica (F8) (#644)"
    }
   ],
-  "arquivos_mudados_7d": 468,
+  "arquivos_mudados_7d": 463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 789
+    "mudancas": 794
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -222,12 +222,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 14
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1781,
-  "arquivos_codigo": 1099,
-  "linhas_codigo": 185351,
+  "arquivos_total": 1783,
+  "arquivos_codigo": 1101,
+  "linhas_codigo": 185454,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 306,
+  "componentes": 307,
   "hooks": 118,
   "edge_functions": 78,
   "tabelas": 147,
   "migrations": 441,
   "cron_jobs": 60,
-  "testes": 339,
+  "testes": 340,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 120
@@ -575,8 +575,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 414,
-   "linhas": 68933
+   "arquivos": 416,
+   "linhas": 69036
   },
   "src/contexts": {
    "arquivos": 10,
@@ -714,7 +714,7 @@
   },
   {
    "arquivo": "src/components/lux/CampaignsView.tsx",
-   "linhas": 641
+   "linhas": 643
   },
   {
    "arquivo": "src/components/lux/CompaniesView.tsx",

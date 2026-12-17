@@ -7,7 +7,7 @@
    "src/pages (14)"
   ],
   "componentes": [
-   "src/components (286)",
+   "src/components (287)",
    "src/pages (14)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (271)",
+   "co-localizado (__tests__) (272)",
    "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (306)"
+  ".tsx (307)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(empresas): selo de visibilidade restrita na lista de empresas e campanhas (gap A4) (#688)",
    "feat(auditoria): stream de audit log para SIEM (gap H10) (#662)",
    "feat(bi): BI embutido por token publico (gap F8) (#659)",
    "docs(auditoria): fecha 7 itens ja implementados no codigo (F12 F15 F19 F43 C4 C5 QA3) (#680)",
-   "feat(workflows): historico completo de execucoes no card (F11) (#675)",
-   "fix(a11y): ultimos 4 botoes de icone sem nome acessivel (F2) (#681)"
+   "feat(workflows): historico completo de execucoes no card (F11) (#675)"
   ]
  },
  "pr_template": null,

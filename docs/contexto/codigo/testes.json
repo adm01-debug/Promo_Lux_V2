@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 339,
+ "total": 340,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 315
+  "unit": 316
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 271
+   "arquivos": 272
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -513,12 +513,12 @@
   {
    "arquivo": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
    "tipo": "unit",
-   "linhas": 141,
+   "linhas": 152,
    "testa": [
     "src/components/lux/companies/CompanyTableRow.tsx",
     "src/components/ui/tooltip.tsx"
    ],
-   "casos": 14
+   "casos": 16
   },
   {
    "arquivo": "src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx",
@@ -718,6 +718,15 @@
     "src/components/lux/analytics/ScheduledReportsTab.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/SeloVisibilidade.test.tsx",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/components/lux/SeloVisibilidade.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/lux/__tests__/SidebarFooter.test.tsx",
@@ -3190,6 +3199,7 @@
   "src/components/lux/PlacesApiNewToggle.tsx": 1,
   "src/components/lux/ProxyFormDialog.tsx": 1,
   "src/components/lux/SafeHTML.tsx": 1,
+  "src/components/lux/SeloVisibilidade.tsx": 1,
   "src/components/lux/StakeholderFinderView.tsx": 1,
   "src/components/lux/StatsGrid.tsx": 1,
   "src/components/lux/WorkflowsView.tsx": 2,

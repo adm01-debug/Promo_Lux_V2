@@ -150,9 +150,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 286,
-   "testes": 89,
-   "linhas": 57505,
+   "arquivos": 287,
+   "testes": 90,
+   "linhas": 57555,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -209,7 +209,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 254,
+   "componentes": 255,
    "hooks_locais": [
     "useAccountDeletion",
     "useAcknowledgeAdvisory",

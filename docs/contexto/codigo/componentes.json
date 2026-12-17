@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 306,
+ "total": 307,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -767,7 +767,7 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 641,
+   "linhas": 643,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -831,7 +831,7 @@
     "HighlightText"
    ],
    "export_default": null,
-   "linhas": 184,
+   "linhas": 188,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3698,6 +3698,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/SeloVisibilidade.tsx",
+   "exports": [
+    "SeloVisibilidade"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/settings/AccountDeletionPanel.tsx",
    "exports": [
     "AccountDeletionPanel"
@@ -4386,7 +4400,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 139,
+   "usado_por": 140,
    "orfao": false
   },
   {
