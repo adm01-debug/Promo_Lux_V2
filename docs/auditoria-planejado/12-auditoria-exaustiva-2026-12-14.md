@@ -492,40 +492,46 @@ merge sozinho: `supabase/migrations/` é aplicada pelo Supabase Branching ao mes
 `main`, e as edges sobem por `edge-functions-deploy.yml`, com aprovação manual no
 Environment `Production`.
 
-| ID    | Commit    | O que mudou                                                                                    | Falta para valer em produção         |
-| ----- | --------- | ---------------------------------------------------------------------------------------------- | ------------------------------------ |
-| A-017 | `50d6341` | Busca Lusha grava sessão, contatos e aviso com a organização ativa                             | Deploy da edge `lusha-search`        |
-| A-058 | `04404c0` | `quer_notificacao` faz o banco respeitar a preferência; 2 chaves novas na tela                 | Merge (migration) + deploy das edges |
-| A-059 | `5e68b1f` | Máquina de estados do job cobre `working` e `cancelled`                                        | Deploy das edges de raspagem         |
-| A-064 | `67db766` | Análise de conversa por IA grava em `deal_activities` e aparece no histórico                   | Deploy da edge `conversation-intel`  |
-| A-065 | `81aad0a` | Nota de lead recebe nome, empresa e só os sinais da empresa do contato                         | Deploy da edge `lead-score-ai`       |
-| A-075 | `a038c09` | `robots_cache` passa a guardar `robots_txt`/`http_status` e a ser lido                         | Deploy da edge `web-scrape-worker`   |
-| A-086 | `539c7de` | Botões manuais de rotina voltam a disparar                                                     | — (só front)                         |
-| A-087 | `335ce84` | Exportação respeita o filtro da tela                                                           | — (só front)                         |
-| A-088 | `335ce84` | Série do painel vem do histórico real                                                          | Merge (migration)                    |
-| A-089 | `335ce84` | CSV de relatório neutraliza fórmula                                                            | — (só front)                         |
-| A-090 | `5a65339` | Paleta Ctrl+K busca no servidor, abre a empresa e abre o formulário certo                      | — (só front)                         |
-| A-091 | `428a96c` | Filtro de período do Analytics                                                                 | — (só front)                         |
-| A-092 | `c86ef7a` | Ações da linha no teclado/toque; botão só-ícone com nome                                       | — (só front)                         |
-| A-093 | `335ce84` | Agenda de relatório mostra o próximo envio                                                     | — (só front)                         |
-| A-094 | `814f3f4` | Tela de DLQ reprocessa                                                                         | Deploy da edge                       |
-| A-095 | `acb47bd` | Importação de empresas informa a linha que falhou                                              | — (só front)                         |
-| A-096 | `5090d80` | Supressão de e-mail aceita motivo                                                              | — (só front)                         |
-| A-097 | `a8d410e` | Tracking mostra conversão por passo da sequência (RPC `campaign_step_stats`)                   | Merge (migration)                    |
-| A-056 | `0178e97` | API publica sem texto cru do banco nas 3 saidas que faltavam                                   | Deploy da edge                       |
-| A-098 | `939b268` | Token `info` passa a existir (29 classes `*-info` não geravam CSS); 7 estilos mortos removidos | — (só front)                         |
-| A-099 | `3327fee` | Qualificado por IPC ≥ 60 em todas as telas                                                     | — (só front)                         |
-| A-104 | `23b2275` | Ajuda de teclado nomeia as 9 secoes, cita Alt+D e o Esc que volta de tela                      | — (só front)                         |
-| A-105 | `31e520a` | Atividade do workspace lê a trilha de auditoria e sobrevive ao recarregar                      | Merge (migration do gatilho)         |
-| A-106 | `78e2b8c` | Contagens dos filtros vêm agrupadas do banco                                                   | Merge (migration)                    |
-| A-108 | `6f153c6` | Lixeira restaura o que lista                                                                   | — (só front)                         |
-| A-109 | `ee69d64` | Erro técnico em inglês vira aviso em PT-BR (125 chamadas em 52 arquivos)                       | — (só front)                         |
-| A-110 | `a9eb8be` | Código morto do front removido (5 ramos inalcançáveis + 2 utilitários)                         | — (só front)                         |
-| A-112 | `de48eaa` | Escritor de e-mail em lote dentro do produto                                                   | Merge (migration)                    |
-| A-113 | `e9d4a2a` | "Enriquecer" chama o enriquecimento por CNPJ                                                   | Merge (migration)                    |
-| A-114 | `e9d4a2a` | Enriquecimento automático por CNPJ na organização                                              | Merge (migration)                    |
-| A-116 | `8e2ab08` | Motivo de perda validado no banco (14 gatilhos restaurados)                                    | Merge (migration)                    |
-| A-119 | `57ab086` | Fila de e-mail respeita a janela de envio                                                      | Deploy da edge                       |
+| ID      | Commit    | O que mudou                                                                                                                                               | Falta para valer em produção         |
+| ------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| A-017   | `50d6341` | Busca Lusha grava sessão, contatos e aviso com a organização ativa                                                                                        | Deploy da edge `lusha-search`        |
+| A-058   | `04404c0` | `quer_notificacao` faz o banco respeitar a preferência; 2 chaves novas na tela                                                                            | Merge (migration) + deploy das edges |
+| A-059   | `5e68b1f` | Máquina de estados do job cobre `working` e `cancelled`                                                                                                   | Deploy das edges de raspagem         |
+| A-064   | `67db766` | Análise de conversa por IA grava em `deal_activities` e aparece no histórico                                                                              | Deploy da edge `conversation-intel`  |
+| A-065   | `81aad0a` | Nota de lead recebe nome, empresa e só os sinais da empresa do contato                                                                                    | Deploy da edge `lead-score-ai`       |
+| A-075   | `a038c09` | `robots_cache` passa a guardar `robots_txt`/`http_status` e a ser lido                                                                                    | Deploy da edge `web-scrape-worker`   |
+| A-086   | `539c7de` | Botões manuais de rotina voltam a disparar                                                                                                                | — (só front)                         |
+| A-087   | `335ce84` | Exportação respeita o filtro da tela                                                                                                                      | — (só front)                         |
+| A-088   | `335ce84` | Série do painel vem do histórico real                                                                                                                     | Merge (migration)                    |
+| A-089   | `335ce84` | CSV de relatório neutraliza fórmula                                                                                                                       | — (só front)                         |
+| A-090   | `5a65339` | Paleta Ctrl+K busca no servidor, abre a empresa e abre o formulário certo                                                                                 | — (só front)                         |
+| A-091   | `428a96c` | Filtro de período do Analytics                                                                                                                            | — (só front)                         |
+| A-092   | `c86ef7a` | Ações da linha no teclado/toque; botão só-ícone com nome                                                                                                  | — (só front)                         |
+| A-093   | `335ce84` | Agenda de relatório mostra o próximo envio                                                                                                                | — (só front)                         |
+| A-094   | `814f3f4` | Tela de DLQ reprocessa                                                                                                                                    | Deploy da edge                       |
+| A-095   | `acb47bd` | Importação de empresas informa a linha que falhou                                                                                                         | — (só front)                         |
+| A-096   | `5090d80` | Supressão de e-mail aceita motivo                                                                                                                         | — (só front)                         |
+| A-097   | `a8d410e` | Tracking mostra conversão por passo da sequência (RPC `campaign_step_stats`)                                                                              | Merge (migration)                    |
+| A-056   | `0178e97` | API publica sem texto cru do banco nas 3 saidas que faltavam                                                                                              | Deploy da edge                       |
+| A-098   | `939b268` | Token `info` passa a existir (29 classes `*-info` não geravam CSS); 7 estilos mortos removidos                                                            | — (só front)                         |
+| A-099   | `3327fee` | Qualificado por IPC ≥ 60 em todas as telas                                                                                                                | — (só front)                         |
+| A-104   | `23b2275` | Ajuda de teclado nomeia as 9 secoes, cita Alt+D e o Esc que volta de tela                                                                                 | — (só front)                         |
+| A-105   | `31e520a` | Atividade do workspace lê a trilha de auditoria e sobrevive ao recarregar                                                                                 | Merge (migration do gatilho)         |
+| A-106   | `78e2b8c` | Contagens dos filtros vêm agrupadas do banco                                                                                                              | Merge (migration)                    |
+| A-108   | `6f153c6` | Lixeira restaura o que lista                                                                                                                              | — (só front)                         |
+| A-109   | `ee69d64` | Erro técnico em inglês vira aviso em PT-BR (125 chamadas em 52 arquivos)                                                                                  | — (só front)                         |
+| A-110   | `a9eb8be` | Código morto do front removido (5 ramos inalcançáveis + 2 utilitários)                                                                                    | — (só front)                         |
+| A-112   | `de48eaa` | Escritor de e-mail em lote dentro do produto                                                                                                              | Merge (migration)                    |
+| A-113   | `e9d4a2a` | "Enriquecer" chama o enriquecimento por CNPJ                                                                                                              | Merge (migration)                    |
+| A-114   | `e9d4a2a` | Enriquecimento automático por CNPJ na organização                                                                                                         | Merge (migration)                    |
+| A-116   | `8e2ab08` | Motivo de perda validado no banco (14 gatilhos restaurados)                                                                                               | Merge (migration)                    |
+| A-119   | `57ab086` | Fila de e-mail respeita a janela de envio                                                                                                                 | Deploy da edge                       |
+| A-158   | `afba5a2` | Apagamento do titular volta a funcionar (regressão na trilha) e cobre resposta de campanha, pesquisa de satisfação, contato na empresa e busca de decisor | Merge (migration)                    |
+| A-159   | `5a5e774` | Último IP por pessoa só para admin (grant por coluna + RPC + bloco na tela)                                                                               | Merge (migration)                    |
+| A-161   | `934199f` | Desastre: `service_role` drena a fila de erros de todas as empresas; runbook com os comandos que existem                                                  | Merge (migration)                    |
+| A-168   | `42fea1c` | ERD refeito pelas chaves estrangeiras reais (3 ligações inexistentes removidas)                                                                           | — (só docs)                          |
+| A-170   | `1917306` | Descrição de negócio nas 110 tabelas e 5 visões que estavam sem comentário                                                                                | Merge (migration)                    |
+| (extra) | `c474461` | `create_dsar_request` sem sobrecarga: registrar pedido de titular sem handle/URL deixa de falhar                                                          | Merge (migration)                    |
 
 Itens desta auditoria que **já estavam corrigidos em `main`** e cuja linha acima está
 desatualizada: **A-100** (PDF do Analytics leva os gráficos — `src/lib/graficosParaPDF.ts`
