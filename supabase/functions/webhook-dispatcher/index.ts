@@ -186,6 +186,16 @@ Deno.serve(async (req) => {
     // verifica o HMAC precisa hashear exatamente o que chegou.
     const payloadStr = JSON.stringify(adaptarPayload(wh.url, d.payload as PayloadDoEvento));
     const signature = await hmacHex(wh.secret, payloadStr);
+    // A-077: a assinatura antiga cobre so o corpo, entao uma entrega capturada
+    // pode ser reenviada mes que vem e passa na verificacao do cliente. A v2
+    // assina `<timestamp>.<corpo>`: quem verifica recusa o que estiver fora da
+    // janela que escolher (o guia sugere 5 minutos). A v1 continua indo no
+    // mesmo request -- quebrar a verificacao de quem ja integrou seria pior.
+    const timestampDaAssinatura = Math.floor(Date.now() / 1000).toString();
+    const assinaturaV2 = await hmacHex(
+      wh.secret,
+      `${timestampDaAssinatura}.${payloadStr}`,
+    );
     const attempts = d.attempts + 1;
 
     // SSRF guard: a URL do webhook é fornecida pelo dono do webhook e não é
@@ -238,6 +248,8 @@ Deno.serve(async (req) => {
           "Content-Type": "application/json",
           "X-Webhook-Event": d.event,
           "X-Webhook-Signature": `sha256=${signature}`,
+          "X-Webhook-Timestamp": timestampDaAssinatura,
+          "X-Webhook-Signature-V2": `t=${timestampDaAssinatura},v1=${assinaturaV2}`,
           "X-Webhook-Delivery": d.id,
         },
         body: payloadStr,
