@@ -90,6 +90,7 @@ export type Database = {
         Row: {
           active: boolean
           created_at: string
+          deleted_at: string | null
           expires_at: string | null
           id: string
           key_hash: string
@@ -103,6 +104,7 @@ export type Database = {
         Insert: {
           active?: boolean
           created_at?: string
+          deleted_at?: string | null
           expires_at?: string | null
           id?: string
           key_hash: string
@@ -116,6 +118,7 @@ export type Database = {
         Update: {
           active?: boolean
           created_at?: string
+          deleted_at?: string | null
           expires_at?: string | null
           id?: string
           key_hash?: string
@@ -1618,6 +1621,7 @@ export type Database = {
       circuit_breakers: {
         Row: {
           failure_count: number | null
+          half_open_at: string | null
           last_failure_at: string | null
           opened_at: string | null
           reset_timeout_ms: number | null
@@ -1627,6 +1631,7 @@ export type Database = {
         }
         Insert: {
           failure_count?: number | null
+          half_open_at?: string | null
           last_failure_at?: string | null
           opened_at?: string | null
           reset_timeout_ms?: number | null
@@ -1636,6 +1641,7 @@ export type Database = {
         }
         Update: {
           failure_count?: number | null
+          half_open_at?: string | null
           last_failure_at?: string | null
           opened_at?: string | null
           reset_timeout_ms?: number | null
@@ -2323,7 +2329,9 @@ export type Database = {
           result_summary: Json
           status: string
           subject_email: string
+          subject_handles: string[] | null
           subject_name: string | null
+          subject_urls: string[] | null
           subject_user_id: string | null
           updated_at: string
         }
@@ -2342,7 +2350,9 @@ export type Database = {
           result_summary?: Json
           status?: string
           subject_email: string
+          subject_handles?: string[] | null
           subject_name?: string | null
+          subject_urls?: string[] | null
           subject_user_id?: string | null
           updated_at?: string
         }
@@ -2361,7 +2371,9 @@ export type Database = {
           result_summary?: Json
           status?: string
           subject_email?: string
+          subject_handles?: string[] | null
           subject_name?: string | null
+          subject_urls?: string[] | null
           subject_user_id?: string | null
         }
         Relationships: [
@@ -3157,9 +3169,10 @@ export type Database = {
           deleted_at: string | null
           description: string | null
           expected_close_date: string | null
+          hubspot_id: string | null
           id: string
-          lost_reason_id: string | null
           lost_notes: string | null
+          lost_reason_id: string | null
           organization_id: string
           position: number
           priority: string
@@ -3180,9 +3193,10 @@ export type Database = {
           deleted_at?: string | null
           description?: string | null
           expected_close_date?: string | null
+          hubspot_id?: string | null
           id?: string
-          lost_reason_id?: string | null
           lost_notes?: string | null
+          lost_reason_id?: string | null
           organization_id?: string
           position?: number
           priority?: string
@@ -3203,9 +3217,10 @@ export type Database = {
           deleted_at?: string | null
           description?: string | null
           expected_close_date?: string | null
+          hubspot_id?: string | null
           id?: string
-          lost_reason_id?: string | null
           lost_notes?: string | null
+          lost_reason_id?: string | null
           organization_id?: string
           position?: number
           priority?: string
@@ -3430,6 +3445,7 @@ export type Database = {
           access_token: string | null
           active: boolean
           created_at: string
+          deleted_at: string | null
           delta_link: string | null
           display_name: string | null
           email: string
@@ -3456,6 +3472,7 @@ export type Database = {
           access_token?: string | null
           active?: boolean
           created_at?: string
+          deleted_at?: string | null
           delta_link?: string | null
           display_name?: string | null
           email: string
@@ -3482,6 +3499,7 @@ export type Database = {
           access_token?: string | null
           active?: boolean
           created_at?: string
+          deleted_at?: string | null
           delta_link?: string | null
           display_name?: string | null
           email?: string
@@ -3732,6 +3750,7 @@ export type Database = {
         Row: {
           config: Json | null
           created_at: string
+          description: string | null
           flag_key: string | null
           id: string
           is_enabled: boolean | null
@@ -3741,6 +3760,7 @@ export type Database = {
         Insert: {
           config?: Json | null
           created_at?: string
+          description?: string | null
           flag_key?: string | null
           id?: string
           is_enabled?: boolean | null
@@ -3750,6 +3770,7 @@ export type Database = {
         Update: {
           config?: Json | null
           created_at?: string
+          description?: string | null
           flag_key?: string | null
           id?: string
           is_enabled?: boolean | null
@@ -4219,6 +4240,62 @@ export type Database = {
           },
         ]
       }
+      lead_score_models: {
+        Row: {
+          acuracia: number | null
+          amostra_n: number
+          ativo: boolean
+          criado_por: string | null
+          escala: Json
+          id: string
+          limiar: number
+          negativos: number
+          organization_id: string
+          pesos: Json
+          positivos: number
+          treinado_em: string
+          versao: string
+        }
+        Insert: {
+          acuracia?: number | null
+          amostra_n?: number
+          ativo?: boolean
+          criado_por?: string | null
+          escala?: Json
+          id?: string
+          limiar?: number
+          negativos?: number
+          organization_id: string
+          pesos?: Json
+          positivos?: number
+          treinado_em?: string
+          versao: string
+        }
+        Update: {
+          acuracia?: number | null
+          amostra_n?: number
+          ativo?: boolean
+          criado_por?: string | null
+          escala?: Json
+          id?: string
+          limiar?: number
+          negativos?: number
+          organization_id?: string
+          pesos?: Json
+          positivos?: number
+          treinado_em?: string
+          versao?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_score_models_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lead_scores: {
         Row: {
           computed_at: string
@@ -4280,6 +4357,8 @@ export type Database = {
         Row: {
           bitrix_card_id: string | null
           bitrix_contact_id: string | null
+          bitrix_stage_id: string | null
+          bitrix_synced_at: string | null
           company_email_domain: string | null
           company_id: string | null
           company_linkedin_followers: number | null
@@ -4295,6 +4374,8 @@ export type Database = {
           department_pt: string | null
           email: string | null
           email_source: string | null
+          email_validated_at: string | null
+          email_validation_status: string | null
           enrichment_attempts: number
           enrichment_status: string
           first_name: string | null
@@ -4337,6 +4418,8 @@ export type Database = {
         Insert: {
           bitrix_card_id?: string | null
           bitrix_contact_id?: string | null
+          bitrix_stage_id?: string | null
+          bitrix_synced_at?: string | null
           company_email_domain?: string | null
           company_id?: string | null
           company_linkedin_followers?: number | null
@@ -4352,6 +4435,8 @@ export type Database = {
           department_pt?: string | null
           email?: string | null
           email_source?: string | null
+          email_validated_at?: string | null
+          email_validation_status?: string | null
           enrichment_attempts?: number
           enrichment_status?: string
           first_name?: string | null
@@ -4394,6 +4479,8 @@ export type Database = {
         Update: {
           bitrix_card_id?: string | null
           bitrix_contact_id?: string | null
+          bitrix_stage_id?: string | null
+          bitrix_synced_at?: string | null
           company_email_domain?: string | null
           company_id?: string | null
           company_linkedin_followers?: number | null
@@ -4409,6 +4496,8 @@ export type Database = {
           department_pt?: string | null
           email?: string | null
           email_source?: string | null
+          email_validated_at?: string | null
+          email_validation_status?: string | null
           enrichment_attempts?: number
           enrichment_status?: string
           first_name?: string | null
@@ -5741,6 +5830,7 @@ export type Database = {
           kind: string
           metadata: Json
           round: number | null
+          run_key: string | null
           suite: string | null
           tests_failed: number
           tests_passed: number
@@ -5757,6 +5847,7 @@ export type Database = {
           kind: string
           metadata?: Json
           round?: number | null
+          run_key?: string | null
           suite?: string | null
           tests_failed?: number
           tests_passed?: number
@@ -5773,6 +5864,7 @@ export type Database = {
           kind?: string
           metadata?: Json
           round?: number | null
+          run_key?: string | null
           suite?: string | null
           tests_failed?: number
           tests_passed?: number
@@ -5852,6 +5944,7 @@ export type Database = {
           scrape_dead: number
           triggered_at: string
           web_dead: number
+          webhook_failed: number
         }
         Insert: {
           consecutive?: number
@@ -5863,6 +5956,7 @@ export type Database = {
           scrape_dead?: number
           triggered_at?: string
           web_dead?: number
+          webhook_failed?: number
         }
         Update: {
           consecutive?: number
@@ -5874,6 +5968,7 @@ export type Database = {
           scrape_dead?: number
           triggered_at?: string
           web_dead?: number
+          webhook_failed?: number
         }
         Relationships: []
       }
@@ -6152,6 +6247,7 @@ export type Database = {
           period_start: string
           target: number
           updated_at: string
+          user_id: string
         }
         Insert: {
           created_at?: string
@@ -6164,6 +6260,7 @@ export type Database = {
           period_start: string
           target: number
           updated_at?: string
+          user_id?: string
         }
         Update: {
           created_at?: string
@@ -6176,6 +6273,7 @@ export type Database = {
           period_start?: string
           target?: number
           updated_at?: string
+          user_id?: string
         }
         Relationships: [
           {
@@ -6236,10 +6334,12 @@ export type Database = {
       }
       satisfaction_responses: {
         Row: {
+          attempts: number
           comment: string | null
           company_id: string | null
           contact_email: string | null
           created_at: string
+          expires_at: string
           id: string
           organization_id: string
           responded_at: string | null
@@ -6248,10 +6348,12 @@ export type Database = {
           token: string
         }
         Insert: {
+          attempts?: number
           comment?: string | null
           company_id?: string | null
           contact_email?: string | null
           created_at?: string
+          expires_at?: string
           id?: string
           organization_id?: string
           responded_at?: string | null
@@ -6260,10 +6362,12 @@ export type Database = {
           token?: string
         }
         Update: {
+          attempts?: number
           comment?: string | null
           company_id?: string | null
           contact_email?: string | null
           created_at?: string
+          expires_at?: string
           id?: string
           organization_id?: string
           responded_at?: string | null
@@ -6710,6 +6814,7 @@ export type Database = {
           department: string | null
           email: string | null
           full_name: string
+          hubspot_id: string | null
           id: string
           last_contacted_at: string | null
           linkedin_url: string | null
@@ -6733,6 +6838,7 @@ export type Database = {
           department?: string | null
           email?: string | null
           full_name: string
+          hubspot_id?: string | null
           id?: string
           last_contacted_at?: string | null
           linkedin_url?: string | null
@@ -6756,6 +6862,7 @@ export type Database = {
           department?: string | null
           email?: string | null
           full_name?: string
+          hubspot_id?: string | null
           id?: string
           last_contacted_at?: string | null
           linkedin_url?: string | null
@@ -7278,6 +7385,7 @@ export type Database = {
         Row: {
           active: boolean
           created_at: string
+          deleted_at: string | null
           events: string[]
           id: string
           last_triggered_at: string | null
@@ -7293,6 +7401,7 @@ export type Database = {
         Insert: {
           active?: boolean
           created_at?: string
+          deleted_at?: string | null
           events?: string[]
           id?: string
           last_triggered_at?: string | null
@@ -7308,6 +7417,7 @@ export type Database = {
         Update: {
           active?: boolean
           created_at?: string
+          deleted_at?: string | null
           events?: string[]
           id?: string
           last_triggered_at?: string | null
@@ -7375,10 +7485,17 @@ export type Database = {
           locked_by: string | null
           locked_until: string | null
           organization_id: string
+          paused_company_ids: Json | null
+          paused_condition_false: boolean | null
+          paused_reason: string | null
+          paused_step_index: number | null
+          paused_variables: Json | null
+          remaining_steps: Json | null
           results: Json | null
           started_at: string | null
           status: string
           user_id: string
+          waiting_until: string | null
           workflow_id: string
         }
         Insert: {
@@ -7392,10 +7509,17 @@ export type Database = {
           locked_by?: string | null
           locked_until?: string | null
           organization_id?: string
+          paused_company_ids?: Json | null
+          paused_condition_false?: boolean | null
+          paused_reason?: string | null
+          paused_step_index?: number | null
+          paused_variables?: Json | null
+          remaining_steps?: Json | null
           results?: Json | null
           started_at?: string | null
           status?: string
           user_id?: string
+          waiting_until?: string | null
           workflow_id: string
         }
         Update: {
@@ -7409,10 +7533,17 @@ export type Database = {
           locked_by?: string | null
           locked_until?: string | null
           organization_id?: string
+          paused_company_ids?: Json | null
+          paused_condition_false?: boolean | null
+          paused_reason?: string | null
+          paused_step_index?: number | null
+          paused_variables?: Json | null
+          remaining_steps?: Json | null
           results?: Json | null
           started_at?: string | null
           status?: string
           user_id?: string
+          waiting_until?: string | null
           workflow_id?: string
         }
         Relationships: [
@@ -7589,6 +7720,16 @@ export type Database = {
           },
         ]
       }
+      v_extensions_audit: {
+        Row: {
+          current_schema: unknown
+          extension_name: unknown
+          migration_risk: string | null
+          status: string | null
+          version: string | null
+        }
+        Relationships: []
+      }
       v_lusha_cache_stats: {
         Row: {
           avg_ttl_days: number | null
@@ -7633,8 +7774,119 @@ export type Database = {
         }
         Relationships: []
       }
+      v_sec_definer_anon_grants: {
+        Row: {
+          checked_at: string | null
+          function_args: string | null
+          function_name: unknown
+          grantee_role: unknown
+          privilege_type: string | null
+          risk_level: string | null
+          schema_name: unknown
+        }
+        Relationships: []
+      }
     }
     Functions: {
+      audit_stream_commit: {
+        Args: {
+          _duration_ms: number
+          _error: string
+          _http_status: number
+          _last_created_at: string
+          _last_id: string
+          _row_count: number
+          _status: string
+          _stream_id: string
+          _window_from: string
+          _window_to: string
+        }
+        Returns: string
+      }
+      audit_stream_fetch: {
+        Args: { _limit?: number; _stream_id: string }
+        Returns: {
+          action: string
+          actor_id: string
+          created_at: string
+          id: string
+          metadata: Json
+          new_data: Json
+          old_data: Json
+          organization_id: string
+          record_id: string
+          table_name: string
+        }[]
+      }
+      audit_stream_secret: { Args: { _stream_id: string }; Returns: string }
+      authenticate_api_key: {
+        Args: { _key_hash: string; _limit?: number }
+        Returns: {
+          allowed: boolean
+          current_count: number
+          key_id: string
+          organization_id: string
+          prefix: string
+          reset_at: string
+          scopes: string[]
+          user_id: string
+        }[]
+      }
+      check_api_key_rate_limit: {
+        Args: { _api_key_id: string; _limit?: number }
+        Returns: {
+          allowed: boolean
+          current_count: number
+          reset_at: string
+        }[]
+      }
+      check_auth_rate_limit: {
+        Args: {
+          p_identifier: string
+          p_max_attempts?: number
+          p_window_minutes?: number
+        }
+        Returns: Json
+      }
+      check_org_credit_budget: {
+        Args: { _org_id: string; _provider?: string; _units?: number }
+        Returns: {
+          allowed: boolean
+          configured: boolean
+          monthly_credit_limit: number
+          period_start: string
+          remaining_credits: number
+          used_credits: number
+        }[]
+      }
+      check_org_function_rate_limit: {
+        Args: {
+          _function_name: string
+          _limit: number
+          _scope_id: string
+          _scope_kind: string
+        }
+        Returns: {
+          allowed: boolean
+          current_count: number
+          reset_at: string
+        }[]
+      }
+      claim_paused_workflow_run: {
+        Args: { _worker_id: string }
+        Returns: {
+          organization_id: string
+          paused_company_ids: Json
+          paused_condition_false: boolean
+          paused_step_index: number
+          paused_variables: Json
+          remaining_steps: Json
+          results: Json
+          run_id: string
+          user_id: string
+          workflow_id: string
+        }[]
+      }
       claim_workflow_run: {
         Args: {
           _lease_seconds?: number
@@ -7677,6 +7929,7 @@ export type Database = {
         Args: { _lease_seconds?: number; _run_id: string; _worker_id: string }
         Returns: boolean
       }
+      ipc_qualified_threshold: { Args: never; Returns: number }
       is_places_api_new_enabled: { Args: never; Returns: boolean }
       message_channel_passphrase: { Args: never; Returns: string }
       message_channel_save: {
@@ -7716,6 +7969,17 @@ export type Database = {
           status: string
         }[]
       }
+      public_api_list: {
+        Args: {
+          _key_hash: string
+          _limit?: number
+          _name?: string
+          _offset?: number
+          _sector?: string
+          _table_name: string
+        }
+        Returns: Json
+      }
       read_client_error_summary: {
         Args: {
           _org_id: string
@@ -7754,6 +8018,10 @@ export type Database = {
       lixeira_excluir_definitivo: {
         Args: { _id: string; _org_id: string; _tabela: string }
         Returns: number
+      }
+      reatribuir_registros: {
+        Args: { p_de: string; p_org: string; p_para: string }
+        Returns: Json
       }
       set_places_api_new_flag: {
         Args: { _enabled: boolean }
@@ -8870,6 +9138,10 @@ export type Database = {
       generate_scim_token: {
         Args: { p_org_id: string }
         Returns: string
+      }
+      transferir_propriedade: {
+        Args: { p_novo_dono: string; p_org: string }
+        Returns: Json
       }
       verify_scim_token: {
         Args: { p_org_id: string; p_token: string }

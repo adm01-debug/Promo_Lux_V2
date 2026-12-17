@@ -1149,4 +1149,55 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 25) A-118: meta de vendas nasce com autor, senao nenhuma meta e criada
+-- -----------------------------------------------------------------------------
+-- `sales_goals.user_id` e NOT NULL e a tela nao manda esse campo (o hook
+-- `useSalesGoals.ts` so envia dono, periodo, metrica e alvo). Sem DEFAULT, todo
+-- "Criar meta" morria com 23502 -- medido em 2026-12-17, e por isso a producao
+-- tinha negocios e nenhuma meta. O default tem de ser auth.uid(), nao um valor
+-- fixo: o autor e quem esta logado.
+-- =============================================================================
+DO $$
+DECLARE
+  _default text;
+  _criada uuid;
+BEGIN
+  SELECT pg_get_expr(d.adbin, d.adrelid)
+    INTO _default
+    FROM pg_attribute a
+    LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum
+   WHERE a.attrelid = 'public.sales_goals'::regclass
+     AND a.attname = 'user_id';
+
+  IF _default IS NULL THEN
+    RAISE EXCEPTION 'FALHOU 25a: sales_goals.user_id perdeu o DEFAULT -- criar meta volta a falhar com 23502';
+  END IF;
+  IF _default !~* 'auth\.uid\(\)' THEN
+    RAISE EXCEPTION 'FALHOU 25b: sales_goals.user_id nasce de "%" em vez de auth.uid() -- autor da meta sai errado', _default;
+  END IF;
+
+  -- O insert da tela, sem user_id, tem de passar.
+  PERFORM set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+  PERFORM set_config('request.jwt.claims',
+    '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal2"}', true);
+
+  BEGIN
+    INSERT INTO public.sales_goals (organization_id, owner_id, period, period_start, metric, target)
+    SELECT id, NULL, 'month', date_trunc('month', now())::date, 'won_value', 1
+      FROM public.organizations
+     LIMIT 1
+    RETURNING user_id INTO _criada;
+  EXCEPTION WHEN not_null_violation THEN
+    RAISE EXCEPTION 'FALHOU 25c: criar meta sem user_id ainda estoura NOT NULL -- e o bug A-118 de volta';
+  END;
+
+  IF _criada IS DISTINCT FROM '11111111-1111-1111-1111-111111111111'::uuid THEN
+    RAISE EXCEPTION 'FALHOU 25d: a meta nasceu com autor "%" em vez do usuario logado', _criada;
+  END IF;
+
+  RAISE NOTICE 'OK: meta de vendas nasce com o autor logado';
+END;
+$$;
+
 ROLLBACK;
