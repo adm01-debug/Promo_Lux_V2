@@ -1,14 +1,22 @@
 # Auditoria de código órfão em `src/` (2026-12-17)
 
 > Documento de decisão para o dono. Linguagem de negócio; detalhe técnico só nas colunas de evidência.
-> Lista completa, item a item: [`itens.csv`](./itens.csv) (322 linhas).
+> Lista completa, item a item: [`itens.csv`](./itens.csv) (333 itens: 322 do scan de export + 11 da varredura profunda).
 > Continuação de [`../2026-12-14/`](../2026-12-14/README.md), medida no commit `82b18ac` (`main` de 17/12).
 
-**313 itens órfãos. 1 é funcionalidade perdida (A) e já foi ligada: o selo de visibilidade do registro
-([PR #688](https://github.com/adm01-debug/Promo_Lux_V2/pull/688)).** Os outros 312 não pedem ação de
-produto: 9 são duplicatas de algo que já funciona (B), 6 são código morto (C) e 297 são intencionais
-(D: tipos, código gerado, auxiliares de teste, cópias da edge, exports redundantes de código vivo).
-Somam-se 8 rotas sem link no menu, todas intencionais.
+**313 itens órfãos pelo scan de alcance e de export. 1 é funcionalidade perdida (A) e já foi ligada: o
+selo de visibilidade do registro ([PR #688](https://github.com/adm01-debug/Promo_Lux_V2/pull/688)).** Os
+outros 312 não pedem ação de produto: 9 são duplicatas de algo que já funciona (B), 6 são código morto (C) e
+297 são intencionais (D: tipos, código gerado, auxiliares de teste, cópias da edge, exports redundantes de
+código vivo). Somam-se 8 rotas sem link no menu, todas intencionais.
+
+**Uma varredura profunda, por 12 agentes em ângulos que nenhum scan de export cobre, achou mais 4
+funcionalidades perdidas** — módulo importado, export usado, e mesmo assim a funcionalidade não chega ao
+usuário. Três foram ligadas ([#691](https://github.com/adm01-debug/Promo_Lux_V2/pull/691),
+[#692](https://github.com/adm01-debug/Promo_Lux_V2/pull/692) e
+[#693](https://github.com/adm01-debug/Promo_Lux_V2/pull/693)) e uma não foi tocada por cair em arquivo de PR
+aberta. Detalhe na [seção 9](#9-varredura-profunda-o-que-nenhum-scan-de-export-enxerga) — é a parte com mais
+efeito no dia a dia deste documento.
 
 ## O que mais pesa no negócio
 
@@ -225,3 +233,51 @@ com PR aberta no momento da varredura: `src/components/lux/map/MapMarkerIcons.ts
   o schema e as políticas, não a contagem por valor de coluna, e esta sessão não tem MCP de SQL para o
   projeto oficial `pttzwlbidamibjssqiqb` (regra do `AGENTS.md`, seção Banco). Se nenhum registro estiver
   restrito hoje, o selo existe e não aparece — correto, mas sem efeito visível até alguém restringir um registro.
+
+## 9. Varredura profunda: o que nenhum scan de export enxerga
+
+As seções 1-8 medem **alcance de arquivo e uso de export**. Esse tipo de scan não vê a classe de defeito
+mais cara deste repositório: o módulo _é_ importado, o export _é_ usado, e mesmo assim a funcionalidade não
+chega ao usuário — o componente está montado fora do provider que ele precisa, o campo do hook não é
+desestruturado, o controle escreve numa linha que não existe, a edge function existe e ninguém a invoca.
+
+Para cobrir isso rodei 12 agentes em paralelo (6 buscadores por ângulos independentes + 6 refutadores
+adversariais, 332 chamadas de ferramenta, ~25 min). Dos 16 achados brutos, 12 sobreviveram à refutação.
+Os ângulos: provider/contexto montado fora do lugar; campo de hook exportado e não consumido; controle de UI
+que escreve no vazio; edge function sem invocador; aba/diálogo/drawer sem gatilho; atalho de teclado
+anunciado sem listener.
+
+### 9.1 Funcionalidade perdida (A) — 4 achados
+
+| ID   | O que o usuário perdia                                                                                                           | Causa (arquivo:linha)                                                                                                                                         | Destino                                                                   |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| P-01 | Com edição pendente, clicar no menu **não fazia nada** — sem aviso, sem navegar. Pegava Configurações, IPC, Campanhas e Empresa. | `<UnsavedChangesDialog />` montado em `src/App.tsx:372`, fora do `<UnsavedChangesProvider>` que só abre em `:379`                                             | LIGADO — [PR #691](https://github.com/adm01-debug/Promo_Lux_V2/pull/691)  |
+| P-02 | O admin só descobria o tamanho do export de auditoria depois de baixar, ou quando o export estourava o teto no meio.             | `countLogs` pronto em `src/hooks/useAuditLogExport.ts:50` e não desestruturado em `AuditLogExportPanel.tsx:17`                                                | LIGADO — [PR #692](https://github.com/adm01-debug/Promo_Lux_V2/pull/692)  |
+| P-03 | O switch do Chaos Engineering aparecia cinza e "desligado", sem dizer que não havia nada para ligar.                             | a linha global de `chaos_scrape_enabled` nunca foi semeada e o painel só fazia UPDATE por id (`ChaosEngineeringPanel.tsx:62-66,139`)                          | LIGADO — [PR #693](https://github.com/adm01-debug/Promo_Lux_V2/pull/693)  |
+| P-04 | O interruptor "Places API (New)" grava a flag certa e o worker a lê, mas **nada no app invoca** a edge `gmaps-places-search`.    | `supabase/functions/gmaps-places-search/index.ts:80` lê a flag; o único lugar que cita a função no front é a lista de latências (`ScrapeLatencyPanel.tsx:15`) | EM PR ABERTA [#679](https://github.com/adm01-debug/Promo_Lux_V2/pull/679) |
+
+**P-04 não foi tocado por regra.** Ligar o fio exige mexer em `src/components/lux/GmapsScraperView.tsx` e
+`src/lib/api/gmaps.ts`, os dois dentro da PR aberta #679 (`gmaps.ts` também na #682). Além disso é decisão de
+custo do dono: cada consulta é uma chamada paga da Places API no tier "pro" (`FIELD_MASK` em
+`gmaps-places-search/index.ts:30-40`, teto de 240/hora por organização em `:27`). Quando a #679 mergear, o
+trabalho é rotear a busca para a edge quando a flag estiver ligada.
+
+### 9.2 Duplicata/substituído e morto (B/C) — 8 achados, só relatório
+
+| Onde                                                                     | O que acontece                                                                                                                                                                                                               | Cat. |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| `src/hooks/useMFA.ts` (`enroll`, `unenroll`, `challenge`)                | `MFASetup.tsx` refaz cadastro e remoção com `supabase.auth.mfa` cru; do hook só `MFAVerify.tsx:29` usa (`factors`, `verify`)                                                                                                 | B    |
+| `src/hooks/useAutomationsMonitor.ts:105-115`                             | baixa até 100 linhas inteiras (`select("*")`) de `scrape_dead_letter` por atualização só para virar o número de `kpis.errors` (`:180`) — o único consumidor (`AutomationsRealtimeView.tsx:17`) nem desestrutura `deadLetter` | B    |
+| `src/hooks/useDealPredictions.ts:42,47` (`totalWeighted`)                | soma calculada a cada render e lida só pelo mock de um teste (`DealsView.currency.test.tsx:28`)                                                                                                                              | B    |
+| `src/hooks/usePermissions.ts` (`isOwner`/`isManager`/`isSDR`/`isViewer`) | as telas usam `can()`; os quatro atalhos de papel não têm consumidor (as ocorrências de `isOwner` em `MemberRow.tsx` são prop própria, vinda de `OrganizationsView.tsx:514`)                                                 | B    |
+| `StakeholderEditDialog.tsx:50,216` (`companyNome`)                       | a prop existe e o texto usa, mas os dois usos reais (`StakeholderFinderView.tsx:531,537`) não a passam: a descrição cai no genérico. Só o teste passa                                                                        | B    |
+| `src/components/lux/AppBreadcrumbs.tsx:104`                              | o tooltip promete "Avançar (Alt+→)" e não existe listener: `ArrowRight` em `src/` só aparece como ícone do lucide. O botão funciona; o atalho anunciado, não                                                                 | C    |
+| `src/hooks/useKeyboardShortcuts.ts:73-76`                                | `if (e.key === "?" \|\| e.key === "/")` com corpo vazio                                                                                                                                                                      | C    |
+| botão "Reprocessar com reviews individuais"                              | refutado como A: o caminho existe e funciona; é duplicata de um fluxo vivo                                                                                                                                                   | B    |
+
+### 9.3 Refutados (não eram defeito)
+
+`WorkflowEditor` em modo só leitura, a tabela `workflow_run_events`, `api_latency_snapshots` e o item de menu
+do "espelho" entraram como suspeitos e caíram na refutação: todos têm consumidor vivo. O do espelho é o caso
+mais instrutivo — a tela está ligada por `src/App.tsx:320` e por `nav-items.ts`; o que parecia ausência era a
+rota antiga `/espelho` redirecionando para `?view=espelho`.
