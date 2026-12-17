@@ -999,4 +999,40 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 21) A-031: o upsert da lista de destinatarios continua inferivel
+-- -----------------------------------------------------------------------------
+-- `campaign-enqueue-recipients` grava com
+-- `onConflict: 'campaign_id,stakeholder_id'`. O Postgres so infere um indice
+-- PARCIAL se receber o mesmo predicado — coisa que o supabase-js nao envia —,
+-- entao com indice parcial toda montagem morre com 42P10 e a campanha fica sem
+-- destinatarios. O indice tem de seguir total.
+-- =============================================================================
+DO $$
+DECLARE
+  _total integer;
+  _parcial integer;
+BEGIN
+  SELECT count(*) FILTER (WHERE i.indpred IS NULL),
+         count(*) FILTER (WHERE i.indpred IS NOT NULL)
+    INTO _total, _parcial
+    FROM pg_index i
+    JOIN pg_class c ON c.oid = i.indrelid
+   WHERE c.relnamespace = 'public'::regnamespace
+     AND c.relname = 'campaign_recipients'
+     AND i.indisunique
+     AND (
+       SELECT array_agg(a.attname::text ORDER BY k.ord)
+         FROM unnest(i.indkey) WITH ORDINALITY AS k(attnum, ord)
+         JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = k.attnum
+     ) = ARRAY['campaign_id', 'stakeholder_id'];
+
+  IF _total = 0 THEN
+    RAISE EXCEPTION 'FALHOU 21: sem indice unico TOTAL (campaign_id, stakeholder_id) -- a montagem da lista volta a falhar com 42P10 (parciais encontrados: %)', _parcial;
+  END IF;
+
+  RAISE NOTICE 'OK: lista de destinatarios com indice unico inferivel pelo upsert';
+END;
+$$;
+
 ROLLBACK;
