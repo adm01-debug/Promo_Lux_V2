@@ -218,7 +218,7 @@ estar com o app aberto.
 |---|---|---|
 | Qualquer SEV1 | Dono do negócio, imediato | Mensagem direta com: severidade, sintoma, o que já foi checado, ETA da próxima atualização |
 | SEV2 sem causa em 1 h | Dono | idem |
-| Suspeita de violação de dado (LGPD) | Dono + encarregado (`ti@promobrindes.com.br`) | `docs/LGPD.md` |
+| Suspeita de violação de dado (LGPD) | Dono + encarregado (`ti@promobrindes.com.br`), **imediato** | §6.1 deste runbook — o prazo de 3 dias úteis para ANPD e titulares corre do momento em que a organização soube |
 | Mudança de infra / segredo / CI | Dono | regra 8 do fluxo Git |
 | Cliente reclamando publicamente | Dono | `/status` atualizado antes de responder imprensa |
 
@@ -237,6 +237,101 @@ investigando") é melhor que silêncio; silêncio vira segundo incidente.
    Sem causa-raiz especulativa, sem nome de fornecedor interno, sem PII.
 3. `resolved_at` só quando o sintoma parou de acontecer — não quando o fix foi
    deployado.
+
+---
+
+## 6.1 Incidente com dado pessoal — comunicação à ANPD e aos titulares (LGPD art. 48)
+
+Esta seção nasceu do achado A-154: o runbook mandava avisar dono e encarregado e parava
+aí. Faltava o que a lei cobra depois disso. Vale **sempre que houver suspeita de que dado
+pessoal foi exposto, alterado, perdido ou acessado por quem não devia** — vazamento,
+acesso cross-org (§4.6), token OAuth comprometido, backup exposto, erro de RLS.
+
+> **Prazo e texto legal conferidos em 2026-12-17** contra o Regulamento aprovado pela
+> **Resolução CD/ANPD nº 15/2024**. Antes de enviar, o encarregado confirma a redação
+> vigente no site da ANPD: regulamento muda e este arquivo não é fonte jurídica.
+
+### Passo 1 — Congelar a prova e marcar a hora (imediato)
+
+1. Não apague `audit_logs`, `org_violation_alerts`, `api_request_logs` nem logs de edge.
+2. Anote a **data e hora em que a organização soube** do incidente: é desse instante que
+   o prazo legal corre, não da data do ataque.
+3. Avise dono e encarregado (`ti@promobrindes.com.br`) — escalonamento da §5.
+
+### Passo 2 — Avaliar risco ao titular (mesmo dia)
+
+Responda por escrito, com evidência (`tabela`, consulta, `arquivo:linha`):
+
+| Pergunta                                                 | Onde olhar                                                               |
+| -------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Que dado foi atingido e de quantas pessoas?               | `docs/LGPD-ROPA.md` (que tabela guarda o quê) + consulta na tabela atingida |
+| Havia dado sensível (art. 5º, II) ou de criança?          | ROPA §4 diz que o inventário não aponta nenhum; confirmar no caso concreto |
+| O dado permite fraude, golpe ou acesso a outro sistema?   | token OAuth (`email_accounts.access_token`), `api_keys`, senha             |
+| O dado estava criptografado ou pseudonimizado?            | `erase_subject_data` pseudonimiza; backup e banco são cifrados pela plataforma |
+| Houve divulgação para fora (publicação, venda, download)? | logs de acesso e do provedor                                              |
+
+**Risco relevante** = resposta "sim" em sensível/criança, volume alto, possibilidade de
+fraude ou divulgação externa. Havendo risco relevante, siga para o passo 3. **Não havendo**,
+a comunicação pode ser dispensada — mas o registro do passo 5 é obrigatório do mesmo jeito,
+com a justificativa de por que não comunicou.
+
+### Passo 3 — Comunicar (prazo: 3 dias úteis do conhecimento)
+
+À **ANPD** e **aos titulares**, no mesmo prazo de 3 dias úteis contados do passo 1
+(agente de pequeno porte tem prazo em dobro). Canal da ANPD: peticionamento eletrônico em
+`gov.br/anpd` — o encarregado confirma o formulário vigente antes de enviar. Prazo que não
+dá para cumprir por falta de informação: comunique o que já se sabe dentro do prazo e
+complete depois, dizendo que é comunicação preliminar.
+
+A comunicação precisa conter, no mínimo:
+
+1. descrição do dado atingido e das categorias de titular;
+2. número de titulares afetados (ou estimativa, dizendo que é estimativa);
+3. medidas técnicas e de segurança usadas para proteger o dado antes do incidente;
+4. riscos prováveis para o titular;
+5. motivo da demora, quando a comunicação não for imediata;
+6. medidas tomadas ou previstas para reverter ou reduzir o efeito sobre o titular;
+7. nome e contato do encarregado;
+8. data do incidente e data em que a organização soube.
+
+### Passo 4 — Modelos
+
+**Aos titulares** (e-mail direto; quando não houver como individualizar, publicar em
+`/status` com `is_public = true` e no site por 30 dias):
+
+```text
+Assunto: Comunicado sobre um incidente com seus dados pessoais
+
+Em <data em que soubemos>, identificamos <o que aconteceu, em uma frase, sem jargão>.
+Os dados envolvidos foram: <lista exata — ex.: nome, e-mail corporativo e telefone>.
+Não foram atingidos: <o que ficou de fora — ex.: senha, dado bancário>.
+
+O que isso pode significar para você: <risco concreto — ex.: receber mensagem se
+passando pela empresa>.
+O que já fizemos: <ações — ex.: acesso revogado, credencial rotacionada, correção
+publicada em <data>>.
+O que recomendamos: <ação prática — ex.: desconfiar de mensagem pedindo dado ou
+pagamento em nome da empresa>.
+
+Este incidente foi comunicado à Autoridade Nacional de Proteção de Dados (ANPD).
+Para qualquer dúvida ou para exercer seus direitos (art. 18 da LGPD), fale com nosso
+encarregado: <nome> — ti@promobrindes.com.br.
+```
+
+**À ANPD**: mesmos oito itens do passo 3, preenchidos no formulário. Anexe a linha do
+tempo do post-mortem (§7) — ela já tem as horas em UTC.
+
+### Passo 5 — Registrar (obrigatório, inclusive quando NÃO comunicar)
+
+Todo incidente entra em `docs/lgpd/registro-de-incidentes.md`, **comunicado ou não**, e o
+registro é mantido por **no mínimo 5 anos**. Sem esse registro, a decisão de não comunicar
+fica sem defesa.
+
+### Passo 6 — Depois
+
+- Post-mortem da §7 é obrigatório para incidente com dado pessoal, qualquer que seja a severidade.
+- Revisar `docs/LGPD-DPIA.md` (o próprio DPIA manda revisar após incidente) e, se o
+  incidente envolveu operador, a ficha dele em `docs/LGPD-DPA.md`.
 
 ---
 

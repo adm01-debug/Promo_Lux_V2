@@ -36,6 +36,7 @@ Este documento descreve as práticas de tratamento de dados pessoais na platafor
 | `docs/LGPD-ROPA.md` | **Registro das operações** (art. 37): 11 operações com titulares, dados, finalidade, base legal, tabela, retenção e operador — inventário medido no banco em 2026-12-07 |
 | `docs/LGPD-DPA.md` | **Operadores** (art. 39): o que o sistema envia de fato a cada um dos 11 destinos externos, com `arquivo:linha`, e as 8 cláusulas que o contrato assinado precisa ter |
 | `docs/LGPD-DPIA.md` | **Avaliação de impacto** (art. 38): 10 riscos com probabilidade, impacto e o controle real; o que ainda está aberto |
+| `docs/lgpd/registro-de-incidentes.md` | **Registro de incidentes** (art. 48 · Resolução CD/ANPD nº 15/2024): toda ocorrência com dado pessoal, comunicada ou não, mantida por 5 anos — o roteiro de comunicação à ANPD e aos titulares está em `docs/runbooks/INCIDENTE.md` §6.1 |
 
 O documento abaixo continua sendo a **página do titular**: o que a plataforma faz e o que ela não faz.
 
