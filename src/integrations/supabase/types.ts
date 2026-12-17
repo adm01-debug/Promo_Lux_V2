@@ -7890,6 +7890,7 @@ export type Database = {
         }
         Returns: number
       }
+      exposicao_de_visitante: { Args: Record<PropertyKey, never>; Returns: Json }
       export_audit_logs: {
         Args: {
           _action?: string
