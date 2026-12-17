@@ -40,6 +40,9 @@ const signalConfig: Record<SignalType, { label: string; icon: React.ReactNode; c
   exec_change: { label: "Troca de Executivo", icon: <UserCog className="h-3.5 w-3.5" />, color: "bg-indigo-500/20 text-indigo-400 border-indigo-500/30" },
 };
 
+/** Sinais por página no feed (A-095). */
+export const PAGINA_DE_SINAIS = 50;
+
 const strengthColors: Record<string, string> = {
   high: "bg-success/20 text-success border-success/30",
   medium: "bg-primary/20 text-primary border-primary/30",
@@ -148,6 +151,9 @@ export const IntentSignalsView = () => {
   const [coletaCompanyId, setColetaCompanyId] = useState("");
   const [coletaCompanyName, setColetaCompanyName] = useState("");
   const [coletaResult, setColetaResult] = useState<{ company_id: string; company_name: string; inseridos: number; ignorados: number } | null>(null);
+  // A-095: o feed mostrava só os 50 sinais mais recentes e não dizia que havia
+  // mais — sinal fora da janela simplesmente não existia para quem olhava.
+  const [limite, setLimite] = useState(PAGINA_DE_SINAIS);
 
   const resetForm = () => {
     setCompanyName(""); setEmpresaId(null); setType("website_visit"); setSignal(""); setStrength("medium"); setDetails("");
@@ -158,22 +164,33 @@ export const IntentSignalsView = () => {
     setCompanyName(nome);
   };
 
-  const { data: signals = [], isLoading, error: signalsError, refetch } = useQuery({
-    queryKey: ["intent-signals", isDemoMode],
+  const { data: pagina, isLoading, error: signalsError, refetch } = useQuery({
+    queryKey: ["intent-signals", isDemoMode, limite],
     queryFn: isDemoMode
-      ? () => DEMO_INTENT_SIGNALS as unknown as Tables<"intent_signals">[]
+      ? () => ({
+          linhas: DEMO_INTENT_SIGNALS as unknown as Tables<"intent_signals">[],
+          total: DEMO_INTENT_SIGNALS.length,
+        })
       : async () => {
-          const { data, error } = await supabase
+          // `count: exact` para o rodapé dizer quantos ficaram de fora; sem isso
+          // a tela não tem como saber se o limite cortou algo.
+          const { data, error, count } = await supabase
             .from("intent_signals")
-            .select("*")
+            .select("*", { count: "exact" })
             .order("created_at", { ascending: false })
-            .limit(50);
+            .limit(limite);
           if (error) throw error;
-          return data ?? [];
+          const linhas = data ?? [];
+          return { linhas, total: count ?? linhas.length };
         },
     refetchInterval: 15_000,
     retry: 2,
+    placeholderData: (anterior) => anterior,
   });
+
+  const signals = pagina?.linhas ?? [];
+  const totalDeSinais = pagina?.total ?? signals.length;
+  const faltamCarregar = Math.max(totalDeSinais - signals.length, 0);
 
   const createMutation = useMutation({
     mutationFn: async () => {
@@ -334,7 +351,7 @@ export const IntentSignalsView = () => {
             Sinais de Intenção de Compra
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Monitore sinais que indicam propensão de compra — {signals.length} sinais registrados
+            Monitore sinais que indicam propensão de compra — {totalDeSinais} sinais registrados
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -629,6 +646,19 @@ export const IntentSignalsView = () => {
                 </motion.div>
               );
             })}
+          </div>
+        )}
+
+        {faltamCarregar > 0 && (
+          <div className="border-t border-border/60 p-3 text-center">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setLimite((atual) => atual + PAGINA_DE_SINAIS)}
+              disabled={isLoading}
+            >
+              Carregar mais {Math.min(faltamCarregar, PAGINA_DE_SINAIS)} de {faltamCarregar}
+            </Button>
           </div>
         )}
       </div>
