@@ -156,6 +156,9 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
 - Portões de autenticação (limite de login + segundo fator): `npm run test:auth-gates`. **Este escreve**
   (dentro de transação com `ROLLBACK`) e por isso só aceita `SUPABASE_DB_URL` em `127.0.0.1`/`localhost` —
   recusa banco remoto. Roda no job "Replay em banco efêmero" do `db-migrations.yml`, não no "Database Guards".
+- Fila de erros do reaper (tarefa travada vira item reprocessável): `npm run test:reaper-dlq`. **Também
+  escreve** (cria tarefa travada, roda o reaper, `ROLLBACK`) e também recusa banco remoto; mesmo job do
+  `db-migrations.yml`.
 - Integridade das instruções de agente antes do PR: `node scripts/ci/check-claude-md-integrity.mjs`.
 - Antes de qualquer tarefa: `git show origin/contexto:docs/contexto/00-INDEX.md` (contexto gerado, ver
   seção abaixo), `docs/ESTADO_ATUAL.md` (índice executivo) e o anexo da dimensão em
