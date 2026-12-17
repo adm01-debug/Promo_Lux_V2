@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a5eaab0c1` · branch `main` · 2026-12-17 03:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `184993adac` · branch `main` · 2026-12-17 04:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2965,7 +2965,6 @@ _nenhum item encontrado_
 |                className= | `src/components/lux/lusha/SessionsPanel.tsx` |
 | ${session.company_name}: ${msg} | `src/components/lux/lusha/SessionsPanel.tsx` |
 | Erro ao ligar ou desligar o chaos | `src/components/lux/monitoring/ChaosEngineeringPanel.tsx` |
-| Flag não inicializada | `src/components/lux/monitoring/ChaosEngineeringPanel.tsx` |
 | Falha no replay: ${err instanceof Error ? err.message : String(err)} | `src/components/lux/monitoring/DLQReplayPanel.tsx` |
 | Selecione uma organização ativa. | `src/components/lux/monitoring/DLQReplayPanel.tsx` |
 | Falha ao reprocessar: ${err instanceof Error ? err.message :  | `src/components/lux/monitoring/DlqTriageView.tsx` |
@@ -3081,7 +3080,8 @@ _nenhum item encontrado_
 | Erro ao remover motivo | `src/hooks/useLostReasons.ts` |
 | Falha ao dispensar: ${e.message} | `src/hooks/useNextBestActions.ts` |
 | Falha ao recalcular: ${e.message} | `src/hooks/useNextBestActions.ts` |
-| … +179 linhas — lista completa em `context.json` | |
+| Organizacao ativa nao definida | `src/hooks/useNextBestActions.ts` |
+| … +178 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3118,7 +3118,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2914 testes em 323 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2918 testes em 324 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3380,6 +3380,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/companyListFilters.favoritos.test.ts` | 4 | filtro de favoritos (item 52) · sem a opcao marcada nao filtra por favorito · marcada, exige starred = true · estado antigo sem a chave continua valido (nao filtra) |
 | `src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx` | 4 | CampaignMessagesDrawer · mostra estado vazio quando a campanha nunca disparou · lista destinatario, etapa com o rotulo da sequencia e o erro da falha · filtro de falhas esconde o que foi enviado |
 | `src/components/lux/map/__tests__/popupEscape.test.ts` | 4 | popup do mapa · escapa nome setor e local · descarta href javascript: · mantem link https valido |
+| `src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx` | 4 | ChaosEngineeringPanel — switch sem linha de flag no banco · deixa o switch acionável mesmo quando a flag ainda não existe · cria a linha global da flag no primeiro acionamento · desliga a flag que já existe ligada |
 | `src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx` | 4 | ActiveOrgProvider - aviso de organizacao carregando (etapa 258) · sinaliza enquanto a lista de vinculos ainda esta carregando · nao sinaliza quando a organizacao ja esta ativa · nao sinaliza carregamento para quem nao esta logado |
 | `src/contexts/__tests__/ActiveOrgContext.test.tsx` | 4 | ActiveOrgProvider · invalida o cache uma única vez por troca de organização · continua aplicando a troca vinda de outra aba · ignora eventos de outras chaves |
 | `src/hooks/__tests__/contagemTotalListas.test.ts` | 4 | contagem total das listas paginadas (etapa 268) · $nome pede a contagem exata ao servidor · $nome devolve o total vindo do servidor · $nome cai para o que foi carregado quando o servidor nao manda contagem |
@@ -3421,8 +3422,7 @@ _nenhum item encontrado_
 | `src/components/lux/company-detail/timeline.test.tsx` | 3 | timeline · todo tipo com icone tem cor · cobre os sete tipos que o banco emite |
 | `src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx` | 3 | ContactsTab acessibilidade dos botoes de icone · botao de e-mail tem nome acessivel com o endereco do contato · botao de LinkedIn tem nome acessivel |
 | `src/components/lux/settings/__tests__/ScimPanel.test.tsx` | 3 | ScimPanel — grupos de papel · mostra os grupos que o IdP deve mapear para cada papel · declara o endpoint de Groups junto dos demais |
-| `src/contexts/__tests__/DemoContext.test.tsx` | 3 | DemoProvider · clears the query cache when entering demo mode so real data never shows as demo · clears the query cache when leaving demo mode so sample data never leaks to a real session |
-| … +23 linhas — lista completa em `context.json` | | |
+| … +24 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

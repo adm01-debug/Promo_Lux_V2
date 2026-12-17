@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7a5eaab0c19270562fad6eec24fbe5624a4a3d6e",
+  "commit": "184993adacf7010fbd42ce13a885e055715da614",
   "branch": "main",
-  "data_commit": "2026-12-17T03:19:14Z",
+  "data_commit": "2026-12-17T03:52:32Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "184993a",
+    "data": "2026-12-17",
+    "assunto": "fix(monitoramento): switch do chaos ficava desabilitado para sempre (#693)"
+   },
    {
     "sha": "7a5eaab",
     "data": "2026-12-17",
@@ -126,18 +131,13 @@
     "sha": "55f1287",
     "data": "2026-12-14",
     "assunto": "feat(crm): sinais de intenção automáticos por notícia (D5) (#648)"
-   },
-   {
-    "sha": "37099ae",
-    "data": "2026-12-14",
-    "assunto": "feat: visibilidade por registro (privado/time/org) - A4 (#650)"
    }
   ],
-  "arquivos_mudados_7d": 482,
+  "arquivos_mudados_7d": 484,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 784
+    "mudancas": 783
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -294,7 +294,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/Monitoring.tsx",
+    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1787,
-  "arquivos_codigo": 1102,
-  "linhas_codigo": 185882,
+  "arquivos_total": 1788,
+  "arquivos_codigo": 1103,
+  "linhas_codigo": 186007,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 147,
   "migrations": 441,
   "cron_jobs": 60,
-  "testes": 341,
+  "testes": 342,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 121
@@ -579,8 +579,8 @@
    "linhas": 239
   },
   "src/components": {
-   "arquivos": 415,
-   "linhas": 69100
+   "arquivos": 416,
+   "linhas": 69225
   },
   "src/contexts": {
    "arquivos": 10,
