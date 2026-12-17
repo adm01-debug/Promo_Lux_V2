@@ -30,6 +30,7 @@ type CoordSource = {  latitude?: number | null;
   lat?: number | null;
   lng?: number | null;
   location?: string | null;
+  version?: number | null;
 };
 
 function coordsOf(c: CoordSource): { lat: number; lng: number } | null {
@@ -54,7 +55,7 @@ export const CompaniesMapView = () => {
       // precisa de coordenadas, identificacao e nota (etapa 236).
       const { data, error } = await db
         .from("companies")
-        .select("id, name, sector, location, email, phone, website, ipc_score, enriched, latitude, longitude, lat, lng")
+        .select("id, name, sector, location, email, phone, website, ipc_score, enriched, latitude, longitude, lat, lng, version")
         .order("ipc_score", { ascending: false })
         .limit(MAX_MAP_COMPANIES);
       if (error) throw error;
@@ -71,20 +72,39 @@ export const CompaniesMapView = () => {
 
     setIsGeocoding(true);
     let geocoded = 0;
+    let conflitos = 0;
 
     for (const company of needsGeocoding) {
       const coords = await geocodeLocation(company.location!);
       if (coords) {
-        await db.from("companies").update({ lat: coords.lat, lng: coords.lng }).eq("id", company.id);
-        geocoded++;
-        setGeocodingCount(geocoded);
+        // A-119: a gravação leva `version`, então uma empresa editada por outra
+        // pessoa enquanto o mapa geocodificava não é sobrescrita em silêncio —
+        // o update casa zero linhas e a empresa entra na contagem de conflitos.
+        const { data: gravado } = await db
+          .from("companies")
+          .update({
+            lat: coords.lat,
+            lng: coords.lng,
+            ...(typeof company.version === "number" ? { version: company.version } : {}),
+          })
+          .eq("id", company.id)
+          .select("id");
+        if (gravado?.length) {
+          geocoded++;
+          setGeocodingCount(geocoded);
+        } else {
+          conflitos++;
+        }
       }
       await new Promise((r) => setTimeout(r, 1100));
     }
 
-    if (geocoded > 0) {
+    if (geocoded > 0 || conflitos > 0) {
       queryClient.invalidateQueries({ queryKey: ["companies-map"] });
-      toast({ title: `${geocoded} empresas geocodificadas com sucesso` });
+      toast({
+        title: geocoded > 0 ? `${geocoded} empresas geocodificadas com sucesso` : "Nenhuma coordenada gravada",
+        description: conflitos > 0 ? `${conflitos} alterada(s) por outra pessoa — nada foi sobrescrito.` : undefined,
+      });
     }
     setIsGeocoding(false);
     setGeocodingCount(0);
