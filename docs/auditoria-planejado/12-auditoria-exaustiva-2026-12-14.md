@@ -512,7 +512,7 @@ Environment `Production`.
 | A-095 | `acb47bd` | Importação de empresas informa a linha que falhou                                              | — (só front)                         |
 | A-096 | `5090d80` | Supressão de e-mail aceita motivo                                                              | — (só front)                         |
 | A-097 | `a8d410e` | Tracking mostra conversão por passo da sequência (RPC `campaign_step_stats`)                   | Merge (migration)                    |
-| A-098 | `12bb4b5` | Token `info` passa a existir (29 classes `*-info` não geravam CSS); 7 estilos mortos removidos | — (só front)                         |
+| A-098 | `939b268` | Token `info` passa a existir (29 classes `*-info` não geravam CSS); 7 estilos mortos removidos | — (só front)                         |
 | A-099 | `3327fee` | Qualificado por IPC ≥ 60 em todas as telas                                                     | — (só front)                         |
 | A-105 | `31e520a` | Atividade do workspace lê a trilha de auditoria e sobrevive ao recarregar                      | Merge (migration do gatilho)         |
 | A-106 | `78e2b8c` | Contagens dos filtros vêm agrupadas do banco                                                   | Merge (migration)                    |
