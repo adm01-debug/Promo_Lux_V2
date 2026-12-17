@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ShieldCheck, ShieldAlert, Plus, Trash2, Loader2, Globe } from "lucide-react";
+import { ShieldCheck, ShieldAlert, Plus, Trash2, Loader2, Globe, Users } from "lucide-react";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,7 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { useIpAllowlist } from "@/hooks/useIpAllowlist";
 
 export function IpAllowlistPanel() {
-  const { rules, status, enabled, isLoading, addRule, removeRule, setEnabled, isSaving } = useIpAllowlist();
+  const { rules, status, enabled, memberIps, isLoading, addRule, removeRule, setEnabled, isSaving } =
+    useIpAllowlist();
   const [cidr, setCidr] = useState("");
   const [label, setLabel] = useState("");
   const confirmarAcao = useConfirmarAcao();
@@ -19,6 +20,16 @@ export function IpAllowlistPanel() {
     await addRule({ cidr, label });
     setCidr("");
     setLabel("");
+  };
+
+  /**
+   * A-159: o ultimo IP dos membros so chega para admin (RPC
+   * `org_member_last_ips`). Aqui ele vira atalho: clicar preenche a faixa com
+   * `<ip>/32` e o rotulo com o nome, e o admin confirma no botao Adicionar.
+   */
+  const usarIpDoMembro = (ip: string, nome: string) => {
+    setCidr(`${ip}/32`);
+    setLabel(nome || "Membro");
   };
 
   const handleToggle = async (next: boolean) => {
@@ -145,6 +156,46 @@ export function IpAllowlistPanel() {
           )}
         </div>
       </div>
+
+      {memberIps.length > 0 && (
+        <div className="rounded-lg border border-border/40 p-4 space-y-3">
+          <div className="space-y-1">
+            <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <Users className="h-4 w-4" /> Último IP por membro
+            </h4>
+            <p className="text-xs text-muted-foreground">
+              Visível só para administradores da organização. Use para montar as faixas antes de ligar o
+              bloqueio.
+            </p>
+          </div>
+          <div className="space-y-2">
+            {memberIps.map((membro) => (
+              <div
+                key={membro.user_id}
+                className="flex items-center justify-between gap-2 rounded-md bg-secondary/40 px-3 py-2"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <Badge variant="outline" className="font-mono text-[11px]">
+                    {membro.last_known_ip}
+                  </Badge>
+                  <span className="text-xs text-muted-foreground truncate">
+                    {membro.nome || "Sem nome"} · {membro.papel}
+                  </span>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-xs"
+                  onClick={() => usarIpDoMembro(membro.last_known_ip ?? "", membro.nome)}
+                  disabled={!membro.last_known_ip || isSaving}
+                >
+                  Usar faixa
+                </Button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

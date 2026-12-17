@@ -8909,6 +8909,15 @@ export type Database = {
         }
         Returns: string
       }
+      org_member_last_ips: {
+        Args: { _org_id: string }
+        Returns: {
+          user_id: string
+          nome: string
+          papel: string
+          last_known_ip: string | null
+        }[]
+      }
       pg_catalog_rls_tables: {
         Args: never
         Returns: {

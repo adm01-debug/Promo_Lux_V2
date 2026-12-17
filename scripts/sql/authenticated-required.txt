@@ -52,6 +52,7 @@ list_my_sessions
 list_next_best_actions
 list_pii_rules
 mark_email_template_used
+org_member_last_ips
 pg_catalog_rls_tables
 pg_columns_for_insert
 pii_redact_text
