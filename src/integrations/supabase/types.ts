@@ -8286,6 +8286,21 @@ export type Database = {
           variant: string
         }[]
       }
+      campaign_step_stats: {
+        Args: { _campaign_id: string }
+        Returns: {
+          step_index: number
+          enviados: number
+          abertos: number
+          clicados: number
+          respondidos: number
+          continuou: number
+          open_rate: number | null
+          click_rate: number | null
+          reply_rate: number | null
+          continue_rate: number | null
+        }[]
+      }
       capture_api_latency_snapshots: {
         Args: { _hours?: number }
         Returns: number

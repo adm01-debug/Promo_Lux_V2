@@ -20,6 +20,7 @@ apply_retry_advisory
 apply_sla_recommendation
 audit_log_facets
 campaign_ab_stats
+campaign_step_stats
 company_analytics_summary
 company_growth_trend
 company_ipc_distribution
