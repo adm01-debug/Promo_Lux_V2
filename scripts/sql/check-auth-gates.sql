@@ -465,4 +465,66 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- 13. Relatorio agendado so aponta para a propria organizacao (A-003)
+-- ---------------------------------------------------------------------------
+-- `send-scheduled-reports` roda com service_role e soma os numeros da
+-- organizacao gravada na linha. Enquanto a policy de escrita conferia so
+-- `user_id = auth.uid()`, qualquer autenticado podia gravar um agendamento
+-- apontando para o cliente do lado e receber os numeros dele por e-mail.
+DO $$
+DECLARE
+  _org_a uuid := '0a003000-0000-4000-8000-00000000000a';
+  _org_b uuid := '0a003000-0000-4000-8000-00000000000b';
+  _dono  uuid := '0a003000-0000-4000-8000-0000000000d1';
+  _linhas integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'a003-dono@exemplo.com', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated')
+  ON CONFLICT (id) DO NOTHING;
+  INSERT INTO public.organizations (id, name, slug, owner_id) VALUES
+    (_org_a, 'Guarda A-003 propria', 'guarda-a003-a', _dono),
+    (_org_b, 'Guarda A-003 vizinha', 'guarda-a003-b', _dono)
+  ON CONFLICT (id) DO NOTHING;
+  -- Dono e membro SO da organizacao A.
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org_a, _dono, 'admin')
+  ON CONFLICT DO NOTHING;
+  DELETE FROM public.organization_members WHERE organization_id = _org_b AND user_id = _dono;
+
+  SET LOCAL ROLE authenticated;
+  PERFORM set_config('request.jwt.claim.sub', _dono::text, true);
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated","aal":"aal2"}', true);
+
+  -- Na propria organizacao: passa.
+  INSERT INTO public.scheduled_reports (user_id, organization_id, name, metric, frequency, hour_utc, recipients)
+  VALUES (_dono, _org_a, 'guarda a003 propria', 'conversion', 'weekly', 9, ARRAY['guarda@exemplo.com']);
+  GET DIAGNOSTICS _linhas = ROW_COUNT;
+  IF _linhas <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 13: membro nao conseguiu agendar relatorio da propria organizacao';
+  END IF;
+
+  -- Na organizacao do vizinho: tem de ser recusado pela RLS.
+  BEGIN
+    INSERT INTO public.scheduled_reports (user_id, organization_id, name, metric, frequency, hour_utc, recipients)
+    VALUES (_dono, _org_b, 'guarda a003 vizinha', 'conversion', 'weekly', 9, ARRAY['guarda@exemplo.com']);
+    RAISE EXCEPTION 'FALHOU 13b: agendamento apontando para organizacao de outro cliente foi aceito';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;  -- 42501: recusa esperada
+  END;
+
+  -- Mover um agendamento proprio para a organizacao do vizinho tambem nao pode.
+  BEGIN
+    UPDATE public.scheduled_reports SET organization_id = _org_b
+     WHERE user_id = _dono AND name = 'guarda a003 propria';
+    RAISE EXCEPTION 'FALHOU 13c: agendamento proprio pode ser movido para outra organizacao';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;
+  END;
+
+  RESET ROLE;
+  RAISE NOTICE 'OK: relatorio agendado preso a organizacao de quem agenda';
+END;
+$$;
+
 ROLLBACK;
