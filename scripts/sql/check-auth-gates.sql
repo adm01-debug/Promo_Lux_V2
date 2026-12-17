@@ -962,4 +962,41 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 20) A-032: todo aviso gravado por rotina do banco leva a organizacao
+-- -----------------------------------------------------------------------------
+-- `public.notifications.organization_id` e NOT NULL e tem como padrao
+-- `default_org_for_current_user()`, que depende de `auth.uid()`. INSERT sem essa
+-- coluna funciona no teste manual (com usuario logado) e quebra no cron, onde
+-- nao ha usuario: o lote inteiro aborta e o aviso nunca chega a ninguem.
+-- =============================================================================
+DO $$
+DECLARE
+  _sem_coluna text;
+  _sem_lista  text;
+BEGIN
+  SELECT string_agg(DISTINCT p.proname, ', ') INTO _sem_coluna
+    FROM pg_proc p,
+         LATERAL regexp_matches(
+           p.prosrc, 'INSERT\s+INTO\s+public\.notifications\s*\(([^)]*)\)', 'gi'
+         ) AS m(colunas)
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND m.colunas[1] !~* 'organization_id';
+  IF _sem_coluna IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 20: % grava aviso sem organization_id -- quebra no cron e ninguem e avisado', _sem_coluna;
+  END IF;
+
+  -- INSERT sem lista de colunas depende da ordem fisica da tabela: mesmo risco.
+  SELECT string_agg(p.proname, ', ' ORDER BY p.proname) INTO _sem_lista
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.prosrc ~* 'INSERT\s+INTO\s+public\.notifications\s+(VALUES|SELECT)';
+  IF _sem_lista IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 20b: % grava aviso sem listar as colunas -- organization_id fica a merce da ordem da tabela', _sem_lista;
+  END IF;
+
+  RAISE NOTICE 'OK: toda rotina que grava aviso informa a organizacao do destinatario';
+END;
+$$;
+
 ROLLBACK;

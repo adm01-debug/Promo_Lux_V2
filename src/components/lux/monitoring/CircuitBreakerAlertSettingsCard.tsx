@@ -168,6 +168,12 @@ export function CircuitBreakerAlertSettingsCard() {
                       {new Date(h.triggered_at).toLocaleString("pt-BR")} ·{" "}
                       {h.admins_notified} admin(s) notificado(s)
                     </p>
+                    {h.admins_notified === 0 && (
+                      <p className="text-[10px] font-medium text-destructive">
+                        Ninguém recebeu este aviso — nenhum administrador da plataforma tem
+                        vínculo ativo com uma empresa.
+                      </p>
+                    )}
                   </div>
                   <Badge
                     variant="outline"
