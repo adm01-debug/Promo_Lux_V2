@@ -1,0 +1,14 @@
+{
+  "entry": ["src/main.tsx", "src/lib/mcp/index.ts", "src/lib/mcp/tools/*.ts"],
+  "project": ["src/**/*.{ts,tsx}"],
+  "ignore": [
+    "src/**/__tests__/**",
+    "src/**/*.test.*",
+    "src/**/*.spec.*",
+    "src/test/**",
+    "src/tests/**",
+    "src/integrations/supabase/types.ts"
+  ],
+  "ignoreDependencies": [".*"],
+  "includeEntryExports": false
+}
