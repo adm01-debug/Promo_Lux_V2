@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Keyboard, Navigation, Layout, Zap } from "lucide-react";
 import { motion } from "framer-motion";
+import { NAV_ITEMS, SHORTCUT_VIEWS, isNavLink } from "@/components/lux/layout/nav-items";
+import type { View } from "@/hooks/useNavigationHistory";
 
 interface ShortcutGroup {
   title: string;
@@ -9,15 +11,33 @@ interface ShortcutGroup {
   shortcuts: { keys: string[]; description: string }[];
 }
 
+/**
+ * A-104: a ajuda listava `Alt+1-9` sem dizer qual secao e cada numero, nao
+ * citava `Alt+D` e descrevia `Esc` so como "fechar dialogos" — mas numa tela
+ * sem dialogo aberto `Esc` volta para a tela anterior
+ * (`useKeyboardShortcuts.ts:38-48`). A lista de secoes e derivada de
+ * `SHORTCUT_VIEWS` + `NAV_ITEMS`, as mesmas fontes que o atalho usa, para a
+ * ajuda nao poder divergir do que a tecla faz.
+ */
+const rotuloDaView = (view: View): string =>
+  NAV_ITEMS.find((item) => !isNavLink(item) && item.id === view)?.label ?? view;
+
+const atalhosDeSecao = SHORTCUT_VIEWS.map((view, i) => ({
+  keys: ["Alt", String(i + 1)],
+  description: rotuloDaView(view),
+}));
+
 const groups: ShortcutGroup[] = [
   {
     title: "Navegação",
     icon: Navigation,
     shortcuts: [
       { keys: ["⌘", "K"], description: "Abrir busca rápida" },
-      { keys: ["Alt", "1-9"], description: "Navegar entre seções (9 = Mapa de Empresas)" },
+      ...atalhosDeSecao,
+      { keys: ["Alt", "D"], description: "Dashboard (atalho extra)" },
       { keys: ["Alt", ","], description: "Abrir Configurações" },
       { keys: ["⌘", "⇧", "F"], description: "Modo Foco" },
+      { keys: ["Esc"], description: "Voltar para a tela anterior" },
     ],
   },
   {
@@ -26,7 +46,7 @@ const groups: ShortcutGroup[] = [
     shortcuts: [
       { keys: ["Ctrl", "B"], description: "Recolher/expandir sidebar" },
       { keys: ["?"], description: "Atalhos de teclado" },
-      { keys: ["Esc"], description: "Fechar dialogs/modais" },
+      { keys: ["Esc"], description: "Fechar o diálogo ou menu aberto" },
     ],
   },
   {
