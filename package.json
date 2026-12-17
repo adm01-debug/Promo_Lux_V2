@@ -30,6 +30,7 @@
     "test:audit-triggers": "bash scripts/check-audit-triggers.sh",
     "test:auth-gates": "bash scripts/check-auth-gates.sh",
     "test:reaper-dlq": "bash scripts/check-reaper-dlq.sh",
+    "test:fila-corrida": "bash scripts/check-fila-sem-duplicata.sh",
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:new": "supabase migration new",

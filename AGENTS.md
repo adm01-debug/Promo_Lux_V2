@@ -159,6 +159,9 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
 - Fila de erros do reaper (tarefa travada vira item reprocessável): `npm run test:reaper-dlq`. **Também
   escreve** (cria tarefa travada, roda o reaper, `ROLLBACK`) e também recusa banco remoto; mesmo job do
   `db-migrations.yml`.
+- Corrida entre dois workers: `npm run test:fila-corrida`. Abre **duas conexões** (uma segura a transação,
+  a outra tenta a mesma tarefa), as duas com `ROLLBACK`; o fixture é commitado e apagado no fim, por isso
+  também só aceita banco local. Mesmo job do `db-migrations.yml`.
 - Integridade das instruções de agente antes do PR: `node scripts/ci/check-claude-md-integrity.mjs`.
 - Antes de qualquer tarefa: `git show origin/contexto:docs/contexto/00-INDEX.md` (contexto gerado, ver
   seção abaixo), `docs/ESTADO_ATUAL.md` (índice executivo) e o anexo da dimensão em

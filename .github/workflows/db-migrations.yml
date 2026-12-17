@@ -137,6 +137,14 @@ jobs:
           SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
         run: bash scripts/check-reaper-dlq.sh
 
+      # A-128: `claim_scrape_tasks` so nao processa a mesma tarefa duas vezes por
+      # causa do FOR UPDATE SKIP LOCKED, e isso exige DUAS conexoes ao mesmo
+      # tempo — nenhum arquivo .sql sozinho prova. O guard abre as duas.
+      - name: Corrida entre workers (dois não pegam a mesma tarefa)
+        env:
+          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: bash scripts/check-fila-sem-duplicata.sh
+
       - name: Verificar drift entre migrations e schema resultante
         run: |
           DIFF=$(supabase db diff --local --schema public || true)
