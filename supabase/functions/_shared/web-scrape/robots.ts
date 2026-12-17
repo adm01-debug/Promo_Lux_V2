@@ -69,3 +69,56 @@ function matchPath(pattern: string, path: string): boolean {
   const re = new RegExp("^" + parts.join(".*") + (anchored ? "$" : ""));
   return re.test(path);
 }
+
+// ---------------------------------------------------------------------------
+// Cache em `public.robots_cache`
+// ---------------------------------------------------------------------------
+// Colunas reais (producao e replay): host, robots_txt (NOT NULL), http_status,
+// fetched_at (default now()), expires_at (default now() + 24h). O worker
+// gravava `body`, coluna inexistente: o upsert falhava calado e a leitura
+// voltava vazia, entao o cache nunca guardou nada. Os dois helpers abaixo
+// centralizam os nomes para que isso seja testavel.
+
+export interface LinhaDeCacheDeRobots {
+  host: string;
+  robots_txt: string;
+  http_status: number | null;
+  fetched_at: string;
+  expires_at: string;
+}
+
+/** `true` enquanto a linha do cache ainda vale. Sem linha, nunca vale. */
+export function cacheDeRobotsAindaVale(
+  linha: { fetched_at?: string | null; expires_at?: string | null } | null | undefined,
+  agoraMs: number,
+  ttlHoras = 24,
+): boolean {
+  if (!linha) return false;
+  if (linha.expires_at) {
+    const expira = new Date(linha.expires_at).getTime();
+    return Number.isFinite(expira) && agoraMs < expira;
+  }
+  if (!linha.fetched_at) return false;
+  const buscado = new Date(linha.fetched_at).getTime();
+  if (!Number.isFinite(buscado)) return false;
+  return agoraMs - buscado < ttlHoras * 3600_000;
+}
+
+/** Monta a linha a gravar, com os nomes de coluna que a tabela tem de fato. */
+export function linhaDeCacheDeRobots(entrada: {
+  host: string;
+  robotsTxt: string;
+  httpStatus?: number | null;
+  agora?: Date;
+  ttlHoras?: number;
+}): LinhaDeCacheDeRobots {
+  const agora = entrada.agora ?? new Date();
+  const ttl = entrada.ttlHoras ?? 24;
+  return {
+    host: entrada.host,
+    robots_txt: entrada.robotsTxt ?? "",
+    http_status: entrada.httpStatus ?? null,
+    fetched_at: agora.toISOString(),
+    expires_at: new Date(agora.getTime() + ttl * 3600_000).toISOString(),
+  };
+}
