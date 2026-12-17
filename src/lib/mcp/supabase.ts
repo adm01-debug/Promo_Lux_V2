@@ -29,9 +29,3 @@ export function supabaseForUser(ctx: ToolContext): SupabaseClient {
 export function toolError(message: string) {
   return { content: [{ type: "text" as const, text: message }], isError: true };
 }
-
-/** Guarda de autenticação usada no início de todo handler. */
-export function requireAuth(ctx: ToolContext): string | null {
-  if (!ctx.isAuthenticated()) return null;
-  return ctx.getUserId() ?? null;
-}

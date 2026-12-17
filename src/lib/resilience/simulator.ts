@@ -52,16 +52,6 @@ export const DEFAULT_POLICY: RetryPolicy = {
   jitterPct: 0.2,
 };
 
-export interface CircuitBreakerConfig {
-  threshold: number;
-  resetTimeoutSecs: number;
-}
-
-export const DEFAULT_BREAKER: CircuitBreakerConfig = {
-  threshold: 5,
-  resetTimeoutSecs: 60,
-};
-
 export interface ScenarioSpec {
   id: string;
   fault: FaultType;

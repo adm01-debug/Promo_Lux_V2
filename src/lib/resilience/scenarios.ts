@@ -1,8 +1,4 @@
-import {
-  type FaultType,
-  type ScenarioSpec,
-  FAULT_TRANSIENT,
-} from "./simulator";
+import { type FaultType, type ScenarioSpec } from "./simulator";
 
 /**
  * Gera centenas de cenários combinando tipos de falha × taxa de falha ×
@@ -50,8 +46,4 @@ export function generateScenarios(config: ScenarioGridConfig = {}): ScenarioSpec
   }
 
   return scenarios;
-}
-
-export function transientCount(scenarios: ScenarioSpec[]): number {
-  return scenarios.filter((s) => FAULT_TRANSIENT[s.fault]).length;
 }
