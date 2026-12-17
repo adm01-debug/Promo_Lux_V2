@@ -533,6 +533,8 @@ Environment `Production`.
 | A-170   | `1917306` | Descrição de negócio nas 110 tabelas e 5 visões que estavam sem comentário                                                                                | Merge (migration)                    |
 | A-131   | `1e32815` | Limite de tentativas de login e segundo fator de admin ganham teste de comportamento no banco (17 cenários) + guard no replay efêmero | — (teste e CI; nada muda no banco) |
 | A-134   | `ece5343` | Mapeamento da resposta da Lusha sai do `serve()` e ganha 10 testes de contrato com o formato real do fornecedor | Deploy da edge `lusha-reveal`        |
+| A-153   | `fd4db60` | Página pública de privacidade com os 11 operadores reais (inclui o provedor de IA), dado pessoal de terceiro declarado, transferência internacional e prazos de retenção; DPA, ROPA e LGPD.md corrigidos junto | — (front e docs)                     |
+| A-154   | `6ba5447` | Roteiro de comunicação de incidente à ANPD e aos titulares (3 dias úteis, 8 itens, modelo) + registro obrigatório de 5 anos | — (só docs)                          |
 | (extra) | `c474461` | `create_dsar_request` sem sobrecarga: registrar pedido de titular sem handle/URL deixa de falhar                                                          | Merge (migration)                    |
 
 Itens desta auditoria que **já estavam corrigidos em `main`** e cuja linha acima está
