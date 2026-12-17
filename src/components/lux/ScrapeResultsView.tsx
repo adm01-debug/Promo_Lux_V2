@@ -7,6 +7,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { toast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { DatabaseIcon, RefreshCw, Trash2, CheckCircle2, Building2, Loader2, Search, FileJson, Eye, RotateCcw, Download } from "lucide-react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -63,6 +64,7 @@ export const ScrapeResultsView = () => {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const confirmarAcao = useConfirmarAcao();
 
   const { data: jobs } = useQuery({
     queryKey: ["scrape-jobs-lite"],
@@ -524,7 +526,16 @@ export const ScrapeResultsView = () => {
                                   variant="ghost"
                                   className="gap-1.5 text-xs text-destructive hover:text-destructive"
                                   disabled={deleteMutation.isPending}
-                                  onClick={() => deleteMutation.mutate(row.id)}
+                                  onClick={() =>
+                                    void confirmarAcao(
+                                      {
+                                        titulo: "Excluir este resultado?",
+                                        descricao: "O registro raspado sai da lista. Não há como recuperá-lo.",
+                                        rotulo: "Excluir resultado",
+                                      },
+                                      () => deleteMutation.mutate(row.id),
+                                    )
+                                  }
                                 >
                                   <Trash2 className="h-3.5 w-3.5" /> Excluir
                                 </Button>

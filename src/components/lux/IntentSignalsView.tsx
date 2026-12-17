@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useDemo } from "@/contexts/demo-context";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { DEMO_INTENT_SIGNALS } from "@/lib/demoData";
 import { Radar, TrendingUp, Eye, Globe, Briefcase, Plus, Loader2, Trash2, Pencil, Cpu, ChevronDown, ChevronRight, Building2, Newspaper, UserMinus, UserCog, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -128,6 +129,7 @@ export const IntentSignalsView = () => {
   const { isDemoMode } = useDemo();
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const confirmarAcao = useConfirmarAcao();
   const [createOpen, setCreateOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [editingSignal, setEditingSignal] = useState<Tables<"intent_signals"> | null>(null);
@@ -605,7 +607,16 @@ export const IntentSignalsView = () => {
                       <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground" onClick={() => openEdit(sig)}>
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
-                      <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() => deleteMutation.mutate(sig.id)}>
+                      <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() =>
+                          void confirmarAcao(
+                            {
+                              titulo: "Excluir este sinal?",
+                              descricao: "O sinal sai do feed e do histórico da empresa. Não há como desfazer.",
+                              rotulo: "Excluir sinal",
+                            },
+                            () => deleteMutation.mutate(sig.id),
+                          )
+                        }>
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     </div>

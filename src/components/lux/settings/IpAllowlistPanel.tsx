@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ShieldCheck, ShieldAlert, Plus, Trash2, Loader2, Globe } from "lucide-react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,6 +12,7 @@ export function IpAllowlistPanel() {
   const { rules, status, enabled, isLoading, addRule, removeRule, setEnabled, isSaving } = useIpAllowlist();
   const [cidr, setCidr] = useState("");
   const [label, setLabel] = useState("");
+  const confirmarAcao = useConfirmarAcao();
 
   const handleAdd = async () => {
     if (!cidr.trim()) return;
@@ -123,7 +125,16 @@ export function IpAllowlistPanel() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  onClick={() => removeRule(rule.id)}
+                  onClick={() =>
+                    void confirmarAcao(
+                      {
+                        titulo: "Remover esta faixa de IP?",
+                        descricao: `Quem acessa de ${rule.cidr} perde o acesso assim que a regra sair. Se esta for a sua própria faixa, você também é bloqueado.`,
+                        rotulo: "Remover faixa",
+                      },
+                      () => removeRule(rule.id),
+                    )
+                  }
                   disabled={isSaving}
                   aria-label={`Remover regra ${rule.cidr}`}
                 >

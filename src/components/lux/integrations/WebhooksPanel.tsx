@@ -12,6 +12,7 @@ import { ptBR } from "date-fns/locale";
 import { useWebhooks, useWebhookDeliveries, useWebhookHealth, resumirMotivo, WEBHOOK_EVENTS, type Webhook } from "@/hooks/useWebhooks";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 const STATUS_COLORS: Record<string, string> = {
   success: "bg-success/20 text-success",
@@ -28,6 +29,7 @@ export function WebhooksPanel() {
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [events, setEvents] = useState<string[]>([]);
+  const confirmarAcao = useConfirmarAcao();
   const [selected, setSelected] = useState<Webhook | null>(null);
 
   const submit = async () => {
@@ -89,7 +91,16 @@ export function WebhooksPanel() {
               <Button size="icon" variant="ghost" onClick={() => updateWebhook.mutate({ id: h.id, active: !h.active })} title="Ativar/desativar" aria-label={h.active ? "Desativar webhook" : "Ativar webhook"}>
                 <Power className={cn("h-3.5 w-3.5", h.active && "text-success")} />
               </Button>
-              <Button size="icon" variant="ghost" onClick={() => deleteWebhook.mutate(h.id)} title="Excluir" aria-label="Excluir webhook">
+              <Button size="icon" variant="ghost" onClick={() =>
+                  void confirmarAcao(
+                    {
+                      titulo: "Excluir este webhook?",
+                      descricao: `"${h.name}" para de receber eventos imediatamente e o histórico de entregas some junto.`,
+                      rotulo: "Excluir webhook",
+                    },
+                    () => deleteWebhook.mutate(h.id),
+                  )
+                } title="Excluir" aria-label="Excluir webhook">
                 <Trash2 className="h-3.5 w-3.5 text-destructive" />
               </Button>
             </div>

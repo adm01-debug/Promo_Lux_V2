@@ -245,6 +245,8 @@ describe("avisos de erro nas mutacoes (etapa 216)", () => {
     const botao = container.querySelector("button.text-destructive") as HTMLButtonElement;
     expect(botao).not.toBeNull();
     fireEvent.click(botao);
+    // A-094: excluir pergunta antes; o aviso de erro só vem depois do "sim".
+    fireEvent.click(await screen.findByRole("button", { name: "Excluir campanha" }));
 
     await waitFor(() => expect(toast).toHaveBeenCalled());
     const aviso = ultimoAviso();
@@ -262,6 +264,8 @@ describe("avisos de erro nas mutacoes (etapa 216)", () => {
     const botao = container.querySelector("button.text-destructive") as HTMLButtonElement;
     expect(botao).not.toBeNull();
     fireEvent.click(botao);
+    // A-094: excluir pergunta antes; o aviso de erro só vem depois do "sim".
+    fireEvent.click(await screen.findByRole("button", { name: "Excluir sinal" }));
 
     await waitFor(() => expect(toast).toHaveBeenCalled());
     const aviso = ultimoAviso();

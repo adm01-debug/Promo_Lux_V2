@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { validateCampaign } from "@/lib/schemas/campaign";
 import { dataDeInicioParaIso, dataDeInicioParaCampo, situacaoDeInicio } from "@/lib/campaign-start";
 import { useDemo } from "@/contexts/demo-context";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { useUnsavedChanges } from "@/hooks/unsaved-changes-context";
 import { DEMO_CAMPAIGNS } from "@/lib/demoData";
 import { Mail, Plus, Play, Pause, BarChart3, Users, Clock, Trash2, Loader2, CheckCircle2, Pencil, Activity, FileText, Wand2, Inbox } from "lucide-react";
@@ -74,6 +75,7 @@ export const CampaignsView = () => {
   const canCreate = useCan("campaigns", "create");
   const canEdit = useCan("campaigns", "edit");
   const canDelete = useCan("campaigns", "delete");
+  const confirmarAcao = useConfirmarAcao();
   const queryClient = useQueryClient();
   const { setHasUnsavedChanges, confirmNavigation } = useUnsavedChanges();
   const [createOpen, setCreateOpen] = useState(false);
@@ -574,7 +576,16 @@ export const CampaignsView = () => {
                         size="sm"
                         variant="ghost"
                         className="text-destructive hover:text-destructive h-8"
-                        onClick={() => deleteMutation.mutate(campaign.id)}
+                        onClick={() =>
+                          void confirmarAcao(
+                            {
+                              titulo: "Excluir esta campanha?",
+                              descricao: `"${campaign.name}" sai da lista com as métricas e os disparos registrados. Não há como desfazer.`,
+                              rotulo: "Excluir campanha",
+                            },
+                            () => deleteMutation.mutate(campaign.id),
+                          )
+                        }
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
