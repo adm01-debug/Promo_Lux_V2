@@ -25,6 +25,7 @@ import {
   Building,
   Truck,
   LifeBuoy,
+  KeyRound,
 } from "lucide-react";
 import { View } from "@/hooks/useNavigationHistory";
 import type { Action, Entity } from "@/lib/permissions";
@@ -111,6 +112,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "organizations", label: "Workspaces", icon: Users2, section: "Sistema" },
   { path: "/admin/companies", label: "Empresas (Admin)", icon: Building, adminOnly: true },
   { path: "/admin/plataforma", label: "Plataforma (Admin)", icon: ShieldCheck, adminOnly: true },
+  { path: "/settings/cnpj", label: "Enriquecimento por CNPJ", icon: KeyRound },
   { id: "integrations", label: "API & Webhooks", icon: Webhook },
   { id: "org-violations", label: "Violações de Org", icon: ShieldAlert },
   { id: "rls-discovery", label: "RLS Discovery", icon: ShieldCheck },

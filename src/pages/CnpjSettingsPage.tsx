@@ -12,6 +12,7 @@ import { useCnpjEnrichFailures } from "@/hooks/useCnpjEnrichFailures";
 import { describeEnrichFailure } from "@/lib/enrichFailureMessages";
 import { DemoNotice } from "@/components/lux/DemoNotice";
 import { useDemo } from "@/contexts/demo-context";
+import { VoltarAoApp } from "@/components/lux/VoltarAoApp";
 
 
 interface StatusResponse {
@@ -51,6 +52,8 @@ export default function CnpjSettingsPage() {
 
   return (
     <div className="mx-auto max-w-4xl p-6 space-y-6">
+      {/* A-099: rota sem menu lateral — a saída tem de estar na própria tela. */}
+      <VoltarAoApp />
       <header>
         <h1 className="text-2xl font-bold tracking-tight">Enriquecimento por CNPJ</h1>
         <p className="text-sm text-muted-foreground">

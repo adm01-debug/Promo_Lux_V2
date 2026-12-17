@@ -1,5 +1,5 @@
 import { ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { VoltarAoApp } from "@/components/lux/VoltarAoApp";
 import { DemoNotice } from "@/components/lux/DemoNotice";
 import { useDemo } from "@/contexts/demo-context";
 import { PapeisGlobaisCard } from "@/components/lux/admin/PapeisGlobaisCard";
@@ -38,9 +38,7 @@ export default function AdminPlatform() {
             Papéis que valem em toda a plataforma e as novidades que todo usuário vê.
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={() => window.location.assign("/")}>
-          Voltar ao app
-        </Button>
+        <VoltarAoApp />
       </header>
 
       <PapeisGlobaisCard />

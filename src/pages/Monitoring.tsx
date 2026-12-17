@@ -85,6 +85,7 @@ import { downloadCsv } from "@/lib/csv";
 import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useConfirm } from "@/hooks/confirm-context";
+import { VoltarAoApp } from "@/components/lux/VoltarAoApp";
 import { rotuloDoStatus, podeCancelar } from "@/lib/monitoringJobStatus";
 
 type ScrapeJobRow = Tables<"scrape_jobs">;
@@ -342,6 +343,9 @@ const AutomationMonitoring = () => {
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col gap-2">
+        {/* A-099: esta rota abre sem menu lateral; sem isto a única saída era o
+            botão "voltar" do navegador. */}
+        <VoltarAoApp />
         <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent">
           Monitoramento de Automações
         </h1>
