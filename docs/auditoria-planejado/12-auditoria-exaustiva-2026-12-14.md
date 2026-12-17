@@ -535,6 +535,8 @@ Environment `Production`.
 | A-134   | `ece5343` | Mapeamento da resposta da Lusha sai do `serve()` e ganha 10 testes de contrato com o formato real do fornecedor | Deploy da edge `lusha-reveal`        |
 | A-153   | `fd4db60` | Página pública de privacidade com os 11 operadores reais (inclui o provedor de IA), dado pessoal de terceiro declarado, transferência internacional e prazos de retenção; DPA, ROPA e LGPD.md corrigidos junto | — (front e docs)                     |
 | A-154   | `6ba5447` | Roteiro de comunicação de incidente à ANPD e aos titulares (3 dias úteis, 8 itens, modelo) + registro obrigatório de 5 anos | — (só docs)                          |
+| A-124   | `1deb5c1` | Fluxo LGPD do titular testado no front: 8 testes de `useDsar` e 8 do painel de exclusão de conta (+ texto quebrado na tela corrigido) | — (só front)                         |
+| A-157   | `176b1ec` | Eliminação de conta executa sozinha no vencimento (cron diário + `process_due_account_deletions`), inclusive para titular sem organização | Merge (migration) · **liga apagamento automático** |
 | (extra) | `c474461` | `create_dsar_request` sem sobrecarga: registrar pedido de titular sem handle/URL deixa de falhar                                                          | Merge (migration)                    |
 
 Itens desta auditoria que **já estavam corrigidos em `main`** e cuja linha acima está
