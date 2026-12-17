@@ -15,6 +15,7 @@ import { useCan } from "@/hooks/usePermissions";
 import { ActiveSessionsPanel } from "@/components/lux/settings/ActiveSessionsPanel";
 import { RLSVerificationPanel } from "@/components/lux/settings/RLSVerificationPanel";
 import { ExposicaoDeVisitanteCard } from "@/components/lux/settings/ExposicaoDeVisitanteCard";
+import { RestosDeEmpresaApagadaCard } from "@/components/lux/settings/RestosDeEmpresaApagadaCard";
 import { DsarPanel } from "@/components/lux/settings/DsarPanel";
 import { RLSRegistryCoverage } from "@/components/lux/settings/RLSRegistryCoverage";
 import { MFASetup } from "@/components/lux/settings/MFASetup";
@@ -332,6 +333,7 @@ export const SettingsView = () => {
                   <RLSVerificationPanel />
                   {/* A-016: o dono confere aqui que visitante sem login nao alcanca tabela. */}
                   <ExposicaoDeVisitanteCard />
+                  <RestosDeEmpresaApagadaCard />
 
                   <Separator className="bg-border/30" />
                   <DsarPanel />

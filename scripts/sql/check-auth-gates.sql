@@ -1067,4 +1067,57 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 23) A-030: diagnostico e limpeza de restos de empresa apagada
+-- -----------------------------------------------------------------------------
+-- As duas funcoes sao de plataforma: leitura do estado e limpeza sob
+-- confirmacao. A limpeza NAO pode apagar `audit_logs` — a trilha fica, so o
+-- ponteiro quebrado vira NULL. Sem este bloco, uma reescrita descuidada apagaria
+-- auditoria em producao sem ninguem notar.
+-- =============================================================================
+DO $$
+DECLARE
+  _leitura text;
+  _limpeza text;
+  _nao_validadas integer;
+BEGIN
+  SELECT p.prosrc INTO _leitura
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.proname = 'restos_de_empresa_apagada';
+  IF _leitura IS NULL THEN
+    RAISE EXCEPTION 'FALHOU 23: restos_de_empresa_apagada nao existe -- o dono perde a unica tela do problema';
+  END IF;
+  IF position('assert_service_or_platform_admin()' IN _leitura) = 0 THEN
+    RAISE EXCEPTION 'FALHOU 23b: restos_de_empresa_apagada sem trava -- qualquer usuario leria a contagem de todas as empresas';
+  END IF;
+
+  SELECT p.prosrc INTO _limpeza
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.proname = 'limpar_restos_de_empresa_apagada';
+  IF _limpeza IS NULL THEN
+    RAISE EXCEPTION 'FALHOU 23c: limpar_restos_de_empresa_apagada nao existe';
+  END IF;
+  IF position('assert_service_or_platform_admin()' IN _limpeza) = 0 THEN
+    RAISE EXCEPTION 'FALHOU 23d: limpar_restos_de_empresa_apagada sem trava -- qualquer usuario apagaria dado de todas as empresas';
+  END IF;
+  IF position('ponteiro_anulado' IN _limpeza) = 0
+     OR _limpeza !~* 'audit_logs' THEN
+    RAISE EXCEPTION 'FALHOU 23e: a limpeza perdeu o tratamento especial de audit_logs -- a trilha de auditoria seria apagada';
+  END IF;
+  IF _limpeza !~* 'IF NOT _confirmar THEN' THEN
+    RAISE EXCEPTION 'FALHOU 23f: a limpeza perdeu a confirmacao -- apagaria dado sem o dono pedir';
+  END IF;
+
+  SELECT count(*) INTO _nao_validadas
+    FROM pg_constraint c
+   WHERE c.contype = 'f'
+     AND c.confrelid = 'public.organizations'::regclass
+     AND NOT c.convalidated;
+
+  RAISE NOTICE 'OK: diagnostico e limpeza de restos no lugar (% chave(s) ainda sem checagem do passado)', _nao_validadas;
+END;
+$$;
+
 ROLLBACK;

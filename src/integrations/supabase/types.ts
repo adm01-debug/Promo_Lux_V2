@@ -8913,6 +8913,10 @@ export type Database = {
         }
         Returns: string
       }
+      limpar_restos_de_empresa_apagada: {
+        Args: { _confirmar?: boolean }
+        Returns: Json
+      }
       org_member_last_ips: {
         Args: { _org_id: string }
         Returns: {
@@ -9147,6 +9151,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      restos_de_empresa_apagada: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       rollback_retry_advisory: {
         Args: { _advisory_id: string }
