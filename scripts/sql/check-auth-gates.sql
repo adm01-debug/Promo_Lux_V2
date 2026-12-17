@@ -1120,4 +1120,33 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 24) A-045: toda funcao de `public` fixa o caminho de busca
+-- -----------------------------------------------------------------------------
+-- Sem `SET search_path`, quem chama decide onde o Postgres procura tabela e
+-- funcao: um schema plantado na frente do `public` troca o que a funcao enxerga.
+-- Em funcao SECURITY DEFINER isso vira escalada de privilegio.
+-- =============================================================================
+DO $$
+DECLARE
+  _soltas text;
+BEGIN
+  SELECT string_agg(p.proname || CASE WHEN p.prosecdef THEN ' (SECURITY DEFINER)' ELSE '' END, ', '
+                    ORDER BY p.proname)
+    INTO _soltas
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.prokind = 'f'
+     AND NOT EXISTS (
+       SELECT 1 FROM unnest(coalesce(p.proconfig, ARRAY[]::text[])) c
+        WHERE c LIKE 'search_path=%'
+     );
+  IF _soltas IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 24: funcao sem search_path fixo: % -- quem chama escolhe onde o Postgres procura', _soltas;
+  END IF;
+
+  RAISE NOTICE 'OK: toda funcao de public fixa o search_path';
+END;
+$$;
+
 ROLLBACK;
