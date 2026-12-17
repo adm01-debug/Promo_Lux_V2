@@ -25,7 +25,7 @@ interface StatusResponse {
 
 export default function CnpjSettingsPage() {
   const { isDemoMode } = useDemo();
-  const { enabled, setEnabled } = useCnpjAutoEnrichSetting();
+  const { enabled, setEnabled, canManage, isLoading: carregandoPreferencia, isSaving } = useCnpjAutoEnrichSetting();
   const [status, setStatus] = useState<StatusResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -132,14 +132,30 @@ export default function CnpjSettingsPage() {
             <div>
               <p className="font-medium">Auto-preencher ao detectar CNPJ válido</p>
               <p className="text-xs text-muted-foreground">
-                Preferência por dispositivo — respeita cache local e a fila de reprocessamento.
+                Chave da organização (A-114): vale para todos os membros e aparelhos. Respeita cache local e a
+                fila de reprocessamento.
               </p>
+              {!carregandoPreferencia && !canManage && (
+                <p className="text-xs text-muted-foreground mt-1">
+                  Só um administrador da organização pode mudar este interruptor.
+                </p>
+              )}
             </div>
             <Switch
               checked={enabled}
+              disabled={carregandoPreferencia || isSaving || !canManage}
               onCheckedChange={(v) => {
-                setEnabled(v);
-                toast.success(v ? "Auto-enriquecimento ativado" : "Auto-enriquecimento desativado");
+                void setEnabled(v)
+                  .then(() => {
+                    toast.success(
+                      v
+                        ? "Auto-enriquecimento ativado para a organização"
+                        : "Auto-enriquecimento desativado para a organização",
+                    );
+                  })
+                  .catch(() => {
+                    toast.error("Não foi possível gravar a preferência da organização.");
+                  });
               }}
               aria-label="Alternar enriquecimento automático de CNPJ"
             />

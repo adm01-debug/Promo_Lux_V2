@@ -5295,6 +5295,7 @@ export type Database = {
       }
       organizations: {
         Row: {
+          cnpj_auto_enrich_enabled: boolean
           created_at: string
           id: string
           ip_allowlist_enabled: boolean
@@ -5307,6 +5308,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          cnpj_auto_enrich_enabled?: boolean
           created_at?: string
           id?: string
           ip_allowlist_enabled?: boolean
@@ -5319,6 +5321,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          cnpj_auto_enrich_enabled?: boolean
           created_at?: string
           id?: string
           ip_allowlist_enabled?: boolean
@@ -7938,6 +7941,8 @@ export type Database = {
       admin_mfa_policy: { Args: never; Returns: Json }
       org_mfa_policy: { Args: { p_org_id: string }; Returns: Json }
       set_org_mfa_required: { Args: { p_org_id: string; p_required: boolean }; Returns: Json }
+      org_cnpj_auto_enrich: { Args: { p_org_id: string }; Returns: Json }
+      set_org_cnpj_auto_enrich: { Args: { p_org_id: string; p_enabled: boolean }; Returns: Json }
       cancel_account_deletion: { Args: never; Returns: Json }
       my_account_deletion_request: { Args: never; Returns: Json }
       org_credit_budget_status: {
