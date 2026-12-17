@@ -339,4 +339,56 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- 11. A matriz de permissoes decide as escritas de negocio (A-008)
+-- ---------------------------------------------------------------------------
+-- Antes da A-008 as escritas olhavam so' o papel (`has_org_role(..., 'sdr')`) e
+-- a matriz que o admin edita na tela era enfeite. Aqui conferimos que cada
+-- tabela de negocio pergunta a matriz em INSERT, UPDATE e DELETE.
+DO $$
+DECLARE
+  _tabela text;
+  _cmd    "char";
+  _acao   text;
+  _alvo   text;
+  _faltando text[] := ARRAY[]::text[];
+BEGIN
+  FOREACH _tabela IN ARRAY ARRAY[
+    'companies', 'stakeholders', 'deals', 'campaigns', 'workflows', 'scrape_jobs'
+  ] LOOP
+    _alvo := '%has_permission(organization_id, auth.uid(), ' || quote_literal(_tabela) || '%';
+    FOR _cmd, _acao IN SELECT * FROM (VALUES ('a'::"char", 'create'), ('w', 'update'), ('d', 'delete')) AS v(c, a) LOOP
+      IF NOT EXISTS (
+        SELECT 1
+          FROM pg_policy p
+          JOIN pg_class c ON c.oid = p.polrelid
+          JOIN pg_namespace n ON n.oid = c.relnamespace
+         WHERE n.nspname = 'public'
+           AND c.relname = _tabela
+           AND p.polcmd = _cmd
+           AND (
+             coalesce(pg_get_expr(p.polqual, p.polrelid), '') LIKE _alvo
+             OR coalesce(pg_get_expr(p.polwithcheck, p.polrelid), '') LIKE _alvo
+           )
+      ) THEN
+        _faltando := _faltando || (_tabela || '/' || _acao);
+      END IF;
+    END LOOP;
+  END LOOP;
+
+  IF array_length(_faltando, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 11: escrita de negocio sem consultar a matriz de permissoes em: %',
+      array_to_string(_faltando, ', ');
+  END IF;
+
+  -- O gatilho da lixeira tambem precisa perguntar a matriz, senao a policy
+  -- libera e o gatilho recusa (foi assim que a A-008 quebrou da primeira vez).
+  IF (SELECT prosrc FROM pg_proc WHERE proname = 'enforce_soft_delete_admin_only') NOT LIKE '%has_permission%' THEN
+    RAISE EXCEPTION 'FALHOU 11b: gatilho da lixeira voltou a ignorar a matriz de permissoes';
+  END IF;
+
+  RAISE NOTICE 'OK: matriz de permissoes decide as escritas das 6 tabelas de negocio';
+END;
+$$;
+
 ROLLBACK;
