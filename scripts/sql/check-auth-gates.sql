@@ -1,0 +1,284 @@
+-- =============================================================================
+-- Guarda de comportamento — portoes de autenticacao (A-131)
+-- =============================================================================
+-- A auditoria 12 (A-131) apontou que o limite de tentativas de login e o
+-- segundo fator do administrador nao tinham teste nenhum: so' existia teste de
+-- tela (`mfa-policy.test.ts`) e de redirecionamento (`safe-next-path.test.ts`).
+-- Nenhum deles toca as funcoes que de fato barram o acesso.
+--
+-- Este script exercita as tres funcoes no banco e falha (exit != 0) se o
+-- comportamento mudar:
+--   1. public.check_auth_rate_limit(text, integer, integer)
+--   2. public.check_auth_rate_limit_distinct_ips(text, text, integer)
+--   3. public.aal2_quando_mfa_obrigatorio()
+--
+-- Roda dentro de uma transacao que termina em ROLLBACK: nada do que ele escreve
+-- sobrevive, entao e' seguro apontar para qualquer banco de teste. `now()` e'
+-- fixo dentro da transacao, o que e' exatamente o que permite simular a janela
+-- mexendo em `last_attempt` em vez de esperar 15 minutos.
+--
+-- Uso: psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f scripts/sql/check-auth-gates.sql
+-- =============================================================================
+
+BEGIN;
+
+DO $$
+DECLARE
+  v_chave text := 'teste-a131@exemplo.com|203.0.113.7';
+  v_r jsonb;
+  v_locked_1 timestamptz;
+  v_locked_2 timestamptz;
+  v_erro text;
+  v_i integer;
+BEGIN
+  -- ---------------------------------------------------------------------
+  -- 1. check_auth_rate_limit — identificador vazio e' recusado (22023)
+  -- ---------------------------------------------------------------------
+  BEGIN
+    PERFORM public.check_auth_rate_limit('   ', 5, 15);
+    RAISE EXCEPTION 'FALHOU 1a: identificador em branco deveria ser recusado';
+  EXCEPTION
+    WHEN sqlstate '22023' THEN NULL;  -- esperado
+  END;
+
+  BEGIN
+    PERFORM public.check_auth_rate_limit(NULL, 5, 15);
+    RAISE EXCEPTION 'FALHOU 1b: identificador nulo deveria ser recusado';
+  EXCEPTION
+    WHEN sqlstate '22023' THEN NULL;  -- esperado
+  END;
+
+  -- ---------------------------------------------------------------------
+  -- 2. As tentativas ate' o teto nao bloqueiam e contam uma a uma
+  -- ---------------------------------------------------------------------
+  FOR v_i IN 1..4 LOOP
+    v_r := public.check_auth_rate_limit(v_chave, 5, 15);
+    IF (v_r ->> 'attempts')::int <> v_i THEN
+      RAISE EXCEPTION 'FALHOU 2a: tentativa % contou % (esperado %)',
+        v_i, v_r ->> 'attempts', v_i;
+    END IF;
+    IF (v_r ->> 'locked')::boolean THEN
+      RAISE EXCEPTION 'FALHOU 2b: bloqueou na tentativa % (teto e 5)', v_i;
+    END IF;
+    IF (v_r ->> 'remainingSec')::int <> 0 THEN
+      RAISE EXCEPTION 'FALHOU 2c: tentativa % devolveu espera % sem bloqueio',
+        v_i, v_r ->> 'remainingSec';
+    END IF;
+  END LOOP;
+
+  -- ---------------------------------------------------------------------
+  -- 3. A tentativa que atinge o teto bloqueia pela janela inteira
+  -- ---------------------------------------------------------------------
+  v_r := public.check_auth_rate_limit(v_chave, 5, 15);
+  IF (v_r ->> 'attempts')::int <> 5 THEN
+    RAISE EXCEPTION 'FALHOU 3a: quinta tentativa contou %', v_r ->> 'attempts';
+  END IF;
+  IF NOT (v_r ->> 'locked')::boolean THEN
+    RAISE EXCEPTION 'FALHOU 3b: quinta tentativa nao bloqueou';
+  END IF;
+  IF (v_r ->> 'alreadyLocked')::boolean THEN
+    RAISE EXCEPTION 'FALHOU 3c: quinta tentativa veio como bloqueio anterior';
+  END IF;
+  -- 15 min = 900 s; a funcao arredonda para cima.
+  IF (v_r ->> 'remainingSec')::int NOT BETWEEN 890 AND 900 THEN
+    RAISE EXCEPTION 'FALHOU 3d: espera devolvida foi % (esperado ~900)',
+      v_r ->> 'remainingSec';
+  END IF;
+
+  SELECT locked_until INTO v_locked_1
+    FROM public.auth_rate_limits WHERE identifier = v_chave;
+
+  -- ---------------------------------------------------------------------
+  -- 4. Request negada durante o bloqueio NAO estende o bloqueio
+  --    (regressao da etapa 037: cada negativa somava 15 min e a conta
+  --     ficava presa para sempre enquanto o atacante insistisse)
+  -- ---------------------------------------------------------------------
+  FOR v_i IN 1..3 LOOP
+    v_r := public.check_auth_rate_limit(v_chave, 5, 15);
+    IF NOT (v_r ->> 'alreadyLocked')::boolean THEN
+      RAISE EXCEPTION 'FALHOU 4a: request % durante o bloqueio nao veio como alreadyLocked', v_i;
+    END IF;
+    IF (v_r ->> 'attempts')::int <> 5 THEN
+      RAISE EXCEPTION 'FALHOU 4b: request % durante o bloqueio contou % tentativas',
+        v_i, v_r ->> 'attempts';
+    END IF;
+  END LOOP;
+
+  SELECT locked_until INTO v_locked_2
+    FROM public.auth_rate_limits WHERE identifier = v_chave;
+  IF v_locked_2 IS DISTINCT FROM v_locked_1 THEN
+    RAISE EXCEPTION 'FALHOU 4c: bloqueio foi estendido de % para %', v_locked_1, v_locked_2;
+  END IF;
+
+  -- ---------------------------------------------------------------------
+  -- 5. Passada a janela, o contador zera e a conta volta a tentar
+  -- ---------------------------------------------------------------------
+  UPDATE public.auth_rate_limits
+     SET last_attempt = now() - interval '20 minutes',
+         locked_until = now() - interval '5 minutes'
+   WHERE identifier = v_chave;
+
+  v_r := public.check_auth_rate_limit(v_chave, 5, 15);
+  IF (v_r ->> 'attempts')::int <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 5a: depois da janela o contador ficou em %', v_r ->> 'attempts';
+  END IF;
+  IF (v_r ->> 'locked')::boolean OR (v_r ->> 'alreadyLocked')::boolean THEN
+    RAISE EXCEPTION 'FALHOU 5b: depois da janela a conta continuou bloqueada';
+  END IF;
+
+  -- ---------------------------------------------------------------------
+  -- 6. Espaco em volta e chave gigante caem na MESMA linha
+  --    (left(btrim(...), 254): senao daria para furar o teto so' mudando
+  --     o espacamento ou o tamanho do e-mail)
+  -- ---------------------------------------------------------------------
+  v_r := public.check_auth_rate_limit('  ' || v_chave || '  ', 5, 15);
+  IF (v_r ->> 'attempts')::int <> 2 THEN
+    RAISE EXCEPTION 'FALHOU 6a: chave com espaco criou contagem separada (%)',
+      v_r ->> 'attempts';
+  END IF;
+
+  v_r := public.check_auth_rate_limit(rpad('x', 300, 'x'), 5, 15);
+  IF (v_r ->> 'attempts')::int <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 6b: chave de 300 caracteres contou %', v_r ->> 'attempts';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM public.auth_rate_limits
+     WHERE identifier = rpad('x', 254, 'x')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 6c: chave de 300 caracteres nao foi cortada em 254';
+  END IF;
+
+  -- ---------------------------------------------------------------------
+  -- 7. Teto de identificadores distintos por IP
+  -- ---------------------------------------------------------------------
+  INSERT INTO public.auth_rate_limits (identifier, attempts, last_attempt)
+  SELECT 'alvo' || g || '@exemplo.com|198.51.100.9', 1, now()
+    FROM generate_series(1, 9) g;
+
+  v_r := public.check_auth_rate_limit_distinct_ips('novo@exemplo.com', '198.51.100.9', 10);
+  IF (v_r ->> 'exceeded')::boolean THEN
+    RAISE EXCEPTION 'FALHOU 7a: 9 identificadores no mesmo IP ja estouraram o teto de 10';
+  END IF;
+
+  INSERT INTO public.auth_rate_limits (identifier, attempts, last_attempt)
+  VALUES ('alvo10@exemplo.com|198.51.100.9', 1, now());
+
+  v_r := public.check_auth_rate_limit_distinct_ips('novo@exemplo.com', '198.51.100.9', 10);
+  IF NOT (v_r ->> 'exceeded')::boolean THEN
+    RAISE EXCEPTION 'FALHOU 7b: 10 identificadores no mesmo IP nao estouraram o teto de 10';
+  END IF;
+  IF (v_r ->> 'distinct')::int <> 10 THEN
+    RAISE EXCEPTION 'FALHOU 7c: contou % identificadores (esperado 10)', v_r ->> 'distinct';
+  END IF;
+
+  -- Linha velha nao conta: o teto e' por janela, nao historico.
+  UPDATE public.auth_rate_limits
+     SET last_attempt = now() - interval '20 minutes'
+   WHERE identifier LIKE '%|198.51.100.9';
+
+  v_r := public.check_auth_rate_limit_distinct_ips('novo@exemplo.com', '198.51.100.9', 10);
+  IF (v_r ->> 'distinct')::int <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 7d: tentativas fora da janela ainda contam (%)',
+      v_r ->> 'distinct';
+  END IF;
+
+  -- Sem IP confiavel o portao e' fail-open de proposito (o teto por
+  -- identificador continua valendo); se isso mudar, o login quebra.
+  FOR v_i IN 1..2 LOOP
+    v_r := public.check_auth_rate_limit_distinct_ips(
+      'novo@exemplo.com', CASE v_i WHEN 1 THEN 'unknown' ELSE '  ' END, 10);
+    IF (v_r ->> 'exceeded')::boolean OR (v_r ->> 'distinct')::int <> 0 THEN
+      RAISE EXCEPTION 'FALHOU 7e: IP desconhecido deixou de ser fail-open (%)', v_r;
+    END IF;
+  END LOOP;
+
+  RAISE NOTICE 'OK: limite de tentativas de login (7 cenarios)';
+END;
+$$;
+
+DO $$
+DECLARE
+  v_ok boolean;
+BEGIN
+  -- ---------------------------------------------------------------------
+  -- 8. aal2_quando_mfa_obrigatorio — o segundo fator do administrador
+  -- ---------------------------------------------------------------------
+  DELETE FROM public.feature_flags WHERE flag_key = 'require_admin_mfa';
+
+  -- Politica inexistente: a regra volta a ser so' o papel.
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated"}', true);
+  SELECT public.aal2_quando_mfa_obrigatorio() INTO v_ok;
+  IF NOT v_ok THEN
+    RAISE EXCEPTION 'FALHOU 8a: sem a politica cadastrada o portao fechou';
+  END IF;
+
+  -- Politica desligada: idem, mesmo sem segundo fator na sessao.
+  INSERT INTO public.feature_flags (flag_key, is_enabled, organization_id)
+  VALUES ('require_admin_mfa', false, NULL);
+  SELECT public.aal2_quando_mfa_obrigatorio() INTO v_ok;
+  IF NOT v_ok THEN
+    RAISE EXCEPTION 'FALHOU 8b: politica desligada fechou o portao';
+  END IF;
+
+  -- Politica ligada: senha sozinha (aal1) nao passa.
+  UPDATE public.feature_flags SET is_enabled = true WHERE flag_key = 'require_admin_mfa';
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated","aal":"aal1"}', true);
+  SELECT public.aal2_quando_mfa_obrigatorio() INTO v_ok;
+  IF v_ok THEN
+    RAISE EXCEPTION 'FALHOU 8c: sessao aal1 passou com a politica ligada — e a brecha da etapa 019';
+  END IF;
+
+  -- Politica ligada e nenhum claim de nivel: tambem nao passa.
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated"}', true);
+  SELECT public.aal2_quando_mfa_obrigatorio() INTO v_ok;
+  IF v_ok THEN
+    RAISE EXCEPTION 'FALHOU 8d: sessao sem claim de nivel passou com a politica ligada';
+  END IF;
+
+  -- Politica ligada e segundo fator cumprido: passa.
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated","aal":"aal2"}', true);
+  SELECT public.aal2_quando_mfa_obrigatorio() INTO v_ok;
+  IF NOT v_ok THEN
+    RAISE EXCEPTION 'FALHOU 8e: sessao aal2 foi barrada com a politica ligada';
+  END IF;
+
+  PERFORM set_config('request.jwt.claims', '', true);
+  RAISE NOTICE 'OK: segundo fator do administrador (5 cenarios)';
+END;
+$$;
+
+DO $$
+BEGIN
+  -- ---------------------------------------------------------------------
+  -- 9. Quem pode chamar cada portao
+  --    O limite de login so' e' chamado pela edge `auth-rate-limit` com
+  --    credencial de servico; expor para `anon`/`authenticated` deixaria
+  --    qualquer um inflar ou zerar o contador dos outros.
+  -- ---------------------------------------------------------------------
+  IF has_function_privilege('anon',
+       'public.check_auth_rate_limit(text,integer,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 9a: anon pode executar check_auth_rate_limit';
+  END IF;
+  IF has_function_privilege('authenticated',
+       'public.check_auth_rate_limit(text,integer,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 9b: authenticated pode executar check_auth_rate_limit';
+  END IF;
+  IF NOT has_function_privilege('service_role',
+       'public.check_auth_rate_limit(text,integer,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 9c: service_role perdeu o acesso a check_auth_rate_limit';
+  END IF;
+
+  IF has_function_privilege('anon',
+       'public.aal2_quando_mfa_obrigatorio()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 9d: anon pode executar aal2_quando_mfa_obrigatorio';
+  END IF;
+  IF NOT has_function_privilege('authenticated',
+       'public.aal2_quando_mfa_obrigatorio()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 9e: authenticated perdeu o acesso a aal2_quando_mfa_obrigatorio (as policies dependem dele)';
+  END IF;
+
+  RAISE NOTICE 'OK: permissoes de execucao dos portoes';
+END;
+$$;
+
+ROLLBACK;

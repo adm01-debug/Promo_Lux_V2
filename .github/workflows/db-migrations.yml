@@ -119,6 +119,15 @@ jobs:
           fi
           echo "OK: anon limitado as 4 RPCs publicas."
 
+      # A-131: o limite de tentativas de login e o segundo fator do admin viviam
+      # sem teste nenhum. Como o guard escreve (conta tentativas, liga e desliga
+      # a flag require_admin_mfa), o lugar dele e este banco descartavel, nao a
+      # conexao de leitura de producao do job "Database Guards".
+      - name: Portões de autenticação (limite de login + segundo fator)
+        env:
+          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: bash scripts/check-auth-gates.sh
+
       - name: Verificar drift entre migrations e schema resultante
         run: |
           DIFF=$(supabase db diff --local --schema public || true)
