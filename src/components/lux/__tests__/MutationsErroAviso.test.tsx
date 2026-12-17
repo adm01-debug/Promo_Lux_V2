@@ -313,4 +313,13 @@ describe("avisos de erro nas mutacoes (etapa 216)", () => {
     expect(aviso.description).toBe("permission denied for table automation_alerts");
     expect(aviso.variant).toBe("destructive");
   });
+
+  it("A-091: as 30 abas do monitoramento quebram em varias linhas", async () => {
+    render(<Monitoring />, { wrapper: envolver() });
+
+    const abas = await screen.findByRole("tablist");
+    // Em uma linha só, as últimas abas ficavam fora da tela no notebook.
+    expect(abas.className).toContain("flex-wrap");
+    expect(abas.className).toContain("h-auto");
+  });
 });

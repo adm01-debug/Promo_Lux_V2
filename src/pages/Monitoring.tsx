@@ -490,7 +490,10 @@ const AutomationMonitoring = () => {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="bg-secondary/50 border border-border/50">
+        {/* A-091: são 30 abas. Numa linha só (padrão do TabsList) elas
+            estouravam a largura do notebook e as últimas ficavam inalcançáveis;
+            `flex-wrap` + `h-auto` deixa a lista quebrar em várias linhas. */}
+        <TabsList className="flex h-auto flex-wrap justify-start gap-1 bg-secondary/50 border border-border/50">
           <TabsTrigger value="realtime" className="gap-2">
             <Activity className="h-4 w-4" />
             Tempo Real
