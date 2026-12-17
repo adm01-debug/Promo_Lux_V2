@@ -1,3 +1,9 @@
+/**
+ * Scoring IPC — a UNICA implementacao que roda de verdade (persiste `ipc_score`
+ * via `gmaps-proxy`). Nao recriar copia no front: ja existiu `src/lib/ipc.ts`
+ * com pesos e regras diferentes destes, nunca importada por componente nenhum,
+ * e foi removida para nao convergir em codigo morto divergente de novo.
+ */
 import { normalizarCriterios } from "./normalizarCriterios.ts";
 
 /** Criterios que o calculo sabe avaliar (ids gravados por `ICPConfigView`). */

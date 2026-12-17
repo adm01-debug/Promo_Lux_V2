@@ -255,11 +255,6 @@ export function touchCorrelationId(): { id: string; seq: number } {
   return { id: currentCorrelationId, seq: correlationSeq };
 }
 
-/** Lê sem mutar — útil em testes e telemetria paralela. */
-export function getCurrentCorrelationId(): string | null {
-  return currentCorrelationId;
-}
-
 /**
  * Força um novo flow no próximo evento. Chamar ao trocar de organização,
  * ao recuperar com sucesso (`refreshOrgAndRetry` ok) ou via testes.
