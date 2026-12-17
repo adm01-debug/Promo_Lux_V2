@@ -189,6 +189,14 @@ export function useAutomationsMonitor() {
     kpis,
     isLoading:
       companies.isLoading || queue.isLoading || events.isLoading || deadLetter.isLoading,
+    // A-096: a tela precisa distinguir "nada acontecendo" de "não consegui ler".
+    // Com qualquer uma das quatro consultas falhando, os KPIs mostrariam zero —
+    // afirmação falsa sobre a operação.
+    isError:
+      companies.isError || queue.isError || events.isError || deadLetter.isError,
+    error: (companies.error ?? queue.error ?? events.error ?? deadLetter.error) as
+      | Error
+      | null,
     refetchAll: () => {
       companies.refetch();
       queue.refetch();

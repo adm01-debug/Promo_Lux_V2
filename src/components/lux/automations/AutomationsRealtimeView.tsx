@@ -7,6 +7,7 @@ import { CompanyAutomationTable } from "./CompanyAutomationTable";
 import { AutomationQueuePanel } from "./AutomationQueuePanel";
 import { AutomationEventsFeed } from "./AutomationEventsFeed";
 import { useAutomationsMonitor } from "@/hooks/useAutomationsMonitor";
+import { DataError } from "@/components/lux/DataError";
 
 /**
  * Tela "Automações em Tempo Real": status por empresa (raspagem, enrichment e
@@ -14,7 +15,8 @@ import { useAutomationsMonitor } from "@/hooks/useAutomationsMonitor";
  * tudo atualizado ao vivo via Realtime.
  */
 export function AutomationsRealtimeView() {
-  const { companies, queue, events, kpis, isLoading, refetchAll } = useAutomationsMonitor();
+  const { companies, queue, events, kpis, isLoading, isError, error, refetchAll } =
+    useAutomationsMonitor();
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -39,6 +41,15 @@ export function AutomationsRealtimeView() {
         </Button>
       </div>
 
+      {/* A-096: com a leitura falhando, KPIs e abas mostrariam zero — a tela
+          diria que nada está rodando quando não conseguiu ler. */}
+      {isError ? (
+        <DataError
+          message={error?.message ?? "Não foi possível ler o estado das automações."}
+          onRetry={refetchAll}
+        />
+      ) : (
+        <>
       <AutomationKpiCards kpis={kpis} />
 
       <Card className="glass border-border/40">
@@ -76,6 +87,8 @@ export function AutomationsRealtimeView() {
           </Tabs>
         </CardContent>
       </Card>
+        </>
+      )}
     </div>
   );
 }
