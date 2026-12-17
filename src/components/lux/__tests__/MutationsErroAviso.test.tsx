@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ConfirmProvider } from "@/hooks/useConfirm";
 
 const toast = vi.hoisted(() => vi.fn());
 const estado = vi.hoisted(() => ({
@@ -169,7 +170,10 @@ function envolver() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={qc}>
-      <TooltipProvider>{children}</TooltipProvider>
+      <TooltipProvider>
+        {/* Monitoring pede confirmação antes de cancelar uma execução (A-093). */}
+        <ConfirmProvider>{children}</ConfirmProvider>
+      </TooltipProvider>
     </QueryClientProvider>
   );
 }
