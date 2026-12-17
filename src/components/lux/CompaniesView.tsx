@@ -28,6 +28,8 @@ import { LifecycleFunnel } from "./companies/LifecycleFunnel";
 import { aplicaFiltrosServidor, COLUNA_ORDENACAO } from "./companies/companyListFilters";
 import { useCan } from "@/hooks/usePermissions";
 import { useConfirm } from "@/hooks/confirm-context";
+import { useCnpjEnrich } from "@/hooks/useCnpjEnrich";
+import { camposDoEnriquecimento } from "@/lib/cnpjEnrichPatch";
 
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -104,6 +106,18 @@ const mapeiaEmpresa = (c: EmpresaDb): Company => ({
   visibility: c.visibility ?? null,
   lifecycleStage: (c.lifecycle_stage ?? "lead") as LifecycleStage,
 });
+
+/** Linha lida para o enriquecimento em massa por CNPJ (A-113). */
+interface EmpresaParaEnriquecer {
+  id: string;
+  cnpj: string | null;
+  sector: string | null;
+  location: string | null;
+  email: string | null;
+  phone: string | null;
+  employees: string | null;
+  version: number;
+}
 
 /** Linha mínima usada só para contar as facetas. */
 interface LinhaFaceta {
@@ -189,6 +203,9 @@ export const CompaniesView = () => {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isBulkDeleting, setIsBulkDeleting] = useState(false);
   const [isBulkEnriching, setIsBulkEnriching] = useState(false);
+  const [progressoEnriquecimento, setProgressoEnriquecimento] =
+    useState<{ feitas: number; total: number } | null>(null);
+  const { enrich: enrichCnpj } = useCnpjEnrich();
   const queryClient = useQueryClient();
   const itemsPerPage = ITENS_POR_PAGINA;
 
@@ -422,19 +439,81 @@ export const CompaniesView = () => {
     finally { setIsBulkDeleting(false); }
   }, [selectedIds, toast, queryClient]);
 
+  /**
+   * A-113 — antes este botão só gravava `enriched = true` e dizia "Empresas
+   * enriquecidas", sem chamar provedor nenhum: inflava o indicador de
+   * enriquecimento e o funil do painel. Agora consulta o CNPJ de cada empresa
+   * selecionada no provedor (`cnpj-enrich`), grava só o que voltou e marca
+   * `enriched` apenas quando o provedor respondeu. Empresa sem CNPJ não é
+   * marcada. A gravação leva `version` (A-119): edição simultânea não é
+   * sobrescrita em silêncio.
+   */
   const handleBulkEnrich = useCallback(async () => {
     if (selectedIds.size === 0) return;
+    if (isDemoMode) {
+      toast({
+        title: "Modo demonstração",
+        description: "O enriquecimento por CNPJ não roda com dados de exemplo.",
+      });
+      return;
+    }
+    const ids = Array.from(selectedIds);
     setIsBulkEnriching(true);
+    setProgressoEnriquecimento({ feitas: 0, total: ids.length });
     try {
-      const { error } = await db.from("companies").update({ enriched: true }).in("id", Array.from(selectedIds));
+      const { data: linhas, error } = await db
+        .from("companies")
+        .select("id, cnpj, sector, location, email, phone, employees, version")
+        .in("id", ids);
       if (error) throw error;
-      toast({ title: "Empresas enriquecidas", description: `${selectedIds.size} enriquecida(s).` });
+
+      const alvos = (linhas ?? []) as unknown as EmpresaParaEnriquecer[];
+      let enriquecidas = 0;
+      let semCnpj = 0;
+      let semRetorno = 0;
+      let naoGravadas = 0;
+
+      for (const [indice, alvo] of alvos.entries()) {
+        setProgressoEnriquecimento({ feitas: indice, total: alvos.length });
+        if (!alvo.cnpj) { semCnpj += 1; continue; }
+        const resultado = await enrichCnpj(alvo.cnpj);
+        if (!resultado) { semRetorno += 1; continue; }
+        const patch = camposDoEnriquecimento(alvo, resultado);
+        const { data: gravado, error: erroUpdate } = await db
+          .from("companies")
+          .update({
+            ...patch,
+            enriched: true,
+            ...(typeof alvo.version === "number" ? { version: alvo.version } : {}),
+          })
+          .eq("id", alvo.id)
+          .select("id");
+        if (erroUpdate || !gravado?.length) { naoGravadas += 1; continue; }
+        enriquecidas += 1;
+      }
+      setProgressoEnriquecimento({ feitas: alvos.length, total: alvos.length });
+
+      const detalhes = [
+        `${enriquecidas} enriquecida(s)`,
+        semCnpj ? `${semCnpj} sem CNPJ cadastrado` : null,
+        semRetorno ? `${semRetorno} sem retorno do provedor` : null,
+        naoGravadas ? `${naoGravadas} alterada(s) por outra pessoa` : null,
+      ].filter(Boolean).join(" · ");
+      toast({
+        title: enriquecidas > 0 ? "Enriquecimento concluído" : "Nada foi enriquecido",
+        description: detalhes,
+        variant: enriquecidas > 0 ? undefined : "destructive",
+      });
       setSelectedIds(new Set());
       queryClient.invalidateQueries({ queryKey: ["companies-list"] });
       queryClient.invalidateQueries({ queryKey: ["companies-facets"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
     } catch { toast({ title: "Erro ao enriquecer", variant: "destructive" }); }
-    finally { setIsBulkEnriching(false); }
-  }, [selectedIds, toast, queryClient]);
+    finally {
+      setIsBulkEnriching(false);
+      setProgressoEnriquecimento(null);
+    }
+  }, [selectedIds, isDemoMode, enrichCnpj, toast, queryClient]);
 
   const handleToggleStar = useCallback(async (id: string, starred: boolean) => {
     const company = paginatedItems.find((c) => c.id === id);
@@ -492,8 +571,18 @@ export const CompaniesView = () => {
           {selectedIds.size > 0 && (
             <>
               <span className="text-xs text-muted-foreground">{selectedIds.size} selecionada(s)</span>
-              <Button variant="outline" size="sm" className="gap-1.5 text-xs" onClick={handleBulkEnrich} disabled={isBulkEnriching}>
-                {isBulkEnriching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />} Enriquecer
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1.5 text-xs"
+                onClick={handleBulkEnrich}
+                disabled={isBulkEnriching}
+                aria-busy={isBulkEnriching}
+              >
+                {isBulkEnriching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                {progressoEnriquecimento
+                  ? `Enriquecendo ${progressoEnriquecimento.feitas}/${progressoEnriquecimento.total}`
+                  : "Enriquecer"}
               </Button>
               {canDelete && (
                 <Button variant="destructive" size="sm" className="gap-1.5 text-xs" onClick={handleBulkDelete} disabled={isBulkDeleting}>

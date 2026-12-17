@@ -36,6 +36,7 @@ const getScoreBg = (score: number) => getScoreBgClass(score, "padrao");
 
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { camposDoEnriquecimento } from "@/lib/cnpjEnrichPatch";
 
 interface Company {
   id: string;
@@ -130,12 +131,7 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
         toast({ title: "Enriquecimento indisponível", description: "O provedor não retornou dados para este CNPJ. Tente novamente em alguns minutos.", variant: "destructive" });
         return;
       }
-      const patch: Record<string, string> = {};
-      if (!company.sector && result.sector) patch.sector = result.cnae_code ? `${result.sector} (CNAE ${result.cnae_code})` : result.sector;
-      if (!company.location && result.location) patch.location = result.location;
-      if (!company.email && result.email) patch.email = result.email;
-      if (!company.phone && result.phone) patch.phone = result.phone;
-      if (!company.employees && result.size) patch.employees = result.size;
+      const patch = camposDoEnriquecimento(company, result);
       const filled = Object.keys(patch).length;
       // Envia `version` para o optimistic locking do withOrg (`.eq("version", ...)`):
       // se outro usuario salvou a empresa enquanto este modal estava aberto, o
