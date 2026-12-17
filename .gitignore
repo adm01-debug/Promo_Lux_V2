@@ -75,3 +75,6 @@ prs.json
 st.json
 deps.json
 ciruns.json
+
+# Inventário bruto da auditoria de órfãos (docs/auditoria-orfaos/) — gerado, não versionado
+.orfaos/
