@@ -1,8 +1,31 @@
 /**
- * Simple State Machine for Business Workflows
+ * Maquina de estados de `scrape_jobs`.
+ *
+ * Os estados sao EXATAMENTE os do enum `scrape_job_status` em producao
+ * (`pending, running, working, completed, failed, cancelled` — evidencia:
+ * `supabase/migrations/20261128233000_campaigns_status_enum_verificacao.sql:42`
+ * e os indices parciais de `scrape_jobs` no snapshot do banco). A versao
+ * anterior previa `paused`, que nao existe no banco, e desconhecia `working`
+ * e `cancelled`: um job nesses dois estados reais caia em
+ * `canTransitionScrapeJob` -> `states[atual] === undefined` -> `false`, e o
+ * worker recusava gravar a conclusao. O job ficava travado para sempre.
+ *
+ * Quem produz cada estado:
+ *  - `working`: sincronia com o fornecedor (`gmaps-proxy/index.ts:199-226`),
+ *    quando a busca esta rodando la fora;
+ *  - `cancelled`: botao "Interromper" da tela
+ *    (`JobDetailsSheet.tsx:168`, oferecido em pending/running/working);
+ *  - `pending` de volta: botao "Tentar Novamente" (`JobDetailsSheet.tsx:176`,
+ *    oferecido em failed).
  */
 
-export type ScrapeJobStatus = 'pending' | 'running' | 'completed' | 'failed' | 'paused';
+export type ScrapeJobStatus =
+  | 'pending'
+  | 'running'
+  | 'working'
+  | 'completed'
+  | 'failed'
+  | 'cancelled';
 
 type ScrapeJobTransitions = Partial<Record<string, ScrapeJobStatus>>;
 type ScrapeJobStateConfig = { on: ScrapeJobTransitions };
@@ -14,22 +37,28 @@ export const ScrapeJobStateMachine: {
   initial: 'pending',
   states: {
     pending: {
-      on: { START: 'running' }
+      on: { START: 'running', WORK: 'working', CANCEL: 'cancelled', FAIL: 'failed' }
     },
     running: {
-      on: { 
+      on: {
+        WORK: 'working',
         COMPLETE: 'completed',
         FAIL: 'failed',
-        PAUSE: 'paused'
+        CANCEL: 'cancelled'
       }
     },
-    paused: {
-      on: { RESUME: 'running' }
+    // O fornecedor esta processando: so pode terminar, falhar ou ser interrompido.
+    working: {
+      on: { COMPLETE: 'completed', FAIL: 'failed', CANCEL: 'cancelled' }
     },
     completed: {
       on: {} // Terminal
     },
     failed: {
+      on: { RETRY: 'pending' }
+    },
+    // Interrompido pelo usuario: so volta pela fila, nunca sozinho.
+    cancelled: {
       on: { RETRY: 'pending' }
     }
   }
