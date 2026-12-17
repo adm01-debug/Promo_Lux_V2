@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { Download, FileJson, FileSpreadsheet, Loader2, Database, ShieldCheck } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { AlertTriangle, Download, FileJson, FileSpreadsheet, Loader2, Database, ShieldCheck } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useAuditLogExport, type AuditFilters } from "@/hooks/useAuditLogExport";
+import { useActiveOrganization } from "@/contexts/active-org-context";
+import { MAX_EXPORT_ROWS, useAuditLogExport, type AuditFilters } from "@/hooks/useAuditLogExport";
 import { regrasAtivasPii, resumoMascaramentoPii, usePiiRules } from "@/hooks/usePiiRules";
 
 function toIso(dateStr: string, endOfDay = false): string | null {
@@ -14,7 +16,8 @@ function toIso(dateStr: string, endOfDay = false): string | null {
 }
 
 export function AuditLogExportPanel() {
-  const { actions, tables, facetsLoading, download, isExporting } = useAuditLogExport();
+  const { actions, tables, facetsLoading, countLogs, download, isExporting } = useAuditLogExport();
+  const { activeOrgId } = useActiveOrganization();
   const { data: regrasPii } = usePiiRules();
   const regrasAtivas = regrasAtivasPii(regrasPii);
   const [fromDate, setFromDate] = useState("");
@@ -28,6 +31,16 @@ export function AuditLogExportPanel() {
     action: action || null,
     tableName: tableName || null,
   };
+
+  // Previa do volume antes de baixar: o mesmo RPC que o export usa, so que contando.
+  const previa = useQuery({
+    queryKey: ["audit-export-previa", activeOrgId, filters],
+    queryFn: () => countLogs(filters),
+    enabled: !!activeOrgId,
+    retry: false,
+  });
+  const total = previa.data;
+  const totalAcimaDoTeto = typeof total === "number" && total > MAX_EXPORT_ROWS ? total : null;
 
   return (
     <div className="space-y-4">
@@ -95,6 +108,18 @@ export function AuditLogExportPanel() {
           </div>
         </div>
 
+        {totalAcimaDoTeto !== null && (
+          <Alert variant="destructive">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>O filtro atual passa do teto do export</AlertTitle>
+            <AlertDescription>
+              São {totalAcimaDoTeto.toLocaleString("pt-BR")} registros e o export para em{" "}
+              {MAX_EXPORT_ROWS.toLocaleString("pt-BR")}. Reduza o período ou filtre por ação ou
+              tabela antes de baixar.
+            </AlertDescription>
+          </Alert>
+        )}
+
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={() => download(filters, "ndjson")} disabled={isExporting} className="gap-1.5">
             {isExporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
@@ -108,7 +133,10 @@ export function AuditLogExportPanel() {
           </Button>
         </div>
         <p className="text-[11px] text-muted-foreground">
-          Sem filtro de data o export inclui todo o histórico e pode gerar um arquivo grande. Limite de segurança: 200.000 registros por export.
+          {previa.isPending && !!activeOrgId && "Calculando quantos registros o filtro atual devolve…"}
+          {typeof total === "number" &&
+            `O filtro atual devolve ${total.toLocaleString("pt-BR")} registro(s). `}
+          Limite de segurança: {MAX_EXPORT_ROWS.toLocaleString("pt-BR")} registros por export.
         </p>
       </div>
     </div>
