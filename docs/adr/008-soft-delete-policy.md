@@ -13,6 +13,13 @@ Adotar uma política híbrida de deleção:
    - Tabelas como `companies`, `deals`, `campaigns` e `workflows` devem utilizar a coluna `deleted_at`.
    - Registros "deletados" permanecem no banco por 30 dias antes de expurgo permanente.
    - Queries via `withOrg` filtram registros onde `deleted_at IS NULL` por padrão. DELETE é convertido em soft delete; a UI de Lixeira (`RecycleBinView`) permite restaurar ou excluir permanentemente. Expurgo automático (30 dias) via cron + edge function `purge-soft-deleted`.
+   - **Vínculo morto não dá permissão (A-015, 17/12/2026):** desde a A-008 as policies de escrita de
+     `companies`, `stakeholders`, `deals`, `campaigns`, `workflows` e `scrape_jobs` chamam
+     `has_permission`, que lia `organization_members` sem filtrar `deleted_at`/`scim_active` — quem
+     estava com o vínculo na lixeira continuava gravando, mesmo sem enxergar nada (o SELECT usa
+     `is_org_member`, que já filtrava). Corrigido em
+     `20261217290000_vinculo_desprovisionado_nao_conta_a015.sql`, com guard no bloco 17 de
+     `scripts/sql/check-auth-gates.sql`. Função nova que leia vínculo nasce com o filtro.
    - **Regra de RLS que não pode ser esquecida (A-228, 17/12/2026):** como o soft delete é um
      UPDATE, o PostgreSQL exige que a linha resultante continue visível por alguma policy de
      SELECT da tabela. Com apenas a policy de leitura que filtra `deleted_at IS NULL`, o banco
