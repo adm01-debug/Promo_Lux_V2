@@ -73,9 +73,10 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   existente é somente leitura. Antes do push, confira que o último commit é seu.
 - PR aberta nos mesmos arquivos → pare e avise o dono (liste via `github_graphql`).
 - Branch de `main` atualizado: `claude/<fix|feat|chore|infra>-<slug>-<AAMMDD-HHMM>`.
-- Commit PT-BR, 1 atômico, Conventional Commits `<tipo>(<escopo>): <assunto>`. **Não há hook `commit-msg`
-  neste repo** — o `commitlint` está instalado e configurado (em dobro: `commitlint.config.cjs` e `.js`) mas
-  nada o executa; siga o padrão mesmo assim.
+- Commit PT-BR, 1 atômico, Conventional Commits `<tipo>(<escopo>): <assunto>`. **Há hook `commit-msg`**
+  (`.husky/commit-msg` → `npx --no -- commitlint --edit`; a config em dobro acabou, só sobrou
+  `commitlint.config.cjs` — medido 2026-12-17): assunto em sentence-case é **recusado no ato do commit**
+  (`fix(api): API publica ...` falha; comece o assunto em minúscula).
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência.
 - **Há branch protection e há CI**: o ruleset `main - pull request e checks obrigatorios` (`id` 27261319,
   `enforcement: active`) exige PR, histórico linear, não-fast-forward, proibição de deletar a branch e **3

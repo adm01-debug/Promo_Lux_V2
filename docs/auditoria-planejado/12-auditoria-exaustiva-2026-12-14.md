@@ -512,8 +512,10 @@ Environment `Production`.
 | A-095 | `acb47bd` | Importação de empresas informa a linha que falhou                                              | — (só front)                         |
 | A-096 | `5090d80` | Supressão de e-mail aceita motivo                                                              | — (só front)                         |
 | A-097 | `a8d410e` | Tracking mostra conversão por passo da sequência (RPC `campaign_step_stats`)                   | Merge (migration)                    |
+| A-056 | `0178e97` | API publica sem texto cru do banco nas 3 saidas que faltavam                                   | Deploy da edge                       |
 | A-098 | `939b268` | Token `info` passa a existir (29 classes `*-info` não geravam CSS); 7 estilos mortos removidos | — (só front)                         |
 | A-099 | `3327fee` | Qualificado por IPC ≥ 60 em todas as telas                                                     | — (só front)                         |
+| A-104 | `23b2275` | Ajuda de teclado nomeia as 9 secoes, cita Alt+D e o Esc que volta de tela                      | — (só front)                         |
 | A-105 | `31e520a` | Atividade do workspace lê a trilha de auditoria e sobrevive ao recarregar                      | Merge (migration do gatilho)         |
 | A-106 | `78e2b8c` | Contagens dos filtros vêm agrupadas do banco                                                   | Merge (migration)                    |
 | A-108 | `6f153c6` | Lixeira restaura o que lista                                                                   | — (só front)                         |
@@ -530,6 +532,20 @@ desatualizada: **A-100** (PDF do Analytics leva os gráficos — `src/lib/grafic
 e `exportAnalyticsPDF.ts:174` usam `addImage`, PR #670), **A-050** (todas as consultas do
 `ai-agent` filtram `organization_id` e `deleted_at`) e **A-072** (nenhuma chamada de
 produção em `supabase/functions/**` fica sem `AbortSignal`).
+
+Itens que a auditoria marcou como abertos e que **já estão corrigidos e no ar**,
+conferidos no snapshot de produção (`origin/contexto`, 2026-12-17):
+
+- **A-048** (passo "Aguardar" segura o fluxo) — está completo e rodando. O motor
+  grava a pausa (`workflow_runs.status='paused'`, `waiting_until`,
+  `remaining_steps`) em vez de seguir na hora (`execucao.ts`, bloco "E5"), a
+  função `claim_paused_workflow_run` existe em produção, as cinco colunas
+  `paused_*` existem em `workflow_runs`, e o cron `workflow-engine-1min`
+  (ativo, a cada minuto) chama
+  `…/functions/v1/workflow-engine?action=resume&limit=10` no projeto oficial.
+  A linha da auditoria cita `execucao.ts:1160-1162` com o comentário "o passo
+  seguinte roda agora", que não existe mais no arquivo. Migration de origem:
+  `20261214120000_e5_espera_real_entre_passos.sql`, já na `main`.
 
 Correção de leitura anterior: o relato de que "136 das 146 tabelas concedem TRUNCATE a
 `authenticated`" vale apenas para o Postgres descartável usado em teste. Em produção
