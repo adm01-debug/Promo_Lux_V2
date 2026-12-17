@@ -76,7 +76,8 @@ export async function createNonAdminUserFixture(
   const admin = createClient(ctx.supabaseUrl, ctx.serviceKey, CLIENT_OPTS);
   const suffix = makeIdSuffix("rls-noadmin");
   const email = `${suffix}@test.local`;
-  const password = "TestPass123!";
+  // Senha descartável por fixture (A-002): era fixa em contas reais do auth.
+  const password = `Aa1!${crypto.randomUUID()}${crypto.randomUUID()}`;
 
   const { data: created, error: createErr } = await admin.auth.admin.createUser({
     email,
@@ -133,7 +134,8 @@ export async function createAdminUserFixture(
   const admin = createClient(ctx.supabaseUrl, ctx.serviceKey, CLIENT_OPTS);
   const suffix = makeIdSuffix("rls-admin");
   const email = `${suffix}@test.local`;
-  const password = "TestPass123!";
+  // Senha descartável por fixture (A-002): era fixa em contas reais do auth.
+  const password = `Aa1!${crypto.randomUUID()}${crypto.randomUUID()}`;
   const slug = `org-${suffix}`;
 
   const { data: created, error: createErr } = await admin.auth.admin.createUser({

@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
+import { mensagemDoMotivo, motivoDaFalhaDaEdge } from "@/lib/edgeFunctionError";
 import { toast } from "@/hooks/use-toast";
 import { exportReportCSV, exportReportPDF, exportHistoryCSV, exportHistoryEntryPDF } from "@/lib/exportRLSReport";
 
@@ -186,7 +187,12 @@ export const RLSVerificationPanel = () => {
       await loadHistory();
     } catch (err) {
       const message = err instanceof Error ? err.message : "Erro desconhecido";
-      toast({ variant: "destructive", title: "Falha ao executar verificação", description: message });
+      const motivo = await motivoDaFalhaDaEdge(err);
+      toast({
+        variant: "destructive",
+        title: "Falha ao executar verificação",
+        description: mensagemDoMotivo(motivo, message),
+      });
     } finally {
       setLoading(false);
     }

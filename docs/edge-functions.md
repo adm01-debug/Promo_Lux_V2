@@ -202,6 +202,15 @@ Testes automatizados de Row-Level Security. Cria dois usuários temporários e v
 
 Cleanup automático dos dados de teste após execução.
 
+**Quem pode chamar (A-002, 17/12/2026):** só **administrador de plataforma**
+(`public.user_roles`, conferido por `has_role`) ou o agendador. Antes bastava ser
+admin de qualquer organização — e como qualquer pessoa cria a própria empresa e
+vira admin dela, qualquer conta nova disparava a rota, que cria e apaga usuários
+e organizações **reais** com `service_role`. A senha das contas temporárias
+passou a ser aleatória por execução (era fixa no código). No painel
+(Configurações › Verificação de RLS), a recusa aparece explicada em vez da
+mensagem genérica da Supabase.
+
 ### Response
 ```json
 {
