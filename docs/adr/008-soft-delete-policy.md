@@ -18,7 +18,7 @@ Adotar uma política híbrida de deleção:
      `has_permission`, que lia `organization_members` sem filtrar `deleted_at`/`scim_active` — quem
      estava com o vínculo na lixeira continuava gravando, mesmo sem enxergar nada (o SELECT usa
      `is_org_member`, que já filtrava). Corrigido em
-     `20261217290000_vinculo_desprovisionado_nao_conta_a015.sql`, com guard no bloco 17 de
+     `20261217230600_vinculo_desprovisionado_nao_conta_a015.sql`, com guard no bloco 17 de
      `scripts/sql/check-auth-gates.sql`. Função nova que leia vínculo nasce com o filtro.
    - **Regra de RLS que não pode ser esquecida (A-228, 17/12/2026):** como o soft delete é um
      UPDATE, o PostgreSQL exige que a linha resultante continue visível por alguma policy de

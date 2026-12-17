@@ -1,5 +1,5 @@
 # Tabelas de public legiveis por anon — baseline VAZIA desde
-# 20261217280000_visitante_sem_leitura_em_public_a016.sql (A-016).
+# 20261217230500_visitante_sem_leitura_em_public_a016.sql (A-016).
 #
 # Antes desta migration eram 85 tabelas e views (medido em 2026-12-04 no projeto
 # pttzwlbidamibjssqiqb), inclusive api_keys, email_accounts, audit_logs,
@@ -18,7 +18,7 @@
 # PRIVILEGES nao concede mais nada para anon.
 
 # --- Em transicao (`~`): producao ainda concede SELECT a anon nestas 83
-# tabelas; a revogacao esta em 20261217280000_visitante_sem_leitura_em_public_a016.sql
+# tabelas; a revogacao esta em 20261217230500_visitante_sem_leitura_em_public_a016.sql
 # e so vale quando o merge aplicar a migration. Depois disso, apague estas linhas.
 ~agent_chat_messages
 ~api_keys

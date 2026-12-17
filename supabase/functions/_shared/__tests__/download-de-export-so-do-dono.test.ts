@@ -12,7 +12,7 @@ import { join } from "node:path";
 const RAIZ = join(__dirname, "..", "..");
 const edge = readFileSync(join(RAIZ, "export-scrape-job", "index.ts"), "utf8");
 const migration = readFileSync(
-  join(RAIZ, "..", "migrations", "20261217270000_download_de_export_so_do_proprio_arquivo_a006.sql"),
+  join(RAIZ, "..", "migrations", "20261217230400_download_de_export_so_do_proprio_arquivo_a006.sql"),
   "utf8",
 );
 
