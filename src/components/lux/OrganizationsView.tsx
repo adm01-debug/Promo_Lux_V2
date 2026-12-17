@@ -94,21 +94,6 @@ export const OrganizationsView = () => {
     });
   };
 
-  type ActivityEntry = {
-    id: string;
-    at: number;
-    icon: "role" | "revoke" | "resend" | "remove" | "create" | "suspend" | "reactivate";
-    title: string;
-    detail: string;
-  };
-  const [activity, setActivity] = useState<ActivityEntry[]>([]);
-  const pushActivity = (entry: Omit<ActivityEntry, "id" | "at">) => {
-    setActivity(prev => [
-      { id: crypto.randomUUID(), at: Date.now(), ...entry },
-      ...prev,
-    ].slice(0, 12));
-  };
-
   // Quando clicado em "Aceito por X" num convite, destacamos a linha
   // do membro correspondente na lista acima e fazemos scroll até ela.
   const [highlightedMemberId, setHighlightedMemberId] = useState<string | null>(null);
@@ -176,11 +161,6 @@ export const OrganizationsView = () => {
           title: "Propriedade transferida",
           description: `${ownershipTarget.nome} agora e o dono da organizacao.`,
         });
-        pushActivity({
-          icon: "role",
-          title: "Propriedade transferida",
-          detail: `Novo dono: ${ownershipTarget.nome}.`,
-        });
         setOwnershipTarget(null);
       },
       onError: (e) => {
@@ -244,11 +224,6 @@ export const OrganizationsView = () => {
         title: "Convite enviado",
         description: `E-mail enviado para ${destinatario} por ${resposta.from ?? "sua conta conectada"}.`,
       });
-      pushActivity({
-        icon: "role",
-        title: "Convite enviado por e-mail",
-        detail: `${destinatario} · papel ${ROLE_LABEL[inviteRole]}.`,
-      });
     } catch (e) {
       if (url) {
         try { await navigator.clipboard.writeText(url); } catch { /* clipboard bloqueado */ }
@@ -287,11 +262,6 @@ export const OrganizationsView = () => {
         description: anteriorRevogado
           ? "Novo link gerado e copiado para a área de transferência."
           : "Novo link copiado, mas o convite anterior NÃO foi revogado (sem permissão) — cancele-o manualmente.",
-      });
-      pushActivity({
-        icon: "resend",
-        title: "Convite reenviado",
-        detail: `Novo link ${ROLE_LABEL[inv.role]} gerado (${anteriorRevogado ? "anterior revogado" : "anterior segue válido"}).`,
       });
     } catch (e) {
       toast({ title: "Erro ao reenviar", description: (e as Error).message, variant: "destructive" });
@@ -355,11 +325,6 @@ export const OrganizationsView = () => {
           </button>
         ) as unknown as undefined,
       });
-      pushActivity({
-        icon: "role",
-        title: "Papel alterado",
-        detail: `${label}: ${ROLE_LABEL[previousRole]} → ${ROLE_LABEL[newRole]}`,
-      });
     } catch (e) {
       toast({
         title: "Falha ao alterar papel",
@@ -384,11 +349,6 @@ export const OrganizationsView = () => {
           ? `${label} voltou a acessar os dados desta organização.`
           : `${label} perdeu o acesso aos dados desta organização.`,
       });
-      pushActivity({
-        icon: ativo ? "reactivate" : "suspend",
-        title: ativo ? "Membro reativado" : "Membro suspenso",
-        detail: label,
-      });
     } catch (e) {
       toast({
         title: ativo ? "Falha ao reativar membro" : "Falha ao suspender membro",
@@ -405,11 +365,6 @@ export const OrganizationsView = () => {
       toast({
         title: "Convite revogado",
         description: `Link ${ROLE_LABEL[inv.role]} (${inv.token.slice(0, 8)}…) não pode mais ser usado.`,
-      });
-      pushActivity({
-        icon: "revoke",
-        title: "Convite revogado",
-        detail: `${ROLE_LABEL[inv.role]} · token ${inv.token.slice(0, 8)}…`,
       });
       setRevokeTarget(null);
     } catch (e) {
@@ -552,7 +507,7 @@ export const OrganizationsView = () => {
                 />
               )}
 
-              <ActivityHistory activity={activity} onClear={() => setActivity([])} />
+              <ActivityHistory orgId={activeOrgId} />
 
               {/* Times da organização — base da visibilidade "time" (gap A4) */}
               <TeamsSection
@@ -634,11 +589,6 @@ export const OrganizationsView = () => {
                   onSuccess: () => {
                     toast({
                       title: removeTarget.isMe ? "Você saiu do workspace" : "Membro removido",
-                    });
-                    pushActivity({
-                      icon: "remove",
-                      title: removeTarget.isMe ? "Saída do workspace" : "Membro removido",
-                      detail: removeTarget.label,
                     });
                   },
                   onError: (e) => {

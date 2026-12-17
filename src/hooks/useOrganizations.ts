@@ -147,7 +147,10 @@ export function useCreateOrganization() {
       if (error) throw error;
       return data;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["my-organizations"] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["my-organizations"] });
+      qc.invalidateQueries({ queryKey: ["workspace-activity"] });
+    },
   });
 }
 
@@ -165,7 +168,11 @@ export function useCreateInvite(orgId: string | null) {
       if (error) throw error;
       return data;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["org-invites", orgId] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["org-invites", orgId] });
+      // A-105: o painel de atividade le a trilha de auditoria do convite.
+      qc.invalidateQueries({ queryKey: ["workspace-activity", orgId] });
+    },
   });
 }
 
@@ -181,7 +188,11 @@ export function useRevokeInvite(orgId: string | null) {
       if (error) throw error;
       exigirLinhaGravada(data, "Só administradores podem revogar convites.");
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["org-invites", orgId] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["org-invites", orgId] });
+      // A-105: o painel de atividade le a trilha de auditoria do convite.
+      qc.invalidateQueries({ queryKey: ["workspace-activity", orgId] });
+    },
   });
 }
 
