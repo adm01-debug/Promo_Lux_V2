@@ -693,4 +693,72 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 16) A-006: download de export so do proprio arquivo
+-- -----------------------------------------------------------------------------
+-- `job_exports.file_url` e escrita pelo proprio usuario e o download usa a
+-- service role. So o caminho canonico da propria linha pode caber na coluna.
+-- =============================================================================
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _outro uuid := gen_random_uuid();
+  _job uuid := gen_random_uuid();
+  _exp uuid := gen_random_uuid();
+  _canonico text;
+  _n integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'dono-a006@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_outro, 'outro-a006@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-006', 'guard-a006-' || substr(_org::text, 1, 8), _dono);
+  INSERT INTO public.scrape_jobs (id, organization_id, user_id, name, status)
+  VALUES (_job, _org, _dono, 'Guard A-006', 'completed');
+  INSERT INTO public.job_exports (id, job_id, user_id, organization_id, format, status)
+  VALUES (_exp, _job, _dono, _org, 'csv', 'pending');
+
+  _canonico := _dono::text || '/' || _job::text || '/' || _exp::text || '.csv';
+
+  PERFORM set_config('request.jwt.claim.sub', _dono::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _dono::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+
+  -- 1) O caminho canonico tem de passar (senao a exportacao para de funcionar).
+  SET LOCAL ROLE authenticated;
+  UPDATE public.job_exports SET file_url = _canonico, status = 'completed' WHERE id = _exp;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  RESET ROLE;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 16: o dono nao consegue gravar o caminho canonico -- a exportacao quebra';
+  END IF;
+
+  -- 2) Apontar para o arquivo de outra pessoa tem de ser recusado.
+  SET LOCAL ROLE authenticated;
+  BEGIN
+    UPDATE public.job_exports
+       SET file_url = _outro::text || '/' || _job::text || '/' || _exp::text || '.csv'
+     WHERE id = _exp;
+    RESET ROLE;
+    RAISE EXCEPTION 'FALHOU 16b: o dono apontou a propria exportacao para o arquivo de outra pessoa (A-006 de volta)';
+  EXCEPTION
+    WHEN insufficient_privilege OR check_violation THEN NULL;
+  END;
+  RESET ROLE;
+
+  -- 3) Nem a service role escapa: a constraint vale para qualquer escrita.
+  BEGIN
+    UPDATE public.job_exports SET file_url = _outro::text || '/qualquer/coisa.csv' WHERE id = _exp;
+    RAISE EXCEPTION 'FALHOU 16c: caminho fora do padrao aceito em escrita privilegiada -- falta a constraint job_exports_file_url_canonico';
+  EXCEPTION
+    WHEN check_violation THEN NULL;
+  END;
+
+  -- 4) A limpeza de retencao (file_url nulo) continua possivel.
+  UPDATE public.job_exports SET file_url = NULL, status = 'expired' WHERE id = _exp;
+
+  RAISE NOTICE 'OK: export so aponta para o proprio arquivo';
+END;
+$$;
+
 ROLLBACK;
