@@ -9,6 +9,7 @@
 // offline); aqui ficam auth, organizacao, rate limit e idempotencia, copiados
 // do `web-scrape-enqueue` para a raspagem continuar cobrada no mesmo lugar.
 
+import { lerTextoComTeto, TETO_HTML_BYTES } from "../_shared/leitura-com-teto.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
@@ -175,7 +176,7 @@ Deno.serve(async (req) => {
     if (!/text\/html|application\/xhtml/i.test(tipo)) {
       return json(400, { error: "nao_e_html", content_type: tipo }, req);
     }
-    html = await res.text();
+    html = (await lerTextoComTeto(res, TETO_HTML_BYTES)).texto;
   } catch (e) {
     return json(
       502,

@@ -4,6 +4,7 @@
 // (etapa 174): host com falha repetida fica de quarentena e para de consumir
 // o lote dos outros clientes.
 
+import { lerTextoComTeto, TETO_RESPOSTA_BYTES } from "../_shared/leitura-com-teto.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { assertSafeOutboundUrl, fetchSemSairParaRedeInterna } from "../_shared/ssrf-guard.ts";
 import { adaptarPayload, type PayloadDoEvento } from "./payload-do-destino.ts";
@@ -258,7 +259,7 @@ Deno.serve(async (req) => {
         continue;
       }
       const res = saida.res;
-      const text = await res.text().catch(() => "");
+      const text = (await lerTextoComTeto(res, TETO_RESPOSTA_BYTES)).texto;
       const ok = res.status >= 200 && res.status < 300;
 
       if (ok) {
