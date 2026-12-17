@@ -545,6 +545,7 @@ Environment `Production`.
 | A-001   | (nesta branch) | Consulta SQL de leitura só abre para **admin de plataforma** (`has_role`), não mais para admin de qualquer organização; e `run_readonly_query` passou a recusar `vault.*`, `auth.*`, `pg_authid` e `decrypted_secrets`, mesmo para quem entra pela porta certa | Merge (migration) + deploy da edge `mcp-query` |
 | A-002   | (nesta branch) | Teste de RLS (`rls-tests`) só abre para **admin de plataforma**; senha das contas temporárias virou aleatória por execução (era fixa no código) e o painel explica a recusa em vez da mensagem genérica | Deploy da edge `rls-tests` |
 | A-003   | (nesta branch) | Escrita de `scheduled_reports` exige ser membro da organização indicada (antes só `user_id = auth.uid()`, e o envio soma os números da org da linha com service_role); guard de comportamento no `check-auth-gates.sql` (bloco 13) | Merge (migration) |
+| A-004   | (nesta branch) | `access_token`/`refresh_token` de `email_accounts` saem do alcance de `authenticated`/`anon` por privilégio de coluna (o privilégio de tabela sai e volta coluna a coluna, sem as duas de token); guard no `check-auth-gates.sql` (bloco 14) cobre os dois lados e acusa coluna nova sem GRANT | Merge (migration) |
 | (extra) | `c474461` | `create_dsar_request` sem sobrecarga: registrar pedido de titular sem handle/URL deixa de falhar                                                          | Merge (migration)                    |
 
 Itens desta auditoria que **já estavam corrigidos em `main`** e cuja linha acima está

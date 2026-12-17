@@ -527,4 +527,74 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- 14. Token da caixa de e-mail fora do alcance de quem e so membro (A-004)
+-- ---------------------------------------------------------------------------
+-- `email_accounts` guarda access_token/refresh_token do Gmail e do Microsoft, e
+-- a policy de leitura libera a linha inteira para qualquer membro quando a caixa
+-- e compartilhada. RLS e por linha; o que tira a coluna do alcance e privilegio
+-- de COLUNA -- e privilegio de TABELA anula privilegio de coluna, por isso o
+-- guard confere os dois lados.
+DO $$
+DECLARE
+  _col text;
+  _sem_grant text[] := ARRAY[]::text[];
+BEGIN
+  -- 1) Nada de privilegio de tabela para authenticated/anon nas tres operacoes
+  --    que alcancam coluna (DELETE nao tem granularidade de coluna e fica).
+  IF EXISTS (
+    SELECT 1
+      FROM information_schema.table_privileges
+     WHERE table_schema = 'public'
+       AND table_name = 'email_accounts'
+       AND grantee IN ('authenticated', 'anon')
+       AND privilege_type IN ('SELECT', 'INSERT', 'UPDATE')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 14: privilegio de TABELA em email_accounts devolvido a authenticated/anon -- isso reabre as colunas de token';
+  END IF;
+
+  -- 2) As duas colunas de segredo nao podem ter privilegio nenhum fora de
+  --    service_role/postgres.
+  IF EXISTS (
+    SELECT 1
+      FROM information_schema.column_privileges
+     WHERE table_schema = 'public'
+       AND table_name = 'email_accounts'
+       AND column_name IN ('access_token', 'refresh_token')
+       AND grantee IN ('authenticated', 'anon')
+       AND privilege_type IN ('SELECT', 'INSERT', 'UPDATE')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 14b: authenticated/anon voltou a ter privilegio em access_token/refresh_token';
+  END IF;
+
+  -- 3) Preco da escolha: coluna nova nasce sem privilegio e some da API. Melhor
+  --    descobrir aqui do que na tela.
+  FOR _col IN
+    SELECT c.column_name
+      FROM information_schema.columns c
+     WHERE c.table_schema = 'public'
+       AND c.table_name = 'email_accounts'
+       AND c.column_name NOT IN ('access_token', 'refresh_token')
+       AND NOT EXISTS (
+         SELECT 1
+           FROM information_schema.column_privileges p
+          WHERE p.table_schema = 'public'
+            AND p.table_name = 'email_accounts'
+            AND p.column_name = c.column_name
+            AND p.grantee = 'authenticated'
+            AND p.privilege_type = 'SELECT'
+       )
+  LOOP
+    _sem_grant := _sem_grant || _col;
+  END LOOP;
+
+  IF array_length(_sem_grant, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 14c: coluna de email_accounts sem GRANT SELECT para authenticated (some da API): %',
+      array_to_string(_sem_grant, ', ');
+  END IF;
+
+  RAISE NOTICE 'OK: token da caixa corporativa so com service_role';
+END;
+$$;
+
 ROLLBACK;
