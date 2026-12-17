@@ -429,8 +429,17 @@ export const ScrapeResultsView = () => {
                   transition={{ delay: Math.min(i * 0.02, 0.3) }}
                 >
                   <div
-                    className="p-4 hover:bg-secondary/20 transition-colors cursor-pointer"
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isOpen}
+                    className="p-4 hover:bg-secondary/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                     onClick={() => setExpanded(isOpen ? null : row.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setExpanded(isOpen ? null : row.id);
+                      }
+                    }}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">

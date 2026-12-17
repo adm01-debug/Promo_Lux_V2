@@ -305,8 +305,18 @@ export const GmapsScraperView = () => {
                   transition={{ delay: i * 0.03 }}
                 >
                   <div
-                    className="p-4 hover:bg-secondary/20 transition-colors cursor-pointer"
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isExpanded}
+                    aria-label={`${isExpanded ? "Fechar" : "Abrir"} detalhes do job ${job.name}`}
+                    className="p-4 hover:bg-secondary/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                     onClick={() => setExpandedJob(isExpanded ? null : job.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setExpandedJob(isExpanded ? null : job.id);
+                      }
+                    }}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">

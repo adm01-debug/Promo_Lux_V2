@@ -212,7 +212,7 @@ export const ICPConfigView = () => {
                    {cfg.is_active && <CheckCircle2 className="h-3 w-3 text-primary" />}
                    {!cfg.is_active && (
                      <button 
-                       className="opacity-0 group-hover:opacity-100 text-destructive p-1 hover:bg-destructive/10 rounded"
+                       className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 text-destructive p-1 hover:bg-destructive/10 rounded"
                        onClick={(e) => {
                          e.stopPropagation();
                          void confirmarAcao(

@@ -148,4 +148,15 @@ describe("CompanyTableRow", () => {
 
     expect(onOpen).toHaveBeenCalledWith(company);
   });
+
+  it("as acoes da linha aparecem com foco de teclado e em tela sem mouse (A-092)", () => {
+    renderInTable(defaultProps);
+
+    const acoes = Array.from(document.querySelectorAll("div")).find((el) =>
+      el.className.includes("group-hover:opacity-100"),
+    );
+    expect(acoes).toBeTruthy();
+    expect(acoes!.className).toContain("group-focus-within:opacity-100");
+    expect(acoes!.className).toContain("[@media(hover:none)]:opacity-100");
+  });
 });
