@@ -26,6 +26,15 @@ no código das edge functions em `supabase/functions/`.
 | 10  | Satisfação (NPS)                                    | Clientes do cliente                            | e-mail de contato, nota, comentário                  | Medir satisfação                                                            | Execução de contrato                                                | Pesquisa enviada pelo cliente                     | `satisfaction_surveys`, `satisfaction_responses` (token)                                                                                                              | Enquanto a conta ativa                                                                                                                                                                                                                                                                            | Supabase                                                   |
 | 11  | Integrações de produtividade do cliente             | Funcionários e contatos do cliente             | mesma base do CRM                                    | Espelhar empresa no CRM do cliente                                          | Execução de contrato                                                | Configuração do cliente                           | `webhooks` (segredo), `api_keys` (nome), `organizations.scim_token_hash`                                                                                              | Até o cliente revogar                                                                                                                                                                                                                                                                             | HubSpot (`api.hubapi.com`) — ver DPA                       |
 
+**Processamento por IA (acrescentado em 2026-12-17, A-153).** As operações 4, 8 e 11 enviam parte do dado
+para um provedor de IA: nome, cargo, senioridade, departamento e empresa do contato na pontuação de lead
+(`supabase/functions/_shared/lead-score-context.ts:56-67` → `lead-score-ai/index.ts:144`), conteúdo e áudio da
+conversa na análise de atendimento (`conversation-intel/index.ts:119`), rascunho de e-mail em
+`email-writer-bulk` e trecho de página em `web-scrape-extract`. O destino é o gateway configurado em
+`_shared/llm-config.ts:17` (`ai.gateway.lovable.dev`, modelo `google/gemini-2.5-flash`), trocável por
+ambiente via `AI_ENDPOINT`/`AI_MODEL`. Base legal: a mesma da operação de origem. Retenção no provedor:
+**NÃO VERIFICADO** — é cláusula de contrato, ver `docs/LGPD-DPA.md`.
+
 Operações cujo dado pessoal **não** foi encontrado no inventário, e que por isso não entram: telemetria de
 infraestrutura (`cron_http_archive`, `db_health_snapshots`, `circuit_breaker_snapshots`, `api_latency_snapshots`,
 `qa_reaper_runs`), que guardam contagem e latência, não pessoa.
@@ -46,7 +55,8 @@ infraestrutura (`cron_http_archive`, `db_health_snapshots`, `circuit_breaker_sna
 
 ## 3. Transferência internacional
 
-Supabase, Vercel, Google, Microsoft, Lusha, LeadContact, Apify e Bright Data processam fora do Brasil. A base
+Supabase, Vercel, Google, Microsoft, Lusha, LeadContact, Apify, Bright Data e o **gateway de IA**
+(`ai.gateway.lovable.dev`, modelo `google/gemini-2.5-flash`) processam fora do Brasil. A base
 de transferência é a decisão jurídica do controlador (art. 33) — **não verificável no repositório**.
 
 ## 4. Pendências deste ROPA

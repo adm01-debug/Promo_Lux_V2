@@ -8,10 +8,15 @@ Este documento descreve as práticas de tratamento de dados pessoais na platafor
 
 ## 1. Agentes de Tratamento
 - **Controlador**: LUX IA (ou a organização contratante, no modelo multi-tenant).
-- **Operador**: Supabase (banco de dados e autenticação — projeto `pttzwlbidamibjssqiqb`) e Vercel
-  (hospedagem do front em `https://promo-lux-v2.vercel.app`). A Lovable aparecia aqui como operadora e
-  **não é mais**: o ambiente Lovable é legado e serve pacote de maio/2026 apontando para um projeto
-  Supabase extinto (`docs/agentes/lovable-deploy.md`).
+- **Operadores**: são **onze**, não dois. A infraestrutura é Supabase (banco de dados e autenticação —
+  projeto `pttzwlbidamibjssqiqb`) e Vercel (hospedagem do front em `https://promo-lux-v2.vercel.app`); os
+  demais recebem dado por integração — Lusha, LeadContact, HikerAPI, Bright Data, Apify (enriquecimento de
+  contato), CNPJá e Google Places (dado público de empresa), Google/Gmail API e Microsoft/Graph (caixa de
+  e-mail do cliente), HubSpot (CRM do cliente) e o **gateway de IA da Lovable** (`ai.gateway.lovable.dev`,
+  modelo `google/gemini-2.5-flash` — `supabase/functions/_shared/llm-config.ts:17`). A ficha de cada um,
+  com o dado exato que o sistema envia, está em `docs/LGPD-DPA.md`. A Lovable deixou de ser operadora de
+  **hospedagem** (ambiente legado, pacote de maio/2026 apontando para projeto Supabase extinto —
+  `docs/agentes/lovable-deploy.md`), mas segue operadora como gateway de IA.
 - **DPO (Encarregado)**: **Abner** — `ti@promobrindes.com.br`. Nome e contato estão publicados na
   página pública de privacidade, `https://promo-lux-v2.vercel.app/privacidade` (`src/pages/PrivacyPolicy.tsx`,
   rota `/privacidade` em `src/App.tsx`, alcançável pelo aviso de aceite do login —
@@ -29,7 +34,7 @@ Este documento descreve as práticas de tratamento de dados pessoais na platafor
 | Documento | Para que serve |
 |---|---|
 | `docs/LGPD-ROPA.md` | **Registro das operações** (art. 37): 11 operações com titulares, dados, finalidade, base legal, tabela, retenção e operador — inventário medido no banco em 2026-12-07 |
-| `docs/LGPD-DPA.md` | **Operadores** (art. 39): o que o sistema envia de fato a cada um dos 10 destinos externos, com `arquivo:linha`, e as 8 cláusulas que o contrato assinado precisa ter |
+| `docs/LGPD-DPA.md` | **Operadores** (art. 39): o que o sistema envia de fato a cada um dos 11 destinos externos, com `arquivo:linha`, e as 8 cláusulas que o contrato assinado precisa ter |
 | `docs/LGPD-DPIA.md` | **Avaliação de impacto** (art. 38): 10 riscos com probabilidade, impacto e o controle real; o que ainda está aberto |
 
 O documento abaixo continua sendo a **página do titular**: o que a plataforma faz e o que ela não faz.
