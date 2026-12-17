@@ -27,6 +27,8 @@ export const PRAZOS_MS = {
   ia: 60_000,
   /** Portal de automação externa (Apify): disparo e consulta de execução. */
   automacaoExterna: 30_000,
+  /** Aviso interno entre edge functions (ex.: workflow-engine -> push-send). */
+  avisoInterno: 10_000,
   /** Enriquecimento de contato (Lusha). */
   enriquecimento: 20_000,
   /** Busca de lugares (Google Places via gateway). */

@@ -47,14 +47,31 @@ describe("send-scheduled-reports: numeros isolados por organizacao", () => {
     const corpoDaGuarda = guarda.slice(0, guarda.indexOf("\n  }\n") + 1);
     expect(corpoDaGuarda).toContain('status: "skipped"');
     expect(corpoDaGuarda).toContain("registrarPuloDoRelatorio(");
-    // A guarda vem antes de qualquer consulta ou reserva de periodo.
-    expect(corpo.indexOf("if (!r.organization_id) {")).toBeLessThan(corpo.indexOf('.from("email_accounts")'));
+    // A guarda vem antes de buscar a conta remetente ou reservar o periodo.
+    expect(corpo.indexOf("if (!r.organization_id) {")).toBeLessThan(
+      corpo.indexOf("contaDeEnvioDaOrganizacao("),
+    );
   });
 
   it("a conta remetente continua presa a organizacao do agendamento", () => {
-    const corpo = bloco('.from("email_accounts")', "const account =");
-    expect(corpo).toContain('.eq("organization_id", r.organization_id)');
-    expect(corpo).not.toContain('.eq("user_id", r.user_id)');
+    // A-078: a busca da conta saiu daqui para `_shared/email-da-organizacao.ts`,
+    // porque o aviso de automacao concluida precisa do mesmo transporte. O que
+    // importa continua valendo: filtra pela organizacao DO AGENDAMENTO, nunca
+    // pelo usuario.
+    const chamada = bloco("const account = await contaDeEnvioDaOrganizacao(", "if (!account) {");
+    expect(chamada).toContain("r.organization_id");
+    expect(chamada).not.toContain("r.user_id");
+
+    const compartilhado = readFileSync(
+      new URL("../../_shared/email-da-organizacao.ts", import.meta.url),
+      "utf8",
+    );
+    const busca = compartilhado.slice(
+      compartilhado.indexOf("export async function contaDeEnvioDaOrganizacao("),
+    );
+    expect(busca).toContain('.eq("reconnect_required", false)');
+    expect(busca).toContain('.eq("organization_id", organizationId)');
+    expect(busca).not.toContain('.eq("user_id"');
   });
 });
 

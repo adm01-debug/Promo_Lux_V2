@@ -6,6 +6,13 @@ import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import {
+  contaDeEnvioDaOrganizacao,
+  enviarEmail,
+  garantirTokenValido,
+  type ClienteDeEmail,
+} from "../_shared/email-da-organizacao.ts";
+import { avisarPorWebPush } from "../_shared/aviso-por-push.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import {
@@ -945,35 +952,117 @@ serve(async (req) => {
 
     // Try to notify failure
     try {
-      const { data: alertConfig } = await supabase
+      // A-078: era `.maybeSingle()`. Com os dois canais ligados na tela sao
+      // duas linhas ativas, a consulta quebra com "multiple rows" e o usuario
+      // nao recebe nem o aviso no sino. Agora le todos os canais ligados.
+      const { data: alertConfigs } = await supabase
         .from("automation_alerts")
-        .select("*")
+        .select("delivery_method")
         .eq("user_id", userId)
         .eq("event_type", "job_failed")
-        .eq("is_active", true)
-        .maybeSingle();
-      
-      if (alertConfig) {
+        .eq("is_active", true);
+
+      const canais = new Set(
+        ((alertConfigs ?? []) as { delivery_method: string | null }[])
+          .map((a) => a.delivery_method)
+          .filter((m): m is string => !!m),
+      );
+
+      if (canais.size > 0) {
         // Item 23: mesma lacuna do sucesso — o alerta de falha tambem virou
         // notificacao de verdade. O erro nao e detalhado para nao vazar host
         // ou nome de tabela; a correlacao aponta o log certo.
-        if (alertConfig.delivery_method === "in_app") {
+        const titulo = "Automacao falhou";
+        const resumo = `A automacao "${runContext?.workflowName ?? runContext?.workflowId ?? "desconhecida"}" falhou. Codigo de correlacao: ${requestId}.`;
+        const orgDoRun = runContext?.organizationId ?? null;
+
+        const avisarNoSino = async () => {
+          // A-032: `organization_id` explicito. Este cliente roda com
+          // service_role, entao o DEFAULT `default_org_for_current_user()`
+          // devolveria NULL e o NOT NULL da coluna derrubaria o insert.
+          if (!orgDoRun) {
+            log.warn("job_failed_notify_sem_organizacao", { user_id: userId });
+            return;
+          }
           const { error: notifyError } = await supabase.from("notifications").insert({
             user_id: userId,
+            organization_id: orgDoRun,
             type: "automation",
-            title: "Automacao falhou",
-            message: `A automacao "${runContext?.workflowName ?? runContext?.workflowId ?? "desconhecida"}" falhou. Codigo de correlacao: ${requestId}.`,
+            title: titulo,
+            message: resumo,
             metadata: {
               workflow_id: runContext?.workflowId ?? null,
-              organization_id: runContext?.organizationId ?? null,
+              organization_id: orgDoRun,
               correlation_id: requestId,
             },
           });
           if (notifyError) log.warn("job_failed_notify_failed", { error: notifyError.message });
-        } else {
-          log.info("alert_channel_sem_transporte", {
-            type: "job_failed", delivery_method: alertConfig.delivery_method,
-          });
+        };
+
+        if (canais.has("in_app")) await avisarNoSino();
+
+        // A-078: a tela grava "push" (o rotulo "Notificacao Push") e o servidor
+        // tratava isso como canal sem transporte -- o usuario nao recebia nada.
+        // O transporte ja existia (`push-send`, com chaves VAPID e
+        // `push_subscriptions`); faltava chamar. Sem inscricao, cai no sino.
+        if (canais.has("push")) {
+          const resultado = orgDoRun
+            ? await avisarPorWebPush({
+                organizationId: orgDoRun,
+                userId,
+                titulo,
+                corpo: resumo,
+                url: "/monitoring",
+              })
+            : { entregue: false, entregues: 0, motivo: "run sem organizacao" };
+          if (resultado.entregue) {
+            log.info("job_failed_push_enviado", { user_id: userId, entregues: resultado.entregues });
+          } else {
+            log.warn("job_failed_push_falhou", { user_id: userId, motivo: resultado.motivo });
+            if (!canais.has("in_app")) await avisarNoSino();
+          }
+        }
+
+        if (canais.has("email")) {
+          let enviado = false;
+          let motivo = "";
+          try {
+            const conta = orgDoRun
+              ? await contaDeEnvioDaOrganizacao(supabase as unknown as ClienteDeEmail, orgDoRun)
+              : null;
+            if (!conta) {
+              motivo = orgDoRun
+                ? "nenhuma conta de e-mail conectada na organizacao"
+                : "run sem organizacao";
+            } else {
+              const { data: usuario } = await supabase.auth.admin.getUserById(userId);
+              const destino = usuario?.user?.email ?? "";
+              if (!destino) {
+                motivo = "usuario sem e-mail cadastrado";
+              } else {
+                const fresca = await garantirTokenValido(
+                  supabase as unknown as ClienteDeEmail,
+                  conta,
+                );
+                await enviarEmail(
+                  fresca,
+                  destino,
+                  titulo,
+                  resumo,
+                  `<p>${resumo}</p><p style="color:#999;font-size:12px">Enviado automaticamente pelo LUX IA.</p>`,
+                );
+                enviado = true;
+              }
+            }
+          } catch (erroEnvio) {
+            motivo = (erroEnvio as Error).message;
+          }
+          if (enviado) {
+            log.info("job_failed_email_enviado", { user_id: userId });
+          } else {
+            log.warn("job_failed_email_falhou", { user_id: userId, motivo });
+            if (!canais.has("in_app")) await avisarNoSino();
+          }
         }
       }
     } catch (_) { /* best-effort: falha ao disparar alerta não deve mascarar o erro original */ }

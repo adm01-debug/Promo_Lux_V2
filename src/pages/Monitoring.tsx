@@ -162,6 +162,25 @@ const AutomationMonitoring = () => {
     enabled: !!activeOrgId,
   });
 
+  // A-078: o canal "E-mail" so entrega se a organizacao tiver uma conta
+  // conectada (o motor envia por ela). Sem conta, o aviso cai no sino -- e o
+  // usuario precisa saber disso aqui, nao descobrir no silencio.
+  const { data: contasDeEnvio } = useQuery({
+    queryKey: ["contas-de-envio-para-alerta", activeOrgId],
+    enabled: !!activeOrgId,
+    queryFn: async () => {
+      const { data, error } = await db
+        .from("email_accounts")
+        .select("id")
+        .is("deleted_at", null)
+        .eq("reconnect_required", false)
+        .limit(1);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+  const semContaDeEnvio = (contasDeEnvio?.length ?? 0) === 0;
+
   const updateAlertMutation = useMutation({
     mutationFn: async ({ type, method, active }: { type: string, method: string, active: boolean }) => {
       const existing = alertSettings?.find(a => a.event_type === type && a.delivery_method === method);
@@ -448,6 +467,13 @@ const AutomationMonitoring = () => {
                       onCheckedChange={(v) => updateAlertMutation.mutate({ type: 'job_completed', method: 'email', active: v })}
                     />
                   </div>
+                  {semContaDeEnvio && (
+                    <p className="text-[11px] text-muted-foreground">
+                      Nenhuma conta de e-mail conectada nesta empresa: enquanto
+                      isso, o aviso chega pelo sino. Conecte uma em Integrações →
+                      Contas de e-mail.
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-4">
@@ -474,6 +500,13 @@ const AutomationMonitoring = () => {
                       onCheckedChange={(v) => updateAlertMutation.mutate({ type: 'job_failed', method: 'email', active: v })}
                     />
                   </div>
+                  {semContaDeEnvio && (
+                    <p className="text-[11px] text-muted-foreground">
+                      Nenhuma conta de e-mail conectada nesta empresa: enquanto
+                      isso, o aviso chega pelo sino. Conecte uma em Integrações →
+                      Contas de e-mail.
+                    </p>
+                  )}
                 </div>
                 </PainelComEstado>
               </div>
