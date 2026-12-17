@@ -4,11 +4,13 @@ import { DemoNotice } from "@/components/lux/DemoNotice";
 import { useDemo } from "@/contexts/demo-context";
 import { PapeisGlobaisCard } from "@/components/lux/admin/PapeisGlobaisCard";
 import { NovidadesAdminCard } from "@/components/lux/admin/NovidadesAdminCard";
+import { MfaDaPlataformaCard } from "@/components/lux/admin/MfaDaPlataformaCard";
 
 /**
- * A-112 — Administração da plataforma: papéis globais (`public.user_roles`) e
- * novidades do produto (`public.changelog_entries`), os dois dados de
- * plataforma que antes só mudavam por SQL manual.
+ * Administração da plataforma: papéis globais (`public.user_roles`), política
+ * global de segundo fator (flag `require_admin_mfa`) e novidades do produto
+ * (`public.changelog_entries`) — dados de plataforma que antes só mudavam por
+ * SQL manual (A-112).
  *
  * O portão real é o banco: as cinco RPCs exigem
  * `has_role(auth.uid(), 'admin')`. `AdminRoute` só evita abrir a tela para quem
@@ -42,6 +44,7 @@ export default function AdminPlatform() {
       </header>
 
       <PapeisGlobaisCard />
+      <MfaDaPlataformaCard />
       <NovidadesAdminCard />
     </div>
   );
