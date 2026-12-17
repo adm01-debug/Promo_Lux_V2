@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { SafeHTML } from "@/components/lux/SafeHTML";
 import { EmailVerifyBadge } from "@/components/lux/lusha/EmailVerifyBadge";
 import { getScoreTextClass, getScoreBgClass, lifecycleLabel, lifecycleBadgeClass, type LifecycleStage } from "@/components/lux/company-filters-utils";
+import { SeloVisibilidade } from "@/components/lux/SeloVisibilidade";
 
 interface Company {
   id: string;
@@ -23,6 +24,8 @@ interface Company {
   enriched: boolean;
   starred: boolean;
   version: number;
+  /** Gap A4: visibilidade do registro (private/team/org). Ausente = org. */
+  visibility?: string | null;
   /** Item 29: estagio do ciclo de vida, derivado pelo banco. */
   lifecycleStage?: LifecycleStage;
 }
@@ -78,12 +81,13 @@ export const CompanyTableRow = ({ company, index, isSelected, searchQuery, onSel
           <Building2 className="h-4 w-4 text-primary" />
         </div>
         <div>
-          <span className="font-medium text-foreground">
+          <span className="font-medium text-foreground inline-flex items-center gap-1.5">
             {searchQuery.length >= 2 ? (
               <HighlightText text={company.name} query={searchQuery} />
             ) : (
               <SafeHTML as="span" content={company.name} />
             )}
+            <SeloVisibilidade visibility={company.visibility} />
           </span>
           {company.email && (
             <p className="text-[10px] text-muted-foreground flex items-center gap-1">

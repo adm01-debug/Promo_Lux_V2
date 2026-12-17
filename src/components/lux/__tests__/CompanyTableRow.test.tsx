@@ -98,6 +98,17 @@ describe("CompanyTableRow", () => {
     expect(screen.queryByLabelText(/Verificar entregabilidade/)).toBeNull();
   });
 
+  it("mostra o selo de visibilidade quando a empresa e restrita (gap A4)", () => {
+    renderInTable({ ...defaultProps, company: { ...company, visibility: "private" } });
+    expect(screen.getByText("Só eu")).toBeInTheDocument();
+  });
+
+  it("nao mostra selo quando a empresa e da organizacao inteira", () => {
+    renderInTable({ ...defaultProps, company: { ...company, visibility: "org" } });
+    expect(screen.queryByText("Só eu")).toBeNull();
+    expect(screen.queryByText("Meu time")).toBeNull();
+  });
+
   it("renders IPC score", () => {
     renderInTable();
     expect(screen.getByText("95")).toBeInTheDocument();
