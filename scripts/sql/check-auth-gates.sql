@@ -833,4 +833,69 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 18) A-011 / A-014: funcao privilegiada revalida a organizacao do chamador
+-- -----------------------------------------------------------------------------
+-- Checagem do CODIGO, nao do comportamento: `chamada_de_servico()` usa
+-- `session_user`, e o guard roda como `postgres` (cron/migration), entao aqui
+-- todo portao sairia liberado. O comportamento foi provado em sessao de login
+-- separada (ver o commit da A-011); o que este bloco impede e a REMOCAO do
+-- portao — que e como o furo voltaria.
+-- =============================================================================
+DO $$
+DECLARE
+  _esperado text[][] := ARRAY[
+    ['compute_deal_prediction',        'is_org_member(v_deal.organization_id'],
+    ['compute_lead_score',             'is_org_member(v_sh.organization_id'],
+    ['touch_api_key',                  'chamada_de_servico()'],
+    ['count_recent_org_violations',    'is_org_member(al.organization_id'],
+    ['capture_db_health_snapshot',     'assert_service_or_platform_admin()'],
+    ['fn_web_scrape_regression_check', 'assert_service_or_platform_admin()']
+  ];
+  _i integer;
+  _src text;
+BEGIN
+  FOR _i IN 1 .. array_length(_esperado, 1) LOOP
+    SELECT p.prosrc INTO _src
+      FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace
+       AND p.proname = _esperado[_i][1]
+     LIMIT 1;
+
+    IF _src IS NULL THEN
+      RAISE EXCEPTION 'FALHOU 18: funcao % sumiu -- o portao da A-011 foi junto', _esperado[_i][1];
+    END IF;
+
+    IF position(_esperado[_i][2] IN _src) = 0 THEN
+      RAISE EXCEPTION 'FALHOU 18b: % perdeu o portao "%" -- volta a servir dado de outra empresa pelo id',
+        _esperado[_i][1], _esperado[_i][2];
+    END IF;
+  END LOOP;
+
+  -- A trava estrita nao pode nascer fail-open como a checagem manual antiga.
+  SELECT p.prosrc INTO _src
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.proname = 'assert_service_or_platform_admin';
+  IF _src IS NULL THEN
+    RAISE EXCEPTION 'FALHOU 18c: assert_service_or_platform_admin nao existe';
+  END IF;
+  IF _src ~ 'auth\.uid\(\) IS NOT NULL AND NOT' THEN
+    RAISE EXCEPTION 'FALHOU 18d: a trava estrita voltou ao padrao fail-open (passa quando nao ha usuario)';
+  END IF;
+
+  -- `chamada_de_servico()` tem de devolver booleano de verdade: com NULL, um
+  -- `IF NOT chamada_de_servico() AND NOT ...` nao dispara e o portao some calado.
+  SELECT p.prosrc INTO _src
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.proname = 'chamada_de_servico';
+  IF _src IS NULL OR position('coalesce(_jwt_role' IN _src) = 0 THEN
+    RAISE EXCEPTION 'FALHOU 18e: chamada_de_servico() pode devolver NULL -- portao da A-011 ficaria inerte';
+  END IF;
+
+  RAISE NOTICE 'OK: portoes de organizacao nas 6 funcoes privilegiadas (checagem de codigo)';
+END;
+$$;
+
 ROLLBACK;
