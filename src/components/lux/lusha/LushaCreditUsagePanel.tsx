@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/table";
 import { PainelComEstado } from "@/components/lux/monitoring/PainelComEstado";
 import { useLushaCreditUsage } from "@/hooks/useLushaCreditUsage";
+import { rotuloDaOperacao } from "./rotuloDaOperacao";
 
 const numberFormat = new Intl.NumberFormat("pt-BR");
 const dateTimeFormat = new Intl.DateTimeFormat("pt-BR", {
@@ -210,8 +211,8 @@ export function LushaCreditUsagePanel() {
                     <TableBody>
                       {summary.byOperation.map((operation) => (
                         <TableRow key={operation.operation}>
-                          <TableCell className="font-mono text-xs">
-                            {operation.operation}
+                          <TableCell className="text-xs">
+                            {rotuloDaOperacao(operation.operation)}
                           </TableCell>
                           <TableCell className="text-right tabular-nums">
                             {numberFormat.format(operation.credits)}

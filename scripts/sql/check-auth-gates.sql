@@ -1035,4 +1035,36 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 22) A-061: o banco aceita os rotulos de consumo que o codigo grava
+-- -----------------------------------------------------------------------------
+-- `lusha-reveal` grava `operation = 'reveal'` e `lusha-decision-makers` grava
+-- 'decision_makers'. Rotulo fora do CHECK vira 23514 e o gasto some em silencio
+-- (`logLushaCreditUsage` nao derruba a revelacao ja paga, de proposito).
+-- Checagem de comportamento: grava e desfaz.
+-- =============================================================================
+DO $$
+DECLARE
+  _rotulos text[] := ARRAY['reveal', 'decision_makers', 'search_contacts'];
+  _i integer;
+BEGIN
+  FOR _i IN 1 .. array_length(_rotulos, 1) LOOP
+    BEGIN
+      INSERT INTO public.lusha_credit_usage_log
+        (organization_id, user_id, endpoint, operation, success, credits_charged, records_returned)
+      VALUES
+        ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+         '11111111-1111-1111-1111-111111111111',
+         '/guard/check-auth-gates', _rotulos[_i], true, 0, 0);
+    EXCEPTION WHEN check_violation THEN
+      RAISE EXCEPTION 'FALHOU 22: o banco recusa operation=% -- o gasto da Lusha deixa de ser registrado', _rotulos[_i];
+    END;
+  END LOOP;
+
+  DELETE FROM public.lusha_credit_usage_log WHERE endpoint = '/guard/check-auth-gates';
+
+  RAISE NOTICE 'OK: consumo da Lusha aceita os rotulos gravados pelas edge functions';
+END;
+$$;
+
 ROLLBACK;
