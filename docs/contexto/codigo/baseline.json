@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "29417eb4fff1db30259bda5db28784ba26cca97a",
+  "commit": "56b25faf81f940ec6b01976744719ec6a39deb32",
   "branch": "main",
-  "data_commit": "2026-12-17T00:54:55Z",
+  "data_commit": "2026-12-17T01:22:11Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "56b25fa",
+    "data": "2026-12-17",
+    "assunto": "docs(auditoria): varredura de orfaos em src/ no commit 82b18ac (continuacao de 2026-12-14) (#689)"
+   },
    {
     "sha": "29417eb",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "7a9133f",
     "data": "2026-12-14",
     "assunto": "feat(crm): firmographics completos na ficha da empresa (D4) (#647)"
-   },
-   {
-    "sha": "7ba9bb8",
-    "data": "2026-12-14",
-    "assunto": "feat(crm): aba Social na ficha da empresa com posts, sentimento e engajamento (D6) (#646)"
    }
   ],
-  "arquivos_mudados_7d": 463,
+  "arquivos_mudados_7d": 469,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -148,16 +148,16 @@
     "mudancas": 77
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 65
-   },
-   {
     "pasta": "src/integrations/supabase",
     "mudancas": 65
    },
    {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 64
+   },
+   {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1783,
-  "arquivos_codigo": 1101,
-  "linhas_codigo": 185454,
+  "arquivos_total": 1788,
+  "arquivos_codigo": 1103,
+  "linhas_codigo": 185741,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -327,12 +327,16 @@
   "testes": 340,
   "workflows": 12,
   "scripts": 76,
-  "docs_md": 120
+  "docs_md": 121
  },
  "por_pasta": {
   "commitlint.config.cjs": {
    "arquivos": 1,
    "linhas": 2
+  },
+  "docs/auditoria-orfaos": {
+   "arquivos": 2,
+   "linhas": 287
   },
   "docs/openapi.ts": {
    "arquivos": 1,
@@ -731,7 +735,7 @@
  ],
  "qualidade": {
   "any": 10,
-  "console_log": 101,
+  "console_log": 105,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 8,

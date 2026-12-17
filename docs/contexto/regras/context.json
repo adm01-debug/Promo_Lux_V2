@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "29417eb4fff1db30259bda5db28784ba26cca97a",
+  "sha": "56b25faf81f940ec6b01976744719ec6a39deb32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-17 01:03 UTC",
-  "files_total": 1806,
-  "code_files": 1559,
-  "code_lines": 225698
+  "generated_at": "2026-12-17 01:59 UTC",
+  "files_total": 1811,
+  "code_files": 1561,
+  "code_lines": 225985
  },
  "version": "1.3.2",
- "facts_hash": "d13824ce2a4efc08",
+ "facts_hash": "1569bb3eec11a1a9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -266,7 +266,7 @@
    ".ts": 666,
    ".sql": 454,
    ".tsx": 398,
-   ".mjs": 28,
+   ".mjs": 30,
    ".py": 7,
    ".js": 5,
    ".cjs": 1
@@ -45303,8 +45303,8 @@
   },
   {
    "module": "docs",
-   "files": 1,
-   "lines": 83,
+   "files": 3,
+   "lines": 370,
    "tables": [],
    "exports": [
     "openapi.ts: LUX_OPENAPI_SPEC"
@@ -45312,10 +45312,15 @@
    "docs": [
     "openapi.ts: OpenAPI Specification for LUX IA Edge Functions Version: 1.0.0"
    ],
-   "deps": [],
+   "deps": [
+    "node:fs",
+    "node:path"
+   ],
    "imports_modules": [],
    "file_list": [
-    "docs/openapi.ts"
+    "docs/openapi.ts",
+    "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
+    "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs"
    ]
   },
   {
@@ -49903,6 +49908,8 @@
     "scripts/automation.mjs"
    ],
    "REPO_ROOT": [
+    "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
+    "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs",
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "RESEND_API_KEY": [
@@ -113787,6 +113794,20 @@
    ],
    "doc": "OpenAPI Specification for LUX IA Edge Functions Version: 1.0.0"
   },
+  "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs": {
+   "path": "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
+   "lines": 62,
+   "env": [
+    "REPO_ROOT"
+   ]
+  },
+  "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs": {
+   "path": "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs",
+   "lines": 225,
+   "env": [
+    "REPO_ROOT"
+   ]
+  },
   "e2e/accessibility.spec.ts": {
    "path": "e2e/accessibility.spec.ts",
    "lines": 39,
@@ -150223,10 +150244,24 @@
   }
  },
  "git": {
-  "sha": "29417eb4fff1db30259bda5db28784ba26cca97a",
+  "sha": "56b25faf81f940ec6b01976744719ec6a39deb32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "56b25fa",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): varredura de orfaos em src/ no commit 82b18ac (continuacao de 2026-12-14) (#689)",
+    "files": [
+     ".gitignore",
+     "docs/auditoria-orfaos/2026-12-17/README.md",
+     "docs/auditoria-orfaos/2026-12-17/itens.csv",
+     "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
+     "docs/auditoria-orfaos/2026-12-17/scripts/knip.json",
+     "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs"
+    ]
+   },
    {
     "sha": "29417eb",
     "date": "2026-12-16",
@@ -150620,16 +150655,6 @@
     "files": [
      "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql"
     ]
-   },
-   {
-    "sha": "e071b27",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(auth): valida o e-mail em \"Esqueci a senha\" com resetEmailSchema (#637)",
-    "files": [
-     "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
-     "src/hooks/useLoginForm.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -150702,15 +150727,15 @@
     2
    ],
    [
-    "src/components/lux/SeloVisibilidade.tsx",
+    ".gitignore",
     1
    ],
    [
-    "src/components/lux/__tests__/CompanyTableRow.test.tsx",
+    "docs/auditoria-orfaos/2026-12-17/README.md",
     1
    ],
    [
-    "src/components/lux/__tests__/SeloVisibilidade.test.tsx",
+    "docs/auditoria-orfaos/2026-12-17/itens.csv",
     1
    ]
   ]

@@ -5,9 +5,9 @@
   "linguagens": [
    "TypeScript (1064)",
    "SQL (454)",
-   "Markdown (120)",
-   "JSON (41)",
-   "JavaScript (31)",
+   "Markdown (121)",
+   "JSON (42)",
+   "JavaScript (33)",
    "Shell (24)",
    "YAML (14)",
    "Python (7)"
@@ -752,7 +752,7 @@
   },
   {
    "pasta": "docs/auditoria-orfaos",
-   "arquivos_md": 1
+   "arquivos_md": 2
   },
   {
    "pasta": "docs/contexto",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 762,
+ "nos": 764,
  "arestas": 2706,
  "hubs": [
   {
@@ -230,6 +230,8 @@
   ]
  },
  "orfaos": [
+  "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
+  "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs",
   "docs/openapi.ts",
   "extension/background.js",
   "extension/content.js",

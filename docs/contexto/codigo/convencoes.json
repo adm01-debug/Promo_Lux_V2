@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): varredura de orfaos em src/ no commit 82b18ac (continuacao de 2026-12-14) (#689)",
    "feat(empresas): selo de visibilidade restrita na lista de empresas e campanhas (gap A4) (#688)",
    "feat(auditoria): stream de audit log para SIEM (gap H10) (#662)",
    "feat(bi): BI embutido por token publico (gap F8) (#659)",
-   "docs(auditoria): fecha 7 itens ja implementados no codigo (F12 F15 F19 F43 C4 C5 QA3) (#680)",
-   "feat(workflows): historico completo de execucoes no card (F11) (#675)"
+   "docs(auditoria): fecha 7 itens ja implementados no codigo (F12 F15 F19 F43 C4 C5 QA3) (#680)"
   ]
  },
  "pr_template": null,
