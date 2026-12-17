@@ -18,6 +18,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { DESCRICAO_VISIBILIDADE, VISIBILIDADES, normalizarVisibilidade, ROTULO_VISIBILIDADE } from "@/lib/visibility";
+import { SeloVisibilidade } from "@/components/lux/SeloVisibilidade";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { DataError } from "@/components/lux/DataError";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -492,6 +493,7 @@ export const CampaignsView = () => {
                       <Badge variant="outline" className={`text-xs gap-1 ${status.color}`}>
                         {status.icon} {status.label}
                       </Badge>
+                      <SeloVisibilidade visibility={campaign.visibility} />
                     </div>
                     <div className="text-xs text-muted-foreground">
                       {campaign.prospects} prospects · Criada em {new Date(campaign.created_at).toLocaleDateString("pt-BR")}
