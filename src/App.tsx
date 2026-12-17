@@ -369,7 +369,6 @@ const App = () => (
                   <GlobalOrgErrorListener />
                   <IpBlockedNotice />
                   <AutoTopProgressBar />
-                  <UnsavedChangesDialog />
                   <OrgErrorBanner />
                   <Toaster />
                   <Sonner />
@@ -377,6 +376,10 @@ const App = () => (
                     <DeepLinkBridge />
                     <DemoRouteBanner />
                     <UnsavedChangesProvider>
+                      {/* Precisa ficar DENTRO do provider: fora dele o
+                          useUnsavedChanges cai no default do contexto, que tem
+                          showConfirmDialog fixo em false, e o aviso nunca abre. */}
+                      <UnsavedChangesDialog />
                       <Suspense fallback={<PageLoader />}>
                         <AnimatedRoutes />
                       </Suspense>
