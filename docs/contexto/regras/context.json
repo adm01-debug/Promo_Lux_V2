@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "56b25faf81f940ec6b01976744719ec6a39deb32",
+  "sha": "f6f114d614662dad2fac4e665dec986a70361cd1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-17 01:59 UTC",
-  "files_total": 1811,
-  "code_files": 1561,
-  "code_lines": 225985
+  "generated_at": "2026-12-17 02:23 UTC",
+  "files_total": 1809,
+  "code_files": 1559,
+  "code_lines": 225919
  },
  "version": "1.3.2",
- "facts_hash": "1569bb3eec11a1a9",
+ "facts_hash": "cd2c0dd87750d59a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,7 +263,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 666,
+   ".ts": 664,
    ".sql": 454,
    ".tsx": 398,
    ".mjs": 30,
@@ -44390,7 +44390,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 416,
+  "components_count": 415,
   "hooks": [
    {
     "name": "useContacts",
@@ -45619,8 +45619,8 @@
   },
   {
    "module": "src/components",
-   "files": 416,
-   "lines": 69036,
+   "files": 415,
+   "lines": 69014,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -45833,8 +45833,8 @@
     "src/components/lux/WorkflowsView.tsx",
     "src/components/lux/ai-stream.ts",
     "src/components/lux/company-filters-utils.ts",
-    "src/components/lux/motion-variants.ts",
-    "src/components/lux/view-skeleton-map.tsx"
+    "src/components/lux/view-skeleton-map.tsx",
+    "src/components/lux/__tests__/AIAgentView.stream.test.ts"
    ]
   },
   {
@@ -46181,8 +46181,8 @@
   },
   {
    "module": "src/lib",
-   "files": 134,
-   "lines": 13323,
+   "files": 133,
+   "lines": 13273,
    "tables": [
     "campaigns",
     "companies",
@@ -46201,7 +46201,6 @@
     "cnpj.ts: normalizeCnpj, formatCnpj, isValidCnpj",
     "cohort.ts: EmpresaDaCoorte, EventoDaCoorte, LinhaDeCoorte, mesDaCoorte, mesesDeDiferenca, montarCoortes",
     "companyTimeline.ts: CompanyTimelineEntry, FonteTimeline, EVENTO_CAMPANHA, montarTimeline",
-    "constants.ts: BUNDLE_BUDGETS, APP_CONFIG",
     "csv.ts: CsvValue, buildCsv, downloadCsv",
     "dashboard-layout.ts: DashboardLargura, LARGURA_PADRAO, normalizarLargura, visiveis, ocultosDaOrdem, reordenarVisiveis",
     "deal-stage-erros.ts: mensagemDeErroDeEtapa",
@@ -46231,7 +46230,8 @@
     "push-notifications.ts: EstadoPush, chavePublica, pushSuportado, urlBase64ParaBytes, lerEstadoPush, AssinaturaPush",
     "redirectUriChecklist.ts: CheckSeverity, ChecklistItem, UriComparison, ChecklistReport, normalizeRedirectUri, buildRedirectUriChecklist",
     "reportarErro.ts: descreverErro, ReportarErroOptions, reportarErro, resetarEnvioDeErros",
-    "rlsRegistry.ts: RLS_REGISTRY_TABLES, RLS_REGISTRY_EXEMPT"
+    "rlsRegistry.ts: RLS_REGISTRY_TABLES, RLS_REGISTRY_EXEMPT",
+    "safe-next-path.ts: safeNextPath"
    ],
    "docs": [
     "apiRateLimit.ts: Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
@@ -46271,7 +46271,6 @@
     "src/lib/cnpj.ts",
     "src/lib/cohort.ts",
     "src/lib/companyTimeline.ts",
-    "src/lib/constants.ts",
     "src/lib/csv.ts",
     "src/lib/dashboard-layout.ts",
     "src/lib/deal-stage-erros.ts",
@@ -46341,7 +46340,8 @@
     "src/lib/__tests__/dsar.test.ts",
     "src/lib/__tests__/enrichFailureMessages.test.ts",
     "src/lib/__tests__/enrichmentCost.test.ts",
-    "src/lib/__tests__/exportCSV.test.ts"
+    "src/lib/__tests__/exportCSV.test.ts",
+    "src/lib/__tests__/geo.test.ts"
    ]
   },
   {
@@ -46458,7 +46458,7 @@
   {
    "module": "supabase/functions",
    "files": 264,
-   "lines": 48825,
+   "lines": 48831,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -117914,10 +117914,9 @@
   },
   "src/components/lux/PageTransition.tsx": {
    "path": "src/components/lux/PageTransition.tsx",
-   "lines": 64,
+   "lines": 52,
    "exports": [
-    "function PageTransition",
-    "function MotionSection"
+    "function PageTransition"
    ]
   },
   "src/components/lux/PlacesApiNewToggle.tsx": {
@@ -118556,13 +118555,6 @@
    ],
    "rule_comments": [
     "negocio fechado —, entao a tela so le e filtra; nunca escreve o estagio."
-   ]
-  },
-  "src/components/lux/motion-variants.ts": {
-   "path": "src/components/lux/motion-variants.ts",
-   "lines": 7,
-   "exports": [
-    "const itemVariants"
    ]
   },
   "src/components/lux/view-skeleton-map.tsx": {
@@ -121345,10 +121337,9 @@
   },
   "src/components/lux/lusha/LushaCookieHealthBanner.tsx": {
    "path": "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
-   "lines": 95,
+   "lines": 92,
    "exports": [
-    "function LushaCookieHealthBanner",
-    "const LushaCookieHealthOk"
+    "function LushaCookieHealthBanner"
    ],
    "status_values": [
     {
@@ -131292,15 +131283,6 @@
    ],
    "doc": "Timeline unificada da empresa (B3 do `docs/auditoria-planejado/02-gaps-enterprise.md`). Antes a aba \"Timeline\" do modal só mostrava a criação da empresa, o enriquecimento e os sinais de intenção — negócios, atividades do CRM, tarefas e o que aconteceu nas campanhas (enviado/aberto/clicado/respondido …"
   },
-  "src/lib/constants.ts": {
-   "path": "src/lib/constants.ts",
-   "lines": 21,
-   "exports": [
-    "const BUNDLE_BUDGETS",
-    "const APP_CONFIG"
-   ],
-   "doc": "Definições de constantes gerais do sistema. Evita magic numbers espalhados pelo codebase. O scoring IPC (pesos/thresholds) vive só em supabase/functions/_shared/domain/ipc/scoring.ts — é a única implementação que roda de verdade (persiste ipc_score via gmaps-proxy). Chegou a existir uma cópia fronte …"
-  },
   "src/lib/csv.ts": {
    "path": "src/lib/csv.ts",
    "lines": 37,
@@ -132254,7 +132236,7 @@
   },
   "src/lib/orgErrorHandler.ts": {
    "path": "src/lib/orgErrorHandler.ts",
-   "lines": 607,
+   "lines": 602,
    "exports": [
     "function registerQueryClient",
     "function viewForTable",
@@ -132265,7 +132247,6 @@
     "function clearOrgErrorBanner",
     "function reloadAfterOrgError",
     "function touchCorrelationId",
-    "function getCurrentCorrelationId",
     "function resetCorrelationId",
     "const MISSING_OP_COPY",
     "function copyForMissing",
@@ -133890,11 +133871,10 @@
   },
   "src/lib/mcp/supabase.ts": {
    "path": "src/lib/mcp/supabase.ts",
-   "lines": 38,
+   "lines": 32,
    "exports": [
     "function supabaseForUser",
-    "function toolError",
-    "function requireAuth"
+    "function toolError"
    ],
    "env": [
     "SUPABASE_PUBLISHABLE_KEY",
@@ -134211,11 +134191,10 @@
   },
   "src/lib/resilience/scenarios.ts": {
    "path": "src/lib/resilience/scenarios.ts",
-   "lines": 58,
+   "lines": 50,
    "exports": [
     "interface ScenarioGridConfig",
-    "function generateScenarios",
-    "function transientCount"
+    "function generateScenarios"
    ],
    "rule_comments": [
     "SLA mínimo elevado de 30s → 120s: 30s é menor que o próprio backoff base"
@@ -134246,15 +134225,13 @@
   },
   "src/lib/resilience/simulator.ts": {
    "path": "src/lib/resilience/simulator.ts",
-   "lines": 256,
+   "lines": 246,
    "exports": [
     "type FaultType",
     "const FAULT_TRANSIENT",
     "const FAULT_LABEL",
     "interface RetryPolicy",
     "const DEFAULT_POLICY",
-    "interface CircuitBreakerConfig",
-    "const DEFAULT_BREAKER",
     "interface ScenarioSpec",
     "interface ScenarioResult",
     "function mulberry32",
@@ -138973,7 +138950,7 @@
   },
   "supabase/functions/_shared/domain/ipc/scoring.ts": {
    "path": "supabase/functions/_shared/domain/ipc/scoring.ts",
-   "lines": 196,
+   "lines": 202,
    "exports": [
     "type CriterioId",
     "type NivelPresencaOnline",
@@ -139001,6 +138978,7 @@
    "rule_comments": [
     "* Nivel minimo de presenca online exigido. Etapa 097. */"
    ],
+   "doc": "Scoring IPC — a UNICA implementacao que roda de verdade (persiste `ipc_score` via `gmaps-proxy`). Nao recriar copia no front: ja existiu `src/lib/ipc.ts` com pesos e regras diferentes destes, nunca importada por componente nenhum, e foi removida para nao convergir em codigo morto divergente de novo.",
    "calc_fns": [
     {
      "name": "calculateIPCScore",
@@ -150244,10 +150222,27 @@
   }
  },
  "git": {
-  "sha": "56b25faf81f940ec6b01976744719ec6a39deb32",
+  "sha": "f6f114d614662dad2fac4e665dec986a70361cd1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "f6f114d",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(limpeza): remove codigo morto e a constante de disjuntor divergente (auditoria de orfaos) (#690)",
+    "files": [
+     "src/components/lux/PageTransition.tsx",
+     "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
+     "src/components/lux/motion-variants.ts",
+     "src/lib/constants.ts",
+     "src/lib/mcp/supabase.ts",
+     "src/lib/orgErrorHandler.ts",
+     "src/lib/resilience/scenarios.ts",
+     "src/lib/resilience/simulator.ts",
+     "supabase/functions/_shared/domain/ipc/scoring.ts"
+    ]
+   },
    {
     "sha": "56b25fa",
     "date": "2026-12-16",
@@ -150646,15 +150641,6 @@
      "supabase/migrations/20261213140000_audit_logs_append_only.sql",
      "supabase/migrations/20261214120000_e5_espera_real_entre_passos.sql"
     ]
-   },
-   {
-    "sha": "dfc8e57",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(banco): auditoria tolera org inexistente e destrava as migrations do trem (#639)",
-    "files": [
-     "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -150723,19 +150709,19 @@
     2
    ],
    [
-    "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
-    2
-   ],
-   [
-    ".gitignore",
+    "src/components/lux/PageTransition.tsx",
     1
    ],
    [
-    "docs/auditoria-orfaos/2026-12-17/README.md",
+    "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
     1
    ],
    [
-    "docs/auditoria-orfaos/2026-12-17/itens.csv",
+    "src/components/lux/motion-variants.ts",
+    1
+   ],
+   [
+    "src/lib/constants.ts",
     1
    ]
   ]

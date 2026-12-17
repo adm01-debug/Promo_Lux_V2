@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 91,
+ "total": 90,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 79,
+  "lib": 78,
   "python": 5
  },
  "arquivos": [
@@ -879,28 +879,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/lib/constants.ts",
-   "camada": "lib",
-   "exports": [
-    "APP_CONFIG",
-    "BUNDLE_BUDGETS"
-   ],
-   "export_default": null,
-   "linhas": 21,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/lib/csv.ts",
    "camada": "lib",
    "exports": [
@@ -1626,12 +1604,11 @@
    "arquivo": "src/lib/mcp/supabase.ts",
    "camada": "lib",
    "exports": [
-    "requireAuth",
     "supabaseForUser",
     "toolError"
    ],
    "export_default": null,
-   "linhas": 38,
+   "linhas": 32,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1866,7 +1843,6 @@
     "clearOrgErrorBanner",
     "copyForMismatch",
     "copyForMissing",
-    "getCurrentCorrelationId",
     "handleOrgError",
     "installGlobalOrgErrorHandler",
     "navigateAfterOrgMismatch",
@@ -1879,7 +1855,7 @@
     "viewForTable"
    ],
    "export_default": null,
-   "linhas": 607,
+   "linhas": 602,
    "tabelas": [],
    "rpcs": [
     "record_org_violation"
@@ -2154,11 +2130,10 @@
    "camada": "lib",
    "exports": [
     "ScenarioGridConfig",
-    "generateScenarios",
-    "transientCount"
+    "generateScenarios"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 50,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2180,8 +2155,6 @@
    "camada": "lib",
    "exports": [
     "BreakerSimConfig",
-    "CircuitBreakerConfig",
-    "DEFAULT_BREAKER",
     "DEFAULT_BREAKER_SIM",
     "DEFAULT_POLICY",
     "FAULT_LABEL",
@@ -2195,7 +2168,7 @@
     "simulateScenario"
    ],
    "export_default": null,
-   "linhas": 256,
+   "linhas": 246,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

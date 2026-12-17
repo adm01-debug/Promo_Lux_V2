@@ -2100,11 +2100,10 @@
   {
    "arquivo": "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
    "exports": [
-    "LushaCookieHealthBanner",
-    "LushaCookieHealthOk"
+    "LushaCookieHealthBanner"
    ],
    "export_default": null,
-   "linhas": 95,
+   "linhas": 92,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3534,11 +3533,10 @@
   {
    "arquivo": "src/components/lux/PageTransition.tsx",
    "exports": [
-    "MotionSection",
     "PageTransition"
    ],
    "export_default": null,
-   "linhas": 64,
+   "linhas": 52,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],

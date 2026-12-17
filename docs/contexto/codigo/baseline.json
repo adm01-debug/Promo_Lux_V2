@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56b25faf81f940ec6b01976744719ec6a39deb32",
+  "commit": "f6f114d614662dad2fac4e665dec986a70361cd1",
   "branch": "main",
-  "data_commit": "2026-12-17T01:22:11Z",
+  "data_commit": "2026-12-17T02:06:23Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f6f114d",
+    "data": "2026-12-17",
+    "assunto": "chore(limpeza): remove codigo morto e a constante de disjuntor divergente (auditoria de orfaos) (#690)"
+   },
    {
     "sha": "56b25fa",
     "data": "2026-12-17",
@@ -126,22 +131,17 @@
     "sha": "67b775d",
     "data": "2026-12-14",
     "assunto": "fix(banco): REVOKE de audit_logs_append_only depois do CREATE (#645)"
-   },
-   {
-    "sha": "7a9133f",
-    "data": "2026-12-14",
-    "assunto": "feat(crm): firmographics completos na ficha da empresa (D4) (#647)"
    }
   ],
-  "arquivos_mudados_7d": 469,
+  "arquivos_mudados_7d": 478,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 794
+    "mudancas": 793
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 191
+    "mudancas": 192
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -222,12 +222,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 15
+    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
@@ -286,15 +286,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/Monitoring.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": ".github/workflows/edge-functions-deploy.yml",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/lux/OrganizationsView.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/Monitoring.tsx",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1788,
-  "arquivos_codigo": 1103,
-  "linhas_codigo": 185741,
+  "arquivos_total": 1786,
+  "arquivos_codigo": 1101,
+  "linhas_codigo": 185675,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -579,8 +579,8 @@
    "linhas": 124
   },
   "src/components": {
-   "arquivos": 416,
-   "linhas": 69036
+   "arquivos": 415,
+   "linhas": 69014
   },
   "src/contexts": {
    "arquivos": 10,
@@ -595,8 +595,8 @@
    "linhas": 11510
   },
   "src/lib": {
-   "arquivos": 134,
-   "linhas": 13323
+   "arquivos": 133,
+   "linhas": 13273
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -616,7 +616,7 @@
   },
   "supabase/functions": {
    "arquivos": 264,
-   "linhas": 48825
+   "linhas": 48831
   },
   "tailwind.config.ts": {
    "arquivos": 1,

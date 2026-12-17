@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 764,
- "arestas": 2706,
+ "nos": 762,
+ "arestas": 2705,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -240,7 +240,6 @@
   "public/sw.js",
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
   "src/integrations/lovable/index.ts",
-  "src/lib/constants.ts",
   "src/lib/mcp/index.ts",
   "supabase/functions/rls-tests/_fixtures.ts"
  ],
