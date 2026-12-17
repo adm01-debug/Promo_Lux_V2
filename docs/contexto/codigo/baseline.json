@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f6f114d614662dad2fac4e665dec986a70361cd1",
+  "commit": "1772b1a45ae8a92c9429c28e047d42c3d699eb36",
   "branch": "main",
-  "data_commit": "2026-12-17T02:06:23Z",
+  "data_commit": "2026-12-17T02:54:29Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1772b1a",
+    "data": "2026-12-17",
+    "assunto": "fix(navegacao): aviso de alteracoes nao salvas nunca abria, por estar fora do provider (#691)"
+   },
    {
     "sha": "f6f114d",
     "data": "2026-12-17",
@@ -126,18 +131,13 @@
     "sha": "3357109",
     "data": "2026-12-14",
     "assunto": "feat(integracoes): extensao Chrome LinkedIn -> LUX com ingestao por API key (#654)"
-   },
-   {
-    "sha": "67b775d",
-    "data": "2026-12-14",
-    "assunto": "fix(banco): REVOKE de audit_logs_append_only depois do CREATE (#645)"
    }
   ],
-  "arquivos_mudados_7d": 478,
+  "arquivos_mudados_7d": 479,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 793
+    "mudancas": 788
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -188,18 +188,18 @@
     "mudancas": 15
    },
    {
-    "pasta": "supabase/functions/campaign-dispatch",
+    "pasta": "src/App.tsx",
     "mudancas": 14
    },
    {
-    "pasta": "src/App.tsx",
-    "mudancas": 13
+    "pasta": "supabase/functions/campaign-dispatch",
+    "mudancas": 14
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -226,16 +226,16 @@
     "mudancas": 15
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 14
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 13
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1786,
-  "arquivos_codigo": 1101,
-  "linhas_codigo": 185675,
+  "arquivos_total": 1787,
+  "arquivos_codigo": 1102,
+  "linhas_codigo": 185793,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 147,
   "migrations": 441,
   "cron_jobs": 60,
-  "testes": 340,
+  "testes": 341,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 121
@@ -572,11 +572,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 411
+   "linhas": 414
   },
   "src/__tests__": {
-   "arquivos": 1,
-   "linhas": 124
+   "arquivos": 2,
+   "linhas": 239
   },
   "src/components": {
    "arquivos": 415,

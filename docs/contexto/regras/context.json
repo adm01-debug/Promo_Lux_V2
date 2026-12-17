@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f6f114d614662dad2fac4e665dec986a70361cd1",
+  "sha": "1772b1a45ae8a92c9429c28e047d42c3d699eb36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-17 02:23 UTC",
-  "files_total": 1809,
-  "code_files": 1559,
-  "code_lines": 225919
+  "generated_at": "2026-12-17 03:09 UTC",
+  "files_total": 1810,
+  "code_files": 1560,
+  "code_lines": 226037
  },
  "version": "1.3.2",
- "facts_hash": "cd2c0dd87750d59a",
+ "facts_hash": "5e0e85ed33938c0f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -265,7 +265,7 @@
   "languages": {
    ".ts": 664,
    ".sql": 454,
-   ".tsx": 398,
+   ".tsx": 399,
    ".mjs": 30,
    ".py": 7,
    ".js": 5,
@@ -45567,7 +45567,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 472,
+   "lines": 475,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -45600,20 +45600,25 @@
   },
   {
    "module": "src/__tests__",
-   "files": 1,
-   "lines": 124,
+   "files": 2,
+   "lines": 239,
    "tables": [],
    "exports": [
     "botoes-com-manipulador.test.ts: botoesSemManipulador"
    ],
    "docs": [],
    "deps": [
+    "@testing-library/react",
     "node:fs",
     "node:path",
     "vitest"
    ],
-   "imports_modules": [],
+   "imports_modules": [
+    "src/components",
+    "src/hooks"
+   ],
    "file_list": [
+    "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
     "src/__tests__/botoes-com-manipulador.test.ts"
    ]
   },
@@ -72896,6 +72901,26 @@
    {
     "file": "e2e/rls-guarantees.spec.ts",
     "name": "um usuário autenticado consulta suas próprias empresas sem erro de permissão"
+   },
+   {
+    "file": "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
+    "name": "aviso de alteracoes nao salvas"
+   },
+   {
+    "file": "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
+    "name": "fica dentro do UnsavedChangesProvider em src/App.tsx"
+   },
+   {
+    "file": "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
+    "name": "abre o aviso quando ha alteracao pendente e so entao executa a navegacao"
+   },
+   {
+    "file": "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
+    "name": "nao abre o aviso quando nao ha alteracao pendente"
+   },
+   {
+    "file": "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
+    "name": "continuar editando fecha o aviso sem executar a navegacao"
    },
    {
     "file": "src/__tests__/botoes-com-manipulador.test.ts",
@@ -116017,7 +116042,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 411,
+   "lines": 414,
    "exports": [
     "default App"
    ],
@@ -116150,6 +116175,18 @@
    "path": "src/vite-env.d.ts",
    "lines": 12,
    "doc": "/ <reference types=\"vite/client\" />"
+  },
+  "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx": {
+   "path": "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
+   "lines": 115,
+   "is_test": true,
+   "tests": [
+    "aviso de alteracoes nao salvas",
+    "fica dentro do UnsavedChangesProvider em src/App.tsx",
+    "abre o aviso quando ha alteracao pendente e so entao executa a navegacao",
+    "nao abre o aviso quando nao ha alteracao pendente",
+    "continuar editando fecha o aviso sem executar a navegacao"
+   ]
   },
   "src/__tests__/botoes-com-manipulador.test.ts": {
    "path": "src/__tests__/botoes-com-manipulador.test.ts",
@@ -150222,10 +150259,20 @@
   }
  },
  "git": {
-  "sha": "f6f114d614662dad2fac4e665dec986a70361cd1",
+  "sha": "1772b1a45ae8a92c9429c28e047d42c3d699eb36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "1772b1a",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): aviso de alteracoes nao salvas nunca abria, por estar fora do provider (#691)",
+    "files": [
+     "src/App.tsx",
+     "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx"
+    ]
+   },
    {
     "sha": "f6f114d",
     "date": "2026-12-16",
@@ -150630,17 +150677,6 @@
      "src/components/lux/__tests__/WorkflowCard.test.tsx",
      "src/components/lux/workflows/WorkflowCard.tsx"
     ]
-   },
-   {
-    "sha": "cf2097b",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(banco): destrava aplicacao das migrations e revoga anon nas funcoes de gatilho (#642)",
-    "files": [
-     "supabase/migrations/20261213130000_membros_e_profiles_sem_usuario_fantasma.sql",
-     "supabase/migrations/20261213140000_audit_logs_append_only.sql",
-     "supabase/migrations/20261214120000_e5_espera_real_entre_passos.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -150673,6 +150709,10 @@
     3
    ],
    [
+    "src/App.tsx",
+    2
+   ],
+   [
     "src/components/lux/CampaignsView.tsx",
     2
    ],
@@ -150701,12 +150741,12 @@
     2
    ],
    [
-    "supabase/migrations/20261213140000_audit_logs_append_only.sql",
+    "src/components/lux/CompanyDetailModal.tsx",
     2
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
-    2
+    "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
+    1
    ],
    [
     "src/components/lux/PageTransition.tsx",
@@ -150718,10 +150758,6 @@
    ],
    [
     "src/components/lux/motion-variants.ts",
-    1
-   ],
-   [
-    "src/lib/constants.ts",
     1
    ]
   ]

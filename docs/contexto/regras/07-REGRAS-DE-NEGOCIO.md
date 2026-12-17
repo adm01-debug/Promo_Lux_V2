@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6f114d614` · branch `main` · 2026-12-17 02:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1772b1a45a` · branch `main` · 2026-12-17 03:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3118,7 +3118,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2905 testes em 322 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2910 testes em 323 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3333,6 +3333,7 @@ _nenhum item encontrado_
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
 | `supabase/functions/workflow-engine/__tests__/eventos.test.ts` | 6 | normalizarGatilhos devolve vazio sem triggers no config · normalizarGatilhos descarta evento desconhecido e filtro malformado vira {} · normalizarGatilhos deduplica e respeita o teto · gatilhoCasa: filtro vazio casa, filtro com chave exige valor igual … |
 | `e2e/monitoring-navigation.spec.ts` | 5 | Monitoramento — demonstração · explica a ausência de dados em vez de mostrar tela vazia · Monitoramento — navegação · carrega a página com o título e as abas de monitoramento … |
+| `src/__tests__/aviso-alteracoes-nao-salvas.test.tsx` | 5 | aviso de alteracoes nao salvas · fica dentro do UnsavedChangesProvider em src/App.tsx · abre o aviso quando ha alteracao pendente e so entao executa a navegacao · nao abre o aviso quando nao ha alteracao pendente … |
 | `src/components/lux/__tests__/AIAgentView.stream.test.ts` | 5 | lerRespostaEmStream · usa o evento done como texto final · monta o texto pelos deltas quando nao ha done · aceita resposta JSON do formato antigo … |
 | `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
 | `src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx` | 5 | CompanyReviewsList — escrita de avaliações (ST2) · registra uma avaliação nova com autor, nota e comentário · edita a avaliação existente levando o id junto · só remove depois da confirmação … |
@@ -3421,8 +3422,7 @@ _nenhum item encontrado_
 | `src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx` | 3 | AuditLogExportPanel — aviso de mascaramento · avisa que o arquivo sai mascarado quando ha regra ligada · nao avisa nada quando nenhuma regra esta ligada |
 | `src/components/lux/settings/__tests__/ScimPanel.test.tsx` | 3 | ScimPanel — grupos de papel · mostra os grupos que o IdP deve mapear para cada papel · declara o endpoint de Groups junto dos demais |
 | `src/contexts/__tests__/DemoContext.test.tsx` | 3 | DemoProvider · clears the query cache when entering demo mode so real data never shows as demo · clears the query cache when leaving demo mode so sample data never leaks to a real session |
-| `src/hooks/__tests__/useAutomationsMonitor.test.ts` | 3 | useAutomationsMonitor — canal em tempo real · abre o canal com a organização ativa · recria o canal com a organização nova quando ela muda |
-| … +22 linhas — lista completa em `context.json` | | |
+| … +23 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
