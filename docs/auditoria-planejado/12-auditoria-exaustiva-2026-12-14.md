@@ -531,6 +531,8 @@ Environment `Production`.
 | A-161   | `934199f` | Desastre: `service_role` drena a fila de erros de todas as empresas; runbook com os comandos que existem                                                  | Merge (migration)                    |
 | A-168   | `42fea1c` | ERD refeito pelas chaves estrangeiras reais (3 ligações inexistentes removidas)                                                                           | — (só docs)                          |
 | A-170   | `1917306` | Descrição de negócio nas 110 tabelas e 5 visões que estavam sem comentário                                                                                | Merge (migration)                    |
+| A-131   | `1e32815` | Limite de tentativas de login e segundo fator de admin ganham teste de comportamento no banco (17 cenários) + guard no replay efêmero | — (teste e CI; nada muda no banco) |
+| A-134   | `ece5343` | Mapeamento da resposta da Lusha sai do `serve()` e ganha 10 testes de contrato com o formato real do fornecedor | Deploy da edge `lusha-reveal`        |
 | (extra) | `c474461` | `create_dsar_request` sem sobrecarga: registrar pedido de titular sem handle/URL deixa de falhar                                                          | Merge (migration)                    |
 
 Itens desta auditoria que **já estavam corrigidos em `main`** e cuja linha acima está
