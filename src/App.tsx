@@ -50,6 +50,7 @@ const Monitoring = lazy(() => import("./pages/Monitoring"));
 const CnpjSettingsPage = lazy(() => import("./pages/CnpjSettingsPage"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 const AdminCompanies = lazy(() => import("./pages/AdminCompanies"));
+const AdminPlatform = lazy(() => import("./pages/AdminPlatform"));
 const StatusPage = lazy(() => import("./pages/StatusPage"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const HelpCenter = lazy(() => import("./pages/HelpCenter"));
@@ -269,6 +270,18 @@ function AnimatedRoutes() {
               <PageTransition>
                 <CnpjSettingsPage />
               </PageTransition>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/plataforma"
+          element={
+            <ProtectedRoute>
+              <AdminRoute>
+                <PageTransition>
+                  <AdminPlatform />
+                </PageTransition>
+              </AdminRoute>
             </ProtectedRoute>
           }
         />

@@ -7943,6 +7943,30 @@ export type Database = {
       set_org_mfa_required: { Args: { p_org_id: string; p_required: boolean }; Returns: Json }
       org_cnpj_auto_enrich: { Args: { p_org_id: string }; Returns: Json }
       set_org_cnpj_auto_enrich: { Args: { p_org_id: string; p_enabled: boolean }; Returns: Json }
+      admin_listar_papeis_globais: {
+        Args: never
+        Returns: { user_id: string; email: string; roles: string[] }[]
+      }
+      admin_conceder_papel_global: {
+        Args: { p_user_id: string; p_role: Database["public"]["Enums"]["app_role"] }
+        Returns: Json
+      }
+      admin_revogar_papel_global: {
+        Args: { p_user_id: string; p_role: Database["public"]["Enums"]["app_role"] }
+        Returns: Json
+      }
+      admin_salvar_novidade: {
+        Args: {
+          p_slug: string
+          p_title: string
+          p_body?: string
+          p_category?: string
+          p_version?: string | null
+          p_published_at?: string | null
+        }
+        Returns: Database["public"]["Tables"]["changelog_entries"]["Row"]
+      }
+      admin_apagar_novidade: { Args: { p_id: string }; Returns: Json }
       cancel_account_deletion: { Args: never; Returns: Json }
       my_account_deletion_request: { Args: never; Returns: Json }
       org_credit_budget_status: {

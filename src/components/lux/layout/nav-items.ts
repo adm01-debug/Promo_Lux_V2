@@ -110,6 +110,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "automations", label: "Automações (Tempo Real)", icon: Activity },
   { id: "organizations", label: "Workspaces", icon: Users2, section: "Sistema" },
   { path: "/admin/companies", label: "Empresas (Admin)", icon: Building, adminOnly: true },
+  { path: "/admin/plataforma", label: "Plataforma (Admin)", icon: ShieldCheck, adminOnly: true },
   { id: "integrations", label: "API & Webhooks", icon: Webhook },
   { id: "org-violations", label: "Violações de Org", icon: ShieldAlert },
   { id: "rls-discovery", label: "RLS Discovery", icon: ShieldCheck },
