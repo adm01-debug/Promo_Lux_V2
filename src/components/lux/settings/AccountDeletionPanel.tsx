@@ -113,7 +113,7 @@ export function AccountDeletionPanel() {
         </p>
         {andamentoPorOrg && andamentoPorOrg.length > 0 && (
           <div className="space-y-1">
-            <p className="text-xs font-medium">Andamento por organiza??o</p>
+            <p className="text-xs font-medium">Andamento por organização</p>
             <ul className="space-y-1">
               {andamentoPorOrg.map((linha) => (
                 <li
