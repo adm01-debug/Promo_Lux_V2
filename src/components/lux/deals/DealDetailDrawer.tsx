@@ -15,7 +15,7 @@ import { useConfirm } from "@/hooks/confirm-context";
 import { checkStageTransition } from "@/lib/deal-stages";
 import { toast } from "sonner";
 import { DealTasksPanel } from "./DealTasksPanel";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import {
   ACCEPT_DE_AUDIO,
@@ -46,6 +46,7 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
   const lostStage = stages.find((s) => s.id === deal?.stage_id)?.type === "lost";
   const { data: activities = [], addActivity } = useDealActivities(deal?.id ?? null);
   const confirm = useConfirm();
+  const qc = useQueryClient();
   const [actType, setActType] = useState<DealActivity["type"]>("note");
   const [actText, setActText] = useState("");
   const [intelResult, setIntelResult] = useState<Record<string, unknown> | null>(null);
@@ -82,7 +83,11 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
       if (error) throw error;
       return data as { analysis: Record<string, unknown>; activity_id: string };
     },
-    onSuccess: (data) => setIntelResult(data.analysis),
+    onSuccess: (data) => {
+      setIntelResult(data.analysis);
+      // A análise vira uma atividade no histórico: recarrega a lista.
+      qc.invalidateQueries({ queryKey: ["deal_activities", deal?.id] });
+    },
   });
 
   if (!deal) return null;
@@ -339,7 +344,12 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
 
             <div className="space-y-2">
               {activities.map((a) => {
-                const Icon = TYPE_ICONS[a.type] ?? FileText;
+                // A análise de conversa entra com o tipo da interação que a
+                // originou (o banco não aceita `conversation_intel`); quem a
+                // identifica é `metadata.kind`.
+                const meta = (a.metadata ?? {}) as Record<string, unknown>;
+                const ehAnalise = a.type === "conversation_intel" || meta.kind === "conversation_intel";
+                const Icon = ehAnalise ? Brain : (TYPE_ICONS[a.type] ?? FileText);
                 return (
                   <div key={a.id} className="flex gap-3 p-3 rounded-lg border border-border/30 glass">
                     <div className="h-7 w-7 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
@@ -350,10 +360,10 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
                       {a.content && a.content !== a.title && (
                         <p className="text-xs text-muted-foreground mt-0.5">{a.content}</p>
                       )}
-                    {a.type === "conversation_intel" && !!(a.metadata as Record<string, unknown>)?.analysis && (
+                    {ehAnalise && !!meta.analysis && (
                       <div className="mt-1 flex flex-wrap gap-1">
                         {(() => {
-                          const analysis = (a.metadata as Record<string, unknown>).analysis as Record<string, unknown>;
+                          const analysis = meta.analysis as Record<string, unknown>;
                           return <>
                             <Badge variant={(SENTIMENT_COLORS[analysis.sentiment as string] ?? "secondary") as Parameters<typeof Badge>[0]["variant"]} className="text-[10px]">{analysis.sentiment as string}</Badge>
                             {!!analysis.urgency && <Badge variant="outline" className="text-[10px]">{analysis.urgency as string}</Badge>}

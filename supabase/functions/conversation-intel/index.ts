@@ -16,7 +16,9 @@
 // opcional. Sem audio, o comportamento anterior e preservado, e o talk ratio
 // so aparece quando o texto deixa claro quem falou.
 //
-// O resultado é salvo como deal_activity type="conversation_intel".
+// O resultado é salvo em `deal_activities` com o tipo da interação que o
+// originou (note/call/email/meeting, os aceitos pelo banco) e
+// `metadata.kind = "conversation_intel"`, que é como a tela identifica a análise.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
@@ -28,6 +30,8 @@ import {
   montarTextoDoUsuario,
   normalizarAnalise,
   systemPrompt,
+  tipoDeAtividade,
+  tituloDaAnalise,
   validarAudio,
 } from "../_shared/conversation-intel-core.ts";
 
@@ -80,23 +84,23 @@ Deno.serve(async (req) => {
     return json(400, { error: "text muito curto (min 10 chars) ou envie audio_base64" });
   }
 
-  // Verifica membership
+  // O negocio e da organizacao, nao de um dono unico: qualquer membro pode
+  // analisar a conversa. Por isso a checagem e vinculo do usuario com a
+  // organizacao DO NEGOCIO, e nao `deals.user_id = auth.uid()`.
+  const { data: deal } = await adminClient
+    .from("deals")
+    .select("id, title, company_id, organization_id")
+    .eq("id", deal_id)
+    .maybeSingle();
+  if (!deal) return json(404, { error: "Deal nao encontrado" });
+
   const { data: member } = await adminClient
     .from("organization_members")
     .select("organization_id")
     .eq("user_id", user.id)
-    .limit(1)
-    .single();
-  if (!member) return json(403, { error: "Sem org ativa" });
-
-  // Verifica deal existe e pertence ao user
-  const { data: deal } = await adminClient
-    .from("deals")
-    .select("id, title, company_id")
-    .eq("id", deal_id)
-    .eq("user_id", user.id)
+    .eq("organization_id", deal.organization_id)
     .maybeSingle();
-  if (!deal) return json(404, { error: "Deal nao encontrado" });
+  if (!member) return json(403, { error: "Negocio de outra organizacao" });
 
   // deals nao tem coluna company_name: o nome vem de companies via company_id.
   let companyName = "";
@@ -175,15 +179,21 @@ Deno.serve(async (req) => {
     ? formatarTranscricao(normalizada.transcript, 800)
     : (normalizada.summary || "Analise de conversa");
 
+  // `type` precisa ser um dos valores aceitos pelo CHECK em producao e `title`
+  // e NOT NULL; a analise se identifica por `metadata.kind`.
+  const tipoAtividade = tipoDeAtividade(text_type);
+
   const { data: activity, error: insertErr } = await adminClient
     .from("deal_activities")
     .insert({
       deal_id,
       user_id: user.id,
-      organization_id: member.organization_id,
-      type: "conversation_intel",
-      description: descricao,
+      organization_id: deal.organization_id,
+      type: tipoAtividade,
+      title: tituloDaAnalise(tipoAtividade, temAudio),
+      content: descricao,
       metadata: {
+        kind: "conversation_intel",
         text_type,
         analysis: normalizada,
         analyzed_at: new Date().toISOString(),
