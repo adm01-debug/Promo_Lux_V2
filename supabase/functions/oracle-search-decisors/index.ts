@@ -26,6 +26,12 @@ import { CookieVaultUnavailable, CookieNotReady, getCookie } from "../_shared/co
 import { OracleLogger } from "../_shared/oracle-logger.ts";
 import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/circuit-breaker.ts";
 import { isUserOrgMember } from "../_shared/org-membership.ts";
+import {
+  budgetRefusalMessage,
+  budgetRefusalStatus,
+  checkOrgCreditBudget,
+} from "../_shared/org-credit-budget.ts";
+import { buildLushaLinhaDeUso, logLushaCreditUsage } from "../_shared/lusha-credit-log.ts";
 import { isApolloConfigured, searchPeopleByDomain, normalizeApolloResponse } from "../_shared/apollo-client.ts";
 import type { ApolloSearchResult } from "../_shared/apollo-client.ts";
 import { apolloFilterForLushaDepartments } from "../_shared/apollo-departments.ts";
@@ -193,6 +199,52 @@ serve(async (req) => {
     return new Response(
       JSON.stringify({ error: "rate_limit_exceeded", current_count: rl[0].current_count, reset_at: rl[0].reset_at, limit: 30 }),
       { status: 429, headers: { ...cors, "Content-Type": "application/json", "Retry-After": "3600" } },
+    );
+  }
+
+  // ── Teto de crédito da organização (A-063)
+  // A busca de decisores roda sobre a conta paga da Lusha. `lusha-reveal` e
+  // `lusha-decision-makers` já conferem o teto antes de gastar; o Oráculo não
+  // conferia, então o mesmo teto que trava a revelação era furado por aqui.
+  // Teto que falha abrindo não é teto: erro de RPC, resposta fora de formato ou
+  // falta de cliente service_role recusam a busca (fail-closed), porque o custo
+  // é real. `units: 1` porque a busca em si é uma operação; o que de fato
+  // consome crédito por contato é a revelação, conferida no próprio reveal.
+  const orcamento = await checkOrgCreditBudget(
+    admin,
+    { organizationId: input.organization_id, provider: "lusha", units: 1 },
+    (code, detail) =>
+      console.error(JSON.stringify({
+        function: "oracle-search-decisors",
+        level: "warn",
+        msg: "credit_budget_check_failed",
+        code,
+        detail,
+        ts: new Date().toISOString(),
+      })),
+  );
+  if (!orcamento.allowed) {
+    await logger.log({
+      step: "credit_budget", status: "error", level: "warn",
+      message: "credit_budget_exceeded",
+      metadata: {
+        configured: orcamento.configured,
+        monthly_limit: orcamento.monthlyLimit,
+        used_credits: orcamento.usedCredits,
+        remaining_credits: orcamento.remainingCredits,
+      },
+    });
+    return new Response(
+      JSON.stringify({
+        error: "credit_budget_exceeded",
+        detail: budgetRefusalMessage(orcamento),
+        used: orcamento.usedCredits ?? null,
+        limit: orcamento.monthlyLimit ?? null,
+      }),
+      {
+        status: budgetRefusalStatus(orcamento),
+        headers: { ...cors, "Content-Type": "application/json" },
+      },
     );
   }
 
@@ -695,6 +747,36 @@ serve(async (req) => {
     completed_at: new Date().toISOString(),
     error_message: errors.length > 0 ? errors.map((e) => `${e.department}: ${e.error}`).join("; ").slice(0, 500) : null,
   }).eq("id", sessionId);
+
+  // Volume da busca no mesmo ledger que o teto lê (A-063). O Oráculo fala com a
+  // Lusha pela sessão do navegador (cookie), e essa resposta NÃO traz
+  // `creditsCharged` — diferente do `/v2/person` do reveal. Por isso
+  // `creditsCharged: 0`: registrar aqui um número inventado mentiria para o
+  // teto e para o dono. O que vai gravado é o volume (`records_returned`), que
+  // antes não existia em lugar nenhum; o crédito por contato continua sendo
+  // registrado por quem de fato revela.
+  await logLushaCreditUsage(
+    admin,
+    buildLushaLinhaDeUso({
+      organizationId: input.organization_id,
+      userId,
+      endpoint: "/search/agent",
+      operation: "decision_makers",
+      sessionId,
+      companyName: companyMatch.name,
+      success: finalStatus === "completed",
+      creditsCharged: 0,
+      recordsReturned: totalUnicos,
+    }),
+    (msg, detail) =>
+      console.error(JSON.stringify({
+        function: "oracle-search-decisors",
+        level: "warn",
+        msg,
+        detail,
+        ts: new Date().toISOString(),
+      })),
+  );
 
   await logger.log({
     step: "search_done",

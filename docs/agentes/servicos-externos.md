@@ -31,6 +31,12 @@ Antes de dizer "a integração X funciona", confira a tabela de evidência dela 
 
 ## Modo mock
 
+Teto de gasto por organização (`public.check_org_credit_budget` ← `_shared/org-credit-budget.ts`): conferido
+antes da chamada paga em `lusha-reveal`, `lusha-decision-makers` e `oracle-search-decisors` (A-063). Falha de
+verificação recusa a chamada — teto que falha abrindo não é teto. Só conta consumo do provedor `lusha`
+(`lusha_credit_usage_log`); LeadContact tem custo registrado em `enrichment_provider_runs`, sem teto, e
+`lusha-search` segue sem portão. O endpoint `mcp` não faz chamada paga nenhuma (zero `fetch(`), medido em 2026-12-17.
+
 `APIFY_MOCK_MODE`, `APIFY_MOCK_FAULTS` e `HIKER_MOCK_MODE` existem para testar sem gastar crédito
 (`docs/apify-mock-mode.md`). O `edge-tests-daily.yml` já roda com os três ligados. **Nunca** ligue mock em
 produção nem desligue para "testar de verdade" sem o dono: cada chamada real é custo.
