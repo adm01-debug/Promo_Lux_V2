@@ -391,4 +391,78 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- 12. Exclusao reversivel passa pela API (A-228)
+-- ---------------------------------------------------------------------------
+-- `db.delete()` do front vira `UPDATE ... SET deleted_at = now()`. O PostgreSQL
+-- exige que a linha resultante continue visivel pelas policies de SELECT; como
+-- todas elas filtram `deleted_at IS NULL`, sem uma policy que enxergue a
+-- lixeira o banco recusa a propria exclusao e o botao "Excluir" nao exclui
+-- nada. Este bloco faz a exclusao de verdade, como o front faz.
+DO $$
+DECLARE
+  _org   uuid := '0a008000-0000-4000-8000-00000000a228';
+  _admin uuid := '0a008000-0000-4000-8000-00000000ad11';
+  _emp   uuid := '0a008000-0000-4000-8000-00000000c001';
+  _linhas integer;
+  _tabela text;
+  _faltando text[] := ARRAY[]::text[];
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_admin, 'a228-admin@exemplo.com', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated')
+  ON CONFLICT (id) DO NOTHING;
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guarda A-228', 'guarda-a228', _admin)
+  ON CONFLICT (id) DO NOTHING;
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _admin, 'admin')
+  ON CONFLICT DO NOTHING;
+  INSERT INTO public.companies (id, organization_id, user_id, name)
+  VALUES (_emp, _org, _admin, 'Empresa da guarda A-228')
+  ON CONFLICT (id) DO NOTHING;
+
+  SET LOCAL ROLE authenticated;
+  PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated","aal":"aal2"}', true);
+
+  UPDATE public.companies SET deleted_at = now() WHERE id = _emp;
+  GET DIAGNOSTICS _linhas = ROW_COUNT;
+  IF _linhas <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 12: admin da organizacao nao conseguiu mandar a empresa para a lixeira (linhas=%)', _linhas;
+  END IF;
+
+  SELECT count(*) INTO _linhas FROM public.companies WHERE id = _emp AND deleted_at IS NULL;
+  IF _linhas <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 12b: empresa na lixeira continua aparecendo na listagem comum';
+  END IF;
+
+  RESET ROLE;
+
+  FOREACH _tabela IN ARRAY ARRAY[
+    'companies', 'deals', 'campaigns', 'workflows',
+    'api_keys', 'webhooks', 'email_accounts', 'email_suppressions'
+  ] LOOP
+    IF NOT EXISTS (
+      SELECT 1
+        FROM pg_policy p
+        JOIN pg_class c ON c.oid = p.polrelid
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+       WHERE n.nspname = 'public'
+         AND c.relname = _tabela
+         AND p.polcmd = 'r'
+         AND pg_get_expr(p.polqual, p.polrelid) LIKE '%deleted_at IS NOT NULL%'
+    ) THEN
+      _faltando := _faltando || _tabela;
+    END IF;
+  END LOOP;
+
+  IF array_length(_faltando, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 12c: sem policy de leitura da lixeira (a exclusao pela API volta a falhar) em: %',
+      array_to_string(_faltando, ', ');
+  END IF;
+
+  RAISE NOTICE 'OK: exclusao reversivel aceita pela API nas 8 tabelas com lixeira';
+END;
+$$;
+
 ROLLBACK;
