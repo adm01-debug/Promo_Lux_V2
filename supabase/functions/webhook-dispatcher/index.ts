@@ -5,7 +5,7 @@
 // o lote dos outros clientes.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
+import { assertSafeOutboundUrl, fetchSemSairParaRedeInterna } from "../_shared/ssrf-guard.ts";
 import { adaptarPayload, type PayloadDoEvento } from "./payload-do-destino.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { isTransientFailure, isRateLimited } from "../_shared/retry-classification.ts";
@@ -227,7 +227,11 @@ Deno.serve(async (req) => {
     try {
       const ctrl = new AbortController();
       const timeout = setTimeout(() => ctrl.abort(), 10000);
-      const res = await fetch(wh.url, {
+      // A-007: `fetch` seguia redirecionamento sozinho, entao um host publico
+      // do cliente podia responder 302 para a rede interna do provedor e a
+      // funcao ia atras — guardando a resposta em `response_body`. Aqui o
+      // redirecionamento e manual e cada salto passa pela mesma checagem.
+      const saida = await fetchSemSairParaRedeInterna(wh.url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -237,8 +241,23 @@ Deno.serve(async (req) => {
         },
         body: payloadStr,
         signal: ctrl.signal,
-      });
+      }, { jaVerificada: true });
       clearTimeout(timeout);
+      if (!saida.ok) {
+        // Destino bloqueado no meio do caminho nao e falha do endereco
+        // cadastrado: nao consome o disjuntor e nao adianta retentar.
+        await supabase.from("webhook_deliveries").update({
+          status: "failed",
+          attempts,
+          error_message: `Redirecionamento bloqueado (${saida.reason}) em ${saida.hostBloqueado}`,
+          next_retry_at: null,
+          response_body: null,
+        }).eq("id", d.id);
+        await supabase.from("webhooks").update({ total_failed: (wh.total_failed ?? 0) + 1 }).eq("id", wh.id);
+        results.push({ id: d.id, status: "blocked", reason: saida.reason });
+        continue;
+      }
+      const res = saida.res;
       const text = await res.text().catch(() => "");
       const ok = res.status >= 200 && res.status < 300;
 

@@ -7,6 +7,9 @@ página é o resumo operacional.
 **Regra geral:** chave de provedor só em secret da edge function (`Deno.env.get`), nunca no front. Toda
 chamada externa passa por `supabase/functions/_shared/` — há cliente dedicado por provedor; não crie um
 `fetch` solto na função de entrada. Saída para host externo passa pelo `_shared/ssrf-guard.ts`.
+URL que **o usuário cadastra** (webhook, site a raspar) não basta checar uma vez: use
+`fetchSemSairParaRedeInterna` (mesmo arquivo), que revalida cada salto do redirecionamento — `fetch` com o
+padrão `follow` deixa um host público redirecionar para `169.254.169.254` (A-007, 17/12/2026).
 
 ## Quem está vivo de verdade
 

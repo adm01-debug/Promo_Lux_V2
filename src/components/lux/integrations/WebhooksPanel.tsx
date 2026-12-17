@@ -13,6 +13,7 @@ import { useWebhooks, useWebhookDeliveries, useWebhookHealth, resumirMotivo, WEB
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
+import { explicarMotivoDaEntrega } from "@/lib/motivoDeEntregaDeWebhook";
 
 const STATUS_COLORS: Record<string, string> = {
   success: "bg-success/20 text-success",
@@ -192,7 +193,9 @@ function DeliveriesDrawer({ webhook, onClose }: { webhook: Webhook; onClose: () 
                 {format(new Date(d.created_at), "dd MMM HH:mm:ss", { locale: ptBR })} · {d.attempts} tentativa{d.attempts !== 1 ? "s" : ""}
               </p>
               {d.error_message && (
-                <p className="text-[10px] text-destructive mt-1 font-medium">{d.error_message}</p>
+                <p className="text-[10px] text-destructive mt-1 font-medium">
+                  {explicarMotivoDaEntrega(d.error_message)}
+                </p>
               )}
               <Button
                 variant="ghost"
