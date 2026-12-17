@@ -480,3 +480,55 @@ IDs brutos marcados RESOLVIDO que são só a parte já corrigida de um problema 
 ---
 
 Gerado a partir dos 453 itens reverificados em 14/12/2026. Fontes: `docs/auditoria-planejado/00` a `11`, `main` `31e297d`, `origin/contexto` (banco 12/12 19:44 UTC; regras 14/12 00:24).
+
+---
+
+## 9. Corrigido na branch `claude/great-gates-bteubh` (aguardando merge)
+
+As linhas das seções 3 e 4 descrevem **produção**, que só muda no merge. Esta seção
+registra o que já está corrigido em código nesta branch, com o commit de cada item, e o
+que falta para valer em produção. Migration e edge function não entram no ar com o
+merge sozinho: `supabase/migrations/` é aplicada pelo Supabase Branching ao mesclar em
+`main`, e as edges sobem por `edge-functions-deploy.yml`, com aprovação manual no
+Environment `Production`.
+
+| ID    | Commit    | O que mudou                                                                    | Falta para valer em produção         |
+| ----- | --------- | ------------------------------------------------------------------------------ | ------------------------------------ |
+| A-017 | `50d6341` | Busca Lusha grava sessão, contatos e aviso com a organização ativa             | Deploy da edge `lusha-search`        |
+| A-058 | `04404c0` | `quer_notificacao` faz o banco respeitar a preferência; 2 chaves novas na tela | Merge (migration) + deploy das edges |
+| A-059 | `5e68b1f` | Máquina de estados do job cobre `working` e `cancelled`                        | Deploy das edges de raspagem         |
+| A-064 | `67db766` | Análise de conversa por IA grava em `deal_activities` e aparece no histórico   | Deploy da edge `conversation-intel`  |
+| A-065 | `81aad0a` | Nota de lead recebe nome, empresa e só os sinais da empresa do contato         | Deploy da edge `lead-score-ai`       |
+| A-075 | `a038c09` | `robots_cache` passa a guardar `robots_txt`/`http_status` e a ser lido         | Deploy da edge `web-scrape-worker`   |
+| A-086 | `539c7de` | Botões manuais de rotina voltam a disparar                                     | — (só front)                         |
+| A-087 | `335ce84` | Exportação respeita o filtro da tela                                           | — (só front)                         |
+| A-088 | `335ce84` | Série do painel vem do histórico real                                          | Merge (migration)                    |
+| A-089 | `335ce84` | CSV de relatório neutraliza fórmula                                            | — (só front)                         |
+| A-090 | `5a65339` | Paleta Ctrl+K busca no servidor, abre a empresa e abre o formulário certo      | — (só front)                         |
+| A-091 | `428a96c` | Filtro de período do Analytics                                                 | — (só front)                         |
+| A-093 | `335ce84` | Agenda de relatório mostra o próximo envio                                     | — (só front)                         |
+| A-094 | `814f3f4` | Tela de DLQ reprocessa                                                         | Deploy da edge                       |
+| A-095 | `acb47bd` | Importação de empresas informa a linha que falhou                              | — (só front)                         |
+| A-096 | `5090d80` | Supressão de e-mail aceita motivo                                              | — (só front)                         |
+| A-097 | `a8d410e` | Tracking mostra conversão por passo da sequência (RPC `campaign_step_stats`)   | Merge (migration)                    |
+| A-099 | `3327fee` | Qualificado por IPC ≥ 60 em todas as telas                                     | — (só front)                         |
+| A-105 | `31e520a` | Atividade do workspace lê a trilha de auditoria e sobrevive ao recarregar      | Merge (migration do gatilho)         |
+| A-106 | `78e2b8c` | Contagens dos filtros vêm agrupadas do banco                                   | Merge (migration)                    |
+| A-108 | `6f153c6` | Lixeira restaura o que lista                                                   | — (só front)                         |
+| A-109 | `ee69d64` | Erro técnico em inglês vira aviso em PT-BR (125 chamadas em 52 arquivos)       | — (só front)                         |
+| A-112 | `de48eaa` | Escritor de e-mail em lote dentro do produto                                   | Merge (migration)                    |
+| A-113 | `e9d4a2a` | "Enriquecer" chama o enriquecimento por CNPJ                                   | Merge (migration)                    |
+| A-114 | `e9d4a2a` | Enriquecimento automático por CNPJ na organização                              | Merge (migration)                    |
+| A-116 | `8e2ab08` | Motivo de perda validado no banco (14 gatilhos restaurados)                    | Merge (migration)                    |
+| A-119 | `57ab086` | Fila de e-mail respeita a janela de envio                                      | Deploy da edge                       |
+
+Itens desta auditoria que **já estavam corrigidos em `main`** e cuja linha acima está
+desatualizada: **A-100** (PDF do Analytics leva os gráficos — `src/lib/graficosParaPDF.ts`
+e `exportAnalyticsPDF.ts:174` usam `addImage`, PR #670), **A-050** (todas as consultas do
+`ai-agent` filtram `organization_id` e `deleted_at`) e **A-072** (nenhuma chamada de
+produção em `supabase/functions/**` fica sem `AbortSignal`).
+
+Correção de leitura anterior: o relato de que "136 das 146 tabelas concedem TRUNCATE a
+`authenticated`" vale apenas para o Postgres descartável usado em teste. Em produção
+(`origin/contexto` → `grants.md`) TRUNCATE aparece só para `service_role`;
+`authenticated` tem apenas SELECT/INSERT/UPDATE/DELETE. Não há o que corrigir ali.
