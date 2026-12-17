@@ -1,10 +1,13 @@
-// Polling de respostas Gmail/Outlook — chamado por cron a cada 5 min
+// Polling de respostas Gmail/Outlook — chamado por cron a cada 5 min e,
+// manualmente, pelo painel de integrações (A-086).
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { autorizarCronOuUsuario } from "../_shared/acesso-cron-ou-admin.ts";
+import { podeSincronizarConta } from "../_shared/permissao-conta-email.ts";
 
 interface EmailAccount {
   id: string; user_id: string; provider: "gmail" | "outlook"; email: string;
@@ -44,11 +47,32 @@ class RefreshError extends Error {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
+  const respostaJson = (status: number, body: unknown) =>
+    new Response(JSON.stringify(body), { status, headers: { ...corsPara(req), "Content-Type": "application/json" } });
 
-  if (!isCronAuthorized(req)) {
-    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: { ...corsPara(req), "Content-Type": "application/json" } });
+  // A-086: antes o gate era só `isCronAuthorized`, e o botão "sincronizar
+  // respostas" do painel de integrações — que chama esta rota com o JWT de quem
+  // clicou — recebia 401 em 100% dos cliques. Agora o agendador continua
+  // entrando pelo mesmo caminho e uma pessoa entra pelo JWT, desde que mande
+  // `account_id` de uma conta que ela pode sincronizar.
+  const clienteDoUsuario = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? "",
+    {
+      global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
+      auth: { persistSession: false },
+    },
+  );
+  const acesso = await autorizarCronOuUsuario({
+    ehCron: () => isCronAuthorized(req),
+    usuarioDoToken: async () => {
+      const { data, error } = await clienteDoUsuario.auth.getUser();
+      return error || !data?.user ? null : { id: data.user.id };
+    },
+  });
+  if (acesso.tipo === "negado") {
+    return respostaJson(acesso.status, { ok: false, error: acesso.erro });
   }
-
 
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
@@ -68,6 +92,35 @@ Deno.serve(async (req) => {
       forceRetry = body?.force_retry === true;
     }
   } catch { /* ignore */ }
+
+  // Chamada por pessoa: precisa dizer qual conta, e a conta precisa ser dela
+  // (ou da organização que ela administra). Sem isso, qualquer membro pediria o
+  // polling da caixa corporativa inteira.
+  if (acesso.tipo === "usuario") {
+    if (!accountFilter) {
+      return respostaJson(400, { ok: false, error: "account_id_obrigatorio" });
+    }
+    const { data: conta } = await clienteDoUsuario
+      .from("email_accounts")
+      .select("id, scope_type, user_id, organization_id")
+      .eq("id", accountFilter)
+      .maybeSingle();
+    const orgsAdmin = conta?.organization_id
+      ? ((await clienteDoUsuario
+          .from("organization_members")
+          .select("organization_id")
+          .eq("user_id", acesso.userId)
+          .eq("role", "admin")).data ?? []).map((r) => r.organization_id as string)
+      : [];
+    const permissao = podeSincronizarConta(
+      conta as { id: string; scope_type: string | null; user_id: string | null; organization_id: string | null } | null,
+      acesso.userId,
+      orgsAdmin,
+    );
+    if (!permissao.permitido) {
+      return respostaJson(403, { ok: false, error: permissao.erro });
+    }
+  }
 
   // Conta na lixeira (deleted_at) nao pode continuar sendo sincronizada.
   let query = admin.from("email_accounts").select("*").eq("active", true).is("deleted_at", null);
