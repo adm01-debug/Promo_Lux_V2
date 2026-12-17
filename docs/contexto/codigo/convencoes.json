@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(auditoria): prévia do volume antes de baixar o export de auditoria (#692)",
    "fix(navegacao): aviso de alteracoes nao salvas nunca abria, por estar fora do provider (#691)",
    "chore(limpeza): remove codigo morto e a constante de disjuntor divergente (auditoria de orfaos) (#690)",
    "docs(auditoria): varredura de orfaos em src/ no commit 82b18ac (continuacao de 2026-12-14) (#689)",
-   "feat(empresas): selo de visibilidade restrita na lista de empresas e campanhas (gap A4) (#688)",
-   "feat(auditoria): stream de audit log para SIEM (gap H10) (#662)"
+   "feat(empresas): selo de visibilidade restrita na lista de empresas e campanhas (gap A4) (#688)"
   ]
  },
  "pr_template": null,

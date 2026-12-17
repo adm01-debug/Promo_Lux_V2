@@ -1188,12 +1188,13 @@
   {
    "arquivo": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 43,
+   "linhas": 101,
    "testa": [
     "src/components/lux/settings/AuditLogExportPanel.tsx",
+    "src/hooks/useAuditLogExport.ts",
     "src/hooks/usePiiRules.ts"
    ],
-   "casos": 2
+   "casos": 5
   },
   {
    "arquivo": "src/components/lux/settings/__tests__/OrgMfaPolicyPanel.test.tsx",
@@ -3291,6 +3292,7 @@
   "src/hooks/use-mobile.tsx": 1,
   "src/hooks/useApiKeys.ts": 1,
   "src/hooks/useApiLatency.ts": 1,
+  "src/hooks/useAuditLogExport.ts": 1,
   "src/hooks/useAuditTrail.ts": 4,
   "src/hooks/useAutomationsMonitor.ts": 2,
   "src/hooks/useCampaignMessages.ts": 1,
@@ -3513,7 +3515,6 @@
    "src/hooks/useAccountDeletion.ts",
    "src/hooks/useActiveSessions.ts",
    "src/hooks/useApiLatencyAlertSettings.ts",
-   "src/hooks/useAuditLogExport.ts",
    "src/hooks/useAuditLogStreams.ts",
    "src/hooks/useAutomationLogs.ts",
    "src/hooks/useBiEmbedTokens.ts",

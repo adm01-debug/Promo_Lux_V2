@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1772b1a45ae8a92c9429c28e047d42c3d699eb36",
+  "sha": "7a5eaab0c19270562fad6eec24fbe5624a4a3d6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-17 03:09 UTC",
+  "generated_at": "2026-12-17 03:52 UTC",
   "files_total": 1810,
   "code_files": 1560,
-  "code_lines": 226037
+  "code_lines": 226126
  },
  "version": "1.3.2",
- "facts_hash": "5e0e85ed33938c0f",
+ "facts_hash": "3350d9623ebea4ae",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -45625,7 +45625,7 @@
   {
    "module": "src/components",
    "files": 415,
-   "lines": 69014,
+   "lines": 69100,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -45884,7 +45884,7 @@
   {
    "module": "src/hooks",
    "files": 149,
-   "lines": 18281,
+   "lines": 18284,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -45985,7 +45985,7 @@
     "useApiKeys.ts: ApiKey, sha256Hex, generateKey, useApiKeys, useApiKeyRateUsage",
     "useApiLatency.ts: ApiLatencyStat, LatencySeverity, LATENCY_THRESHOLDS, latencySeverity, useApiLatency, ApiLatencyTrendPoint",
     "useApiLatencyAlertSettings.ts: ApiLatencyAlertSettings, API_LATENCY_ALERT_DEFAULTS, useApiLatencyAlertSettings, useSaveApiLatencyAlertSettings, ApiLatencyAlertHistoryItem, useApiLatencyAlertHistory",
-    "useAuditLogExport.ts: AuditLogRow, AuditFilters, useAuditLogExport",
+    "useAuditLogExport.ts: AuditLogRow, AuditFilters, MAX_EXPORT_ROWS, useAuditLogExport",
     "useAuditLogStreams.ts: FormatoStream, FORMATOS_STREAM, AuditStream, AuditStreamDelivery, SalvarStreamInput, useAuditLogStreams",
     "useAuditTrail.ts: AuditActionFilter, AUTOMATION_TABLES, AuditTrailFilters, DEFAULT_AUDIT_FILTERS, AuditTrailRow, AuditTrailResult",
     "useAutomationLogs.ts: AutomationExecutionLog, AutomationLogFilters, useAutomationLogs",
@@ -53400,7 +53400,7 @@
    },
    {
     "file": "src/hooks/useAuditLogExport.ts",
-    "msg": "Export truncado em ${MAX_PAGES * PAGE} linhas — refine o período."
+    "msg": "Export truncado em ${MAX_EXPORT_ROWS} linhas — refine o período."
    },
    {
     "file": "src/hooks/useAuditLogExport.ts",
@@ -75297,6 +75297,22 @@
    {
     "file": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
     "name": "nao avisa nada quando nenhuma regra esta ligada"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
+    "name": "AuditLogExportPanel — previa do volume"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
+    "name": "mostra quantos registros o filtro atual devolve"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
+    "name": "avisa quando o filtro passa do teto de 200.000 registros do export"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
+    "name": "nao avisa do teto quando a contagem cabe no limite"
    },
    {
     "file": "src/components/lux/settings/__tests__/OrgMfaPolicyPanel.test.tsx",
@@ -123914,7 +123930,7 @@
   },
   "src/components/lux/settings/AuditLogExportPanel.tsx": {
    "path": "src/components/lux/settings/AuditLogExportPanel.tsx",
-   "lines": 116,
+   "lines": 144,
    "exports": [
     "function AuditLogExportPanel"
    ],
@@ -124270,12 +124286,16 @@
   },
   "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx": {
    "path": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
-   "lines": 43,
+   "lines": 101,
    "is_test": true,
    "tests": [
     "AuditLogExportPanel — aviso de mascaramento",
     "avisa que o arquivo sai mascarado quando ha regra ligada",
-    "nao avisa nada quando nenhuma regra esta ligada"
+    "nao avisa nada quando nenhuma regra esta ligada",
+    "AuditLogExportPanel — previa do volume",
+    "mostra quantos registros o filtro atual devolve",
+    "avisa quando o filtro passa do teto de 200.000 registros do export",
+    "nao avisa do teto quando a contagem cabe no limite"
    ]
   },
   "src/components/lux/settings/__tests__/OrgMfaPolicyPanel.test.tsx": {
@@ -125162,10 +125182,11 @@
   },
   "src/hooks/useAuditLogExport.ts": {
    "path": "src/hooks/useAuditLogExport.ts",
-   "lines": 155,
+   "lines": 158,
    "exports": [
     "interface AuditLogRow",
     "interface AuditFilters",
+    "const MAX_EXPORT_ROWS",
     "function useAuditLogExport"
    ],
    "rpc": [
@@ -125174,7 +125195,7 @@
     "export_audit_logs"
    ],
    "errors": [
-    "Export truncado em ${MAX_PAGES * PAGE} linhas — refine o período.",
+    "Export truncado em ${MAX_EXPORT_ROWS} linhas — refine o período.",
     "Falha na exportação",
     "Organização não selecionada"
    ],
@@ -150259,10 +150280,21 @@
   }
  },
  "git": {
-  "sha": "1772b1a45ae8a92c9429c28e047d42c3d699eb36",
+  "sha": "7a5eaab0c19270562fad6eec24fbe5624a4a3d6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "7a5eaab",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(auditoria): prévia do volume antes de baixar o export de auditoria (#692)",
+    "files": [
+     "src/components/lux/settings/AuditLogExportPanel.tsx",
+     "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
+     "src/hooks/useAuditLogExport.ts"
+    ]
+   },
    {
     "sha": "1772b1a",
     "date": "2026-12-16",
@@ -150667,16 +150699,6 @@
      "supabase/functions/public-api/reports.test.ts",
      "supabase/functions/public-api/reports.ts"
     ]
-   },
-   {
-    "sha": "7a2aaf1",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(workflows): mostra os gatilhos do workflow para quem só pode ver (#638)",
-    "files": [
-     "src/components/lux/__tests__/WorkflowCard.test.tsx",
-     "src/components/lux/workflows/WorkflowCard.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -150721,14 +150743,6 @@
     2
    ],
    [
-    "src/components/lux/__tests__/WorkflowCard.test.tsx",
-    2
-   ],
-   [
-    "src/components/lux/workflows/WorkflowCard.tsx",
-    2
-   ],
-   [
     "supabase/functions/message-send/index.ts",
     2
    ],
@@ -150745,6 +150759,18 @@
     2
    ],
    [
+    "src/components/lux/settings/AuditLogExportPanel.tsx",
+    1
+   ],
+   [
+    "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAuditLogExport.ts",
+    1
+   ],
+   [
     "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
     1
    ],
@@ -150754,10 +150780,6 @@
    ],
    [
     "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
-    1
-   ],
-   [
-    "src/components/lux/motion-variants.ts",
     1
    ]
   ]

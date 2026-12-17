@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1772b1a45ae8a92c9429c28e047d42c3d699eb36",
+  "commit": "7a5eaab0c19270562fad6eec24fbe5624a4a3d6e",
   "branch": "main",
-  "data_commit": "2026-12-17T02:54:29Z",
+  "data_commit": "2026-12-17T03:19:14Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7a5eaab",
+    "data": "2026-12-17",
+    "assunto": "feat(auditoria): prévia do volume antes de baixar o export de auditoria (#692)"
+   },
    {
     "sha": "1772b1a",
     "data": "2026-12-17",
@@ -126,18 +131,13 @@
     "sha": "37099ae",
     "data": "2026-12-14",
     "assunto": "feat: visibilidade por registro (privado/time/org) - A4 (#650)"
-   },
-   {
-    "sha": "3357109",
-    "data": "2026-12-14",
-    "assunto": "feat(integracoes): extensao Chrome LinkedIn -> LUX com ingestao por API key (#654)"
    }
   ],
-  "arquivos_mudados_7d": 479,
+  "arquivos_mudados_7d": 482,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 788
+    "mudancas": 784
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1787,
   "arquivos_codigo": 1102,
-  "linhas_codigo": 185793,
+  "linhas_codigo": 185882,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -580,7 +580,7 @@
   },
   "src/components": {
    "arquivos": 415,
-   "linhas": 69014
+   "linhas": 69100
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,7 +588,7 @@
   },
   "src/hooks": {
    "arquivos": 149,
-   "linhas": 18281
+   "linhas": 18284
   },
   "src/integrations": {
    "arquivos": 19,

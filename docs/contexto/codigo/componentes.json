@@ -3748,9 +3748,10 @@
     "AuditLogExportPanel"
    ],
    "export_default": null,
-   "linhas": 116,
+   "linhas": 144,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useActiveOrganization",
     "useAuditLogExport",
     "usePiiRules"
    ],
