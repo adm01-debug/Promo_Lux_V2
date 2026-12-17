@@ -189,10 +189,13 @@ export const OrganizationsView = () => {
 
   const handleCreateInvite = async () => {
     try {
-      const created = await createInvite.mutateAsync({ role: inviteRole });
+      // A-005: o link so vale para o e-mail informado — quem receber o link por
+      // engano nao consegue aceitar.
+      const created = await createInvite.mutateAsync({ role: inviteRole, email: inviteEmail });
       const url = `${window.location.origin}/invite/${created.token}`;
       await navigator.clipboard.writeText(url);
-      toast({ title: "Link copiado", description: "Convite gerado e link copiado para a área de transferência." });
+      setInviteEmail("");
+      toast({ title: "Link copiado", description: `Convite gerado para ${created.email}. O link so funciona nessa conta.` });
     } catch (e) {
       toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
     }
@@ -211,7 +214,7 @@ export const OrganizationsView = () => {
     }
     let url = "";
     try {
-      const created = await createInvite.mutateAsync({ role: inviteRole });
+      const created = await createInvite.mutateAsync({ role: inviteRole, email: destinatario });
       url = `${window.location.origin}/invite/${created.token}`;
       const { data, error } = await supabase.functions.invoke("campaign-dispatch", {
         body: { action: "invite-org", invite_token: created.token, email: destinatario, invite_url: url },
@@ -244,10 +247,21 @@ export const OrganizationsView = () => {
     toast({ title: "Link copiado" });
   };
 
-  const handleResendInvite = async (inv: { id: string; role: AppRole; revoked: boolean; accepted_at: string | null; token: string }) => {
+  const handleResendInvite = async (inv: { id: string; role: AppRole; revoked: boolean; accepted_at: string | null; token: string; email: string | null }) => {
     try {
       // Generate a fresh invite with the same role
-      const created = await createInvite.mutateAsync({ role: inv.role });
+      // A-005: o reenvio mantem o e-mail do convite original; convite de legado
+      // (sem e-mail) exige que o admin informe para quem e, no campo acima.
+      const destinatario = inv.email ?? inviteEmail.trim();
+      if (!destinatario) {
+        toast({
+          title: "Informe o e-mail",
+          description: "Este convite antigo nao guarda para quem foi emitido. Escreva o e-mail no campo acima e reenvie.",
+          variant: "destructive",
+        });
+        return;
+      }
+      const created = await createInvite.mutateAsync({ role: inv.role, email: destinatario });
       // Revoke the previous one if it was still pending (not accepted, not already revoked)
       let anteriorRevogado = true;
       if (!inv.revoked && !inv.accepted_at) {

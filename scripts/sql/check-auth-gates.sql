@@ -597,4 +597,100 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 15) A-005: convite vale so para o e-mail convidado
+-- -----------------------------------------------------------------------------
+-- Criar convite exige e-mail valido; aceitar exige que a conta logada seja a
+-- convidada; ler convite (e com ele o token) e so do admin da organizacao.
+-- =============================================================================
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _admin uuid := gen_random_uuid();
+  _membro uuid := gen_random_uuid();
+  _convidado uuid := gen_random_uuid();
+  _estranho uuid := gen_random_uuid();
+  _token text := 'guard-a005-' || replace(gen_random_uuid()::text, '-', '');
+  _n integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_admin, 'admin-a005@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_membro, 'membro-a005@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_convidado, 'convidado-a005@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_estranho, 'estranho-a005@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-005', 'guard-a005-' || substr(_org::text, 1, 8), _admin);
+  -- O dono ja entra como admin por gatilho da propria tabela; aqui so o membro.
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _membro, 'viewer');
+
+  -- 1) Convite sem e-mail e recusado pela policy de INSERT.
+  PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _admin::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  BEGIN
+    INSERT INTO public.organization_invites (organization_id, created_by, role, token)
+    VALUES (_org, _admin, 'admin', _token || '-sem');
+    RESET ROLE;
+    RAISE EXCEPTION 'FALHOU 15: admin conseguiu criar convite sem e-mail -- o link volta a ser ao portador';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;
+  END;
+  RESET ROLE;
+
+  -- 2) Convite com e-mail valido passa e chega normalizado.
+  SET LOCAL ROLE authenticated;
+  INSERT INTO public.organization_invites (organization_id, created_by, role, email, token)
+  VALUES (_org, _admin, 'admin', '  Convidado-A005@Guard.Local ', _token);
+  RESET ROLE;
+
+  SELECT count(*) INTO _n
+    FROM public.organization_invites
+   WHERE token = _token AND email = 'convidado-a005@guard.local';
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 15b: e-mail do convite nao foi gravado normalizado (minuscula, sem espaco)';
+  END IF;
+
+  -- 3) Membro comum nao enxerga convite nenhum (nao alcanca o token).
+  PERFORM set_config('request.jwt.claim.sub', _membro::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _membro::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  SELECT count(*) INTO _n FROM public.organization_invites WHERE organization_id = _org;
+  RESET ROLE;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 15c: membro sem papel de admin esta lendo convites (e o token junto)';
+  END IF;
+
+  -- 4) Conta errada nao aceita.
+  PERFORM set_config('request.jwt.claim.sub', _estranho::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _estranho::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  BEGIN
+    PERFORM public.accept_org_invite(_token);
+    RESET ROLE;
+    RAISE EXCEPTION 'FALHOU 15d: conta diferente da convidada aceitou o convite';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;
+  END;
+  RESET ROLE;
+
+  -- 5) A conta convidada aceita e vira membro com o papel do convite.
+  PERFORM set_config('request.jwt.claim.sub', _convidado::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _convidado::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  PERFORM public.accept_org_invite(_token);
+  RESET ROLE;
+
+  SELECT count(*) INTO _n
+    FROM public.organization_members
+   WHERE organization_id = _org AND user_id = _convidado AND role = 'admin';
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 15e: a conta convidada nao entrou na organizacao com o papel do convite';
+  END IF;
+
+  RAISE NOTICE 'OK: convite vale so para o e-mail convidado';
+END;
+$$;
+
 ROLLBACK;

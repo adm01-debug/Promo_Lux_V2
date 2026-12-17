@@ -125,7 +125,13 @@ export const InviteSection = ({
               Enviar por e-mail
             </Button>
           </div>
-          <Button size="sm" onClick={handleCreateInvite} disabled={createInvitePending} className="gap-1.5 text-xs">
+          <Button
+            size="sm"
+            onClick={handleCreateInvite}
+            disabled={createInvitePending || !inviteEmail.trim()}
+            className="gap-1.5 text-xs"
+            title="Gera o link do convite para o e-mail ao lado e copia para voce enviar como quiser"
+          >
             {createInvitePending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
             Gerar link
           </Button>
@@ -205,6 +211,16 @@ export const InviteSection = ({
                     </div>
                     <div className="mt-1 space-y-0.5 text-[10px] text-muted-foreground">
                       <div className="flex items-center gap-2 flex-wrap">
+                        {/* A-005: o convite so pode ser aceito por esta conta. */}
+                        {inv.email ? (
+                          <p className="truncate font-medium text-foreground/80" title={`Convite valido so para ${inv.email}`}>
+                            {inv.email}
+                          </p>
+                        ) : (
+                          <p className="truncate text-warning" title="Convite antigo: nao guarda para quem foi emitido e nao pode mais ser aceito. Reenvie informando o e-mail.">
+                            sem e-mail (convite antigo)
+                          </p>
+                        )}
                         <p className="font-mono truncate">{inv.token.slice(0, 16)}…</p>
                         {resends.length > 0 && (
                           <TooltipProvider delayDuration={150}>

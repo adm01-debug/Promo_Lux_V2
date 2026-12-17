@@ -5208,6 +5208,7 @@ export type Database = {
           accepted_by: string | null
           created_at: string
           created_by: string
+          email: string | null
           expires_at: string
           id: string
           organization_id: string
@@ -5220,6 +5221,7 @@ export type Database = {
           accepted_by?: string | null
           created_at?: string
           created_by: string
+          email?: string | null
           expires_at?: string
           id?: string
           organization_id: string
@@ -5232,6 +5234,7 @@ export type Database = {
           accepted_by?: string | null
           created_at?: string
           created_by?: string
+          email?: string | null
           expires_at?: string
           id?: string
           organization_id?: string

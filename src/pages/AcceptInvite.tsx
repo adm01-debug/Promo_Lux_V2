@@ -82,6 +82,12 @@ export default function AcceptInvite() {
           <>
             <h1 className="text-xl font-bold text-foreground">Convite inválido</h1>
             <p className="text-sm text-muted-foreground">{errorMsg}</p>
+            {/* A-005: o convite vale só para o e-mail convidado; dizer em qual
+                conta a pessoa está evita o suporte adivinhar. */}
+            <p className="text-xs text-muted-foreground">
+              Você está nesta conta: <span className="font-medium text-foreground">{user.email}</span>. Se o
+              convite foi enviado para outro e-mail, entre com essa conta e abra o link de novo.
+            </p>
             <Button asChild variant="outline">
               <Link to="/">Voltar para o app</Link>
             </Button>
