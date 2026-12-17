@@ -12,6 +12,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import { montarContextoDeLead } from "../_shared/lead-score-context.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
 import { corsPara } from "../_shared/cors.ts";
 
@@ -66,70 +67,76 @@ Deno.serve(async (req) => {
 
   const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-  // Verifica membership
-  const { data: member } = await adminClient
-    .from("organization_members")
-    .select("organization_id")
-    .eq("user_id", user.id)
-    .limit(1)
-    .single();
-  if (!member) return json(403, { error: "Sem org ativa" });
-
   let body: { stakeholder_id?: string };
   try { body = await req.json(); } catch { return json(400, { error: "JSON invalido" }); }
 
   const { stakeholder_id } = body;
   if (!stakeholder_id) return json(400, { error: "stakeholder_id obrigatorio" });
 
-  // Busca stakeholder + dados de contexto em paralelo
-  const [shRes, intentsRes] = await Promise.all([
-    adminClient.from("stakeholders").select("*").eq("id", stakeholder_id).eq("organization_id", member.organization_id).maybeSingle(),
-    // intent_signals liga-se a organizacao e a empresa, nunca ao stakeholder.
-    adminClient.from("intent_signals").select("type, signal, strength, details, created_at").eq("organization_id", member.organization_id).gte("created_at", new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()).order("created_at", { ascending: false }).limit(10),
+  // O contato pertence a organizacao: busca pelo id e confere o vinculo do
+  // usuario com a organizacao DO CONTATO (quem esta em duas organizacoes nao
+  // pode depender de qual vier primeiro em organization_members).
+  const { data: shRow } = await adminClient
+    .from("stakeholders")
+    .select("*")
+    .eq("id", stakeholder_id)
+    .is("deleted_at", null)
+    .maybeSingle();
+  if (!shRow) return json(404, { error: "Stakeholder nao encontrado" });
+  const sh = shRow as Record<string, unknown>;
+  const orgId = sh.organization_id as string;
+
+  const { data: member } = await adminClient
+    .from("organization_members")
+    .select("organization_id")
+    .eq("user_id", user.id)
+    .eq("organization_id", orgId)
+    .maybeSingle();
+  if (!member) return json(403, { error: "Contato de outra organizacao" });
+
+  const desde30d = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+
+  // Sinais de intencao: da EMPRESA do contato quando ela e conhecida (antes
+  // vinham da organizacao inteira, misturando empresas que nada tem a ver com
+  // este contato); sem empresa, a organizacao segue como unico recorte.
+  let intentsQuery = adminClient
+    .from("intent_signals")
+    .select("type, signal, strength, details, created_at")
+    .eq("organization_id", orgId)
+    .gte("created_at", desde30d)
+    .order("created_at", { ascending: false })
+    .limit(10);
+  if (sh.company_id) intentsQuery = intentsQuery.eq("company_id", sh.company_id as string);
+
+  // Deals e nome da empresa do contato.
+  const [intentsRes, dealsRes, companyRes] = await Promise.all([
+    intentsQuery,
+    sh.company_id
+      ? adminClient
+          .from("deals")
+          .select("title, stage_id, value, updated_at")
+          .eq("organization_id", orgId)
+          .eq("company_id", sh.company_id as string)
+          .is("deleted_at", null)
+          .limit(5)
+      : Promise.resolve({ data: [] as Array<Record<string, unknown>> }),
+    sh.company_id
+      ? adminClient.from("companies").select("name").eq("id", sh.company_id as string).maybeSingle()
+      : Promise.resolve({ data: null }),
   ]);
 
-  if (!shRes.data) return json(404, { error: "Stakeholder nao encontrado" });
-  const sh = shRes.data as Record<string, unknown>;
-
-  // Deals sao filtrados pela empresa do stakeholder (company_id so e conhecido agora).
-  const dealsRes = sh.company_id
-    ? await adminClient
-        .from("deals")
-        .select("title, stage_id, value, updated_at")
-        .eq("organization_id", member.organization_id)
-        .eq("company_id", sh.company_id as string)
-        .is("deleted_at", null)
-        .limit(5)
-    : { data: [] as Array<Record<string, unknown>> };
   const intents = (intentsRes.data ?? []) as Array<Record<string, unknown>>;
   const deals = (dealsRes.data ?? []) as Array<Record<string, unknown>>;
+  // stakeholders nao tem company_name: o nome vem de companies via company_id.
+  const companyName = (companyRes.data as { name?: string } | null)?.name ?? "";
 
   // Monta contexto para o LLM
-  const context = {
-    stakeholder: {
-      nome: sh.name,
-      cargo: sh.role,
-      seniority: sh.seniority,
-      empresa: sh.company_name,
-      tem_email: !!sh.email,
-      tem_telefone: !!sh.phone,
-      tem_linkedin: !!sh.linkedin_url,
-      ultimo_contato: sh.last_contacted_at,
-      confidence_score: sh.confidence_score,
-    },
-    intent_signals_30d: intents.map((i) => ({
-      tipo: i.type,
-      sinal: i.signal,
-      forca: i.strength,
-      detalhes: i.details,
-      data: i.created_at,
-    })),
-    deals_ativos: deals.map((d) => ({
-      titulo: d.title,
-      valor: d.value,
-      atualizado_em: d.updated_at,
-    })),
-  };
+  const context = montarContextoDeLead({
+    contato: sh,
+    nomeDaEmpresa: companyName,
+    sinais: intents,
+    deals,
+  });
 
   // Chama LLM
   let result: { score: number; tier: string; reasoning: string; signals: Record<string, number> };
@@ -169,7 +176,7 @@ Deno.serve(async (req) => {
     .from("lead_scores")
     .upsert({
       stakeholder_id,
-      organization_id: member.organization_id,
+      organization_id: orgId,
       score: Math.round(Math.max(0, Math.min(100, result.score))),
       tier: result.tier,
       signals: { ...result.signals, ai_reasoning: result.reasoning, ai_scored: true },
