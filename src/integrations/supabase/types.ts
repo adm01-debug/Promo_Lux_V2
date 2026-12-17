@@ -7967,6 +7967,7 @@ export type Database = {
         Returns: Database["public"]["Tables"]["changelog_entries"]["Row"]
       }
       admin_apagar_novidade: { Args: { p_id: string }; Returns: Json }
+      dashboard_sparklines: { Args: { p_org_id: string; p_dias?: number }; Returns: Json }
       cancel_account_deletion: { Args: never; Returns: Json }
       my_account_deletion_request: { Args: never; Returns: Json }
       org_credit_budget_status: {

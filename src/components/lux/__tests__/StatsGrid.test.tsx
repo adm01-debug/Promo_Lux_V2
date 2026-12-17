@@ -7,6 +7,11 @@ vi.mock("@/hooks/useDashboardData", () => ({
   useDashboardStats: vi.fn(),
 }));
 
+// A-088: a série dos mini-gráficos vem do banco; aqui ela é injetada.
+vi.mock("@/hooks/useDashboardSparklines", () => ({
+  useDashboardSparklines: vi.fn(),
+}));
+
 vi.mock("framer-motion", async () => {
   const { mockFramerMotion } = await import("@/test/mockFramerMotion");
   return mockFramerMotion();
@@ -14,6 +19,7 @@ vi.mock("framer-motion", async () => {
 
 import { StatsGrid } from "../StatsGrid";
 import { useDashboardStats } from "@/hooks/useDashboardData";
+import { useDashboardSparklines } from "@/hooks/useDashboardSparklines";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 const mockStats = {
@@ -39,6 +45,15 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
       data: mockStats,
       isLoading: false,
     } as ReturnType<typeof useDashboardStats>);
+    vi.mocked(useDashboardSparklines).mockReturnValue({
+      series: {
+        dias: ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16"],
+        companies: [100, 110, 120, 130, 140, 145, 150],
+        integrations: [1, 1, 2, 3, 4, 5, 5],
+      },
+      isLoading: false,
+      isError: false,
+    });
   });
 
   it("renders all 5 KPI cards", () => {
@@ -84,16 +99,17 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
     expect(classes.some(c => c.includes("bg-sky"))).toBe(true);
   });
 
-  it("shows progress bars for enrichment and scrape cards", () => {
+  it("shows progress bar for the conversion card", () => {
     const { container } = render(<StatsGrid />, { wrapper });
     const progressBars = container.querySelectorAll(".h-1\\.5.rounded-full");
-    expect(progressBars.length).toBeGreaterThanOrEqual(2);
+    expect(progressBars.length).toBeGreaterThanOrEqual(1);
   });
 
-  it("shows enrichment progress bar with emerald color", () => {
+  it("A-088: nao ha mais barra de progresso inventada na Receita em Pipeline", () => {
+    // Era `progress: 65` ("conceptual progress toward goal"): um número fixo
+    // apresentado como avanço em direção a uma meta que ninguém definiu.
     const { container } = render(<StatsGrid />, { wrapper });
-    const emeraldBars = container.querySelectorAll(".bg-emerald-500");
-    expect(emeraldBars.length).toBeGreaterThanOrEqual(1);
+    expect(container.querySelectorAll(".bg-emerald-500").length).toBe(0);
   });
 
   it("shows scrape progress bar with sky color", () => {
@@ -134,5 +150,44 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
     const { container } = render(<StatsGrid />, { wrapper });
     const grid = container.querySelector(".grid");
     expect(grid?.className).toContain("lg:grid-cols-5");
+  });
+
+  it("A-088: desenha a serie real e nao uma onda calculada do numero atual", () => {
+    render(<StatsGrid />, { wrapper });
+    const graficos = screen.queryAllByTestId("sparkline");
+    // Duas séries reais (empresas e integrações) e nenhuma a mais.
+    expect(graficos.length).toBe(2);
+  });
+
+  it("A-088: sem serie do banco, nenhum cartao ganha grafico", () => {
+    vi.mocked(useDashboardSparklines).mockReturnValue({
+      series: null,
+      isLoading: false,
+      isError: true,
+    });
+    render(<StatsGrid />, { wrapper });
+    expect(screen.queryAllByTestId("sparkline")).toHaveLength(0);
+    // Os números continuam na tela: o que some é só a linha de tendência.
+    expect(screen.getByText("Total de Empresas")).toBeInTheDocument();
+  });
+
+  it("A-088: serie curta demais nao vira grafico", () => {
+    vi.mocked(useDashboardSparklines).mockReturnValue({
+      series: { dias: ["2026-12-15", "2026-12-16"], companies: [1, 2], integrations: [0, 1] },
+      isLoading: false,
+      isError: false,
+    });
+    render(<StatsGrid />, { wrapper });
+    expect(screen.queryAllByTestId("sparkline")).toHaveLength(0);
+  });
+
+  it("A-088: conversao zero nao e 'Em crescimento'", () => {
+    vi.mocked(useDashboardStats).mockReturnValue({
+      data: { ...mockStats, conversionRate: 0 },
+      isLoading: false,
+    } as ReturnType<typeof useDashboardStats>);
+    render(<StatsGrid />, { wrapper });
+    expect(screen.getByText("Sem conversão")).toBeInTheDocument();
+    expect(screen.queryByText("Em crescimento")).not.toBeInTheDocument();
   });
 });
