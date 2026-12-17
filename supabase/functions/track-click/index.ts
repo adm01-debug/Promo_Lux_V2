@@ -1,17 +1,19 @@
 // Redirect 302 com tracking de click — público, sem JWT
 //
-// Etapa 179: esta função fica FORA do formato único de erro de
+// Etapa 179 / A-079: esta função fica FORA do formato único de erro de
 // `_shared/erro-resposta.ts`, de propósito. Quem a chama é o navegador do
 // destinatário do e-mail, clicando num link; o corpo da resposta é lido por uma
 // pessoa, não por um programa (`_shared/tracking-links.ts:42` monta a URL e
 // nenhum código em `src/` consome esta resposta). Trocar "Invalid URL" por
-// `{"error":…}` mostraria JSON cru na tela de quem clicou. Texto puro é o
-// contrato certo aqui.
+// `{"error":…}` mostraria JSON cru na tela de quem clicou. O que estava errado
+// não era o formato: era devolver texto cru em inglês, sem dizer o que fazer.
+// Agora a pessoa recebe uma página em português (`_shared/pagina-de-link-invalido.ts`).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { verifyTrackingParams } from "../_shared/tracking-signature.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { respostaDeLinkInvalido } from "../_shared/pagina-de-link-invalido.ts";
 
 // Etapa 163: limite de frequencia por assinatura. O mesmo link clicado varias
 // vezes em seguida (duplo clique, prefetch do cliente de email, reenvio do
@@ -40,11 +42,11 @@ Deno.serve(async (req) => {
   const issuedAt = url.searchParams.get("t");
 
   if (!target || !isSafeUrl(target)) {
-    return new Response("Invalid URL", { status: 400, headers: corsPara(req) });
+    return respostaDeLinkInvalido("url_invalida", corsPara(req));
   }
 
   if (!recipientId || !/^[0-9a-f-]{36}$/i.test(recipientId)) {
-    return new Response("Invalid recipient", { status: 400, headers: corsPara(req) });
+    return respostaDeLinkInvalido("destinatario_invalido", corsPara(req));
   }
 
   // Sem vínculo criptográfico entre `r` e `u`, este endpoint público era um
@@ -55,10 +57,10 @@ Deno.serve(async (req) => {
   const secret = Deno.env.get("TRACKING_SIGNING_SECRET");
   if (!secret) {
     logErro("track-click", "TRACKING_SIGNING_SECRET nao configurado", {}, req);
-    return new Response("Not configured", { status: 500, headers: corsPara(req) });
+    return respostaDeLinkInvalido("sem_configuracao", corsPara(req));
   }
   if (!(await verifyTrackingParams(recipientId, target, signature, secret, issuedAt))) {
-    return new Response("Invalid signature", { status: 403, headers: corsPara(req) });
+    return respostaDeLinkInvalido("assinatura_invalida", corsPara(req));
   }
 
   try {
