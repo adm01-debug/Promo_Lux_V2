@@ -23,6 +23,10 @@ import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 import { corsPara } from "../_shared/cors.ts";
+import {
+  registrarPuloDoRelatorio,
+  type RegistroDePuloClient,
+} from "../_shared/registro-de-pulo-do-relatorio.ts";
 import { isDue, periodStart } from "./agenda.ts";
 
 interface EmailAccount {
@@ -328,7 +332,19 @@ async function processReport(
   // nullable por legado — tudo criado pela interface passa por
   // `withOrg`/ORG_SCOPED_TABLES e chega com a organizacao preenchida.
   if (!r.organization_id) {
-    return { id: r.id, status: "skipped", detail: "Agendamento sem organizacao: numeros nao podem ser isolados" };
+    const motivo = "Agendamento sem organizacao: numeros nao podem ser isolados";
+    await registrarPuloDoRelatorio(
+      admin as unknown as RegistroDePuloClient,
+      {
+        reportId: r.id,
+        userId: r.user_id,
+        periodStart: start.toISOString(),
+        periodEnd: end.toISOString(),
+        motivo,
+      },
+      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+    );
+    return { id: r.id, status: "skipped", detail: motivo };
   }
 
   // Conta remetente: precisa ser da mesma organizacao do agendamento.
@@ -341,12 +357,36 @@ async function processReport(
     .limit(1);
   const account = (accounts ?? [])[0] as EmailAccount | undefined;
   if (!account) {
-    return { id: r.id, status: "skipped", detail: "Nenhuma conta de e-mail ativa na organizacao" };
+    const motivo = "Nenhuma conta de e-mail ativa na organizacao: conecte uma conta em Configuracoes para o relatorio sair";
+    await registrarPuloDoRelatorio(
+      admin as unknown as RegistroDePuloClient,
+      {
+        reportId: r.id,
+        userId: r.user_id,
+        periodStart: start.toISOString(),
+        periodEnd: end.toISOString(),
+        motivo,
+      },
+      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+    );
+    return { id: r.id, status: "skipped", detail: motivo };
   }
 
   const recipients = (r.recipients ?? []).filter((e) => typeof e === "string" && e.includes("@")).slice(0, MAX_RECIPIENTS);
   if (!recipients.length) {
-    return { id: r.id, status: "skipped", detail: "Nenhum destinatario valido" };
+    const motivo = "Nenhum destinatario valido no agendamento";
+    await registrarPuloDoRelatorio(
+      admin as unknown as RegistroDePuloClient,
+      {
+        reportId: r.id,
+        userId: r.user_id,
+        periodStart: start.toISOString(),
+        periodEnd: end.toISOString(),
+        motivo,
+      },
+      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+    );
+    return { id: r.id, status: "skipped", detail: motivo };
   }
 
   // Item 54: o dono do relatorio pode ter desligado o aviso em Configuracoes.
@@ -356,7 +396,19 @@ async function processReport(
     console.warn("preferencia_do_relatorio_indisponivel", erro.message),
   );
   if (autorizados.length === 0) {
-    return { id: r.id, status: "skipped", detail: "Preferencia de notificacao desligada pelo dono" };
+    const motivo = "Preferencia de notificacao desligada pelo dono do relatorio";
+    await registrarPuloDoRelatorio(
+      admin as unknown as RegistroDePuloClient,
+      {
+        reportId: r.id,
+        userId: r.user_id,
+        periodStart: start.toISOString(),
+        periodEnd: end.toISOString(),
+        motivo,
+      },
+      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+    );
+    return { id: r.id, status: "skipped", detail: motivo };
   }
 
   // Reserva o periodo antes de enviar: o unique index impede dupla reserva.

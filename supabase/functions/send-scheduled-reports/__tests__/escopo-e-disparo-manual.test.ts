@@ -43,7 +43,10 @@ describe("send-scheduled-reports: numeros isolados por organizacao", () => {
     const corpo = bloco("async function processReport(", "Deno.serve(");
     expect(corpo).toContain("if (!r.organization_id) {");
     const guarda = corpo.slice(corpo.indexOf("if (!r.organization_id) {"));
-    expect(guarda.slice(0, 260)).toContain('status: "skipped"');
+    // A-062: a guarda ficou maior porque agora registra o pulo antes de sair.
+    const corpoDaGuarda = guarda.slice(0, guarda.indexOf("\n  }\n") + 1);
+    expect(corpoDaGuarda).toContain('status: "skipped"');
+    expect(corpoDaGuarda).toContain("registrarPuloDoRelatorio(");
     // A guarda vem antes de qualquer consulta ou reserva de periodo.
     expect(corpo.indexOf("if (!r.organization_id) {")).toBeLessThan(corpo.indexOf('.from("email_accounts")'));
   });
