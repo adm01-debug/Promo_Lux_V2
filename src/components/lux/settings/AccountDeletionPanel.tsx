@@ -108,8 +108,8 @@ export function AccountDeletionPanel() {
         </div>
         <p className="text-xs text-muted-foreground">
           {request.organizationsNotified > 0
-            ? `${request.organizationsPending} de ${request.organizationsNotified} organização(ões) ainda não atenderam o pedido. Seus identificadores diretos (nome, e-mail, telefone) serão substituídos por tokens irreversíveis; o histórico de negócio e a trilha de auditoria exigida por lei permanecem.`
-            : "Seu pedido está registrado. Como sua conta não pertence a nenhuma organização, o encarregado de dados executa a eliminação no prazo legal."}
+            ? `${request.organizationsPending} de ${request.organizationsNotified} organização(ões) ainda não atenderam o pedido. Vencido o prazo, a eliminação é executada automaticamente, sem depender de ninguém. Seus identificadores diretos (nome, e-mail, telefone) serão substituídos por tokens irreversíveis; o histórico de negócio e a trilha de auditoria exigida por lei permanecem.`
+            : "Seu pedido está registrado. Como sua conta não pertence a nenhuma organização, a eliminação do seu perfil é executada automaticamente quando o prazo vencer."}
         </p>
         {andamentoPorOrg && andamentoPorOrg.length > 0 && (
           <div className="space-y-1">
@@ -169,9 +169,10 @@ export function AccountDeletionPanel() {
       <p className="text-xs text-muted-foreground">
         O pedido não apaga nada na hora: ele inicia o prazo legal de 30 dias e
         registra um pedido de esquecimento em cada organização da qual você
-        participa. Enquanto estiver pendente, você pode cancelar. Concluída a
-        eliminação, nome, e-mail e telefone são substituídos por tokens
-        irreversíveis e não há como desfazer.
+        participa. Enquanto estiver pendente, você pode cancelar. Vencidos os 30
+        dias, a eliminação acontece automaticamente, sem depender de ninguém.
+        Concluída a eliminação, nome, e-mail e telefone são substituídos por
+        tokens irreversíveis e não há como desfazer.
       </p>
 
       <div className="space-y-1.5">

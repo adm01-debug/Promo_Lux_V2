@@ -76,7 +76,13 @@ A plataforma LUX IA atende os titulares assim:
    - o titular confirma digitando `EXCLUIR MINHA CONTA` (a frase é validada também no banco, não só na
      tela) e o pedido abre o prazo legal de **30 dias**;
    - o pedido **não apaga nada no ato**: ele registra um pedido de esquecimento em cada organização da
-     qual o titular participa, atendido pelo administrador no painel de pedidos LGPD;
+     qual o titular participa, que o administrador atende no painel de pedidos LGPD;
+   - **vencidos os 30 dias, a execução não depende mais de ninguém**: o cron diário
+     `account-deletion-due-daily` chama `process_due_account_deletions(50)`, que apaga em cada organização
+     que ainda não atendeu, fecha os pedidos espelhados e marca o pedido como concluído; titular sem
+     organização tem o perfil global pseudonimizado pela mesma rodada. O recibo em `audit_logs` traz
+     `executed_automatically: true` — `supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql`
+     (A-157, aguardando merge);
    - **enquanto estiver pendente, o próprio titular cancela** e a conta continua ativa;
    - o atendimento substitui nome, e-mail, telefone, URLs e payloads crus por tokens irreversíveis
      derivados de SHA-256, preservando o histórico de negócio e a prova de auditoria que a lei exige

@@ -139,6 +139,10 @@ describe("AccountDeletionPanel", () => {
     expect(screen.getByText(/Eliminação em andamento/i)).toBeInTheDocument();
     expect(screen.getByText(/14 dia\(s\) restante\(s\)/)).toBeInTheDocument();
     expect(screen.getByText(/1 de 2 organização\(ões\) ainda não atenderam/i)).toBeInTheDocument();
+    // A-157: o prazo passou a ser executado por cron; a tela precisa dizer isso.
+    expect(
+      screen.getByText(/Vencido o prazo, a eliminação é executada automaticamente/i),
+    ).toBeInTheDocument();
     // O título da lista vinha com caracteres quebrados ("organiza??o") na tela.
     expect(screen.getByText("Andamento por organização")).toBeInTheDocument();
     expect(screen.getByText("Acme")).toBeInTheDocument();
@@ -149,7 +153,9 @@ describe("AccountDeletionPanel", () => {
   it("titular sem organização recebe a explicação do encarregado, não o contador", () => {
     estado.request = { ...pedidoPendente, organizationsNotified: 0, organizationsPending: 0 };
     render(<AccountDeletionPanel />);
-    expect(screen.getByText(/encarregado de dados executa a eliminação/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/eliminação do seu perfil é executada automaticamente quando o prazo vencer/i),
+    ).toBeInTheDocument();
   });
 
   it("enquanto pendente, o próprio titular cancela o pedido", async () => {
