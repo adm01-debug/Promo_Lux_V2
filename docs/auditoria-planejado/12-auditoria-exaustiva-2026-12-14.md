@@ -537,6 +537,7 @@ Environment `Production`.
 | A-154   | `6ba5447` | Roteiro de comunicação de incidente à ANPD e aos titulares (3 dias úteis, 8 itens, modelo) + registro obrigatório de 5 anos | — (só docs)                          |
 | A-124   | `1deb5c1` | Fluxo LGPD do titular testado no front: 8 testes de `useDsar` e 8 do painel de exclusão de conta (+ texto quebrado na tela corrigido) | — (só front)                         |
 | A-157   | `176b1ec` | Eliminação de conta executa sozinha no vencimento (cron diário + `process_due_account_deletions`), inclusive para titular sem organização | Merge (migration) · **liga apagamento automático** |
+| A-155   | (parcial) | Login deixa de pedir concordância com "termos de uso" inexistentes (era `<button>` sem ação e sem rota); cita só a política de privacidade, que existe. **Publicar os termos continua decisão do dono** | — (só front) |
 | (extra) | `c474461` | `create_dsar_request` sem sobrecarga: registrar pedido de titular sem handle/URL deixa de falhar                                                          | Merge (migration)                    |
 
 Itens desta auditoria que **já estavam corrigidos em `main`** e cuja linha acima está
