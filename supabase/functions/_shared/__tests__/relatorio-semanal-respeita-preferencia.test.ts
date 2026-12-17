@@ -10,7 +10,8 @@ function clienteComPrefs(prefs: Record<string, unknown>) {
         in: (_col: string, ids: string[]) =>
           Promise.resolve({
             data: ids.map((id) => ({
-              user_id: id,
+              // `public.profiles` tem `id`, nao `user_id` (A-058).
+              id,
               notification_prefs: prefs[id] ?? {},
             })),
             error: null,
