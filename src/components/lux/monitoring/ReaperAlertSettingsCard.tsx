@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import { useSyncedState } from "@/hooks/useSyncedState";
 import { BellRing, Save, Undo2 } from "lucide-react";
 import { toast } from "sonner";
@@ -89,7 +90,7 @@ export function ReaperAlertSettingsCard() {
     salvar.mutate(formAtual, {
       onSuccess: () => toast.success("Limiares do reaper atualizados"),
       onError: (e: Error) =>
-        toast.error("Não foi possível salvar os limiares", { description: e.message }),
+        toast.error("Não foi possível salvar os limiares", { description: traduzirErroTecnico(e) }),
     });
   };
 

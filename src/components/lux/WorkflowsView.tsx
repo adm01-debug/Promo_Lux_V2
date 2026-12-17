@@ -236,7 +236,7 @@ export const WorkflowsView = () => {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h2 className="text-2xl font-bold text-foreground">Workflows de Automação</h2>
-          <p className="text-sm text-muted-foreground mt-1">{activeCount} ativos — {totalProcessed.toLocaleString()} leads processados</p>
+          <p className="text-sm text-muted-foreground mt-1">{activeCount} ativos — {totalProcessed.toLocaleString("pt-BR")} leads processados</p>
         </div>
         <Dialog open={createOpen} onOpenChange={setCreateOpen}>
           {canCreate && <DialogTrigger asChild><Button className="gap-2"><Plus className="h-4 w-4" /> Novo Workflow</Button></DialogTrigger>}
@@ -313,7 +313,7 @@ export const WorkflowsView = () => {
         {[
           { label: "Ativos", value: activeCount, color: "text-success" },
           { label: "Total", value: workflows.length, color: "text-foreground" },
-          { label: "Processados", value: totalProcessed.toLocaleString(), color: "text-primary" },
+          { label: "Processados", value: totalProcessed.toLocaleString("pt-BR"), color: "text-primary" },
           { label: "Taxa Média", value: `${Math.round(workflows.filter(w => (w.success_rate || 0) > 0).reduce((a, w) => a + (w.success_rate || 0), 0) / Math.max(workflows.filter(w => (w.success_rate || 0) > 0).length, 1))}%`, color: "text-primary" },
         ].map(stat => (
           <div key={stat.label} className="glass rounded-lg p-3">
