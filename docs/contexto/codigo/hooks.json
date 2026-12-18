@@ -1767,7 +1767,7 @@
     "useRefreshOrgScores",
     "useTrainLeadScoreModel"
    ],
-   "linhas": 96,
+   "linhas": 100,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(configuracoes): tela inteira caia sem modelo de lead score treinado (#696)",
    "docs(auditoria): varredura profunda de órfãos, 4 funcionalidades perdidas (#694)",
    "fix(monitoramento): switch do chaos ficava desabilitado para sempre (#693)",
    "feat(auditoria): prévia do volume antes de baixar o export de auditoria (#692)",
-   "fix(navegacao): aviso de alteracoes nao salvas nunca abria, por estar fora do provider (#691)",
-   "chore(limpeza): remove codigo morto e a constante de disjuntor divergente (auditoria de orfaos) (#690)"
+   "fix(navegacao): aviso de alteracoes nao salvas nunca abria, por estar fora do provider (#691)"
   ]
  },
  "pr_template": null,

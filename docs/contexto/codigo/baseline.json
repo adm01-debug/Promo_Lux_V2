@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f1b426c50eb67669f5a7b94b8839b4aa5d8337b",
+  "commit": "58fe01c9c5b92a430dc0d279719bb7db7c972005",
   "branch": "main",
-  "data_commit": "2026-12-17T04:14:52Z",
+  "data_commit": "2026-12-17T21:37:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "58fe01c",
+    "data": "2026-12-17",
+    "assunto": "fix(configuracoes): tela inteira caia sem modelo de lead score treinado (#696)"
+   },
    {
     "sha": "8f1b426",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "619c085",
     "data": "2026-12-14",
     "assunto": "feat(org): liga runWithOrgRetry ao salvar empresa (#660)"
-   },
-   {
-    "sha": "b3db975",
-    "data": "2026-12-14",
-    "assunto": "build(vercel): nao publica previa de branches de agentes nem da contexto (#635)"
    }
   ],
-  "arquivos_mudados_7d": 484,
+  "arquivos_mudados_7d": 478,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1788,
   "arquivos_codigo": 1103,
-  "linhas_codigo": 186007,
+  "linhas_codigo": 186038,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -588,7 +588,7 @@
   },
   "src/hooks": {
    "arquivos": 149,
-   "linhas": 18284
+   "linhas": 18315
   },
   "src/integrations": {
    "arquivos": 19,
