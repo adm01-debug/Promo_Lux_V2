@@ -74,15 +74,10 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
 - PR aberta nos mesmos arquivos → pare e avise o dono (liste via `github_graphql`).
 - Branch de `main` atualizado: `claude/<fix|feat|chore|infra>-<slug>-<AAMMDD-HHMM>`.
 - Commit PT-BR, 1 atômico, Conventional Commits `<tipo>(<escopo>): <assunto>`. **Há hook `commit-msg`**
-<<<<<<< HEAD
-  (`.husky/commit-msg` → `npx --no -- commitlint --edit`; a config em dobro acabou, só sobrou
-  `commitlint.config.cjs` — medido 2026-12-17): assunto em sentence-case é **recusado no ato do commit**
-  (`fix(api): API publica ...` falha; comece o assunto em minúscula).
-=======
-  (`.husky/commit-msg` → `npx --no -- commitlint --edit`, etapa 282): config única em
-  `commitlint.config.cjs` (a `.js` duplicada foi removida). Cabeçalho acima de 100 caracteres é recusado na
-  hora do commit — medido em 2026-12-17.
->>>>>>> origin/main
+  (`.husky/commit-msg` — `npx --no -- commitlint --edit`, etapa 282): config única em
+  `commitlint.config.cjs` (a `.js` duplicada foi removida). Cabeçalho acima de 100 caracteres e assunto
+  em sentence-case são recusados no ato do commit (`fix(api): API publica ...` falha; comece o assunto em
+  minúscula) — medido em 2026-12-17.
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência.
 - **Há branch protection e há CI**: o ruleset `main - pull request e checks obrigatorios` (`id` 27261319,
   `enforcement: active`) exige PR, histórico linear, não-fast-forward, proibição de deletar a branch e **3

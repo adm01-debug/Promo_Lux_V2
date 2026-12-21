@@ -31,7 +31,6 @@ type CoordSource = {  latitude?: number | null;
   lat?: number | null;
   lng?: number | null;
   location?: string | null;
-  version?: number | null;
 };
 
 function coordsOf(c: CoordSource): { lat: number; lng: number } | null {
@@ -56,7 +55,7 @@ export const CompaniesMapView = () => {
       // precisa de coordenadas, identificacao e nota (etapa 236).
       const { data, error } = await db
         .from("companies")
-        .select("id, name, sector, location, email, phone, website, ipc_score, enriched, latitude, longitude, lat, lng, version")
+        .select("id, name, sector, location, email, phone, website, ipc_score, enriched, latitude, longitude, lat, lng")
         .order("ipc_score", { ascending: false })
         .limit(MAX_MAP_COMPANIES);
       if (error) throw error;
@@ -72,32 +71,6 @@ export const CompaniesMapView = () => {
     if (needsGeocoding.length === 0) return;
 
     setIsGeocoding(true);
-<<<<<<< HEAD
-    let geocoded = 0;
-    let conflitos = 0;
-
-    for (const company of needsGeocoding) {
-      const coords = await geocodeLocation(company.location!);
-      if (coords) {
-        // A-119: a gravação leva `version`, então uma empresa editada por outra
-        // pessoa enquanto o mapa geocodificava não é sobrescrita em silêncio —
-        // o update casa zero linhas e a empresa entra na contagem de conflitos.
-        const { data: gravado } = await db
-          .from("companies")
-          .update({
-            lat: coords.lat,
-            lng: coords.lng,
-            ...(typeof company.version === "number" ? { version: company.version } : {}),
-          })
-          .eq("id", company.id)
-          .select("id");
-        if (gravado?.length) {
-          geocoded++;
-          setGeocodingCount(geocoded);
-        } else {
-          conflitos++;
-        }
-=======
     try {
       // A geocodificacao roda na edge (`gmaps-proxy?action=geocode`): o servidor
       // espaca as chamadas no limite do Nominatim e grava lat/lng das empresas.
@@ -109,7 +82,6 @@ export const CompaniesMapView = () => {
       if (gravadas > 0) {
         queryClient.invalidateQueries({ queryKey: ["companies-map"] });
         toast({ title: `${gravadas} empresas geocodificadas com sucesso` });
->>>>>>> origin/main
       }
     } catch (err) {
       toast({
@@ -121,19 +93,6 @@ export const CompaniesMapView = () => {
       setIsGeocoding(false);
       setGeocodingCount(0);
     }
-<<<<<<< HEAD
-
-    if (geocoded > 0 || conflitos > 0) {
-      queryClient.invalidateQueries({ queryKey: ["companies-map"] });
-      toast({
-        title: geocoded > 0 ? `${geocoded} empresas geocodificadas com sucesso` : "Nenhuma coordenada gravada",
-        description: conflitos > 0 ? `${conflitos} alterada(s) por outra pessoa — nada foi sobrescrito.` : undefined,
-      });
-    }
-    setIsGeocoding(false);
-    setGeocodingCount(0);
-=======
->>>>>>> origin/main
   }, [companies, isGeocoding, queryClient, toast]);
 
   useEffect(() => {
