@@ -130,7 +130,11 @@ describe("useRealtimeScrapeJobs", () => {
       old: { status: "running" },
     });
     expect(mockInsert).toHaveBeenCalledWith([
-      expect.objectContaining({ type: "scrape", title: expect.stringContaining("concluída") }),
+      expect.objectContaining({
+        type: "scrape",
+        title: expect.stringContaining("concluída"),
+        metadata: expect.objectContaining({ deep_link: "/?view=scrape-results" }),
+      }),
     ]);
   });
 
@@ -152,7 +156,11 @@ describe("useRealtimeScrapeJobs", () => {
       old: { status: "running" },
     });
     expect(mockInsert).toHaveBeenCalledWith([
-      expect.objectContaining({ type: "scrape", title: expect.stringContaining("falhou") }),
+      expect.objectContaining({
+        type: "scrape",
+        title: expect.stringContaining("falhou"),
+        metadata: expect.objectContaining({ deep_link: "/?view=scrape-results" }),
+      }),
     ]);
   });
 
