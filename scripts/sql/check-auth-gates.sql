@@ -1048,6 +1048,15 @@ DECLARE
   _rotulos text[] := ARRAY['reveal', 'decision_makers', 'search_contacts'];
   _i integer;
 BEGIN
+  -- A tabela tem FK para `organizations` (20261202063100), entao a linha de teste
+  -- precisa de uma empresa viva. Sem isso o insert morre com 23503 na FK e o guard
+  -- acusa uma falha que nao existe. Mesmo padrao dos outros checks (check-chave-hubspot,
+  -- check-dsar-erasure); a transacao termina em ROLLBACK, nada sobrevive.
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES ('a0000000-0000-4000-8000-000000000001', 'QA Portoes', 'qa-auth-gates-check',
+          '11111111-1111-1111-1111-111111111111')
+  ON CONFLICT (id) DO NOTHING;
+
   FOR _i IN 1 .. array_length(_rotulos, 1) LOOP
     BEGIN
       INSERT INTO public.lusha_credit_usage_log
