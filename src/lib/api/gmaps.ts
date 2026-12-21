@@ -118,6 +118,21 @@ export const gmapsApi = {
     });
   },
 
+  /**
+   * Geocodificacao no servidor (Nominatim). Antes cada tela chamava o servico
+   * de terceiro direto do navegador, expondo o IP do usuario e travando a UI
+   * com `setTimeout` para respeitar o limite de 1 req/s.
+   */
+  async geocode(input: { locations?: string[]; company_ids?: string[] }): Promise<{
+    resultados: Array<{ company_id?: string; location: string; lat: number | null; lng: number | null }>;
+    gravadas: number;
+  }> {
+    return callProxy("geocode", {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+  },
+
   async exportJob(jobId: string, format: "csv" | "json" = "csv"): Promise<void> {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session?.access_token) throw new Error("Not authenticated");
