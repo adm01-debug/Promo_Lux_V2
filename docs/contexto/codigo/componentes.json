@@ -335,7 +335,7 @@
     "AppBreadcrumbs"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 207,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3866,9 +3866,11 @@
     "MFASetup"
    ],
    "export_default": null,
-   "linhas": 216,
+   "linhas": 168,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useMFA"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -4145,7 +4147,7 @@
     "StakeholderEditavel"
    ],
    "export_default": null,
-   "linhas": 364,
+   "linhas": 374,
    "dominio": "components/lux",
    "hooks_locais": [
     "useResetOnChange"

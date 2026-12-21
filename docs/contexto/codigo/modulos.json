@@ -151,8 +151,8 @@
   {
    "modulo": "components/lux",
    "arquivos": 286,
-   "testes": 91,
-   "linhas": 57570,
+   "testes": 92,
+   "linhas": 57556,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -692,16 +692,14 @@
     "link",
     "log",
     "main",
-    "manager",
+    "menu",
     "navigation",
     "presentation",
     "progressbar",
     "region",
-    "sdr",
     "separator",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "diretos": {
     "edges": [
@@ -1024,7 +1022,7 @@
    "modulo": "hooks",
    "arquivos": 112,
    "testes": 1,
-   "linhas": 13404,
+   "linhas": 13387,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1687,13 +1685,10 @@
     "dialog",
     "img",
     "log",
-    "manager",
     "menu",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "diretos": {
     "edges": [
@@ -2083,6 +2078,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -2371,12 +2367,9 @@
     "combobox",
     "img",
     "log",
-    "manager",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "diretos": {
     "edges": [
@@ -3230,16 +3223,13 @@
     "link",
     "log",
     "main",
-    "manager",
     "menu",
     "navigation",
     "presentation",
     "progressbar",
-    "sdr",
     "separator",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "diretos": {
     "edges": [

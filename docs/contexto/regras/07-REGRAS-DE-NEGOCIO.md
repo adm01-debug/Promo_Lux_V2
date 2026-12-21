@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `53895ea705` · branch `main` · 2026-12-21 18:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1c93bdf4d9` · branch `main` · 2026-12-21 19:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1303,11 +1303,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `CTO` | escreve | `src/lib/demoData.ts` |
 | `role` | `admin` | compara, escreve, filtra | `src/components/lux/OrganizationsView.tsx`<br>`src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/DlqAlertSettingsCard.tsx`<br>`src/hooks/usePermissions.ts`<br>… +15 |
 | `role` | `agent` | compara, escreve | `src/components/lux/AIAgentView.tsx` |
-| `role` | `manager` | compara | `src/hooks/usePermissions.ts` |
-| `role` | `sdr` | compara | `src/hooks/usePermissions.ts` |
 | `role` | `system` | escreve | `supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/lead-score-ai/index.ts`<br>`supabase/functions/web-scrape-extract/index.ts` |
 | `role` | `user` | compara, escreve | `src/components/lux/AIAgentView.tsx`<br>`supabase/functions/_shared/rlsTableRegistry.ts`<br>`supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>… +2 |
-| `role` | `viewer` | compara, escreve | `src/hooks/usePermissions.ts`<br>`supabase/functions/scim/index.ts` |
+| `role` | `viewer` | escreve | `supabase/functions/scim/index.ts` |
 | `last_status` | `failed` | compara | `src/components/lux/monitoring/SystemRecoveryPanel.tsx` |
 | `last_status` | `ok` | compara, escreve | `src/components/lux/EspelhoView.tsx`<br>`src/hooks/useEspelhoEntidades.ts` |
 | `enrichment_status` | `bitrix_duplicate` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-bitrix/index.ts` |
@@ -2719,7 +2717,6 @@ _nenhum item encontrado_
 | 120 | `src/hooks/useAuditLogStreams.ts` |
 | 1000 | `src/hooks/useAuditTrail.ts` |
 | 200 | `src/hooks/useAutomationLogs.ts` |
-| 100 | `src/hooks/useAutomationsMonitor.ts` |
 | 120 | `src/hooks/useAutomationsMonitor.ts` |
 | 200 | `src/hooks/useAutomationsMonitor.ts` |
 | 500 | `src/hooks/useAutomationsMonitor.ts` |
@@ -3018,8 +3015,7 @@ _nenhum item encontrado_
 | Erro: ${err.message} | `src/components/lux/settings/CrmPanel.tsx` |
 | Nao autenticado | `src/components/lux/settings/CrmPanel.tsx` |
 | Org nao selecionada | `src/components/lux/settings/CrmPanel.tsx` |
-| Erro ao desativar | `src/components/lux/settings/MFASetup.tsx` |
-| Erro na verificação | `src/components/lux/settings/MFASetup.tsx` |
+| Erro no MFA | `src/components/lux/settings/MFASetup.tsx` |
 | Não foi possível alterar a exigência: ${erro.message} | `src/components/lux/settings/OrgMfaPolicyPanel.tsx` |
 | Erro: ${err.message} | `src/components/lux/settings/ScimPanel.tsx` |
 | Org nao selecionada | `src/components/lux/settings/ScimPanel.tsx` |
@@ -3091,7 +3087,8 @@ _nenhum item encontrado_
 | Erro ao atualizar motivo | `src/hooks/useLostReasons.ts` |
 | Erro ao remover motivo | `src/hooks/useLostReasons.ts` |
 | Falha ao dispensar: ${e.message} | `src/hooks/useNextBestActions.ts` |
-| … +180 linhas — lista completa em `context.json` | |
+| Falha ao recalcular: ${e.message} | `src/hooks/useNextBestActions.ts` |
+| … +179 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3107,9 +3104,6 @@ _nenhum item encontrado_
 | `admin` | `src/components/lux/monitoring/DlqAlertSettingsCard.tsx` |
 | `null` | `src/hooks/useCompanySocialSignals.ts` |
 | `admin` | `src/hooks/usePermissions.ts` |
-| `manager` | `src/hooks/usePermissions.ts` |
-| `sdr` | `src/hooks/usePermissions.ts` |
-| `viewer` | `src/hooks/usePermissions.ts` |
 | `input` | `src/hooks/useRolePermissions.ts` |
 | `true` | `src/lib/mfa-policy.ts` |
 | `denied` | `src/lib/push-notifications.ts` |
@@ -3128,7 +3122,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2920 testes em 324 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2927 testes em 325 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3314,6 +3308,7 @@ _nenhum item encontrado_
 | `supabase/functions/webhook-dispatcher/payload-do-destino.test.ts` | 7 | reconhece o destino pelo host da URL · Slack recebe text obrigatorio e nao o JSON cru · Teams manda MessageCard com facts · Discord manda content … |
 | `supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts` | 7 | historico de nota ipc · o recalculo manual grava com origem recalculo · o motor grava com origem workflow · os dois guardam a nota anterior e a nova, nao so a nova … |
 | `e2e/mobile-screens.spec.ts` | 6 | Celular — telas principais · painel inicial mostra o bloco de visao geral no celular · lista de empresas cabe na largura do celular sem rolagem horizontal · lista de empresas troca os botoes por menu de acoes no celular … |
+| `src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx` | 6 | AppBreadcrumbs - avançar (F30) · sem histórico para frente não mostra o botão Avançar · com histórico para frente mostra o botão e dispara onGoForward · Alt+ArrowRight dispara onGoForward quando há histórico para frente … |
 | `src/components/lux/__tests__/CampaignsView.test.tsx` | 6 | CampaignsView · renders heading · renders create button · shows campaign card when data loads … |
 | `src/components/lux/__tests__/DemoRouteBanner.test.tsx` | 6 | DemoRouteBanner · aparece nas rotas de página própria sem dados de exemplo · ignora barra final na comparação da rota · não aparece fora da demonstração nem em rotas cobertas por dados de exemplo … |
 | `src/components/lux/__tests__/EmptyState.test.tsx` | 6 | EmptyState · renders title and description · renders action button when actionLabel and onAction provided · renders multiple action buttons … |
@@ -3353,6 +3348,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
 | `src/components/lux/__tests__/LeadScoreModelPanel.test.tsx` | 5 | LeadScoreModelPanel · explica o minimo de amostra quando nao existe modelo treinado · mostra versao, acuracia e pesos aprendidos do modelo ativo · dispara o treino e o recalculo pelos hooks … |
 | `src/components/lux/__tests__/SeloVisibilidade.test.tsx` | 5 | SeloVisibilidade · nao renderiza nada quando a visibilidade e da organizacao · nao renderiza nada quando a visibilidade vem nula ou desconhecida · mostra  … |
+| `src/components/lux/__tests__/StakeholderCriacao.test.tsx` | 5 | StakeholderEditDialog — criação (item 51) · sem empresa em contexto pede a empresa antes de deixar criar · com empresa em contexto não pede empresa e cria vinculado · criar sem empresa escolhida fica bloqueado no botão … |
 | `src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts` | 5 | contarPorEstagio · conta estagio nulo como lead · devolve os seis estagios na ordem do funil, com zero quando vazio · soma o total de linhas recebidas … |
 | `src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx` | 5 | AcoesDoDiaPanel · mostra a contagem de sugestoes fechado · usa singular para uma sugestao · abre o painel ao clicar … |
 | `src/components/lux/deals/__tests__/DealTasksPanel.test.tsx` | 5 | DealTasksPanel · oferece adicionar ao calendario a tarefa com vencimento · nao oferece calendario para tarefa concluida · nao oferece calendario para tarefa sem vencimento … |
@@ -3385,7 +3381,6 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/GradientAvatar.test.tsx` | 4 | GradientAvatar · usa as iniciais quando não há src · troca para as iniciais quando a imagem falha (antes ficava ícone quebrado) · renderiza a imagem quando há src válido |
 | `src/components/lux/__tests__/ICPConfigView.test.tsx` | 4 | useICPConfig (mocked) · returns activeConfig with criteria · returns isLoading false · returns save function |
 | `src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx` | 4 | LostReasonsDialog — valor perdido por moeda (etapa 120) · nao soma moedas diferentes no valor perdido · mostra o valor do motivo por moeda ao lado da contagem · sem negocios perdidos, nao afirma valor nenhum |
-| `src/components/lux/__tests__/StakeholderCriacao.test.tsx` | 4 | StakeholderEditDialog — criação (item 51) · sem empresa em contexto pede a empresa antes de deixar criar · com empresa em contexto não pede empresa e cria vinculado · criar sem empresa escolhida fica bloqueado no botão |
 | `src/components/lux/__tests__/WorkflowsView.test.tsx` | 4 | WorkflowsView · renders heading · renders create button · shows workflow cards when data loads |
 | `src/components/lux/__tests__/companyListFilters.favoritos.test.ts` | 4 | filtro de favoritos (item 52) · sem a opcao marcada nao filtra por favorito · marcada, exige starred = true · estado antigo sem a chave continua valido (nao filtra) |
 | `src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx` | 4 | CampaignMessagesDrawer · mostra estado vazio quando a campanha nunca disparou · lista destinatario, etapa com o rotulo da sequencia e o erro da falha · filtro de falhas esconde o que foi enviado |
@@ -3421,7 +3416,6 @@ _nenhum item encontrado_
 | `e2e/instagram-worker-smoke.spec.ts` | 3 | Instagram motor — smoke · enfileira → worker processa → resultados gravados (profile + hashtag) · deduplicação: mesmo config_hash não cria duplicata em queued/running |
 | `src/__tests__/botoes-com-manipulador.test.ts` | 3 | varredura de botões sem manipulador (etapa 080) · acusa botão oco e absolve botão com ação, gatilho asChild e link · nenhum <Button> de src/ e um controle morto |
 | `src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx` | 3 | WorkflowEditor — configuracao do passo de filtro · mostra campo, operador e valor para o passo filter · guarda no passo filter o valor digitado |
-| `src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx` | 3 | AppBreadcrumbs - avançar (F30) · sem histórico para frente não mostra o botão Avançar · com histórico para frente mostra o botão e dispara onGoForward |
 | `src/components/lux/__tests__/CompaniesView.colunas.test.tsx` | 3 | CompaniesView — volume da consulta da lista · pede so as colunas que a tabela usa, sem o bloco de dados brutos · pagina no servidor: pede contagem exata e uma faixa de linhas |
 | `src/components/lux/__tests__/DemoNotice.test.tsx` | 3 | DemoNotice · explica qual área não tem demonstração e leva para criar conta · oferece voltar ao painel quando o layout passa a navegação |
 | `src/components/lux/__tests__/EnrichmentCostPanel.test.tsx` | 3 | EnrichmentCostPanel · mostra o estado vazio quando nao houve tentativa no periodo · lista provider, acertos e custo, e avisa quando falta preco cadastrado |
@@ -3432,7 +3426,7 @@ _nenhum item encontrado_
 | `src/components/lux/company-detail/CopyButton.test.tsx` | 3 | CopyButton · copia o texto e troca o rotulo para Copiado · volta ao rotulo normal depois de 1,5s |
 | `src/components/lux/company-detail/timeline.test.tsx` | 3 | timeline · todo tipo com icone tem cor · cobre os sete tipos que o banco emite |
 | `src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx` | 3 | ContactsTab acessibilidade dos botoes de icone · botao de e-mail tem nome acessivel com o endereco do contato · botao de LinkedIn tem nome acessivel |
-| … +24 linhas — lista completa em `context.json` | | |
+| … +25 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

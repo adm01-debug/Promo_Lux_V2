@@ -638,7 +638,7 @@
    "hooks_exportados": [
     "useAutomationsMonitor"
    ],
-   "linhas": 200,
+   "linhas": 196,
    "dominio": "hooks",
    "tabelas": [
     "automation_execution_logs",
@@ -1164,7 +1164,7 @@
    "hooks_exportados": [
     "useDealPredictions"
    ],
-   "linhas": 50,
+   "linhas": 48,
    "dominio": "hooks",
    "tabelas": [
     "deal_predictions"
@@ -1721,7 +1721,7 @@
    "hooks_exportados": [
     "useKeyboardShortcuts"
    ],
-   "linhas": 86,
+   "linhas": 81,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1967,9 +1967,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/auth/MFAVerify.tsx"
+    "src/components/auth/MFAVerify.tsx",
+    "src/components/lux/settings/MFASetup.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -2365,7 +2366,7 @@
     "useCan",
     "usePermissions"
    ],
-   "linhas": 89,
+   "linhas": 83,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

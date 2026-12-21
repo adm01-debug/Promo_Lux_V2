@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "53895ea7054832eeee2b39601e5388189798226d",
+  "commit": "1c93bdf4d917d587cefe982092e000fd671bcb6f",
   "branch": "main",
-  "data_commit": "2026-12-21T18:25:47Z",
+  "data_commit": "2026-12-21T19:16:53Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1c93bdf",
+    "data": "2026-12-21",
+    "assunto": "fix(limpeza): implementa os achados B/C da auditoria de orfaos (secao 9.2) (#706)"
+   },
    {
     "sha": "53895ea",
     "data": "2026-12-21",
@@ -126,18 +131,13 @@
     "sha": "4c93820",
     "data": "2026-12-14",
     "assunto": "feat(dashboard): redimensionar widgets da grade entre meia e linha inteira (F1/R4.9) (#664)"
-   },
-   {
-    "sha": "cad5621",
-    "data": "2026-12-14",
-    "assunto": "feat(onboarding): guia pos-aceite de convite para novos membros (#661)"
    }
   ],
-  "arquivos_mudados_7d": 80,
+  "arquivos_mudados_7d": 91,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 781
+    "mudancas": 788
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -238,11 +238,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 14
+    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 13
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 13
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1788,
-  "arquivos_codigo": 1103,
-  "linhas_codigo": 186352,
+  "arquivos_total": 1789,
+  "arquivos_codigo": 1104,
+  "linhas_codigo": 186429,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "tabelas": 147,
   "migrations": 441,
   "cron_jobs": 60,
-  "testes": 342,
+  "testes": 343,
   "workflows": 12,
   "scripts": 76,
   "docs_md": 121
@@ -579,8 +579,8 @@
    "linhas": 239
   },
   "src/components": {
-   "arquivos": 416,
-   "linhas": 69222
+   "arquivos": 417,
+   "linhas": 69316
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,7 +588,7 @@
   },
   "src/hooks": {
    "arquivos": 149,
-   "linhas": 18329
+   "linhas": 18312
   },
   "src/integrations": {
    "arquivos": 19,

@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 342,
+ "total": 343,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 318
+  "unit": 319
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 274
+   "arquivos": 275
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -333,11 +333,11 @@
   {
    "arquivo": "src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx",
    "tipo": "unit",
-   "linhas": 34,
+   "linhas": 59,
    "testa": [
     "src/components/lux/AppBreadcrumbs.tsx"
    ],
-   "casos": 2
+   "casos": 5
   },
   {
    "arquivo": "src/components/lux/__tests__/AutomationsList.test.tsx",
@@ -763,11 +763,11 @@
   {
    "arquivo": "src/components/lux/__tests__/StakeholderCriacao.test.tsx",
    "tipo": "unit",
-   "linhas": 98,
+   "linhas": 111,
    "testa": [
     "src/components/lux/stakeholders/StakeholderEditDialog.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/lux/__tests__/StakeholderEditDialog.test.tsx",
@@ -1204,6 +1204,15 @@
     "src/hooks/usePiiRules.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/lux/settings/__tests__/MFASetup.test.tsx",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/components/lux/settings/MFASetup.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/lux/settings/__tests__/OrgMfaPolicyPanel.test.tsx",
@@ -3279,6 +3288,7 @@
   "src/components/lux/organizations/MemberRow.tsx": 1,
   "src/components/lux/settings/AuditLogExportPanel.tsx": 1,
   "src/components/lux/settings/LeadScoreModelPanel.tsx": 1,
+  "src/components/lux/settings/MFASetup.tsx": 1,
   "src/components/lux/settings/OrgMfaPolicyPanel.tsx": 1,
   "src/components/lux/settings/RLSDiscoveryView.tsx": 1,
   "src/components/lux/settings/ScimPanel.tsx": 1,

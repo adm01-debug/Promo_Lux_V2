@@ -113,6 +113,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useMFA",
     "useMap",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -279,6 +280,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -574,17 +576,14 @@
     "link",
     "log",
     "main",
-    "manager",
     "menu",
     "navigation",
     "presentation",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
-   "arquivos_puxados": 389
+   "arquivos_puxados": 390
   },
   {
    "protegida": true,
@@ -862,6 +861,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useMFA",
     "useMap",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -1015,6 +1015,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -1294,14 +1295,11 @@
     "combobox",
     "img",
     "log",
-    "manager",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
-   "arquivos_puxados": 347
+   "arquivos_puxados": 348
   },
   {
    "protegida": false,
@@ -1706,10 +1704,7 @@
     "alert",
     "group",
     "img",
-    "manager",
-    "sdr",
-    "status",
-    "viewer"
+    "status"
    ],
    "arquivos_puxados": 147
   },
@@ -2202,10 +2197,7 @@
     "CEO",
     "CFO",
     "CTO",
-    "admin",
-    "manager",
-    "sdr",
-    "viewer"
+    "admin"
    ],
    "arquivos_puxados": 61
   },
@@ -2397,10 +2389,7 @@
     "CEO",
     "CFO",
     "CTO",
-    "admin",
-    "manager",
-    "sdr",
-    "viewer"
+    "admin"
    ],
    "arquivos_puxados": 50
   },
@@ -2547,10 +2536,7 @@
     "CTO",
     "admin",
     "alert",
-    "manager",
-    "sdr",
-    "status",
-    "viewer"
+    "status"
    ],
    "arquivos_puxados": 96
   },
@@ -2643,6 +2629,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useMFA",
     "useMap",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -2795,6 +2782,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -3073,14 +3061,11 @@
     "combobox",
     "img",
     "log",
-    "manager",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
-   "arquivos_puxados": 345
+   "arquivos_puxados": 346
   },
   {
    "id": "deals",
@@ -3206,10 +3191,7 @@
    "flags": [],
    "papeis": [
     "admin",
-    "img",
-    "manager",
-    "sdr",
-    "viewer"
+    "img"
    ],
    "arquivos_puxados": 56
   },
@@ -3283,10 +3265,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "admin",
-    "manager",
-    "sdr",
-    "viewer"
+    "admin"
    ],
    "arquivos_puxados": 17
   },
@@ -3552,10 +3531,7 @@
    "flags": [],
    "papeis": [
     "admin",
-    "alert",
-    "manager",
-    "sdr",
-    "viewer"
+    "alert"
    ],
    "arquivos_puxados": 63
   },
@@ -3764,11 +3740,8 @@
     "admin",
     "alert",
     "button",
-    "manager",
     "progressbar",
-    "sdr",
-    "status",
-    "viewer"
+    "status"
    ],
    "arquivos_puxados": 54
   },
@@ -3971,10 +3944,7 @@
    "papeis": [
     "admin",
     "alert",
-    "manager",
-    "sdr",
-    "status",
-    "viewer"
+    "status"
    ],
    "arquivos_puxados": 28
   },
@@ -4153,10 +4123,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "admin",
-    "manager",
-    "sdr",
-    "viewer"
+    "admin"
    ],
    "arquivos_puxados": 23
   },
@@ -4237,10 +4204,7 @@
    ],
    "flags": [],
    "papeis": [
-    "admin",
-    "manager",
-    "sdr",
-    "viewer"
+    "admin"
    ],
    "arquivos_puxados": 23
   },
@@ -4267,6 +4231,7 @@
     "useEffect",
     "useIpAllowlist",
     "useLeadScoreModel",
+    "useMFA",
     "useMemo",
     "useMessageChannels",
     "useMutation",
@@ -4313,6 +4278,7 @@
     "useDsar",
     "useIpAllowlist",
     "useLeadScoreModel",
+    "useMFA",
     "useMessageChannels",
     "useMyOrganizations",
     "useNextBestActions",
@@ -4409,12 +4375,9 @@
    ],
    "papeis": [
     "admin",
-    "alert",
-    "manager",
-    "sdr",
-    "viewer"
+    "alert"
    ],
-   "arquivos_puxados": 76
+   "arquivos_puxados": 77
   },
   {
    "id": "stakeholders",
@@ -4682,10 +4645,7 @@
     "CFO",
     "CTO",
     "admin",
-    "manager",
-    "sdr",
-    "status",
-    "viewer"
+    "status"
    ],
    "arquivos_puxados": 51
   }

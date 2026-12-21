@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (274)",
+   "co-localizado (__tests__) (275)",
    "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(limpeza): implementa os achados B/C da auditoria de orfaos (secao 9.2) (#706)",
    "fix(mapa): geocodificacao passa a rodar no servidor (F44) (#700)",
    "feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)",
    "fix(cors): fecha o curinga restante e o buraco da guarda (F37) (#699)",
-   "fix(configuracoes): tela inteira caia sem modelo de lead score treinado (#696)",
-   "docs(auditoria): varredura profunda de órfãos, 4 funcionalidades perdidas (#694)"
+   "fix(configuracoes): tela inteira caia sem modelo de lead score treinado (#696)"
   ]
  },
  "pr_template": null,

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1064)",
+   "TypeScript (1065)",
    "SQL (454)",
    "Markdown (121)",
    "JSON (42)",
@@ -1571,11 +1571,11 @@
     "ocorrencias": 7
    },
    {
-    "papel": "system",
+    "papel": "dialog",
     "ocorrencias": 5
    },
    {
-    "papel": "viewer",
+    "papel": "system",
     "ocorrencias": 5
    },
    {
@@ -1583,7 +1583,7 @@
     "ocorrencias": 4
    },
    {
-    "papel": "dialog",
+    "papel": "viewer",
     "ocorrencias": 4
    },
    {
@@ -1611,11 +1611,11 @@
     "ocorrencias": 2
    },
    {
-    "papel": "owner",
+    "papel": "menu",
     "ocorrencias": 2
    },
    {
-    "papel": "sdr",
+    "papel": "owner",
     "ocorrencias": 2
    },
    {
@@ -1647,15 +1647,7 @@
     "ocorrencias": 1
    },
    {
-    "papel": "manager",
-    "ocorrencias": 1
-   },
-   {
     "papel": "member",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "menu",
     "ocorrencias": 1
    },
    {
@@ -1668,6 +1660,10 @@
    },
    {
     "papel": "region",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "sdr",
     "ocorrencias": 1
    },
    {
