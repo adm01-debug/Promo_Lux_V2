@@ -4,23 +4,25 @@
 
 As edge functions rodam no Deno runtime via Lovable Cloud.
 
-> **Cobertura real dos padrões comuns.** Os números abaixo foram medidos nos 72
-> `supabase/functions/*/index.ts` em 2026-12-12 (achado BS8 da auditoria). A versão
-> anterior deste documento afirmava cobertura total nos cinco itens; a cobertura é
-> parcial e cada item diz onde ela para.
+> **Cobertura real dos padrões comuns.** Os números abaixo foram medidos nos 77
+> `supabase/functions/*/index.ts` em 2026-12-14 (recontagem sobre a de 2026-12-12,
+> achado BS8 da auditoria; entram as funções criadas depois). A versão anterior
+> deste documento afirmava cobertura total nos cinco itens; a cobertura é parcial
+> e cada item diz onde ela para.
 
-- **Autenticação**: 47 funções validam o JWT do usuário com `auth.getUser()`; 31 são
+- **Autenticação**: 51 funções validam o JWT do usuário com `auth.getUser()`; 34 são
   cron/worker e exigem segredo de cron (`isCronAuthorized`); `public-api` usa
   `X-API-Key`. **`auth.getClaims()` não é usado em nenhuma função** — a afirmação
   anterior era falsa.
 - **CORS**: helper central `_shared/cors.ts`. `corsPara(req)` devolve a origem exata
   quando ela está em `ORIGENS_PERMITIDAS` (produção + `localhost`) e cai para a origem
-  canônica quando não está — usado em 51 funções. Outras 13 ainda usam o `corsHeaders`
-  fixo com `*`; 3 (`purge-soft-deleted`, `prune-job-exports`, `mcp`) não montam CORS.
-- **Validação**: 20 das 72 declaram schema Zod no próprio `index.ts`
+  canônica quando não está — usado em 55 funções. Outras 14 ainda usam o `corsHeaders`
+  fixo com `*`; 8 (`mcp`, `mcp-query`, os quatro `oracle-*`, `purge-soft-deleted` e
+  `prune-job-exports`) não montam CORS.
+- **Validação**: 21 das 77 declaram schema Zod no próprio `index.ts`
   (`safeParse`/`z.object`); as demais validam campo a campo. **Não há schema Zod para
   todo input.**
-- **Logging**: 14 funções emitem log estruturado; `request_id` aparece em 10.
+- **Logging**: 17 funções emitem log estruturado; `request_id` aparece em 8.
 - **Erros**: respostas tipadas com status codes corretos (400, 401, 500) na maioria.
 
 ---
@@ -275,3 +277,62 @@ Respostas: `200` com `{ "data": ... }`; `401` chave inválida; `404` relatório
 desconhecido (a mensagem lista os válidos); `429` quota da janela de 1h; `500`
 quando a leitura no banco falha. O relatório é somente leitura: não exige escopo
 `write`.
+
+---
+
+## profile-avatar
+
+**Endpoint**: `POST /functions/v1/profile-avatar`
+
+### Descrição
+Grava ou remove a foto de perfil do usuário que está logado (F25). O bucket
+`avatars` não tem policy em `storage.objects` (ver a migration
+`20261214290000_avatar_perfil_f25.sql`), então a escrita acontece aqui com
+`service_role` — a chave nunca chega ao navegador. Sempre atua sobre o usuário
+do próprio JWT: nenhum id vem do corpo.
+
+### Request
+```json
+{
+  "action": "upload",
+  "contentType": "image/png",
+  "base64": "<conteúdo do arquivo em base64>"
+}
+```
+```json
+{ "action": "remove" }
+```
+
+### Headers
+```
+Authorization: Bearer <jwt>
+Content-Type: application/json
+```
+
+### Validação
+| Campo         | Regra                                                        |
+| ------------- | ------------------------------------------------------------ |
+| `action`      | `upload` ou `remove`                                          |
+| `contentType` | `image/png`, `image/jpeg` ou `image/webp`                     |
+| `base64`      | obrigatório no upload; tamanho decodificado até 2 MB          |
+| conteúdo      | a assinatura real do arquivo tem de bater com o tipo declarado |
+
+### Response
+```json
+{ "avatarUrl": "https://<projeto>.supabase.co/storage/v1/object/public/avatars/<uid>/avatar.png?v=1734..." }
+```
+```json
+{ "removed": true }
+```
+
+Códigos de erro: `400` (`json_invalido`, `action_invalida`, `arquivo_ausente`,
+`arquivo_vazio`, `base64_invalido`), `401` sem sessão, `404`
+(`perfil_nao_encontrado`), `405` fora de `POST`, `413` (`arquivo_muito_grande`),
+`415` (`tipo_nao_suportado`, `conteudo_nao_confere_com_tipo`), `500`
+(`falha_ao_processar_avatar`).
+
+### Cliente
+`src/components/lux/settings/AvatarUploader.tsx` (Configurações → Conta) valida
+tipo e tamanho antes de chamar (feedback imediato), grava `profiles.avatar_url`
+pela função e sincroniza `user_metadata.avatar_url` para o Header refletir a
+troca sem novo deploy.
