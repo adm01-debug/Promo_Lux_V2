@@ -34,7 +34,7 @@ vi.mock("@/integrations/supabase/client", () => ({
 // propósito: é exatamente o cenário do achado (snapshot que não acompanha a
 // troca) — o canal precisa seguir o Context.
 vi.mock("@/integrations/supabase/withOrg", () => ({
-  db: { from: () => ({ select: () => ({ is: () => ({ order: () => ({ limit: () => Promise.resolve({ data: [], error: null }) }) }) }) }) },
+  db: { from: () => ({ select: () => ({ is: () => Promise.resolve({ count: 0, error: null }) }) }) },
   getActiveOrgId: () => "org-a",
 }));
 

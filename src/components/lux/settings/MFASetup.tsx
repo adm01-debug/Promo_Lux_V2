@@ -5,99 +5,51 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LuxImage } from "@/components/lux/LuxImage";
 import { Badge } from "@/components/ui/badge";
-import { supabase } from "@/integrations/supabase/client";
+import { useMFA } from "@/hooks/useMFA";
 import { toast } from "@/hooks/use-toast";
 
-interface MFAFactor {
-  id: string;
-  status: string;
-  factor_type?: string;
-  friendly_name?: string | null;
-}
-
-const getErrorMessage = (err: unknown): string =>
-  err instanceof Error ? err.message : String(err);
-
 export const MFASetup = () => {
+  const {
+    factors,
+    enroll,
+    verify,
+    unenroll: unenrollFactor,
+    loading,
+    error,
+  } = useMFA();
   const [factorId, setFactorId] = useState<string | null>(null);
   const [qrCode, setQrCode] = useState<string | null>(null);
   const [secret, setSecret] = useState<string | null>(null);
   const [verifyCode, setVerifyCode] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [factors, setFactors] = useState<MFAFactor[]>([]);
   const [copied, setCopied] = useState(false);
 
-  const fetchFactors = async () => {
-    const { data, error } = await supabase.auth.mfa.listFactors();
-    if (error) {
-      console.error("Error listing factors", error);
-      return;
-    }
-    setFactors(data.all || []);
-  };
-
   useEffect(() => {
-    // IIFE: a chamada e assincrona, entao o setState so roda depois do mount.
-    void (async () => {
-      await fetchFactors();
-    })();
-  }, []);
+    if (error) {
+      toast({ title: "Erro no MFA", description: error, variant: "destructive" });
+    }
+  }, [error]);
 
   const startEnrollment = async () => {
-    setLoading(true);
-    try {
-      const { data, error } = await supabase.auth.mfa.enroll({
-        factorType: "totp",
-      });
-      if (error) throw error;
-      setFactorId(data.id);
-      setQrCode(data.totp.qr_code);
-      setSecret(data.totp.secret);
-    } catch (err: unknown) {
-      toast({ title: "Erro", description: getErrorMessage(err), variant: "destructive" });
-    } finally {
-      setLoading(false);
-    }
+    const data = await enroll();
+    if (!data) return;
+    setFactorId(data.id);
+    setQrCode(data.totp.qr_code);
+    setSecret(data.totp.secret);
   };
 
   const verifyEnrollment = async () => {
     if (!factorId) return;
-    setLoading(true);
-    try {
-      const { data, error } = await supabase.auth.mfa.challenge({ factorId });
-      if (error) throw error;
-      
-      const challengeId = data.id;
-      const { error: verifyError } = await supabase.auth.mfa.verify({
-        factorId,
-        challengeId,
-        code: verifyCode,
-      });
-      if (verifyError) throw verifyError;
-      
-      toast({ title: "MFA Ativado!", description: "Sua conta está agora mais protegida." });
-      setFactorId(null);
-      setVerifyCode("");
-      fetchFactors();
-    } catch (err: unknown) {
-      toast({ title: "Erro na verificação", description: getErrorMessage(err), variant: "destructive" });
-    } finally {
-      setLoading(false);
-    }
+    const ok = await verify(factorId, verifyCode);
+    if (!ok) return;
+    toast({ title: "MFA Ativado!", description: "Sua conta está agora mais protegida." });
+    setFactorId(null);
+    setVerifyCode("");
   };
 
   const unenroll = async (id: string) => {
-    setLoading(true);
-    try {
-      const { error } = await supabase.auth.mfa.unenroll({ factorId: id });
-      if (error) throw error;
-      toast({ title: "MFA Desativado", description: "O fator de autenticação foi removido." });
-      fetchFactors();
-    } catch (err: unknown) {
-      toast({ title: "Erro ao desativar", description: getErrorMessage(err), variant: "destructive" });
-    } finally {
-      setLoading(false);
-    }
+    const ok = await unenrollFactor(id);
+    if (!ok) return;
+    toast({ title: "MFA Desativado", description: "O fator de autenticação foi removido." });
   };
 
   const activeMFA = factors.find(f => f.status === "verified");
