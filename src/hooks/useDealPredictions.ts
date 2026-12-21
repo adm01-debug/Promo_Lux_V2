@@ -39,12 +39,10 @@ export function useDealPredictions() {
   });
 
   const byDealId = new Map((query.data ?? []).map((p) => [p.deal_id, p]));
-  const totalWeighted = (query.data ?? []).reduce((sum, p) => sum + Number(p.weighted_value ?? 0), 0);
 
   return {
     predictions: query.data ?? [],
     byDealId,
-    totalWeighted,
     isLoading: query.isLoading,
   };
 }
