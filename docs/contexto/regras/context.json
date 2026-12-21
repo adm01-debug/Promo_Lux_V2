@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1c93bdf4d917d587cefe982092e000fd671bcb6f",
+  "sha": "e1fcc11b4bd99778c1c819306d51b44b3973c057",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-21 19:30 UTC",
+  "generated_at": "2026-12-21 20:19 UTC",
   "files_total": 1812,
   "code_files": 1562,
   "code_lines": 226673
@@ -150405,10 +150405,19 @@
   }
  },
  "git": {
-  "sha": "1c93bdf4d917d587cefe982092e000fd671bcb6f",
+  "sha": "e1fcc11b4bd99778c1c819306d51b44b3973c057",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e1fcc11",
+    "date": "2026-12-21",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#686)",
+    "files": [
+     "inventario/estado/edges.json"
+    ]
+   },
    {
     "sha": "1c93bdf",
     "date": "2026-12-21",
@@ -150803,15 +150812,6 @@
     "files": [
      "src/components/lux/EditCompanyDialog.tsx"
     ]
-   },
-   {
-    "sha": "b3db975",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "build(vercel): nao publica previa de branches de agentes nem da contexto (#635)",
-    "files": [
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -150880,6 +150880,10 @@
     2
    ],
    [
+    "inventario/estado/edges.json",
+    1
+   ],
+   [
     "src/components/lux/AppBreadcrumbs.tsx",
     1
    ],
@@ -150889,10 +150893,6 @@
    ],
    [
     "src/components/lux/__tests__/DealsView.currency.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/StakeholderCriacao.test.tsx",
     1
    ]
   ]

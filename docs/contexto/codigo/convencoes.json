@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: inventario do estado real [auto] (#686)",
    "fix(limpeza): implementa os achados B/C da auditoria de orfaos (secao 9.2) (#706)",
    "fix(mapa): geocodificacao passa a rodar no servidor (F44) (#700)",
    "feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)",
-   "fix(cors): fecha o curinga restante e o buraco da guarda (F37) (#699)",
-   "fix(configuracoes): tela inteira caia sem modelo de lead score treinado (#696)"
+   "fix(cors): fecha o curinga restante e o buraco da guarda (F37) (#699)"
   ]
  },
  "pr_template": null,

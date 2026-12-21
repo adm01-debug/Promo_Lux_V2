@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1c93bdf4d917d587cefe982092e000fd671bcb6f",
+  "commit": "e1fcc11b4bd99778c1c819306d51b44b3973c057",
   "branch": "main",
-  "data_commit": "2026-12-21T19:16:53Z",
+  "data_commit": "2026-12-21T20:05:13Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e1fcc11",
+    "data": "2026-12-21",
+    "assunto": "chore: inventario do estado real [auto] (#686)"
+   },
    {
     "sha": "1c93bdf",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "7db1d21",
     "data": "2026-12-14",
     "assunto": "feat(email): reescrita individual do e-mail por destinatario no drawer da campanha (#666)"
-   },
-   {
-    "sha": "4c93820",
-    "data": "2026-12-14",
-    "assunto": "feat(dashboard): redimensionar widgets da grade entre meia e linha inteira (F1/R4.9) (#664)"
    }
   ],
-  "arquivos_mudados_7d": 91,
+  "arquivos_mudados_7d": 87,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -301,11 +301,15 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 295
+    "commits": 294
    },
    {
     "autor": "dependabot[bot]",
     "commits": 5
+   },
+   {
+    "autor": "github-actions[bot]",
+    "commits": 1
    }
   ]
  },
