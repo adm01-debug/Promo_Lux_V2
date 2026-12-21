@@ -4,6 +4,11 @@ import {
   type SupabaseClient,
 } from "https://esm.sh/@supabase/supabase-js@2";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import {
+  checkFunctionRateLimit,
+  rateLimitResponseBody,
+} from "../_shared/org-function-rate-limit.ts";
 
 /**
  * Circuit Breaker State
@@ -158,6 +163,16 @@ const SyncResultsSchema = z.object({
   job_id: z.string().uuid("Invalid job_id"),
 });
 
+const GeocodeSchema = z
+  .object({
+    locations: z.array(z.string().min(1).max(300)).max(50).optional(),
+    company_ids: z.array(z.string().uuid()).max(50).optional(),
+  })
+  .refine(
+    (v) => (v.locations?.length ?? 0) + (v.company_ids?.length ?? 0) > 0,
+    { message: "Informe locations ou company_ids" },
+  );
+
 const ActionSchema = z.enum([
   "list",
   "create",
@@ -165,7 +180,75 @@ const ActionSchema = z.enum([
   "cancel",
   "sync-results",
   "export",
+  "geocode",
 ]);
+
+/**
+ * Geocodificacao via Nominatim feita no servidor.
+ *
+ * Politica do Nominatim: no maximo 1 requisicao por segundo e `User-Agent`
+ * identificavel com contato. O cache de processo evita bater no servico para o
+ * mesmo endereco dentro da mesma instancia da edge.
+ */
+const LIMITE_GEOCODE_POR_HORA = 600;
+const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
+const NOMINATIM_USER_AGENT = Deno.env.get("NOMINATIM_USER_AGENT") ??
+  "Promo-Lux-EdgeGeocode/1.0 (+https://promolux.com.br)";
+
+const geocodeCache = new Map<string, { lat: number; lng: number } | null>();
+const GEOCODE_CACHE_MAX = 500;
+let ultimaChamadaNominatim = 0;
+
+function dormir(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function geocodificar(
+  location: string,
+): Promise<{ lat: number; lng: number } | null> {
+  const chave = location.trim().toLowerCase();
+  if (!chave) return null;
+  if (geocodeCache.has(chave)) return geocodeCache.get(chave)!;
+
+  // Espaca as chamadas externas em ~1,1 s, mesmo requisito que o front
+  // cumpria com setTimeout e que agora fica do lado do servidor.
+  const espera = 1100 - (Date.now() - ultimaChamadaNominatim);
+  if (espera > 0) await dormir(espera);
+  ultimaChamadaNominatim = Date.now();
+
+  let resultado: { lat: number; lng: number } | null = null;
+  try {
+    const alvo = new URL(NOMINATIM_URL);
+    alvo.searchParams.set("format", "json");
+    alvo.searchParams.set("limit", "1");
+    alvo.searchParams.set("q", location);
+    const res = await fetchComPrazo(
+      alvo.toString(),
+      { headers: { "User-Agent": NOMINATIM_USER_AGENT, Accept: "application/json" } },
+      { prazoMs: PRAZOS_MS.buscaLugares, rotulo: "nominatim" },
+    );
+    if (res.ok) {
+      const dados = await res.json().catch(() => []);
+      const primeiro = Array.isArray(dados) ? dados[0] : null;
+      const lat = primeiro ? parseFloat(String(primeiro.lat)) : NaN;
+      const lng = primeiro ? parseFloat(String(primeiro.lon)) : NaN;
+      if (Number.isFinite(lat) && Number.isFinite(lng)) resultado = { lat, lng };
+    }
+  } catch (err) {
+    console.warn(JSON.stringify({
+      level: "warn",
+      function: "gmaps-proxy",
+      msg: "geocode_falhou",
+      location,
+      error: (err as Error).message,
+      ts: new Date().toISOString(),
+    }));
+  }
+
+  if (geocodeCache.size >= GEOCODE_CACHE_MAX) geocodeCache.clear();
+  geocodeCache.set(chave, resultado);
+  return resultado;
+}
 
 /**
  * Sincronizacao agendada (cron 28 `sync-gmaps-jobs`): mesma acao `list` do
@@ -503,7 +586,7 @@ serve(async (req) => {
   const actionParsed = ActionSchema.safeParse(actionRaw);
   if (!actionParsed.success) {
     return badRequest(corsHeaders, {
-      action: "Must be one of: list, create, delete, sync-results",
+      action: "Must be one of: list, create, delete, sync-results, export, geocode",
     });
   }
   const action = actionParsed.data;
@@ -1208,6 +1291,114 @@ serve(async (req) => {
           "Content-Type": "text/csv; charset=utf-8",
           "Content-Disposition": `attachment; filename="${safeName}.csv"`,
         },
+      });
+    }
+
+    // GEOCODE (Nominatim pelo servidor)
+    //
+    // Antes o navegador chamava `nominatim.openstreetmap.org` direto (mapa,
+    // AddCompanyDialog, EditCompanyDialog): o IP de cada usuario vazava para um
+    // servico de terceiro e o rate limit de 1 req/s era respeitado com
+    // `setTimeout(1100)` no cliente, travando a tela por minutos em lote. Aqui
+    // o servidor faz a chamada, em sequencia e com cache de processo, e grava
+    // lat/lng das empresas do proprio usuario.
+    if (action === "geocode" && req.method === "POST") {
+      const limite = await checkFunctionRateLimit(supabase, {
+        functionName: "gmaps-proxy",
+        organizationId: userOrgId,
+        userId,
+        limitPerHour: LIMITE_GEOCODE_POR_HORA,
+      });
+      if (limite) {
+        return new Response(JSON.stringify(rateLimitResponseBody(limite)), {
+          status: limite.status,
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+            "Retry-After": limite.retryAfter,
+          },
+        });
+      }
+
+      const parsed = GeocodeSchema.safeParse(await req.json().catch(() => ({})));
+      if (!parsed.success) {
+        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
+      }
+
+      interface Alvo {
+        company_id?: string;
+        location: string;
+      }
+      const alvos: Alvo[] = [];
+      const vistos = new Set<string>();
+      const adicionar = (alvo: Alvo) => {
+        const chave = alvo.location.trim().toLowerCase();
+        if (!chave || vistos.has(chave)) return;
+        vistos.add(chave);
+        alvos.push(alvo);
+      };
+
+      for (const loc of parsed.data.locations ?? []) {
+        adicionar({ location: loc });
+      }
+
+      if (parsed.data.company_ids?.length) {
+        let consulta = supabase
+          .from("companies")
+          .select("id, location")
+          .in("id", parsed.data.company_ids);
+        // Sem esse filtro um usuario poderia geocodificar (e gravar) empresa
+        // de outra organizacao so sabendo o id.
+        if (userOrgId) consulta = consulta.eq("organization_id", userOrgId);
+        const { data: empresas, error: erroEmpresas } = await consulta;
+        if (erroEmpresas) throw new Error(erroEmpresas.message);
+        for (const empresa of empresas ?? []) {
+          if (!empresa.location) continue;
+          adicionar({
+            company_id: empresa.id as string,
+            location: empresa.location as string,
+          });
+        }
+      }
+
+      const resultados: Array<{
+        company_id?: string;
+        location: string;
+        lat: number | null;
+        lng: number | null;
+      }> = [];
+      let gravadas = 0;
+
+      for (const alvo of alvos) {
+        const coords = await geocodificar(alvo.location);
+        resultados.push({ ...alvo, lat: coords?.lat ?? null, lng: coords?.lng ?? null });
+
+        if (!coords || !alvo.company_id) continue;
+        let atualizacao = supabase
+          .from("companies")
+          .update({ lat: coords.lat, lng: coords.lng })
+          .eq("id", alvo.company_id);
+        if (userOrgId) atualizacao = atualizacao.eq("organization_id", userOrgId);
+        const { error: erroUpdate } = await atualizacao;
+        if (erroUpdate) {
+          log.warn("geocode_update_failed", {
+            company_id: alvo.company_id,
+            error: erroUpdate.message,
+          });
+          continue;
+        }
+        gravadas++;
+      }
+
+      log.info("geocode_done", {
+        alvos: alvos.length,
+        encontrados: resultados.filter((r) => r.lat !== null).length,
+        gravadas,
+        duration_ms: Math.round(performance.now() - start),
+      });
+
+      return new Response(JSON.stringify({ resultados, gravadas }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 

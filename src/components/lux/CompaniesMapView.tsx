@@ -9,7 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { MapPin, Filter, X, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { extractCoords, geocodeLocation, CompanyWithCoords } from "./map/MapMarkerIcons";
+import { extractCoords, CompanyWithCoords } from "./map/MapMarkerIcons";
+import { gmapsApi } from "@/lib/api/gmaps";
 import { MarkerClusterLayer } from "./map/MarkerClusterLayer";
 import { MapFilters } from "./map/MapFilters";
 import { dentroDoRaio } from "@/lib/geo";
@@ -70,24 +71,28 @@ export const CompaniesMapView = () => {
     if (needsGeocoding.length === 0) return;
 
     setIsGeocoding(true);
-    let geocoded = 0;
-
-    for (const company of needsGeocoding) {
-      const coords = await geocodeLocation(company.location!);
-      if (coords) {
-        await db.from("companies").update({ lat: coords.lat, lng: coords.lng }).eq("id", company.id);
-        geocoded++;
-        setGeocodingCount(geocoded);
+    try {
+      // A geocodificacao roda na edge (`gmaps-proxy?action=geocode`): o servidor
+      // espaca as chamadas no limite do Nominatim e grava lat/lng das empresas.
+      // Antes o navegador chamava o servico externo e esperava 1,1 s por empresa.
+      const { gravadas } = await gmapsApi.geocode({
+        company_ids: needsGeocoding.map((c) => c.id),
+      });
+      setGeocodingCount(gravadas);
+      if (gravadas > 0) {
+        queryClient.invalidateQueries({ queryKey: ["companies-map"] });
+        toast({ title: `${gravadas} empresas geocodificadas com sucesso` });
       }
-      await new Promise((r) => setTimeout(r, 1100));
+    } catch (err) {
+      toast({
+        title: "Nao foi possivel geocodificar as empresas",
+        description: (err as Error).message,
+        variant: "destructive",
+      });
+    } finally {
+      setIsGeocoding(false);
+      setGeocodingCount(0);
     }
-
-    if (geocoded > 0) {
-      queryClient.invalidateQueries({ queryKey: ["companies-map"] });
-      toast({ title: `${geocoded} empresas geocodificadas com sucesso` });
-    }
-    setIsGeocoding(false);
-    setGeocodingCount(0);
   }, [companies, isGeocoding, queryClient, toast]);
 
   useEffect(() => {
