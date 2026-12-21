@@ -40,6 +40,9 @@ fi
 FIXTURE_ID="00000000-a128-4000-8000-000000000001"
 TMP_A="$(mktemp)"
 
+FIXTURE_USER="00000000-a128-4000-8000-00000000a128"
+FIXTURE_ORG="00000000-a128-4000-8000-0000000000aa"
+
 limpar() {
   psql "$DB_URL" -q -c "DELETE FROM public.scrape_queue WHERE id = '$FIXTURE_ID';" >/dev/null 2>&1 || true
   rm -f "$TMP_A"
@@ -49,8 +52,25 @@ trap limpar EXIT
 ORG="$(psql "$DB_URL" -At -c "SELECT id FROM public.organizations ORDER BY created_at LIMIT 1;")"
 USUARIO="$(psql "$DB_URL" -At -c "SELECT user_id FROM public.organization_members WHERE organization_id = '$ORG' ORDER BY created_at LIMIT 1;")"
 if [[ -z "$ORG" || -z "$USUARIO" ]]; then
-  echo "::error::guard de corrida entre workers: o banco nao tem organizacao/membro de teste."
-  exit 1
+  # Replay em banco vazio: nao ha cliente para pegar. Cria o fixture com
+  # COMMIT (a outra conexao precisa enxergar) e remove no trap de saida.
+  # Usuario em auth.users primeiro: FK de organization_members.user_id
+  # (20261213130000) e trigger handle_new_organization copiando o owner_id.
+  ORG="$FIXTURE_ORG"
+  USUARIO="$FIXTURE_USER"
+  psql "$DB_URL" -q -v ON_ERROR_STOP=1 <<SQL
+INSERT INTO auth.users (id, email, instance_id, aud, role)
+VALUES ('$USUARIO', 'qa-fila-duplicata@exemplo.com', '00000000-0000-0000-0000-000000000000',
+        'authenticated', 'authenticated')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.organizations (id, name, slug, owner_id)
+VALUES ('$ORG', 'QA Fila Duplicata', 'qa-fila-duplicata', '$USUARIO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.organization_members (organization_id, user_id, role)
+VALUES ('$ORG', '$USUARIO', 'admin')
+ON CONFLICT DO NOTHING;
+SQL
+  trap 'psql "$DB_URL" -q -c "DELETE FROM public.scrape_queue WHERE id = '''$FIXTURE_ID''';" >/dev/null 2>&1 || true; psql "$DB_URL" -q -c "DELETE FROM public.organizations WHERE id = '''$FIXTURE_ORG''';" >/dev/null 2>&1 || true; psql "$DB_URL" -q -c "DELETE FROM auth.users WHERE id = '''$FIXTURE_USER''';" >/dev/null 2>&1 || true; rm -f "$TMP_A"' EXIT
 fi
 
 echo "▶ Verificando se dois workers disputam a mesma tarefa de raspagem…"
