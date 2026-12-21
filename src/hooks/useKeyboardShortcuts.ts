@@ -69,11 +69,6 @@ export function useKeyboardShortcuts({
           onNavigate(SHORTCUT_VIEWS[idx]);
         }
       }
-
-      // Shortcut help
-      if (e.key === "?" || e.key === "/") {
-        // Handled globally by the dialog trigger usually, but we can ensure it's captured
-      }
     },
     [onNavigate, onToggleSidebar, onBack]
   );
