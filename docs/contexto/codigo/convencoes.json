@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(mapa): geocodificacao passa a rodar no servidor (F44) (#700)",
    "feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)",
    "fix(cors): fecha o curinga restante e o buraco da guarda (F37) (#699)",
    "fix(configuracoes): tela inteira caia sem modelo de lead score treinado (#696)",
-   "docs(auditoria): varredura profunda de órfãos, 4 funcionalidades perdidas (#694)",
-   "fix(monitoramento): switch do chaos ficava desabilitado para sempre (#693)"
+   "docs(auditoria): varredura profunda de órfãos, 4 funcionalidades perdidas (#694)"
   ]
  },
  "pr_template": null,

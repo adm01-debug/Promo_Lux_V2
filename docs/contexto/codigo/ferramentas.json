@@ -808,6 +808,7 @@
    "MCP_SECRET",
    "MS_OAUTH_CLIENT_ID",
    "MS_OAUTH_CLIENT_SECRET",
+   "NOMINATIM_USER_AGENT",
    "PUBLIC_SUPABASE_URL",
    "QA_INGEST_TOKEN",
    "SINGU_SECRET_KEY",
@@ -978,10 +979,6 @@
    },
    {
     "host": "connector-gateway.lovable.dev",
-    "arquivos": 3
-   },
-   {
-    "host": "nominatim.openstreetmap.org",
     "arquivos": 3
    },
    {
@@ -1337,6 +1334,10 @@
     "arquivos": 1
    },
    {
+    "host": "nominatim.openstreetmap.org",
+    "arquivos": 1
+   },
+   {
     "host": "org.my.salesforce.com",
     "arquivos": 1
    },
@@ -1386,6 +1387,10 @@
    },
    {
     "host": "promobrindes.bitrix24.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "promolux.com.br",
     "arquivos": 1
    },
    {

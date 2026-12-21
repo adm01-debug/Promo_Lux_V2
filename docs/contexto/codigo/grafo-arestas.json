@@ -132,6 +132,7 @@
   ],
   "src/components/lux/AddCompanyDialog.tsx": [
    "src/components/lux/FieldError.tsx",
+   "src/components/lux/map/MapMarkerIcons.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
@@ -247,6 +248,7 @@
    "src/components/ui/button.tsx",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/api/gmaps.ts",
    "src/lib/geo.ts"
   ],
   "src/components/lux/CompaniesView.tsx": [
@@ -407,6 +409,7 @@
   ],
   "src/components/lux/EditCompanyDialog.tsx": [
    "src/components/lux/FieldError.tsx",
+   "src/components/lux/map/MapMarkerIcons.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
@@ -1553,7 +1556,8 @@
    "src/components/ui/slider.tsx"
   ],
   "src/components/lux/map/MapMarkerIcons.tsx": [
-   "src/components/lux/company-filters-utils.ts"
+   "src/components/lux/company-filters-utils.ts",
+   "src/lib/api/gmaps.ts"
   ],
   "src/components/lux/map/MarkerClusterLayer.tsx": [
    "src/components/lux/map/MapMarkerIcons.tsx",
@@ -3478,8 +3482,10 @@
   "supabase/functions/gmaps-proxy/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/gmaps-mapper.ts",
    "supabase/functions/_shared/notification-preferences.ts",
+   "supabase/functions/_shared/org-function-rate-limit.ts",
    "supabase/functions/_shared/org-membership.ts",
    "supabase/functions/_shared/places-fallback.ts",
    "supabase/functions/_shared/places-usage.ts",

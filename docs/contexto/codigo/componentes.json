@@ -85,7 +85,7 @@
     "AddCompanyDialog"
    ],
    "export_default": null,
-   "linhas": 370,
+   "linhas": 355,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCnpjAutoEnrichSetting",
@@ -878,7 +878,7 @@
     "CompaniesMapView"
    ],
    "export_default": null,
-   "linhas": 220,
+   "linhas": 225,
    "dominio": "components/lux",
    "hooks_locais": [
     "useToast"
@@ -1475,7 +1475,7 @@
     "EditCompanyDialog"
    ],
    "export_default": null,
-   "linhas": 472,
+   "linhas": 461,
    "dominio": "components/lux",
    "hooks_locais": [
     "useResetOnChange",

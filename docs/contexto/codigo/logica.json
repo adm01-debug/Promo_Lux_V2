@@ -561,7 +561,7 @@
     "gmapsApi"
    ],
    "export_default": null,
-   "linhas": 146,
+   "linhas": 161,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -575,7 +575,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/lux"
    ],

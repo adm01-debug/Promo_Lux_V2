@@ -2532,6 +2532,7 @@
    "edges": [
     "cnpj-enrich",
     "email-verify",
+    "gmaps-proxy",
     "hubspot-sync",
     "instagram-enqueue",
     "workflow-engine"
@@ -2551,7 +2552,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 96
   },
   {
    "id": "dashboard",
@@ -3797,11 +3798,13 @@
     "lixeira_listar",
     "lixeira_restaurar"
    ],
-   "edges": [],
+   "edges": [
+    "gmaps-proxy"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 22
   },
   {
    "id": "monitoring",

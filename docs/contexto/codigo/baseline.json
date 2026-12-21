@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d3530a980ad50c3c1d91f350f7596576b8d75924",
+  "commit": "53895ea7054832eeee2b39601e5388189798226d",
   "branch": "main",
-  "data_commit": "2026-12-21T15:10:35-03:00",
+  "data_commit": "2026-12-21T18:25:47Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "53895ea",
+    "data": "2026-12-21",
+    "assunto": "fix(mapa): geocodificacao passa a rodar no servidor (F44) (#700)"
+   },
    {
     "sha": "d3530a9",
     "data": "2026-12-21",
@@ -126,18 +131,13 @@
     "sha": "cad5621",
     "data": "2026-12-14",
     "assunto": "feat(onboarding): guia pos-aceite de convite para novos membros (#661)"
-   },
-   {
-    "sha": "5bcc7ff",
-    "data": "2026-12-14",
-    "assunto": "feat(mensageria): canais WhatsApp Cloud API e Twilio SMS com credencial cifrada (G9) (#652)"
    }
   ],
-  "arquivos_mudados_7d": 76,
+  "arquivos_mudados_7d": 80,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 777
+    "mudancas": 781
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -188,18 +188,18 @@
     "mudancas": 15
    },
    {
-    "pasta": "src/App.tsx",
+    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 14
    },
    {
-    "pasta": "supabase/functions/campaign-dispatch",
+    "pasta": "src/App.tsx",
     "mudancas": 14
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -226,6 +226,10 @@
     "mudancas": 15
    },
    {
+    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 14
    },
@@ -236,10 +240,6 @@
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 14
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 13
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -294,7 +294,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lux/OrganizationsView.tsx",
+    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
     "mudancas": 9
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1788,
   "arquivos_codigo": 1103,
-  "linhas_codigo": 186165,
+  "linhas_codigo": 186352,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -580,7 +580,7 @@
   },
   "src/components": {
    "arquivos": 416,
-   "linhas": 69241
+   "linhas": 69222
   },
   "src/contexts": {
    "arquivos": 10,
@@ -596,7 +596,7 @@
   },
   "src/lib": {
    "arquivos": 133,
-   "linhas": 13281
+   "linhas": 13296
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -616,7 +616,7 @@
   },
   "supabase/functions": {
    "arquivos": 264,
-   "linhas": 48920
+   "linhas": 49111
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -653,12 +653,12 @@
    "linhas": 1757
   },
   {
-   "arquivo": "scripts/graphify-local.mjs",
-   "linhas": 1247
+   "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+   "linhas": 1422
   },
   {
-   "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 1231
+   "arquivo": "scripts/graphify-local.mjs",
+   "linhas": 1247
   },
   {
    "arquivo": "supabase/functions/campaign-dispatch/index.ts",

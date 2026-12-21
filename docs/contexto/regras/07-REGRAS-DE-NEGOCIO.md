@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d3530a980a` · branch `main` · 2026-12-21 18:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `53895ea705` · branch `main` · 2026-12-21 18:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1604,9 +1604,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { job_id: z.string().uuid("Invalid job_id"), }
   ```
+- **GeocodeSchema** (`supabase/functions/gmaps-proxy/index.ts`, z.object, encadeia refine):
+  ```ts
+  { locations: z.array(z.string().min(1).max(300)).max(50).optional(), company_ids: z.array(z.string().uuid()).max(50).optional(), }
+  ```
+  - Regras cruzadas (refine): “Informe locations ou company_ids”
 - **ActionSchema** (`supabase/functions/gmaps-proxy/index.ts`, z.enum):
   ```ts
-  [ "list", "create", "delete", "cancel", "sync-results", "export", ]
+  [ "list", "create", "delete", "cancel", "sync-results", "export", "geocode", ]
   ```
 - **BodySchema** (`supabase/functions/instagram-dlq-replay/index.ts`, z.object):
   ```ts
@@ -2437,6 +2442,8 @@ _nenhum item encontrado_
 | `CB_THRESHOLD` | `5` | `supabase/functions/gmaps-proxy/index.ts` |
 | `CB_RESET_TIMEOUT` | `60000` | `supabase/functions/gmaps-proxy/index.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/gmaps-proxy/index.ts` |
+| `LIMITE_GEOCODE_POR_HORA` | `600` | `supabase/functions/gmaps-proxy/index.ts` |
+| `GEOCODE_CACHE_MAX` | `500` | `supabase/functions/gmaps-proxy/index.ts` |
 | `HUBSPOT_API` | `"https://api.hubapi.com"` | `supabase/functions/hubspot-sync/index.ts` |
 | `PAGINA` | `100` | `supabase/functions/hubspot-sync/index.ts` |
 | `TETO_EMPRESAS` | `1000` | `supabase/functions/hubspot-sync/index.ts` |
@@ -2512,7 +2519,6 @@ _nenhum item encontrado_
 | Trecho | Arquivo |
 |---|---|
 | `timeout: 120_000,` | `playwright.config.ts` |
-| `await new Promise((r) => setTimeout(r, 1100));` | `src/components/lux/CompaniesMapView.tsx` |
 | `setTimeout(() => setShowReconnected(false), 3000);` | `src/components/lux/ConnectionStatus.tsx` |
 | `phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg("Buscando decisores (Decision Makers V3)..."); setSearchProgress(55); }, 2200));` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg("Persistindo contatos no banco..."); setSearchProgress(85); }, 7500));` | `src/components/lux/LushaIntelligenceView.tsx` |
@@ -2837,6 +2843,7 @@ _nenhum item encontrado_
 | Erro ao atualizar | `src/components/lux/CampaignsView.tsx` |
 | Erro ao remover a campanha | `src/components/lux/CampaignsView.tsx` |
 | Erro no envio | `src/components/lux/CampaignsView.tsx` |
+| Nao foi possivel geocodificar as empresas | `src/components/lux/CompaniesMapView.tsx` |
 | Erro ao enriquecer | `src/components/lux/CompaniesView.tsx` |
 | Erro ao remover | `src/components/lux/CompaniesView.tsx` |
 | Erro na exportação | `src/components/lux/CompaniesView.tsx` |
@@ -3084,8 +3091,7 @@ _nenhum item encontrado_
 | Erro ao atualizar motivo | `src/hooks/useLostReasons.ts` |
 | Erro ao remover motivo | `src/hooks/useLostReasons.ts` |
 | Falha ao dispensar: ${e.message} | `src/hooks/useNextBestActions.ts` |
-| Falha ao recalcular: ${e.message} | `src/hooks/useNextBestActions.ts` |
-| … +179 linhas — lista completa em `context.json` | |
+| … +180 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3523,13 +3529,12 @@ _nenhum item encontrado_
 | * Instala o listener de unhandledrejection apenas no client. */ | `src/App.tsx` |
 | Antes de tudo: configuracao incompleta deve virar mensagem legivel, nao tela branca. | `src/main.tsx` |
 | Difere do MFAEnroll: aqui não cadastramos, apenas verificamos o código. | `src/components/auth/MFAVerify.tsx` |
-| nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(loc)}`, | `src/components/lux/AddCompanyDialog.tsx` |
 | Auto-preencher apenas campos vazios (não sobrescreve edição do usuário). | `src/components/lux/AddCompanyDialog.tsx` |
 | Compõe uma descrição estruturada apenas se o usuário ainda não digitou nada. | `src/components/lux/AddCompanyDialog.tsx` |
+| espaca as chamadas no limite do Nominatim e grava lat/lng das empresas. | `src/components/lux/CompaniesMapView.tsx` |
 | * Negocio esperando o motivo da perda antes de entrar numa etapa de perdido. */ | `src/components/lux/DealsView.tsx` |
 | depois da escolha. Um negocio ja perdido que recebe o motivo nao | `src/components/lux/DealsView.tsx` |
 | Validação imediata ao abrir: se a org do registro não bate com a | `src/components/lux/EditCompanyDialog.tsx` |
-| nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(loc)}`, | `src/components/lux/EditCompanyDialog.tsx` |
 | ── Tempo médio por domínio (apenas buscas concluídas com sucesso) ── | `src/components/lux/LushaIntelligenceView.tsx` |
 | ── Auto-retry de buscas falhadas (respeita fila + rate-limit) ── | `src/components/lux/LushaIntelligenceView.tsx` |
 | ── Helpers de normalização e validação ── | `src/components/lux/LushaIntelligenceView.tsx` |
@@ -3569,7 +3574,7 @@ _nenhum item encontrado_
 | Degradado: serviços bloqueantes prontos, apenas opcionais (LinkedIn) com falha. | `src/components/lux/lusha/OracleV2Panel.tsx` |
 | * Raio em km. `0` significa "sem limite" (filtro desligado). */ | `src/components/lux/map/MapFilters.tsx` |
 | Verde = lead qualificado. O limite vem da fonte unica do front (etapa 099), | `src/components/lux/map/MapMarkerIcons.tsx` |
-| nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(location)}`, | `src/components/lux/map/MapMarkerIcons.tsx` |
+| terceiro e o rate limit era controlado por `setTimeout` no cliente. O cache | `src/components/lux/map/MapMarkerIcons.tsx` |
 | real é a regra do banco: feature_flags só aceita escrita de administrador | `src/components/lux/monitoring/ChaosEngineeringPanel.tsx` |
 | uma segunda regra de permissão que possa divergir do backend. | `src/components/lux/monitoring/QaHistoryPanel.tsx` |
 | buildCsv exportado apenas para uso externo/testes. | `src/components/lux/monitoring/ResilienceReport.tsx` |
@@ -3684,6 +3689,7 @@ _nenhum item encontrado_
 | * Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores | `src/lib/validarEnv.ts` |
 | A regra de autorização mora no banco (`public.pode_ver_registro`); aqui ficam | `src/lib/visibility.ts` |
 | * Gerador mínimo de XLSX (Office Open XML) sem dependência externa. | `src/lib/xlsx.ts` |
+| com `setTimeout` para respeitar o limite de 1 req/s. | `src/lib/api/gmaps.ts` |
 | A regra mora em `@/lib/workflows/agenda`. | `src/lib/api/workflows.ts` |
 | gatilho correspondente passam a rodar. Deve ser "fire and forget": a ação | `src/lib/api/workflows.ts` |
 | que gerou o evento não pode falhar porque o disparo falhou. | `src/lib/api/workflows.ts` |
@@ -3812,4 +3818,4 @@ _nenhum item encontrado_
 | * Simple State Machine for Business Workflows | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
 | * Criterio `select` da tela: nivel minimo de presenca online. */ | `supabase/functions/_shared/domain/ipc/normalizarCriterios.ts` |
 | * Nivel minimo de presenca online exigido. Etapa 097. */ | `supabase/functions/_shared/domain/ipc/scoring.ts` |
-| … +175 linhas — lista completa em `context.json` | |
+| … +177 linhas — lista completa em `context.json` | |

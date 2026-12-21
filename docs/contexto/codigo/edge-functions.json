@@ -1227,7 +1227,7 @@
    "nome": "gmaps-proxy",
    "entrada": "supabase/functions/gmaps-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 1231,
+   "linhas": 1422,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -1236,6 +1236,7 @@
     "POST"
    ],
    "tabelas": [
+    "companies",
     "idempotency_keys",
     "notifications",
     "org_proxies",
@@ -1245,6 +1246,7 @@
    "rpcs": [],
    "env": [
     "GOOGLE_MAPS_API_KEY",
+    "NOMINATIM_USER_AGENT",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1253,13 +1255,17 @@
    "chama_edges": [],
    "hosts_externos": [
     "gmaps.atomicabr.com.br",
-    "promo-lux-v2.vercel.app"
+    "nominatim.openstreetmap.org",
+    "promo-lux-v2.vercel.app",
+    "promolux.com.br"
    ],
    "usa_shared": [
     "circuit-breaker.ts",
     "cron-auth.ts",
+    "fetch-timeout.ts",
     "gmaps-mapper.ts",
     "notification-preferences.ts",
+    "org-function-rate-limit.ts",
     "org-membership.ts",
     "places-fallback.ts",
     "places-usage.ts",

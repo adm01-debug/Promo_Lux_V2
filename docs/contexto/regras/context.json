@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d3530a980ad50c3c1d91f350f7596576b8d75924",
+  "sha": "53895ea7054832eeee2b39601e5388189798226d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-21 18:19 UTC",
+  "generated_at": "2026-12-21 18:37 UTC",
   "files_total": 1811,
   "code_files": 1561,
-  "code_lines": 226409
+  "code_lines": 226596
  },
  "version": "1.3.2",
- "facts_hash": "c975a88dbae17cf6",
+ "facts_hash": "83aec39219c49d50",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42548,6 +42548,7 @@
     ],
     "env": [
      "GOOGLE_MAPS_API_KEY",
+     "NOMINATIM_USER_AGENT",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -45625,7 +45626,7 @@
   {
    "module": "src/components",
    "files": 416,
-   "lines": 69241,
+   "lines": 69222,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -46187,7 +46188,7 @@
   {
    "module": "src/lib",
    "files": 133,
-   "lines": 13281,
+   "lines": 13296,
    "tables": [
     "campaigns",
     "companies",
@@ -46463,7 +46464,7 @@
   {
    "module": "supabase/functions",
    "files": 264,
-   "lines": 48920,
+   "lines": 49111,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -47140,6 +47141,7 @@
      "supabase/functions/campaign-enqueue-recipients/index.ts",
      "supabase/functions/conversation-intel/index.ts",
      "supabase/functions/email-writer-bulk/index.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
      "supabase/functions/mcp/index.ts",
      "supabase/functions/news-signals-collect/index.ts",
@@ -47155,8 +47157,13 @@
     "ref": [
      "src/components/lux/AddCompanyDialog.tsx"
     ],
+    "delete": [
+     "src/components/lux/CompaniesView.tsx",
+     "src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts",
+     "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
+     "supabase/functions/rls-tests/index.ts"
+    ],
     "update": [
-     "src/components/lux/CompaniesMapView.tsx",
      "src/components/lux/CompaniesView.tsx",
      "src/components/lux/CompanyDetailModal.tsx",
      "src/components/lux/EditCompanyDialog.tsx",
@@ -47167,17 +47174,12 @@
      "src/lib/__tests__/orgErrorHandler.e2e.test.ts",
      "src/lib/orgErrorHandler.ts",
      "supabase/functions/_shared/companies-upsert.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
      "supabase/functions/news-signals-collect/index.ts",
      "supabase/functions/rls-tests/index.ts",
      "supabase/functions/workflow-engine/execucao.ts",
      "supabase/functions/workflow-engine/index.ts"
-    ],
-    "delete": [
-     "src/components/lux/CompaniesView.tsx",
-     "src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts",
-     "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
-     "supabase/functions/rls-tests/index.ts"
     ],
     "insert": [
      "src/components/lux/ScrapeResultsView.tsx",
@@ -49875,6 +49877,9 @@
     "scripts/ai-context/cenarios.mjs",
     "scripts/maintenance/maintenance.unit.mjs"
    ],
+   "NOMINATIM_USER_AGENT": [
+    "supabase/functions/gmaps-proxy/index.ts"
+   ],
    "PATH": [
     "scripts/graphify-local.unit.mjs",
     "scripts/lib/seguranca-processo.mjs",
@@ -50963,11 +50968,6 @@
    "https://maps.googleapis.com": [
     "src/lib/__tests__/tracingBrowser.test.ts"
    ],
-   "https://nominatim.openstreetmap.org": [
-    "src/components/lux/AddCompanyDialog.tsx",
-    "src/components/lux/EditCompanyDialog.tsx",
-    "src/components/lux/map/MapMarkerIcons.tsx"
-   ],
    "https://places.googleapis.com": [
     "supabase/functions/health/index.ts"
    ]
@@ -51452,9 +51452,21 @@
    },
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
+    "name": "GeocodeSchema",
+    "kind": "object",
+    "body": "{ locations: z.array(z.string().min(1).max(300)).max(50).optional(), company_ids: z.array(z.string().uuid()).max(50).optional(), }",
+    "refines": [
+     "Informe locations ou company_ids"
+    ],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
     "name": "ActionSchema",
     "kind": "enum",
-    "body": "[ \"list\", \"create\", \"delete\", \"cancel\", \"sync-results\", \"export\", ]",
+    "body": "[ \"list\", \"create\", \"delete\", \"cancel\", \"sync-results\", \"export\", \"geocode\", ]",
     "refines": [],
     "chain": []
    },
@@ -52629,6 +52641,10 @@
    {
     "file": "src/components/lux/CampaignsView.tsx",
     "msg": "Erro no envio"
+   },
+   {
+    "file": "src/components/lux/CompaniesMapView.tsx",
+    "msg": "Nao foi possivel geocodificar as empresas"
    },
    {
     "file": "src/components/lux/CompaniesView.tsx",
@@ -54508,15 +54524,15 @@
    },
    {
     "file": "src/components/lux/AddCompanyDialog.tsx",
-    "text": "nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(loc)}`,"
-   },
-   {
-    "file": "src/components/lux/AddCompanyDialog.tsx",
     "text": "Auto-preencher apenas campos vazios (não sobrescreve edição do usuário)."
    },
    {
     "file": "src/components/lux/AddCompanyDialog.tsx",
     "text": "Compõe uma descrição estruturada apenas se o usuário ainda não digitou nada."
+   },
+   {
+    "file": "src/components/lux/CompaniesMapView.tsx",
+    "text": "espaca as chamadas no limite do Nominatim e grava lat/lng das empresas."
    },
    {
     "file": "src/components/lux/DealsView.tsx",
@@ -54529,10 +54545,6 @@
    {
     "file": "src/components/lux/EditCompanyDialog.tsx",
     "text": "Validação imediata ao abrir: se a org do registro não bate com a"
-   },
-   {
-    "file": "src/components/lux/EditCompanyDialog.tsx",
-    "text": "nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(loc)}`,"
    },
    {
     "file": "src/components/lux/LushaIntelligenceView.tsx",
@@ -54692,7 +54704,7 @@
    },
    {
     "file": "src/components/lux/map/MapMarkerIcons.tsx",
-    "text": "nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(location)}`,"
+    "text": "terceiro e o rate limit era controlado por `setTimeout` no cliente. O cache"
    },
    {
     "file": "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
@@ -55149,6 +55161,10 @@
    {
     "file": "src/lib/xlsx.ts",
     "text": "* Gerador mínimo de XLSX (Office Open XML) sem dependência externa."
+   },
+   {
+    "file": "src/lib/api/gmaps.ts",
+    "text": "com `setTimeout` para respeitar o limite de 1 req/s."
    },
    {
     "file": "src/lib/api/workflows.ts",
@@ -55896,7 +55912,15 @@
    },
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
+    "text": "* Politica do Nominatim: no maximo 1 requisicao por segundo e `User-Agent`"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
     "text": "fluxo autenticado, porem sem usuario. Escopo estrito -- apenas atualiza o"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "text": "servico de terceiro e o rate limit de 1 req/s era respeitado com"
    },
    {
     "file": "supabase/functions/hubspot-sync/index.ts",
@@ -64132,6 +64156,16 @@
     "value": "\"https://gmaps.atomicabr.com.br/api/v1\""
    },
    {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "name": "LIMITE_GEOCODE_POR_HORA",
+    "value": "600"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "name": "GEOCODE_CACHE_MAX",
+    "value": "500"
+   },
+   {
     "file": "supabase/functions/hubspot-sync/index.ts",
     "name": "HUBSPOT_API",
     "value": "\"https://api.hubapi.com\""
@@ -71511,10 +71545,6 @@
    {
     "file": "playwright.config.ts",
     "line": "timeout: 120_000,"
-   },
-   {
-    "file": "src/components/lux/CompaniesMapView.tsx",
-    "line": "await new Promise((r) => setTimeout(r, 1100));"
    },
    {
     "file": "src/components/lux/ConnectionStatus.tsx",
@@ -116587,7 +116617,7 @@
   },
   "src/components/lux/AddCompanyDialog.tsx": {
    "path": "src/components/lux/AddCompanyDialog.tsx",
-   "lines": 370,
+   "lines": 355,
    "exports": [
     "const AddCompanyDialog"
    ],
@@ -116597,15 +116627,11 @@
      "op": "ref"
     }
    ],
-   "external_urls": [
-    "https://nominatim.openstreetmap.org/search"
-   ],
    "errors": [
     "Corrija os campos inválidos",
     "Erro ao criar empresa"
    ],
    "rule_comments": [
-    "nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(loc)}`,",
     "Auto-preencher apenas campos vazios (não sobrescreve edição do usuário).",
     "Compõe uma descrição estruturada apenas se o usuário ainda não digitou nada."
    ]
@@ -116872,7 +116898,7 @@
   },
   "src/components/lux/CompaniesMapView.tsx": {
    "path": "src/components/lux/CompaniesMapView.tsx",
-   "lines": 220,
+   "lines": 225,
    "exports": [
     "const CompaniesMapView"
    ],
@@ -116880,10 +116906,6 @@
     {
      "table": "companies",
      "op": "select"
-    },
-    {
-     "table": "companies",
-     "op": "update"
     }
    ],
    "table_cols": {
@@ -116903,14 +116925,17 @@
      "website"
     ]
    },
+   "errors": [
+    "Nao foi possivel geocodificar as empresas"
+   ],
    "params": [
     {
      "name": "MAX_MAP_COMPANIES",
      "value": "2000"
     }
    ],
-   "temporal": [
-    "await new Promise((r) => setTimeout(r, 1100));"
+   "rule_comments": [
+    "espaca as chamadas no limite do Nominatim e grava lat/lng das empresas."
    ]
   },
   "src/components/lux/CompaniesView.tsx": {
@@ -117185,7 +117210,7 @@
   },
   "src/components/lux/EditCompanyDialog.tsx": {
    "path": "src/components/lux/EditCompanyDialog.tsx",
-   "lines": 472,
+   "lines": 461,
    "exports": [
     "const EditCompanyDialog"
    ],
@@ -117200,9 +117225,6 @@
      "id"
     ]
    },
-   "external_urls": [
-    "https://nominatim.openstreetmap.org/search"
-   ],
    "errors": [
     "\n            className=",
     "Corrija os campos inválidos",
@@ -117212,8 +117234,7 @@
     "Organização não carregada"
    ],
    "rule_comments": [
-    "Validação imediata ao abrir: se a org do registro não bate com a",
-    "nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(loc)}`,"
+    "Validação imediata ao abrir: se a org do registro não bate com a"
    ]
   },
   "src/components/lux/EmailSuppressionsView.tsx": {
@@ -121892,7 +121913,7 @@
   },
   "src/components/lux/map/MapMarkerIcons.tsx": {
    "path": "src/components/lux/map/MapMarkerIcons.tsx",
-   "lines": 84,
+   "lines": 86,
    "exports": [
     "const goldIcon",
     "const greenIcon",
@@ -121902,12 +121923,9 @@
     "function extractCoords",
     "function geocodeLocation"
    ],
-   "external_urls": [
-    "https://nominatim.openstreetmap.org/search"
-   ],
    "rule_comments": [
     "Verde = lead qualificado. O limite vem da fonte unica do front (etapa 099),",
-    "nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(location)}`,"
+    "terceiro e o rate limit era controlado por `setTimeout` no cliente. O cache"
    ]
   },
   "src/components/lux/map/MarkerClusterLayer.tsx": {
@@ -133724,7 +133742,7 @@
   },
   "src/lib/api/gmaps.ts": {
    "path": "src/lib/api/gmaps.ts",
-   "lines": 146,
+   "lines": 161,
    "exports": [
     "interface ScrapeJob",
     "interface CreateJobRequest",
@@ -133737,6 +133755,9 @@
    "errors": [
     "Export failed: ${res.status}",
     "Not authenticated"
+   ],
+   "rule_comments": [
+    "com `setTimeout` para respeitar o limite de 1 req/s."
    ],
    "calc_fns": [
     {
@@ -141422,7 +141443,7 @@
   },
   "supabase/functions/gmaps-proxy/index.ts": {
    "path": "supabase/functions/gmaps-proxy/index.ts",
-   "lines": 1231,
+   "lines": 1422,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -141527,6 +141548,14 @@
     {
      "table": "scrape_results",
      "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "update"
     }
    ],
    "table_cols": {
@@ -141557,10 +141586,15 @@
      "company_id",
      "id",
      "job_id"
+    ],
+    "companies": [
+     "id",
+     "location"
     ]
    },
    "env": [
     "GOOGLE_MAPS_API_KEY",
+    "NOMINATIM_USER_AGENT",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -141587,9 +141621,20 @@
      "chain": []
     },
     {
+     "name": "GeocodeSchema",
+     "kind": "object",
+     "body": "{ locations: z.array(z.string().min(1).max(300)).max(50).optional(), company_ids: z.array(z.string().uuid()).max(50).optional(), }",
+     "refines": [
+      "Informe locations ou company_ids"
+     ],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
      "name": "ActionSchema",
      "kind": "enum",
-     "body": "[ \"list\", \"create\", \"delete\", \"cancel\", \"sync-results\", \"export\", ]",
+     "body": "[ \"list\", \"create\", \"delete\", \"cancel\", \"sync-results\", \"export\", \"geocode\", ]",
      "refines": [],
      "chain": []
     }
@@ -141606,6 +141651,14 @@
     {
      "name": "GMAPS_API_BASE",
      "value": "\"https://gmaps.atomicabr.com.br/api/v1\""
+    },
+    {
+     "name": "LIMITE_GEOCODE_POR_HORA",
+     "value": "600"
+    },
+    {
+     "name": "GEOCODE_CACHE_MAX",
+     "value": "500"
     }
    ],
    "status_values": [
@@ -141706,7 +141759,9 @@
     }
    ],
    "rule_comments": [
-    "fluxo autenticado, porem sem usuario. Escopo estrito -- apenas atualiza o"
+    "* Politica do Nominatim: no maximo 1 requisicao por segundo e `User-Agent`",
+    "fluxo autenticado, porem sem usuario. Escopo estrito -- apenas atualiza o",
+    "servico de terceiro e o rate limit de 1 req/s era respeitado com"
    ],
    "temporal": [
     "const CB_RESET_TIMEOUT = 60000; // 1 minuto"
@@ -150384,10 +150439,25 @@
   }
  },
  "git": {
-  "sha": "d3530a980ad50c3c1d91f350f7596576b8d75924",
+  "sha": "53895ea7054832eeee2b39601e5388189798226d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "53895ea",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(mapa): geocodificacao passa a rodar no servidor (F44) (#700)",
+    "files": [
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+     "src/components/lux/AddCompanyDialog.tsx",
+     "src/components/lux/CompaniesMapView.tsx",
+     "src/components/lux/EditCompanyDialog.tsx",
+     "src/components/lux/map/MapMarkerIcons.tsx",
+     "src/lib/api/gmaps.ts",
+     "supabase/functions/gmaps-proxy/index.ts"
+    ]
+   },
    {
     "sha": "d3530a9",
     "date": "2026-12-21",
@@ -150772,46 +150842,19 @@
      "supabase/functions/news-signals-collect/index.ts",
      "supabase/migrations/20261214182000_news_signals_d5.sql"
     ]
-   },
-   {
-    "sha": "37099ae",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat: visibilidade por registro (privado/time/org) - A4 (#650)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "src/components/lux/CampaignsView.tsx",
-     "src/components/lux/CompaniesView.tsx",
-     "src/components/lux/EditCompanyDialog.tsx",
-     "src/components/lux/OrganizationsView.tsx",
-     "src/components/lux/organizations/TeamsSection.tsx",
-     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-     "src/integrations/supabase/types.ts",
-     "src/integrations/supabase/withOrg.ts",
-     "src/lib/visibility.ts",
-     "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    8
+    9
    ],
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    7
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     6
    ],
    [
-    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    5
-   ],
-   [
-    "src/integrations/supabase/withOrg.ts",
+    "src/integrations/supabase/types.ts",
     5
    ],
    [
@@ -150819,8 +150862,28 @@
     5
    ],
    [
+    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    4
+   ],
+   [
+    "src/integrations/supabase/withOrg.ts",
+    4
+   ],
+   [
     "src/components/lux/SettingsView.tsx",
     3
+   ],
+   [
+    "src/components/lux/EditCompanyDialog.tsx",
+    2
+   ],
+   [
+    "src/lib/api/gmaps.ts",
+    2
+   ],
+   [
+    "supabase/functions/gmaps-proxy/index.ts",
+    2
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",
@@ -150843,10 +150906,6 @@
     2
    ],
    [
-    "src/components/lux/CampaignsView.tsx",
-    2
-   ],
-   [
     "supabase/functions/message-send/index.ts",
     2
    ],
@@ -150855,23 +150914,15 @@
     2
    ],
    [
-    "src/components/lux/EditCompanyDialog.tsx",
-    2
-   ],
-   [
-    "src/components/lux/GmapsScraperView.tsx",
+    "src/components/lux/AddCompanyDialog.tsx",
     1
    ],
    [
-    "src/components/lux/NotificationsPanel.tsx",
+    "src/components/lux/CompaniesMapView.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useRealtimeCompanies.test.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useRealtimeScrapeJobs.test.ts",
+    "src/components/lux/map/MapMarkerIcons.tsx",
     1
    ]
   ]

@@ -7851,6 +7851,7 @@
     "campaign-enqueue-recipients",
     "conversation-intel",
     "email-writer-bulk",
+    "gmaps-proxy",
     "hubspot-sync",
     "mcp",
     "news-signals-collect",
