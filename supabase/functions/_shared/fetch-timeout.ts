@@ -6,7 +6,7 @@
 // limite da plataforma, o ciclo seguinte do cron se sobrepõe e a fila para.
 //
 // O prazo é implementado com `AbortSignal.timeout`, que é o padrão já usado
-// pelos clientes compartilhados deste repositório (`_shared/bitrix-client.ts:86`,
+// pelos clientes compartilhados deste repositório (`_shared/crm-funil.ts`,
 // `_shared/lusha-client.ts:223`, `health/index.ts:70`). O sinal continua ativo
 // enquanto o corpo da resposta é lido, então `await res.json()` logo depois da
 // chamada também fica coberto pelo mesmo prazo.
