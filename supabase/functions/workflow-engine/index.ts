@@ -991,6 +991,7 @@ serve(async (req) => {
             title: titulo,
             message: resumo,
             metadata: {
+              deep_link: "/?view=workflows",
               workflow_id: runContext?.workflowId ?? null,
               organization_id: orgDoRun,
               correlation_id: requestId,

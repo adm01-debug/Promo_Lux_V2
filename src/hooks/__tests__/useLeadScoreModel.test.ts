@@ -67,6 +67,33 @@ describe("useLeadScoreModel", () => {
     expect(result.current.data).toBeNull();
   });
 
+  it("descarta a linha em branco que a RPC devolve sem modelo ativo", async () => {
+    // A RPC retorna um composite: sem modelo ela traz a linha toda nula, nao null.
+    // Medido em 2026-12-17: select to_jsonb(lead_score_modelo_ativo(...)) ->
+    // {"id": null, "ativo": null, "pesos": null, ...}
+    h.rpc.mockResolvedValue({
+      data: {
+        id: null,
+        organization_id: null,
+        versao: null,
+        treinado_em: null,
+        amostra_n: null,
+        positivos: null,
+        negativos: null,
+        acuracia: null,
+        pesos: null,
+        escala: null,
+        limiar: null,
+        ativo: null,
+      },
+      error: null,
+    });
+    const { result } = renderHook(() => useLeadScoreModel(), { wrapper });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data).toBeNull();
+  });
+
   it("nao consulta sem organizacao ativa", () => {
     h.orgId = null;
     const { result } = renderHook(() => useLeadScoreModel(), { wrapper });

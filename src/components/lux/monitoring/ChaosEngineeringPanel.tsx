@@ -59,11 +59,23 @@ export function ChaosEngineeringPanel() {
 
   const toggle = useMutation({
     mutationFn: async (enabled: boolean) => {
-      if (!flag?.id) throw new Error("Flag não inicializada");
-      const { error } = await supabase
-        .from("feature_flags")
-        .update({ is_enabled: enabled })
-        .eq("id", flag.id);
+      // A linha global de `chaos_scrape_enabled` nunca foi semeada por migration
+      // (a de 20260721223228 criou `chaos_web_enabled`, outra flag). Com UPDATE
+      // por id o switch ficava desabilitado para sempre, sem dizer por quê;
+      // `upsert` cria a linha no primeiro acionamento. O índice único é só em
+      // flag_key (feature_flags_flag_key_uk), então a linha é global.
+      const { error } = await supabase.from("feature_flags").upsert(
+        {
+          flag_key: "chaos_scrape_enabled",
+          is_enabled: enabled,
+          organization_id: null,
+          config: {
+            description:
+              "Etapa 158 — injeta 1% de falhas sintéticas na fila de scraping para validar retry/backoff/DLQ em produção.",
+          },
+        },
+        { onConflict: "flag_key" },
+      );
       if (error) throw error;
     },
     onSuccess: (_, enabled) => {
@@ -136,7 +148,7 @@ export function ChaosEngineeringPanel() {
               id="chaos-switch"
               checked={!!flag?.is_enabled}
               onCheckedChange={(v) => toggle.mutate(v)}
-              disabled={!flag || toggle.isPending}
+              disabled={toggle.isPending}
             />
           </div>
           )}
