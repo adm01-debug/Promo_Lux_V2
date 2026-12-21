@@ -103,10 +103,33 @@ export const gmapsApi = {
     await callProxy("delete", { method: "DELETE" }, { id });
   },
 
+  /**
+   * Interrompe a busca em andamento sem apagar o registro: o job fica com
+   * `status = "cancelled"` e continua no histórico.
+   */
+  async cancelJob(id: string): Promise<void> {
+    await callProxy("cancel", { method: "DELETE" }, { id });
+  },
+
   async syncResults(jobId: string): Promise<{ companies_created: number; total_results: number }> {
     return callProxy("sync-results", {
       method: "POST",
       body: JSON.stringify({ job_id: jobId }),
+    });
+  },
+
+  /**
+   * Geocodificacao no servidor (Nominatim). Antes cada tela chamava o servico
+   * de terceiro direto do navegador, expondo o IP do usuario e travando a UI
+   * com `setTimeout` para respeitar o limite de 1 req/s.
+   */
+  async geocode(input: { locations?: string[]; company_ids?: string[] }): Promise<{
+    resultados: Array<{ company_id?: string; location: string; lat: number | null; lng: number | null }>;
+    gravadas: number;
+  }> {
+    return callProxy("geocode", {
+      method: "POST",
+      body: JSON.stringify(input),
     });
   },
 

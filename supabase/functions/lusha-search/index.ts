@@ -548,6 +548,7 @@ serve(async (req) => {
         title:   `${totalFound} decisores encontrados para ${input.company_name}`,
         message: `Lusha encontrou ${totalFound} contatos em ${deptsMapped.length} departamento(s). Prontos para enriquecimento via LeadContact.`,
         metadata: {
+          deep_link:   "/?view=lusha&tab=history",
           session_id:  sessionId,
           company:     input.company_name,
           departments: deptsMapped,

@@ -1,5 +1,6 @@
 import L from "leaflet";
 import { isQualifiedScore } from "@/components/lux/company-filters-utils";
+import { gmapsApi } from "@/lib/api/gmaps";
 
 // Fix default marker icon issue with bundlers
 delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;
@@ -61,22 +62,23 @@ export function extractCoords(raw: any, lat?: number | null, lng?: number | null
 
 const geocodeCache = new Map<string, { lat: number; lng: number } | null>();
 
+/**
+ * Geocodifica via servidor (`gmaps-proxy?action=geocode`). O navegador nao
+ * fala mais com o Nominatim: o IP do usuario ficava exposto ao servico de
+ * terceiro e o rate limit era controlado por `setTimeout` no cliente. O cache
+ * local continua aqui para nao repetir a chamada dentro do mesmo formulario.
+ */
 export async function geocodeLocation(location: string): Promise<{ lat: number; lng: number } | null> {
   const key = location.trim().toLowerCase();
   if (geocodeCache.has(key)) return geocodeCache.get(key)!;
   try {
-    const res = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(location)}`,
-      { headers: { "User-Agent": "LUX-IA-SalesPlatform/1.0" } }
-    );
-    const data = await res.json();
-    if (data.length > 0) {
-      const coords = { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
-      geocodeCache.set(key, coords);
-      return coords;
-    }
-    geocodeCache.set(key, null);
-    return null;
+    const { resultados } = await gmapsApi.geocode({ locations: [location] });
+    const achado = resultados?.[0];
+    const coords = achado && achado.lat !== null && achado.lng !== null
+      ? { lat: achado.lat, lng: achado.lng }
+      : null;
+    geocodeCache.set(key, coords);
+    return coords;
   } catch {
     return null;
   }

@@ -146,7 +146,10 @@ describe("useRealtimeCompanies", () => {
     expect(mockInsert).toHaveBeenCalledWith([
       expect.objectContaining({
         type: "scrape",
-        metadata: expect.objectContaining({ company_name: "PersistCo" }),
+        metadata: expect.objectContaining({
+          company_name: "PersistCo",
+          deep_link: "/?view=companies",
+        }),
       }),
     ]);
   });
