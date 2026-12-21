@@ -2449,9 +2449,9 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
    "tipo": "unit",
-   "linhas": 50,
+   "linhas": 67,
    "testa": [],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/cors.test.ts",

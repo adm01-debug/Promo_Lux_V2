@@ -1506,7 +1506,7 @@
    "nome": "instagram-worker-health",
    "entrada": "supabase/functions/instagram-worker-health/index.ts",
    "arquivos": 1,
-   "linhas": 89,
+   "linhas": 91,
    "verify_jwt": true,
    "metodos": [
     "GET",
@@ -1526,6 +1526,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "apify-gateway.ts",
+    "cors.ts",
     "cron-auth.ts"
    ],
    "chamada_pelo_front": [

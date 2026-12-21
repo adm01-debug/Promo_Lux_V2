@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "58fe01c9c5b92a430dc0d279719bb7db7c972005",
+  "commit": "11d13505f9c02c62f010a2c1ea5b30207f91f6da",
   "branch": "main",
-  "data_commit": "2026-12-17T21:37:20-03:00",
+  "data_commit": "2026-12-21T14:11:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "11d1350",
+    "data": "2026-12-21",
+    "assunto": "fix(cors): fecha o curinga restante e o buraco da guarda (F37) (#699)"
+   },
    {
     "sha": "58fe01c",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "3301404",
     "data": "2026-12-14",
     "assunto": "feat(push): notificacoes Web Push no PWA (G11) (#651)"
-   },
-   {
-    "sha": "619c085",
-    "data": "2026-12-14",
-    "assunto": "feat(org): liga runWithOrgRetry ao salvar empresa (#660)"
    }
   ],
-  "arquivos_mudados_7d": 478,
+  "arquivos_mudados_7d": 73,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 192
+    "mudancas": 193
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -246,16 +246,16 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 12
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 11
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1788,
   "arquivos_codigo": 1103,
-  "linhas_codigo": 186038,
+  "linhas_codigo": 186057,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -616,7 +616,7 @@
   },
   "supabase/functions": {
    "arquivos": 264,
-   "linhas": 48831
+   "linhas": 48850
   },
   "tailwind.config.ts": {
    "arquivos": 1,

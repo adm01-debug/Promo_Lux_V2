@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `58fe01c9c5` · branch `main` · 2026-12-18 00:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11d13505f9` · branch `main` · 2026-12-21 17:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3118,7 +3118,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2919 testes em 324 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2920 testes em 324 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3400,6 +3400,7 @@ _nenhum item encontrado_
 | `src/lib/helpLinks.test.ts` | 4 | HELP_DESTINATIONS · nao aponta para o dominio morto lux-ai.com.br · usa o site institucional que responde e o e-mail da Promo · aponta a documentacao da API para o OpenAPI da public-api |
 | `src/tests/fuzzing-validation.test.ts` | 4 | Fuzzing & Validation: Webhooks and Edge Functions · should reject malformed JSON payloads · should reject missing required fields (e.g., event_type) · should handle invalid UUIDs gracefully |
 | `src/tests/multi-tenant.test.ts` | 4 | Multi-Tenant Isolation (SafeOrg) · should automatically inject organization_id into SELECT queries · should fail closed on SELECT when no organization is active · should block cross-tenant injection attempts in values |
+| `supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts` | 4 | CORS: origem restrita nas edge functions · encontra as edge functions · nenhuma devolve Access-Control-Allow-Origin com curinga · nenhuma importa o objeto de cabecalho curinga |
 | `supabase/functions/_shared/__tests__/places-usage.test.ts` | 4 | registrarUsoPlaces envia org, tier e a quantidade de requisicoes · registrarUsoPlaces nao chama o banco sem organizacao ou sem chamada · registrarUsoPlaces engole falha do banco e da excecao · criadorDeRegistroDeUso conta uma requisicao por keyword |
 | `supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts` | 4 | relatorio agendado respeita a preferencia do dono · semanal bloqueia quando o dono desligou weekly_report · semanal passa quando o dono ligou weekly_report · relatorio diario e mensal seguem email_notifs |
 | `supabase/functions/_shared/__tests__/reviews-na-gravacao.test.ts` | 4 | gravacao da raspagem com reviews · empresa e resultados seguem gravados e as reviews entram na companhia certa · raspagem sem reviews nao toca a tabela · falha ao gravar review nao derruba a empresa nem o resultado |
@@ -3421,7 +3422,6 @@ _nenhum item encontrado_
 | `src/components/lux/company-detail/CopyButton.test.tsx` | 3 | CopyButton · copia o texto e troca o rotulo para Copiado · volta ao rotulo normal depois de 1,5s |
 | `src/components/lux/company-detail/timeline.test.tsx` | 3 | timeline · todo tipo com icone tem cor · cobre os sete tipos que o banco emite |
 | `src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx` | 3 | ContactsTab acessibilidade dos botoes de icone · botao de e-mail tem nome acessivel com o endereco do contato · botao de LinkedIn tem nome acessivel |
-| `src/components/lux/settings/__tests__/ScimPanel.test.tsx` | 3 | ScimPanel — grupos de papel · mostra os grupos que o IdP deve mapear para cada papel · declara o endpoint de Groups junto dos demais |
 | … +24 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

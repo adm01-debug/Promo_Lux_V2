@@ -3513,6 +3513,7 @@
   ],
   "supabase/functions/instagram-worker-health/index.ts": [
    "supabase/functions/_shared/apify-gateway.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/instagram-worker/index.ts": [
