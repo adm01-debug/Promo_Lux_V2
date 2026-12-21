@@ -25,7 +25,7 @@ vi.mock("@/hooks/useDeals", () => ({
   useDeals: () => ({ data: estado.deals, updateDeal: { mutate: vi.fn() } }),
 }));
 vi.mock("@/hooks/useDealPredictions", () => ({
-  useDealPredictions: () => ({ byDealId: estado.predictions, totalWeighted: 0 }),
+  useDealPredictions: () => ({ byDealId: estado.predictions }),
 }));
 vi.mock("@/hooks/useLeadScores", () => ({ useLeadScores: () => ({ refresh: vi.fn() }) }));
 vi.mock("@/hooks/useLostReasons", () => ({
