@@ -14,7 +14,9 @@ Componentes:
 | Edge    | `oracle-cookies-preflight`             | Valida saúde dos 3 cookies                                      |
 | Edge    | `oracle-search-decisors`               | Busca empresa + decisores (Lusha dashboard, grátis)             |
 | Edge    | `oracle-enrich-contact`                | Enriquece email/telefone (LeadContact)                          |
-| Edge    | `oracle-push-bitrix`                   | Anti-duplicata + cadastro de contato e card no Bitrix24         |
+| Edge    | `oracle-push-crm`                      | Anti-duplicata + cadastro de contato (stakeholder) e card (deal) no funil proprio |
+| Edge    | `oracle-pull-crm`                      | Traz de volta nome, cargo e estagio mexidos no card             |
+| Edge    | ~~`oracle-push-bitrix`~~ / ~~`bitrix-pull`~~ | **Removidas** (Onda 2 da substituicao). Ver `docs/audits/PLANO_REMOCAO_BITRIX24.md` |
 | Front   | `OracleV2Panel`                        | UI dedicada, atrás da feature flag `oracle_v2`                  |
 
 ## Fluxo end-to-end
@@ -67,7 +69,7 @@ oracle-push-bitrix
 | `lusha_search`      | 5         | 60s    |
 | `leadcontact_email` | 5         | 120s   |
 | `leadcontact_phone` | 5         | 120s   |
-| `bitrix`            | 5         | 60s    |
+| `crm_local`         | 5         | 60s    |
 
 Reset manual: `SELECT reset_circuit_breaker('nome_do_servico');` (admin only).
 
