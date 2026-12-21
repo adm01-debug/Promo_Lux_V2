@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e1fcc11b4bd99778c1c819306d51b44b3973c057` (2026-12-21T20:05:13Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4488c93d0131e1cf9a1b64ee6102cb675d4f290f` (2026-12-21T17:52:43-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -297,13 +297,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 11197 nós · 24923 arestas · 1010 comunidades · grafo do commit `e1fcc11b`
+- 11197 nós · 24923 arestas · 1010 comunidades · grafo do commit `4488c93d`
 - comunidades maiores: react (245), badge.tsx (238), @tanstack/react-query (236), useActiveOrganization (192), ref_https (189), framer-motion (147), cn (132), workflow-engine/index.ts (122), vitest (109), VaultCookiesPanel.tsx (107), public-api/index.ts (101), gmaps-proxy/index.ts (97)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), useDemo() (src/contexts/demo-context.ts), q() (scripts/supabase_snapshot/snapshot.py), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (54)
+- docs/qa/05-PROGRESSO.md (53)
 - docs/auditoria-planejado/02-gaps-enterprise.md (39)
 - src/integrations/supabase/types.ts (24)
 - package.json (16)
@@ -431,6 +431,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-21 `4488c93` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#712)
 - 2026-12-21 `e1fcc11` chore: inventario do estado real [auto] (#686)
 - 2026-12-21 `1c93bdf` fix(limpeza): implementa os achados B/C da auditoria de orfaos (secao 9.2) (#706)
 - 2026-12-21 `53895ea` fix(mapa): geocodificacao passa a rodar no servidor (F44) (#700)
@@ -445,7 +446,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `56b25fa` docs(auditoria): varredura de orfaos em src/ no commit 82b18ac (continuacao de 2026-12-14) (#689)
 - 2026-12-17 `29417eb` feat(empresas): selo de visibilidade restrita na lista de empresas e campanhas (gap A4) (#688)
 - 2026-12-16 `82b18ac` feat(auditoria): stream de audit log para SIEM (gap H10) (#662)
-- 2026-12-15 `8aaf595` feat(bi): BI embutido por token publico (gap F8) (#659)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

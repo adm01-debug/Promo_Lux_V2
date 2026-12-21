@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#712)",
    "chore: inventario do estado real [auto] (#686)",
    "fix(limpeza): implementa os achados B/C da auditoria de orfaos (secao 9.2) (#706)",
    "fix(mapa): geocodificacao passa a rodar no servidor (F44) (#700)",
-   "feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)",
-   "fix(cors): fecha o curinga restante e o buraco da guarda (F37) (#699)"
+   "feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)"
   ]
  },
  "pr_template": null,

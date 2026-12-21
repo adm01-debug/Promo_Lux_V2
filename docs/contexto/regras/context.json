@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "e1fcc11b4bd99778c1c819306d51b44b3973c057",
+  "sha": "4488c93d0131e1cf9a1b64ee6102cb675d4f290f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-21 20:19 UTC",
-  "files_total": 1812,
+  "generated_at": "2026-12-21 21:10 UTC",
+  "files_total": 1814,
   "code_files": 1562,
   "code_lines": 226673
  },
@@ -150405,10 +150405,22 @@
   }
  },
  "git": {
-  "sha": "e1fcc11b4bd99778c1c819306d51b44b3973c057",
+  "sha": "4488c93d0131e1cf9a1b64ee6102cb675d4f290f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "4488c93",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#712)",
+    "files": [
+     ".gitignore",
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json",
+     "scripts/graphify/README.md"
+    ]
+   },
    {
     "sha": "e1fcc11",
     "date": "2026-12-21",
@@ -150803,15 +150815,6 @@
      "supabase/functions/push-send/index.ts",
      "supabase/migrations/20261214190000_org_push_subscriptions.sql"
     ]
-   },
-   {
-    "sha": "619c085",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(org): liga runWithOrgRetry ao salvar empresa (#660)",
-    "files": [
-     "src/components/lux/EditCompanyDialog.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -150844,7 +150847,7 @@
     3
    ],
    [
-    "src/components/lux/EditCompanyDialog.tsx",
+    ".gitignore",
     2
    ],
    [
@@ -150880,19 +150883,19 @@
     2
    ],
    [
+    "graphify-out/GRAPH_REPORT.md",
+    1
+   ],
+   [
+    "graphify-out/manifest.json",
+    1
+   ],
+   [
+    "scripts/graphify/README.md",
+    1
+   ],
+   [
     "inventario/estado/edges.json",
-    1
-   ],
-   [
-    "src/components/lux/AppBreadcrumbs.tsx",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx",
-    1
-   ],
-   [
-    "src/components/lux/__tests__/DealsView.currency.test.tsx",
     1
    ]
   ]

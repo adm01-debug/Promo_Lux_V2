@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e1fcc11b4bd99778c1c819306d51b44b3973c057",
+  "commit": "4488c93d0131e1cf9a1b64ee6102cb675d4f290f",
   "branch": "main",
-  "data_commit": "2026-12-21T20:05:13Z",
+  "data_commit": "2026-12-21T17:52:43-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4488c93",
+    "data": "2026-12-21",
+    "assunto": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#712)"
+   },
    {
     "sha": "e1fcc11",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "73bce40",
     "data": "2026-12-14",
     "assunto": "docs(gaps): A2, R1.3 e R4.9 fechados - status do doc estava defasado (#668)"
-   },
-   {
-    "sha": "7db1d21",
-    "data": "2026-12-14",
-    "assunto": "feat(email): reescrita individual do e-mail por destinatario no drawer da campanha (#666)"
    }
   ],
-  "arquivos_mudados_7d": 87,
+  "arquivos_mudados_7d": 90,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
